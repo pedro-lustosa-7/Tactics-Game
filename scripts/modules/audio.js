@@ -1,6 +1,6 @@
-/*** Importações ***/
+/*** Módulos ***/
 
-import * as data from './data.js';
+import * as m from '../main.js';
 
 /*** Identificadores ***/
 
@@ -22,7 +22,7 @@ export function init() {
   if( !me.audio.init( 'mp3' ) ) return console.error( 'Browser does not support any audio format available from this game.' );
 
   // Endereço base
-  me.loader.setBaseURL( 'audio', data.game.url + 'assets/audio/' );
+  me.loader.setBaseURL( 'audio', m.data.game.url + 'assets/audio/' );
 
   // Áudio iniciado com sucesso
   return true;
