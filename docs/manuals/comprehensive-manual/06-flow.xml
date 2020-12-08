@@ -1,0 +1,759 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<flow>
+  <title>
+    Sobre o Fluxo
+  </title>
+  <topic name="flow-units">
+    <title>
+      Unidades de Fluxo
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          A progressão de uma partida é hierarquicamente dividida em <data name="flow-units-amount">9</data> <keyword>unidades de fluxo</keyword>.
+        </sentence>
+        <sentence>
+          As instâncias dessas unidades, por sua vez, são genericamente chamadas de <keyword>estágios</keyword>.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          Por a semântica do nome das unidades de fluxo ser priorizada no estabelecimento de sua estrutura hierárquica, esta varia por estágio.
+        </sentence>
+        <sentence>
+          Todavia, as unidades de fluxo se hierarquizam geralmente sob esta ordem decrescente de ascendência:
+        </sentence>
+      </paragraph>
+      <list name="flow-units-list">
+        <enum>
+          <sentence>
+            Rodada.
+          </sentence>
+        </enum>
+        <enum>
+          <sentence>
+            Fase.
+          </sentence>
+        </enum>
+        <enum>
+          <sentence>
+            Etapa.
+          </sentence>
+        </enum>
+        <enum>
+          <sentence>
+            Período.
+          </sentence>
+        </enum>
+        <enum>
+          <sentence>
+            Turno.
+          </sentence>
+        </enum>
+        <enum>
+          <sentence>
+            Bloco.
+          </sentence>
+        </enum>
+        <enum>
+          <sentence>
+            Segmento.
+          </sentence>
+        </enum>
+        <enum>
+          <sentence>
+            Paridade.
+          </sentence>
+        </enum>
+        <enum>
+          <sentence>
+            Jogada.
+          </sentence>
+        </enum>
+      </list>
+      <paragraph>
+        <sentence>
+          O nome de uma unidade de fluxo pode ser usado como referência a um de seus estágios.
+        </sentence>
+      </paragraph>
+    </description>
+    <topic name="stages-features">
+      <title>
+        Características dos Estágios
+      </title>
+      <topic name="stages-naming-ways">
+        <title>
+          Modos de Nomeação
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              Uma instância de unidade de fluxo é distintamente referida através de seu <keyword>nome genérico</keyword> &ndash; i.e., <quote>estágio</quote> &ndash; seguido de seu <keyword>nome próprio</keyword>.
+            </sentence>
+            <sentence>
+              Esse nome próprio é denotado ou por uma palavra &ndash; como em <sample><adjunct>&lpar;estágio do&rpar;</adjunct> preparo</sample> &ndash; ou por um número &ndash; como em <sample><adjunct>&lpar;estágio&rpar;</adjunct> 2</sample>.
+            </sentence>
+            <sentence>
+              Para o primeiro caso, o estágio se classifica em <keyword>alfabético</keyword>; para o segundo, em <keyword>numérico</keyword>.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Adicionalmente, um estágio alude sua unidade de fluxo através de uma forma ou extensa ou abreviada.
+            </sentence>
+            <sentence>
+              A <keyword>forma extensa</keyword> consiste, nesta ordem e concernindo à instância alvo, de seu nome genérico, de seu nome próprio, e do nome de sua unidade de fluxo.
+            </sentence>
+            <sentence>
+              A <keyword>forma abreviada</keyword> consiste do nome da unidade de fluxo da instância alvo seguido do nome próprio desta.
+            </sentence>
+            <sentence>
+              Um exemplo de alusão na forma extensa é <sample>estágio 4 do turno</sample>, cuja forma abreviada é <sample>turno 4</sample>.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="stages-assignment-ways">
+        <title>
+          Modos de Designação
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              Estágios são designados a uma partida ou de modo predefinido a ela ou em função de seu decorrer.
+            </sentence>
+            <sentence>
+              Para o primeiro caso, o estágio se classifica em <keyword>anteposto</keyword>; para o segundo, em <keyword>posposto</keyword>.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+    </topic>
+    <topic name="flow-units-features">
+      <title>
+        Características das Unidades de Fluxo
+      </title>
+      <topic name="rounds">
+        <title>
+          Rodadas
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              <keyword>Rodadas</keyword> são as unidades de fluxo mais anteriores, e demarcam instâncias do jogo em uma partida.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Estágios de rodadas são:
+            </sentence>
+          </paragraph>
+          <list name="round-stages-classifications-list">
+            <item>
+              <sentence>
+                Numéricos, em que o primeiro é nomeado 1, e novos são incrementados por 1 em relação ao anterior.
+              </sentence>
+            </item>
+            <item>
+              <paragraph>
+                <sentence>
+                  Antepostos se dentro do mínimo de rodadas necessárias para se encerrar sua partida; do contrário, pospostos.
+                </sentence>
+                <sentence>
+                  Por força disso, o estágio 1 da rodada de qualquer partida é sempre anteposto.
+                </sentence>
+              </paragraph>
+            </item>
+          </list>
+        </description>
+      </topic>
+      <topic name="phases">
+        <title>
+          Fases
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              <keyword>Fases</keyword> descendem diretamente de rodadas, e as demarcam entre o momento em que seus jogadores: definem a composição inicial de seus ambientes; competem pela vitória da rodada.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Seus estágios são alfabéticos e antepostos.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="steps-and-periods">
+        <title>
+          Etapas &amp; Períodos
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              <keyword>Etapas</keyword> e <keyword>períodos</keyword> demarcam momentos variados da rodada.
+            </sentence>
+            <sentence>
+              As primeiras descendem diretamente de fases; os últimos, de etapas ou turnos.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Essas unidades têm estágios alfabéticos e antepostos.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="turns">
+        <title>
+          Turnos
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              <keyword>Turnos</keyword> demarcam momentos da rodada latamente caracterizados como estruturas interativas discretas entre seus jogadores.
+            </sentence>
+            <sentence>
+              Eles descendem diretamente de etapas ou períodos; os após etapas são ascendentes diretos de períodos, e os após períodos o são para paridades.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Estágios de turnos são:
+            </sentence>
+          </paragraph>
+          <list name="turn-stages-classifications-list">
+            <item>
+              <sentence>
+                Numéricos, em que o primeiro é nomeado 1, e novos são incrementados por 1 em relação ao anterior.
+              </sentence>
+            </item>
+            <item>
+              <paragraph>
+                <sentence>
+                  Antepostos se dentro do mínimo de turnos necessários para a conclusão de seu estágio ascendente direto; do contrário, pospostos.
+                </sentence>
+                <sentence>
+                  Por força disso, o estágio 1 do turno de qualquer estágio ascendente é sempre anteposto.
+                </sentence>
+              </paragraph>
+            </item>
+          </list>
+        </description>
+      </topic>
+      <topic name="blocks-and-segments">
+        <title>
+          Blocos &amp; Segmentos
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              <keyword>Blocos</keyword> e <keyword>segmentos</keyword> demarcam momentos variados da rodada.
+            </sentence>
+            <sentence>
+              Quando necessário, eles atuam como intermediários entre um turno e uma &lsqb;paridade&sol;jogada&rsqb;.
+            </sentence>
+            <sentence>
+              Se apenas uma unidade de fluxo for precisa para isso, ela é um segmento; se ambas forem, blocos ascendem diretamente de segmentos.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Os estágios dessas unidades podem assumir qualquer classificação.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="parities">
+        <title>
+          Paridades
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              <keyword>Paridades</keyword> demarcam momentos dedicados a jogadas de um dos jogadores da rodada.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Os estágios de paridades são alfabéticos e antepostos, a saber:
+            </sentence>
+          </paragraph>
+          <list name="parity-stages-list">
+            <item>
+              <sentence>
+                Estágio Ímpar.
+              </sentence>
+            </item>
+            <item>
+              <sentence>
+                Estágio Par.
+              </sentence>
+            </item>
+          </list>
+          <paragraph>
+            <sentence>
+              A ordem de ocorrência de seus estágios é alternada segundo a paridade do estágio do turno ascendente: se ele for ímpar, o estágio ímpar ocorre primeiro; se ele for par, o estágio par ocorre primeiro.
+            </sentence>
+            <sentence>
+              O estágio ímpar agrupa jogadas do ímpar; o par, do par.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="plays">
+        <title>
+          Jogadas
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              <keyword>Jogadas</keyword> demarcam <keyword>opções</keyword>, das que um jogador pode escolher 1 para efetivar.
+            </sentence>
+            <sentence>
+              Elas descendem diretamente de segmentos ou paridades, e são as unidades de fluxo mínimas, pelo que não têm descendência.
+            </sentence>
+            <sentence>
+              O ascendente direto de uma jogada, por sua vez, é genericamente denominado <keyword>palco da jogada</keyword>.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Estágios de jogadas são gerados e designados segundo normas de um estágio ascendente variável, genericamente denominado <keyword>palco do fluxo</keyword>.
+            </sentence>
+            <sentence>
+              Em adição, eles têm um prazo para sua efetivação, após o que são expirados, sendo, com isso, removidos do palco do fluxo corrente.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Estágios de jogadas se classificam:
+            </sentence>
+          </paragraph>
+          <list name="play-stages-classifications-list">
+            <item>
+              <sentence>
+                Quanto à seletividade: em <keyword>seletivos</keyword> se conterem mais de 1 opção; do contrário, em <keyword>lineares</keyword>.
+              </sentence>
+            </item>
+            <item>
+              <sentence>
+                Quanto à obrigatoriedade: em <keyword>obrigatórios</keyword> se seu jogador tiver que efetivar uma de suas opções; do contrário, em <keyword>optativos</keyword>.
+              </sentence>
+            </item>
+            <item>
+              <sentence>
+                Quanto ao vinculamento: em <keyword>locais</keyword> se estiverem vinculados a uma carta; do contrário, em <keyword>globais</keyword>.
+              </sentence>
+            </item>
+            <item>
+              <paragraph>
+                <sentence>
+                  Quanto à transitividade: em <keyword>transitivos</keyword> se seu prazo de efetivação ultrapassar o palco do fluxo que o gerou; do contrário, em <keyword>intransitivos</keyword>.
+                </sentence>
+                <sentence>
+                  A transitividade de estágios é subclassificada em:
+                </sentence>
+              </paragraph>
+              <list name="play-stages-classifications-by-transitivity-list">
+                <item>
+                  <sentence>
+                    Para estágios transitivos:
+                  </sentence>
+                  <list name="transitives-play-stages-classifications-list">
+                    <item>
+                      <sentence>
+                        <keyword>Perfeita</keyword> se o prazo de efetivação de seu estágio se encerrar na próxima instância do palco do fluxo em que ele foi gerado, exatamente ao início do palco da jogada de lá que corresponder ao que foi originalmente designado.
+                      </sentence>
+                    </item>
+                    <item>
+                      <sentence>
+                        <keyword>Imperfeita</keyword> se o prazo de efetivação de seu estágio se encerrar na próxima instância do palco do fluxo em que ele foi gerado, mas antes do início do palco da jogada de lá que corresponder ao que foi originalmente designado.
+                      </sentence>
+                    </item>
+                  </list>
+                </item>
+                <item>
+                  <sentence>
+                    Para estágios intransitivos:
+                  </sentence>
+                  <list name="intransitives-play-stages-classifications-list">
+                    <item>
+                      <sentence>
+                        <keyword>Perfeita</keyword> se o encerramento do prazo de efetivação de seu estágio coincidir com o do palco do fluxo que o gerou.
+                      </sentence>
+                    </item>
+                    <item>
+                      <paragraph>
+                        <sentence>
+                          <keyword>Imperfeita</keyword> se o prazo de efetivação de seu estágio se encerrar antes do encerramento do palco do fluxo que o gerou.
+                        </sentence>
+                      </paragraph>
+                    </item>
+                  </list>
+                </item>
+              </list>
+            </item>
+            <item>
+              <sentence>
+                Quanto à nomeação, em alfabéticos, em que seu nome próprio é determinado sob este processo:
+              </sentence>
+              <list name="play-stages-naming-process-list">
+                <item>
+                  <paragraph>
+                    <sentence>
+                      Para estágios globais, o nome próprio consiste, nesta ordem, da palavra <quote>global</quote>, da paridade de seu jogador, e de um enumerador de posição ante outras jogadas globais desse jogador no palco do fluxo corrente.
+                    </sentence>
+                    <sentence>
+                      Um exemplo do nome de estágios globais é <sample>Estágio Global Ímpar 3</sample>.
+                    </sentence>
+                  </paragraph>
+                </item>
+                <item>
+                  <paragraph>
+                    <sentence>
+                      Para estágios locais, o nome próprio consiste, nesta ordem e concernindo à carta vinculada ao estágio alvo, de um enumerador de posição desta jogada da carta ante suas outras no palco do fluxo corrente, do título da carta, da paridade de seu jogador, e de um enumerador de posição da carta ante cartas iguais desse jogador que estejam ativas no palco do fluxo corrente.
+                    </sentence>
+                    <sentence>
+                      Um exemplo do nome de estágios locais é <sample>Estágio 2 de Orque Lanceiro Recruta Par 1</sample>.
+                    </sentence>
+                  </paragraph>
+                </item>
+              </list>
+            </item>
+            <item>
+              <sentence>
+                Quanto à designação: em pospostos se forem gerados por força de jogadas efetivadas ou de efeitos de cartas; do contrário, em antepostos.
+              </sentence>
+            </item>
+          </list>
+          <paragraph>
+            <sentence>
+              Jogadas optativas têm um prazo para sua efetivação, após o que são expiradas, sendo, com isso, removidas do palco do fluxo corrente.
+            </sentence>
+            <sentence>
+              Exceto se explicitado o contrário, o prazo de uma jogada optativa se encerra com a conclusão do palco do fluxo que a gerou.
+            </sentence>
+            <sentence>
+
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+    </topic>
+  </topic>
+  <topic name="flow-development">
+    <title>
+      Desenvolvimento do Fluxo
+    </title>
+    <description>
+
+      <paragraph>
+        <sentence>
+          Um palco do fluxo é <keyword>desenvolvido</keyword> sempre que uma de suas jogadas for efetivada.
+        </sentence>
+        <sentence>
+          Em adição, jogadas efetivadas que tenham sido obrigatórias também <keyword>progridem</keyword> esse palco.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          Palcos do fluxo são concluídos ao fim da efetivação de sua última jogada obrigatória.
+        </sentence>
+      </paragraph>
+    </description>
+  </topic>
+  <topic name="flow-control">
+    <title>
+      Controle do Fluxo
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          Em qualquer ponto de uma rodada, não é permitido a mais de 1 jogador realizar jogadas.
+        </sentence>
+        <sentence>
+          Aquele que no momento puder jogar tem o <keyword>controle do fluxo</keyword>, entendido como a capacidade de desenvolver o palco do fluxo corrente.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          O controle do fluxo é <keyword>ganho</keyword> de forma ou natural ou provocada, em que:
+        </sentence>
+      </paragraph>
+      <list name="flow-control-acquisition-ways-list">
+        <item>
+          <sentence>
+            Se de forma natural, ele é <keyword>recebido</keyword> pelo jogador da próxima jogada prevista.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            Se de forma provocada, ele é <keyword>avocado</keyword> pelo jogador oposto ao da próxima jogada prevista.
+          </sentence>
+        </item>
+      </list>
+      <paragraph>
+        <sentence>
+          Um controle do fluxo apenas pode ser avocado em momentos chamados de <keyword>intermissões</keyword>.
+        </sentence>
+        <sentence>
+          Por padrão, uma intermissão é lançada:
+        </sentence>
+      </paragraph>
+      <list name="intermissions-default-throwing-cases-list">
+        <item>
+          <sentence>
+            Imediatamente após uma jogada efetivada se o jogador oposto ao desta tiver jogadas pendentes.
+          </sentence>
+        </item>
+      </list>
+    </description>
+    <topic name="flow-courses">
+      <title>
+        Cursos do Fluxo
+      </title>
+      <description>
+        <paragraph>
+          <sentence>
+            Todo palco do fluxo segue um <keyword>curso do fluxo</keyword>, cuja função é determinar e organizar suas jogadas previstas.
+          </sentence>
+          <sentence>
+            Há <data name="flow-courses-amount">2</data> cursos do fluxo:
+          </sentence>
+        </paragraph>
+        <list name="flow-courses-list">
+          <item>
+            <sentence>
+              O Curso Natural.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              O Curso Provocado.
+            </sentence>
+          </item>
+        </list>
+        <paragraph>
+          <sentence>
+            Apenas é possível a vigência de 1 curso do fluxo por vez, embora ele possa ser ilimitadamente alternado.
+          </sentence>
+        </paragraph>
+      </description>
+      <topic name="natural-course">
+        <title>
+          Curso Natural
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              Palcos do fluxo cujo controle não tenha sido avocado seguem o <keyword>curso natural</keyword>.
+            </sentence>
+            <sentence>
+              Nesse curso, as jogadas previstas são as originalmente designadas pelo palco do fluxo.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Se o palco da jogada for uma paridade, no curso natural apenas o jogador da mesma paridade joga, visto não serem previstas jogadas do oponente lá.
+            </sentence>
+            <sentence>
+              Se o palco da jogada for um segmento, no curso natural seu controle é oscilável entre os jogadores, visto que suas jogadas previstas podem se entremear.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="triggered-course">
+        <title>
+          Curso Provocado
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              Palcos do fluxo cujo controle tenha sido avocado passam a estar no <keyword>curso provocado</keyword>.
+            </sentence>
+            <sentence>
+              Nesse curso, as jogadas previstas são todas as pendentes do avocador, que, pois, por padrão passa a ter o controle do fluxo até terminar de as efetivar, sob a ordem que preferir.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Intermissões continuam sendo lançáveis em um curso provocado, pelo que ele pode passar por uma quantidade ilimitada de avocações.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Se houver mais de 1 jogada prevista do controlador atual do palco no curso provocado, após efetivada a primeira é gerada para esse controlador 1 jogada optativa global, com 1 opção: <quote>Liberar Fluxo</quote>.
+            </sentence>
+            <sentence>
+              Essa jogada é automaticamente expirada caso o curso provocado seja encerrado ou o controle de seu fluxo seja avocado.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Um curso provocado é encerrado quando 1 destas condições for atendida:
+            </sentence>
+          </paragraph>
+          <list name="triggered-course-ending-conditions-list">
+            <item>
+              <sentence>
+                Todas as jogadas previstas pelo curso provocado foram efetivadas.
+              </sentence>
+            </item>
+            <item>
+              <sentence>
+                A ação <quote>liberar fluxo</quote> foi completada.
+              </sentence>
+            </item>
+          </list>
+          <paragraph>
+            <sentence>
+              Ao fim de um curso provocado, é retomado o curso natural, em que sua próxima jogada é a última que preveu antes de ter sido interrompido.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+    </topic>
+  </topic>
+  <topic name="adjustment-moves">
+    <title>
+      Posicionamentos de Ajuste
+    </title>
+    <description>
+      <sentence>
+        Em algumas situações, cartas seguem restrições acerca de qual casa de seu ambiente tópico podem ocupar.
+      </sentence>
+      <sentence>
+        O ato de reposicionar uma carta para que esteja em acordo com uma disposição permitida é chamado de <keyword>posicionamento de ajuste</keyword>.
+      </sentence>
+      <sentence>
+        Um posicionamento de ajuste não se vincula a nenhuma unidade de fluxo; ele apenas é um ato corretivo involuntário.
+      </sentence>
+      <sentence>
+        Exceto quando especificado o contrário, posicionamentos de ajuste devem ser feitos tão logo sejam aplicáveis.
+      </sentence>
+    </description>
+    <topic name="field-adjustments">
+      <title>
+        Ajustes no Campo
+      </title>
+      <topic name="field-adjustments-by-environment">
+        <title>
+          Ajustes pelo Ambiente
+        </title>
+        <description>
+          <sentence>
+            Em função de seu ambiente, cartas no campo são atraídas para uma fileira específica de sua grade.
+          </sentence>
+          <sentence>
+            Cartas no físico são atraídas para a vanguarda; cartas no astral, para a retaguarda.
+          </sentence>
+          <sentence>
+            O reposicionamento de uma carta para a fileira de preferência pode ocorrer sob dois ajustes.
+          </sentence>
+        </description>
+        <topic name="pull-adjustment">
+          <title>
+            Ajuste de Empuxo
+          </title>
+          <description>
+            <sentence>
+              O <keyword>ajuste de empuxo</keyword> reposiciona verticalmente cartas para a fileira por que seu ambiente é atraído.
+            </sentence>
+            <sentence>
+              Em uma coluna de uma grade, se uma carta não estiver na fileira de atração e essa fileira estiver inocupada, a carta deverá ser reposicionada para a fileira de atração.
+            </sentence>
+            <sentence>
+              Se, por extensão, uma coluna de uma grade tiver suas duas fileiras ocupadas por cartas atraídas pela fileira da outra, a posição dessas cartas deverá ser invertida.
+            </sentence>
+            <sentence>
+              Chama-se de <keyword>empuxar</keyword> a ação de reposicionar uma carta por força do ajuste de empuxo.
+            </sentence>
+          </description>
+        </topic>
+        <topic name="leak-adjustment">
+          <title>
+            Ajuste de Vazão
+          </title>
+          <description>
+            <sentence>
+              O <keyword>ajuste de vazão</keyword> reposiciona diagonalmente cartas para a fileira por que seu ambiente é atraído.
+            </sentence>
+            <sentence>
+              Em uma grade, se as fileiras de uma coluna estiverem ocupadas por cartas no mesmo ambiente, mas uma coluna adjacente estiver inocupada ou ocupada apenas por uma carta no ambiente oposto, a carta da coluna completamente ocupada que esteja na fileira preterida deverá ser deslocada para a fileira de atração dessa coluna adjacente.
+            </sentence>
+            <sentence>
+              Se, por extensão, em uma grade uma coluna estiver ocupada por duas cartas de ambiente oposto ao das duas cartas de uma coluna adjacente, as cartas dessas colunas que estejam na fileira preterida têm suas posições invertidas.
+            </sentence>
+            <sentence>
+              Se mais de uma coluna adjacente atender às condições deste ajuste, uma coluna completamente ocupada terá preferência para ocorrência do ajuste ante uma parcialmente ocupada ou não ocupada; se isso não for aplicável ou ambas estiverem completamente ocupadas, o jogador da grade poderá escolher para qual coluna será feito o deslocamento.
+            </sentence>
+            <sentence>
+              Chama-se de <keyword>vazar</keyword> a ação de reposicionar uma carta por força do ajuste de vazão.
+            </sentence>
+          </description>
+        </topic>
+        <topic name="field-adjustments-order">
+          <title>
+            Ordem dos Ajustes
+          </title>
+          <description>
+            <sentence>
+              Caso em dado momento haja mais de um tipo de ajuste pelo ambiente do campo a ser feito, eles ocorrem sob esta ordem:
+            </sentence>
+            <list name="field-adjustments-order-list">
+              <enum>Ajuste de Empuxo.</enum>
+              <enum>Ajuste de Vazão.</enum>
+            </list>
+          </description>
+        </topic>
+      </topic>
+    </topic>
+    <topic name="sides-adjustments">
+      <title>
+        Ajustes nas Alas
+      </title>
+      <topic name="sides-adjustments-by-environment">
+        <title>
+          Ajustes Pelo Ambiente
+        </title>
+        <description>
+          <sentence>
+            Cartas em zonas de uma bancada devem ser agrupadas por ambiente conceitual, sob, a partir do início de uma zona, esta ordem:
+          </sentence>
+          <list name="sides-zones-cards-order-by-environment-list">
+            <enum>Repertório.</enum>
+            <enum>Físico ou Astral.</enum>
+            <enum>Cemitério.</enum>
+            <enum>Nada.</enum>
+          </list>
+          <sentence>
+            Chama-se de <keyword>reagrupar</keyword> a ação de ajustar cartas de uma bancada por seu ambiente.
+          </sentence>
+        </description>
+      </topic>
+    </topic>
+    <topic name="borders-adjustments">
+      <title>
+        Ajustes nas Bordas
+      </title>
+      <topic name="borders-adjustments-by-deck">
+        <title>
+          Ajustes Pelo Baralho
+        </title>
+        <description>
+          <sentence>
+            Cartas em zonas de uma borda devem ser agrupadas por baralho de origem, sob, a partir do início de uma zona, esta ordem:
+          </sentence>
+          <list name="borders-zones-cards-order-by-deck-list">
+            <enum>Baralho Coadjuvante.</enum>
+            <enum>Baralho Principal.</enum>
+          </list>
+          <sentence>
+            Chama-se de <keyword>reagrupar</keyword> a ação de ajustar cartas de uma borda por seu baralho.
+          </sentence>
+        </description>
+      </topic>
+    </topic>
+  </topic>
+</flow>

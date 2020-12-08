@@ -1,0 +1,236 @@
+       Quadro de Combatividade
+
+         Coluna     Coluna
+Fileira    *          *         Arma Primária
+
+Fileira    *          *       ( Arma Secundária | Rajada Etérea )
+
+Fileira    *          *         Agilidade
+
+---------------------------------------------------------------------------------------------------
+
+Arma de Exemplo:
+
+  Atributos: Durabilidade 12  Recuperação 4
+    Durabilidade significa: Se os pontos de durabilidade chegarem a zero, a arma torna-se inutilizável, pelo que é afastada.
+    Recuperação significa: Quantos pontos da arma no quadro de combatividade são mantidos pelo resto do palco do fluxo após ela ser usada como forma de ataque ou defesa, em que o valor corresponde ao percentual decimal de pontos mantidos dentre os usados.
+
+
+  Afinidade: Cla 1 Esp 0 Lan -1
+    Afinidade siginifica: O nível de domínio usado para essa arma é o maior de seu vinculante, dentre as opções indicadas na afinidade e após feito os ajustes em cada opção.
+    No caso do exemplo, isso significa: Use para essa arma o maior nível de domínio do vinculante dentre os de Clava, Espada e Lança, mas após adicionar 1 ponto em Clava e retirar 1 ponto em Lança.
+
+  Bloqueio: Cla 2 Esp -2 Lan 0
+    Bloqueio significa: 
+
+  Dano: Per 2 Cor 1 Con 1 + 3 Ign
+    Dano significa: A arma causa um tipo de dano primário igual àquele que tiver o maior valor final dentre os tipos de dano antes de '+', e um tipo de dano secundário igual àquele que tiver o maior valor final dentre os tipos de dano depois de '+', se aplicável. O valor final de cada tipo de dano é igual a seu valor base, indicado ao lado do tipo de dano, menos o valor desse tipo de dano resistido pelo objeto atingido.
+
+  Resistência: Per 4 Cor 3 Con 2
+    Resistência significa: Esse valor é subtraído do tipo de dano da arma para determinar qual tipo de dano a arma causará no alvo, e qual será o valor desse dano.
+  
+  Efeitos:
+    Além das estatísticas acima, armas podem ter efeitos diversos, apontados em sua carta.
+
+---------------------------------------------------------------------------------------------------
+
+Se com 1 arma bimanual:
+
+ Arma Primária = Nível de Domínio da Arma
+
+ Arma Secundária = N/A
+
+Se com 2 armas, sendo ao menos 1 multimanual:
+
+ Arma Primária Multimanual = Nível de Domínio da Arma * .6 ( Arredondado )
+ 
+ Arma Secundária Multimanual = Nível de Domínio da Arma * .4 ( Arredondado )
+
+Se com 2 armas, sendo ao menos 1 unimanual:
+
+Arma Unimanual Primária = Nível de Domínio da Arma
+ 
+Arma Unimanual Secundária = Nível de Domínio da Arma * .8 ( Arredondado )
+
+---------------------------------------------------------------------------------------------------
+
+            Formas de Ataque
+
+Ataque Próximo
+Ataque Distante
+
+---------------------------------------------------------------------------------------------------
+
+Tipos de Dano
+
+ Físico
+  Contusivo  Perfurante  Cortante
+
+ Elemental
+  Ígnio      Corrosivo   Elétrico
+
+ Astral
+  Etéreo     Sagrado     Profano
+
+---------------------------------------------------------------------------------------------------
+
+Dano Natural
+
+ Próximo:
+  Halfings, Gnomos, Goblines = 1 Con.
+  Humanos, Elfos, Anões = 2 Con.
+  Orques = 3 Con.
+  Ogros = 4 Con.
+
+---------------------------------------------------------------------------------------------------
+
+Engajar é uma ação parcial rápida que:
+  1. Cria uma zona de engajamento entre o acionante e uma carta do oponente.
+  2. Adiciona o acionante a uma zona de engajamento já existente.
+
+Atacar é uma ação plena imediata que ataca uma carta do oponente na zona de engajamento do acionante.
+
+Disparar é uma ação plena rápida que provoca ataques distantes.
+
+---------------------------------------------------------------------------------------------------
+
+Realizando Ataques Próximos:
+
+1. Se ainda não estiver em uma zona de engajamento, o acionante precisará criar ou entrar em uma.
+  1. Para criar uma zona de engajamento:
+    1. Usa-se a ação parcial rápida "Engajar".
+    2. Seleciona-se o alvo, que deve ser a carta do oponente ocupando a casa da vanguarda do mesmo número de coluna que a do acionante.
+    3. É criada uma ponte de engajamento na coluna do acionante.
+    4. É lançado o espaço de intermissão, e habilitada ao oponente a jogada "Interceptar".
+    5. O oponente pode usar Interceptar para, aproveitando-se da ponte de engajamento, usar uma das cartas adjacentes à que será engajada para negar esse engajamento e, ao invés disso, definir a zona de engajamento entre a carta escolhida e o engajador original.
+    6. Se o engajador não for interceptado, seu alvo, antes de ser arrastado para a zona de engajamento, poderá realizar um ataque de oportunidade contra ele caso sua arma seja de alcance com escopo distante ou global.
+    7. Após o eventual ataque de oportunidade, o alvo será arrastado para a zona de engajamento.
+  2. Para entrar em uma zona de engajamento:
+    1. Usa-se a ação parcial rápida "Engajar".
+    2. Seleciona-se o alvo, que pode ser a zona de engajamento da coluna do acionante ou uma das lhe adjacentes.
+2. O acionante pode atacar apenas cartas do oponente que estejam em sua zona de engajamento.
+  1. Atacar é uma ação plena imediata, em que:
+    1. É escolhida a arma do ataque.
+    2. É escolhido o alvo do ataque.
+    3. Se o alvo tiver uma arma de maior alcance que a do acionante, ele poderá realizar um ataque de oportunidade.
+    4. Após o eventual ataque de oportunidade, é iniciada uma parada de combate entre o acionante e o alvo.
+3. Para sair de uma zona de engajamento, usa-se a ação parcial rápida "Desengajar", em que:
+  1. Para que a ação seja habilitada, é necessário que haja ao menos uma casa inocupada a que o acionante poderá ser deslocado.
+  2. Se após a saída do acionante não houver outro membro do jogador na zona de engajamento, os membros do oponente também serão forçosamente desengajados. Para, contudo, que Desengajar esteja habilitado sob essas condições, é necessário que todas as cartas do oponente tenham casas inocupadas para se deslocar.
+  3. É lançado o espaço de intermissão.
+  4. Se a ação puder prosseguir, ela provocará 1 ataque de oportunidade, cuja carta a aplicá-lo pode ser escolhida pelo atacante.
+4. As ações habilitadas em uma zona de engajamento apenas são "Atacar", "Desengajar" e "Manipular".
+
+---------------------------------------------------------------------------------------------------
+
+            Parada de Combate
+
+Etapas = Pontos de Ataque -> Pontos de Defesa -> Bônus de Ataque -> Bônus de Defesa -> ( Delonga )
+
+Bônus de Combate Fixo / Bônus de Combate Efêmero
+
+Modificador de Combate = Bônus de Ataque - Bônus de Defesa
+
+Pontos de Defesa Finais = Pontos de Defesa - Modificador de Combate
+
+---------------------------------------------------------------------------------------------------
+
+Definindo Pontos de Ataque e Defesa
+
+Pontos de Ataque:
+  Ao fazer cada novo ataque, um atacante deve escolher uma forma de ataque primário, que determinará seus pontos de ataque máximos.
+  Essa forma de ataque pode ser:
+    Arma Primária || Arma Secundária || Rajada Etérea
+  
+  É preciso que se aloque no mínimo 1 ponto de ataque em uma parada de combate. Por sua vez, o máximo de pontos de ataque que se pode alocar é igual aos pontos correntes na forma de ataque escolhida, que, por conta disso, não pode exceder 10.
+
+Pontos de Defesa:
+  Ao se defender de cada novo ataque, o defensor deve escolher uma forma de defesa primária, que determinará seus pontos de defesa máximos.
+  Essa forma de defesa pode ser:
+    Arma Primária || Arma Secundária || Agilidade
+
+  Não é preciso que se aloque um valor mínimo de pontos de defesa em uma parada de combate se for escolhido "Agilidade", mas é preciso que coloque no mínimo 1 ponto de defesa se for escolhido "Arma Primária" ou "Arma Secundária". Por sua vez, o máximo de pontos de defesa que se pode alocar é igual aos pontos correntes na forma de defesa escolhida, que, por conta disso, não pode exceder 10.
+
+  Se, ao fim da parada de combate:
+
+    1. Os pontos de ataque forem maior do que os pontos de defesa, o ataque foi desferido com sucesso, e o defensor perderá uma quantidade de vida igual ao dano da forma de ataque vezes o número de pontos de ataque que excederam os de defesa.
+
+    2. Os pontos de defesa forem maior do que os pontos de ataque, o ataque falhou em atingir o alvo, e:
+    
+      2.1 Se a forma de defesa da parada foi "Arma Primária" ou "Arma Secundária", o ataque atingiu essa arma, que perderá uma quantidade de durabilidade igual ao dano da forma de ataque vezes o número de pontos de ataque que excederam o bônus de defesa, se existente. Um bônus de defesa maior que os pontos de ataque, contudo, eveita que o dano seja infligido à arma.
+
+      2.2 Se a forma de defesa da parada foi "Agilidade", nenhum dano é infligido.
+
+---------------------------------------------------------------------------------------------------
+
+Definindo Bônus de Ataque e Defesa
+
+Bônus de Ataque:
+   Após a etapa da designação de pontos de defesa, o atacante poderá designar um bônus de ataque à parada, que será subtraído pelo bônus de defesa e então subtrairá os pontos de defesa do defensor.
+   Por padrão, em ataques próximos é possível usar até metade dos pontos totais de agilidade como bônus de ataque. Contudo, em ataques distantes ou mágicos não é possível usar a agilidade como um bônus de ataque.
+
+Bônus de Defesa:
+   Após a etapa da designação do bônus de ataque, o defensor poderá designar um bônus de defesa à parada, que subtrairá o bônus de ataque e então subtrairá os pontos de defesa do defensor.
+   Por padrão, se a forma de defesa tiver sido "Arma Primária" ou "Arma Secundária", é possível usar até metade dos pontos totais de agilidade como bônus de defesa. Contudo, se a forma de defesa tiver sido "Agilidade", não é possível a agilidade como um bônus de defesa.
+
+---------------------------------------------------------------------------------------------------
+
+Recuperação de Pontos do Quadro de Combatividade
+
+A arma primária e a arma secundária têm recuperação, enquanto um atributo de sua carta de equipamento. Armas com alta recuperação mantêm mais pontos dentre os usados na forma de [ataque/defesa] da arma, que podem ser usados para se defender de outros ataques no palco do fluxo, ou para desferir ataques de oportunidade.
+
+A agilidade e a rajada etérica não têm recuperação, pelo que seus pontos usados como forma de [ataque/defesa] ou bônus são integralmente perdidos pelo resto do palco do fluxo.
+
+---------------------------------------------------------------------------------------------------
+
+Jogadas Locais do Período do Combate:
+  Opção:
+    Ação:
+      Atacar
+      Engajar
+      Desengajar
+      Conjurar
+      Canalizar
+      Entregar
+      Manipular
+      Locomover
+      Reagir
+    Inação:
+      Aguardar
+
+---------------------------------------------------------------------------------------------------
+
+Ações de Uma Tropa em Um Turno:
+
+∞ Ações Reativas + ( 1 Ação Plena OU 2 Ações Parciais OU 1 Ação Parcial + 1 Ação Plena )
+
+---------------------------------------------------------------------------------------------------
+
+Bloco 4:
+  Segmento 6:
+    Paridade Ímpar:
+      Comandante A
+
+  Segmento 2:
+    Paridade Par:
+      Comandante B
+
+Bloco 2:
+  Segmento 7:
+    Paridade Ímpar:
+      Criatura A
+
+  Segmento 5:
+    Paridade Par:
+      Criatura B
+    Paridade Ímpar:
+      Criatura C
+
+  Segmento 4:
+    Paridade Ímpar:
+      Criatura D
+      Criatura E
+
+  Segmento 2:
+    Paridade Par:
+      Criatura F

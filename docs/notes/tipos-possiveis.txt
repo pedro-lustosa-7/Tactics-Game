@@ -1,0 +1,80 @@
+Tipo Primitivo:
+
+Comandante ( Mínimo / Pequeno / Médio / Grande / Enorme ) | ( Humano / Elfo / Anão / Orc / Gnomo / Halfing / Goblin / Ogro )
+
+---------------------------------------------------------------------------------------------------
+
+Criatura ( Física / Astral ) ->
+
+  Criatura Física ( Mínima / Pequena / Média / Grande / Enorme ) | ( Humano / Elfo / Anão / Orc / Gnomo / Halfing / Goblin / Ogro / Constructo )
+
+  Criatura Astral ( Apolar / Negativa / Positiva / Bipolar ) | ( Espírito / Demônio / Anjo / Tulpa )
+
+Ex: Criatura Física Pequena | Orc
+    Criatura Astral Apolar | Espírito
+
+---------------------------------------------------------------------------------------------------
+
+Equipamento | ->
+
+  Equipamento | Arma ( Branca / de Disparo ) ( Pequena / Média / Grande )
+
+  Equipamento | Traje ( Leve / Regular / Pesado ) ( Pequeno / Médio / Grande )
+
+  Equipamento | Apetrecho ( de Criatura / de Armamento / de Traje )
+
+Ex: Equipamento | Arma de Disparo Pequena
+    Equipamento | Traje Regular Pequeno
+
+---------------------------------------------------------------------------------------------------
+
+Magia ( Instantânea / Durativa ( Lenta / Rápida ) ) ( Apolar / Negativa / Positiva / Bipolar ) | ( Metoth / Enoth / Powth / Voth / Faoth )
+
+Ex: Magia Instantânea Apolar | Metoth
+    Magia Durativa Rápida Negativa | Faoth
+
+---------------------------------------------------------------------------------------------------
+
+Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primórdio )
+
+  Controla, modifica ou impede a ação de magias.
+
+
+Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Necromancia | CoD - Vida, Matéria, Morte )
+
+  Degenera, restaura ou aperfeiçoa a matéria, seja biótica ou abiótica.
+
+  Suas magias costumam causar testes de fortitude.
+
+
+Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
+
+  Cria energia bruta ou elemental, a ser usada ofensiva ou defensivamente.
+
+  Suas magias costumam causar testes de agilidade.
+
+
+Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Encantamento | CoD - Mente, Espírito )
+
+  Manipula a mente de criaturas físicas ou astrais, de modo a influenciar a moral ou vontade do alvo.
+
+  Suas magias costumam causar testes de vontade.
+
+
+Faoth – Destino ( Similaridades: D&D - Escola de Advinhação | CoD - Tempo, Destino )
+
+  Instaura efeitos que influenciam as jogadas a determinadas ações, ou incrementam o acesso a pontos de destino.
+
+---------------------------------------------------------------------------------------------------
+
+Atributos
+
+  Vida - Iniciativa - Fortitude - Agilidade - Vontade
+
+Combatitividade
+
+  Próxima ( Ataque Natural - Espadas - Clavas - Machados - Lanças - Escudos )
+
+  Distante ( Ataque Natural - Fundas - Bestas - Arcos )
+
+---------------------------------------------------------------------------------------------------

@@ -1,0 +1,93 @@
+Tropas:
+
+  Estado de Disponibilidade:
+    Disponível:
+      Aposta: Tropas aguardando por 1 turno; podem ser acionadas durante um espaço de intercessão.
+      Ocioso: Tropas aguardando por mais de 1 turno; podem ser acionadas durante um espaço de intercessão.
+    Indisponível:
+      Postergada:
+      Ocupado:
+        Atarefado:
+        Engajado:
+
+Jogadas do Período do Combate:
+  Opção:
+    Ação:
+      Atacar
+      Conjurar
+      Canalizar
+      Entregar
+      Manipular
+      Locomover
+      Reagir
+    Inação:
+      Aguardar
+
+Ações:
+
+  Grau de Dedicação:
+    Ação Proativa:
+      Ação Plena:
+        Atacar
+        Conjurar
+        Canalizar
+      Ação Parcial:
+        Entregar
+        Manipular
+        Locomover
+    Ação Reativa:
+      Reagir
+
+  Grau de Duração:
+    Ação Imediata:      Terminada antes de seu espaço de intercessão.
+    Ação Durativa:
+      Ação Rápida:      Terminada depois de seu espaço de intercessão.
+      Ação Prolongada:  Terminada ao início da mesma paridade do mesmo segmento do próximo bloco.
+      Ação Lenta:       Terminada ao início da mesma paridade do mesmo segmento do mesmo bloco do próximo turno.
+
+    Atacar -> Ataque Corporal -> Ação Rápida
+              Ataque Distante -> Ação Imediata
+              Ataque Mágico   -> Ação Imediata
+
+   Canalizar ->
+
+   Entregar ->  Ação Rápida
+   Manipular -> Ação Rápida
+   Locomover -> Ação Progressiva
+
+   Reagir ->    Ação Imediata
+
+
+  Grau de Completude:
+    Ação Incompleta:
+      Ação Iniciada: Ação que está em andamento.
+      Ação Interrompida: Ação que foi interrompida.
+        Ação Suspensa: Ação que foi voluntariamente interrompida.
+        Ação Impedida: Ação que foi involuntariamente interrompida.
+    Ação Completa: Ação que se completou.
+
+  Estado de Ocorrência:
+    Ação Pontual: Em um turno, ação realizada dentro de seu bloco padrão.
+    Ação Deslocada:
+      Ação Adiantada: Em um turno, ação realizada antes de seu bloco padrão.
+      Ação Adiada: Em um turno, ação realizada após seu bloco padrão.
+
+
+  Estado de Agência:
+    Ação Individual
+    Ação Mútua
+
+---------------------------------------------------------------------------------------------------
+  Efeitos:
+
+    Efeitos de Raça.
+
+    Efeitos de Comandante.
+
+    Efeitos de Equipamento.
+
+    Efeitos de Magia.
+
+    Características = Efeitos de Raça + Efeitos de Comandante + Efeitos de Equipamento
+
+      Características de Raça | Características de Comandante | Características de Equipamento

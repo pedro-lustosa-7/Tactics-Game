@@ -1,0 +1,455 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mode>
+  <title>
+    Sobre os Modos
+  </title>
+  <topic name="modes-types">
+    <title>
+      Tipos de Modos
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          Modos definem a composição de rodadas e partidas.
+        </sentence>
+        <sentence>
+          Existem <data name="modes-types-amount">2</data> tipos de modos:
+        </sentence>
+      </paragraph>
+      <list name="modes-types-list">
+        <item>
+          <sentence>
+            Formatos.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            Modalidades.
+          </sentence>
+        </item>
+      </list>
+      <paragraph>
+        <sentence>
+          <keyword>Formatos</keyword> determinam regras de jogabilidade; <keyword>modalidades</keyword>, a quantidade: máxima de rodadas de uma partida; de rodadas vencidas para se estabelecer o vencedor de uma partida.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          Cada um dos tipos de modos tem opções, das que uma é escolhida para compor a rodada ou partida.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          É obrigatório que implementações do jogo suportem apenas opções oficiais de modos.
+        </sentence>
+        <sentence>
+          Adicionalmente, o suporte a uma opção de modo deve ser feito integralmente, para qualquer usuário da implementação e em qualquer momento.
+        </sentence>
+      </paragraph>
+    </description>
+  </topic>
+  <topic name="rounds-composition">
+    <title>
+      Composição de Rodadas
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          A composição de uma rodada é definida por seu formato.
+        </sentence>
+      </paragraph>
+    </description>
+    <topic name="rounds-formats">
+      <title>
+        Formatos de Rodadas
+      </title>
+      <description>
+        <paragraph>
+          <sentence>
+            Existem <data name="rounds-formats-amount">3</data> opções oficiais de formatos de rodadas:
+          </sentence>
+        </paragraph>
+        <list name="rounds-formats-list">
+          <item>
+            <sentence>
+              O Formato Construído.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              O Formato Temático.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              O Formato Espelhado.
+            </sentence>
+          </item>
+        </list>
+        <paragraph>
+          <sentence>
+            Implementações do jogo devem suportar de 1 a todas as opções oficiais de formato, sem que haja prioridade de uma ante outras.
+          </sentence>
+        </paragraph>
+      </description>
+      <topic name="round-constructed-format">
+        <title>
+          Formato Construído
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              No <keyword>formato construído</keyword>, cada jogador inicia uma rodada com 1 baralho principal &ndash; obrigatório &ndash; e 1 baralho coadjuvante &ndash; opcional.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Como vantagem, este formato permite que rodadas sejam jogadas com baralhos que atendam a desejos e estilos de jogo pessoais.
+            </sentence>
+            <sentence>
+              Como desvantagem, rodadas deste formato tendem a favorecer substancialmente um jogador mesmo antes de qualquer jogada, por força da disparidade dos baralhos em confronto.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Este formato é orientado aos que reputam a &lsqb;habilidade&sol;liberdade&rsqb; para elaborar baralhos como o aspecto mais atrativo de <cite>Tactics 1E</cite>.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="round-thematic-format">
+        <title>
+          Formato Temático
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              No <keyword>formato temático</keyword>, cada jogador inicia uma rodada com 1 de 2 baralhos contribuintes distintos predefinidos pela partida.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Rodadas deste formato também podem ter condições de encerramento próprias, em adição ou em substituição às definidas por padrão.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Como vantagem, este formato permite assegurar que as chances de vitória de sua rodada não sejam muito afetadas pela disparidade dos baralhos confrontantes, que, por sua vez, podem ser pouco competitivos no formato construído.
+            </sentence>
+            <sentence>
+              Como desvantagem, rodadas deste formato: não permitem o uso de baralhos construídos; não eliminam plenamente a vantagem de um baralho ante seu confrontante.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Este formato é orientado aos que reputam rodadas com alta &lsqb;peculiaridade&sol;harmonia entre baralhos&rsqb; como o aspecto mais atrativo de <cite>Tactics 1E</cite>.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="round-mirrored-format">
+        <title>
+          Formato Espelhado
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              No <keyword>formato espelhado</keyword>, cada jogador inicia uma rodada com 1 baralho contribuinte, que é igual ao do outro.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Como vantagem, este formato permite que o vencedor de sua rodada seja determinado apenas por efeito da habilidade com que a jogou.
+            </sentence>
+            <sentence>
+              Como desvantagem, rodadas deste formato têm uma variedade de cartas e de, por extensão, eventos possíveis muito reduzida em relação às dos demais formatos.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Este formato é orientado aos que reputam vitórias meritocráticas como o aspecto mais atrativo de <cite>Tactics 1E</cite>.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+    </topic>
+  </topic>
+  <topic name="matches-composition">
+    <title>
+      Composição de Partidas
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          A composição de uma partida é definida pela combinação de sua modalidade e de seu formato.
+        </sentence>
+      </paragraph>
+    </description>
+    <topic name="matches-modalities">
+      <title>
+        Modalidades de Partidas
+      </title>
+      <description>
+        <paragraph>
+          <sentence>
+            Existem <data name="matches-modalities-amount">3</data> opções oficiais de modalidades de partidas:
+          </sentence>
+        </paragraph>
+        <list name="matches-modalities-list">
+          <item>
+            <sentence>
+              A Modalidade Unifásica.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              A Modalidade Trifásica.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              A Modalidade Pentafásica.
+            </sentence>
+          </item>
+        </list>
+        <paragraph>
+          <sentence>
+            O suporte à modalidade unifásica deve ser feito para todos os formatos de partidas suportados por uma implementação; o suporte às demais modalidades é, para qualquer formato de partidas, optativo.
+          </sentence>
+        </paragraph>
+        <paragraph>
+          <sentence>
+            Para qualquer modalidade, chama-se de rodada: <keyword>decisiva</keyword> a em que o vencedor da partida tiver sido determinado; <keyword>final</keyword> a que for a última possibilitada pela modalidade.
+          </sentence>
+        </paragraph>
+      </description>
+      <topic name="match-single-round-modality">
+        <title>
+          Modalidade Unifásica
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              Na <keyword>modalidade unifásica</keyword>, uma partida tem 1 rodada, e o vencedor da partida equivale ao vencedor de sua rodada.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="match-three-rounds-modality">
+        <title>
+          Modalidade Trifásica
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              Na <keyword>modalidade trifásica</keyword>, uma partida tem até 3 rodadas, e o vencedor da partida equivale ao vencedor de 2 de suas rodadas.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="match-five-rounds-modality">
+        <title>
+          Modalidade Pentafásica
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              Na <keyword>modalidade pentafásica</keyword>, uma partida tem até 5 rodadas, e o vencedor da partida equivale ao vencedor de 3 de suas rodadas.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+    </topic>
+    <topic name="matches-formats">
+      <title>
+        Formatos de Partidas
+      </title>
+      <description>
+        <paragraph>
+          <sentence>
+            Existem <data name="matches-formats-amount">3</data> opções oficiais de formatos de partidas:
+          </sentence>
+        </paragraph>
+        <list name="matches-formats-list">
+          <item>
+            <sentence>
+              O Formato Construído.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              O Formato Temático.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              O Formato Espelhado.
+            </sentence>
+          </item>
+        </list>
+        <paragraph>
+          <sentence>
+            Implementações do jogo devem apenas e obrigatoriamente suportar formatos de partidas homônimos a formatos de rodadas que suportarem.
+          </sentence>
+        </paragraph>
+        <paragraph>
+          <sentence>
+            O formato de uma partida determina o formato de suas rodadas, sob este processo:
+          </sentence>
+        </paragraph>
+        <list name="round-format-by-match-format-list">
+          <item>
+            <sentence>
+              O formato da rodada de partidas unifásicas é sempre igual ao formato de sua partida.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              O formato das rodadas de partidas não unifásicas é igual: ao formato de sua partida para rodadas não finais; ao formato espelhado para rodadas finais.
+            </sentence>
+          </item>
+        </list>
+      </description>
+      <topic name="match-constructed-format">
+        <title>
+          Formato Construído
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              No <keyword>formato construído</keyword>, rodadas seguem estas normas:
+            </sentence>
+          </paragraph>
+          <list name="match-constructed-format-rounds-rules-list">
+            <enum>
+              <sentence>
+                Na primeira rodada, cada jogador usa seus baralhos construídos.
+              </sentence>
+            </enum>
+            <enum>
+              <paragraph>
+                <sentence>
+                  Em rodadas entre a primeira e a final, o perdedor de uma última rodada escolhe ao fim desta o conjunto construído &ndash; dentre o seu e o do oponente &ndash; com que jogará a nova rodada.
+                </sentence>
+                <sentence>
+                  A seu oponente é automaticamente designado o conjunto que ele não escolher.
+                </sentence>
+              </paragraph>
+              <paragraph>
+                <sentence>
+                  Jogadores sem um baralho coadjuvante têm, concernindo a essa norma, um conjunto construído formado apenas por seu baralho principal.
+                </sentence>
+              </paragraph>
+            </enum>
+            <enum>
+              <sentence>
+                Se aplicável, na rodada final espelhada, cabe a cada implementação determinar o baralho contribuinte usado, sendo obrigatório apenas que ele não seja um baralho principal de um dos jogadores da partida, independentemente de se foi usado lá.
+              </sentence>
+            </enum>
+          </list>
+        </description>
+      </topic>
+      <topic name="match-thematic-format">
+        <title>
+          Formato Temático
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              No <keyword>formato temático</keyword>, rodadas seguem estas normas:
+            </sentence>
+          </paragraph>
+          <list name="match-thematic-format-rounds-rules-list">
+            <enum>
+              <sentence>
+                Na primeira rodada, o baralho contribuinte do ímpar é aleatoriamente selecionado, e o do par é o que restou.
+              </sentence>
+            </enum>
+            <enum>
+              <paragraph>
+                <sentence>
+                  Em rodadas entre a primeira e a final, o perdedor de uma última rodada escolhe ao fim desta o baralho contribuinte &ndash; dentre os usados na última rodada &ndash; com que jogará a nova rodada.
+                </sentence>
+                <sentence>
+                  A seu oponente é automaticamente designado o baralho que ele não escolher.
+                </sentence>
+              </paragraph>
+            </enum>
+            <enum>
+              <sentence>
+                Se aplicável, na rodada final espelhada, cabe a cada implementação determinar o baralho contribuinte usado, sendo obrigatório apenas que ele não seja: um baralho principal de um dos jogadores da partida; um dos baralhos já usados na partida.
+              </sentence>
+            </enum>
+          </list>
+          <paragraph>
+            <sentence>
+              Partidas temáticas são chamadas de <keyword>cenários</keyword>.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              A cada cenário é designado um conjunto imutável de baralhos contribuintes e de condições de encerramento.
+            </sentence>
+            <sentence>
+              Cenários devem: ser nomeados; ter uma descrição, que aponte as condições de encerramento de suas rodadas temáticas; ser jogáveis, com pré-requisitos ou não.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Implementações do jogo podem suportar um número ilimitado de cenários, criados por elas mesmas ou por outrem.
+            </sentence>
+            <sentence>
+              Esses cenários podem ser disponibilizados aos usuários sob qualquer maneira desejada pela implementação.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="match-mirrored-format">
+        <title>
+          Formato Espelhado
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              No <keyword>formato espelhado</keyword>, rodadas seguem estas normas:
+            </sentence>
+          </paragraph>
+          <list name="match-mirrored-format-rounds-rules-list">
+            <item>
+              <sentence>
+                Em partidas unifásicas, cabe a cada implementação determinar o baralho contribuinte usado, sendo obrigatório apenas que ele não seja um baralho principal de um dos jogadores da partida.
+              </sentence>
+            </item>
+            <item>
+              <sentence>
+                Em partidas não unifásicas:
+              </sentence>
+              <list name="no-single-round-match-mirrored-format-rounds-rules-list">
+                <enum>
+                  <sentence>
+                    Cada jogador seleciona previamente à partida um de seus baralhos principais, a ser usado lá.
+                  </sentence>
+                </enum>
+                <enum>
+                  <sentence>
+                    Na primeira rodada, o baralho contribuinte equivale ao baralho principal previamente selecionado pelo ímpar.
+                  </sentence>
+                </enum>
+                <enum>
+                  <sentence>
+                    Em rodadas entre a primeira e a final, o baralho contribuinte equivale ao baralho principal que não foi usado na última rodada.
+                  </sentence>
+                </enum>
+                <enum>
+                  <sentence>
+                    Na rodada final, cabe a cada implementação determinar o baralho contribuinte usado, sendo obrigatório apenas que ele não seja um baralho principal de um dos jogadores da partida, independentemente de se foi usado lá.
+                  </sentence>
+                </enum>
+              </list>
+            </item>
+          </list>
+        </description>
+      </topic>
+    </topic>
+  </topic>
+</mode>

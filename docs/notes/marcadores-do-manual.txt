@@ -1,0 +1,13 @@
+⸿   ( N/A ) - Para capítulos.
+
+| ( &verbar; ) - Para tópicos sem supertópicos.
+† ( &dagger; ) - Para tópicos com 1 supertópico.
+‡ ( &Dagger; ) - Para tópicos com 2 supertópicos.
+‖ ( &Verbar; ) - Para tópicos com 3 supertópicos.
+. ( &dot; )    - Para tópicos com mais de 3 supertópicos.
+
+¶ ( &para; ) - Para parágrafos.
+❡ ( N/A )    - Para sentenças.
+
+¦ ( &brvbar; ) - Para listas.
+§ ( &sect; )   - Para itens em uma lista.

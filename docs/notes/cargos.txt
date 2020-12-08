@@ -1,0 +1,155 @@
+Cargos de Luta
+
+  Luta Próxima
+    Espadeiro
+    Claveiro
+    Machadeiro
+    Lanceiro
+
+  Luta Distante
+    Fundeiro
+    Arqueiro
+    Besteiro
+
+------------------
+
+Facilidade de Uso:
+
+  Armas Próximas:
+    Lança > Clava > Machado > Espada
+
+  Armas Distantes:
+    Besta > Arco > Funda
+
+------------------
+
+Domínio Base de Armas:
+
+  Armas Próximas:
+    Natural:
+      Base: 5
+    Espada:
+      Base: 2
+    Machado:
+      Base: 3
+    Clava:
+      Base: 4
+    Lança:
+      Base: 4
+    Escudos:
+      Base: 3
+
+  Armas Distantes:
+    Funda:
+      Base: 1
+    Arco:
+      Base: 2
+    Besta:
+      Base: 4
+
+------------------
+
+Atributos por Cargos
+
+Luta Próxima
+
+  Vida:
+    Recruta: Normal; Regular: Boa; Veterano: Boa; Elite: Ótima
+
+  Iniciativa:
+    Recruta: Péssima; Regular: Ruim; Veterano: Normal; Elite: Normal
+
+  Fortitude:
+    Recruta: Normal; Regular: *; Veterano: *; Elite: Ótima
+
+  Agilidade:
+    Recruta: Normal; Regular: *; Veterano: *; Elite: Ótima
+
+  Vontade:
+    Recruta: Péssima; Regular: *; Veterano: *; Elite: Normal
+
+
+Luta Distante:
+
+  Vida:
+    Recruta: Ruim; Regular: Normal; Veterano: Normal; Elite: Boa
+
+  Iniciativa:
+    Recruta: Ruim; Regular: Normal; Veterano: Boa; Elite: Boa
+
+  Fortitude:
+    Recruta: Ruim; Regular: *; Veterano: *; Elite: Boa
+
+  Agilidade:
+    Recruta: Ruim; Regular: *; Veterano: *; Elite: Boa
+
+  Vontade:
+    Recruta: Ruim; Regular: *; Veterano: *; Elite: Boa
+
+Canalização:
+
+  Vida:
+    Recruta: Péssima; Regular: Ruim; Veterano: Ruim; Elite: Normal
+
+  Iniciativa:
+    Recruta: Normal; Regular: Boa; Veterano: Ótima; Elite: Ótima
+
+  Fortitude:
+    Recruta: Péssima; Regular: *; Veterano: *; Elite: Normal
+
+  Agilidade:
+    Recruta: Péssima; Regular: *; Veterano: *; Elite: Normal
+
+  Vontade:
+    Recruta: Normal; Regular: *; Veterano: *; Elite: Ótima
+
+* 1 Atributo é aprimorado no regular, e os 2 restantes no veterano.
+  Qual é aprimorado no regular varia conforme a raça e cargo.
+  Abaixo, uma lista de qual atributo é aprimorado no nível regular por raça, em que: F = Fortitude, A = Agilidade e V = Vontade; o primeiro caractere é o atributo aprimorado por lutadores próximos, o segundo, o por lutadores distantes, o terceiro, o por canalizadores.
+
+Humanos:
+  FVA
+Orques:
+  AFV
+Elfos:
+  AVF
+Anões:
+  VAF
+Halfings:
+  VFA
+Gnomos:
+  FAV
+Goblines:
+  FVA
+Ogros:
+  AVF
+
+------------------
+
+Cargos de Canalização:
+  Hierofante
+  Bruxo
+  Mago
+  Feiticeiro
+
+------------------
+
+Hierofante –
+  1. Ter domínio positivo de ao menos 1 de 3 arcanos: Enoth, Voth, Faoth.
+  2. Não ter nenhum domínio negativo em qualquer um destes arcanos: Enoth, Voth, Faoth.
+  3. A soma dos níveis absolutos de Enoth, Voth, Faoth precisa ser [aior ou igual à soma dos níveis absolutos dos demais arcano.
+
+Bruxo –
+  1. Ter domínio negativo de ao menos 1 de 3 arcanos: Enoth, Voth, Faoth.
+  2. Não ter nenhum domínio positivo em qualquer um destes arcanos: Enoth, Voth, Faoth.
+  3. A soma dos níveis absolutos de Enoth, Voth, Faoth precisa ser maior ou igual à soma dos níveis absolutos dos demais arcano.
+
+Mago –
+  1. Não ser hierofante ou bruxo.
+  2. Dominar o arcano Metoth.
+  3. O nível de Metoth precisa ser maior ou igual ao nível individual de qualquer outro arcano.
+
+Feiticeiro –
+  1. Não ser mago.
+
+Noviço < Discípulo < Adepto < Mestre

@@ -1,0 +1,102 @@
+Origem da jogada: A jogada é derivada de uma carta ou de uma unidade de fluxo?
+
+Da carta = Jogada local. De uma unidade de fluxo = Jogada global.
+
+OK.
+
+----------------------------------------------------------------------------------
+
+Ação vs Inação
+
+1. Cada opção que efetive a jogada representa uma ação.
+2. Algumas jogadas, contudo, têm a opção 'Aguardar', que representa uma inação.
+3. 'Aguardar' torna sua jogada pendente, de modo que outra opção possa ser posteriormente escolhida.
+
+~ OK.
+
+----------------------------------------------------------------------------------
+
+Ocupação de Ações:
+
+  Ação Proativa:
+    Ação Plena:
+      Atacar
+      Conjurar
+      Canalizar
+    Ação Parcial:
+      Engajar
+      Desengajar
+      Entregar
+      Manipular
+      Locomover
+  Ação Reativa:
+    Reagir
+
+Ações de um Ente em um Turno:
+
+∞ Ações Reativas + ( 1 Ação Plena OU 2 Ações Parciais OU 1 Ação Parcial + 1 Ação Plena )
+
+OK.
+
+----------------------------------------------------------------------------------
+
+Completude de Ações:
+
+  Ação Incompleta:
+    Ação em Progresso: Ação que está em andamento.
+    Ação Interrompida: Ação que foi interrompida.
+      Ação Abortada: Ação que foi voluntariamente interrompida.
+      Ação Impedida: Ação que foi involuntariamente interrompida.
+  Ação Completa: Ação que se completou.
+
+
+
+----------------------------------------------------------------------------------
+
+Pontualidade de Ações:
+
+  Ação Pontual: Em um turno, ação iniciada no curso natural.
+  Ação Deslocada:
+    Ação Adiantada: Em um turno, ação iniciada antes de seu bloco padrão.
+    Ação Adiada: Em um turno, ação iniciada após seu bloco padrão.
+
+OK
+
+----------------------------------------------------------------------------------
+
+Duração de Ações:
+
+  Ação Imediata:     Terminada antes da próxima jogada, e sem lançar intermissões.
+    Atacar
+    Reagir
+  Ação Durativa:
+    Ação Rápida:     Terminada antes da próxima jogada do curso corrente, mas lançando 1 intermissão em algum ponto de seu andamento.
+      Engajar
+      Desengajar
+    Ação Demorada:   Terminada ao início da mesma paridade do mesmo segmento do próximo bloco.
+      Entregar
+      Manipular
+      Locomover
+    Ação Lenta:      Terminada ao início da mesma paridade do mesmo segmento do mesmo bloco do próximo turno.
+      Conjurar
+
+----------------------------------------------------------------------------------
+
+Agência de Ações:
+
+  Ação Individual
+  Ação Mútua
+
+----------------------------------------------------------------------------------
+
+Disponibilidade de um Ente Ativo:
+
+  Disponível:
+    Preparado: Se o fluxo estiver em sua jogada local.
+    Aposto: Se aguardando por até 1 turno; podem ser acionados durante uma intermissão.
+    Ocioso: Se aguardando por mais de 1 turno; podem ser acionados durante uma intermissão.
+  Indisponível:
+    Despreparado: Se o fluxo ainda não alcançou sua jogada local.
+    Ocupado: Se estiver realizando uma ação.
+    Esgotado: Se tiver realizado todas suas ações do período.
+

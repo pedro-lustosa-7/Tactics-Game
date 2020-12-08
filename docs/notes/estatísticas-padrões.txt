@@ -1,0 +1,41 @@
+Atributos por Raça:
+
+        Vid       Ini       For       Agi       Von
+
+Hum     36        5         5         5         5
+
+Orq     40        7         6         4         4
+
+Elf     32        5         4         7         10
+
+Ana     42        4         10        4         7
+
+Hal     18        6         3         8         4
+
+Gno     21        6         8         5         8
+
+Gob     16        8         4         6         3
+
+Ogr     72        3         5         2         5
+
+------------------
+
+Capacidade de Canalização por Raça:
+
+        Met       Eno       Pow       Vot       Fao
+
+Hum     S         S         S         S         S
+
+Orq     N         S         N         S         S
+
+Elf     S         S         S         S         S
+
+Ana     N         N         N         N         N
+
+Hal     S         S         S         N         S
+
+Gno     S         S         N         S         S
+
+Gob     S         S         S         N         N
+
+Ogr     N         N         N         N         N

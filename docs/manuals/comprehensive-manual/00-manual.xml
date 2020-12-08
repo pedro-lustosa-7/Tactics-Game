@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<intro>
+  <title>
+    <marker>⸿0</marker> Sobre o Manual
+  </title>
+  <topic name="manual-object">
+    <title>
+      <marker>|1</marker> Objeto do Manual
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          <marker>¶1❡1</marker> Este manual descreve exaustivamente as regras e o material de <cite>Tactics 1E</cite>, que, por sua vez, é a primeira edição da série de jogos <cite>Tactics Card Game</cite>, abreviadamente denominada <cite>Tactics</cite>.
+        </sentence>
+        <sentence>
+          <marker>❡2</marker> Ele é o documento mais anterior existente acerca de <cite>Tactics</cite>, tendo fundamentado: sua primeira implementação virtual, também denominada <cite>Tactics</cite>; qualquer outra implementação lícita da primeira edição.
+        </sentence>
+      </paragraph>
+    </description>
+  </topic>
+  <topic name="manual-addressees">
+    <title>
+      <marker>|2</marker> Destinatários do Manual
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          <marker>¶1❡1</marker> Este manual foi destinado para os que:
+        </sentence>
+      </paragraph>
+      <list name="manual-target-audience-list">
+        <marker>¦1</marker>
+        <item>
+          <sentence>
+            <marker>§1❡1</marker> Já têm familiaridade com <cite>Tactics 1E</cite>, mas buscam conhecer melhor suas regras e estrutura.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            <marker>§2❡1</marker> Precisam consultar uma regra de <cite>Tactics 1E</cite> de forma integral.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            <marker>§3❡1</marker> Desejam desenvolver uma implementação de <cite>Tactics 1E</cite>.
+          </sentence>
+        </item>
+      </list>
+      <paragraph>
+        <sentence>
+          <marker>¶2❡1</marker> Embora este manual possibilite o aprendizado de <cite>Tactics 1E</cite>, leigos nesse jogo terão mais conveniência lendo manuais destinados a eles, que contêm apenas o necessário para o entendimento básico do jogo, e sob uma apresentação mais engajante e exemplificativa do que a encontrada aqui.
+        </sentence>
+      </paragraph>
+    </description>
+  </topic>
+  <topic name="manual-structure">
+    <title>
+      <marker>|3</marker> Estrutura do Manual
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          <marker>¶1❡1</marker> O conteúdo deste manual é disposto em <keyword>seções</keyword>.
+        </sentence>
+        <sentence>
+          <marker>❡2</marker> <keyword>Capítulos</keyword> são as seções mais ascendentes, e <keyword>tópicos</keyword> são seções que descendem diretamente destes.
+        </sentence>
+        <sentence>
+          <marker>❡3</marker> Tópicos também podem descender de outros tópicos, de modo a estabelecerem uma relação de <keyword>supertópicos</keyword> e <keyword>subtópicos</keyword>.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          <marker>¶2❡1</marker> <keyword>Títulos</keyword> iniciam cada capítulo e tópico.
+        </sentence>
+        <sentence>
+          <marker>❡2</marker> Após seu título e antes de possíveis subtópicos, tópicos podem conter uma <keyword>descrição</keyword>.
+        </sentence>
+        <sentence>
+          <marker>❡3</marker> Descrições são formadas por ao menos 1 <keyword>parágrafo</keyword>, e também podem conter <keyword>listas</keyword>; ambos são seções.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          <marker>¶3❡1</marker> O conteúdo textual de parágrafos é secionado em <keyword>sentenças</keyword>.
+        </sentence>
+        <sentence>
+          <marker>❡2</marker> Listas, por sua vez, são secionadas em <keyword>itens</keyword>, cada qual formado ou por: 1 sentença, seguida ou não de 1 lista; 1 ou mais parágrafos, seguidos ou não de 1 lista; 1 tópico.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          <marker>¶4❡1</marker> A descrição de tópicos comumente contém 1 ou mais <keyword>palavras-chave</keyword>, que, aparecendo em negrito, são os termos associados ao <keyword>assunto</keyword> discutido em sua seção.
+        </sentence>
+        <sentence>
+          <marker>❡2</marker> De modo a poderem ser lidas linearmente, as seções deste manual evitam aludir a &lsqb;palavras-chave&sol;assuntos&rsqb; não discutidos por uma seção anterior ou por uma em próxima subsequência.
+        </sentence>
+        <sentence>
+          <marker>❡3</marker> Contudo, se essa alusão for necessária, uma referência à seção sobre o aludido costuma ser fornecida.
+        </sentence>
+      </paragraph>
+    </description>
+    <topic name="sections-markers">
+      <title>
+        <marker>†1</marker> Marcadores Secionais
+      </title>
+      <description>
+        <paragraph>
+          <sentence>
+            <marker>¶1❡1</marker> <keyword>Marcadores</keyword> encabeçam cada seção, de modo a qualquer uma poder ser referida através da indicação de seu marcador e dos marcadores das seções de que descender.
+          </sentence>
+        </paragraph>
+        <paragraph>
+          <sentence>
+            <marker>¶2❡1</marker> Marcadores são formados por um sinal &ndash; que os discrimina entre si &ndash; seguido de um numerador &ndash; que ordena um ante outros com mesmo sinal e seção ascendente.
+          </sentence>
+          <sentence>
+            <marker>❡2</marker> O sinal de marcadores é:
+          </sentence>
+        </paragraph>
+        <list name="markers-mark-by-section-list">
+          <marker>¦1</marker>
+          <enum>
+            <sentence>
+              <marker>§1❡1</marker> <char>⸿</char> para capítulos.
+            </sentence>
+          </enum>
+          <enum>
+            <sentence>
+              <marker>§2❡1</marker> <char>|</char> para tópicos sem supertópicos.
+            </sentence>
+          </enum>
+          <enum>
+            <sentence>
+              <marker>§3❡1</marker> <char>†</char> para tópicos com 1 supertópico.
+            </sentence>
+          </enum>
+          <enum>
+            <sentence>
+              <marker>§4❡1</marker> <char>‡</char> para tópicos com 2 supertópicos.
+            </sentence>
+          </enum>
+          <enum>
+            <sentence>
+              <marker>§5❡1</marker> <char>‖</char> para tópicos com 3 supertópicos.
+            </sentence>
+          </enum>
+          <enum>
+            <sentence>
+              <marker>§6❡1</marker> <char>.</char> para tópicos com mais de 3 supertópicos.
+            </sentence>
+          </enum>
+          <enum>
+            <sentence>
+              <marker>§7❡1</marker> <char>¦</char> para listas.
+            </sentence>
+          </enum>
+          <enum>
+            <sentence>
+              <marker>§8❡1</marker> <char>§</char> para itens de listas.
+            </sentence>
+          </enum>
+          <enum>
+            <sentence>
+              <marker>§9❡1</marker> <char>¶</char> para parágrafos.
+            </sentence>
+          </enum>
+          <enum>
+            <sentence>
+              <marker>§10❡1</marker> <char>❡</char> para sentenças.
+            </sentence>
+          </enum>
+        </list>
+        <paragraph>
+          <sentence>
+            <marker>¶3❡1</marker> O marcador de tópicos com mais de 3 supertópicos sempre aparece em sua seção imediatamente antecedido pelos marcadores de seções ascendentes até, inclusivamente, o de tópicos com 3 supertópicos.
+          </sentence>
+          <sentence>
+            <marker>❡2</marker> Os demais marcadores aparecem em suas seções isoladamente.
+          </sentence>
+        </paragraph>
+        <paragraph>
+          <sentence>
+            <marker>¶4❡1</marker> A indicação de marcadores para especificar uma seção é chamada de <keyword>cadeia secional</keyword>.
+          </sentence>
+          <sentence>
+            <marker>❡2</marker> Sua exibição é feita através da combinação sem espaços dos marcadores pertinentes, sob a que marcadores de seções anteriores precedem os de seções posteriores.
+          </sentence>
+          <sentence>
+            <marker>❡3</marker> Um exemplo de cadeia secional é <sample>⸿5|1†1‡2‖2.1¶2❡1</sample>, que aponta para a sentença 1 do parágrafo 2 do tópico 1 do supertópico 2 do supertópico 2 do supertópico 1 do supertópico 1 do capítulo 5 &ndash; i.e., uma sentença dentro do tópico intitulado <quote>Estrutura das Reservas</quote>.
+          </sentence>
+        </paragraph>
+      </description>
+    </topic>
+  </topic>
+</intro>

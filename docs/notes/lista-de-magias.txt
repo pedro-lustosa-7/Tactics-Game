@@ -1,0 +1,97 @@
+Metoth:
+
+Expelir
+Atar
+Queimar
+Consumir
+
+Rasgar
+Congelar
+Delir
+Espetar
+
+Atrair
+Encobrir
+
+Arremedar
+Refletir
+
+Acelerar
+Estender
+Resgatar
+
+Comungar
+
+---------------------------------------------------------------------------------------------------
+
+Powth:
+
+Mísseis Mágicos
+
+Relâmpago
+Cadeia Elétrica
+
+Bola de Fogo
+
+---------------------------------------------------------------------------------------------------
+
+Voth:
+
+Alento (Positiva, Persisntente, 1-5 mana)
+  +1 de vontade por mana.
+Desalento (Negativa, Persisntente, 1-5 mana)
+  -1 de vontade por mana.
+
+Bravura
+Cólera
+
+Admiração
+  Entes com vontade menor que ( potência da magia X 2 ) não podem atacar alvo. Entes com vontade igual precisam usar 1 ponto de destino para atacar alvo.
+Temor
+  -10 de vontade para ente engajado com alvo, compartilhado com outros entes engajados sob +2 de penalidade por ente engajado.
+
+Perspicácia
+Inépcia
+
+Subversão
+  Afasta submissão de ente; controla ficha de oponente.
+Submissão
+  Controla ente.
+
+Telepatia
+Meditação
+
+---------------------------------------------------------------------------------------------------
+
+Faoth:
+
+O Herói     ( Apolar )    ( 14 - 10 - 6 - 2 )
+O Bufão     ( Positivo )  (  8 -  6 - 4 - 2 )
+A Caça      ( Negativo )  (  8 -  6 - 4 - 2 )
+
+O Festim    ( Positivo )  ( 14 - 9 - 4 )
+A Fera      ( Negativa )  ( 14 - 9 - 4 )
+
+O Portão    ( Apolar )    ( 14 - 12 - 10 - 8 - 6 - 4 - 2 )
+A Trégua    ( Positivo )  ( 12 - 10 - 8 - 6 - 4 )
+A Cela      ( Negativo )  ( 16 - 14 - 12 - 10 - 8 - 6 - 4 )
+
+O Guardião  ( Positivo )  ( 18 - 15 - 12 - 9 - 6 - 3 )
+O Dodô      ( Negativo )  ( 14 - 12 - 10 - 8 - 6 - 4 - 2 )
+
+A Riqueza   ( Apolar )    ( 20 - 18 - 16 - 14 - 12 - 10 - 8 - 6 - 4 - 2 )
+O Éter      ( Apolar )    ( 20 - 18 - 16 - 14 - 12 - 10 - 8 - 6 - 4 - 2 )
+A Parteira  ( Positivo )  ( 15 - Especial - 3 )
+A Oferenda  ( Negativo )  ( 15 - 12 - 9 - 6 - 3 )
+
+A Primavera ( Positivo )  ( 16 - 13 - 10 - 7 - 4 - 1 )
+O Inverno   ( Negativo )  ( 16 - 13 - 10 - 7 - 4 - 1 )
+
+A Espiral   ( Apolar )    (  )
+A Visão     ( Apolar )    (  )
+
+O Gênio     ( Positivo )  ( 20 - 18 - 16 - 14 - 12 - 10 - 8 - 6 - 4 - 2 )
+O Abismo    ( Negativo )  ( 20 - 18 - 16 - 14 - 12 - 10 - 8 - 6 - 4 - 2 )
+
+O Enredo    ( Apolar )    ( 30 - 25 - 20 - 15 - 10 - 5 )
+O Fim       ( Apolar )    ( 40 - 39 - 38 - 37 - 36 - 35 - 34 - 33 - 32 - 31 - 30 ... - 10 )

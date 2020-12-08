@@ -1,0 +1,223 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<game>
+  <title>
+    Sobre o Jogo
+  </title>
+  <topic name="game-scope">
+    <title>
+      Escopo do Jogo
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          <cite>Tactics 1E</cite> é um jogo de cartas competitivo para <data name="tactics-players-amount">2</data> jogadores, com temática de alta fantasia medieval.
+        </sentence>
+        <sentence>
+          Como principais características, ele tem:
+        </sentence>
+      </paragraph>
+      <list name="tactics-features-list">
+        <item>
+          <sentence>
+            Uma curva de aprendizagem muito longa ante outros jogos de cartas competitivos.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            Um rol de cartas exaustivo e estático.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            Uma jogabilidade integralmente determinista.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            De pequena a nula influência da sorte para determinação de vitórias.
+          </sentence>
+        </item>
+      </list>
+    </description>
+  </topic>
+  <topic name="game-structures">
+    <title>
+      Estruturas do Jogo
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          <cite>Tactics 1E</cite> é corporificado através de <keyword>partidas</keyword>, que são compostas por <data name="matches-structures-amount">6</data> <keyword>estruturas</keyword> fundamentais:
+        </sentence>
+      </paragraph>
+      <list name="matches-structures-list">
+        <item>
+          <sentence>
+            Os <keyword>modos</keyword> &lpar;v. ⸿10&rpar;, enquanto a forma sob que partidas se manifestam.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            Os <keyword>jogadores</keyword> &lpar;v. ⸿2&rpar;, enquanto os agentes que desenvolvem partidas.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            As <keyword>cartas</keyword> &lpar;v. ⸿3&rpar;, enquanto os objetos que orientam o desenvolvimento de partidas.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            As <keyword>ações</keyword> &lpar;v. ⸿7&rpar;, enquanto a forma sob que o desenvolvimento de partidas se manifesta.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            Os <keyword>lugares</keyword> &lpar;v. ⸿5&rpar;, enquanto os espaços em que se desenvolvem partidas.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            O <keyword>fluxo</keyword> &lpar;v. ⸿6&rpar;, enquanto os momentos em que se desenvolvem partidas.
+          </sentence>
+        </item>
+      </list>
+      <paragraph>
+        <sentence>
+          Partidas agrupam <keyword>rodadas</keyword>, cada qual efetiva 1 instância do jogo.
+        </sentence>
+        <sentence>
+          A quantidade de rodadas agrupadas por uma partida é dependente da modalidade desta &lpar;v. &rpar;.
+        </sentence>
+      </paragraph>
+    </description>
+  </topic>
+  <topic name="ending-conditions">
+    <title>
+      Condições de Encerramento
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          Rodadas e partidas são encerradas quando uma de suas condições de vitória ou de empate for alcançada.
+        </sentence>
+        <sentence>
+          Esse encerramento é aplicado imediatamente após o fim: para rodadas, da ação que cumpriu sua condição; para partidas, da rodada que cumpriu sua condição.
+        </sentence>
+      </paragraph>
+    </description>
+    <topic name="rounds-endings">
+      <title>
+        Encerramento de Rodadas
+      </title>
+      <topic name="rounds-victory-conditions">
+        <title>
+          Condições de Vitória
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              A <keyword>vitória padrão</keyword> de uma rodada é acionada com a eliminação de 1 carta de comandante.
+            </sentence>
+            <sentence>
+              Seu vencedor é o jogador que ainda estiver com sua carta de comandante.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Uma rodada também pode ser vencida por força de uma destas <keyword>vitórias alternativas</keyword>:
+            </sentence>
+          </paragraph>
+          <list name="rounds-alternative-victories-list">
+            <item>
+              <sentence>
+                Na <keyword>vitória concedida</keyword>, um jogador concede ao outro a vitória, em qualquer momento da rodada.
+              </sentence>
+            </item>
+            <item>
+              <sentence>
+                Na <keyword>vitória local</keyword>, é completado um efeito de carta que visa encerrar a rodada.
+              </sentence>
+            </item>
+          </list>
+        </description>
+      </topic>
+      <topic name="rounds-draw-conditions">
+        <title>
+          Condições de Empate
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              O <keyword>empate padrão</keyword> de uma rodada é acionado com a eliminação, em uma mesma ação, das cartas de comandante de ambos os jogadores.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              Uma rodada também pode ser empatada por força de um destes <keyword>empates alternativos</keyword>:
+            </sentence>
+          </paragraph>
+          <list name="rounds-alternative-draws-list">
+            <item>
+              <paragraph>
+                <sentence>
+                  No <keyword>empate consentido</keyword>, um jogador propõe ao outro o empate, e este o aceita.
+                </sentence>
+              </paragraph>
+              <paragraph>
+                <sentence>
+                  Após feita, uma proposta de empate estará <keyword>vigente</keyword> até que seja eventualmente <keyword>cancelada</keyword>, através de um sinal do propositante que explicite essa intenção.
+                </sentence>
+                <sentence>
+                  Essas propostas podem ser feitas ou canceladas em qualquer momento da rodada, ilimitadamente.
+                </sentence>
+                <sentence>
+                  Similarmente, uma proposta vigente pode ser aceita pelo oponente em qualquer momento da rodada.
+                </sentence>
+              </paragraph>
+            </item>
+            <item>
+              <sentence>
+                No <keyword>empate estagnoso</keyword>, é, no período do combate e desde o turno seguinte ao da última eliminação de uma carta, completado um terceiro turno seguido em que nenhum jogador causou a alguma carta do oponente dano, que, para ser válido, não deve ter sido plenamente restaurado até o fim de seu turno de origem.
+              </sentence>
+            </item>
+            <item>
+              <sentence>
+                No <keyword>empate local</keyword>, é completado um efeito de carta que visa encerrar a rodada.
+              </sentence>
+            </item>
+          </list>
+        </description>
+      </topic>
+    </topic>
+    <topic name="matches-endings">
+      <title>
+        Encerramento de Partidas
+      </title>
+      <topic name="matches-victory-conditions">
+        <title>
+          Condições de Vitória
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              Uma partida é encerrada em vitória quando um de seus jogadores tiver vencido a quantidade de rodadas requerida para isso, definida pela modalidade da partida.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+      <topic name="matches-draw-conditions">
+        <title>
+          Condições de Empate
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              Uma partida é encerrada em empate quando nenhum de seus jogadores puder mais vencer a quantidade de rodadas requerida para sua vitória, definida pela modalidade da partida.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+    </topic>
+  </topic>
+</game>

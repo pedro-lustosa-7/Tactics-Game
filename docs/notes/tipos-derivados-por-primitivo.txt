@@ -1,0 +1,37 @@
+Comandante 
+  Raça
+  Ambiente
+  Ativação
+  Tamanho
+
+
+Criatura
+  Raça
+  Ambiente
+  Ativação
+  Polaridade
+  Tamanho
+  Raridade
+
+
+Equipamento
+  Ambiente
+  Ativação
+  Tamanho
+  Uso
+  Alcance
+  Peso
+  Vinculamento
+  Raridade
+
+
+Magia
+  Ambiente
+  Ativação
+  Alcance
+  Arcano
+  Polaridade
+  Tempo de Canalização
+  Duração
+  Vinculamento
+  Raridade

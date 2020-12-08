@@ -1,0 +1,88 @@
+Estágios
+
+  Fases ->
+    Fase do Preparo = Etapa da Montagem + Etapa da Alocação + Etapa do Provimento
+    Fase da Batalha = Etapa da Batalha
+
+    Etapa da Montagem
+      Período da Disposição
+      Período da Troca
+      -- Turno
+      ---- Paridade
+      ------ Jogadas
+      Período da Demarcação
+
+    Etapa da Alocação
+      Período da Alocação
+      -- Turno
+      ---- Paridade
+      ------ Jogadas
+      Período de Ajustes
+
+    Etapa do Provimento
+      Período do Provimento
+      -- Turno
+      ---- Paridade
+      ------ Jogadas
+
+    Etapa da Batalha
+    -- Turno
+    ---- Período do Pré-Combate
+    ------  Blocos
+    -------- Segmentos
+    ---------- Jogadas
+    ---- Período do Combate
+    ------ Blocos
+    -------- Segmentos
+    ---------- Paridade
+    ------------ Jogadas
+    ---- Período do Pós-Combate
+    ------  Blocos
+    -------- Segmentos
+    ---------- Jogadas
+    ---- Período da Relocação
+    ------ Paridade
+    -------- Jogadas
+
+---------------------------------------------------------------------------------------------------
+
+Pilha de Blocos do Período do Combate
+  Bloco 4:
+    ( Comandantes;
+      Criaturas com Ímpeto Adiantadas )
+  Bloco 3:
+    ( Comandantes Adiados;
+      Criaturas com Ímpeto;
+      Criaturas sem Ímpeto Adiantadas )
+  Bloco 2:
+    ( Comandantes Adiados;
+      Criaturas com Ímpeto Adiadas;
+      Criaturas sem Ímpeto )
+  Bloco 1:
+    ( Comandantes Adiados;
+      Criaturas com Ímpeto Adiadas;
+      Criaturas sem Ímpeto Adiadas )
+
+Pilha de Segmentos do Período do Combate
+  Segmento 10
+  Segmento 9
+  Segmento 8
+  Segmento 7
+  Segmento 6
+  Segmento 5
+  Segmento 4
+  Segmento 3
+  Segmento 2
+  Segmento 1
+
+Pilha de Paridades do Período do Combate
+  Estágio Par
+  Estágio Ímpar
+
+Pilha de Jogadas do Período do Combate
+  Jogada 1
+  Jogada 2
+  Jogada 3
+
+Jogada 1 -------------------------- Jogada 2
+            Espaço de Intermissão

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<player>
+  <title>
+    Sobre os Jogadores
+  </title>
+  <topic name="players-amount">
+    <title>
+      Quantidade de Jogadores
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          Partidas de <cite>Tactics 1E</cite> requerem exatamente <data name="players-amount">2</data> jogadores.
+        </sentence>
+      </paragraph>
+    </description>
+  </topic>
+  <topic name="interaction-between-players">
+    <title>
+      Interação entre Jogadores
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          No que toca à interação entre jogadores de uma partida, é apenas requerido que um tenha conhecimento imediato das ações do outro.
+        </sentence>
+        <sentence>
+          Implementações do jogo, contudo, podem aumentar a interatividade entre eles sob o modo e grau que preferirem.
+        </sentence>
+      </paragraph>
+    </description>
+  </topic>
+  <topic name="players-parity">
+    <title>
+      Paridade dos Jogadores
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          Até o início de uma rodada, uma <keyword>paridade</keyword> é designada a cada um de seus jogadores, de modo a estes serem lá diferenciados em <keyword>jogador ímpar</keyword> e <keyword>jogador par</keyword>.
+        </sentence>
+        <sentence>
+          Isso influencia, sobretudo, a ordem padrão de jogadas desses jogadores no fluxo da rodada, sob a que o cuja paridade for favorecida pelo momento corrente pode jogar primeiro.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          Para a primeira rodada de uma partida, a paridade de cada jogador é aleatoriamente determinada.
+        </sentence>
+        <sentence>
+          Para as demais rodadas, o perdedor da última rodada escolhe a seu fim a paridade com que jogará a próxima rodada.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          As paridades dos jogadores podem ser usadas como referência a eles mesmos.
+        </sentence>
+      </paragraph>
+    </description>
+  </topic>
+</player>

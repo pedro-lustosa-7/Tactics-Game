@@ -1,0 +1,387 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<option>
+  <title>
+    Sobre as Opções
+  </title>
+  <topic name="options-properties">
+    <title>
+      Propriedades de Opções
+    </title>
+    <description>
+      <sentence>
+        Opções de jogadas têm <data name="options-properties-amount">2</data> propriedades:
+      </sentence>
+      <list name="options-properties-list">
+        <item>Conteúdo.</item>
+        <item>Acionabilidade.</item>
+      </list>
+    </description>
+    <topic name="options-content">
+      <title>
+        Conteúdo
+      </title>
+      <description>
+        <sentence>
+          O <keyword>conteúdo</keyword> de uma opção a corporifica.
+        </sentence>
+        <sentence>
+          Ele é formado por um <keyword>nome</keyword>, que designa sua opção distintamente das demais, e por uma <keyword>descrição</keyword>, que indica o que ela faz.
+        </sentence>
+      </description>
+    </topic>
+    <topic name="options-actionability">
+      <title>
+        Acionabilidade
+      </title>
+      <description>
+        <sentence>
+          A <keyword>acionabilidade</keyword> de uma opção determina se ela efetiva sua jogada.
+        </sentence>
+        <sentence>
+          Opções que sejam <keyword>ações</keyword> efetivam sua jogada, ao passo que as que sejam <keyword>inações</keyword> tornam-na pendente.
+        </sentence>
+        <sentence>
+          Por padrão, jogadas contém uma quantidade variada de ações, e entre nenhuma e 1 inação.
+        </sentence>
+        <sentence>
+          Chama-se de <keyword>acionante</keyword> o jogador que efetivar uma jogada local, e de <keyword>acionada</keyword> a carta desta jogada.
+        </sentence>
+      </description>
+    </topic>
+  </topic>
+  <topic name="actions-properties">
+    <title>
+      Propriedades de Ações
+    </title>
+    <description>
+      <sentence>
+        Ações de jogadas têm <data name="actions-properties-amount">5</data> propriedades:
+      </sentence>
+      <list name="actions-properties-list">
+        <item>Ocupação.</item>
+        <item>Completude.</item>
+        <item>Pontualidade.</item>
+        <item>Duração.</item>
+        <item>Agência.</item>
+      </list>
+      <sentence>
+        As propriedades <quote>ocupação</quote> e <quote>agência</quote> são apenas aplicáveis a jogadas locais; as demais, a todas.
+      </sentence>
+    </description>
+    <topic name="actions-commitment">
+      <title>
+        Ocupação
+      </title>
+      <description>
+        <sentence>
+          A <keyword>ocupação</keyword> determina o quanto uma ação afeta a capacidade da acionada fazer novas ações no palco do fluxo corrente.
+        </sentence>
+        <sentence>
+          Essa propriedade divide as ações entre <keyword>proativas</keyword> e <keyword>reativas</keyword>, e, para as primeiras, entre <keyword>plenas</keyword> e <keyword>parciais</keyword>.
+        </sentence>
+        <sentence>
+          As ações de jogadas locais são sempre proativas; ações reativas são, em oposição, geradas por cartas em resposta a jogadas efetivadas.
+        </sentence>
+        <sentence>
+          Durante cada palco do fluxo, uma carta pode fazer um número ilimitado de ações reativas, e 1 destas combinações de ações proativas:
+        </sentence>
+        <list name="proactive-actions-valid-combinations-list">
+          <item>1 Ação Plena.</item>
+          <item>2 Ações Parciais.</item>
+          <item>1 Ação Parcial seguida de 1 Ação Plena.</item>
+        </list>
+        <sentence>
+          Sob esse esquema, todas as cartas aplicáveis iniciam um palco do fluxo com 1 jogada, e ganham 1 nova jogada se a inicial tiver sido efetivada através de uma ação parcial.
+        </sentence>
+        <sentence>
+          A jogada ganha é, após a conclusão da primeira de sua carta, posicionada para ser a próxima a ocorrer no curso natural.
+        </sentence>
+      </description>
+    </topic>
+    <topic name="actions-completeness">
+      <title>
+        Completude
+      </title>
+      <description>
+        <sentence>
+          A <keyword>completude</keyword> indica o estado de desenvolvimento de uma ação.
+        </sentence>
+        <sentence>
+          Ações <keyword>completas</keyword> se desenvolveram até seu fim previsto, em oposição a ações <keyword>incompletas</keyword>.
+        </sentence>
+        <sentence>
+          Se uma ação incompleta ainda estiver se desenvolvendo, é uma ação <keyword>em progresso</keyword>; do contrário, é uma ação <keyword>interrompida</keyword>.
+        </sentence>
+        <sentence>
+          Por padrão, o jogador de uma ação em progresso tem a opção de interrompê-la
+        </sentence>
+        <sentence>
+          Adicionalmente,
+        </sentence>
+      </description>
+    </topic>
+    <topic name="actions-promptnes">
+      <title>
+        Pontualidade
+      </title>
+      <description>
+        <sentence>
+          A <keyword>pontualidade</keyword> indica quando uma ação foi iniciada em relação à posição de sua jogada no curso natural.
+        </sentence>
+        <sentence>
+          Uma ação é <keyword>pontual</keyword> quando efetiva sua jogada no curso natural, e <keyword>deslocada</keyword> quando a efetiva no curso provocado.
+        </sentence>
+        <sentence>
+          Ações deslocadas são <keyword>adiadas</keyword> se efetivarem sua jogada depois da posição desta no curso natural corrente, e <keyword>adiantadas</keyword> se a efetivarem antes.
+        </sentence>
+        <sentence>
+          Se uma jogada local válida não for efetivada em seu palco do fluxo corrente, sua carta a perde, mas poderá realizar sua jogada do próximo palco do fluxo equivalente a qualquer momento antes de sua posição no curso natural, enquanto uma jogada prevista do curso provocado.
+        </sentence>
+        <sentence>
+          Jogadas cujas opções não tenham uma inação são forçosamente efetivadas em seu curso natural, pelo que suas ações são sempre pontuais.
+        </sentence>
+      </description>
+    </topic>
+  </topic>
+  <topic name="options-index">
+    <title>
+      Índice de Opções
+    </title>
+    <description>
+      <list name="options-index-list">
+        <set name="withdraw-set">
+          <key name="withdraw">
+            Afastar
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                Afasta <param>Alvo</param>, que deve ser uma carta contribuinte não eliminada.
+              </sentence>
+            </paragraph>
+            <paragraph>
+              <sentence>
+                Todas as vinculadas de <param>Alvo</param> também são afastadas.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+        <set name="nullify-magic-effect-set">
+          <key name="nullify-magic-effect">
+            Anular Efeito Mágico
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                Anula <param>Magia</param>, integralmente ou enquanto direcionada a <param>Alvo</param>, se existente.
+              </sentence>
+              <sentence>
+                <param>Magia</param> deve ser um efeito mágico, e, se aplicável, <param>Alvo</param>, uma carta contribuinte.
+              </sentence>
+            </paragraph>
+            <paragraph>
+              <sentence>
+                <param>Alvo</param> ainda pode ser afetado indiretamente por <param>Magia</param>, a exemplo de um ente na casa alvo de uma magia topovinculável.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+        <set name="end-set">
+          <key name="end">
+            Findar
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                Finda <param>Alvo</param>, que deve ser uma carta contribuinte ainda não findada.
+              </sentence>
+            </paragraph>
+            <paragraph>
+              <sentence>
+                Todas as vinculadas de <param>Alvo</param> também são findadas.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+        <set name="summon-elemental-set">
+          <key name="summon-elemental">
+            Invocar Elemental
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                <param>Agente</param> convoca <param>Alvo</param>, em que:
+              </sentence>
+            </paragraph>
+            <list name="summon-elemental-parameters-definitions-list">
+              <item>
+                <sentence>
+                  <param>Agente</param> deve ser um vothê e powthê ativo.
+                </sentence>
+              </item>
+              <item>
+                <sentence>
+                  <param>Alvo</param> deve ser um reforço elemental conjurável.
+                </sentence>
+              </item>
+            </list>
+            <paragraph>
+              <sentence>
+                Esta opção é desabilitada caso o jogador da grade em que ficará <param>Alvo</param> esteja com 8 ou mais entes ativos.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+        <set name="summon-astral-being-set">
+          <key name="summon-astral-being">
+            Invocar Ser Astral
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                <param>Agente</param> convoca <param>Alvo</param>, em que:
+              </sentence>
+            </paragraph>
+            <list name="summon-astral-being-parameters-definitions-list">
+              <item>
+                <sentence>
+                  <param>Agente</param> deve ser um vothê ativo.
+                </sentence>
+              </item>
+              <item>
+                <sentence>
+                  <param>Alvo</param> deve ser um reforço astral conjurável.
+                </sentence>
+              </item>
+            </list>
+            <paragraph>
+              <sentence>
+                Esta opção é desabilitada caso o jogador da grade em que ficará <param>Alvo</param> esteja com 8 ou mais entes ativos.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+        <set name="summon-tulpa-set">
+          <key name="summon-tulpa">
+            Invocar Tulpa
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                <param>Agente</param> gera <param>Objeto</param> a partir de <param>Modelo</param>, em que:
+              </sentence>
+            </paragraph>
+            <list name="summon-tulpa-parameters-definitions-list">
+              <item>
+                <sentence>
+                  <param>Agente</param> deve ser um vothê e metothê ativo.
+                </sentence>
+              </item>
+              <item>
+                <sentence>
+                  <param>Objeto</param> deve ser uma ficha de tulpa.
+                </sentence>
+              </item>
+              <item>
+                <sentence>
+                  <param>Modelo</param> deve ser um ente contribuinte.
+                </sentence>
+              </item>
+            </list>
+            <paragraph>
+              <sentence>
+                Esta opção é desabilitada caso o jogador da grade em que ficará <param>Objeto</param> esteja com 8 ou mais entes ativos.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+        <set name="retrieve-set">
+          <key name="retrieve">
+            Recuperar
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                Suspende <param>Alvo</param>, que deve estar em um cemitério.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+        <set name="re-equip-set">
+          <key name="re-equip">
+            Reequipar
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                Suspende todos os equipamentos de <param>Alvo</param>, que deve ser um ente ativo.
+              </sentence>
+            </paragraph>
+            <paragraph>
+              <sentence>
+                O jogador da opção pode, em sequência, equipar <param>Alvo</param> com quaisquer cartas lhe vinculáveis em seu arsenal, dentro do limite padrão de equipamentos a que <param>Alvo</param> pode se vincular.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+        <set name="reinforce-set">
+          <key name="reinforce">
+            Reforçar
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                Ativa <param>Alvo</param>, que deve ser um reforço reto não suspendido no turno corrente.
+              </sentence>
+            </paragraph>
+            <paragraph>
+              <sentence>
+                O jogador da opção pode colocar <param>Alvo</param> em qualquer casa vazia de sua grade, após o que deverão ser feitos os posicionamentos de ajuste aplicáveis.
+              </sentence>
+              <sentence>
+                Em sequência, esse jogador pode equipá-lo, com quaisquer cartas lhe vinculáveis em seu arsenal e dentro do limite padrão de equipamentos a que <param>Alvo</param> pode se vincular.
+              </sentence>
+            </paragraph>
+            <paragraph>
+              <sentence>
+                Esta opção é desabilitada caso o jogador da grade em que ficará <param>Alvo</param> esteja com 8 ou mais entes ativos.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+        <set name="redeploy-set">
+          <key name="redeploy">
+            Realocar
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                Realoca <param>Alvo 1</param> para uma casa no campo que esteja vazia, ou troca a casa deste com a de <param>Alvo 2</param>, se existente.
+              </sentence>
+              <sentence>
+                <param>Alvo 1</param> e, se aplicável, <param>Alvo 2</param> devem ser entes ativos.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+        <set name="suspend-set">
+          <key name="suspend">
+            Suspender
+          </key>
+          <value>
+            <paragraph>
+              <sentence>
+                Suspende <param>Alvo</param>, que deve ser um ente ativo.
+              </sentence>
+            </paragraph>
+            <paragraph>
+              <sentence>
+                As vinculadas de <param>Alvo</param> que sejam: equipamentos são suspendidas; magias permanentes continuam em si; magias não permanentes são afastadas.
+              </sentence>
+            </paragraph>
+          </value>
+        </set>
+      </list>
+    </description>
+  </topic>
+</option>

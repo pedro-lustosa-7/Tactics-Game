@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<deck>
+  <title>
+    Sobre os Baralhos
+  </title>
+  <topic name="decks-types">
+    <title>
+      Tipos de Baralhos
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          Cada jogador de uma rodada de <cite>Tactics 1E</cite> a joga com um <keyword>baralho contribuinte</keyword>, composto por todas suas cartas contribuintes.
+        </sentence>
+        <sentence>
+          A depender do formato da rodada, esse baralho é definido ou previamente a ela ou &ndash; a partir de <keyword>baralhos construídos</keyword> &ndash; em seu decorrer.
+        </sentence>
+        <sentence>
+          Por sua vez, baralhos construídos são montados por jogadores, e se dividem em <data name="constructed-decks-amount">2</data> tipos: <keyword>baralhos principais</keyword> e <keyword>baralhos coadjuvantes</keyword>.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          Em rodadas com baralhos construídos, baralhos contribuintes são definidos mediante uma troca de cartas entre os baralhos principal e coadjuvante de um jogador.
+        </sentence>
+        <sentence>
+          A diferença entre os baralhos construídos é, sobretudo, a de que o baralho principal contém mais cartas, e, por efeito, tem mais saliência na composição de baralhos contribuintes.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          Não há limite para a quantidade de baralhos construídos que jogadores podem montar.
+        </sentence>
+        <sentence>
+          Todavia, cada um pode selecionar para uso em uma partida somente 1 baralho construído por tipo.
+        </sentence>
+        <sentence>
+          A combinação dos baralhos principal e coadjuvante escolhidos por um jogador para uma partida é denominada <keyword>conjunto construído</keyword>.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          Por fim, cada jogador de uma rodada também tem um <keyword>baralho do jogo</keyword>, que:
+        </sentence>
+      </paragraph>
+      <list name="play-decks-equivalence-list">
+        <item>
+          <sentence>
+            Em rodadas sem baralhos construídos, sempre equivale a seu baralho contribuinte.
+          </sentence>
+        </item>
+        <item>
+          <sentence>
+            Em rodadas com baralhos construídos, equivale a seu baralho principal até que o baralho contribuinte seja definido, após o que equivale a este.
+          </sentence>
+        </item>
+      </list>
+    </description>
+  </topic>
+  <topic name="decks-cards-amount">
+    <title>
+      Quantidade de Cartas em Baralhos
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          Baralhos do jogo devem conter exatamente <data name="central-decks-cards-amount">30</data> cartas; baralhos coadjuvantes, entre <data name="side-deck-cards-min-amount">1</data> e <data name="side-deck-cards-max-amount">10</data> cartas.
+        </sentence>
+      </paragraph>
+    </description>
+  </topic>
+  <topic name="decks-arrangement">
+    <title>
+      Organização de Baralhos
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          Cartas de baralhos devem ser ordenadas por tipo primitivo, sob esta precedência:
+        </sentence>
+      </paragraph>
+      <list name="decks-cards-precedence-list">
+        <enum>
+          <sentnece>
+            Comandante.
+          </sentnece>
+        </enum>
+        <enum>
+          <sentnece>
+            Criatura.
+          </sentnece>
+        </enum>
+        <enum>
+          <sentnece>
+            Equipamento.
+          </sentnece>
+        </enum>
+        <enum>
+          <sentnece>
+            Magia.
+          </sentnece>
+        </enum>
+      </list>
+    </description>
+  </topic>
+  <topic name="decks-worthiness">
+    <title>
+      Valor de Baralhos
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          O valor de um baralho é igual à pilha de moedas de todas as suas cartas.
+        </sentence>
+        <sentence>
+          Similarmente, o valor de um conjunto construído é igual à soma do valor de seus baralhos.
+        </sentence>
+      </paragraph>
+      <topic name="decks-worthiness-influence-in-matchmaking">
+        <title>
+          Influência na Formação de Partidas
+        </title>
+        <description>
+          <paragraph>
+            <sentence>
+              Uma partida apenas pode ser composta por jogadores cujos baralhos do jogo tenham valores iguais ou próximos.
+            </sentence>
+            <sentence>
+              Cabe, porém, a cada implementação de <cite>Tactics 1E</cite> determinar a disparidade máxima permitida entre o valor de baralhos do jogo para a formação de partidas.
+            </sentence>
+          </paragraph>
+          <paragraph>
+            <sentence>
+              O valor de baralhos coadjuvantes não precisa ser relevado para a formação de partidas com baralhos construídos.
+            </sentence>
+          </paragraph>
+        </description>
+      </topic>
+    </description>
+  </topic>
+  <topic name="decks-validation">
+    <title>
+      Validação de Baralhos
+    </title>
+    <topic name="play-decks-validation">
+      <title>
+        Baralhos do Jogo
+      </title>
+      <description>
+        <paragraph>
+          <sentence>
+            Para que um baralho do jogo seja válido, deve atender estas restrições:
+          </sentence>
+        </paragraph>
+        <list name="play-decks-constraints-list">
+          <item>
+            <sentence>
+              Ter exatamente 1 carta de comandante.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              Ter cartas iguais apenas se dentro do limite de sua raridade.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              Ter criaturas retas apenas se alistáveis por seu comandante.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              Ter cartas convocáveis apenas se ao menos 1 de suas cartas puder convocar, sem relevar o mana.
+            </sentence>
+          </item>
+        </list>
+      </description>
+    </topic>
+    <topic name="side-decks-validation">
+      <title>
+        Baralhos Coadjuvantes
+      </title>
+      <description>
+        <paragraph>
+          <sentence>
+            Para que um baralho coadjuvante seja válido, deve atender estas restrições:
+          </sentence>
+        </paragraph>
+        <list name="side-decks-constraints-list">
+          <item>
+            <sentence>
+              Ter apenas cartas de criaturas, equipamentos e magias.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              Ter cartas iguais apenas se dentro do limite de sua raridade.
+            </sentence>
+          </item>
+        </list>
+      </description>
+    </topic>
+    <topic name="constructed-sets-validation">
+      <title>
+        Conjuntos Construídos
+      </title>
+      <description>
+        <paragraph>
+          <sentence>
+            Para que um conjunto construído seja válido, deve atender estas restrições:
+          </sentence>
+        </paragraph>
+        <list name="constructed-sets-constraints-list">
+          <item>
+            <sentence>
+              O valor de seu baralho coadjuvante deve ser no máximo um terço do de seu baralho principal.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              A soma de cartas iguais entre seus baralhos não deve exceder o limite de raridade dessa carta.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              As criaturas retas de seu baralho coadjuvante devem ser alistáveis por o comandante de seu baralho principal.
+            </sentence>
+          </item>
+          <item>
+            <sentence>
+              As cartas convocáveis de seu baralho coadjuvante devem poder ser convocadas por ao menos 1 carta de seu baralho principal, sem relevar o mana.
+            </sentence>
+          </item>
+        </list>
+      </description>
+    </topic>
+  </topic>
+  <topic name="decks-access">
+    <title>
+      Acesso a Baralhos
+    </title>
+    <description>
+      <paragraph>
+        <sentence>
+          Jogadores de uma partida devem ter pleno acesso a todos os baralhos da rodada corrente, sejam seus ou do oponente.
+        </sentence>
+        <sentence>
+          Esse acesso deve ser: exequível em qualquer momento da rodada; rápido, intuitivo e ilimitado; aplicado a todo conteúdo das cartas dos baralhos.
+        </sentence>
+        <sentence>
+          Em adição, não deve haver limitações de tempo para o acesso a baralhos, embora cronômetros já ativos não devam ser interrompidos durante esse acesso.
+        </sentence>
+      </paragraph>
+      <paragraph>
+        <sentence>
+          O acesso a baralhos de rodadas distintas da corrente não é obrigatório.
+        </sentence>
+      </paragraph>
+    </description>
+  </topic>
+</deck>

@@ -1,0 +1,89 @@
+Faoth
+
+  O Herói
+
+  "O herói sempre vence." | "The hero always wins."
+
+  O Bufão
+
+  "Ele acha que sabe..." | "He thinks he knows..."
+
+  A Caça
+
+  "Ah, esse cheiro de medo..." | "Ah, such fearful smell..."
+
+  O Festim
+
+  "Comemoremos as venturas que hão de vir." | "Let us celebrate the blessings to come."
+
+  A Fera
+
+  "Ela está sempre faminta." | "It's always hungry."
+
+  O Portão
+
+  "Apenas tu passarás." | "Just you may pass."
+
+  A Trégua
+
+  "Uma bonança no meio da tempestade." | "A lull in the middle of the storm."
+
+  A Cela
+
+  "Todos em seu devido lugar." | "Everyone in their due places."
+
+  O Guardião
+
+  "Estamos protegidos por um anjo da guarda." | "We are protected by a guardian angel."
+
+  O Dodô
+
+  "O que é gostoso acaba rápido." | "What tastes good ends quickly."
+
+  A Riqueza
+
+  "De grão em grão faço um milhão." | "A coin for joy."
+
+  O Éter
+
+  "Uma explosão de magia." | "An explosion of magic."
+
+  A Parteira
+
+  "Louvada seja a vida." | "A praise for the life."
+
+  A Oferenda
+
+  "A morte é um tributo adequado para bençãos sombrias." | "Death is a suitable token for dark blessings."
+
+  A Primavera
+
+  "Uma safra constante, e vultosa." | "A steady, bulky harvest."
+
+  O Inverno
+
+  "A desolação é arrepiante." | "The desolation is chilling."
+
+  A Espiral
+
+  "Faça aquilo. E de novo. E de novo." | "Make that move. And again. And again."
+
+  A Visão
+
+  "Eu tive... um sonho?" | "I had... a dream?"
+
+  O Gênio
+
+  "Desejo desejar mais desejos." | "I wish to wish more wishes."
+
+  O Abismo
+
+  "Minha casa, minhas regras. E não pensa tu que há uma saída." | "My home, my rules. And you don't think there's a way out."
+
+  O Enredo
+
+  "Sinto uma força unindo as engrenagens do destino." | "I feel a force assembling the gears of fate."
+
+  O Fim
+
+  "Se é, será foi." | "An 'is' will be 'was'."
