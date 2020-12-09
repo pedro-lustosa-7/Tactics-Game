@@ -4,7 +4,7 @@ import * as m from './main.js';
 
 /*** Função de Iniciação ***/
 
-( function () {
+me.device.onReady( function() {
   /*** Identificadores ***/
 
   var audioAssets = m.audio.init() ? m.audio.assets : false;
@@ -12,6 +12,6 @@ import * as m from './main.js';
   me.loader.preload( [ ...audioAssets.soundTracks, ...audioAssets.soundEffects ], initGame );
 
   function initGame() {
-    if( audioAssets ) audio.playIntroTrack();
+    if( audioAssets ) m.audio.playIntroTrack();
   }
-} )()
+} );
