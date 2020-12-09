@@ -1,11 +1,13 @@
 /*** Módulos ***/
 
-import * as m from './main.js';
+import * as m from './modules.js';
 
 /*** Função de Iniciação ***/
 
 me.device.onReady( function() {
   /*** Identificadores ***/
+
+  m.video.init();
 
   var audioAssets = m.audio.init() ? m.audio.assets : false;
 

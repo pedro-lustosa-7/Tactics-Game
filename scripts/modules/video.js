@@ -1,0 +1,19 @@
+/*** Módulos ***/
+
+import * as m from '../modules.js';
+
+/*** Identificadores ***/
+
+export var config = {
+  parent: 'game-screen', renderer: me.video.WEBGL, scale: 'auto', scaleMethod: 'fill-min', consoleHeader: false
+}
+
+/*** Funções ***/
+
+export function init() {
+  // Inicialização e validação do vídeo
+  if( !me.video.init( 1920, 1080, config ) ) return alert( "To play this game, you must be in a browser that supports WebGL." );
+
+  // Vídeo iniciado com sucesso
+  return true;
+}

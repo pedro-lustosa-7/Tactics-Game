@@ -1,6 +1,6 @@
 /*** Módulos ***/
 
-import * as m from '../main.js';
+import * as m from '../modules.js';
 
 /*** Identificadores ***/
 
@@ -19,7 +19,7 @@ export var assets = {
 export function init() {
   // Validação do áudio
   if( !me.device.sound ) return console.warn( 'User device does not support audio.' );
-  if( !me.audio.init( 'mp3' ) ) return console.error( 'Browser does not support any audio format available from this game.' );
+  if( !me.audio.init( 'mp3' ) ) return alert( "To listen the game's soundtracks, you must play it in a browser that supports .mp3 files." );
 
   // Endereço base
   me.loader.setBaseURL( 'audio', m.data.game.url + 'assets/audio/' );
