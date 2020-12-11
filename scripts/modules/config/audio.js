@@ -4,7 +4,7 @@ import * as m from '../../modules.js';
 
 /*** Identificadores ***/
 
-// Arquivos de Aúdio
+// Arquivos de áudio
 export var assets = {
   soundTracks: [
     { name: 'the-sea-captain-and-the-mermaid', type: 'audio', src: 'sound-tracks/opening/' }
@@ -14,7 +14,7 @@ export var assets = {
   ]
 }
 
-// Música da Tela de Abertura
+// Música da tela de abertura
 export var openingTrack = assets.soundTracks[0].name;
 
 // Define se áudio foi carregado com sucesso
@@ -41,7 +41,7 @@ export function playOpeningTrack() {
   // Validação da função
   if( !tracksLoaded ) return;
 
-  me.audio.play( openingTrack, false, () => setTimeout( playOpeningTrack, 1000 * 60 ) );
+  // if( me.state.isCurrent( me.state.MENU ) ) me.audio.play( openingTrack, false, () => setTimeout( playOpeningTrack, 1000 * 60 ) );
 }
 
 // Encerra música da tela de abertura

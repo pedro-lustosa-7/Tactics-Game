@@ -3,7 +3,8 @@
 // Configurações
 export * as data from './modules/config/data.js';
 export * as video from './modules/config/video.js';
+export * as images from './modules/config/images.js';
 export * as audio from './modules/config/audio.js';
 
 // Telas
-export { screenOpening } from './modules/screens/screen-opening.js';
+export { OpeningScreen } from './modules/screens/opening-screen.js';

@@ -4,8 +4,9 @@ import * as m from '../../modules.js';
 
 /*** Identificadores ***/
 
-export var screenOpening = me.Stage.extend( {
+export var OpeningScreen = me.Stage.extend( {
   onResetEvent: function() {
+    me.game.world.addChild( m.images.openingBackground, -1 );
     m.audio.playOpeningTrack();
   },
   onDestroyEvent: function() {
