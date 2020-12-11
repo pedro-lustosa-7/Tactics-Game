@@ -5,15 +5,18 @@ import * as m from './modules.js';
 /*** Função de Iniciação ***/
 
 me.device.onReady( function() {
-  /*** Identificadores ***/
+  // Iniciação da tela de renderização
+  if( !m.video.init() ) return;
 
-  m.video.init();
+  // Iniciação do áudio
+  m.audio.init();
+  if( !m.audio.tracksLoaded ) m.audio.assets.soundTracks = [];
+  if( !m.audio.effectsLoaded ) m.audio.assets.soundEffects = [];
 
-  var audioAssets = m.audio.init() ? m.audio.assets : false;
+  // Carregamento dos recursos
+  me.loader.preload(
+    [ ...m.audio.assets.soundTracks, ...m.audio.assets.soundEffects ],
+    me.state.set.bind( me.state, me.state.MENU, new m.screenOpening(), true )
+  );
 
-  me.loader.preload( [ ...audioAssets.soundTracks, ...audioAssets.soundEffects ], initGame );
-
-  function initGame() {
-    if( audioAssets ) m.audio.playIntroTrack();
-  }
 } );
