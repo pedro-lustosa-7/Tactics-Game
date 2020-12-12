@@ -26,14 +26,25 @@ export var tracksLoaded = false,
 // Carrega áudio
 export function init() {
   // Validação do áudio
-  if( !me.device.sound ) return console.warn( 'User device does not support audio.' );
-  if( !me.audio.init( 'mp3' ) ) return alert( "To listen the game's audio, you must play it in a browser that supports .mp3 files." );
+  invalid_audio: {
+    validate_audio: {
+      if( !me.device.sound ) {
+        console.warn( 'User device does not support audio.' );
+        break validate_audio;
+      }
+      if( !me.audio.init( 'mp3' ) ) {
+        alert( "To listen the game's audio, you must play it in a browser that supports .mp3 files." );
+        break validate_audio;
+      }
+      tracksLoaded = effectsLoaded = true;
+      break invalid_audio;
+    }
+    if( !tracksLoaded ) m.audio.assets.soundTracks = [];
+    if( !effectsLoaded ) m.audio.assets.soundEffects = [];
+  }
 
   // Endereço base
   me.loader.setBaseURL( 'audio', m.data.game.url + 'assets/audio/' );
-
-  // Áudio iniciado com sucesso
-  return tracksLoaded = effectsLoaded = true;
 }
 
 // Toca música da tela de abertura
@@ -41,7 +52,8 @@ export function playOpeningTrack() {
   // Validação da função
   if( !tracksLoaded ) return;
 
-  // if( me.state.isCurrent( me.state.MENU ) ) me.audio.play( openingTrack, false, () => setTimeout( playOpeningTrack, 1000 * 60 ) );
+  // Alterna entre música da tela de abertura e 1 minuto de silêncio
+  if( me.state.isCurrent( me.state.MENU ) ) me.audio.play( openingTrack, false, () => setTimeout( playOpeningTrack, 1000 * 60 ) );
 }
 
 // Encerra música da tela de abertura
@@ -49,5 +61,6 @@ export function stopOpeningTrack() {
   // Validação da função
   if( !tracksLoaded ) return;
 
+  // Encerra áudio
   me.audio.stop( openingTrack );
 }

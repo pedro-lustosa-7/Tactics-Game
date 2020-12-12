@@ -14,8 +14,8 @@ export var config = {
 // Carrega tela de renderização
 export function init() {
   // Inicialização e validação do vídeo
-  if( !me.video.init( 1920, 1080, config ) ) return alert( "To play this game, you must be in a browser that supports WebGL." );
-
-  // Vídeo iniciado com sucesso
-  return true;
+  if( !me.video.init( 1920, 1080, config ) ) {
+    alert( 'To play this game, you must be in a browser that supports WebGL.' );
+    throw new Error( 'User-agent lacks support for WebGL.' );
+  }
 }

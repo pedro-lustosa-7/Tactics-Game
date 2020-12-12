@@ -6,27 +6,24 @@ import * as m from '../../modules.js';
 
 // Arquivos de imagens
 export var assets = {
-  backgrounds: [
-    { name: 'opening-background', type: 'image', src: 'backgrounds/opening-background.jpg' }
+  spriteSheets: [
+    { name: 'sprite-sheet-01', type: 'image', src: 'sprite-sheet-01.png' }
   ]
 }
 
 // Imagem da tela de abertura
-export var openingBackground;
+export var openingBackground = ( texture ) => openingBackground = texture.createSpriteFromName( 'opening-background' );
 
 /*** Funções ***/
 
 // Define caminho base das imagens
 export function init() {
   // Endereço base
-  me.loader.setBaseURL( 'image', m.data.game.url + 'assets/images/' );
-
-  // Imagens iniciadas com sucesso
-  return true;
+  me.loader.setBaseURL( 'image', m.data.game.url + 'assets/images/sprite-sheets/' );
 }
 
-export function setObjects() {
-  openingBackground = new me.Sprite( 0, 0,
-    { image: me.loader.getImage( assets.backgrounds[0].name ), name: 'openingBackground', z: -1 }
-  );
+// Atribui valores a identificadores de imagens funcionais
+export function assignValues() {
+  var spriteSheet = new me.video.renderer.Texture( me.loader.getJSON( 'sprite-sheet-01' ) );
+  openingBackground( spriteSheet );
 }

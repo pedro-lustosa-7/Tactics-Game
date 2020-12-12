@@ -1,0 +1,20 @@
+{"frames": [
+
+{
+	"filename": "opening-background",
+	"frame": {"x":0,"y":0,"w":1920,"h":1080},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":1920,"h":1080},
+	"sourceSize": {"w":1920,"h":1080}
+}],
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "sprite-sheet-01.png",
+	"format": "RGBA8888",
+	"size": {"w":2048,"h":2048},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:fefe23679e3ac324e16fd4829e3e7175:667bf99f9c6aee3574763b534bcb0c00:98c27874fe65ac01a3418763ebdf3a3b$"
+}
+}
