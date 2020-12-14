@@ -4,10 +4,13 @@ import * as m from '../../modules.js';
 
 /*** Identificadores ***/
 
+// Endereço base de imagens
+var baseDir = m.data.game.url + 'assets/images/sprite-sheets/';
+
 // Arquivos de imagens
 export var assets = {
   spriteSheets: [
-    { name: 'sprite-sheet-01', type: 'image', src: 'sprite-sheet-01.png' }
+    { name: 'sprite-sheet-01', type: 'image', src: baseDir + 'sprite-sheet-01.png' }
   ]
 }
 
@@ -16,13 +19,7 @@ export var openingBackground = ( texture ) => openingBackground = texture.create
 
 /*** Funções ***/
 
-// Define caminho base das imagens
-export function init() {
-  // Endereço base
-  me.loader.setBaseURL( 'image', m.data.game.url + 'assets/images/sprite-sheets/' );
-}
-
-// Atribui valores a identificadores de imagens funcionais
+// Atribui valores a identificadores funcionais de imagens
 export function assignValues() {
   var spriteSheet = new me.video.renderer.Texture( me.loader.getJSON( 'sprite-sheet-01' ) );
   openingBackground( spriteSheet );

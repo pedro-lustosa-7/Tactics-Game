@@ -8,10 +8,10 @@
     <title>Tactics Card Game</title>
 
     <!-- Favicons -->
-    <link rel="apple-touch-icon" href="assets/images/icons/favicons/favicon-256.jpg" type="image/jpeg" sizes="256x256">
-    <link rel="icon" href="assets/images/icons/favicons/favicon-128.jpg" type="image/jpeg" sizes="128x128">
-    <link rel="icon" href="assets/images/icons/favicons/favicon-32.jpg" type="image/jpeg" sizes="32x32">
-    <link rel="icon" href="assets/images/icons/favicons/favicon-16.jpg" type="image/jpeg" sizes="16x16">
+    <link rel="apple-touch-icon" href="../assets/images/icons/favicons/favicon-256.jpg" type="image/jpeg" sizes="256x256">
+    <link rel="icon" href="../assets/images/icons/favicons/favicon-128.jpg" type="image/jpeg" sizes="128x128">
+    <link rel="icon" href="../assets/images/icons/favicons/favicon-32.jpg" type="image/jpeg" sizes="32x32">
+    <link rel="icon" href="../assets/images/icons/favicons/favicon-16.jpg" type="image/jpeg" sizes="16x16">
 
     <!-- Folhas de Estilo -->
     <link href="styles/tactics.css" rel="stylesheet">

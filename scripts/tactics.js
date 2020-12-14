@@ -6,22 +6,19 @@ import * as m from './modules.js';
 
 me.device.onReady( function() {
   // Iniciação de recursos
-  for( let asset of [ m.video, m.images, m.audio, m.json ] ) asset['init']();
+  for( let asset of [ m.video, m.audio, m.json ] ) asset['init']();
 
   // Carregamento de recursos
   me.loader.preload(
-    [ ...m.images.assets.spriteSheets,
+    [ ...m.images.assets.spriteSheets, ...m.fonts.assets.sourceSansPro,
       ...m.audio.assets.soundTracks, ...m.audio.assets.soundEffects,
       ...m.json.assets.spriteSheets ],
-    assignValues
+    setStates
   );
 
-  // Define valores de identificadores
-  function assignValues() {
-    // Valores de imagens
-    m.images.assignValues();
-
-    // Valores de estados
+  // Define os estados do jogo, e transita para o de abertura
+  function setStates() {
+    // Valores dos estados
     me.state.set( me.state.MENU, new m.OpeningScreen() );
 
     // Transição para tela de abertura
