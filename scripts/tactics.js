@@ -13,8 +13,14 @@ me.device.onReady( function() {
     [ ...m.images.assets.spriteSheets, ...m.fonts.assets.sourceSansPro,
       ...m.audio.assets.soundTracks, ...m.audio.assets.soundEffects,
       ...m.json.assets.spriteSheets ],
-    setStates
+    setIdentifiers
   );
+
+  // Atribui valores a identificadores previamente declarados
+  function setIdentifiers() {
+    m.images.loadTextures();
+    return setStates();
+  }
 
   // Define os estados do jogo, e transita para o de abertura
   function setStates() {
