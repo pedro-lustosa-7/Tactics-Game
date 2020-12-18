@@ -17,12 +17,12 @@
     <link href="styles/tactics.css" rel="stylesheet">
 
     <!-- Scripts -->
-    <script src='https://cdn.jsdelivr.net/npm/melonjs@8.0/dist/melonjs.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/pixi.js/5.3.5/pixi.min.js'></script>
     <script src='scripts/tactics.js' type='module'></script>
   </head>
   <body id="tactics">
-    <div id="game-screen" class="screen">
+    <canvas id="game-screen" class="screen">
 
-    </div>
+    </canvas>
   </body>
 </html>

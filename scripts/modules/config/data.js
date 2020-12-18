@@ -1,5 +1,12 @@
+/*** Módulos ***/
+
+import * as m from '../../modules.js';
+
 /*** Identificadores ***/
 
-export var game = {
-  name: 'Tactics Card Game', url: 'http://www.tactics.local/game/'
-}
+// Base
+export var data = {
+  creators: {
+    coders: [ 'Pedro Lustosa' ]
+  }
+};

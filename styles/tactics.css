@@ -1,3 +1,5 @@
-#tactics { padding: 0; margin: 0; background-color: black; overflow: hidden }
+#tactics
+  { padding: 0; margin: 0; background-color: black; overflow: hidden }
 
-#tactics > .screen { display: flex; justify-content: center }
+#tactics > .screen
+  { display: flex; justify-content: center }

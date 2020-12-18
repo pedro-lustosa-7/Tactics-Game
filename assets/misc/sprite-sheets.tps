@@ -26,13 +26,13 @@
             </struct>
         </array>
         <key>allowRotation</key>
-        <false/>
+        <true/>
         <key>shapeDebug</key>
         <false/>
         <key>dpi</key>
         <uint>72</uint>
         <key>dataFormat</key>
-        <string>melonjs</string>
+        <string>pixijs4</string>
         <key>textureFileName</key>
         <filename>../images/sprite-sheets/sprite-sheet-01.png</filename>
         <key>flipPVR</key>
@@ -175,13 +175,13 @@
             <key>heuristicMask</key>
             <false/>
             <key>defaultPivotPoint</key>
-            <point_f>0.5,0.5</point_f>
+            <point_f>0,0</point_f>
             <key>writePivotPoints</key>
             <false/>
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
-            <key type="filename">../images/backgrounds/opening-background.jpg</key>
+            <key type="filename">../images/source/backgrounds/opening-background.jpg</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -199,14 +199,16 @@
         </map>
         <key>fileList</key>
         <array>
-            <filename>../images/backgrounds</filename>
+            <filename>../images/source/backgrounds/opening-background.jpg</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>
         <key>replaceList</key>
         <array/>
         <key>ignoredWarnings</key>
-        <array/>
+        <array>
+            <string>try-pro-features</string>
+        </array>
         <key>commonDivisorX</key>
         <uint>1</uint>
         <key>commonDivisorY</key>

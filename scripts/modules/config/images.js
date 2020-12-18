@@ -4,16 +4,17 @@ import * as m from '../../modules.js';
 
 /*** Identificadores ***/
 
-// Endereço base de imagens
-var baseDir = m.data.game.url + 'assets/images/sprite-sheets/';
-
-// Arquivos de imagens
-export var assets = {
-  spriteSheets: [
-    { name: 'sprite-sheet-01', type: 'image', src: baseDir + 'sprite-sheet-01.png' }
-  ],
-  textures: []
+// Base
+export var images = {
+  // Arquivos de imagens
+  assets: {
+    spriteSheets: [
+      { name: 'sprite-sheet-01', type: 'image', src: baseDir + 'sprite-sheet-01.png' }
+    ],
+    textures: []
+  }
 }
+
 
 /*** Funções ***/
 
