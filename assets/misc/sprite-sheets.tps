@@ -34,7 +34,7 @@
         <key>dataFormat</key>
         <string>pixijs4</string>
         <key>textureFileName</key>
-        <filename>../images/sprite-sheets/sprite-sheet-01.png</filename>
+        <filename>../images/sprite-sheets/sprite-sheet-1.png</filename>
         <key>flipPVR</key>
         <false/>
         <key>pvrCompressionQuality</key>
@@ -132,7 +132,7 @@
             <key>data</key>
             <struct type="DataFile">
                 <key>name</key>
-                <filename>../json/sprite-sheets/sprite-sheet-01.json</filename>
+                <filename>../images/sprite-sheets/sprite-sheet-1.json</filename>
             </struct>
         </map>
         <key>multiPack</key>

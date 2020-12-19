@@ -9,6 +9,9 @@ import * as m from './modules.js';
   m.view.init();
 
   // Carregamento de recursos
+  PIXI.Loader.shared.add( [ ...m.assets.textureAtlases ] ).load( function() {
+    m.data.pixi.stage.addChild( m.assets.sprites.find( sprite => name = 'opening-background' ) );
+  } );
 
 
   // Atribui valores a identificadores previamente declarados

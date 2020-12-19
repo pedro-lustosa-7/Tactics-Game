@@ -11,10 +11,10 @@
 "meta": {
 	"app": "https://www.codeandweb.com/texturepacker",
 	"version": "1.0",
-	"image": "sprite-sheet-01.png",
+	"image": "sprite-sheet-1.png",
 	"format": "RGBA8888",
 	"size": {"w":2048,"h":2048},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:7a940121ceff2df49dc0d1f5c05a5693:9f5169768ee426687d9f82958ce79aa1:98c27874fe65ac01a3418763ebdf3a3b$"
+	"smartupdate": "$TexturePacker:SmartUpdate:a319abc45ffec3263172d92cb7572eb7:9f5169768ee426687d9f82958ce79aa1:67115edbc7072cade9f01c626228bbac$"
 }
 }

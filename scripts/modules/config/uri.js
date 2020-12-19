@@ -11,7 +11,7 @@ export var uri = {
 
 // Game
 Object.defineProperties( uri.game, {
-  images: {
+  textureAtlases: {
     value: uri.game.root + 'assets/images/sprite-sheets/',
     enumerable: true
   }

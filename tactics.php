@@ -17,7 +17,7 @@
     <link href="styles/tactics.css" rel="stylesheet">
 
     <!-- Scripts -->
-    <script src='https://cdnjs.cloudflare.com/ajax/libs/pixi.js/5.3.5/pixi.min.js'></script>
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/pixi.js/5.3.5/pixi.js'></script>
     <script src='scripts/tactics.js' type='module'></script>
   </head>
   <body id="tactics">
