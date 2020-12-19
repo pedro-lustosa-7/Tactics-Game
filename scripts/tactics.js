@@ -10,7 +10,7 @@ import * as m from './modules.js';
 
   // Carregamento de recursos
   PIXI.Loader.shared.add( [ ...m.assets.textureAtlases ] ).load( function() {
-    m.data.pixi.stage.addChild( m.assets.sprites.find( sprite => name = 'opening-background' ) );
+    m.screens.init();
   } );
 
 

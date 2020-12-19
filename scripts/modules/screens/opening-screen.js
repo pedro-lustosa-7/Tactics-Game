@@ -4,34 +4,42 @@ import * as m from '../../modules.js';
 
 /*** Identificadores ***/
 
-export var OpeningScreen = me.Stage.extend( {
-  // Iniciação do estado
-  init: function() {
-    // Invoca superconstrutor
-    this._super( me.Stage, 'init' );
+// Base
+export const OpeningScreen = new PIXI.Container();
 
-    // Atribui valores a identificadores
-    this.background = m.images.setOpeningBackground();
-    this.font = new me.BitmapText( 0, 0, { font: 'source-sans-pro-38r', fillStyle: 'white' } );
+// Propriedades iniciais
+Object.defineProperties( OpeningScreen, {
+  // Nome do contedor
+  name: {
+    value: 'opening-screen', enumerable: true
   },
-  // Transição para dentro do estado
-  onResetEvent: function() {
-    // Adição do plano de fundo
-    me.game.world.addChild( this.background, -1 );
+  // Sinaliza se deve ou não chamar seu método init
+  initialized: {
+    value: false, writable: true, enumerable: true
+  },
+  // A ser chamado quando for usado pela primeira vez
+  init: {
+    value: function() {
+      // Identificadores
+      this.background = m.assets.sprites.find( sprite => sprite.name == 'opening-background' );
 
-    // Adição do texto do menu
-    this.font.draw( me.video.renderer, 'Tutorial', 40, 250 );
-    this.font.draw( me.video.renderer, 'Jogar', 40, 300 );
-    this.font.draw( me.video.renderer, 'Baralhos', 40, 350 );
-    this.font.draw( me.video.renderer, 'Configurações', 40, 400 );
+      // Hierarquia da tela
+      this.addChild( this.background );
+    },
+    enumerable: true
+  },
+  // A ser chamado quando se transitar para dentro da tela
+  enter: {
+    value: function() {
 
-    // Adição da música
-    m.audio.playOpeningTrack();
+    },
+    enumerable: true
   },
-  draw: function() {
-  },
-  // Transição para fora do estado
-  onDestroyEvent: function() {
-    m.audio.stopOpeningTrack();
+  // A ser chamado quando se transitar para fora da tela
+  leave: {
+    value: function() {
+
+    },
+    enumerable: true
   }
-} );
+} )

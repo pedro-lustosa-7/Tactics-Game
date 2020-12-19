@@ -5,8 +5,14 @@ import * as m from '../../modules.js';
 /*** Identificadores ***/
 
 // Base
-export var data = {
+export const data = {};
+
+// Propriedades iniciais
+Object.defineProperties( data, {
   creators: {
-    coders: [ 'Pedro Lustosa' ]
+    value: {
+      coders: [ 'Pedro Lustosa' ]
+    },
+    enumerable: true
   }
-};
+} );

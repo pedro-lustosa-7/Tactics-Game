@@ -9,4 +9,5 @@ export { assets } from './modules/config/assets.js';
 // export * as fonts from './modules/config/fonts.js';
 
 // Telas
-// export { OpeningScreen } from './modules/screens/opening-screen.js';
+export { screens } from './modules/screens/screens.js';
+export { OpeningScreen } from './modules/screens/opening-screen.js';
