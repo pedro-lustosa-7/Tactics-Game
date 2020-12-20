@@ -5,18 +5,12 @@ import * as m from './modules.js';
 /*** Função de Iniciação ***/
 
 ( function () {
-  // Iniciação de recursos
+  // Iniciação do canvas
   m.view.init();
 
-  // Carregamento de recursos
-  PIXI.Loader.shared.add( [ ...m.assets.textureAtlases ] ).load( function() {
-    m.screens.init();
-  } );
+  // Renderiza primeira tela
+  m.screens.init();
 
-
-  // Atribui valores a identificadores previamente declarados
-
-
-  // Configurações dependentes do ambiente do código
+  // Concede acesso ao Pixi do jogo em ambiente de desenvolvimento
   if( true ) window.pixi = m.data.pixi;
 } )();

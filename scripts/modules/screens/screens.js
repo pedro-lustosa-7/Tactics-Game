@@ -17,11 +17,10 @@ Object.defineProperties( screens, {
   init: {
     value: function() {
       // Identificadores
-      var firstScreen = m.OpeningScreen;
+      var firstScreen = m.LoadingScreen;
 
       // Transita para tela inicial
       firstScreen.init();
-      firstScreen.enter();
       m.data.pixi.stage.addChild( firstScreen );
 
       // Captura da tela inicial

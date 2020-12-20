@@ -14,5 +14,11 @@ Object.defineProperties( data, {
       coders: [ 'Pedro Lustosa' ]
     },
     enumerable: true
+  },
+  fonts: {
+    value: {
+      defaultFamily: 'Source Sans Pro', defaultPadding: 2
+    },
+    enumerable: true
   }
 } );

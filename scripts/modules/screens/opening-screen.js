@@ -21,27 +21,33 @@ Object.defineProperties( OpeningScreen, {
   init: {
     value: function() {
       // Componentes da tela
-      this.background = m.assets.sprites.find( sprite => sprite.name == 'opening-background' );
-      this.menuContainer = new PIXI.Container();
+      var background = this.background = m.assets.sprites.find( sprite => sprite.name == 'opening-background' ),
+          menuContainer = this.menuContainer = new PIXI.Container();
 
       // Definição do texto
       var menuOptions = [ 'Tutorial', 'Jogar', 'Baralhos', 'Configurações' ],
           menuTextStyle = new PIXI.TextStyle( {
-        fontFamily: 'Source Sans Pro', fontSize: 38, padding: 4, fill: 'white', dropShadow: true, dropShadowBlur: 3, dropShadowDistance: 4
-      } );
+            fontFamily: m.data.fonts.defaultFamily, fontSize: 38, padding: m.data.fonts.defaultPadding, fill: 'white', dropShadow: true, dropShadowBlur: 3,
+            dropShadowDistance: 4
+          } );
 
-      for( let i = 0, margin = 0; i < menuOptions.length; i++, margin += 20 + menuTextStyle.fontSize ) {
+      for( let i = 0, marginTop = 0; i < menuOptions.length; i++ ) {
         let option = new PIXI.Text( menuOptions[i], menuTextStyle );
-        option.y = margin;
 
-        this.menuContainer.addChild( option );
+        option.y = marginTop;
+        marginTop += option.height + 20;
+
+        menuContainer.addChild( option );
       }
 
-      // Posicionamento dos componentes
-      this.menuContainer.position.set( 40, window.innerHeight * .25 );
-
       // Hierarquia da tela
-      this.addChild( this.background, this.menuContainer );
+      this.addChild( background, menuContainer );
+
+      // Posicionamento dos componentes
+      menuContainer.position.set( 40, window.innerHeight * .25 );
+
+      // Objeto agora iniciado
+      return this.initialized = true;
     },
     enumerable: true
   },

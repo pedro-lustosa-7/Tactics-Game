@@ -9,4 +9,5 @@ export { assets } from './modules/config/assets.js';
 
 // Telas
 export { screens } from './modules/screens/screens.js';
+export { LoadingScreen } from './modules/screens/loading-screen.js';
 export { OpeningScreen } from './modules/screens/opening-screen.js';
