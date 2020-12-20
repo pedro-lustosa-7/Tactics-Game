@@ -15,12 +15,13 @@
 
     <!-- Folhas de Estilo -->
     <link href="styles/tactics.css" rel="stylesheet">
+    <link href="styles/fonts.css" rel="stylesheet">
 
     <!-- Scripts -->
     <script src='https://cdnjs.cloudflare.com/ajax/libs/pixi.js/5.3.5/pixi.js'></script>
     <script src='scripts/tactics.js' type='module'></script>
   </head>
-  <body id="tactics">
+  <body id="tactics" style="font-family: 'Source Sans Pro'">
     <canvas id="game-screen" class="screen">
 
     </canvas>
