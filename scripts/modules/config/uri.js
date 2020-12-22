@@ -4,7 +4,7 @@ import * as m from '../../modules.js';
 
 /*** Identificadores ***/
 
-// Base
+// Base do módulo
 export const uri = {};
 
 // Propriedades iniciais

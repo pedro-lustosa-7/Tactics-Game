@@ -22,8 +22,32 @@
     <script src='scripts/tactics.js' type='module'></script>
   </head>
   <body id="tactics" style="font-family: 'Source Sans Pro'">
+    <!-- Tela de Renderização -->
     <canvas id="game-screen" class="screen">
 
     </canvas>
+    <!-- Trilha sonora -->
+    <?
+      # Identificadores
+      $audio_path = [ 'tracks' => 'assets/audio/sound-tracks/', 'effects' => 'assets/audio/sound-effects/' ];
+      $audio_tracks = [
+        [ 'name' => $audio_path['tracks'] . 'opening/the-sea-captain-and-the-mermaid.mp3', 'order' => -1 ]
+      ];
+      $audio_effects = [
+
+      ];
+
+      # Define ordem dos áudios, e os prepara para inserção
+      $audio_array = array_merge( $audio_tracks, $audio_effects );
+      usort( $audio_array, fn( $a, $b ) => $a['order'] ?? 0 < $b['order'] ?? 0 );
+
+      # Inserção do áudio
+      foreach( $audio_array as $audio_info ):
+        $audio = $audio_info['name'];
+        $type = in_array( $audio_info, $audio_tracks ) ? 'track' : 'effect';
+
+        echo "<audio data-name='". pathinfo( $audio, PATHINFO_FILENAME ) . "' data-type='$type' src='$audio' preload='none'></audio>";
+      endforeach;
+    ?>
   </body>
 </html>

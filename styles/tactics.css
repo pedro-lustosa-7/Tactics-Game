@@ -3,3 +3,6 @@
 
 #tactics > .screen
   { display: flex; justify-content: center }
+
+#tactics audio
+  { display: none }

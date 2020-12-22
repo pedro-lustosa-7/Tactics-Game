@@ -4,14 +4,24 @@ import * as m from '../../modules.js';
 
 /*** Identificadores ***/
 
-// Base
+// Verifica se áudio deve ser carregado
+const loadAudio = ( function() {
+  var audioSample = document.querySelector( 'audio[data-type]' );
+
+  if( !audioSample.canPlayType( 'audio/mpeg' ) ) return alert( 'Para escutar o áudio deste jogo, é preciso o jogar em um navegador que suporte mp3.' );
+  if( true ) return false;
+
+  return true;
+} )();
+
+// Base do módulo
 export const assets = {};
 
 // Propriedades iniciais
 Object.defineProperties( assets, {
   // Atlas de texturas
   textureAtlases: {
-    value: ( function() {
+    value: ( function () {
       var textureAtlases = [];
       for( let i = 1, textureAtlas = {}; i <= 1; i++ ) {
         textureAtlas.name = `sprite-sheet-${i}`;
@@ -26,12 +36,34 @@ Object.defineProperties( assets, {
   // Sprites
   sprites: {
     value: [], enumerable: true
+  },
+  // Áudios
+  audios: {
+    value: {}, enumerable: true
+  }
+} );
+
+// Propriedades de audios
+Object.defineProperties( assets.audios, {
+  soundTracks: {
+    value: ( function () {
+      if( !loadAudio ) return [];
+      return Array.from( document.querySelectorAll( 'audio[data-type="track"]' ) );
+    } )(),
+    enumerable: true
+  },
+  soundEffects: {
+    value: ( function () {
+      if( !loadAudio ) return [];
+      return Array.from( document.querySelectorAll( 'audio[data-type="effect"]' ) );
+    } )(),
+    enumerable: true
   }
 } );
 
 /*** Funções ***/
 
-// Definição de sprites
+// Define sprites
 function setSprites( resource ) {
   var textures = resource.textures;
 

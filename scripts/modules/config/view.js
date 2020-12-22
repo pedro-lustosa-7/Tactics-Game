@@ -4,7 +4,7 @@ import * as m from '../../modules.js';
 
 /*** Identificadores ***/
 
-// Base
+// Base do módulo
 export const view = {};
 
 // Propriedades iniciais
@@ -18,7 +18,7 @@ Object.defineProperties( view, {
     value: function() {
       // Validação da função
       if( !PIXI.utils.isWebGLSupported() ) {
-        alert( 'To play this game, you must be in a browser that supports WebGL.' );
+        alert( 'Para jogar este jogo, é preciso o acessar por um navegador que suporte WebGL.' );
         throw new Error( 'User-agent lacks support for WebGL.' );
       }
 

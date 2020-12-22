@@ -4,7 +4,7 @@ import * as m from '../../modules.js';
 
 /*** Identificadores ***/
 
-// Base
+// Base do módulo
 export const screens = {};
 
 // Propriedades iniciais
@@ -41,12 +41,12 @@ Object.defineProperties( screens, {
       this.current.leave();
       m.data.pixi.stage.removeChild( this.current );
 
+      // Atualiza tela atual
+      this.current = newScreen;
+
       // Entra na nova tela
       newScreen.enter();
       m.data.pixi.stage.addChild( newScreen );
-
-      // Atualiza tela atual
-      this.current = newScreen;
     },
     enumerable: true
   }
