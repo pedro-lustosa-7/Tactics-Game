@@ -5,19 +5,10 @@ import * as m from '../../modules.js';
 /*** Identificadores ***/
 
 // Base do módulo
-export const LoadingScreen = new PIXI.Container();
+export const loadingScreen = new m.GameScreen( 'loading-screen' );
 
 // Propriedades iniciais
-Object.defineProperties( LoadingScreen, {
-  // Nome do contedor
-  name: {
-    value: 'loading-screen', enumerable: true
-  },
-  // Sinaliza se deve ou não chamar seu método init
-  initialized: {
-    value: false, writable: true, enumerable: true
-  },
-  // A ser chamado quando for usado pela primeira vez
+Object.defineProperties( loadingScreen, {
   init: {
     value: function () {
       // Componentes da tela
@@ -37,7 +28,7 @@ Object.defineProperties( LoadingScreen, {
           } ),
           startText = new PIXI.Text( 'Iniciar', startTextStyle );
       startText.alpha = .25;
-      startText.addListener( 'click', () => m.screens.change( m.OpeningScreen ) );
+      startText.addListener( 'click', () => m.GameScreen.change( m.openingScreen ) );
 
       // Hierarquia da tela
       textContainer.addChild( loadingText, loadingProgress, startText );
@@ -63,22 +54,8 @@ Object.defineProperties( LoadingScreen, {
         startText.alpha = 1;
       } );
 
-      // Objeto agora iniciado
-      return this.initialized = true;
-    },
-    enumerable: true
-  },
-  // A ser chamado quando se transitar para dentro da tela
-  enter: {
-    value: function () {
-
-    },
-    enumerable: true
-  },
-  // A ser chamado quando se transitar para fora da tela
-  leave: {
-    value: function () {
-
+      // Chama init do protótipo
+      m.GameScreen.prototype.init.call( this );
     },
     enumerable: true
   }

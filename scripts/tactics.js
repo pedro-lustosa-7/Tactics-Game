@@ -9,7 +9,7 @@ import * as m from './modules.js';
   m.view.init();
 
   // Renderiza primeira tela
-  m.screens.init();
+  m.GameScreen.init();
 
   // Concede acesso ao Pixi do jogo em ambiente de desenvolvimento
   if( true ) window.pixi = m.data.pixi;

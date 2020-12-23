@@ -9,7 +9,7 @@ const loadAudio = ( function() {
   var audioSample = document.querySelector( 'audio[data-type]' );
 
   if( !audioSample.canPlayType( 'audio/mpeg' ) ) return alert( 'Para escutar o áudio deste jogo, é preciso o jogar em um navegador que suporte mp3.' );
-  if( true ) return false;
+  //if( true ) return false;
 
   return true;
 } )();
