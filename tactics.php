@@ -30,16 +30,18 @@
     <?
       # Identificadores
       $audio_path = [ 'tracks' => 'assets/audio/sound-tracks/', 'effects' => 'assets/audio/sound-effects/' ];
+      $audio_effects = [
+        [ 'name' => $audio_path['effects'] . 'click-1.mp3' ],
+        [ 'name' => $audio_path['effects'] . 'click-2.mp3' ],
+      ];
       $audio_tracks = [
         [ 'name' => $audio_path['tracks'] . 'opening/the-sea-captain-and-the-mermaid.mp3', 'order' => -1 ]
       ];
-      $audio_effects = [
 
-      ];
 
       # Define ordem dos áudios, e os prepara para inserção
       $audio_array = array_merge( $audio_tracks, $audio_effects );
-      usort( $audio_array, fn( $a, $b ) => $a['order'] ?? 0 < $b['order'] ?? 0 );
+      usort( $audio_array, fn( $a, $b ) => ( $a['order'] ?? 0 ) > ( $b['order'] ?? 0 ) );
 
       # Inserção do áudio
       foreach( $audio_array as $audio_info ):

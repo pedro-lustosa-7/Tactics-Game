@@ -9,7 +9,7 @@ const loadAudio = ( function() {
   var audioSample = document.querySelector( 'audio[data-type]' );
 
   if( !audioSample.canPlayType( 'audio/mpeg' ) ) return alert( 'Para escutar o áudio deste jogo, é preciso o jogar em um navegador que suporte mp3.' );
-  //if( true ) return false;
+  // if( true ) return false;
 
   return true;
 } )();
@@ -48,14 +48,18 @@ Object.defineProperties( assets.audios, {
   soundTracks: {
     value: ( function () {
       if( !loadAudio ) return [];
-      return Array.from( document.querySelectorAll( 'audio[data-type="track"]' ) );
+      var soundTracks = Array.from( document.querySelectorAll( 'audio[data-type="track"]' ) );
+      for( let soundTrack of soundTracks ) soundTrack.volume = .25;
+      return soundTracks;
     } )(),
     enumerable: true
   },
   soundEffects: {
     value: ( function () {
       if( !loadAudio ) return [];
-      return Array.from( document.querySelectorAll( 'audio[data-type="effect"]' ) );
+      var soundEffects = Array.from( document.querySelectorAll( 'audio[data-type="effect"]' ) );
+      for( let soundEffect of soundEffects ) soundEffect.volume = .1;
+      return soundEffects;
     } )(),
     enumerable: true
   }

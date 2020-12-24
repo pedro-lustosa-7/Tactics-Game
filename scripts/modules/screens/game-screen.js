@@ -72,8 +72,8 @@ GameScreen.prototype = Object.create( PIXI.Container.prototype, {
   init: {
     value: function () {
       // Eventos do aúdio
-      this.soundtrack?.addEventListener( 'canplaythrough', this.playSoundtrack.bind( this ) );
-      this.soundtrack?.addEventListener( 'ended', () => setTimeout( this.playSoundtrack.bind( this ), 60000 ) );
+      this.soundTrack?.addEventListener( 'canplaythrough', this.playSoundtrack.bind( this ) );
+      this.soundTrack?.addEventListener( 'ended', () => setTimeout( this.playSoundtrack.bind( this ), 60000 ) );
 
       // Objeto agora iniciado
       return this.initialized = true;
@@ -92,14 +92,14 @@ GameScreen.prototype = Object.create( PIXI.Container.prototype, {
   leave: {
     value: function () {
       // Encerra música da tela
-      if( this.soundtrack ) this.soundtrack.currentTime = this.soundtrack.duration - .01;
+      if( this.soundTrack ) this.soundTrack.currentTime = this.soundTrack.duration - .01;
     },
     writable: true, enumerable: true
   },
   // Controla execução da música da tela
   playSoundtrack: {
     value: function () {
-      if( this.soundtrack?.readyState >= 4 && m.GameScreen.current == this ) this.soundtrack.play();
+      if( this.soundTrack?.readyState >= 4 && m.GameScreen.current == this ) this.soundTrack.play();
     },
     writable: true, enumerable: true
   }

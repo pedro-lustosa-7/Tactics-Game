@@ -12,8 +12,8 @@ Object.defineProperties( loadingScreen, {
   init: {
     value: function () {
       // Componentes da tela
-      var textContainer = this.textContainer = new PIXI.Container(),
-          loader = this.loader = new PIXI.Loader();
+      var loader = this.loader = new PIXI.Loader(),
+          textContainer = this.textContainer = new PIXI.Container();
 
       // Definição do texto de carregamento
       var loadingTextStyle = new PIXI.TextStyle( {

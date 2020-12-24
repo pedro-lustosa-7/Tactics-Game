@@ -13,34 +13,120 @@ Object.defineProperties( openingScreen, {
     value: function () {
       // Componentes da tela
       var background = this.background = m.assets.sprites.find( sprite => sprite.name == 'opening-background' ),
-          menuContainer = this.menuContainer = new PIXI.Container(),
-          soundtrack = this.soundtrack = m.assets.audios.soundTracks.find( soundtrack => soundtrack.dataset.name == 'the-sea-captain-and-the-mermaid' );
+          soundTrack = this.soundTrack = m.assets.audios.soundTracks.find( soundTrack => soundTrack.dataset.name == 'the-sea-captain-and-the-mermaid' ),
+          nextMenuSound = m.assets.audios.soundEffects.find( soundEffect => soundEffect.dataset.name == 'click-1' ),
+          previousMenuSound = m.assets.audios.soundEffects.find( soundEffect => soundEffect.dataset.name == 'click-2' );
 
-      // Definição do texto
-      var menuOptions = [ 'Aprender', 'Jogar', 'Baralhos', 'Configurações' ],
-          menuTextStyle = new PIXI.TextStyle( {
-            fontFamily: m.data.fonts.defaultFamily, fontSize: 38, padding: m.data.fonts.defaultPadding, fill: 'white', dropShadow: true, dropShadowBlur: 3,
-            dropShadowDistance: 4
-          } );
+      // Definição dos menus
+      var menuContainers = this.menuContainers =
+        ( function () {
+          // Texto dos menus
+          var menuTexts = [ 'Aprender', 'Jogar', 'Baralhos', 'Configurações' ],
+              menuTextStyle = new PIXI.TextStyle( {
+                fontFamily: m.data.fonts.defaultFamily, fontSize: 38, padding: m.data.fonts.defaultPadding, fill: 'white', dropShadow: true, dropShadowBlur: 3,
+                dropShadowDistance: 4
+              } ),
+              menuContainers = [];
 
-      for( let i = 0, marginTop = 0; i < menuOptions.length; i++ ) {
-        let option = new PIXI.Text( menuOptions[i], menuTextStyle );
+          // Submenus
+          menuTexts[ 'Aprender' ] = [ 'Tutorial', 'Manual', 'Voltar' ];
+          menuTexts[ 'Baralhos' ] = [ 'Clássicos', 'Expandidos', 'Voltar' ];
+          menuTexts[ 'Configurações' ] = [ 'Jogabilidade', 'Busca de partidas', 'Áudio', 'Voltar' ];
 
-        option.buttonMode = option.interactive = true;
-        option.y = marginTop;
-        marginTop += option.height + 20;
+          // Geração dos elementos do menu
+          setMenuOptions( menuTexts );
 
-        menuContainer.addChild( option );
-      }
+          // Eventos de cada opção
+          for( let container of menuContainers ) {
+            let options = Array.from( container.children );
 
-      // Hierarquia da tela
-      this.addChild( background, menuContainer );
+            for( let option of options ) {
+              // Opções que levam a submenus
+              if( menuTexts[ option.text ] ) {
+                option.addListener( 'click', toNextMenu );
+                continue;
+              }
+              // Opções que levam a supermenus
+              if( option.text == 'Voltar' ) {
+                option.addListener( 'click', toPreviousMenu );
+                continue;
+              }
+              // Opções que realizam outras ações
+              option.addListener( 'click', () => nextMenuSound?.play() );
+            }
+          }
 
-      // Posicionamento dos componentes
-      menuContainer.position.set( 40, window.innerHeight * .25 );
+          // Captura dos menus
+          return menuContainers;
+
+          // Gera opções do menu
+          function setMenuOptions( texts ) {
+            var menuContainer = new PIXI.Container(),
+                marginTop = 0;
+
+            // Captura o texto da opção que levou ao menu atual
+            menuContainer.superOption = menuTexts.find( text => menuTexts[text] && menuTexts[text][0] == texts[0] );
+
+            // Gera opções e configura propriedades em comum entre elas
+            for( let key in texts ) {
+              let text = texts[key];
+
+              if( Array.isArray( text ) ) {
+                setMenuOptions( text );
+                continue;
+              }
+
+              let option = new PIXI.Text( text, menuTextStyle );
+
+              option.buttonMode = option.interactive = true;
+              option.y = marginTop;
+              marginTop += option.height + 20;
+
+              menuContainer.addChild( option );
+            }
+
+            menuContainer.position.set( 40, window.innerHeight * .25 );
+            menuContainers.push( menuContainer );
+          };
+
+          // Avança para um submenu
+          function toNextMenu() {
+            var subMenu = menuContainers.find( container => this.text == container.superOption );
+
+            nextMenuSound?.play();
+
+            openingScreen.removeChild( this.parent );
+            openingScreen.addChild( subMenu );
+          }
+          // Avança para um supermenu
+          function toPreviousMenu() {
+            var superMenu = menuContainers.find( container => Array.from( container.children ).some( option => option.text == this.parent.superOption ) );
+
+            previousMenuSound?.play();
+
+            openingScreen.removeChild( this.parent );
+            openingScreen.addChild( superMenu );
+          }
+        } )();
+
+      // Menu de opções mais anterior
+      menuContainers.root = this.menuContainers.find( menuContainer => !menuContainer.superOption );
+
+      // Adição do plano de fundo
+      this.addChild( background );
 
       // Chama init do protótipo
       m.GameScreen.prototype.init.call( this );
+    },
+    enumerable: true
+  },
+  enter: {
+    value: function () {
+      // Inseri menu de opções mais anterior
+      this.addChild( this.menuContainers.root );
+
+      // Chama enter do protótipo
+      m.GameScreen.prototype.enter.call( this );
     },
     enumerable: true
   }
