@@ -53,6 +53,12 @@ Object.defineProperties( openingScreen, {
               }
               // Opções que realizam outras ações
               option.addListener( 'click', () => nextMenuSound?.play() );
+
+              switch( option.text ) {
+                case 'Jogar':
+                  option.addListener( 'click', () => m.GameScreen.change( m.boardScreen ) );
+                  break;
+              }
             }
           }
 
@@ -85,7 +91,10 @@ Object.defineProperties( openingScreen, {
               menuContainer.addChild( option );
             }
 
-            menuContainer.position.set( 40, window.innerHeight * .25 );
+            // Configurações dos menus
+            menuContainer.position.set( 40, m.app.screen.height * .25 );
+            menuContainer.cacheAsBitmap = true;
+
             menuContainers.push( menuContainer );
           };
 
@@ -112,7 +121,9 @@ Object.defineProperties( openingScreen, {
       // Menu de opções mais anterior
       menuContainers.root = this.menuContainers.find( menuContainer => !menuContainer.superOption );
 
-      // Adição do plano de fundo
+      // Configurações do plano de fundo
+      background.width = m.app.screen.width;
+      background.height = m.app.screen.height;
       this.addChild( background );
 
       // Chama init do protótipo

@@ -37,7 +37,7 @@ Object.defineProperties( loadingScreen, {
       // Posicionamento dos componentes
       loadingProgress.x = loadingText.width + 15;
       startText.position.set( textContainer.width * .5 - startText.width * .5, loadingProgress.height + 15 );
-      textContainer.position.set( window.innerWidth * .5 - textContainer.width * .5, window.innerHeight * .5 - textContainer.height * .5 );
+      textContainer.position.set( m.app.screen.width * .5 - textContainer.width * .5, m.app.screen.height * .5 - textContainer.height * .5 );
 
       // Carregamento de aúdio
       for( let audioType in m.assets.audios ) {
