@@ -5,7 +5,7 @@ import * as m from '../../modules.js';
 /*** Identificadores ***/
 
 // Base do módulo
-export const loadingScreen = new m.GameScreen( 'loading-screen' );
+export const loadingScreen = new m.GameScreen( { name: 'loading-screen' } );
 
 // Propriedades iniciais
 Object.defineProperties( loadingScreen, {

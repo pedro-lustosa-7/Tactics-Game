@@ -5,12 +5,14 @@ import * as m from '../../modules.js';
 /*** Identificadores ***/
 
 // Base do módulo
-export const GameScreen = function ( name ) {
+export const GameScreen = function ( config ) {
   // Superconstrutor
   PIXI.Container.call( this );
 
-  // Propriedades de iniciação
-  this.name = name;
+  /* Propriedades de iniciação */
+
+  // Nome
+  if( !( this.name = config.name ) ) m.messages.error.falsyArgument( 'name' );
 }
 
 // Propriedades iniciais
@@ -63,6 +65,10 @@ GameScreen.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
   constructor: {
     value: GameScreen, enumerable: true
+  },
+  // Nome da tela
+  name: {
+    value: '', writable: true, enumerable: true
   },
   // Sinaliza se deve ou não chamar método init
   initialized: {
