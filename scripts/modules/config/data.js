@@ -1,24 +1,54 @@
-/*** Módulos ***/
-
+// Módulos
 import * as m from '../../modules.js';
 
-/*** Identificadores ***/
+// Identificadores
 
-// Base do módulo
+/// Base do módulo
 export const data = {};
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( data, {
   creators: {
-    value: {
-      coders: [ 'Pedro Lustosa' ]
-    },
-    enumerable: true
+    value: {}, enumerable: true
   },
   fonts: {
-    value: {
-      defaultFamily: 'Source Sans Pro', defaultPadding: 2
-    },
+    value: {}, enumerable: true
+  },
+  colors: {
+    value: {}, enumerable: true
+  }
+} );
+
+/// Propriedades de 'creators'
+Object.defineProperties( data.creators, {
+  coders: {
+    value: [ 'Pedro Lustosa' ],
+    enumerable: true
+  }
+} );
+
+/// Propriedades de 'fonts'
+Object.defineProperties( data.fonts, {
+  defaultFamily: {
+    value: 'Source Sans Pro', enumerable: true
+  },
+  defaultPadding: {
+    value: 2, enumerable: true
+  }
+} );
+
+/// Propriedades de 'colors'
+Object.defineProperties( data.colors, {
+  red: {
+    value: [
+      0xe61a1a /* hsl( 0deg, 80%, 50% ) */
+    ],
+    enumerable: true
+  },
+  green: {
+    value: [
+      0x19e619 /* hsl( 120deg, 80%, 50% ) */
+    ],
     enumerable: true
   }
 } );

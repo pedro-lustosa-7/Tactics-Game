@@ -1,10 +1,9 @@
-/*** Módulos ***/
-
+// Módulos
 import * as m from '../../modules.js';
 
-/*** Identificadores ***/
+// Identificadores
 
-// Verifica se áudio deve ser carregado
+/// Verifica se áudio deve ser carregado
 const loadAudio = ( function() {
   var audioSample = document.querySelector( 'audio[data-type]' );
 
@@ -14,10 +13,10 @@ const loadAudio = ( function() {
   return true;
 } )();
 
-// Base do módulo
+/// Base do módulo
 export const assets = {};
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( assets, {
   // Atlas de texturas
   textureAtlases: {
@@ -26,16 +25,11 @@ Object.defineProperties( assets, {
       for( let i = 1, textureAtlas = {}; i <= 1; i++ ) {
         textureAtlas.name = `sprite-sheet-${i}`;
         textureAtlas.url = m.uri.game.textureAtlases + textureAtlas.name + '.json';
-        textureAtlas.onComplete = setSprites;
         textureAtlases.push( textureAtlas );
       }
       return textureAtlases;
     } )(),
     enumerable: true
-  },
-  // Sprites
-  sprites: {
-    value: [], enumerable: true
   },
   // Áudios
   audios: {
@@ -43,7 +37,7 @@ Object.defineProperties( assets, {
   }
 } );
 
-// Propriedades de audios
+/// Propriedades de 'audios'
 Object.defineProperties( assets.audios, {
   soundTracks: {
     value: ( function () {
@@ -64,16 +58,3 @@ Object.defineProperties( assets.audios, {
     enumerable: true
   }
 } );
-
-/*** Funções ***/
-
-// Define sprites
-function setSprites( resource ) {
-  var textures = resource.textures;
-
-  for( let texture in textures ) {
-    let sprite = new PIXI.Sprite( textures[texture] );
-    sprite.name = texture;
-    assets.sprites.push( sprite );
-  }
-}

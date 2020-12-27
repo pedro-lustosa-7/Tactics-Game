@@ -1,14 +1,13 @@
-/*** Módulos ***/
-
+// Módulos
 import * as m from '../../../modules.js';
 
-/*** Identificadores ***/
+// Identificadores
 
-// Base do módulo
+/// Base do módulo
 export const FieldSlot = function ( config ) {
   // Superconstrutor
-  m.CardSlot.call( this, { name: config.name } );
-};
+  m.CardSlot.call( this, config );
+}
 
 // Propriedades iniciais
 Object.defineProperties( FieldSlot, {
@@ -27,13 +26,5 @@ FieldSlot.prototype = Object.create( m.CardSlot.prototype, {
   // Construtor
   constructor: {
     value: FieldSlot, enumerable: true
-  },
-  // Largura da casa
-  width: {
-    value: FieldSlot.width, enumerable: true
-  },
-  // Altura da casa
-  height: {
-    value: FieldSlot.height, enumerable: true
   }
 } );

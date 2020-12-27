@@ -1,20 +1,19 @@
-/*** Módulos ***/
-
+// Módulos
 import * as m from '../../modules.js';
 
-/*** Identificadores ***/
+// Identificadores
 
-// Base do módulo
+/// Base do módulo
 export const uri = {};
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( uri, {
   game: {
     value: { root: `${location.protocol}//${location.hostname}/game/` }, enumerable: true
   }
 } );
 
-// Propriedades de game
+/// Propriedades de 'game'
 Object.defineProperties( uri.game, {
   textureAtlases: {
     value: uri.game.root + 'assets/images/sprite-sheets/', enumerable: true

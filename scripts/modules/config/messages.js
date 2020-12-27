@@ -1,24 +1,23 @@
-/*** Módulos ***/
-
+// Módulos
 import * as m from '../../modules.js';
 
-/*** Identificadores ***/
+// Identificadores
 
-// Base do módulo
+/// Base do módulo
 export const messages = {};
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( messages, {
   error: {
     value: {}, enumerable: true
   }
 } );
 
-// Propriedades de error
+/// Propriedades de 'error'
 Object.defineProperties( messages.error, {
   falsyArgument: {
-    value: function ( argument ) {
-      throw new Error( `Argument "${argument}" cannot be falsy.` );
+    value: function ( argumentString ) {
+      throw new Error( `Arguments (${argumentString}) cannot be falsy.` );
     },
     enumerable: true
   }

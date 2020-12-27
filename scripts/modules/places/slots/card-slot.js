@@ -1,19 +1,34 @@
-/*** Módulos ***/
-
+// Módulos
 import * as m from '../../../modules.js';
 
-/*** Identificadores ***/
+// Identificadores
 
-// Base do módulo
+/// Base do módulo
 export const CardSlot = function ( config ) {
-  /* Propriedades de iniciação */
+  // Validação
+  if( [ config.name, config.width, config.height ].some( value => !value ) ) m.messages.error.falsyArgument( 'name, width, height' );
 
-  // Nome
-  if( !( this.name = config.name ) ) m.messages.error.falsyArgument( 'name' );
-};
+  // Superconstrutor
+  PIXI.Graphics.call( this );
 
-// Propriedades do protótipo
-Object.defineProperties( CardSlot.prototype, {
+  // Atribuição de propriedades
+
+  /// Por iteração
+  for( let configName of [ 'name', 'width', 'height' ] ) this[ configName ] = config[ configName ];
+
+  /// Corpo
+  if( typeof this.body == 'function' ) this.body = this.body();
+
+  /// Aparência
+  config.style ? this[ config.style ]() : this.styleHide();
+}
+
+/// Propriedades do protótipo
+CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {
+  // Construtor
+  constructor: {
+    value: CardSlot, enumerable: true
+  },
   // Nome da casa
   name: {
     value: '', writable: true, enumerable: true
@@ -26,12 +41,35 @@ Object.defineProperties( CardSlot.prototype, {
   height: {
     value: 0, writable: true, enumerable: true
   },
-  // Preenchimento da casa
-  fill: {
-    value: undefined, writable: true, enumerable: true
+  // Corpo da casa, quando vazia
+  body: {
+    value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] ), writable: true, enumerable: true
   },
-  // Borda da casa
-  border: {
-    value: undefined, writable: true, enumerable: true
+  // Deixa casa sem aparência
+  styleHide: {
+    value: function () {
+      this.lineStyle( 0 );
+      this.drawRect( 0, 0, this.width, this.height );
+      this.removeChild( this.body );
+    },
+    enumerable: true
+  },
+  // Deixa casa com aparência de estado inativo
+  styleInactive: {
+    value: function () {
+      this.lineStyle( 1, m.data.colors.red[ 0 ], 1 );
+      this.drawRect( 0, 0, this.width, this.height );
+      this.addChild( this.body );
+    },
+    enumerable: true
+  },
+  // Deixa casa com aparência de estado ativo
+  styleActive: {
+    value: function () {
+      this.lineStyle( 1, m.data.colors.green[ 0 ], 1 );
+      this.drawRect( 0, 0, this.width, this.height );
+      this.addChild( this.body );
+    },
+    enumerable: true
   }
 } );

@@ -1,35 +1,60 @@
-/*** Módulos ***/
-
+// Módulos
 import * as m from '../../../modules.js';
 
-/* Identificadores */
+// Identificadores
 
-// Base do módulo
+/// Base do módulo
 export const FieldGrid = function ( config ) {
-  /* Propriedades de iniciação */
-
-  // Nome
-  if( !( this.name = config.name ) ) m.messages.error.falsyArgument( 'name' );
-
-  // Paridade
+  // Validação
+  if( !config.name ) m.messages.error.falsyArgument( 'name' );
   if( ![ 'odd', 'even' ].includes( config.parity ) ) throw new Error( 'Argument "parity" must be "odd" or "even".' );
 
-  // Casas
-  this.slots =
-    ( function() {
-      var namePrefix = 'F' + ( config.parity == 'odd' ? '1' : '2' ),
-          fieldSlots = [];
+  // Superconstrutor
+  PIXI.Container.call( this );
 
-      for( let row = 1, charCode = 65; row <= FieldGrid.rows; row++, charCode++ ) {
-        for( let column = 1; column <= FieldGrid.columns; column++ ) {
-          fieldSlots.push( new m.FieldSlot( { name: namePrefix + '-' + String.fromCharCode( charCode ) + column } ) );
+  // Atribuição de propriedades
+
+  /// Por iteração
+  for( let configName of [ 'name', 'parity' ] ) this[ configName ] = config[ configName ];
+
+  /// Casas
+  this.slots =
+    ( function () {
+      var slotFields = [];
+
+      // Configurações da casa segundo paridade
+      switch( this.parity ) {
+        case 'odd':
+          var [ namePrefix, fromCharCode, toNextCharCode ] = [ 'F1', 66, (char) => --char ];
+          break;
+        case 'even':
+          var [ namePrefix, fromCharCode, toNextCharCode ] = [ 'F2', 65, (char) => ++char ];
+      }
+
+      // Criação e inserção das casas
+      for( let row = 1, charCode = fromCharCode; row <= this.rows; row++, charCode = toNextCharCode( charCode ) ) {
+        for( let column = 1; column <= this.columns; column++ ) {
+          // Gera casa
+          let slot = new m.CardSlot( {
+            name: namePrefix + '-' + String.fromCharCode( charCode ) + column, width: m.FieldSlot.width, height: m.FieldSlot.height, style: 'styleInactive'
+          } );
+
+          // Posicionamento da casa
+          slot.position.set(
+            slot.width * ( column - 1 ) + 39.6 * ( column - 1 ), slot.height * ( row - 1 ) + 15 * ( row - 1 )
+          );
+
+          // Inseri casa na grade e em seu arranjo
+          this.addChild( slot );
+          slotFields.push( slot );
         }
       }
-      return fieldSlots;
-    } )()
-};
+      // Captura das casas
+      return slotFields;
+    } ).call( this );
+}
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( FieldGrid, {
   // Fileiras da grade
   rows: {
@@ -41,19 +66,15 @@ Object.defineProperties( FieldGrid, {
   }
 } );
 
-// Propriedades do protótipo
-Object.defineProperties( FieldGrid.prototype, {
+/// Propriedades do protótipo
+FieldGrid.prototype = Object.create( PIXI.Container.prototype, {
+  // Construtor
+  constructor: {
+    value: FieldGrid, enumerable: true
+  },
   // Nome da grade
   name: {
     value: '', writable: true, enumerable: true
-  },
-  // Fileiras da grade
-  rows: {
-    value: FieldGrid.rows, enumerable: true
-  },
-  // Colunas da grade
-  columns: {
-    value: FieldGrid.columns, enumerable: true
   },
   // Paridade da grade
   parity: {
@@ -62,5 +83,13 @@ Object.defineProperties( FieldGrid.prototype, {
   // Casas da grade
   slots: {
     value: [], writable: true, enumerable: true
+  },
+  // Fileiras da grade
+  rows: {
+    value: FieldGrid.rows, enumerable: true
+  },
+  // Colunas da grade
+  columns: {
+    value: FieldGrid.columns, enumerable: true
   }
 } );

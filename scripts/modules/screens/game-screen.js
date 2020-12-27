@@ -1,21 +1,21 @@
-/*** Módulos ***/
-
+// Módulos
 import * as m from '../../modules.js';
 
-/*** Identificadores ***/
+// Identificadores
 
-// Base do módulo
+/// Base do módulo
 export const GameScreen = function ( config ) {
+  // Validação
+  if( !config.name ) m.messages.error.falsyArgument( 'name' );
+
   // Superconstrutor
   PIXI.Container.call( this );
 
-  /* Propriedades de iniciação */
-
-  // Nome
-  if( !( this.name = config.name ) ) m.messages.error.falsyArgument( 'name' );
+  // Atribuição de propriedades
+  this.name = config.name;
 }
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( GameScreen, {
   // Retorna tela atual
   current: {
@@ -24,14 +24,14 @@ Object.defineProperties( GameScreen, {
   // Inicia objeto
   init: {
     value: function() {
-      // Identificadores
+      // Tela inicial
       var firstScreen = m.loadingScreen;
 
       // Transita para tela inicial
       firstScreen.init();
       m.app.stage.addChild( firstScreen );
 
-      // Captura da tela inicial
+      // Captura tela inicial
       this.current = firstScreen;
     },
     enumerable: true
@@ -42,10 +42,10 @@ Object.defineProperties( GameScreen, {
       // Verifica se nova tela já é tela atual
       if( this.current == newScreen ) return console.warn( `Current screen already is ${ newScreen.name }.` );
 
-      // Verifica se já executou inicialização da nova tela
+      // Verifica se já executou iniciação da nova tela
       if( !newScreen.initialized ) newScreen.init();
 
-      // Sai de tela atual
+      // Sai da tela atual
       this.current.leave();
       m.app.stage.removeChild( this.current );
 
@@ -60,7 +60,7 @@ Object.defineProperties( GameScreen, {
   }
 } );
 
-// Propriedades do protótipo
+/// Propriedades do protótipo
 GameScreen.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
   constructor: {
@@ -105,7 +105,7 @@ GameScreen.prototype = Object.create( PIXI.Container.prototype, {
   // Controla execução da música da tela
   playSoundtrack: {
     value: function () {
-      if( this.soundTrack?.readyState >= 4 && m.GameScreen.current == this ) this.soundTrack.play();
+      if( this.soundTrack?.readyState >= 4 && GameScreen.current == this ) this.soundTrack.play();
     },
     writable: true, enumerable: true
   }

@@ -1,13 +1,12 @@
-/*** Módulos ***/
-
+// Módulos
 import * as m from '../../modules.js';
 
-/*** Identificadores ***/
+// Identificadores
 
-// Base do módulo
+/// Base do módulo
 export const app = {};
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( app, {
   // Canvas do jogo
   view: {
@@ -38,7 +37,7 @@ Object.defineProperties( app, {
   }
 } );
 
-// Configurações da tela de renderização
-var config = {
+/// Configurações da tela de renderização
+const config = {
   width: 1920, height: 1080, view: app.view, resizeTo: window, antialias: true
 }

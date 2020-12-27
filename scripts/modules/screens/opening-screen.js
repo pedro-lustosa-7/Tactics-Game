@@ -1,21 +1,25 @@
-/*** Módulos ***/
-
+// Módulos
 import * as m from '../../modules.js';
 
-/*** Identificadores ***/
+// Identificadores
 
-// Base do módulo
+/// Base do módulo
 export const openingScreen = new m.GameScreen( { name: 'opening-screen' } );
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( openingScreen, {
   init: {
     value: function () {
       // Componentes da tela
-      var background = this.background = m.assets.sprites.find( sprite => sprite.name == 'opening-background' ),
+      var background = this.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'opening-background' ] ),
           soundTrack = this.soundTrack = m.assets.audios.soundTracks.find( soundTrack => soundTrack.dataset.name == 'the-sea-captain-and-the-mermaid' ),
           nextMenuSound = m.assets.audios.soundEffects.find( soundEffect => soundEffect.dataset.name == 'click-1' ),
           previousMenuSound = m.assets.audios.soundEffects.find( soundEffect => soundEffect.dataset.name == 'click-2' );
+
+      // Configurações do plano de fundo
+      background.width = m.app.screen.width;
+      background.height = m.app.screen.height;
+      this.addChild( background );
 
       // Definição dos menus
       var menuContainers = this.menuContainers =
@@ -35,6 +39,35 @@ Object.defineProperties( openingScreen, {
 
           // Geração dos elementos do menu
           setMenuOptions( menuTexts );
+
+          function setMenuOptions( texts ) {
+            var [ menuContainer, marginTop ] = [ new PIXI.Container(), 0 ];
+
+            // Captura o texto da opção que levou ao menu atual
+            menuContainer.superOption = menuTexts.find( text => menuTexts[text] && menuTexts[text][0] == texts[0] );
+
+            // Posicionamento do menu
+            menuContainer.position.set( 40, background.height * .25 );
+
+            // Gera opções e configura propriedades em comum entre elas
+            for( let key in texts ) {
+              let text = texts[key];
+
+              if( Array.isArray( text ) ) {
+                setMenuOptions( text );
+                continue;
+              }
+
+              let option = new PIXI.Text( text, menuTextStyle );
+
+              option.buttonMode = option.interactive = true;
+              option.y = marginTop;
+              marginTop += option.height + 20;
+
+              menuContainer.addChild( option );
+            }
+            menuContainers.push( menuContainer );
+          };
 
           // Eventos de cada opção
           for( let container of menuContainers ) {
@@ -62,50 +95,14 @@ Object.defineProperties( openingScreen, {
             }
           }
 
-          // Captura dos menus
-          return menuContainers;
-
-          // Gera opções do menu
-          function setMenuOptions( texts ) {
-            var menuContainer = new PIXI.Container(),
-                marginTop = 0;
-
-            // Captura o texto da opção que levou ao menu atual
-            menuContainer.superOption = menuTexts.find( text => menuTexts[text] && menuTexts[text][0] == texts[0] );
-
-            // Gera opções e configura propriedades em comum entre elas
-            for( let key in texts ) {
-              let text = texts[key];
-
-              if( Array.isArray( text ) ) {
-                setMenuOptions( text );
-                continue;
-              }
-
-              let option = new PIXI.Text( text, menuTextStyle );
-
-              option.buttonMode = option.interactive = true;
-              option.y = marginTop;
-              marginTop += option.height + 20;
-
-              menuContainer.addChild( option );
-            }
-
-            // Configurações dos menus
-            menuContainer.position.set( 40, m.app.screen.height * .25 );
-            menuContainer.cacheAsBitmap = true;
-
-            menuContainers.push( menuContainer );
-          };
-
           // Avança para um submenu
           function toNextMenu() {
             var subMenu = menuContainers.find( container => this.text == container.superOption );
 
             nextMenuSound?.play();
 
-            openingScreen.removeChild( this.parent );
-            openingScreen.addChild( subMenu );
+            background.removeChild( this.parent );
+            background.addChild( subMenu );
           }
           // Avança para um supermenu
           function toPreviousMenu() {
@@ -113,18 +110,16 @@ Object.defineProperties( openingScreen, {
 
             previousMenuSound?.play();
 
-            openingScreen.removeChild( this.parent );
-            openingScreen.addChild( superMenu );
+            background.removeChild( this.parent );
+            background.addChild( superMenu );
           }
+
+          // Captura dos menus
+          return menuContainers;
         } )();
 
       // Menu de opções mais anterior
       menuContainers.root = this.menuContainers.find( menuContainer => !menuContainer.superOption );
-
-      // Configurações do plano de fundo
-      background.width = m.app.screen.width;
-      background.height = m.app.screen.height;
-      this.addChild( background );
 
       // Chama init do protótipo
       m.GameScreen.prototype.init.call( this );
@@ -134,7 +129,7 @@ Object.defineProperties( openingScreen, {
   enter: {
     value: function () {
       // Inseri menu de opções mais anterior
-      this.addChild( this.menuContainers.root );
+      this.background.addChild( this.menuContainers.root );
 
       // Chama enter do protótipo
       m.GameScreen.prototype.enter.call( this );

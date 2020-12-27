@@ -8,6 +8,14 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":64,"h":64},
 	"sourceSize": {"w":64,"h":64}
 },
+"cards-slot-body":
+{
+	"frame": {"x":64,"y":0,"w":106,"h":148},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":106,"h":148},
+	"sourceSize": {"w":106,"h":148}
+},
 "opening-background":
 {
 	"frame": {"x":0,"y":900,"w":1920,"h":1080},
@@ -18,7 +26,7 @@
 },
 "the-field":
 {
-	"frame": {"x":64,"y":0,"w":630,"h":900},
+	"frame": {"x":170,"y":0,"w":630,"h":900},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":630,"h":900},
@@ -26,7 +34,7 @@
 },
 "the-sides":
 {
-	"frame": {"x":694,"y":0,"w":630,"h":900},
+	"frame": {"x":800,"y":0,"w":630,"h":900},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":630,"h":900},
@@ -41,6 +49,6 @@
 	"format": "RGBA8888",
 	"size": {"w":2048,"h":2048},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:cc50e344175b0dd96e54b837bb6e4bee:248e7cacea484c5e29c5d8b8280d1f25:67115edbc7072cade9f01c626228bbac$"
+	"smartupdate": "$TexturePacker:SmartUpdate:207c1bc15e6bda2541976c4f8e440114:538d3c13ca3e4b7f78c4ce2344b93676:67115edbc7072cade9f01c626228bbac$"
 }
 }
