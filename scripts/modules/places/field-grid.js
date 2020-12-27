@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../modules.js';
+import * as m from '../../modules.js';
 
 // Identificadores
 
@@ -36,7 +36,7 @@ export const FieldGrid = function ( config ) {
         for( let column = 1; column <= this.columns; column++ ) {
           // Gera casa
           let slot = new m.CardSlot( {
-            name: namePrefix + '-' + String.fromCharCode( charCode ) + column, width: m.FieldSlot.width, height: m.FieldSlot.height, style: 'styleInactive'
+            name: namePrefix + '-' + String.fromCharCode( charCode ) + column, width: m.Field.slotWidth, height: m.Field.slotHeight, style: 'styleInactive'
           } );
 
           // Posicionamento da casa
@@ -58,11 +58,11 @@ export const FieldGrid = function ( config ) {
 Object.defineProperties( FieldGrid, {
   // Fileiras da grade
   rows: {
-    value: 2, enumerable: true
+    value: m.Field.rows / 2, enumerable: true
   },
   // Colunas da grade
   columns: {
-    value: 4, enumerable: true
+    value: m.Field.columns / 2, enumerable: true
   }
 } );
 

@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../modules.js';
+import * as m from '../../modules.js';
 
 // Identificadores
 

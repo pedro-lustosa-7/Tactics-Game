@@ -11,16 +11,11 @@ Object.defineProperties( boardScreen, {
   init: {
     value: function () {
       // Componentes da tela
-      var background = this.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-field' ] ),
-          oddGrid = this.oddGrid = new m.FieldGrid( { name: 'odd-grid', parity: 'odd' } ),
-          evenGrid = this.evenGrid = new m.FieldGrid( { name: 'even-grid', parity: 'even' } );
+      var field = this.field = new m.Field();
 
-      // Configurações do plano de fundo
-      background.position.set( m.app.screen.width * .5 - background.width * .5, m.app.screen.height * .5 - background.height * .5 );
-      oddGrid.position.set( background.width * .5 - oddGrid.width * .5, 30 );
-      evenGrid.position.set( background.width * .5 - evenGrid.width * .5, background.height - ( evenGrid.height + 30 ) );
-      background.addChild( oddGrid, evenGrid );
-      this.addChild( background );
+      // Configurações do campo
+      field.position.set( m.app.screen.width * .5 - field.width * .5, m.app.screen.height * .5 - field.height * .5 );
+      this.addChild( field );
     },
     enumerable: true
   }

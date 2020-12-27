@@ -14,6 +14,6 @@ export { openingScreen } from './modules/screens/opening-screen.js';
 export { boardScreen } from './modules/screens/board-screen.js';
 
 /// Lugares
-export { FieldGrid } from './modules/places/field/field-grid.js';
-export { CardSlot } from './modules/places/slots/card-slot.js';
-export { FieldSlot } from './modules/places/slots/field-slot.js';
+export { Field } from './modules/places/field.js';
+export { FieldGrid } from './modules/places/field-grid.js';
+export { CardSlot } from './modules/places/card-slot.js';
