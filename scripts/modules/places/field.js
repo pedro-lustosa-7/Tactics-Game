@@ -17,8 +17,8 @@ export const Field = function ( config ) {
 
   //// Geração
   var grids = this.grids = {
-    odd: new m.FieldGrid( { name: 'odd-grid', parity: 'odd' } ),
-    even: new m.FieldGrid( { name: 'even-grid', parity: 'even' } )
+    odd: new m.CardGrid( { name: 'odd-grid', parity: 'odd', environment: Field } ),
+    even: new m.CardGrid( { name: 'even-grid', parity: 'even', environment: Field } )
   }
 
   //// Posicionamento
@@ -40,21 +40,31 @@ export const Field = function ( config ) {
 
 // Propriedades iniciais
 Object.defineProperties( Field, {
-  // Fileiras
-  rows: {
+  // Letra indicadora do ambiente
+  charId: {
+    value: 'F', enumerable: true
+  },
+  // Quantidade de fileiras
+  rowsAmount: {
     value: 4, enumerable: true
   },
-  // Colunas
-  columns: {
+  // Quantidade de colunas
+  columnsAmount: {
     value: 8, enumerable: true
   },
-  // Largura da casa
+  // Largura de casas
   slotWidth: {
     value: 106, enumerable: true
   },
-  // Altura da casa
+  // Altura de casas
   slotHeight: {
     value: 148, enumerable: true
+  },
+  slotMarginX: {
+    value: 39.6, enumerable: true
+  },
+  slotMarginY: {
+    value: 15, enumerable: true
   }
 } );
 
