@@ -1,29 +1,32 @@
 // Módulos
-import * as m from '../../modules.js';
+import * as m from '../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
 export const CardGrid = function ( config ) {
+  // Identificadores
+  var [ name, owner, environment ] = [ config.name, config.owner, config.environment ];
+
   // Validação
-  if( ![ 'odd', 'even' ].includes( config.parity ) ) throw new Error( 'Argument "parity" must be "odd" or "even".' );
-  if( ![ m.Field, m.Table, m.Reserve ].includes( config.environment ) ) throw new Error( 'Argument "environment" must be Field, Table or Reserve.' );
+  if( !( owner instanceof m.Player ) ) throw new Error( 'Argument "owner" must be an instance of Player.' );
+  if( ![ m.Field, m.Table, m.Reserve ].includes( environment ) ) throw new Error( 'Argument "environment" must be Field, Table or Reserve.' );
 
   // Superconstrutor
   PIXI.Container.call( this );
 
-  // Identificadores
-  var environment = config.environment;
-
   // Atribuição de propriedades
 
   /// Nome
-  if( config.name ) this.name = config.name
-  else if( environment == m.Field ) this.name = `${ environment.name }-${ config.parity }-grid`
-  else this.name = `${ config.parity }-${ environment.name }-grid`;
+  if( name ) this.name = name
+  else if( environment == m.Field ) this.name = `${ environment.name }-${ owner.parity }-grid`
+  else this.name = `${ owner.parity }-${ environment.name }-grid`;
+
+  /// Dono
+  this.owner = owner;
 
   /// Paridade
-  this.parity = config.parity;
+  this.parity = this.owner.parity;
 
   /// Fileiras
   var [ rowsAmount, gridRows ] = [ environment.rowsAmount, {} ];
@@ -61,7 +64,7 @@ export const CardGrid = function ( config ) {
           // Gera casa
           let rowChar = String.fromCharCode( charCode ),
               slot = new m.CardSlot( {
-                name: namePrefix + '-' + rowChar + column, width: environment.slotWidth, height: environment.slotHeight, style: 'styleInactive'
+                name: namePrefix + '-' + rowChar + column, owner: this.owner, width: environment.slotWidth, height: environment.slotHeight, style: 'inactive'
               } );
 
           // Posicionamento da casa
@@ -94,6 +97,10 @@ CardGrid.prototype = Object.create( PIXI.Container.prototype, {
   // Nome
   name: {
     value: '', writable: true, enumerable: true
+  },
+  // Dono
+  owner: {
+    value: undefined, writable: true, enumerable: true
   },
   // Paridade
   parity: {

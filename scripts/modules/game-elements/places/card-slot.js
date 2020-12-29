@@ -1,20 +1,27 @@
 // Módulos
-import * as m from '../../modules.js';
+import * as m from '../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
 export const CardSlot = function ( config ) {
+  // Identificadores
+  var [ name, owner, width, height, style ] = [ config.name, config.owner, config.width, config.height, config.style ];
+
   // Validação
-  if( [ config.name, config.width, config.height ].some( value => !value ) ) m.messages.error.falsyArgument( 'name, width, height' );
+  if( !( owner instanceof m.Player ) ) throw new Error( 'Argument "owner" must be an instance of Player.' );
+  if( [ name, width, height ].some( value => !value ) ) m.messages.error.falsyArgument( 'name, width, height' );
 
   // Superconstrutor
   PIXI.Graphics.call( this );
 
   // Atribuição de propriedades
 
-  /// Nome, largura, altura
-  for( let configName of [ 'name', 'width', 'height' ] ) this[ configName ] = config[ configName ];
+  /// Nome, dono, largura, altura
+  for( let configName of [ 'name', 'owner', 'width', 'height' ] ) this[ configName ] = config[ configName ];
+
+  /// Paridade
+  this.parity = this.owner.parity;
 
   /// Corpo
   if( typeof this.body == 'function' ) this.body = this.body();
@@ -22,7 +29,7 @@ export const CardSlot = function ( config ) {
   for( let size of [ 'width', 'height' ] ) this.body[ size ] = this[ size ];
 
   /// Aparência
-  config.style ? this[ config.style ]() : this.styleHide();
+  style ? this[ style ]() : this.hide();
 }
 
 /// Propriedades do protótipo
@@ -33,6 +40,14 @@ CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {
   },
   // Nome
   name: {
+    value: '', writable: true, enumerable: true
+  },
+  // Dono
+  owner: {
+    value: '', writable: true, enumerable: true
+  },
+  // Paridade
+  parity: {
     value: '', writable: true, enumerable: true
   },
   // Largura
@@ -48,7 +63,7 @@ CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {
     value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] ), writable: true, enumerable: true
   },
   // Deixa casa sem aparência
-  styleHide: {
+  hide: {
     value: function () {
       this.lineStyle( 0 );
       this.drawRect( 0, 0, this.width, this.height );
@@ -57,7 +72,7 @@ CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {
     enumerable: true
   },
   // Deixa casa com aparência de estado inativo
-  styleInactive: {
+  inactive: {
     value: function () {
       this.lineStyle( 1, m.data.colors.red[ 0 ], 1 );
       this.drawRect( 0, 0, this.width, this.height );
@@ -66,7 +81,7 @@ CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {
     enumerable: true
   },
   // Deixa casa com aparência de estado ativo
-  styleActive: {
+  active: {
     value: function () {
       this.lineStyle( 1, m.data.colors.green[ 0 ], 1 );
       this.drawRect( 0, 0, this.width, this.height );

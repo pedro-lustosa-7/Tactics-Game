@@ -1,12 +1,15 @@
 // Módulos
-import * as m from '../../modules.js';
+import * as m from '../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
 export const Pool = function ( config ) {
+  // Identificadores
+  var [ name, owner ] = [ config.name, config.owner ];
+
   // Validação
-  if( ![ 'odd', 'even' ].includes( config.parity ) ) throw new Error( 'Argument "parity" must be "odd" or "even".' );
+  if( !( owner instanceof m.Player ) ) throw new Error( 'Argument "owner" must be an instance of Player.' );
 
   // Superconstrutor
   PIXI.Sprite.call( this, PIXI.utils.TextureCache[ 'the-pool' ] );
@@ -14,15 +17,18 @@ export const Pool = function ( config ) {
   // Atribuição de propriedades
 
   /// Nome
-  this.name = config.name || `${ config.parity }-pool`;
+  this.name = name || `${ owner.parity }-pool`;
+
+  /// Dono
+  this.owner = owner;
 
   /// Paridade
-  this.parity = config.parity;
+  this.parity = this.owner.parity;
 
   /// Banca
 
   //// Geração
-  var table = this.table = new m.Table( { parity: this.parity } );
+  var table = this.table = new m.Table( { pool: this } );
 
   //// Posicionamento
   table.position.set( this.width * .5 - table.width * .5, 20 );
@@ -30,7 +36,7 @@ export const Pool = function ( config ) {
   /// Reserva
 
   //// Geração
-  var reserve = this.reserve = new m.Reserve( { parity: this.parity } );
+  var reserve = this.reserve = new m.Reserve( { pool: this } );
 
   //// Posicionamento
   reserve.position.set( this.width * .5 - reserve.width * .5, this.height - ( reserve.height + 20 ) );
@@ -60,6 +66,10 @@ Pool.prototype = Object.create( PIXI.Sprite.prototype, {
   // Nome
   name: {
     value: '', writable: true, enumerable: true
+  },
+  // Dono
+  owner: {
+    value: undefined, writable: true, enumerable: true
   },
   // Paridade
   parity: {

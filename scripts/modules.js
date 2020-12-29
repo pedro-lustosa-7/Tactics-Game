@@ -13,10 +13,13 @@ export { loadingScreen } from './modules/screens/loading-screen.js';
 export { openingScreen } from './modules/screens/opening-screen.js';
 export { boardScreen } from './modules/screens/board-screen.js';
 
+/// Jogadores
+export { Player } from './modules/game-elements/players/player.js';
+
 /// Lugares
-export { Field } from './modules/places/field.js';
-export { Pool } from './modules/places/pool.js';
-export { Table } from './modules/places/table.js';
-export { Reserve } from './modules/places/reserve.js';
-export { CardGrid } from './modules/places/card-grid.js';
-export { CardSlot } from './modules/places/card-slot.js';
+export { Field } from './modules/game-elements/places/field.js';
+export { Pool } from './modules/game-elements/places/pool.js';
+export { Table } from './modules/game-elements/places/table.js';
+export { Reserve } from './modules/game-elements/places/reserve.js';
+export { CardGrid } from './modules/game-elements/places/card-grid.js';
+export { CardSlot } from './modules/game-elements/places/card-slot.js';

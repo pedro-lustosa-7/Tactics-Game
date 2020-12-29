@@ -1,12 +1,15 @@
 // Módulos
-import * as m from '../../modules.js';
+import * as m from '../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
 export const Reserve = function ( config ) {
+  // Identificadores
+  var [ name, pool ] = [ config.name, config.pool ];
+
   // Validação
-  if( ![ 'odd', 'even' ].includes( config.parity ) ) throw new Error( 'Argument "parity" must be "odd" or "even".' );
+  if( !( pool instanceof m.Pool ) ) throw new Error( 'Argument "pool" must be an instance of Pool.' );
 
   // Superconstrutor
   PIXI.Container.call( this );
@@ -14,15 +17,15 @@ export const Reserve = function ( config ) {
   // Atribuição de propriedades
 
   /// Nome
-  this.name = config.name || `${ config.parity }-reserve`;
+  this.name = name || `${ pool.parity }-reserve`;
 
-  /// Paridade
-  this.parity = config.parity;
+  /// Dono, paridade
+  for( let keyName of [ 'owner', 'parity' ] ) this[ keyName ] = pool[ keyName ];
 
   /// Grade
 
   //// Geração
-  var grid = this.grid = new m.CardGrid( { parity: this.parity, environment: Reserve } );
+  var grid = this.grid = new m.CardGrid( { owner: this.owner, environment: Reserve } );
 
   //// Inclusão na reserva
   this.addChild( grid );
@@ -73,6 +76,10 @@ Reserve.prototype = Object.create( PIXI.Container.prototype, {
   // Nome
   name: {
     value: '', writable: true, enumerable: true
+  },
+  // Dono
+  owner: {
+    value: undefined, writable: true, enumerable: true
   },
   // Paridade
   parity: {

@@ -1,24 +1,31 @@
 // Módulos
-import * as m from '../../modules.js';
+import * as m from '../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
 export const Field = function ( config ) {
+  // Identificadores
+  var [ name, owners ] = [ config.name, config.owners ];
+
+  // Validação
+  if( !( owners.odd instanceof m.Player && owners.even instanceof m.Player ) )
+    throw new Error( 'Argument "owners" must contains the keys "odd" and "even", whose values must be an instance of Player.' );
+
   // Superconstrutor
   PIXI.Sprite.call( this, PIXI.utils.TextureCache[ 'the-field' ] );
 
   // Atribuição de propriedades
 
   /// Nome
-  this.name = config?.name || 'field';
+  this.name = name || 'field';
 
   /// Grades
 
   //// Geração
   var grids = this.grids = {
-    odd: new m.CardGrid( { parity: 'odd', environment: Field } ),
-    even: new m.CardGrid( { parity: 'even', environment: Field } )
+    odd: new m.CardGrid( { owner: owners.odd, environment: Field } ),
+    even: new m.CardGrid( { owner: owners.even, environment: Field } )
   }
 
   //// Posicionamento
