@@ -6,9 +6,8 @@ import * as m from '../../modules.js';
 /// Base do módulo
 export const CardGrid = function ( config ) {
   // Validação
-  if( !config.name ) m.messages.error.falsyArgument( 'name' );
   if( ![ 'odd', 'even' ].includes( config.parity ) ) throw new Error( 'Argument "parity" must be "odd" or "even".' );
-  if( ![ m.Field ].includes( config.environment ) ) throw new Error( 'Argument "environment" must be Field.' );
+  if( ![ m.Field, m.Table, m.Reserve ].includes( config.environment ) ) throw new Error( 'Argument "environment" must be Field, Table or Reserve.' );
 
   // Superconstrutor
   PIXI.Container.call( this );
@@ -18,8 +17,13 @@ export const CardGrid = function ( config ) {
 
   // Atribuição de propriedades
 
-  /// Nome, paridade
-  for( let configName of [ 'name', 'parity' ] ) this[ configName ] = config[ configName ];
+  /// Nome
+  if( config.name ) this.name = config.name
+  else if( environment == m.Field ) this.name = `${ environment.name }-${ config.parity }-grid`
+  else this.name = `${ config.parity }-${ environment.name }-grid`;
+
+  /// Paridade
+  this.parity = config.parity;
 
   /// Fileiras
   var [ rowsAmount, gridRows ] = [ environment.rowsAmount, {} ];
@@ -31,7 +35,6 @@ export const CardGrid = function ( config ) {
 
   /// Colunas
   var [ columnsAmount, gridColumns ] = [ environment.columnsAmount, {} ];
-  if( environment == m.Field ) columnsAmount = columnsAmount / 2;
 
   for( let column = 1; column <= columnsAmount; column++ ) gridColumns[ column ] = [];
 
@@ -56,9 +59,10 @@ export const CardGrid = function ( config ) {
       for( let row = 1, charCode = fromCharCode; row <= rowsAmount; row++, charCode = toNextCharCode( charCode ) ) {
         for( let column = 1; column <= columnsAmount; column++ ) {
           // Gera casa
-          let slot = new m.CardSlot( {
-            name: namePrefix + '-' + String.fromCharCode( charCode ) + column, width: environment.slotWidth, height: environment.slotHeight, style: 'styleInactive'
-          } );
+          let rowChar = String.fromCharCode( charCode ),
+              slot = new m.CardSlot( {
+                name: namePrefix + '-' + rowChar + column, width: environment.slotWidth, height: environment.slotHeight, style: 'styleInactive'
+              } );
 
           // Posicionamento da casa
           slot.position.set(
@@ -67,7 +71,7 @@ export const CardGrid = function ( config ) {
           );
 
           // Captura da casa
-          this.rows[ String.fromCharCode( charCode ) ].push( slot );
+          this.rows[ rowChar ].push( slot );
           this.columns[ column ].push( slot );
           slotsArray.push( slot );
 
@@ -79,7 +83,6 @@ export const CardGrid = function ( config ) {
       // Captura das casas
       return slotsArray;
     } ).call( this );
-  console.log( this );
 }
 
 /// Propriedades do protótipo
@@ -88,23 +91,23 @@ CardGrid.prototype = Object.create( PIXI.Container.prototype, {
   constructor: {
     value: CardGrid, enumerable: true
   },
-  // Nome da grade
+  // Nome
   name: {
     value: '', writable: true, enumerable: true
   },
-  // Paridade da grade
+  // Paridade
   parity: {
     value: '', writable: true, enumerable: true
   },
-  // Fileiras da grade
+  // Fileiras
   rows: {
     value: {}, writable: true, enumerable: true
   },
-  // Colunas da grade
+  // Colunas
   columns: {
     value: {}, writable: true, enumerable: true
   },
-  // Casas da grade
+  // Casas
   slots: {
     value: [], writable: true, enumerable: true
   }

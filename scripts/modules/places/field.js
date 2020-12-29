@@ -11,14 +11,14 @@ export const Field = function ( config ) {
   // Atribuição de propriedades
 
   /// Nome
-  this.name = config?.name || this.name;
+  this.name = config?.name || 'field';
 
   /// Grades
 
   //// Geração
   var grids = this.grids = {
-    odd: new m.CardGrid( { name: 'odd-grid', parity: 'odd', environment: Field } ),
-    even: new m.CardGrid( { name: 'even-grid', parity: 'even', environment: Field } )
+    odd: new m.CardGrid( { parity: 'odd', environment: Field } ),
+    even: new m.CardGrid( { parity: 'even', environment: Field } )
   }
 
   //// Posicionamento
@@ -40,7 +40,11 @@ export const Field = function ( config ) {
 
 // Propriedades iniciais
 Object.defineProperties( Field, {
-  // Letra indicadora do ambiente
+  // Nome
+  name: {
+    value: 'field', enumerable: true
+  },
+  // Letra identificadora
   charId: {
     value: 'F', enumerable: true
   },
@@ -50,7 +54,7 @@ Object.defineProperties( Field, {
   },
   // Quantidade de colunas
   columnsAmount: {
-    value: 8, enumerable: true
+    value: 4, enumerable: true
   },
   // Largura de casas
   slotWidth: {
@@ -60,9 +64,11 @@ Object.defineProperties( Field, {
   slotHeight: {
     value: 148, enumerable: true
   },
+  // Espaçamento horizontal entre casas
   slotMarginX: {
     value: 39.6, enumerable: true
   },
+  // Espaçamento vertical entre casas
   slotMarginY: {
     value: 15, enumerable: true
   }
@@ -74,8 +80,16 @@ Field.prototype = Object.create( PIXI.Sprite.prototype, {
   constructor: {
     value: Field, enumerable: true
   },
-  // Nome do campo
+  // Nome
   name: {
-    value: 'field', writable: true, enumerable: true
+    value: '', writable: true, enumerable: true
+  },
+  // Grades
+  grids: {
+    value: {}, writable: true, enumerable: true
+  },
+  // Divisória
+  boundary: {
+    value: undefined, writable: true, enumerable: true
   }
 } );

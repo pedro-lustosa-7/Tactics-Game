@@ -32,7 +32,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":630,"h":900},
 	"sourceSize": {"w":630,"h":900}
 },
-"the-sides":
+"the-pool":
 {
 	"frame": {"x":800,"y":0,"w":630,"h":900},
 	"rotated": false,
@@ -49,6 +49,6 @@
 	"format": "RGBA8888",
 	"size": {"w":2048,"h":2048},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:207c1bc15e6bda2541976c4f8e440114:538d3c13ca3e4b7f78c4ce2344b93676:67115edbc7072cade9f01c626228bbac$"
+	"smartupdate": "$TexturePacker:SmartUpdate:44570c2b2cb7cddd1743f9434fdcad7e:538d3c13ca3e4b7f78c4ce2344b93676:67115edbc7072cade9f01c626228bbac$"
 }
 }

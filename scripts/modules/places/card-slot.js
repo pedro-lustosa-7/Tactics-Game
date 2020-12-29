@@ -13,11 +13,13 @@ export const CardSlot = function ( config ) {
 
   // Atribuição de propriedades
 
-  /// Por iteração
+  /// Nome, largura, altura
   for( let configName of [ 'name', 'width', 'height' ] ) this[ configName ] = config[ configName ];
 
   /// Corpo
   if( typeof this.body == 'function' ) this.body = this.body();
+
+  for( let size of [ 'width', 'height' ] ) this.body[ size ] = this[ size ];
 
   /// Aparência
   config.style ? this[ config.style ]() : this.styleHide();
@@ -29,15 +31,15 @@ CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {
   constructor: {
     value: CardSlot, enumerable: true
   },
-  // Nome da casa
+  // Nome
   name: {
     value: '', writable: true, enumerable: true
   },
-  // Largura da casa
+  // Largura
   width: {
     value: 0, writable: true, enumerable: true
   },
-  // Altura da casa
+  // Altura
   height: {
     value: 0, writable: true, enumerable: true
   },

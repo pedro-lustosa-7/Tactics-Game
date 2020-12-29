@@ -703,7 +703,7 @@
           </key>
           <value>
             <sentence>
-              Enquanto esta magia estiver ativa, cartas astrais do oponente que estejam para interagir com tua bancada ou com cartas lá deverão ser mais poderosas que O Guardião, do contrário não terão efeito.
+              Enquanto esta magia estiver ativa, cartas astrais do oponente que estejam para interagir com tua banca ou com cartas lá deverão ser mais poderosas que O Guardião, do contrário não terão efeito.
             </sentence>
             <sentence>
               Se essa interação for apenas um dos efeitos de uma carta, só ele estará condicionado à verificação de poder, exceto caso os demais efeitos dependam de si.
@@ -713,7 +713,7 @@
             </sentence>
             <break>
             <sentence>
-              Seu custo de mana inicial é 18, e decrementa em 3 ao fim de cada turno em que tua bancada e suas cartas não forem afetadas por cartas astrais do oponente, até um mínimo de 3 de mana. Se em dado turno a condição de decremento não for atendida, o custo volta a ser o inicial.
+              Seu custo de mana inicial é 18, e decrementa em 3 ao fim de cada turno em que tua banca e suas cartas não forem afetadas por cartas astrais do oponente, até um mínimo de 3 de mana. Se em dado turno a condição de decremento não for atendida, o custo volta a ser o inicial.
             </sentence>
           </value>
         </list>
@@ -863,7 +863,7 @@
               Seu custo de mana inicial é 20, e seu custo mínimo, 2.
             </sentence>
             <sentence>
-              Seu decremento fixo é de 2, ocorre ao fim de cada turno, e, imediatamente antes de ele ser aplicado, efemeramente ao turno aumenta em 2 para cada A Riqueza no momento ativa em tua bancada.
+              Seu decremento fixo é de 2, ocorre ao fim de cada turno, e, imediatamente antes de ele ser aplicado, efemeramente ao turno aumenta em 2 para cada A Riqueza no momento ativa em tua banca.
             </sentence>
             <sentence>
               Ao ativares A Riqueza, no turno seguinte o mana inicial para ativação de outras destas cartas que tenhas volta a ser 20.

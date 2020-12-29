@@ -709,26 +709,26 @@
         </topic>
       </topic>
     </topic>
-    <topic name="sides-adjustments">
+    <topic name="pools-adjustments">
       <title>
-        Ajustes nas Alas
+        Ajustes nos Róis
       </title>
-      <topic name="sides-adjustments-by-environment">
+      <topic name="pools-adjustments-by-environment">
         <title>
           Ajustes Pelo Ambiente
         </title>
         <description>
           <sentence>
-            Cartas em zonas de uma bancada devem ser agrupadas por ambiente conceitual, sob, a partir do início de uma zona, esta ordem:
+            Cartas em zonas de uma banca devem ser agrupadas por ambiente conceitual, sob, a partir do início de uma zona, esta ordem:
           </sentence>
-          <list name="sides-zones-cards-order-by-environment-list">
+          <list name="pools-zones-cards-order-by-environment-list">
             <enum>Repertório.</enum>
             <enum>Físico ou Astral.</enum>
             <enum>Cemitério.</enum>
             <enum>Nada.</enum>
           </list>
           <sentence>
-            Chama-se de <keyword>reagrupar</keyword> a ação de ajustar cartas de uma bancada por seu ambiente.
+            Chama-se de <keyword>reagrupar</keyword> a ação de ajustar cartas de uma banca por seu ambiente.
           </sentence>
         </description>
       </topic>

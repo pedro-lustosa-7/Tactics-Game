@@ -35,12 +35,12 @@
           </item>
           <item>
             <sentence>
-              A Ala Ímpar, decomposta em:
+              O Rol Ímpar, decomposta em:
             </sentence>
-            <list name="odd-wing-environments-list">
+            <list name="odd-pool-environments-list">
               <item>
                 <sentence>
-                  A Bancada Ímpar.
+                  A Banca Ímpar.
                 </sentence>
               </item>
               <item>
@@ -52,12 +52,12 @@
           </item>
           <item>
             <sentence>
-              A Ala Par, decomposta em:
+              O Rol Par, decomposta em:
             </sentence>
-            <list name="even-wing-environments-list">
+            <list name="even-pool-environments-list">
               <item>
                 <sentence>
-                  A Bancada Par.
+                  A Banca Par.
                 </sentence>
               </item>
               <item>
@@ -142,50 +142,50 @@
           </description>
         </topic>
       </topic>
-      <topic name="the-wings">
+      <topic name="the-pools">
         <title>
-          As Alas
+          Os Róis
         </title>
         <description>
           <paragraph>
             <sentence>
-              Nas <keyword>alas</keyword> ficam todas as cartas de uma rodada que não estiverem no campo.
+              Nos <keyword>róis</keyword> ficam todas as cartas de uma rodada que não estiverem no campo.
             </sentence>
             <sentence>
-              A ala ímpar pertence ao ímpar; a par, ao par.
+              O rol ímpar pertence ao ímpar; o par, ao par.
             </sentence>
           </paragraph>
         </description>
-        <topic name="the-benchs">
+        <topic name="the-tables">
           <title>
-            As Bancadas
+            As Bancas
           </title>
           <description>
             <paragraph>
               <sentence>
-                Nas <keyword>bancadas</keyword> ficam, em uma rodada, as cartas: inativas; ativas de ativos invinculáveis ou em vinculantes inativos.
+                Nas <keyword>bancas</keyword> ficam, em uma rodada, as cartas: inativas; ativas de ativos invinculáveis ou em vinculantes inativos.
               </sentence>
             </paragraph>
           </description>
-          <topic name="benchs-structure">
+          <topic name="tables-structure">
             <title>
-              Estrutura das Bancadas
+              Estrutura das Bancas
             </title>
             <description>
               <paragraph>
                 <sentence>
-                  As bancadas se estruturam em <data name="benchs-grids-amount">1</data> <keyword>grade</keyword> de <data name="benchs-grids-rows">5</data> fileiras e <data name="benchs-grids-columns">6</data> colunas.
+                  As bancas se estruturam em <data name="tables-grids-amount">1</data> <keyword>grade</keyword> de <data name="tables-grids-rows">5</data> fileiras e <data name="tables-grids-columns">6</data> colunas.
                 </sentence>
                 <sentence>
-                  Isso resulta em 30 casas por bancada.
+                  Isso resulta em 30 casas por banca.
                 </sentence>
               </paragraph>
               <paragraph>
                 <sentence>
-                  De cima para baixo, as fileiras de ambas as bancadas são ordenadas de <char>A</char> a <char>E</char>.
+                  De cima para baixo, as fileiras de ambas as bancas são ordenadas de <char>A</char> a <char>E</char>.
                 </sentence>
                 <sentence>
-                  Da esquerda para direita, as colunas de ambas as bancadas são ordenadas de <char>1</char> a <char>6</char>.
+                  Da esquerda para direita, as colunas de ambas as bancas são ordenadas de <char>1</char> a <char>6</char>.
                 </sentence>
               </paragraph>
             </description>
@@ -239,7 +239,7 @@
           </paragraph>
           <paragraph>
             <sentence>
-              O identificador de ambiente é para: o campo <char>F</char>; as bancadas <char>B</char>; as reservas <char>R</char>.
+              O identificador de ambiente é para: o campo <char>F</char>; as bancas <char>T</char>; as reservas <char>R</char>.
             </sentence>
             <sentence>
               O identificador de paridade é para: a paridade ímpar <char>1</char>; a paridade par <char>2</char>.
@@ -247,7 +247,7 @@
           </paragraph>
           <paragraph>
             <sentence>
-              Como exemplo, o nome <sample>B2-D3</sample> aponta para a casa na fileira D e coluna 3 da bancada par.
+              Como exemplo, o nome <sample>T2-D3</sample> aponta para a casa na fileira D e coluna 3 da banca par.
             </sentence>
           </paragraph>
         </description>
@@ -318,7 +318,7 @@
               <keyword>Ambientes de atividade</keyword> são aplicados apenas a cartas ativas.
             </sentence>
             <sentence>
-              Por força disso, cartas com um geralmente estão no campo, embora também possam estar em bancadas.
+              Por força disso, cartas com um geralmente estão no campo, embora também possam estar em bancas.
             </sentence>
           </paragraph>
         </description>
@@ -357,7 +357,7 @@
               <keyword>Ambientes de inatividade</keyword> são aplicados apenas a cartas inativas.
             </sentence>
             <sentence>
-              Por força disso, cartas com um necessariamente estão em bancadas.
+              Por força disso, cartas com um necessariamente estão em bancas.
             </sentence>
           </paragraph>
         </description>
@@ -683,17 +683,17 @@
         </description>
       </topic>
     </topic>
-    <topic name="wings-zones">
+    <topic name="pools-zones">
       <title>
-        Zonas das Alas
+        Zonas dos Róis
       </title>
       <description>
         <paragraph>
           <sentence>
-            As bancadas e reservas são divididas em até <data name="wings-zones-amount">4</data> zonas, sob esta precedência:
+            As bancas e reservas são divididas em até <data name="pools-zones-amount">4</data> zonas, sob esta precedência:
           </sentence>
         </paragraph>
-        <list name="wings-zones-list">
+        <list name="pools-zones-list">
           <enum>
             <sentence>
               Zona do Comandante.
@@ -717,7 +717,7 @@
         </list>
         <paragraph>
           <sentence>
-            Uma zona tem um número de casas igual ao do de cartas do tipo primitivo apontado por ela que estejam: para as bancadas, no baralho do jogo de seu jogador; para as reservas, fora desse baralho.
+            Uma zona tem um número de casas igual ao do de cartas do tipo primitivo apontado por ela que estejam: para as bancas, no baralho do jogo de seu jogador; para as reservas, fora desse baralho.
           </sentence>
           <sentence>
             Suas casas se encadeam, sob a ordem primeiro de seus números e então de suas letras, a começar, para ambos os ambientes, na casa A1.
@@ -725,7 +725,7 @@
         </paragraph>
         <paragraph>
           <sentence>
-            As zonas das alas são definidas imediatamente ao início de uma rodada, e apenas são redefinidas se seu baralho do jogo for redefinido.
+            As zonas dos róis são definidas imediatamente ao início de uma rodada, e apenas são redefinidas se seu baralho do jogo for redefinido.
           </sentence>
           <sentence>
             Por força disso, em rodadas com baralhos construídos, essas zonas são redefinidas após a definição do baralho contribuinte.
@@ -739,10 +739,10 @@
             Casas inocupadas encabeçam sua zona; casas ocupadas têm suas cartas ordenadas segundo:
           </sentence>
         </paragraph>
-        <list name="cards-order-by-wings-zones-list">
+        <list name="cards-order-by-pools-zones-list">
           <item>
             <sentence>
-              Para as bancadas, o ambiente conceitual, sob esta precedência: Físico; Astral; Repertório; Cemitério; Nada.
+              Para as bancas, o ambiente conceitual, sob esta precedência: Físico; Astral; Repertório; Cemitério; Nada.
             </sentence>
           </item>
           <item>

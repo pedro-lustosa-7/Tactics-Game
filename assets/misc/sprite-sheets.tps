@@ -197,7 +197,7 @@
                 <false/>
             </struct>
             <key type="filename">../images/source/backgrounds/the-field.jpg</key>
-            <key type="filename">../images/source/backgrounds/the-sides.jpg</key>
+            <key type="filename">../images/source/backgrounds/the-pool.jpg</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -248,8 +248,8 @@
             <filename>../images/source/backgrounds/opening-background.jpg</filename>
             <filename>../images/source/icons/arrows/arrow-1.png</filename>
             <filename>../images/source/backgrounds/the-field.jpg</filename>
-            <filename>../images/source/backgrounds/the-sides.jpg</filename>
             <filename>../images/source/cards/cards-slot-body.jpg</filename>
+            <filename>../images/source/backgrounds/the-pool.jpg</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

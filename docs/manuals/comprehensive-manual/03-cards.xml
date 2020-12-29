@@ -983,7 +983,7 @@
           </sentence>
           <list name="range-type-global-scope-options-list">
             <item>G1, que indica que o alcance pode afetar qualquer casa do campo.</item>
-            <item>G2, que indica que o alcance pode afetar qualquer casa do campo e das bancadas.</item>
+            <item>G2, que indica que o alcance pode afetar qualquer casa do campo e das bancas.</item>
           </list>
           <sentence>
             O <keyword>escopo distante</keyword> indica que a área afetável do alcance é graduada para casas do campo.
