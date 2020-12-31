@@ -46,7 +46,7 @@ Object.defineProperties( loadingScreen, {
       }
 
       // Carregamento de texturas e afins
-      loader.add( [ ...m.assets.textureAtlases ] );
+      loader.add( [ ...m.assets.textureAtlases, ...m.assets.fonts.sourceSansPro ] );
       loader.onProgress.add( ( loader ) => loadingProgress.text = loader.progress + '%' );
       loader.load( function () {
         startText.buttonMode = startText.interactive = true;

@@ -16,6 +16,9 @@ export { boardScreen } from './modules/screens/board-screen.js';
 /// Jogadores
 export { Player } from './modules/game-elements/players/player.js';
 
+/// Cartas
+export { Card } from './modules/game-elements/cards/card.js';
+
 /// Lugares
 export { Field } from './modules/game-elements/places/field.js';
 export { Pool } from './modules/game-elements/places/pool.js';

@@ -31,9 +31,23 @@ Object.defineProperties( assets, {
     } )(),
     enumerable: true
   },
+  // Fontes
+  fonts: {
+    value: {}, enumerable: true
+  },
   // Áudios
   audios: {
     value: {}, enumerable: true
+  }
+} );
+
+/// Propriedades de 'fonts'
+Object.defineProperties( assets.fonts, {
+  sourceSansPro: {
+    value: [
+      m.uri.game.fonts + 'source-sans-pro/source-sans-pro-11r.fnt'
+    ],
+    enumerable: true
   }
 } );
 

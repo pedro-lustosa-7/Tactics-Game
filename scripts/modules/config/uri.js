@@ -17,5 +17,8 @@ Object.defineProperties( uri, {
 Object.defineProperties( uri.game, {
   textureAtlases: {
     value: uri.game.root + 'assets/images/sprite-sheets/', enumerable: true
+  },
+  fonts: {
+    value: uri.game.root + 'assets/fonts/bitmap/', enumerable: true
   }
 } );
