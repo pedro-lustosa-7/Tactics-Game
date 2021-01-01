@@ -15,7 +15,7 @@ export const CardGrid = function ( config ) {
   // Superconstrutor
   PIXI.Container.call( this );
 
-  // Atribuição de propriedades
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
   if( name ) this.name = name

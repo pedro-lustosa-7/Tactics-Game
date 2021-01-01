@@ -15,7 +15,7 @@ export const Field = function ( config ) {
   // Superconstrutor
   PIXI.Sprite.call( this, PIXI.utils.TextureCache[ 'the-field' ] );
 
-  // Atribuição de propriedades
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
   this.name = name || 'field';
@@ -45,7 +45,7 @@ export const Field = function ( config ) {
   boundary.y = this.height * .5 - boundary.height * .5;
 }
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( Field, {
   // Nome
   name: {
@@ -81,7 +81,7 @@ Object.defineProperties( Field, {
   }
 } );
 
-// Propriedades do protótipo
+/// Propriedades do protótipo
 Field.prototype = Object.create( PIXI.Sprite.prototype, {
   // Construtor
   constructor: {

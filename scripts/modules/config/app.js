@@ -39,5 +39,5 @@ Object.defineProperties( app, {
 
 /// Configurações da tela de renderização
 const config = {
-  width: 1920, height: 1080, view: app.view, resizeTo: window, antialias: true
+  width: 1920, height: 1080, view: app.view, resizeTo: window, antialias: true, resolution: window.devicePixelRatio
 }

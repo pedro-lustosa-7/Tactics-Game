@@ -15,7 +15,7 @@ export const CardSlot = function ( config ) {
   // Superconstrutor
   PIXI.Graphics.call( this );
 
-  // Atribuição de propriedades
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Nome, dono, largura, altura
   for( let configName of [ 'name', 'owner', 'width', 'height' ] ) this[ configName ] = config[ configName ];
@@ -23,10 +23,10 @@ export const CardSlot = function ( config ) {
   /// Paridade
   this.parity = this.owner.parity;
 
-  /// Corpo
-  if( typeof this.body == 'function' ) this.body = this.body();
+  /// Plano de fundo
+  this.background = this.background();
 
-  for( let size of [ 'width', 'height' ] ) this.body[ size ] = this[ size ];
+  for( let size of [ 'width', 'height' ] ) this.background[ size ] = this[ size ];
 
   /// Aparência
   style ? this[ style ]() : this.hide();
@@ -58,34 +58,34 @@ CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {
   height: {
     value: 0, writable: true, enumerable: true
   },
-  // Corpo da casa, quando vazia
-  body: {
-    value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] ), writable: true, enumerable: true
+  // Plano de fundo
+  background: {
+    value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] ), writable: true, numerable: true
   },
   // Deixa casa sem aparência
   hide: {
     value: function () {
       this.lineStyle( 0 );
       this.drawRect( 0, 0, this.width, this.height );
-      this.removeChild( this.body );
+      this.removeChild( this.background );
     },
     enumerable: true
   },
   // Deixa casa com aparência de estado inativo
   inactive: {
     value: function () {
-      this.lineStyle( 1, m.data.colors.red[ 0 ], 1 );
+      this.lineStyle( 1, m.data.colors.red[ 0 ], 1, 1 );
       this.drawRect( 0, 0, this.width, this.height );
-      this.addChild( this.body );
+      this.addChild( this.background );
     },
     enumerable: true
   },
   // Deixa casa com aparência de estado ativo
   active: {
     value: function () {
-      this.lineStyle( 1, m.data.colors.green[ 0 ], 1 );
+      this.lineStyle( 1, m.data.colors.green[ 0 ], 1, 1 );
       this.drawRect( 0, 0, this.width, this.height );
-      this.addChild( this.body );
+      this.addChild( this.background );
     },
     enumerable: true
   }

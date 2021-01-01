@@ -14,7 +14,7 @@ export const Table = function ( config ) {
   // Superconstrutor
   PIXI.Container.call( this );
 
-  // Atribuição de propriedades
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
   this.name = name || `${ pool.parity }-table`;
@@ -31,7 +31,7 @@ export const Table = function ( config ) {
   this.addChild( grid );
 }
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( Table, {
   // Nome
   name: {
@@ -67,7 +67,7 @@ Object.defineProperties( Table, {
   }
 } );
 
-// Propriedades do protótipo
+/// Propriedades do protótipo
 Table.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
   constructor: {

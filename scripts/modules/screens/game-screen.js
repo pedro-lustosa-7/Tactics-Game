@@ -5,19 +5,8 @@ import * as m from '../../modules.js';
 
 /// Base do módulo
 export const GameScreen = function ( config ) {
-  // Identificadores
-  var name = config.name;
-
-  // Validação
-  if( !name ) m.messages.error.falsyArgument( 'name' );
-
   // Superconstrutor
   PIXI.Container.call( this );
-
-  // Atribuição de propriedades
-
-  /// Nome
-  this.name = name;
 }
 
 /// Propriedades iniciais

@@ -19,6 +19,13 @@ export { Player } from './modules/game-elements/players/player.js';
 /// Cartas
 export { Card } from './modules/game-elements/cards/card.js';
 
+//// Criaturas
+export { Creature } from './modules/game-elements/cards/creatures/creature.js';
+
+///// Humanos
+export { Human } from './modules/game-elements/cards/creatures/humans/human.js';
+export { HumanRookieSwordman } from './modules/game-elements/cards/creatures/humans/fighters/human-rookie-swordman.js';
+
 /// Lugares
 export { Field } from './modules/game-elements/places/field.js';
 export { Pool } from './modules/game-elements/places/pool.js';

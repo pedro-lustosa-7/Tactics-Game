@@ -14,7 +14,7 @@ export const Reserve = function ( config ) {
   // Superconstrutor
   PIXI.Container.call( this );
 
-  // Atribuição de propriedades
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
   this.name = name || `${ pool.parity }-reserve`;
@@ -31,7 +31,7 @@ export const Reserve = function ( config ) {
   this.addChild( grid );
 }
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( Reserve, {
   // Nome
   name: {
@@ -67,7 +67,7 @@ Object.defineProperties( Reserve, {
   }
 } );
 
-// Propriedades do protótipo
+/// Propriedades do protótipo
 Reserve.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
   constructor: {

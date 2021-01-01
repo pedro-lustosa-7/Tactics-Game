@@ -14,7 +14,7 @@ export const Pool = function ( config ) {
   // Superconstrutor
   PIXI.Sprite.call( this, PIXI.utils.TextureCache[ 'the-pool' ] );
 
-  // Atribuição de propriedades
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
   this.name = name || `${ owner.parity }-pool`;
@@ -45,7 +45,7 @@ export const Pool = function ( config ) {
   this.addChild( table, reserve );
 }
 
-// Propriedades iniciais
+/// Propriedades iniciais
 Object.defineProperties( Pool, {
   // Nome
   name: {
@@ -57,7 +57,7 @@ Object.defineProperties( Pool, {
   }
 } );
 
-// Propriedades do protótipo
+/// Propriedades do protótipo
 Pool.prototype = Object.create( PIXI.Sprite.prototype, {
   // Construtor
   constructor: {
