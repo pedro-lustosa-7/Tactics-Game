@@ -21,7 +21,7 @@
     <script src='scripts/libs/pixi/pixi.js'></script>
     <script src='scripts/tactics.js' type='module'></script>
   </head>
-  <body id="tactics" style="font-family: 'Source Sans Pro'">
+  <body id="tactics">
     <!-- Tela de Renderização -->
     <canvas id="game-screen" class="screen">
 

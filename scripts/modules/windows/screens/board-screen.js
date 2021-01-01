@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../modules.js';
+import * as m from '../../../modules.js';
 
 // Identificadores
 
@@ -33,10 +33,6 @@ Object.defineProperties( boardScreen, {
       // Inclusão dos ambientes
       field.grids.even.slots[0].addChild( humanRookieSwordman );
       window.humanRookieSwordman = humanRookieSwordman;
-      window.heading = humanRookieSwordman.body.front.heading;
-      window.headingBitmapText = humanRookieSwordman.body.front.heading.content;
-      window.footer = humanRookieSwordman.body.front.footer;
-      window.footerBitmapText = humanRookieSwordman.body.front.footer.content;
 
       this.addChild( field, oddPool, evenPool );
     },

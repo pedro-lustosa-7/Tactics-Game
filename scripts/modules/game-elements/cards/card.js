@@ -16,6 +16,10 @@ export const Card = function ( config ) {
 
   // Atribuição de propriedades pós-superconstrutor
 
+  /// Geral
+  this.interactive = true;
+  this.cursor = 'pointer';
+
   /// Corpo
 
   //// Frente
@@ -54,6 +58,11 @@ export const Card = function ( config ) {
     back.background = back.background();
     back.addChild( back.background );
   }
+
+  // Eventos
+  this.addListener( 'rightclick', function( event ) {
+    m.gameWindow.disableBrowserContextMenu = true;
+  } );
 
   // Inserção dos elementos
   this.addChild( this.body.front );
