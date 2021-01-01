@@ -31,7 +31,7 @@ export const Pool = function ( config ) {
   var table = this.table = new m.Table( { pool: this } );
 
   //// Posicionamento
-  table.position.set( this.width * .5 - table.width * .5, 20 );
+  table.position.set( this.width * .5 - table.width * .5, Pool.paddingY );
 
   /// Reserva
 
@@ -39,7 +39,7 @@ export const Pool = function ( config ) {
   var reserve = this.reserve = new m.Reserve( { pool: this } );
 
   //// Posicionamento
-  reserve.position.set( this.width * .5 - reserve.width * .5, this.height - ( reserve.height + 20 ) );
+  reserve.position.set( this.width * .5 - reserve.width * .5, this.height - ( reserve.height + Pool.paddingY ) );
 
   // Inclusão dos ambientes no rol
   this.addChild( table, reserve );
@@ -54,6 +54,10 @@ Object.defineProperties( Pool, {
   // Letra identificadora
   charId: {
     value: 'P', enumerable: true
+  },
+  // Preenchimento vertical
+  paddingY: {
+    value: 20, enumerable: true
   }
 } );
 

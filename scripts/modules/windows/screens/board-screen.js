@@ -21,7 +21,21 @@ Object.defineProperties( boardScreen, {
           } } ),
           oddPool = this.oddPool = new m.Pool( { owner: oddPlayer } ),
           evenPool = this.evenPool = new m.Pool( { owner: evenPlayer } ),
-          humanRookieSwordman =  new m.HumanRookieSwordman( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } );
+          humanRookieSwordman =  new m.HumanRookieSwordman( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          frames = this.frames = {
+            1: new m.GameFrame( {
+              name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
+            } ),
+            2: new m.GameFrame( {
+              name: '2', y: evenPool.reserve.y, height: evenPool.reserve.height + m.Pool.paddingY, parent: evenPool, substitute: evenPool.reserve
+            } ),
+            3: new m.GameFrame( {
+              name: '3', y: field.y, height: field.grids.odd.height + m.Field.paddingY, parent: field, substitute: field.grids.odd
+            } ),
+            4: new m.GameFrame( {
+              name: '4', y: field.grids.even.y, height: field.grids.even.height + m.Field.paddingY, parent: field, substitute: field.grids.even
+            } )
+          };
 
       // Posicionamento do campo
       field.position.set( m.app.screen.width * .5 - field.width * .5, m.app.screen.height * .5 - field.height * .5 );
@@ -32,10 +46,49 @@ Object.defineProperties( boardScreen, {
 
       // Inclusão dos ambientes
       field.grids.even.slots[0].addChild( humanRookieSwordman );
-      window.humanRookieSwordman = humanRookieSwordman;
-
       this.addChild( field, oddPool, evenPool );
+
+      // Depuração
+      window.humanRookieSwordman = humanRookieSwordman;
+      window.frame = frames[1];
+
+      // Chama homônimo do protótipo
+      m.GameScreen.prototype.init.call( this );
+    },
+    enumerable: true
+  },
+  enter: {
+    value: function () {
+      // Eventos
+      window.addEventListener( 'keydown', toggleFrame );
+
+      // Chama homônimo do protótipo
+      m.GameScreen.prototype.enter.call( this );
+    },
+    enumerable: true
+  },
+  leave: {
+    value: function () {
+      // Eventos
+      window.removeEventListener( 'keydown', toggleFrame );
+
+      // Chama homônimo do protótipo
+      m.GameScreen.prototype.leave.call( this );
     },
     enumerable: true
   }
 } );
+
+// Funções
+
+/// Controla exibição dos frames da tela
+function toggleFrame( event ) {
+  if( event.repeat ) return;
+  if( !event.ctrlKey || ![ '1', '2', '3', '4' ].includes( event.key ) ) return;
+
+  var targetFrame = boardScreen.frames[ event.key ];
+
+  targetFrame.visible ? targetFrame.hide() : targetFrame.show();
+
+  event.preventDefault();
+}

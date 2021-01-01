@@ -56,7 +56,7 @@ Object.defineProperties( loadingScreen, {
         startText.alpha = 1;
       } );
 
-      // Chama init do protótipo
+      // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
     },
     enumerable: true

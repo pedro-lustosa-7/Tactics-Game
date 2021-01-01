@@ -26,7 +26,7 @@ export const Card = function ( config ) {
   { let [ front, heading, footer ] = [ this.body.front, this.body.front.heading, this.body.front.footer ];
 
     // Plano de fundo da frente
-    front.background = front.background( this );
+    if( typeof front.background == 'function' ) front.background = front.background( this );
 
     // Configurações do cabeçalho e do rodapé
     for( let section of [ heading, footer ] ) {
@@ -55,7 +55,7 @@ export const Card = function ( config ) {
   //// Verso
   { let back = this.body.back;
 
-    back.background = back.background();
+    if( typeof back.background == 'function' ) back.background = back.background();
     back.addChild( back.background );
   }
 

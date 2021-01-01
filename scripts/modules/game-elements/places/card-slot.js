@@ -24,7 +24,7 @@ export const CardSlot = function ( config ) {
   this.parity = this.owner.parity;
 
   /// Plano de fundo
-  this.background = this.background();
+  if( typeof this.background == 'function' ) this.background = this.background();
 
   for( let size of [ 'width', 'height' ] ) this.background[ size ] = this[ size ];
 

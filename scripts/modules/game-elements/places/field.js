@@ -29,8 +29,8 @@ export const Field = function ( config ) {
   }
 
   //// Posicionamento
-  grids.odd.position.set( this.width * .5 - grids.odd.width * .5, 30 );
-  grids.even.position.set( this.width * .5 - grids.even.width * .5, this.height - ( grids.even.height + 30 ) );
+  grids.odd.position.set( this.width * .5 - grids.odd.width * .5, Field.paddingY );
+  grids.even.position.set( this.width * .5 - grids.even.width * .5, this.height - ( grids.even.height + Field.paddingY ) );
 
   //// Inclusão no campo
   for( let parity in grids ) this.addChild( grids[ parity ] );
@@ -62,6 +62,10 @@ Object.defineProperties( Field, {
   // Quantidade de colunas
   columnsAmount: {
     value: 4, enumerable: true
+  },
+  // Preenchimento vertical
+  paddingY: {
+    value: 30, enumerable: true
   },
   // Largura de casas
   slotWidth: {

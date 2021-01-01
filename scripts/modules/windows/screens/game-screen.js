@@ -4,7 +4,7 @@ import * as m from '../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameScreen = function ( config ) {
+export const GameScreen = function () {
   // Superconstrutor
   PIXI.Container.call( this );
 }

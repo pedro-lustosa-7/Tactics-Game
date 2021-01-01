@@ -124,7 +124,7 @@ Object.defineProperties( openingScreen, {
       // Menu de opções mais anterior
       menuContainers.root = this.menuContainers.find( menuContainer => !menuContainer.superOption );
 
-      // Chama init do protótipo
+      // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
     },
     enumerable: true
@@ -134,7 +134,7 @@ Object.defineProperties( openingScreen, {
       // Inseri menu de opções mais anterior
       this.background.addChild( this.menuContainers.root );
 
-      // Chama enter do protótipo
+      // Chama homônimo do protótipo
       m.GameScreen.prototype.enter.call( this );
     },
     enumerable: true
