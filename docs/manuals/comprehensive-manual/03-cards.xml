@@ -40,7 +40,7 @@
         <list name="cards-content-list">
           <item>Título.</item>
           <item>Imagem.</item>
-          <item>Tipificação.</item>
+          <item>Tipagem.</item>
           <item>Estatísticas.</item>
           <item>Descrição.</item>
           <item>Epígrafe.</item>
@@ -52,7 +52,7 @@
           A <keyword>imagem</keyword> é a identidade visual própria de uma carta.
         </sentence>
         <sentence>
-          A <keyword>tipificação</keyword> é um conjunto de categorias que separa cartas em grupos identitários.
+          A <keyword>tipagem</keyword> é um conjunto de categorias que separa cartas em grupos identitários.
         </sentence>
         <sentence>
           As <keyword>estatísticas</keyword> são um conjunto de informações numéricas de uma carta atinentes às mecânicas de <cite>Tactics 1E</cite>.
@@ -67,8 +67,8 @@
           Adicionalmente, chama-se de:
         </sentence>
         <list name="content-naming-by-groups-list">
-          <item><keyword>Dados</keyword> a união da tipificação, estatísticas, descrição e epígrafe de uma carta.</item>
-          <item><keyword>Metadados</keyword> a união da tipificação, estatísticas e descrição de uma carta.</item>
+          <item><keyword>Dados</keyword> a união da tipagem, estatísticas, descrição e epígrafe de uma carta.</item>
+          <item><keyword>Metadados</keyword> a união da tipagem, estatísticas e descrição de uma carta.</item>
         </list>
       </description>
     </topic>
@@ -275,9 +275,9 @@
       </description>
     </topic>
   </topic>
-  <topic name="cards-typification">
+  <topic name="cards-typeset">
     <title>
-      Tipificação de Cartas
+      Tipagem de Cartas
     </title>
     <description>
       <sentence>
@@ -1038,7 +1038,7 @@
             <item>Comum, que permite até 3 cartas iguais a outra.</item>
             <item>Incomum, que permite até 2 cartas iguais a outra.</item>
             <item>Rara, que permite até 1 carta igual a outra.</item>
-            <item>Lendária, que não permite cartas iguais a outra.</item>
+            <item>Singular, que não permite cartas iguais a outra.</item>
           </list>
           <sentence>
             Todas suas opções são válidas para qualquer tipo de carta aplicável.
@@ -1086,18 +1086,18 @@
           <list name="exhibition-block-sections-list">
             <enum><keyword>Seção do Título</keyword>.</enum>
             <enum><keyword>Seção da Imagem</keyword>.</enum>
-            <enum><keyword>Seção da Tipificação</keyword>.</enum>
+            <enum><keyword>Seção da Tipagem</keyword>.</enum>
           </list>
           <sentence>
             Cada seção exibe seu tipo de conteúdo homônimo.
           </sentence>
           <sentence>
-            A seção da tipificação pode ser dividida em subseções, desde que não sejam entrecortadas por seções de outros tipos de conteúdo.
+            A seção da tipagem pode ser dividida em subseções, desde que não sejam entrecortadas por seções de outros tipos de conteúdo.
           </sentence>
           <sentence>
             Em adição, lá, não há limite máximo para a quantidade de tipos exibíveis, mas apenas são obrigatórios o tipo primitivo e, para cartas de:
           </sentence>
-          <list name="typification-section-required-derived-types-list">
+          <list name="typeset-section-required-derived-types-list">
             <item>Comandante ou criatura, o tipo de raça.</item>
             <item>Equipamento, o tipo de uso.</item>
             <item>Magia, o tipo de arcano.</item>
@@ -1127,7 +1127,7 @@
             Adicionalmente, as seções encabeçante e caudatária são coletivamente chamadas de <keyword>seções periféricas</keyword>.
           </sentence>
           <sentence>
-            A <keyword>seção encabeçante</keyword> exibe a tipificação da carta, sendo necessários aparecer apenas os tipos de explicitação obrigatória que não estejam no bloco de apresentação.
+            A <keyword>seção encabeçante</keyword> exibe a tipagem da carta, sendo necessários aparecer apenas os tipos de explicitação obrigatória que não estejam no bloco de apresentação.
           </sentence>
           <sentence>
             Se não houver tipos que precisem ser exibidos, essa seção é opcional.

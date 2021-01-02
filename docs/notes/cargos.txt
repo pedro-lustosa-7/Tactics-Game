@@ -127,17 +127,17 @@ Ogros:
 ------------------
 
 Cargos de Canalização:
-  Hierofante
+  Teurgo
   Bruxo
   Mago
   Feiticeiro
 
 ------------------
 
-Hierofante –
+Teurgo –
   1. Ter domínio positivo de ao menos 1 de 3 arcanos: Enoth, Voth, Faoth.
   2. Não ter nenhum domínio negativo em qualquer um destes arcanos: Enoth, Voth, Faoth.
-  3. A soma dos níveis absolutos de Enoth, Voth, Faoth precisa ser [aior ou igual à soma dos níveis absolutos dos demais arcano.
+  3. A soma dos níveis absolutos de Enoth, Voth, Faoth precisa ser maior ou igual à soma dos níveis absolutos dos demais arcano.
 
 Bruxo –
   1. Ter domínio negativo de ao menos 1 de 3 arcanos: Enoth, Voth, Faoth.

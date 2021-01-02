@@ -190,3 +190,23 @@ Object.defineProperties( Card.prototype.content, {
     value: '', writable: true, enumerable: true
   }
 } );
+
+/// Propriedades de 'content.typeset'
+Object.defineProperties( Card.prototype.content.typeset, {
+  // Ambiente
+  environment: {
+    value: '', writable: true, enumerable: true
+  },
+  // Ativação
+  activation: {
+    value: '', writable: true, enumerable: true
+  },
+  // Vigência
+  availability: {
+    value: '', writable: true, enumerable: true
+  },
+  // Raridade
+  rarity: {
+    value: '', writable: true, enumerable: true
+  }
+} );

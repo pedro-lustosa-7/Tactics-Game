@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../../../modules.js';
+import * as m from '../../../../../../../modules.js';
 
 // Identificadores
 
@@ -15,6 +15,22 @@ export const HumanRookieSwordman = function ( config ) {
   m.Human.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Tipagem
+  { let typeset = this.content.typeset;
+
+    typeset.rarity = m.rookie.rarity;
+  }
+
+  //// Estatísticas
+  { let [ stats, fighting ] = [ this.content.stats, this.content.stats.fighting ];
+
+    // De lutador
+    fighting.swords += 2;
+    fighting.shields += 1;
+  }
 };
 
 /// Propriedades do protótipo
@@ -38,5 +54,10 @@ Object.defineProperties( HumanRookieSwordman.prototype.content, {
   // Imagem
   image: {
     value: 'card-front', enumerable: true
+  },
+  // Epígrafe
+  epigraph: {
+    value: 'A espada costuma ser um símbolo de prestígio em sociedades humanas.',
+    enumerable: true
   }
 } );

@@ -6,11 +6,11 @@ Faoth
 
   O Bufão
 
-  "Ele acha que sabe..." | "He thinks he knows..."
+  "Ele acha que sabe lutar..." | "He thinks he knows how to fight..."
 
   A Caça
 
-  "Ah, esse cheiro de medo..." | "Ah, such fearful smell..."
+  "Ah, esse cheiro de medo..." | "Ah, such a fearful smell..."
 
   O Festim
 
@@ -66,7 +66,7 @@ Faoth
 
   A Espiral
 
-  "Faça aquilo. E de novo. E de novo." | "Make that move. And again. And again."
+  "Faça aquilo. E de novo. E de novo." | "Do that. And again. And again."
 
   A Visão
 
@@ -78,7 +78,7 @@ Faoth
 
   O Abismo
 
-  "Minha casa, minhas regras. E não pensa tu que há uma saída." | "My home, my rules. And you don't think there's a way out."
+  "Minha casa, minhas regras. E não pensa tu que há uma saída." | "My home, my rules. And don't think you there's a way out."
 
   O Enredo
 

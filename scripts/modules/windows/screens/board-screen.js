@@ -50,7 +50,6 @@ Object.defineProperties( boardScreen, {
 
       // Depuração
       window.humanRookieSwordman = humanRookieSwordman;
-      window.frame = frames[1];
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
