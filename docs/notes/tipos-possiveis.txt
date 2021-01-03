@@ -44,7 +44,7 @@ Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Ne
 
   Degenera, restaura ou aperfeiçoa a matéria, seja biótica ou abiótica.
 
-  Suas magias costumam causar testes de fortitude.
+  Suas magias costumam causar testes de vigor.
 
 
 Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
@@ -69,7 +69,7 @@ Faoth – Destino ( Similaridades: D&D - Escola de Advinhação | CoD - Tempo, D
 
 Atributos
 
-  Vida - Iniciativa - Fortitude - Agilidade - Vontade
+  Vida - Iniciativa - Vigor - Agilidade - Vontade
 
 Combatitividade
 

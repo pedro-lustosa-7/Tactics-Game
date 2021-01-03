@@ -59,7 +59,7 @@ Luta Próxima
   Iniciativa:
     Recruta: Péssima; Regular: Ruim; Veterano: Normal; Elite: Normal
 
-  Fortitude:
+  Vigor:
     Recruta: Normal; Regular: *; Veterano: *; Elite: Ótima
 
   Agilidade:
@@ -77,7 +77,7 @@ Luta Distante:
   Iniciativa:
     Recruta: Ruim; Regular: Normal; Veterano: Boa; Elite: Boa
 
-  Fortitude:
+  Vigor:
     Recruta: Ruim; Regular: *; Veterano: *; Elite: Boa
 
   Agilidade:
@@ -94,7 +94,7 @@ Canalização:
   Iniciativa:
     Recruta: Normal; Regular: Boa; Veterano: Ótima; Elite: Ótima
 
-  Fortitude:
+  Vigor:
     Recruta: Péssima; Regular: *; Veterano: *; Elite: Normal
 
   Agilidade:
@@ -105,7 +105,7 @@ Canalização:
 
 * 1 Atributo é aprimorado no regular, e os 2 restantes no veterano.
   Qual é aprimorado no regular varia conforme a raça e cargo.
-  Abaixo, uma lista de qual atributo é aprimorado no nível regular por raça, em que: F = Fortitude, A = Agilidade e V = Vontade; o primeiro caractere é o atributo aprimorado por lutadores próximos, o segundo, o por lutadores distantes, o terceiro, o por canalizadores.
+  Abaixo, uma lista de qual atributo é aprimorado no nível regular por raça, em que: F = Vigor, A = Agilidade e V = Vontade; o primeiro caractere é o atributo aprimorado por lutadores próximos, o segundo, o por lutadores distantes, o terceiro, o por canalizadores.
 
 Humanos:
   FVA
@@ -145,7 +145,7 @@ Bruxo –
   3. A soma dos níveis absolutos de Enoth, Voth, Faoth precisa ser maior ou igual à soma dos níveis absolutos dos demais arcano.
 
 Mago –
-  1. Não ser hierofante ou bruxo.
+  1. Não ser teurgo ou bruxo.
   2. Dominar o arcano Metoth.
   3. O nível de Metoth precisa ser maior ou igual ao nível individual de qualquer outro arcano.
 

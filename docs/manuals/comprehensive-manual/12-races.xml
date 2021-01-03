@@ -219,9 +219,9 @@
                             5 &lpar;3 &ndash; 7&rpar;
                           </value>
                         </set>
-                        <set name="fortitude-set">
-                          <key name="fortitude">
-                            Fortitude
+                        <set name="stamina-set">
+                          <key name="stamina">
+                            Vigor
                           </key>
                           <value name="5">
                             5 &lpar;3 &ndash; 7&rpar;
@@ -395,7 +395,7 @@
                     <list name="orc-qualities-list">
                       <item>
                         <sentence>
-                          Boa vida, iniciativa e, para o tamanho, ataque natural; fortitude acima da média; agilidade e vontade abaixo da média.
+                          Boa vida, iniciativa e, para o tamanho, ataque natural; vigor acima da média; agilidade e vontade abaixo da média.
                         </sentence>
                       </item>
                       <item>
@@ -437,9 +437,9 @@
                             7 &lpar;5 &ndash; 9&rpar;
                           </value>
                         </set>
-                        <set name="fortitude-set">
-                          <key name="fortitude">
-                            Fortitude
+                        <set name="stamina-set">
+                          <key name="stamina">
+                            Vigor
                           </key>
                           <value name="6">
                             6 &lpar;4 &ndash; 8&rpar;
@@ -596,7 +596,7 @@
                     <list name="elf-qualities-list">
                       <item>
                         <sentence>
-                          Ótima vontade; boa agilidade; fortitude e, para o tamanho, vida abaixo da média.
+                          Ótima vontade; boa agilidade; vigor e, para o tamanho, vida abaixo da média.
                         </sentence>
                       </item>
                       <item>
@@ -638,9 +638,9 @@
                             5 &lpar;3 &ndash; 7&rpar;
                           </value>
                         </set>
-                        <set name="fortitude-set">
-                          <key name="fortitude">
-                            Fortitude
+                        <set name="stamina-set">
+                          <key name="stamina">
+                            Vigor
                           </key>
                           <value name="4">
                             4 &lpar;2 &ndash; 6&rpar;
@@ -789,7 +789,7 @@
                     <list name="dwarf-qualities-list">
                       <item>
                         <sentence>
-                          Ótima fortitude; boa vontade e vida; resistência a éter; iniciativa e agilidade abaixo da média.
+                          Ótimo vigor; boa vontade e vida; resistência a éter; iniciativa e agilidade abaixo da média.
                         </sentence>
                       </item>
                       <item>
@@ -831,9 +831,9 @@
                             4 &lpar;2 &ndash; 6&rpar;
                           </value>
                         </set>
-                        <set name="fortitude-set">
-                          <key name="fortitude">
-                            Fortitude
+                        <set name="stamina-set">
+                          <key name="stamina">
+                            Vigor
                           </key>
                           <value name="10">
                             10 &lpar;8 &ndash; 10&rpar;
@@ -991,9 +991,9 @@
                             6 &lpar;4 &ndash; 8&rpar;
                           </value>
                         </set>
-                        <set name="fortitude-set">
-                          <key name="fortitude">
-                            Fortitude
+                        <set name="stamina-set">
+                          <key name="stamina">
+                            Vigor
                           </key>
                           <value name="3">
                             3 &lpar;1 &ndash; 5&rpar;
@@ -1122,7 +1122,7 @@
                     <list name="gnome-qualities-list">
                       <item>
                         <sentence>
-                          Ótima fortitude e vontade; iniciativa e, para o tamanho, vida acima da média.
+                          Ótimo vigor e vontade; iniciativa e, para o tamanho, vida acima da média.
                         </sentence>
                       </item>
                       <item>
@@ -1164,9 +1164,9 @@
                             6 &lpar;4 &ndash; 8&rpar;
                           </value>
                         </set>
-                        <set name="fortitude-set">
-                          <key name="fortitude">
-                            Fortitude
+                        <set name="stamina-set">
+                          <key name="stamina">
+                            Vigor
                           </key>
                           <value name="8">
                             8 &lpar;6 &ndash; 10&rpar;
@@ -1336,7 +1336,7 @@
                     <list name="goblin-qualities-list">
                       <item>
                         <sentence>
-                          Ótima iniciativa; agilidade acima da média; fortitude abaixo da média; vontade e, para o tamanho, vida ruins.
+                          Ótima iniciativa; agilidade acima da média; vigor abaixo da média; vontade e, para o tamanho, vida ruins.
                         </sentence>
                       </item>
                       <item>
@@ -1378,9 +1378,9 @@
                             8 &lpar;6 &ndash; 10&rpar;
                           </value>
                         </set>
-                        <set name="fortitude-set">
-                          <key name="fortitude">
-                            Fortitude
+                        <set name="stamina-set">
+                          <key name="stamina">
+                            Vigor
                           </key>
                           <value name="4">
                             4 &lpar;2 &ndash; 6&rpar;
@@ -1554,9 +1554,9 @@
                             3 &lpar;1 &ndash; 5&rpar;
                           </value>
                         </set>
-                        <set name="fortitude-set">
-                          <key name="fortitude">
-                            Fortitude
+                        <set name="stamina-set">
+                          <key name="stamina">
+                            Vigor
                           </key>
                           <value name="5">
                             5 &lpar;3 &ndash; 7&rpar;
@@ -1740,9 +1740,9 @@
 
                         </value>
                       </set>
-                      <set name="fortitude-set">
-                        <key name="fortitude">
-                          Fortitude
+                      <set name="stamina-set">
+                        <key name="stamina">
+                          Vigor
                         </key>
                         <value name="">
 
@@ -1821,9 +1821,9 @@
 
                         </value>
                       </set>
-                      <set name="fortitude-set">
-                        <key name="fortitude">
-                          Fortitude
+                      <set name="stamina-set">
+                        <key name="stamina">
+                          Vigor
                         </key>
                         <value name="">
 
@@ -1902,9 +1902,9 @@
 
                         </value>
                       </set>
-                      <set name="fortitude-set">
-                        <key name="fortitude">
-                          Fortitude
+                      <set name="stamina-set">
+                        <key name="stamina">
+                          Vigor
                         </key>
                         <value name="">
 
@@ -1983,9 +1983,9 @@
 
                         </value>
                       </set>
-                      <set name="fortitude-set">
-                        <key name="fortitude">
-                          Fortitude
+                      <set name="stamina-set">
+                        <key name="stamina">
+                          Vigor
                         </key>
                         <value name="">
 

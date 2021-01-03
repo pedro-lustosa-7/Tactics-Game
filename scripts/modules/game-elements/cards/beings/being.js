@@ -5,34 +5,93 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const Being = function ( config ) {
-  // Identificadores
-
-
   // Validação
-
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Geral
-  this.isBiotic = this.isBiotic( this );
+  if( typeof this.content.isBiotic == 'function' )  this.content.isBiotic = this.content.isBiotic( this );
 
   /// Conteúdo
 
   //// Subtítulo
-  this.content.subtitle = this.displayRace();
+  this.content.subtitle = this.content.displayRace();
 
   //// Tipagem
   { let typeset = this.content.typeset;
 
-    for( let keyName of [ 'environment', 'activation', 'size', 'range' ] )
+    for( let keyName of [ 'size', 'environment', 'activation', 'rarity' ] )
       if( typeof typeset[ keyName ] == 'function' ) typeset[ keyName ] = typeset[ keyName ]( this );
   }
 
   //// Estatísticas
-  { let stats = this.content.stats;
+  { let [ attributes, roleType, combativeness ] = [ this.content.stats.attributes, this.content.typeset.role.type, this.content.stats.combativeness ];
 
-    // De lutador
-    if( stats.fighting ) Object.assign( stats.fighting, m.fighter );
+    // Atributos
+    switch( this.content.typeset.experience.level ) {
+      case 0:
+        attributes.health = Math.round( attributes.health * .9 );
+        for( let attribute of [ 'initiative', 'stamina', 'agility', 'will' ] ) attributes[attribute] -= 2;
+        break;
+      case 1:
+        if( roleType == 'melee' ) {
+          for( let attribute of [ 'initiative', 'will' ] ) attributes[attribute] -= 2;
+        }
+        else if( roleType == 'ranged' ) {
+          attributes.health = Math.round( attributes.health * .95 );
+          for( let attribute of [ 'initiative', 'stamina', 'agility', 'will' ] ) attributes[attribute] -= 1;
+        }
+        else if( roleType == 'magical' ) {
+          attributes.health = Math.round( attributes.health * .9 );
+          for( let attribute of [ 'stamina', 'agility' ] ) attributes[attribute] -= 2;
+        }
+        break;
+      case 2:
+        if( roleType == 'melee' ) {
+          attributes.health = Math.round( attributes.health * 1.05 );
+          attributes.initiative -= 1;
+        }
+        else if( roleType == 'magical' ) {
+          attributes.health = Math.round( attributes.health * .95 );
+          attributes.initiative += 1;
+        }
+        break;
+      case 3:
+        if( roleType == 'melee' ) {
+          attributes.health = Math.round( attributes.health * 1.05 );
+        }
+        else if( roleType == 'ranged' ) {
+          attributes.initiative += 1;
+        }
+        else if( roleType == 'magical' ) {
+          attributes.health = Math.round( attributes.health * .95 );
+          attributes.initiative += 2;
+        }
+        break;
+      case 4:
+        if( roleType == 'melee' ) {
+          attributes.health = Math.round( attributes.health * 1.1 );
+          for( let attribute of [ 'stamina', 'agility' ] ) attributes[attribute] += 2;
+        }
+        else if( roleType == 'ranged' ) {
+          attributes.health = Math.round( attributes.health * 1.05 );
+          for( let attribute of [ 'initiative', 'stamina', 'agility', 'will' ] ) attributes[attribute] += 1;
+        }
+        else if( roleType == 'magical' ) {
+          for( let attribute of [ 'initiative', 'will' ] ) attributes[attribute] += 2;
+        }
+        break;
+      default:
+        throw new Error( 'Invalid value for content.typeset.experience.level' );
+    }
+
+    // Combatividade
+
+    /// De lutador
+    if( combativeness.fighting ) Object.assign( combativeness.fighting, m.fighter );
+
+    /// De canalizador
+    if( combativeness.channeling ) Object.assign( combativeness.channeling, m.channeler );
   }
 
   // Superconstrutor
@@ -44,7 +103,11 @@ Being.prototype = Object.create( m.Card.prototype, {
   // Construtor
   constructor: {
     value: Being, enumerable: true
-  },
+  }
+} );
+
+/// Propriedades de 'content'
+Object.defineProperties( Being.prototype.content, {
   // Define se ente é biótico
   isBiotic: {
     value: ( being ) => [ 'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre' ].includes( being.content.typeset.race ),
@@ -53,7 +116,7 @@ Being.prototype = Object.create( m.Card.prototype, {
   // Exibe raça do ente em formato para renderização
   displayRace: {
     value: function () {
-      switch( this.content.typeset.race ) {
+      switch( this.typeset.race ) {
         case 'human':
           return 'Humano';
         case 'orc':
@@ -86,26 +149,15 @@ Being.prototype = Object.create( m.Card.prototype, {
   }
 } );
 
-
 /// Propriedades de 'content.typeset'
-Object.defineProperties( m.Being.prototype.content.typeset, {
+Object.defineProperties( Being.prototype.content.typeset, {
   // Raça
   race: {
     value: '', writable: true, enumerable: true
   },
-  // Ambiente
-  environment: {
-    value: ( being ) => ![ 'spirit', 'angel', 'demon', 'tulpa' ].includes( being.content.typeset.race ) ? 'physical' : 'astral',
-    writable: true, enumerable: true
-  },
-  // Ativação
-  activation: {
-    value: ( being ) => ![ 'spirit', 'angel', 'demon', 'tulpa' ].includes( being.content.typeset.race ) ? 'straight' : 'conjurable',
-    writable: true, enumerable: true
-  },
   // Tamanho
   size: {
-    value: function (being) {
+    value: function ( being ) {
       switch( being.content.typeset.race ) {
         case 'halfing':
         case 'gnome':
@@ -124,13 +176,68 @@ Object.defineProperties( m.Being.prototype.content.typeset, {
     },
     writable: true, enumerable: true
   },
+  // Ambiente
+  environment: {
+    value: ( being ) => ![ 'spirit', 'angel', 'demon', 'tulpa' ].includes( being.content.typeset.race ) ? 'physical' : 'astral',
+    writable: true, enumerable: true
+  },
+  // Ativação
+  activation: {
+    value: ( being ) => being.content.typeset.environment == 'physical' ? 'straight' : 'conjurable',
+    writable: true, enumerable: true
+  },
   // Vigência
   availability: {
     value: 'static', enumerable: true
   },
-  // Alcance
-  range: {
-    value: ( being ) => ![ 'spirit', 'angel', 'demon', 'tulpa' ].includes( being.content.typeset.race ) ? 'M1' : 'G1',
+  // Raridade
+  rarity: {
+    value: function ( being ) {
+      switch ( being.content.typeset.experience.level ) {
+        case 1:
+          return 'common';
+        case 2:
+          return 'uncommon';
+        case 3:
+          return 'rare';
+        case 4:
+          return 'unique';
+        default:
+          return 'trivial';
+      }
+    },
     writable: true, enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.stats'
+Object.defineProperties( Being.prototype.content.stats, {
+  // Atributos
+  attributes: {
+    value: {}, enumerable: true
+  },
+  // Combatividade
+  combativeness: {
+    value: {}, enumerable: true
+  },
+  // Efetividade
+  effectivity: {
+    value: {}, enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.stats.effectivity'
+Object.defineProperties( Being.prototype.content.stats.effectivity, {
+  // Ataques
+  attacks: {
+    value: {}, enumerable: true
+  },
+  // Defesas
+  defenses: {
+    value: {}, enumerable: true
+  },
+  // Resistências
+  resistances: {
+    value: {}, enumerable: true
   }
 } );

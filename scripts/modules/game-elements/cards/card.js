@@ -17,8 +17,7 @@ export const Card = function ( config ) {
   // Atribuição de propriedades pós-superconstrutor
 
   /// Geral
-  this.interactive = true;
-  this.cursor = 'pointer';
+  this.buttonMode = this.interactive = true;
 
   /// Corpo
 
@@ -180,10 +179,6 @@ Object.defineProperties( Card.prototype.content, {
   // Estatísticas
   stats: {
     value: {}, writable: true, enumerable: true
-  },
-  // Descrição
-  description: {
-    value: '', writable: true, enumerable: true
   },
   // Epígrafe
   epigraph: {

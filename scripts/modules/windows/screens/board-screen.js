@@ -21,7 +21,8 @@ Object.defineProperties( boardScreen, {
           } } ),
           oddPool = this.oddPool = new m.Pool( { owner: oddPlayer } ),
           evenPool = this.evenPool = new m.Pool( { owner: evenPlayer } ),
-          humanRookieSwordman =  new m.HumanRookieSwordman( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanRookieSwordman = new m.HumanRookieSwordman( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanNoviceTheurgist = new m.HumanNoviceTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -46,10 +47,12 @@ Object.defineProperties( boardScreen, {
 
       // Inclusão dos ambientes
       field.grids.even.slots[0].addChild( humanRookieSwordman );
+      field.grids.odd.slots[0].addChild( humanNoviceTheurgist );
       this.addChild( field, oddPool, evenPool );
 
       // Depuração
       window.humanRookieSwordman = humanRookieSwordman;
+      window.humanNoviceTheurgist = humanNoviceTheurgist;
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

@@ -30,12 +30,14 @@ export { Card } from './modules/game-elements/cards/card.js';
 ///// Entes
 export { Being } from './modules/game-elements/cards/beings/being.js';
 
-////// Criaturas
-export { Creature } from './modules/game-elements/cards/beings/creatures/creature.js';
+////// Humanos
+export { Human } from './modules/game-elements/cards/beings/humans/human.js';
 
-/////// Humanos
-export { Human } from './modules/game-elements/cards/beings/creatures/humans/human.js';
-export { HumanRookieSwordman } from './modules/game-elements/cards/beings/creatures/humans/fighters/human-rookie-swordman.js';
+/////// Lutadores
+export { HumanRookieSwordman } from './modules/game-elements/cards/beings/humans/fighters/human-rookie-swordman.js';
+
+/////// Canalizadores
+export { HumanNoviceTheurgist } from './modules/game-elements/cards/beings/humans/channelers/human-novice-theurgist.js';
 
 //// Lugares
 export { Field } from './modules/game-elements/places/field.js';
@@ -49,6 +51,4 @@ export { CardSlot } from './modules/game-elements/places/card-slot.js';
 
 ///// Cargos
 export { fighter } from './modules/game-elements/mixins/roles/fighter.js';
-
-///// Experiência
-export { rookie } from './modules/game-elements/mixins/experience/rookie.js';
+export { channeler } from './modules/game-elements/mixins/roles/channeler.js';

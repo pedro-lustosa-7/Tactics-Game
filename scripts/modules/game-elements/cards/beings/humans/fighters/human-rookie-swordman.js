@@ -1,16 +1,10 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
 export const HumanRookieSwordman = function ( config ) {
-  // Identificadores
-
-
-  // Validação
-
-
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -18,14 +12,8 @@ export const HumanRookieSwordman = function ( config ) {
 
   /// Conteúdo
 
-  //// Tipagem
-  { let typeset = this.content.typeset;
-
-    typeset.rarity = m.rookie.rarity;
-  }
-
   //// Estatísticas
-  { let [ stats, fighting ] = [ this.content.stats, this.content.stats.fighting ];
+  { let fighting = this.content.stats.combativeness.fighting;
 
     // De lutador
     fighting.swords += 2;
@@ -59,5 +47,21 @@ Object.defineProperties( HumanRookieSwordman.prototype.content, {
   epigraph: {
     value: 'A espada costuma ser um símbolo de prestígio em sociedades humanas.',
     enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.typeset.role'
+Object.defineProperties( HumanRookieSwordman.prototype.content.typeset.role, {
+  // Nome
+  name: {
+    value: 'swordman', numerable: true
+  }
+} );
+
+/// Propriedades de 'content.typeset.experience'
+Object.defineProperties( HumanRookieSwordman.prototype.content.typeset.experience, {
+  // Posição
+  status: {
+    value: 'rookie', numerable: true
   }
 } );
