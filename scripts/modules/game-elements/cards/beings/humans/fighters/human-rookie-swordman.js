@@ -22,11 +22,7 @@ export const HumanRookieSwordman = function ( config ) {
 };
 
 /// Propriedades do protótipo
-HumanRookieSwordman.prototype = Object.create( m.Human.prototype, {
-  // Construtor
-  constructor: {
-    value: HumanRookieSwordman, enumerable: true
-  },
+Object.oCreate( HumanRookieSwordman, m.Human, {
   // Nome
   name: {
     value: 'human-rookie-swordman', enumerable: true
@@ -54,7 +50,7 @@ Object.defineProperties( HumanRookieSwordman.prototype.content, {
 Object.defineProperties( HumanRookieSwordman.prototype.content.typeset.role, {
   // Nome
   name: {
-    value: 'swordman', numerable: true
+    value: 'swordman', enumerable: true
   }
 } );
 
@@ -62,6 +58,6 @@ Object.defineProperties( HumanRookieSwordman.prototype.content.typeset.role, {
 Object.defineProperties( HumanRookieSwordman.prototype.content.typeset.experience, {
   // Posição
   status: {
-    value: 'rookie', numerable: true
+    value: 'rookie', enumerable: true
   }
 } );

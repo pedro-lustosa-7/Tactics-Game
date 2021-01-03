@@ -22,11 +22,7 @@ export const HumanNoviceTheurgist = function ( config ) {
 };
 
 /// Propriedades do protótipo
-HumanNoviceTheurgist.prototype = Object.create( m.Human.prototype, {
-  // Construtor
-  constructor: {
-    value: HumanNoviceTheurgist, enumerable: true
-  },
+Object.oCreate( HumanNoviceTheurgist, m.Human, {
   // Nome
   name: {
     value: 'human-novice-theurgist', enumerable: true
@@ -54,7 +50,7 @@ Object.defineProperties( HumanNoviceTheurgist.prototype.content, {
 Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.role, {
   // Nome
   name: {
-    value: 'theurgist', numerable: true
+    value: 'theurgist', enumerable: true
   }
 } );
 
@@ -62,7 +58,7 @@ Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.role, {
 Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.experience, {
   // Posição
   status: {
-    value: 'novice', numerable: true
+    value: 'novice', enumerable: true
   }
 } );
 

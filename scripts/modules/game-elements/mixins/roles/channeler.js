@@ -13,7 +13,7 @@ Object.defineProperties( channeler, {
     value: 0, writable: true, enumerable: true
   },
   // Enoth
-  swords: {
+  enoth: {
     value: 0, writable: true, enumerable: true
   },
   // Powth

@@ -1,5 +1,10 @@
 // Módulos
 
+/// Bibliotecas
+
+//// The Wheel
+import './libs/the-wheel/modules/oObject.js';
+
 /// Configurações
 export { app } from './modules/config/app.js';
 export { data } from './modules/config/data.js';

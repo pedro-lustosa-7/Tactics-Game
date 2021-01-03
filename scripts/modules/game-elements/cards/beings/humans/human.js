@@ -5,8 +5,6 @@ import * as m from '../../../../../modules.js';
 
 /// Base do módulo
 export const Human = function ( config ) {
-  // Validação
-
   // Atribuição de propriedades pré-superconstrutor
 
   /// Conteúdo
@@ -118,12 +116,7 @@ export const Human = function ( config ) {
 }
 
 /// Propriedades do protótipo
-Human.prototype = Object.create( m.Being.prototype, {
-  // Construtor
-  constructor: {
-    value: Human, enumerable: true
-  }
-} );
+Object.oCreate( Human, m.Being );
 
 /// Propriedades de 'content.typeset'
 Object.defineProperties( Human.prototype.content.typeset, {
@@ -133,11 +126,11 @@ Object.defineProperties( Human.prototype.content.typeset, {
   },
   // Cargo
   role: {
-    value: {}, enumerable: true
+    value: {}, writable: true, enumerable: true
   },
   // Experiência
   experience: {
-    value: {}, enumerable: true
+    value: {}, writable: true, enumerable: true
   }
 } );
 
@@ -145,7 +138,7 @@ Object.defineProperties( Human.prototype.content.typeset, {
 Object.defineProperties( Human.prototype.content.stats.combativeness, {
   // Habilidade de luta
   fighting: {
-    value: {}, enumerable: true
+    value: {}, writable: true, enumerable: true
   }
 } );
 
@@ -156,6 +149,6 @@ Object.defineProperties( Human.prototype.content.stats.effectivity.attacks, {
     value: {
       damage: 2, source: 'contusion', range: 'M1'
     },
-    enumerable: true
+    writable: true, enumerable: true
   }
 } );

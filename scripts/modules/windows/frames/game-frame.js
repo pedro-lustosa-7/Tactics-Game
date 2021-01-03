@@ -6,10 +6,7 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const GameFrame = function ( config ) {
   // Identificadores
-  var [ name, y = 0, height, parent, substitute ] = [ config.name, config.y, config.height, config.parent, config.substitute ];
-
-  // Validação
-  if( [ name, height, parent ].some( value => !value ) ) m.messages.error.falsyArgument( 'name, y, height, parent' );
+  var [ name, y, height, parent, substitute ] = [ config.name, config.y, config.height, config.parent, config.substitute ];
 
   // Superconstrutor
   PIXI.Graphics.call( this );
@@ -31,11 +28,6 @@ export const GameFrame = function ( config ) {
   if( this.substitute ) this.visible = false;
   parent.addChild( this );
 }
-
-/// Propriedades iniciais
-Object.defineProperties( GameFrame, {
-
-} );
 
 /// Propriedades do protótipo
 GameFrame.prototype = Object.create( PIXI.Graphics.prototype, {

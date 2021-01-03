@@ -8,9 +8,6 @@ export const Card = function ( config ) {
   // Identificadores
   var [ cardWidth, cardHeight ] = [ config.cardWidth, config.cardHeight ];
 
-  // Validação
-
-
   // Superconstrutor
   PIXI.Container.call( this );
 
@@ -22,10 +19,15 @@ export const Card = function ( config ) {
   /// Corpo
 
   //// Frente
-  { let [ front, heading, footer ] = [ this.body.front, this.body.front.heading, this.body.front.footer ];
+  { let front = this.body.front = new PIXI.Container(),
+        textStyle = this.body.front.textStyle = new PIXI.TextStyle( {
+          fontName: m.data.fonts.defaultFamily, tint: 0x000000
+        } ),
+        heading = this.body.front.heading = new PIXI.Graphics(),
+        footer = this.body.front.footer = new PIXI.Graphics();
 
-    // Plano de fundo da frente
-    if( typeof front.background == 'function' ) front.background = front.background( this );
+    // Plano de fundo
+    front.background = new PIXI.Sprite( PIXI.utils.TextureCache[ this.content.image ] );
 
     // Configurações do cabeçalho e do rodapé
     for( let section of [ heading, footer ] ) {
@@ -52,9 +54,11 @@ export const Card = function ( config ) {
   }
 
   //// Verso
-  { let back = this.body.back;
+  { let back = this.body.back = new PIXI.Container();
 
-    if( typeof back.background == 'function' ) back.background = back.background();
+    // Plano de fundo
+    back.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'card-back' ] );
+
     back.addChild( back.background );
   }
 
@@ -79,7 +83,7 @@ Card.prototype = Object.create( PIXI.Container.prototype, {
   },
   // Corpo
   body: {
-    value: {}, enumerable: true
+    value: {}, writable: true, enumerable: true
   },
   // Conteúdo
   content: {
@@ -112,49 +116,6 @@ Card.prototype = Object.create( PIXI.Container.prototype, {
   // Cumulatividade
   cumulativity: {
     value: '', writable: true, enumerable: true
-  }
-} );
-
-/// Propriedades de 'body'
-Object.defineProperties( Card.prototype.body, {
-  // Frente
-  front: {
-    value: new PIXI.Container(), enumerable: true
-  },
-  // Verso
-  back: {
-    value: new PIXI.Container(), enumerable: true
-  }
-} );
-
-/// Propriedades de 'body.front'
-Object.defineProperties( Card.prototype.body.front, {
-  // Plano de fundo
-  background: {
-    value: ( card ) => new PIXI.Sprite( PIXI.utils.TextureCache[ card.content.image ] ), writable: true, enumerable: true
-  },
-  // Estilo de texto
-  textStyle: {
-    value: new PIXI.TextStyle( {
-      fontName: m.data.fonts.defaultFamily, tint: 0x000000
-    } ),
-    enumerable: true
-  },
-  // Cabeçalho
-  heading: {
-    value: new PIXI.Graphics(), enumerable: true
-  },
-  // Rodapé
-  footer: {
-    value: new PIXI.Graphics(), enumerable: true
-  }
-} );
-
-/// Propriedades de 'body.back'
-Object.defineProperties( Card.prototype.body.back, {
-  // Plano de fundo
-  background: {
-    value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'card-back' ] ), writable: true, enumerable: true
   }
 } );
 

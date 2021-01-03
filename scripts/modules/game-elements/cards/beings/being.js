@@ -5,8 +5,6 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const Being = function ( config ) {
-  // Validação
-
   // Atribuição de propriedades pré-superconstrutor
 
   /// Geral
@@ -99,12 +97,7 @@ export const Being = function ( config ) {
 }
 
 /// Propriedades do protótipo
-Being.prototype = Object.create( m.Card.prototype, {
-  // Construtor
-  constructor: {
-    value: Being, enumerable: true
-  }
-} );
+Object.oCreate( Being, m.Card );
 
 /// Propriedades de 'content'
 Object.defineProperties( Being.prototype.content, {
@@ -214,15 +207,15 @@ Object.defineProperties( Being.prototype.content.typeset, {
 Object.defineProperties( Being.prototype.content.stats, {
   // Atributos
   attributes: {
-    value: {}, enumerable: true
+    value: {}, writable: true, enumerable: true
   },
   // Combatividade
   combativeness: {
-    value: {}, enumerable: true
+    value: {}, writable: true, enumerable: true
   },
   // Efetividade
   effectivity: {
-    value: {}, enumerable: true
+    value: {}, writable: true, enumerable: true
   }
 } );
 
@@ -230,14 +223,14 @@ Object.defineProperties( Being.prototype.content.stats, {
 Object.defineProperties( Being.prototype.content.stats.effectivity, {
   // Ataques
   attacks: {
-    value: {}, enumerable: true
+    value: {}, writable: true, enumerable: true
   },
   // Defesas
   defenses: {
-    value: {}, enumerable: true
+    value: {}, writable: true, enumerable: true
   },
   // Resistências
   resistances: {
-    value: {}, enumerable: true
+    value: {}, writable: true, enumerable: true
   }
 } );
