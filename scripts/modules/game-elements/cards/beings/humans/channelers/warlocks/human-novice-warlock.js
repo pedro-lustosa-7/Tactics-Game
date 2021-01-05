@@ -1,10 +1,10 @@
 // Módulos
-import * as m from '../../../../../../modules.js';
+import * as m from '../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanNoviceTheurgist = function ( config ) {
+export const HumanNoviceWarlock = function ( config ) {
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -16,24 +16,23 @@ export const HumanNoviceTheurgist = function ( config ) {
   { let channeling = this.content.stats.combativeness.channeling;
 
     // De canalizador
-    channeling.enoth += 1;
-    channeling.voth += 2;
+    channeling.voth -= 2;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanNoviceTheurgist, m.Human, {
+Object.oCreate( HumanNoviceWarlock, m.Human, {
   // Nome
   name: {
-    value: 'human-novice-theurgist', enumerable: true
+    value: 'human-novice-warlock', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content, {
+Object.defineProperties( HumanNoviceWarlock.prototype.content, {
   // Título
   title: {
-    value: 'Teurgo Noviço', enumerable: true
+    value: 'Bruxo Noviço', enumerable: true
   },
   // Imagem
   image: {
@@ -41,21 +40,21 @@ Object.defineProperties( HumanNoviceTheurgist.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'É comum humanos se reunirem em santuários para escutarem seus teurgos, que costumam ordenhá-los tal como um pastor ordenha seu rebanho.',
+    value: 'Promessas de riqueza e poder levam muitos humanos a arriscarem pactos com entidades trevosas, ainda que sua sociedade costume executar quem encontra praticando bruxaria.',
     enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.role, {
+Object.defineProperties( HumanNoviceWarlock.prototype.content.typeset.role, {
   // Nome
   name: {
-    value: 'theurgist', enumerable: true
+    value: 'warlock', enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.experience, {
+Object.defineProperties( HumanNoviceWarlock.prototype.content.typeset.experience, {
   // Posição
   status: {
     value: 'novice', enumerable: true
@@ -63,7 +62,7 @@ Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.experien
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content.stats.combativeness, {
+Object.defineProperties( HumanNoviceWarlock.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true

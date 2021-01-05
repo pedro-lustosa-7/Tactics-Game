@@ -21,8 +21,22 @@ Object.defineProperties( boardScreen, {
           } } ),
           oddPool = this.oddPool = new m.Pool( { owner: oddPlayer } ),
           evenPool = this.evenPool = new m.Pool( { owner: evenPlayer } ),
-          humanRookieSwordman = new m.HumanRookieSwordman( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           humanNoviceTheurgist = new m.HumanNoviceTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanDiscipleTheurgist = new m.HumanDiscipleTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanAdeptTheurgist = new m.HumanAdeptTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanMasterTheurgist = new m.HumanMasterTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanNoviceWarlock = new m.HumanNoviceWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanDiscipleWarlock = new m.HumanDiscipleWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanAdeptWarlock = new m.HumanAdeptWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanMasterWarlock = new m.HumanMasterWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanNoviceWizard = new m.HumanNoviceWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanDiscipleWizard = new m.HumanDiscipleWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanAdeptWizard = new m.HumanAdeptWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanMasterWizard = new m.HumanMasterWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanNoviceSorcerer = new m.HumanNoviceSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanDiscipleSorcerer = new m.HumanDiscipleSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanAdeptSorcerer = new m.HumanAdeptSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          humanMasterSorcerer = new m.HumanMasterSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -46,13 +60,26 @@ Object.defineProperties( boardScreen, {
       evenPool.position.set( m.app.screen.width - ( evenPool.width ), m.app.screen.height * .5 - evenPool.height * .5 );
 
       // Inclusão dos ambientes
-      field.grids.even.slots[0].addChild( humanRookieSwordman );
       field.grids.odd.slots[0].addChild( humanNoviceTheurgist );
+      field.grids.odd.slots[1].addChild( humanDiscipleTheurgist );
+      field.grids.odd.slots[2].addChild( humanAdeptTheurgist );
+      field.grids.odd.slots[3].addChild( humanMasterTheurgist );
+      field.grids.odd.slots[4].addChild( humanNoviceWarlock );
+      field.grids.odd.slots[5].addChild( humanDiscipleWarlock );
+      field.grids.odd.slots[6].addChild( humanAdeptWarlock );
+      field.grids.odd.slots[7].addChild( humanMasterWarlock );
+      field.grids.even.slots[0].addChild( humanNoviceWizard );
+      field.grids.even.slots[1].addChild( humanDiscipleWizard );
+      field.grids.even.slots[2].addChild( humanAdeptWizard );
+      field.grids.even.slots[3].addChild( humanMasterWizard );
+      field.grids.even.slots[4].addChild( humanNoviceSorcerer );
+      field.grids.even.slots[5].addChild( humanDiscipleSorcerer );
+      field.grids.even.slots[6].addChild( humanAdeptSorcerer );
+      field.grids.even.slots[7].addChild( humanMasterSorcerer );
       this.addChild( field, oddPool, evenPool );
 
       // Depuração
-      window.humanRookieSwordman = humanRookieSwordman;
-      window.humanNoviceTheurgist = humanNoviceTheurgist;
+      
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

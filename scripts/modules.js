@@ -42,7 +42,25 @@ export { Human } from './modules/game-elements/cards/beings/humans/human.js';
 export { HumanRookieSwordman } from './modules/game-elements/cards/beings/humans/fighters/human-rookie-swordman.js';
 
 /////// Canalizadores
-export { HumanNoviceTheurgist } from './modules/game-elements/cards/beings/humans/channelers/human-novice-theurgist.js';
+export { HumanNoviceTheurgist } from './modules/game-elements/cards/beings/humans/channelers/theurgists/human-novice-theurgist.js';
+export { HumanDiscipleTheurgist } from './modules/game-elements/cards/beings/humans/channelers/theurgists/human-disciple-theurgist.js';
+export { HumanAdeptTheurgist } from './modules/game-elements/cards/beings/humans/channelers/theurgists/human-adept-theurgist.js';
+export { HumanMasterTheurgist } from './modules/game-elements/cards/beings/humans/channelers/theurgists/human-master-theurgist.js';
+
+export { HumanNoviceWarlock } from './modules/game-elements/cards/beings/humans/channelers/warlocks/human-novice-warlock.js';
+export { HumanDiscipleWarlock } from './modules/game-elements/cards/beings/humans/channelers/warlocks/human-disciple-warlock.js';
+export { HumanAdeptWarlock } from './modules/game-elements/cards/beings/humans/channelers/warlocks/human-adept-warlock.js';
+export { HumanMasterWarlock } from './modules/game-elements/cards/beings/humans/channelers/warlocks/human-master-warlock.js';
+
+export { HumanNoviceWizard } from './modules/game-elements/cards/beings/humans/channelers/wizards/human-novice-wizard.js';
+export { HumanDiscipleWizard } from './modules/game-elements/cards/beings/humans/channelers/wizards/human-disciple-wizard.js';
+export { HumanAdeptWizard } from './modules/game-elements/cards/beings/humans/channelers/wizards/human-adept-wizard.js';
+export { HumanMasterWizard } from './modules/game-elements/cards/beings/humans/channelers/wizards/human-master-wizard.js';
+
+export { HumanNoviceSorcerer } from './modules/game-elements/cards/beings/humans/channelers/sorcerers/human-novice-sorcerer.js';
+export { HumanDiscipleSorcerer } from './modules/game-elements/cards/beings/humans/channelers/sorcerers/human-disciple-sorcerer.js';
+export { HumanAdeptSorcerer } from './modules/game-elements/cards/beings/humans/channelers/sorcerers/human-adept-sorcerer.js';
+export { HumanMasterSorcerer } from './modules/game-elements/cards/beings/humans/channelers/sorcerers/human-master-sorcerer.js';
 
 //// Lugares
 export { Field } from './modules/game-elements/places/field.js';

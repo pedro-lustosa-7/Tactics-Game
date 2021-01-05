@@ -60,7 +60,7 @@ CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {
   },
   // Plano de fundo
   background: {
-    value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] ), writable: true, numerable: true
+    value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] ), writable: true, enumerable: true
   },
   // Deixa casa sem aparência
   hide: {

@@ -1,0 +1,71 @@
+// Módulos
+import * as m from '../../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const HumanNoviceTheurgist = function ( config ) {
+  // Superconstrutor
+  m.Human.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let channeling = this.content.stats.combativeness.channeling;
+
+    // De canalizador
+    channeling.voth += 1;
+    channeling.faoth += 1;
+  }
+};
+
+/// Propriedades do protótipo
+Object.oCreate( HumanNoviceTheurgist, m.Human, {
+  // Nome
+  name: {
+    value: 'human-novice-theurgist', enumerable: true
+  }
+} );
+
+// Propriedades de 'content'
+Object.defineProperties( HumanNoviceTheurgist.prototype.content, {
+  // Título
+  title: {
+    value: 'Teurgo Noviço', enumerable: true
+  },
+  // Imagem
+  image: {
+    value: 'card-front', enumerable: true
+  },
+  // Epígrafe
+  epigraph: {
+    value: 'Humanos tendem a se agrupar em santuários para escutarem ensinamentos de seus teurgos, que costumam os moldar tal como pastores conduzindo um rebanho.',
+    enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.typeset.role'
+Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.role, {
+  // Nome
+  name: {
+    value: 'theurgist', enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.typeset.experience'
+Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.experience, {
+  // Posição
+  status: {
+    value: 'novice', enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.stats.combativeness'
+Object.defineProperties( HumanNoviceTheurgist.prototype.content.stats.combativeness, {
+  // Habilidade de canalização
+  channeling: {
+    value: {}, enumerable: true
+  }
+} );
