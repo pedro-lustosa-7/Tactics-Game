@@ -5,28 +5,31 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const Being = function ( config ) {
+  // Identificadores
+  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+
+  // Validação
+  m.oAssert( typeset.race );
+
   // Atribuição de propriedades pré-superconstrutor
 
   /// Geral
-  if( typeof this.content.isBiotic == 'function' )  this.content.isBiotic = this.content.isBiotic( this );
+  content.isBiotic = content.isBiotic( this );
 
   /// Conteúdo
 
   //// Subtítulo
-  this.content.subtitle = this.content.displayRace();
+  content.subtitle = content.displayRace();
 
   //// Tipagem
-  { let typeset = this.content.typeset;
-
-    for( let keyName of [ 'size', 'environment', 'activation', 'rarity' ] )
-      if( typeof typeset[ keyName ] == 'function' ) typeset[ keyName ] = typeset[ keyName ]( this );
-  }
+  for( let keyName of [ 'size', 'environment', 'activation', 'rarity' ] )
+    if( typeof typeset[ keyName ] == 'function' ) typeset[ keyName ] = typeset[ keyName ]( this );
 
   //// Estatísticas
-  { let [ attributes, roleType, combativeness ] = [ this.content.stats.attributes, this.content.typeset.role.type, this.content.stats.combativeness ];
+  { let [ attributes, roleType, combativeness ] = [ stats.attributes, typeset.role.type, stats.combativeness ];
 
     // Atributos
-    switch( this.content.typeset.experience.level ) {
+    switch( typeset.experience.level ) {
       case 0:
         attributes.health = Math.round( attributes.health * .9 );
         for( let attribute of [ 'initiative', 'stamina', 'agility', 'will' ] ) attributes[attribute] -= 2;
@@ -186,18 +189,35 @@ Object.defineProperties( Being.prototype.content.typeset, {
   // Raridade
   rarity: {
     value: function ( being ) {
-      switch ( being.content.typeset.experience.level ) {
-        case 1:
-          return 'common';
-        case 2:
-          return 'uncommon';
-        case 3:
-          return 'rare';
-        case 4:
-          return 'unique';
-        default:
-          return 'trivial';
-      }
+      if( being.content.stats.command ) return 'unique';
+
+      if( being.content.typeset.environment == 'astral' )
+        switch( being.content.typeset.race ) {
+          case 'tulpa':
+            return 'common';
+          case 'spirit':
+            return 'uncommon';
+          case 'demon':
+            return 'rare';
+          case 'angel':
+            return 'unique';
+          default:
+            return null;
+        }
+
+      if( being.content.isBiotic )
+        switch( being.content.typeset.experience.level ) {
+          case 1:
+            return 'common';
+          case 2:
+            return 'uncommon';
+          case 3:
+            return 'rare';
+          case 4:
+            return 'unique';
+          default:
+            return null;
+        }
     },
     writable: true, enumerable: true
   }

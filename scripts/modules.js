@@ -4,13 +4,13 @@
 
 //// The Wheel
 import './libs/the-wheel/modules/oObject.js';
+export { oAssert } from './libs/the-wheel/modules/oAssert.js';
 
 /// Configurações
 export { app } from './modules/config/app.js';
 export { data } from './modules/config/data.js';
 export { uri } from './modules/config/uri.js';
 export { assets } from './modules/config/assets.js';
-export { messages } from './modules/config/messages.js';
 
 /// Janelas
 export { gameWindow } from './modules/windows/game-window.js';

@@ -5,12 +5,15 @@ import * as m from '../../../../../modules.js';
 
 /// Base do módulo
 export const Human = function ( config ) {
+  // Identificadores
+  var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
+
   // Atribuição de propriedades pré-superconstrutor
 
   /// Conteúdo
 
   //// Tipagem
-  { let [ role, experience ] = [ this.content.typeset.role, this.content.typeset.experience ];
+  { let [ role, experience ] = [ typeset.role, typeset.experience ];
 
     // Tipo do cargo
     role.type =
@@ -58,15 +61,13 @@ export const Human = function ( config ) {
   }
 
   //// Estatísticas
-  { let attributes = this.content.stats.attributes;
 
-    // Atributos
+    ///// Atributos
     attributes.health = 36;
     attributes.initiative = 5;
     attributes.stamina = 5;
     attributes.agility = 5;
     attributes.will = 5;
-  }
 
   // Superconstrutor
   m.Being.call( this, config );
@@ -76,10 +77,10 @@ export const Human = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ attributes, roleType, fighting ] = [ this.content.stats.attributes, this.content.typeset.role.type, this.content.stats.combativeness.fighting ];
+  { let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
 
     // Atributos
-    switch( this.content.typeset.experience.level ) {
+    switch( typeset.experience.level ) {
       case 2:
         if( roleType == 'melee' ) {
           attributes.stamina += 1;

@@ -9,8 +9,8 @@ export const CardGrid = function ( config ) {
   var [ name, owner, environment ] = [ config.name, config.owner, config.environment ];
 
   // Validação
-  if( !( owner instanceof m.Player ) ) throw new Error( 'Argument "owner" must be an instance of Player.' );
-  if( ![ m.Field, m.Table, m.Reserve ].includes( environment ) ) throw new Error( 'Argument "environment" must be Field, Table or Reserve.' );
+  m.oAssert( owner instanceof m.Player, 'Argument "owner" must be an instance of Player.' );
+  m.oAssert( [ m.Field, m.Table, m.Reserve ].includes( environment ), 'Argument "environment" must be Field, Table or Reserve.' );
 
   // Superconstrutor
   PIXI.Container.call( this );

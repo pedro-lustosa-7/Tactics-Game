@@ -9,8 +9,8 @@ export const Player = function ( config ) {
   var [ name, parity ] = [ config.name, config.parity ];
 
   // Validação
-  if( !name ) m.messages.error.falsyArgument( 'name' );
-  if( ![ 'odd', 'even' ].includes( parity ) ) throw new Error( 'Argument "parity" must be "odd" or "even".' );
+  m.oAssert( name );
+  m.oAssert( [ 'odd', 'even' ].includes( parity ), 'Argument "parity" must be "odd" or "even".' );
 
   // Atribuição de propriedades
 

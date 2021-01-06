@@ -6,7 +6,10 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const GameFrame = function ( config ) {
   // Identificadores
-  var [ name, y, height, parent, substitute ] = [ config.name, config.y, config.height, config.parent, config.substitute ];
+  var [ name, y = 0, height, parent, substitute ] = [ config.name, config.y, config.height, config.parent, config.substitute ];
+
+  // Validação
+  m.oAssert( name && height && parent );
 
   // Superconstrutor
   PIXI.Graphics.call( this );

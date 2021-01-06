@@ -6,7 +6,12 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Card = function ( config ) {
   // Identificadores
-  var [ cardWidth, cardHeight ] = [ config.cardWidth, config.cardHeight ];
+  var [ cardWidth, cardHeight, name, content, typeset ] = [ config.cardWidth, config.cardHeight, this.name, this.content, this.content.typeset ];
+
+  // Validação
+  m.oAssert( cardWidth && cardHeight && name );
+  m.oAssert( content.title && content.subtitle && content.image && content.epigraph );
+  m.oAssert( typeset.environment && typeset.activation && typeset.availability && typeset.rarity );
 
   // Superconstrutor
   PIXI.Container.call( this );
@@ -27,12 +32,12 @@ export const Card = function ( config ) {
         footer = this.body.front.footer = new PIXI.Graphics();
 
     // Plano de fundo
-    front.background = new PIXI.Sprite( PIXI.utils.TextureCache[ this.content.image ] );
+    front.background = new PIXI.Sprite( PIXI.utils.TextureCache[ content.image ] );
 
     // Configurações do cabeçalho e do rodapé
     for( let section of [ heading, footer ] ) {
       // Geração do texto
-      section.content = new PIXI.BitmapText( section == heading ? this.content.title : this.content.subtitle, front.textStyle );
+      section.content = new PIXI.BitmapText( section == heading ? content.title : content.subtitle, front.textStyle );
 
       // Inserção do texto
       section.addChild( section.content );
