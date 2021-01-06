@@ -1,12 +1,12 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanNoviceTheurgist = function ( config ) {
+export const OrcNoviceSorcerer = function ( config ) {
   // Superconstrutor
-  m.Human.call( this, config );
+  m.Orc.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -16,24 +16,25 @@ export const HumanNoviceTheurgist = function ( config ) {
   { let channeling = this.content.stats.combativeness.channeling;
 
     // De canalizador
-    channeling.voth += 1;
+    channeling.enoth += 1;
+    channeling.voth -= 1;
     channeling.faoth += 1;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanNoviceTheurgist, m.Human, {
+Object.oCreate( OrcNoviceSorcerer, m.Orc, {
   // Nome
   name: {
-    value: 'human-novice-theurgist', enumerable: true
+    value: 'orc-novice-sorcerer', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content, {
+Object.defineProperties( OrcNoviceSorcerer.prototype.content, {
   // Título
   title: {
-    value: 'Teurgo Noviço', enumerable: true
+    value: 'Feiticeiro Noviço', enumerable: true
   },
   // Imagem
   image: {
@@ -41,21 +42,21 @@ Object.defineProperties( HumanNoviceTheurgist.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'Humanos tendem a se agrupar em santuários para escutarem ensinamentos de seus teurgos, que costumam os moldar tal como pastores conduzindo um rebanho.',
+    value: 'Orcas por padrão são servis aos homens, mas as com energia mágica são promovidas para xamãs, atuando, por extensão, como o alicerce moral e espiritual de sua tribo.',
     enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.role, {
+Object.defineProperties( OrcNoviceSorcerer.prototype.content.typeset.role, {
   // Nome
   name: {
-    value: 'theurgist', enumerable: true
+    value: 'sorcerer', enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.experience, {
+Object.defineProperties( OrcNoviceSorcerer.prototype.content.typeset.experience, {
   // Posição
   status: {
     value: 'novice', enumerable: true
@@ -63,7 +64,7 @@ Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.experien
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content.stats.combativeness, {
+Object.defineProperties( OrcNoviceSorcerer.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true

@@ -1,10 +1,10 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanAdeptSorcerer = function ( config ) {
+export const HumanMasterSorcerer = function ( config ) {
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -16,24 +16,24 @@ export const HumanAdeptSorcerer = function ( config ) {
   { let channeling = this.content.stats.combativeness.channeling;
 
     // De canalizador
-    channeling.enoth -= 3;
-    channeling.powth += 4;
+    channeling.enoth -= 4;
+    channeling.powth += 5;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanAdeptSorcerer, m.Human, {
+Object.oCreate( HumanMasterSorcerer, m.Human, {
   // Nome
   name: {
-    value: 'human-adept-sorcerer', enumerable: true
+    value: 'human-master-sorcerer', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanAdeptSorcerer.prototype.content, {
+Object.defineProperties( HumanMasterSorcerer.prototype.content, {
   // Título
   title: {
-    value: 'Feiticeiro Adepto', enumerable: true
+    value: 'Feiticeiro Mestre', enumerable: true
   },
   // Imagem
   image: {
@@ -47,7 +47,7 @@ Object.defineProperties( HumanAdeptSorcerer.prototype.content, {
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanAdeptSorcerer.prototype.content.typeset.role, {
+Object.defineProperties( HumanMasterSorcerer.prototype.content.typeset.role, {
   // Nome
   name: {
     value: 'sorcerer', enumerable: true
@@ -55,15 +55,15 @@ Object.defineProperties( HumanAdeptSorcerer.prototype.content.typeset.role, {
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanAdeptSorcerer.prototype.content.typeset.experience, {
+Object.defineProperties( HumanMasterSorcerer.prototype.content.typeset.experience, {
   // Posição
   status: {
-    value: 'adept', enumerable: true
+    value: 'master', enumerable: true
   }
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanAdeptSorcerer.prototype.content.stats.combativeness, {
+Object.defineProperties( HumanMasterSorcerer.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true

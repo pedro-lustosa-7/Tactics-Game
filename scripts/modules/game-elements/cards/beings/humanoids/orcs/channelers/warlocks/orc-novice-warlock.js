@@ -1,12 +1,12 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanNoviceSorcerer = function ( config ) {
+export const OrcNoviceWarlock = function ( config ) {
   // Superconstrutor
-  m.Human.call( this, config );
+  m.Orc.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -17,23 +17,22 @@ export const HumanNoviceSorcerer = function ( config ) {
 
     // De canalizador
     channeling.enoth -= 1;
-    channeling.powth += 2;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanNoviceSorcerer, m.Human, {
+Object.oCreate( OrcNoviceWarlock, m.Orc, {
   // Nome
   name: {
-    value: 'human-novice-sorcerer', enumerable: true
+    value: 'orc-novice-warlock', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanNoviceSorcerer.prototype.content, {
+Object.defineProperties( OrcNoviceWarlock.prototype.content, {
   // Título
   title: {
-    value: 'Feiticeiro Noviço', enumerable: true
+    value: 'Bruxo Noviço', enumerable: true
   },
   // Imagem
   image: {
@@ -41,21 +40,21 @@ Object.defineProperties( HumanNoviceSorcerer.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'Quando sem lugar no clero ou em academias arcanas, os humanos que ainda assim conseguem desenvolver sua canalização costumam se tornar feiticeiros.',
+    value: 'São raros orques com conhecimento e ousadia para pactuarem com as trevas, mas os que o fazem costumam ser privilegiados por seus congêneres, infundindo fascínio e temor.',
     enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanNoviceSorcerer.prototype.content.typeset.role, {
+Object.defineProperties( OrcNoviceWarlock.prototype.content.typeset.role, {
   // Nome
   name: {
-    value: 'sorcerer', enumerable: true
+    value: 'warlock', enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanNoviceSorcerer.prototype.content.typeset.experience, {
+Object.defineProperties( OrcNoviceWarlock.prototype.content.typeset.experience, {
   // Posição
   status: {
     value: 'novice', enumerable: true
@@ -63,7 +62,7 @@ Object.defineProperties( HumanNoviceSorcerer.prototype.content.typeset.experienc
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanNoviceSorcerer.prototype.content.stats.combativeness, {
+Object.defineProperties( OrcNoviceWarlock.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true

@@ -1,12 +1,12 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanDiscipleSorcerer = function ( config ) {
+export const OrcDiscipleSorcerer = function ( config ) {
   // Superconstrutor
-  m.Human.call( this, config );
+  m.Orc.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -16,21 +16,22 @@ export const HumanDiscipleSorcerer = function ( config ) {
   { let channeling = this.content.stats.combativeness.channeling;
 
     // De canalizador
-    channeling.enoth -= 2;
-    channeling.powth += 3;
+    channeling.enoth += 2;
+    channeling.voth -= 1;
+    channeling.faoth += 2;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanDiscipleSorcerer, m.Human, {
+Object.oCreate( OrcDiscipleSorcerer, m.Orc, {
   // Nome
   name: {
-    value: 'human-disciple-sorcerer', enumerable: true
+    value: 'orc-disciple-sorcerer', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanDiscipleSorcerer.prototype.content, {
+Object.defineProperties( OrcDiscipleSorcerer.prototype.content, {
   // Título
   title: {
     value: 'Feiticeiro Discípulo', enumerable: true
@@ -41,13 +42,13 @@ Object.defineProperties( HumanDiscipleSorcerer.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'Quando sem lugar no clero ou em academias arcanas, os humanos que ainda assim conseguem desenvolver sua canalização costumam se tornar feiticeiros.',
+    value: 'Orcas por padrão são servis aos homens, mas as com energia mágica são promovidas para xamãs, atuando, por extensão, como o alicerce moral e espiritual de sua tribo.',
     enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanDiscipleSorcerer.prototype.content.typeset.role, {
+Object.defineProperties( OrcDiscipleSorcerer.prototype.content.typeset.role, {
   // Nome
   name: {
     value: 'sorcerer', enumerable: true
@@ -55,7 +56,7 @@ Object.defineProperties( HumanDiscipleSorcerer.prototype.content.typeset.role, {
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanDiscipleSorcerer.prototype.content.typeset.experience, {
+Object.defineProperties( OrcDiscipleSorcerer.prototype.content.typeset.experience, {
   // Posição
   status: {
     value: 'disciple', enumerable: true
@@ -63,7 +64,7 @@ Object.defineProperties( HumanDiscipleSorcerer.prototype.content.typeset.experie
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanDiscipleSorcerer.prototype.content.stats.combativeness, {
+Object.defineProperties( OrcDiscipleSorcerer.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true

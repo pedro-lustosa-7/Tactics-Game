@@ -1,10 +1,10 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanMasterSorcerer = function ( config ) {
+export const HumanMasterWizard = function ( config ) {
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -16,24 +16,25 @@ export const HumanMasterSorcerer = function ( config ) {
   { let channeling = this.content.stats.combativeness.channeling;
 
     // De canalizador
-    channeling.enoth -= 4;
-    channeling.powth += 5;
+    channeling.metoth += 4;
+    channeling.voth += 2;
+    channeling.faoth -= 3;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanMasterSorcerer, m.Human, {
+Object.oCreate( HumanMasterWizard, m.Human, {
   // Nome
   name: {
-    value: 'human-master-sorcerer', enumerable: true
+    value: 'human-master-wizard', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanMasterSorcerer.prototype.content, {
+Object.defineProperties( HumanMasterWizard.prototype.content, {
   // Título
   title: {
-    value: 'Feiticeiro Mestre', enumerable: true
+    value: 'Mago Mestre', enumerable: true
   },
   // Imagem
   image: {
@@ -41,21 +42,21 @@ Object.defineProperties( HumanMasterSorcerer.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'Quando sem lugar no clero ou em academias arcanas, os humanos que ainda assim conseguem desenvolver sua canalização costumam se tornar feiticeiros.',
+    value: 'Poucos são os que atendem aos requisitos para ingressar em academias arcanas, geralmente regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem sua energia mágica.',
     enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanMasterSorcerer.prototype.content.typeset.role, {
+Object.defineProperties( HumanMasterWizard.prototype.content.typeset.role, {
   // Nome
   name: {
-    value: 'sorcerer', enumerable: true
+    value: 'wizard', enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanMasterSorcerer.prototype.content.typeset.experience, {
+Object.defineProperties( HumanMasterWizard.prototype.content.typeset.experience, {
   // Posição
   status: {
     value: 'master', enumerable: true
@@ -63,7 +64,7 @@ Object.defineProperties( HumanMasterSorcerer.prototype.content.typeset.experienc
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanMasterSorcerer.prototype.content.stats.combativeness, {
+Object.defineProperties( HumanMasterWizard.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true

@@ -37,6 +37,14 @@ Object.defineProperties( boardScreen, {
           humanDiscipleSorcerer = new m.HumanDiscipleSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           humanAdeptSorcerer = new m.HumanAdeptSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           humanMasterSorcerer = new m.HumanMasterSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          orcNoviceWarlock = new m.OrcNoviceWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          orcDiscipleWarlock = new m.OrcDiscipleWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          orcAdeptWarlock = new m.OrcAdeptWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          orcMasterWarlock = new m.OrcMasterWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          orcNoviceSorcerer = new m.OrcNoviceSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          orcDiscipleSorcerer = new m.OrcDiscipleSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          orcAdeptSorcerer = new m.OrcAdeptSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          orcMasterSorcerer = new m.OrcMasterSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -68,18 +76,26 @@ Object.defineProperties( boardScreen, {
       field.grids.odd.slots[5].addChild( humanDiscipleWarlock );
       field.grids.odd.slots[6].addChild( humanAdeptWarlock );
       field.grids.odd.slots[7].addChild( humanMasterWarlock );
-      field.grids.even.slots[0].addChild( humanNoviceWizard );
-      field.grids.even.slots[1].addChild( humanDiscipleWizard );
-      field.grids.even.slots[2].addChild( humanAdeptWizard );
-      field.grids.even.slots[3].addChild( humanMasterWizard );
-      field.grids.even.slots[4].addChild( humanNoviceSorcerer );
-      field.grids.even.slots[5].addChild( humanDiscipleSorcerer );
-      field.grids.even.slots[6].addChild( humanAdeptSorcerer );
-      field.grids.even.slots[7].addChild( humanMasterSorcerer );
+      field.grids.even.slots[0].addChild( orcNoviceWarlock );
+      field.grids.even.slots[1].addChild( orcDiscipleWarlock );
+      field.grids.even.slots[2].addChild( orcAdeptWarlock );
+      field.grids.even.slots[3].addChild( orcMasterWarlock );
+      field.grids.even.slots[4].addChild( orcNoviceSorcerer );
+      field.grids.even.slots[5].addChild( orcDiscipleSorcerer );
+      field.grids.even.slots[6].addChild( orcAdeptSorcerer );
+      field.grids.even.slots[7].addChild( orcMasterSorcerer );
       this.addChild( field, oddPool, evenPool );
 
       // Depuração
-      
+      window.orcNoviceWarlock = orcNoviceWarlock;
+      window.orcDiscipleWarlock = orcDiscipleWarlock;
+      window.orcAdeptWarlock = orcAdeptWarlock;
+      window.orcMasterWarlock = orcMasterWarlock;
+      window.orcNoviceSorcerer = orcNoviceSorcerer;
+      window.orcDiscipleSorcerer = orcDiscipleSorcerer;
+      window.orcAdeptSorcerer = orcAdeptSorcerer;
+      window.orcMasterSorcerer = orcMasterSorcerer;
+
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

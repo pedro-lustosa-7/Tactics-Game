@@ -6,7 +6,7 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Being = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var [ content, typeset ] = [ this.content, this.content.typeset ];
 
   // Validação
   m.oAssert( typeset.race );
@@ -25,76 +25,6 @@ export const Being = function ( config ) {
   for( let keyName of [ 'size', 'environment', 'activation', 'rarity' ] )
     if( typeof typeset[ keyName ] == 'function' ) typeset[ keyName ] = typeset[ keyName ]( this );
 
-  //// Estatísticas
-  { let [ attributes, roleType, combativeness ] = [ stats.attributes, typeset.role.type, stats.combativeness ];
-
-    // Atributos
-    switch( typeset.experience.level ) {
-      case 0:
-        attributes.health = Math.round( attributes.health * .9 );
-        for( let attribute of [ 'initiative', 'stamina', 'agility', 'will' ] ) attributes[attribute] -= 2;
-        break;
-      case 1:
-        if( roleType == 'melee' ) {
-          for( let attribute of [ 'initiative', 'will' ] ) attributes[attribute] -= 2;
-        }
-        else if( roleType == 'ranged' ) {
-          attributes.health = Math.round( attributes.health * .95 );
-          for( let attribute of [ 'initiative', 'stamina', 'agility', 'will' ] ) attributes[attribute] -= 1;
-        }
-        else if( roleType == 'magical' ) {
-          attributes.health = Math.round( attributes.health * .9 );
-          for( let attribute of [ 'stamina', 'agility' ] ) attributes[attribute] -= 2;
-        }
-        break;
-      case 2:
-        if( roleType == 'melee' ) {
-          attributes.health = Math.round( attributes.health * 1.05 );
-          attributes.initiative -= 1;
-        }
-        else if( roleType == 'magical' ) {
-          attributes.health = Math.round( attributes.health * .95 );
-          attributes.initiative += 1;
-        }
-        break;
-      case 3:
-        if( roleType == 'melee' ) {
-          attributes.health = Math.round( attributes.health * 1.05 );
-        }
-        else if( roleType == 'ranged' ) {
-          attributes.initiative += 1;
-        }
-        else if( roleType == 'magical' ) {
-          attributes.health = Math.round( attributes.health * .95 );
-          attributes.initiative += 2;
-        }
-        break;
-      case 4:
-        if( roleType == 'melee' ) {
-          attributes.health = Math.round( attributes.health * 1.1 );
-          for( let attribute of [ 'stamina', 'agility' ] ) attributes[attribute] += 2;
-        }
-        else if( roleType == 'ranged' ) {
-          attributes.health = Math.round( attributes.health * 1.05 );
-          for( let attribute of [ 'initiative', 'stamina', 'agility', 'will' ] ) attributes[attribute] += 1;
-        }
-        else if( roleType == 'magical' ) {
-          for( let attribute of [ 'initiative', 'will' ] ) attributes[attribute] += 2;
-        }
-        break;
-      default:
-        throw new Error( 'Invalid value for content.typeset.experience.level' );
-    }
-
-    // Combatividade
-
-    /// De lutador
-    if( combativeness.fighting ) Object.assign( combativeness.fighting, m.fighter );
-
-    /// De canalizador
-    if( combativeness.channeling ) Object.assign( combativeness.channeling, m.channeler );
-  }
-
   // Superconstrutor
   m.Card.call( this, config );
 }
@@ -106,7 +36,7 @@ Object.oCreate( Being, m.Card );
 Object.defineProperties( Being.prototype.content, {
   // Define se ente é biótico
   isBiotic: {
-    value: ( being ) => [ 'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre' ].includes( being.content.typeset.race ),
+    value: ( being ) => being instanceof m.Humanoid,
     writable: true, enumerable: true
   },
   // Exibe raça do ente em formato para renderização
@@ -205,7 +135,7 @@ Object.defineProperties( Being.prototype.content.typeset, {
             return null;
         }
 
-      if( being.content.isBiotic )
+      if( being instanceof m.Humanoid )
         switch( being.content.typeset.experience.level ) {
           case 1:
             return 'common';

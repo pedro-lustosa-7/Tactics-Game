@@ -1,10 +1,10 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanMasterWizard = function ( config ) {
+export const HumanMasterTheurgist = function ( config ) {
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -16,25 +16,25 @@ export const HumanMasterWizard = function ( config ) {
   { let channeling = this.content.stats.combativeness.channeling;
 
     // De canalizador
-    channeling.metoth += 4;
-    channeling.voth += 2;
-    channeling.faoth -= 3;
+    channeling.enoth += 2;
+    channeling.voth += 3;
+    channeling.faoth += 3;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanMasterWizard, m.Human, {
+Object.oCreate( HumanMasterTheurgist, m.Human, {
   // Nome
   name: {
-    value: 'human-master-wizard', enumerable: true
+    value: 'human-master-theurgist', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanMasterWizard.prototype.content, {
+Object.defineProperties( HumanMasterTheurgist.prototype.content, {
   // Título
   title: {
-    value: 'Mago Mestre', enumerable: true
+    value: 'Teurgo Mestre', enumerable: true
   },
   // Imagem
   image: {
@@ -42,21 +42,21 @@ Object.defineProperties( HumanMasterWizard.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'Poucos são os que atendem aos requisitos para ingressar em academias arcanas, geralmente regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem sua energia mágica.',
+    value: 'Humanos tendem a se agrupar em santuários para escutarem ensinamentos de seus teurgos, que costumam os moldar tal como pastores conduzindo um rebanho.',
     enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanMasterWizard.prototype.content.typeset.role, {
+Object.defineProperties( HumanMasterTheurgist.prototype.content.typeset.role, {
   // Nome
   name: {
-    value: 'wizard', enumerable: true
+    value: 'theurgist', enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanMasterWizard.prototype.content.typeset.experience, {
+Object.defineProperties( HumanMasterTheurgist.prototype.content.typeset.experience, {
   // Posição
   status: {
     value: 'master', enumerable: true
@@ -64,7 +64,7 @@ Object.defineProperties( HumanMasterWizard.prototype.content.typeset.experience,
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanMasterWizard.prototype.content.stats.combativeness, {
+Object.defineProperties( HumanMasterTheurgist.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true

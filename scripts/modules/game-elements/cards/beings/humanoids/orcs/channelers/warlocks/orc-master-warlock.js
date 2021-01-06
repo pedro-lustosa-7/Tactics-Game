@@ -1,12 +1,12 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanMasterWarlock = function ( config ) {
+export const OrcMasterWarlock = function ( config ) {
   // Superconstrutor
-  m.Human.call( this, config );
+  m.Orc.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -16,22 +16,21 @@ export const HumanMasterWarlock = function ( config ) {
   { let channeling = this.content.stats.combativeness.channeling;
 
     // De canalizador
-    channeling.metoth += 2;
-    channeling.powth += 2;
-    channeling.voth -= 4;
+    channeling.enoth -= 4;
+    channeling.voth -= 3;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanMasterWarlock, m.Human, {
+Object.oCreate( OrcMasterWarlock, m.Orc, {
   // Nome
   name: {
-    value: 'human-master-warlock', enumerable: true
+    value: 'orc-master-warlock', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanMasterWarlock.prototype.content, {
+Object.defineProperties( OrcMasterWarlock.prototype.content, {
   // Título
   title: {
     value: 'Bruxo Mestre', enumerable: true
@@ -42,13 +41,13 @@ Object.defineProperties( HumanMasterWarlock.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'Promessas de riqueza e poder levam muitos humanos a arriscarem pactos com entidades trevosas, ainda que sua sociedade costume executar quem encontra praticando bruxaria.',
+    value: 'São raros orques com conhecimento e ousadia para pactuarem com as trevas, mas os que o fazem costumam ser privilegiados por seus congêneres, infundindo fascínio e temor.',
     enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanMasterWarlock.prototype.content.typeset.role, {
+Object.defineProperties( OrcMasterWarlock.prototype.content.typeset.role, {
   // Nome
   name: {
     value: 'warlock', enumerable: true
@@ -56,7 +55,7 @@ Object.defineProperties( HumanMasterWarlock.prototype.content.typeset.role, {
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanMasterWarlock.prototype.content.typeset.experience, {
+Object.defineProperties( OrcMasterWarlock.prototype.content.typeset.experience, {
   // Posição
   status: {
     value: 'master', enumerable: true
@@ -64,7 +63,7 @@ Object.defineProperties( HumanMasterWarlock.prototype.content.typeset.experience
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanMasterWarlock.prototype.content.stats.combativeness, {
+Object.defineProperties( OrcMasterWarlock.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true

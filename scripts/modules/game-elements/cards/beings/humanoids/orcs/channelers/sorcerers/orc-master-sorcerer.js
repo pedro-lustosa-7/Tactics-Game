@@ -1,0 +1,72 @@
+// Módulos
+import * as m from '../../../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const OrcMasterSorcerer = function ( config ) {
+  // Superconstrutor
+  m.Orc.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let channeling = this.content.stats.combativeness.channeling;
+
+    // De canalizador
+    channeling.enoth += 5;
+    channeling.voth -= 1;
+    channeling.faoth += 3;
+  }
+};
+
+/// Propriedades do protótipo
+Object.oCreate( OrcMasterSorcerer, m.Orc, {
+  // Nome
+  name: {
+    value: 'orc-master-sorcerer', enumerable: true
+  }
+} );
+
+// Propriedades de 'content'
+Object.defineProperties( OrcMasterSorcerer.prototype.content, {
+  // Título
+  title: {
+    value: 'Feiticeiro Mestre', enumerable: true
+  },
+  // Imagem
+  image: {
+    value: 'card-front', enumerable: true
+  },
+  // Epígrafe
+  epigraph: {
+    value: 'Orcas por padrão são servis aos homens, mas as com energia mágica são promovidas para xamãs, atuando, por extensão, como o alicerce moral e espiritual de sua tribo.',
+    enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.typeset.role'
+Object.defineProperties( OrcMasterSorcerer.prototype.content.typeset.role, {
+  // Nome
+  name: {
+    value: 'sorcerer', enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.typeset.experience'
+Object.defineProperties( OrcMasterSorcerer.prototype.content.typeset.experience, {
+  // Posição
+  status: {
+    value: 'master', enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.stats.combativeness'
+Object.defineProperties( OrcMasterSorcerer.prototype.content.stats.combativeness, {
+  // Habilidade de canalização
+  channeling: {
+    value: {}, enumerable: true
+  }
+} );

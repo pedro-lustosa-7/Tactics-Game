@@ -1,0 +1,71 @@
+// Módulos
+import * as m from '../../../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const HumanAdeptSorcerer = function ( config ) {
+  // Superconstrutor
+  m.Human.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let channeling = this.content.stats.combativeness.channeling;
+
+    // De canalizador
+    channeling.enoth -= 3;
+    channeling.powth += 4;
+  }
+};
+
+/// Propriedades do protótipo
+Object.oCreate( HumanAdeptSorcerer, m.Human, {
+  // Nome
+  name: {
+    value: 'human-adept-sorcerer', enumerable: true
+  }
+} );
+
+// Propriedades de 'content'
+Object.defineProperties( HumanAdeptSorcerer.prototype.content, {
+  // Título
+  title: {
+    value: 'Feiticeiro Adepto', enumerable: true
+  },
+  // Imagem
+  image: {
+    value: 'card-front', enumerable: true
+  },
+  // Epígrafe
+  epigraph: {
+    value: 'Quando sem lugar no clero ou em academias arcanas, os humanos que ainda assim conseguem desenvolver sua canalização costumam se tornar feiticeiros.',
+    enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.typeset.role'
+Object.defineProperties( HumanAdeptSorcerer.prototype.content.typeset.role, {
+  // Nome
+  name: {
+    value: 'sorcerer', enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.typeset.experience'
+Object.defineProperties( HumanAdeptSorcerer.prototype.content.typeset.experience, {
+  // Posição
+  status: {
+    value: 'adept', enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.stats.combativeness'
+Object.defineProperties( HumanAdeptSorcerer.prototype.content.stats.combativeness, {
+  // Habilidade de canalização
+  channeling: {
+    value: {}, enumerable: true
+  }
+} );

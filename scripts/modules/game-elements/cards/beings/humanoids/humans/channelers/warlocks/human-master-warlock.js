@@ -1,10 +1,10 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanMasterTheurgist = function ( config ) {
+export const HumanMasterWarlock = function ( config ) {
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -16,25 +16,25 @@ export const HumanMasterTheurgist = function ( config ) {
   { let channeling = this.content.stats.combativeness.channeling;
 
     // De canalizador
-    channeling.enoth += 2;
-    channeling.voth += 3;
-    channeling.faoth += 3;
+    channeling.metoth += 2;
+    channeling.powth += 2;
+    channeling.voth -= 4;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanMasterTheurgist, m.Human, {
+Object.oCreate( HumanMasterWarlock, m.Human, {
   // Nome
   name: {
-    value: 'human-master-theurgist', enumerable: true
+    value: 'human-master-warlock', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanMasterTheurgist.prototype.content, {
+Object.defineProperties( HumanMasterWarlock.prototype.content, {
   // Título
   title: {
-    value: 'Teurgo Mestre', enumerable: true
+    value: 'Bruxo Mestre', enumerable: true
   },
   // Imagem
   image: {
@@ -42,21 +42,21 @@ Object.defineProperties( HumanMasterTheurgist.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'Humanos tendem a se agrupar em santuários para escutarem ensinamentos de seus teurgos, que costumam os moldar tal como pastores conduzindo um rebanho.',
+    value: 'Promessas de riqueza e poder levam muitos humanos a arriscarem pactos com entidades trevosas, ainda que sua sociedade costume executar quem encontra praticando bruxaria.',
     enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanMasterTheurgist.prototype.content.typeset.role, {
+Object.defineProperties( HumanMasterWarlock.prototype.content.typeset.role, {
   // Nome
   name: {
-    value: 'theurgist', enumerable: true
+    value: 'warlock', enumerable: true
   }
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanMasterTheurgist.prototype.content.typeset.experience, {
+Object.defineProperties( HumanMasterWarlock.prototype.content.typeset.experience, {
   // Posição
   status: {
     value: 'master', enumerable: true
@@ -64,7 +64,7 @@ Object.defineProperties( HumanMasterTheurgist.prototype.content.typeset.experien
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanMasterTheurgist.prototype.content.stats.combativeness, {
+Object.defineProperties( HumanMasterWarlock.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true

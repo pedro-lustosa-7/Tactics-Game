@@ -1,10 +1,10 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanAdeptWizard = function ( config ) {
+export const HumanDiscipleWizard = function ( config ) {
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -16,25 +16,25 @@ export const HumanAdeptWizard = function ( config ) {
   { let channeling = this.content.stats.combativeness.channeling;
 
     // De canalizador
-    channeling.metoth += 4;
+    channeling.metoth += 3;
     channeling.voth += 1;
-    channeling.faoth -= 2;
+    channeling.faoth -= 1;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanAdeptWizard, m.Human, {
+Object.oCreate( HumanDiscipleWizard, m.Human, {
   // Nome
   name: {
-    value: 'human-adept-wizard', enumerable: true
+    value: 'human-disciple-wizard', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanAdeptWizard.prototype.content, {
+Object.defineProperties( HumanDiscipleWizard.prototype.content, {
   // Título
   title: {
-    value: 'Mago Adepto', enumerable: true
+    value: 'Mago Discípulo', enumerable: true
   },
   // Imagem
   image: {
@@ -48,7 +48,7 @@ Object.defineProperties( HumanAdeptWizard.prototype.content, {
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanAdeptWizard.prototype.content.typeset.role, {
+Object.defineProperties( HumanDiscipleWizard.prototype.content.typeset.role, {
   // Nome
   name: {
     value: 'wizard', enumerable: true
@@ -56,15 +56,15 @@ Object.defineProperties( HumanAdeptWizard.prototype.content.typeset.role, {
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanAdeptWizard.prototype.content.typeset.experience, {
+Object.defineProperties( HumanDiscipleWizard.prototype.content.typeset.experience, {
   // Posição
   status: {
-    value: 'adept', enumerable: true
+    value: 'disciple', enumerable: true
   }
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanAdeptWizard.prototype.content.stats.combativeness, {
+Object.defineProperties( HumanDiscipleWizard.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true

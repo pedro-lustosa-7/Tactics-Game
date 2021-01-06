@@ -425,8 +425,8 @@
                           <key name="health">
                             Vida
                           </key>
-                          <value name="40">
-                            40 &lpar;36 &ndash; 44&rpar;
+                          <value name="42">
+                            42 &lpar;38 &ndash; 46&rpar;
                           </value>
                         </set>
                         <set name="initiative-set">
@@ -819,8 +819,8 @@
                           <key name="health">
                             Vida
                           </key>
-                          <value name="42">
-                            42 &lpar;38 &ndash; 46&rpar;
+                          <value name="40">
+                            40 &lpar;36 &ndash; 44&rpar;
                           </value>
                         </set>
                         <set name="initiative-set">

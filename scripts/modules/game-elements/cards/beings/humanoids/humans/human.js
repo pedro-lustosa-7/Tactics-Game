@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../../modules.js';
+import * as m from '../../../../../../modules.js';
 
 // Identificadores
 
@@ -12,54 +12,6 @@ export const Human = function ( config ) {
 
   /// Conteúdo
 
-  //// Tipagem
-  { let [ role, experience ] = [ typeset.role, typeset.experience ];
-
-    // Tipo do cargo
-    role.type =
-      ( function () {
-        switch( role.name ) {
-          case 'swordman':
-          case 'maceman':
-          case 'axeman':
-          case 'spearman':
-            return 'melee';
-          case 'slinger':
-          case 'bowman':
-          case 'crossbowman':
-            return 'ranged';
-          case 'theurgist':
-          case 'warlock':
-          case 'wizard':
-          case 'sorcerer':
-            return 'magical';
-          default:
-            throw new Error( 'Invalid value for content.typeset.role.name' );
-        }
-      } )();
-
-    // Nível de experiência
-    if( !experience.level ) experience.level =
-      ( function () {
-        switch( experience.status ) {
-          case 'rookie':
-          case 'novice':
-            return 1;
-          case 'regular':
-          case 'disciple':
-            return 2;
-          case 'veteran':
-          case 'adept':
-            return 3;
-          case 'elite':
-          case 'master':
-            return 4;
-          default:
-            throw new Error( 'Invalid value for content.typeset.experience.status' );
-        }
-      } )();
-  }
-
   //// Estatísticas
 
     ///// Atributos
@@ -70,7 +22,7 @@ export const Human = function ( config ) {
     attributes.will = 5;
 
   // Superconstrutor
-  m.Being.call( this, config );
+  m.Humanoid.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -117,29 +69,13 @@ export const Human = function ( config ) {
 }
 
 /// Propriedades do protótipo
-Object.oCreate( Human, m.Being );
+Object.oCreate( Human, m.Humanoid );
 
 /// Propriedades de 'content.typeset'
 Object.defineProperties( Human.prototype.content.typeset, {
   // Raça
   race: {
     value: 'human', enumerable: true
-  },
-  // Cargo
-  role: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Experiência
-  experience: {
-    value: {}, writable: true, enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( Human.prototype.content.stats.combativeness, {
-  // Habilidade de luta
-  fighting: {
-    value: {}, writable: true, enumerable: true
   }
 } );
 

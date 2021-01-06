@@ -1,10 +1,10 @@
 // Módulos
-import * as m from '../../../../../../../modules.js';
+import * as m from '../../../../../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
-export const HumanAdeptTheurgist = function ( config ) {
+export const HumanNoviceTheurgist = function ( config ) {
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -16,25 +16,24 @@ export const HumanAdeptTheurgist = function ( config ) {
   { let channeling = this.content.stats.combativeness.channeling;
 
     // De canalizador
-    channeling.enoth += 1;
-    channeling.voth += 3;
-    channeling.faoth += 2;
+    channeling.voth += 1;
+    channeling.faoth += 1;
   }
 };
 
 /// Propriedades do protótipo
-Object.oCreate( HumanAdeptTheurgist, m.Human, {
+Object.oCreate( HumanNoviceTheurgist, m.Human, {
   // Nome
   name: {
-    value: 'human-adept-theurgist', enumerable: true
+    value: 'human-novice-theurgist', enumerable: true
   }
 } );
 
 // Propriedades de 'content'
-Object.defineProperties( HumanAdeptTheurgist.prototype.content, {
+Object.defineProperties( HumanNoviceTheurgist.prototype.content, {
   // Título
   title: {
-    value: 'Teurgo Adepto', enumerable: true
+    value: 'Teurgo Noviço', enumerable: true
   },
   // Imagem
   image: {
@@ -48,7 +47,7 @@ Object.defineProperties( HumanAdeptTheurgist.prototype.content, {
 } );
 
 /// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanAdeptTheurgist.prototype.content.typeset.role, {
+Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.role, {
   // Nome
   name: {
     value: 'theurgist', enumerable: true
@@ -56,15 +55,15 @@ Object.defineProperties( HumanAdeptTheurgist.prototype.content.typeset.role, {
 } );
 
 /// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanAdeptTheurgist.prototype.content.typeset.experience, {
+Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.experience, {
   // Posição
   status: {
-    value: 'adept', enumerable: true
+    value: 'novice', enumerable: true
   }
 } );
 
 /// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanAdeptTheurgist.prototype.content.stats.combativeness, {
+Object.defineProperties( HumanNoviceTheurgist.prototype.content.stats.combativeness, {
   // Habilidade de canalização
   channeling: {
     value: {}, enumerable: true
