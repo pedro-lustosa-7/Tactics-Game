@@ -32,33 +32,20 @@ export const Orc = function ( config ) {
   { let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
 
     // Atributos
-    switch( typeset.experience.level ) {
-      case 2:
-        if( roleType == 'melee' ) {
-          attributes.agility += 1;
-          attributes.will -= 2;
-        }
-        else if( roleType == 'ranged' ) {
-          attributes.agility -= 1;
-          attributes.will -= 1;
-        }
-        else if( roleType == 'magical' ) {
-          attributes.stamina -= 2;
-          attributes.agility -= 2;
-          attributes.will += 1;
-        }
-        break;
-      case 3:
-        if( roleType == 'melee' ) {
-          attributes.stamina += 1;
-          attributes.agility += 1;
-          attributes.will -= 1;
-        }
-        else if( roleType == 'magical' ) {
-          attributes.stamina -= 1;
-          attributes.agility -= 1;
-          attributes.will += 1;
-        }
+    if( typeset.experience.level == 2 ) {
+      if( roleType == 'melee' ) {
+        attributes.increase( 'agility', 1 );
+        attributes.decrease( 'will', 2 );
+      }
+      else if( roleType == 'ranged' ) {
+        attributes.decrease( 'agility', 1 );
+        attributes.decrease( 'will', 1 );
+      }
+      else if( roleType == 'magical' ) {
+        attributes.decrease( 'stamina', 2 );
+        attributes.decrease( 'agility', 2 );
+        attributes.increase( 'will', 1 );
+      }
     }
 
     // Combatividade

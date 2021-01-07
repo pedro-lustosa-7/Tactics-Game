@@ -9,7 +9,9 @@ export const Being = function ( config ) {
   var [ content, typeset ] = [ this.content, this.content.typeset ];
 
   // Validação
-  m.oAssert( typeset.race );
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( typeset.race );
+  }
 
   // Atribuição de propriedades pré-superconstrutor
 

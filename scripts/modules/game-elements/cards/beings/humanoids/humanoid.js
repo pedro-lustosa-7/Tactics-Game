@@ -66,55 +66,52 @@ export const Humanoid = function ( config ) {
     // Atributos
     switch( typeset.experience.level ) {
       case 0:
-        attributes.health = Math.round( attributes.health * .9 );
-        for( let attribute of [ 'initiative', 'stamina', 'agility', 'will' ] ) attributes[attribute] -= 2;
+        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( attribute, 2 );
         break;
       case 1:
         if( roleType == 'melee' ) {
-          for( let attribute of [ 'initiative', 'will' ] ) attributes[attribute] -= 2;
+          for( let attribute of [ 'initiative', 'will' ] ) attributes.decrease( attribute, 2 );
         }
         else if( roleType == 'ranged' ) {
-          attributes.health = Math.round( attributes.health * .95 );
-          for( let attribute of [ 'initiative', 'stamina', 'agility', 'will' ] ) attributes[attribute] -= 1;
+          for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( attribute, 1 );
         }
         else if( roleType == 'magical' ) {
-          attributes.health = Math.round( attributes.health * .9 );
-          for( let attribute of [ 'stamina', 'agility' ] ) attributes[attribute] -= 2;
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( attribute, 2 );
         }
         break;
       case 2:
         if( roleType == 'melee' ) {
-          attributes.health = Math.round( attributes.health * 1.05 );
-          attributes.initiative -= 1;
+          attributes.increase( 'health', 1 );
+          attributes.decrease( 'initiative', 1 );
         }
         else if( roleType == 'magical' ) {
-          attributes.health = Math.round( attributes.health * .95 );
-          attributes.initiative += 1;
+          attributes.decrease( 'health', 1 );
+          attributes.increase( 'initiative', 1 );
         }
         break;
       case 3:
         if( roleType == 'melee' ) {
-          attributes.health = Math.round( attributes.health * 1.05 );
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( attribute, 1 );
+          attributes.decrease( 'will', 1 );
         }
         else if( roleType == 'ranged' ) {
-          attributes.initiative += 1;
+          attributes.increase( 'initiative', 1 );
         }
         else if( roleType == 'magical' ) {
-          attributes.health = Math.round( attributes.health * .95 );
-          attributes.initiative += 2;
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( attribute, 1 );
+          attributes.increase( 'initiative', 2 );
+          attributes.increase( 'will', 1 );
         }
         break;
       case 4:
         if( roleType == 'melee' ) {
-          attributes.health = Math.round( attributes.health * 1.1 );
-          for( let attribute of [ 'stamina', 'agility' ] ) attributes[attribute] += 2;
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( attribute, 2 );
         }
         else if( roleType == 'ranged' ) {
-          attributes.health = Math.round( attributes.health * 1.05 );
-          for( let attribute of [ 'initiative', 'stamina', 'agility', 'will' ] ) attributes[attribute] += 1;
+          for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.increase( attribute, 1 );
         }
         else if( roleType == 'magical' ) {
-          for( let attribute of [ 'initiative', 'will' ] ) attributes[attribute] += 2;
+          for( let attribute of [ 'initiative', 'will' ] ) attributes.increase( attribute, 2 );
         }
         break;
       default:
@@ -146,6 +143,42 @@ Object.defineProperties( Humanoid.prototype.content.typeset, {
   // Experiência
   experience: {
     value: {}, writable: true, enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.stats.attributes'
+Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
+  // Aumenta atributo segundo incremento passado
+  increase: {
+    value: function ( attribute, increment ) {
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( attribute in this, 'Argument "attribute" must name an attribute that exists in target.' );
+        m.oAssert( increment >= 0, 'Argument "increment" cannot be lesser than 0.' );
+        m.oAssert( Number.isInteger( increment ), 'Argument "increment" must be an integer.' );
+      }
+
+      if( attribute != 'health' ) return this[attribute] = Math.min( this[attribute] + increment, 10 );
+
+      increment = 1 + ( .05 * increment );
+      return this[attribute] = Math.round( this[attribute] * increment );
+    },
+    enumerable: true
+  },
+  // Diminui atributo segundo incremento passado
+  decrease: {
+    value: function ( attribute, increment ) {
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( attribute in this, 'Argument "attribute" must name an attribute that exists in target.' );
+        m.oAssert( increment >= 0, 'Argument "increment" cannot be lesser than 0.' );
+        m.oAssert( Number.isInteger( increment ), 'Argument "increment" must be an integer.' );
+      }
+
+      if( attribute != 'health' ) return this[attribute] = Math.max( this[attribute] - increment, 1 );
+
+      increment = 1 - ( .05 * increment );
+      return this[attribute] = Math.max( Math.round( this[attribute] * increment ), 1 );
+    },
+    enumerable: true
   }
 } );
 

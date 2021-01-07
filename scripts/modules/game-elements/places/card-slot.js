@@ -9,8 +9,10 @@ export const CardSlot = function ( config ) {
   var [ name, owner, width, height, style ] = [ config.name, config.owner, config.width, config.height, config.style ];
 
   // Validação
-  m.oAssert( name && width && height );
-  m.oAssert( owner instanceof m.Player, 'Argument "owner" must be an instance of Player.' );
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( name && width && height );
+    m.oAssert( owner instanceof m.Player, 'Argument "owner" must be an instance of Player.' );
+  }
 
   // Superconstrutor
   PIXI.Graphics.call( this );

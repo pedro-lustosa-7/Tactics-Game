@@ -9,7 +9,9 @@ export const Pool = function ( config ) {
   var [ name, owner ] = [ config.name, config.owner ];
 
   // Validação
-  m.oAssert( owner instanceof m.Player, 'Argument "owner" must be an instance of Player.' );
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( owner instanceof m.Player, 'Argument "owner" must be an instance of Player.' );
+  }
 
   // Superconstrutor
   PIXI.Sprite.call( this, PIXI.utils.TextureCache[ 'the-pool' ] );

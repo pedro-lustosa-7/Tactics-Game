@@ -9,8 +9,10 @@ export const Player = function ( config ) {
   var [ name, parity ] = [ config.name, config.parity ];
 
   // Validação
-  m.oAssert( name );
-  m.oAssert( [ 'odd', 'even' ].includes( parity ), 'Argument "parity" must be "odd" or "even".' );
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( name );
+    m.oAssert( [ 'odd', 'even' ].includes( parity ), 'Argument "parity" must be "odd" or "even".' );
+  }
 
   // Atribuição de propriedades
 

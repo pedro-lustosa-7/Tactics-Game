@@ -9,7 +9,9 @@ export const Reserve = function ( config ) {
   var [ name, pool ] = [ config.name, config.pool ];
 
   // Validação
-  m.oAssert( pool instanceof m.Pool, 'Argument "pool" must be an instance of Pool.' );
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( pool instanceof m.Pool, 'Argument "pool" must be an instance of Pool.' );
+  }
 
   // Superconstrutor
   PIXI.Container.call( this );

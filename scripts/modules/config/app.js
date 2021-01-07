@@ -31,7 +31,7 @@ Object.defineProperties( app, {
       Object.defineProperty( app, 'screen', { value: pixiApp.screen, enumerable: true } );
 
       // Concede acesso ao Pixi do jogo em ambiente de desenvolvimento
-      if( true ) window.app = pixiApp;
+      if( m.gameWindow.developmentEnv ) window.app = pixiApp;
     },
     enumerable: true
   }

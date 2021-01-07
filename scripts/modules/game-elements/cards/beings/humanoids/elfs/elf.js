@@ -1,0 +1,78 @@
+// Módulos
+import * as m from '../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const Elf = function ( config ) {
+  // Identificadores
+  var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+
+    ///// Atributos
+    attributes.health = 32;
+    attributes.initiative = 5;
+    attributes.stamina = 4;
+    attributes.agility = 7;
+    attributes.will = 10;
+
+  // Superconstrutor
+  m.Humanoid.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
+
+    // Atributos
+    if( typeset.experience.level == 2 ) {
+      if( roleType == 'melee' ) {
+        attributes.increase( 'agility', 1 );
+        attributes.decrease( 'will', 2 );
+      }
+      else if( roleType == 'ranged' ) {
+        attributes.decrease( 'stamina', 1 );
+        attributes.decrease( 'agility', 1 );
+      }
+      else if( roleType == 'magical' ) {
+        attributes.decrease( 'stamina', 1 );
+        attributes.decrease( 'agility', 2 );
+      }
+    }
+
+    // Combatividade
+
+    /// De lutador
+    fighting.bows += 1;
+    fighting.crossbows += 1;
+  }
+}
+
+/// Propriedades do protótipo
+Object.oCreate( Elf, m.Humanoid );
+
+/// Propriedades de 'content.typeset'
+Object.defineProperties( Elf.prototype.content.typeset, {
+  // Raça
+  race: {
+    value: 'elf', enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.stats.effectivity.attacks'
+Object.defineProperties( Elf.prototype.content.stats.effectivity.attacks, {
+  // Ataque desarmado
+  unarmed: {
+    value: {
+      damage: 2, source: 'contusion', range: 'M1'
+    },
+    writable: true, enumerable: true
+  }
+} );

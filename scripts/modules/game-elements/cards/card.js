@@ -9,9 +9,11 @@ export const Card = function ( config ) {
   var [ cardWidth, cardHeight, name, content, typeset ] = [ config.cardWidth, config.cardHeight, this.name, this.content, this.content.typeset ];
 
   // Validação
-  m.oAssert( cardWidth && cardHeight && name );
-  m.oAssert( content.title && content.subtitle && content.image && content.epigraph );
-  m.oAssert( typeset.environment && typeset.activation && typeset.availability && typeset.rarity );
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( cardWidth && cardHeight && name );
+    m.oAssert( content.title && content.subtitle && content.image && content.epigraph );
+    m.oAssert( typeset.environment && typeset.activation && typeset.availability && typeset.rarity );
+  }
 
   // Superconstrutor
   PIXI.Container.call( this );

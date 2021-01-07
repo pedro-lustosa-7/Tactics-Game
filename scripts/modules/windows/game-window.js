@@ -8,6 +8,13 @@ export const gameWindow = {};
 
 /// Propriedades iniciais
 Object.defineProperties( gameWindow, {
+  // Retorna se código está em ambiente de desenvolvimento
+  developmentEnv: {
+    value: ( function () {
+      return true;
+    } )(),
+    enumerable: true
+  },
   // Controla exibição do menu de contexto do navegador
   disableBrowserContextMenu: {
     value: false, writable: true, enumerable: true

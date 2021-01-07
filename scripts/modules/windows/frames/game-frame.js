@@ -9,7 +9,10 @@ export const GameFrame = function ( config ) {
   var [ name, y = 0, height, parent, substitute ] = [ config.name, config.y, config.height, config.parent, config.substitute ];
 
   // Validação
-  m.oAssert( name && height && parent );
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( name && height && parent );
+  }
+
 
   // Superconstrutor
   PIXI.Graphics.call( this );

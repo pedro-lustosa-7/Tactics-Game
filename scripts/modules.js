@@ -1,5 +1,8 @@
 // Módulos
 
+/// Contedor de propriedades gerais do jogo
+export { gameWindow } from './modules/windows/game-window.js';
+
 /// Bibliotecas
 
 //// The Wheel
@@ -12,16 +15,13 @@ export { data } from './modules/config/data.js';
 export { uri } from './modules/config/uri.js';
 export { assets } from './modules/config/assets.js';
 
-/// Janelas
-export { gameWindow } from './modules/windows/game-window.js';
-
-//// Telas
+/// Telas
 export { GameScreen } from './modules/windows/screens/game-screen.js';
 export { loadingScreen } from './modules/windows/screens/loading-screen.js';
 export { openingScreen } from './modules/windows/screens/opening-screen.js';
 export { boardScreen } from './modules/windows/screens/board-screen.js';
 
-//// Frames
+/// Frames
 export { GameFrame } from './modules/windows/frames/game-frame.js';
 
 /// Elementos do jogo
@@ -78,6 +78,9 @@ export { OrcNoviceSorcerer } from './modules/game-elements/cards/beings/humanoid
 export { OrcDiscipleSorcerer } from './modules/game-elements/cards/beings/humanoids/orcs/channelers/sorcerers/orc-disciple-sorcerer.js';
 export { OrcAdeptSorcerer } from './modules/game-elements/cards/beings/humanoids/orcs/channelers/sorcerers/orc-adept-sorcerer.js';
 export { OrcMasterSorcerer } from './modules/game-elements/cards/beings/humanoids/orcs/channelers/sorcerers/orc-master-sorcerer.js';
+
+/////// Elfos
+export { Elf } from './modules/game-elements/cards/beings/humanoids/elfs/elf.js';
 
 //// Lugares
 export { Field } from './modules/game-elements/places/field.js';

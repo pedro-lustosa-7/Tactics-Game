@@ -9,8 +9,10 @@ export const Field = function ( config ) {
   var [ name, owners ] = [ config.name, config.owners ];
 
   // Validação
-  m.oAssert( owners.odd instanceof m.Player && owners.even instanceof m.Player,
-             'Argument "owners" must contains the keys "odd" and "even", whose values must be an instance of Player.' );
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( owners.odd instanceof m.Player && owners.even instanceof m.Player,
+               'Argument "owners" must contains the keys "odd" and "even", whose values must be an instance of Player.' );
+  }
 
   // Superconstrutor
   PIXI.Sprite.call( this, PIXI.utils.TextureCache[ 'the-field' ] );
