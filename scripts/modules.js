@@ -82,6 +82,22 @@ export { OrcMasterSorcerer } from './modules/game-elements/cards/beings/humanoid
 /////// Elfos
 export { Elf } from './modules/game-elements/cards/beings/humanoids/elfs/elf.js';
 
+//////// Canalizadores
+export { ElfNoviceTheurgist } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/theurgists/elf-novice-theurgist.js';
+export { ElfDiscipleTheurgist } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/theurgists/elf-disciple-theurgist.js';
+export { ElfAdeptTheurgist } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/theurgists/elf-adept-theurgist.js';
+export { ElfMasterTheurgist } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/theurgists/elf-master-theurgist.js';
+
+export { ElfNoviceWarlock } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/warlocks/elf-novice-warlock.js';
+export { ElfDiscipleWarlock } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/warlocks/elf-disciple-warlock.js';
+export { ElfAdeptWarlock } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/warlocks/elf-adept-warlock.js';
+export { ElfMasterWarlock } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/warlocks/elf-master-warlock.js';
+
+export { ElfNoviceWizard } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/wizards/elf-novice-wizard.js';
+export { ElfDiscipleWizard } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/wizards/elf-disciple-wizard.js';
+export { ElfAdeptWizard } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/wizards/elf-adept-wizard.js';
+export { ElfMasterWizard } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/wizards/elf-master-wizard.js';
+
 //// Lugares
 export { Field } from './modules/game-elements/places/field.js';
 export { Pool } from './modules/game-elements/places/pool.js';

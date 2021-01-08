@@ -45,6 +45,18 @@ Object.defineProperties( boardScreen, {
           orcDiscipleSorcerer = new m.OrcDiscipleSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           orcAdeptSorcerer = new m.OrcAdeptSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           orcMasterSorcerer = new m.OrcMasterSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfNoviceTheurgist = new m.ElfNoviceTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfDiscipleTheurgist = new m.ElfDiscipleTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfAdeptTheurgist = new m.ElfAdeptTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfMasterTheurgist = new m.ElfMasterTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfNoviceWarlock = new m.ElfNoviceWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfDiscipleWarlock = new m.ElfDiscipleWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfAdeptWarlock = new m.ElfAdeptWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfMasterWarlock = new m.ElfMasterWarlock( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfNoviceWizard = new m.ElfNoviceWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfDiscipleWizard = new m.ElfDiscipleWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfAdeptWizard = new m.ElfAdeptWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          elfMasterWizard = new m.ElfMasterWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -72,14 +84,14 @@ Object.defineProperties( boardScreen, {
       field.grids.odd.slots[1].addChild( humanDiscipleTheurgist );
       field.grids.odd.slots[2].addChild( humanAdeptTheurgist );
       field.grids.odd.slots[3].addChild( humanMasterTheurgist );
-      field.grids.odd.slots[4].addChild( humanNoviceWarlock );
-      field.grids.odd.slots[5].addChild( humanDiscipleWarlock );
-      field.grids.odd.slots[6].addChild( humanAdeptWarlock );
-      field.grids.odd.slots[7].addChild( humanMasterWarlock );
-      field.grids.even.slots[0].addChild( orcNoviceWarlock );
-      field.grids.even.slots[1].addChild( orcDiscipleWarlock );
-      field.grids.even.slots[2].addChild( orcAdeptWarlock );
-      field.grids.even.slots[3].addChild( orcMasterWarlock );
+      field.grids.odd.slots[4].addChild( elfNoviceWizard );
+      field.grids.odd.slots[5].addChild( elfDiscipleWizard );
+      field.grids.odd.slots[6].addChild( elfAdeptWizard );
+      field.grids.odd.slots[7].addChild( elfMasterWizard );
+      field.grids.even.slots[0].addChild( elfNoviceWarlock );
+      field.grids.even.slots[1].addChild( elfDiscipleWarlock );
+      field.grids.even.slots[2].addChild( elfAdeptWarlock );
+      field.grids.even.slots[3].addChild( elfMasterWarlock );
       field.grids.even.slots[4].addChild( orcNoviceSorcerer );
       field.grids.even.slots[5].addChild( orcDiscipleSorcerer );
       field.grids.even.slots[6].addChild( orcAdeptSorcerer );
@@ -91,10 +103,15 @@ Object.defineProperties( boardScreen, {
       window.orcDiscipleWarlock = orcDiscipleWarlock;
       window.orcAdeptWarlock = orcAdeptWarlock;
       window.orcMasterWarlock = orcMasterWarlock;
-      window.orcNoviceSorcerer = orcNoviceSorcerer;
-      window.orcDiscipleSorcerer = orcDiscipleSorcerer;
-      window.orcAdeptSorcerer = orcAdeptSorcerer;
-      window.orcMasterSorcerer = orcMasterSorcerer;
+      window.elfNoviceTheurgist = elfNoviceTheurgist;
+      window.elfDiscipleTheurgist = elfDiscipleTheurgist;
+      window.elfAdeptTheurgist = elfAdeptTheurgist;
+      window.elfMasterTheurgist = elfMasterTheurgist;
+      window.elfNoviceWizard = elfNoviceWizard;
+      window.elfDiscipleWizard = elfDiscipleWizard;
+      window.elfAdeptWizard = elfAdeptWizard;
+      window.elfMasterWizard = elfMasterWizard;
+
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

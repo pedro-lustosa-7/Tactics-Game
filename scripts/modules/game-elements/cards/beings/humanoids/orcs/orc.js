@@ -56,10 +56,8 @@ export const Orc = function ( config ) {
     // Combatividade
 
     /// De lutador
-    fighting.unarmed += 1;
     fighting.clubs += 1;
     fighting.axes += 1;
-    fighting.crossbows -= 1;
   }
 }
 

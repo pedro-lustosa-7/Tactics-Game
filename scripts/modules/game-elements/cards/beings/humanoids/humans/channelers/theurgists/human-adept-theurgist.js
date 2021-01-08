@@ -42,7 +42,7 @@ Object.defineProperties( HumanAdeptTheurgist.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'Humanos tendem a se agrupar em santuários para escutarem ensinamentos de seus teurgos, que costumam os moldar tal como pastores conduzindo um rebanho.',
+    value: 'Humanos tendem a se agrupar em templos para escutarem sermões de seus teurgos, que costumam os educar acerca de sua responsabilidade social e espiritual.',
     enumerable: true
   }
 } );
