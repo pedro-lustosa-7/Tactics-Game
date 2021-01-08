@@ -15,11 +15,11 @@ export const Human = function ( config ) {
   //// Estatísticas
 
     ///// Atributos
-    attributes.health = 36;
-    attributes.initiative = 5;
-    attributes.stamina = 5;
-    attributes.agility = 5;
-    attributes.will = 5;
+    attributes.current.health = 36;
+    attributes.current.initiative = 5;
+    attributes.current.stamina = 5;
+    attributes.current.agility = 5;
+    attributes.current.will = 5;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -32,6 +32,8 @@ export const Human = function ( config ) {
   { let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
 
     // Atributos
+
+    /// Ajuste por nível de experiência
     if( typeset.experience.level == 2 ) {
       if( roleType == 'melee' ) {
         attributes.increase( 'stamina', 1 );
@@ -46,6 +48,9 @@ export const Human = function ( config ) {
         attributes.decrease( 'agility', 1 );
       }
     }
+
+    /// Definição dos atributos de base da carta
+    for( let attribute in attributes.current ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
     // Combatividade
 

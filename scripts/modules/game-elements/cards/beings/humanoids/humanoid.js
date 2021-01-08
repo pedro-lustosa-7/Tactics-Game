@@ -148,35 +148,75 @@ Object.defineProperties( Humanoid.prototype.content.typeset, {
 
 /// Propriedades de 'content.stats.attributes'
 Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
-  // Aumenta atributo segundo incremento passado
+  // Aumenta valor atual de atributo íntegro passado
   increase: {
-    value: function ( attribute, increment ) {
+    value: function ( attribute, amount ) {
       if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attribute in this, 'Argument "attribute" must name an attribute that exists in target.' );
-        m.oAssert( increment >= 0, 'Argument "increment" cannot be lesser than 0.' );
-        m.oAssert( Number.isInteger( increment ), 'Argument "increment" must be an integer.' );
+        m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
+        m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
+        m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
       }
 
-      if( attribute != 'health' ) return this[attribute] = Math.min( this[attribute] + increment, 10 );
+      if( attribute != 'health' ) return this.current[attribute] = Math.min( this.current[attribute] + amount, 10 );
 
-      increment = 1 + ( .05 * increment );
-      return this[attribute] = Math.round( this[attribute] * increment );
+      amount = 1 + ( .05 * amount );
+      return this.current[attribute] = Math.round( this.current[attribute] * amount );
     },
     enumerable: true
   },
-  // Diminui atributo segundo incremento passado
+  // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
   decrease: {
-    value: function ( attribute, increment ) {
+    value: function ( attribute, amount ) {
       if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attribute in this, 'Argument "attribute" must name an attribute that exists in target.' );
-        m.oAssert( increment >= 0, 'Argument "increment" cannot be lesser than 0.' );
-        m.oAssert( Number.isInteger( increment ), 'Argument "increment" must be an integer.' );
+        m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
+        m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
+        m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
       }
 
-      if( attribute != 'health' ) return this[attribute] = Math.max( this[attribute] - increment, 1 );
+      if( attribute != 'health' ) return this.current[attribute] = Math.max( this.current[attribute] - amount, 1 );
 
-      increment = 1 - ( .05 * increment );
-      return this[attribute] = Math.max( Math.round( this[attribute] * increment ), 1 );
+      amount = 1 - ( .05 * amount );
+      return this.current[attribute] = Math.max( Math.round( this.current[attribute] * amount ), 1 );
+    },
+    enumerable: true
+  },
+  // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor base
+  restore: {
+    value: function ( attribute, amount ) {
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
+        m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
+        m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
+      }
+
+      if( this.current[ attribute ] >= this.base[ attribute ] ) return this.base[ attribute ];
+
+      return this.current[ attribute ] = Math.min( this.current[ attribute ] + amount, this.base[ attribute ] );
+    },
+    enumerable: true
+  },
+  // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
+  reduce: {
+    value: function ( attribute, amount ) {
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
+        m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
+        m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
+      }
+
+      return this.current[ attribute ] = Math.max( this.current[ attribute ] - amount, this.base[ attribute ] );
+    },
+    enumerable: true
+  },
+  // Redefine valor atual de atributo para seu valor base
+  reset: {
+    value: function ( ...attributes ) {
+      if( !attributes.length ) attributes = Object.keys( this.current.attributes );
+
+      for( let attribute of attributes ) {
+        if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current, 'All attributes must name an attribute that exists in target.' );
+        this.current[ attribute ] = this.base[ attribute ];
+      }
     },
     enumerable: true
   }

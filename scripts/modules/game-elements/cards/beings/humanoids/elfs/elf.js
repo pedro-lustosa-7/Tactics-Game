@@ -15,11 +15,11 @@ export const Elf = function ( config ) {
   //// Estatísticas
 
     ///// Atributos
-    attributes.health = 32;
-    attributes.initiative = 5;
-    attributes.stamina = 4;
-    attributes.agility = 7;
-    attributes.will = 10;
+    attributes.current.health = 32;
+    attributes.current.initiative = 5;
+    attributes.current.stamina = 4;
+    attributes.current.agility = 7;
+    attributes.current.will = 10;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -32,6 +32,8 @@ export const Elf = function ( config ) {
   { let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
 
     // Atributos
+
+    /// Ajuste por nível de experiência
     if( typeset.experience.level == 2 ) {
       if( roleType == 'melee' ) {
         attributes.increase( 'agility', 1 );
@@ -46,6 +48,9 @@ export const Elf = function ( config ) {
         attributes.decrease( 'agility', 2 );
       }
     }
+
+    /// Definição dos atributos de base da carta
+    for( let attribute in attributes.current ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
     // Combatividade
 

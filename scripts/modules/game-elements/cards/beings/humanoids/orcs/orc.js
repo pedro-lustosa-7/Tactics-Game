@@ -15,11 +15,11 @@ export const Orc = function ( config ) {
   //// Estatísticas
 
     ///// Atributos
-    attributes.health = 42;
-    attributes.initiative = 7;
-    attributes.stamina = 6;
-    attributes.agility = 4;
-    attributes.will = 4;
+    attributes.current.health = 42;
+    attributes.current.initiative = 7;
+    attributes.current.stamina = 6;
+    attributes.current.agility = 4;
+    attributes.current.will = 4;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -32,6 +32,8 @@ export const Orc = function ( config ) {
   { let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
 
     // Atributos
+
+    /// Ajuste por nível de experiência
     if( typeset.experience.level == 2 ) {
       if( roleType == 'melee' ) {
         attributes.increase( 'agility', 1 );
@@ -47,6 +49,9 @@ export const Orc = function ( config ) {
         attributes.increase( 'will', 1 );
       }
     }
+
+    /// Definição dos atributos de base da carta
+    for( let attribute in attributes.current ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
     // Combatividade
 

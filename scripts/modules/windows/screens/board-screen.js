@@ -96,7 +96,6 @@ Object.defineProperties( boardScreen, {
       window.orcAdeptSorcerer = orcAdeptSorcerer;
       window.orcMasterSorcerer = orcMasterSorcerer;
 
-
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
     },

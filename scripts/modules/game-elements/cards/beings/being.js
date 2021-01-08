@@ -171,6 +171,18 @@ Object.defineProperties( Being.prototype.content.stats, {
   }
 } );
 
+/// Propriedades de 'content.stats.attributes'
+Object.defineProperties( Being.prototype.content.stats.attributes, {
+  // Atributos iniciais
+  base: {
+    value: {}, writable: true, enumerable: true
+  },
+  // Atributos atuais
+  current: {
+    value: {}, writable: true, enumerable: true
+  }
+} );
+
 /// Propriedades de 'content.stats.effectivity'
 Object.defineProperties( Being.prototype.content.stats.effectivity, {
   // Ataques
