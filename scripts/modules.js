@@ -115,6 +115,15 @@ export { HalfingDiscipleSorcerer } from './modules/game-elements/cards/beings/hu
 export { HalfingAdeptSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/sorcerers/halfing-adept-sorcerer.js';
 export { HalfingMasterSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/sorcerers/halfing-master-sorcerer.js';
 
+/////// Goblines
+export { Goblin } from './modules/game-elements/cards/beings/humanoids/goblins/goblin.js';
+
+//////// Canalizadores
+export { GoblinNoviceSorcerer } from './modules/game-elements/cards/beings/humanoids/goblins/channelers/sorcerers/goblin-novice-sorcerer.js';
+export { GoblinDiscipleSorcerer } from './modules/game-elements/cards/beings/humanoids/goblins/channelers/sorcerers/goblin-disciple-sorcerer.js';
+export { GoblinAdeptSorcerer } from './modules/game-elements/cards/beings/humanoids/goblins/channelers/sorcerers/goblin-adept-sorcerer.js';
+export { GoblinMasterSorcerer } from './modules/game-elements/cards/beings/humanoids/goblins/channelers/sorcerers/goblin-master-sorcerer.js';
+
 //// Lugares
 export { Field } from './modules/game-elements/places/field.js';
 export { Pool } from './modules/game-elements/places/pool.js';

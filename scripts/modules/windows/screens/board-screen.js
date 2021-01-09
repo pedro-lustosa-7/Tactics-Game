@@ -65,6 +65,10 @@ Object.defineProperties( boardScreen, {
           halfingDiscipleSorcerer = new m.HalfingDiscipleSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           halfingAdeptSorcerer = new m.HalfingAdeptSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           halfingMasterSorcerer = new m.HalfingMasterSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          goblinNoviceSorcerer = new m.GoblinNoviceSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          goblinDiscipleSorcerer = new m.GoblinDiscipleSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          goblinAdeptSorcerer = new m.GoblinAdeptSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          goblinMasterSorcerer = new m.GoblinMasterSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -100,10 +104,10 @@ Object.defineProperties( boardScreen, {
       field.grids.even.slots[1].addChild( elfDiscipleWarlock );
       field.grids.even.slots[2].addChild( elfAdeptWarlock );
       field.grids.even.slots[3].addChild( elfMasterWarlock );
-      field.grids.even.slots[4].addChild( halfingNoviceSorcerer );
-      field.grids.even.slots[5].addChild( halfingDiscipleSorcerer );
-      field.grids.even.slots[6].addChild( halfingAdeptSorcerer );
-      field.grids.even.slots[7].addChild( halfingMasterSorcerer );
+      field.grids.even.slots[4].addChild( goblinNoviceSorcerer );
+      field.grids.even.slots[5].addChild( goblinDiscipleSorcerer );
+      field.grids.even.slots[6].addChild( goblinAdeptSorcerer );
+      field.grids.even.slots[7].addChild( goblinMasterSorcerer );
       this.addChild( field, oddPool, evenPool );
 
       // Depuração
@@ -123,6 +127,10 @@ Object.defineProperties( boardScreen, {
       window.halfingDiscipleTheurgist = halfingDiscipleTheurgist;
       window.halfingAdeptTheurgist = halfingAdeptTheurgist;
       window.halfingMasterTheurgist = halfingMasterTheurgist;
+      window.goblinNoviceSorcerer = goblinNoviceSorcerer;
+      window.goblinDiscipleSorcerer = goblinDiscipleSorcerer;
+      window.goblinAdeptSorcerer = goblinAdeptSorcerer;
+      window.goblinMasterSorcerer = goblinMasterSorcerer;
 
 
       // Chama homônimo do protótipo

@@ -41,7 +41,7 @@ Object.defineProperties( HalfingDiscipleTheurgist.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'Em vilas halfings, teurgos atuam como sábios e oráculos. Encarregam-se de lançar votos de prosperidade, e de aconselhar seu povo ante a presença de maus presságios.',
+    value: 'Em vilas halfings, teurgos atuam como sábios e oráculos. Encarregam-se de lançar votos de prosperidade, e de aconselhar seu povo ante a presença de maus augúrios.',
     enumerable: true
   }
 } );
