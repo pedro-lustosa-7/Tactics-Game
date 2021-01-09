@@ -90,5 +90,33 @@ Table.prototype = Object.create( PIXI.Container.prototype, {
   // Grade
   grid: {
     value: undefined, writable: true, enumerable: true
+  },
+  // Coloca carta em casa no ambiente
+  put: {
+    value: function ( card ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( card instanceof m.Card, 'Argument "card" must be an instance of Card.' );
+        m.oAssert( this.parity == card.parity, 'Argument "card" must have the same parity of the table.' );
+      }
+
+      // Colocação da carta
+      for( let slot of this.grid.slots ) {
+        // Encontra casa vazia
+        if( slot.children.some( child => child instanceof m.Card ) ) continue;
+
+        // Adapta o tamanho da carta para o da casa
+        for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
+
+        // Controla exibição do título e subtítulo da carta
+        for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = m.gameWindow.developmentEnv ? true : false;
+
+        return slot.addChild( card );
+      }
+
+      // Indica que carta não pôde ser colocada no ambiente
+      return false;
+    },
+    enumerable: true
   }
 } );

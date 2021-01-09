@@ -104,5 +104,31 @@ Field.prototype = Object.create( PIXI.Sprite.prototype, {
   // Divisória
   boundary: {
     value: undefined, writable: true, enumerable: true
+  },
+  // Coloca carta em casa no ambiente
+  put: {
+    value: function ( card, slotName ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( card instanceof m.Being, 'Argument "card" must be an instance of Being.' );
+        m.oAssert( [ 'odd', 'even' ].includes( card.parity ), 'Argument "card" must have a valid parity.' );
+        m.oAssert( typeof slotName == 'string' && slotName.length == 2, 'Argument "slotName" must be a field slot name, with no environment and parity prefix.' );
+      }
+
+      // Casa alvo
+      var slot = this.grids[ card.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
+
+      // Não coloca carta caso outra já exista na casa alvo
+      if( slot.children.some( child => child instanceof m.Card ) ) return false;
+
+      // Adapta o tamanho da carta para o da casa
+      for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
+
+      // Sempre exibe o título e subtítulo da carta
+      for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = true;
+
+      return slot.addChild( card );
+    },
+    enumerable: true
   }
 } );

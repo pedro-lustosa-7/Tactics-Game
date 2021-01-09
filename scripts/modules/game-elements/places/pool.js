@@ -88,5 +88,25 @@ Pool.prototype = Object.create( PIXI.Sprite.prototype, {
   // Reserva
   reserve: {
     value: undefined, writable: true, enumerable: true
+  },
+  // Coloca carta em casa no ambiente
+  put: {
+    value: function ( card, environmentId = 'T' ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( card instanceof m.Card, 'Argument "card" must be an instance of Card.' );
+        m.oAssert( this.parity == card.parity, 'Argument "card" must have the same parity of the pool.' );
+        m.oAssert( [ 'T', 'R' ].includes( environmentId ), 'Argument "environmentId" must be a pool\'s environment charId.' );
+      }
+
+      // Chama método do ambiente alvo
+      switch( environmentId ) {
+        case 'T':
+          return this.table.put( card );
+        case 'R':
+          return this.reserve.put( card );
+      }
+    },
+    enumerable: true
   }
 } );

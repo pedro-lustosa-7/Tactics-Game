@@ -6,12 +6,13 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Card = function ( config ) {
   // Identificadores
-  var [ cardWidth, cardHeight, name, content, typeset ] = [ config.cardWidth, config.cardHeight, this.name, this.content, this.content.typeset ];
+  var [ owner, name, content, typeset ] = [ config.owner, this.name, this.content, this.content.typeset ],
+      [ cardWidth, cardHeight ] = [ m.Field.slotWidth, m.Field.slotHeight ];
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( cardWidth && cardHeight && name );
-    m.oAssert( content.title && content.subtitle && content.image && content.epigraph );
+    m.oAssert( !owner || owner instanceof m.Player, 'Argument "owner" must be an instance of Player.' );
+    m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( typeset.environment && typeset.activation && typeset.availability && typeset.rarity );
   }
 
@@ -22,6 +23,12 @@ export const Card = function ( config ) {
 
   /// Geral
   this.buttonMode = this.interactive = true;
+
+  /// Dono
+  this.owner = owner || null;
+
+  /// Paridade
+  this.parity = this.owner?.parity;
 
   /// Corpo
 
@@ -86,6 +93,14 @@ Card.prototype = Object.create( PIXI.Container.prototype, {
   },
   // Nome
   name: {
+    value: '', writable: true, enumerable: true
+  },
+  // Dono
+  owner: {
+    value: undefined, writable: true, enumerable: true
+  },
+  // Paridade
+  parity: {
     value: '', writable: true, enumerable: true
   },
   // Corpo
