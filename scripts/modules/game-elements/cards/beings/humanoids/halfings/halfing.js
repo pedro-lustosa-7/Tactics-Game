@@ -1,0 +1,82 @@
+// Módulos
+import * as m from '../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const Halfing = function ( config ) {
+  // Identificadores
+  var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+
+    ///// Atributos
+    attributes.current.health = 18;
+    attributes.current.initiative = 6;
+    attributes.current.stamina = 3;
+    attributes.current.agility = 8;
+    attributes.current.will = 4;
+
+  // Superconstrutor
+  m.Humanoid.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
+
+    // Atributos
+
+    /// Ajuste por nível de experiência
+    if( typeset.experience.level == 2 ) {
+      if( roleType == 'melee' ) {
+        attributes.decrease( 'will', 1 );
+      }
+      else if( roleType == 'ranged' ) {
+        attributes.decrease( 'agility', 1 );
+        attributes.decrease( 'will', 1 );
+      }
+      else if( roleType == 'magical' ) {
+        attributes.decrease( 'stamina', 2 );
+        attributes.decrease( 'agility', 1 );
+      }
+    }
+
+    /// Definição dos atributos de base da carta
+    for( let attribute in attributes.current ) attributes.base[ attribute ] = attributes.current[ attribute ];
+
+    // Combatividade
+
+    /// De lutador
+    fighting.slings += 1;
+    fighting.crossbows += 1;
+  }
+}
+
+/// Propriedades do protótipo
+Object.oCreate( Halfing, m.Humanoid );
+
+/// Propriedades de 'content.typeset'
+Object.defineProperties( Halfing.prototype.content.typeset, {
+  // Raça
+  race: {
+    value: 'halfing', enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.stats.effectivity.attacks'
+Object.defineProperties( Halfing.prototype.content.stats.effectivity.attacks, {
+  // Ataque desarmado
+  unarmed: {
+    value: {
+      damage: 1, source: 'contusion', range: 'M1'
+    },
+    writable: true, enumerable: true
+  }
+} );

@@ -474,8 +474,8 @@
                           <key name="melee-combativeness">
                             Combate Próximo
                           </key>
-                          <value name="6">
-                            Ataque Natural: 6 &lpar;+1&rpar;
+                          <value name="5">
+                            Ataque Natural: 5 &lpar;0&rpar;
                           </value>
                           <value name="2">
                             Espadas: 2 &lpar;0&rpar;
@@ -503,8 +503,8 @@
                           <value name="2">
                             Arcos: 2 &lpar;0&rpar;
                           </value>
-                          <value name="3">
-                            Bestas: 3 &lpar;-1&rpar;
+                          <value name="4">
+                            Bestas: 4 &lpar;0&rpar;
                           </value>
                         </set>
                       </list>
@@ -880,11 +880,11 @@
                           <value name="3">
                             Machados: 3 &lpar;0&rpar;
                           </value>
-                          <value name="4">
-                            Lanças: 4 &lpar;0&rpar;
+                          <value name="5">
+                            Lanças: 5 &lpar;+1&rpar;
                           </value>
-                          <value name="3">
-                            Escudos: 3 &lpar;0&rpar;
+                          <value name="4">
+                            Escudos: 4 &lpar;+1&rpar;
                           </value>
                         </set>
                         <set name="ranged-combativeness-set">

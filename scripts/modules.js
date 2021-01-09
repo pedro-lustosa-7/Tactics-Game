@@ -98,6 +98,23 @@ export { ElfDiscipleWizard } from './modules/game-elements/cards/beings/humanoid
 export { ElfAdeptWizard } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/wizards/elf-adept-wizard.js';
 export { ElfMasterWizard } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/wizards/elf-master-wizard.js';
 
+/////// Anões
+export { Dwarf } from './modules/game-elements/cards/beings/humanoids/dwarfs/dwarf.js';
+
+/////// Halfings
+export { Halfing } from './modules/game-elements/cards/beings/humanoids/halfings/halfing.js';
+
+//////// Canalizadores
+export { HalfingNoviceTheurgist } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/theurgists/halfing-novice-theurgist.js';
+export { HalfingDiscipleTheurgist } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/theurgists/halfing-disciple-theurgist.js';
+export { HalfingAdeptTheurgist } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/theurgists/halfing-adept-theurgist.js';
+export { HalfingMasterTheurgist } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/theurgists/halfing-master-theurgist.js';
+
+export { HalfingNoviceSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/sorcerers/halfing-novice-sorcerer.js';
+export { HalfingDiscipleSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/sorcerers/halfing-disciple-sorcerer.js';
+export { HalfingAdeptSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/sorcerers/halfing-adept-sorcerer.js';
+export { HalfingMasterSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/sorcerers/halfing-master-sorcerer.js';
+
 //// Lugares
 export { Field } from './modules/game-elements/places/field.js';
 export { Pool } from './modules/game-elements/places/pool.js';

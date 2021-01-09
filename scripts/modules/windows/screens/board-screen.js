@@ -57,6 +57,14 @@ Object.defineProperties( boardScreen, {
           elfDiscipleWizard = new m.ElfDiscipleWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           elfAdeptWizard = new m.ElfAdeptWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           elfMasterWizard = new m.ElfMasterWizard( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          halfingNoviceTheurgist = new m.HalfingNoviceTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          halfingDiscipleTheurgist = new m.HalfingDiscipleTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          halfingAdeptTheurgist = new m.HalfingAdeptTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          halfingMasterTheurgist = new m.HalfingMasterTheurgist( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          halfingNoviceSorcerer = new m.HalfingNoviceSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          halfingDiscipleSorcerer = new m.HalfingDiscipleSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          halfingAdeptSorcerer = new m.HalfingAdeptSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
+          halfingMasterSorcerer = new m.HalfingMasterSorcerer( { cardWidth: m.Field.slotWidth, cardHeight: m.Field.slotHeight } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -80,10 +88,10 @@ Object.defineProperties( boardScreen, {
       evenPool.position.set( m.app.screen.width - ( evenPool.width ), m.app.screen.height * .5 - evenPool.height * .5 );
 
       // Inclusão dos ambientes
-      field.grids.odd.slots[0].addChild( humanNoviceTheurgist );
-      field.grids.odd.slots[1].addChild( humanDiscipleTheurgist );
-      field.grids.odd.slots[2].addChild( humanAdeptTheurgist );
-      field.grids.odd.slots[3].addChild( humanMasterTheurgist );
+      field.grids.odd.slots[0].addChild( halfingNoviceTheurgist );
+      field.grids.odd.slots[1].addChild( halfingDiscipleTheurgist );
+      field.grids.odd.slots[2].addChild( halfingAdeptTheurgist );
+      field.grids.odd.slots[3].addChild( halfingMasterTheurgist );
       field.grids.odd.slots[4].addChild( elfNoviceWizard );
       field.grids.odd.slots[5].addChild( elfDiscipleWizard );
       field.grids.odd.slots[6].addChild( elfAdeptWizard );
@@ -92,10 +100,10 @@ Object.defineProperties( boardScreen, {
       field.grids.even.slots[1].addChild( elfDiscipleWarlock );
       field.grids.even.slots[2].addChild( elfAdeptWarlock );
       field.grids.even.slots[3].addChild( elfMasterWarlock );
-      field.grids.even.slots[4].addChild( orcNoviceSorcerer );
-      field.grids.even.slots[5].addChild( orcDiscipleSorcerer );
-      field.grids.even.slots[6].addChild( orcAdeptSorcerer );
-      field.grids.even.slots[7].addChild( orcMasterSorcerer );
+      field.grids.even.slots[4].addChild( halfingNoviceSorcerer );
+      field.grids.even.slots[5].addChild( halfingDiscipleSorcerer );
+      field.grids.even.slots[6].addChild( halfingAdeptSorcerer );
+      field.grids.even.slots[7].addChild( halfingMasterSorcerer );
       this.addChild( field, oddPool, evenPool );
 
       // Depuração
@@ -111,6 +119,10 @@ Object.defineProperties( boardScreen, {
       window.elfDiscipleWizard = elfDiscipleWizard;
       window.elfAdeptWizard = elfAdeptWizard;
       window.elfMasterWizard = elfMasterWizard;
+      window.halfingNoviceTheurgist = halfingNoviceTheurgist;
+      window.halfingDiscipleTheurgist = halfingDiscipleTheurgist;
+      window.halfingAdeptTheurgist = halfingAdeptTheurgist;
+      window.halfingMasterTheurgist = halfingMasterTheurgist;
 
 
       // Chama homônimo do protótipo
