@@ -115,6 +115,9 @@ export { HalfingDiscipleSorcerer } from './modules/game-elements/cards/beings/hu
 export { HalfingAdeptSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/sorcerers/halfing-adept-sorcerer.js';
 export { HalfingMasterSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/sorcerers/halfing-master-sorcerer.js';
 
+/////// Gnomos
+export { Gnome } from './modules/game-elements/cards/beings/humanoids/gnomes/gnome.js';
+
 /////// Goblines
 export { Goblin } from './modules/game-elements/cards/beings/humanoids/goblins/goblin.js';
 
@@ -123,6 +126,15 @@ export { GoblinNoviceSorcerer } from './modules/game-elements/cards/beings/human
 export { GoblinDiscipleSorcerer } from './modules/game-elements/cards/beings/humanoids/goblins/channelers/sorcerers/goblin-disciple-sorcerer.js';
 export { GoblinAdeptSorcerer } from './modules/game-elements/cards/beings/humanoids/goblins/channelers/sorcerers/goblin-adept-sorcerer.js';
 export { GoblinMasterSorcerer } from './modules/game-elements/cards/beings/humanoids/goblins/channelers/sorcerers/goblin-master-sorcerer.js';
+
+/////// Ogros
+export { Ogre } from './modules/game-elements/cards/beings/humanoids/ogres/ogre.js';
+
+//////// Canalizadores
+export { OgreNoviceWizard } from './modules/game-elements/cards/beings/humanoids/ogres/channelers/wizards/ogre-novice-wizard.js';
+export { OgreDiscipleWizard } from './modules/game-elements/cards/beings/humanoids/ogres/channelers/wizards/ogre-disciple-wizard.js';
+export { OgreAdeptWizard } from './modules/game-elements/cards/beings/humanoids/ogres/channelers/wizards/ogre-adept-wizard.js';
+export { OgreMasterWizard } from './modules/game-elements/cards/beings/humanoids/ogres/channelers/wizards/ogre-master-wizard.js';
 
 //// Lugares
 export { Field } from './modules/game-elements/places/field.js';

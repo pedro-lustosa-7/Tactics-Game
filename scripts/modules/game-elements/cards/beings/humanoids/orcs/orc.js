@@ -56,8 +56,7 @@ export const Orc = function ( config ) {
     // Combatividade
 
     /// De lutador
-    fighting.clubs += 1;
-    fighting.axes += 1;
+    for( let weapon of [ 'clubs', 'axes' ] ) fighting.weapons.melee[ weapon ] += 1;
   }
 }
 

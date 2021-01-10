@@ -55,8 +55,7 @@ export const Elf = function ( config ) {
     // Combatividade
 
     /// De lutador
-    fighting.bows += 1;
-    fighting.crossbows += 1;
+    for( let weapon of [ 'bows', 'crossbows' ] ) fighting.weapons.ranged[ weapon ] += 1;
   }
 }
 

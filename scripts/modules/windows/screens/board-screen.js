@@ -25,6 +25,10 @@ Object.defineProperties( boardScreen, {
           humanDiscipleSorcerer = new m.HumanDiscipleSorcerer( { owner: evenPlayer } ),
           humanAdeptSorcerer = new m.HumanAdeptSorcerer( { owner: evenPlayer } ),
           humanMasterSorcerer = new m.HumanMasterSorcerer( { owner: evenPlayer } ),
+          ogreNoviceWizard = new m.OgreNoviceWizard( { owner: oddPlayer } ),
+          ogreDiscipleWizard = new m.OgreDiscipleWizard( { owner: oddPlayer } ),
+          ogreAdeptWizard = new m.OgreAdeptWizard( { owner: oddPlayer } ),
+          ogreMasterWizard = new m.OgreMasterWizard( { owner: oddPlayer } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -48,19 +52,28 @@ Object.defineProperties( boardScreen, {
       evenPool.position.set( m.app.screen.width - ( evenPool.width ), m.app.screen.height * .5 - evenPool.height * .5 );
 
       // Inclusão dos ambientes
-      field.put( humanNoviceSorcerer, 'B1' );
-      field.put( humanDiscipleSorcerer, 'B2' );
-      field.put( humanAdeptSorcerer, 'B3' );
-      field.put( humanMasterSorcerer, 'B4' );
+      field.put( ogreNoviceWizard, 'A1' );
+      field.put( ogreDiscipleWizard, 'A2' );
+      field.put( ogreAdeptWizard, 'A3' );
+      field.put( ogreMasterWizard, 'A4' );
+
+      field.put( humanNoviceSorcerer, 'A1' );
+      field.put( humanDiscipleSorcerer, 'A2' );
+      field.put( humanAdeptSorcerer, 'A3' );
+      field.put( humanMasterSorcerer, 'A4' );
 
       this.addChild( field, oddPool, evenPool );
 
       // Depuração
+      window.ogreNoviceWizard = ogreNoviceWizard;
+      window.ogreDiscipleWizard = ogreDiscipleWizard;
+      window.ogreAdeptWizard = ogreAdeptWizard;
+      window.ogreMasterWizard = ogreMasterWizard;
+
       window.humanNoviceSorcerer = humanNoviceSorcerer;
       window.humanDiscipleSorcerer = humanDiscipleSorcerer;
       window.humanAdeptSorcerer = humanAdeptSorcerer;
       window.humanMasterSorcerer = humanMasterSorcerer;
-
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

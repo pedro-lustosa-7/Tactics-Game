@@ -54,8 +54,7 @@ export const Halfing = function ( config ) {
     // Combatividade
 
     /// De lutador
-    fighting.slings += 1;
-    fighting.crossbows += 1;
+    for( let weapon of [ 'slings', 'crossbows' ] ) fighting.weapons.ranged[ weapon ] += 1;
   }
 }
 

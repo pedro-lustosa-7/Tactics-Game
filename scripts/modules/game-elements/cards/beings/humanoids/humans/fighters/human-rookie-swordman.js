@@ -13,11 +13,11 @@ export const HumanRookieSwordman = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let fighting = this.content.stats.combativeness.fighting;
+  { let [ meleeWeapons, rangedWeapons ] = [ this.content.stats.combativeness.fighting.weapons.melee, this.content.stats.combativeness.fighting.weapons.ranged ];
 
     // De lutador
-    fighting.swords += 2;
-    fighting.shields += 1;
+    meleeWeapons.swords += 2;
+    meleeWeapons.shields += 1;
   }
 };
 
