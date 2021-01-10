@@ -13,12 +13,14 @@ export const HumanMasterTheurgist = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.enoth += 2;
-    channeling.voth += 3;
-    channeling.faoth += 3;
+    arcana.enoth = +2;
+    arcana.voth = +3;
+    arcana.faoth = +3;
+
+    channeling.init();
   }
 };
 

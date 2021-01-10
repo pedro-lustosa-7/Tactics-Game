@@ -13,11 +13,13 @@ export const OrcAdeptWarlock = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.enoth -= 3;
-    channeling.voth -= 2;
+    arcana.enoth = -3;
+    arcana.voth = -2;
+
+    channeling.init();
   }
 };
 

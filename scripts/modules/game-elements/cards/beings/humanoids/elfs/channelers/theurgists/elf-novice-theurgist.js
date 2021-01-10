@@ -13,11 +13,13 @@ export const ElfNoviceTheurgist = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.enoth += 2;
-    channeling.powth += 1;
+    arcana.enoth = +2;
+    arcana.powth = 1;
+
+    channeling.init();
   }
 };
 

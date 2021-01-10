@@ -8,24 +8,34 @@ export const channeler = {};
 
 /// Propriedades iniciais
 Object.defineProperties( channeler, {
-  // Metoth
-  metoth: {
-    value: 0, writable: true, enumerable: true
+  // Arcanos
+  arcana: {
+    value: {
+      metoth: 0, enoth: 0, powth: 0, voth: 0, faoth: 0
+    },
+    enumerable: true
   },
-  // Enoth
-  enoth: {
-    value: 0, writable: true, enumerable: true
+  // Mana
+  mana: {
+    value: {
+      base: {}, current: {}
+    },
+    enumerable: true
   },
-  // Powth
-  powth: {
-    value: 0, writable: true, enumerable: true
-  },
-  // Voth
-  voth: {
-    value: 0, writable: true, enumerable: true
-  },
-  // Faoth
-  faoth: {
-    value: 0, writable: true, enumerable: true
+  // Define configurações iniciais de canalizadores
+  init: {
+    value: function () {
+      // Identificadores
+      var [ arcana, mana, totalMana ] = [ this.arcana, this.mana, 0 ];
+
+      // Determinação do mana base
+      for( let arcanaName in arcana ) {
+        mana.base[ arcanaName ] = mana.current[ arcanaName ] = Math.abs( arcana[ arcanaName ] ) * 4;
+        totalMana = Math.max( totalMana, mana.base[ arcanaName ] );
+      }
+
+      mana.base.total = mana.current.total = totalMana;
+    },
+    enumerable: true
   }
 } );

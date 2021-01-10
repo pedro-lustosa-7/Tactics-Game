@@ -13,12 +13,14 @@ export const HumanDiscipleWizard = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.metoth += 3;
-    channeling.voth += 1;
-    channeling.faoth -= 1;
+    arcana.metoth = 3;
+    arcana.voth = +1;
+    arcana.faoth = -1;
+
+    channeling.init();
   }
 };
 

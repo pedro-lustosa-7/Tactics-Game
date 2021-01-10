@@ -13,10 +13,12 @@ export const HalfingAdeptSorcerer = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.powth += 3;
+    arcana.powth = 3;
+
+    channeling.init();
   }
 };
 

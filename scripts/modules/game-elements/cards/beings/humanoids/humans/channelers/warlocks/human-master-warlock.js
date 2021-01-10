@@ -13,12 +13,14 @@ export const HumanMasterWarlock = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.metoth += 2;
-    channeling.powth += 2;
-    channeling.voth -= 4;
+    arcana.metoth = 2;
+    arcana.powth = 2;
+    arcana.voth = -4;
+
+    channeling.init();
   }
 };
 

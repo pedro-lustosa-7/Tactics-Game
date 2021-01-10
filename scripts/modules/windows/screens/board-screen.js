@@ -21,22 +21,10 @@ Object.defineProperties( boardScreen, {
           } } ),
           oddPool = this.oddPool = new m.Pool( { owner: oddPlayer } ),
           evenPool = this.evenPool = new m.Pool( { owner: evenPlayer } ),
-          elfNoviceWarlock = new m.ElfNoviceWarlock( { owner: evenPlayer } ),
-          elfDiscipleWarlock = new m.ElfDiscipleWarlock( { owner: evenPlayer } ),
-          elfAdeptWarlock = new m.ElfAdeptWarlock( { owner: evenPlayer } ),
-          elfMasterWarlock = new m.ElfMasterWarlock( { owner: evenPlayer } ),
-          elfNoviceWizard = new m.ElfNoviceWizard( { owner: oddPlayer } ),
-          elfDiscipleWizard = new m.ElfDiscipleWizard( { owner: oddPlayer } ),
-          elfAdeptWizard = new m.ElfAdeptWizard( { owner: oddPlayer } ),
-          elfMasterWizard = new m.ElfMasterWizard( { owner: oddPlayer } ),
-          halfingNoviceTheurgist = new m.HalfingNoviceTheurgist( { owner: oddPlayer } ),
-          halfingDiscipleTheurgist = new m.HalfingDiscipleTheurgist( { owner: oddPlayer } ),
-          halfingAdeptTheurgist = new m.HalfingAdeptTheurgist( { owner: oddPlayer } ),
-          halfingMasterTheurgist = new m.HalfingMasterTheurgist( { owner: oddPlayer } ),
-          goblinNoviceSorcerer = new m.GoblinNoviceSorcerer( { owner: evenPlayer } ),
-          goblinDiscipleSorcerer = new m.GoblinDiscipleSorcerer( { owner: evenPlayer } ),
-          goblinAdeptSorcerer = new m.GoblinAdeptSorcerer( { owner: evenPlayer } ),
-          goblinMasterSorcerer = new m.GoblinMasterSorcerer( { owner: evenPlayer } ),
+          humanNoviceSorcerer = new m.HumanNoviceSorcerer( { owner: evenPlayer } ),
+          humanDiscipleSorcerer = new m.HumanDiscipleSorcerer( { owner: evenPlayer } ),
+          humanAdeptSorcerer = new m.HumanAdeptSorcerer( { owner: evenPlayer } ),
+          humanMasterSorcerer = new m.HumanMasterSorcerer( { owner: evenPlayer } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -60,40 +48,18 @@ Object.defineProperties( boardScreen, {
       evenPool.position.set( m.app.screen.width - ( evenPool.width ), m.app.screen.height * .5 - evenPool.height * .5 );
 
       // Inclusão dos ambientes
-      field.put( halfingNoviceTheurgist, 'B1' );
-      field.put( halfingDiscipleTheurgist, 'B2' );
-      field.put( halfingAdeptTheurgist, 'B3' );
-      field.put( halfingMasterTheurgist, 'B4' );
-
-      field.put( elfNoviceWizard, 'A1' );
-      field.put( elfDiscipleWizard, 'A2' );
-      field.put( elfAdeptWizard, 'A3' );
-      field.put( elfMasterWizard, 'A4' );
-
-      field.put( elfNoviceWarlock, 'A1' );
-      field.put( elfDiscipleWarlock, 'A2' );
-      field.put( elfAdeptWarlock, 'A3' );
-      field.put( elfMasterWarlock, 'A4' );
-
-      field.put( goblinNoviceSorcerer, 'B1' );
-      field.put( goblinDiscipleSorcerer, 'B2' );
-      field.put( goblinAdeptSorcerer, 'B3' );
-      field.put( goblinMasterSorcerer, 'B4' );
-
-      evenPool.put( goblinNoviceSorcerer );
-      evenPool.put( goblinDiscipleSorcerer );
-      evenPool.put( goblinAdeptSorcerer );
-      evenPool.put( goblinMasterSorcerer );
-
-      oddPool.put( elfAdeptWizard, 'R' );
-      oddPool.put( elfMasterWizard, 'R' );
+      field.put( humanNoviceSorcerer, 'B1' );
+      field.put( humanDiscipleSorcerer, 'B2' );
+      field.put( humanAdeptSorcerer, 'B3' );
+      field.put( humanMasterSorcerer, 'B4' );
 
       this.addChild( field, oddPool, evenPool );
 
       // Depuração
-      window.field = field;
-      window.oddPool = oddPool;
-      window.evenPool = evenPool;
+      window.humanNoviceSorcerer = humanNoviceSorcerer;
+      window.humanDiscipleSorcerer = humanDiscipleSorcerer;
+      window.humanAdeptSorcerer = humanAdeptSorcerer;
+      window.humanMasterSorcerer = humanMasterSorcerer;
 
 
       // Chama homônimo do protótipo

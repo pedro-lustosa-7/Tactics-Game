@@ -13,11 +13,13 @@ export const HalfingAdeptTheurgist = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.metoth += 3;
-    channeling.faoth += 4;
+    arcana.metoth = 3;
+    arcana.faoth = +4;
+
+    channeling.init();
   }
 };
 

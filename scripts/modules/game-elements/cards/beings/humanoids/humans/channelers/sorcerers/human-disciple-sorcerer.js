@@ -13,11 +13,13 @@ export const HumanDiscipleSorcerer = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.enoth -= 2;
-    channeling.powth += 3;
+    arcana.enoth = -2;
+    arcana.powth = 3;
+
+    channeling.init();
   }
 };
 
@@ -41,7 +43,7 @@ Object.defineProperties( HumanDiscipleSorcerer.prototype.content, {
   },
   // Epígrafe
   epigraph: {
-    value: 'Quando sem lugar no clero ou em academias arcanas, os humanos que ainda assim conseguem desenvolver sua canalização costumam se tornar feiticeiros.',
+    value: 'Quando sem lugar no clero ou em academias arcanas, humanos que ainda assim conseguem desenvolver sua canalização costumam se tornar feiticeiros.',
     enumerable: true
   }
 } );

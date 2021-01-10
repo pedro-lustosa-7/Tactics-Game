@@ -13,12 +13,14 @@ export const ElfDiscipleWizard = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.metoth += 3;
-    channeling.powth += 1;
-    channeling.faoth += 1;
+    arcana.metoth = 3;
+    arcana.powth = 1;
+    arcana.faoth = +1;
+
+    channeling.init();
   }
 };
 

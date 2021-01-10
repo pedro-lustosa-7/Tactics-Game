@@ -13,11 +13,13 @@ export const OrcMasterWarlock = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.enoth -= 4;
-    channeling.voth -= 3;
+    arcana.enoth = -4;
+    arcana.voth = -3;
+
+    channeling.init();
   }
 };
 

@@ -13,10 +13,12 @@ export const HumanNoviceWarlock = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.voth -= 2;
+    arcana.voth = -2;
+
+    channeling.init();
   }
 };
 

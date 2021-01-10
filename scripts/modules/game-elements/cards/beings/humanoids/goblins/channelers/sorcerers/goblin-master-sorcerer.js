@@ -13,12 +13,14 @@ export const GoblinMasterSorcerer = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.metoth += 2;
-    channeling.enoth -= 2;
-    channeling.powth += 3;
+    arcana.metoth = 2;
+    arcana.enoth = -2;
+    arcana.powth = 3;
+
+    channeling.init();
   }
 };
 

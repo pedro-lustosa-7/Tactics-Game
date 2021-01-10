@@ -13,12 +13,14 @@ export const HumanAdeptWizard = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.metoth += 4;
-    channeling.voth += 1;
-    channeling.faoth -= 2;
+    arcana.metoth = 4;
+    arcana.voth = +1;
+    arcana.faoth = -2;
+
+    channeling.init();
   }
 };
 

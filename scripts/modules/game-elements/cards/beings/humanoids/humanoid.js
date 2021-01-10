@@ -121,10 +121,10 @@ export const Humanoid = function ( config ) {
     // Combatividade
 
     /// De lutador
-    Object.assign( combativeness.fighting, m.fighter );
+    Object.oAssign( combativeness.fighting, m.fighter );
 
     /// De canalizador
-    if( combativeness.channeling ) Object.assign( combativeness.channeling, m.channeler );
+    if( combativeness.channeling ) Object.oAssign( combativeness.channeling, m.channeler );
   }
 
   // Superconstrutor
@@ -148,17 +148,20 @@ Object.defineProperties( Humanoid.prototype.content.typeset, {
 
 /// Propriedades de 'content.stats.attributes'
 Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
-  // Aumenta valor atual de atributo íntegro passado
+  // Aumenta valor atual de atributo segundo íntegro passado
   increase: {
     value: function ( attribute, amount ) {
+      // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
         m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
         m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
       }
 
+      // Atributos outros que a vida
       if( attribute != 'health' ) return this.current[attribute] = Math.min( this.current[attribute] + amount, 10 );
 
+      // Vida
       amount = 1 + ( .05 * amount );
       return this.current[attribute] = Math.round( this.current[attribute] * amount );
     },
@@ -167,14 +170,17 @@ Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
   // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
   decrease: {
     value: function ( attribute, amount ) {
+      // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
         m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
         m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
       }
 
+      // Atributos outros que a vida
       if( attribute != 'health' ) return this.current[attribute] = Math.max( this.current[attribute] - amount, 1 );
 
+      // Vida
       amount = 1 - ( .05 * amount );
       return this.current[attribute] = Math.max( Math.round( this.current[attribute] * amount ), 1 );
     },
@@ -183,14 +189,17 @@ Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
   // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor base
   restore: {
     value: function ( attribute, amount ) {
+      // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
         m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
         m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
       }
 
+      // Retorna valor base do atributo caso valor atual seja igual a ele ou maior
       if( this.current[ attribute ] >= this.base[ attribute ] ) return this.base[ attribute ];
 
+      // Retorna valor atual do atributo após o aumento
       return this.current[ attribute ] = Math.min( this.current[ attribute ] + amount, this.base[ attribute ] );
     },
     enumerable: true
@@ -198,21 +207,25 @@ Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
   // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
   reduce: {
     value: function ( attribute, amount ) {
+      // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
         m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
         m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
       }
 
-      return this.current[ attribute ] = Math.max( this.current[ attribute ] - amount, this.base[ attribute ] );
+      // Retorna valor atual do atributo após a redução
+      return this.current[ attribute ] = Math.max( this.current[ attribute ] - amount, 0 );
     },
     enumerable: true
   },
   // Redefine valor atual de atributo para seu valor base
   reset: {
     value: function ( ...attributes ) {
+      // Por padrão, aplica a função a todos os atributos atuais
       if( !attributes.length ) attributes = Object.keys( this.current.attributes );
 
+      // Redefinição dos atributos alvos
       for( let attribute of attributes ) {
         if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current, 'All attributes must name an attribute that exists in target.' );
         this.current[ attribute ] = this.base[ attribute ];

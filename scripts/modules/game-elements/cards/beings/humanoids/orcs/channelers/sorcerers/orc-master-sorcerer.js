@@ -13,12 +13,14 @@ export const OrcMasterSorcerer = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let channeling = this.content.stats.combativeness.channeling;
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
     // De canalizador
-    channeling.enoth += 5;
-    channeling.voth -= 1;
-    channeling.faoth += 3;
+    arcana.enoth = +5;
+    arcana.voth = -1;
+    arcana.faoth = +3;
+
+    channeling.init();
   }
 };
 
