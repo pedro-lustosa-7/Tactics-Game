@@ -29,6 +29,12 @@ Object.defineProperties( boardScreen, {
           ogreDiscipleWizard = new m.OgreDiscipleWizard( { owner: oddPlayer } ),
           ogreAdeptWizard = new m.OgreAdeptWizard( { owner: oddPlayer } ),
           ogreMasterWizard = new m.OgreMasterWizard( { owner: oddPlayer } ),
+          gnomeNoviceTheurgist = new m.GnomeNoviceTheurgist( { owner: evenPlayer } ),
+          gnomeDiscipleTheurgist = new m.GnomeDiscipleTheurgist( { owner: evenPlayer } ),
+          gnomeAdeptTheurgist = new m.GnomeAdeptTheurgist( { owner: evenPlayer } ),
+          gnomeMasterTheurgist = new m.GnomeMasterTheurgist( { owner: evenPlayer } ),
+          gnomeNoviceWizard = new m.GnomeNoviceWizard( { owner: oddPlayer } ),
+          gnomeDiscipleWarlock = new m.GnomeDiscipleWarlock( { owner: oddPlayer } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -62,6 +68,14 @@ Object.defineProperties( boardScreen, {
       field.put( humanAdeptSorcerer, 'A3' );
       field.put( humanMasterSorcerer, 'A4' );
 
+      evenPool.put( gnomeNoviceTheurgist );
+      evenPool.put( gnomeDiscipleTheurgist );
+      evenPool.put( gnomeAdeptTheurgist );
+      evenPool.put( gnomeMasterTheurgist );
+
+      oddPool.put( gnomeNoviceWizard, 'T' );
+      oddPool.put( gnomeDiscipleWarlock, 'R' );
+
       this.addChild( field, oddPool, evenPool );
 
       // Depuração
@@ -74,6 +88,11 @@ Object.defineProperties( boardScreen, {
       window.humanDiscipleSorcerer = humanDiscipleSorcerer;
       window.humanAdeptSorcerer = humanAdeptSorcerer;
       window.humanMasterSorcerer = humanMasterSorcerer;
+
+      window.gnomeNoviceTheurgist = gnomeNoviceTheurgist;
+      window.gnomeDiscipleTheurgist = gnomeDiscipleTheurgist;
+      window.gnomeAdeptTheurgist = gnomeAdeptTheurgist;
+      window.gnomeMasterTheurgist = gnomeMasterTheurgist;
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

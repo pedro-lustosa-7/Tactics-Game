@@ -53,10 +53,6 @@ Object.defineProperties( Pool, {
   name: {
     value: 'pool', enumerable: true
   },
-  // Letra identificadora
-  charId: {
-    value: 'P', enumerable: true
-  },
   // Preenchimento vertical
   paddingY: {
     value: 20, enumerable: true
@@ -91,19 +87,19 @@ Pool.prototype = Object.create( PIXI.Sprite.prototype, {
   },
   // Coloca carta em casa no ambiente
   put: {
-    value: function ( card, environmentId = 'T' ) {
+    value: function ( card, environmentId = m.Table.charId ) {
       // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( card instanceof m.Card, 'Argument "card" must be an instance of Card.' );
         m.oAssert( this.parity == card.parity, 'Argument "card" must have the same parity of the pool.' );
-        m.oAssert( [ 'T', 'R' ].includes( environmentId ), 'Argument "environmentId" must be a pool\'s environment charId.' );
+        m.oAssert( [ m.Table.charId, m.Reserve.charId ].includes( environmentId ), 'Argument "environmentId" must be a pool\'s environment charId.' );
       }
 
       // Chama método do ambiente alvo
       switch( environmentId ) {
-        case 'T':
+        case m.Table.charId:
           return this.table.put( card );
-        case 'R':
+        case m.Reserve.charId:
           return this.reserve.put( card );
       }
     },

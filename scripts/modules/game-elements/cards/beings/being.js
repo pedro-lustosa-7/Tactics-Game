@@ -24,7 +24,7 @@ export const Being = function ( config ) {
   content.subtitle = content.displayRace();
 
   //// Tipagem
-  for( let keyName of [ 'size', 'environment', 'activation', 'rarity' ] )
+  for( let keyName of [ 'environment', 'size', 'activation', 'rarity' ] )
     if( typeof typeset[ keyName ] == 'function' ) typeset[ keyName ] = typeset[ keyName ]( this );
 
   // Superconstrutor
@@ -86,21 +86,24 @@ Object.defineProperties( Being.prototype.content.typeset, {
   // Tamanho
   size: {
     value: function ( being ) {
-      switch( being.content.typeset.race ) {
-        case 'halfing':
-        case 'gnome':
-        case 'goblin':
-          return 'small';
-        case 'human':
-        case 'orc':
-        case 'elf':
-        case 'dwarf':
-          return 'medium';
-        case 'ogre':
-          return 'large'
-        default:
-          return null;
-      }
+      if( being.content.typeset.environment == 'astral' ) return null;
+
+      if( being instanceof m.Humanoid )
+        switch( being.content.typeset.race ) {
+          case 'halfing':
+          case 'gnome':
+          case 'goblin':
+            return 'small';
+          case 'human':
+          case 'orc':
+          case 'elf':
+          case 'dwarf':
+            return 'medium';
+          case 'ogre':
+            return 'large'
+          default:
+            throw new Error( 'Invalid value for content.typeset.race' );;
+        }
     },
     writable: true, enumerable: true
   },

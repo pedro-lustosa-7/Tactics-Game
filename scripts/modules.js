@@ -118,6 +118,22 @@ export { HalfingMasterSorcerer } from './modules/game-elements/cards/beings/huma
 /////// Gnomos
 export { Gnome } from './modules/game-elements/cards/beings/humanoids/gnomes/gnome.js';
 
+//////// Canalizadores
+export { GnomeNoviceTheurgist } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/theurgists/gnome-novice-theurgist.js';
+export { GnomeDiscipleTheurgist } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/theurgists/gnome-disciple-theurgist.js';
+export { GnomeAdeptTheurgist } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/theurgists/gnome-adept-theurgist.js';
+export { GnomeMasterTheurgist } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/theurgists/gnome-master-theurgist.js';
+
+export { GnomeNoviceWarlock } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/warlocks/gnome-novice-warlock.js';
+export { GnomeDiscipleWarlock } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/warlocks/gnome-disciple-warlock.js';
+export { GnomeAdeptWarlock } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/warlocks/gnome-adept-warlock.js';
+export { GnomeMasterWarlock } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/warlocks/gnome-master-warlock.js';
+
+export { GnomeNoviceWizard } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/wizards/gnome-novice-wizard.js';
+export { GnomeDiscipleWizard } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/wizards/gnome-disciple-wizard.js';
+export { GnomeAdeptWizard } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/wizards/gnome-adept-wizard.js';
+export { GnomeMasterWizard } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/wizards/gnome-master-wizard.js';
+
 /////// Goblines
 export { Goblin } from './modules/game-elements/cards/beings/humanoids/goblins/goblin.js';
 
