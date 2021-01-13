@@ -6,12 +6,12 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const CardSlot = function ( config ) {
   // Identificadores
-  var [ name, owner, width, height, style ] = [ config.name, config.owner, config.width, config.height, config.style ];
+  var [ name, owner, environment = m.Field, style = 'hide' ] = [ config.name, config.owner, config.environment, config.style ];
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( name && width && height );
-    m.oAssert( owner instanceof m.Player, 'Argument "owner" must be an instance of Player.' );
+    m.oAssert( name );
+    m.oAssert( owner instanceof m.Player );
   }
 
   // Superconstrutor
@@ -19,19 +19,28 @@ export const CardSlot = function ( config ) {
 
   // Atribuição de propriedades pós-superconstrutor
 
-  /// Nome, dono, largura, altura
-  for( let configName of [ 'name', 'owner', 'width', 'height' ] ) this[ configName ] = config[ configName ];
+  /// Nome, dono
+  for( let configName of [ 'name', 'owner' ] ) this[ configName ] = config[ configName ];
 
   /// Paridade
   this.parity = this.owner.parity;
 
-  /// Plano de fundo
-  if( typeof this.background == 'function' ) this.background = this.background();
+  // Largura, altura
+  this.width = environment.slotWidth;
+  this.height = environment.slotHeight;
 
+  /// Plano de fundo
+  this.background = this.background();
   for( let size of [ 'width', 'height' ] ) this.background[ size ] = this[ size ];
 
   /// Aparência
-  style ? this[ style ]() : this.hide();
+  this[ style ]();
+
+  /// Vinculatividade
+  if( environment == m.Field ) {
+    Object.oAssign( this, m.attacher );
+    this.attacherType = 'slot';
+  }
 }
 
 /// Propriedades do protótipo

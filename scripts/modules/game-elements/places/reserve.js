@@ -10,7 +10,7 @@ export const Reserve = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( pool instanceof m.Pool, 'Argument "pool" must be an instance of Pool.' );
+    m.oAssert( pool instanceof m.Pool );
   }
 
   // Superconstrutor
@@ -96,8 +96,8 @@ Reserve.prototype = Object.create( PIXI.Container.prototype, {
     value: function ( card ) {
       // Validação
       if( m.gameWindow.developmentEnv ) {
-        m.oAssert( card instanceof m.Card, 'Argument "card" must be an instance of Card.' );
-        m.oAssert( this.parity == card.parity, 'Argument "card" must have the same parity of the reserve.' );
+        m.oAssert( card instanceof m.Card );
+        m.oAssert( this.parity == card.parity );
       }
 
       // Colocação da carta
@@ -110,6 +110,9 @@ Reserve.prototype = Object.create( PIXI.Container.prototype, {
 
         // Controla exibição do título e subtítulo da carta
         for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = m.gameWindow.developmentEnv ? true : false;
+
+        // Desvincula carta de casa, caso esta seja uma vinculante
+        if( card.parent?.attachments ) card.parent.detach( card );
 
         return slot.addChild( card );
       }

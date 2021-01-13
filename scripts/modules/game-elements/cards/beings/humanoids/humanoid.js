@@ -129,6 +129,11 @@ export const Humanoid = function ( config ) {
 
   // Superconstrutor
   m.Being.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Vinculatividade
+  this.attacherType = 'humanoid';
 }
 
 /// Propriedades do protótipo
@@ -153,9 +158,9 @@ Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
     value: function ( attribute, amount ) {
       // Validação
       if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
-        m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
-        m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
+        m.oAssert( attribute in this.current );
+        m.oAssert( amount >= 0 );
+        m.oAssert( Number.isInteger( amount ) );
       }
 
       // Atributos outros que a vida
@@ -172,9 +177,9 @@ Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
     value: function ( attribute, amount ) {
       // Validação
       if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
-        m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
-        m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
+        m.oAssert( attribute in this.current );
+        m.oAssert( amount >= 0 );
+        m.oAssert( Number.isInteger( amount ) );
       }
 
       // Atributos outros que a vida
@@ -191,9 +196,9 @@ Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
     value: function ( attribute, amount ) {
       // Validação
       if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
-        m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
-        m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
+        m.oAssert( attribute in this.current );
+        m.oAssert( amount >= 0 );
+        m.oAssert( Number.isInteger( amount ) );
       }
 
       // Retorna valor base do atributo caso valor atual seja igual a ele ou maior
@@ -209,9 +214,9 @@ Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
     value: function ( attribute, amount ) {
       // Validação
       if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attribute in this.current, 'Argument "attribute" must name an attribute that exists in target.' );
-        m.oAssert( amount >= 0, 'Argument "amount" cannot be lesser than 0.' );
-        m.oAssert( Number.isInteger( amount ), 'Argument "amount" must be an integer.' );
+        m.oAssert( attribute in this.current );
+        m.oAssert( amount >= 0 );
+        m.oAssert( Number.isInteger( amount ) );
       }
 
       // Retorna valor atual do atributo após a redução
@@ -227,7 +232,7 @@ Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
 
       // Redefinição dos atributos alvos
       for( let attribute of attributes ) {
-        if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current, 'All attributes must name an attribute that exists in target.' );
+        if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current );
         this.current[ attribute ] = this.base[ attribute ];
       }
     },

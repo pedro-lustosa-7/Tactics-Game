@@ -94,6 +94,10 @@ Object.defineProperties( boardScreen, {
       window.gnomeAdeptTheurgist = gnomeAdeptTheurgist;
       window.gnomeMasterTheurgist = gnomeMasterTheurgist;
 
+      window.field = field;
+      window.oddPool = oddPool;
+      window.evenPool = evenPool;
+
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
     },

@@ -11,9 +11,13 @@ export const Card = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( !owner || owner instanceof m.Player, 'Argument "owner" must be an instance of Player.' );
+    m.oAssert( !owner || owner instanceof m.Player );
     m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
-    m.oAssert( typeset.environment && typeset.activation && typeset.availability && typeset.rarity );
+    m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
+    m.oAssert( [ 'straight', 'conjurable', 'equippable', 'channelable' ].includes( typeset.activation ) );
+    m.oAssert( typeset.attachability.length && typeset.attachability.every( value => [ 'humanoid', 'equipment', 'magic', 'slot' ].includes( value ) ) );
+    m.oAssert( [ 'static', 'dynamic' ].includes( typeset.availability ) );
+    m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
   }
 
   // Superconstrutor
@@ -76,6 +80,9 @@ export const Card = function ( config ) {
     back.addChild( back.background );
   }
 
+  /// Vinculatividade
+  Object.oAssign( this, m.attacher );
+
   // Eventos
   this.addListener( 'rightclick', function( event ) {
     m.gameWindow.disableBrowserContextMenu = true;
@@ -110,34 +117,6 @@ Card.prototype = Object.create( PIXI.Container.prototype, {
   // Conteúdo
   content: {
     value: {}, writable: true, enumerable: true
-  },
-  // Valor
-  worthiness: {
-    value: 0, writable: true, enumerable: true
-  },
-  // Agência
-  agency: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Atividade
-  activity: {
-    value: '', writable: true, enumerable: true
-  },
-  // Habilitação
-  enablement: {
-    value: '', writable: true, enumerable: true
-  },
-  // Removibilidade
-  removability: {
-    value: '', writable: true, enumerable: true
-  },
-  // Vinculatividade
-  attachability: {
-    value: '', writable: true, enumerable: true
-  },
-  // Cumulatividade
-  cumulativity: {
-    value: '', writable: true, enumerable: true
   }
 } );
 
@@ -178,6 +157,10 @@ Object.defineProperties( Card.prototype.content.typeset, {
   // Ativação
   activation: {
     value: '', writable: true, enumerable: true
+  },
+  // Vinculamento
+  attachability: {
+    value: [], writable: true, enumerable: true
   },
   // Vigência
   availability: {

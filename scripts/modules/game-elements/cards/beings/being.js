@@ -117,6 +117,10 @@ Object.defineProperties( Being.prototype.content.typeset, {
     value: ( being ) => being.content.typeset.environment == 'physical' ? 'straight' : 'conjurable',
     writable: true, enumerable: true
   },
+  // Vinculamento
+  attachability: {
+    value: [ 'slot' ], writable: true, enumerable: true
+  },
   // Vigência
   availability: {
     value: 'static', enumerable: true

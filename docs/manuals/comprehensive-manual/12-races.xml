@@ -947,8 +947,8 @@
                             </paragraph>
                           </value>
                         </set>
-                        <set name="retrievable-gears-set">
-                          <key name="retrievable-gears">
+                        <set name="retrievable-equipments-set">
+                          <key name="retrievable-equipments">
                             Equipamentos Recuperáveis
                           </key>
                           <value>

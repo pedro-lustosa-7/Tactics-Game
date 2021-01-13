@@ -11,7 +11,7 @@ export const Player = function ( config ) {
   // Validação
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( name );
-    m.oAssert( [ 'odd', 'even' ].includes( parity ), 'Argument "parity" must be "odd" or "even".' );
+    m.oAssert( [ 'odd', 'even' ].includes( parity ) );
   }
 
   // Atribuição de propriedades

@@ -10,8 +10,8 @@ export const CardGrid = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( owner instanceof m.Player, 'Argument "owner" must be an instance of Player.' );
-    m.oAssert( [ m.Field, m.Table, m.Reserve ].includes( environment ), 'Argument "environment" must be Field, Table or Reserve.' );
+    m.oAssert( owner instanceof m.Player );
+    m.oAssert( [ m.Field, m.Table, m.Reserve ].includes( environment ) );
   }
 
   // Superconstrutor
@@ -66,7 +66,7 @@ export const CardGrid = function ( config ) {
           // Gera casa
           let rowChar = String.fromCharCode( charCode ),
               slot = new m.CardSlot( {
-                name: namePrefix + '-' + rowChar + column, owner: this.owner, width: environment.slotWidth, height: environment.slotHeight, style: 'inactive'
+                name: namePrefix + '-' + rowChar + column, owner: this.owner, environment: environment, style: 'inactive'
               } );
 
           // Posicionamento da casa

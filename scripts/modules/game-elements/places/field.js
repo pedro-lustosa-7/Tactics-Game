@@ -10,8 +10,7 @@ export const Field = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( owners.odd instanceof m.Player && owners.even instanceof m.Player,
-               'Argument "owners" must contains the keys "odd" and "even", whose values must be an instance of Player.' );
+    m.oAssert( owners.odd instanceof m.Player && owners.even instanceof m.Player );
   }
 
   // Superconstrutor
@@ -110,9 +109,9 @@ Field.prototype = Object.create( PIXI.Sprite.prototype, {
     value: function ( card, slotName ) {
       // Validação
       if( m.gameWindow.developmentEnv ) {
-        m.oAssert( card instanceof m.Being, 'Argument "card" must be an instance of Being.' );
-        m.oAssert( [ 'odd', 'even' ].includes( card.parity ), 'Argument "card" must have a valid parity.' );
-        m.oAssert( typeof slotName == 'string' && slotName.length == 2, 'Argument "slotName" must be a field slot name, with no environment and parity prefix.' );
+        m.oAssert( card instanceof m.Being );
+        m.oAssert( [ 'odd', 'even' ].includes( card.parity ) );
+        m.oAssert( typeof slotName == 'string' && slotName.length == 2 );
       }
 
       // Casa alvo
@@ -126,6 +125,12 @@ Field.prototype = Object.create( PIXI.Sprite.prototype, {
 
       // Sempre exibe o título e subtítulo da carta
       for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = true;
+
+      // Desvincula carta de casa, caso esta seja uma vinculante
+      if( card.parent?.attachments ) card.parent.detach( card );
+
+      // Vincula carta à casa
+      slot.attach( card );
 
       return slot.addChild( card );
     },

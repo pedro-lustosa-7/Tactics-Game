@@ -10,7 +10,7 @@ export const Pool = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( owner instanceof m.Player, 'Argument "owner" must be an instance of Player.' );
+    m.oAssert( owner instanceof m.Player );
   }
 
   // Superconstrutor
@@ -90,9 +90,9 @@ Pool.prototype = Object.create( PIXI.Sprite.prototype, {
     value: function ( card, environmentId = m.Table.charId ) {
       // Validação
       if( m.gameWindow.developmentEnv ) {
-        m.oAssert( card instanceof m.Card, 'Argument "card" must be an instance of Card.' );
-        m.oAssert( this.parity == card.parity, 'Argument "card" must have the same parity of the pool.' );
-        m.oAssert( [ m.Table.charId, m.Reserve.charId ].includes( environmentId ), 'Argument "environmentId" must be a pool\'s environment charId.' );
+        m.oAssert( card instanceof m.Card );
+        m.oAssert( this.parity == card.parity );
+        m.oAssert( [ m.Table.charId, m.Reserve.charId ].includes( environmentId ) );
       }
 
       // Chama método do ambiente alvo
