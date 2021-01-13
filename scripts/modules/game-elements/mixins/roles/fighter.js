@@ -12,10 +12,10 @@ Object.defineProperties( fighter, {
   weapons: {
     value: {
       melee: {
-        unarmed: 5, swords: 2, clubs: 4, axes: 3, spears: 4, shields: 3
+        unarmed: 5, sword: 2, club: 4, axe: 3, spear: 4, shield: 3
       },
       ranged: {
-        slings: 1, bows: 2, crossbows: 4
+        sling: 1, bow: 2, crossbow: 4
       }
     },
     enumerable: true

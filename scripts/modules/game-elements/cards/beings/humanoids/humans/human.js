@@ -55,7 +55,7 @@ export const Human = function ( config ) {
     // Combatividade
 
     /// De lutador
-    for( let weapon of [ 'swords', 'shields' ] ) fighting.weapons.melee[ weapon ] += 1;
+    for( let weapon of [ 'sword', 'shield' ] ) fighting.weapons.melee[ weapon ] += 1;
   }
 }
 

@@ -55,9 +55,7 @@ export const Goblin = function ( config ) {
     // Combatividade
 
     /// De lutador
-    { let [ meleeWeapons, rangedWeapons ] = [ fighting.weapons.melee, fighting.weapons.ranged ];
-
-      for( let weapon in meleeWeapons ) meleeWeapons[ weapon ] = Math.max( meleeWeapons[ weapon ] - 1, 1 );
+    { let rangedWeapons = fighting.weapons.ranged;
 
       for( let weapon in rangedWeapons ) rangedWeapons[ weapon ] = Math.max( rangedWeapons[ weapon ] - 1, 1 );
     }

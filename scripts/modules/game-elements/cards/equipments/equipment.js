@@ -9,16 +9,18 @@ export const Equipment = function ( config ) {
   var [ content, typeset ] = [ this.content, this.content.typeset ];
 
   // Validação
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( [ 'weapon', 'armor', 'gear' ].includes( typeset.equipage ) );
+    m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
+    m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
+  }
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = 'Teste';
-
-  //// Tipagem
-
+  content.subtitle = content.displayEquipment();
 
   // Superconstrutor
   m.Card.call( this, config );
@@ -37,7 +39,14 @@ Object.defineProperties( Equipment.prototype.content, {
   // Exibe raça do ente em formato para renderização
   displayEquipment: {
     value: function () {
-
+      switch( this.typeset.equipage ) {
+        case 'weapon':
+          return 'Arma';
+        case 'armor':
+          return 'Armadura';
+        case 'gear':
+          return 'Apetrecho';
+      }
     },
     enumerable: true
   }
@@ -45,6 +54,18 @@ Object.defineProperties( Equipment.prototype.content, {
 
 /// Propriedades de 'content.typeset'
 Object.defineProperties( Equipment.prototype.content.typeset, {
+  // Aparato
+  equipage: {
+    value: '', writable: true, enumerable: true
+  },
+  // Tamanho
+  size: {
+    value: '', writable: true, enumerable: true
+  },
+  // Peso
+  weight: {
+    value: '', writable: true, enumerable: true
+  },
   // Ambiente
   environment: {
     value: 'physical', writable: true, enumerable: true
@@ -52,14 +73,6 @@ Object.defineProperties( Equipment.prototype.content.typeset, {
   // Ativação
   activation: {
     value: 'equippable', writable: true, enumerable: true
-  },
-  // Vinculamento
-  attachability: {
-    value: [ 'humanoid' ], writable: true, enumerable: true
-  },
-  // Vigência
-  availability: {
-    value: 'static', enumerable: true
   },
   // Raridade
   rarity: {

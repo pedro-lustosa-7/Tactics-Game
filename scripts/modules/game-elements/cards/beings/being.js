@@ -10,7 +10,12 @@ export const Being = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( typeset.race );
+    m.oAssert(
+      [ 'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre',
+        'spirit', 'demon', 'angel', 'tulpa',
+        'beast', 'construct', 'undead', 'elemental'
+      ].includes( typeset.race )
+    );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -69,8 +74,6 @@ Object.defineProperties( Being.prototype.content, {
           return 'Demônio';
         case 'tulpa':
           return 'Tulpa';
-        default:
-          return 'Ente';
       }
     },
     enumerable: true
@@ -100,9 +103,7 @@ Object.defineProperties( Being.prototype.content.typeset, {
           case 'dwarf':
             return 'medium';
           case 'ogre':
-            return 'large'
-          default:
-            throw new Error( 'Invalid value for content.typeset.race' );;
+            return 'large';
         }
     },
     writable: true, enumerable: true
@@ -140,8 +141,6 @@ Object.defineProperties( Being.prototype.content.typeset, {
             return 'rare';
           case 'angel':
             return 'unique';
-          default:
-            return null;
         }
 
       if( being instanceof m.Humanoid )
@@ -154,8 +153,6 @@ Object.defineProperties( Being.prototype.content.typeset, {
             return 'rare';
           case 4:
             return 'unique';
-          default:
-            return null;
         }
     },
     writable: true, enumerable: true

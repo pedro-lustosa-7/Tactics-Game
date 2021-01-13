@@ -16,8 +16,8 @@ export const HumanRookieSwordman = function ( config ) {
   { let [ meleeWeapons, rangedWeapons ] = [ this.content.stats.combativeness.fighting.weapons.melee, this.content.stats.combativeness.fighting.weapons.ranged ];
 
     // De lutador
-    meleeWeapons.swords += 2;
-    meleeWeapons.shields += 1;
+    meleeWeapons.sword += 2;
+    meleeWeapons.shield += 1;
   }
 };
 

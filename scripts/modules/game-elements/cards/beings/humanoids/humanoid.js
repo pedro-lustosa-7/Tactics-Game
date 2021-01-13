@@ -8,6 +8,17 @@ export const Humanoid = function ( config ) {
   // Identificadores
   var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
 
+  // Validação
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert(
+      [ 'swordman', 'maceman', 'axeman', 'spearman',
+        'slinger', 'bowman', 'crossbowman',
+        'theurgist', 'warlock', 'wizard', 'sorcerer'
+      ].includes( typeset.role.name )
+    );
+    m.oAssert( [ 'rookie', 'novice', 'regular', 'disciple', 'veteran', 'adept', 'elite', 'master' ].includes( typeset.experience.status ) );
+  }
+
   // Atribuição de propriedades pré-superconstrutor
 
   /// Conteúdo
@@ -15,7 +26,7 @@ export const Humanoid = function ( config ) {
   //// Tipagem
   { let [ role, experience ] = [ typeset.role, typeset.experience ];
 
-    // Tipo do cargo
+    // Tipo da função
     role.type =
       ( function () {
         switch( role.name ) {
@@ -33,8 +44,6 @@ export const Humanoid = function ( config ) {
           case 'wizard':
           case 'sorcerer':
             return 'magical';
-          default:
-            throw new Error( 'Invalid value for content.typeset.role.name' );
         }
       } )();
 
@@ -54,8 +63,6 @@ export const Humanoid = function ( config ) {
           case 'elite':
           case 'master':
             return 4;
-          default:
-            throw new Error( 'Invalid value for content.typeset.experience.status' );
         }
       } )();
   }
@@ -141,7 +148,7 @@ Object.oCreate( Humanoid, m.Being );
 
 /// Propriedades de 'content.typeset'
 Object.defineProperties( Humanoid.prototype.content.typeset, {
-  // Cargo
+  // Função
   role: {
     value: {}, writable: true, enumerable: true
   },
