@@ -10,7 +10,7 @@ export const Equipment = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( [ 'weapon', 'armor', 'gear' ].includes( typeset.equipage ) );
+    m.oAssert( [ 'weapon', 'armor', 'gear' ].includes( typeset.usage ) );
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
   }
@@ -39,7 +39,7 @@ Object.defineProperties( Equipment.prototype.content, {
   // Exibe raça do ente em formato para renderização
   displayEquipment: {
     value: function () {
-      switch( this.typeset.equipage ) {
+      switch( this.typeset.usage ) {
         case 'weapon':
           return 'Arma';
         case 'armor':
@@ -54,8 +54,8 @@ Object.defineProperties( Equipment.prototype.content, {
 
 /// Propriedades de 'content.typeset'
 Object.defineProperties( Equipment.prototype.content.typeset, {
-  // Aparato
-  equipage: {
+  // Uso
+  usage: {
     value: '', writable: true, enumerable: true
   },
   // Tamanho
@@ -77,5 +77,13 @@ Object.defineProperties( Equipment.prototype.content.typeset, {
   // Raridade
   rarity: {
     value: 'common', writable: true, enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.stats'
+Object.defineProperties( Equipment.prototype.content.stats, {
+  // Efetividade
+  effectivity: {
+    value: {}, writable: true, enumerable: true
   }
 } );

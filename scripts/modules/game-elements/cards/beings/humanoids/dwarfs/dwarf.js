@@ -74,7 +74,7 @@ Object.defineProperties( Dwarf.prototype.content.stats.effectivity.attacks, {
   // Ataque desarmado
   unarmed: {
     value: {
-      damage: 2, source: 'contusion', range: 'M1'
+      source: 'unarmed', damage: 2, damageType: 'contusion', range: 'M1'
     },
     writable: true, enumerable: true
   }

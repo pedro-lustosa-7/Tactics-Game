@@ -94,7 +94,7 @@ export const CardGrid = function ( config ) {
 CardGrid.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
   constructor: {
-    value: CardGrid, enumerable: true
+    value: CardGrid
   },
   // Nome
   name: {

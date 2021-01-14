@@ -75,7 +75,7 @@ Object.defineProperties( Ogre.prototype.content.stats.effectivity.attacks, {
   // Ataque desarmado
   unarmed: {
     value: {
-      damage: 4, source: 'contusion', range: 'M1'
+      source: 'unarmed', damage: 4, damageType: 'contusion', range: 'M1'
     },
     writable: true, enumerable: true
   }

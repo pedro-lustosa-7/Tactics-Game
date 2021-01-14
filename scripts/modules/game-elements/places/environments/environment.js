@@ -13,7 +13,7 @@ export const Environment = function ( config ) {
 Environment.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
   constructor: {
-    value: Environment, enumerable: true
+    value: Environment
   },
   // Nome
   name: {

@@ -39,7 +39,7 @@ export const GameFrame = function ( config ) {
 GameFrame.prototype = Object.create( PIXI.Graphics.prototype, {
   // Construtor
   constructor: {
-    value: GameFrame, enumerable: true
+    value: GameFrame
   },
   // Nome
   name: {

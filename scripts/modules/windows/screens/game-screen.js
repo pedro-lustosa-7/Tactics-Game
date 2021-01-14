@@ -58,7 +58,7 @@ Object.defineProperties( GameScreen, {
 GameScreen.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
   constructor: {
-    value: GameScreen, enumerable: true
+    value: GameScreen
   },
   // Nome da tela
   name: {

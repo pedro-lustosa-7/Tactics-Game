@@ -24,7 +24,7 @@ export const Player = function ( config ) {
 Object.defineProperties( Player.prototype, {
   // Construtor
   constructor: {
-    value: Player, enumerable: true
+    value: Player
   },
   // Nome
   name: {

@@ -47,7 +47,7 @@ export const CardSlot = function ( config ) {
 CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {
   // Construtor
   constructor: {
-    value: CardSlot, enumerable: true
+    value: CardSlot
   },
   // Nome
   name: {

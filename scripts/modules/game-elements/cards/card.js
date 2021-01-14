@@ -101,7 +101,7 @@ export const Card = function ( config ) {
 Card.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
   constructor: {
-    value: Card, enumerable: true
+    value: Card
   },
   // Nome
   name: {

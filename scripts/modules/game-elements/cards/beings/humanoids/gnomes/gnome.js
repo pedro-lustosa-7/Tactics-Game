@@ -93,7 +93,7 @@ Object.defineProperties( Gnome.prototype.content.stats.effectivity.attacks, {
   // Ataque desarmado
   unarmed: {
     value: {
-      damage: 1, source: 'contusion', range: 'M1'
+      source: 'unarmed', damage: 1, damageType: 'contusion', range: 'M1'
     },
     writable: true, enumerable: true
   }

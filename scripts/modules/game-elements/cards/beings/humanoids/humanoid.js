@@ -26,7 +26,7 @@ export const Humanoid = function ( config ) {
   //// Tipagem
   { let [ role, experience ] = [ typeset.role, typeset.experience ];
 
-    // Tipo da função
+    // Tipo do cargo
     role.type =
       ( function () {
         switch( role.name ) {
@@ -148,7 +148,7 @@ Object.oCreate( Humanoid, m.Being );
 
 /// Propriedades de 'content.typeset'
 Object.defineProperties( Humanoid.prototype.content.typeset, {
-  // Função
+  // Cargo
   role: {
     value: {}, writable: true, enumerable: true
   },

@@ -76,7 +76,7 @@ Object.defineProperties( Orc.prototype.content.stats.effectivity.attacks, {
   // Ataque desarmado
   unarmed: {
     value: {
-      damage: 3, source: 'contusion', range: 'M1'
+      source: 'unarmed', damage: 3, damageType: 'contusion', range: 'M1'
     },
     writable: true, enumerable: true
   }

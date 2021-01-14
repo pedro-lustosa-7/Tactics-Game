@@ -20,10 +20,13 @@ export const Club = function ( config ) {
 /// Propriedades do protótipo
 Object.oCreate( Club, m.Weapon );
 
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Club.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'club', enumerable: true
+/// Propriedades de 'content.stats.effectivity.attacks'
+Object.defineProperties( Club.prototype.content.stats.effectivity.attacks, {
+  // Bater
+  bash: {
+    value: {
+      source: 'club', damageType: 'contusion'
+    },
+    writable: true, enumerable: true
   }
 } );

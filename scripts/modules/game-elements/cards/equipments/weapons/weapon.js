@@ -11,32 +11,9 @@ export const Weapon = function ( config ) {
   // Validação
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( [ 'no-handed', 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
-    m.oAssert( [ 'sword', 'club', 'axe', 'spear', 'shield', 'sling', 'bow', 'crossbow' ].includes( typeset.role.name ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
-
-  /// Conteúdo
-
-  //// Tipagem
-  { let role = typeset.role;
-
-    // Tipo da função
-    role.type =
-      ( function () {
-        switch( role.name ) {
-          case 'sword':
-          case 'club':
-          case 'axe':
-          case 'spear':
-            return 'melee';
-          case 'sling':
-          case 'bow':
-          case 'crossbow':
-            return 'ranged';
-        }
-      } )();
-  }
 
   // Superconstrutor
   m.Equipment.call( this, config );
@@ -51,12 +28,8 @@ Object.defineProperties( Weapon.prototype.content.typeset, {
   wielding: {
     value: '', writable: true, enumerable: true
   },
-  // Função
-  role: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Aparato
-  equipage: {
+  // Uso
+  usage: {
     value: 'weapon', writable: true, enumerable: true
   },
   // Vinculamento
@@ -66,5 +39,17 @@ Object.defineProperties( Weapon.prototype.content.typeset, {
   // Vigência
   availability: {
     value: 'dynamic', enumerable: true
+  }
+} );
+
+/// Propriedades de 'content.stats.effectivity'
+Object.defineProperties( Weapon.prototype.content.stats.effectivity, {
+  // Ataques
+  attacks: {
+    value: {}, writable: true, enumerable: true
+  },
+  // Defesas
+  defenses: {
+    value: {}, writable: true, enumerable: true
   }
 } );
