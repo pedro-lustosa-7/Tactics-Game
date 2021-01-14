@@ -1,0 +1,155 @@
+// Módulos
+import * as m from '../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const Pool = function ( config ) {
+  // Identificadores
+  var [ name, owner ] = [ config.name, config.owner ];
+
+  // Validação
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( owner instanceof m.Player );
+  }
+
+  // Superconstrutor
+  m.Environment.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Nome
+  this.name = name || `${ owner.parity }-pool`;
+
+  /// Dono
+  this.owner = owner;
+
+  /// Paridade
+  this.parity = this.owner.parity;
+
+  /// Plano de fundo
+  this.background = this.background();
+  this.addChild( this.background );
+
+  /// Banca
+
+  //// Geração
+  var table = this.table = new m.Table( { pool: this } );
+
+  //// Posicionamento
+  table.position.set( this.width * .5 - table.width * .5, Pool.paddingY );
+
+  /// Reserva
+
+  //// Geração
+  var reserve = this.reserve = new m.Reserve( { pool: this } );
+
+  //// Posicionamento
+  reserve.position.set( this.width * .5 - reserve.width * .5, this.height - ( reserve.height + Pool.paddingY ) );
+
+  // Inclusão dos ambientes no rol
+  this.addChild( table, reserve );
+}
+
+/// Propriedades iniciais
+Object.defineProperties( Pool, {
+  // Nome
+  name: {
+    value: 'pool', enumerable: true
+  },
+  // Preenchimento vertical
+  paddingY: {
+    value: 20, enumerable: true
+  }
+} );
+
+/// Propriedades do protótipo
+Object.oCreate( Pool, m.Environment, {
+  // Dono
+  owner: {
+    value: undefined, writable: true, enumerable: true
+  },
+  // Paridade
+  parity: {
+    value: '', writable: true, enumerable: true
+  },
+  // Plano de fundo
+  background: {
+    value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-pool' ] ), writable: true, enumerable: true
+  },
+  // Banca
+  table: {
+    value: undefined, writable: true, enumerable: true
+  },
+  // Reserva
+  reserve: {
+    value: undefined, writable: true, enumerable: true
+  },
+  // Coloca carta em casa no ambiente
+  put: {
+    value: function ( card, environment = 'table' ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( card instanceof m.Card );
+        m.oAssert( this.parity == card.parity );
+        m.oAssert( [ 'table', 'reserve' ].includes( environment ) );
+      }
+
+      // Colocação da carta
+      for( let slot of this[ environment ].grid.slots ) {
+        // Encontra casa vazia
+        if( slot.card ) continue;
+
+        // Prepara carta para ser retirada do campo, caso ela esteja lá
+        let field = card.isAt( m.Field );
+        if( field ) field.withdraw( card );
+
+        // Adapta o tamanho da carta para o da casa
+        for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
+
+        // Controla exibição do título e subtítulo da carta
+        for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = m.gameWindow.developmentEnv ? true : false;
+
+        // Remove referência à carta em sua casa antiga
+        if( card.slot ) card.slot.card = null;
+
+        // Captura relação entre carta e sua nova casa
+        [ card.slot, slot.card ] = [ slot, card ];
+
+        // Inativa cartas de entes
+        if( card instanceof m.Being ) card.activity = 'inactive';
+
+        return slot.addChild( card );
+      }
+      // Indica que carta não pôde ser colocada no ambiente
+      return false;
+    },
+    enumerable: true
+  },
+  // Retira carta do ambiente
+  withdraw: {
+    value: function ( card ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( card instanceof m.Card );
+        m.oAssert( this.parity == card.parity );
+      }
+
+      // Não executa função caso carta não esteja no rol
+      if( !card.isAt( m.Pool ) ) return false;
+
+      // Retira carta da casa
+      card.slot.removeChild( card );
+
+      // Alheia carta
+      card.activity = 'unlinked';
+
+      // Remove relação entre carta e sua nova casa
+      card.slot = card.slot.card = null;
+
+      // Retorna carta retirada
+      return card;
+    },
+    enumerable: true
+  }
+} );

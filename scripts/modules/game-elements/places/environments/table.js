@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../modules.js';
+import * as m from '../../../../modules.js';
 
 // Identificadores
 
@@ -14,7 +14,7 @@ export const Table = function ( config ) {
   }
 
   // Superconstrutor
-  PIXI.Container.call( this );
+  m.Environment.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -70,15 +70,7 @@ Object.defineProperties( Table, {
 } );
 
 /// Propriedades do protótipo
-Table.prototype = Object.create( PIXI.Container.prototype, {
-  // Construtor
-  constructor: {
-    value: Table, enumerable: true
-  },
-  // Nome
-  name: {
-    value: '', writable: true, enumerable: true
-  },
+Object.oCreate( Table, m.Environment, {
   // Dono
   owner: {
     value: undefined, writable: true, enumerable: true
@@ -90,36 +82,5 @@ Table.prototype = Object.create( PIXI.Container.prototype, {
   // Grade
   grid: {
     value: undefined, writable: true, enumerable: true
-  },
-  // Coloca carta em casa no ambiente
-  put: {
-    value: function ( card ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) {
-        m.oAssert( card instanceof m.Card );
-        m.oAssert( this.parity == card.parity );
-      }
-
-      // Colocação da carta
-      for( let slot of this.grid.slots ) {
-        // Encontra casa vazia
-        if( slot.children.some( child => child instanceof m.Card ) ) continue;
-
-        // Adapta o tamanho da carta para o da casa
-        for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
-
-        // Controla exibição do título e subtítulo da carta
-        for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = m.gameWindow.developmentEnv ? true : false;
-
-        // Desvincula carta de casa, caso esta seja uma vinculante
-        if( card.parent?.attachments ) card.parent.detach( card );
-
-        return slot.addChild( card );
-      }
-
-      // Indica que carta não pôde ser colocada no ambiente
-      return false;
-    },
-    enumerable: true
   }
 } );

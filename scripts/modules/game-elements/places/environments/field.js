@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../modules.js';
+import * as m from '../../../../modules.js';
 
 // Identificadores
 
@@ -14,12 +14,16 @@ export const Field = function ( config ) {
   }
 
   // Superconstrutor
-  PIXI.Sprite.call( this, PIXI.utils.TextureCache[ 'the-field' ] );
+  m.Environment.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
   this.name = name || 'field';
+
+  /// Plano de fundo
+  this.background = this.background();
+  this.addChild( this.background );
 
   /// Grades
 
@@ -87,14 +91,10 @@ Object.defineProperties( Field, {
 } );
 
 /// Propriedades do protótipo
-Field.prototype = Object.create( PIXI.Sprite.prototype, {
-  // Construtor
-  constructor: {
-    value: Field, enumerable: true
-  },
-  // Nome
-  name: {
-    value: '', writable: true, enumerable: true
+Object.oCreate( Field, m.Environment, {
+  // Plano de fundo
+  background: {
+    value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-field' ] ), writable: true, enumerable: true
   },
   // Grades
   grids: {
@@ -104,7 +104,7 @@ Field.prototype = Object.create( PIXI.Sprite.prototype, {
   boundary: {
     value: undefined, writable: true, enumerable: true
   },
-  // Coloca carta em casa no ambiente
+  // Coloca carta no ambiente
   put: {
     value: function ( card, slotName ) {
       // Validação
@@ -118,7 +118,11 @@ Field.prototype = Object.create( PIXI.Sprite.prototype, {
       var slot = this.grids[ card.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
 
       // Não coloca carta caso outra já exista na casa alvo
-      if( slot.children.some( child => child instanceof m.Card ) ) return false;
+      if( slot.card ) return false;
+
+      // Prepara carta para ser retirada do rol, caso ela esteja lá
+      var pool = card.isAt( m.Pool );
+      if( pool ) pool.withdraw( card );
 
       // Adapta o tamanho da carta para o da casa
       for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
@@ -127,12 +131,48 @@ Field.prototype = Object.create( PIXI.Sprite.prototype, {
       for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = true;
 
       // Desvincula carta de casa, caso esta seja uma vinculante
-      if( card.parent?.attachments ) card.parent.detach( card );
+      if( card.slot?.attachments ) card.slot.detach( card );
+
+      // Remove referência à carta em sua casa antiga
+      if( card.slot ) card.slot.card = null;
+
+      // Captura relação entre carta e sua nova casa
+      [ card.slot, slot.card ] = [ slot, card ];
+
+      // Ativa carta
+      card.activity = 'active';
 
       // Vincula carta à casa
       slot.attach( card );
 
+      // Inseri carta na casa
       return slot.addChild( card );
+    },
+    enumerable: true
+  },
+  // Retira carta do ambiente
+  withdraw: {
+    value: function ( card ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
+
+      // Não executa função caso carta não esteja no campo
+      if( !card.isAt( m.Field ) ) return false;
+
+      // Retira carta da casa
+      card.slot.removeChild( card );
+
+      // Desvincula carta da casa
+      card.slot.detach( card );
+
+      // Alheia carta
+      card.activity = 'unlinked';
+
+      // Remove relação entre carta e sua nova casa
+      card.slot = card.slot.card = null;
+
+      // Retorna carta retirada
+      return card;
     },
     enumerable: true
   }

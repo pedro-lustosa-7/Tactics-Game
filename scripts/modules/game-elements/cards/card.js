@@ -6,7 +6,8 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Card = function ( config ) {
   // Identificadores
-  var [ owner, name, content, typeset ] = [ config.owner, this.name, this.content, this.content.typeset ],
+  var [ owner, activity = 'unlinked' ] = [ config.owner, config.activity ],
+      [ name, content, typeset ] = [ this.name, this.content, this.content.typeset ],
       [ cardWidth, cardHeight ] = [ m.Field.slotWidth, m.Field.slotHeight ];
 
   // Validação
@@ -18,6 +19,7 @@ export const Card = function ( config ) {
     m.oAssert( typeset.attachability.length && typeset.attachability.every( value => [ 'humanoid', 'equipment', 'magic', 'slot' ].includes( value ) ) );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.availability ) );
     m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
+    m.oAssert( [ 'active', 'inactive', 'unlinked' ].includes( activity ) );
   }
 
   // Superconstrutor
@@ -80,6 +82,9 @@ export const Card = function ( config ) {
     back.addChild( back.background );
   }
 
+  /// Atividade
+  this.activity = activity;
+
   /// Vinculatividade
   Object.oAssign( this, m.attacher );
 
@@ -117,6 +122,24 @@ Card.prototype = Object.create( PIXI.Container.prototype, {
   // Conteúdo
   content: {
     value: {}, writable: true, enumerable: true
+  },
+  // Atividade
+  activity: {
+    value: '', writable: true, enumerable: true
+  },
+  // Identifica se carta está ou não em ambiente passado
+  isAt: {
+    value: function ( environment ) {
+      if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Field, m.Pool, m.Table, m.Reserve ].includes( environment ) );
+
+      var parent = this.parent;
+      do {
+        if( parent instanceof environment ) return parent;
+        parent = parent?.parent;
+      }
+      while( parent );
+      return false;
+    }
   }
 } );
 

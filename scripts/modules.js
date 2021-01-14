@@ -162,18 +162,21 @@ export { Weapon } from './modules/game-elements/cards/equipments/weapons/weapon.
 export { Club } from './modules/game-elements/cards/equipments/weapons/clubs/club.js';
 
 //// Lugares
-export { Field } from './modules/game-elements/places/field.js';
-export { Pool } from './modules/game-elements/places/pool.js';
-export { Table } from './modules/game-elements/places/table.js';
-export { Reserve } from './modules/game-elements/places/reserve.js';
 export { CardGrid } from './modules/game-elements/places/card-grid.js';
 export { CardSlot } from './modules/game-elements/places/card-slot.js';
+
+///// Ambientes
+export { Environment } from './modules/game-elements/places/environments/environment.js';
+export { Field } from './modules/game-elements/places/environments/field.js';
+export { Pool } from './modules/game-elements/places/environments/pool.js';
+export { Table } from './modules/game-elements/places/environments/table.js';
+export { Reserve } from './modules/game-elements/places/environments/reserve.js';
 
 //// Misturas
 
 ///// Propriedades
 export { attacher } from './modules/game-elements/mixins/properties/attacher.js';
 
-///// Funções
+///// Cargos
 export { fighter } from './modules/game-elements/mixins/roles/fighter.js';
 export { channeler } from './modules/game-elements/mixins/roles/channeler.js';

@@ -73,8 +73,8 @@ Object.defineProperties( boardScreen, {
       evenPool.put( gnomeAdeptTheurgist );
       evenPool.put( gnomeMasterTheurgist );
 
-      oddPool.put( gnomeNoviceWizard, 'T' );
-      oddPool.put( gnomeDiscipleWarlock, 'R' );
+      oddPool.put( gnomeNoviceWizard, 'table' );
+      oddPool.put( gnomeDiscipleWarlock, 'reserve' );
 
       this.addChild( field, oddPool, evenPool );
 
