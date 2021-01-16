@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const HalfingMasterTheurgist = function ( config ) {
+  // Iniciação de propriedades
+  HalfingMasterTheurgist.init( this );
+
   // Superconstrutor
   m.Halfing.call( this, config );
 
@@ -23,51 +26,57 @@ export const HalfingMasterTheurgist = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( HalfingMasterTheurgist, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Halfing.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof HalfingMasterTheurgist );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'halfing-master-theurgist';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Teurgo Mestre';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Em vilas halfings, teurgos atuam como sábios e oráculos. Encarregam-se de lançar votos de prosperidade, e de aconselhar seu povo ante a presença de maus augúrios.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'theurgist';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'master';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( HalfingMasterTheurgist, m.Halfing, {
-  // Nome
-  name: {
-    value: 'halfing-master-theurgist', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( HalfingMasterTheurgist.prototype.content, {
-  // Título
-  title: {
-    value: 'Teurgo Mestre', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Em vilas halfings, teurgos atuam como sábios e oráculos. Encarregam-se de lançar votos de prosperidade, e de aconselhar seu povo ante a presença de maus augúrios.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( HalfingMasterTheurgist.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'theurgist', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HalfingMasterTheurgist.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'master', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HalfingMasterTheurgist.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
+HalfingMasterTheurgist.prototype = Object.create( m.Halfing.prototype, {
+  // Construtor
+  constructor: { value: HalfingMasterTheurgist }
 } );

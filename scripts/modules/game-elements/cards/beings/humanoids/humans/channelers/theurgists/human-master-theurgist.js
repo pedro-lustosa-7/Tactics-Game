@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const HumanMasterTheurgist = function ( config ) {
+  // Iniciação de propriedades
+  HumanMasterTheurgist.init( this );
+
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -24,51 +27,57 @@ export const HumanMasterTheurgist = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( HumanMasterTheurgist, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Human.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof HumanMasterTheurgist );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'human-master-theurgist';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Teurgo Mestre';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Humanos tendem a se agrupar em templos para escutarem sermões de seus teurgos, que costumam os educar acerca de sua responsabilidade social e espiritual.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'theurgist';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'master';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( HumanMasterTheurgist, m.Human, {
-  // Nome
-  name: {
-    value: 'human-master-theurgist', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( HumanMasterTheurgist.prototype.content, {
-  // Título
-  title: {
-    value: 'Teurgo Mestre', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Humanos tendem a se agrupar em templos para escutarem sermões de seus teurgos, que costumam os educar acerca de sua responsabilidade social e espiritual.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanMasterTheurgist.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'theurgist', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanMasterTheurgist.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'master', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanMasterTheurgist.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
+HumanMasterTheurgist.prototype = Object.create( m.Human.prototype, {
+  // Construtor
+  constructor: { value: HumanMasterTheurgist }
 } );

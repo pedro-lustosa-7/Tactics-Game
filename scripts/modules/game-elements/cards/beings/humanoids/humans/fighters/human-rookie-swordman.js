@@ -5,6 +5,9 @@ import * as m from '../../../../../../../modules.js';
 
 /// Base do módulo
 export const HumanRookieSwordman = function ( config ) {
+  // Iniciação de propriedades
+  HumanRookieSwordman.init( this );
+
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -21,43 +24,51 @@ export const HumanRookieSwordman = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( HumanRookieSwordman, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Human.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof HumanRookieSwordman );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'human-rookie-swordman';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Espadeiro Recruta';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'A espada costuma ser um símbolo de prestígio em sociedades humanas.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'swordman';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'rookie';
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( HumanRookieSwordman, m.Human, {
-  // Nome
-  name: {
-    value: 'human-rookie-swordman', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( HumanRookieSwordman.prototype.content, {
-  // Título
-  title: {
-    value: 'Espadeiro Recruta', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'A espada costuma ser um símbolo de prestígio em sociedades humanas.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanRookieSwordman.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'swordman', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanRookieSwordman.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'rookie', enumerable: true
-  }
+HumanRookieSwordman.prototype = Object.create( m.Human.prototype, {
+  // Construtor
+  constructor: { value: HumanRookieSwordman }
 } );

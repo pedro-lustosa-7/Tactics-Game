@@ -14,12 +14,12 @@ export const Gnome = function ( config ) {
 
   //// Estatísticas
 
-    ///// Atributos
-    attributes.current.health = 21;
-    attributes.current.initiative = 6;
-    attributes.current.stamina = 8;
-    attributes.current.agility = 5;
-    attributes.current.will = 8;
+  ///// Atributos
+  attributes.current.health = 21;
+  attributes.current.initiative = 6;
+  attributes.current.stamina = 8;
+  attributes.current.agility = 5;
+  attributes.current.will = 8;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -69,32 +69,42 @@ export const Gnome = function ( config ) {
   }
 }
 
+/// Propriedades do construtor
+Object.defineProperties( Gnome, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( gnome ) {
+      // Chama 'init' ascendente
+      m.Humanoid.init( gnome );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( gnome instanceof Gnome );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = gnome.content.typeset;
+
+      /// Raça
+      typeset.race = 'gnome';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = gnome.content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+
+      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
+      let attacks = gnome.content.stats.effectivity.attacks;
+
+      /// Ataque desarmado
+      attacks.unarmed = {
+        source: 'unarmed', damage: 1, damageType: 'contusion', range: 'M1'
+      }
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( Gnome, m.Humanoid );
-
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Gnome.prototype.content.typeset, {
-  // Raça
-  race: {
-    value: 'gnome', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( Gnome.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.effectivity.attacks'
-Object.defineProperties( Gnome.prototype.content.stats.effectivity.attacks, {
-  // Ataque desarmado
-  unarmed: {
-    value: {
-      source: 'unarmed', damage: 1, damageType: 'contusion', range: 'M1'
-    },
-    writable: true, enumerable: true
-  }
+Gnome.prototype = Object.create( m.Humanoid.prototype, {
+  // Construtor
+  constructor: { value: Gnome }
 } );

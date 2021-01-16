@@ -158,9 +158,6 @@ export { Equipment } from './modules/game-elements/cards/equipments/equipment.js
 ////// Armas
 export { Weapon } from './modules/game-elements/cards/equipments/weapons/weapon.js';
 
-/////// Clavas
-export { Club } from './modules/game-elements/cards/equipments/weapons/clubs/club.js';
-
 //// Lugares
 export { CardGrid } from './modules/game-elements/places/card-grid.js';
 export { CardSlot } from './modules/game-elements/places/card-slot.js';
@@ -180,3 +177,6 @@ export { attacher } from './modules/game-elements/mixins/properties/attacher.js'
 ///// Cargos
 export { fighter } from './modules/game-elements/mixins/roles/fighter.js';
 export { channeler } from './modules/game-elements/mixins/roles/channeler.js';
+
+///// Tipos de armas
+export { club } from './modules/game-elements/mixins/weaponTypes/club.js';

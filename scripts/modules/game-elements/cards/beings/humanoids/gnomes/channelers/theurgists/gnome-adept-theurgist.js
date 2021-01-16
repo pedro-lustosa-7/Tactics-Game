@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const GnomeAdeptTheurgist = function ( config ) {
+  // Iniciação de propriedades
+  GnomeAdeptTheurgist.init( this );
+
   // Superconstrutor
   m.Gnome.call( this, config );
 
@@ -24,43 +27,51 @@ export const GnomeAdeptTheurgist = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( GnomeAdeptTheurgist, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Gnome.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof GnomeAdeptTheurgist );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'gnome-adept-theurgist';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Teurgo Adepto';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Reza a lenda que a energia mágica de gnomos é uma dádiva de Celéstia. A seus teurgos cabe intermediar relações com entes celestiais, na expectativa de que ela nunca deixe de verter.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'theurgist';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'adept';
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( GnomeAdeptTheurgist, m.Gnome, {
-  // Nome
-  name: {
-    value: 'gnome-adept-theurgist', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( GnomeAdeptTheurgist.prototype.content, {
-  // Título
-  title: {
-    value: 'Teurgo Adepto', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Reza a lenda que a energia mágica de gnomos é uma dádiva de Celéstia. A seus teurgos cabe intermediar relações com entes celestiais, na expectativa de que ela nunca deixe de verter.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( GnomeAdeptTheurgist.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'theurgist', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( GnomeAdeptTheurgist.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'adept', enumerable: true
-  }
+GnomeAdeptTheurgist.prototype = Object.create( m.Gnome.prototype, {
+  // Construtor
+  constructor: { value: GnomeAdeptTheurgist }
 } );

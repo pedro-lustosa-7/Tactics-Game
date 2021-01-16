@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const ElfMasterWizard = function ( config ) {
+  // Iniciação de propriedades
+  ElfMasterWizard.init( this );
+
   // Superconstrutor
   m.Elf.call( this, config );
 
@@ -26,51 +29,57 @@ export const ElfMasterWizard = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( ElfMasterWizard, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Elf.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof ElfMasterWizard );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'elf-master-wizard';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Mago Mestre';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Para elfos, o sucesso de um mago está no uso da magia em todas suas aplicações: da ostensividade a sutileza; do poder sob a matéria ao poder sob a mente.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'wizard';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'master';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( ElfMasterWizard, m.Elf, {
-  // Nome
-  name: {
-    value: 'elf-master-wizard', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( ElfMasterWizard.prototype.content, {
-  // Título
-  title: {
-    value: 'Mago Mestre', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Para elfos, o sucesso de um mago está no uso da magia em todas suas aplicações: da ostensividade a sutileza; do poder sob a matéria ao poder sob a mente.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( ElfMasterWizard.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'wizard', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( ElfMasterWizard.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'master', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( ElfMasterWizard.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
+ElfMasterWizard.prototype = Object.create( m.Elf.prototype, {
+  // Construtor
+  constructor: { value: ElfMasterWizard }
 } );

@@ -6,7 +6,7 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Card = function ( config ) {
   // Identificadores
-  var [ owner, activity = 'unlinked' ] = [ config.owner, config.activity ],
+  var [ owner, activity = 'unlinked' ] = [ config?.owner, config?.activity ],
       [ name, content, typeset ] = [ this.name, this.content, this.content.typeset ],
       [ cardWidth, cardHeight ] = [ m.Field.slotWidth, m.Field.slotHeight ];
 
@@ -97,100 +97,91 @@ export const Card = function ( config ) {
   this.addChild( this.body.front );
 }
 
-/// Propriedades do protótipo
-Card.prototype = Object.create( PIXI.Container.prototype, {
-  // Construtor
-  constructor: {
-    value: Card
-  },
-  // Nome
-  name: {
-    value: '', writable: true, enumerable: true
-  },
-  // Dono
-  owner: {
-    value: undefined, writable: true, enumerable: true
-  },
-  // Paridade
-  parity: {
-    value: '', writable: true, enumerable: true
-  },
-  // Corpo
-  body: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Conteúdo
-  content: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Atividade
-  activity: {
-    value: '', writable: true, enumerable: true
-  },
-  // Identifica se carta está ou não em ambiente passado
-  isAt: {
-    value: function ( environment ) {
-      if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Field, m.Pool, m.Table, m.Reserve ].includes( environment ) );
+/// Propriedades do construtor
+Object.defineProperties( Card, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( card ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof Card );
 
-      var parent = this.parent;
-      do {
-        if( parent instanceof environment ) return parent;
-        parent = parent?.parent;
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      card.name = '';
+
+      /// Dono
+      card.owner = undefined;
+
+      /// Paridade
+      card.parity = '';
+
+      /// Corpo
+      card.body = {};
+
+      /// Conteúdo
+      card.content = {};
+
+      /// Atividade
+      card.activity = '';
+
+      // Identifica se carta está ou não em ambiente passado
+      card.isAt = function ( environment ) {
+        if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Field, m.Pool, m.Table, m.Reserve ].includes( environment ) );
+
+        var parent = this.parent;
+        do {
+          if( parent instanceof environment ) return parent;
+          parent = parent?.parent;
+        }
+        while( parent );
+        return false;
       }
-      while( parent );
-      return false;
+
+      // Atribuição de propriedades de 'content'
+      let content = card.content;
+
+      /// Título
+      content.title = '';
+
+      /// Subtítulo
+      content.subtitle = '';
+
+      /// Imagem
+      content.image = undefined;
+
+      /// Tipagem
+      content.typeset = {};
+
+      /// Estatísticas
+      content.stats = {};
+
+      /// Epígrafe
+      content.epigraph = '';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Ambiente
+      typeset.environment = '';
+
+      /// Ativação
+      typeset.activation = '';
+
+      /// Vinculamento
+      typeset.attachability = [];
+
+      /// Vigência
+      typeset.availability = '';
+
+      /// Raridade
+      typeset.rarity = '';
     }
   }
 } );
 
-/// Propriedades de 'content'
-Object.defineProperties( Card.prototype.content, {
-  // Título
-  title: {
-    value: '', writable: true, enumerable: true
-  },
-  // Subtítulo
-  subtitle: {
-    value: '', writable: true, enumerable: true
-  },
-  // Imagem
-  image: {
-    value: undefined, writable: true, enumerable: true
-  },
-  // Tipagem
-  typeset: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Estatísticas
-  stats: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: '', writable: true, enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Card.prototype.content.typeset, {
-  // Ambiente
-  environment: {
-    value: '', writable: true, enumerable: true
-  },
-  // Ativação
-  activation: {
-    value: '', writable: true, enumerable: true
-  },
-  // Vinculamento
-  attachability: {
-    value: [], writable: true, enumerable: true
-  },
-  // Vigência
-  availability: {
-    value: '', writable: true, enumerable: true
-  },
-  // Raridade
-  rarity: {
-    value: '', writable: true, enumerable: true
-  }
+/// Propriedades do protótipo
+Card.prototype = Object.create( PIXI.Container.prototype, {
+  // Construtor
+  constructor: { value: Card }
 } );

@@ -14,12 +14,12 @@ export const Elf = function ( config ) {
 
   //// Estatísticas
 
-    ///// Atributos
-    attributes.current.health = 32;
-    attributes.current.initiative = 5;
-    attributes.current.stamina = 4;
-    attributes.current.agility = 7;
-    attributes.current.will = 10;
+  ///// Atributos
+  attributes.current.health = 32;
+  attributes.current.initiative = 5;
+  attributes.current.stamina = 4;
+  attributes.current.agility = 7;
+  attributes.current.will = 10;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -59,24 +59,36 @@ export const Elf = function ( config ) {
   }
 }
 
-/// Propriedades do protótipo
-Object.oCreate( Elf, m.Humanoid );
+/// Propriedades do construtor
+Object.defineProperties( Elf, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( elf ) {
+      // Chama 'init' ascendente
+      m.Humanoid.init( elf );
 
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Elf.prototype.content.typeset, {
-  // Raça
-  race: {
-    value: 'elf', enumerable: true
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( elf instanceof Elf );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = elf.content.typeset;
+
+      /// Raça
+      typeset.race = 'elf';
+
+      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
+      let attacks = elf.content.stats.effectivity.attacks;
+
+      /// Ataque desarmado
+      attacks.unarmed = {
+        source: 'unarmed', damage: 2, damageType: 'contusion', range: 'M1'
+      }
+    }
   }
 } );
 
-/// Propriedades de 'content.stats.effectivity.attacks'
-Object.defineProperties( Elf.prototype.content.stats.effectivity.attacks, {
-  // Ataque desarmado
-  unarmed: {
-    value: {
-      source: 'unarmed', damage: 2, damageType: 'contusion', range: 'M1'
-    },
-    writable: true, enumerable: true
-  }
+/// Propriedades do protótipo
+Elf.prototype = Object.create( m.Humanoid.prototype, {
+  // Construtor
+  constructor: { value: Elf }
 } );

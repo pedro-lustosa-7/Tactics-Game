@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const OrcDiscipleWarlock = function ( config ) {
+  // Iniciação de propriedades
+  OrcDiscipleWarlock.init( this );
+
   // Superconstrutor
   m.Orc.call( this, config );
 
@@ -23,51 +26,57 @@ export const OrcDiscipleWarlock = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( OrcDiscipleWarlock, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Orc.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof OrcDiscipleWarlock );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'orc-disciple-warlock';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Bruxo Discípulo';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'São raros orques com conhecimento e ousadia para pactuarem com as trevas, mas os que o fazem costumam ser privilegiados por seus congêneres, infundindo fascínio e temor.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'warlock';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'disciple';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( OrcDiscipleWarlock, m.Orc, {
-  // Nome
-  name: {
-    value: 'orc-disciple-warlock', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( OrcDiscipleWarlock.prototype.content, {
-  // Título
-  title: {
-    value: 'Bruxo Discípulo', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'São raros orques com conhecimento e ousadia para pactuarem com as trevas, mas os que o fazem costumam ser privilegiados por seus congêneres, infundindo fascínio e temor.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( OrcDiscipleWarlock.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'warlock', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( OrcDiscipleWarlock.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'disciple', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( OrcDiscipleWarlock.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
+OrcDiscipleWarlock.prototype = Object.create( m.Orc.prototype, {
+  // Construtor
+  constructor: { value: OrcDiscipleWarlock }
 } );

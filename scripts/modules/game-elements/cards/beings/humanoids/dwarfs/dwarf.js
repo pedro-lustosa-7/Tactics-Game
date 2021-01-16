@@ -14,12 +14,12 @@ export const Dwarf = function ( config ) {
 
   //// Estatísticas
 
-    ///// Atributos
-    attributes.current.health = 40;
-    attributes.current.initiative = 4;
-    attributes.current.stamina = 10;
-    attributes.current.agility = 4;
-    attributes.current.will = 7;
+  ///// Atributos
+  attributes.current.health = 40;
+  attributes.current.initiative = 4;
+  attributes.current.stamina = 10;
+  attributes.current.agility = 4;
+  attributes.current.will = 7;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -58,32 +58,42 @@ export const Dwarf = function ( config ) {
   }
 }
 
+/// Propriedades do construtor
+Object.defineProperties( Dwarf, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( dwarf ) {
+      // Chama 'init' ascendente
+      m.Humanoid.init( dwarf );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( dwarf instanceof Dwarf );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = dwarf.content.typeset;
+
+      /// Raça
+      typeset.race = 'dwarf';
+
+      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
+      let attacks = dwarf.content.stats.effectivity.attacks;
+
+      /// Ataque desarmado
+      attacks.unarmed = {
+        source: 'unarmed', damage: 2, damageType: 'contusion', range: 'M1'
+      }
+
+      // Atribuição de propriedades de 'content.stats.effectivity.resistances'
+      let resistances = dwarf.content.stats.effectivity.resistances;
+
+      /// Resistência mágica
+      resistances.magic = 2;
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( Dwarf, m.Humanoid );
-
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Dwarf.prototype.content.typeset, {
-  // Raça
-  race: {
-    value: 'dwarf', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.effectivity.attacks'
-Object.defineProperties( Dwarf.prototype.content.stats.effectivity.attacks, {
-  // Ataque desarmado
-  unarmed: {
-    value: {
-      source: 'unarmed', damage: 2, damageType: 'contusion', range: 'M1'
-    },
-    writable: true, enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.effectivity.resistances'
-Object.defineProperties( Dwarf.prototype.content.stats.effectivity.resistances, {
-  // Resistência mágica
-  magic: {
-    value: 2, writable: true, enumerable: true
-  }
+Dwarf.prototype = Object.create( m.Humanoid.prototype, {
+  // Construtor
+  constructor: { value: Dwarf }
 } );

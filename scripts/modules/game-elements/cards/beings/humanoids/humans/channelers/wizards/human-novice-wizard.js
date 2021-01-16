@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const HumanNoviceWizard = function ( config ) {
+  // Iniciação de propriedades
+  HumanNoviceWizard.init( this );
+
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -22,51 +25,57 @@ export const HumanNoviceWizard = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( HumanNoviceWizard, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Human.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof HumanNoviceWizard );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'human-novice-wizard';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Mago Noviço';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Poucos são os que atendem aos requisitos para ingressar em academias arcanas, geralmente regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem sua energia mágica.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'wizard';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'novice';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( HumanNoviceWizard, m.Human, {
-  // Nome
-  name: {
-    value: 'human-novice-wizard', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( HumanNoviceWizard.prototype.content, {
-  // Título
-  title: {
-    value: 'Mago Noviço', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Poucos são os que atendem aos requisitos para ingressar em academias arcanas, geralmente regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem sua energia mágica.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanNoviceWizard.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'wizard', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanNoviceWizard.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'novice', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanNoviceWizard.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
+HumanNoviceWizard.prototype = Object.create( m.Human.prototype, {
+  // Construtor
+  constructor: { value: HumanNoviceWizard }
 } );

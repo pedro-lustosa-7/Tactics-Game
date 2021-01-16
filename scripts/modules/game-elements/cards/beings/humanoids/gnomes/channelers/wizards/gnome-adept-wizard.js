@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const GnomeAdeptWizard = function ( config ) {
+  // Iniciação de propriedades
+  GnomeAdeptWizard.init( this );
+
   // Superconstrutor
   m.Gnome.call( this, config );
 
@@ -25,43 +28,51 @@ export const GnomeAdeptWizard = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( GnomeAdeptWizard, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Gnome.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof GnomeAdeptWizard );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'gnome-adept-wizard';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Mago Adepto';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Gnomos magos costumam ser polímatas. Muitos atuam como pedagogos, instruindo sobre o controle e o uso responsável da energia mágica.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'wizard';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'adept';
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( GnomeAdeptWizard, m.Gnome, {
-  // Nome
-  name: {
-    value: 'gnome-adept-wizard', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( GnomeAdeptWizard.prototype.content, {
-  // Título
-  title: {
-    value: 'Mago Adepto', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Gnomos magos costumam ser polímatas. Muitos atuam como pedagogos, instruindo sobre o controle e o uso responsável da energia mágica.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( GnomeAdeptWizard.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'wizard', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( GnomeAdeptWizard.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'adept', enumerable: true
-  }
+GnomeAdeptWizard.prototype = Object.create( m.Gnome.prototype, {
+  // Construtor
+  constructor: { value: GnomeAdeptWizard }
 } );

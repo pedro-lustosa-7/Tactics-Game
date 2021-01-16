@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const ElfNoviceWarlock = function ( config ) {
+  // Iniciação de propriedades
+  ElfNoviceWarlock.init( this );
+
   // Superconstrutor
   m.Elf.call( this, config );
 
@@ -24,51 +27,57 @@ export const ElfNoviceWarlock = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( ElfNoviceWarlock, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Elf.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof ElfNoviceWarlock );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'elf-novice-warlock';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Bruxo Noviço';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Elfos entregues à bruxaria geralmente buscam melhor estudar e experienciar o astral. Por estigma ou alvedrio, muitos são eremitas, vivendo em sintonia cada vez maior com o Abismo.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'warlock';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'novice';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( ElfNoviceWarlock, m.Elf, {
-  // Nome
-  name: {
-    value: 'elf-novice-warlock', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( ElfNoviceWarlock.prototype.content, {
-  // Título
-  title: {
-    value: 'Bruxo Noviço', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Elfos entregues à bruxaria geralmente buscam melhor estudar e experienciar o astral. Por estigma ou alvedrio, muitos são eremitas, vivendo em sintonia cada vez maior com o Abismo.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( ElfNoviceWarlock.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'warlock', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( ElfNoviceWarlock.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'novice', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( ElfNoviceWarlock.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
+ElfNoviceWarlock.prototype = Object.create( m.Elf.prototype, {
+  // Construtor
+  constructor: { value: ElfNoviceWarlock }
 } );

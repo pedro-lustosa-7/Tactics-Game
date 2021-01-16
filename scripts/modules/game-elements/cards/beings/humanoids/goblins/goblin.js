@@ -14,12 +14,12 @@ export const Goblin = function ( config ) {
 
   //// Estatísticas
 
-    ///// Atributos
-    attributes.current.health = 16;
-    attributes.current.initiative = 8;
-    attributes.current.stamina = 4;
-    attributes.current.agility = 6;
-    attributes.current.will = 3;
+  ///// Atributos
+  attributes.current.health = 16;
+  attributes.current.initiative = 8;
+  attributes.current.stamina = 4;
+  attributes.current.agility = 6;
+  attributes.current.will = 3;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -62,24 +62,36 @@ export const Goblin = function ( config ) {
   }
 }
 
-/// Propriedades do protótipo
-Object.oCreate( Goblin, m.Humanoid );
+/// Propriedades do construtor
+Object.defineProperties( Goblin, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( goblin ) {
+      // Chama 'init' ascendente
+      m.Humanoid.init( goblin );
 
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Goblin.prototype.content.typeset, {
-  // Raça
-  race: {
-    value: 'goblin', enumerable: true
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( goblin instanceof Goblin );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = goblin.content.typeset;
+
+      /// Raça
+      typeset.race = 'goblin';
+
+      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
+      let attacks = goblin.content.stats.effectivity.attacks;
+
+      /// Ataque desarmado
+      attacks.unarmed = {
+        source: 'unarmed', damage: 1, damageType: 'contusion', range: 'M1'
+      }
+    }
   }
 } );
 
-/// Propriedades de 'content.stats.effectivity.attacks'
-Object.defineProperties( Goblin.prototype.content.stats.effectivity.attacks, {
-  // Ataque desarmado
-  unarmed: {
-    value: {
-      source: 'unarmed', damage: 1, damageType: 'contusion', range: 'M1'
-    },
-    writable: true, enumerable: true
-  }
+/// Propriedades do protótipo
+Goblin.prototype = Object.create( m.Humanoid.prototype, {
+  // Construtor
+  constructor: { value: Goblin }
 } );

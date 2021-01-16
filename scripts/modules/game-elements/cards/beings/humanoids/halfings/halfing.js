@@ -14,12 +14,12 @@ export const Halfing = function ( config ) {
 
   //// Estatísticas
 
-    ///// Atributos
-    attributes.current.health = 18;
-    attributes.current.initiative = 6;
-    attributes.current.stamina = 3;
-    attributes.current.agility = 8;
-    attributes.current.will = 4;
+  ///// Atributos
+  attributes.current.health = 18;
+  attributes.current.initiative = 6;
+  attributes.current.stamina = 3;
+  attributes.current.agility = 8;
+  attributes.current.will = 4;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -58,24 +58,36 @@ export const Halfing = function ( config ) {
   }
 }
 
-/// Propriedades do protótipo
-Object.oCreate( Halfing, m.Humanoid );
+/// Propriedades do construtor
+Object.defineProperties( Halfing, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( halfing ) {
+      // Chama 'init' ascendente
+      m.Humanoid.init( halfing );
 
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Halfing.prototype.content.typeset, {
-  // Raça
-  race: {
-    value: 'halfing', enumerable: true
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( halfing instanceof Halfing );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = halfing.content.typeset;
+
+      /// Raça
+      typeset.race = 'halfing';
+
+      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
+      let attacks = halfing.content.stats.effectivity.attacks;
+
+      /// Ataque desarmado
+      attacks.unarmed = {
+        source: 'unarmed', damage: 1, damageType: 'contusion', range: 'M1'
+      }
+    }
   }
 } );
 
-/// Propriedades de 'content.stats.effectivity.attacks'
-Object.defineProperties( Halfing.prototype.content.stats.effectivity.attacks, {
-  // Ataque desarmado
-  unarmed: {
-    value: {
-      source: 'unarmed', damage: 1, damageType: 'contusion', range: 'M1'
-    },
-    writable: true, enumerable: true
-  }
+/// Propriedades do protótipo
+Halfing.prototype = Object.create( m.Humanoid.prototype, {
+  // Construtor
+  constructor: { value: Halfing }
 } );

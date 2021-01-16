@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const HalfingNoviceSorcerer = function ( config ) {
+  // Iniciação de propriedades
+  HalfingNoviceSorcerer.init( this );
+
   // Superconstrutor
   m.Halfing.call( this, config );
 
@@ -22,51 +25,57 @@ export const HalfingNoviceSorcerer = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( HalfingNoviceSorcerer, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Halfing.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof HalfingNoviceSorcerer );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'halfing-novice-sorcerer';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Feiticeiro Noviço';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'A fragilidade de halfings leva muitas de suas vilas a integrarem seus canalizadores a um pelotão de powthês, prontos para defendê-la em embates arriscados demais para lanças e fundas.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'sorcerer';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'novice';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( HalfingNoviceSorcerer, m.Halfing, {
-  // Nome
-  name: {
-    value: 'halfing-novice-sorcerer', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( HalfingNoviceSorcerer.prototype.content, {
-  // Título
-  title: {
-    value: 'Feiticeiro Noviço', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'A fragilidade de halfings leva muitas de suas vilas a integrarem seus canalizadores a um pelotão de powthês, prontos para defendê-la em embates arriscados demais para lanças e fundas.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( HalfingNoviceSorcerer.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'sorcerer', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HalfingNoviceSorcerer.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'novice', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HalfingNoviceSorcerer.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
+HalfingNoviceSorcerer.prototype = Object.create( m.Halfing.prototype, {
+  // Construtor
+  constructor: { value: HalfingNoviceSorcerer }
 } );

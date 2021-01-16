@@ -2,6 +2,11 @@ Lista de Armas de Tactics
 
 Site com Exemplos Diversos de Armas e Armaduras: https://www.armorvenue.com
 
+Equipamentos Mundanos -> Comuns (Mundane equipments)
+Equipamentos Obras-prima -> Incomuns (Masterpiece equipments)
+Equipamentos Mágicos -> Raro (Magic equipments)
+Artefatos -> Únicos (Artifact equipments)
+
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Clavas ( Clubs ):

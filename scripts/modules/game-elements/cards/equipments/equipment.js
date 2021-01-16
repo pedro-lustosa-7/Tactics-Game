@@ -20,7 +20,7 @@ export const Equipment = function ( config ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = content.displayEquipment();
+  content.subtitle = content.displayUsage();
 
   // Superconstrutor
   m.Card.call( this, config );
@@ -31,59 +31,61 @@ export const Equipment = function ( config ) {
   this.attacherType = 'equipment';
 }
 
-/// Propriedades do protótipo
-Object.oCreate( Equipment, m.Card );
+/// Propriedades do construtor
+Object.defineProperties( Equipment, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( equipment ) {
+      // Chama 'init' ascendente
+      m.Card.init( equipment );
 
-/// Propriedades de 'content'
-Object.defineProperties( Equipment.prototype.content, {
-  // Exibe raça do ente em formato para renderização
-  displayEquipment: {
-    value: function () {
-      switch( this.typeset.usage ) {
-        case 'weapon':
-          return 'Arma';
-        case 'armor':
-          return 'Armadura';
-        case 'gear':
-          return 'Apetrecho';
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( equipment instanceof Equipment );
+
+      // Atribuição de propriedades de 'content'
+      let content = equipment.content;
+
+      /// Exibe uso do equipamento em formato para renderização
+      content.displayUsage = function () {
+        switch( this.typeset.usage ) {
+          case 'weapon':
+            return 'Arma';
+          case 'armor':
+            return 'Armadura';
+          case 'gear':
+            return 'Apetrecho';
+        }
       }
-    },
-    enumerable: true
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Uso
+      typeset.usage = '';
+
+      /// Tamanho
+      typeset.size = '';
+
+      /// Peso
+      typeset.weight = '';
+
+      /// Ambiente
+      typeset.environment = 'physical';
+
+      /// Ativação
+      typeset.activation = 'equippable';
+
+      // Atribuição de propriedades de 'content.stats'
+      let stats = content.stats;
+
+      /// Efetividade
+      stats.effectivity = {};
+    }
   }
 } );
 
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Equipment.prototype.content.typeset, {
-  // Uso
-  usage: {
-    value: '', writable: true, enumerable: true
-  },
-  // Tamanho
-  size: {
-    value: '', writable: true, enumerable: true
-  },
-  // Peso
-  weight: {
-    value: '', writable: true, enumerable: true
-  },
-  // Ambiente
-  environment: {
-    value: 'physical', writable: true, enumerable: true
-  },
-  // Ativação
-  activation: {
-    value: 'equippable', writable: true, enumerable: true
-  },
-  // Raridade
-  rarity: {
-    value: 'common', writable: true, enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats'
-Object.defineProperties( Equipment.prototype.content.stats, {
-  // Efetividade
-  effectivity: {
-    value: {}, writable: true, enumerable: true
-  }
+/// Propriedades do protótipo
+Equipment.prototype = Object.create( m.Card.prototype, {
+  // Construtor
+  constructor: { value: Equipment }
 } );

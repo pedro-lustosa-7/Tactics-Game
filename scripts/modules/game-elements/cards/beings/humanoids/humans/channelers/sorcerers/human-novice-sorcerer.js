@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const HumanNoviceSorcerer = function ( config ) {
+  // Iniciação de propriedades
+  HumanNoviceSorcerer.init( this );
+
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -23,51 +26,57 @@ export const HumanNoviceSorcerer = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( HumanNoviceSorcerer, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Human.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof HumanNoviceSorcerer );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'human-novice-sorcerer';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Feiticeiro Noviço';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Quando sem lugar no clero ou em academias arcanas, humanos que ainda assim conseguem desenvolver sua canalização são chamados de feiticeiros.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'sorcerer';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'novice';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( HumanNoviceSorcerer, m.Human, {
-  // Nome
-  name: {
-    value: 'human-novice-sorcerer', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( HumanNoviceSorcerer.prototype.content, {
-  // Título
-  title: {
-    value: 'Feiticeiro Noviço', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Quando sem lugar no clero ou em academias arcanas, humanos que ainda assim conseguem desenvolver sua canalização costumam se tornar feiticeiros.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanNoviceSorcerer.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'sorcerer', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanNoviceSorcerer.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'novice', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanNoviceSorcerer.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
+HumanNoviceSorcerer.prototype = Object.create( m.Human.prototype, {
+  // Construtor
+  constructor: { value: HumanNoviceSorcerer }
 } );

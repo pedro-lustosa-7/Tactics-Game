@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const HumanNoviceTheurgist = function ( config ) {
+  // Iniciação de propriedades
+  HumanNoviceTheurgist.init( this );
+
   // Superconstrutor
   m.Human.call( this, config );
 
@@ -23,51 +26,57 @@ export const HumanNoviceTheurgist = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( HumanNoviceTheurgist, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Human.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof HumanNoviceTheurgist );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'human-novice-theurgist';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Teurgo Noviço';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Humanos tendem a se agrupar em templos para escutarem sermões de seus teurgos, que costumam os educar acerca de sua responsabilidade social e espiritual.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'theurgist';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'novice';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( HumanNoviceTheurgist, m.Human, {
-  // Nome
-  name: {
-    value: 'human-novice-theurgist', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content, {
-  // Título
-  title: {
-    value: 'Teurgo Noviço', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Humanos tendem a se agrupar em templos para escutarem sermões de seus teurgos, que costumam os educar acerca de sua responsabilidade social e espiritual.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'theurgist', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'novice', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( HumanNoviceTheurgist.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
+HumanNoviceTheurgist.prototype = Object.create( m.Human.prototype, {
+  // Construtor
+  constructor: { value: HumanNoviceTheurgist }
 } );

@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const GoblinMasterSorcerer = function ( config ) {
+  // Iniciação de propriedades
+  GoblinMasterSorcerer.init( this );
+
   // Superconstrutor
   m.Goblin.call( this, config );
 
@@ -24,51 +27,57 @@ export const GoblinMasterSorcerer = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( GoblinMasterSorcerer, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Goblin.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof GoblinMasterSorcerer );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'goblin-master-sorcerer';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Feiticeiro Mestre';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Goblines canalizadores costumam comandar sua malta. A mortalidade entre eles, porém, é elevada, pois apenas um punhado conquista espaço em alguma posição cobiçada.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'sorcerer';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'master';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( GoblinMasterSorcerer, m.Goblin, {
-  // Nome
-  name: {
-    value: 'goblin-master-sorcerer', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( GoblinMasterSorcerer.prototype.content, {
-  // Título
-  title: {
-    value: 'Feiticeiro Mestre', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Goblines canalizadores costumam comandar sua malta. A mortalidade entre eles, porém, é elevada, pois apenas um punhado conquista espaço em alguma posição cobiçada.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( GoblinMasterSorcerer.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'sorcerer', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( GoblinMasterSorcerer.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'master', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( GoblinMasterSorcerer.prototype.content.stats.combativeness, {
-  // Habilidade de canalização
-  channeling: {
-    value: {}, enumerable: true
-  }
+GoblinMasterSorcerer.prototype = Object.create( m.Goblin.prototype, {
+  // Construtor
+  constructor: { value: GoblinMasterSorcerer }
 } );

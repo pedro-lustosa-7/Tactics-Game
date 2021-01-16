@@ -143,114 +143,115 @@ export const Humanoid = function ( config ) {
   this.attacherType = 'humanoid';
 }
 
+/// Propriedades do construtor
+Object.defineProperties( Humanoid, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( humanoid ) {
+      // Chama 'init' ascendente
+      m.Being.init( humanoid );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( humanoid instanceof Humanoid );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = humanoid.content.typeset;
+
+      /// Cargo
+      typeset.role = {};
+
+      /// Experiência
+      typeset.experience = {};
+
+      // Atribuição de propriedades de 'content.stats.attributes'
+      let attributes = humanoid.content.stats.attributes;
+
+      /// Aumenta valor atual de atributo segundo íntegro passado
+      attributes.increase = function ( attribute, amount ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( attribute in this.current );
+          m.oAssert( amount >= 0 );
+          m.oAssert( Number.isInteger( amount ) );
+        }
+
+        // Atributos outros que a vida
+        if( attribute != 'health' ) return this.current[attribute] = Math.min( this.current[attribute] + amount, 10 );
+
+        // Vida
+        amount = 1 + ( .05 * amount );
+        return this.current[attribute] = Math.round( this.current[attribute] * amount );
+      }
+
+      /// Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
+      attributes.decrease = function ( attribute, amount ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( attribute in this.current );
+          m.oAssert( amount >= 0 );
+          m.oAssert( Number.isInteger( amount ) );
+        }
+
+        // Atributos outros que a vida
+        if( attribute != 'health' ) return this.current[attribute] = Math.max( this.current[attribute] - amount, 1 );
+
+        // Vida
+        amount = 1 - ( .05 * amount );
+        return this.current[attribute] = Math.max( Math.round( this.current[attribute] * amount ), 1 );
+      }
+
+      /// Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor base
+      attributes.restore = function ( attribute, amount ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( attribute in this.current );
+          m.oAssert( amount >= 0 );
+          m.oAssert( Number.isInteger( amount ) );
+        }
+
+        // Retorna valor base do atributo caso valor atual seja igual a ele ou maior
+        if( this.current[ attribute ] >= this.base[ attribute ] ) return this.base[ attribute ];
+
+        // Retorna valor atual do atributo após o aumento
+        return this.current[ attribute ] = Math.min( this.current[ attribute ] + amount, this.base[ attribute ] );
+      }
+
+      /// Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
+      attributes.reduce = function ( attribute, amount ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( attribute in this.current );
+          m.oAssert( amount >= 0 );
+          m.oAssert( Number.isInteger( amount ) );
+        }
+
+        // Retorna valor atual do atributo após a redução
+        return this.current[ attribute ] = Math.max( this.current[ attribute ] - amount, 0 );
+      }
+
+      /// Redefine valor atual de atributo para seu valor base
+      attributes.reset = function ( ...attributes ) {
+        // Por padrão, aplica a função a todos os atributos atuais
+        if( !attributes.length ) attributes = Object.keys( this.current.attributes );
+
+        // Redefinição dos atributos alvos
+        for( let attribute of attributes ) {
+          if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current );
+          this.current[ attribute ] = this.base[ attribute ];
+        }
+      }
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = humanoid.content.stats.combativeness;
+
+      /// Habilidade de luta
+      combativeness.fighting = {};
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( Humanoid, m.Being );
-
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Humanoid.prototype.content.typeset, {
-  // Cargo
-  role: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Experiência
-  experience: {
-    value: {}, writable: true, enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.attributes'
-Object.defineProperties( Humanoid.prototype.content.stats.attributes, {
-  // Aumenta valor atual de atributo segundo íntegro passado
-  increase: {
-    value: function ( attribute, amount ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attribute in this.current );
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
-      }
-
-      // Atributos outros que a vida
-      if( attribute != 'health' ) return this.current[attribute] = Math.min( this.current[attribute] + amount, 10 );
-
-      // Vida
-      amount = 1 + ( .05 * amount );
-      return this.current[attribute] = Math.round( this.current[attribute] * amount );
-    },
-    enumerable: true
-  },
-  // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
-  decrease: {
-    value: function ( attribute, amount ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attribute in this.current );
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
-      }
-
-      // Atributos outros que a vida
-      if( attribute != 'health' ) return this.current[attribute] = Math.max( this.current[attribute] - amount, 1 );
-
-      // Vida
-      amount = 1 - ( .05 * amount );
-      return this.current[attribute] = Math.max( Math.round( this.current[attribute] * amount ), 1 );
-    },
-    enumerable: true
-  },
-  // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor base
-  restore: {
-    value: function ( attribute, amount ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attribute in this.current );
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
-      }
-
-      // Retorna valor base do atributo caso valor atual seja igual a ele ou maior
-      if( this.current[ attribute ] >= this.base[ attribute ] ) return this.base[ attribute ];
-
-      // Retorna valor atual do atributo após o aumento
-      return this.current[ attribute ] = Math.min( this.current[ attribute ] + amount, this.base[ attribute ] );
-    },
-    enumerable: true
-  },
-  // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
-  reduce: {
-    value: function ( attribute, amount ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attribute in this.current );
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
-      }
-
-      // Retorna valor atual do atributo após a redução
-      return this.current[ attribute ] = Math.max( this.current[ attribute ] - amount, 0 );
-    },
-    enumerable: true
-  },
-  // Redefine valor atual de atributo para seu valor base
-  reset: {
-    value: function ( ...attributes ) {
-      // Por padrão, aplica a função a todos os atributos atuais
-      if( !attributes.length ) attributes = Object.keys( this.current.attributes );
-
-      // Redefinição dos atributos alvos
-      for( let attribute of attributes ) {
-        if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current );
-        this.current[ attribute ] = this.base[ attribute ];
-      }
-    },
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.stats.combativeness'
-Object.defineProperties( Humanoid.prototype.content.stats.combativeness, {
-  // Habilidade de luta
-  fighting: {
-    value: {}, writable: true, enumerable: true
-  }
+Humanoid.prototype = Object.create( m.Being.prototype, {
+  // Construtor
+  constructor: { value: Humanoid }
 } );

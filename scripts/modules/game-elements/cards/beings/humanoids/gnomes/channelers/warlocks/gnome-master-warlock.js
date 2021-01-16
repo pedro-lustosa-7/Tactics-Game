@@ -5,6 +5,9 @@ import * as m from '../../../../../../../../modules.js';
 
 /// Base do módulo
 export const GnomeMasterWarlock = function ( config ) {
+  // Iniciação de propriedades
+  GnomeMasterWarlock.init( this );
+
   // Superconstrutor
   m.Gnome.call( this, config );
 
@@ -24,43 +27,51 @@ export const GnomeMasterWarlock = function ( config ) {
   }
 };
 
+/// Propriedades do construtor
+Object.defineProperties( GnomeMasterWarlock, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Gnome.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof GnomeMasterWarlock );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      creature.name = 'gnome-master-warlock';
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Título
+      content.title = 'Bruxo Mestre';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Nenhum gnomo precisa de pactos para canalizar. Seus bruxos, pois, são os com aval para submissão de entes abissais, a fim de usá-los para o bem comum de sua sociedade.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'warlock';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'master';
+    }
+  }
+} );
+
 /// Propriedades do protótipo
-Object.oCreate( GnomeMasterWarlock, m.Gnome, {
-  // Nome
-  name: {
-    value: 'gnome-master-warlock', enumerable: true
-  }
-} );
-
-// Propriedades de 'content'
-Object.defineProperties( GnomeMasterWarlock.prototype.content, {
-  // Título
-  title: {
-    value: 'Bruxo Mestre', enumerable: true
-  },
-  // Imagem
-  image: {
-    value: 'card-front', enumerable: true
-  },
-  // Epígrafe
-  epigraph: {
-    value: 'Nenhum gnomo precisa de pactos para canalizar. Seus bruxos, pois, são os com aval para submissão de entes abissais, a fim de usá-los para o bem comum de sua sociedade.',
-    enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.role'
-Object.defineProperties( GnomeMasterWarlock.prototype.content.typeset.role, {
-  // Nome
-  name: {
-    value: 'warlock', enumerable: true
-  }
-} );
-
-/// Propriedades de 'content.typeset.experience'
-Object.defineProperties( GnomeMasterWarlock.prototype.content.typeset.experience, {
-  // Posição
-  status: {
-    value: 'master', enumerable: true
-  }
+GnomeMasterWarlock.prototype = Object.create( m.Gnome.prototype, {
+  // Construtor
+  constructor: { value: GnomeMasterWarlock }
 } );

@@ -14,12 +14,12 @@ export const Orc = function ( config ) {
 
   //// Estatísticas
 
-    ///// Atributos
-    attributes.current.health = 42;
-    attributes.current.initiative = 7;
-    attributes.current.stamina = 6;
-    attributes.current.agility = 4;
-    attributes.current.will = 4;
+  ///// Atributos
+  attributes.current.health = 42;
+  attributes.current.initiative = 7;
+  attributes.current.stamina = 6;
+  attributes.current.agility = 4;
+  attributes.current.will = 4;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -60,24 +60,36 @@ export const Orc = function ( config ) {
   }
 }
 
-/// Propriedades do protótipo
-Object.oCreate( Orc, m.Humanoid );
+/// Propriedades do construtor
+Object.defineProperties( Orc, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( orc ) {
+      // Chama 'init' ascendente
+      m.Humanoid.init( orc );
 
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Orc.prototype.content.typeset, {
-  // Raça
-  race: {
-    value: 'orc', enumerable: true
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( orc instanceof Orc );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = orc.content.typeset;
+
+      /// Raça
+      typeset.race = 'orc';
+
+      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
+      let attacks = orc.content.stats.effectivity.attacks;
+
+      /// Ataque desarmado
+      attacks.unarmed = {
+        source: 'unarmed', damage: 3, damageType: 'contusion', range: 'M1'
+      }
+    }
   }
 } );
 
-/// Propriedades de 'content.stats.effectivity.attacks'
-Object.defineProperties( Orc.prototype.content.stats.effectivity.attacks, {
-  // Ataque desarmado
-  unarmed: {
-    value: {
-      source: 'unarmed', damage: 3, damageType: 'contusion', range: 'M1'
-    },
-    writable: true, enumerable: true
-  }
+/// Propriedades do protótipo
+Orc.prototype = Object.create( m.Humanoid.prototype, {
+  // Construtor
+  constructor: { value: Orc }
 } );

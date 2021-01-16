@@ -13,43 +13,50 @@ export const Weapon = function ( config ) {
     m.oAssert( [ 'no-handed', 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
   }
 
-  // Atribuição de propriedades pré-superconstrutor
-
   // Superconstrutor
   m.Equipment.call( this, config );
 }
 
-/// Propriedades do protótipo
-Object.oCreate( Weapon, m.Equipment );
+/// Propriedades do construtor
+Object.defineProperties( Weapon, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( weapon ) {
+      // Chama 'init' ascendente
+      m.Equipment.init( weapon );
 
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Weapon.prototype.content.typeset, {
-  // Empunhadura
-  wielding: {
-    value: '', writable: true, enumerable: true
-  },
-  // Uso
-  usage: {
-    value: 'weapon', writable: true, enumerable: true
-  },
-  // Vinculamento
-  attachability: {
-    value: [ 'humanoid' ], writable: true, enumerable: true
-  },
-  // Vigência
-  availability: {
-    value: 'dynamic', enumerable: true
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Weapon );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = weapon.content.typeset;
+
+      /// Empunhadura
+      wielding = '',
+
+      /// Uso
+      usage = 'weapon';
+
+      /// Vinculamento
+      attachability = [ 'humanoid' ];
+
+      /// Vigência
+      availability = 'dynamic';
+
+      // Atribuição de propriedades de 'content.stats.effectivity'
+      let effectivity = weapon.content.stats.effectivity;
+
+      /// Ataques
+      effectivity.attacks = {};
+
+      /// Defesas
+      effectivity.defenses = {};
+    }
   }
 } );
 
-/// Propriedades de 'content.stats.effectivity'
-Object.defineProperties( Weapon.prototype.content.stats.effectivity, {
-  // Ataques
-  attacks: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Defesas
-  defenses: {
-    value: {}, writable: true, enumerable: true
-  }
+/// Propriedades do protótipo
+Weapon.prototype = Object.create( m.Equipment.prototype, {
+  // Construtor
+  constructor: { value: Weapon }
 } );

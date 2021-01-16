@@ -14,12 +14,12 @@ export const Ogre = function ( config ) {
 
   //// Estatísticas
 
-    ///// Atributos
-    attributes.current.health = 72;
-    attributes.current.initiative = 3;
-    attributes.current.stamina = 5;
-    attributes.current.agility = 2;
-    attributes.current.will = 5;
+  ///// Atributos
+  attributes.current.health = 72;
+  attributes.current.initiative = 3;
+  attributes.current.stamina = 5;
+  attributes.current.agility = 2;
+  attributes.current.will = 5;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -59,24 +59,36 @@ export const Ogre = function ( config ) {
   }
 }
 
-/// Propriedades do protótipo
-Object.oCreate( Ogre, m.Humanoid );
+/// Propriedades do construtor
+Object.defineProperties( Ogre, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( ogre ) {
+      // Chama 'init' ascendente
+      m.Humanoid.init( ogre );
 
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Ogre.prototype.content.typeset, {
-  // Raça
-  race: {
-    value: 'ogre', enumerable: true
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( ogre instanceof Ogre );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = ogre.content.typeset;
+
+      /// Raça
+      typeset.race = 'ogre';
+
+      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
+      let attacks = ogre.content.stats.effectivity.attacks;
+
+      /// Ataque desarmado
+      attacks.unarmed = {
+        source: 'unarmed', damage: 4, damageType: 'contusion', range: 'M1'
+      }
+    }
   }
 } );
 
-/// Propriedades de 'content.stats.effectivity.attacks'
-Object.defineProperties( Ogre.prototype.content.stats.effectivity.attacks, {
-  // Ataque desarmado
-  unarmed: {
-    value: {
-      source: 'unarmed', damage: 4, damageType: 'contusion', range: 'M1'
-    },
-    writable: true, enumerable: true
-  }
+/// Propriedades do protótipo
+Ogre.prototype = Object.create( m.Humanoid.prototype, {
+  // Construtor
+  constructor: { value: Ogre }
 } );

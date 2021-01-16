@@ -14,12 +14,12 @@ export const Human = function ( config ) {
 
   //// Estatísticas
 
-    ///// Atributos
-    attributes.current.health = 36;
-    attributes.current.initiative = 5;
-    attributes.current.stamina = 5;
-    attributes.current.agility = 5;
-    attributes.current.will = 5;
+  ///// Atributos
+  attributes.current.health = 36;
+  attributes.current.initiative = 5;
+  attributes.current.stamina = 5;
+  attributes.current.agility = 5;
+  attributes.current.will = 5;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -59,24 +59,36 @@ export const Human = function ( config ) {
   }
 }
 
-/// Propriedades do protótipo
-Object.oCreate( Human, m.Humanoid );
+/// Propriedades do construtor
+Object.defineProperties( Human, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( human ) {
+      // Chama 'init' ascendente
+      m.Humanoid.init( human );
 
-/// Propriedades de 'content.typeset'
-Object.defineProperties( Human.prototype.content.typeset, {
-  // Raça
-  race: {
-    value: 'human', enumerable: true
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( human instanceof Human );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = human.content.typeset;
+
+      /// Raça
+      typeset.race = 'human';
+
+      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
+      let attacks = human.content.stats.effectivity.attacks;
+
+      /// Ataque desarmado
+      attacks.unarmed = {
+        source: 'unarmed', damage: 2, damageType: 'contusion', range: 'M1'
+      }
+    }
   }
 } );
 
-/// Propriedades de 'content.stats.effectivity.attacks'
-Object.defineProperties( Human.prototype.content.stats.effectivity.attacks, {
-  // Ataque desarmado
-  unarmed: {
-    value: {
-      source: 'unarmed', damage: 2, damageType: 'contusion', range: 'M1'
-    },
-    writable: true, enumerable: true
-  }
+/// Propriedades do protótipo
+Human.prototype = Object.create( m.Humanoid.prototype, {
+  // Construtor
+  constructor: { value: Human }
 } );
