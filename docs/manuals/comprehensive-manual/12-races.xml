@@ -303,7 +303,7 @@
                             Dano Próximo
                           </key>
                           <value name="2">
-                            Contusivo: 2
+                            Concussivo: 2
                           </value>
                         </set>
                       </list>
@@ -521,7 +521,7 @@
                             Dano Próximo
                           </key>
                           <value name="3">
-                            Contusivo: 3
+                            Concussivo: 3
                           </value>
                         </set>
                       </list>
@@ -722,7 +722,7 @@
                             Dano Próximo
                           </key>
                           <value name="2">
-                            Contusivo: 2
+                            Concussivo: 2
                           </value>
                         </set>
                       </list>
@@ -915,7 +915,7 @@
                             Dano Próximo
                           </key>
                           <value name="2">
-                            Contusivo: 2
+                            Concussivo: 2
                           </value>
                         </set>
                         <set name="resistance-set">
@@ -1075,7 +1075,7 @@
                             Dano Próximo
                           </key>
                           <value name="1">
-                            Contusivo: 1
+                            Concussivo: 1
                           </value>
                         </set>
                       </list>
@@ -1256,7 +1256,7 @@
                             Dano Próximo
                           </key>
                           <value name="1">
-                            Contusivo: 1
+                            Concussivo: 1
                           </value>
                         </set>
                       </list>
@@ -1462,7 +1462,7 @@
                             Dano Próximo
                           </key>
                           <value name="1">
-                            Contusivo: 1
+                            Concussivo: 1
                           </value>
                         </set>
                       </list>
@@ -1542,8 +1542,8 @@
                           <key name="health">
                             Vida
                           </key>
-                          <value name="72">
-                            72 &lpar;65 &ndash; 79&rpar;
+                          <value name="56">
+                            56 &lpar;50 &ndash; 62&rpar;
                           </value>
                         </set>
                         <set name="initiative-set">
@@ -1626,7 +1626,7 @@
                             Dano Próximo
                           </key>
                           <value name="4">
-                            Contusivo: 4
+                            Concussivo: 4
                           </value>
                         </set>
                       </list>

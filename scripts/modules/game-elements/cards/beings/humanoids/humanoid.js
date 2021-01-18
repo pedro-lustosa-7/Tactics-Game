@@ -68,57 +68,57 @@ export const Humanoid = function ( config ) {
   }
 
   //// Estatísticas
-  { let [ roleType, combativeness ] = [ typeset.role.type, stats.combativeness ];
+  { let [ roleType, combativeness, effectivity ] = [ typeset.role.type, stats.combativeness, stats.effectivity ];
 
     // Atributos
     switch( typeset.experience.level ) {
       case 0:
-        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( attribute, 2 );
+        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 2, attribute );
         break;
       case 1:
         if( roleType == 'melee' ) {
-          for( let attribute of [ 'initiative', 'will' ] ) attributes.decrease( attribute, 2 );
+          for( let attribute of [ 'initiative', 'will' ] ) attributes.decrease( 2, attribute );
         }
         else if( roleType == 'ranged' ) {
-          for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( attribute, 1 );
+          for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 1, attribute );
         }
         else if( roleType == 'magical' ) {
-          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( attribute, 2 );
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( 2, attribute );
         }
         break;
       case 2:
         if( roleType == 'melee' ) {
-          attributes.increase( 'health', 1 );
-          attributes.decrease( 'initiative', 1 );
+          attributes.increase( 1, 'health' );
+          attributes.decrease( 1, 'initiative' );
         }
         else if( roleType == 'magical' ) {
-          attributes.decrease( 'health', 1 );
-          attributes.increase( 'initiative', 1 );
+          attributes.decrease( 1, 'health' );
+          attributes.increase( 1, 'initiative' );
         }
         break;
       case 3:
         if( roleType == 'melee' ) {
-          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( attribute, 1 );
-          attributes.decrease( 'will', 1 );
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 1, attribute );
+          attributes.decrease( 1, 'will' );
         }
         else if( roleType == 'ranged' ) {
-          attributes.increase( 'initiative', 1 );
+          attributes.increase( 1, 'initiative' );
         }
         else if( roleType == 'magical' ) {
-          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( attribute, 1 );
-          attributes.increase( 'initiative', 2 );
-          attributes.increase( 'will', 1 );
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( 1, attribute );
+          attributes.increase( 2, 'initiative' );
+          attributes.increase( 1, 'will' );
         }
         break;
       case 4:
         if( roleType == 'melee' ) {
-          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( attribute, 2 );
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 2, attribute );
         }
         else if( roleType == 'ranged' ) {
-          for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.increase( attribute, 1 );
+          for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.increase( 1, attribute );
         }
         else if( roleType == 'magical' ) {
-          for( let attribute of [ 'initiative', 'will' ] ) attributes.increase( attribute, 2 );
+          for( let attribute of [ 'initiative', 'will' ] ) attributes.increase( 2, attribute );
         }
         break;
       default:
@@ -132,6 +132,11 @@ export const Humanoid = function ( config ) {
 
     /// De canalizador
     if( combativeness.channeling ) Object.oAssign( combativeness.channeling, m.channeler );
+
+    // Efetividade
+
+    /// Ataque primário
+    effectivity.attacks.primary = effectivity.attacks.base.slice();
   }
 
   // Superconstrutor
@@ -162,84 +167,6 @@ Object.defineProperties( Humanoid, {
 
       /// Experiência
       typeset.experience = {};
-
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = humanoid.content.stats.attributes;
-
-      /// Aumenta valor atual de atributo segundo íntegro passado
-      attributes.increase = function ( attribute, amount ) {
-        // Validação
-        if( m.gameWindow.developmentEnv ) {
-          m.oAssert( attribute in this.current );
-          m.oAssert( amount >= 0 );
-          m.oAssert( Number.isInteger( amount ) );
-        }
-
-        // Atributos outros que a vida
-        if( attribute != 'health' ) return this.current[attribute] = Math.min( this.current[attribute] + amount, 10 );
-
-        // Vida
-        amount = 1 + ( .05 * amount );
-        return this.current[attribute] = Math.round( this.current[attribute] * amount );
-      }
-
-      /// Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
-      attributes.decrease = function ( attribute, amount ) {
-        // Validação
-        if( m.gameWindow.developmentEnv ) {
-          m.oAssert( attribute in this.current );
-          m.oAssert( amount >= 0 );
-          m.oAssert( Number.isInteger( amount ) );
-        }
-
-        // Atributos outros que a vida
-        if( attribute != 'health' ) return this.current[attribute] = Math.max( this.current[attribute] - amount, 1 );
-
-        // Vida
-        amount = 1 - ( .05 * amount );
-        return this.current[attribute] = Math.max( Math.round( this.current[attribute] * amount ), 1 );
-      }
-
-      /// Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor base
-      attributes.restore = function ( attribute, amount ) {
-        // Validação
-        if( m.gameWindow.developmentEnv ) {
-          m.oAssert( attribute in this.current );
-          m.oAssert( amount >= 0 );
-          m.oAssert( Number.isInteger( amount ) );
-        }
-
-        // Retorna valor base do atributo caso valor atual seja igual a ele ou maior
-        if( this.current[ attribute ] >= this.base[ attribute ] ) return this.base[ attribute ];
-
-        // Retorna valor atual do atributo após o aumento
-        return this.current[ attribute ] = Math.min( this.current[ attribute ] + amount, this.base[ attribute ] );
-      }
-
-      /// Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
-      attributes.reduce = function ( attribute, amount ) {
-        // Validação
-        if( m.gameWindow.developmentEnv ) {
-          m.oAssert( attribute in this.current );
-          m.oAssert( amount >= 0 );
-          m.oAssert( Number.isInteger( amount ) );
-        }
-
-        // Retorna valor atual do atributo após a redução
-        return this.current[ attribute ] = Math.max( this.current[ attribute ] - amount, 0 );
-      }
-
-      /// Redefine valor atual de atributo para seu valor base
-      attributes.reset = function ( ...attributes ) {
-        // Por padrão, aplica a função a todos os atributos atuais
-        if( !attributes.length ) attributes = Object.keys( this.current.attributes );
-
-        // Redefinição dos atributos alvos
-        for( let attribute of attributes ) {
-          if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current );
-          this.current[ attribute ] = this.base[ attribute ];
-        }
-      }
 
       // Atribuição de propriedades de 'content.stats.combativeness'
       let combativeness = humanoid.content.stats.combativeness;

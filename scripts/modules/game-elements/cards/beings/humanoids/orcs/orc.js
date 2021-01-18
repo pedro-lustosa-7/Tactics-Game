@@ -8,19 +8,6 @@ export const Orc = function ( config ) {
   // Identificadores
   var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Conteúdo
-
-  //// Estatísticas
-
-  ///// Atributos
-  attributes.current.health = 42;
-  attributes.current.initiative = 7;
-  attributes.current.stamina = 6;
-  attributes.current.agility = 4;
-  attributes.current.will = 4;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
 
@@ -36,17 +23,17 @@ export const Orc = function ( config ) {
     /// Ajuste por nível de experiência
     if( typeset.experience.level == 2 ) {
       if( roleType == 'melee' ) {
-        attributes.increase( 'agility', 1 );
-        attributes.decrease( 'will', 2 );
+        attributes.increase( 1, 'agility' );
+        attributes.decrease( 2, 'will' );
       }
       else if( roleType == 'ranged' ) {
-        attributes.decrease( 'agility', 1 );
-        attributes.decrease( 'will', 1 );
+        attributes.decrease( 1, 'agility' );
+        attributes.decrease( 1, 'will' );
       }
       else if( roleType == 'magical' ) {
-        attributes.decrease( 'stamina', 2 );
-        attributes.decrease( 'agility', 2 );
-        attributes.increase( 'will', 1 );
+        attributes.decrease( 2, 'stamina' );
+        attributes.decrease( 2, 'agility' );
+        attributes.increase( 1, 'will' );
       }
     }
 
@@ -77,13 +64,27 @@ Object.defineProperties( Orc, {
       /// Raça
       typeset.race = 'orc';
 
+      // Atribuição de propriedades de 'content.stats.attributes'
+      let attributes = orc.content.stats.attributes;
+
+      /// Atributos
+      attributes.current.health = 42;
+      attributes.current.initiative = 7;
+      attributes.current.stamina = 6;
+      attributes.current.agility = 4;
+      attributes.current.will = 4;
+
       // Atribuição de propriedades de 'content.stats.effectivity.attacks'
       let attacks = orc.content.stats.effectivity.attacks;
 
-      /// Ataque desarmado
-      attacks.unarmed = {
-        source: 'unarmed', damage: 3, damageType: 'contusion', range: 'M1'
-      }
+      /// Ataque inicial
+      attacks.base = [ {
+        name: 'unarmed',
+        damage: {
+          concussion: 3
+        },
+        range: 'M2'
+      } ];
     }
   }
 } );

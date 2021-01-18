@@ -8,19 +8,6 @@ export const Dwarf = function ( config ) {
   // Identificadores
   var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Conteúdo
-
-  //// Estatísticas
-
-  ///// Atributos
-  attributes.current.health = 40;
-  attributes.current.initiative = 4;
-  attributes.current.stamina = 10;
-  attributes.current.agility = 4;
-  attributes.current.will = 7;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
 
@@ -36,15 +23,15 @@ export const Dwarf = function ( config ) {
     /// Ajuste por nível de experiência
     if( typeset.experience.level == 2 ) {
       if( roleType == 'melee' ) {
-        attributes.decrease( 'will', 1 );
+        attributes.decrease( 1, 'will' );
       }
       else if( roleType == 'ranged' ) {
-        attributes.decrease( 'stamina', 1 );
-        attributes.decrease( 'will', 1 );
+        attributes.decrease( 1, 'stamina' );
+        attributes.decrease( 1, 'will' );
       }
       else if( roleType == 'magical' ) {
-        attributes.decrease( 'stamina', 2 );
-        attributes.decrease( 'agility', 2 );
+        attributes.decrease( 2, 'stamina' );
+        attributes.decrease( 2, 'agility' );
       }
     }
 
@@ -75,13 +62,26 @@ Object.defineProperties( Dwarf, {
       /// Raça
       typeset.race = 'dwarf';
 
+      // Atribuição de propriedades de 'content.stats.attributes'
+      let attributes = dwarf.content.stats.attributes;
+
+      attributes.current.health = 40;
+      attributes.current.initiative = 4;
+      attributes.current.stamina = 10;
+      attributes.current.agility = 4;
+      attributes.current.will = 7;
+
       // Atribuição de propriedades de 'content.stats.effectivity.attacks'
       let attacks = dwarf.content.stats.effectivity.attacks;
 
-      /// Ataque desarmado
-      attacks.unarmed = {
-        source: 'unarmed', damage: 2, damageType: 'contusion', range: 'M1'
-      }
+      /// Ataque inicial
+      attacks.base = [ {
+        name: 'unarmed',
+        damage: {
+          concussion: 2
+        },
+        range: 'M2'
+      } ];
 
       // Atribuição de propriedades de 'content.stats.effectivity.resistances'
       let resistances = dwarf.content.stats.effectivity.resistances;

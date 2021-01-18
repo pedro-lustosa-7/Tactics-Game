@@ -23,18 +23,28 @@ Object.defineProperties( boardScreen, {
           evenPool = this.evenPool = new m.Pool( { owner: evenPlayer } ),
           humanNoviceSorcerer = new m.HumanNoviceSorcerer( { owner: evenPlayer } ),
           humanDiscipleSorcerer = new m.HumanDiscipleSorcerer( { owner: evenPlayer } ),
+          humanDiscipleSorcerer2 = new m.HumanDiscipleSorcerer( { owner: evenPlayer } ),
           humanAdeptSorcerer = new m.HumanAdeptSorcerer( { owner: evenPlayer } ),
           humanMasterSorcerer = new m.HumanMasterSorcerer( { owner: evenPlayer } ),
           ogreNoviceWizard = new m.OgreNoviceWizard( { owner: oddPlayer } ),
+          ogreNoviceWizard2 = new m.OgreNoviceWizard( { owner: oddPlayer } ),
           ogreDiscipleWizard = new m.OgreDiscipleWizard( { owner: oddPlayer } ),
+          ogreDiscipleWizard2 = new m.OgreDiscipleWizard( { owner: oddPlayer } ),
           ogreAdeptWizard = new m.OgreAdeptWizard( { owner: oddPlayer } ),
+          ogreAdeptWizard2 = new m.OgreAdeptWizard( { owner: oddPlayer } ),
           ogreMasterWizard = new m.OgreMasterWizard( { owner: oddPlayer } ),
+          ogreMasterWizard2 = new m.OgreMasterWizard( { owner: oddPlayer } ),
           gnomeNoviceTheurgist = new m.GnomeNoviceTheurgist( { owner: evenPlayer } ),
+          gnomeNoviceTheurgist2 = new m.GnomeNoviceTheurgist( { owner: evenPlayer } ),
           gnomeDiscipleTheurgist = new m.GnomeDiscipleTheurgist( { owner: evenPlayer } ),
           gnomeAdeptTheurgist = new m.GnomeAdeptTheurgist( { owner: evenPlayer } ),
           gnomeMasterTheurgist = new m.GnomeMasterTheurgist( { owner: evenPlayer } ),
           gnomeNoviceWizard = new m.GnomeNoviceWizard( { owner: oddPlayer } ),
           gnomeDiscipleWarlock = new m.GnomeDiscipleWarlock( { owner: oddPlayer } ),
+          gladius = new m.MundaneGladius( { owner: oddPlayer } ),
+          gladius2 = new m.MundaneGladius( { owner: oddPlayer, status: 'masterpiece' } ),
+          gladius3 = new m.MundaneGladius( { owner: oddPlayer, status: 'normal', size: 'large' } ),
+          gladius4 = new m.MundaneGladius( { owner: oddPlayer, status: 'masterpiece', size: 'small' } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -59,6 +69,7 @@ Object.defineProperties( boardScreen, {
 
       // Inclusão dos ambientes
       field.put( ogreNoviceWizard, 'A1' );
+      field.put( ogreNoviceWizard2, 'B1' );
       field.put( ogreDiscipleWizard, 'A2' );
       field.put( ogreAdeptWizard, 'A3' );
       field.put( ogreMasterWizard, 'A4' );
@@ -68,7 +79,8 @@ Object.defineProperties( boardScreen, {
       field.put( humanAdeptSorcerer, 'A3' );
       field.put( humanMasterSorcerer, 'A4' );
 
-      evenPool.put( gnomeNoviceTheurgist );
+      field.put( gnomeNoviceTheurgist, 'B3' );
+      field.put( gnomeNoviceTheurgist2, 'B4' );
       evenPool.put( gnomeDiscipleTheurgist );
       evenPool.put( gnomeAdeptTheurgist );
       evenPool.put( gnomeMasterTheurgist );
@@ -80,16 +92,22 @@ Object.defineProperties( boardScreen, {
 
       // Depuração
       window.ogreNoviceWizard = ogreNoviceWizard;
+      window.ogreNoviceWizard2 = ogreNoviceWizard2;
       window.ogreDiscipleWizard = ogreDiscipleWizard;
+      window.ogreDiscipleWizard2 = ogreDiscipleWizard2;
       window.ogreAdeptWizard = ogreAdeptWizard;
+      window.ogreAdeptWizard2 = ogreAdeptWizard2;
       window.ogreMasterWizard = ogreMasterWizard;
+      window.ogreMasterWizard2 = ogreMasterWizard2;
 
       window.humanNoviceSorcerer = humanNoviceSorcerer;
       window.humanDiscipleSorcerer = humanDiscipleSorcerer;
+      window.humanDiscipleSorcerer2 = humanDiscipleSorcerer2;
       window.humanAdeptSorcerer = humanAdeptSorcerer;
       window.humanMasterSorcerer = humanMasterSorcerer;
 
       window.gnomeNoviceTheurgist = gnomeNoviceTheurgist;
+      window.gnomeNoviceTheurgist2 = gnomeNoviceTheurgist2;
       window.gnomeDiscipleTheurgist = gnomeDiscipleTheurgist;
       window.gnomeAdeptTheurgist = gnomeAdeptTheurgist;
       window.gnomeMasterTheurgist = gnomeMasterTheurgist;
@@ -97,6 +115,11 @@ Object.defineProperties( boardScreen, {
       window.field = field;
       window.oddPool = oddPool;
       window.evenPool = evenPool;
+
+      window.gladius = gladius;
+      window.gladius2 = gladius2;
+      window.gladius3 = gladius3;
+      window.gladius4 = gladius4;
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

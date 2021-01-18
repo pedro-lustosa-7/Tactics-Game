@@ -6,13 +6,13 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Equipment = function ( config ) {
   // Identificadores
-  var [ content, typeset ] = [ this.content, this.content.typeset ];
+  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( [ 'weapon', 'armor', 'gear' ].includes( typeset.usage ) );
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
-    m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
+    m.oAssert( [ 'normal', 'masterpiece', 'magical', 'artifact' ].includes( typeset.status ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -22,6 +22,11 @@ export const Equipment = function ( config ) {
   //// Subtítulo
   content.subtitle = content.displayUsage();
 
+  //// Tipagem
+
+  ///// Raridade
+  typeset.rarity = typeset.rarity( this );
+
   // Superconstrutor
   m.Card.call( this, config );
 
@@ -29,6 +34,17 @@ export const Equipment = function ( config ) {
 
   /// Vinculatividade
   this.attacherType = 'equipment';
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let attributes = stats.attributes;
+
+    // Atributos
+
+    /// Definição dos atributos de base da carta
+    for( let attribute in attributes.current ) attributes.base[ attribute ] = attributes.current[ attribute ];
+  }
 }
 
 /// Propriedades do construtor
@@ -66,20 +82,37 @@ Object.defineProperties( Equipment, {
       /// Tamanho
       typeset.size = '';
 
-      /// Peso
-      typeset.weight = '';
-
       /// Ambiente
       typeset.environment = 'physical';
 
       /// Ativação
       typeset.activation = 'equippable';
 
+      /// Raridade
+      typeset.rarity = function ( equipment ) {
+        switch( equipment.content.typeset.status ) {
+          case 'normal':
+            return 'common';
+          case 'masterpiece':
+            return 'uncommon';
+          case 'magical':
+            return 'rare';
+          case 'artifact':
+            return 'unique';
+        }
+      };
+
       // Atribuição de propriedades de 'content.stats'
       let stats = content.stats;
 
+      /// Atributos
+      stats.attributes = {};
+
       /// Efetividade
       stats.effectivity = {};
+
+      // Atribuição de propriedades de 'content.stats.attributes'
+      Object.oAssign( stats.attributes, m.attributes );
     }
   }
 } );

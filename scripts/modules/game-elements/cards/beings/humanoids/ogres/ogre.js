@@ -8,19 +8,6 @@ export const Ogre = function ( config ) {
   // Identificadores
   var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Conteúdo
-
-  //// Estatísticas
-
-  ///// Atributos
-  attributes.current.health = 72;
-  attributes.current.initiative = 3;
-  attributes.current.stamina = 5;
-  attributes.current.agility = 2;
-  attributes.current.will = 5;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
 
@@ -36,16 +23,16 @@ export const Ogre = function ( config ) {
     /// Ajuste por nível de experiência
     if( typeset.experience.level == 2 ) {
       if( roleType == 'melee' ) {
-        attributes.increase( 'agility', 1 );
-        attributes.decrease( 'will', 2 );
+        attributes.increase( 1, 'agility' );
+        attributes.decrease( 2, 'will' );
       }
       else if( roleType == 'ranged' ) {
-        attributes.decrease( 'stamina', 1 );
-        attributes.decrease( 'agility', 1 );
+        attributes.decrease( 1, 'stamina' );
+        attributes.decrease( 1, 'agility' );
       }
       else if( roleType == 'magical' ) {
-        attributes.decrease( 'stamina', 1 );
-        attributes.decrease( 'agility', 2 );
+        attributes.decrease( 1, 'stamina' );
+        attributes.decrease( 2, 'agility' );
       }
     }
 
@@ -76,13 +63,27 @@ Object.defineProperties( Ogre, {
       /// Raça
       typeset.race = 'ogre';
 
+      // Atribuição de propriedades de 'content.stats.attributes'
+      let attributes = ogre.content.stats.attributes;
+
+      /// Atributos
+      attributes.current.health = 56;
+      attributes.current.initiative = 3;
+      attributes.current.stamina = 5;
+      attributes.current.agility = 2;
+      attributes.current.will = 5;
+
       // Atribuição de propriedades de 'content.stats.effectivity.attacks'
       let attacks = ogre.content.stats.effectivity.attacks;
 
-      /// Ataque desarmado
-      attacks.unarmed = {
-        source: 'unarmed', damage: 4, damageType: 'contusion', range: 'M1'
-      }
+      /// Ataque inicial
+      attacks.base = [ {
+        name: 'unarmed',
+        damage: {
+          concussion: 3
+        },
+        range: 'M3'
+      } ];
     }
   }
 } );

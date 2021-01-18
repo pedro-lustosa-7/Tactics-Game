@@ -160,13 +160,7 @@ Object.defineProperties( Being, {
       stats.effectivity = {};
 
       // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = stats.attributes;
-
-      /// Atributos iniciais
-      attributes.base = {};
-
-      /// Atributos atuais
-      attributes.current = {};
+      Object.oAssign( stats.attributes, m.attributes );
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       let effectivity = stats.effectivity;
@@ -179,6 +173,18 @@ Object.defineProperties( Being, {
 
       /// Resistências
       effectivity.resistances = {};
+
+      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
+      let attacks = effectivity.attacks;
+
+      /// Ataque primário
+      attacks.primary = [];
+
+      /// Ataque secundário
+      attacks.secondary = [];
+
+      /// Ataque inicial
+      attacks.base = [];
     }
   }
 } );

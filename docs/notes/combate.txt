@@ -3,7 +3,7 @@
          Coluna     Coluna
 Fileira    *          *         Arma Primária
 
-Fileira    *          *       ( Arma Secundária | Rajada Etérea )
+Fileira    *          *       ( Arma Secundária | Rajada Mágica )
 
 Fileira    *          *         Agilidade
 
@@ -64,13 +64,13 @@ Ataque Distante
 Tipos de Dano
 
  Físico
-  Contusivo  Perfurante  Cortante
+  Concussivo  Perfurante  Cortante
 
  Elemental
-  Ígnio      Corrosivo   Elétrico
+  Mágico      Ígnio       Elétrico
 
  Astral
-  Etéreo     Sagrado     Profano
+  Etéreo
 
 ---------------------------------------------------------------------------------------------------
 

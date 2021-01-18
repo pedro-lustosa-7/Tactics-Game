@@ -8,19 +8,6 @@ export const Halfing = function ( config ) {
   // Identificadores
   var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Conteúdo
-
-  //// Estatísticas
-
-  ///// Atributos
-  attributes.current.health = 18;
-  attributes.current.initiative = 6;
-  attributes.current.stamina = 3;
-  attributes.current.agility = 8;
-  attributes.current.will = 4;
-
   // Superconstrutor
   m.Humanoid.call( this, config );
 
@@ -36,15 +23,15 @@ export const Halfing = function ( config ) {
     /// Ajuste por nível de experiência
     if( typeset.experience.level == 2 ) {
       if( roleType == 'melee' ) {
-        attributes.decrease( 'will', 1 );
+        attributes.decrease( 1, 'will' );
       }
       else if( roleType == 'ranged' ) {
-        attributes.decrease( 'agility', 1 );
-        attributes.decrease( 'will', 1 );
+        attributes.decrease( 1, 'agility' );
+        attributes.decrease( 1, 'will' );
       }
       else if( roleType == 'magical' ) {
-        attributes.decrease( 'stamina', 2 );
-        attributes.decrease( 'agility', 1 );
+        attributes.decrease( 2, 'stamina' );
+        attributes.decrease( 1, 'agility' );
       }
     }
 
@@ -75,13 +62,27 @@ Object.defineProperties( Halfing, {
       /// Raça
       typeset.race = 'halfing';
 
+      // Atribuição de propriedades de 'content.stats.attributes'
+      let attributes = halfing.content.stats.attributes;
+
+      /// Atributos
+      attributes.current.health = 18;
+      attributes.current.initiative = 6;
+      attributes.current.stamina = 3;
+      attributes.current.agility = 8;
+      attributes.current.will = 4;
+
       // Atribuição de propriedades de 'content.stats.effectivity.attacks'
       let attacks = halfing.content.stats.effectivity.attacks;
 
-      /// Ataque desarmado
-      attacks.unarmed = {
-        source: 'unarmed', damage: 1, damageType: 'contusion', range: 'M1'
-      }
+      /// Ataque inicial
+      attacks.base = [ {
+        name: 'unarmed',
+        damage: {
+          concussion: 1
+        },
+        range: 'M1'
+      } ];
     }
   }
 } );

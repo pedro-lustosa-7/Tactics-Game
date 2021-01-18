@@ -6,11 +6,63 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const Weapon = function ( config ) {
   // Identificadores
-  var [ content, typeset ] = [ this.content, this.content.typeset ];
+  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
+    m.oAssert(
+      [ 'sword', 'club', 'axe', 'spear', 'shield',
+        'sling', 'bow', 'crossbow'
+      ].includes( typeset.role.name )
+    );
     m.oAssert( [ 'no-handed', 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
+  }
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Conteúdo
+
+  //// Tipagem
+  { let role = typeset.role;
+
+    // Tipo da função
+    role.type =
+      ( function () {
+        switch( role.name ) {
+          case 'sword':
+          case 'club':
+          case 'axe':
+          case 'spear':
+          case 'shield':
+            return 'melee';
+          case 'sling':
+          case 'bow':
+          case 'crossbow':
+            return 'ranged';
+        }
+      } )();
+  }
+
+  //// Estatísticas
+  { let [ attributes, attacks ] = [ stats.attributes, stats.effectivity.attacks ],
+        modifierMasterpiece = typeset.status == 'masterpiece' ? 1 : 0,
+        modifierSize = typeset.size == 'large' ? 2 : typeset.size == 'medium' ? 1 : 0;
+
+    // Atributos
+    attributes.increase( 4 * modifierMasterpiece + 8 * modifierSize, 'health' );
+    attributes.increase( modifierMasterpiece, 'recovery' );
+
+    // Efetividade
+
+    /// Ataques
+    for( let attack of attacks ) {
+      for( let damageType in attack.damage ) {
+        let damageModifier = [ 'concussion', 'slashing', 'piercing' ].includes( damageType ) ? modifierMasterpiece : 0;
+
+        attack.damage[ damageType ] = ( attack.damage[ damageType ] + damageModifier ) * ( modifierSize + 1 );
+      }
+      attack.range = 'M' + ( Number( attack.range.slice( attack.range.search( /\d/ ) ) ) + modifierSize );
+    }
   }
 
   // Superconstrutor
@@ -31,26 +83,29 @@ Object.defineProperties( Weapon, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;
 
+      /// Função
+      typeset.role = {};
+
       /// Empunhadura
-      wielding = '',
+      typeset.wielding = '',
 
       /// Uso
-      usage = 'weapon';
+      typeset.usage = 'weapon';
 
       /// Vinculamento
-      attachability = [ 'humanoid' ];
+      typeset.attachability = [ 'humanoid' ];
 
       /// Vigência
-      availability = 'dynamic';
+      typeset.availability = 'dynamic';
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       let effectivity = weapon.content.stats.effectivity;
 
       /// Ataques
-      effectivity.attacks = {};
+      effectivity.attacks = [];
 
       /// Defesas
-      effectivity.defenses = {};
+      effectivity.defenses = [];
     }
   }
 } );

@@ -2,57 +2,53 @@ Lista de Armas de Tactics
 
 Site com Exemplos Diversos de Armas e Armaduras: https://www.armorvenue.com
 
-Equipamentos Mundanos -> Comuns (Mundane equipments)
-Equipamentos Obras-prima -> Incomuns (Masterpiece equipments)
-Equipamentos Mágicos -> Raro (Magic equipments)
-Artefatos -> Únicos (Artifact equipments)
+Equipamentos Mundanos ->                Comuns (Mundane equipments)
+Equipamentos Obras-prima ->             Incomuns (Masterpiece equipments)
+Equipamentos Mágicos ->                 Raro (Magic equipments)
+Artefatos ->                            Únicos (Artifact equipments)
+
+Durabilidade
+Recuperação
+Penetração
+
+Armas Mundanas:
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Clavas ( Clubs ):
-
-  Porretes ( Cudgels ):
-
-    Porrete Liso ( Smooth Club )
-
-    Porrete Cravado ( Spiked Club )
-
----------------------------------------------------------------------------------------------------
-
-  Maças ( Maces ):
-
-    Gada ( Gada )
-    
-    Maça Flangeada ( Flanged Mace )
-
-    Estrela d'Alva ( Morning Star ) 
-
----------------------------------------------------------------------------------------------------
-
-  Manguais ( Flails ):
-
-    Mangual Curto ( Short Flail )
-
-    Mangual Longo ( Long Flail )
-
-------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-Espadas ( Swords ):
-
-
-
-------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-Escudos ( Shields ):
-  Leves:
-    Broquel               ( Buckler )       - Escudo redondo de proteção baixa, universal.
-  Médios:
-    Rodela                ( Rondache )      - Escudo redondo de proteção mediana, ao padrão medieval.
-    Cetra                 ( Heater Shield ) - Escudo clássico, do ombro a cintura, curto na base.
-  Pesados:
-    Áspide                ( Aspis )         - Escudo redondo de proteção alta, ao padrão grego.
-    Escutum               ( Tower Shield )  - Escudo retangular de proteção alta, ao padrão romano.
-    
+Espadas:                            ( Swords )
+  Gládio                              ( Gladius )             -> Cut | Thrust ( Perfurante )
+  Alfange                             ( Falchion )            -> Cut ( Cortante )
+  Espada Bastarda                     ( Bastard Sword )       -> Cut ( Cortante )
+  Montante                            ( Longsword )           -> Cut ( Cortante )
+Clavas:                             ( Clubs )
+  Porrete Liso                        ( Smooth Club )         -> Bash ( Concussivo )
+  Porrete Cravado                     ( Spiked Club )         -> Bash ( Concussivo & Perfurante )
+  Gada                                ( Gada )                -> Bash ( Concussivo )
+  Maça Flangeada                      ( Flanged Mace )        -> Bash ( Concussivo )
+  Martelo de Guerra                   ( War Hammer )          -> Bash ( Concussivo ) | Thrust ( Perfurante )
+  Mangual                             ( Flail )               -> Bash ( Concussivo & Perfurante )
+Machados:                           ( Axes )
+  Machado de Guerra                   ( Battle Axe )          -> Cut ( Cortante )
+  Bardiche                            ( Bardiche )            -> Cut ( Cortante )
+  Acha                                ( Pollaxe )             -> Cut ( Cortante ) | Thrust ( Perfurante )
+Lanças:                             ( Spears )
+  Lança                               ( Spear )               -> Thrust ( Perfurante )
+  Ranseur                             ( Ranseur )             -> Thrust ( Perfurante )
+  Alabarda                            ( Halberd )             -> Thrust ( Perfurante ) | Cut ( Cortante )
+  Pique                               ( Pike )                -> Thrust ( Perfurante )
+Escudos:                            ( Shields )
+  Broquel                             ( Buckler )
+  Rodela                              ( Rondache )
+  Cetra                               ( Heater Shield )
+  Áspide                              ( Aspis )
+  Escutum                             ( Tower Shield )
+Fundas:
+  Funda                               ( Sling )
+Arcos:
+  Arco curto                          ( Short Bow )
+  Arco longo                          ( Long Bow )
+Bestas:
+  Besta                               ( Crossbow )
 
 ---------------------------------------------------------------------------------------------------
 
@@ -61,11 +57,11 @@ Escudos ( Shields ):
   Clípeo ( Clipeus ) - Escudo básico romano. De madeira, formato oval.
 
   Parma ( Parma ) - Escudo oval romano de médio porte.
-  
+
   Pavês ( Pavise ) - Escudo retangular de proteção excelente, ao padrão medieval. Apenas efetivo contra projéteis.
-  
+
   Gota                  ( Kite ) - Escudo goticular de proteção mediana, ao padrão medieval.
-    
+
   Cetra                 ( Heater ) - Escudo ogival de proteção mediana, ao padrão medieval.
 
 ---------------------------------------------------------------------------------------------------

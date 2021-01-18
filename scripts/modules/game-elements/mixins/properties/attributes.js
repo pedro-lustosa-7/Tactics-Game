@@ -1,0 +1,104 @@
+// Módulos
+import * as m from '../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const attributes = {};
+
+/// Propriedades iniciais
+Object.defineProperties( attributes, {
+  // Atributos iniciais
+  base: {
+    value: {}, writable: true, enumerable: true
+  },
+  // Atributos atuais
+  current: {
+    value: {}, writable: true, enumerable: true
+  },
+  // Aumenta valor atual de atributo segundo íntegro passado
+  increase: {
+    value: function ( amount, attribute = 'health' ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( attribute in this.current );
+        m.oAssert( amount >= 0 );
+        m.oAssert( Number.isInteger( amount ) );
+      }
+
+      // Atributos outros que a vida
+      if( attribute != 'health' ) return this.current[attribute] = Math.min( this.current[attribute] + amount, 10 );
+
+      // Vida
+      amount = 1 + ( .05 * amount );
+      return this.current[attribute] = Math.round( this.current[attribute] * amount );
+    },
+    writable: true, enumerable: true
+  },
+  // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
+  decrease: {
+    value: function ( amount, attribute = 'health' ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( attribute in this.current );
+        m.oAssert( amount >= 0 );
+        m.oAssert( Number.isInteger( amount ) );
+      }
+
+      // Atributos outros que a vida
+      if( attribute != 'health' ) return this.current[attribute] = Math.max( this.current[attribute] - amount, 1 );
+
+      // Vida
+      amount = 1 - ( .05 * amount );
+      return this.current[attribute] = Math.max( Math.round( this.current[attribute] * amount ), 1 );
+    },
+    writable: true, enumerable: true
+  },
+  // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor base
+  restore: {
+    value: function ( amount, attribute = 'health' ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( attribute in this.current );
+        m.oAssert( amount >= 0 );
+        m.oAssert( Number.isInteger( amount ) );
+      }
+
+      // Retorna valor base do atributo caso valor atual seja igual a ele ou maior
+      if( this.current[ attribute ] >= this.base[ attribute ] ) return this.base[ attribute ];
+
+      // Retorna valor atual do atributo após o aumento
+      return this.current[ attribute ] = Math.min( this.current[ attribute ] + amount, this.base[ attribute ] );
+    },
+    writable: true, enumerable: true
+  },
+  // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
+  reduce: {
+    value: function ( amount, attribute = 'health' ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) {
+        m.oAssert( attribute in this.current );
+        m.oAssert( amount >= 0 );
+        m.oAssert( Number.isInteger( amount ) );
+      }
+
+      // Retorna valor atual do atributo após a redução
+      return this.current[ attribute ] = Math.max( this.current[ attribute ] - amount, 0 );
+    },
+    writable: true, enumerable: true
+  },
+  // Redefine valor atual de atributo para seu valor base
+  reset: {
+    value: function ( ...attributes ) {
+      // Por padrão, aplica a função a todos os atributos atuais
+      if( !attributes.length ) attributes = Object.keys( this.current.attributes );
+
+      // Redefinição dos atributos alvos
+      for( let attribute of attributes ) {
+        if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current );
+        this.current[ attribute ] = this.base[ attribute ];
+      }
+    },
+    writable: true, enumerable: true
+  }
+} );
