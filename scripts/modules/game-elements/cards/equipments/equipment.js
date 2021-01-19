@@ -32,9 +32,6 @@ export const Equipment = function ( config ) {
 
   // Atribuição de propriedades pós-superconstrutor
 
-  /// Vinculatividade
-  this.attacherType = 'equipment';
-
   /// Conteúdo
 
   //// Estatísticas

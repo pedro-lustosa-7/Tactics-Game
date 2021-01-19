@@ -141,11 +141,6 @@ export const Humanoid = function ( config ) {
 
   // Superconstrutor
   m.Being.call( this, config );
-
-  // Atribuição de propriedades pós-superconstrutor
-
-  /// Vinculatividade
-  this.attacherType = 'humanoid';
 }
 
 /// Propriedades do construtor
@@ -158,6 +153,65 @@ Object.defineProperties( Humanoid, {
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( humanoid instanceof Humanoid );
+
+      // Atribuição de propriedades iniciais
+
+      /// Equipa humanóide
+      humanoid.equip = function ( equipment ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( equipment instanceof m.Equipment );
+          m.oAssert( this.owner == equipment.owner );
+          m.oAssert( this.isAt( m.Field ) );
+        }
+
+        if( equipment instanceof m.Weapon ) {
+          // Apenas equipa armas cujo tamanho corresponde com o do alvo
+          if( this.content.typeset.size != equipment.content.typeset.size ) return false;
+
+          // Impede que arma seja equipada caso já existam 3 ou mais armas vinculadas ao alvo
+          let equippedWeapons = [];
+
+          for( let attachmentType in this.attachments ) {
+            equippedWeapons.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Weapon ) );
+          }
+
+          if( equippedWeapons.length >= 3 ) return false;
+        }
+
+        // Desvincula equipamento de vinculante atual, se existente
+        equipment.attacher?.detach( equipment );
+
+        // Ativa equipamento
+        equipment.activity = 'active';
+
+        // Vincula equipamento a novo vinculante
+        this.attach( equipment );
+
+        // Retorna equipamento vinculado
+        return equipment;
+      };
+
+      /// Desequipa humanóide
+      humanoid.unequip = function ( equipment ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( equipment instanceof m.Equipment );
+          m.oAssert( this.owner == equipment.owner );
+        }
+
+        // Desvincula equipamento
+        if( !this.detach( equipment ) ) return false;
+
+        // Alheia equipamento
+        equipment.activity = 'unlinked';
+
+        // Atualiza posição de equipamento em sua ala
+        this.owner.pool.put( equipment );
+
+        // Retorna equipamento desvinculado
+        return equipment;
+      };
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = humanoid.content.typeset;

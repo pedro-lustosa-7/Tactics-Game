@@ -121,6 +121,9 @@ Object.defineProperties( boardScreen, {
       window.gladius3 = gladius3;
       window.gladius4 = gladius4;
 
+      window.oddPlayer = oddPlayer;
+      window.evenPlayer = evenPlayer;
+
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
     },

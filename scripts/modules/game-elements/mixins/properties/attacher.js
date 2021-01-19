@@ -8,32 +8,34 @@ export const attacher = {};
 
 /// Propriedades iniciais
 Object.defineProperties( attacher, {
-  // Tipo do vinculante
-  attacherType: {
-    value: '', writable: true, numerable: true
+  // Vinculante do alvo
+  attacher: {
+    value: undefined, writable: true, numerable: true
   },
-  // Vinculados
+  // Vinculados do alvo
   attachments: {
     value: {
       embedded: [], external: []
     },
     writable: true, enumerable: true
   },
-  // Vincula 'attachment' a vinculante
+  // Vincula 'attachment' a alvo
   attach: {
     value: function ( attachment, attachmentType = 'external' ) {
       // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( attachment instanceof m.Card );
-        m.oAssert( attachment.content.typeset.attachability.includes( this.attacherType ) );
+        m.oAssert( attachment.content.typeset.attachability.some( value => this instanceof value ) );
       }
 
       // Vinculamento
+      attachment.attacher = this;
+
       return !this.attachments[ attachmentType ].includes( attachment ) ? this.attachments[ attachmentType ].push( attachment ) : false;
     },
     enumerable: true
   },
-  // Desvincula 'attachment' de vinculante
+  // Desvincula 'attachment' de alvo
   detach: {
     value: function ( attachment, attachmentType = 'external' ) {
       // Identificadores
@@ -43,6 +45,8 @@ Object.defineProperties( attacher, {
       if( targetIndex == -1 ) return false;
 
       // Desvinculamento
+      attachment.attacher = undefined;
+
       return this.attachments[ attachmentType ].splice( targetIndex, 1 );
     },
     enumerable: true

@@ -37,8 +37,11 @@ export const Field = function ( config ) {
   grids.odd.position.set( this.width * .5 - grids.odd.width * .5, Field.paddingY );
   grids.even.position.set( this.width * .5 - grids.even.width * .5, this.height - ( grids.even.height + Field.paddingY ) );
 
-  //// Inclusão no campo
-  for( let parity in grids ) this.addChild( grids[ parity ] );
+  //// Vinculamento de grade com dono e inclusão de grades no campo
+  for( let parity in grids ) {
+    owners[ parity ].fieldGrid = grids[ parity ];
+    this.addChild( grids[ parity ] );
+  }
 
   /// Divisória
 
@@ -110,12 +113,11 @@ Object.oCreate( Field, m.Environment, {
       // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( card instanceof m.Being );
-        m.oAssert( [ 'odd', 'even' ].includes( card.parity ) );
         m.oAssert( typeof slotName == 'string' && slotName.length == 2 );
       }
 
       // Casa alvo
-      var slot = this.grids[ card.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
+      var slot = this.grids[ card.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
 
       // Não coloca carta caso outra já exista na casa alvo
       if( slot.card ) return false;

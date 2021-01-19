@@ -28,7 +28,7 @@ export const CardGrid = function ( config ) {
   this.owner = owner;
 
   /// Paridade
-  this.parity = this.owner.parity;
+  this.parity = owner.parity;
 
   /// Fileiras
   var [ rowsAmount, gridRows ] = [ environment.rowsAmount, {} ];

@@ -25,7 +25,7 @@ export const Pool = function ( config ) {
   this.owner = owner;
 
   /// Paridade
-  this.parity = this.owner.parity;
+  this.parity = owner.parity;
 
   /// Plano de fundo
   this.background = this.background();
@@ -46,6 +46,9 @@ export const Pool = function ( config ) {
 
   //// Posicionamento
   reserve.position.set( this.width * .5 - reserve.width * .5, this.height - ( reserve.height + Pool.paddingY ) );
+
+  // Vinculamento de ambiente com dono
+  owner.pool = this;
 
   // Inclusão dos ambientes no rol
   this.addChild( table, reserve );
@@ -91,7 +94,7 @@ Object.oCreate( Pool, m.Environment, {
       // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( card instanceof m.Card );
-        m.oAssert( this.parity == card.parity );
+        m.oAssert( this.parity == card.owner.parity );
         m.oAssert( [ 'table', 'reserve' ].includes( environment ) );
       }
 
@@ -132,7 +135,7 @@ Object.oCreate( Pool, m.Environment, {
       // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( card instanceof m.Card );
-        m.oAssert( this.parity == card.parity );
+        m.oAssert( this.parity == card.owner.parity );
       }
 
       // Não executa função caso carta não esteja no rol

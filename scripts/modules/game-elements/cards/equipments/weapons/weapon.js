@@ -93,7 +93,7 @@ Object.defineProperties( Weapon, {
       typeset.usage = 'weapon';
 
       /// Vinculamento
-      typeset.attachability = [ 'humanoid' ];
+      typeset.attachability = [ m.Humanoid ];
 
       /// Vigência
       typeset.availability = 'dynamic';

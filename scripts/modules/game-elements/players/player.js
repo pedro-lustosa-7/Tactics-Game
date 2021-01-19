@@ -33,5 +33,13 @@ Object.defineProperties( Player.prototype, {
   // Paridade
   parity: {
     value: '', writable: true, enumerable: true
+  },
+  // Grade do campo
+  fieldGrid: {
+    value: undefined, writable: true, enumerable: true
+  },
+  // Rol
+  pool: {
+    value: undefined, writable: true, enumerable: true
   }
 } );

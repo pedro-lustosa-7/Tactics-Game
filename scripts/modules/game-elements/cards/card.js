@@ -16,7 +16,7 @@ export const Card = function ( config ) {
     m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( [ 'straight', 'conjurable', 'equippable', 'channelable' ].includes( typeset.activation ) );
-    m.oAssert( typeset.attachability.length && typeset.attachability.every( value => [ 'humanoid', 'equipment', 'magic', 'slot' ].includes( value ) ) );
+    m.oAssert( typeset.attachability.length );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.availability ) );
     m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
     m.oAssert( [ 'active', 'inactive', 'unlinked' ].includes( activity ) );
@@ -32,9 +32,6 @@ export const Card = function ( config ) {
 
   /// Dono
   this.owner = owner || null;
-
-  /// Paridade
-  this.parity = this.owner?.parity;
 
   /// Corpo
 
@@ -112,9 +109,6 @@ Object.defineProperties( Card, {
 
       /// Dono
       card.owner = undefined;
-
-      /// Paridade
-      card.parity = '';
 
       /// Corpo
       card.body = {};

@@ -23,7 +23,7 @@ export const CardSlot = function ( config ) {
   for( let configName of [ 'name', 'owner' ] ) this[ configName ] = config[ configName ];
 
   /// Paridade
-  this.parity = this.owner.parity;
+  this.parity = owner.parity;
 
   // Largura, altura
   this.width = environment.slotWidth;
@@ -37,10 +37,7 @@ export const CardSlot = function ( config ) {
   this[ style ]();
 
   /// Vinculatividade
-  if( environment == m.Field ) {
-    Object.oAssign( this, m.attacher );
-    this.attacherType = 'slot';
-  }
+  if( environment == m.Field ) Object.oAssign( this, m.attacher );
 }
 
 /// Propriedades do protótipo

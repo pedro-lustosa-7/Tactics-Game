@@ -113,7 +113,7 @@ Object.defineProperties( Being, {
       typeset.activation = ( being ) => being.content.typeset.environment == 'physical' ? 'straight' : 'conjurable';
 
       /// Vinculamento
-      typeset.attachability = [ 'slot' ];
+      typeset.attachability = [ m.CardSlot ];
 
       /// Vigência
       typeset.availability = 'static';
