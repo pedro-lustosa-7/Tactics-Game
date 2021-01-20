@@ -36,12 +36,11 @@ Object.defineProperties( Gladius, {
       let attributes = weapon.content.stats.attributes;
 
       /// Atributos
-      attributes.current.health = 4;
-      attributes.current.recovery = 8;
-      attributes.current.penetration = 0;
+      attributes.current.health = 16;
+      attributes.current.recovery = 7;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
-      let attacks = weapon.content.stats.effectivity.attacks;
+      // Atribuição de propriedades de 'content.stats.effectivity'
+      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
 
       /// Ataques
       attacks.push( {
@@ -52,10 +51,16 @@ Object.defineProperties( Gladius, {
         range: 'M2'
       }, {
         name: 'thrust',
+        modifier: 1,
         damage: {
           piercing: 2
         },
         range: 'M2'
+      } );
+
+      /// Defesas
+      defenses.push( {
+        name: 'repel'
       } );
     }
   }

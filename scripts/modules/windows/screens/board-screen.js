@@ -41,10 +41,13 @@ Object.defineProperties( boardScreen, {
           gnomeMasterTheurgist = new m.GnomeMasterTheurgist( { owner: evenPlayer } ),
           gnomeNoviceWizard = new m.GnomeNoviceWizard( { owner: oddPlayer } ),
           gnomeDiscipleWarlock = new m.GnomeDiscipleWarlock( { owner: oddPlayer } ),
-          gladius = new m.MundaneGladius( { owner: oddPlayer } ),
+          gladius = new m.MundaneGladius( { owner: evenPlayer } ),
           gladius2 = new m.MundaneGladius( { owner: oddPlayer, status: 'masterpiece' } ),
           gladius3 = new m.MundaneGladius( { owner: oddPlayer, status: 'normal', size: 'large' } ),
           gladius4 = new m.MundaneGladius( { owner: oddPlayer, status: 'masterpiece', size: 'small' } ),
+          falchion = new m.MundaneFalchion( { owner: evenPlayer } ),
+          bastardSword = new m.MundaneBastardSword( { owner: evenPlayer, size: 'small' } ),
+          longsword = new m.MundaneLongsword( { owner: oddPlayer, status: 'masterpiece', size: 'large' } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -120,6 +123,9 @@ Object.defineProperties( boardScreen, {
       window.gladius2 = gladius2;
       window.gladius3 = gladius3;
       window.gladius4 = gladius4;
+      window.falchion = falchion;
+      window.bastardSword = bastardSword;
+      window.longsword = longsword;
 
       window.oddPlayer = oddPlayer;
       window.evenPlayer = evenPlayer;

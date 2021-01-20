@@ -15,7 +15,7 @@ export const Weapon = function ( config ) {
         'sling', 'bow', 'crossbow'
       ].includes( typeset.role.name )
     );
-    m.oAssert( [ 'no-handed', 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
+    m.oAssert( [ 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor

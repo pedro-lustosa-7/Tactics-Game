@@ -162,6 +162,18 @@ export { Weapon } from './modules/game-elements/cards/equipments/weapons/weapon.
 export { Gladius } from './modules/game-elements/cards/equipments/weapons/gladius/gladius.js';
 export { MundaneGladius } from './modules/game-elements/cards/equipments/weapons/gladius/mundanes/mundane-gladius.js';
 
+/////// Alfanges
+export { Falchion } from './modules/game-elements/cards/equipments/weapons/falchions/falchion.js';
+export { MundaneFalchion } from './modules/game-elements/cards/equipments/weapons/falchions/mundanes/mundane-falchion.js';
+
+/////// Espadas Bastardas
+export { BastardSword } from './modules/game-elements/cards/equipments/weapons/bastard-swords/bastard-sword.js';
+export { MundaneBastardSword } from './modules/game-elements/cards/equipments/weapons/bastard-swords/mundanes/mundane-bastard-sword.js';
+
+/////// Montantes
+export { Longsword } from './modules/game-elements/cards/equipments/weapons/longswords/longsword.js';
+export { MundaneLongsword } from './modules/game-elements/cards/equipments/weapons/longswords/mundanes/mundane-longsword.js';
+
 //// Lugares
 export { CardGrid } from './modules/game-elements/places/card-grid.js';
 export { CardSlot } from './modules/game-elements/places/card-slot.js';

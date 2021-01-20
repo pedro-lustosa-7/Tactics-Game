@@ -11,6 +11,12 @@ Durabilidade
 Recuperação
 Penetração
 
+Unarmed -> Dodge
+Bash -> Block | Dodge
+Cut -> Block | Dodge
+Thrust -> Repel | Dodge
+Shoot -> Cover
+
 Armas Mundanas:
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -52,17 +58,8 @@ Bestas:
 
 ---------------------------------------------------------------------------------------------------
 
-  Outras Opções:
-
-  Clípeo ( Clipeus ) - Escudo básico romano. De madeira, formato oval.
-
-  Parma ( Parma ) - Escudo oval romano de médio porte.
-
-  Pavês ( Pavise ) - Escudo retangular de proteção excelente, ao padrão medieval. Apenas efetivo contra projéteis.
-
-  Gota                  ( Kite ) - Escudo goticular de proteção mediana, ao padrão medieval.
-
-  Cetra                 ( Heater ) - Escudo ogival de proteção mediana, ao padrão medieval.
+Humanos:
+  
 
 ---------------------------------------------------------------------------------------------------
 
