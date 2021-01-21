@@ -48,6 +48,12 @@ Object.defineProperties( boardScreen, {
           falchion = new m.MundaneFalchion( { owner: evenPlayer } ),
           bastardSword = new m.MundaneBastardSword( { owner: evenPlayer, size: 'small' } ),
           longsword = new m.MundaneLongsword( { owner: oddPlayer, status: 'masterpiece', size: 'large' } ),
+          club = new m.MundaneClub( { owner: oddPlayer } ),
+          spikedClub = new m.MundaneSpikedClub( { owner: evenPlayer } ),
+          flail = new m.MundaneFlail( { owner: evenPlayer, size: 'small' } ),
+          gada = new m.MundaneGada( { owner: oddPlayer, status: 'masterpiece', size: 'large' } ),
+          flangedMace = new m.MundaneFlangedMace( { owner: oddPlayer } ),
+          warHammer = new m.MundaneWarHammer( { owner: evenPlayer } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -126,6 +132,13 @@ Object.defineProperties( boardScreen, {
       window.falchion = falchion;
       window.bastardSword = bastardSword;
       window.longsword = longsword;
+
+      window.club = club;
+      window.spikedClub = spikedClub;
+      window.flail = flail;
+      window.gada = gada;
+      window.flangedMace = flangedMace;
+      window.warHammer = warHammer;
 
       window.oddPlayer = oddPlayer;
       window.evenPlayer = evenPlayer;

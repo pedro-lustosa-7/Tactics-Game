@@ -36,7 +36,7 @@ Object.defineProperties( Gladius, {
       let attributes = weapon.content.stats.attributes;
 
       /// Atributos
-      attributes.current.health = 16;
+      attributes.current.health = 21;
       attributes.current.recovery = 7;
 
       // Atribuição de propriedades de 'content.stats.effectivity'

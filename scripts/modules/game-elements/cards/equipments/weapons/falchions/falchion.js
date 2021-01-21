@@ -36,7 +36,7 @@ Object.defineProperties( Falchion, {
       let attributes = weapon.content.stats.attributes;
 
       /// Atributos
-      attributes.current.health = 14;
+      attributes.current.health = 18;
       attributes.current.recovery = 8;
 
       // Atribuição de propriedades de 'content.stats.effectivity'

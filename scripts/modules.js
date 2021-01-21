@@ -174,6 +174,27 @@ export { MundaneBastardSword } from './modules/game-elements/cards/equipments/we
 export { Longsword } from './modules/game-elements/cards/equipments/weapons/longswords/longsword.js';
 export { MundaneLongsword } from './modules/game-elements/cards/equipments/weapons/longswords/mundanes/mundane-longsword.js';
 
+/////// Porretes
+export { Club } from './modules/game-elements/cards/equipments/weapons/clubs/club.js';
+export { MundaneClub } from './modules/game-elements/cards/equipments/weapons/clubs/mundanes/mundane-club.js';
+export { MundaneSpikedClub } from './modules/game-elements/cards/equipments/weapons/clubs/mundanes/mundane-spiked-club.js';
+
+/////// Maças Flangeadas
+export { FlangedMace } from './modules/game-elements/cards/equipments/weapons/flanged-maces/flanged-mace.js';
+export { MundaneFlangedMace } from './modules/game-elements/cards/equipments/weapons/flanged-maces/mundanes/mundane-flanged-mace.js';
+
+/////// Martelos de Guerra
+export { WarHammer } from './modules/game-elements/cards/equipments/weapons/war-hammers/war-hammer.js';
+export { MundaneWarHammer } from './modules/game-elements/cards/equipments/weapons/war-hammers/mundanes/mundane-war-hammer.js';
+
+/////// Gadas
+export { Gada } from './modules/game-elements/cards/equipments/weapons/gadas/gada.js';
+export { MundaneGada } from './modules/game-elements/cards/equipments/weapons/gadas/mundanes/mundane-gada.js';
+
+/////// Manguais
+export { Flail } from './modules/game-elements/cards/equipments/weapons/flais/flail.js';
+export { MundaneFlail } from './modules/game-elements/cards/equipments/weapons/flais/mundanes/mundane-flail.js';
+
 //// Lugares
 export { CardGrid } from './modules/game-elements/places/card-grid.js';
 export { CardSlot } from './modules/game-elements/places/card-slot.js';

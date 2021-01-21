@@ -36,7 +36,7 @@ Object.defineProperties( BastardSword, {
       let attributes = weapon.content.stats.attributes;
 
       /// Atributos
-      attributes.current.health = 22;
+      attributes.current.health = 32;
       attributes.current.recovery = 6;
 
       // Atribuição de propriedades de 'content.stats.effectivity'

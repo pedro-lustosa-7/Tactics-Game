@@ -27,7 +27,7 @@ export const MundaneGladius = function ( config ) {
   ///// Tamanho
   typeset.size = size;
 
-  ///// Status
+  ///// Condição
   typeset.status = status;
 
   // Superconstrutor
@@ -49,7 +49,7 @@ Object.defineProperties( MundaneGladius, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Gládio Mundana';
+      content.title = 'Gládio Mundano';
 
       /// Imagem
       content.image = 'card-front';

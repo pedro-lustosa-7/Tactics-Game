@@ -27,7 +27,7 @@ export const MundaneBastardSword = function ( config ) {
   ///// Tamanho
   typeset.size = size;
 
-  ///// Status
+  ///// Condição
   typeset.status = status;
 
   // Superconstrutor

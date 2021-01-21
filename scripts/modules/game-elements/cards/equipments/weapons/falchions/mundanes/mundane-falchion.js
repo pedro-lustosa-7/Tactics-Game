@@ -27,7 +27,7 @@ export const MundaneFalchion = function ( config ) {
   ///// Tamanho
   typeset.size = size;
 
-  ///// Status
+  ///// Condição
   typeset.status = status;
 
   // Superconstrutor
@@ -49,7 +49,7 @@ Object.defineProperties( MundaneFalchion, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Alfange Mundana';
+      content.title = 'Alfange Mundano';
 
       /// Imagem
       content.image = 'card-front';

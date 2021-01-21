@@ -22,44 +22,43 @@ Armas Mundanas:
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Espadas:                            ( Swords )
-  Gládio                              ( Gladius )             -> Cut | Thrust ( Perfurante )
-  Alfange                             ( Falchion )            -> Cut ( Cortante )
-  Espada Bastarda                     ( Bastard Sword )       -> Cut ( Cortante )
-  Montante                            ( Longsword )           -> Cut ( Cortante )
-Clavas:                             ( Clubs )
-  Porrete Liso                        ( Smooth Club )         -> Bash ( Concussivo )
-  Porrete Cravado                     ( Spiked Club )         -> Bash ( Concussivo & Perfurante )
-  Gada                                ( Gada )                -> Bash ( Concussivo )
-  Maça Flangeada                      ( Flanged Mace )        -> Bash ( Concussivo )
-  Martelo de Guerra                   ( War Hammer )          -> Bash ( Concussivo ) | Thrust ( Perfurante )
-  Mangual                             ( Flail )               -> Bash ( Concussivo & Perfurante )
+  Gládio                              ( Gladius )             -> Cut | Thrust ( Perfurante )                                          one-handed
+  Alfange                             ( Falchion )            -> Cut ( Cortante )                                                     one-handed
+  Espada Bastarda                     ( Bastard Sword )       -> Cut ( Cortante )                                                     multi-handed
+  Montante                            ( Longsword )           -> Cut ( Cortante )                                                     two-handed
+Clavas:                               ( Clubs )
+  Porrete Liso                        ( Smooth Club )         -> Bash ( Concussivo )                                                  one-handed
+  Porrete Cravado                     ( Spiked Club )         -> Bash ( Concussivo & Perfurante )                                     one-handed
+  Maça Flangeada                      ( Flanged Mace )        -> Bash ( Concussivo )                                                  one-handed
+  Martelo de Guerra                   ( War Hammer )          -> Bash ( Concussivo ) | Thrust ( Perfurante )                          multi-handed
+  Gada                                ( Gada )                -> Bash ( Concussivo )                                                  two-handed
+  Mangual                             ( Flail )               -> Bash ( Concussivo & Perfurante )                                     two-handed
 Machados:                           ( Axes )
-  Machado de Guerra                   ( Battle Axe )          -> Cut ( Cortante )
-  Bardiche                            ( Bardiche )            -> Cut ( Cortante )
-  Acha                                ( Pollaxe )             -> Cut ( Cortante ) | Thrust ( Perfurante )
+  Machado de Guerra                   ( Battle Axe )          -> Cut ( Cortante )                                                     one-handed
+  Acha                                ( Pollaxe )             -> Cut ( Cortante ) | Thrust ( Perfurante ) | Bash ( Concussivo )       multi-handed
+  Bardiche                            ( Bardiche )            -> Cut ( Cortante )                                                     two-handed
 Lanças:                             ( Spears )
-  Lança                               ( Spear )               -> Thrust ( Perfurante )
-  Ranseur                             ( Ranseur )             -> Thrust ( Perfurante )
-  Alabarda                            ( Halberd )             -> Thrust ( Perfurante ) | Cut ( Cortante )
-  Pique                               ( Pike )                -> Thrust ( Perfurante )
+  Lança                               ( Spear )               -> Thrust ( Perfurante )                                                multi-handed
+  Ranseur                             ( Ranseur )             -> Thrust ( Perfurante )                                                multi-handed
+  Alabarda                            ( Halberd )             -> Thrust ( Perfurante ) | Cut ( Cortante )                             two-handed
+  Pique                               ( Pike )                -> Thrust ( Perfurante )                                                two-handed
 Escudos:                            ( Shields )
-  Broquel                             ( Buckler )
-  Rodela                              ( Rondache )
-  Cetra                               ( Heater Shield )
-  Áspide                              ( Aspis )
-  Escutum                             ( Tower Shield )
+  Broquel                             ( Buckler )                                                                                     one-handed
+  Rodela                              ( Rondache )                                                                                    one-handed
+  Áspide                              ( Aspis )                                                                                       one-handed
+  Escutum                             ( Tower Shield )                                                                                one-handed
 Fundas:
-  Funda                               ( Sling )
+  Funda                               ( Sling )                                                                                       two-handed
 Arcos:
-  Arco curto                          ( Short Bow )
-  Arco longo                          ( Long Bow )
+  Arco curto                          ( Short Bow )                                                                                   two-handed
+  Arco longo                          ( Long Bow )                                                                                    two-handed
 Bestas:
-  Besta                               ( Crossbow )
+  Besta                               ( Crossbow )                                                                                    two-handed
 
 ---------------------------------------------------------------------------------------------------
 
 Humanos:
-  
+
 
 ---------------------------------------------------------------------------------------------------
 

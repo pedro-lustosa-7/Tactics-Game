@@ -36,7 +36,7 @@ Object.defineProperties( Longsword, {
       let attributes = weapon.content.stats.attributes;
 
       /// Atributos
-      attributes.current.health = 25;
+      attributes.current.health = 38;
       attributes.current.recovery = 6;
 
       // Atribuição de propriedades de 'content.stats.effectivity'

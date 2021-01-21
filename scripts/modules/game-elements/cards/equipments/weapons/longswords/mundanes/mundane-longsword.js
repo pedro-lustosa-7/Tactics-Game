@@ -27,11 +27,11 @@ export const MundaneLongsword = function ( config ) {
   ///// Tamanho
   typeset.size = size;
 
-  ///// Status
+  ///// Condição
   typeset.status = status;
 
   // Superconstrutor
-  m.BastardSword.call( this, config );
+  m.Longsword.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -49,13 +49,13 @@ Object.defineProperties( MundaneLongsword, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Montante Mundana';
+      content.title = 'Montante Mundano';
 
       /// Imagem
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Para um desafortunado sem armadura, poucas armas brancas são mais letais do que uma montante habilmente manejada.';
+      content.epigraph = 'Para um desafortunado sem armadura, poucas armas brancas são mais letais do que um montante habilmente manejado.';
     }
   }
 } );
