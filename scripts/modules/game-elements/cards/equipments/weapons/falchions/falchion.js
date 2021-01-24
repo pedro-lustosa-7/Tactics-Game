@@ -26,6 +26,9 @@ Object.defineProperties( Falchion, {
       /// Empunhadura
       typeset.wielding = 'one-handed';
 
+      /// Peso
+      typeset.weight = 'light';
+
       // Atribuição de propriedades de 'content.typeset.role'
       let role = typeset.role;
 
@@ -37,7 +40,6 @@ Object.defineProperties( Falchion, {
 
       /// Atributos
       attributes.current.health = 18;
-      attributes.current.recovery = 8;
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
@@ -45,18 +47,23 @@ Object.defineProperties( Falchion, {
       /// Ataques
       attacks.push( {
         name: 'cut',
+        modifier: 2,
         damage: {
           slashing: 3
         },
-        range: 'M2'
+        recovery: 5,
+        range: 'M1'
       } );
 
       /// Defesas
       defenses.push( {
-        name: 'block'
+        name: 'block',
+        modifier: 2,
+        recovery: 0
       }, {
         name: 'repel',
-        modifier: 1
+        modifier: 1,
+        recovery: 0
       } );
     }
   }

@@ -26,6 +26,9 @@ Object.defineProperties( Longsword, {
       /// Empunhadura
       typeset.wielding = 'two-handed';
 
+      /// Peso
+      typeset.weight = 'light';
+
       // Atribuição de propriedades de 'content.typeset.role'
       let role = typeset.role;
 
@@ -37,7 +40,6 @@ Object.defineProperties( Longsword, {
 
       /// Atributos
       attributes.current.health = 38;
-      attributes.current.recovery = 6;
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
@@ -45,19 +47,23 @@ Object.defineProperties( Longsword, {
       /// Ataques
       attacks.push( {
         name: 'cut',
+        modifier: 1,
         damage: {
-          slashing: 7
+          slashing: 6
         },
+        recovery: 3,
         range: 'M3'
       } );
 
       /// Defesas
       defenses.push( {
         name: 'block',
-        modifier: 2
+        modifier: 2,
+        recovery: 0
       }, {
         name: 'repel',
-        modifier: 1
+        modifier: 1,
+        recovery: 0
       } );
     }
   }

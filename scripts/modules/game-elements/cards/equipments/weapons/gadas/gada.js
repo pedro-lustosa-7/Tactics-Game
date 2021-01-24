@@ -26,6 +26,9 @@ Object.defineProperties( Gada, {
       /// Empunhadura
       typeset.wielding = 'two-handed';
 
+      /// Peso
+      typeset.weight = 'heavy';
+
       // Atribuição de propriedades de 'content.typeset.role'
       let role = typeset.role;
 
@@ -37,7 +40,6 @@ Object.defineProperties( Gada, {
 
       /// Atributos
       attributes.current.health = '40';
-      attributes.current.recovery = 3;
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
@@ -45,17 +47,23 @@ Object.defineProperties( Gada, {
       /// Ataques
       attacks.push( {
         name: 'bash',
+        modifier: 0,
         damage: {
           concussion: 5
         },
-        range: 'M3'
+        recovery: 0,
+        range: 'M2'
       } );
 
       /// Defesas
       defenses.push( {
-        name: 'block'
+        name: 'block',
+        modifier: -1,
+        recovery: 0
       }, {
-        name: 'repel'
+        name: 'repel',
+        modifier: -1,
+        recovery: 0
       } );
     }
   }

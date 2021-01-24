@@ -49,7 +49,7 @@ Object.defineProperties( MundaneGladius, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Gládio Mundano';
+      content.title = 'Gládio';
 
       /// Imagem
       content.image = 'card-front';

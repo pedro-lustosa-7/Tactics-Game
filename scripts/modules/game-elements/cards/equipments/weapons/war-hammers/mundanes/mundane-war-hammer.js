@@ -49,7 +49,7 @@ Object.defineProperties( MundaneWarHammer, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Martelo de Guerra Mundano';
+      content.title = 'Martelo de Guerra';
 
       /// Imagem
       content.image = 'card-front';

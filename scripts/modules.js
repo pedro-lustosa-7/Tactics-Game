@@ -195,6 +195,50 @@ export { MundaneGada } from './modules/game-elements/cards/equipments/weapons/ga
 export { Flail } from './modules/game-elements/cards/equipments/weapons/flais/flail.js';
 export { MundaneFlail } from './modules/game-elements/cards/equipments/weapons/flais/mundanes/mundane-flail.js';
 
+/////// Machados de Guerra
+export { BattleAxe } from './modules/game-elements/cards/equipments/weapons/battle-axes/battle-axe.js';
+export { MundaneBattleAxe } from './modules/game-elements/cards/equipments/weapons/battle-axes/mundanes/mundane-battle-axe.js';
+
+/////// Bardiches
+export { Bardiche } from './modules/game-elements/cards/equipments/weapons/bardiches/bardiche.js';
+export { MundaneBardiche } from './modules/game-elements/cards/equipments/weapons/bardiches/mundanes/mundane-bardiche.js';
+
+/////// Achas
+export { Pollaxe } from './modules/game-elements/cards/equipments/weapons/pollaxes/pollaxe.js';
+export { MundanePollaxe } from './modules/game-elements/cards/equipments/weapons/pollaxes/mundanes/mundane-pollaxe.js';
+
+/////// Lanças
+export { Spear } from './modules/game-elements/cards/equipments/weapons/spears/spear.js';
+export { MundaneSpear } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/mundane-spear.js';
+
+/////// Ranseurs
+export { Ranseur } from './modules/game-elements/cards/equipments/weapons/ranseurs/ranseur.js';
+export { MundaneRanseur } from './modules/game-elements/cards/equipments/weapons/ranseurs/mundanes/mundane-ranseur.js';
+
+/////// Alabardas
+export { Halberd } from './modules/game-elements/cards/equipments/weapons/halberds/halberd.js';
+export { MundaneHalberd } from './modules/game-elements/cards/equipments/weapons/halberds/mundanes/mundane-halberd.js';
+
+/////// Piques
+export { Pike } from './modules/game-elements/cards/equipments/weapons/pikes/pike.js';
+export { MundanePike } from './modules/game-elements/cards/equipments/weapons/pikes/mundanes/mundane-pike.js';
+
+/////// Broquéis
+export { Buckler } from './modules/game-elements/cards/equipments/weapons/bucklers/buckler.js';
+export { MundaneBuckler } from './modules/game-elements/cards/equipments/weapons/bucklers/mundanes/mundane-buckler.js';
+
+/////// Rodelas
+export { Rondache } from './modules/game-elements/cards/equipments/weapons/rondaches/rondache.js';
+export { MundaneRondache } from './modules/game-elements/cards/equipments/weapons/rondaches/mundanes/mundane-rondache.js';
+
+/////// Escutuns
+export { Scutum } from './modules/game-elements/cards/equipments/weapons/scutums/scutum.js';
+export { MundaneScutum } from './modules/game-elements/cards/equipments/weapons/scutums/mundanes/mundane-scutum.js';
+
+/////// Áspides
+export { Aspis } from './modules/game-elements/cards/equipments/weapons/aspis/aspis.js';
+export { MundaneAspis } from './modules/game-elements/cards/equipments/weapons/aspis/mundanes/mundane-aspis.js';
+
 //// Lugares
 export { CardGrid } from './modules/game-elements/places/card-grid.js';
 export { CardSlot } from './modules/game-elements/places/card-slot.js';

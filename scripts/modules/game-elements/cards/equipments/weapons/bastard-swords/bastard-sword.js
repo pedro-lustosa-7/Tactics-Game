@@ -26,6 +26,9 @@ Object.defineProperties( BastardSword, {
       /// Empunhadura
       typeset.wielding = 'multi-handed';
 
+      /// Peso
+      typeset.weight = 'light';
+
       // Atribuição de propriedades de 'content.typeset.role'
       let role = typeset.role;
 
@@ -37,7 +40,6 @@ Object.defineProperties( BastardSword, {
 
       /// Atributos
       attributes.current.health = 32;
-      attributes.current.recovery = 6;
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
@@ -45,19 +47,31 @@ Object.defineProperties( BastardSword, {
       /// Ataques
       attacks.push( {
         name: 'cut',
+        modifier: 1,
         damage: {
-          slashing: 6
+          slashing: 5
         },
-        range: 'M3'
+        recovery: 3,
+        range: 'M2'
+      }, {
+        name: 'thrust',
+        modifier: 0,
+        damage: {
+          piercing: 3
+        },
+        recovery: 4,
+        range: 'M2'
       } );
 
       /// Defesas
       defenses.push( {
         name: 'block',
-        modifier: 1
+        modifier: 2,
+        recovery: 0
       }, {
         name: 'repel',
-        modifier: 2
+        modifier: 1,
+        recovery: 0
       } );
     }
   }

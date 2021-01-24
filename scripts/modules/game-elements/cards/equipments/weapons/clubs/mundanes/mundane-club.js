@@ -49,13 +49,13 @@ Object.defineProperties( MundaneClub, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Porrete Liso Mundano';
+      content.title = 'Porrete Liso';
 
       /// Imagem
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Ainda que haja armas mais sofisticadas para cada situação de luta, em muitas um simples porrete pode bastar.';
+      content.epigraph = 'Ainda que haja armas mais sofisticadas para cada situação de luta, em muitas um simples porrete basta.';
     }
   }
 } );

@@ -49,7 +49,7 @@ Object.defineProperties( MundaneFalchion, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Alfange Mundano';
+      content.title = 'Alfange';
 
       /// Imagem
       content.image = 'card-front';

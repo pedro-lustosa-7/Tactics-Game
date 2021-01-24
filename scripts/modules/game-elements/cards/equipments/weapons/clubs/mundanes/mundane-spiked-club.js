@@ -49,7 +49,7 @@ Object.defineProperties( MundaneSpikedClub, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Porrete Cravado Mundano';
+      content.title = 'Porrete Cravado';
 
       /// Imagem
       content.image = 'card-front';

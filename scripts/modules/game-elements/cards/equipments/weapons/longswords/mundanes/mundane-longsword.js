@@ -49,7 +49,7 @@ Object.defineProperties( MundaneLongsword, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Montante Mundano';
+      content.title = 'Montante';
 
       /// Imagem
       content.image = 'card-front';

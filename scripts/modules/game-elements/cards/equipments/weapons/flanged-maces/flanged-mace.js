@@ -26,6 +26,9 @@ Object.defineProperties( FlangedMace, {
       /// Empunhadura
       typeset.wielding = 'one-handed';
 
+      /// Peso
+      typeset.weight = 'light';
+
       // Atribuição de propriedades de 'content.typeset.role'
       let role = typeset.role;
 
@@ -37,7 +40,6 @@ Object.defineProperties( FlangedMace, {
 
       /// Atributos
       attributes.current.health = '18';
-      attributes.current.recovery = 4;
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
@@ -45,17 +47,23 @@ Object.defineProperties( FlangedMace, {
       /// Ataques
       attacks.push( {
         name: 'bash',
+        modifier: 2,
         damage: {
           concussion: 3
         },
-        range: 'M2'
+        recovery: 2,
+        range: 'M1'
       } );
 
       /// Defesas
       defenses.push( {
-        name: 'block'
+        name: 'block',
+        modifier: 0,
+        recovery: 0
       }, {
-        name: 'repel'
+        name: 'repel',
+        modifier: 1,
+        recovery: 0
       } );
     }
   }

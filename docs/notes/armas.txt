@@ -21,39 +21,39 @@ Armas Mundanas:
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Espadas:                            ( Swords )
-  Gládio                              ( Gladius )             -> Cut | Thrust ( Perfurante )                                          one-handed
-  Alfange                             ( Falchion )            -> Cut ( Cortante )                                                     one-handed
-  Espada Bastarda                     ( Bastard Sword )       -> Cut ( Cortante )                                                     multi-handed
-  Montante                            ( Longsword )           -> Cut ( Cortante )                                                     two-handed
 Clavas:                               ( Clubs )
-  Porrete Liso                        ( Smooth Club )         -> Bash ( Concussivo )                                                  one-handed
-  Porrete Cravado                     ( Spiked Club )         -> Bash ( Concussivo & Perfurante )                                     one-handed
-  Maça Flangeada                      ( Flanged Mace )        -> Bash ( Concussivo )                                                  one-handed
-  Martelo de Guerra                   ( War Hammer )          -> Bash ( Concussivo ) | Thrust ( Perfurante )                          multi-handed
-  Gada                                ( Gada )                -> Bash ( Concussivo )                                                  two-handed
-  Mangual                             ( Flail )               -> Bash ( Concussivo & Perfurante )                                     two-handed
+  Porrete Liso                        ( Smooth Club )
+  Porrete Cravado                     ( Spiked Club )
+  Maça Flangeada                      ( Flanged Mace )  2.1 kg
+  Martelo de Guerra                   ( War Hammer )
+  Gada                                ( Gada )
+  Mangual                             ( Flail )
+Espadas:                            ( Swords )
+  Gládio                              ( Gladius )
+  Alfange                             ( Falchion )
+  Espada Bastarda                     ( Bastard Sword )
+  Montante                            ( Longsword )   1.5 kg
 Machados:                           ( Axes )
-  Machado de Guerra                   ( Battle Axe )          -> Cut ( Cortante )                                                     one-handed
-  Acha                                ( Pollaxe )             -> Cut ( Cortante ) | Thrust ( Perfurante ) | Bash ( Concussivo )       multi-handed
-  Bardiche                            ( Bardiche )            -> Cut ( Cortante )                                                     two-handed
+  Machado de Guerra                   ( Battle Axe )
+  Bardiche                            ( Bardiche )
+  Acha                                ( Pollaxe )      2.6kg
 Lanças:                             ( Spears )
-  Lança                               ( Spear )               -> Thrust ( Perfurante )                                                multi-handed
-  Ranseur                             ( Ranseur )             -> Thrust ( Perfurante )                                                multi-handed
-  Alabarda                            ( Halberd )             -> Thrust ( Perfurante ) | Cut ( Cortante )                             two-handed
-  Pique                               ( Pike )                -> Thrust ( Perfurante )                                                two-handed
+  Lança                               ( Spear )        1 ~ 2 kg
+  Rawcon                              ( Ranseur )
+  Alabarda                            ( Halberd )      3 ~ 4 kg
+  Pique                               ( Pike )         2.5 ~ 6 kg
 Escudos:                            ( Shields )
-  Broquel                             ( Buckler )                                                                                     one-handed
-  Rodela                              ( Rondache )                                                                                    one-handed
-  Áspide                              ( Aspis )                                                                                       one-handed
-  Escutum                             ( Tower Shield )                                                                                one-handed
+  Broquel                             ( Buckler )
+  Rodela                              ( Rondache )     4.14 kg
+  Escutum                             ( Scutum )       6 ~ 10 kg
+  Áspide                              ( Aspis )        7.3 kg
 Fundas:
-  Funda                               ( Sling )                                                                                       two-handed
+  Funda                               ( Sling )
 Arcos:
-  Arco curto                          ( Short Bow )                                                                                   two-handed
-  Arco longo                          ( Long Bow )                                                                                    two-handed
+  Arco curto                          ( Short Bow )
+  Arco longo                          ( Long Bow )
 Bestas:
-  Besta                               ( Crossbow )                                                                                    two-handed
+  Besta                               ( Crossbow )    3 kg
 
 ---------------------------------------------------------------------------------------------------
 

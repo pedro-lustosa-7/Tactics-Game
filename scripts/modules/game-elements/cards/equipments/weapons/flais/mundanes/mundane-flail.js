@@ -49,7 +49,7 @@ Object.defineProperties( MundaneFlail, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Mangual Mundano';
+      content.title = 'Mangual';
 
       /// Imagem
       content.image = 'card-front';

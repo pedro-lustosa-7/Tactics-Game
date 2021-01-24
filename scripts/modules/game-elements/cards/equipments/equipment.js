@@ -12,6 +12,7 @@ export const Equipment = function ( config ) {
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( [ 'weapon', 'armor', 'gear' ].includes( typeset.usage ) );
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
+    m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
     m.oAssert( [ 'normal', 'masterpiece', 'magical', 'artifact' ].includes( typeset.status ) );
   }
 
@@ -25,7 +26,7 @@ export const Equipment = function ( config ) {
   //// Tipagem
 
   ///// Raridade
-  typeset.rarity = typeset.rarity( this );
+  typeset.rarity = typeset.rarity();
 
   // Superconstrutor
   m.Card.call( this, config );
@@ -79,6 +80,9 @@ Object.defineProperties( Equipment, {
       /// Tamanho
       typeset.size = '';
 
+      /// Peso
+      typeset.weight = '';
+
       /// Ambiente
       typeset.environment = 'physical';
 
@@ -86,8 +90,8 @@ Object.defineProperties( Equipment, {
       typeset.activation = 'equippable';
 
       /// Raridade
-      typeset.rarity = function ( equipment ) {
-        switch( equipment.content.typeset.status ) {
+      typeset.rarity = function () {
+        switch( this.status ) {
           case 'normal':
             return 'common';
           case 'masterpiece':

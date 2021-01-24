@@ -26,6 +26,9 @@ Object.defineProperties( WarHammer, {
       /// Empunhadura
       typeset.wielding = 'multi-handed';
 
+      /// Peso
+      typeset.weight = 'light';
+
       // Atribuição de propriedades de 'content.typeset.role'
       let role = typeset.role;
 
@@ -36,8 +39,7 @@ Object.defineProperties( WarHammer, {
       let attributes = weapon.content.stats.attributes;
 
       /// Atributos
-      attributes.current.health = '22';
-      attributes.current.recovery = 4;
+      attributes.current.health = '20';
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
@@ -49,20 +51,27 @@ Object.defineProperties( WarHammer, {
         damage: {
           concussion: 4
         },
-        range: 'M2'
+        recovery: 1,
+        range: 'M1'
       }, {
         name: 'thrust',
+        modifier: 0,
         damage: {
           piercing: 2
         },
-        range: 'M2'
+        recovery: 0,
+        range: 'M1'
       } );
 
       /// Defesas
       defenses.push( {
-        name: 'block'
+        name: 'block',
+        modifier: -1,
+        recovery: 0
       }, {
-        name: 'repel'
+        name: 'repel',
+        modifier: 0,
+        recovery: 0
       } );
     }
   }

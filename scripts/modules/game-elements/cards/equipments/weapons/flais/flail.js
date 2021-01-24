@@ -26,6 +26,9 @@ Object.defineProperties( Flail, {
       /// Empunhadura
       typeset.wielding = 'two-handed';
 
+      /// Peso
+      typeset.weight = 'light';
+
       // Atribuição de propriedades de 'content.typeset.role'
       let role = typeset.role;
 
@@ -37,7 +40,6 @@ Object.defineProperties( Flail, {
 
       /// Atributos
       attributes.current.health = '15';
-      attributes.current.recovery = 8;
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
@@ -50,14 +52,19 @@ Object.defineProperties( Flail, {
           concussion: 2,
           piercing: 1
         },
+        recovery: 5,
         range: 'M4'
       } );
 
       /// Defesas
       defenses.push( {
-        name: 'block'
+        name: 'block',
+        modifier: 1,
+        recovery: 0
       }, {
-        name: 'repel'
+        name: 'repel',
+        modifier: 0,
+        recovery: 0
       } );
     }
   }

@@ -49,7 +49,7 @@ Object.defineProperties( MundaneBastardSword, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Espada Bastarda Mundana';
+      content.title = 'Espada Bastarda';
 
       /// Imagem
       content.image = 'card-front';

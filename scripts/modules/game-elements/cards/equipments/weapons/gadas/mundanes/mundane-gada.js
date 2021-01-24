@@ -49,7 +49,7 @@ Object.defineProperties( MundaneGada, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Gada Mundano';
+      content.title = 'Gada';
 
       /// Imagem
       content.image = 'card-front';

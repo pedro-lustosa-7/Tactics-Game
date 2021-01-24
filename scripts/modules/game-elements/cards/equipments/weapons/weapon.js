@@ -16,6 +16,12 @@ export const Weapon = function ( config ) {
       ].includes( typeset.role.name )
     );
     m.oAssert( [ 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
+    m.oAssert( stats.effectivity.attacks.every(
+      attack => [ 'name', 'modifier', 'damage', 'recovery', 'range' ].every( value => value in attack )
+    ) );
+    m.oAssert( stats.effectivity.defenses.every(
+      defense => [ 'name', 'modifier', 'recovery' ].every( value => value in defense )
+    ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -46,21 +52,25 @@ export const Weapon = function ( config ) {
   //// Estatísticas
   { let [ attributes, attacks ] = [ stats.attributes, stats.effectivity.attacks ],
         modifierMasterpiece = typeset.status == 'masterpiece' ? 1 : 0,
-        modifierSize = typeset.size == 'large' ? 2 : typeset.size == 'medium' ? 1 : 0;
+        modifierSize = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
     // Atributos
-    attributes.increase( 4 * modifierMasterpiece + 8 * modifierSize, 'health' );
-    attributes.increase( modifierMasterpiece, 'recovery' );
+    attributes.increase( 4 * modifierMasterpiece + 8 * ( modifierSize - 1 ), 'health' );
 
     // Efetividade
 
     /// Ataques
     for( let attack of attacks ) {
+      // Dano
       for( let damageType in attack.damage ) {
         let damageModifier = [ 'concussion', 'slashing', 'piercing' ].includes( damageType ) ? modifierMasterpiece : 0;
 
-        attack.damage[ damageType ] = ( attack.damage[ damageType ] + damageModifier ) * ( modifierSize + 1 );
+        attack.damage[ damageType ] = ( attack.damage[ damageType ] + damageModifier ) * modifierSize;
       }
+      // Recuperação
+      attack.recovery += modifierMasterpiece;
+
+      // Alcance
       attack.range = 'M' + ( Number( attack.range.slice( attack.range.search( /\d/ ) ) ) + modifierSize );
     }
   }
@@ -106,6 +116,9 @@ Object.defineProperties( Weapon, {
 
       /// Defesas
       effectivity.defenses = [];
+
+      /// Resistências
+      effectivity.resistances = {};
     }
   }
 } );

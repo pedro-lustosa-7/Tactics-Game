@@ -49,7 +49,7 @@ Object.defineProperties( MundaneFlangedMace, {
       let content = weapon.content;
 
       /// Título
-      content.title = 'Maça Flangeada Mundana';
+      content.title = 'Maça Flangeada';
 
       /// Imagem
       content.image = 'card-front';

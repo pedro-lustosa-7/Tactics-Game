@@ -185,6 +185,18 @@ Object.defineProperties( Being, {
 
       /// Ataque inicial
       attacks.base = [];
+
+      // Atribuição de propriedades de 'content.stats.effectivity.defenses'
+      let defenses = effectivity.defenses;
+
+      /// Defesa primária
+      defenses.primary = [];
+
+      /// Defesa secundária
+      defenses.secondary = [];
+
+      /// Esquiva
+      defenses.dodge = {};
     }
   }
 } );

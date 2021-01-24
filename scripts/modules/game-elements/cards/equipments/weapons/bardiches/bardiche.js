@@ -1,0 +1,76 @@
+// Módulos
+import * as m from '../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const Bardiche = function ( config ) {
+  // Superconstrutor
+  m.Weapon.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( Bardiche, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( weapon ) {
+      // Chama 'init' ascendente
+      m.Weapon.init( weapon );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Bardiche );
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = weapon.content.typeset;
+
+      /// Empunhadura
+      typeset.wielding = 'two-handed';
+
+      /// Peso
+      typeset.weight = 'medium';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = typeset.role;
+
+      /// Nome
+      role.name = 'axe';
+
+      // Atribuição de propriedades de 'content.stats.attributes'
+      let attributes = weapon.content.stats.attributes;
+
+      /// Atributos
+      attributes.current.health = 18;
+
+      // Atribuição de propriedades de 'content.stats.effectivity'
+      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
+
+      /// Ataques
+      attacks.push( {
+        name: 'cut',
+        modifier: 1,
+        damage: {
+          slashing: 7
+        },
+        recovery: 2,
+        range: 'M3'
+      } );
+
+      /// Defesas
+      defenses.push( {
+        name: 'block',
+        modifier: 1,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: 0,
+        recovery: 0
+      } );
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+Bardiche.prototype = Object.create( m.Weapon.prototype, {
+  // Construtor
+  constructor: { value: Bardiche }
+} );
