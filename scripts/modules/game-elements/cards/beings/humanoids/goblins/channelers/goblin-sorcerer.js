@@ -1,0 +1,128 @@
+// Módulos
+import * as m from '../../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const GoblinSorcerer = function ( config ) {
+  // Iniciação de propriedades
+  GoblinSorcerer.init( this );
+
+  // Identificadores
+  var level = config?.level ?? 2,
+      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+
+  var status =
+    ( function() {
+      switch( level ) {
+        case 1:
+          return 'novice';
+        case 2:
+          return 'disciple';
+        case 3:
+          return 'adept';
+        case 4:
+          return 'master';
+      }
+    } )();
+
+  // Validação
+  if( m.gameWindow.developmentEnv ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Nome
+  this.name = `${typeset.race}-${status}-${typeset.role.name}`;
+
+  /// Conteúdo
+
+  //// Título
+  content.title = `Feiticeiro ${ content.displayStatus( level ) }`;
+
+  //// Tipagem
+
+  ///// Experiência
+  { let experience = typeset.experience;
+
+    // Posição
+    experience.status = status;
+
+    // Nível
+    experience.level = level;
+  }
+
+  // Superconstrutor
+  m.Goblin.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+
+    // De canalizador
+    switch( typeset.experience.level ) {
+      case 1:
+        arcana.powth = 2;
+        break;
+      case 2:
+        arcana.metoth = 1;
+        arcana.enoth = -1;
+        arcana.powth = 2;
+        break;
+      case 3:
+        arcana.metoth = 1;
+        arcana.enoth = -1;
+        arcana.powth = 3;
+        break;
+      case 4:
+        arcana.metoth = 2;
+        arcana.enoth = -2;
+        arcana.powth = 3;
+    }
+
+    channeling.init();
+  }
+};
+
+/// Propriedades do construtor
+Object.defineProperties( GoblinSorcerer, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Goblin.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof GoblinSorcerer );
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Goblines canalizadores costumam comandar sua malta. A mortalidade entre eles, porém, é elevada, pois apenas um punhado conquista espaço em alguma posição cobiçada.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'sorcerer';
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = content.stats.combativeness;
+
+      /// Habilidade de canalização
+      combativeness.channeling = {};
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+GoblinSorcerer.prototype = Object.create( m.Goblin.prototype, {
+  // Construtor
+  constructor: { value: GoblinSorcerer }
+} );

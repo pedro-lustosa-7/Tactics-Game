@@ -10,7 +10,7 @@ export const attacher = {};
 Object.defineProperties( attacher, {
   // Vinculante do alvo
   attacher: {
-    value: undefined, writable: true, numerable: true
+    value: null, writable: true, numerable: true
   },
   // Vinculados do alvo
   attachments: {
@@ -45,7 +45,7 @@ Object.defineProperties( attacher, {
       if( targetIndex == -1 ) return false;
 
       // Desvinculamento
-      attachment.attacher = undefined;
+      attachment.attacher = null;
 
       return this.attachments[ attachmentType ].splice( targetIndex, 1 );
     },

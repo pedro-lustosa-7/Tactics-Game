@@ -21,26 +21,21 @@ Object.defineProperties( boardScreen, {
           } } ),
           oddPool = this.oddPool = new m.Pool( { owner: oddPlayer } ),
           evenPool = this.evenPool = new m.Pool( { owner: evenPlayer } ),
-          humanNoviceSorcerer = new m.HumanNoviceSorcerer( { owner: evenPlayer } ),
-          humanDiscipleSorcerer = new m.HumanDiscipleSorcerer( { owner: evenPlayer } ),
-          humanDiscipleSorcerer2 = new m.HumanDiscipleSorcerer( { owner: evenPlayer } ),
-          humanAdeptSorcerer = new m.HumanAdeptSorcerer( { owner: evenPlayer } ),
-          humanMasterSorcerer = new m.HumanMasterSorcerer( { owner: evenPlayer } ),
-          ogreNoviceWizard = new m.OgreNoviceWizard( { owner: oddPlayer } ),
-          ogreNoviceWizard2 = new m.OgreNoviceWizard( { owner: oddPlayer } ),
-          ogreDiscipleWizard = new m.OgreDiscipleWizard( { owner: oddPlayer } ),
-          ogreDiscipleWizard2 = new m.OgreDiscipleWizard( { owner: oddPlayer } ),
-          ogreAdeptWizard = new m.OgreAdeptWizard( { owner: oddPlayer } ),
-          ogreAdeptWizard2 = new m.OgreAdeptWizard( { owner: oddPlayer } ),
-          ogreMasterWizard = new m.OgreMasterWizard( { owner: oddPlayer } ),
-          ogreMasterWizard2 = new m.OgreMasterWizard( { owner: oddPlayer } ),
-          gnomeNoviceTheurgist = new m.GnomeNoviceTheurgist( { owner: evenPlayer } ),
-          gnomeNoviceTheurgist2 = new m.GnomeNoviceTheurgist( { owner: evenPlayer } ),
-          gnomeDiscipleTheurgist = new m.GnomeDiscipleTheurgist( { owner: evenPlayer } ),
-          gnomeAdeptTheurgist = new m.GnomeAdeptTheurgist( { owner: evenPlayer } ),
-          gnomeMasterTheurgist = new m.GnomeMasterTheurgist( { owner: evenPlayer } ),
-          gnomeNoviceWizard = new m.GnomeNoviceWizard( { owner: oddPlayer } ),
-          gnomeDiscipleWarlock = new m.GnomeDiscipleWarlock( { owner: oddPlayer } ),
+          humanNoviceTheurgist = new m.HumanTheurgist( { level: 1, owner: evenPlayer } ),
+          humanDiscipleTheurgist = new m.HumanTheurgist( { level: 2, owner: oddPlayer } ),
+          humanDiscipleTheurgist2 = new m.HumanTheurgist( { owner: evenPlayer } ),
+          humanAdeptTheurgist = new m.HumanTheurgist( { level: 3, owner: oddPlayer } ),
+          humanMasterTheurgist = new m.HumanTheurgist( { level: 4, owner: evenPlayer } ),
+          orcNoviceWarlock = new m.OrcWarlock( { level: 1, owner: evenPlayer } ),
+          orcDiscipleSorcerer = new m.OrcSorcerer( { level: 2, owner: oddPlayer } ),
+          elfDiscipleTheurgist = new m.ElfTheurgist( { owner: evenPlayer } ),
+          elfAdeptWizard = new m.ElfWizard( { level: 3, owner: oddPlayer } ),
+          halfingMasterTheurgist = new m.HalfingTheurgist( { level: 4, owner: evenPlayer } ),
+          halfingNoviceSorcerer = new m.HalfingSorcerer( { level: 1, owner: evenPlayer } ),
+          gnomeDiscipleTheurgist = new m.GnomeTheurgist( { level: 2, owner: oddPlayer } ),
+          gnomeDiscipleWarlock = new m.GnomeWarlock( { owner: evenPlayer } ),
+          ogreAdeptWizard = new m.OgreWizard( { level: 3, owner: oddPlayer } ),
+          goblinMasterSorcerer = new m.GoblinSorcerer( { level: 4, owner: evenPlayer } ),
           gladius = new m.MundaneGladius( { owner: evenPlayer } ),
           gladius2 = new m.MundaneGladius( { owner: oddPlayer, status: 'masterpiece' } ),
           gladius3 = new m.MundaneGladius( { owner: oddPlayer, status: 'normal', size: 'large' } ),
@@ -77,71 +72,28 @@ Object.defineProperties( boardScreen, {
       evenPool.position.set( m.app.screen.width - ( evenPool.width ), m.app.screen.height * .5 - evenPool.height * .5 );
 
       // Inclusão dos ambientes
-      field.put( ogreNoviceWizard, 'A1' );
-      field.put( ogreNoviceWizard2, 'B1' );
-      field.put( ogreDiscipleWizard, 'A2' );
-      field.put( ogreAdeptWizard, 'A3' );
-      field.put( ogreMasterWizard, 'A4' );
+      field.put( humanNoviceTheurgist, 'A1' );
+      field.put( humanDiscipleTheurgist, 'B1' );
+      field.put( humanDiscipleTheurgist2, 'B2' );
+      oddPool.put( humanAdeptTheurgist );
+      evenPool.put( humanMasterTheurgist, 'reserve' );
 
-      field.put( humanNoviceSorcerer, 'A1' );
-      field.put( humanDiscipleSorcerer, 'A2' );
-      field.put( humanAdeptSorcerer, 'A3' );
-      field.put( humanMasterSorcerer, 'A4' );
-
-      field.put( gnomeNoviceTheurgist, 'B3' );
-      field.put( gnomeNoviceTheurgist2, 'B4' );
-      evenPool.put( gnomeDiscipleTheurgist );
-      evenPool.put( gnomeAdeptTheurgist );
-      evenPool.put( gnomeMasterTheurgist );
-
-      oddPool.put( gnomeNoviceWizard, 'table' );
-      oddPool.put( gnomeDiscipleWarlock, 'reserve' );
 
       this.addChild( field, oddPool, evenPool );
 
       // Depuração
-      window.ogreNoviceWizard = ogreNoviceWizard;
-      window.ogreNoviceWizard2 = ogreNoviceWizard2;
-      window.ogreDiscipleWizard = ogreDiscipleWizard;
-      window.ogreDiscipleWizard2 = ogreDiscipleWizard2;
-      window.ogreAdeptWizard = ogreAdeptWizard;
-      window.ogreAdeptWizard2 = ogreAdeptWizard2;
-      window.ogreMasterWizard = ogreMasterWizard;
-      window.ogreMasterWizard2 = ogreMasterWizard2;
-
-      window.humanNoviceSorcerer = humanNoviceSorcerer;
-      window.humanDiscipleSorcerer = humanDiscipleSorcerer;
-      window.humanDiscipleSorcerer2 = humanDiscipleSorcerer2;
-      window.humanAdeptSorcerer = humanAdeptSorcerer;
-      window.humanMasterSorcerer = humanMasterSorcerer;
-
-      window.gnomeNoviceTheurgist = gnomeNoviceTheurgist;
-      window.gnomeNoviceTheurgist2 = gnomeNoviceTheurgist2;
-      window.gnomeDiscipleTheurgist = gnomeDiscipleTheurgist;
-      window.gnomeAdeptTheurgist = gnomeAdeptTheurgist;
-      window.gnomeMasterTheurgist = gnomeMasterTheurgist;
+      window.oddPlayer = oddPlayer;
+      window.evenPlayer = evenPlayer;
 
       window.field = field;
       window.oddPool = oddPool;
       window.evenPool = evenPool;
 
-      window.gladius = gladius;
-      window.gladius2 = gladius2;
-      window.gladius3 = gladius3;
-      window.gladius4 = gladius4;
-      window.falchion = falchion;
-      window.bastardSword = bastardSword;
-      window.longsword = longsword;
-
-      window.club = club;
-      window.spikedClub = spikedClub;
-      window.flail = flail;
-      window.gada = gada;
-      window.flangedMace = flangedMace;
-      window.warHammer = warHammer;
-
-      window.oddPlayer = oddPlayer;
-      window.evenPlayer = evenPlayer;
+      window.humanNoviceTheurgist = humanNoviceTheurgist;
+      window.humanDiscipleTheurgist = humanDiscipleTheurgist;
+      window.humanDiscipleTheurgist2 = humanDiscipleTheurgist2;
+      window.humanAdeptTheurgist = humanAdeptTheurgist;
+      window.humanMasterTheurgist = humanMasterTheurgist;
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

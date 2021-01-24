@@ -16,7 +16,6 @@ export const Humanoid = function ( config ) {
         'theurgist', 'warlock', 'wizard', 'sorcerer'
       ].includes( typeset.role.name )
     );
-    m.oAssert( [ 'rookie', 'novice', 'regular', 'disciple', 'veteran', 'adept', 'elite', 'master' ].includes( typeset.experience.status ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -24,7 +23,7 @@ export const Humanoid = function ( config ) {
   /// Conteúdo
 
   //// Tipagem
-  { let [ role, experience ] = [ typeset.role, typeset.experience ];
+  { let role = typeset.role;
 
     // Tipo do cargo
     role.type =
@@ -44,25 +43,6 @@ export const Humanoid = function ( config ) {
           case 'wizard':
           case 'sorcerer':
             return 'magical';
-        }
-      } )();
-
-    // Nível de experiência
-    if( !experience.level ) experience.level =
-      ( function () {
-        switch( experience.status ) {
-          case 'rookie':
-          case 'novice':
-            return 1;
-          case 'regular':
-          case 'disciple':
-            return 2;
-          case 'veteran':
-          case 'adept':
-            return 3;
-          case 'elite':
-          case 'master':
-            return 4;
         }
       } )();
   }
@@ -156,7 +136,7 @@ Object.defineProperties( Humanoid, {
 
       // Atribuição de propriedades iniciais
 
-      /// Equipa humanóide
+      /// Equipa humanoide
       humanoid.equip = function ( equipment ) {
         // Validação
         if( m.gameWindow.developmentEnv ) {
@@ -192,7 +172,7 @@ Object.defineProperties( Humanoid, {
         return equipment;
       };
 
-      /// Desequipa humanóide
+      /// Desequipa humanoide
       humanoid.unequip = function ( equipment ) {
         // Validação
         if( m.gameWindow.developmentEnv ) {
@@ -213,8 +193,25 @@ Object.defineProperties( Humanoid, {
         return equipment;
       };
 
+      // Atribuição de propriedades de 'content'
+      let content = humanoid.content;
+
+      /// Exibe o cargo do humanoide em formato para renderização
+      content.displayStatus = function ( level ) {
+        switch( level ) {
+          case 1:
+            return this.stats.combativeness.channeling ? 'Noviço' : 'Recruta';
+          case 2:
+            return this.stats.combativeness.channeling ? 'Discípulo' : 'Regular';
+          case 3:
+            return this.stats.combativeness.channeling ? 'Adepto' : 'Veterano';
+          case 4:
+            return this.stats.combativeness.channeling ? 'Mestre' : 'Elite';
+        }
+      }
+
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = humanoid.content.typeset;
+      let typeset = content.typeset;
 
       /// Cargo
       typeset.role = {};
@@ -223,7 +220,7 @@ Object.defineProperties( Humanoid, {
       typeset.experience = {};
 
       // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = humanoid.content.stats.combativeness;
+      let combativeness = content.stats.combativeness;
 
       /// Habilidade de luta
       combativeness.fighting = {};
