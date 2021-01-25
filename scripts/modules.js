@@ -182,6 +182,22 @@ export { MundaneScutum } from './modules/game-elements/cards/equipments/weapons/
 export { Aspis } from './modules/game-elements/cards/equipments/weapons/aspis/aspis.js';
 export { MundaneAspis } from './modules/game-elements/cards/equipments/weapons/aspis/mundanes/mundane-aspis.js';
 
+/////// Fundas
+export { Sling } from './modules/game-elements/cards/equipments/weapons/slings/sling.js';
+export { MundaneSling } from './modules/game-elements/cards/equipments/weapons/slings/mundanes/mundane-sling.js';
+
+/////// Arcos curtos
+export { Shortbow } from './modules/game-elements/cards/equipments/weapons/shortbows/shortbow.js';
+export { MundaneShortbow } from './modules/game-elements/cards/equipments/weapons/shortbows/mundanes/mundane-shortbow.js';
+
+/////// Arcos longos
+export { Longbow } from './modules/game-elements/cards/equipments/weapons/longbows/longbow.js';
+export { MundaneLongbow } from './modules/game-elements/cards/equipments/weapons/longbows/mundanes/mundane-longbow.js';
+
+/////// Bestas
+export { Crossbow } from './modules/game-elements/cards/equipments/weapons/crossbows/crossbow.js';
+export { MundaneCrossbow } from './modules/game-elements/cards/equipments/weapons/crossbows/mundanes/mundane-crossbow.js';
+
 //// Lugares
 export { CardGrid } from './modules/game-elements/places/card-grid.js';
 export { CardSlot } from './modules/game-elements/places/card-slot.js';

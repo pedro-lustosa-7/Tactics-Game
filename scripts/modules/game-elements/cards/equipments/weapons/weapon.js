@@ -50,7 +50,7 @@ export const Weapon = function ( config ) {
   }
 
   //// Estatísticas
-  { let [ attributes, attacks ] = [ stats.attributes, stats.effectivity.attacks ],
+  { let [ attributes, attacks, defenses ] = [ stats.attributes, stats.effectivity.attacks, stats.effectivity.defenses ],
         modifierMasterpiece = typeset.status == 'masterpiece' ? 1 : 0,
         modifierSize = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
@@ -71,8 +71,12 @@ export const Weapon = function ( config ) {
       attack.recovery += modifierMasterpiece;
 
       // Alcance
-      attack.range = 'M' + ( Number( attack.range.slice( attack.range.search( /\d/ ) ) ) + modifierSize );
+      let digitIndex = attack.range.search( /\d/ );
+      attack.range = attack.range.slice( 0, digitIndex ) + ( Number( attack.range.slice( digitIndex ) ) + modifierSize );
     }
+
+    /// Defesas
+    if( modifierMasterpiece ) for( let defense of defenses ) defense.recovery += modifierMasterpiece;
   }
 
   // Superconstrutor

@@ -546,20 +546,15 @@
             O tipo de <keyword>tamanho</keyword> é aplicável a cartas de ambiente físico cujo tipo primitivo seja comandante, criatura ou equipamento.
           </sentence>
           <sentence>
-            Há <data name="size-type-options-amount">5</data> opções:
+            Há <data name="size-type-options-amount">3</data> opções:
           </sentence>
           <list name="size-type-options-list">
-            <item>Mínimo.</item>
             <item>Pequeno.</item>
             <item>Médio.</item>
             <item>Grande.</item>
-            <item>Enorme.</item>
           </list>
           <sentence>
             O tamanho influencia, sobretudo, a combatividade: cartas de tamanho maior têm mais dano e resistência, mas menos defesa ante cartas menores.
-          </sentence>
-          <sentence>
-            As opções válidas por tipo são: Para comandantes e criaturas, todas; para equipamentos, pequeno, médio e grande.
           </sentence>
           <sentence>
             Na omissão do tamanho de uma carta:
@@ -614,8 +609,8 @@
           </sentence>
           <list name="weight-type-options-list">
             <item>Leve.</item>
+            <item>Médio.</item>
             <item>Pesado.</item>
-            <item>Massivo.</item>
           </list>
           <sentence>
             O peso determina, sobretudo, a mobilidade máxima de seu alvo: quanto maior o peso, menos esquivo é o alvo.
@@ -989,7 +984,7 @@
             O <keyword>escopo distante</keyword> indica que a área afetável do alcance é graduada para casas do campo.
           </sentence>
           <sentence>
-            Suas opções são de R1 a R4, em que a extensão aponta as casas mais distantes que podem ser afetadas, através de um deslocamento horizontal ou vertical da em que estiver a carta com o alcance para uma quantidade de casas igual ao número da extensão.
+            Suas opções são de R0 a R5, em que a extensão aponta as casas mais distantes que podem ser afetadas, através de um deslocamento horizontal ou vertical da em que estiver a carta com o alcance para uma quantidade de casas igual ao número da extensão.
           </sentence>
           <sentence>
             Esse deslocamento pode ilimitadamente alterar sua direção para outra válida durante seu curso.
@@ -998,10 +993,13 @@
             A casa de referência para iniciar o deslocamento de uma magia é a de seu canalizador.
           </sentence>
           <sentence>
-            O <keyword>escopo próximo</keyword> indica que a área afetável do alcance equivale sempre à de R1, pelo que varia apenas seu tamanho.
+            Em adição, a divisória conta como uma casa, e seu alvo é, caso exista, a zona de engajamento da coluna em que se estiver.
           </sentence>
           <sentence>
-            Suas opções são de M1 a M3.
+            O <keyword>escopo próximo</keyword> indica que a área afetável do alcance equivale sempre à de R0, pelo que varia apenas seu tamanho.
+          </sentence>
+          <sentence>
+            Suas opções são de M0 a M8.
           </sentence>
           <sentence>
             O <keyword>escopo nulo</keyword> representa a inexistência de um alcance, e não tem extensão.

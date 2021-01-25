@@ -49,6 +49,8 @@ Object.defineProperties( boardScreen, {
           gada = new m.MundaneGada( { owner: oddPlayer, status: 'masterpiece', size: 'large' } ),
           flangedMace = new m.MundaneFlangedMace( { owner: oddPlayer } ),
           warHammer = new m.MundaneWarHammer( { owner: evenPlayer } ),
+          sling = new m.MundaneSling( { owner: evenPlayer } ),
+          crossbow = new m.MundaneCrossbow( { owner: oddPlayer } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -94,6 +96,11 @@ Object.defineProperties( boardScreen, {
       window.humanDiscipleTheurgist2 = humanDiscipleTheurgist2;
       window.humanAdeptTheurgist = humanAdeptTheurgist;
       window.humanMasterTheurgist = humanMasterTheurgist;
+
+      window.sling = sling;
+      window.crossbow = crossbow;
+      window.gladius = gladius;
+      window.gada = gada;
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
