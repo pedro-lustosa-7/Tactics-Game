@@ -41,38 +41,39 @@ Object.defineProperties( Shortbow, {
       /// Atributos
       attributes.current.health = 10;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'shoot',
-        modifier: 0,
-        damage: {
-          piercing: 1
-        },
-        recovery: 5,
-        range: 'R0'
-      }, {
-        name: 'bash',
-        modifier: 0,
-        damage: {
-          concussion: 1
-        },
-        recovery: 0,
-        range: 'M0'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: -1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: -1,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'shoot',
+          modifier: 0,
+          damage: {
+            piercing: 1
+          },
+          recovery: 5,
+          range: 'R0'
+        }, {
+          name: 'bash',
+          modifier: 0,
+          damage: {
+            concussion: 1
+          },
+          recovery: 0,
+          range: 'M0'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: -1,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: -1,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

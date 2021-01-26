@@ -28,7 +28,7 @@ Object.defineProperties( channeler, {
       // Identificadores
       var [ arcana, mana, totalMana ] = [ this.arcana, this.mana, 0 ];
 
-      // Determinação do mana base
+      // Determinação do mana original
       for( let arcanaName in arcana ) {
         mana.base[ arcanaName ] = mana.current[ arcanaName ] = Math.abs( arcana[ arcanaName ] ) * 4;
         totalMana = Math.max( totalMana, mana.base[ arcanaName ] );

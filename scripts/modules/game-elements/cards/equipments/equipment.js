@@ -36,12 +36,17 @@ export const Equipment = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let attributes = stats.attributes;
+  { let [ attributes, effectivity ] = [ stats.attributes, stats.effectivity ];
 
     // Atributos
 
-    /// Definição dos atributos de base da carta
-    for( let attribute in attributes.current ) attributes.base[ attribute ] = attributes.current[ attribute ];
+    /// Definição dos atributos originais da carta
+    Object.oAssign( attributes.base, attributes.current );
+
+    // Efetividade
+
+    /// Definição da efetividade original da carta
+    Object.oAssign( effectivity.base, effectivity.current );
   }
 }
 
@@ -114,6 +119,15 @@ Object.defineProperties( Equipment, {
 
       // Atribuição de propriedades de 'content.stats.attributes'
       Object.oAssign( stats.attributes, m.attributes );
+
+      // Atribuição de propriedades de 'content.stats.effectivity'
+      let effectivity = stats.effectivity;
+
+      /// Original
+      effectivity.base = {};
+
+      /// Atual
+      effectivity.current = {};
     }
   }
 } );

@@ -8,7 +8,7 @@ export const attributes = {};
 
 /// Propriedades iniciais
 Object.defineProperties( attributes, {
-  // Atributos iniciais
+  // Atributos originais
   base: {
     value: {}, writable: true, enumerable: true
   },
@@ -54,7 +54,7 @@ Object.defineProperties( attributes, {
     },
     writable: true, enumerable: true
   },
-  // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor base
+  // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor original
   restore: {
     value: function ( amount, attribute = 'health' ) {
       // Validação
@@ -64,7 +64,7 @@ Object.defineProperties( attributes, {
         m.oAssert( Number.isInteger( amount ) );
       }
 
-      // Retorna valor base do atributo caso valor atual seja igual a ele ou maior
+      // Retorna valor original do atributo caso valor atual seja igual a ele ou maior
       if( this.current[ attribute ] >= this.base[ attribute ] ) return this.base[ attribute ];
 
       // Retorna valor atual do atributo após o aumento
@@ -87,7 +87,7 @@ Object.defineProperties( attributes, {
     },
     writable: true, enumerable: true
   },
-  // Redefine valor atual de atributo para seu valor base
+  // Redefine valor atual de atributo para seu valor original
   reset: {
     value: function ( ...attributes ) {
       // Por padrão, aplica a função a todos os atributos atuais

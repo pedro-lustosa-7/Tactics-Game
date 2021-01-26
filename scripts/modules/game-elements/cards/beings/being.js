@@ -6,7 +6,7 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Being = function ( config ) {
   // Identificadores
-  var [ content, typeset ] = [ this.content, this.content.typeset ];
+  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
@@ -28,6 +28,15 @@ export const Being = function ( config ) {
   //// Tipagem
   for( let keyName of [ 'environment', 'size', 'activation', 'rarity' ] )
     if( typeof typeset[ keyName ] == 'function' ) typeset[ keyName ] = typeset[ keyName ]( this );
+
+  //// Estatísticas
+  { let effectivity = stats.effectivity;
+
+    // Efetividade
+
+    /// Primária
+    Object.oAssign( effectivity.primary, effectivity.base );
+  }
 
   // Superconstrutor
   m.Card.call( this, config );
@@ -165,38 +174,14 @@ Object.defineProperties( Being, {
       // Atribuição de propriedades de 'content.stats.effectivity'
       let effectivity = stats.effectivity;
 
-      /// Ataques
-      effectivity.attacks = {};
+      /// Primária
+      effectivity.primary = {};
 
-      /// Defesas
-      effectivity.defenses = {};
+      /// Secundária
+      effectivity.secondary = {};
 
-      /// Resistências
-      effectivity.resistances = {};
-
-      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
-      let attacks = effectivity.attacks;
-
-      /// Ataque primário
-      attacks.primary = [];
-
-      /// Ataque secundário
-      attacks.secondary = [];
-
-      /// Ataque inicial
-      attacks.base = [];
-
-      // Atribuição de propriedades de 'content.stats.effectivity.defenses'
-      let defenses = effectivity.defenses;
-
-      /// Defesa primária
-      defenses.primary = [];
-
-      /// Defesa secundária
-      defenses.secondary = [];
-
-      /// Esquiva
-      defenses.dodge = {};
+      /// Original
+      effectivity.base = {};
     }
   }
 } );

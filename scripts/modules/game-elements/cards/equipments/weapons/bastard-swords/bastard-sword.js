@@ -41,38 +41,39 @@ Object.defineProperties( BastardSword, {
       /// Atributos
       attributes.current.health = 32;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'cut',
-        modifier: 1,
-        damage: {
-          slashing: 5
-        },
-        recovery: 3,
-        range: 'M2'
-      }, {
-        name: 'thrust',
-        modifier: 0,
-        damage: {
-          piercing: 3
-        },
-        recovery: 4,
-        range: 'M2'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: 2,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: 1,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'cut',
+          modifier: 1,
+          damage: {
+            slashing: 5
+          },
+          recovery: 3,
+          range: 'M2'
+        }, {
+          name: 'thrust',
+          modifier: 0,
+          damage: {
+            piercing: 3
+          },
+          recovery: 4,
+          range: 'M2'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: 2,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: 1,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

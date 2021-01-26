@@ -41,30 +41,31 @@ Object.defineProperties( Gada, {
       /// Atributos
       attributes.current.health = '40';
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'bash',
-        modifier: 0,
-        damage: {
-          concussion: 5
-        },
-        recovery: 0,
-        range: 'M2'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: -1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: -1,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'bash',
+          modifier: 0,
+          damage: {
+            concussion: 5
+          },
+          recovery: 0,
+          range: 'M2'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: -1,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: -1,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

@@ -41,34 +41,35 @@ Object.defineProperties( Buckler, {
       /// Atributos
       attributes.current.health = 18;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'bash',
-        modifier: -1,
-        damage: {
-          concussion: 1
-        },
-        recovery: 4,
-        range: 'M0'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: 1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: 1,
-        recovery: 0
-      }, {
-        name: 'cover',
-        modifier: -3,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'bash',
+          modifier: -1,
+          damage: {
+            concussion: 1
+          },
+          recovery: 4,
+          range: 'M0'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: 1,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: 1,
+          recovery: 0
+        }, {
+          name: 'cover',
+          modifier: -3,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

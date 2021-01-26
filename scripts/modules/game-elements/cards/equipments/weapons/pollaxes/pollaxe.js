@@ -41,46 +41,47 @@ Object.defineProperties( Pollaxe, {
       /// Atributos
       attributes.current.health = 21;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'cut',
-        modifier: 0,
-        damage: {
-          slashing: 4
-        },
-        recovery: 3,
-        range: 'M3'
-      }, {
-        name: 'thrust',
-        modifier: 0,
-        damage: {
-          piercing: 3
-        },
-        recovery: 3,
-        range: 'M3'
-      }, {
-        name: 'bash',
-        modifier: 0,
-        damage: {
-          concussion: 3
-        },
-        recovery: 3,
-        range: 'M3'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: 1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: 0,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'cut',
+          modifier: 0,
+          damage: {
+            slashing: 4
+          },
+          recovery: 3,
+          range: 'M3'
+        }, {
+          name: 'thrust',
+          modifier: 0,
+          damage: {
+            piercing: 3
+          },
+          recovery: 3,
+          range: 'M3'
+        }, {
+          name: 'bash',
+          modifier: 0,
+          damage: {
+            concussion: 3
+          },
+          recovery: 3,
+          range: 'M3'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: 1,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: 0,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

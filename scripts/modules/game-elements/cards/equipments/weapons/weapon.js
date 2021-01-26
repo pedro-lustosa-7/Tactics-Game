@@ -16,10 +16,10 @@ export const Weapon = function ( config ) {
       ].includes( typeset.role.name )
     );
     m.oAssert( [ 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
-    m.oAssert( stats.effectivity.attacks.every(
+    m.oAssert( stats.effectivity.current.attacks.every(
       attack => [ 'name', 'modifier', 'damage', 'recovery', 'range' ].every( value => value in attack )
     ) );
-    m.oAssert( stats.effectivity.defenses.every(
+    m.oAssert( stats.effectivity.current.defenses.every(
       defense => [ 'name', 'modifier', 'recovery' ].every( value => value in defense )
     ) );
   }
@@ -50,7 +50,7 @@ export const Weapon = function ( config ) {
   }
 
   //// Estatísticas
-  { let [ attributes, attacks, defenses ] = [ stats.attributes, stats.effectivity.attacks, stats.effectivity.defenses ],
+  { let [ attributes, attacks, defenses ] = [ stats.attributes, stats.effectivity.current.attacks, stats.effectivity.current.defenses ],
         modifierMasterpiece = typeset.status == 'masterpiece' ? 1 : 0,
         modifierSize = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
@@ -111,18 +111,6 @@ Object.defineProperties( Weapon, {
 
       /// Vigência
       typeset.availability = 'dynamic';
-
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let effectivity = weapon.content.stats.effectivity;
-
-      /// Ataques
-      effectivity.attacks = [];
-
-      /// Defesas
-      effectivity.defenses = [];
-
-      /// Resistências
-      effectivity.resistances = {};
     }
   }
 } );

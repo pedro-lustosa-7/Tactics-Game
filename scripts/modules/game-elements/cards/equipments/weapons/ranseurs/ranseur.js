@@ -41,30 +41,31 @@ Object.defineProperties( Ranseur, {
       /// Atributos
       attributes.current.health = 21;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'thrust',
-        modifier: 0,
-        damage: {
-          piercing: 4
-        },
-        recovery: 4,
-        range: 'M4'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: 2,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: 1,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'thrust',
+          modifier: 0,
+          damage: {
+            piercing: 4
+          },
+          recovery: 4,
+          range: 'M4'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: 2,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: 1,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

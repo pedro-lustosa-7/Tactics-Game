@@ -41,30 +41,31 @@ Object.defineProperties( Falchion, {
       /// Atributos
       attributes.current.health = 18;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'cut',
-        modifier: 2,
-        damage: {
-          slashing: 3
-        },
-        recovery: 5,
-        range: 'M1'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: 2,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: 1,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'cut',
+          modifier: 2,
+          damage: {
+            slashing: 3
+          },
+          recovery: 5,
+          range: 'M1'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: 2,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: 1,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

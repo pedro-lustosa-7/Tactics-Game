@@ -41,38 +41,39 @@ Object.defineProperties( Halberd, {
       /// Atributos
       attributes.current.health = 24;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'thrust',
-        modifier: 0,
-        damage: {
-          piercing: 4
-        },
-        recovery: 3,
-        range: 'M4'
-      }, {
-        name: 'cut',
-        modifier: 1,
-        damage: {
-          slashing: 4
-        },
-        recovery: 3,
-        range: 'M4'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: 0,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: 0,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'thrust',
+          modifier: 0,
+          damage: {
+            piercing: 4
+          },
+          recovery: 3,
+          range: 'M4'
+        }, {
+          name: 'cut',
+          modifier: 1,
+          damage: {
+            slashing: 4
+          },
+          recovery: 3,
+          range: 'M4'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: 0,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: 0,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

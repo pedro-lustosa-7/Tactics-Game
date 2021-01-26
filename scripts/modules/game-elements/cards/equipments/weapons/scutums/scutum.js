@@ -41,34 +41,35 @@ Object.defineProperties( Scutum, {
       /// Atributos
       attributes.current.health = 20;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'bash',
-        modifier: 0,
-        damage: {
-          concussion: 2
-        },
-        recovery: 2,
-        range: 'M0'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: 3,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: 3,
-        recovery: 0
-      }, {
-        name: 'cover',
-        modifier: 3,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'bash',
+          modifier: 0,
+          damage: {
+            concussion: 2
+          },
+          recovery: 2,
+          range: 'M0'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: 3,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: 3,
+          recovery: 0
+        }, {
+          name: 'cover',
+          modifier: 3,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

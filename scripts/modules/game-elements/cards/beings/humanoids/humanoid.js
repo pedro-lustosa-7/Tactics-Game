@@ -48,7 +48,7 @@ export const Humanoid = function ( config ) {
   }
 
   //// Estatísticas
-  { let [ roleType, combativeness, effectivity ] = [ typeset.role.type, stats.combativeness, stats.effectivity ];
+  { let [ roleType, combativeness ] = [ typeset.role.type, stats.combativeness ];
 
     // Atributos
     switch( typeset.experience.level ) {
@@ -112,11 +112,6 @@ export const Humanoid = function ( config ) {
 
     /// De canalizador
     if( combativeness.channeling ) Object.oAssign( combativeness.channeling, m.channeler );
-
-    // Efetividade
-
-    /// Ataque primário
-    effectivity.attacks.primary = effectivity.attacks.base.slice();
   }
 
   // Superconstrutor
@@ -138,12 +133,19 @@ Object.defineProperties( Humanoid, {
 
       /// Equipa humanoide
       humanoid.equip = function ( equipment ) {
+        // Identificadores
+        var equipmentWeight = equipment.content.typeset.weight,
+            modifierWeight = equipmentWeight == 'heavy' ? 2 : equipmentWeight == 'medium' ? 1 : 0;
+
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( equipment instanceof m.Equipment );
           m.oAssert( this.owner == equipment.owner );
           m.oAssert( this.isAt( m.Field ) );
         }
+
+        // Apenas equipa vinculante se sua contagem de peso permitir
+        if( this.content.weightScore + modifierWeight > 5 ) return false;
 
         if( equipment instanceof m.Weapon ) {
           // Apenas equipa armas cujo tamanho corresponde com o do alvo
@@ -153,20 +155,23 @@ Object.defineProperties( Humanoid, {
           let equippedWeapons = [];
 
           for( let attachmentType in this.attachments ) {
-            equippedWeapons.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Weapon ) );
+            equippedWeapons = equippedWeapons.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Weapon ) );
           }
 
           if( equippedWeapons.length >= 3 ) return false;
         }
 
-        // Desvincula equipamento de vinculante atual, se existente
-        equipment.attacher?.detach( equipment );
-
-        // Ativa equipamento
-        equipment.activity = 'active';
+        // Desequipa equipamento de vinculante atual, se existente
+        equipment.attacher?.unequip( equipment );
 
         // Vincula equipamento a novo vinculante
         this.attach( equipment );
+
+        // Adiciona peso do equipamento à contagem de peso de seu vinculante
+        this.content.weightScore += modifierWeight;
+
+        // Ativa equipamento
+        equipment.activity = 'active';
 
         // Retorna equipamento vinculado
         return equipment;
@@ -174,6 +179,10 @@ Object.defineProperties( Humanoid, {
 
       /// Desequipa humanoide
       humanoid.unequip = function ( equipment ) {
+        // Identificadores
+        var equipmentWeight = equipment.content.typeset.weight,
+            modifierWeight = equipmentWeight == 'heavy' ? 2 : equipmentWeight == 'medium' ? 1 : 0;
+
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( equipment instanceof m.Equipment );
@@ -183,11 +192,11 @@ Object.defineProperties( Humanoid, {
         // Desvincula equipamento
         if( !this.detach( equipment ) ) return false;
 
+        // Retira peso do equipamento da contagem de peso de seu vinculante
+        this.content.weightScore -= modifierWeight;
+
         // Alheia equipamento
         equipment.activity = 'unlinked';
-
-        // Atualiza posição de equipamento em sua ala
-        this.owner.pool.put( equipment );
 
         // Retorna equipamento desvinculado
         return equipment;
@@ -195,6 +204,9 @@ Object.defineProperties( Humanoid, {
 
       // Atribuição de propriedades de 'content'
       let content = humanoid.content;
+
+      /// Contagem de peso
+      content.weightScore = 0;
 
       /// Exibe o cargo do humanoide em formato para renderização
       content.displayStatus = function ( level ) {

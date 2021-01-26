@@ -41,30 +41,31 @@ Object.defineProperties( Bardiche, {
       /// Atributos
       attributes.current.health = 18;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'cut',
-        modifier: 1,
-        damage: {
-          slashing: 7
-        },
-        recovery: 2,
-        range: 'M3'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: 1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: 0,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'cut',
+          modifier: 1,
+          damage: {
+            slashing: 7
+          },
+          recovery: 2,
+          range: 'M3'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: 1,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: 0,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

@@ -41,38 +41,39 @@ Object.defineProperties( WarHammer, {
       /// Atributos
       attributes.current.health = '20';
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'bash',
-        modifier: 1,
-        damage: {
-          concussion: 4
-        },
-        recovery: 1,
-        range: 'M1'
-      }, {
-        name: 'thrust',
-        modifier: 0,
-        damage: {
-          piercing: 2
-        },
-        recovery: 0,
-        range: 'M1'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: -1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: 0,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'bash',
+          modifier: 1,
+          damage: {
+            concussion: 4
+          },
+          recovery: 1,
+          range: 'M1'
+        }, {
+          name: 'thrust',
+          modifier: 0,
+          damage: {
+            piercing: 2
+          },
+          recovery: 0,
+          range: 'M1'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: -1,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: 0,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

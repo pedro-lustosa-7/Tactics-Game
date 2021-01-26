@@ -41,19 +41,23 @@ Object.defineProperties( Sling, {
       /// Atributos
       attributes.current.health = 1;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'shoot',
-        modifier: 0,
-        damage: {
-          concussion: 2
-        },
-        recovery: 4,
-        range: 'R1'
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'shoot',
+          modifier: 0,
+          damage: {
+            concussion: 2
+          },
+          recovery: 4,
+          range: 'R1'
+        } ],
+        // Defesas
+        defenses: [],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

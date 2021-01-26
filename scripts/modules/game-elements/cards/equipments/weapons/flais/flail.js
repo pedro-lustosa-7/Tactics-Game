@@ -41,31 +41,32 @@ Object.defineProperties( Flail, {
       /// Atributos
       attributes.current.health = '15';
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'bash',
-        modifier: -2,
-        damage: {
-          concussion: 2,
-          piercing: 1
-        },
-        recovery: 5,
-        range: 'M4'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: 1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: 0,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'bash',
+          modifier: -2,
+          damage: {
+            concussion: 2,
+            piercing: 1
+          },
+          recovery: 5,
+          range: 'M4'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: 1,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: 0,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

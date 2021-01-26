@@ -46,7 +46,10 @@ Object.defineProperties( boardScreen, {
           club = new m.MundaneClub( { owner: oddPlayer } ),
           spikedClub = new m.MundaneSpikedClub( { owner: evenPlayer } ),
           flail = new m.MundaneFlail( { owner: evenPlayer, size: 'small' } ),
-          gada = new m.MundaneGada( { owner: oddPlayer, status: 'masterpiece', size: 'large' } ),
+          gada = new m.MundaneGada( { owner: oddPlayer, status: 'masterpiece' } ),
+          pike = new m.MundanePike( { owner: oddPlayer, status: 'masterpiece' } ),
+          pike2 = new m.MundanePike( { owner: oddPlayer } ),
+          halberd = new m.MundaneHalberd( { owner: oddPlayer, status: 'masterpiece' } ),
           flangedMace = new m.MundaneFlangedMace( { owner: oddPlayer } ),
           warHammer = new m.MundaneWarHammer( { owner: evenPlayer } ),
           sling = new m.MundaneSling( { owner: evenPlayer } ),
@@ -100,7 +103,13 @@ Object.defineProperties( boardScreen, {
       window.sling = sling;
       window.crossbow = crossbow;
       window.gladius = gladius;
+      window.gladius2 = gladius2;
       window.gada = gada;
+      window.pike = pike;
+      window.pike2 = pike2;
+      window.halberd = halberd;
+      window.club = club;
+      window.spikedClub = spikedClub;
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

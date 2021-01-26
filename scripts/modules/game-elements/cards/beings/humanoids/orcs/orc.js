@@ -37,8 +37,8 @@ export const Orc = function ( config ) {
       }
     }
 
-    /// Definição dos atributos de base da carta
-    for( let attribute in attributes.current ) attributes.base[ attribute ] = attributes.current[ attribute ];
+    /// Definição dos atributos originais da carta
+    Object.oAssign( attributes.base, attributes.current );
 
     // Combatividade
 
@@ -74,17 +74,27 @@ Object.defineProperties( Orc, {
       attributes.current.agility = 4;
       attributes.current.will = 4;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
-      let attacks = orc.content.stats.effectivity.attacks;
-
-      /// Ataque inicial
-      attacks.base = [ {
-        name: 'unarmed',
-        damage: {
-          concussion: 3
-        },
-        range: 'M2'
-      } ];
+      // Atribuição de propriedades de 'content.stats.effectivity.base'
+      orc.content.stats.effectivity.base = {
+        // Ataques
+        attacks: [ {
+          name: 'bash',
+          modifier: 0,
+          damage: {
+            concussion: 3
+          },
+          recovery: 3,
+          range: 'M2'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'dodge',
+          modifier: 0,
+          recovery: 3,
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );

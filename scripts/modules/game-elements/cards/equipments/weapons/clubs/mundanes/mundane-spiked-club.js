@@ -57,8 +57,8 @@ Object.defineProperties( MundaneSpikedClub, {
       /// Epígrafe
       content.epigraph = 'Quando em dúvida se um simples porrete resolverá um engajamento, povos rústicos costumam adicionar cravas a ele.';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.attacks'
-      let attacks = weapon.content.stats.effectivity.attacks;
+      // Atribuição de propriedades de 'content.stats.effectivity.current.attacks'
+      let attacks = weapon.content.stats.effectivity.current.attacks;
 
       /// Ataques
       attacks.find( attack => attack.name == 'bash' ).damage.piercing = 1;

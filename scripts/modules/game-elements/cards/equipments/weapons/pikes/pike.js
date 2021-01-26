@@ -41,30 +41,31 @@ Object.defineProperties( Pike, {
       /// Atributos
       attributes.current.health = 15;
 
-      // Atribuição de propriedades de 'content.stats.effectivity'
-      let [ attacks, defenses ] = [ weapon.content.stats.effectivity.attacks, weapon.content.stats.effectivity.defenses ];
-
-      /// Ataques
-      attacks.push( {
-        name: 'thrust',
-        modifier: -1,
-        damage: {
-          piercing: 5
-        },
-        recovery: 2,
-        range: 'M5'
-      } );
-
-      /// Defesas
-      defenses.push( {
-        name: 'block',
-        modifier: -1,
-        recovery: 0
-      }, {
-        name: 'repel',
-        modifier: -1,
-        recovery: 0
-      } );
+      // Atribuição de propriedades de 'content.stats.effectivity.current'
+      weapon.content.stats.effectivity.current = {
+        // Ataques
+        attacks: [ {
+          name: 'thrust',
+          modifier: -1,
+          damage: {
+            piercing: 5
+          },
+          recovery: 2,
+          range: 'M5'
+        } ],
+        // Defesas
+        defenses: [ {
+          name: 'block',
+          modifier: -1,
+          recovery: 0
+        }, {
+          name: 'repel',
+          modifier: -1,
+          recovery: 0
+        } ],
+        // Resistências
+        resistances: {}
+      }
     }
   }
 } );
