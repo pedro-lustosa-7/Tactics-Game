@@ -94,6 +94,77 @@ Object.defineProperties( Weapon, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Weapon );
 
+      // Atribuição de propriedades iniciais
+
+      /// Ativa efeito de arma
+      weapon.use = function( rank = 'primary' ) {
+        // Identificadores
+        var [ attacher, hands, attacherEffectivity ] = [ this.attacher, this.attacher.content.hands, this.attacher.content.stats.effectivity ],
+            [ wielding, weaponEffectivity ] = [ this.content.typeset.wielding, this.content.stats.effectivity.current ],
+            modifierWielding = wielding == 'two-handed' ? 2 : 1;
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( this.activity == 'active' );
+          m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
+        }
+
+        // Não ativa efeito caso ele já esteja ativado
+        if( attacherEffectivity.primary.source == this ) return false;
+
+        // Libera mãos para ativação do efeito da arma
+        attacherEffectivity[ rank ].source?.disuse();
+        if( hands.available - modifierWielding < 0 ) attacherEffectivity.primary.source.disuse();
+
+        // Reajusta efetividade alvo para primária caso não exista nenhum equipamento lá
+        if( !attacherEffectivity.primary.source ) rank = 'primary';
+
+        // Reajusta posição de equipamento ainda usado por alvo para que ele não seja sobrescrito pelo novo
+        if( rank == 'primary' && attacherEffectivity.primary.source ) {
+          attacherEffectivity.secondary = attacherEffectivity.primary;
+        }
+
+        // Adiciona arma à efetividade do vinculante
+        attacherEffectivity[ rank ] = Object.assign( {}, weaponEffectivity );
+        attacherEffectivity[ rank ].source = this;
+
+        // Define efetividade natural de vinculante como sua secundária, se esta não existir
+        if( !attacherEffectivity.secondary.attacks ) attacherEffectivity.secondary = Object.assign( {}, attacherEffectivity.natural.current );
+
+        // Atualiza mãos disponíveis do vinculante
+        hands.available -= modifierWielding;
+
+        // Retorna efetividade do vinculante
+        return attacherEffectivity;
+      }
+
+      /// Desativa efeito de arma
+      weapon.disuse = function() {
+        // Identificadores
+        var [ attacher, hands, attacherEffectivity ] = [ this.attacher, this.attacher.content.hands, this.attacher.content.stats.effectivity ],
+            wielding = this.content.typeset.wielding,
+            modifierWielding = wielding == 'two-handed' ? 2 : 1,
+            rank = Object.keys( attacherEffectivity ).find( value => attacherEffectivity[ value ].source == this );
+
+        // Remove arma de efetividade do vinculante, ou interrompe execução da função caso ela não esteja em uso
+        switch( rank ) {
+          case 'primary':
+            attacherEffectivity.primary = attacherEffectivity.secondary;
+            attacherEffectivity.secondary = {};
+            break;
+          case 'secondary':
+            attacherEffectivity.secondary = Object.assign( {}, attacherEffectivity.natural.current );
+          default:
+            return false;
+        }
+
+        // Atualiza mãos disponíveis do vinculante
+        hands.available += modifierWielding;
+
+        // Retorna efetividade do vinculante
+        return attacherEffectivity;
+      }
+
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;
 

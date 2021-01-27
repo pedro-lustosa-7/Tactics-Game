@@ -73,11 +73,11 @@ Object.defineProperties( Elf, {
       attributes.current.agility = 7;
       attributes.current.will = 10;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.base'
-      elf.content.stats.effectivity.base = {
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      elf.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
-          name: 'bash',
+          name: 'unarmed',
           modifier: 0,
           damage: {
             concussion: 2

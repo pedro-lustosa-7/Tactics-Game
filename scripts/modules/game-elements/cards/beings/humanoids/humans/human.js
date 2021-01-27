@@ -73,11 +73,11 @@ Object.defineProperties( Human, {
       attributes.current.agility = 5;
       attributes.current.will = 5;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.base'
-      human.content.stats.effectivity.base = {
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      human.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
-          name: 'bash',
+          name: 'unarmed',
           modifier: 0,
           damage: {
             concussion: 2

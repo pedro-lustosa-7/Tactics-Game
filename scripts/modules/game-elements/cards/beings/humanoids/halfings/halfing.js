@@ -72,11 +72,11 @@ Object.defineProperties( Halfing, {
       attributes.current.agility = 8;
       attributes.current.will = 4;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.base'
-      halfing.content.stats.effectivity.base = {
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      halfing.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
-          name: 'bash',
+          name: 'unarmed',
           modifier: 0,
           damage: {
             concussion: 1

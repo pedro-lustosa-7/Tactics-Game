@@ -71,11 +71,11 @@ Object.defineProperties( Dwarf, {
       attributes.current.agility = 4;
       attributes.current.will = 7;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.base'
-      dwarf.content.stats.effectivity.base = {
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      dwarf.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
-          name: 'bash',
+          name: 'unarmed',
           modifier: 0,
           damage: {
             concussion: 2

@@ -110,6 +110,7 @@ Object.defineProperties( boardScreen, {
       window.halberd = halberd;
       window.club = club;
       window.spikedClub = spikedClub;
+      window.flangedMace = flangedMace;
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

@@ -76,11 +76,11 @@ Object.defineProperties( Goblin, {
       attributes.current.agility = 6;
       attributes.current.will = 3;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.base'
-      goblin.content.stats.effectivity.base = {
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      goblin.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
-          name: 'bash',
+          name: 'unarmed',
           modifier: 0,
           damage: {
             concussion: 1

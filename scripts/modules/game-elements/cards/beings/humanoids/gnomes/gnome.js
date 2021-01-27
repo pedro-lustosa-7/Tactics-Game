@@ -89,11 +89,11 @@ Object.defineProperties( Gnome, {
       /// Habilidade de canalização
       combativeness.channeling = {};
 
-      // Atribuição de propriedades de 'content.stats.effectivity.base'
-      gnome.content.stats.effectivity.base = {
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      gnome.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
-          name: 'bash',
+          name: 'unarmed',
           modifier: 0,
           damage: {
             concussion: 1

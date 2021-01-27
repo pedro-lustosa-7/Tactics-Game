@@ -74,11 +74,11 @@ Object.defineProperties( Orc, {
       attributes.current.agility = 4;
       attributes.current.will = 4;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.base'
-      orc.content.stats.effectivity.base = {
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      orc.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
-          name: 'bash',
+          name: 'unarmed',
           modifier: 0,
           damage: {
             concussion: 3

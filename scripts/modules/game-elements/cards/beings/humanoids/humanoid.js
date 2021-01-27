@@ -205,6 +205,9 @@ Object.defineProperties( Humanoid, {
       // Atribuição de propriedades de 'content'
       let content = humanoid.content;
 
+      /// Mãos
+      content.hands = {};
+
       /// Contagem de peso
       content.weightScore = 0;
 
@@ -221,6 +224,15 @@ Object.defineProperties( Humanoid, {
             return this.stats.combativeness.channeling ? 'Mestre' : 'Elite';
         }
       }
+
+      // Atribuição de propriedades de 'content.hands'
+      let hands = content.hands;
+
+      /// Totais
+      hands.total = 2;
+
+      /// Disponíveis
+      hands.available = hands.total;
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

@@ -35,7 +35,10 @@ export const Being = function ( config ) {
     // Efetividade
 
     /// Primária
-    Object.oAssign( effectivity.primary, effectivity.base );
+    Object.assign( effectivity.primary, effectivity.natural.current );
+
+    /// Natural
+    Object.oAssign( effectivity.natural.base, effectivity.natural.current );
   }
 
   // Superconstrutor
@@ -180,8 +183,17 @@ Object.defineProperties( Being, {
       /// Secundária
       effectivity.secondary = {};
 
+      /// Natural
+      effectivity.natural = {};
+
+      // Atribuição de propriedades de 'content.stats.effectivity.natural'
+      let natural = effectivity.natural;
+
       /// Original
-      effectivity.base = {};
+      natural.base = {};
+
+      /// Atual
+      natural.current = {};
     }
   }
 } );

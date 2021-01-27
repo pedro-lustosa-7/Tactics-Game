@@ -73,11 +73,11 @@ Object.defineProperties( Ogre, {
       attributes.current.agility = 2;
       attributes.current.will = 5;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.base'
-      ogre.content.stats.effectivity.base = {
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      ogre.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
-          name: 'bash',
+          name: 'unarmed',
           modifier: 0,
           damage: {
             concussion: 3
