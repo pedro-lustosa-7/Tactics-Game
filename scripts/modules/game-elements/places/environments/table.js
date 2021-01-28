@@ -5,6 +5,9 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const Table = function ( config ) {
+  // Iniciação de propriedades
+  Table.init( this );
+
   // Identificadores
   var [ name, pool ] = [ config.name, config.pool ];
 
@@ -33,7 +36,7 @@ export const Table = function ( config ) {
   this.addChild( grid );
 }
 
-/// Propriedades iniciais
+/// Propriedades do construtor
 Object.defineProperties( Table, {
   // Nome
   name: {
@@ -66,21 +69,32 @@ Object.defineProperties( Table, {
   // Espaçamento vertical entre casas
   slotMarginY: {
     value: 10, enumerable: true
+  },
+  // Iniciação de propriedades
+  init: {
+    value: function ( table ) {
+      // Chama 'init' ascendente
+      m.Environment.init( table );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( table instanceof Table );
+
+      // Atribuição de propriedades iniciais
+
+      /// Dono
+      table.owner = undefined;
+
+      /// Paridade
+      table.parity = '';
+
+      /// Grade
+      table.grid = undefined;
+    }
   }
 } );
 
 /// Propriedades do protótipo
-Object.oCreate( Table, m.Environment, {
-  // Dono
-  owner: {
-    value: undefined, writable: true, enumerable: true
-  },
-  // Paridade
-  parity: {
-    value: '', writable: true, enumerable: true
-  },
-  // Grade
-  grid: {
-    value: undefined, writable: true, enumerable: true
-  }
+Table.prototype = Object.create( m.Environment.prototype, {
+  // Construtor
+  constructor: { value: Table }
 } );

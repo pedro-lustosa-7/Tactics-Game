@@ -9,14 +9,24 @@ export const Environment = function ( config ) {
   PIXI.Container.call( this );
 }
 
+/// Propriedades do construtor
+Object.defineProperties( Environment, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( environment ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( environment instanceof Environment );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      environment.name = '';
+    }
+  }
+} );
+
 /// Propriedades do protótipo
 Environment.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
-  constructor: {
-    value: Environment
-  },
-  // Nome
-  name: {
-    value: '', writable: true, enumerable: true
-  }
+  constructor: { value: Environment }
 } );

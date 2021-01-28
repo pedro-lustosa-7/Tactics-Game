@@ -5,6 +5,9 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const Field = function ( config ) {
+  // Iniciação de propriedades
+  Field.init( this );
+
   // Identificadores
   var [ name, owners ] = [ config.name, config.owners ];
 
@@ -22,7 +25,6 @@ export const Field = function ( config ) {
   this.name = name || 'field';
 
   /// Plano de fundo
-  this.background = this.background();
   this.addChild( this.background );
 
   /// Grades
@@ -53,7 +55,7 @@ export const Field = function ( config ) {
   boundary.y = this.height * .5 - boundary.height * .5;
 }
 
-/// Propriedades iniciais
+/// Propriedades do construtor
 Object.defineProperties( Field, {
   // Nome
   name: {
@@ -90,92 +92,99 @@ Object.defineProperties( Field, {
   // Espaçamento vertical entre casas
   slotMarginY: {
     value: 15, enumerable: true
+  },
+  // Iniciação de propriedades
+  init: {
+    value: function ( field ) {
+      // Chama 'init' ascendente
+      m.Environment.init( field );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( field instanceof Field );
+
+      // Atribuição de propriedades iniciais
+
+      /// Plano de fundo
+      field.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-field' ] );
+
+      /// Grades
+      field.grids = {};
+
+      /// Divisória
+      field.boundary = undefined;
+
+      /// Coloca carta no ambiente
+      field.put = function ( card, slotName ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( card instanceof m.Being );
+          m.oAssert( typeof slotName == 'string' && slotName.length == 2 );
+        }
+
+        // Casa alvo
+        var slot = this.grids[ card.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
+
+        // Não coloca carta caso outra já exista na casa alvo
+        if( slot.card ) return false;
+
+        // Prepara carta para ser retirada do rol, caso ela esteja lá
+        var pool = card.isAt( m.Pool );
+        if( pool ) pool.withdraw( card );
+
+        // Adapta o tamanho da carta para o da casa
+        for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
+
+        // Sempre exibe o título e subtítulo da carta
+        for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = true;
+
+        // Desvincula carta de casa, caso esta seja uma vinculante
+        if( card.slot?.attachments ) card.slot.detach( card );
+
+        // Remove referência à carta em sua casa antiga
+        if( card.slot ) card.slot.card = null;
+
+        // Captura relação entre carta e sua nova casa
+        [ card.slot, slot.card ] = [ slot, card ];
+
+        // Ativa carta
+        card.activity = 'active';
+
+        // Vincula carta à casa
+        slot.attach( card );
+
+        // Inseri carta na casa
+        return slot.addChild( card );
+      };
+
+      /// Retira carta do ambiente
+      field.withdraw = function ( card ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
+
+        // Não executa função caso carta não esteja no campo
+        if( !card.isAt( m.Field ) ) return false;
+
+        // Retira carta da casa
+        card.slot.removeChild( card );
+
+        // Desvincula carta da casa
+        card.slot.detach( card );
+
+        // Alheia carta
+        card.activity = 'unlinked';
+
+        // Remove relação entre carta e sua nova casa
+        card.slot = card.slot.card = null;
+
+        // Retorna carta retirada
+        return card;
+      }
+    }
   }
 } );
 
 /// Propriedades do protótipo
-Object.oCreate( Field, m.Environment, {
-  // Plano de fundo
-  background: {
-    value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-field' ] ), writable: true, enumerable: true
-  },
-  // Grades
-  grids: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Divisória
-  boundary: {
-    value: undefined, writable: true, enumerable: true
-  },
-  // Coloca carta no ambiente
-  put: {
-    value: function ( card, slotName ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) {
-        m.oAssert( card instanceof m.Being );
-        m.oAssert( typeof slotName == 'string' && slotName.length == 2 );
-      }
-
-      // Casa alvo
-      var slot = this.grids[ card.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
-
-      // Não coloca carta caso outra já exista na casa alvo
-      if( slot.card ) return false;
-
-      // Prepara carta para ser retirada do rol, caso ela esteja lá
-      var pool = card.isAt( m.Pool );
-      if( pool ) pool.withdraw( card );
-
-      // Adapta o tamanho da carta para o da casa
-      for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
-
-      // Sempre exibe o título e subtítulo da carta
-      for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = true;
-
-      // Desvincula carta de casa, caso esta seja uma vinculante
-      if( card.slot?.attachments ) card.slot.detach( card );
-
-      // Remove referência à carta em sua casa antiga
-      if( card.slot ) card.slot.card = null;
-
-      // Captura relação entre carta e sua nova casa
-      [ card.slot, slot.card ] = [ slot, card ];
-
-      // Ativa carta
-      card.activity = 'active';
-
-      // Vincula carta à casa
-      slot.attach( card );
-
-      // Inseri carta na casa
-      return slot.addChild( card );
-    },
-    enumerable: true
-  },
-  // Retira carta do ambiente
-  withdraw: {
-    value: function ( card ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
-
-      // Não executa função caso carta não esteja no campo
-      if( !card.isAt( m.Field ) ) return false;
-
-      // Retira carta da casa
-      card.slot.removeChild( card );
-
-      // Desvincula carta da casa
-      card.slot.detach( card );
-
-      // Alheia carta
-      card.activity = 'unlinked';
-
-      // Remove relação entre carta e sua nova casa
-      card.slot = card.slot.card = null;
-
-      // Retorna carta retirada
-      return card;
-    },
-    enumerable: true
-  }
+Field.prototype = Object.create( m.Environment.prototype, {
+  // Construtor
+  constructor: { value: Field }
 } );

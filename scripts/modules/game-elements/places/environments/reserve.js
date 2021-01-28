@@ -5,6 +5,9 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const Reserve = function ( config ) {
+  // Iniciação de propriedades
+  Reserve.init( this );
+
   // Identificadores
   var [ name, pool ] = [ config.name, config.pool ];
 
@@ -33,7 +36,7 @@ export const Reserve = function ( config ) {
   this.addChild( grid );
 }
 
-/// Propriedades iniciais
+/// Propriedades do construtor
 Object.defineProperties( Reserve, {
   // Nome
   name: {
@@ -66,21 +69,32 @@ Object.defineProperties( Reserve, {
   // Espaçamento vertical entre casas
   slotMarginY: {
     value: 10, enumerable: true
+  },
+  // Iniciação de propriedades
+  init: {
+    value: function ( reserve ) {
+      // Chama 'init' ascendente
+      m.Environment.init( reserve );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( reserve instanceof Reserve );
+
+      // Atribuição de propriedades iniciais
+
+      /// Dono
+      reserve.owner = undefined;
+
+      /// Paridade
+      reserve.parity = '';
+
+      /// Grade
+      reserve.grid = undefined;
+    }
   }
 } );
 
 /// Propriedades do protótipo
-Object.oCreate( Reserve, m.Environment, {
-  // Dono
-  owner: {
-    value: undefined, writable: true, enumerable: true
-  },
-  // Paridade
-  parity: {
-    value: '', writable: true, enumerable: true
-  },
-  // Grade
-  grid: {
-    value: undefined, writable: true, enumerable: true
-  }
+Reserve.prototype = Object.create( m.Environment.prototype, {
+  // Construtor
+  constructor: { value: Reserve }
 } );

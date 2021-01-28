@@ -131,6 +131,21 @@ Object.defineProperties( Humanoid, {
 
       // Atribuição de propriedades iniciais
 
+      /// Mãos
+      humanoid.hands = {};
+
+      /// Contagem de peso
+      humanoid.weightScore = 0;
+
+      // Atribuição de propriedades de 'hands'
+      let hands = humanoid.hands;
+
+      /// Totais
+      hands.total = 2;
+
+      /// Disponíveis
+      hands.available = hands.total;
+
       /// Equipa humanoide
       humanoid.equip = function ( equipment ) {
         // Identificadores
@@ -145,7 +160,7 @@ Object.defineProperties( Humanoid, {
         }
 
         // Apenas equipa vinculante se sua contagem de peso permitir
-        if( this.content.weightScore + modifierWeight > 5 ) return false;
+        if( this.weightScore + modifierWeight > 5 ) return false;
 
         if( equipment instanceof m.Weapon ) {
           // Apenas equipa armas cujo tamanho corresponde com o do alvo
@@ -168,7 +183,7 @@ Object.defineProperties( Humanoid, {
         this.attach( equipment );
 
         // Adiciona peso do equipamento à contagem de peso de seu vinculante
-        this.content.weightScore += modifierWeight;
+        this.weightScore += modifierWeight;
 
         // Ativa equipamento
         equipment.activity = 'active';
@@ -193,7 +208,7 @@ Object.defineProperties( Humanoid, {
         if( !this.detach( equipment ) ) return false;
 
         // Retira peso do equipamento da contagem de peso de seu vinculante
-        this.content.weightScore -= modifierWeight;
+        this.weightScore -= modifierWeight;
 
         // Alheia equipamento
         equipment.activity = 'unlinked';
@@ -204,12 +219,6 @@ Object.defineProperties( Humanoid, {
 
       // Atribuição de propriedades de 'content'
       let content = humanoid.content;
-
-      /// Mãos
-      content.hands = {};
-
-      /// Contagem de peso
-      content.weightScore = 0;
 
       /// Exibe o cargo do humanoide em formato para renderização
       content.displayStatus = function ( level ) {
@@ -224,15 +233,6 @@ Object.defineProperties( Humanoid, {
             return this.stats.combativeness.channeling ? 'Mestre' : 'Elite';
         }
       }
-
-      // Atribuição de propriedades de 'content.hands'
-      let hands = content.hands;
-
-      /// Totais
-      hands.total = 2;
-
-      /// Disponíveis
-      hands.available = hands.total;
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

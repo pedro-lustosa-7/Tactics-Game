@@ -99,7 +99,7 @@ Object.defineProperties( Weapon, {
       /// Ativa efeito de arma
       weapon.use = function( rank = 'primary' ) {
         // Identificadores
-        var [ attacher, hands, attacherEffectivity ] = [ this.attacher, this.attacher.content.hands, this.attacher.content.stats.effectivity ],
+        var [ attacher, hands, attacherEffectivity ] = [ this.attacher, this.attacher.hands, this.attacher.content.stats.effectivity ],
             [ wielding, weaponEffectivity ] = [ this.content.typeset.wielding, this.content.stats.effectivity.current ],
             modifierWielding = wielding == 'two-handed' ? 2 : 1;
 
@@ -141,7 +141,7 @@ Object.defineProperties( Weapon, {
       /// Desativa efeito de arma
       weapon.disuse = function() {
         // Identificadores
-        var [ attacher, hands, attacherEffectivity ] = [ this.attacher, this.attacher.content.hands, this.attacher.content.stats.effectivity ],
+        var [ attacher, hands, attacherEffectivity ] = [ this.attacher, this.attacher.hands, this.attacher.content.stats.effectivity ],
             wielding = this.content.typeset.wielding,
             modifierWielding = wielding == 'two-handed' ? 2 : 1,
             rank = Object.keys( attacherEffectivity ).find( value => attacherEffectivity[ value ].source == this );

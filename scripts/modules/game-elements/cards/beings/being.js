@@ -56,11 +56,13 @@ Object.defineProperties( Being, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( being instanceof Being );
 
-      // Atribuição de propriedades de 'content'
-      let content = being.content;
+      // Atribuição de propriedades iniciais
 
       /// Indica se ente é biótico
-      content.isBiotic = being instanceof m.Humanoid;
+      being.isBiotic = being instanceof m.Humanoid;
+
+      // Atribuição de propriedades de 'content'
+      let content = being.content;
 
       /// Exibe raça do ente em formato para renderização
       content.displayRace = function () {
