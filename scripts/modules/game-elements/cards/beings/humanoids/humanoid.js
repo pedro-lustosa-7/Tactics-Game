@@ -137,20 +137,15 @@ Object.defineProperties( Humanoid, {
       /// Contagem de peso
       humanoid.weightScore = 0;
 
-      // Atribuição de propriedades de 'hands'
-      let hands = humanoid.hands;
-
-      /// Totais
-      hands.total = 2;
-
-      /// Disponíveis
-      hands.available = hands.total;
+      /// Armaduras
+      humanoid.armors = {};
 
       /// Equipa humanoide
       humanoid.equip = function ( equipment ) {
         // Identificadores
-        var equipmentWeight = equipment.content.typeset.weight,
-            modifierWeight = equipmentWeight == 'heavy' ? 2 : equipmentWeight == 'medium' ? 1 : 0;
+        var [ equipmentSize, equipmentWeight ] = [ equipment.content.typeset.size, equipment.content.typeset.weight ],
+            modifierWeight = equipmentWeight == 'heavy' ? 2 : equipmentWeight == 'medium' ? 1 : 0,
+            currentEquipments = [];
 
         // Validação
         if( m.gameWindow.developmentEnv ) {
@@ -162,18 +157,37 @@ Object.defineProperties( Humanoid, {
         // Apenas equipa vinculante se sua contagem de peso permitir
         if( this.weightScore + modifierWeight > 5 ) return false;
 
+        // Apenas equipa vinculante se seu tamanho corresponder ao do equipamento
+        if( equipmentSize && this.content.typeset.size != equipmentSize ) return false;
+
+        // Validação para armas
         if( equipment instanceof m.Weapon ) {
-          // Apenas equipa armas cujo tamanho corresponde com o do alvo
-          if( this.content.typeset.size != equipment.content.typeset.size ) return false;
-
-          // Impede que arma seja equipada caso já existam 3 ou mais armas vinculadas ao alvo
-          let equippedWeapons = [];
-
+          // Captura armas atualmente em alvo
           for( let attachmentType in this.attachments ) {
-            equippedWeapons = equippedWeapons.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Weapon ) );
+            currentEquipments = currentEquipments.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Weapon ) );
           }
 
-          if( equippedWeapons.length >= 3 ) return false;
+          // Impede que arma seja equipada caso isso exceda quantidade permitida em alvo
+          if( currentEquipments.length >= 3 ) return false;
+        }
+
+        // Validação para armaduras
+        if( equipment instanceof m.Armor ) {
+          // Captura armaduras atualmente em alvo
+          for( let attachmentType in this.attachments ) {
+            currentEquipments = currentEquipments.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Armor ) );
+          }
+
+          // Impede que armadura seja equipada caso isso exceda quantidade permitida em alvo
+          if( currentEquipments.length >= 2 ) return false;
+
+          // Validação entre armaduras
+          if( currentEquipments.length ) {
+            let currentArmor = currentEquipments[0];
+
+            // Impede que armadura seja equipada caso seu peso seja igual ao de já equipada
+            if( currentArmor.content.typeset.weight == equipmentWeight ) return false;
+          }
         }
 
         // Desequipa equipamento de vinculante atual, se existente
@@ -187,6 +201,9 @@ Object.defineProperties( Humanoid, {
 
         // Ativa equipamento
         equipment.activity = 'active';
+
+        // Ativa efeito do equipamento, se ele for monovigente
+        if( equipment.content.typeset.availability == 'static' ) equipment.use();
 
         // Retorna equipamento vinculado
         return equipment;
@@ -204,8 +221,14 @@ Object.defineProperties( Humanoid, {
           m.oAssert( this.owner == equipment.owner );
         }
 
+        // Apenas desequipa humanoide se ele for o vinculante do equipamento
+        if( equipment.attacher != this ) return false;
+
+        // Desativa efeito do equipamento
+        equipment.disuse();
+
         // Desvincula equipamento
-        if( !this.detach( equipment ) ) return false;
+        this.detach( equipment );
 
         // Retira peso do equipamento da contagem de peso de seu vinculante
         this.weightScore -= modifierWeight;
@@ -216,6 +239,24 @@ Object.defineProperties( Humanoid, {
         // Retorna equipamento desvinculado
         return equipment;
       };
+
+      // Atribuição de propriedades de 'hands'
+      let hands = humanoid.hands;
+
+      /// Totais
+      hands.total = 2;
+
+      /// Disponíveis
+      hands.available = hands.total;
+
+      // Atribuição de propriedades de 'armors'
+      let armors = humanoid.armors;
+
+      /// Armadura primária
+      armors.primary = {};
+
+      /// Armadura secundária
+      armors.secondary = {};
 
       // Atribuição de propriedades de 'content'
       let content = humanoid.content;

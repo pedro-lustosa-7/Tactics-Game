@@ -55,7 +55,7 @@ export const Weapon = function ( config ) {
         modifierSize = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
     // Atributos
-    attributes.increase( 4 * modifierMasterpiece + 8 * ( modifierSize - 1 ), 'health' );
+    attributes.increase( 4 * modifierMasterpiece + 10 * ( modifierSize - 1 ), 'health' );
 
     // Efetividade
 
@@ -101,7 +101,7 @@ Object.defineProperties( Weapon, {
         // Identificadores
         var [ attacher, hands, attacherEffectivity ] = [ this.attacher, this.attacher.hands, this.attacher.content.stats.effectivity ],
             [ wielding, weaponEffectivity ] = [ this.content.typeset.wielding, this.content.stats.effectivity.current ],
-            modifierWielding = wielding == 'two-handed' ? 2 : 1;
+            modifierWielding = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
 
         // Validação
         if( m.gameWindow.developmentEnv ) {
@@ -119,10 +119,8 @@ Object.defineProperties( Weapon, {
         // Reajusta efetividade alvo para primária caso não exista nenhum equipamento lá
         if( !attacherEffectivity.primary.source ) rank = 'primary';
 
-        // Reajusta posição de equipamento ainda usado por alvo para que ele não seja sobrescrito pelo novo
-        if( rank == 'primary' && attacherEffectivity.primary.source ) {
-          attacherEffectivity.secondary = attacherEffectivity.primary;
-        }
+        // Reajusta posição de arma ainda usada por alvo para que ela não seja sobrescrita pela nova
+        if( rank == 'primary' && attacherEffectivity.primary.source ) attacherEffectivity.secondary = attacherEffectivity.primary;
 
         // Adiciona arma à efetividade do vinculante
         attacherEffectivity[ rank ] = Object.assign( {}, weaponEffectivity );
@@ -143,8 +141,8 @@ Object.defineProperties( Weapon, {
         // Identificadores
         var [ attacher, hands, attacherEffectivity ] = [ this.attacher, this.attacher.hands, this.attacher.content.stats.effectivity ],
             wielding = this.content.typeset.wielding,
-            modifierWielding = wielding == 'two-handed' ? 2 : 1,
-            rank = Object.keys( attacherEffectivity ).find( value => attacherEffectivity[ value ].source == this );
+            modifierWielding = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
+            rank = Object.keys( attacherEffectivity ).find( rank => attacherEffectivity[ rank ].source == this );
 
         // Remove arma de efetividade do vinculante, ou interrompe execução da função caso ela não esteja em uso
         switch( rank ) {

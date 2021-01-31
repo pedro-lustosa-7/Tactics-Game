@@ -54,6 +54,13 @@ Object.defineProperties( boardScreen, {
           warHammer = new m.MundaneWarHammer( { owner: evenPlayer } ),
           sling = new m.MundaneSling( { owner: evenPlayer } ),
           crossbow = new m.MundaneCrossbow( { owner: oddPlayer } ),
+          gambeson = new m.MundaneGambeson( { owner: oddPlayer } ),
+          gambeson2 = new m.MundaneGambeson( { owner: oddPlayer, size: 'large' } ),
+          gambeson3 = new m.MundaneGambeson( { owner: oddPlayer, size: 'small' } ),
+          plateArmor = new m.MundanePlateArmor( { owner: oddPlayer } ),
+          chainMail = new m.MundaneChainMail( { owner: oddPlayer } ),
+          scaleArmor = new m.MundaneScaleArmor( { owner: oddPlayer } ),
+          brigandine = new m.MundaneBrigandine( { owner: oddPlayer, size: 'small' } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -111,6 +118,14 @@ Object.defineProperties( boardScreen, {
       window.club = club;
       window.spikedClub = spikedClub;
       window.flangedMace = flangedMace;
+
+      window.gambeson = gambeson,
+      window.gambeson2 = gambeson2,
+      window.gambeson3 = gambeson3,
+      window.plateArmor = plateArmor,
+      window.chainMail = chainMail,
+      window.scaleArmor = scaleArmor,
+      window.brigandine = brigandine;
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

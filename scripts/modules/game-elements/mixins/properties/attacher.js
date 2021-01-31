@@ -25,7 +25,7 @@ Object.defineProperties( attacher, {
       // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( attachment instanceof m.Card );
-        m.oAssert( attachment.content.typeset.attachability.some( value => this instanceof value ) );
+        m.oAssert( attachment.content.typeset.attachability.some( constructor => this instanceof constructor ) );
       }
 
       // Vinculamento

@@ -41,7 +41,7 @@ export const Equipment = function ( config ) {
     // Atributos
 
     /// Definição dos atributos originais da carta
-    Object.oAssign( attributes.base, attributes.current );
+    if( attributes ) Object.oAssign( attributes.base, attributes.current );
 
     // Efetividade
 
@@ -112,13 +112,13 @@ Object.defineProperties( Equipment, {
       let stats = content.stats;
 
       /// Atributos
-      stats.attributes = {};
+      if( [ m.Weapon ].some( constructor => equipment instanceof constructor ) ) stats.attributes = {};
 
       /// Efetividade
       stats.effectivity = {};
 
       // Atribuição de propriedades de 'content.stats.attributes'
-      Object.oAssign( stats.attributes, m.attributes );
+      if( stats.attributes ) Object.oAssign( stats.attributes, m.attributes );
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       let effectivity = stats.effectivity;

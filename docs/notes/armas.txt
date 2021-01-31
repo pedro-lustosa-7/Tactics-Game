@@ -63,11 +63,11 @@ Humanos:
 ---------------------------------------------------------------------------------------------------
 
 Armaduras:
-  1. Corselete de Couro         ( Leather Armor )
+  1. Jaquetão                   ( Gambeson )
   2. Brigantina                 ( Brigandine )
-  3. Armadura de Escamas        ( Scale Armor )
-  4. Cota de Malhas             ( Chain Mail )
-  5. Armadura de Placas         ( Plate Armour )
+  3. Cota de Malhas             ( Chain Mail )
+  4. Armadura de Escamas        ( Scale Armor )
+  5. Armadura de Placas         ( Plate Armor )
 
 ---------------------------------------------------------------------------------------------------
 
