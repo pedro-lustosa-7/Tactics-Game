@@ -50,6 +50,7 @@ Object.defineProperties( Crossbow, {
           damage: {
             piercing: 2
           },
+          penetration: 2,
           recovery: 0,
           range: 'R2'
         }, {
@@ -58,6 +59,7 @@ Object.defineProperties( Crossbow, {
           damage: {
             concussion: 1
           },
+          penetration: 0,
           recovery: 0,
           range: 'M0'
         } ],

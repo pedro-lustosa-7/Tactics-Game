@@ -51,6 +51,7 @@ Object.defineProperties( Flail, {
             concussion: 2,
             piercing: 1
           },
+          penetration: 0,
           recovery: 5,
           range: 'M4'
         } ],

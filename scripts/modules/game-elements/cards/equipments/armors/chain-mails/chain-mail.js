@@ -35,7 +35,7 @@ Object.defineProperties( ChainMail, {
         } ],
         // Resistências
         resistances: {
-          concussion: 0, piercing: 2, slashing: 5
+          concussion: 0, piercing: 2, slashing: 4
         }
       }
     }

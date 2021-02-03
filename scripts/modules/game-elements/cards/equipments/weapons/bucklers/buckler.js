@@ -50,6 +50,7 @@ Object.defineProperties( Buckler, {
           damage: {
             concussion: 1
           },
+          penetration: 0,
           recovery: 4,
           range: 'M0'
         } ],

@@ -50,6 +50,7 @@ Object.defineProperties( Longbow, {
           damage: {
             piercing: 2
           },
+          penetration: 1,
           recovery: 4,
           range: 'R1'
         }, {
@@ -58,6 +59,7 @@ Object.defineProperties( Longbow, {
           damage: {
             concussion: 1
           },
+          penetration: 0,
           recovery: 0,
           range: 'M0'
         } ],

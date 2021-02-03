@@ -50,6 +50,7 @@ Object.defineProperties( Rondache, {
           damage: {
             concussion: 2
           },
+          penetration: 0,
           recovery: 3,
           range: 'M0'
         } ],

@@ -50,6 +50,7 @@ Object.defineProperties( Gada, {
           damage: {
             concussion: 5
           },
+          penetration: 0,
           recovery: 0,
           range: 'M2'
         } ],

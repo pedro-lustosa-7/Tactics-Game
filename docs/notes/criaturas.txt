@@ -1,0 +1,376 @@
+Por raça:
+
+Humanos
+  Claveiros
+    1. Maça Flangeada + Broquel
+    2. Maça Flangeada + Broquel + Brigantina
+    3. Maça Flangeada + Rodela + Brigantina
+    4. Maça Flangeada Obra-Prima + Rodela + Brigantina
+  Espadeiros
+    1. Espada Bastarda + Jaquetão
+    2. Espada Bastarda + Cota de Malhas + Jaquetão
+    3. Montante + Cota de Malhas + Jaquetão
+    4. Montante + Armadura de Placas + Jaquetão  
+  Machadeiros
+    1. Acha + Jaquetão
+    2. Acha + Brigantina + Jaquetão
+    3. Acha + Armadura de Placas + Jaquetão
+    4. Acha Obra-Prima + Besta + Armadura de Placas + Jaquetão
+  Lanceiros
+    1. Lança
+    2. Alabarda
+    3. Alabarda + Armadura de Escamas
+    4. Alabarda Obra-Prima + Armadura de Escamas
+  Fundeiros
+    1. Funda
+    2. Funda
+    3. Funda + Jaquetão
+    4. Funda + Jaquetão
+  Arqueiros
+    1. Arco Curto
+    2. Arco Curto + Jaquetão
+    3. Arco Longo + Jaquetão
+    4. Arco Longo Obra-Prima + Jaquetão
+  Besteiros
+    1. Besta
+    2. Besta + Alfange
+    3. Besta + Alfange + Jaquetão
+    4. Besta + Alfange + Jaquetão
+
+Orques
+  Claveiros
+    1. Porrete Cravado + Trombeta
+    2. Gada
+    3. Gada
+    4. Gada Obra-Prima
+  Machadeiros
+    1. Machado de Guerra + Broquel
+    2. Machado de Guerra + Rodela
+    3. Machado de Guerra + Áspide
+    4. Machado de Guerra Obra-Prima + Áspide
+  Lanceiros
+    1. Lança
+    2. Lança + Arco Curto
+    3. Lança + Lança + Arco Curto
+    4. Lança Obra-Prima + Lança + Arco Curto
+  Arqueiros
+    1. Arco Longo
+    2. Arco Longo + Porrete
+    3. Arco Longo + Porrete
+    4. Arco Longo Obra-Prima + Porrete
+
+Elfos
+  Espadeiros
+    1. Gládio + Alfange
+    2. Gládio + Alfange + Jaquetão
+    3. Espada Bastarda + Espada Bastarda + Jaquetão
+    4. Espada Bastarda Obra-Prima + Espada Bastarda Obra-Prima + Jaquetão
+  Lanceiros
+    1. Rawcon
+    2. Rawcon + Jaquetão
+    3. Rawcon + Lança + Jaquetão
+    4. Rawcon Obra-Prima + Lança Obra-Prima + Jaquetão
+  Arqueiros
+    1. Arco Curto
+    2. Arco Curto + Alfange + Jaquetão
+    3. Arco Curto Obra-Prima + Alfange + Jaquetão
+    4. Arco Curto Obra-Prima + Alfange + Jaquetão
+  Besteiros
+    1. Besta
+    2. Besta + Jaquetão
+    3. Besta + Jaquetão
+    4. Besta + Jaquetão
+
+Anões
+  Claveiros
+    1. Martelo de Guerra + Áspide
+    2. Martelo de Guerra + Áspide + Cota de Malhas
+    3. Martelo de Guerra Obra-Prima + Áspide + Cota de Malhas
+    4. Martelo de Guerra Obra-Prima + Áspide Obra-Prima + Cota de Malhas
+  Espadeiros
+    1. Gládio + Escutum
+    2. Gládio Obra-Prima + Escutum + Armadura de Escamas
+    3. Gládio Obra-Prima + Escutum Obra-Prima + Armadura de Escamas
+    4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura de Escamas
+  Machadeiros
+    1. Machado de Guerra + Rodela
+    2. Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
+    3. Acha + Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
+    4. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Armadura de Placas + Cota de Malhas
+  Lanceiros
+    1. Pique
+    2. Pique + Armadura de Escamas
+    3. Pique Obra-Prima + Armadura de Escamas
+    4. Pique Obra-Prima + Armadura de Escamas
+  Besteiros
+    1. Besta + Gládio
+    2. Besta + Gládio + Brigantina
+    3. Besta + Gládio + Brigantina
+    4. Besta Obra-Prima + Gládio + Brigantina
+
+Halfings
+  Espadeiros
+    1. Alfange + Broquel + Jaquetão
+    2. Alfange + Rodela + Brigantina + Jaquetão
+    3. Espada Bastarda + Rodela + Brigantina + Jaquetão
+    4. Espada Bastarda + Escutum + Brigantina + Jaquetão
+  Lanceiros
+    1. Lança + Broquel + Jaquetão
+    2. Lança + Rodela + Cota de Malhas + Jaquetão
+    3. Rawcon + Rodela + Cota de Malhas + Jaquetão
+    4. Rawcon + Áspide + Cota de Malhas + Jaquetão
+  Fundeiros
+    1. Funda + Jaquetão
+    2. Funda + Cota de Malhas + Jaquetão
+    3. Funda Obra-Prima + Cota de Malhas + Jaquetão
+    4. Funda Obra-Prima + Cota de Malhas + Jaquetão
+  Arqueiros
+    1. Arco Curto + Jaquetão
+    2. Arco Curto + Piche + Jaquetão
+    3. Arco Curto + Piche + Brigantina + Jaquetão
+    4. Arco Longo + Piche + Brigantina + Jaquetão
+  Besteiros
+    1. Besta + Jaquetão
+    2. Besta + Piche + Jaquetão
+    3. Besta + Piche + Cota de Malhas + Jaquetão
+    4. Besta + Piche + Cota de Malhas + Jaquetão
+    
+Gnomos
+  Lanceiros
+    1. Alabarda + Jaquetão
+    2. Alabarda + Armadura de Escamas + Jaquetão
+    3. Alabarda + Armadura de Escamas + Jaquetão
+    4. Alabarda + Armadura de Escamas + Jaquetão
+  Fundeiros
+    1. Funda
+    2. Funda + Áspide
+    3. Funda + Áspide
+    4. Funda + Áspide
+  Besteiros
+    1. Besta
+    2. Besta + Jaquetão
+    3. Besta + Jaquetão
+    4. Besta Obra-Prima + Jaquetão
+
+Goblines
+  Claveiros
+    1. Mangual
+    2. Mangual + Veneno
+    3. Mangual + Veneno + Brigantina
+    4. Mangual Obra-Prima + Veneno + Brigantina
+  Machadeiros
+    1. Bardiche
+    2. Bardiche + Brigantina
+    3. Bardiche + Veneno + Brigantina
+    4. Bardiche Obra-Prima + Veneno + Brigantina
+  Besteiros
+    1. Besta + Alfange
+    2. Besta + Alfange
+    3. Besta + Alfange
+    4. Besta + Alfange
+
+Ogros
+  Claveiros
+    1. Porrete
+    2. Porrete Obra-Prima + Broquel
+    3. Porrete Cravado + Broquel + Jaquetão
+    4. Porrete Cravado Obra-Prima + Broquel Obra-Prima + Jaquetão
+  Machadeiros
+    1. Machado de Guerra
+    2. Machado de Guerra + Jaquetão
+    3. Bardiche + Jaquetão
+    4. Bardiche Obra-Prima + Jaquetão
+  Fundeiros
+    1. Funda
+    2. Funda
+    3. Funda Obra-Prima
+    4. Funda Obra-Prima
+
+-------------------------------------------------------------------------------------
+
+Por cargo:
+
+Claveiros
+  Humanos
+    1. Maça Flangeada + Broquel
+    2. Maça Flangeada + Broquel + Brigantina
+    3. Maça Flangeada + Rodela + Brigantina
+    4. Maça Flangeada Obra-Prima + Rodela + Brigantina
+  Orques
+    1. Porrete Cravado + Trombeta
+    2. Gada
+    3. Gada
+    4. Gada Obra-Prima
+  Anões
+    1. Martelo de Guerra + Áspide
+    2. Martelo de Guerra + Áspide + Cota de Malhas
+    3. Martelo de Guerra Obra-Prima + Áspide + Cota de Malhas
+    4. Martelo de Guerra Obra-Prima + Áspide Obra-Prima + Cota de Malhas
+  Goblines
+    1. Mangual
+    2. Mangual + Veneno
+    3. Mangual + Veneno + Brigantina
+    4. Mangual Obra-Prima + Veneno + Brigantina
+  Ogros
+    1. Porrete
+    2. Porrete Obra-Prima + Broquel
+    3. Porrete Cravado + Broquel + Jaquetão
+    4. Porrete Cravado Obra-Prima + Broquel Obra-Prima + Jaquetão
+
+Espadeiros
+  Humanos
+    1. Espada Bastarda + Jaquetão
+    2. Espada Bastarda + Cota de Malhas + Jaquetão
+    3. Montante + Cota de Malhas + Jaquetão
+    4. Montante + Armadura de Placas + Jaquetão
+  Elfos
+    1. Gládio + Alfange
+    2. Gládio + Alfange + Jaquetão
+    3. Espada Bastarda + Espada Bastarda + Jaquetão
+    4. Espada Bastarda Obra-Prima + Espada Bastarda Obra-Prima + Jaquetão
+  Anões
+    1. Gládio + Escutum
+    2. Gládio Obra-Prima + Escutum + Armadura de Escamas
+    3. Gládio Obra-Prima + Escutum Obra-Prima + Armadura de Escamas
+    4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura de Escamas
+  Halfings
+    1. Alfange + Broquel + Jaquetão
+    2. Alfange + Rodela + Brigantina + Jaquetão
+    3. Espada Bastarda + Rodela + Brigantina + Jaquetão
+    4. Espada Bastarda + Escutum + Brigantina + Jaquetão
+
+Machadeiros
+  Humanos
+    1. Acha + Jaquetão
+    2. Acha + Brigantina + Jaquetão
+    3. Acha + Armadura de Placas + Jaquetão
+    4. Acha Obra-Prima + Besta + Armadura de Placas + Jaquetão
+  Orques
+    1. Machado de Guerra + Broquel
+    2. Machado de Guerra + Rodela
+    3. Machado de Guerra + Áspide
+    4. Machado de Guerra Obra-Prima + Áspide
+  Anões:
+    1. Machado de Guerra + Rodela
+    2. Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
+    3. Acha + Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
+    4. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Armadura de Placas + Cota de Malhas
+  Goblines
+    1. Bardiche
+    2. Bardiche + Brigantina
+    3. Bardiche + Veneno + Brigantina
+    4. Bardiche Obra-Prima + Veneno + Brigantina
+  Ogros
+    1. Machado de Guerra
+    2. Machado de Guerra + Jaquetão
+    3. Bardiche + Jaquetão
+    4. Bardiche Obra-Prima + Jaquetão
+
+Lanceiros
+  Humanos
+    1. Lança
+    2. Alabarda
+    3. Alabarda + Armadura de Escamas
+    4. Alabarda Obra-Prima + Armadura de Escamas
+  Orques
+    1. Lança
+    2. Lança + Arco Curto
+    3. Lança + Lança + Arco Curto
+    4. Lança Obra-Prima + Lança + Arco Curto
+  Elfos
+    1. Rawcon
+    2. Rawcon + Jaquetão
+    3. Rawcon + Lança + Jaquetão
+    4. Rawcon Obra-Prima + Lança Obra-Prima + Jaquetão
+  Anões
+    1. Pique
+    2. Pique + Armadura de Escamas
+    3. Pique Obra-Prima + Armadura de Escamas
+    4. Pique Obra-Prima + Armadura de Escamas
+  Halfings
+    1. Lança + Broquel + Jaquetão
+    2. Lança + Rodela + Cota de Malhas + Jaquetão
+    3. Rawcon + Rodela + Cota de Malhas + Jaquetão
+    4. Rawcon + Áspide + Cota de Malhas + Jaquetão
+  Gnomos
+    1. Alabarda + Jaquetão
+    2. Alabarda + Armadura de Escamas + Jaquetão
+    3. Alabarda + Armadura de Escamas + Jaquetão
+    4. Alabarda + Armadura de Escamas + Jaquetão
+
+Fundeiros
+  Humanos
+    1. Funda
+    2. Funda
+    3. Funda + Jaquetão
+    4. Funda + Jaquetão
+  Halfings
+    1. Funda + Jaquetão
+    2. Funda + Cota de Malhas + Jaquetão
+    3. Funda Obra-Prima + Cota de Malhas + Jaquetão
+    4. Funda Obra-Prima + Cota de Malhas + Jaquetão
+  Gnomos
+    1. Funda
+    2. Funda + Áspide
+    3. Funda + Áspide
+    4. Funda + Áspide
+  Ogros
+    1. Funda
+    2. Funda
+    3. Funda Obra-Prima
+    4. Funda Obra-Prima
+
+Arqueiros
+  Humanos
+    1. Arco Curto
+    2. Arco Curto + Jaquetão
+    3. Arco Longo + Jaquetão
+    4. Arco Longo Obra-Prima + Jaquetão
+  Orques
+    1. Arco Longo
+    2. Arco Longo + Porrete
+    3. Arco Longo + Porrete
+    4. Arco Longo Obra-Prima + Porrete
+  Elfos
+    1. Arco Curto
+    2. Arco Curto + Alfange + Jaquetão
+    3. Arco Curto Obra-Prima + Alfange + Jaquetão
+    4. Arco Curto Obra-Prima + Alfange + Jaquetão
+  Halfings
+    1. Arco Curto + Jaquetão
+    2. Arco Curto + Piche + Jaquetão
+    3. Arco Curto + Piche + Brigantina + Jaquetão
+    4. Arco Longo + Piche + Brigantina + Jaquetão
+
+Besteiros
+  Humanos
+    1. Besta
+    2. Besta + Alfange
+    3. Besta + Alfange + Jaquetão
+    4. Besta + Alfange + Jaquetão
+  Elfos
+    1. Besta
+    2. Besta + Jaquetão
+    3. Besta + Jaquetão
+    4. Besta + Jaquetão
+  Anões
+    1. Besta + Gládio
+    2. Besta + Gládio + Brigantina
+    3. Besta + Gládio + Brigantina
+    4. Besta Obra-Prima + Gládio + Brigantina
+  Halfings
+    1. Besta + Jaquetão
+    2. Besta + Piche + Jaquetão
+    3. Besta + Piche + Cota de Malhas + Jaquetão
+    4. Besta + Piche + Cota de Malhas + Jaquetão
+  Gnomos
+    1. Besta
+    2. Besta + Jaquetão
+    3. Besta + Jaquetão
+    4. Besta Obra-Prima + Jaquetão
+  Goblines
+    1. Besta + Alfange
+    2. Besta + Alfange
+    3. Besta + Alfange
+    4. Besta + Alfange
+

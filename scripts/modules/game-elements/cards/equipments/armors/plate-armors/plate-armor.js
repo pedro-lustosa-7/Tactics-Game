@@ -35,7 +35,7 @@ Object.defineProperties( PlateArmor, {
         } ],
         // Resistências
         resistances: {
-          concussion: 2, piercing: 5, slashing: 7
+          concussion: 2, piercing: 5, slashing: 6
         }
       }
     }

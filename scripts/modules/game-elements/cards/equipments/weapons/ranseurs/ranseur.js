@@ -50,6 +50,7 @@ Object.defineProperties( Ranseur, {
           damage: {
             piercing: 4
           },
+          penetration: 0,
           recovery: 4,
           range: 'M4'
         } ],

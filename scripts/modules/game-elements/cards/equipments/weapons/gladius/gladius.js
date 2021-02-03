@@ -50,6 +50,7 @@ Object.defineProperties( Gladius, {
           damage: {
             slashing: 3
           },
+          penetration: 0,
           recovery: 4,
           range: 'M1'
         }, {
@@ -58,6 +59,7 @@ Object.defineProperties( Gladius, {
           damage: {
             piercing: 2
           },
+          penetration: 0,
           recovery: 5,
           range: 'M1'
         } ],

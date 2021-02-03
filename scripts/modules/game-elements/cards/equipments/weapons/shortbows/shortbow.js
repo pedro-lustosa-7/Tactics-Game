@@ -50,6 +50,7 @@ Object.defineProperties( Shortbow, {
           damage: {
             piercing: 1
           },
+          penetration: 0,
           recovery: 5,
           range: 'R0'
         }, {
@@ -58,6 +59,7 @@ Object.defineProperties( Shortbow, {
           damage: {
             concussion: 1
           },
+          penetration: 0,
           recovery: 0,
           range: 'M0'
         } ],

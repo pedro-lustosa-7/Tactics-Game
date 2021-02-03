@@ -50,6 +50,7 @@ Object.defineProperties( Scutum, {
           damage: {
             concussion: 2
           },
+          penetration: 0,
           recovery: 2,
           range: 'M0'
         } ],

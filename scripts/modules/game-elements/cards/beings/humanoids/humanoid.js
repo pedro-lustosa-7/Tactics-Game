@@ -141,7 +141,7 @@ Object.defineProperties( Humanoid, {
       humanoid.armors = {};
 
       /// Equipa humanoide
-      humanoid.equip = function ( equipment ) {
+      humanoid.equip = function ( equipment, attachmentType = 'external' ) {
         // Identificadores
         var [ equipmentSize, equipmentWeight ] = [ equipment.content.typeset.size, equipment.content.typeset.weight ],
             modifierWeight = equipmentWeight == 'heavy' ? 2 : equipmentWeight == 'medium' ? 1 : 0,
@@ -150,8 +150,13 @@ Object.defineProperties( Humanoid, {
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( equipment instanceof m.Equipment );
-          m.oAssert( this.owner == equipment.owner );
-          m.oAssert( this.isAt( m.Field ) );
+          m.oAssert( !equipment.isEmbedded );
+
+          // Para vinculados externos
+          if( attachmentType == 'external' ) {
+            m.oAssert( this.owner == equipment.owner );
+            m.oAssert( this.isAt( m.Field ) );
+          }
         }
 
         // Apenas equipa vinculante se sua contagem de peso permitir
@@ -194,10 +199,20 @@ Object.defineProperties( Humanoid, {
         equipment.attacher?.unequip( equipment );
 
         // Vincula equipamento a novo vinculante
-        this.attach( equipment );
+        this.attach( equipment, attachmentType );
 
         // Adiciona peso do equipamento à contagem de peso de seu vinculante
         this.weightScore += modifierWeight;
+
+        // Se equipamento for um vinculado embutido, captura sua relação, trata-o e encerra execução da função
+        if( attachmentType == 'embedded' ) {
+          equipment.isEmbedded = true;
+
+          equipment.owner = this.owner;
+          equipment.activity = 'inactive';
+
+          return equipment;
+        }
 
         // Ativa equipamento
         equipment.activity = 'active';
@@ -219,6 +234,9 @@ Object.defineProperties( Humanoid, {
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( equipment instanceof m.Equipment );
           m.oAssert( this.owner == equipment.owner );
+
+          // Para vinculados embutidos
+          if( equipment.isEmbedded ) m.oAssert( !this.isAt( m.Field ) );
         }
 
         // Apenas desequipa humanoide se ele for o vinculante do equipamento
@@ -227,14 +245,14 @@ Object.defineProperties( Humanoid, {
         // Desativa efeito do equipamento
         equipment.disuse();
 
-        // Desvincula equipamento
-        this.detach( equipment );
+        // Inativa equipamento
+        equipment.activity = 'inactive';
+
+        // Desvincula equipamento se ele for um vinculado externo; do contrário, encerra execução da função
+        if( !this.detach( equipment ) ) return equipment;
 
         // Retira peso do equipamento da contagem de peso de seu vinculante
         this.weightScore -= modifierWeight;
-
-        // Alheia equipamento
-        equipment.activity = 'unlinked';
 
         // Retorna equipamento desvinculado
         return equipment;
@@ -271,7 +289,7 @@ Object.defineProperties( Humanoid, {
           case 3:
             return this.stats.combativeness.channeling ? 'Adepto' : 'Veterano';
           case 4:
-            return this.stats.combativeness.channeling ? 'Mestre' : 'Elite';
+            return this.stats.combativeness.channeling ? 'Mestre' : 'de Elite';
         }
       }
 

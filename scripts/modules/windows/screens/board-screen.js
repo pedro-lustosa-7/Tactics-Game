@@ -36,6 +36,8 @@ Object.defineProperties( boardScreen, {
           gnomeDiscipleWarlock = new m.GnomeWarlock( { owner: evenPlayer } ),
           ogreAdeptWizard = new m.OgreWizard( { level: 3, owner: oddPlayer } ),
           goblinMasterSorcerer = new m.GoblinSorcerer( { level: 4, owner: evenPlayer } ),
+          humanSwordman = new m.HumanSwordman( { level: 4, owner: evenPlayer } ),
+          humanSwordman2 = new m.HumanSwordman( { owner: oddPlayer } ),
           gladius = new m.MundaneGladius( { owner: evenPlayer } ),
           gladius2 = new m.MundaneGladius( { owner: oddPlayer, status: 'masterpiece' } ),
           gladius3 = new m.MundaneGladius( { owner: oddPlayer, status: 'normal', size: 'large' } ),
@@ -119,13 +121,16 @@ Object.defineProperties( boardScreen, {
       window.spikedClub = spikedClub;
       window.flangedMace = flangedMace;
 
-      window.gambeson = gambeson,
-      window.gambeson2 = gambeson2,
-      window.gambeson3 = gambeson3,
-      window.plateArmor = plateArmor,
-      window.chainMail = chainMail,
-      window.scaleArmor = scaleArmor,
+      window.gambeson = gambeson;
+      window.gambeson2 = gambeson2;
+      window.gambeson3 = gambeson3;
+      window.plateArmor = plateArmor;
+      window.chainMail = chainMail;
+      window.scaleArmor = scaleArmor;
       window.brigandine = brigandine;
+
+      window.humanSwordman = humanSwordman;
+      window.humanSwordman2 = humanSwordman2;
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

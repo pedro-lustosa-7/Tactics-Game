@@ -50,6 +50,7 @@ Object.defineProperties( Falchion, {
           damage: {
             slashing: 3
           },
+          penetration: 0,
           recovery: 5,
           range: 'M1'
         } ],

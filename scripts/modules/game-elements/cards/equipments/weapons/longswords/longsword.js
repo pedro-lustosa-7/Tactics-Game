@@ -50,6 +50,7 @@ Object.defineProperties( Longsword, {
           damage: {
             slashing: 6
           },
+          penetration: 0,
           recovery: 3,
           range: 'M3'
         } ],

@@ -50,6 +50,7 @@ Object.defineProperties( Spear, {
           damage: {
             piercing: 4
           },
+          penetration: 0,
           recovery: 4,
           range: 'M4'
         }, {
@@ -58,8 +59,18 @@ Object.defineProperties( Spear, {
           damage: {
             concussion: 2
           },
+          penetration: 0,
           recovery: 3,
           range: 'M4'
+        }, {
+          name: 'shoot',
+          modifier: -3,
+          damage: {
+            piercing: 4
+          },
+          penetration: 0,
+          recovery: 0,
+          range: 'R0'
         } ],
         // Defesas
         defenses: [ {

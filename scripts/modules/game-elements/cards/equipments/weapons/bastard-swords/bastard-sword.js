@@ -50,6 +50,7 @@ Object.defineProperties( BastardSword, {
           damage: {
             slashing: 5
           },
+          penetration: 0,
           recovery: 3,
           range: 'M2'
         }, {
@@ -58,6 +59,7 @@ Object.defineProperties( BastardSword, {
           damage: {
             piercing: 3
           },
+          penetration: 0,
           recovery: 4,
           range: 'M2'
         } ],

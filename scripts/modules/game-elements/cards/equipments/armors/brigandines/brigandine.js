@@ -35,7 +35,7 @@ Object.defineProperties( Brigandine, {
         } ],
         // Resistências
         resistances: {
-          concussion: 2, piercing: 4, slashing: 6
+          concussion: 2, piercing: 4, slashing: 5
         }
       }
     }

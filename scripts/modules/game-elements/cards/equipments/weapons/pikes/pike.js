@@ -50,6 +50,7 @@ Object.defineProperties( Pike, {
           damage: {
             piercing: 5
           },
+          penetration: 0,
           recovery: 2,
           range: 'M5'
         } ],

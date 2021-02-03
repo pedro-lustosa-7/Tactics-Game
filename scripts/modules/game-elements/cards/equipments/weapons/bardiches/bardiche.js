@@ -50,6 +50,7 @@ Object.defineProperties( Bardiche, {
           damage: {
             slashing: 7
           },
+          penetration: 2,
           recovery: 2,
           range: 'M3'
         } ],

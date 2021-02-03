@@ -61,6 +61,11 @@ Object.defineProperties( Equipment, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( equipment instanceof Equipment );
 
+      // Atribuição de propriedades iniciais
+
+      /// Indica se equipamento é um vinculado embutido
+      equipment.isEmbedded = false;
+
       // Atribuição de propriedades de 'content'
       let content = equipment.content;
 

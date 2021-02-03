@@ -35,7 +35,7 @@ Object.defineProperties( ScaleArmor, {
         } ],
         // Resistências
         resistances: {
-          concussion: 1, piercing: 3, slashing: 5
+          concussion: 1, piercing: 3, slashing: 4
         }
       }
     }

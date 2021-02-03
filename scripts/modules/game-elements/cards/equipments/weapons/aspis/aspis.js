@@ -50,6 +50,7 @@ Object.defineProperties( Aspis, {
           damage: {
             concussion: 2
           },
+          penetration: 0,
           recovery: 1,
           range: 'M0'
         } ],

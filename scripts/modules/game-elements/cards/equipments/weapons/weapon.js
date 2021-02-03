@@ -17,7 +17,7 @@ export const Weapon = function ( config ) {
     );
     m.oAssert( [ 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
     m.oAssert( stats.effectivity.current.attacks.every(
-      attack => [ 'name', 'modifier', 'damage', 'recovery', 'range' ].every( value => value in attack )
+      attack => [ 'name', 'modifier', 'damage', 'penetration', 'recovery', 'range' ].every( value => value in attack )
     ) );
     m.oAssert( stats.effectivity.current.defenses.every(
       defense => [ 'name', 'modifier', 'recovery' ].every( value => value in defense )
@@ -63,9 +63,9 @@ export const Weapon = function ( config ) {
     for( let attack of attacks ) {
       // Dano
       for( let damageType in attack.damage ) {
-        let damageModifier = [ 'concussion', 'slashing', 'piercing' ].includes( damageType ) ? modifierMasterpiece : 0;
+        attack.damage[ damageType ] *= modifierSize;
 
-        attack.damage[ damageType ] = ( attack.damage[ damageType ] + damageModifier ) * modifierSize;
+        if( [ 'concussion', 'slashing', 'piercing' ].includes( damageType ) ) attack.damage[ damageType ] += modifierMasterpiece;
       }
       // Recuperação
       attack.recovery += modifierMasterpiece;

@@ -50,6 +50,7 @@ Object.defineProperties( WarHammer, {
           damage: {
             concussion: 4
           },
+          penetration: 2,
           recovery: 1,
           range: 'M1'
         }, {
@@ -58,6 +59,7 @@ Object.defineProperties( WarHammer, {
           damage: {
             piercing: 2
           },
+          penetration: 5,
           recovery: 0,
           range: 'M1'
         } ],

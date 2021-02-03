@@ -149,6 +149,26 @@ Object.defineProperties( Field, {
         // Ativa carta
         card.activity = 'active';
 
+        // Ativa vinculados embutidos da carta, e, se aplicável, os efeitos destes
+        for( let attachment of card.attachments.embedded ) {
+          // Ativa vinculado
+          attachment.activity = 'active';
+
+          // Ativa efeito de vinculados monovigentes
+          if( attachment.content.typeset.availability == 'static' ) {
+            attachment.use();
+            continue;
+          }
+
+          // Ativa efeito de armas
+          if( attachment instanceof m.Weapon ) {
+            if( !card.hands ) continue;
+            if( card.hands == 1 && attachment.content.typeset.wielding == 'two-handed' ) continue;
+
+            attachment.use();
+          }
+        }
+
         // Vincula carta à casa
         slot.attach( card );
 
@@ -170,11 +190,22 @@ Object.defineProperties( Field, {
         // Desvincula carta da casa
         card.slot.detach( card );
 
+        // Remove relação entre carta e sua casa
+        card.slot = card.slot.card = null;
+
+        // Trata vinculados de carta
+        for( let attachmentType in card.attachments ) {
+          for( let attachment of card.attachments[attachmentType] ) {
+            // Desequipa equipamentos
+            if( attachment instanceof m.Equipment ) {
+              card.unequip( attachment );
+              continue;
+            }
+          }
+        }
+
         // Alheia carta
         card.activity = 'unlinked';
-
-        // Remove relação entre carta e sua nova casa
-        card.slot = card.slot.card = null;
 
         // Retorna carta retirada
         return card;

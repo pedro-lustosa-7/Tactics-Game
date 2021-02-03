@@ -50,6 +50,7 @@ Object.defineProperties( BattleAxe, {
           damage: {
             slashing: 5
           },
+          penetration: 1,
           recovery: 1,
           range: 'M1'
         } ],

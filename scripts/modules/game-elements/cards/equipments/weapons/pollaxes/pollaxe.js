@@ -50,6 +50,7 @@ Object.defineProperties( Pollaxe, {
           damage: {
             slashing: 4
           },
+          penetration: 1,
           recovery: 3,
           range: 'M3'
         }, {
@@ -58,6 +59,7 @@ Object.defineProperties( Pollaxe, {
           damage: {
             piercing: 3
           },
+          penetration: 0,
           recovery: 3,
           range: 'M3'
         }, {
@@ -66,6 +68,7 @@ Object.defineProperties( Pollaxe, {
           damage: {
             concussion: 3
           },
+          penetration: 0,
           recovery: 3,
           range: 'M3'
         } ],

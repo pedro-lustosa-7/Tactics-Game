@@ -50,6 +50,7 @@ Object.defineProperties( Halberd, {
           damage: {
             piercing: 4
           },
+          penetration: 0,
           recovery: 3,
           range: 'M4'
         }, {
@@ -58,6 +59,7 @@ Object.defineProperties( Halberd, {
           damage: {
             slashing: 4
           },
+          penetration: 2,
           recovery: 3,
           range: 'M4'
         } ],

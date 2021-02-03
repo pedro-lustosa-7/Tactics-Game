@@ -50,6 +50,7 @@ Object.defineProperties( FlangedMace, {
           damage: {
             concussion: 3
           },
+          penetration: 2,
           recovery: 2,
           range: 'M1'
         } ],
