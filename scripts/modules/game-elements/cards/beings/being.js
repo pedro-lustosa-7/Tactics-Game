@@ -61,6 +61,49 @@ Object.defineProperties( Being, {
       /// Indica se ente é biótico
       being.isBiotic = being instanceof m.Humanoid;
 
+      /// Ativa ente
+      being.activate = function ( slotName ) {
+        // Identificadores
+        var field = this.owner.field;
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( field );
+
+        // Coloca ente no campo, ou encerra função caso isso não tenha sido possível
+        if( !field.put( this, slotName ) ) return false;
+
+        // Altera atividade
+        this.activity = 'active';
+
+        // Ativa vinculados embutidos do ente
+        for( let attachment of this.attachments.embedded ) attachment.activate();
+
+        // Retorna ente
+        return this;
+      }
+
+      /// Inativa ente
+      being.inactivate = function () {
+        // Identificadores
+        var pool = this.owner.pool;
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( pool );
+
+        // Coloca ente no rol, ou encerra função caso isso não tenha sido possível
+        if( !pool.put( this ) ) return false;
+
+        // Altera atividade
+        this.activity = 'inactive';
+
+        // Inativa vinculados do ente
+        for( let attachmentType in this.attachments ) {
+          for( let attachment of this.attachments[attachmentType] ) {
+            if( attachment instanceof m.Equipment ) attachment.inactivate();
+          }
+        }
+      }
+
       // Atribuição de propriedades de 'content'
       let content = being.content;
 
@@ -130,7 +173,7 @@ Object.defineProperties( Being, {
       typeset.attachability = [ m.CardSlot ];
 
       /// Vigência
-      typeset.availability = 'static';
+      typeset.usability = 'static';
 
       /// Raridade
       typeset.rarity = function ( being ) {

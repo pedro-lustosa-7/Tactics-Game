@@ -86,14 +86,13 @@ Object.defineProperties( boardScreen, {
       evenPool.position.set( m.app.screen.width - ( evenPool.width ), m.app.screen.height * .5 - evenPool.height * .5 );
 
       // Inclusão dos ambientes
-      field.put( humanNoviceTheurgist, 'A1' );
-      field.put( humanDiscipleTheurgist, 'B1' );
-      field.put( humanDiscipleTheurgist2, 'B2' );
-      oddPool.put( humanAdeptTheurgist );
-      evenPool.put( humanMasterTheurgist, 'reserve' );
-
-
       this.addChild( field, oddPool, evenPool );
+
+      humanNoviceTheurgist.activate( 'A1' );
+      humanDiscipleTheurgist.activate( 'B1' );
+      humanDiscipleTheurgist2.activate( 'B2' );
+      humanAdeptTheurgist.inactivate();
+      humanMasterTheurgist.inactivate();
 
       // Depuração
       window.oddPlayer = oddPlayer;

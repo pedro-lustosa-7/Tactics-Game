@@ -66,6 +66,44 @@ Object.defineProperties( Equipment, {
       /// Indica se equipamento é um vinculado embutido
       equipment.isEmbedded = false;
 
+      /// Ativa equipamento
+      equipment.activate = function ( attacher ) {
+        // Equipa vinculados externos, ou encerra função caso isso não tenha sido possível
+        if( !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
+
+        // Altera atividade
+        this.activity = 'active';
+
+        // Usa equipamento, se monovigente
+        if( this.content.typeset.usability == 'static' ) this.use();
+
+        // Validação de uso automático para armas
+        useWeapons: if( this instanceof m.Weapon ) {
+          if( !attacher.hands.available ) break useWeapons;
+          if( attacher.hands.available == 1 && this.content.typeset.wielding == 'two-handed' ) break useWeapons;
+
+          this.use( !attacher.content.stats.effectivity.primary.source ? 'primary' : 'secondary' );
+        }
+
+        // Retorna equipamento
+        return this;
+      }
+
+      /// Inativa equipamento
+      equipment.inactivate = function () {
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( this.attacher );
+
+        // Desusa equipamento
+        this.disuse();
+
+        // Desequipa vinculados externos
+        if( !this.isEmbedded ) this.attacher.unequip( this );
+
+        // Altera atividade
+        this.activity = 'inactive';
+      }
+
       // Atribuição de propriedades de 'content'
       let content = equipment.content;
 

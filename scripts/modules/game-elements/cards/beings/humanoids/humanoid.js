@@ -141,7 +141,7 @@ Object.defineProperties( Humanoid, {
       humanoid.armors = {};
 
       /// Equipa humanoide
-      humanoid.equip = function ( equipment, attachmentType = 'external' ) {
+      humanoid.equip = function ( equipment, attachmentType = 'embedded' ) {
         // Identificadores
         var [ equipmentSize, equipmentWeight ] = [ equipment.content.typeset.size, equipment.content.typeset.weight ],
             modifierWeight = equipmentWeight == 'heavy' ? 2 : equipmentWeight == 'medium' ? 1 : 0,
@@ -151,13 +151,20 @@ Object.defineProperties( Humanoid, {
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( equipment instanceof m.Equipment );
           m.oAssert( !equipment.isEmbedded );
+          m.oAssert( attachmentType in humanoid.attachments );
 
           // Para vinculados externos
           if( attachmentType == 'external' ) {
+            m.oAssert( this.activity == 'active' );
             m.oAssert( this.owner == equipment.owner );
-            m.oAssert( this.isAt( m.Field ) );
           }
+
+          // Para vinculados embutidos
+          if( attachmentType == 'embedded' ) m.oAssert( !equipment.owner );
         }
+
+        // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
+        if( this.attachments[ attachmentType ].includes( equipment ) ) return false;
 
         // Apenas equipa vinculante se sua contagem de peso permitir
         if( this.weightScore + modifierWeight > 5 ) return false;
@@ -195,8 +202,8 @@ Object.defineProperties( Humanoid, {
           }
         }
 
-        // Desequipa equipamento de vinculante atual, se existente
-        equipment.attacher?.unequip( equipment );
+        // Inativa equipamento de vinculante atual, se existente
+        if( equipment.attacher ) equipment.inactivate();
 
         // Vincula equipamento a novo vinculante
         this.attach( equipment, attachmentType );
@@ -204,21 +211,15 @@ Object.defineProperties( Humanoid, {
         // Adiciona peso do equipamento à contagem de peso de seu vinculante
         this.weightScore += modifierWeight;
 
-        // Se equipamento for um vinculado embutido, captura sua relação, trata-o e encerra execução da função
-        if( attachmentType == 'embedded' ) {
-          equipment.isEmbedded = true;
+        // Se equipamento não for um vinculado embutido, encerra função
+        if( attachmentType != 'embedded' ) return equipment;
 
-          equipment.owner = this.owner;
-          equipment.activity = 'inactive';
+        // Captura identificação do equipamento como um vinculado embutido
+        equipment.isEmbedded = true;
 
-          return equipment;
-        }
-
-        // Ativa equipamento
-        equipment.activity = 'active';
-
-        // Ativa efeito do equipamento, se ele for monovigente
-        if( equipment.content.typeset.availability == 'static' ) equipment.use();
+        // Trata equipamento
+        equipment.owner = this.owner;
+        equipment.activity = 'inactive';
 
         // Retorna equipamento vinculado
         return equipment;
@@ -234,22 +235,11 @@ Object.defineProperties( Humanoid, {
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( equipment instanceof m.Equipment );
           m.oAssert( this.owner == equipment.owner );
-
-          // Para vinculados embutidos
-          if( equipment.isEmbedded ) m.oAssert( !this.isAt( m.Field ) );
+          m.oAssert( !equipment.isEmbedded );
         }
 
-        // Apenas desequipa humanoide se ele for o vinculante do equipamento
-        if( equipment.attacher != this ) return false;
-
-        // Desativa efeito do equipamento
-        equipment.disuse();
-
-        // Inativa equipamento
-        equipment.activity = 'inactive';
-
-        // Desvincula equipamento se ele for um vinculado externo; do contrário, encerra execução da função
-        if( !this.detach( equipment ) ) return equipment;
+        // Desvincula equipamento, ou encerra função caso ele não seja um vinculado de alvo
+        if( !this.detach( equipment ) ) return false;
 
         // Retira peso do equipamento da contagem de peso de seu vinculante
         this.weightScore -= modifierWeight;

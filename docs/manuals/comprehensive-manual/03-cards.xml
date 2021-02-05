@@ -172,8 +172,8 @@
           Efeitos estão:
         </sentence>
         <list name="cards-effects-activities-list">
-          <item>Ativos quando em vigência na partida.</item>
-          <item>Inativos quando em latência na partida.</item>
+          <item>Ativos quando em uso na partida.</item>
+          <item>Inativos quando em desuso na partida.</item>
           <item>Alheios quando em cartas alheias.</item>
         </list>
       </description>
@@ -714,7 +714,7 @@
           </list>
         </description>
       </topic>
-      <topic name="availability-type">
+      <topic name="usability-type">
         <title>
           Vigência
         </title>
@@ -723,16 +723,16 @@
             O tipo de <keyword>vigência</keyword> é aplicável a todos os tipos primitivos.
           </sentence>
           <sentence>
-            Há <data name="availability-type-options-amount">2</data> opções:
+            Há <data name="usability-type-options-amount">2</data> opções:
           </sentence>
-          <list name="availability-type-options-list">
+          <list name="usability-type-options-list">
             <item>Monovigente.</item>
             <item>Transvigente.</item>
           </list>
           <sentence>
             A vigência determina a mutabilidade da atividade de efeitos, em que os de cartas:
           </sentence>
-          <list name="availability-rules-by-option-list">
+          <list name="usability-rules-by-option-list">
             <item>Monovigentes sempre têm a mesma atividade de sua carta.</item>
             <item>Transvigentes estão inativos se sua carta estiver inativa, mas se ela estiver ativa seu jogador pode ilimitadamente alternar sua atividade.</item>
           </list>
@@ -742,7 +742,7 @@
           <sentence>
             As opções de vigência válidas por tipo são:
           </sentence>
-          <list name="availability-type-options-by-card-list">
+          <list name="usability-type-options-by-card-list">
             <item>Para comandantes, criaturas e equipamentos de uso traje, monovigente.</item>
             <item>Para equipamentos de uso arma, transvigente.</item>
             <item>Para equipamentos de uso apetrecho e magias, ambas.</item>

@@ -17,7 +17,7 @@ export const Card = function ( config ) {
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( [ 'straight', 'conjurable', 'equippable', 'channelable' ].includes( typeset.activation ) );
     m.oAssert( typeset.attachability.length );
-    m.oAssert( [ 'static', 'dynamic' ].includes( typeset.availability ) );
+    m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usability ) );
     m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
     m.oAssert( [ 'active', 'inactive', 'unlinked' ].includes( activity ) );
   }
@@ -119,13 +119,13 @@ Object.defineProperties( Card, {
       /// Atividade
       card.activity = '';
 
-      // Identifica se carta está ou não em ambiente passado
-      card.isAt = function ( environment ) {
-        if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Field, m.Pool, m.Table, m.Reserve ].includes( environment ) );
+      // Retorna instância do construtor de lugar em que carta está
+      card.getPlace = function ( place ) {
+        if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Field, m.Pool, m.Table, m.Reserve, m.CardGrid, m.CardSlot ].includes( place ) );
 
         var parent = this.parent;
         do {
-          if( parent instanceof environment ) return parent;
+          if( parent instanceof place ) return parent;
           parent = parent?.parent;
         }
         while( parent );
@@ -166,7 +166,7 @@ Object.defineProperties( Card, {
       typeset.attachability = [];
 
       /// Vigência
-      typeset.availability = '';
+      typeset.usability = '';
 
       /// Raridade
       typeset.rarity = '';

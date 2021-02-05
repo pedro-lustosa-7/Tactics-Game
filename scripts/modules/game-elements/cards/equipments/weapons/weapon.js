@@ -96,7 +96,7 @@ Object.defineProperties( Weapon, {
 
       // Atribuição de propriedades iniciais
 
-      /// Ativa efeito de arma
+      /// Usa arma
       weapon.use = function( rank = 'primary' ) {
         // Identificadores
         var [ attacher, hands, attacherEffectivity ] = [ this.attacher, this.attacher.hands, this.attacher.content.stats.effectivity ],
@@ -109,7 +109,7 @@ Object.defineProperties( Weapon, {
           m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
         }
 
-        // Não ativa efeito caso ele já esteja ativado
+        // Não usa arma caso ela já esteja sendo usada
         if( attacherEffectivity.primary.source == this ) return false;
 
         // Libera mãos para ativação do efeito da arma
@@ -136,7 +136,7 @@ Object.defineProperties( Weapon, {
         return attacherEffectivity;
       }
 
-      /// Desativa efeito de arma
+      /// Desusa arma
       weapon.disuse = function() {
         // Identificadores
         var [ attacher, hands, attacherEffectivity ] = [ this.attacher, this.attacher.hands, this.attacher.content.stats.effectivity ],
@@ -144,14 +144,15 @@ Object.defineProperties( Weapon, {
             modifierWielding = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
             rank = Object.keys( attacherEffectivity ).find( rank => attacherEffectivity[ rank ].source == this );
 
-        // Remove arma de efetividade do vinculante, ou interrompe execução da função caso ela não esteja em uso
+        // Remove arma de efetividade do vinculante, ou encerra execução da função caso ela não esteja em uso
         switch( rank ) {
           case 'primary':
             attacherEffectivity.primary = attacherEffectivity.secondary;
-            attacherEffectivity.secondary = {};
+            attacherEffectivity.secondary = attacherEffectivity.primary.source ? Object.assign( {}, attacherEffectivity.natural.current ) : {};
             break;
           case 'secondary':
             attacherEffectivity.secondary = Object.assign( {}, attacherEffectivity.natural.current );
+            break;
           default:
             return false;
         }
@@ -179,7 +180,7 @@ Object.defineProperties( Weapon, {
       typeset.attachability = [ m.Humanoid ];
 
       /// Vigência
-      typeset.availability = 'dynamic';
+      typeset.usability = 'dynamic';
     }
   }
 } );

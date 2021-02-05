@@ -39,9 +39,15 @@ export const Field = function ( config ) {
   grids.odd.position.set( this.width * .5 - grids.odd.width * .5, Field.paddingY );
   grids.even.position.set( this.width * .5 - grids.even.width * .5, this.height - ( grids.even.height + Field.paddingY ) );
 
-  //// Vinculamento de grade com dono e inclusão de grades no campo
+  //// Vinculamentos
   for( let parity in grids ) {
+    // De campo com jogadores
+    owners[ parity ].field = this;
+
+    // De grade com seu dono
     owners[ parity ].fieldGrid = grids[ parity ];
+
+    // Inserção de grades no campo
     this.addChild( grids[ parity ] );
   }
 
@@ -127,8 +133,8 @@ Object.defineProperties( Field, {
         // Não coloca carta caso outra já exista na casa alvo
         if( slot.card ) return false;
 
-        // Prepara carta para ser retirada do rol, caso ela esteja lá
-        var pool = card.isAt( m.Pool );
+        // Retira carta do rol, caso ela esteja lá
+        var pool = card.getPlace( m.Pool );
         if( pool ) pool.withdraw( card );
 
         // Adapta o tamanho da carta para o da casa
@@ -146,29 +152,6 @@ Object.defineProperties( Field, {
         // Captura relação entre carta e sua nova casa
         [ card.slot, slot.card ] = [ slot, card ];
 
-        // Ativa carta
-        card.activity = 'active';
-
-        // Ativa vinculados embutidos da carta, e, se aplicável, os efeitos destes
-        for( let attachment of card.attachments.embedded ) {
-          // Ativa vinculado
-          attachment.activity = 'active';
-
-          // Ativa efeito de vinculados monovigentes
-          if( attachment.content.typeset.availability == 'static' ) {
-            attachment.use();
-            continue;
-          }
-
-          // Ativa efeito de armas
-          if( attachment instanceof m.Weapon ) {
-            if( !card.hands ) continue;
-            if( card.hands == 1 && attachment.content.typeset.wielding == 'two-handed' ) continue;
-
-            attachment.use();
-          }
-        }
-
         // Vincula carta à casa
         slot.attach( card );
 
@@ -182,7 +165,7 @@ Object.defineProperties( Field, {
         if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
 
         // Não executa função caso carta não esteja no campo
-        if( !card.isAt( m.Field ) ) return false;
+        if( !card.getPlace( m.Field ) ) return false;
 
         // Retira carta da casa
         card.slot.removeChild( card );
@@ -193,18 +176,7 @@ Object.defineProperties( Field, {
         // Remove relação entre carta e sua casa
         card.slot = card.slot.card = null;
 
-        // Trata vinculados de carta
-        for( let attachmentType in card.attachments ) {
-          for( let attachment of card.attachments[attachmentType] ) {
-            // Desequipa equipamentos
-            if( attachment instanceof m.Equipment ) {
-              card.unequip( attachment );
-              continue;
-            }
-          }
-        }
-
-        // Alheia carta
+        // Altera atividade
         card.activity = 'unlinked';
 
         // Retorna carta retirada

@@ -106,8 +106,8 @@ Object.defineProperties( Pool, {
           // Encontra casa vazia
           if( slot.card ) continue;
 
-          // Prepara carta para ser retirada do campo, caso ela esteja lá
-          let field = card.isAt( m.Field );
+          // Retira carta do campo, caso ela esteja lá
+          let field = card.getPlace( m.Field );
           if( field ) field.withdraw( card );
 
           // Adapta o tamanho da carta para o da casa
@@ -121,9 +121,6 @@ Object.defineProperties( Pool, {
 
           // Captura relação entre carta e sua nova casa
           [ card.slot, slot.card ] = [ slot, card ];
-
-          // Inativa cartas de entes
-          if( card instanceof m.Being ) card.activity = 'inactive';
 
           return slot.addChild( card );
         }
@@ -140,16 +137,16 @@ Object.defineProperties( Pool, {
         }
 
         // Não executa função caso carta não esteja no rol
-        if( !card.isAt( m.Pool ) ) return false;
+        if( !card.getPlace( m.Pool ) ) return false;
 
         // Retira carta da casa
         card.slot.removeChild( card );
 
-        // Alheia carta
-        card.activity = 'unlinked';
-
-        // Remove relação entre carta e sua nova casa
+        // Remove relação entre carta e sua casa
         card.slot = card.slot.card = null;
+
+        // Altera atividade
+        card.activity = 'unlinked';
 
         // Retorna carta retirada
         return card;

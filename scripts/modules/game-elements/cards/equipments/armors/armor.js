@@ -39,7 +39,7 @@ Object.defineProperties( Armor, {
 
       // Atribuição de propriedades iniciais
 
-      /// Ativa efeito de armadura
+      /// Usa armadura
       armor.use = function () {
         // Identificadores
         var [ attacher, attacherArmors ] = [ this.attacher, this.attacher.armors ],
@@ -48,7 +48,7 @@ Object.defineProperties( Armor, {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
 
-        // Não ativa efeito caso ele já esteja ativado
+        // Não usa caso carta já esteja sendo usada
         if( Object.keys( attacherArmors ).some( rank => attacherArmors[ rank ].source == this ) ) return false;
 
         // Identifica se armadura alvo é a primária ou secundária
@@ -66,7 +66,7 @@ Object.defineProperties( Armor, {
         // Reajusta posição de armadura já em alvo para que ela não seja sobrescrita pela nova
         if( rank == 'primary' && attacherArmors.primary.source ) attacherArmors.secondary = attacherArmors.primary;
 
-        // Ativa efeito de armadura em vinculante
+        // Vincula armadura a armaduras usadas por vinculante
         attacherArmors[ rank ] = Object.assign( {}, armorEffectivity );
         attacherArmors[ rank ].source = this;
 
@@ -74,7 +74,7 @@ Object.defineProperties( Armor, {
         return attacherArmors;
       }
 
-      /// Desativa efeito de armadura
+      /// Desusa armadura
       armor.disuse = function() {
         // Identificadores
         var [ attacher, attacherArmors ] = [ this.attacher, this.attacher.armors ],
@@ -107,7 +107,7 @@ Object.defineProperties( Armor, {
       typeset.attachability = [ m.Humanoid ];
 
       /// Vigência
-      typeset.availability = 'static';
+      typeset.usability = 'static';
     }
   }
 } );

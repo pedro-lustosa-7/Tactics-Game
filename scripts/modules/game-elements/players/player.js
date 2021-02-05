@@ -34,6 +34,10 @@ Object.defineProperties( Player.prototype, {
   parity: {
     value: '', writable: true, enumerable: true
   },
+  // Campo
+  field: {
+    value: undefined, writable: true, enumerable: true
+  },
   // Grade do campo
   fieldGrid: {
     value: undefined, writable: true, enumerable: true

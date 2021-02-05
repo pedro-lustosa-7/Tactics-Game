@@ -65,26 +65,26 @@ export const HumanSwordman = function ( config ) {
     switch( typeset.experience.level ) {
       case 1:
         meleeWeapons.sword += 2;
-        this.equip( new m.MundaneBastardSword(), 'embedded' );
-        this.equip( new m.MundaneGambeson(), 'embedded' );
+        this.equip( new m.MundaneBastardSword() );
+        this.equip( new m.MundaneGambeson() );
         break;
       case 2:
         meleeWeapons.sword += 4;
-        this.equip( new m.MundaneBastardSword(), 'embedded' );
-        this.equip( new m.MundaneChainMail(), 'embedded' );
-        this.equip( new m.MundaneGambeson(), 'embedded' );
+        this.equip( new m.MundaneBastardSword() );
+        this.equip( new m.MundaneChainMail() );
+        this.equip( new m.MundaneGambeson() );
         break;
       case 3:
         meleeWeapons.sword += 6;
-        this.equip( new m.MundaneLongsword(), 'embedded' );
-        this.equip( new m.MundaneChainMail(), 'embedded' );
-        this.equip( new m.MundaneGambeson(), 'embedded' );
+        this.equip( new m.MundaneLongsword() );
+        this.equip( new m.MundaneChainMail() );
+        this.equip( new m.MundaneGambeson() );
         break;
       case 4:
         meleeWeapons.sword += 7;
-        this.equip( new m.MundaneLongsword(), 'embedded' );
-        this.equip( new m.MundanePlateArmor(), 'embedded' );
-        this.equip( new m.MundaneGambeson(), 'embedded' );
+        this.equip( new m.MundaneLongsword() );
+        this.equip( new m.MundanePlateArmor() );
+        this.equip( new m.MundaneGambeson() );
     }
   }
 };
