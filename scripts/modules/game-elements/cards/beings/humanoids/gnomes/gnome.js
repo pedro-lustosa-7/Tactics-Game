@@ -43,9 +43,9 @@ export const Gnome = function ( config ) {
     // Combatividade
 
     /// De lutador
-    { let meleeWeapons = fighting.weapons.melee;
+    { let meleeWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'melee' ).map( weapon => weapon.name );
 
-      for( let weapon in meleeWeapons ) meleeWeapons[ weapon ] = Math.max( meleeWeapons[ weapon ] - 1, 1 );
+      for( let weapon of meleeWeapons ) fighting.decrease( 1, weapon );
     }
 
     /// De canalizador

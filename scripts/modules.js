@@ -42,7 +42,13 @@ export { Humanoid } from './modules/game-elements/cards/beings/humanoids/humanoi
 export { Human } from './modules/game-elements/cards/beings/humanoids/humans/human.js';
 
 //////// Lutadores
+export { HumanMaceman } from './modules/game-elements/cards/beings/humanoids/humans/fighters/human-maceman.js';
 export { HumanSwordman } from './modules/game-elements/cards/beings/humanoids/humans/fighters/human-swordman.js';
+export { HumanAxeman } from './modules/game-elements/cards/beings/humanoids/humans/fighters/human-axeman.js';
+export { HumanSpearman } from './modules/game-elements/cards/beings/humanoids/humans/fighters/human-spearman.js';
+export { HumanSlinger } from './modules/game-elements/cards/beings/humanoids/humans/fighters/human-slinger.js';
+export { HumanBowman } from './modules/game-elements/cards/beings/humanoids/humans/fighters/human-bowman.js';
+export { HumanCrossbowman } from './modules/game-elements/cards/beings/humanoids/humans/fighters/human-crossbowman.js';
 
 //////// Canalizadores
 export { HumanTheurgist } from './modules/game-elements/cards/beings/humanoids/humans/channelers/human-theurgist.js';

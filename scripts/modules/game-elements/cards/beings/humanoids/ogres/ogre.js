@@ -42,7 +42,7 @@ export const Ogre = function ( config ) {
     // Combatividade
 
     /// De lutador
-    for( let weapon of [ 'unarmed', 'club' ] ) fighting.weapons.melee[ weapon ] += 1;
+    for( let weapon of [ 'unarmed', 'club' ] ) fighting.increase( 1, weapon );
   }
 }
 

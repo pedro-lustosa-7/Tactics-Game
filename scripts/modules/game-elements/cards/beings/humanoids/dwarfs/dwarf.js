@@ -41,7 +41,7 @@ export const Dwarf = function ( config ) {
     // Combatividade
 
     /// De lutador
-    for( let weapon of [ 'spear', 'shield' ] ) fighting.weapons.melee[ weapon ] += 1;
+    for( let weapon of [ 'spear', 'shield' ] ) fighting.increase( 1, weapon );
   }
 }
 

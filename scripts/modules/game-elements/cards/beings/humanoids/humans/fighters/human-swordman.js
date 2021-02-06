@@ -59,30 +59,34 @@ export const HumanSwordman = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ meleeWeapons, rangedWeapons ] = [ this.content.stats.combativeness.fighting.weapons.melee, this.content.stats.combativeness.fighting.weapons.ranged ];
+  { let fighting = this.content.stats.combativeness.fighting;
 
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
-        meleeWeapons.sword += 2;
-        this.equip( new m.MundaneBastardSword() );
+        fighting.increase( 2, 'sword' );
+
+        this.equip( new m.MundaneLongsword() );
         this.equip( new m.MundaneGambeson() );
         break;
       case 2:
-        meleeWeapons.sword += 4;
-        this.equip( new m.MundaneBastardSword() );
+        fighting.increase( 4, 'sword' );
+
+        this.equip( new m.MundaneLongsword() );
         this.equip( new m.MundaneChainMail() );
         this.equip( new m.MundaneGambeson() );
         break;
       case 3:
-        meleeWeapons.sword += 6;
+        fighting.increase( 5, 'sword' );
+
         this.equip( new m.MundaneLongsword() );
-        this.equip( new m.MundaneChainMail() );
+        this.equip( new m.MundanePlateArmor() );
         this.equip( new m.MundaneGambeson() );
         break;
       case 4:
-        meleeWeapons.sword += 7;
-        this.equip( new m.MundaneLongsword() );
+        fighting.increase( 7, 'sword' );
+
+        this.equip( new m.MundaneLongsword( { status: 'masterpiece' } ) );
         this.equip( new m.MundanePlateArmor() );
         this.equip( new m.MundaneGambeson() );
     }
@@ -107,7 +111,7 @@ Object.defineProperties( HumanSwordman, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'A espada costuma ser um símbolo de prestígio em sociedades humanas.';
+      content.epigraph = 'Espadeiros humanos costumam se dedicar, sobretudo, a duelos. Manuais de duelo, ancorados por uma tradição milenar, ensinam-nos a manejar espadas com requinte.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

@@ -76,7 +76,7 @@ Object.defineProperties( Being, {
         this.activity = 'active';
 
         // Ativa vinculados embutidos do ente
-        for( let attachment of this.attachments.embedded ) attachment.activate();
+        for( let attachment of this.attachments.embedded ) attachment.activate( this );
 
         // Retorna ente
         return this;

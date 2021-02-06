@@ -27,11 +27,11 @@ Object.defineProperties( attributes, {
       }
 
       // Atributos outros que a vida
-      if( attribute != 'health' ) return this.current[attribute] = Math.min( this.current[attribute] + amount, 10 );
+      if( attribute != 'health' ) return this.current[ attribute ] = Math.min( this.current[ attribute ] + amount, 10 );
 
       // Vida
       amount = 1 + ( .05 * amount );
-      return this.current[attribute] = Math.round( this.current[attribute] * amount );
+      return this.current[ attribute ] = Math.round( this.current[ attribute ] * amount );
     },
     writable: true, enumerable: true
   },
@@ -46,11 +46,11 @@ Object.defineProperties( attributes, {
       }
 
       // Atributos outros que a vida
-      if( attribute != 'health' ) return this.current[attribute] = Math.max( this.current[attribute] - amount, 1 );
+      if( attribute != 'health' ) return this.current[ attribute ] = Math.max( this.current[ attribute ] - amount, 1 );
 
       // Vida
       amount = 1 - ( .05 * amount );
-      return this.current[attribute] = Math.max( Math.round( this.current[attribute] * amount ), 1 );
+      return this.current[ attribute ] = Math.max( Math.round( this.current[ attribute ] * amount ), 1 );
     },
     writable: true, enumerable: true
   },

@@ -42,9 +42,9 @@ export const Goblin = function ( config ) {
     // Combatividade
 
     /// De lutador
-    { let rangedWeapons = fighting.weapons.ranged;
+    { let rangedWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'ranged' ).map( weapon => weapon.name );
 
-      for( let weapon in rangedWeapons ) rangedWeapons[ weapon ] = Math.max( rangedWeapons[ weapon ] - 1, 1 );
+      for( let weapon of rangedWeapons ) fighting.decrease( 1, weapon );
     }
   }
 }
