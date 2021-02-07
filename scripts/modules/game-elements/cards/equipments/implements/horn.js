@@ -10,7 +10,7 @@ export const Horn = function ( config ) {
 
   // Identificadores
   var size = config?.size ?? 'medium',
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+      [ content, typeset ] = [ this.content, this.content.typeset ];
 
   // Atribuição de propriedades pré-superconstrutor
 
@@ -23,8 +23,6 @@ export const Horn = function ( config ) {
 
   ///// Tamanho
   typeset.size = size;
-
-  //// Estatísticas
 
   // Superconstrutor
   m.Implement.call( this, config );

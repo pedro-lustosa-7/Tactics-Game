@@ -70,6 +70,9 @@ Object.defineProperties( boardScreen, {
           scaleArmor = new m.MundaneScaleArmor( { owner: oddPlayer } ),
           brigandine = new m.MundaneBrigandine( { owner: oddPlayer, size: 'small' } ),
           horn = new m.Horn( { owner: oddPlayer } ),
+          pitch = new m.Pitch( { owner: oddPlayer } ),
+          poison = new m.Poison( { owner: oddPlayer } ),
+          cover = new m.Cover( { owner: oddPlayer } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -136,6 +139,9 @@ Object.defineProperties( boardScreen, {
       window.brigandine = brigandine;
 
       window.horn = horn;
+      window.poison = poison;
+      window.cover = cover;
+      window.pitch = pitch;
 
       window.humanSwordman = humanSwordman;
       window.humanSwordman2 = humanSwordman2;

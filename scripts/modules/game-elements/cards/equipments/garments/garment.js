@@ -53,10 +53,10 @@ Object.defineProperties( Garment, {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
 
-        // Não usa caso carta já esteja sendo usada
+        // Encerra função caso traje já esteja sendo usado
         if( Object.keys( attacherGarments ).some( rank => attacherGarments[ rank ].source == this ) ) return false;
 
-        // Identifica se traje alvo é a primário ou secundário
+        // Identifica se traje alvo é o primário ou secundário
         var rank =
           ( function () {
             if( !attacherGarments.primary.source || garmentWeight == 'heavy' ) return 'primary';
@@ -75,8 +75,8 @@ Object.defineProperties( Garment, {
         attacherGarments[ rank ] = Object.assign( {}, garmentEffectivity );
         attacherGarments[ rank ].source = this;
 
-        // Retorna trajes do vinculante
-        return attacherGarments;
+        // Retorna traje
+        return this;
       }
 
       /// Desusa traje
@@ -98,8 +98,8 @@ Object.defineProperties( Garment, {
             attacherGarments.secondary = {};
         }
 
-        // Retorna trajes do vinculante
-        return attacherGarments;
+        // Retorna traje
+        return this;
       }
 
       // Atribuição de propriedades de 'content.typeset'

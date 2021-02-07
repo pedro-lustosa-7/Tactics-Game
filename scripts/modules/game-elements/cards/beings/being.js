@@ -102,6 +102,9 @@ Object.defineProperties( Being, {
             if( attachment instanceof m.Equipment ) attachment.inactivate();
           }
         }
+
+        // Retorna ente
+        return this;
       }
 
       // Atribuição de propriedades de 'content'

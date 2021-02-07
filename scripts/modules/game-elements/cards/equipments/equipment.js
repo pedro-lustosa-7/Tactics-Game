@@ -90,17 +90,17 @@ Object.defineProperties( Equipment, {
 
       /// Inativa equipamento
       equipment.inactivate = function () {
-        // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( this.attacher );
+        // Encerra função se equipamento não tiver vinculante
+        if( !this.attacher ) return false;
 
-        // Desusa equipamento
-        this.disuse();
-
-        // Desequipa vinculados externos
-        if( !this.isEmbedded ) this.attacher.unequip( this );
+        // Desequipa equipamento, ou, para vinculados embutidos, apenas o desusa
+        this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
 
         // Altera atividade
         this.activity = 'inactive';
+
+        // Retorna equipamento
+        return this;
       }
 
       // Atribuição de propriedades de 'content'

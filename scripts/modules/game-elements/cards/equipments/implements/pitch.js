@@ -1,0 +1,68 @@
+// Módulos
+import * as m from '../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const Pitch = function ( config ) {
+  // Iniciação de propriedades
+  Pitch.init( this );
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Nome
+  this.name = 'pitch';
+
+  // Superconstrutor
+  m.Implement.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( Pitch, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( implement ) {
+      // Chama 'init' ascendente
+      m.Implement.init( implement );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( implement instanceof Pitch );
+
+      // Atribuição de propriedades de 'content'
+      let content = implement.content;
+
+      /// Título
+      content.title = 'Piche';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Projéteis banhados em piche tornam-se incendiários, trocando precisão por poder de fogo.';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Empunhadura
+      typeset.wielding = 'no-handed';
+
+      /// Peso
+      typeset.weight = 'light';
+
+      /// Condição
+      typeset.status = 'normal';
+
+      /// Vinculamento
+      typeset.attachability = [ m.Weapon ];
+
+      /// Uso
+      typeset.usage = 'dynamic';
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+Pitch.prototype = Object.create( m.Implement.prototype, {
+  // Construtor
+  constructor: { value: Pitch }
+} );

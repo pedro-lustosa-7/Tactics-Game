@@ -6,7 +6,7 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const Implement = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var [ content, typeset ] = [ this.content, this.content.typeset ];
 
   // Validação
   if( m.gameWindow.developmentEnv ) {

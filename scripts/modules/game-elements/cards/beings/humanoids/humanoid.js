@@ -231,8 +231,14 @@ Object.defineProperties( Humanoid, {
           m.oAssert( !equipment.isEmbedded );
         }
 
-        // Desvincula equipamento, ou encerra função caso ele não seja um vinculado de alvo
-        if( !this.detach( equipment ) ) return false;
+        // Encerra função caso equipamento não esteja em vinculante alvo
+        if( equipment.attacher != this ) return false;
+
+        // Desusa equipamento
+        equipment.disuse();
+
+        // Desvincula equipamento
+        this.detach( equipment );
 
         // Retira peso do equipamento da contagem de peso de seu vinculante
         this.weightScore -= modifierWeight;
@@ -250,7 +256,7 @@ Object.defineProperties( Humanoid, {
       /// Disponíveis
       hands.available = hands.total;
 
-      /// Coloca equipamento nas mãos
+      /// Coloca equipamento em mãos
       hands.put = function ( equipment, rank ) {
         // Identificadores
         var [ humanoidEffectivity, equipmentEffectivity ] = [ humanoid.content.stats.effectivity, equipment.content.stats.effectivity?.current ],
@@ -301,7 +307,7 @@ Object.defineProperties( Humanoid, {
         return equipment;
       }
 
-      /// Remove equipamento das mãos
+      /// Remove equipamento de mãos
       hands.release = function ( equipment ) {
         // Identificadores
         var effectivity = humanoid.content.stats.effectivity,
@@ -312,7 +318,7 @@ Object.defineProperties( Humanoid, {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
 
-        // Remove equipamento de efetividade de humanoide, ou encerra execução da função caso ele não esteja em uso
+        // Remove equipamento de efetividade de humanoide, ou encerra função caso ele não esteja em uso
         switch( rank ) {
           case 'primary':
             if( effectivity.secondary.source?.content.typeset.equipage == 'implement' ) {
