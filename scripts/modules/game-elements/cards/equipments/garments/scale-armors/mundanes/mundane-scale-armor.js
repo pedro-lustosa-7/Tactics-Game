@@ -9,13 +9,13 @@ export const MundaneScaleArmor = function ( config ) {
   MundaneScaleArmor.init( this );
 
   // Identificadores
-  var [ size = 'medium', status ] = [ config?.size, 'normal' ],
+  var size = config?.size ?? 'medium',
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${status}-${size}-scale-armor`;
+  this.name = `${size}-scale-armor`;
 
   /// Conteúdo
 
@@ -23,9 +23,6 @@ export const MundaneScaleArmor = function ( config ) {
 
   ///// Tamanho
   typeset.size = size;
-
-  ///// Condição
-  typeset.status = status;
 
   // Superconstrutor
   m.ScaleArmor.call( this, config );
@@ -35,15 +32,15 @@ export const MundaneScaleArmor = function ( config ) {
 Object.defineProperties( MundaneScaleArmor, {
   // Iniciação de propriedades
   init: {
-    value: function ( armor ) {
+    value: function ( garment ) {
       // Chama 'init' ascendente
-      m.ScaleArmor.init( armor );
+      m.ScaleArmor.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( armor instanceof MundaneScaleArmor );
+      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof MundaneScaleArmor );
 
       // Atribuição de propriedades de 'content'
-      let content = armor.content;
+      let content = garment.content;
 
       /// Título
       content.title = 'Armadura de Escamas';
@@ -53,6 +50,12 @@ Object.defineProperties( MundaneScaleArmor, {
 
       /// Epígrafe
       content.epigraph = 'Armaduras de escamas são melhores do que cotas de malhas na proteção contra concussões e perfurações, mas à custa de menor cobertura.';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Condição
+      typeset.status = 'normal';
     }
   }
 } );

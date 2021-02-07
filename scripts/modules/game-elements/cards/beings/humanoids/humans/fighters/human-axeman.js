@@ -73,7 +73,7 @@ export const HumanAxeman = function ( config ) {
         fighting.increase( 2, 'axe' );
 
         this.equip( new m.MundanePollaxe() );
-        this.equip( new m.MundaneBrigantine() );
+        this.equip( new m.MundaneBrigandine() );
         this.equip( new m.MundaneGambeson() );
         break;
       case 3:

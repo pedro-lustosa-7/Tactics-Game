@@ -9,13 +9,13 @@ export const MundaneBrigandine = function ( config ) {
   MundaneBrigandine.init( this );
 
   // Identificadores
-  var [ size = 'medium', status ] = [ config?.size, 'normal' ],
+  var size = config?.size ?? 'medium',
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${status}-${size}-brigandine`;
+  this.name = `${size}-brigandine`;
 
   /// Conteúdo
 
@@ -23,9 +23,6 @@ export const MundaneBrigandine = function ( config ) {
 
   ///// Tamanho
   typeset.size = size;
-
-  ///// Condição
-  typeset.status = status;
 
   // Superconstrutor
   m.Brigandine.call( this, config );
@@ -35,15 +32,15 @@ export const MundaneBrigandine = function ( config ) {
 Object.defineProperties( MundaneBrigandine, {
   // Iniciação de propriedades
   init: {
-    value: function ( armor ) {
+    value: function ( garment ) {
       // Chama 'init' ascendente
-      m.Brigandine.init( armor );
+      m.Brigandine.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( armor instanceof MundaneBrigandine );
+      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof MundaneBrigandine );
 
       // Atribuição de propriedades de 'content'
-      let content = armor.content;
+      let content = garment.content;
 
       /// Título
       content.title = 'Brigantina';
@@ -53,6 +50,12 @@ Object.defineProperties( MundaneBrigandine, {
 
       /// Epígrafe
       content.epigraph = 'Brigantinas, vestimentas têxteis com placas de metal internas, são muito eficazes na proteção contra perfurações e cortes. Sua cobertura, porém, é relativamente pequena.';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Condição
+      typeset.status = 'normal';
     }
   }
 } );

@@ -204,28 +204,32 @@ export { MundaneLongbow } from './modules/game-elements/cards/equipments/weapons
 export { Crossbow } from './modules/game-elements/cards/equipments/weapons/crossbows/crossbow.js';
 export { MundaneCrossbow } from './modules/game-elements/cards/equipments/weapons/crossbows/mundanes/mundane-crossbow.js';
 
-////// Armaduras
-export { Armor } from './modules/game-elements/cards/equipments/armors/armor.js';
+////// Trajes
+export { Garment } from './modules/game-elements/cards/equipments/garments/garment.js';
 
 /////// Jaquetões
-export { Gambeson } from './modules/game-elements/cards/equipments/armors/gambesons/gambeson.js';
-export { MundaneGambeson } from './modules/game-elements/cards/equipments/armors/gambesons/mundanes/mundane-gambeson.js';
+export { Gambeson } from './modules/game-elements/cards/equipments/garments/gambesons/gambeson.js';
+export { MundaneGambeson } from './modules/game-elements/cards/equipments/garments/gambesons/mundanes/mundane-gambeson.js';
 
 /////// Brigantinas
-export { Brigandine } from './modules/game-elements/cards/equipments/armors/brigandines/brigandine.js';
-export { MundaneBrigandine } from './modules/game-elements/cards/equipments/armors/brigandines/mundanes/mundane-brigandine.js';
+export { Brigandine } from './modules/game-elements/cards/equipments/garments/brigandines/brigandine.js';
+export { MundaneBrigandine } from './modules/game-elements/cards/equipments/garments/brigandines/mundanes/mundane-brigandine.js';
 
 /////// Cotas de Malhas
-export { ChainMail } from './modules/game-elements/cards/equipments/armors/chain-mails/chain-mail.js';
-export { MundaneChainMail } from './modules/game-elements/cards/equipments/armors/chain-mails/mundanes/mundane-chain-mail.js';
+export { ChainMail } from './modules/game-elements/cards/equipments/garments/chain-mails/chain-mail.js';
+export { MundaneChainMail } from './modules/game-elements/cards/equipments/garments/chain-mails/mundanes/mundane-chain-mail.js';
 
 /////// Armaduras de Escamas
-export { ScaleArmor } from './modules/game-elements/cards/equipments/armors/scale-armors/scale-armor.js';
-export { MundaneScaleArmor } from './modules/game-elements/cards/equipments/armors/scale-armors/mundanes/mundane-scale-armor.js';
+export { ScaleArmor } from './modules/game-elements/cards/equipments/garments/scale-armors/scale-armor.js';
+export { MundaneScaleArmor } from './modules/game-elements/cards/equipments/garments/scale-armors/mundanes/mundane-scale-armor.js';
 
 /////// Armaduras de Placas
-export { PlateArmor } from './modules/game-elements/cards/equipments/armors/plate-armors/plate-armor.js';
-export { MundanePlateArmor } from './modules/game-elements/cards/equipments/armors/plate-armors/mundanes/mundane-plate-armor.js';
+export { PlateArmor } from './modules/game-elements/cards/equipments/garments/plate-armors/plate-armor.js';
+export { MundanePlateArmor } from './modules/game-elements/cards/equipments/garments/plate-armors/mundanes/mundane-plate-armor.js';
+
+////// Apetrechos
+export { Implement } from './modules/game-elements/cards/equipments/implements/implement.js';
+export { Horn } from './modules/game-elements/cards/equipments/implements/horn.js';
 
 //// Lugares
 export { CardGrid } from './modules/game-elements/places/card-grid.js';

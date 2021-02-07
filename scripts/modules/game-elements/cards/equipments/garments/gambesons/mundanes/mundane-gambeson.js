@@ -9,13 +9,13 @@ export const MundaneGambeson = function ( config ) {
   MundaneGambeson.init( this );
 
   // Identificadores
-  var [ size = 'medium', status ] = [ config?.size, 'normal' ],
+  var size = config?.size ?? 'medium',
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${status}-${size}-gambeson`;
+  this.name = `${size}-gambeson`;
 
   /// Conteúdo
 
@@ -23,9 +23,6 @@ export const MundaneGambeson = function ( config ) {
 
   ///// Tamanho
   typeset.size = size;
-
-  ///// Condição
-  typeset.status = status;
 
   // Superconstrutor
   m.Gambeson.call( this, config );
@@ -35,15 +32,15 @@ export const MundaneGambeson = function ( config ) {
 Object.defineProperties( MundaneGambeson, {
   // Iniciação de propriedades
   init: {
-    value: function ( armor ) {
+    value: function ( garment ) {
       // Chama 'init' ascendente
-      m.Gambeson.init( armor );
+      m.Gambeson.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( armor instanceof MundaneGambeson );
+      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof MundaneGambeson );
 
       // Atribuição de propriedades de 'content'
-      let content = armor.content;
+      let content = garment.content;
 
       /// Título
       content.title = 'Jaquetão';
@@ -53,6 +50,12 @@ Object.defineProperties( MundaneGambeson, {
 
       /// Epígrafe
       content.epigraph = 'Jaquetões são vestimentas estofadas com linho, lã ou afins, o que os torna particularmente bons em mitigar a força de impactos concussivos.';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Condição
+      typeset.status = 'normal';
     }
   }
 } );

@@ -137,15 +137,14 @@ Object.defineProperties( Humanoid, {
       /// Contagem de peso
       humanoid.weightScore = 0;
 
-      /// Armaduras
-      humanoid.armors = {};
+      /// Trajes
+      humanoid.garments = {};
 
       /// Equipa humanoide
       humanoid.equip = function ( equipment, attachmentType = 'embedded' ) {
         // Identificadores
         var [ equipmentSize, equipmentWeight ] = [ equipment.content.typeset.size, equipment.content.typeset.weight ],
-            modifierWeight = equipmentWeight == 'heavy' ? 2 : equipmentWeight == 'medium' ? 1 : 0,
-            currentEquipments = [];
+            modifierWeight = equipmentWeight == 'heavy' ? 2 : equipmentWeight == 'medium' ? 1 : 0;
 
         // Validação
         if( m.gameWindow.developmentEnv ) {
@@ -166,39 +165,33 @@ Object.defineProperties( Humanoid, {
         // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
         if( this.attachments[ attachmentType ].includes( equipment ) ) return false;
 
-        // Apenas equipa vinculante se sua contagem de peso permitir
-        if( this.weightScore + modifierWeight > 5 ) return false;
-
         // Apenas equipa vinculante se seu tamanho corresponder ao do equipamento
         if( equipmentSize && this.content.typeset.size != equipmentSize ) return false;
 
-        // Validação para armas
-        if( equipment instanceof m.Weapon ) {
-          // Captura armas atualmente em alvo
-          for( let attachmentType in this.attachments ) {
-            currentEquipments = currentEquipments.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Weapon ) );
-          }
+        // Apenas equipa vinculante se sua contagem de peso permitir
+        if( this.weightScore + modifierWeight > 5 ) return false;
 
-          // Impede que arma seja equipada caso isso exceda quantidade permitida em alvo
-          if( currentEquipments.length >= 3 ) return false;
-        }
+        // Validação segundo equipagem
+        equipageValidation: {
+          let constructor = equipment instanceof m.Weapon ? m.Weapon : equipment instanceof m.Garment ? m.Garment : m.Implement,
+              [ currentEquipments, maxEquipments ] = [ [], constructor == m.Weapon ? 3 : 2 ];
 
-        // Validação para armaduras
-        if( equipment instanceof m.Armor ) {
-          // Captura armaduras atualmente em alvo
-          for( let attachmentType in this.attachments ) {
-            currentEquipments = currentEquipments.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Armor ) );
-          }
+          // Captura equipamentos de mesma equipagem atualmente em alvo
+          for( let attachmentType in this.attachments )
+            currentEquipments = currentEquipments.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof constructor ) );
 
-          // Impede que armadura seja equipada caso isso exceda quantidade permitida em alvo
-          if( currentEquipments.length >= 2 ) return false;
+          // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
+          if( currentEquipments.length >= maxEquipments ) return false;
 
-          // Validação entre armaduras
+          // Filtra trajes
+          if( constructor != m.Garment ) break equipageValidation;
+
+          // Validação entre trajes
           if( currentEquipments.length ) {
-            let currentArmor = currentEquipments[0];
+            let currentGarment = currentEquipments[0];
 
-            // Impede que armadura seja equipada caso seu peso seja igual ao de já equipada
-            if( currentArmor.content.typeset.weight == equipmentWeight ) return false;
+            // Impede que traje seja equipado caso seu peso seja igual ao de já equipado
+            if( currentGarment.content.typeset.weight == equipmentWeight ) return false;
           }
         }
 
@@ -257,14 +250,100 @@ Object.defineProperties( Humanoid, {
       /// Disponíveis
       hands.available = hands.total;
 
-      // Atribuição de propriedades de 'armors'
-      let armors = humanoid.armors;
+      /// Coloca equipamento nas mãos
+      hands.put = function ( equipment, rank ) {
+        // Identificadores
+        var [ humanoidEffectivity, equipmentEffectivity ] = [ humanoid.content.stats.effectivity, equipment.content.stats.effectivity?.current ],
+            wielding = equipment.content.typeset.wielding,
+            modifierWielding = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
 
-      /// Armadura primária
-      armors.primary = {};
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( humanoid.activity == 'active' );
+          m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
+          m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
+        }
 
-      /// Armadura secundária
-      armors.secondary = {};
+        // Não usa equipamento caso ele já esteja sendo usado
+        if( [ humanoidEffectivity.primary.source, humanoidEffectivity.secondary.source ].includes( equipment ) ) return false;
+
+        // Libera mãos para uso do equipamento
+        humanoidEffectivity[ rank ].source?.disuse();
+        if( this.available - modifierWielding < 0 ) humanoidEffectivity.primary.source.disuse();
+
+        // Ajustes para armas
+        if( equipment instanceof m.Weapon ) {
+          // Reajusta efetividade alvo para primária caso não exista nenhum equipamento lá
+          if( !humanoidEffectivity.primary.source ) rank = 'primary';
+
+          // Reajusta posição de arma ainda usada por humanoide para que ela não seja sobrescrita pela nova
+          if( rank == 'primary' && humanoidEffectivity.primary.source ) humanoidEffectivity.secondary = humanoidEffectivity.primary;
+        }
+
+        // Adiciona equipamento à efetividade de humanoide
+        humanoidEffectivity[ rank ] = Object.assign( {}, equipmentEffectivity ?? {} );
+        humanoidEffectivity[ rank ].source = equipment;
+
+        // Ajuste da efetividade natural de humanoide
+
+        /// Para armas, define-a como sua secundária, caso esta não exista
+        if( equipment instanceof m.Weapon && !humanoidEffectivity.secondary.source )
+          humanoidEffectivity.secondary = Object.assign( {}, humanoidEffectivity.natural.current )
+
+        /// Para apetrechos, define-a como sua primária, caso esta não exista
+        else if( equipment instanceof m.Implement && !humanoidEffectivity.primary.source )
+          humanoidEffectivity.primary = Object.assign( {}, humanoidEffectivity.natural.current );
+
+        // Atualiza mãos disponíveis de humanoide
+        this.available -= modifierWielding;
+
+        // Retorna equipamento
+        return equipment;
+      }
+
+      /// Remove equipamento das mãos
+      hands.release = function ( equipment ) {
+        // Identificadores
+        var effectivity = humanoid.content.stats.effectivity,
+            wielding = equipment.content.typeset.wielding,
+            modifierWielding = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
+            rank = Object.keys( effectivity ).find( rank => effectivity[ rank ].source == equipment );
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
+
+        // Remove equipamento de efetividade de humanoide, ou encerra execução da função caso ele não esteja em uso
+        switch( rank ) {
+          case 'primary':
+            if( effectivity.secondary.source?.content.typeset.equipage == 'implement' ) {
+              effectivity.primary = Object.assign( {}, effectivity.natural.current );
+            } else {
+              effectivity.primary = effectivity.secondary;
+              effectivity.secondary = effectivity.primary.source ? Object.assign( {}, effectivity.natural.current ) : {};
+            }
+            break;
+          case 'secondary':
+            effectivity.secondary = effectivity.primary.source ? Object.assign( {}, effectivity.natural.current ) : {};
+            break;
+          default:
+            return false;
+        }
+
+        // Atualiza mãos disponíveis de humanoide
+        this.available += modifierWielding;
+
+        // Retorna equipamento
+        return equipment;
+      }
+
+      // Atribuição de propriedades de 'garments'
+      let garments = humanoid.garments;
+
+      /// Traje primário
+      garments.primary = {};
+
+      /// Traje secundário
+      garments.secondary = {};
 
       // Atribuição de propriedades de 'content'
       let content = humanoid.content;

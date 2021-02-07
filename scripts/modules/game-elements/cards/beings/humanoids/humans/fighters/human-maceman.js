@@ -76,7 +76,7 @@ export const HumanMaceman = function ( config ) {
 
         this.equip( new m.MundaneFlangedMace() );
         this.equip( new m.MundaneBuckler() );
-        this.equip( new m.MundaneBrigantine() );
+        this.equip( new m.MundaneBrigandine() );
         break;
       case 3:
         fighting.increase( 3, 'club' );
@@ -84,7 +84,7 @@ export const HumanMaceman = function ( config ) {
 
         this.equip( new m.MundaneFlangedMace() );
         this.equip( new m.MundaneRondache() );
-        this.equip( new m.MundaneBrigantine() );
+        this.equip( new m.MundaneBrigandine() );
         break;
       case 4:
         fighting.increase( 4, 'club' );
@@ -92,7 +92,7 @@ export const HumanMaceman = function ( config ) {
 
         this.equip( new m.MundaneFlangedMace( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneRondache() );
-        this.equip( new m.MundaneBrigantine() );
+        this.equip( new m.MundaneBrigandine() );
     }
   }
 };

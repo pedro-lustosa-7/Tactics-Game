@@ -172,8 +172,8 @@ Object.defineProperties( Being, {
       /// Vinculamento
       typeset.attachability = [ m.CardSlot ];
 
-      /// Vigência
-      typeset.usability = 'static';
+      /// Uso
+      typeset.usage = 'static';
 
       /// Raridade
       typeset.rarity = function ( being ) {

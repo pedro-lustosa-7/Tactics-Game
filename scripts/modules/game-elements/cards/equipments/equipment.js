@@ -10,8 +10,7 @@ export const Equipment = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( [ 'weapon', 'armor', 'gear' ].includes( typeset.usage ) );
-    m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
+    m.oAssert( [ 'weapon', 'garment', 'implement' ].includes( typeset.equipage ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
     m.oAssert( [ 'normal', 'masterpiece', 'magical', 'artifact' ].includes( typeset.status ) );
   }
@@ -21,7 +20,7 @@ export const Equipment = function ( config ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = content.displayUsage();
+  content.subtitle = content.displayEquipage();
 
   //// Tipagem
 
@@ -46,7 +45,7 @@ export const Equipment = function ( config ) {
     // Efetividade
 
     /// Definição da efetividade original da carta
-    Object.oAssign( effectivity.base, effectivity.current );
+    if( effectivity ) Object.oAssign( effectivity.base, effectivity.current );
   }
 }
 
@@ -74,8 +73,8 @@ Object.defineProperties( Equipment, {
         // Altera atividade
         this.activity = 'active';
 
-        // Usa equipamento, se monovigente
-        if( this.content.typeset.usability == 'static' ) this.use();
+        // Usa equipamento, se estático
+        if( this.content.typeset.usage == 'static' ) this.use();
 
         // Validação de uso automático para armas
         useWeapons: if( this instanceof m.Weapon ) {
@@ -107,14 +106,14 @@ Object.defineProperties( Equipment, {
       // Atribuição de propriedades de 'content'
       let content = equipment.content;
 
-      /// Exibe uso do equipamento em formato para renderização
-      content.displayUsage = function () {
-        switch( this.typeset.usage ) {
+      /// Exibe equipagem do equipamento em formato para renderização
+      content.displayEquipage = function () {
+        switch( this.typeset.equipage ) {
           case 'weapon':
             return 'Arma';
-          case 'armor':
-            return 'Armadura';
-          case 'gear':
+          case 'garment':
+            return 'Traje';
+          case 'implement':
             return 'Apetrecho';
         }
       }
@@ -122,14 +121,17 @@ Object.defineProperties( Equipment, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Uso
-      typeset.usage = '';
+      /// Equipagem
+      typeset.equipage = '';
 
       /// Tamanho
-      typeset.size = '';
+      typeset.size = null;
 
       /// Peso
       typeset.weight = '';
+
+      /// Condição
+      typeset.status = '';
 
       /// Ambiente
       typeset.environment = 'physical';
@@ -158,19 +160,21 @@ Object.defineProperties( Equipment, {
       if( [ m.Weapon ].some( constructor => equipment instanceof constructor ) ) stats.attributes = {};
 
       /// Efetividade
-      stats.effectivity = {};
+      if( [ m.Weapon, m.Garment ].some( constructor => equipment instanceof constructor ) ) stats.effectivity = {};
 
       // Atribuição de propriedades de 'content.stats.attributes'
       if( stats.attributes ) Object.oAssign( stats.attributes, m.attributes );
 
       // Atribuição de propriedades de 'content.stats.effectivity'
-      let effectivity = stats.effectivity;
+      if( stats.effectivity ) {
+        let effectivity = stats.effectivity;
 
-      /// Original
-      effectivity.base = {};
+        /// Original
+        effectivity.base = {};
 
-      /// Atual
-      effectivity.current = {};
+        /// Atual
+        effectivity.current = {};
+      }
     }
   }
 } );

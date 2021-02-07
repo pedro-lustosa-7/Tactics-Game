@@ -4,38 +4,38 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ChainMail = function ( config ) {
+export const ScaleArmor = function ( config ) {
   // Superconstrutor
-  m.Armor.call( this, config );
+  m.Garment.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( ChainMail, {
+Object.defineProperties( ScaleArmor, {
   // Iniciação de propriedades
   init: {
-    value: function ( armor ) {
+    value: function ( garment ) {
       // Chama 'init' ascendente
-      m.Armor.init( armor );
+      m.Garment.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( armor instanceof ChainMail );
+      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof ScaleArmor );
 
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = armor.content.typeset;
+      let typeset = garment.content.typeset;
 
       /// Peso
       typeset.weight = 'medium';
 
       // Atribuição de propriedades de 'content.stats.effectivity.current'
-      armor.content.stats.effectivity.current = {
+      garment.content.stats.effectivity.current = {
         // Defesas
         defenses: [ {
           name: 'cover',
-          modifier: 4
+          modifier: 5
         } ],
         // Resistências
         resistances: {
-          concussion: 0, piercing: 2, slashing: 4
+          concussion: 1, piercing: 3, slashing: 4
         }
       }
     }
@@ -43,7 +43,7 @@ Object.defineProperties( ChainMail, {
 } );
 
 /// Propriedades do protótipo
-ChainMail.prototype = Object.create( m.Armor.prototype, {
+ScaleArmor.prototype = Object.create( m.Garment.prototype, {
   // Construtor
-  constructor: { value: ChainMail }
+  constructor: { value: ScaleArmor }
 } );

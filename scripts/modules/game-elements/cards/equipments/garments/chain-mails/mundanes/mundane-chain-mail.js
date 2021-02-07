@@ -9,13 +9,13 @@ export const MundaneChainMail = function ( config ) {
   MundaneChainMail.init( this );
 
   // Identificadores
-  var [ size = 'medium', status ] = [ config?.size, 'normal' ],
+  var size = config?.size ?? 'medium',
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${status}-${size}-chain-mail`;
+  this.name = `${size}-chain-mail`;
 
   /// Conteúdo
 
@@ -23,9 +23,6 @@ export const MundaneChainMail = function ( config ) {
 
   ///// Tamanho
   typeset.size = size;
-
-  ///// Condição
-  typeset.status = status;
 
   // Superconstrutor
   m.ChainMail.call( this, config );
@@ -35,15 +32,15 @@ export const MundaneChainMail = function ( config ) {
 Object.defineProperties( MundaneChainMail, {
   // Iniciação de propriedades
   init: {
-    value: function ( armor ) {
+    value: function ( garment ) {
       // Chama 'init' ascendente
-      m.ChainMail.init( armor );
+      m.ChainMail.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( armor instanceof MundaneChainMail );
+      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof MundaneChainMail );
 
       // Atribuição de propriedades de 'content'
-      let content = armor.content;
+      let content = garment.content;
 
       /// Título
       content.title = 'Cota de Malhas';
@@ -53,6 +50,12 @@ Object.defineProperties( MundaneChainMail, {
 
       /// Epígrafe
       content.epigraph = 'Cotas de malhas são compostas por argolas metálicas entrelaçadas. Seu portador adquire boa proteção contra cortes, mas ainda é vulnerável a concussões.';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Condição
+      typeset.status = 'normal';
     }
   }
 } );

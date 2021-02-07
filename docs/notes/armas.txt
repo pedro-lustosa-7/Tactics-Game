@@ -62,7 +62,7 @@ Humanos:
 
 ---------------------------------------------------------------------------------------------------
 
-Armaduras:
+Trajes:
   1. Jaquetão                   ( Gambeson )
   2. Brigantina                 ( Brigandine )
   3. Cota de Malhas             ( Chain Mail )

@@ -368,10 +368,10 @@
           <item>Ambiente.</item>
           <item>Ativação.</item>
           <item>Tamanho.</item>
-          <item>Uso.</item>
+          <item>Equipagem.</item>
           <item>Peso.</item>
           <item>Vinculamento.</item>
-          <item>Vigência.</item>
+          <item>Uso.</item>
           <item>Empunhadura.</item>
           <item>Arcano.</item>
           <item>Polaridade.</item>
@@ -572,27 +572,27 @@
           </list>
         </description>
       </topic>
-      <topic name="use-type">
+      <topic name="equipage-type">
         <title>
-          Uso
+          Equipagem
         </title>
         <description>
           <sentence>
-            O tipo de <keyword>uso</keyword> é aplicável a cartas de equipamento.
+            O tipo de <keyword>equipagem</keyword> é aplicável a cartas de equipamento.
           </sentence>
           <sentence>
-            Há <data name="use-type-options-amount">3</data> opções:
+            Há <data name="equipage-type-options-amount">3</data> opções:
           </sentence>
-          <list name="use-type-options-list">
+          <list name="equipage-type-options-list">
             <item>Arma.</item>
             <item>Traje.</item>
             <item>Apetrecho.</item>
           </list>
           <sentence>
-            O uso determina o propósito de um equipamento ante seu alvo: Armas modificam seu ataque e defesa; trajes modificam sua redução de dano; apetrechos &lsqb;adicionam/alteram suas&rsqb; capacidades.
+            A equipagem determina o propósito de um equipamento ante seu alvo: Armas modificam seu ataque e defesa; trajes modificam sua redução de dano; apetrechos &lsqb;adicionam/alteram suas&rsqb; capacidades.
           </sentence>
           <sentence>
-            O tipo de uso deve ser explicitado sempre que existente.
+            O tipo de equipagem deve ser explicitado sempre que existente.
           </sentence>
         </description>
       </topic>
@@ -704,8 +704,7 @@
             Por fim, a quantidade máxima de vinculadas varia segundo o vinculante, em que:
           </sentence>
           <list name="max-attachments-by-attacher-list">
-            <item>Comandantes podem ser vinculados a até: nenhum equipamento; 4 magias.</item>
-            <item>Criaturas podem ser vinculadas a até: 3 armas; 1 traje; 2 apetrechos; 4 magias.</item>
+            <item>Entes podem ser vinculados a até: 3 armas; 2 trajes; 2 apetrechos; 3 magias.</item>
             <item>Armas podem ser vinculadas a até: 1 apetrecho; 1 magia.</item>
             <item>Trajes podem ser vinculados a até: nenhum equipamento; 1 magia.</item>
             <item>Apetrechos não podem ser vinculados a nada.</item>
@@ -714,41 +713,41 @@
           </list>
         </description>
       </topic>
-      <topic name="usability-type">
+      <topic name="usage-type">
         <title>
-          Vigência
+          Uso
         </title>
         <description>
           <sentence>
-            O tipo de <keyword>vigência</keyword> é aplicável a todos os tipos primitivos.
+            O tipo de <keyword>uso</keyword> é aplicável a todos os tipos primitivos.
           </sentence>
           <sentence>
-            Há <data name="usability-type-options-amount">2</data> opções:
+            Há <data name="usage-type-options-amount">2</data> opções:
           </sentence>
-          <list name="usability-type-options-list">
-            <item>Monovigente.</item>
-            <item>Transvigente.</item>
+          <list name="usage-type-options-list">
+            <item>Estático.</item>
+            <item>Dinâmico.</item>
           </list>
           <sentence>
-            A vigência determina a mutabilidade da atividade de efeitos, em que os de cartas:
+            O uso determina a mutabilidade da atividade de efeitos, em que os de cartas:
           </sentence>
-          <list name="usability-rules-by-option-list">
-            <item>Monovigentes sempre têm a mesma atividade de sua carta.</item>
-            <item>Transvigentes estão inativos se sua carta estiver inativa, mas se ela estiver ativa seu jogador pode ilimitadamente alternar sua atividade.</item>
+          <list name="usage-rules-by-option-list">
+            <item>Estáticas sempre têm a mesma atividade de sua carta.</item>
+            <item>Dinâmicas estão inativos se sua carta estiver inativa, mas se ela estiver ativa seu jogador pode ilimitadamente alternar sua atividade.</item>
           </list>
           <sentence>
-            Efeitos de cartas ativas transvigentes estão a princípio inativos, mas podem ser livremente ativados no momento do vinculamento, exceto se explicitado o contrário.
+            Efeitos de cartas ativas dinâmicas estão a princípio inativos, mas podem ser livremente ativados no momento do vinculamento, exceto se explicitado o contrário.
           </sentence>
           <sentence>
-            As opções de vigência válidas por tipo são:
+            As opções de uso válidas por tipo são:
           </sentence>
-          <list name="usability-type-options-by-card-list">
-            <item>Para comandantes, criaturas e equipamentos de uso traje, monovigente.</item>
-            <item>Para equipamentos de uso arma, transvigente.</item>
+          <list name="usage-type-options-by-card-list">
+            <item>Para comandantes, criaturas e equipamentos de uso traje, estático.</item>
+            <item>Para equipamentos de uso arma, dinâmico.</item>
             <item>Para equipamentos de uso apetrecho e magias, ambas.</item>
           </list>
           <sentence>
-            Na omissão da vigência de uma carta, é implicitada: para apetrechos e magias, a monovigente; para os demais casos, sua única opção.
+            Na omissão do uso de uma carta, é implicitada: para apetrechos e magias, o estático; para os demais casos, sua única opção.
           </sentence>
         </description>
       </topic>
@@ -791,7 +790,7 @@
             A opção <quote>multimanual</quote> não é uma empunhadura por si: ela indica que a empunhadura da carta é por padrão bimanual, mas é alterada para unimanual quando seu efeito estiver ativo simultaneamente ao de um equipamento unimanual ou multimanual que tenha o mesmo vinculante.
           </sentence>
           <sentence>
-            Caso uma carta seja monovigente e empunhável, ela não poderá se vincular a criaturas com mãos livres aquéns às que requerer.
+            Caso uma carta seja estática e empunhável, ela não poderá se vincular a criaturas com mãos livres aquéns às que requerer.
           </sentence>
           <sentence>
             Caso haja mãos livres acima do necessário para ativar um efeito, seu jogador decidirá as usadas nessa ativação.

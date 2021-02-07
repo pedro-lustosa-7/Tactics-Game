@@ -9,13 +9,13 @@ export const MundanePlateArmor = function ( config ) {
   MundanePlateArmor.init( this );
 
   // Identificadores
-  var [ size = 'medium', status ] = [ config?.size, 'normal' ],
+  var size = config?.size ?? 'medium',
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${status}-${size}-plate-armor`;
+  this.name = `${size}-plate-armor`;
 
   /// Conteúdo
 
@@ -23,9 +23,6 @@ export const MundanePlateArmor = function ( config ) {
 
   ///// Tamanho
   typeset.size = size;
-
-  ///// Condição
-  typeset.status = status;
 
   // Superconstrutor
   m.PlateArmor.call( this, config );
@@ -35,15 +32,15 @@ export const MundanePlateArmor = function ( config ) {
 Object.defineProperties( MundanePlateArmor, {
   // Iniciação de propriedades
   init: {
-    value: function ( armor ) {
+    value: function ( garment ) {
       // Chama 'init' ascendente
-      m.PlateArmor.init( armor );
+      m.PlateArmor.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( armor instanceof MundanePlateArmor );
+      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof MundanePlateArmor );
 
       // Atribuição de propriedades de 'content'
-      let content = armor.content;
+      let content = garment.content;
 
       /// Título
       content.title = 'Armadura de Placas';
@@ -53,6 +50,12 @@ Object.defineProperties( MundanePlateArmor, {
 
       /// Epígrafe
       content.epigraph = 'Armaduras de placas oferecem ótima cobertura, e a melhor proteção contra perfurações e cortes. Por serem caras, costumam ser usadas apenas por combatentes valiosos.';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Condição
+      typeset.status = 'normal';
     }
   }
 } );

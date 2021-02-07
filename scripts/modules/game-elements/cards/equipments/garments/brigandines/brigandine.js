@@ -6,28 +6,28 @@ import * as m from '../../../../../../modules.js';
 /// Base do módulo
 export const Brigandine = function ( config ) {
   // Superconstrutor
-  m.Armor.call( this, config );
+  m.Garment.call( this, config );
 }
 
 /// Propriedades do construtor
 Object.defineProperties( Brigandine, {
   // Iniciação de propriedades
   init: {
-    value: function ( armor ) {
+    value: function ( garment ) {
       // Chama 'init' ascendente
-      m.Armor.init( armor );
+      m.Garment.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( armor instanceof Brigandine );
+      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof Brigandine );
 
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = armor.content.typeset;
+      let typeset = garment.content.typeset;
 
       /// Peso
       typeset.weight = 'medium';
 
       // Atribuição de propriedades de 'content.stats.effectivity.current'
-      armor.content.stats.effectivity.current = {
+      garment.content.stats.effectivity.current = {
         // Defesas
         defenses: [ {
           name: 'cover',
@@ -43,7 +43,7 @@ Object.defineProperties( Brigandine, {
 } );
 
 /// Propriedades do protótipo
-Brigandine.prototype = Object.create( m.Armor.prototype, {
+Brigandine.prototype = Object.create( m.Garment.prototype, {
   // Construtor
   constructor: { value: Brigandine }
 } );

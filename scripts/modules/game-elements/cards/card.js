@@ -17,7 +17,7 @@ export const Card = function ( config ) {
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( [ 'straight', 'conjurable', 'equippable', 'channelable' ].includes( typeset.activation ) );
     m.oAssert( typeset.attachability.length );
-    m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usability ) );
+    m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
     m.oAssert( [ 'active', 'inactive', 'unlinked' ].includes( activity ) );
   }
@@ -165,8 +165,8 @@ Object.defineProperties( Card, {
       /// Vinculamento
       typeset.attachability = [];
 
-      /// Vigência
-      typeset.usability = '';
+      /// Uso
+      typeset.usage = '';
 
       /// Raridade
       typeset.rarity = '';
