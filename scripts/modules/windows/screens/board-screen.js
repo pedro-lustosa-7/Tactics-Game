@@ -44,6 +44,10 @@ Object.defineProperties( boardScreen, {
           humanSlinger = new m.HumanSlinger( { level: 1, owner: oddPlayer } ),
           humanBowman = new m.HumanBowman( { level: 2, owner: oddPlayer } ),
           humanCrossbowman = new m.HumanCrossbowman( { level: 1, owner: evenPlayer } ),
+          orcAxeman = new m.OrcAxeman( { level: 1, owner: oddPlayer } ),
+          orcMaceman = new m.OrcMaceman( { level: 2, owner: evenPlayer } ),
+          orcSpearman = new m.OrcSpearman( { level: 4, owner: evenPlayer } ),
+          orcBowman = new m.OrcBowman( { level: 3, owner: oddPlayer } ),
           gladius = new m.MundaneGladius( { owner: evenPlayer } ),
           gladius2 = new m.MundaneGladius( { owner: oddPlayer, status: 'masterpiece' } ),
           gladius3 = new m.MundaneGladius( { owner: oddPlayer, status: 'normal', size: 'large' } ),
@@ -73,6 +77,7 @@ Object.defineProperties( boardScreen, {
           pitch = new m.Pitch( { owner: oddPlayer } ),
           poison = new m.Poison( { owner: oddPlayer } ),
           cover = new m.Cover( { owner: oddPlayer } ),
+          cover2 = new m.Cover( { owner: oddPlayer } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -141,6 +146,7 @@ Object.defineProperties( boardScreen, {
       window.horn = horn;
       window.poison = poison;
       window.cover = cover;
+      window.cover2 = cover2;
       window.pitch = pitch;
 
       window.humanSwordman = humanSwordman;

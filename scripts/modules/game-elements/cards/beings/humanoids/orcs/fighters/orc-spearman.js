@@ -1,0 +1,130 @@
+// Módulos
+import * as m from '../../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const OrcSpearman = function ( config ) {
+  // Iniciação de propriedades
+  OrcSpearman.init( this );
+
+  // Identificadores
+  var level = config?.level ?? 2,
+      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+
+  var status =
+    ( function() {
+      switch( level ) {
+        case 1:
+          return 'rookie';
+        case 2:
+          return 'regular';
+        case 3:
+          return 'veteran';
+        case 4:
+          return 'elite';
+      }
+    } )();
+
+  // Validação
+  if( m.gameWindow.developmentEnv ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Nome
+  this.name = `${typeset.race}-${status}-${typeset.role.name}`;
+
+  /// Conteúdo
+
+  //// Título
+  content.title = `Lanceiro ${ content.displayStatus( level ) }`;
+
+  //// Tipagem
+
+  ///// Experiência
+  { let experience = typeset.experience;
+
+    // Posição
+    experience.status = status;
+
+    // Nível
+    experience.level = level;
+  }
+
+  // Superconstrutor
+  m.Orc.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let fighting = this.content.stats.combativeness.fighting;
+
+    // De lutador
+    switch( typeset.experience.level ) {
+      case 1:
+        fighting.increase( 1, 'spear' );
+
+        this.equip( new m.MundaneSpear() );
+        break;
+      case 2:
+        fighting.increase( 2, 'spear' );
+        fighting.increase( 1, 'bow' );
+
+        this.equip( new m.MundaneSpear() );
+        this.equip( new m.MundaneShortbow() );
+        break;
+      case 3:
+        fighting.increase( 3, 'spear' );
+        fighting.increase( 2, 'bow' );
+
+        this.equip( new m.MundaneSpear() );
+        this.equip( new m.MundaneSpear() );
+        this.equip( new m.MundaneShortbow() );
+        break;
+      case 4:
+        fighting.increase( 4, 'spear' );
+        fighting.increase( 3, 'bow' );
+
+        this.equip( new m.MundaneSpear( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneSpear() );
+        this.equip( new m.MundaneShortbow() );
+    }
+  }
+};
+
+/// Propriedades do construtor
+Object.defineProperties( OrcSpearman, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Orc.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof OrcSpearman );
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte que habitam as redondezas, mas também rastreiam e apresam humanoides inconvenientemente pertos do lar.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'spearman';
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+OrcSpearman.prototype = Object.create( m.Orc.prototype, {
+  // Construtor
+  constructor: { value: OrcSpearman }
+} );

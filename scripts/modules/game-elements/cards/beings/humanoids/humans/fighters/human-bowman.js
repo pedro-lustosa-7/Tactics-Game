@@ -107,7 +107,7 @@ Object.defineProperties( HumanBowman, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Arqueiros, desde tempos remotos, encabeçam muitos dos exércitos humanos. Os com capacidade de usar arcos longos costumam desfrutar de uma posição social particularmente prestigiosa.';
+      content.epigraph = 'Desde tempos remotos, arqueiros encabeçam muitos dos exércitos humanos. Os capazes de usar arcos longos costumam desfrutar de uma posição social particularmente prestigiosa.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

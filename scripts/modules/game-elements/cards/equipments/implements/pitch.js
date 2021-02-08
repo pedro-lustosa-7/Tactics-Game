@@ -53,7 +53,7 @@ Object.defineProperties( Pitch, {
       typeset.status = 'normal';
 
       /// Vinculamento
-      typeset.attachability = [ m.Weapon ];
+      typeset.attachability = [ m.Shortbow, m.Longbow, m.Crossbow ];
 
       /// Uso
       typeset.usage = 'dynamic';

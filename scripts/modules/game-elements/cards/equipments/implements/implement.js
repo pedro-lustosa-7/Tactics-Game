@@ -41,14 +41,13 @@ Object.defineProperties( Implement, {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
 
-        // A implementar as outras formas de usar apetrechos
-        if( wielding == 'no-handed' ) return true;
+        // Encerra função caso equipamento seja amanual
+        if( wielding == 'no-handed' ) return this;
 
-        // Uso para apetrechos manuais
+        // Adiciona equipamento a mãos do vinculante
         { let attacherEffectivity = this.attacher.content.stats.effectivity,
               rank = !attacherEffectivity.primary.source && attacherEffectivity.secondary.source ? 'primary' : 'secondary';
 
-          // Adiciona equipamento às mãos do vinculante
           return attacher.hands.put( this, rank );
         }
       }
@@ -59,12 +58,10 @@ Object.defineProperties( Implement, {
         var attacher = this.attacher,
             wielding = this.content.typeset.wielding;
 
-        // A implementar as outras formas de desusar apetrechos
-        if( wielding == 'no-handed' ) return true;
+        // Encerra função caso equipamento seja amanual
+        if( wielding == 'no-handed' ) return this;
 
-        // Uso para apetrechos manuais
-
-        /// Remove equipamento das mãos do vinculante
+        // Remove equipamento de mãos do vinculante
         return attacher.hands.release( this );
       }
 

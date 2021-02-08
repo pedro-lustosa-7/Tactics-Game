@@ -59,6 +59,12 @@ export { HumanSorcerer } from './modules/game-elements/cards/beings/humanoids/hu
 /////// Orques
 export { Orc } from './modules/game-elements/cards/beings/humanoids/orcs/orc.js';
 
+//////// Lutadores
+export { OrcMaceman } from './modules/game-elements/cards/beings/humanoids/orcs/fighters/orc-maceman.js';
+export { OrcAxeman } from './modules/game-elements/cards/beings/humanoids/orcs/fighters/orc-axeman.js';
+export { OrcSpearman } from './modules/game-elements/cards/beings/humanoids/orcs/fighters/orc-spearman.js';
+export { OrcBowman } from './modules/game-elements/cards/beings/humanoids/orcs/fighters/orc-bowman.js';
+
 //////// Canalizadores
 export { OrcWarlock } from './modules/game-elements/cards/beings/humanoids/orcs/channelers/orc-warlock.js';
 export { OrcSorcerer } from './modules/game-elements/cards/beings/humanoids/orcs/channelers/orc-sorcerer.js';

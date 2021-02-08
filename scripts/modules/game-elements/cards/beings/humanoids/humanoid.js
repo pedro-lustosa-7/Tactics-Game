@@ -150,7 +150,7 @@ Object.defineProperties( Humanoid, {
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( equipment instanceof m.Equipment );
           m.oAssert( !equipment.isEmbedded );
-          m.oAssert( attachmentType in humanoid.attachments );
+          m.oAssert( attachmentType in this.attachments );
 
           // Para vinculados externos
           if( attachmentType == 'external' ) {
@@ -216,7 +216,7 @@ Object.defineProperties( Humanoid, {
 
         // Retorna equipamento vinculado
         return equipment;
-      };
+      }
 
       /// Desequipa humanoide
       humanoid.unequip = function ( equipment ) {
@@ -245,7 +245,7 @@ Object.defineProperties( Humanoid, {
 
         // Retorna equipamento desvinculado
         return equipment;
-      };
+      }
 
       // Atribuição de propriedades de 'hands'
       let hands = humanoid.hands;

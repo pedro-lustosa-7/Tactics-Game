@@ -93,18 +93,92 @@ Object.defineProperties( Weapon, {
 
       // Atribuição de propriedades iniciais
 
+      /// Equipa arma
+      weapon.equip = function ( equipment, attachmentType = 'embedded' ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( equipment instanceof m.Implement );
+          m.oAssert( !equipment.isEmbedded );
+          m.oAssert( attachmentType in this.attachments );
+
+          // Para vinculados externos
+          if( attachmentType == 'external' ) {
+            m.oAssert( this.activity == 'active' );
+            m.oAssert( this.owner == equipment.owner );
+          }
+
+          // Para vinculados embutidos
+          if( attachmentType == 'embedded' ) m.oAssert( !equipment.owner );
+        }
+
+        // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
+        if( this.attachments[ attachmentType ].includes( equipment ) ) return false;
+
+        // Validação da quantidade de equipamentos
+        { let [ currentEquipments, maxEquipments ] = [ [], 1 ];
+
+          // Captura apetrechos atualmente em alvo
+          for( let attachmentType in this.attachments )
+            currentEquipments = currentEquipments.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Implement ) );
+
+          // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
+          if( currentEquipments.length >= maxEquipments ) return false;
+        }
+
+        // Inativa equipamento de vinculante atual, se existente
+        if( equipment.attacher ) equipment.inactivate();
+
+        // Vincula equipamento a novo vinculante
+        this.attach( equipment, attachmentType );
+
+        // Se equipamento não for um vinculado embutido, encerra função
+        if( attachmentType != 'embedded' ) return equipment;
+
+        // Captura identificação do equipamento como um vinculado embutido
+        equipment.isEmbedded = true;
+
+        // Trata equipamento
+        equipment.owner = this.owner;
+        equipment.activity = 'inactive';
+
+        // Retorna equipamento vinculado
+        return equipment;
+      }
+
+      /// Desequipa arma
+      weapon.unequip = function ( equipment ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( equipment instanceof m.Implement );
+          m.oAssert( this.owner == equipment.owner );
+          m.oAssert( !equipment.isEmbedded );
+        }
+
+        // Encerra função caso equipamento não esteja em vinculante alvo
+        if( equipment.attacher != this ) return false;
+
+        // Desusa equipamento
+        equipment.disuse();
+
+        // Desvincula equipamento
+        this.detach( equipment );
+
+        // Retorna equipamento desvinculado
+        return equipment;
+      }
+
       /// Usa arma
       weapon.use = function( rank = 'primary' ) {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
 
-        // Adiciona equipamento às mãos do vinculante
+        // Adiciona equipamento a mãos do vinculante
         return this.attacher.hands.put( this, rank );
       }
 
       /// Desusa arma
       weapon.disuse = function() {
-        // Remove equipamento das mãos do vinculante
+        // Remove equipamento de mãos do vinculante
         return this.attacher.hands.release( this );
       }
 

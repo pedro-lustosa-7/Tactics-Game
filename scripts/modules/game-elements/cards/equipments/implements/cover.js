@@ -53,7 +53,7 @@ Object.defineProperties( Cover, {
       typeset.status = 'normal';
 
       /// Vinculamento
-      typeset.attachability = [ m.Slot ];
+      typeset.attachability = [ m.CardSlot ];
 
       /// Uso
       typeset.usage = 'static';

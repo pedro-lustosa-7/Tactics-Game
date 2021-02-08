@@ -112,7 +112,7 @@ Object.defineProperties( HumanCrossbowman, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Pela facilidade de treinamento, besteiros tendem a compor a maior parte dos atiradores de exércitos humanos contemporâneos.';
+      content.epigraph = 'Pela facilidade de treinamento, besteiros costumam representar a maior parte dos disparadores de exércitos humanos contemporâneos.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;
