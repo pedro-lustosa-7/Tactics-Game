@@ -72,6 +72,12 @@ export { OrcSorcerer } from './modules/game-elements/cards/beings/humanoids/orcs
 /////// Elfos
 export { Elf } from './modules/game-elements/cards/beings/humanoids/elfs/elf.js';
 
+//////// Lutadores
+export { ElfSwordman } from './modules/game-elements/cards/beings/humanoids/elfs/fighters/elf-swordman.js';
+export { ElfSpearman } from './modules/game-elements/cards/beings/humanoids/elfs/fighters/elf-spearman.js';
+export { ElfSlinger } from './modules/game-elements/cards/beings/humanoids/elfs/fighters/elf-slinger.js';
+export { ElfBowman } from './modules/game-elements/cards/beings/humanoids/elfs/fighters/elf-bowman.js';
+
 //////// Canalizadores
 export { ElfTheurgist } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/elf-theurgist.js';
 export { ElfWarlock } from './modules/game-elements/cards/beings/humanoids/elfs/channelers/elf-warlock.js';

@@ -70,16 +70,16 @@ Elfos
     2. Rawcon + Jaquetão
     3. Rawcon + Lança + Jaquetão
     4. Rawcon Obra-Prima + Lança Obra-Prima + Jaquetão
+  Fundeiros
+    1. Funda
+    2. Funda + Jaquetão
+    3. Funda + Jaquetão
+    4. Funda + Jaquetão
   Arqueiros
     1. Arco Curto
     2. Arco Curto + Alfange + Jaquetão
     3. Arco Curto Obra-Prima + Alfange + Jaquetão
     4. Arco Curto Obra-Prima + Alfange + Jaquetão
-  Besteiros
-    1. Besta
-    2. Besta + Jaquetão
-    3. Besta + Jaquetão
-    4. Besta + Jaquetão
 
 Anões
   Claveiros
@@ -304,6 +304,11 @@ Fundeiros
     2. Funda
     3. Funda + Jaquetão
     4. Funda + Jaquetão
+  Elfos
+    1. Funda
+    2. Funda + Jaquetão
+    3. Funda + Jaquetão
+    4. Funda + Jaquetão
   Halfings
     1. Funda + Jaquetão
     2. Funda + Cota de Malhas + Jaquetão
@@ -348,11 +353,6 @@ Besteiros
     2. Besta + Alfange
     3. Besta + Alfange + Jaquetão
     4. Besta + Alfange + Jaquetão
-  Elfos
-    1. Besta
-    2. Besta + Jaquetão
-    3. Besta + Jaquetão
-    4. Besta + Jaquetão
   Anões
     1. Besta + Gládio
     2. Besta + Gládio + Brigantina

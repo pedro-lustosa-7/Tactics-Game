@@ -106,7 +106,7 @@ Object.defineProperties( ElfWarlock, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Elfos entregues à bruxaria geralmente buscam melhor estudar e experienciar o astral. Por estigma ou alvedrio, muitos são eremitas, vivendo em sintonia cada vez maior com o Abismo.';
+      content.epigraph = 'Elfos entregues à bruxaria geralmente buscam melhor estudar e experienciar o astral. Por estigma ou alvedrio, muitos se tornam eremitas, vivendo em sintonia cada vez maior com o Abismo.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;
