@@ -86,6 +86,13 @@ export { ElfWizard } from './modules/game-elements/cards/beings/humanoids/elfs/c
 /////// Anões
 export { Dwarf } from './modules/game-elements/cards/beings/humanoids/dwarfs/dwarf.js';
 
+//////// Lutadores
+export { DwarfMaceman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-maceman.js';
+export { DwarfSwordman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-swordman.js';
+export { DwarfAxeman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-axeman.js';
+export { DwarfSpearman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-spearman.js';
+export { DwarfCrossbowman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-crossbowman.js';
+
 /////// Halfings
 export { Halfing } from './modules/game-elements/cards/beings/humanoids/halfings/halfing.js';
 

@@ -95,7 +95,7 @@ Anões
   Machadeiros
     1. Machado de Guerra + Rodela
     2. Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
-    3. Acha + Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
+    3. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Cota de Malhas
     4. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Armadura de Placas + Cota de Malhas
   Lanceiros
     1. Pique
@@ -253,7 +253,7 @@ Machadeiros
   Anões:
     1. Machado de Guerra + Rodela
     2. Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
-    3. Acha + Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
+    3. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Cota de Malhas
     4. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Armadura de Placas + Cota de Malhas
   Goblines
     1. Bardiche

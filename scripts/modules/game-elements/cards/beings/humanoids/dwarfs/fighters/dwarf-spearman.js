@@ -1,0 +1,125 @@
+// Módulos
+import * as m from '../../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const DwarfSpearman = function ( config ) {
+  // Iniciação de propriedades
+  DwarfSpearman.init( this );
+
+  // Identificadores
+  var level = config?.level ?? 2,
+      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+
+  var status =
+    ( function() {
+      switch( level ) {
+        case 1:
+          return 'rookie';
+        case 2:
+          return 'regular';
+        case 3:
+          return 'veteran';
+        case 4:
+          return 'elite';
+      }
+    } )();
+
+  // Validação
+  if( m.gameWindow.developmentEnv ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Nome
+  this.name = `${typeset.race}-${status}-${typeset.role.name}`;
+
+  /// Conteúdo
+
+  //// Título
+  content.title = `Lanceiro ${ content.displayStatus( level ) }`;
+
+  //// Tipagem
+
+  ///// Experiência
+  { let experience = typeset.experience;
+
+    // Posição
+    experience.status = status;
+
+    // Nível
+    experience.level = level;
+  }
+
+  // Superconstrutor
+  m.Dwarf.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let fighting = this.content.stats.combativeness.fighting;
+
+    // De lutador
+    switch( typeset.experience.level ) {
+      case 1:
+        fighting.increase( 2, 'spear' );
+
+        this.equip( new m.MundanePike() );
+        break;
+      case 2:
+        fighting.increase( 3, 'spear' );
+
+        this.equip( new m.MundanePike() );
+        this.equip( new m.MundaneScaleArmor() );
+        break;
+      case 3:
+        fighting.increase( 4, 'spear' );
+
+        this.equip( new m.MundanePike( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneScaleArmor() );
+        break;
+      case 4:
+        fighting.increase( 5, 'spear' );
+
+        this.equip( new m.MundanePike( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneScaleArmor() );
+    }
+  }
+};
+
+/// Propriedades do construtor
+Object.defineProperties( DwarfSpearman, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Dwarf.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof DwarfSpearman );
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Guerras entre clãs anões comumente são eventos organizados, e entre fileiras de piqueiros. Os que abandonam sua formação são punidos com rigor, mas, após certo número de baixas, esperam-se rendições.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'spearman';
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+DwarfSpearman.prototype = Object.create( m.Dwarf.prototype, {
+  // Construtor
+  constructor: { value: DwarfSpearman }
+} );

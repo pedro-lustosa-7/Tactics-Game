@@ -1,0 +1,132 @@
+// Módulos
+import * as m from '../../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const DwarfSwordman = function ( config ) {
+  // Iniciação de propriedades
+  DwarfSwordman.init( this );
+
+  // Identificadores
+  var level = config?.level ?? 2,
+      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+
+  var status =
+    ( function() {
+      switch( level ) {
+        case 1:
+          return 'rookie';
+        case 2:
+          return 'regular';
+        case 3:
+          return 'veteran';
+        case 4:
+          return 'elite';
+      }
+    } )();
+
+  // Validação
+  if( m.gameWindow.developmentEnv ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Nome
+  this.name = `${typeset.race}-${status}-${typeset.role.name}`;
+
+  /// Conteúdo
+
+  //// Título
+  content.title = `Espadeiro ${ content.displayStatus( level ) }`;
+
+  //// Tipagem
+
+  ///// Experiência
+  { let experience = typeset.experience;
+
+    // Posição
+    experience.status = status;
+
+    // Nível
+    experience.level = level;
+  }
+
+  // Superconstrutor
+  m.Dwarf.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let fighting = this.content.stats.combativeness.fighting;
+
+    // De lutador
+    switch( typeset.experience.level ) {
+      case 1:
+        fighting.increase( 3, 'sword' );
+
+        this.equip( new m.MundaneGladius() );
+        this.equip( new m.MundaneScutum() );
+        break;
+      case 2:
+        fighting.increase( 3, 'sword' );
+        fighting.increase( 2, 'shield' );
+
+        this.equip( new m.MundaneGladius( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneScutum() );
+        this.equip( new m.MundaneScaleArmor() );
+        break;
+      case 3:
+        fighting.increase( 5, 'sword' );
+        fighting.increase( 3, 'shield' );
+
+        this.equip( new m.MundaneGladius( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneScutum( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneScaleArmor() );
+        break;
+      case 4:
+        fighting.increase( 6, 'sword' );
+        fighting.increase( 4, 'shield' );
+
+        this.equip( new m.MundaneGladius( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneScutum( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneScaleArmor() );
+    }
+  }
+};
+
+/// Propriedades do construtor
+Object.defineProperties( DwarfSwordman, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Dwarf.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof DwarfSwordman );
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Outrora, legionários eram o núcleo de exércitos anões no subterrâneo. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas da Lei e das Casas.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'swordman';
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+DwarfSwordman.prototype = Object.create( m.Dwarf.prototype, {
+  // Construtor
+  constructor: { value: DwarfSwordman }
+} );

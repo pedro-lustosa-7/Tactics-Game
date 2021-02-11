@@ -1,0 +1,133 @@
+// Módulos
+import * as m from '../../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const DwarfMaceman = function ( config ) {
+  // Iniciação de propriedades
+  DwarfMaceman.init( this );
+
+  // Identificadores
+  var level = config?.level ?? 2,
+      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+
+  var status =
+    ( function() {
+      switch( level ) {
+        case 1:
+          return 'rookie';
+        case 2:
+          return 'regular';
+        case 3:
+          return 'veteran';
+        case 4:
+          return 'elite';
+      }
+    } )();
+
+  // Validação
+  if( m.gameWindow.developmentEnv ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Nome
+  this.name = `${typeset.race}-${status}-${typeset.role.name}`;
+
+  /// Conteúdo
+
+  //// Título
+  content.title = `Claveiro ${ content.displayStatus( level ) }`;
+
+  //// Tipagem
+
+  ///// Experiência
+  { let experience = typeset.experience;
+
+    // Posição
+    experience.status = status;
+
+    // Nível
+    experience.level = level;
+  }
+
+  // Superconstrutor
+  m.Dwarf.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Conteúdo
+
+  //// Estatísticas
+  { let fighting = this.content.stats.combativeness.fighting;
+
+    // De lutador
+    switch( typeset.experience.level ) {
+      case 1:
+        fighting.increase( 1, 'club' );
+        fighting.increase( 1, 'shield' );
+
+        this.equip( new m.MundaneWarHammer() );
+        this.equip( new m.MundaneAspis() );
+        break;
+      case 2:
+        fighting.increase( 1, 'club' );
+        fighting.increase( 2, 'shield' );
+
+        this.equip( new m.MundaneWarHammer() );
+        this.equip( new m.MundaneAspis() );
+        this.equip( new m.MundaneChainMail() );
+        break;
+      case 3:
+        fighting.increase( 2, 'club' );
+        fighting.increase( 4, 'shield' );
+
+        this.equip( new m.MundaneWarHammer( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneAspis() );
+        this.equip( new m.MundaneChainMail() );
+        break;
+      case 4:
+        fighting.increase( 3, 'club' );
+        fighting.increase( 5, 'shield' );
+
+        this.equip( new m.MundaneWarHammer( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneAspis( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneChainMail() );
+    }
+  }
+};
+
+/// Propriedades do construtor
+Object.defineProperties( DwarfMaceman, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( creature ) {
+      // Chama 'init' ascendente
+      m.Dwarf.init( creature );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof DwarfMaceman );
+
+      // Atribuição de propriedades de 'content'
+      let content = creature.content;
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph = 'Em um clã anão, claveiros costumam formar um pelotão especial de ordem civil, sendo acionados mormente para conter meliantes que estejam trajando armaduras.'
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'maceman';
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+DwarfMaceman.prototype = Object.create( m.Dwarf.prototype, {
+  // Construtor
+  constructor: { value: DwarfMaceman }
+} );
