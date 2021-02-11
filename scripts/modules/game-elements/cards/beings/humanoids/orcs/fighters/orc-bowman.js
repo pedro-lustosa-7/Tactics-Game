@@ -64,25 +64,33 @@ export const OrcBowman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 2, 'bow' );
 
+        // Armas
         this.equip( new m.MundaneLongbow() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 3, 'bow' );
 
+        // Armas
         this.equip( new m.MundaneLongbow() );
         this.equip( new m.MundaneClub() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 4, 'bow' );
 
+        // Armas
         this.equip( new m.MundaneLongbow() );
         this.equip( new m.MundaneClub() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 5, 'bow' );
 
+        // Armas
         this.equip( new m.MundaneLongbow( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneClub() );
     }

@@ -43,7 +43,7 @@ Object.defineProperties( boardScreen, {
           humanSpearman = new m.HumanSpearman( { level: 4, owner: evenPlayer } ),
           humanSlinger = new m.HumanSlinger( { level: 1, owner: oddPlayer } ),
           humanBowman = new m.HumanBowman( { level: 2, owner: oddPlayer } ),
-          humanCrossbowman = new m.HumanCrossbowman( { level: 1, owner: evenPlayer } ),
+          humanCrossbowman = new m.HumanCrossbowman( { level: 3, owner: evenPlayer } ),
           orcAxeman = new m.OrcAxeman( { level: 1, owner: oddPlayer } ),
           orcMaceman = new m.OrcMaceman( { level: 2, owner: evenPlayer } ),
           orcSpearman = new m.OrcSpearman( { level: 4, owner: evenPlayer } ),
@@ -51,7 +51,12 @@ Object.defineProperties( boardScreen, {
           elfSlinger = new m.ElfSlinger( { level: 1, owner: oddPlayer } ),
           elfSwordman = new m.ElfSwordman( { level: 2, owner: evenPlayer } ),
           elfSpearman = new m.ElfSpearman( { level: 4, owner: evenPlayer } ),
-          elfBowman = new m.ElfBowman( { level: 3, owner: oddPlayer } ),
+          elfBowman = new m.ElfBowman( { level: 4, owner: oddPlayer } ),
+          dwarfAxeman = new m.DwarfAxeman( { level: 1, owner: oddPlayer } ),
+          dwarfSwordman = new m.DwarfSwordman( { level: 2, owner: evenPlayer } ),
+          dwarfSpearman = new m.DwarfSpearman( { level: 4, owner: evenPlayer } ),
+          dwarfCrossbowman = new m.DwarfCrossbowman( { level: 4, owner: oddPlayer } ),
+          dwarfMaceman = new m.DwarfMaceman( { level: 4, owner: oddPlayer } ),
           gladius = new m.MundaneGladius( { owner: evenPlayer } ),
           gladius2 = new m.MundaneGladius( { owner: oddPlayer, status: 'masterpiece' } ),
           gladius3 = new m.MundaneGladius( { owner: oddPlayer, status: 'normal', size: 'large' } ),
@@ -80,8 +85,8 @@ Object.defineProperties( boardScreen, {
           horn = new m.Horn( { owner: oddPlayer } ),
           pitch = new m.Pitch( { owner: oddPlayer } ),
           poison = new m.Poison( { owner: oddPlayer } ),
-          cover = new m.Cover( { owner: oddPlayer } ),
-          cover2 = new m.Cover( { owner: oddPlayer } ),
+          pavise = new m.Pavise( { owner: oddPlayer } ),
+          pavise2 = new m.Pavise( { owner: oddPlayer } ),
           frames = this.frames = {
             1: new m.GameFrame( {
               name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -127,6 +132,11 @@ Object.defineProperties( boardScreen, {
       window.humanAdeptTheurgist = humanAdeptTheurgist;
       window.humanMasterTheurgist = humanMasterTheurgist;
 
+      window.humanSwordman = humanSwordman;
+      window.humanSwordman2 = humanSwordman2;
+      window.humanCrossbowman = humanCrossbowman;
+      window.elfBowman = elfBowman;
+
       window.sling = sling;
       window.crossbow = crossbow;
       window.gladius = gladius;
@@ -149,12 +159,9 @@ Object.defineProperties( boardScreen, {
 
       window.horn = horn;
       window.poison = poison;
-      window.cover = cover;
-      window.cover2 = cover2;
+      window.pavise = pavise;
+      window.pavise2 = pavise2;
       window.pitch = pitch;
-
-      window.humanSwordman = humanSwordman;
-      window.humanSwordman2 = humanSwordman2;
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

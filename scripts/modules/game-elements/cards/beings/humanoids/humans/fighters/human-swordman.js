@@ -64,29 +64,45 @@ export const HumanSwordman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 2, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneLongsword() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 4, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneLongsword() );
+
+        // Trajes
         this.equip( new m.MundaneChainMail() );
         this.equip( new m.MundaneGambeson() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 5, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneLongsword() );
+
+        // Trajes
         this.equip( new m.MundanePlateArmor() );
         this.equip( new m.MundaneGambeson() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 7, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneLongsword( { status: 'masterpiece' } ) );
+
+        // Trajes
         this.equip( new m.MundanePlateArmor() );
         this.equip( new m.MundaneGambeson() );
     }

@@ -64,32 +64,49 @@ export const ElfBowman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 3, 'bow' );
 
+        // Armas
         this.equip( new m.MundaneShortbow() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 4, 'bow' );
         fighting.increase( 2, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneShortbow() );
         this.equip( new m.MundaneFalchion() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 6, 'bow' );
         fighting.increase( 2, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneShortbow( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneFalchion() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 7, 'bow' );
         fighting.increase( 3, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneShortbow( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneFalchion() );
+
+        /// Apetrechos
+        this.attachments.embedded.find( attachment => attachment instanceof m.Shortbow ).equip( new m.Poison() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
     }
   }

@@ -64,34 +64,48 @@ export const DwarfMaceman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 1, 'club' );
         fighting.increase( 1, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneWarHammer() );
         this.equip( new m.MundaneAspis() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 1, 'club' );
         fighting.increase( 2, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneWarHammer() );
         this.equip( new m.MundaneAspis() );
+
+        // Trajes
         this.equip( new m.MundaneChainMail() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 2, 'club' );
         fighting.increase( 4, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneWarHammer( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneAspis() );
+
+        // Trajes
         this.equip( new m.MundaneChainMail() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 3, 'club' );
         fighting.increase( 5, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneWarHammer( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneAspis( { status: 'masterpiece' } ) );
+
+        // Trajes
         this.equip( new m.MundaneChainMail() );
     }
   }

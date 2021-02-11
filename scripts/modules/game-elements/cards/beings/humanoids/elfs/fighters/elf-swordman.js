@@ -64,30 +64,44 @@ export const ElfSwordman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 2, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneGladius() );
         this.equip( new m.MundaneFalchion() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 3, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneGladius() );
         this.equip( new m.MundaneFalchion() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 4, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneBastardSword() );
         this.equip( new m.MundaneBastardSword() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 6, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneBastardSword( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneBastardSword( { status: 'masterpiece' } ) );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
     }
   }

@@ -70,66 +70,6 @@ CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {
   background: {
     value: () => new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] ), writable: true, enumerable: true
   },
-  // Equipa casa
-  equip: {
-    value: function ( equipment, attachmentType = 'external' ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) {
-        m.oAssert( equipment instanceof m.Implement );
-        m.oAssert( this.owner == equipment.owner );
-        m.oAssert( !equipment.isEmbedded );
-        m.oAssert( attachmentType == 'external' );
-      }
-
-      // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
-      if( this.attachments[ attachmentType ].includes( equipment ) ) return false;
-
-      // Validação da quantidade de equipamentos
-      { let [ currentEquipments, maxEquipments ] = [ [], 1 ];
-
-        // Captura apetrechos atualmente em alvo
-        for( let attachmentType in this.attachments )
-          currentEquipments = currentEquipments.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Implement ) );
-
-        // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
-        if( currentEquipments.length >= maxEquipments ) return false;
-      }
-
-      // Inativa equipamento de vinculante atual, se existente
-      if( equipment.attacher ) equipment.inactivate();
-
-      // Vincula equipamento a novo vinculante
-      this.attach( equipment, attachmentType );
-
-      // Retorna equipamento vinculado
-      return equipment;
-    },
-    enumerable: true
-  },
-  // Desequipa casa
-  unequip: {
-    value: function ( equipment ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) {
-        m.oAssert( equipment instanceof m.Implement );
-        m.oAssert( this.owner == equipment.owner );
-        m.oAssert( !equipment.isEmbedded );
-      }
-
-      // Encerra função caso equipamento não esteja em vinculante alvo
-      if( equipment.attacher != this ) return false;
-
-      // Desusa equipamento
-      equipment.disuse();
-
-      // Desvincula equipamento
-      this.detach( equipment );
-
-      // Retorna equipamento desvinculado
-      return equipment;
-    },
-    enumerable: true
-  },
   // Deixa casa sem aparência
   hide: {
     value: function () {

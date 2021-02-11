@@ -64,31 +64,47 @@ export const HumanAxeman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 1, 'axe' );
 
+        // Armas
         this.equip( new m.MundanePollaxe() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 2, 'axe' );
 
+        // Armas
         this.equip( new m.MundanePollaxe() );
+
+        // Trajes
         this.equip( new m.MundaneBrigandine() );
         this.equip( new m.MundaneGambeson() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 3, 'axe' );
 
+        // Armas
         this.equip( new m.MundanePollaxe() );
+
+        // Trajes
         this.equip( new m.MundanePlateArmor() );
         this.equip( new m.MundaneGambeson() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 4, 'axe' );
         fighting.increase( 1, 'crossbow' );
 
+        // Armas
         this.equip( new m.MundanePollaxe( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneCrossbow() );
+
+        // Trajes
         this.equip( new m.MundanePlateArmor() );
         this.equip( new m.MundaneGambeson() );
     }

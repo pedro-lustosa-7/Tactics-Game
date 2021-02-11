@@ -64,33 +64,47 @@ export const DwarfSwordman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 3, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneGladius() );
         this.equip( new m.MundaneScutum() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 3, 'sword' );
         fighting.increase( 2, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneGladius( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneScutum() );
+
+        // Trajes
         this.equip( new m.MundaneScaleArmor() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 5, 'sword' );
         fighting.increase( 3, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneGladius( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneScutum( { status: 'masterpiece' } ) );
+
+        // Trajes
         this.equip( new m.MundaneScaleArmor() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 6, 'sword' );
         fighting.increase( 4, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneGladius( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneScutum( { status: 'masterpiece' } ) );
+
+        // Trajes
         this.equip( new m.MundaneScaleArmor() );
     }
   }

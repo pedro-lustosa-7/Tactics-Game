@@ -4,21 +4,32 @@ import * as m from '../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Cover = function ( config ) {
+export const Pavise = function ( config ) {
   // Iniciação de propriedades
-  Cover.init( this );
+  Pavise.init( this );
+
+  // Identificadores
+  var size = config?.size ?? 'medium',
+      [ content, typeset ] = [ this.content, this.content.typeset ];
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = 'cover';
+  this.name = `${size}-pavise`;
+
+  /// Conteúdo
+
+  //// Tipagem
+
+  ///// Tamanho
+  typeset.size = size;
 
   // Superconstrutor
   m.Implement.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Cover, {
+Object.defineProperties( Pavise, {
   // Iniciação de propriedades
   init: {
     value: function ( implement ) {
@@ -26,19 +37,19 @@ Object.defineProperties( Cover, {
       m.Implement.init( implement );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( implement instanceof Cover );
+      if( m.gameWindow.developmentEnv ) m.oAssert( implement instanceof Pavise );
 
       // Atribuição de propriedades de 'content'
       let content = implement.content;
 
       /// Título
-      content.title = 'Anteparo';
+      content.title = 'Pavês';
 
       /// Imagem
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Anteparos são usados para diminuir o risco de projéteis atingirem os que se assentam em regiões-chave de campos de batalha.';
+      content.epigraph = 'O pavês é um escudo retangular, comumente de tamanho similar ao de seu carregador, que é firmado ao terreno em frente a este para lhe fornecer cobertura contra projéteis.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -47,13 +58,13 @@ Object.defineProperties( Cover, {
       typeset.wielding = 'no-handed';
 
       /// Peso
-      typeset.weight = 'light';
+      typeset.weight = 'heavy';
 
       /// Condição
       typeset.status = 'normal';
 
       /// Vinculamento
-      typeset.attachability = [ m.CardSlot ];
+      typeset.attachability = [ m.Humanoid ];
 
       /// Uso
       typeset.usage = 'static';
@@ -62,7 +73,7 @@ Object.defineProperties( Cover, {
 } );
 
 /// Propriedades do protótipo
-Cover.prototype = Object.create( m.Implement.prototype, {
+Pavise.prototype = Object.create( m.Implement.prototype, {
   // Construtor
-  constructor: { value: Cover }
+  constructor: { value: Pavise }
 } );

@@ -24,7 +24,7 @@ Object.defineProperties( Sling, {
       let typeset = weapon.content.typeset;
 
       /// Empunhadura
-      typeset.wielding = 'one-handed';
+      typeset.wielding = 'two-handed';
 
       /// Peso
       typeset.weight = 'light';

@@ -64,29 +64,37 @@ export const OrcSpearman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 1, 'spear' );
 
+        // Armas
         this.equip( new m.MundaneSpear() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 2, 'spear' );
         fighting.increase( 1, 'bow' );
 
+        // Armas
         this.equip( new m.MundaneSpear() );
         this.equip( new m.MundaneShortbow() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 3, 'spear' );
         fighting.increase( 2, 'bow' );
 
+        // Armas
         this.equip( new m.MundaneSpear() );
         this.equip( new m.MundaneSpear() );
         this.equip( new m.MundaneShortbow() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 4, 'spear' );
         fighting.increase( 3, 'bow' );
 
+        // Armas
         this.equip( new m.MundaneSpear( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneSpear() );
         this.equip( new m.MundaneShortbow() );
@@ -112,7 +120,7 @@ Object.defineProperties( OrcSpearman, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte que habitam as redondezas, mas também rastreiam e apresam humanoides inconvenientemente pertos do lar.';
+      content.epigraph = 'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte que habitam suas redondezas, mas também rastreiam e apresam humanoides inconvenientemente pertos do lar.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

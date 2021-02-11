@@ -64,25 +64,37 @@ export const HumanSpearman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 1, 'spear' );
 
+        // Armas
         this.equip( new m.MundaneSpear() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 2, 'spear' );
 
+        // Armas
         this.equip( new m.MundaneHalberd() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 3, 'spear' );
 
+        // Armas
         this.equip( new m.MundaneHalberd() );
+
+        // Trajes
         this.equip( new m.MundaneScaleArmor() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 4, 'spear' );
 
+        // Armas
         this.equip( new m.MundaneHalberd( { status: 'masterpiece' } ) );
+
+        // Trajes
         this.equip( new m.MundaneScaleArmor );
     }
   }

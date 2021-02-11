@@ -28,18 +28,18 @@ Humanos
     4. Funda + Jaquetão
   Arqueiros
     1. Arco Curto
-    2. Arco Curto + Jaquetão
-    3. Arco Longo + Jaquetão
-    4. Arco Longo Obra-Prima + Jaquetão
+    2. Arco Curto + Alfange
+    3. Arco Longo + Alfange + Jaquetão
+    4. Arco Longo + Alfange + Jaquetão
   Besteiros
     1. Besta
-    2. Besta + Alfange
-    3. Besta + Alfange + Jaquetão
-    4. Besta + Alfange + Jaquetão
+    2. Besta + Pavês
+    3. Besta + Jaquetão + Pavês
+    4. Besta + Jaquetão + Pavês
 
 Orques
   Claveiros
-    1. Porrete Cravado + Trombeta
+    1. Porrete Cravado + Berrante
     2. Gada
     3. Gada
     4. Gada Obra-Prima
@@ -79,7 +79,7 @@ Elfos
     1. Arco Curto
     2. Arco Curto + Alfange + Jaquetão
     3. Arco Curto Obra-Prima + Alfange + Jaquetão
-    4. Arco Curto Obra-Prima + Alfange + Jaquetão
+    4. Arco Curto Obra-Prima + Alfange + Jaquetão + Veneno
 
 Anões
   Claveiros
@@ -104,9 +104,9 @@ Anões
     4. Pique Obra-Prima + Armadura de Escamas
   Besteiros
     1. Besta + Gládio
-    2. Besta + Gládio + Brigantina
-    3. Besta + Gládio + Brigantina
-    4. Besta Obra-Prima + Gládio + Brigantina
+    2. Besta + Gládio + Piche
+    3. Besta + Gládio + Brigantina + Piche
+    4. Besta Obra-Prima + Gládio + Brigantina + Piche
 
 Halfings
   Espadeiros
@@ -121,19 +121,19 @@ Halfings
     4. Rawcon + Áspide + Cota de Malhas + Jaquetão
   Fundeiros
     1. Funda + Jaquetão
-    2. Funda + Cota de Malhas + Jaquetão
+    2. Funda Obra-Prima + Jaquetão
     3. Funda Obra-Prima + Cota de Malhas + Jaquetão
     4. Funda Obra-Prima + Cota de Malhas + Jaquetão
   Arqueiros
     1. Arco Curto + Jaquetão
-    2. Arco Curto + Piche + Jaquetão
-    3. Arco Curto + Piche + Brigantina + Jaquetão
-    4. Arco Longo + Piche + Brigantina + Jaquetão
+    2. Arco Curto + Jaquetão + Piche
+    3. Arco Curto + Brigantina + Jaquetão + Piche
+    4. Arco Longo + Brigantina + Jaquetão + Piche
   Besteiros
-    1. Besta + Jaquetão
-    2. Besta + Piche + Jaquetão
-    3. Besta + Piche + Cota de Malhas + Jaquetão
-    4. Besta + Piche + Cota de Malhas + Jaquetão
+    1. Besta
+    2. Besta + Jaquetão
+    3. Besta + Cota de Malhas + Jaquetão
+    4. Besta + Cota de Malhas + Jaquetão
     
 Gnomos
   Lanceiros
@@ -143,9 +143,9 @@ Gnomos
     4. Alabarda + Armadura de Escamas + Jaquetão
   Fundeiros
     1. Funda
-    2. Funda + Áspide
-    3. Funda + Áspide
-    4. Funda + Áspide
+    2. Funda + Pavês
+    3. Funda + Pavês
+    4. Funda + Pavês
   Besteiros
     1. Besta
     2. Besta + Jaquetão
@@ -156,22 +156,22 @@ Goblines
   Claveiros
     1. Mangual
     2. Mangual + Veneno
-    3. Mangual + Veneno + Brigantina
-    4. Mangual Obra-Prima + Veneno + Brigantina
+    3. Mangual + Brigantina + Veneno
+    4. Mangual Obra-Prima + Brigantina + Veneno
   Machadeiros
     1. Bardiche
     2. Bardiche + Brigantina
-    3. Bardiche + Veneno + Brigantina
-    4. Bardiche Obra-Prima + Veneno + Brigantina
+    3. Bardiche + Brigantina + Veneno
+    4. Bardiche Obra-Prima + Brigantina + Veneno
   Besteiros
-    1. Besta + Alfange
-    2. Besta + Alfange
-    3. Besta + Alfange
-    4. Besta + Alfange
+    1. Besta + Gládio
+    2. Besta + Gládio
+    3. Besta + Gládio
+    4. Besta + Gládio
 
 Ogros
   Claveiros
-    1. Porrete
+    1. Porrete + Berrante
     2. Porrete Obra-Prima + Broquel
     3. Porrete Cravado + Broquel + Jaquetão
     4. Porrete Cravado Obra-Prima + Broquel Obra-Prima + Jaquetão
@@ -197,7 +197,7 @@ Claveiros
     3. Maça Flangeada + Rodela + Brigantina
     4. Maça Flangeada Obra-Prima + Rodela + Brigantina
   Orques
-    1. Porrete Cravado + Trombeta
+    1. Porrete Cravado + Berrante
     2. Gada
     3. Gada
     4. Gada Obra-Prima
@@ -209,10 +209,10 @@ Claveiros
   Goblines
     1. Mangual
     2. Mangual + Veneno
-    3. Mangual + Veneno + Brigantina
-    4. Mangual Obra-Prima + Veneno + Brigantina
+    3. Mangual + Brigantina + Veneno
+    4. Mangual Obra-Prima + Brigantina + Veneno
   Ogros
-    1. Porrete
+    1. Porrete + Berrante
     2. Porrete Obra-Prima + Broquel
     3. Porrete Cravado + Broquel + Jaquetão
     4. Porrete Cravado Obra-Prima + Broquel Obra-Prima + Jaquetão
@@ -258,8 +258,8 @@ Machadeiros
   Goblines
     1. Bardiche
     2. Bardiche + Brigantina
-    3. Bardiche + Veneno + Brigantina
-    4. Bardiche Obra-Prima + Veneno + Brigantina
+    3. Bardiche + Brigantina + Veneno
+    4. Bardiche Obra-Prima + Brigantina + Veneno
   Ogros
     1. Machado de Guerra
     2. Machado de Guerra + Jaquetão
@@ -311,14 +311,14 @@ Fundeiros
     4. Funda + Jaquetão
   Halfings
     1. Funda + Jaquetão
-    2. Funda + Cota de Malhas + Jaquetão
+    2. Funda Obra-Prima + Jaquetão
     3. Funda Obra-Prima + Cota de Malhas + Jaquetão
     4. Funda Obra-Prima + Cota de Malhas + Jaquetão
   Gnomos
     1. Funda
-    2. Funda + Áspide
-    3. Funda + Áspide
-    4. Funda + Áspide
+    2. Funda + Pavês
+    3. Funda + Pavês
+    4. Funda + Pavês
   Ogros
     1. Funda
     2. Funda
@@ -328,9 +328,9 @@ Fundeiros
 Arqueiros
   Humanos
     1. Arco Curto
-    2. Arco Curto + Jaquetão
-    3. Arco Longo + Jaquetão
-    4. Arco Longo Obra-Prima + Jaquetão
+    2. Arco Curto + Alfange
+    3. Arco Longo + Alfange + Jaquetão
+    4. Arco Longo + Alfange + Jaquetão
   Orques
     1. Arco Longo
     2. Arco Longo + Porrete
@@ -340,37 +340,37 @@ Arqueiros
     1. Arco Curto
     2. Arco Curto + Alfange + Jaquetão
     3. Arco Curto Obra-Prima + Alfange + Jaquetão
-    4. Arco Curto Obra-Prima + Alfange + Jaquetão
+    4. Arco Curto Obra-Prima + Alfange + Jaquetão + Veneno
   Halfings
     1. Arco Curto + Jaquetão
-    2. Arco Curto + Piche + Jaquetão
-    3. Arco Curto + Piche + Brigantina + Jaquetão
-    4. Arco Longo + Piche + Brigantina + Jaquetão
+    2. Arco Curto + Jaquetão + Piche
+    3. Arco Curto + Brigantina + Jaquetão + Piche
+    4. Arco Longo + Brigantina + Jaquetão + Piche
 
 Besteiros
   Humanos
     1. Besta
-    2. Besta + Alfange
-    3. Besta + Alfange + Jaquetão
-    4. Besta + Alfange + Jaquetão
+    2. Besta + Pavês
+    3. Besta + Jaquetão + Pavês
+    4. Besta + Jaquetão + Pavês
   Anões
     1. Besta + Gládio
-    2. Besta + Gládio + Brigantina
-    3. Besta + Gládio + Brigantina
-    4. Besta Obra-Prima + Gládio + Brigantina
+    2. Besta + Gládio + Piche
+    3. Besta + Gládio + Brigantina + Piche
+    4. Besta Obra-Prima + Gládio + Brigantina + Piche
   Halfings
-    1. Besta + Jaquetão
-    2. Besta + Piche + Jaquetão
-    3. Besta + Piche + Cota de Malhas + Jaquetão
-    4. Besta + Piche + Cota de Malhas + Jaquetão
+    1. Besta
+    2. Besta + Jaquetão
+    3. Besta + Cota de Malhas + Jaquetão
+    4. Besta + Cota de Malhas + Jaquetão
   Gnomos
     1. Besta
     2. Besta + Jaquetão
     3. Besta + Jaquetão
     4. Besta Obra-Prima + Jaquetão
   Goblines
-    1. Besta + Alfange
-    2. Besta + Alfange
-    3. Besta + Alfange
-    4. Besta + Alfange
+    1. Besta + Gládio
+    2. Besta + Gládio
+    3. Besta + Gládio
+    4. Besta + Gládio
 

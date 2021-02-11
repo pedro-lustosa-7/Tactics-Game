@@ -64,26 +64,43 @@ export const HumanBowman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 3, 'bow' );
 
+        // Armas
         this.equip( new m.MundaneShortbow() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 4, 'bow' );
+        fighting.increase( 1, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneShortbow() );
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.MundaneFalchion() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 5, 'bow' );
+        fighting.increase( 1, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneLongbow() );
+        this.equip( new m.MundaneFalchion() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 6, 'bow' );
+        fighting.increase( 2, 'sword' );
 
-        this.equip( new m.MundaneLongbow( { status: 'masterpiece' } ) );
+        // Armas
+        this.equip( new m.MundaneLongbow() );
+        this.equip( new m.MundaneFalchion() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
     }
   }

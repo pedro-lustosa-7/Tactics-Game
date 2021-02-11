@@ -248,10 +248,10 @@ export { MundanePlateArmor } from './modules/game-elements/cards/equipments/garm
 
 ////// Apetrechos
 export { Implement } from './modules/game-elements/cards/equipments/implements/implement.js';
+export { Pavise } from './modules/game-elements/cards/equipments/implements/pavise.js';
 export { Horn } from './modules/game-elements/cards/equipments/implements/horn.js';
 export { Poison } from './modules/game-elements/cards/equipments/implements/poison.js';
 export { Pitch } from './modules/game-elements/cards/equipments/implements/pitch.js';
-export { Cover } from './modules/game-elements/cards/equipments/implements/cover.js';
 
 //// Lugares
 export { CardGrid } from './modules/game-elements/places/card-grid.js';

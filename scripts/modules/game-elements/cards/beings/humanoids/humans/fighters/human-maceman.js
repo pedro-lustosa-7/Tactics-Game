@@ -64,34 +64,48 @@ export const HumanMaceman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 1, 'club' );
         fighting.increase( 1, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneFlangedMace() );
         this.equip( new m.MundaneBuckler() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 2, 'club' );
         fighting.increase( 1, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneFlangedMace() );
         this.equip( new m.MundaneBuckler() );
+
+        // Trajes
         this.equip( new m.MundaneBrigandine() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 3, 'club' );
         fighting.increase( 3, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneFlangedMace() );
         this.equip( new m.MundaneRondache() );
+
+        // Trajes
         this.equip( new m.MundaneBrigandine() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 4, 'club' );
         fighting.increase( 3, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneFlangedMace( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneRondache() );
+
+        // Trajes
         this.equip( new m.MundaneBrigandine() );
     }
   }

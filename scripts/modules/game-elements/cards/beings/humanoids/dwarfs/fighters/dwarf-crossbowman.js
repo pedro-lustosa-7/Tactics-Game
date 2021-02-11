@@ -64,34 +64,54 @@ export const DwarfCrossbowman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 1, 'crossbow' );
         fighting.increase( 2, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneCrossbow() );
         this.equip( new m.MundaneGladius() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 2, 'crossbow' );
         fighting.increase( 2, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneCrossbow() );
         this.equip( new m.MundaneGladius() );
-        this.equip( new m.MundaneBrigandine() );
+
+        /// Apetrechos
+        this.attachments.embedded.find( attachment => attachment instanceof m.Crossbow ).equip( new m.Pitch() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 3, 'crossbow' );
         fighting.increase( 4, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneCrossbow() );
         this.equip( new m.MundaneGladius() );
+
+        /// Apetrechos
+        this.attachments.embedded.find( attachment => attachment instanceof m.Crossbow ).equip( new m.Pitch() );
+
+        // Trajes
         this.equip( new m.MundaneBrigandine() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 4, 'crossbow' );
         fighting.increase( 4, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneCrossbow( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneGladius() );
+
+        /// Apetrechos
+        this.attachments.embedded.find( attachment => attachment instanceof m.Crossbow ).equip( new m.Pitch() );
+
+        // Trajes
         this.equip( new m.MundaneBrigandine() );
     }
   }

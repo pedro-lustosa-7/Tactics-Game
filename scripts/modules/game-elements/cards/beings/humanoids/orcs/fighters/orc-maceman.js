@@ -64,24 +64,34 @@ export const OrcMaceman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 1, 'club' );
 
+        // Armas
         this.equip( new m.MundaneSpikedClub() );
+
+        // Apetrechos
         this.equip( new m.Horn() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 2, 'club' );
 
+        // Armas
         this.equip( new m.MundaneGada() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 4, 'club' );
 
+        // Armas
         this.equip( new m.MundaneGada() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 5, 'club' );
 
+        // Armas
         this.equip( new m.MundaneGada( { status: 'masterpiece' } ) );
     }
   }

@@ -64,35 +64,49 @@ export const DwarfAxeman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 2, 'axe' );
 
+        // Armas
         this.equip( new m.MundaneBattleAxe() );
         this.equip( new m.MundaneRondache() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 3, 'axe' );
         fighting.increase( 1, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneBattleAxe( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneRondache() );
+
+        // Trajes
         this.equip( new m.MundaneChainMail() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 4, 'axe' );
         fighting.increase( 2, 'shield' );
 
+        // Armas
         this.equip( new m.MundanePollaxe() );
         this.equip( new m.MundaneBattleAxe( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneRondache( { status: 'masterpiece' } ) );
+
+        // Trajes
         this.equip( new m.MundaneChainMail() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 4, 'axe' );
         fighting.increase( 3, 'shield' );
 
+        // Armas
         this.equip( new m.MundanePollaxe() );
         this.equip( new m.MundaneBattleAxe( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneRondache( { status: 'masterpiece' } ) );
+
+        // Trajes
         this.equip( new m.MundanePlateArmor() );
         this.equip( new m.MundaneChainMail() );
     }
@@ -117,7 +131,7 @@ Object.defineProperties( DwarfAxeman, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Em clãs do subterrâneo, machados são as armas de duelistas e gladiadores. Anões de baixa casta lutam entre si com machados de guerra, ao passo que achas são usadas em lutas entre campeões de Casas.';
+      content.epigraph = 'Em clãs do subterrâneo, machados são as armas de gladiadores. Anões de baixa casta lutam entre si com machados de guerra, ao passo que achas são usadas em lutas entre campeões de Casas.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

@@ -64,26 +64,40 @@ export const ElfSlinger = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 3, 'sling' );
 
+        // Armas
         this.equip( new m.MundaneSling() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 4, 'sling' );
 
+        // Armas
         this.equip( new m.MundaneSling() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 6, 'sling' );
 
+        // Armas
         this.equip( new m.MundaneSling() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 7, 'sling' );
 
+        // Armas
         this.equip( new m.MundaneSling() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
     }
   }

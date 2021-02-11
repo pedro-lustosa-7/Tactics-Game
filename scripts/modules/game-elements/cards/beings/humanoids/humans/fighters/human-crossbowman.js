@@ -64,32 +64,47 @@ export const HumanCrossbowman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 1, 'crossbow' );
 
+        // Armas
         this.equip( new m.MundaneCrossbow() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 2, 'crossbow' );
-        fighting.increase( 1, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneCrossbow() );
-        this.equip( new m.MundaneFalchion() );
+
+        // Apetrechos
+        this.equip( new m.Pavise() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 3, 'crossbow' );
-        fighting.increase( 1, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneCrossbow() );
-        this.equip( new m.MundaneFalchion() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
+
+        // Apetrechos
+        this.equip( new m.Pavise() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 4, 'crossbow' );
-        fighting.increase( 2, 'sword' );
 
+        // Armas
         this.equip( new m.MundaneCrossbow() );
-        this.equip( new m.MundaneFalchion() );
+
+        // Trajes
         this.equip( new m.MundaneGambeson() );
+
+        // Apetrechos
+        this.equip( new m.Pavise() );
     }
   }
 };

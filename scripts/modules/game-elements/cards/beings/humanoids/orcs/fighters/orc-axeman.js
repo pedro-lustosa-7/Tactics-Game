@@ -64,29 +64,37 @@ export const OrcAxeman = function ( config ) {
     // De lutador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
         fighting.increase( 2, 'axe' );
 
+        // Armas
         this.equip( new m.MundaneBattleAxe() );
         this.equip( new m.MundaneBuckler() );
         break;
       case 2:
+        // Habilidades
         fighting.increase( 3, 'axe' );
         fighting.increase( 1, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneBattleAxe() );
         this.equip( new m.MundaneRondache() );
         break;
       case 3:
+        // Habilidades
         fighting.increase( 4, 'axe' );
         fighting.increase( 2, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneBattleAxe() );
         this.equip( new m.MundaneAspis() );
         break;
       case 4:
+        // Habilidades
         fighting.increase( 5, 'axe' );
         fighting.increase( 3, 'shield' );
 
+        // Armas
         this.equip( new m.MundaneBattleAxe( { status: 'masterpiece' } ) );
         this.equip( new m.MundaneAspis() );
     }
