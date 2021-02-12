@@ -131,7 +131,7 @@ Halfings
     4. Arco Longo + Brigantina + Jaquetão + Piche
   Besteiros
     1. Besta
-    2. Besta + Jaquetão
+    2. Besta + Cota de Malhas + Jaquetão
     3. Besta + Cota de Malhas + Jaquetão
     4. Besta + Cota de Malhas + Jaquetão
     
@@ -360,7 +360,7 @@ Besteiros
     4. Besta Obra-Prima + Gládio + Brigantina + Piche
   Halfings
     1. Besta
-    2. Besta + Jaquetão
+    2. Besta + Cota de Malhas + Jaquetão
     3. Besta + Cota de Malhas + Jaquetão
     4. Besta + Cota de Malhas + Jaquetão
   Gnomos

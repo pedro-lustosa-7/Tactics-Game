@@ -709,7 +709,7 @@
             <item>Trajes podem ser vinculados a até: nenhum equipamento; 1 magia.</item>
             <item>Apetrechos não podem ser vinculados a nada.</item>
             <item>Magias podem ser vinculadas a até: nenhum equipamento; 1 magia.</item>
-            <item>Casas podem ser vinculadas a até: 1 apetrecho; 3 magias.</item>
+            <item>Casas podem ser vinculadas a até: nenhum equipamento; 3 magias.</item>
           </list>
         </description>
       </topic>

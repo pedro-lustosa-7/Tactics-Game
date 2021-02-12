@@ -135,7 +135,7 @@ Object.defineProperties( DwarfCrossbowman, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Bestas, armas da superfície recentemente incorporadas ao subterrâneo, são lá malquistas pela maioria dos clãs anões, por abalarem os costumes de guerra vigentes.';
+      content.epigraph = 'Bestas, armas da superfície recentemente incorporadas ao subterrâneo, são lá malquistas por grande parte dos anões, em função de abalarem os costumes de guerra vigentes.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

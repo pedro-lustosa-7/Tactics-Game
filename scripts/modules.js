@@ -96,6 +96,13 @@ export { DwarfCrossbowman } from './modules/game-elements/cards/beings/humanoids
 /////// Halfings
 export { Halfing } from './modules/game-elements/cards/beings/humanoids/halfings/halfing.js';
 
+//////// Lutadores
+export { HalfingSwordman } from './modules/game-elements/cards/beings/humanoids/halfings/fighters/halfing-swordman.js';
+export { HalfingSpearman } from './modules/game-elements/cards/beings/humanoids/halfings/fighters/halfing-spearman.js';
+export { HalfingSlinger } from './modules/game-elements/cards/beings/humanoids/halfings/fighters/halfing-slinger.js';
+export { HalfingBowman } from './modules/game-elements/cards/beings/humanoids/halfings/fighters/halfing-bowman.js';
+export { HalfingCrossbowman } from './modules/game-elements/cards/beings/humanoids/halfings/fighters/halfing-crossbowman.js';
+
 //////// Canalizadores
 export { HalfingTheurgist } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/halfing-theurgist.js';
 export { HalfingSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/halfing-sorcerer.js';

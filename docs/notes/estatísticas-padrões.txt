@@ -1,6 +1,6 @@
 Atributos por Raça:
 
-        Vid       Ini       For       Agi       Von
+        Vid       Ini       Vig       Agi       Von
 
 Hum     36        5         5         5         5
 
