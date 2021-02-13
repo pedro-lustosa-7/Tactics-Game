@@ -98,7 +98,7 @@ Object.defineProperties( OgreWizard, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Por superstição, ogros costumam proibir a prática de magia em sua sociedade. Todavia, eles permitem que alguns desenvolvam sua energia mágica para que atuem como o antídoto desse veneno.';
+      content.epigraph = 'Por superstição, ogros costumam proibir a prática de magia em suas aldeias. Todavia, eles permitem que alguns desenvolvam sua energia mágica para que atuem como um antídoto desse veneno.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

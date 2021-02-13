@@ -134,6 +134,11 @@ export { GoblinSorcerer } from './modules/game-elements/cards/beings/humanoids/g
 /////// Ogros
 export { Ogre } from './modules/game-elements/cards/beings/humanoids/ogres/ogre.js';
 
+//////// Lutadores
+export { OgreMaceman } from './modules/game-elements/cards/beings/humanoids/ogres/fighters/ogre-maceman.js';
+export { OgreAxeman } from './modules/game-elements/cards/beings/humanoids/ogres/fighters/ogre-axeman.js';
+export { OgreSlinger } from './modules/game-elements/cards/beings/humanoids/ogres/fighters/ogre-slinger.js';
+
 //////// Canalizadores
 export { OgreWizard } from './modules/game-elements/cards/beings/humanoids/ogres/channelers/ogre-wizard.js';
 

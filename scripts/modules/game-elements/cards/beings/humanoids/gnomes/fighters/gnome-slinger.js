@@ -121,7 +121,7 @@ Object.defineProperties( GnomeSlinger, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'As sociedades gnomas que treinam fundeiros geralmente são motivadas, antes, por hábitos culturais do que por benefícios bélicos.';
+      content.epigraph = 'As sociedades gnomas que treinam fundeiros geralmente são motivadas antes por hábitos culturais do que por benefícios bélicos.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

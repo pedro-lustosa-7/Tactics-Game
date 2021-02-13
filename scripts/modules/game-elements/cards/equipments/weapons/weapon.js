@@ -10,9 +10,10 @@ export const Weapon = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
     m.oAssert( [ 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
+    m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
     m.oAssert( [ 'club', 'sword', 'axe', 'spear', 'shield', 'sling', 'bow', 'crossbow' ].includes( typeset.role.name ) );
+    m.oAssert( typeset.size != 'large' || ![ 'sword', 'bow', 'crossbow' ].includes( typeset.role.name ) );
     m.oAssert( stats.effectivity.current.attacks.every(
       attack => [ 'name', 'modifier', 'damage', 'penetration', 'recovery', 'range' ].every( value => value in attack )
     ) );

@@ -172,11 +172,11 @@ Goblines
 Ogros
   Claveiros
     1. Porrete + Berrante
-    2. Porrete Obra-Prima + Broquel
-    3. Porrete Cravado + Broquel + Jaquetão
-    4. Porrete Cravado Obra-Prima + Broquel Obra-Prima + Jaquetão
+    2. Porrete Obra-Prima + Rodela
+    3. Porrete Cravado + Rodela + Jaquetão
+    4. Porrete Cravado Obra-Prima + Rodela + Jaquetão
   Machadeiros
-    1. Machado de Guerra
+    1. Machado de Guerra 
     2. Machado de Guerra + Jaquetão
     3. Bardiche + Jaquetão
     4. Bardiche Obra-Prima + Jaquetão
@@ -213,9 +213,9 @@ Claveiros
     4. Mangual Obra-Prima + Brigantina + Veneno
   Ogros
     1. Porrete + Berrante
-    2. Porrete Obra-Prima + Broquel
-    3. Porrete Cravado + Broquel + Jaquetão
-    4. Porrete Cravado Obra-Prima + Broquel Obra-Prima + Jaquetão
+    2. Porrete Obra-Prima + Rodela
+    3. Porrete Cravado + Rodela + Jaquetão
+    4. Porrete Cravado Obra-Prima + Rodela + Jaquetão
 
 Espadeiros
   Humanos
