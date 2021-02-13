@@ -64,6 +64,9 @@ export const Weapon = function ( config ) {
 
         if( [ 'concussion', 'slashing', 'piercing' ].includes( damageType ) ) attack.damage[ damageType ] += modifierMasterpiece;
       }
+      // Penetração
+      attack.penetration *= modifierSize;
+
       // Recuperação
       attack.recovery += modifierMasterpiece;
 

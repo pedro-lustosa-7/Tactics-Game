@@ -110,6 +110,11 @@ export { HalfingSorcerer } from './modules/game-elements/cards/beings/humanoids/
 /////// Gnomos
 export { Gnome } from './modules/game-elements/cards/beings/humanoids/gnomes/gnome.js';
 
+//////// Lutadores
+export { GnomeSpearman } from './modules/game-elements/cards/beings/humanoids/gnomes/fighters/gnome-spearman.js';
+export { GnomeSlinger } from './modules/game-elements/cards/beings/humanoids/gnomes/fighters/gnome-slinger.js';
+export { GnomeCrossbowman } from './modules/game-elements/cards/beings/humanoids/gnomes/fighters/gnome-crossbowman.js';
+
 //////// Canalizadores
 export { GnomeTheurgist } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/gnome-theurgist.js';
 export { GnomeWarlock } from './modules/game-elements/cards/beings/humanoids/gnomes/channelers/gnome-warlock.js';
