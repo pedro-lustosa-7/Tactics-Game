@@ -123,6 +123,11 @@ export { GnomeWizard } from './modules/game-elements/cards/beings/humanoids/gnom
 /////// Goblines
 export { Goblin } from './modules/game-elements/cards/beings/humanoids/goblins/goblin.js';
 
+//////// Lutadores
+export { GoblinMaceman } from './modules/game-elements/cards/beings/humanoids/goblins/fighters/goblin-maceman.js';
+export { GoblinAxeman } from './modules/game-elements/cards/beings/humanoids/goblins/fighters/goblin-axeman.js';
+export { GoblinCrossbowman } from './modules/game-elements/cards/beings/humanoids/goblins/fighters/goblin-crossbowman.js';
+
 //////// Canalizadores
 export { GoblinSorcerer } from './modules/game-elements/cards/beings/humanoids/goblins/channelers/goblin-sorcerer.js';
 

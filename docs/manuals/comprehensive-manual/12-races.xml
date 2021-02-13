@@ -1225,13 +1225,13 @@
                             Combate Distante
                           </key>
                           <value name="1">
-                            Fundas: 1 &lpar;0&rpar;
+                            Fundas: 1
                           </value>
                           <value name="2">
-                            Arcos: 2 &lpar;0&rpar;
+                            Arcos: 2
                           </value>
                           <value name="4">
-                            Bestas: 4 &lpar;0&rpar;
+                            Bestas: 4
                           </value>
                         </set>
                         <set name="channeling-combativeness-set">
@@ -1415,23 +1415,23 @@
                           <key name="melee-combativeness">
                             Combate Próximo
                           </key>
+                          <value name="5">
+                            Ataque Natural: 5
+                          </value>
+                          <value name="2">
+                            Espadas: 2
+                          </value>
                           <value name="4">
-                            Ataque Natural: 4 &lpar;-1&rpar;
-                          </value>
-                          <value name="1">
-                            Espadas: 1 &lpar;-1&rpar;
+                            Clavas: 4
                           </value>
                           <value name="3">
-                            Clavas: 3 &lpar;-1&rpar;
+                            Machados: 3
                           </value>
-                          <value name="2">
-                            Machados: 2 &lpar;-1&rpar;
+                          <value name="4">
+                            Lanças: 4
                           </value>
                           <value name="3">
-                            Lanças: 3 &lpar;-1&rpar;
-                          </value>
-                          <value name="2">
-                            Escudos: 2 &lpar;-1&rpar;
+                            Escudos: 3
                           </value>
                         </set>
                         <set name="ranged-combativeness-set">
@@ -1439,7 +1439,7 @@
                             Combate Distante
                           </key>
                           <value name="1">
-                            Fundas: 1 &lpar;0&rpar;
+                            Fundas: 1
                           </value>
                           <value name="1">
                             Arcos: 1 &lpar;-1&rpar;

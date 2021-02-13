@@ -128,7 +128,7 @@ Object.defineProperties( DwarfSwordman, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'Outrora, legionários eram o núcleo de exércitos anões no subterrâneo. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas da Lei e das Casas.';
+      content.epigraph = 'Outrora, legionários eram o núcleo de exércitos anões no subterrâneo. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas de suas Casas e da Lei.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;
