@@ -59,25 +59,65 @@ export const ElfTheurgist = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+  { let fighting = this.content.stats.combativeness.fighting,
+        [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
-    // De canalizador
+    // De lutador e canalizador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
+        fighting.increase( 1, 'sword' );
+
+        // Armas
+        this.equip( new m.MundaneFalchion() );
+
+        // Canalização
         arcana.enoth = +2;
         arcana.powth = 1;
         break;
       case 2:
+        // Habilidades
+        fighting.increase( 1, 'sword' );
+
+        // Armas
+        this.equip( new m.MundaneFalchion() );
+
+        // Trajes
+        this.equip( new m.MundaneGambeson() );
+
+        // Canalização
         arcana.enoth = +3;
         arcana.powth = 2;
         arcana.voth = +1;
         break;
       case 3:
+        // Habilidades
+        fighting.increase( 2, 'sword' );
+
+        // Armas
+        this.equip( new m.MundaneFalchion() );
+        this.equip( new m.MundaneFalchion() );
+
+        // Trajes
+        this.equip( new m.MundaneGambeson() );
+
+        // Canalização
         arcana.enoth = +4;
         arcana.powth = 3;
         arcana.voth = +1;
         break;
       case 4:
+        // Habilidades
+        fighting.increase( 2, 'sword' );
+
+        // Armas
+        this.equip( new m.MundaneFalchion( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneFalchion( { status: 'masterpiece' } ) );
+
+        // Trajes
+        this.equip( new m.MundaneGambeson() );
+
+        // Canalização
         arcana.enoth = +4;
         arcana.powth = 4;
         arcana.voth = +2;

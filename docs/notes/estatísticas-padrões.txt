@@ -32,10 +32,10 @@ Elf     S         S         S         S         S
 
 Ana     N         N         N         N         N
 
-Hal     S         S         S         N         S
+Hal     S         N         S         N         S
 
 Gno     S         S         N         S         S
 
 Gob     S         S         S         N         N
 
-Ogr     N         N         N         N         N
+Ogr     S         N         N         N         N

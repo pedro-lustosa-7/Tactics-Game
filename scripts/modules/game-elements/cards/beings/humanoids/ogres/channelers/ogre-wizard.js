@@ -59,20 +59,48 @@ export const OgreWizard = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+  { let fighting = this.content.stats.combativeness.fighting,
+        [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
-    // De canalizador
+    // De lutador e canalizador
     switch( typeset.experience.level ) {
       case 1:
+        // Apetrechos
+        this.equip( new m.Horn( { size: 'large' } ) );
+
+        // Canalização
         arcana.metoth = 1;
         break;
       case 2:
+        // Armas
+        this.equip( new m.MundaneClub( { size: 'large' } ) );
+
+        // Apetrechos
+        this.equip( new m.Horn( { size: 'large' } ) );
+
+        // Canalização
         arcana.metoth = 2;
         break;
       case 3:
+        // Habilidades
+        fighting.increase( 1, 'shield' );
+
+        // Armas
+        this.equip( new m.MundaneClub( { size: 'large' } ) );
+        this.equip( new m.MundaneBuckler( { size: 'large' } ) );
+
+        // Canalização
         arcana.metoth = 3;
         break;
       case 4:
+        // Habilidades
+        fighting.increase( 1, 'shield' );
+
+        // Armas
+        this.equip( new m.MundaneClub( { size: 'large' } ) );
+        this.equip( new m.MundaneBuckler( { size: 'large', status: 'masterpiece' } ) );
+
+        // Canalização
         arcana.metoth = 4;
     }
 

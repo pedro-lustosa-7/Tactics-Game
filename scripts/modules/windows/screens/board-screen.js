@@ -31,7 +31,7 @@ Object.defineProperties( boardScreen, {
           elfDiscipleTheurgist = new m.ElfTheurgist( { owner: evenPlayer } ),
           elfAdeptWizard = new m.ElfWizard( { level: 3, owner: oddPlayer } ),
           halfingMasterTheurgist = new m.HalfingTheurgist( { level: 4, owner: evenPlayer } ),
-          halfingNoviceSorcerer = new m.HalfingSorcerer( { level: 1, owner: evenPlayer } ),
+          halfingDiscipleSorcerer = new m.HalfingSorcerer( { level: 2, owner: evenPlayer } ),
           gnomeDiscipleTheurgist = new m.GnomeTheurgist( { level: 2, owner: oddPlayer } ),
           gnomeDiscipleWarlock = new m.GnomeWarlock( { owner: evenPlayer } ),
           ogreAdeptWizard = new m.OgreWizard( { level: 3, owner: oddPlayer } ),
@@ -143,6 +143,10 @@ Object.defineProperties( boardScreen, {
       window.humanDiscipleTheurgist2 = humanDiscipleTheurgist2;
       window.humanAdeptTheurgist = humanAdeptTheurgist;
       window.humanMasterTheurgist = humanMasterTheurgist;
+
+      window.elfDiscipleTheurgist = elfDiscipleTheurgist;
+      window.halfingDiscipleSorcerer = halfingDiscipleSorcerer;
+      window.ogreAdeptWizard = ogreAdeptWizard;
 
       window.humanSwordman = humanSwordman;
       window.humanSwordman2 = humanSwordman2;

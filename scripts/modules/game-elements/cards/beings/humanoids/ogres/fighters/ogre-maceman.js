@@ -69,9 +69,6 @@ export const OgreMaceman = function ( config ) {
 
         // Armas
         this.equip( new m.MundaneClub( { size: 'large' } ) );
-
-        // Apetrechos
-        this.equip( new m.Horn( { size: 'large' } ) );
         break;
       case 2:
         // Habilidades

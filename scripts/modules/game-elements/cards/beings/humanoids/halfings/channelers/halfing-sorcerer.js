@@ -59,20 +59,46 @@ export const HalfingSorcerer = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+  { let fighting = this.content.stats.combativeness.fighting,
+        [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
 
-    // De canalizador
+    // De lutador e canalizador
     switch( typeset.experience.level ) {
       case 1:
+        // Armas
+        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+
+        // Canalização
         arcana.powth = 1;
         break;
       case 2:
+        // Armas
+        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+
+        // Apetrechos
+        this.equip( new m.Pavise( { size: 'small' } ) );
+
+        // Canalização
         arcana.powth = 2;
         break;
       case 3:
+        // Armas
+        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+
+        // Apetrechos
+        this.equip( new m.Pavise( { size: 'small' } ) );
+
+        // Canalização
         arcana.powth = 3;
         break;
       case 4:
+        // Armas
+        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+
+        // Apetrechos
+        this.equip( new m.Pavise( { size: 'small' } ) );
+
+        // Canalização
         arcana.powth = 4;
     }
 

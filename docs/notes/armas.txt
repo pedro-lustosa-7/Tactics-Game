@@ -1,25 +1,26 @@
-Lista de Armas de Tactics
-
 Site com Exemplos Diversos de Armas e Armaduras: https://www.armorvenue.com
 
-Equipamentos Mundanos ->                Comuns (Mundane equipments)
-Equipamentos Obras-prima ->             Incomuns (Masterpiece equipments)
-Equipamentos Mágicos ->                 Raro (Magic equipments)
-Artefatos ->                            Únicos (Artifact equipments)
+Raridade por condição:
 
-Durabilidade
-Recuperação
-Penetração
+Equipamento             Raridade
+  Normal                  Comum
+  Obra-prima              Incomum
+  Mágico                  Raro
+  Artefato                Único
 
+Defesas por ataque:
+  
 Unarmed -> Dodge
 Bash -> Block | Dodge
 Cut -> Block | Dodge
 Thrust -> Repel | Dodge
 Shoot -> Cover
 
-Armas Mundanas:
+Lista de Armas
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Armas Mundanas:
 
 Clavas:                               ( Clubs )
   Porrete Liso                        ( Smooth Club )
@@ -57,26 +58,9 @@ Bestas:
 
 ---------------------------------------------------------------------------------------------------
 
-Humanos:
-
-
----------------------------------------------------------------------------------------------------
-
 Trajes:
   1. Jaquetão                   ( Gambeson )
   2. Brigantina                 ( Brigandine )
   3. Cota de Malhas             ( Chain Mail )
   4. Armadura de Escamas        ( Scale Armor )
   5. Armadura de Placas         ( Plate Armor )
-
----------------------------------------------------------------------------------------------------
-
-Aparatos de um escudo: Guige (Para guardar o escudo), Enarmes ( Para segurar um escudo ).
-
----------------------------------------------------------------------------------------------------
-
-  Apetrechos Associados:
-
-  Mantelete (Mantlet) - Escudo montável que protege contra projéteis; vinculado a casas. Feito de vime.
-    - Mantelete Fixo
-    - Mantelete Móvel

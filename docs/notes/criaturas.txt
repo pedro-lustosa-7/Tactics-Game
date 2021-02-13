@@ -171,7 +171,7 @@ Goblines
 
 Ogros
   Claveiros
-    1. Porrete + Berrante
+    1. Porrete
     2. Porrete Obra-Prima + Rodela
     3. Porrete Cravado + Rodela + Jaquetão
     4. Porrete Cravado Obra-Prima + Rodela + Jaquetão
@@ -212,7 +212,7 @@ Claveiros
     3. Mangual + Brigantina + Veneno
     4. Mangual Obra-Prima + Brigantina + Veneno
   Ogros
-    1. Porrete + Berrante
+    1. Porrete
     2. Porrete Obra-Prima + Rodela
     3. Porrete Cravado + Rodela + Jaquetão
     4. Porrete Cravado Obra-Prima + Rodela + Jaquetão

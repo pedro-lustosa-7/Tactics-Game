@@ -26,7 +26,7 @@ Facilidade de Uso:
 Domínio Base de Armas:
 
   Armas Próximas:
-    Natural:
+    Desarmado:
       Base: 5
     Espada:
       Base: 2
@@ -105,24 +105,24 @@ Canalização:
 
 * 1 Atributo é aprimorado no regular, e os 2 restantes no veterano.
   Qual é aprimorado no regular varia conforme a raça e cargo.
-  Abaixo, uma lista de qual atributo é aprimorado no nível regular por raça, em que: F = Vigor, A = Agilidade e V = Vontade; o primeiro caractere é o atributo aprimorado por lutadores próximos, o segundo, o por lutadores distantes, o terceiro, o por canalizadores.
+  Abaixo, uma lista de qual atributo é aprimorado no nível regular por raça, em que: I = Vigor, A = Agilidade e V = Vontade; o primeiro caractere é o atributo aprimorado por lutadores próximos, o segundo, o por lutadores distantes, o terceiro, o por canalizadores.
 
 Humanos:
-  FVA
+  IVA
 Orques:
-  AFV
+  AIV
 Elfos:
-  AVF
+  AVI
 Anões:
-  VAF
+  VAI
 Halfings:
-  VFA
+  VIA
 Gnomos:
-  FAV
+  IAV
 Goblines:
-  FVA
+  IVA
 Ogros:
-  AVF
+  AVI
 
 ------------------
 
@@ -131,8 +131,6 @@ Cargos de Canalização:
   Bruxo
   Mago
   Feiticeiro
-
-------------------
 
 Teurgo –
   1. Ter domínio positivo de ao menos 1 de 3 arcanos: Enoth, Voth, Faoth.
@@ -151,5 +149,9 @@ Mago –
 
 Feiticeiro –
   1. Não ser mago.
+
+------------------
+
+Experiência de canalizadores:
 
 Noviço < Discípulo < Adepto < Mestre
