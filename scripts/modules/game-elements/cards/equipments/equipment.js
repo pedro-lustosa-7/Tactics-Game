@@ -136,9 +136,6 @@ Object.defineProperties( Equipment, {
       /// Ambiente
       typeset.environment = 'physical';
 
-      /// Ativação
-      typeset.activation = 'equippable';
-
       /// Raridade
       typeset.rarity = function () {
         switch( this.status ) {

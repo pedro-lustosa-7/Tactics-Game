@@ -3,7 +3,7 @@
   <title>
     Sobre os Baralhos
   </title>
-  <topic name="decks-types">
+  <topic name="deck-types">
     <title>
       Tipos de Baralhos
     </title>
@@ -43,7 +43,7 @@
           Por fim, cada jogador de uma rodada também tem um <keyword>baralho do jogo</keyword>, que:
         </sentence>
       </paragraph>
-      <list name="play-decks-equivalence-list">
+      <list name="game-decks-equivalence-list">
         <item>
           <sentence>
             Em rodadas sem baralhos construídos, sempre equivale a seu baralho contribuinte.
@@ -64,7 +64,7 @@
     <description>
       <paragraph>
         <sentence>
-          Baralhos do jogo devem conter exatamente <data name="central-decks-cards-amount">30</data> cartas; baralhos coadjuvantes, entre <data name="side-deck-cards-min-amount">1</data> e <data name="side-deck-cards-max-amount">10</data> cartas.
+          Baralhos do jogo devem conter entre <data name="game-decks-cards-min-amount">1</data> e <data name="game-decks-cards-max-amount">30</data> cartas; baralhos coadjuvantes, entre <data name="side-deck-cards-min-amount">1</data> e <data name="side-deck-cards-max-amount">10</data> cartas.
         </sentence>
       </paragraph>
     </description>
@@ -142,7 +142,7 @@
     <title>
       Validação de Baralhos
     </title>
-    <topic name="play-decks-validation">
+    <topic name="game-decks-validation">
       <title>
         Baralhos do Jogo
       </title>
@@ -152,7 +152,7 @@
             Para que um baralho do jogo seja válido, deve atender estas restrições:
           </sentence>
         </paragraph>
-        <list name="play-decks-constraints-list">
+        <list name="game-decks-constraints-list">
           <item>
             <sentence>
               Ter exatamente 1 carta de comandante.

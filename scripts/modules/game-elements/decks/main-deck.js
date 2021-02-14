@@ -1,0 +1,43 @@
+// Módulos
+import * as m from '../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const MainDeck = function ( config ) {
+  // Iniciação de propriedades
+  MainDeck.init( this );
+
+  // Superconstrutor
+  m.Deck.call( this, config );
+
+  // Atribui baralho a seu dono
+  if( this.owner ) this.owner.decks.main = this;
+}
+
+/// Propriedades do construtor
+Object.defineProperties( MainDeck, {
+  // Quantidade máxima de cartas permitidas
+  maxCards: {
+    value: 30, enumerable: true
+  },
+  // Iniciação de propriedades
+  init: {
+    value: function ( deck ) {
+      // Chama 'init' ascendente
+      m.Deck.init( deck );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( deck instanceof MainDeck );
+
+      // Atribuição de propriedades iniciais
+
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+MainDeck.prototype = Object.create( m.Deck.prototype, {
+  // Construtor
+  constructor: { value: MainDeck }
+} );

@@ -26,6 +26,9 @@ export { GameFrame } from './modules/windows/frames/game-frame.js';
 
 /// Elementos do jogo
 
+//// Partida
+export { GameMatch } from './modules/game-elements/game-match.js';
+
 //// Jogadores
 export { Player } from './modules/game-elements/players/player.js';
 
@@ -274,6 +277,11 @@ export { Pavise } from './modules/game-elements/cards/equipments/implements/pavi
 export { Horn } from './modules/game-elements/cards/equipments/implements/horn.js';
 export { Poison } from './modules/game-elements/cards/equipments/implements/poison.js';
 export { Pitch } from './modules/game-elements/cards/equipments/implements/pitch.js';
+
+//// Baralhos
+export { Deck } from './modules/game-elements/decks/deck.js';
+export { MainDeck } from './modules/game-elements/decks/main-deck.js';
+export { SideDeck } from './modules/game-elements/decks/side-deck.js';
 
 //// Lugares
 export { CardGrid } from './modules/game-elements/places/card-grid.js';

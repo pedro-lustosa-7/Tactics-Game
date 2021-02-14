@@ -15,7 +15,6 @@ export const Card = function ( config ) {
     m.oAssert( !owner || owner instanceof m.Player );
     m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
-    m.oAssert( [ 'straight', 'conjurable', 'equippable', 'channelable' ].includes( typeset.activation ) );
     m.oAssert( typeset.attachability.length );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
@@ -31,7 +30,7 @@ export const Card = function ( config ) {
   this.buttonMode = this.interactive = true;
 
   /// Dono
-  this.owner = owner || null;
+  this.owner = owner || this.owner;
 
   /// Corpo
 
@@ -108,7 +107,7 @@ Object.defineProperties( Card, {
       card.name = '';
 
       /// Dono
-      card.owner = undefined;
+      card.owner = null;
 
       /// Corpo
       card.body = {};
@@ -158,9 +157,6 @@ Object.defineProperties( Card, {
 
       /// Ambiente
       typeset.environment = '';
-
-      /// Ativação
-      typeset.activation = '';
 
       /// Vinculamento
       typeset.attachability = [];

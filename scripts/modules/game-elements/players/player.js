@@ -5,45 +5,57 @@ import * as m from '../../../modules.js';
 
 /// Base do módulo
 export const Player = function ( config ) {
+  // Iniciação de propriedades
+  Player.init( this );
+
   // Identificadores
   var [ name, parity ] = [ config.name, config.parity ];
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( name );
-    m.oAssert( [ 'odd', 'even' ].includes( parity ) );
+    m.oAssert( !parity || [ 'odd', 'even' ].includes( parity ) );
   }
 
   // Atribuição de propriedades
 
   /// Nome, paridade
-  for( let configName of [ 'name', 'parity' ] ) this[ configName ] = config[ configName ];
+  for( let configName of [ 'name', 'parity' ] ) this[ configName ] = config[ configName ] || this[ configName ];
 }
 
-/// Propriedades do protótipo
-Object.defineProperties( Player.prototype, {
-  // Construtor
-  constructor: {
-    value: Player
-  },
-  // Nome
-  name: {
-    value: '', writable: true, enumerable: true
-  },
-  // Paridade
-  parity: {
-    value: '', writable: true, enumerable: true
-  },
-  // Campo
-  field: {
-    value: undefined, writable: true, enumerable: true
-  },
-  // Grade do campo
-  fieldGrid: {
-    value: undefined, writable: true, enumerable: true
-  },
-  // Rol
-  pool: {
-    value: undefined, writable: true, enumerable: true
+/// Propriedades do construtor
+Object.defineProperties( Player, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( player ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( player instanceof Player );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      player.name = '';
+
+      /// Paridade
+      player.parity = '';
+
+      /// Baralhos
+      player.decks = {};
+
+      /// Grade do campo
+      player.fieldGrid = null;
+
+      /// Rol
+      player.pool = null;
+
+      // Atribuição de propriedades de 'decks'
+      let decks = player.decks;
+
+      /// Baralho principal
+      decks.main = null;
+
+      /// Baralho coadjuvante
+      decks.side = null;
+    }
   }
 } );

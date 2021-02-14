@@ -112,7 +112,7 @@ Object.defineProperties( Weapon, {
           }
 
           // Para vinculados embutidos
-          if( attachmentType == 'embedded' ) m.oAssert( !equipment.owner );
+          if( attachmentType == 'embedded' ) m.oAssert( !equipment.deck && !equipment.owner );
         }
 
         // Apenas equipa vinculante se ele já não estiver com mesmo equipamento

@@ -26,7 +26,7 @@ export const Being = function ( config ) {
   content.subtitle = content.displayRace();
 
   //// Tipagem
-  for( let keyName of [ 'environment', 'size', 'activation', 'rarity' ] )
+  for( let keyName of [ 'environment', 'size', 'rarity' ] )
     if( typeof typeset[ keyName ] == 'function' ) typeset[ keyName ] = typeset[ keyName ]( this );
 
   //// Estatísticas
@@ -64,7 +64,7 @@ Object.defineProperties( Being, {
       /// Ativa ente
       being.activate = function ( slotName ) {
         // Identificadores
-        var field = this.owner.field;
+        var field = m.gameWindow.currentMatch.environments.field;
 
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( field );
@@ -168,9 +168,6 @@ Object.defineProperties( Being, {
 
       /// Ambiente
       typeset.environment = ( being ) => ![ 'spirit', 'angel', 'demon', 'tulpa' ].includes( being.content.typeset.race ) ? 'physical' : 'astral';
-
-      /// Ativação
-      typeset.activation = ( being ) => being.content.typeset.environment == 'physical' ? 'straight' : 'conjurable';
 
       /// Vinculamento
       typeset.attachability = [ m.CardSlot ];

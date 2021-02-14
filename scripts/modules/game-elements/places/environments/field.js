@@ -41,13 +41,10 @@ export const Field = function ( config ) {
 
   //// Vinculamentos
   for( let parity in grids ) {
-    // De campo com jogadores
-    owners[ parity ].field = this;
-
-    // De grade com seu dono
+    // Vincula grade com seu dono
     owners[ parity ].fieldGrid = grids[ parity ];
 
-    // Inserção de grades no campo
+    // Inseri grade no campo
     this.addChild( grids[ parity ] );
   }
 
