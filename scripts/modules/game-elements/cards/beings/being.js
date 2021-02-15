@@ -85,7 +85,7 @@ Object.defineProperties( Being, {
       /// Inativa ente
       being.inactivate = function () {
         // Identificadores
-        var pool = this.owner.pool;
+        var pool = this.deck.owner.pool;
 
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( pool );

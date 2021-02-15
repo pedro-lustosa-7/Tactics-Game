@@ -9,9 +9,7 @@ export const Deck = function ( config ) {
   var [ name, owner ] = [ config?.name, config?.owner ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
-    m.oAssert( !owner || owner instanceof m.Player );
-  }
+  if( m.gameWindow.developmentEnv ) m.oAssert( !owner || owner instanceof m.Player );
 
   // Atribuição de propriedades
 
@@ -52,9 +50,9 @@ Object.defineProperties( Deck, {
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( cards.every( card => card instanceof m.Card ) );
-          m.oAssert( cards.every( card => !card.owner || card.owner == this.owner ) );
+          m.oAssert( cards.every( card => !card.deck ) );
           m.oAssert( cards.every( card => !card.isEmbedded ) );
-          m.oAssert( cards.every( card => !card.attachments.external.length ) );
+          m.oAssert( cards.every( card => !card.attachments?.external.length ) );
         }
 
         // Encerra função se baralho não estiver editável
@@ -71,14 +69,8 @@ Object.defineProperties( Deck, {
           // Vincula baralho à carta
           card.deck = this;
 
-          // Se ainda sem, define dono de carta e de seus vinculados embutidos
-          if( this.owner && !card.owner ) {
-            // Dono de carta
-            card.owner = this.owner;
-
-            // Dono dos vinculados embutidos de carta
-            for( let attachment of card.attachments.embedded ) attachment.owner = this.owner;
-          }
+          // Vincula baralho a vinculados embutidos de carta, se aplicável
+          if( card.attachments ) for( let attachment of card.attachments.embedded ) attachment.deck = this;
         }
 
         // Retorna cartas atualmente no baralho
@@ -90,7 +82,6 @@ Object.defineProperties( Deck, {
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( cards.every( card => card instanceof m.Card ) );
-          m.oAssert( cards.every( card => card.owner == this.owner ) );
           m.oAssert( cards.every( card => !card.attachments.external.length ) );
         }
 
@@ -105,8 +96,11 @@ Object.defineProperties( Deck, {
           // Remove carta do baralho
           this.cards.splice( this.cards.indexOf( card ), 1 );
 
-          // Remove vínculo de carta com o baralho
+          // Remove baralho de carta
           card.deck = null;
+
+          // Remove baralho de vinculados embutidos de carta
+          for( let attachment of card.attachments.embedded ) attachment.deck = null;
         }
 
         // Retorna cartas atualmente no baralho

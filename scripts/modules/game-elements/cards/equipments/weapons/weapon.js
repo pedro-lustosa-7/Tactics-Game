@@ -108,11 +108,11 @@ Object.defineProperties( Weapon, {
           // Para vinculados externos
           if( attachmentType == 'external' ) {
             m.oAssert( this.activity == 'active' );
-            m.oAssert( this.owner == equipment.owner );
+            m.oAssert( this.deck == equipment.deck );
           }
 
           // Para vinculados embutidos
-          if( attachmentType == 'embedded' ) m.oAssert( !equipment.deck && !equipment.owner );
+          if( attachmentType == 'embedded' ) m.oAssert( !equipment.deck );
         }
 
         // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
@@ -142,7 +142,7 @@ Object.defineProperties( Weapon, {
         equipment.isEmbedded = true;
 
         // Trata equipamento
-        equipment.owner = this.owner;
+        equipment.deck = this.deck;
         equipment.activity = 'inactive';
 
         // Retorna equipamento vinculado
@@ -154,7 +154,7 @@ Object.defineProperties( Weapon, {
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( equipment instanceof m.Implement );
-          m.oAssert( this.owner == equipment.owner );
+          m.oAssert( this.deck == equipment.deck );
           m.oAssert( !equipment.isEmbedded );
         }
 

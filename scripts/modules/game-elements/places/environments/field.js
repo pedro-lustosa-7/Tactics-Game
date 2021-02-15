@@ -125,7 +125,7 @@ Object.defineProperties( Field, {
         }
 
         // Casa alvo
-        var slot = this.grids[ card.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
+        var slot = this.grids[ card.deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
 
         // Não coloca carta caso outra já exista na casa alvo
         if( slot.card ) return false;

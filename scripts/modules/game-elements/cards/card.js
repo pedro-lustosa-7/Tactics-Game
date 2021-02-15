@@ -6,13 +6,13 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Card = function ( config ) {
   // Identificadores
-  var [ owner, activity = 'unlinked' ] = [ config?.owner, config?.activity ],
+  var [ deck, activity = 'unlinked' ] = [ config?.deck, config?.activity ],
       [ name, content, typeset ] = [ this.name, this.content, this.content.typeset ],
       [ cardWidth, cardHeight ] = [ m.Field.slotWidth, m.Field.slotHeight ];
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( !owner || owner instanceof m.Player );
+    m.oAssert( !deck || deck instanceof m.Deck );
     m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( typeset.attachability.length );
@@ -29,8 +29,8 @@ export const Card = function ( config ) {
   /// Geral
   this.buttonMode = this.interactive = true;
 
-  /// Dono
-  this.owner = owner || this.owner;
+  /// Baralho
+  deck?.add( this );
 
   /// Corpo
 
@@ -106,8 +106,8 @@ Object.defineProperties( Card, {
       /// Nome
       card.name = '';
 
-      /// Dono
-      card.owner = null;
+      /// Baralho
+      card.deck = null;
 
       /// Corpo
       card.body = {};

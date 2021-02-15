@@ -97,7 +97,7 @@ Object.defineProperties( Pool, {
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( card instanceof m.Card );
-          m.oAssert( this.parity == card.owner.parity );
+          m.oAssert( this.owner == card.deck.owner );
           m.oAssert( [ 'table', 'reserve' ].includes( environment ) );
         }
 
@@ -133,7 +133,7 @@ Object.defineProperties( Pool, {
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( card instanceof m.Card );
-          m.oAssert( this.parity == card.owner.parity );
+          m.oAssert( this.owner == card.deck.owner );
         }
 
         // Não executa função caso carta não esteja no rol

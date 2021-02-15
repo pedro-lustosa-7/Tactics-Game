@@ -29,9 +29,6 @@ Object.defineProperties( MainDeck, {
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( deck instanceof MainDeck );
-
-      // Atribuição de propriedades iniciais
-
     }
   }
 } );

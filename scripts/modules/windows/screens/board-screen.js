@@ -51,13 +51,15 @@ Object.defineProperties( boardScreen, {
       // Montagem dos baralhos
 
       /// Ímpar
+
+
       oddDeck.add(
         new m.HumanTheurgist( { level: 1 } ),
         new m.HumanTheurgist( { level: 3 } ),
         new m.HumanTheurgist( { level: 4 } ),
         new m.OrcWarlock( { level: 1 } ),
-        new m.GnomeWarlock(),
         new m.OgreWizard( { level: 3 } ),
+        new m.GnomeWarlock(),
         new m.OrcAxeman( { level: 1 } ),
         new m.OrcMaceman( { level: 2 } ),
         new m.ElfSlinger( { level: 1 } ),
