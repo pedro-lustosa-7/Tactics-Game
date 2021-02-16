@@ -100,6 +100,28 @@ Object.defineProperties( GameMatch, {
       /// Par
       decks.even = [];
 
+      /// Dispõe baralhos em róis
+      decks.arrange = function () {
+        // Disposição dos baralhos em seus respectivos ambientes
+        for( let parity of [ 'odd', 'even' ] ) {
+          // Captura baralhos do jogador alvo
+          let playerDecks = this[ parity ];
+
+          for( let deck of playerDecks ) {
+            for( let card of deck.cards ) match.environments.pools[ parity ].put( card );
+          }
+        }
+      }
+
+      /// Remove todas as cartas de baralhos em ambientes
+      decks.clear = function () {
+        // Remoção de cartas do campo
+        match.environments.field.clear();
+
+        // Remoção de cartas dos róis
+        for( let parity of [ 'odd', 'even' ] ) match.environments.pools[ parity ].clear();
+      }
+
       // Atribuição de propriedades de 'environments'
       let environments = match.environments;
 

@@ -116,7 +116,7 @@ Object.defineProperties( Field, {
       /// Divisória
       field.boundary = undefined;
 
-      /// Coloca carta no ambiente
+      /// Coloca carta em dada casa do ambiente
       field.put = function ( card, slotName ) {
         // Validação
         if( m.gameWindow.developmentEnv ) {
@@ -130,9 +130,9 @@ Object.defineProperties( Field, {
         // Não coloca carta caso outra já exista na casa alvo
         if( slot.card ) return false;
 
-        // Retira carta do rol, caso ela esteja lá
-        var pool = card.getPlace( m.Pool );
-        if( pool ) pool.withdraw( card );
+        // Retira carta do ambiente em que estiver, se aplicável
+        this.withdraw( card );
+        card.deck.owner.pool.withdraw( card );
 
         // Adapta o tamanho da carta para o da casa
         for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
@@ -140,19 +140,13 @@ Object.defineProperties( Field, {
         // Sempre exibe o título e subtítulo da carta
         for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = true;
 
-        // Desvincula carta de casa, caso esta seja uma vinculante
-        if( card.slot?.attachments ) card.slot.detach( card );
-
-        // Remove referência à carta em sua casa antiga
-        if( card.slot ) card.slot.card = null;
-
         // Captura relação entre carta e sua nova casa
         [ card.slot, slot.card ] = [ slot, card ];
 
         // Vincula carta à casa
         slot.attach( card );
 
-        // Inseri carta na casa
+        // Inseri carta na casa e a retorna
         return slot.addChild( card );
       };
 
@@ -178,7 +172,30 @@ Object.defineProperties( Field, {
 
         // Retorna carta retirada
         return card;
-      }
+      };
+
+      /// Remove todas as cartas em grades do campo
+      field.clear = function ( ...grids ) {
+        // Identificadores
+        var [ grids, removedCards ] = [ grids.length ? grids : [ 'odd', 'even' ], [] ];
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) grids.every( grid => grid in this.grids );
+
+        // Limpeza das grades
+        for( let grid of grids ) {
+          for( let slot of this.grids[ grid ].slots ) {
+            // Filtra apenas casas com uma carta
+            if( !slot.card ) continue;
+
+            // Retira carta de casa e a adiciona à lista de cartas removidas
+            removedCards.push( this.withdraw( slot.card ) );
+          }
+        }
+
+        // Retorna cartas removidas
+        return removedCards;
+      };
     }
   }
 } );

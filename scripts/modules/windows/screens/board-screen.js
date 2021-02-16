@@ -20,6 +20,9 @@ Object.defineProperties( boardScreen, {
         },
         mainDecks: {
           odd: new m.MainDeck(), even: new m.MainDeck()
+        },
+        sideDecks: {
+          odd: new m.SideDeck(), even: new m.SideDeck()
         }
       } );
 
@@ -28,6 +31,8 @@ Object.defineProperties( boardScreen, {
           evenPlayer = gameMatch.players.even,
           oddDeck = gameMatch.decks.odd[0],
           evenDeck = gameMatch.decks.even[0],
+          oddSideDeck = gameMatch.decks.odd[1],
+          evenSideDeck = gameMatch.decks.even[1],
           field = gameMatch.environments.field,
           oddPool = gameMatch.environments.pools.odd,
           evenPool = gameMatch.environments.pools.even;
@@ -51,91 +56,95 @@ Object.defineProperties( boardScreen, {
       // Montagem dos baralhos
 
       /// Ímpar
-
-
       oddDeck.add(
+        new m.OrcMaceman( { level: 2 } ),
         new m.HumanTheurgist( { level: 1 } ),
-        new m.HumanTheurgist( { level: 3 } ),
+        new m.MundaneGladius( { status: 'masterpiece' } ),
+        new m.MundaneGada( { status: 'masterpiece' } ),
+        new m.HalfingSpearman( { level: 4 } ),
         new m.HumanTheurgist( { level: 4 } ),
-        new m.OrcWarlock( { level: 1 } ),
+        new m.MundaneFlail( { size: 'small' } ),
+        new m.ElfSlinger( { level: 1 } ),
         new m.OgreWizard( { level: 3 } ),
         new m.GnomeWarlock(),
         new m.OrcAxeman( { level: 1 } ),
-        new m.OrcMaceman( { level: 2 } ),
-        new m.ElfSlinger( { level: 1 } ),
+        new m.MundaneSling(),
+        new m.OrcWarlock( { level: 1 } ),
+        new m.MundaneHalberd( { status: 'masterpiece' } ),
         new m.ElfSwordman( { level: 2 } ),
         new m.DwarfAxeman( { level: 1 } ),
-        new m.DwarfSwordman( { level: 2 } ),
-        new m.HalfingSwordman( { level: 2 } ),
-        new m.HalfingSpearman( { level: 4 } ),
-        new m.GnomeSpearman( { level: 4 } ),
-        new m.GnomeSlinger( { level: 1 } ),
-        new m.GoblinAxeman( { level: 1 } ),
-        new m.GoblinCrossbowman( { level: 4 } ),
-        new m.OgreAxeman( { level: 3 } ),
-        new m.OgreSlinger( { level: 4 } ),
-        new m.MundaneGladius( { status: 'masterpiece' } ),
-        new m.MundaneGladius( { status: 'masterpiece', size: 'small' } ),
-        new m.MundaneBastardSword( { size: 'small' } ),
         new m.MundaneClub(),
-        new m.MundaneFlail( { size: 'small' } ),
-        new m.MundaneGada( { status: 'masterpiece' } ),
+        new m.HalfingSwordman( { level: 2 } ),
+        new m.DwarfSwordman( { level: 2 } ),
+        new m.HumanTheurgist( { level: 3 } ),
+        new m.GoblinAxeman( { level: 1 } ),
+        new m.GnomeSlinger( { level: 1 } ),
+        new m.MundaneBastardSword( { size: 'small' } ),
+        new m.OgreSlinger( { level: 4 } ),
+        new m.GoblinCrossbowman( { level: 4 } ),
         new m.MundanePike(),
-        new m.MundaneHalberd( { status: 'masterpiece' } ),
-        new m.MundaneSling(),
+        new m.OgreAxeman( { level: 3 } ),
+        new m.MundaneGladius( { status: 'masterpiece', size: 'small' } ),
         new m.MundaneCrossbow(),
-        // new m.MundaneGambeson( { size: 'large' } ),
-        // new m.MundaneGambeson( { size: 'small' } ),
-        // new m.MundaneChainMail(),
-        // new m.MundaneScaleArmor(),
-        // new m.Horn(),
-        // new m.Pitch(),
-        // new m.Pavise()
+        new m.GnomeSpearman( { level: 4 } )
+      );
+
+      oddSideDeck.add(
+        new m.MundaneGambeson( { size: 'large' } ),
+        new m.MundaneGambeson( { size: 'small' } ),
+        new m.MundaneChainMail(),
+        new m.MundaneScaleArmor(),
+        new m.Horn(),
+        new m.Pitch(),
+        new m.Pavise(),
+        new m.Poison()
       );
 
       /// Par
       evenDeck.add(
-        new m.HumanTheurgist( { level: 2 } ),
+        new m.OgreMaceman( { level: 2 } ),
         new m.HumanTheurgist(),
         new m.OrcSorcerer(),
         new m.ElfTheurgist(),
-        new m.ElfWizard( { level: 3 } ),
         new m.HalfingTheurgist( { level: 4 } ),
-        new m.HalfingSorcerer( { level: 2 } ),
-        new m.GnomeTheurgist( { level: 2 } ),
-        new m.GoblinSorcerer( { level: 4 } ),
-        new m.HumanSwordman( { level: 4 } ),
-        new m.HumanSwordman(),
-        new m.HumanAxeman( { level: 3 } ),
-        new m.HumanMaceman( { level: 2 } ),
         new m.HumanSpearman( { level: 4 } ),
-        new m.HumanSlinger( { level: 1 } ),
-        new m.HumanBowman( { level: 2 } ),
-        new m.HumanCrossbowman( { level: 3 } ),
-        new m.OrcSpearman( { level: 4 } ),
-        new m.OrcBowman( { level: 3 } ),
-        new m.ElfSpearman( { level: 4 } ),
+        new m.HalfingSorcerer( { level: 2 } ),
+        new m.HumanAxeman( { level: 3 } ),
+        new m.GnomeTheurgist( { level: 2 } ),
+        new m.HumanSwordman(),
         new m.ElfBowman( { level: 4 } ),
+        new m.HumanMaceman( { level: 2 } ),
+        new m.OrcSpearman( { level: 4 } ),
+        new m.HumanBowman( { level: 2 } ),
+        new m.OrcBowman( { level: 3 } ),
+        new m.HumanSlinger( { level: 1 } ),
+        new m.ElfSpearman( { level: 4 } ),
+        new m.HumanSwordman( { level: 4 } ),
         new m.DwarfSpearman( { level: 4 } ),
-        new m.DwarfCrossbowman( { level: 4 } ),
+        new m.ElfWizard( { level: 3 } ),
+        new m.HumanCrossbowman( { level: 3 } ),
         new m.DwarfMaceman( { level: 4} ),
         new m.HalfingSlinger( { level: 1 } ),
-        new m.HalfingBowman( { level: 4 } ),
+        new m.HumanTheurgist( { level: 2 } ),
+        new m.DwarfCrossbowman( { level: 4 } ),
+        new m.GoblinSorcerer( { level: 4 } ),
         new m.HalfingCrossbowman( { level: 4 } ),
         new m.GnomeCrossbowman( { level: 4 } ),
         new m.GoblinMaceman( { level: 4 } ),
-        new m.OgreMaceman( { level: 2 } ),
-        // new m.MundaneGladius(),
-        // new m.MundaneFalchion(),
-        // new m.MundaneSpikedClub(),
-        // new m.MundanePike( { status: 'masterpiece' } ),
-        // new m.MundaneFlangedMace(),
-        // new m.MundaneWarHammer(),
-        // new m.MundaneGambeson(),
-        // new m.MundanePlateArmor(),
-        // new m.MundaneBrigandine( { size: 'small' } ),
-        // new m.Poison(),
-        // new m.Pavise()
+        new m.HalfingBowman( { level: 4 } )
+      );
+
+      evenSideDeck.add(
+        new m.MundaneGladius(),
+        new m.MundaneFalchion(),
+        new m.MundaneSpikedClub(),
+        new m.MundanePike( { status: 'masterpiece' } ),
+        new m.MundaneFlangedMace(),
+        new m.MundaneWarHammer(),
+        new m.MundaneGambeson(),
+        new m.MundanePlateArmor(),
+        new m.MundaneBrigandine( { size: 'small' } ),
+        new m.Pavise()
       );
 
       // Posicionamento do campo
@@ -148,11 +157,8 @@ Object.defineProperties( boardScreen, {
       // Inclusão dos ambientes
       this.addChild( field, oddPool, evenPool );
 
-      // humanNoviceTheurgist.activate( 'A1' );
-      // humanDiscipleTheurgist.activate( 'B1' );
-      // humanDiscipleTheurgist2.activate( 'B2' );
-      // humanAdeptTheurgist.inactivate();
-      // humanMasterTheurgist.inactivate();
+      // Disposição de baralhos nos róis
+      gameMatch.decks.arrange();
 
       // Depuração
       window.gameMatch = gameMatch;
@@ -161,52 +167,17 @@ Object.defineProperties( boardScreen, {
       window.evenPlayer = evenPlayer;
 
       window.oddDeck = oddDeck;
+      window.oddSideDeck = oddSideDeck;
       window.evenDeck = evenDeck;
+      window.evenSideDeck = evenSideDeck;
 
       window.field = field;
       window.oddPool = oddPool;
       window.evenPool = evenPool;
 
-      // window.humanNoviceTheurgist = humanNoviceTheurgist;
-      // window.humanDiscipleTheurgist = humanDiscipleTheurgist;
-      // window.humanDiscipleTheurgist2 = humanDiscipleTheurgist2;
-      // window.humanAdeptTheurgist = humanAdeptTheurgist;
-      // window.humanMasterTheurgist = humanMasterTheurgist;
-      //
-      // window.elfDiscipleTheurgist = elfDiscipleTheurgist;
-      // window.halfingDiscipleSorcerer = halfingDiscipleSorcerer;
-      // window.ogreAdeptWizard = ogreAdeptWizard;
-      //
-      // window.humanSwordman = humanSwordman;
-      // window.humanSwordman2 = humanSwordman2;
-      // window.humanCrossbowman = humanCrossbowman;
-      // window.elfBowman = elfBowman;
-      //
-      // window.sling = sling;
-      // window.crossbow = crossbow;
-      // window.gladius = gladius;
-      // window.gladius2 = gladius2;
-      // window.gada = gada;
-      // window.pike = pike;
-      // window.pike2 = pike2;
-      // window.halberd = halberd;
-      // window.club = club;
-      // window.spikedClub = spikedClub;
-      // window.flangedMace = flangedMace;
-      //
-      // window.gambeson = gambeson;
-      // window.gambeson2 = gambeson2;
-      // window.gambeson3 = gambeson3;
-      // window.plateArmor = plateArmor;
-      // window.chainMail = chainMail;
-      // window.scaleArmor = scaleArmor;
-      // window.brigandine = brigandine;
-      //
-      // window.horn = horn;
-      // window.poison = poison;
-      // window.pavise = pavise;
-      // window.pavise2 = pavise2;
-      // window.pitch = pitch;
+      window.orcBowman = new m.OrcBowman( { level: 3 } );
+      window.ogreMaceman = new m.OgreMaceman( { level: 2 } );
+      window.warHammer = new m.MundaneWarHammer();
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

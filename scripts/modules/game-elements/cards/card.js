@@ -115,12 +115,15 @@ Object.defineProperties( Card, {
       /// Conteúdo
       card.content = {};
 
+      /// Valor
+      card.value = 0;
+
       /// Atividade
       card.activity = '';
 
       // Retorna instância do construtor de lugar em que carta está
       card.getPlace = function ( place ) {
-        if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Field, m.Pool, m.Table, m.Reserve, m.CardGrid, m.CardSlot ].includes( place ) );
+        if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Environment, m.Field, m.Pool, m.Table, m.Reserve, m.CardGrid, m.CardSlot ].includes( place ) );
 
         var parent = this.parent;
         do {
