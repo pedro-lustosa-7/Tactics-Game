@@ -107,7 +107,7 @@ Object.defineProperties( Weapon, {
 
           // Para vinculados externos
           if( attachmentType == 'external' ) {
-            m.oAssert( this.activity == 'active' );
+            m.oAssert( this.isActive );
             m.oAssert( this.deck == equipment.deck );
           }
 
@@ -141,9 +141,8 @@ Object.defineProperties( Weapon, {
         // Captura identificação do equipamento como um vinculado embutido
         equipment.isEmbedded = true;
 
-        // Trata equipamento
+        // Alinha baralho do equipamento com o de seu vinculante
         equipment.deck = this.deck;
-        equipment.activity = 'inactive';
 
         // Retorna equipamento vinculado
         return equipment;
@@ -174,7 +173,7 @@ Object.defineProperties( Weapon, {
       /// Usa arma
       weapon.use = function( rank = 'primary' ) {
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
+        if( m.gameWindow.developmentEnv ) m.oAssert( this.isActive );
 
         // Adiciona equipamento a mãos do vinculante
         return this.attacher.hands.put( this, rank );

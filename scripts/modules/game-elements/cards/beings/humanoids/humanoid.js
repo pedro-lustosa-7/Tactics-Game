@@ -154,7 +154,7 @@ Object.defineProperties( Humanoid, {
 
           // Para vinculados externos
           if( attachmentType == 'external' ) {
-            m.oAssert( this.activity == 'active' );
+            m.oAssert( this.isActive );
             m.oAssert( this.deck == equipment.deck );
           }
 
@@ -210,9 +210,8 @@ Object.defineProperties( Humanoid, {
         // Captura identificação do equipamento como um vinculado embutido
         equipment.isEmbedded = true;
 
-        // Trata equipamento
+        // Alinha baralho do equipamento com o de seu vinculante
         equipment.deck = this.deck;
-        equipment.activity = 'inactive';
 
         // Retorna equipamento vinculado
         return equipment;
@@ -265,7 +264,7 @@ Object.defineProperties( Humanoid, {
 
         // Validação
         if( m.gameWindow.developmentEnv ) {
-          m.oAssert( humanoid.activity == 'active' );
+          m.oAssert( humanoid.isActive );
           m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
           m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
         }

@@ -149,9 +149,6 @@ Object.defineProperties( Pool, {
         // Remove relação de carta com casa
         card.slot = null;
 
-        // Altera atividade
-        card.activity = 'unlinked';
-
         // Retorna carta retirada
         return card;
       };

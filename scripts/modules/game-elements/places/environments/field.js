@@ -167,9 +167,6 @@ Object.defineProperties( Field, {
         // Remove relação entre carta e sua casa
         card.slot = card.slot.card = null;
 
-        // Altera atividade
-        card.activity = 'unlinked';
-
         // Retorna carta retirada
         return card;
       };

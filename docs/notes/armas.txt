@@ -62,5 +62,5 @@ Trajes:
   1. Jaquetão                   ( Gambeson )
   2. Brigantina                 ( Brigandine )
   3. Cota de Malhas             ( Chain Mail )
-  4. Armadura de Escamas        ( Scale Armor )
+  4. Armadura Escamada        ( Scale Armor )
   5. Armadura de Placas         ( Plate Armor )

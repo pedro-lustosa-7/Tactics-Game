@@ -19,8 +19,8 @@ Humanos
   Lanceiros
     1. Lança
     2. Alabarda
-    3. Alabarda + Armadura de Escamas
-    4. Alabarda Obra-Prima + Armadura de Escamas
+    3. Alabarda + Armadura Escamada
+    4. Alabarda Obra-Prima + Armadura Escamada
   Fundeiros
     1. Funda
     2. Funda
@@ -89,9 +89,9 @@ Anões
     4. Martelo de Guerra Obra-Prima + Áspide Obra-Prima + Cota de Malhas
   Espadeiros
     1. Gládio + Escutum
-    2. Gládio Obra-Prima + Escutum + Armadura de Escamas
-    3. Gládio Obra-Prima + Escutum Obra-Prima + Armadura de Escamas
-    4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura de Escamas
+    2. Gládio Obra-Prima + Escutum + Armadura Escamada
+    3. Gládio Obra-Prima + Escutum Obra-Prima + Armadura Escamada
+    4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura Escamada
   Machadeiros
     1. Machado de Guerra + Rodela
     2. Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
@@ -99,9 +99,9 @@ Anões
     4. Acha + Machado de Guerra Obra-Prima + Rodela Obra-Prima + Armadura de Placas + Cota de Malhas
   Lanceiros
     1. Pique
-    2. Pique + Armadura de Escamas
-    3. Pique Obra-Prima + Armadura de Escamas
-    4. Pique Obra-Prima + Armadura de Escamas
+    2. Pique + Armadura Escamada
+    3. Pique Obra-Prima + Armadura Escamada
+    4. Pique Obra-Prima + Armadura Escamada
   Besteiros
     1. Besta + Gládio
     2. Besta + Gládio + Piche
@@ -138,9 +138,9 @@ Halfings
 Gnomos
   Lanceiros
     1. Alabarda + Jaquetão
-    2. Alabarda + Armadura de Escamas + Jaquetão
-    3. Alabarda + Armadura de Escamas + Jaquetão
-    4. Alabarda + Armadura de Escamas + Jaquetão
+    2. Alabarda + Armadura Escamada + Jaquetão
+    3. Alabarda + Armadura Escamada + Jaquetão
+    4. Alabarda + Armadura Escamada + Jaquetão
   Fundeiros
     1. Funda
     2. Funda + Pavês
@@ -230,9 +230,9 @@ Espadeiros
     4. Espada Bastarda Obra-Prima + Espada Bastarda Obra-Prima + Jaquetão
   Anões
     1. Gládio + Escutum
-    2. Gládio Obra-Prima + Escutum + Armadura de Escamas
-    3. Gládio Obra-Prima + Escutum Obra-Prima + Armadura de Escamas
-    4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura de Escamas
+    2. Gládio Obra-Prima + Escutum + Armadura Escamada
+    3. Gládio Obra-Prima + Escutum Obra-Prima + Armadura Escamada
+    4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura Escamada
   Halfings
     1. Alfange + Broquel + Jaquetão
     2. Alfange + Rodela + Brigantina + Jaquetão
@@ -270,8 +270,8 @@ Lanceiros
   Humanos
     1. Lança
     2. Alabarda
-    3. Alabarda + Armadura de Escamas
-    4. Alabarda Obra-Prima + Armadura de Escamas
+    3. Alabarda + Armadura Escamada
+    4. Alabarda Obra-Prima + Armadura Escamada
   Orques
     1. Lança
     2. Lança + Arco Curto
@@ -284,9 +284,9 @@ Lanceiros
     4. Rawcon Obra-Prima + Lança Obra-Prima + Jaquetão
   Anões
     1. Pique
-    2. Pique + Armadura de Escamas
-    3. Pique Obra-Prima + Armadura de Escamas
-    4. Pique Obra-Prima + Armadura de Escamas
+    2. Pique + Armadura Escamada
+    3. Pique Obra-Prima + Armadura Escamada
+    4. Pique Obra-Prima + Armadura Escamada
   Halfings
     1. Lança + Broquel + Jaquetão
     2. Lança + Rodela + Cota de Malhas + Jaquetão
@@ -294,9 +294,9 @@ Lanceiros
     4. Rawcon + Áspide + Cota de Malhas + Jaquetão
   Gnomos
     1. Alabarda + Jaquetão
-    2. Alabarda + Armadura de Escamas + Jaquetão
-    3. Alabarda + Armadura de Escamas + Jaquetão
-    4. Alabarda + Armadura de Escamas + Jaquetão
+    2. Alabarda + Armadura Escamada + Jaquetão
+    3. Alabarda + Armadura Escamada + Jaquetão
+    4. Alabarda + Armadura Escamada + Jaquetão
 
 Fundeiros
   Humanos

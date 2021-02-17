@@ -67,11 +67,23 @@ Object.defineProperties( Equipment, {
 
       /// Ativa equipamento
       equipment.activate = function ( attacher ) {
+        // Identificadores
+        var cardEnvironment = this.getPlace( m.Environment );
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          // Para vinculados externos
+          if( !this.isEmbedded ) m.oAssert( cardEnvironment && !( cardEnvironment instanceof m.Reserve ) )
+
+          // Para vinculados embutidos
+          else m.oAssert( this.attacher.isActive );
+        }
+
         // Equipa vinculados externos, ou encerra função caso isso não tenha sido possível
         if( !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
 
         // Altera atividade
-        this.activity = 'active';
+        this.isActive = true;
 
         // Usa equipamento, se estático
         if( this.content.typeset.usage == 'static' ) this.use();
@@ -90,6 +102,18 @@ Object.defineProperties( Equipment, {
 
       /// Inativa equipamento
       equipment.inactivate = function () {
+        // Identificadores
+        var cardEnvironment = this.getPlace( m.Environment );
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          // Para vinculados externos
+          if( !this.isEmbedded ) m.oAssert( cardEnvironment && !( cardEnvironment instanceof m.Reserve ) )
+
+          // Para vinculados embutidos
+          else m.oAssert( !this.attacher.isActive || this.content.typeset.usage == 'dynamic' );
+        }
+
         // Encerra função se equipamento não tiver vinculante
         if( !this.attacher ) return false;
 
@@ -97,7 +121,7 @@ Object.defineProperties( Equipment, {
         this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
 
         // Altera atividade
-        this.activity = 'inactive';
+        this.isActive = false;
 
         // Retorna equipamento
         return this;

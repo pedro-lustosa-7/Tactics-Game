@@ -64,16 +64,17 @@ Object.defineProperties( Being, {
       /// Ativa ente
       being.activate = function ( slotName ) {
         // Identificadores
-        var field = m.gameWindow.currentMatch.environments.field;
+        var field = m.gameWindow.currentMatch.environments.field,
+            cardEnvironment = this.getPlace( m.Environment );
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( field );
+        if( m.gameWindow.developmentEnv ) m.oAssert( cardEnvironment && !( cardEnvironment instanceof m.Reserve ) );
 
         // Coloca ente no campo, ou encerra função caso isso não tenha sido possível
         if( !field.put( this, slotName ) ) return false;
 
         // Altera atividade
-        this.activity = 'active';
+        this.isActive = true;
 
         // Ativa vinculados embutidos do ente
         for( let attachment of this.attachments.embedded ) attachment.activate( this );
@@ -85,16 +86,17 @@ Object.defineProperties( Being, {
       /// Inativa ente
       being.inactivate = function () {
         // Identificadores
-        var pool = this.deck.owner.pool;
+        var pool = this.deck.owner.pool,
+            cardEnvironment = this.getPlace( m.Environment );
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( pool );
+        if( m.gameWindow.developmentEnv ) m.oAssert( cardEnvironment && !( cardEnvironment instanceof m.Reserve ) );
 
         // Coloca ente no rol, ou encerra função caso isso não tenha sido possível
         if( !pool.put( this ) ) return false;
 
         // Altera atividade
-        this.activity = 'inactive';
+        this.isActive = false;
 
         // Inativa vinculados do ente
         for( let attachmentType in this.attachments ) {

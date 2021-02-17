@@ -39,7 +39,7 @@ Object.defineProperties( Implement, {
             wielding = this.content.typeset.wielding;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
+        if( m.gameWindow.developmentEnv ) m.oAssert( this.isActive );
 
         // Encerra função caso equipamento seja amanual
         if( wielding == 'no-handed' ) return this;

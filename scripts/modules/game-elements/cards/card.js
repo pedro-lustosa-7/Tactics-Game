@@ -6,7 +6,7 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Card = function ( config ) {
   // Identificadores
-  var [ deck, activity = 'unlinked' ] = [ config?.deck, config?.activity ],
+  var deck = config?.deck,
       [ name, content, typeset ] = [ this.name, this.content, this.content.typeset ],
       [ cardWidth, cardHeight ] = [ m.Field.slotWidth, m.Field.slotHeight ];
 
@@ -18,7 +18,6 @@ export const Card = function ( config ) {
     m.oAssert( typeset.attachability.length );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
-    m.oAssert( [ 'active', 'inactive', 'unlinked' ].includes( activity ) );
   }
 
   // Superconstrutor
@@ -78,9 +77,6 @@ export const Card = function ( config ) {
     back.addChild( back.background );
   }
 
-  /// Atividade
-  this.activity = activity;
-
   /// Vinculatividade
   Object.oAssign( this, m.attacher );
 
@@ -118,8 +114,8 @@ Object.defineProperties( Card, {
       /// Valor
       card.value = 0;
 
-      /// Atividade
-      card.activity = '';
+      /// Indica se carta está ativa
+      card.isActive = false;
 
       // Retorna instância do construtor de lugar em que carta está
       card.getPlace = function ( place ) {
