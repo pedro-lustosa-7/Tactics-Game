@@ -29,6 +29,21 @@ Object.defineProperties( MainDeck, {
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( deck instanceof MainDeck );
+
+      // Atribuição de propriedades de 'cards'
+      let cards = deck.cards;
+
+      /// Cartas ativas
+      cards.active = [];
+
+      /// Cartas suspensas
+      cards.suspended = [];
+
+      /// Cartas afastadas
+      cards.withdrawn = [];
+
+      /// Cartas findadas
+      cards.ended = [];
     }
   }
 } );

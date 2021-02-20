@@ -39,15 +39,27 @@ Object.defineProperties( data.fonts, {
 
 /// Propriedades de 'colors'
 Object.defineProperties( data.colors, {
+  white: {
+    value: [
+      0xe6e6e6 /* hsl( 0deg, 0%, 90% ) */
+    ],
+    enumerable: true
+  },
   red: {
     value: [
-      0xe61a1a /* hsl( 0deg, 80%, 50% ) */
+      0xeff0000/* hsl( 0deg, 80%, 50% ) */
     ],
     enumerable: true
   },
   green: {
     value: [
-      0x19e619 /* hsl( 120deg, 80%, 50% ) */
+      0x00ff00 /* hsl( 120deg, 80%, 50% ) */
+    ],
+    enumerable: true
+  },
+  blue: {
+    value: [
+      0x0000ff /* hsl( 240deg, 80%, 50% ) */
     ],
     enumerable: true
   }

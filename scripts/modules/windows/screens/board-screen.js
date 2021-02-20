@@ -160,7 +160,7 @@ Object.defineProperties( boardScreen, {
       this.addChild( field, oddPool, evenPool );
 
       // Disposição de baralhos nos róis
-      gameMatch.decks.arrange();
+      gameMatch.begin();
 
       // Depuração
       window.gameMatch = gameMatch;

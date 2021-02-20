@@ -154,7 +154,7 @@ Object.defineProperties( Humanoid, {
 
           // Para vinculados externos
           if( attachmentType == 'external' ) {
-            m.oAssert( this.isActive );
+            m.oAssert( this.activity == 'active' );
             m.oAssert( this.deck == equipment.deck );
           }
 
@@ -195,8 +195,8 @@ Object.defineProperties( Humanoid, {
           }
         }
 
-        // Inativa equipamento de vinculante atual, se existente
-        if( equipment.attacher ) equipment.inactivate();
+        // Desequipa equipamento de vinculante atual, se existente
+        equipment.attacher?.unequip( equipment );
 
         // Vincula equipamento a novo vinculante
         this.attach( equipment, attachmentType );
@@ -264,7 +264,7 @@ Object.defineProperties( Humanoid, {
 
         // Validação
         if( m.gameWindow.developmentEnv ) {
-          m.oAssert( humanoid.isActive );
+          m.oAssert( humanoid.activity == 'active' );
           m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
           m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
         }

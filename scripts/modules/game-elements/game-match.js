@@ -82,6 +82,12 @@ Object.defineProperties( GameMatch, {
       /// Ambientes
       match.environments = {};
 
+      /// Inicia uma partida
+      match.begin = function () {
+        // Dispõe baralhos
+        this.decks.arrange();
+      }
+
       // Atribuição de propriedades de 'players'
       let players = match.players;
 
@@ -108,7 +114,13 @@ Object.defineProperties( GameMatch, {
           let playerDecks = this[ parity ];
 
           for( let deck of playerDecks ) {
-            for( let card of deck.cards ) match.environments.pools[ parity ].put( card );
+            for( let card of deck.cards ) {
+              // Coloca carta em seu respectivo ambiente
+              match.environments.pools[ parity ].put( card );
+
+              // Suspende cartas no baralho principal
+              if( deck instanceof m.MainDeck ) card.inactivate( 'suspended' );
+            }
           }
         }
       }

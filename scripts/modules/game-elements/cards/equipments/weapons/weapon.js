@@ -107,7 +107,7 @@ Object.defineProperties( Weapon, {
 
           // Para vinculados externos
           if( attachmentType == 'external' ) {
-            m.oAssert( this.isActive );
+            m.oAssert( this.activity == 'active' );
             m.oAssert( this.deck == equipment.deck );
           }
 
@@ -129,8 +129,8 @@ Object.defineProperties( Weapon, {
           if( currentEquipments.length >= maxEquipments ) return false;
         }
 
-        // Inativa equipamento de vinculante atual, se existente
-        if( equipment.attacher ) equipment.inactivate();
+        // Desequipa equipamento de vinculante atual, se existente
+        equipment.attacher?.unequip( equipment );
 
         // Vincula equipamento a novo vinculante
         this.attach( equipment, attachmentType );
@@ -173,7 +173,7 @@ Object.defineProperties( Weapon, {
       /// Usa arma
       weapon.use = function( rank = 'primary' ) {
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( this.isActive );
+        if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
 
         // Adiciona equipamento a mãos do vinculante
         return this.attacher.hands.put( this, rank );

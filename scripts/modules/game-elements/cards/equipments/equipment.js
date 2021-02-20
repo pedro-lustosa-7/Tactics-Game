@@ -65,68 +65,6 @@ Object.defineProperties( Equipment, {
       /// Indica se equipamento é um vinculado embutido
       equipment.isEmbedded = false;
 
-      /// Ativa equipamento
-      equipment.activate = function ( attacher ) {
-        // Identificadores
-        var cardEnvironment = this.getPlace( m.Environment );
-
-        // Validação
-        if( m.gameWindow.developmentEnv ) {
-          // Para vinculados externos
-          if( !this.isEmbedded ) m.oAssert( cardEnvironment && !( cardEnvironment instanceof m.Reserve ) )
-
-          // Para vinculados embutidos
-          else m.oAssert( this.attacher.isActive );
-        }
-
-        // Equipa vinculados externos, ou encerra função caso isso não tenha sido possível
-        if( !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
-
-        // Altera atividade
-        this.isActive = true;
-
-        // Usa equipamento, se estático
-        if( this.content.typeset.usage == 'static' ) this.use();
-
-        // Validação de uso automático para armas
-        useWeapons: if( this instanceof m.Weapon ) {
-          if( !attacher.hands.available ) break useWeapons;
-          if( attacher.hands.available == 1 && this.content.typeset.wielding == 'two-handed' ) break useWeapons;
-
-          this.use( !attacher.content.stats.effectivity.primary.source ? 'primary' : 'secondary' );
-        }
-
-        // Retorna equipamento
-        return this;
-      }
-
-      /// Inativa equipamento
-      equipment.inactivate = function () {
-        // Identificadores
-        var cardEnvironment = this.getPlace( m.Environment );
-
-        // Validação
-        if( m.gameWindow.developmentEnv ) {
-          // Para vinculados externos
-          if( !this.isEmbedded ) m.oAssert( cardEnvironment && !( cardEnvironment instanceof m.Reserve ) )
-
-          // Para vinculados embutidos
-          else m.oAssert( !this.attacher.isActive || this.content.typeset.usage == 'dynamic' );
-        }
-
-        // Encerra função se equipamento não tiver vinculante
-        if( !this.attacher ) return false;
-
-        // Desequipa equipamento, ou, para vinculados embutidos, apenas o desusa
-        this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
-
-        // Altera atividade
-        this.isActive = false;
-
-        // Retorna equipamento
-        return this;
-      }
-
       // Atribuição de propriedades de 'content'
       let content = equipment.content;
 

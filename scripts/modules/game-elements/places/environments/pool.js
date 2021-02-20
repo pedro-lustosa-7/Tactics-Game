@@ -93,7 +93,7 @@ Object.defineProperties( Pool, {
       pool.reserve = undefined;
 
       /// Coloca carta em ambiente
-      pool.put = function ( card ) {
+      pool.put = function ( card, changeActivity = false ) {
         // Identificadores
         var environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
 
@@ -109,8 +109,7 @@ Object.defineProperties( Pool, {
           if( slot.card && slot.card != card ) continue;
 
           // Retira carta do ambiente em que estiver, se aplicável
-          m.gameWindow.currentMatch.environments.field.withdraw( card );
-          this.withdraw( card, true );
+          if( !m.gameWindow.currentMatch.environments.field.withdraw( card ) ) this.withdraw( card, true );
 
           // Adapta o tamanho da carta para o da casa
           for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
@@ -120,6 +119,9 @@ Object.defineProperties( Pool, {
 
           // Captura relação entre carta e sua nova casa
           [ card.slot, slot.card ] = [ slot, card ];
+
+          // Adiciona carta à lista de cartas em sua grade
+          environment.grid.cards.push( card );
 
           // Inseri carta na casa e a retorna
           return slot.addChild( card );
@@ -131,17 +133,24 @@ Object.defineProperties( Pool, {
 
       /// Retira carta de ambiente
       pool.withdraw = function ( card, resetSlot = false ) {
+        // Identificadores
+        var cardEnvironment = card.getPlace( m.Environment ),
+            poolGridCards = [ m.Table, m.Reserve ].some( environment => cardEnvironment instanceof environment ) ? cardEnvironment.grid.cards : null;
+
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( card instanceof m.Card );
           m.oAssert( this.owner == card.deck.owner );
         }
 
-        // Não executa função caso carta não esteja no rol
-        if( !card.getPlace( m.Pool ) ) return false;
+        // Não executa função caso carta não esteja em sua grade
+        if( !poolGridCards ) return false;
 
         // Retira carta da casa
         card.slot.removeChild( card );
+
+        // Retira carta da lista de cartas em sua grade
+        poolGridCards.splice( poolGridCards.indexOf( card ), 1 );
 
         // Remove relação de casa com carta, se aplicável
         if( resetSlot ) card.slot.card = null;
@@ -154,24 +163,32 @@ Object.defineProperties( Pool, {
       };
 
       /// Remove e desrelaciona todas as cartas em ambiente do rol
-      pool.clear = function ( ...environments ) {
+      pool.clear = function ( ...environmentsName ) {
         // Identificadores
-        var [ environments, removedCards ] = [ environments.length ? environments : [ 'table', 'reserve' ], [] ];
+        var [ environmentsName, removedCards ] = [ environmentsName.length ? environmentsName : [ 'table', 'reserve' ], [] ];
 
         // Validação
-        if( m.gameWindow.developmentEnv ) environments.every( environment => environment in this );
+        if( m.gameWindow.developmentEnv ) environmentsName.every( name => name in this );
 
         // Limpeza dos ambientes
-        for( let environment of environments ) {
-          for( let slot of this[ environment ].grid.slots ) {
+        for( let name of environmentsName ) {
+          let environment = this[ name ];
+
+          for( let slot of environment.grid.slots ) {
             // Filtra apenas casas relacionadas a uma carta
             if( !slot.card ) continue;
 
             // Retira carta de casa, se estiver lá
             let card = this.withdraw( slot.card );
 
-            // Se existente, adiciona carta à lista de cartas removidas
-            if( card ) removedCards.push( card );
+            // Se existente, trata carta
+            if( card ) {
+              // Alheia carta
+              card.unlink();
+
+              // Adiciona carta à lista de cartas removidas
+              removedCards.push( card );
+            }
 
             // Remove relação de casa com carta
             slot.card = null;

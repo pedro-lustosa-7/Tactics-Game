@@ -51,7 +51,7 @@ Object.defineProperties( Garment, {
             [ garmentWeight, garmentEffectivity ] = [ this.content.typeset.weight, this.content.stats.effectivity.current ];
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( this.isActive );
+        if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
 
         // Encerra função caso traje já esteja sendo usado
         if( Object.keys( attacherGarments ).some( rank => attacherGarments[ rank ].source == this ) ) return false;
