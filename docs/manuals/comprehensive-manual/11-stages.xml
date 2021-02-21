@@ -26,8 +26,8 @@
         </sentence>
         <list name="setup-phase-steps-list">
           <enum>Etapa da Montagem.</enum>
+          <enum>Etapa da Ocupação.</enum>
           <enum>Etapa da Alocação.</enum>
-          <enum>Etapa do Provimento.</enum>
         </list>
       </description>
       <topic name="arrangement-step">
@@ -130,27 +130,27 @@
       </topic>
       <topic name="deployment-step">
         <title>
-          Etapa da Alocação
+          Etapa da Ocupação
         </title>
         <description>
           <sentence>
-            Na <keyword>etapa da alocação</keyword> o campo é ocupado por entes dos jogadores.
+            Na <keyword>etapa da ocupação</keyword> o campo é ocupado por entes dos jogadores.
           </sentence>
           <sentence>
             A etapa é dividida em <data name="deployment-step-periods-amount">2</data> períodos, a ocorrerem sob esta ordem:
           </sentence>
           <list name="deployment-step-periods-list">
-            <enum>Período da Alocação.</enum>
+            <enum>Período da Ocupação.</enum>
             <enum>Período de Ajustes.</enum>
           </list>
         </description>
         <topic name="deployment-period">
           <title>
-            Período da Alocação
+            Período da Ocupação
           </title>
           <description>
             <sentence>
-              No <keyword>período da alocação</keyword> ocorre a ocupação do campo, em turnos, paridades e jogadas.
+              No <keyword>período da ocupação</keyword> ocorre a ocupação do campo, em turnos, paridades e jogadas.
             </sentence>
             <sentence>
               Durante cada turno os jogadores fazem 1 jogada anteposta em sua paridade, pelo que cada um faz 2 antes de outra do próximo jogador.
@@ -195,7 +195,7 @@
           </title>
           <description>
             <sentence>
-              No <keyword>período de ajustes</keyword> são feitos os posicionamentos de ajuste pendentes do período da alocação.
+              No <keyword>período de ajustes</keyword> são feitos os posicionamentos de ajuste pendentes do período da ocupação.
             </sentence>
             <sentence>
               Este período é concluído ao término dos posicionamentos de ajuste.
@@ -203,43 +203,43 @@
           </description>
         </topic>
       </topic>
-      <topic name="supply-step">
+      <topic name="allocation-step">
         <title>
-          Etapa do Provimento
+          Etapa da Alocação
         </title>
         <description>
           <sentence>
-            Na <keyword>etapa do provimento</keyword> os jogadores vinculam ativos a suas cartas.
+            Na <keyword>etapa da alocação</keyword> os jogadores vinculam ativos a suas cartas.
           </sentence>
           <sentence>
-            A etapa tem apenas <data name="supply-step-periods-amount">1</data> período:
+            A etapa tem apenas <data name="allocation-step-periods-amount">1</data> período:
           </sentence>
-          <list name="supply-step-periods-list">
-            <enum>Período do Provimento.</enum>
+          <list name="allocation-step-periods-list">
+            <enum>Período da Alocação.</enum>
           </list>
         </description>
-        <topic name="supply-period">
+        <topic name="allocation-period">
           <title>
-            Período do Provimento
+            Período da Alocação
           </title>
           <description>
             <sentence>
-              No <keyword>período do provimento</keyword> ocorre o vinculamento de ativos, em turnos, paridades e jogadas.
+              No <keyword>período da alocação</keyword> ocorre o vinculamento de ativos, em turnos, paridades e jogadas.
             </sentence>
             <sentence>
               Durante cada turno os jogadores fazem 1 jogada anteposta em sua paridade, pelo que cada um faz 2 antes de outra do próximo jogador.
             </sentence>
             <sentence>
-              As jogadas têm por padrão <data name="supply-period-default-play-options-amount">2</data> opções:
+              As jogadas têm por padrão <data name="allocation-period-default-play-options-amount">2</data> opções:
             </sentence>
-            <list name="supply-period-default-play-options-list">
+            <list name="allocation-period-default-play-options-list">
               <item>Vincular uma carta no arsenal a: uma de suas tropas; um de seus equipamentos ativos.</item>
               <item>Encerrar a paridade.</item>
             </list>
             <sentence>
               Se um canalizador estiver ativo, é incluída 1 nova opção às jogadas de seu jogador:
             </sentence>
-            <list name="supply-period-magic-play-options-list">
+            <list name="allocation-period-magic-play-options-list">
               <item>Vincular uma magia no grimório a uma de suas cartas.</item>
             </list>
             <sentence>
@@ -254,7 +254,7 @@
             <sentence>
               Este período é encerrado quando ao fim de um turno uma destas condições for atendida:
             </sentence>
-            <list name="conditions-for-end-supply-period-list">
+            <list name="conditions-for-end-allocation-period-list">
               <item>Ambos os jogadores optaram por encerrar sua paridade do turno.</item>
               <item>Ambos os jogadores não terão no próximo turno outra opção de jogada anteposta que não encerrar a paridade.</item>
             </list>

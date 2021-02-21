@@ -89,6 +89,9 @@ Object.defineProperties( GameMatch, {
       match.begin = function () {
         // Dispõe baralhos
         this.decks.arrange();
+
+        // Inicia rodada
+        this.flow.round.start();
       }
 
       // Atribuição de propriedades de 'players'
@@ -157,6 +160,8 @@ Object.defineProperties( GameMatch, {
 
       // Atribuição de propriedades de 'flow'
       let flow = match.flow;
+
+      flow.round = new m.GameRound();
     }
   }
 } );

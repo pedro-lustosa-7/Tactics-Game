@@ -1,7 +1,7 @@
 Estágios
 
   Fases ->
-    Fase do Preparo = Etapa da Montagem + Etapa da Alocação + Etapa do Provimento
+    Fase do Preparo = Etapa da Montagem + Etapa da Ocupação + Etapa da Alocação
     Fase da Batalha = Etapa da Batalha
 
     Etapa da Montagem
@@ -12,15 +12,15 @@ Estágios
       ------ Jogadas
       Período da Demarcação
 
-    Etapa da Alocação
-      Período da Alocação
+    Etapa da Ocupação
+      Período da Ocupação
       -- Turno
       ---- Paridade
       ------ Jogadas
       Período de Ajustes
 
-    Etapa do Provimento
-      Período do Provimento
+    Etapa da Alocação
+      Período da Alocação
       -- Turno
       ---- Paridade
       ------ Jogadas

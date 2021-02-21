@@ -294,6 +294,24 @@ export { Pool } from './modules/game-elements/places/environments/pool.js';
 export { Table } from './modules/game-elements/places/environments/table.js';
 export { Reserve } from './modules/game-elements/places/environments/reserve.js';
 
+//// Unidades de Fluxo
+export { FlowUnit } from './modules/game-elements/flow-units/flow-unit.js';
+
+///// Rodadas
+export { GameRound } from './modules/game-elements/flow-units/game-rounds/game-round.js';
+
+///// Fases
+export { GamePhase } from './modules/game-elements/flow-units/game-phases/game-phase.js';
+export { SetupPhase } from './modules/game-elements/flow-units/game-phases/setup-phase.js';
+export { BattlePhase } from './modules/game-elements/flow-units/game-phases/battle-phase.js';
+
+///// Etapas
+export { GameStep } from './modules/game-elements/flow-units/game-steps/game-step.js';
+export { ArrangementStep } from './modules/game-elements/flow-units/game-steps/arrangement-step.js';
+export { DeploymentStep } from './modules/game-elements/flow-units/game-steps/deployment-step.js';
+export { AllocationStep } from './modules/game-elements/flow-units/game-steps/allocation-step.js';
+export { BattleStep } from './modules/game-elements/flow-units/game-steps/battle-step.js';
+
 //// Misturas
 
 ///// Propriedades

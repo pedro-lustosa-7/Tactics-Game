@@ -177,6 +177,8 @@ Object.defineProperties( boardScreen, {
       window.oddPool = oddPool;
       window.evenPool = evenPool;
 
+      window.gameRound = gameMatch.flow.round;
+
       window.orcBowman = new m.OrcBowman( { level: 3 } );
       window.ogreMaceman = new m.OgreMaceman( { level: 2 } );
       window.warHammer = new m.MundaneWarHammer();
