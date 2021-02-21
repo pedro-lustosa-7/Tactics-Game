@@ -172,6 +172,9 @@ Object.defineProperties( Field, {
         // Retira carta da lista de cartas em sua grade
         fieldGridCards.splice( fieldGridCards.indexOf( card ), 1 );
 
+        // Altera estilo de casa para indicar que está vazia
+        card.slot.toStyle( 'empty' );
+
         // Remove relação entre carta e sua casa
         card.slot = card.slot.card = null;
 

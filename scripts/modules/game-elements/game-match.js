@@ -82,6 +82,9 @@ Object.defineProperties( GameMatch, {
       /// Ambientes
       match.environments = {};
 
+      /// Fluxo
+      match.flow = {};
+
       /// Inicia uma partida
       match.begin = function () {
         // Dispõe baralhos
@@ -151,6 +154,9 @@ Object.defineProperties( GameMatch, {
 
       /// Par
       pools.even = undefined;
+
+      // Atribuição de propriedades de 'flow'
+      let flow = match.flow;
     }
   }
 } );

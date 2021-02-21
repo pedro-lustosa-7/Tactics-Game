@@ -60,7 +60,6 @@ export const CardGrid = function ( config ) {
       // Configurações padrão
       var slotsArray = [],
           namePrefix = environment.charId + ( this.parity == 'odd' ? '1' : '2' ),
-          slotStyle = environment == m.Reserve ? 'withdrawn' : 'empty',
           [ fromCharCode, toNextCharCode ] = [ 65, (char) => ++char ];
 
       // Ajusta configurações para que casas da grade continuem sendo distribuídas de cima para baixo caso condicional seja atendida
@@ -72,7 +71,7 @@ export const CardGrid = function ( config ) {
           // Gera casa
           let rowChar = String.fromCharCode( charCode ),
               slot = new m.CardSlot( {
-                name: namePrefix + '-' + rowChar + column, owner: this.owner, environment: environment, style: slotStyle
+                name: namePrefix + '-' + rowChar + column, owner: this.owner, environment: environment, style: 'empty'
               } );
 
           // Posiciona casa

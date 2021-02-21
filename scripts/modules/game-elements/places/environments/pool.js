@@ -93,7 +93,7 @@ Object.defineProperties( Pool, {
       pool.reserve = undefined;
 
       /// Coloca carta em ambiente
-      pool.put = function ( card, changeActivity = false ) {
+      pool.put = function ( card ) {
         // Identificadores
         var environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
 
@@ -122,6 +122,9 @@ Object.defineProperties( Pool, {
 
           // Adiciona carta à lista de cartas em sua grade
           environment.grid.cards.push( card );
+
+          // Se ambiente for a reserva, altera cor de casa
+          if( environment instanceof m.Reserve ) slot.toStyle( 'withdrawn' );
 
           // Inseri carta na casa e a retorna
           return slot.addChild( card );
@@ -152,6 +155,9 @@ Object.defineProperties( Pool, {
         // Retira carta da lista de cartas em sua grade
         poolGridCards.splice( poolGridCards.indexOf( card ), 1 );
 
+        // Altera estilo de casa para indicar que está vazia
+        card.slot.toStyle( 'empty' );
+
         // Remove relação de casa com carta, se aplicável
         if( resetSlot ) card.slot.card = null;
 
@@ -178,25 +184,13 @@ Object.defineProperties( Pool, {
             // Filtra apenas casas relacionadas a uma carta
             if( !slot.card ) continue;
 
-            // Retira carta de casa, se estiver lá
-            let card = this.withdraw( slot.card );
-
-            // Se existente, trata carta
-            if( card ) {
-              // Alheia carta
-              card.unlink();
-
-              // Adiciona carta à lista de cartas removidas
-              removedCards.push( card );
-            }
-
-            // Remove relação de casa com carta
-            slot.card = null;
+            // Alheia carta e a adiciona à lista de cartas removidas
+            removedCards.push( slot.card.activity == 'unlinked' ? this.withdraw( slot.card, true ) : slot.card.unlink() );
           }
         }
 
         // Retorna cartas removidas
-        return removedCards;
+        return removedCards.filter( card => card );
       };
     }
   }

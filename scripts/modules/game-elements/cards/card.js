@@ -134,14 +134,8 @@ Object.defineProperties( Card, {
 
         // Procedimento para entes
         if( isBeing ) {
-          // Captura casa atual do ente
-          let formerSlot = this.slot;
-
           // Coloca ente no campo, ou encerra função caso isso não tenha sido possível
           if( !match.environments.field.put( this, slotName ) ) return false;
-
-          // Altera estilo de casa antiga do ente
-          formerSlot?.toStyle( 'empty' );
         }
 
         // Procedimento para equipamentos
@@ -203,16 +197,8 @@ Object.defineProperties( Card, {
 
         // Procedimento para entes
         if( isBeing  ) {
-          if( this.activity == 'active' ) {
-            // Captura casa atual do ente
-            let formerSlot = this.slot;
-
-            // Coloca ente no rol, ou encerra função caso isso não tenha sido possível
-            if( !deck.owner.pool.put( this ) ) return false;
-
-            // Altera estilo de casa antiga do ente
-            formerSlot?.toStyle( 'empty' );
-          }
+          // Coloca ente no rol, ou encerra função caso isso não tenha sido possível
+          if( this.activity == 'active' && !deck.owner.pool.put( this ) ) return false;
         }
 
         // Procedimento para equipamentos
@@ -251,6 +237,12 @@ Object.defineProperties( Card, {
 
         // Suspende carta
         this.inactivate( 'suspended' );
+
+        // Remove carta da lista de cartas sob sua atividade atual, se aplicável
+        if( !this.isEmbedded ) this.deck.cards[ this.activity ]?.splice( this.deck.cards[ this.activity ].indexOf( this ), 1 );
+
+        // Se carta estiver em seu rol, retira-a de lá
+        if( card.slot ) card.deck.owner.pool.withdraw( card, true );
 
         // Alheia carta
         this.activity = 'unlinked';
