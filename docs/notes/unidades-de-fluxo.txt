@@ -1,7 +1,7 @@
 Estágios
 
   Fases ->
-    Fase do Preparo = Etapa da Montagem + Etapa da Ocupação + Etapa da Alocação
+    Fase do Preparo = Etapa da Montagem + Etapa da Mobilização + Etapa da Alocação
     Fase da Batalha = Etapa da Batalha
 
     Etapa da Montagem
@@ -12,8 +12,8 @@ Estágios
       ------ Jogadas
       Período da Demarcação
 
-    Etapa da Ocupação
-      Período da Ocupação
+    Etapa da Mobilização
+      Período da Mobilização
       -- Turno
       ---- Paridade
       ------ Jogadas
@@ -47,21 +47,18 @@ Estágios
 ---------------------------------------------------------------------------------------------------
 
 Pilha de Blocos do Período do Combate
-  Bloco 4:
-    ( Comandantes;
-      Criaturas com Ímpeto Adiantadas )
-  Bloco 3:
-    ( Comandantes Adiados;
-      Criaturas com Ímpeto;
-      Criaturas sem Ímpeto Adiantadas )
-  Bloco 2:
-    ( Comandantes Adiados;
-      Criaturas com Ímpeto Adiadas;
-      Criaturas sem Ímpeto )
-  Bloco 1:
-    ( Comandantes Adiados;
-      Criaturas com Ímpeto Adiadas;
-      Criaturas sem Ímpeto Adiadas )
+  Bloco 3: (
+    Comandantes,
+    Criaturas Adiantadas
+  )
+  Bloco 2: (
+    Comandantes Adiados,
+    Criaturas
+  )
+  Bloco 1: (
+    Comandantes Adiados,
+    Criaturas Adiadas
+  )
 
 Pilha de Segmentos do Período do Combate
   Segmento 10

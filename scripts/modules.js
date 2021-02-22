@@ -298,19 +298,39 @@ export { Reserve } from './modules/game-elements/places/environments/reserve.js'
 export { FlowUnit } from './modules/game-elements/flow-units/flow-unit.js';
 
 ///// Rodadas
-export { GameRound } from './modules/game-elements/flow-units/game-rounds/game-round.js';
+export { FlowRound } from './modules/game-elements/flow-units/flow-rounds/flow-round.js';
 
 ///// Fases
-export { GamePhase } from './modules/game-elements/flow-units/game-phases/game-phase.js';
-export { SetupPhase } from './modules/game-elements/flow-units/game-phases/setup-phase.js';
-export { BattlePhase } from './modules/game-elements/flow-units/game-phases/battle-phase.js';
+export { FlowPhase } from './modules/game-elements/flow-units/flow-phases/flow-phase.js';
+export { SetupPhase } from './modules/game-elements/flow-units/flow-phases/setup-phase.js';
+export { BattlePhase } from './modules/game-elements/flow-units/flow-phases/battle-phase.js';
 
 ///// Etapas
-export { GameStep } from './modules/game-elements/flow-units/game-steps/game-step.js';
-export { ArrangementStep } from './modules/game-elements/flow-units/game-steps/arrangement-step.js';
-export { DeploymentStep } from './modules/game-elements/flow-units/game-steps/deployment-step.js';
-export { AllocationStep } from './modules/game-elements/flow-units/game-steps/allocation-step.js';
-export { BattleStep } from './modules/game-elements/flow-units/game-steps/battle-step.js';
+export { FlowStep } from './modules/game-elements/flow-units/flow-steps/flow-step.js';
+export { ArrangementStep } from './modules/game-elements/flow-units/flow-steps/arrangement-step.js';
+export { DeploymentStep } from './modules/game-elements/flow-units/flow-steps/deployment-step.js';
+export { AllocationStep } from './modules/game-elements/flow-units/flow-steps/allocation-step.js';
+export { BattleStep } from './modules/game-elements/flow-units/flow-steps/battle-step.js';
+
+///// Turnos
+export { FlowTurn } from './modules/game-elements/flow-units/flow-turns/flow-turn.js';
+export { SetupTurn } from './modules/game-elements/flow-units/flow-turns/setup-turn.js';
+export { BattleTurn } from './modules/game-elements/flow-units/flow-turns/battle-turn.js';
+
+///// Períodos
+export { FlowPeriod } from './modules/game-elements/flow-units/flow-periods/flow-period.js';
+export { BreakPeriod } from './modules/game-elements/flow-units/flow-periods/break-period.js';
+export { CombatPeriod } from './modules/game-elements/flow-units/flow-periods/combat-period.js';
+export { DeploymentPeriod } from './modules/game-elements/flow-units/flow-periods/deployment-period.js';
+
+///// Blocos
+export { FlowBlock } from './modules/game-elements/flow-units/flow-blocks/flow-block.js';
+
+///// Segmentos
+export { FlowSegment } from './modules/game-elements/flow-units/flow-segments/flow-segment.js';
+
+///// Paridades
+export { FlowParity } from './modules/game-elements/flow-units/flow-parities/flow-parity.js';
 
 //// Misturas
 

@@ -322,7 +322,7 @@
                           <value>
                             <paragraph>
                               <sentence>
-                                No período da ocupação, se houver 1 ou mais humanos válidos 1 jogada optativa global posposta é gerada no início da paridade de seu jogador, com <data name="reactive-redeployment-play-options-amount">1</data> opção:
+                                No período da mobilização, se houver 1 ou mais humanos válidos 1 jogada optativa global posposta é gerada no início da paridade de seu jogador, com <data name="reactive-redeployment-play-options-amount">1</data> opção:
                               </sentence>
                             </paragraph>
                             <list name="reactive-redeployment-play-options-list">
@@ -1341,7 +1341,7 @@
                       </item>
                       <item>
                         <sentence>
-                          Características centradas na ocupação rápida e flexível de reforços.
+                          Características centradas na mobilização rápida e flexível de reforços.
                         </sentence>
                       </item>
                       <item>

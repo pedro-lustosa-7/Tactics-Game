@@ -9,10 +9,10 @@ export const SetupPhase = function ( config ) {
   SetupPhase.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.GameRound );
+  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.FlowRound );
 
   // Superconstrutor
-  m.GamePhase.call( this, config );
+  m.FlowPhase.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -21,12 +21,15 @@ Object.defineProperties( SetupPhase, {
   init: {
     value: function ( phase ) {
       // Chama 'init' ascendente
-      m.GamePhase.init( phase );
+      m.FlowPhase.init( phase );
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( phase instanceof SetupPhase );
 
       // Atribuição de propriedades iniciais
+
+      /// Nome
+      phase.name = 'setup-phase';
 
       /// Estágios descendentes
       phase.children.push(
@@ -39,7 +42,7 @@ Object.defineProperties( SetupPhase, {
 } );
 
 /// Propriedades do protótipo
-SetupPhase.prototype = Object.create( m.GamePhase.prototype, {
+SetupPhase.prototype = Object.create( m.FlowPhase.prototype, {
   // Construtor
   constructor: { value: SetupPhase }
 } );

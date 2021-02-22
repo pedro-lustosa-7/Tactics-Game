@@ -12,7 +12,7 @@ export const BattleStep = function ( config ) {
   if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.BattlePhase );
 
   // Superconstrutor
-  m.GameStep.call( this, config );
+  m.FlowStep.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -21,21 +21,26 @@ Object.defineProperties( BattleStep, {
   init: {
     value: function ( step ) {
       // Chama 'init' ascendente
-      m.GameStep.init( step );
+      m.FlowStep.init( step );
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( step instanceof BattleStep );
 
       // Atribuição de propriedades iniciais
 
+      /// Nome
+      step.name = 'battle-step';
+
       /// Estágios descendentes
-      step.children.push()
+      step.children.push(
+        new m.BattleTurn( { parent: step } )
+      )
     }
   }
 } );
 
 /// Propriedades do protótipo
-BattleStep.prototype = Object.create( m.GameStep.prototype, {
+BattleStep.prototype = Object.create( m.FlowStep.prototype, {
   // Construtor
   constructor: { value: BattleStep }
 } );

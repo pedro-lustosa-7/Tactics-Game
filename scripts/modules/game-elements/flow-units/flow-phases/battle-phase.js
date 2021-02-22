@@ -9,10 +9,10 @@ export const BattlePhase = function ( config ) {
   BattlePhase.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.GameRound );
+  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.FlowRound );
 
   // Superconstrutor
-  m.GamePhase.call( this, config );
+  m.FlowPhase.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -21,12 +21,15 @@ Object.defineProperties( BattlePhase, {
   init: {
     value: function ( phase ) {
       // Chama 'init' ascendente
-      m.GamePhase.init( phase );
+      m.FlowPhase.init( phase );
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( phase instanceof BattlePhase );
 
       // Atribuição de propriedades iniciais
+
+      /// Nome
+      phase.name = 'battle-phase';
 
       /// Estágios descendentes
       phase.children.push(
@@ -37,7 +40,7 @@ Object.defineProperties( BattlePhase, {
 } );
 
 /// Propriedades do protótipo
-BattlePhase.prototype = Object.create( m.GamePhase.prototype, {
+BattlePhase.prototype = Object.create( m.FlowPhase.prototype, {
   // Construtor
   constructor: { value: BattlePhase }
 } );

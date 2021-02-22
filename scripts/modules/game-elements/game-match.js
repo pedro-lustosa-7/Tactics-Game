@@ -112,7 +112,7 @@ Object.defineProperties( GameMatch, {
       /// Par
       decks.even = [];
 
-      /// Dispõe baralhos em róis
+      /// Dispõe baralhos em seus róis
       decks.arrange = function () {
         // Disposição dos baralhos em seus respectivos ambientes
         for( let parity of [ 'odd', 'even' ] ) {
@@ -131,12 +131,9 @@ Object.defineProperties( GameMatch, {
         }
       }
 
-      /// Remove todas as cartas de baralhos em ambientes
+      /// Remove dos ambientes da partida todas as cartas de baralhos
       decks.clear = function () {
-        // Remoção de cartas do campo
-        match.environments.field.clear();
-
-        // Remoção de cartas dos róis
+        // Remoção das cartas
         for( let parity of [ 'odd', 'even' ] ) match.environments.pools[ parity ].clear();
       }
 
@@ -161,7 +158,7 @@ Object.defineProperties( GameMatch, {
       // Atribuição de propriedades de 'flow'
       let flow = match.flow;
 
-      flow.round = new m.GameRound();
+      flow.round = new m.FlowRound();
     }
   }
 } );

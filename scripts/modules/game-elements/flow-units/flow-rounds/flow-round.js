@@ -4,19 +4,24 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameRound = function ( config ) {
+export const FlowRound = function ( config ) {
   // Iniciação de propriedades
-  GameRound.init( this );
+  FlowRound.init( this );
 
   // Validação
   if( m.gameWindow.developmentEnv ) m.oAssert( !config?.parent );
+
+  // Definição de propriedades pré-superconstrutor
+
+  /// Nome
+  this.name = config?.name || this.name;
 
   // Superconstrutor
   m.FlowUnit.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( GameRound, {
+Object.defineProperties( FlowRound, {
   // Iniciação de propriedades
   init: {
     value: function ( round ) {
@@ -24,9 +29,12 @@ Object.defineProperties( GameRound, {
       m.FlowUnit.init( round );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( round instanceof GameRound );
+      if( m.gameWindow.developmentEnv ) m.oAssert( round instanceof FlowRound );
 
       // Atribuição de propriedades iniciais
+
+      /// Nome
+      round.name = 'round';
 
       /// Tipo de unidade do fluxo
       round.flowType = 'round';
@@ -41,7 +49,7 @@ Object.defineProperties( GameRound, {
 } );
 
 /// Propriedades do protótipo
-GameRound.prototype = Object.create( m.FlowUnit.prototype, {
+FlowRound.prototype = Object.create( m.FlowUnit.prototype, {
   // Construtor
-  constructor: { value: GameRound }
+  constructor: { value: FlowRound }
 } );

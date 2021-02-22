@@ -4,13 +4,13 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GamePhase = function ( config ) {
+export const FlowPhase = function ( config ) {
   // Superconstrutor
   m.FlowUnit.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( GamePhase, {
+Object.defineProperties( FlowPhase, {
   // Iniciação de propriedades
   init: {
     value: function ( phase ) {
@@ -18,7 +18,7 @@ Object.defineProperties( GamePhase, {
       m.FlowUnit.init( phase );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( phase instanceof GamePhase );
+      if( m.gameWindow.developmentEnv ) m.oAssert( phase instanceof FlowPhase );
 
       // Atribuição de propriedades iniciais
 
@@ -29,7 +29,7 @@ Object.defineProperties( GamePhase, {
 } );
 
 /// Propriedades do protótipo
-GamePhase.prototype = Object.create( m.FlowUnit.prototype, {
+FlowPhase.prototype = Object.create( m.FlowUnit.prototype, {
   // Construtor
-  constructor: { value: GamePhase }
+  constructor: { value: FlowPhase }
 } );

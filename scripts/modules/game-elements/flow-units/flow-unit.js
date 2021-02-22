@@ -6,15 +6,15 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const FlowUnit = function ( config ) {
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( this.flowType );
+  if( m.gameWindow.developmentEnv ) m.oAssert( this.name && this.flowType );
 
-  // Superconstrutor
-  PIXI.utils.EventEmitter.call( this );
-
-  // Definição de propriedades pós-superconstrutor
+  // Definição de propriedades pré-superconstrutor
 
   /// Estágio ascendente
   this.parent = config?.parent || this.parent;
+
+  // Superconstrutor
+  PIXI.utils.EventEmitter.call( this );
 }
 
 /// Propriedades do construtor
@@ -26,6 +26,9 @@ Object.defineProperties( FlowUnit, {
       if( m.gameWindow.developmentEnv ) m.oAssert( flowUnit instanceof FlowUnit );
 
       // Atribuição de propriedades iniciais
+
+      /// Nome
+      flowUnit.name = '';
 
       /// Tipo de unidade do fluxo
       flowUnit.flowType = '';

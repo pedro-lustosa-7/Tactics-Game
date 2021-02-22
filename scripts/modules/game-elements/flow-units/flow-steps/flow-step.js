@@ -4,13 +4,13 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameStep = function ( config ) {
+export const FlowStep = function ( config ) {
   // Superconstrutor
   m.FlowUnit.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( GameStep, {
+Object.defineProperties( FlowStep, {
   // Iniciação de propriedades
   init: {
     value: function ( step ) {
@@ -18,7 +18,7 @@ Object.defineProperties( GameStep, {
       m.FlowUnit.init( step );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( step instanceof GameStep );
+      if( m.gameWindow.developmentEnv ) m.oAssert( step instanceof FlowStep );
 
       // Atribuição de propriedades iniciais
 
@@ -29,7 +29,7 @@ Object.defineProperties( GameStep, {
 } );
 
 /// Propriedades do protótipo
-GameStep.prototype = Object.create( m.FlowUnit.prototype, {
+FlowStep.prototype = Object.create( m.FlowUnit.prototype, {
   // Construtor
-  constructor: { value: GameStep }
+  constructor: { value: FlowStep }
 } );

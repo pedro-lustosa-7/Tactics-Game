@@ -26,7 +26,7 @@
         </sentence>
         <list name="setup-phase-steps-list">
           <enum>Etapa da Montagem.</enum>
-          <enum>Etapa da Ocupação.</enum>
+          <enum>Etapa da Mobilização.</enum>
           <enum>Etapa da Alocação.</enum>
         </list>
       </description>
@@ -130,27 +130,27 @@
       </topic>
       <topic name="deployment-step">
         <title>
-          Etapa da Ocupação
+          Etapa da Mobilização
         </title>
         <description>
           <sentence>
-            Na <keyword>etapa da ocupação</keyword> o campo é ocupado por entes dos jogadores.
+            Na <keyword>etapa da mobilização</keyword> o campo é ocupado por entes dos jogadores.
           </sentence>
           <sentence>
             A etapa é dividida em <data name="deployment-step-periods-amount">2</data> períodos, a ocorrerem sob esta ordem:
           </sentence>
           <list name="deployment-step-periods-list">
-            <enum>Período da Ocupação.</enum>
+            <enum>Período da Mobilização.</enum>
             <enum>Período de Ajustes.</enum>
           </list>
         </description>
         <topic name="deployment-period">
           <title>
-            Período da Ocupação
+            Período da Mobilização
           </title>
           <description>
             <sentence>
-              No <keyword>período da ocupação</keyword> ocorre a ocupação do campo, em turnos, paridades e jogadas.
+              No <keyword>período da mobilização</keyword> ocorre a ocupação do campo, em turnos, paridades e jogadas.
             </sentence>
             <sentence>
               Durante cada turno os jogadores fazem 1 jogada anteposta em sua paridade, pelo que cada um faz 2 antes de outra do próximo jogador.
@@ -195,7 +195,7 @@
           </title>
           <description>
             <sentence>
-              No <keyword>período de ajustes</keyword> são feitos os posicionamentos de ajuste pendentes do período da ocupação.
+              No <keyword>período de ajustes</keyword> são feitos os posicionamentos de ajuste pendentes do período da mobilização.
             </sentence>
             <sentence>
               Este período é concluído ao término dos posicionamentos de ajuste.
@@ -308,7 +308,7 @@
             </sentence>
           </description>
         </topic>
-        <topic name="interstitial-periods">
+        <topic name="break-periods">
           <title>
             Períodos Intersticiais
           </title>
@@ -320,9 +320,9 @@
               Seus integrantes seguem os mesmos processos, com a diferença de que o pré-combate destina-se a efeitos a ocorrerem antes do período do combate, e o pós-combate, a efeitos após.
             </sentence>
             <sentence>
-              Esses períodos são divididos em <data name="interstitial-periods-blocks-amount">2</data> blocos, alfabéticos, antepostos e sob esta precedência:
+              Esses períodos são divididos em <data name="break-periods-blocks-amount">2</data> blocos, alfabéticos, antepostos e sob esta precedência:
             </sentence>
-            <list name="interstitial-periods-blocks-list">
+            <list name="break-periods-blocks-list">
               <enum>Bloco de Características.</enum>
               <enum>Bloco de Magias.</enum>
             </list>
@@ -333,9 +333,9 @@
               No <keyword>bloco de características</keyword> são resolvidas jogadas de características.
             </sentence>
             <sentence>
-              Para isso, esse bloco é dividido em <data name="interstitial-periods-trait-block-segments-amount">3</data> segmentos, a ocorrerem sob esta precedência:
+              Para isso, esse bloco é dividido em <data name="break-periods-trait-block-segments-amount">3</data> segmentos, a ocorrerem sob esta precedência:
             </sentence>
-            <list name="interstitial-periods-trait-block-segments-list">
+            <list name="break-periods-trait-block-segments-list">
               <enum>Segmento de Raças.</enum>
               <enum>Segmento de Comandantes.</enum>
               <enum>Segmento de Equipamentos.</enum>
@@ -356,7 +356,7 @@
               No <keyword>bloco de magias</keyword> são resolvidas jogadas de magias.
             </sentence>
             <sentence>
-              Para isso, suas jogadas são designadas a 1 de <data name="interstitial-periods-magic-block-segments-amount">20</data> segmentos numéricos, sendo o segmento de uma aquele cuja numeração equivaler à do poder da magia vinculada à jogada.
+              Para isso, suas jogadas são designadas a 1 de <data name="break-periods-magic-block-segments-amount">20</data> segmentos numéricos, sendo o segmento de uma aquele cuja numeração equivaler à do poder da magia vinculada à jogada.
             </sentence>
             <sentence>
               Os segmentos se sucedem em ordem decrescente, e as jogadas em um ocorrem sob a ordem de ativação de suas magias, da mais antiga à mais recente.

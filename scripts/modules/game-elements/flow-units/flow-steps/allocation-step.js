@@ -4,38 +4,43 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const DeploymentStep = function ( config ) {
+export const AllocationStep = function ( config ) {
   // Iniciação de propriedades
-  DeploymentStep.init( this );
+  AllocationStep.init( this );
 
   // Validação
   if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.SetupPhase );
 
   // Superconstrutor
-  m.GameStep.call( this, config );
+  m.FlowStep.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( DeploymentStep, {
+Object.defineProperties( AllocationStep, {
   // Iniciação de propriedades
   init: {
     value: function ( step ) {
       // Chama 'init' ascendente
-      m.GameStep.init( step );
+      m.FlowStep.init( step );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( step instanceof DeploymentStep );
+      if( m.gameWindow.developmentEnv ) m.oAssert( step instanceof AllocationStep );
 
       // Atribuição de propriedades iniciais
 
+      /// Nome
+      step.name = 'allocation-step';
+
       /// Estágios descendentes
-      step.children.push()
+      step.children.push(
+        new m.SetupTurn( { parent: step } )
+      )
     }
   }
 } );
 
 /// Propriedades do protótipo
-DeploymentStep.prototype = Object.create( m.GameStep.prototype, {
+AllocationStep.prototype = Object.create( m.FlowStep.prototype, {
   // Construtor
-  constructor: { value: DeploymentStep }
+  constructor: { value: AllocationStep }
 } );
