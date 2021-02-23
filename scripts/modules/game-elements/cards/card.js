@@ -255,21 +255,22 @@ Object.defineProperties( Card, {
       }
 
       // Retorna instância do construtor de lugar em que carta está
-      card.getPlace = function ( place ) {
+      card.getParentPlace = function ( placeConstructor ) {
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Environment, m.Field, m.Pool, m.Table, m.Reserve, m.CardGrid, m.CardSlot ].includes( place ) );
+        if( m.gameWindow.developmentEnv )
+          m.oAssert( [ m.Environment, m.Field, m.Pool, m.Table, m.Reserve, m.CardGrid, m.CardSlot ].includes( placeConstructor ) );
 
-        // Captura ascendente inicial de carta
+        // Captura ascendente direto de carta
         var parent = this.parent;
 
         // Itera por ascendentes de carta até encontrar um que seja o lugar alvo
         do {
-          if( parent instanceof place ) return parent;
+          if( parent instanceof placeConstructor ) return parent;
           parent = parent?.parent;
         }
         while( parent );
 
-        // Se carta não está em lugar alvo, retorna falso
+        // Se carta não estiver em lugar passado, retorna falso
         return false;
       }
 

@@ -31,6 +31,9 @@ Object.defineProperties( BattleStep, {
       /// Nome
       step.name = 'battle-step';
 
+      /// Nome para renderização
+      step.displayName = 'Etapa da Batalha';
+
       /// Estágios descendentes
       step.children.push(
         new m.BattleTurn( { parent: step } )

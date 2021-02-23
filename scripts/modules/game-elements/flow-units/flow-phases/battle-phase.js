@@ -31,6 +31,9 @@ Object.defineProperties( BattlePhase, {
       /// Nome
       phase.name = 'battle-phase';
 
+      /// Nome para renderização
+      phase.displayName = 'Fase da Batalha';
+
       /// Estágios descendentes
       phase.children.push(
         new m.BattleStep( { parent: phase } )

@@ -37,7 +37,7 @@ export const ElfWizard = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Mago ${ content.displayStatus( level ) }`;
+  content.title = `Mago ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

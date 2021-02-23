@@ -37,7 +37,7 @@ export const GoblinMaceman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Claveiro ${ content.displayStatus( level ) }`;
+  content.title = `Claveiro ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

@@ -37,7 +37,7 @@ export const GoblinCrossbowman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Besteiro ${ content.displayStatus( level ) }`;
+  content.title = `Besteiro ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

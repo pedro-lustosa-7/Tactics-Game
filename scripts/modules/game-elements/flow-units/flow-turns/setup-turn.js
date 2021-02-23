@@ -36,6 +36,12 @@ Object.defineProperties( SetupTurn, {
         new m.FlowParity( { parent: turn, parity: 'odd' } ),
         new m.FlowParity( { parent: turn, parity: 'even' } )
       )
+
+      // Retorna paridades do turno
+      turn.getParities = function () {
+        // Retorna arranjo com as paridades
+        return [ this.children ];
+      }
     }
   }
 } );

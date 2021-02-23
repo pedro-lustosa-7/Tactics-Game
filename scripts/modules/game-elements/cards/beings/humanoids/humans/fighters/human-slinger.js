@@ -37,7 +37,7 @@ export const HumanSlinger = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Fundeiro ${ content.displayStatus( level ) }`;
+  content.title = `Fundeiro ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

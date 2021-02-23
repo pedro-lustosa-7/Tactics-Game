@@ -37,7 +37,7 @@ export const DwarfSwordman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Espadeiro ${ content.displayStatus( level ) }`;
+  content.title = `Espadeiro ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

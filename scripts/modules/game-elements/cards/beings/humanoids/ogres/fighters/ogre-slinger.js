@@ -37,7 +37,7 @@ export const OgreSlinger = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Fundeiro ${ content.displayStatus( level ) }`;
+  content.title = `Fundeiro ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

@@ -19,6 +19,9 @@ export const FlowParity = function ( config ) {
   /// Nome
   this.name = `${config.parity}-${this.name}`;
 
+  /// Nome para renderização
+  this.displayName = config.parity == 'odd' ? 'Paridade Ímpar' : 'Paridade Par';
+
   /// Paridade
   this.parity = config.parity;
 
@@ -44,9 +47,6 @@ Object.defineProperties( FlowParity, {
 
       /// Nome
       parity.name = 'parity';
-
-      /// Tipo de unidade do fluxo
-      parity.flowType = 'parity';
     }
   }
 } );

@@ -37,7 +37,7 @@ export const OrcBowman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Arqueiro ${ content.displayStatus( level ) }`;
+  content.title = `Arqueiro ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

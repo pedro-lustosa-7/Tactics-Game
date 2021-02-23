@@ -137,7 +137,7 @@ Object.defineProperties( Pool, {
       /// Retira carta de ambiente
       pool.withdraw = function ( card, resetSlot = false ) {
         // Identificadores
-        var cardEnvironment = card.getPlace( m.Environment ),
+        var cardEnvironment = card.getParentPlace( m.Environment ),
             poolGridCards = [ m.Table, m.Reserve ].some( environment => cardEnvironment instanceof environment ) ? cardEnvironment.grid.cards : null;
 
         // Validação

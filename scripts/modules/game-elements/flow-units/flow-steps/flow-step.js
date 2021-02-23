@@ -19,11 +19,6 @@ Object.defineProperties( FlowStep, {
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( step instanceof FlowStep );
-
-      // Atribuição de propriedades iniciais
-
-      /// Tipo de unidade do fluxo
-      step.flowType = 'step';
     }
   }
 } );

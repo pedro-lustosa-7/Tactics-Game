@@ -37,7 +37,7 @@ export const GoblinAxeman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Machadeiro ${ content.displayStatus( level ) }`;
+  content.title = `Machadeiro ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

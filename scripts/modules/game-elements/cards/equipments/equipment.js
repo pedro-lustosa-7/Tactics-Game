@@ -20,7 +20,7 @@ export const Equipment = function ( config ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = content.displayEquipage();
+  content.subtitle = content.getDisplayEquipage();
 
   //// Tipagem
 
@@ -69,7 +69,7 @@ Object.defineProperties( Equipment, {
       let content = equipment.content;
 
       /// Exibe equipagem do equipamento em formato para renderização
-      content.displayEquipage = function () {
+      content.getDisplayEquipage = function () {
         switch( this.typeset.equipage ) {
           case 'weapon':
             return 'Arma';

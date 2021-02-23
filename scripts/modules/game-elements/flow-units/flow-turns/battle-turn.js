@@ -33,11 +33,32 @@ Object.defineProperties( BattleTurn, {
 
       /// Estágios descendentes
       turn.children.push(
-        new m.BreakPeriod( { name: 'precombat', parent: turn } ),
+        new m.BreakPeriod( { name: 'precombat', displayName: 'Período Intersticial do Pré-combate', parent: turn } ),
         new m.CombatPeriod( { parent: turn } ),
-        new m.BreakPeriod( { name: 'postcombat', parent: turn } ),
+        new m.BreakPeriod( { name: 'postcombat', displayName: 'Período Intersticial do Pós-combate', parent: turn } ),
         new m.DeploymentPeriod( { parent: turn } )
-      )
+      );
+
+      // Retorna paridades do turno
+      turn.getParities = function () {
+        // Identificadores
+        var paritiesArray = [],
+            combatPeriod = this.children.find( period => period instanceof m.CombatPeriod ),
+            deploymentPeriod = this.children.find( period => period instanceof m.DeploymentPeriod );
+
+        // Captura das paridades do período do combate
+        for( let block of combatPeriod.children ) {
+          for( let segment of block.children ) {
+            paritiesArray.push( segment.children );
+          }
+        }
+
+        // Captura das paridades do período da mobilização
+        paritiesArray.push( deploymentPeriod.children );
+
+        // Retorna arranjo com as paridades
+        return paritiesArray;
+      }
     }
   }
 } );

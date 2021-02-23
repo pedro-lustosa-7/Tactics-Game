@@ -40,7 +40,7 @@ Estágios
     ------  Blocos
     -------- Segmentos
     ---------- Jogadas
-    ---- Período da Relocação
+    ---- Período da Mobilização
     ------ Paridade
     -------- Jogadas
 

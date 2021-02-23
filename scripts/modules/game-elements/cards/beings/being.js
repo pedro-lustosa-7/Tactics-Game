@@ -23,7 +23,7 @@ export const Being = function ( config ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = content.displayRace();
+  content.subtitle = content.getDisplayRace();
 
   //// Tipagem
   for( let keyName of [ 'environment', 'size', 'rarity' ] )
@@ -65,7 +65,7 @@ Object.defineProperties( Being, {
       let content = being.content;
 
       /// Exibe raça do ente em formato para renderização
-      content.displayRace = function () {
+      content.getDisplayRace = function () {
         switch( this.typeset.race ) {
           case 'human':
             return 'Humano';

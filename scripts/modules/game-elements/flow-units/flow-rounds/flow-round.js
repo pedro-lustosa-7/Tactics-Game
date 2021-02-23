@@ -36,8 +36,8 @@ Object.defineProperties( FlowRound, {
       /// Nome
       round.name = 'round';
 
-      /// Tipo de unidade do fluxo
-      round.flowType = 'round';
+      /// Nome para renderização
+      round.displayName = 'Rodada';
 
       /// Estágios descendentes
       round.children.push(

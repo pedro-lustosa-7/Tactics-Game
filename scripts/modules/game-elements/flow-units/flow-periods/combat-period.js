@@ -31,11 +31,14 @@ Object.defineProperties( CombatPeriod, {
       /// Nome
       period.name = 'combat-period';
 
+      /// Nome para renderização
+      period.displayName = 'Período do Combate';
+
       /// Estágios descendentes
       period.children.push(
-        new m.FlowBlock( { name: 'block-3', parent: period, segments: 10 } ),
-        new m.FlowBlock( { name: 'block-2', parent: period, segments: 10 } ),
-        new m.FlowBlock( { name: 'block-1', parent: period, segments: 10 } )
+        new m.FlowBlock( { name: 'block-3', displayName: 'Bloco 3', parent: period, segments: 10 } ),
+        new m.FlowBlock( { name: 'block-2', displayName: 'Bloco 2', parent: period, segments: 10 } ),
+        new m.FlowBlock( { name: 'block-1', displayName: 'Bloco 1', parent: period, segments: 10 } )
       )
     }
   }

@@ -31,6 +31,9 @@ Object.defineProperties( SetupPhase, {
       /// Nome
       phase.name = 'setup-phase';
 
+      /// Nome para renderização
+      phase.displayName = 'Fase do Preparo';
+
       /// Estágios descendentes
       phase.children.push(
         new m.ArrangementStep( { parent: phase } ),

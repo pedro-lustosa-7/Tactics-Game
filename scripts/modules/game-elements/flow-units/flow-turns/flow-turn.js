@@ -22,8 +22,29 @@ Object.defineProperties( FlowTurn, {
 
       // Atribuição de propriedades iniciais
 
-      /// Tipo de unidade do fluxo
-      turn.flowType = 'turn';
+      /// Contador de turnos
+      turn.counter = 1;
+
+      /// Nome para renderização
+      turn.displayName = 'Turno 1';
+
+      /// Prepara novo turno
+      turn.setNewTurn = function () {
+        // Apenas executa função se turno estiver ativo
+        if( !this.isActive ) return false;
+
+        // Incrementa contador do turno e atualiza seu nome para renderização
+        this.displayName = `Turno ${ ++this.counter }`;
+
+        // Captura paridades do turno
+        var paritiesArray = this.getParities();
+
+        // Alterna posição de todas as paridades do turno
+        for( let parities of paritiesArray ) parities.push( parities.shift() );
+
+        // Redefine estágio descendente ativo do turno
+        this.children.active = this.children[0];
+      }
     }
   }
 } );

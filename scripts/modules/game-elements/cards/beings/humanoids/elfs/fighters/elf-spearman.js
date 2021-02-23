@@ -37,7 +37,7 @@ export const ElfSpearman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Lanceiro ${ content.displayStatus( level ) }`;
+  content.title = `Lanceiro ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

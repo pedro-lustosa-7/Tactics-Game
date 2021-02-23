@@ -6,7 +6,7 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const FlowUnit = function ( config ) {
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( this.name && this.flowType );
+  if( m.gameWindow.developmentEnv ) m.oAssert( this.name && this.displayName );
 
   // Definição de propriedades pré-superconstrutor
 
@@ -30,8 +30,8 @@ Object.defineProperties( FlowUnit, {
       /// Nome
       flowUnit.name = '';
 
-      /// Tipo de unidade do fluxo
-      flowUnit.flowType = '';
+      /// Nome para renderização
+      flowUnit.displayName = '';
 
       /// Estágio ascendente
       flowUnit.parent = null;
@@ -54,7 +54,7 @@ Object.defineProperties( FlowUnit, {
         this.isActive = true;
 
         // Sinaliza que estágio foi iniciado
-        this.emit( `${ this.flowType }-start` );
+        this.emit( `stage-start` );
 
         // Ativa primeiro de seus estágios descendentes, se aplicável
         if( this.children.length ) this.children.active = this.children[0].start();
@@ -77,6 +77,9 @@ Object.defineProperties( FlowUnit, {
         // Atualiza estágio descendente atualmente ativo
         this.children.active = this.children[ this.children.indexOf( this.children.active ) + 1 ] || null;
 
+        // Se estágio for um turno e não houver mais um estágio descendente ativo, prepara novo turno
+        if( this instanceof m.FlowTurn && !this.children.active ) this.setNewTurn();
+
         // Para caso não exista mais um estágio descendente ativo
         if( !this.children.active ) {
           // Desativa a si mesmo
@@ -90,7 +93,7 @@ Object.defineProperties( FlowUnit, {
         this.children.active.start();
 
         // Sinaliza que estágio progrediu
-        this.emit( `${ this.flowType }-progress` );
+        this.emit( `stage-progress` );
 
         // Retorna estágio
         return this;
@@ -111,10 +114,30 @@ Object.defineProperties( FlowUnit, {
         this.isActive = false;
 
         // Sinaliza que estágio foi finalizado
-        this.emit( `${ this.flowType }-end` );
+        this.emit( `stage-end` );
 
         // Retorna estágio
         return this;
+      }
+
+      /// Retorna estágio ascendente
+      flowUnit.getParentStage = function ( stageConstructor ) {
+        // Validação
+        if( m.gameWindow.developmentEnv )
+          m.oAssert( [ m.FlowRound, m.FlowPhase, m.FlowStep, m.FlowPeriod, m.FlowTurn, m.FlowBlock, m.FlowSegment, m.FlowParity ].includes( stageConstructor ) );
+
+        // Captura ascendente direto de alvo
+        var parent = this.parent;
+
+        // Itera por ascendentes de alvo até encontrar um que seja o estágio passado
+        do {
+          if( parent instanceof stageConstructor ) return parent;
+          parent = parent?.parent;
+        }
+        while( parent );
+
+        // Se o estágio não for um ascendente de alvo, retorna falso
+        return false;
       }
 
       // Atribuição de propriedades de 'children'

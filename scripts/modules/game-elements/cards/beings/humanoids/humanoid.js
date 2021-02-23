@@ -354,7 +354,7 @@ Object.defineProperties( Humanoid, {
       let content = humanoid.content;
 
       /// Exibe o cargo do humanoide em formato para renderização
-      content.displayStatus = function ( level ) {
+      content.getDisplayStatus = function ( level ) {
         switch( level ) {
           case 1:
             return this.stats.combativeness.channeling ? 'Noviço' : 'Recruta';

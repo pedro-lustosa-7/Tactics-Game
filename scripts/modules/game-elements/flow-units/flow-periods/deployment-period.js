@@ -31,6 +31,9 @@ Object.defineProperties( DeploymentPeriod, {
       /// Nome
       period.name = 'deployment-period';
 
+      /// Nome para renderização
+      period.displayName = 'Período da Mobilização';
+
       /// Estágios descendentes
       period.children.push(
         new m.FlowParity( { parent: period, parity: 'odd' } ),

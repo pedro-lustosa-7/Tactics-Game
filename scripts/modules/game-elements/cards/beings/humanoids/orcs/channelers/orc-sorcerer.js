@@ -37,7 +37,7 @@ export const OrcSorcerer = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Feiticeiro ${ content.displayStatus( level ) }`;
+  content.title = `Feiticeiro ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

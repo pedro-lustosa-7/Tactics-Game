@@ -31,6 +31,9 @@ Object.defineProperties( ArrangementStep, {
       /// Nome
       step.name = 'arrangement-step';
 
+      /// Nome para renderização
+      step.displayName = 'Etapa da Montagem';
+
       /// Estágios descendentes
       step.children.push(
         new m.SetupTurn( { parent: step } )

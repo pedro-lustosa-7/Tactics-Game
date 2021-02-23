@@ -9,15 +9,34 @@ export const FlowSegment = function ( config ) {
   FlowSegment.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.FlowBlock );
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( config.name && config.displayName );
+    m.oAssert( config.parent instanceof m.FlowBlock );
+  }
 
   // Definição de propriedades pré-superconstrutor
 
   /// Nome
   this.name = config.name;
 
+  /// Nome para renderização
+  this.displayName = config.displayName;
+
   // Superconstrutor
   m.FlowUnit.call( this, config );
+
+  // Definição de propriedades pós-superconstrutor
+
+  /// Estágios descendentes
+  { let parentPeriod = this.getParentStage( m.FlowPeriod );
+
+    if( parentPeriod instanceof m.CombatPeriod ) {
+      this.children.push(
+        new m.FlowParity( { parent: this, parity: 'odd' } ),
+        new m.FlowParity( { parent: this, parity: 'even' } )
+      );
+    }
+  }
 }
 
 /// Propriedades do construtor
@@ -30,11 +49,6 @@ Object.defineProperties( FlowSegment, {
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( segment instanceof FlowSegment );
-
-      // Atribuição de propriedades iniciais
-
-      /// Tipo de unidade do fluxo
-      segment.flowType = 'segment';
     }
   }
 } );

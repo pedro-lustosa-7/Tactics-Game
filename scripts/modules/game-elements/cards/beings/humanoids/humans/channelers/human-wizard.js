@@ -37,7 +37,7 @@ export const HumanWizard = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Mago ${ content.displayStatus( level ) }`;
+  content.title = `Mago ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

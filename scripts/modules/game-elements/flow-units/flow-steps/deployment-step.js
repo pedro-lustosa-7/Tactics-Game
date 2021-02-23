@@ -31,6 +31,9 @@ Object.defineProperties( DeploymentStep, {
       /// Nome
       step.name = 'deployment-step';
 
+      /// Nome para renderização
+      step.displayName = 'Etapa da Mobilização';
+
       /// Estágios descendentes
       step.children.push(
         new m.SetupTurn( { parent: step } )

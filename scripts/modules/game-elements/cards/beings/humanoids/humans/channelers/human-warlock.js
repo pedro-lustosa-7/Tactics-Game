@@ -37,7 +37,7 @@ export const HumanWarlock = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Bruxo ${ content.displayStatus( level ) }`;
+  content.title = `Bruxo ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

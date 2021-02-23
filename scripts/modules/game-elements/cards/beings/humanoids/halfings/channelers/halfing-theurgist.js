@@ -37,7 +37,7 @@ export const HalfingTheurgist = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Teurgo ${ content.displayStatus( level ) }`;
+  content.title = `Teurgo ${ content.getDisplayStatus( level ) }`;
 
   //// Tipagem
 

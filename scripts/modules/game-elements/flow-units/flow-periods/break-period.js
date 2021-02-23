@@ -10,7 +10,7 @@ export const BreakPeriod = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( config.name );
+    m.oAssert( config.name && config.displayName );
     m.oAssert( config.parent instanceof m.BattleTurn );
   }
 
@@ -18,6 +18,9 @@ export const BreakPeriod = function ( config ) {
 
   /// Nome
   this.name = `${ config.name }-${ this.name }`;
+
+  /// Nome para renderização
+  this.displayName = config.displayName;
 
   // Superconstrutor
   m.FlowPeriod.call( this, config );
@@ -41,8 +44,8 @@ Object.defineProperties( BreakPeriod, {
 
       /// Estágios descendentes
       period.children.push(
-        new m.FlowBlock( { name: 'traits-block', parent: period, segments: 3 } ),
-        new m.FlowBlock( { name: 'magics-block', parent: period, segments: 20 } )
+        new m.FlowBlock( { name: 'traits-block', displayName: 'Bloco das Características', parent: period, segments: 3 } ),
+        new m.FlowBlock( { name: 'magics-block', displayName: 'Bloco das Magias', parent: period, segments: 20 } )
       )
     }
   }
