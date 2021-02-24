@@ -42,6 +42,15 @@ Object.defineProperties( SetupTurn, {
         // Retorna arranjo com as paridades
         return [ this.children ];
       }
+
+      // Gera as jogadas de um novo turno
+      turn.setMoves = function () {
+        // Identificadores
+        var parities = this.children;
+
+        // Geração das jogadas
+        for( let parity of parities ) parity.children.push( new m.FlowMove( { parent: parity, isRequired: true } ) );
+      }
     }
   }
 } );

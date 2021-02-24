@@ -343,7 +343,7 @@
               Enquanto esta magia estiver ativa, poderás pagar 1 ponto de destino adicional nas delongas de paradas de combate em que o oponente tiver pago 1 ou mais pontos de destino. O ponto de destino extra pode estar separado de outro teu ou não.
             </sentence>
             <sentence>
-              Em adição, na relocação o oponente não poderá suspender cartas suas com O Bufão, e deverá ativá-las primeiro e inadiavelmente, sob o limite corrente de ativação por turno e, se aplicável e não estiveres com O Portão ativo, a ordem que ele desejar.
+              Em adição, na remobilização o oponente não poderá suspender cartas suas com O Bufão, e deverá ativá-las primeiro e inadiavelmente, sob o limite corrente de ativação por turno e, se aplicável e não estiveres com O Portão ativo, a ordem que ele desejar.
             </sentence>
             <break>
             <sentence>
@@ -419,7 +419,7 @@
             </sentence>
             <break>
             <sentence>
-              Seu custo de mana inicial é 14, e decrementa em 5 para cada suspensão do oponente durante a relocação, até um mínimo de 4 de mana.
+              Seu custo de mana inicial é 14, e decrementa em 5 para cada suspensão do oponente durante a remobilização, até um mínimo de 4 de mana.
             </sentence>
           </value>
         </list>
@@ -484,7 +484,7 @@
           </key>
           <value>
             <sentence>
-              Enquanto esta magia estiver ativa, em cada relocação o oponente deverá declarar em sua paridade se quer ativar um reforço seu, desde que isso lhe seja válido. Caso queira, determinarás em seu lugar qual será ativado, exceto caso ele pague 1 ponto de destino logo após a declaração.
+              Enquanto esta magia estiver ativa, em cada remobilização o oponente deverá declarar em sua paridade se quer ativar um reforço seu, desde que isso lhe seja válido. Caso queira, determinarás em seu lugar qual será ativado, exceto caso ele pague 1 ponto de destino logo após a declaração.
             </sentence>
             <sentence>
               Após escolheres o reforço do oponente, ele não poderá recusar sua ativação. Porém, depois de tua escolha, ele ainda decidirá quais equipamentos proverão a criatura, e que casa ela ocupará.
@@ -556,7 +556,7 @@
           </key>
           <value>
             <sentence>
-              Ao fim do combate em que esta magia for ativada, o esquadrão de ambos os jogadores volta a seu repertório, os equipamentos que usavam voltam a seu arsenal, e a relocação do turno é substituída por uma nova etapa de mobilização e, em sequência, uma nova etapa de alocação, a ocorrerem sob as mesmas regras das originais.
+              Ao fim do combate em que esta magia for ativada, o esquadrão de ambos os jogadores volta a seu repertório, os equipamentos que usavam voltam a seu arsenal, e a remobilização do turno é substituída por uma nova etapa de mobilização e, em sequência, uma nova etapa de alocação, a ocorrerem sob as mesmas regras das originais.
             </sentence>
             <sentence>
               Antes das etapas: cartas eliminadas e cartas ativas de duração permanente continuam nesse estado, mas seus efeitos serão desconsiderados durante as etapas; cartas ativas sustentadas ou persistentes são afastadas, e fichas, removidas; as estatísticas e mana das cartas são restaurados a seu valor original, ou tão próximo disso quanto puderem sem que conflitem com efeitos de cartas ativas.

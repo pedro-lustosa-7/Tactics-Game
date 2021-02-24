@@ -42,11 +42,11 @@ Object.defineProperties( FlowParity, {
 
       // Atribuição de propriedades iniciais
 
-      /// Paridade
-      parity.parity = '';
-
       /// Nome
       parity.name = 'parity';
+
+      /// Paridade
+      parity.parity = '';
     }
   }
 } );

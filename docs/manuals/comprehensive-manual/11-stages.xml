@@ -78,9 +78,9 @@
               Durante cada turno os jogadores fazem 1 jogada em sua paridade, pelo que cada um faz 2 antes de outra do próximo jogador.
             </sentence>
             <sentence>
-              Essas jogadas têm por padrão <data name="swap-period-default-play-options-amount">2</data> opções:
+              Essas jogadas têm por padrão <data name="swap-period-default-move-options-amount">2</data> opções:
             </sentence>
-            <list name="swap-period-default-play-options-list">
+            <list name="swap-period-default-move-options-list">
               <item>Marcar uma carta de seu baralho principal e de seu baralho coadjuvante para trocarem de ambiente entre si.</item>
               <item>Encerrar a paridade.</item>
             </list>
@@ -159,9 +159,9 @@
               A jogada do primeiro turno tem apenas 1 opção: ativar seu comandante.
             </sentence>
             <sentence>
-              Nos turnos seguintes, as jogadas têm por padrão <data name="deployment-period-default-play-options-amount">3</data> opções:
+              Nos turnos seguintes, as jogadas têm por padrão <data name="deployment-period-default-move-options-amount">3</data> opções:
             </sentence>
-            <list name="deployment-period-default-play-options-list">
+            <list name="deployment-period-default-move-options-list">
               <item>Ativar um de seus reforços retos.</item>
               <item>Afastar um de seus reforços retos.</item>
               <item>Encerrar a paridade.</item>
@@ -169,7 +169,7 @@
             <sentence>
               Se um vothê ocupar o campo, são incluídas 2 novas opções às jogadas de seu jogador:
             </sentence>
-            <list name="deployment-period-conjuration-play-options-list">
+            <list name="deployment-period-conjuration-move-options-list">
               <item>Ativar um de seus reforços conjuráveis.</item>
               <item>Criar e ativar uma tulpa.</item>
             </list>
@@ -230,16 +230,16 @@
               Durante cada turno os jogadores fazem 1 jogada anteposta em sua paridade, pelo que cada um faz 2 antes de outra do próximo jogador.
             </sentence>
             <sentence>
-              As jogadas têm por padrão <data name="allocation-period-default-play-options-amount">2</data> opções:
+              As jogadas têm por padrão <data name="allocation-period-default-move-options-amount">2</data> opções:
             </sentence>
-            <list name="allocation-period-default-play-options-list">
+            <list name="allocation-period-default-move-options-list">
               <item>Vincular uma carta no arsenal a: uma de suas tropas; um de seus equipamentos ativos.</item>
               <item>Encerrar a paridade.</item>
             </list>
             <sentence>
               Se um canalizador estiver ativo, é incluída 1 nova opção às jogadas de seu jogador:
             </sentence>
-            <list name="allocation-period-magic-play-options-list">
+            <list name="allocation-period-magic-move-options-list">
               <item>Vincular uma magia no grimório a uma de suas cartas.</item>
             </list>
             <sentence>
@@ -289,7 +289,7 @@
             <item>Período do Pré-Combate.</item>
             <item>Período do Combate.</item>
             <item>Período do Pós-Combate.</item>
-            <item>Período da Relocação.</item>
+            <item>Período da Mobilização.</item>
           </list>
           <sentence>
             Adicionalmente, os períodos de <keyword>pré-combate</keyword> e <keyword>pós-combate</keyword> são coletivamente chamados de períodos intersticiais.
@@ -371,19 +371,19 @@
         </topic>
         <topic name="redeployment-period">
           <title>
-            Período da Relocação
+            Período da Mobilização
           </title>
           <description>
             <sentence>
-              No <keyword>período da relocação</keyword> os jogadores ajustam a composição de suas tropas, em paridades e jogadas.
+              No <keyword>período da mobilização</keyword> os jogadores ajustam a composição de suas tropas, em paridades e jogadas.
             </sentence>
             <sentence>
               Cada jogador tem 2 jogadas antepostas optativas globais em sua paridade.
             </sentence>
             <sentence>
-              Essas jogadas têm até <data name="redeployment-period-max-global-play-options-amount">4</data> opções:
+              Essas jogadas têm até <data name="redeployment-period-max-global-move-options-amount">4</data> opções:
             </sentence>
-            <list name="redeployment-period-max-global-play-options-list">
+            <list name="redeployment-period-max-global-move-options-list">
               <item>Reforçar.</item>
               <item>Reequipar &lpar; Alvo: Uma de suas tropas &rpar;.</item>
               <item>Suspender &lpar; Alvo: Uma de suas tropas &rpar;.</item>
@@ -393,9 +393,9 @@
               Se uma opção de jogada global for escolhida, ela não poderá o ser novamente para a outra jogada global da paridade.
             </sentence>
             <sentence>
-              Adicionalmente, para cada canalizador que completou uma ação de conjurar no turno corrente é gerada uma jogada posposta optativa local, com até <data name="redeployment-period-max-conjuration-play-options-amount">2</data> opções:
+              Adicionalmente, para cada canalizador que completou uma ação de conjurar no turno corrente é gerada uma jogada posposta optativa local, com até <data name="redeployment-period-max-conjuration-move-options-amount">2</data> opções:
             </sentence>
-            <list name="redeployment-period-max-conjuration-play-options-list">
+            <list name="redeployment-period-max-conjuration-move-options-list">
               <item>Invocar Alvo &lpar; Agente: O vinculante da jogada; Alvo: O alvo da última ação completa de conjurar do vinculante. &rpar;.</item>
               <item>Invocar Tulpa &lpar; Agente: O vinculante da jogada; Alvo: O alvo da última ação completa de conjurar do vinculante. &rpar;.</item>
             </list>
@@ -403,7 +403,7 @@
               Vinculantes ou alvos de jogadas efetivadas neste período não poderão mais ser vinculantes ou alvos de jogadas posteriores em sua paridade corrente.
             </sentence>
             <sentence>
-              O período da relocação é encerrado ao fim de sua última paridade.
+              O período da mobilização é encerrado ao fim de sua última paridade.
             </sentence>
           </description>
         </topic>

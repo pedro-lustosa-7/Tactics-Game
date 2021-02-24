@@ -5,25 +5,19 @@ Estágios
     Fase da Batalha = Etapa da Batalha
 
     Etapa da Montagem
-      Período da Disposição
-      Período da Troca
-      -- Turno
-      ---- Paridade
-      ------ Jogadas
-      Período da Demarcação
+    -- Turno
+    ---- Paridade
+    ------ Jogadas
 
     Etapa da Mobilização
-      Período da Mobilização
-      -- Turno
-      ---- Paridade
-      ------ Jogadas
-      Período de Ajustes
+    -- Turno
+    ---- Paridade
+    ------ Jogadas
 
     Etapa da Alocação
-      Período da Alocação
-      -- Turno
-      ---- Paridade
-      ------ Jogadas
+    -- Turno
+    ---- Paridade
+    ------ Jogadas
 
     Etapa da Batalha
     -- Turno
@@ -73,8 +67,8 @@ Pilha de Segmentos do Período do Combate
   Segmento 1
 
 Pilha de Paridades do Período do Combate
-  Estágio Par
   Estágio Ímpar
+  Estágio Par  
 
 Pilha de Jogadas do Período do Combate
   Jogada 1
@@ -83,3 +77,9 @@ Pilha de Jogadas do Período do Combate
 
 Jogada 1 -------------------------- Jogada 2
             Espaço de Intermissão
+
+move.options
+move.expireTime
+move.isRequired
+move.isLocal
+

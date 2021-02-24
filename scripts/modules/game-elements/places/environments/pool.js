@@ -92,7 +92,7 @@ Object.defineProperties( Pool, {
       /// Reserva
       pool.reserve = undefined;
 
-      /// Coloca carta em ambiente
+      /// Coloca carta em seu ambiente
       pool.put = function ( card ) {
         // Identificadores
         var environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
@@ -109,7 +109,7 @@ Object.defineProperties( Pool, {
           if( slot.card && slot.card != card ) continue;
 
           // Retira carta do ambiente em que estiver, se aplicável
-          if( !m.gameWindow.currentMatch.environments.field.withdraw( card ) ) this.withdraw( card, true );
+          if( !m.gameWindow.currentMatch.environments.field.remove( card ) ) this.remove( card, true );
 
           // Adapta o tamanho da carta para o da casa
           for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
@@ -134,8 +134,8 @@ Object.defineProperties( Pool, {
         return false;
       };
 
-      /// Retira carta de ambiente
-      pool.withdraw = function ( card, resetSlot = false ) {
+      /// Remove carta de seu ambiente
+      pool.remove = function ( card, resetSlot = false ) {
         // Identificadores
         var cardEnvironment = card.getParentPlace( m.Environment ),
             poolGridCards = [ m.Table, m.Reserve ].some( environment => cardEnvironment instanceof environment ) ? cardEnvironment.grid.cards : null;
@@ -168,7 +168,7 @@ Object.defineProperties( Pool, {
         return card;
       };
 
-      /// Remove e desrelaciona todas as cartas em ambiente do rol
+      /// Remove e alheia todas as cartas em ambientes do rol
       pool.clear = function ( ...environmentsName ) {
         // Identificadores
         var [ environmentsName, removedCards ] = [ environmentsName.length ? environmentsName : [ 'table', 'reserve' ], [] ];
@@ -185,7 +185,7 @@ Object.defineProperties( Pool, {
             if( !slot.card ) continue;
 
             // Alheia carta e a adiciona à lista de cartas removidas
-            removedCards.push( slot.card.activity == 'unlinked' ? this.withdraw( slot.card, true ) : slot.card.unlink() );
+            removedCards.push( slot.card.activity == 'unlinked' ? this.remove( slot.card, true ) : slot.card.unlink() );
           }
         }
 

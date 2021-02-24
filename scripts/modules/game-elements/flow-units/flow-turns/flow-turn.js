@@ -22,11 +22,11 @@ Object.defineProperties( FlowTurn, {
 
       // Atribuição de propriedades iniciais
 
-      /// Contador de turnos
-      turn.counter = 1;
-
       /// Nome para renderização
       turn.displayName = 'Turno 1';
+
+      /// Contador de turnos
+      turn.counter = 1;
 
       /// Prepara novo turno
       turn.setNewTurn = function () {
@@ -44,6 +44,33 @@ Object.defineProperties( FlowTurn, {
 
         // Redefine estágio descendente ativo do turno
         this.children.active = this.children[0];
+
+        // Se turno for da fase do preparo, gera suas jogadas
+        if( this instanceof m.SetupTurn ) this.setMoves();
+
+        // Retorna turno
+        return this;
+      }
+
+      /// Redefine contador do turno
+      turn.reset = function () {
+        // Se contador for um número par, redefine ordem das paridades
+        if( this.counter % 2 == 0 ) {
+          // Captura paridades do turno
+          let paritiesArray = this.getParities();
+
+          // Alterna posição de todas as paridades do turno
+          for( let parities of paritiesArray ) parities.push( parities.shift() );
+        }
+
+        // Redefine contador para 1
+        this.counter = 1;
+
+        // Ajusta nome para renderização
+        this.displayName = `Turno ${ this.counter }`;
+
+        // Retorna turno
+        return this;
       }
     }
   }

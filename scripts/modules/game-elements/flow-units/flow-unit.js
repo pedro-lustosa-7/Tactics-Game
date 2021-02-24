@@ -56,6 +56,9 @@ Object.defineProperties( FlowUnit, {
         // Sinaliza que estágio foi iniciado
         this.emit( `stage-start` );
 
+        // Se estágio for um turno da fase do preparo, gera suas jogadas
+        if( this instanceof m.SetupTurn ) this.setMoves();
+
         // Ativa primeiro de seus estágios descendentes, se aplicável
         if( this.children.length ) this.children.active = this.children[0].start();
 
@@ -115,6 +118,12 @@ Object.defineProperties( FlowUnit, {
 
         // Sinaliza que estágio foi finalizado
         this.emit( `stage-end` );
+
+        // Se estágio for um turno, redefine-o
+        if( this instanceof m.FlowTurn ) this.reset()
+
+        // Se estágio for uma jogada, remove-a
+        else if( this instanceof m.FlowMove ) this.remove();
 
         // Retorna estágio
         return this;

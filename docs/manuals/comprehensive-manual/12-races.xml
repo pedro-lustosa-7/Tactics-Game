@@ -315,17 +315,17 @@
                     </title>
                     <description>
                       <list name="human-traits-list">
-                        <set name="reactive-redeployment-set">
-                          <key name="reactive-redeployment">
-                            Relocação Reativa
+                        <set name="adaptative-deployment-set">
+                          <key name="adaptative-deployment">
+                            Mobilização Adaptativa
                           </key>
                           <value>
                             <paragraph>
                               <sentence>
-                                No período da mobilização, se houver 1 ou mais humanos válidos 1 jogada optativa global posposta é gerada no início da paridade de seu jogador, com <data name="reactive-redeployment-play-options-amount">1</data> opção:
+                                No período da mobilização, se houver 1 ou mais humanos válidos 1 jogada optativa global posposta é gerada no início da paridade de seu jogador, com <data name="adaptative-deployment-move-options-amount">1</data> opção:
                               </sentence>
                             </paragraph>
-                            <list name="reactive-redeployment-play-options-list">
+                            <list name="adaptative-deployment-move-options-list">
                               <item>
                                 <sentence>
                                   Realocar &lpar;Alvo 1: Humano Válido&lsqb;; Alvo 2: Humano Válido&rsqb;&rpar;.
@@ -337,7 +337,7 @@
                                 Para que um humano seja válido, é necessário que estas condições sejam atendidas:
                               </sentence>
                             </paragraph>
-                            <list name="reactive-redeployment-eligibility-conditions-list">
+                            <list name="adaptative-deployment-eligibility-conditions-list">
                               <item>
                                 <sentence>
                                   O humano deve estar ativo.
@@ -368,10 +368,10 @@
                           <value>
                             <paragraph>
                               <sentence>
-                                No período da relocação, é gerada, em cada início de paridade, 1 jogada optativa local posposta para cada humano ativo do jogador da paridade.
+                                No período da mobilização, é gerada, em cada início de paridade, 1 jogada optativa local posposta para cada humano ativo do jogador da paridade.
                               </sentence>
                               <sentence>
-                                Essas jogadas têm apenas <data name="readiness-to-re-equip-play-options-amount">1</data> opção: <quote>reequipar</quote>, em que <param>Alvo</param> é o vinculante da jogada.
+                                Essas jogadas têm apenas <data name="readiness-to-re-equip-move-options-amount">1</data> opção: <quote>reequipar</quote>, em que <param>Alvo</param> é o vinculante da jogada.
                               </sentence>
                             </paragraph>
                           </value>
@@ -559,7 +559,7 @@
                               </item>
                               <item>
                                 <sentence>
-                                  Se recebida no período da relocação, ao fim desse período.
+                                  Se recebida no período da mobilização, ao fim desse período.
                                 </sentence>
                               </item>
                             </list>
@@ -753,10 +753,10 @@
                           <value>
                             <paragraph>
                               <sentence>
-                                Se um elfo não esgotado for alvo de uma magia, imediatamente antes de ela o afetar ele recebe uma jogada optativa posposta, com <data name="antimagic-veil-play-options-amount">1</data> opção:
+                                Se um elfo não esgotado for alvo de uma magia, imediatamente antes de ela o afetar ele recebe uma jogada optativa posposta, com <data name="antimagic-veil-move-options-amount">1</data> opção:
                               </sentence>
                             </paragraph>
-                            <list name="antimagic-veil-play-options-list">
+                            <list name="antimagic-veil-move-options-list">
                               <item>
                                 <sentence>
                                   Anular efeito mágico &lpar;Magia: Efeito mágico direcionado ao elfo; Alvo: Elfo alvo do efeito mágico&rpar;.

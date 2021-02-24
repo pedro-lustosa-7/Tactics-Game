@@ -301,7 +301,7 @@
           </paragraph>
         </description>
       </topic>
-      <topic name="plays">
+      <topic name="moves">
         <title>
           Jogadas
         </title>
@@ -330,7 +330,7 @@
               Estágios de jogadas se classificam:
             </sentence>
           </paragraph>
-          <list name="play-stages-classifications-list">
+          <list name="move-stages-classifications-list">
             <item>
               <sentence>
                 Quanto à seletividade: em <keyword>seletivos</keyword> se conterem mais de 1 opção; do contrário, em <keyword>lineares</keyword>.
@@ -355,12 +355,12 @@
                   A transitividade de estágios é subclassificada em:
                 </sentence>
               </paragraph>
-              <list name="play-stages-classifications-by-transitivity-list">
+              <list name="move-stages-classifications-by-transitivity-list">
                 <item>
                   <sentence>
                     Para estágios transitivos:
                   </sentence>
-                  <list name="transitives-play-stages-classifications-list">
+                  <list name="transitives-move-stages-classifications-list">
                     <item>
                       <sentence>
                         <keyword>Perfeita</keyword> se o prazo de efetivação de seu estágio se encerrar na próxima instância do palco do fluxo em que ele foi gerado, exatamente ao início do palco da jogada de lá que corresponder ao que foi originalmente designado.
@@ -377,7 +377,7 @@
                   <sentence>
                     Para estágios intransitivos:
                   </sentence>
-                  <list name="intransitives-play-stages-classifications-list">
+                  <list name="intransitives-move-stages-classifications-list">
                     <item>
                       <sentence>
                         <keyword>Perfeita</keyword> se o encerramento do prazo de efetivação de seu estágio coincidir com o do palco do fluxo que o gerou.
@@ -398,7 +398,7 @@
               <sentence>
                 Quanto à nomeação, em alfabéticos, em que seu nome próprio é determinado sob este processo:
               </sentence>
-              <list name="play-stages-naming-process-list">
+              <list name="move-stages-naming-process-list">
                 <item>
                   <paragraph>
                     <sentence>

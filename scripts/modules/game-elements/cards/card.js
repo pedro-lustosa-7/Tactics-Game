@@ -242,7 +242,7 @@ Object.defineProperties( Card, {
         if( !this.isEmbedded ) this.deck.cards[ this.activity ]?.splice( this.deck.cards[ this.activity ].indexOf( this ), 1 );
 
         // Se carta estiver em seu rol, retira-a de lá
-        if( card.slot ) card.deck.owner.pool.withdraw( card, true );
+        if( card.slot ) card.deck.owner.pool.remove( card, true );
 
         // Alheia carta
         this.activity = 'unlinked';

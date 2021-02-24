@@ -332,6 +332,9 @@ export { FlowSegment } from './modules/game-elements/flow-units/flow-segments/fl
 ///// Paridades
 export { FlowParity } from './modules/game-elements/flow-units/flow-parities/flow-parity.js';
 
+///// Jogadas
+export { FlowMove } from './modules/game-elements/flow-units/flow-moves/flow-move.js';
+
 //// Misturas
 
 ///// Propriedades

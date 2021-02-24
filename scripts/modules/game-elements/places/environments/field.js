@@ -131,7 +131,7 @@ Object.defineProperties( Field, {
         if( slot.card ) return false;
 
         // Retira carta do ambiente em que estiver, se aplicável
-        if( !this.withdraw( card ) ) card.deck.owner.pool.withdraw( card );
+        if( !this.remove( card ) ) card.deck.owner.pool.remove( card );
 
         // Adapta o tamanho da carta para o da casa
         for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
@@ -152,8 +152,8 @@ Object.defineProperties( Field, {
         return slot.addChild( card );
       };
 
-      /// Retira carta do ambiente
-      field.withdraw = function ( card ) {
+      /// Remove carta do ambiente
+      field.remove = function ( card ) {
         // Identificadores
         var fieldGridCards = this.grids[ card.deck.owner.parity ].cards;
 
