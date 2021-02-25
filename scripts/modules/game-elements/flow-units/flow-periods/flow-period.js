@@ -19,6 +19,11 @@ Object.defineProperties( FlowPeriod, {
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( period instanceof FlowPeriod );
+
+      // Atribuição de propriedades iniciais
+
+      /// Tipo de fluxo
+      period.flowType = 'period';
     }
   }
 } );

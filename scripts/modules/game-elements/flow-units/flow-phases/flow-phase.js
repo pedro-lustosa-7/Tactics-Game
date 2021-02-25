@@ -19,6 +19,11 @@ Object.defineProperties( FlowPhase, {
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( phase instanceof FlowPhase );
+
+      // Atribuição de propriedades iniciais
+
+      /// Tipo de fluxo
+      phase.flowType = 'phase';
     }
   }
 } );

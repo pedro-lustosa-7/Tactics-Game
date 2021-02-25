@@ -41,6 +41,11 @@ Object.defineProperties( FlowBlock, {
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( block instanceof FlowBlock );
+
+      // Atribuição de propriedades iniciais
+
+      /// Tipo de fluxo
+      block.flowType = 'block';
     }
   }
 } );

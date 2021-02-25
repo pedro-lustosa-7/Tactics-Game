@@ -25,6 +25,9 @@ Object.defineProperties( FlowTurn, {
       /// Nome para renderização
       turn.displayName = 'Turno 1';
 
+      /// Tipo de fluxo
+      turn.flowType = 'turn';
+
       /// Contador de turnos
       turn.counter = 1;
 
@@ -45,8 +48,11 @@ Object.defineProperties( FlowTurn, {
         // Redefine estágio descendente ativo do turno
         this.children.active = this.children[0];
 
-        // Se turno for da fase do preparo, gera suas jogadas
-        if( this instanceof m.SetupTurn ) this.setMoves();
+        // Se turno for um palco do fluxo, controla suas jogadas
+        if( this.isFlowStaging ) {
+          this.unsetMoves();
+          this.setMoves();
+        }
 
         // Retorna turno
         return this;
@@ -54,6 +60,9 @@ Object.defineProperties( FlowTurn, {
 
       /// Redefine contador do turno
       turn.reset = function () {
+        // Se turno for um palco do fluxo, remove suas jogadas
+        if( this.isFlowStaging ) this.unsetMoves();
+
         // Se contador for um número par, redefine ordem das paridades
         if( this.counter % 2 == 0 ) {
           // Captura paridades do turno

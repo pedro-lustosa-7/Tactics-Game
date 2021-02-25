@@ -49,6 +49,11 @@ Object.defineProperties( FlowSegment, {
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( segment instanceof FlowSegment );
+
+      // Atribuição de propriedades iniciais
+
+      /// Tipo de fluxo
+      segment.flowType = 'segment';
     }
   }
 } );

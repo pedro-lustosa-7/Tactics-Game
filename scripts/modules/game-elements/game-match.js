@@ -158,7 +158,20 @@ Object.defineProperties( GameMatch, {
       // Atribuição de propriedades de 'flow'
       let flow = match.flow;
 
+      /// Rodada da partida
       flow.round = new m.FlowRound();
+
+      /// Lista de jogadas no palco do fluxo atual
+      flow.moves = [];
+
+      // Atribuição de propriedades de 'flow.moves'
+      let moves = flow.moves;
+
+      /// Jogadas do jogador ímpar
+      moves.odd = [];
+
+      /// Jogadas do jogador par
+      moves.even = [];
     }
   }
 } );

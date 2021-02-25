@@ -6,7 +6,7 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const FlowUnit = function ( config ) {
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( this.name && this.displayName );
+  if( m.gameWindow.developmentEnv ) m.oAssert( this.name && this.displayName && this.flowType );
 
   // Definição de propriedades pré-superconstrutor
 
@@ -33,6 +33,9 @@ Object.defineProperties( FlowUnit, {
       /// Nome para renderização
       flowUnit.displayName = '';
 
+      /// Tipo de fluxo
+      flowUnit.flowType = '';
+
       /// Estágio ascendente
       flowUnit.parent = null;
 
@@ -42,6 +45,9 @@ Object.defineProperties( FlowUnit, {
       /// Indica se estágio está atualmente ativo
       flowUnit.isActive = false;
 
+      /// Indica se estágio é um palco do fluxo
+      flowUnit.isFlowStaging = false;
+
       /// Ativa estágio
       flowUnit.start = function () {
         // Não executa função se estágio já estiver ativo
@@ -50,14 +56,23 @@ Object.defineProperties( FlowUnit, {
         // Apenas executa função se estágio não tiver ascendente, ou se este estiver ativo
         if( this.parent && !this.parent.isActive ) return false;
 
+        // Apenas executa função se estágio pertencer à partida atual
+        if( ![ this, this.getParentStage( m.FlowRound ) ].includes( m.gameWindow.currentMatch?.flow.round ) ) return false;
+
         // Ativa estágio
         this.isActive = true;
 
         // Sinaliza que estágio foi iniciado
         this.emit( `stage-start` );
 
-        // Se estágio for um turno da fase do preparo, gera suas jogadas
-        if( this instanceof m.SetupTurn ) this.setMoves();
+        // Se estágio for um palco do fluxo, gera suas jogadas
+        if( this.isFlowStaging ) this.setMoves();
+
+        // Na partida, atualiza unidade de fluxo correspondente ao estágio
+        m.gameWindow.currentMatch.flow[ this.flowType ] = this;
+
+        // Se estágio for uma jogada, indica que já é jogável
+        if( this instanceof m.FlowMove ) this.isDoable = true;
 
         // Ativa primeiro de seus estágios descendentes, se aplicável
         if( this.children.length ) this.children.active = this.children[0].start();
@@ -122,8 +137,8 @@ Object.defineProperties( FlowUnit, {
         // Se estágio for um turno, redefine-o
         if( this instanceof m.FlowTurn ) this.reset()
 
-        // Se estágio for uma jogada, remove-a
-        else if( this instanceof m.FlowMove ) this.remove();
+        // Se estágio for uma jogada não feita, indica que está adiada
+        else if( this instanceof m.FlowMove && !this.isDone ) this.isPostponed = true;
 
         // Retorna estágio
         return this;

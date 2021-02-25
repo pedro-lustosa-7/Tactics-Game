@@ -33,7 +33,7 @@ Object.defineProperties( attacher, {
 
       return !this.attachments[ attachmentType ].includes( attachment ) ? this.attachments[ attachmentType ].push( attachment ) : false;
     },
-    enumerable: true
+    writable: true, enumerable: true
   },
   // Desvincula 'attachment' de alvo
   detach: {
@@ -49,6 +49,6 @@ Object.defineProperties( attacher, {
 
       return this.attachments[ attachmentType ].splice( targetIndex, 1 );
     },
-    enumerable: true
+    writable: true, enumerable: true
   }
 } );

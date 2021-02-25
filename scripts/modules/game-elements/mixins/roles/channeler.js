@@ -13,14 +13,14 @@ Object.defineProperties( channeler, {
     value: {
       metoth: 0, enoth: 0, powth: 0, voth: 0, faoth: 0
     },
-    enumerable: true
+    writable: true, enumerable: true
   },
   // Mana
   mana: {
     value: {
       base: {}, current: {}
     },
-    enumerable: true
+    writable: true, enumerable: true
   },
   // Define configurações iniciais de canalizadores
   init: {
@@ -36,6 +36,6 @@ Object.defineProperties( channeler, {
 
       mana.base.total = mana.current.total = totalMana;
     },
-    enumerable: true
+    writable: true, enumerable: true
   }
 } );

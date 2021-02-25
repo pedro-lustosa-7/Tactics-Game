@@ -45,6 +45,9 @@ Object.defineProperties( FlowParity, {
       /// Nome
       parity.name = 'parity';
 
+      /// Tipo de fluxo
+      parity.flowType = 'parity';
+
       /// Paridade
       parity.parity = '';
     }

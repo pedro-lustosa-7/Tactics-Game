@@ -47,15 +47,6 @@ export const Field = function ( config ) {
     // Inseri grade no campo
     this.addChild( grids[ parity ] );
   }
-
-  /// Divisória
-
-  //// Geração
-  var boundary = this.boundary = new PIXI.Rectangle( 0, 0, grids.odd.width, grids.odd.height / 2 );
-
-  //// Posicionamento
-  boundary.x = this.width * .5 - boundary.width * .5;
-  boundary.y = this.height * .5 - boundary.height * .5;
 }
 
 /// Propriedades do construtor
@@ -112,9 +103,6 @@ Object.defineProperties( Field, {
 
       /// Grades
       field.grids = {};
-
-      /// Divisória
-      field.boundary = undefined;
 
       /// Coloca carta em dada casa do ambiente
       field.put = function ( card, slotName ) {

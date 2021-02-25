@@ -31,6 +31,9 @@ Object.defineProperties( SetupTurn, {
       /// Nome
       turn.name = 'setup-turn';
 
+      /// Indica que turno é um palco do fluxo
+      turn.isFlowStaging = true;
+
       /// Estágios descendentes
       turn.children.push(
         new m.FlowParity( { parent: turn, parity: 'odd' } ),
@@ -46,10 +49,39 @@ Object.defineProperties( SetupTurn, {
       // Gera as jogadas de um novo turno
       turn.setMoves = function () {
         // Identificadores
-        var parities = this.children;
+        var [ parities, gameFlow ] = [ this.children, m.gameWindow.currentMatch.flow ];
 
-        // Geração das jogadas
-        for( let parity of parities ) parity.children.push( new m.FlowMove( { parent: parity, isRequired: true } ) );
+        // Geração e captura das jogadas
+        for( let parity of parities ) {
+          let move = new m.FlowMove( { parent: parity, owner: m.gameWindow.currentMatch.players[ parity.parity ], isRequired: true } );
+
+          // Inseri jogada em sua paridade
+          parity.children.push( move );
+
+          // Inseri jogada na lista de jogadas do palco
+          gameFlow.moves.push( move );
+
+          // Inseri jogada na lista de jogadas de seu jogador
+          gameFlow.moves[ parity.parity ].push( move );
+        }
+      }
+
+      // Remove as jogadas de um turno concluído
+      turn.unsetMoves = function () {
+        // Identificadores
+        var [ parities, gameFlow ] = [ this.children, m.gameWindow.currentMatch.flow ];
+
+        // Remove jogadas de suas relações
+        for( let parity of parities ) {
+          // Remove jogadas de seu ascendente
+          while( parity.children.length ) parity.children.shift();
+
+          // Remove jogadas da lista de jogadas do palco
+          while( gameFlow.moves.length ) gameFlow.moves.shift();
+
+          // Remove jogadas da lista de jogadas de seu jogador
+          while( gameFlow.moves[ parity.parity ].length ) gameFlow.moves[ parity.parity ].shift();
+        }
       }
     }
   }

@@ -19,8 +19,8 @@ export const FlowMove = function ( config ) {
 
   // Definição de propriedades pós-superconstrutor
 
-  /// Obrigatoriedade
-  this.isRequired = config.isRequired || this.isRequired;
+  /// Dono, obrigatoriedade
+  for( let property of [ 'owner', 'isRequired' ] ) this[ property ] = config[ property ] || this[ property ];
 }
 
 /// Propriedades do construtor
@@ -42,26 +42,32 @@ Object.defineProperties( FlowMove, {
       /// Nome para renderização
       move.displayName = 'Jogada';
 
+      /// Tipo de fluxo
+      move.flowType = 'move';
+
+      /// Dono
+      move.owner = null;
+
       /// Opções
       move.options = [];
 
       /// Indica se jogada é obrigatória
       move.isRequired = false;
 
+      /// Indica se jogada pode ser feita
+      move.isDoable = false;
+
       /// Indica se jogada foi feita
       move.isDone = false;
 
+      /// Indica se jogada está adiantada
+      move.isPreponed = false;
+
+      /// Indica se jogada está adiada
+      move.isPostponed = false;
+
       /// Vinculatividade
       Object.oAssign( move, m.attacher );
-
-      /// Remove jogada
-      move.remove = function () {
-        // Identificadores
-        var parentMoves = this.parent.children;
-
-        // Retira si mesmo da lista de jogadas do estágio ascendente
-        parentMoves.splice( parentMoves.indexOf( this ), 1 );
-      }
     }
   }
 } );
