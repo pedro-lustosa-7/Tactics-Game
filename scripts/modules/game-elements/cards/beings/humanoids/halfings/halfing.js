@@ -56,14 +56,23 @@ Object.defineProperties( Halfing, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( halfing instanceof Halfing );
 
+      // Atribuição de propriedades de 'content'
+      let content = halfing.content;
+
+      /// Nome da raça para renderização
+      content.displayRace = 'Halfing';
+
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = halfing.content.typeset;
+      let typeset = content.typeset;
 
       /// Raça
       typeset.race = 'halfing';
 
+      /// Tamanho
+      typeset.size = 'small';
+
       // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = halfing.content.stats.attributes;
+      let attributes = content.stats.attributes;
 
       /// Atributos
       attributes.current.health = 18;
@@ -73,7 +82,7 @@ Object.defineProperties( Halfing, {
       attributes.current.will = 4;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      halfing.content.stats.effectivity.natural.current = {
+      content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
           name: 'unarmed',

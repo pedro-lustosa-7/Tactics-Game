@@ -23,11 +23,11 @@ Object.defineProperties( Rondache, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;
 
-      /// Empunhadura
-      typeset.wielding = 'one-handed';
-
       /// Peso
       typeset.weight = 'medium';
+
+      /// Empunhadura
+      typeset.wielding = 'one-handed';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = typeset.role;

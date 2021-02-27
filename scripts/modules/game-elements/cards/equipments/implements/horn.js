@@ -54,8 +54,11 @@ Object.defineProperties( Horn, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Empunhadura
-      typeset.wielding = 'one-handed';
+      /// Vinculamento
+      typeset.attachability = [ m.Humanoid ];
+
+      /// Uso
+      typeset.usage = 'dynamic';
 
       /// Peso
       typeset.weight = 'light';
@@ -63,11 +66,8 @@ Object.defineProperties( Horn, {
       /// Condição
       typeset.status = 'normal';
 
-      /// Vinculamento
-      typeset.attachability = [ m.Humanoid ];
-
-      /// Uso
-      typeset.usage = 'dynamic';
+      /// Empunhadura
+      typeset.wielding = 'one-handed';
     }
   }
 } );

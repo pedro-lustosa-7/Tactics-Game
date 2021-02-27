@@ -185,23 +185,29 @@ Object.defineProperties( Weapon, {
         return this.attacher.hands.release( this );
       }
 
+      // Atribuição de propriedades de 'content'
+      let content = weapon.content;
+
+      /// Equipagem do equipamento para renderização
+      content.displayEquipage = 'Arma';
+
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
-
-      /// Função
-      typeset.role = {};
-
-      /// Empunhadura
-      typeset.wielding = '';
-
-      /// Equipagem
-      typeset.equipage = 'weapon';
+      let typeset = content.typeset;
 
       /// Vinculamento
       typeset.attachability = [ m.Humanoid ];
 
       /// Uso
       typeset.usage = 'dynamic';
+
+      /// Equipagem
+      typeset.equipage = 'weapon';
+
+      /// Função
+      typeset.role = {};
+
+      /// Empunhadura
+      typeset.wielding = '';
     }
   }
 } );

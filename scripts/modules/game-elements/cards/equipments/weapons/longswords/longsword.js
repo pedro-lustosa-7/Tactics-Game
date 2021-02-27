@@ -23,11 +23,11 @@ Object.defineProperties( Longsword, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;
 
-      /// Empunhadura
-      typeset.wielding = 'two-handed';
-
       /// Peso
       typeset.weight = 'light';
+
+      /// Empunhadura
+      typeset.wielding = 'two-handed';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = typeset.role;

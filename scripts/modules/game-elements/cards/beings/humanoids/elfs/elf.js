@@ -57,14 +57,23 @@ Object.defineProperties( Elf, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( elf instanceof Elf );
 
+      // Atribuição de propriedades de 'content'
+      let content = elf.content;
+
+      /// Nome da raça para renderização
+      content.displayRace = 'Elfo';
+
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = elf.content.typeset;
+      let typeset = content.typeset;
 
       /// Raça
       typeset.race = 'elf';
 
+      /// Tamanho
+      typeset.size = 'medium';
+
       // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = elf.content.stats.attributes;
+      let attributes = content.stats.attributes;
 
       /// Atributos
       attributes.current.health = 32;
@@ -74,7 +83,7 @@ Object.defineProperties( Elf, {
       attributes.current.will = 10;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      elf.content.stats.effectivity.natural.current = {
+      content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
           name: 'unarmed',

@@ -10,6 +10,7 @@ export const Equipment = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
+    m.oAssert( content.displayEquipage );
     m.oAssert( [ 'weapon', 'garment', 'implement' ].includes( typeset.equipage ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
     m.oAssert( [ 'normal', 'masterpiece', 'magical', 'artifact' ].includes( typeset.status ) );
@@ -20,7 +21,7 @@ export const Equipment = function ( config ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = content.getDisplayEquipage();
+  content.subtitle = content.displayEquipage;
 
   //// Tipagem
 
@@ -68,32 +69,11 @@ Object.defineProperties( Equipment, {
       // Atribuição de propriedades de 'content'
       let content = equipment.content;
 
-      /// Exibe equipagem do equipamento em formato para renderização
-      content.getDisplayEquipage = function () {
-        switch( this.typeset.equipage ) {
-          case 'weapon':
-            return 'Arma';
-          case 'garment':
-            return 'Traje';
-          case 'implement':
-            return 'Apetrecho';
-        }
-      }
+      /// Equipagem do equipamento para renderização
+      content.displayEquipage = '';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
-
-      /// Equipagem
-      typeset.equipage = '';
-
-      /// Tamanho
-      typeset.size = null;
-
-      /// Peso
-      typeset.weight = '';
-
-      /// Condição
-      typeset.status = '';
 
       /// Ambiente
       typeset.environment = 'physical';
@@ -111,6 +91,18 @@ Object.defineProperties( Equipment, {
             return 'unique';
         }
       };
+
+      /// Equipagem
+      typeset.equipage = '';
+
+      /// Tamanho
+      typeset.size = null;
+
+      /// Peso
+      typeset.weight = '';
+
+      /// Condição
+      typeset.status = '';
 
       // Atribuição de propriedades de 'content.stats'
       let stats = content.stats;

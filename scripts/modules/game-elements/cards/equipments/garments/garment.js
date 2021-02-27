@@ -102,17 +102,23 @@ Object.defineProperties( Garment, {
         return this;
       }
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = garment.content.typeset;
+      // Atribuição de propriedades de 'content'
+      let content = garment.content;
 
-      /// Equipagem
-      typeset.equipage = 'garment';
+      /// Equipagem do equipamento para renderização
+      content.displayEquipage = 'Traje';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
 
       /// Vinculamento
       typeset.attachability = [ m.Humanoid ];
 
       /// Uso
       typeset.usage = 'static';
+
+      /// Equipagem
+      typeset.equipage = 'garment';
     }
   }
 } );

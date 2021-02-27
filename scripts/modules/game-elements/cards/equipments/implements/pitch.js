@@ -43,8 +43,11 @@ Object.defineProperties( Pitch, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Empunhadura
-      typeset.wielding = 'no-handed';
+      /// Vinculamento
+      typeset.attachability = [ m.Shortbow, m.Longbow, m.Crossbow ];
+
+      /// Uso
+      typeset.usage = 'dynamic';
 
       /// Peso
       typeset.weight = 'light';
@@ -52,11 +55,8 @@ Object.defineProperties( Pitch, {
       /// Condição
       typeset.status = 'normal';
 
-      /// Vinculamento
-      typeset.attachability = [ m.Shortbow, m.Longbow, m.Crossbow ];
-
-      /// Uso
-      typeset.usage = 'dynamic';
+      /// Empunhadura
+      typeset.wielding = 'no-handed';
     }
   }
 } );

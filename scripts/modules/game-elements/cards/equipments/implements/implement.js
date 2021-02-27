@@ -65,14 +65,20 @@ Object.defineProperties( Implement, {
         return attacher.hands.release( this );
       }
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = implement.content.typeset;
+      // Atribuição de propriedades de 'content'
+      let content = implement.content;
 
-      /// Empunhadura
-      typeset.wielding = '';
+      /// Equipagem do equipamento para renderização
+      content.displayEquipage = 'Apetrecho';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
 
       /// Equipagem
       typeset.equipage = 'implement';
+
+      /// Empunhadura
+      typeset.wielding = '';
     }
   }
 } );

@@ -58,14 +58,23 @@ Object.defineProperties( Orc, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( orc instanceof Orc );
 
+      // Atribuição de propriedades de 'content'
+      let content = orc.content;
+
+      /// Nome da raça para renderização
+      content.displayRace = 'Orque';
+
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = orc.content.typeset;
+      let typeset = content.typeset;
 
       /// Raça
       typeset.race = 'orc';
 
+      /// Tamanho
+      typeset.size = 'medium';
+
       // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = orc.content.stats.attributes;
+      let attributes = content.stats.attributes;
 
       /// Atributos
       attributes.current.health = 42;
@@ -75,7 +84,7 @@ Object.defineProperties( Orc, {
       attributes.current.will = 4;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      orc.content.stats.effectivity.natural.current = {
+      content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
           name: 'unarmed',

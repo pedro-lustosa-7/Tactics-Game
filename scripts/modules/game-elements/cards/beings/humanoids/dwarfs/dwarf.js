@@ -56,14 +56,23 @@ Object.defineProperties( Dwarf, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( dwarf instanceof Dwarf );
 
+      // Atribuição de propriedades de 'content'
+      let content = dwarf.content;
+
+      /// Nome da raça para renderização
+      content.displayRace = 'Anão';
+
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = dwarf.content.typeset;
+      let typeset = content.typeset;
 
       /// Raça
       typeset.race = 'dwarf';
 
+      /// Tamanho
+      typeset.size = 'medium';
+
       // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = dwarf.content.stats.attributes;
+      let attributes = content.stats.attributes;
 
       attributes.current.health = 40;
       attributes.current.initiative = 4;
@@ -72,7 +81,7 @@ Object.defineProperties( Dwarf, {
       attributes.current.will = 7;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      dwarf.content.stats.effectivity.natural.current = {
+      content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
           name: 'unarmed',

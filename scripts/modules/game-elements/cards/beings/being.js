@@ -10,12 +10,10 @@ export const Being = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert(
-      [ 'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre',
-        'spirit', 'demon', 'angel', 'tulpa',
-        'beast', 'construct', 'undead', 'elemental'
-      ].includes( typeset.race )
-    );
+    m.oAssert( content.displayRace );
+    m.oAssert( [
+      'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre', 'beast', 'construct', 'undead', 'elemental', 'spirit', 'demon', 'angel', 'tulpa'
+    ].includes( typeset.race ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -23,11 +21,10 @@ export const Being = function ( config ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = content.getDisplayRace();
+  content.subtitle = content.displayRace;
 
   //// Tipagem
-  for( let keyName of [ 'environment', 'size', 'rarity' ] )
-    if( typeof typeset[ keyName ] == 'function' ) typeset[ keyName ] = typeset[ keyName ]( this );
+  for( let keyName of [ 'environment', 'rarity' ] ) typeset[ keyName ] = typeset[ keyName ]( this );
 
   //// Estatísticas
   { let effectivity = stats.effectivity;
@@ -64,61 +61,11 @@ Object.defineProperties( Being, {
       // Atribuição de propriedades de 'content'
       let content = being.content;
 
-      /// Exibe raça do ente em formato para renderização
-      content.getDisplayRace = function () {
-        switch( this.typeset.race ) {
-          case 'human':
-            return 'Humano';
-          case 'orc':
-            return 'Orque';
-          case 'elf':
-            return 'Elfo';
-          case 'dwarf':
-            return 'Anão';
-          case 'halfing':
-            return 'Halfing';
-          case 'gnome':
-            return 'Gnomo';
-          case 'goblin':
-            return 'Goblin';
-          case 'ogre':
-            return 'Ogro';
-          case 'spirit':
-            return 'Espírito';
-          case 'angel':
-            return 'Anjo';
-          case 'demon':
-            return 'Demônio';
-          case 'tulpa':
-            return 'Tulpa';
-        }
-      }
+      /// Nome da raça para renderização
+      content.displayRace = '';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
-
-      /// Raça
-      typeset.race = '';
-
-      /// Tamanho
-      typeset.size = function ( being ) {
-        if( being.content.typeset.environment == 'astral' ) return null;
-
-        if( being instanceof m.Humanoid )
-          switch( being.content.typeset.race ) {
-            case 'halfing':
-            case 'gnome':
-            case 'goblin':
-              return 'small';
-            case 'human':
-            case 'orc':
-            case 'elf':
-            case 'dwarf':
-              return 'medium';
-            case 'ogre':
-              return 'large';
-          }
-      }
 
       /// Ambiente
       typeset.environment = ( being ) => ![ 'spirit', 'angel', 'demon', 'tulpa' ].includes( being.content.typeset.race ) ? 'physical' : 'astral';
@@ -157,6 +104,12 @@ Object.defineProperties( Being, {
               return 'unique';
           }
       }
+
+      /// Raça
+      typeset.race = '';
+
+      /// Tamanho
+      typeset.size = null;
 
       // Atribuição de propriedades de 'content.stats'
       let stats = content.stats;

@@ -10,12 +10,10 @@ export const Humanoid = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert(
-      [ 'swordman', 'maceman', 'axeman', 'spearman',
-        'slinger', 'bowman', 'crossbowman',
-        'theurgist', 'warlock', 'wizard', 'sorcerer'
-      ].includes( typeset.role.name )
-    );
+    m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
+    m.oAssert( [
+      'swordman', 'maceman', 'axeman', 'spearman', 'slinger', 'bowman', 'crossbowman', 'theurgist', 'warlock', 'wizard', 'sorcerer'
+    ].includes( typeset.role.name ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor

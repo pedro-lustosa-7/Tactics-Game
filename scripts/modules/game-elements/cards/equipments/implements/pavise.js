@@ -49,13 +49,16 @@ Object.defineProperties( Pavise, {
       content.image = 'card-front';
 
       /// Epígrafe
-      content.epigraph = 'O pavês é um escudo retangular, comumente de tamanho similar ao de seu carregador, que é firmado ao terreno em frente a este para lhe fornecer cobertura contra projéteis.';
+      content.epigraph = 'O pavês é um escudo retangular que, comumente de tamanho similar ao de seu carregador, é firmado ao terreno em frente a este para lhe fornecer cobertura contra projéteis.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Empunhadura
-      typeset.wielding = 'no-handed';
+      /// Vinculamento
+      typeset.attachability = [ m.Humanoid ];
+
+      /// Uso
+      typeset.usage = 'static';
 
       /// Peso
       typeset.weight = 'heavy';
@@ -63,11 +66,8 @@ Object.defineProperties( Pavise, {
       /// Condição
       typeset.status = 'normal';
 
-      /// Vinculamento
-      typeset.attachability = [ m.Humanoid ];
-
-      /// Uso
-      typeset.usage = 'static';
+      /// Empunhadura
+      typeset.wielding = 'no-handed';
     }
   }
 } );

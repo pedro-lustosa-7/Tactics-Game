@@ -60,14 +60,23 @@ Object.defineProperties( Goblin, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( goblin instanceof Goblin );
 
+      // Atribuição de propriedades de 'content'
+      let content = goblin.content;
+
+      /// Nome da raça para renderização
+      content.displayRace = 'Goblin';
+
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = goblin.content.typeset;
+      let typeset = content.typeset;
 
       /// Raça
       typeset.race = 'goblin';
 
+      /// Tamanho
+      typeset.size = 'small';
+
       // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = goblin.content.stats.attributes;
+      let attributes = content.stats.attributes;
 
       /// Atributos
       attributes.current.health = 16;
@@ -77,7 +86,7 @@ Object.defineProperties( Goblin, {
       attributes.current.will = 3;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      goblin.content.stats.effectivity.natural.current = {
+      content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
           name: 'unarmed',
