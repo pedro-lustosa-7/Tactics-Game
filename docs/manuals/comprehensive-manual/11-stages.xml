@@ -289,7 +289,7 @@
             <item>Período do Pré-Combate.</item>
             <item>Período do Combate.</item>
             <item>Período do Pós-Combate.</item>
-            <item>Período da Mobilização.</item>
+            <item>Período da Remobilização.</item>
           </list>
           <sentence>
             Adicionalmente, os períodos de <keyword>pré-combate</keyword> e <keyword>pós-combate</keyword> são coletivamente chamados de períodos intersticiais.
@@ -371,11 +371,11 @@
         </topic>
         <topic name="redeployment-period">
           <title>
-            Período da Mobilização
+            Período da Remobilização
           </title>
           <description>
             <sentence>
-              No <keyword>período da mobilização</keyword> os jogadores ajustam a composição de suas tropas, em paridades e jogadas.
+              No <keyword>período da remobilização</keyword> os jogadores ajustam a composição de suas tropas, em paridades e jogadas.
             </sentence>
             <sentence>
               Cada jogador tem 2 jogadas antepostas optativas globais em sua paridade.
@@ -403,7 +403,7 @@
               Vinculantes ou alvos de jogadas efetivadas neste período não poderão mais ser vinculantes ou alvos de jogadas posteriores em sua paridade corrente.
             </sentence>
             <sentence>
-              O período da mobilização é encerrado ao fim de sua última paridade.
+              O período da remobilização é encerrado ao fim de sua última paridade.
             </sentence>
           </description>
         </topic>

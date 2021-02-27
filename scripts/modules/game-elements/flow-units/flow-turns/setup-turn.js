@@ -40,48 +40,43 @@ Object.defineProperties( SetupTurn, {
         new m.FlowParity( { parent: turn, parity: 'even' } )
       )
 
-      // Retorna paridades do turno
+      /// Retorna paridades do turno
       turn.getParities = function () {
         // Retorna arranjo com as paridades
         return [ this.children ];
       }
 
-      // Gera as jogadas de um novo turno
+      /// Gera as jogadas do palco
       turn.setMoves = function () {
         // Identificadores
         var [ parities, gameFlow ] = [ this.children, m.gameWindow.currentMatch.flow ];
 
         // Geração e captura das jogadas
         for( let parity of parities ) {
-          let move = new m.FlowMove( { parent: parity, owner: m.gameWindow.currentMatch.players[ parity.parity ], isRequired: true } );
+          // Gera jogada
+          let move = new m.FlowMove( { parent: parity, owner: m.gameWindow.currentMatch.players[ parity.parity ] } );
 
-          // Inseri jogada em sua paridade
-          parity.children.push( move );
-
-          // Inseri jogada na lista de jogadas do palco
-          gameFlow.moves.push( move );
-
-          // Inseri jogada na lista de jogadas de seu jogador
-          gameFlow.moves[ parity.parity ].push( move );
+          // Inseri jogada em arranjos pertinentes
+          for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( move );
         }
+
+        // Retorna turno
+        return this;
       }
 
-      // Remove as jogadas de um turno concluído
+      /// Remove as jogadas do palco, quando concluído
       turn.unsetMoves = function () {
         // Identificadores
         var [ parities, gameFlow ] = [ this.children, m.gameWindow.currentMatch.flow ];
 
-        // Remove jogadas de suas relações
+        // Remove jogadas de seus arranjos
         for( let parity of parities ) {
-          // Remove jogadas de seu ascendente
-          while( parity.children.length ) parity.children.shift();
-
-          // Remove jogadas da lista de jogadas do palco
-          while( gameFlow.moves.length ) gameFlow.moves.shift();
-
-          // Remove jogadas da lista de jogadas de seu jogador
-          while( gameFlow.moves[ parity.parity ].length ) gameFlow.moves[ parity.parity ].shift();
+          for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] )
+            while( movesArray.length ) movesArray.shift();
         }
+
+        // Retorna turno
+        return this;
       }
     }
   }

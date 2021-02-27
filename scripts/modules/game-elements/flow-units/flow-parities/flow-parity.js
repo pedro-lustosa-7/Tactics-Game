@@ -11,7 +11,7 @@ export const FlowParity = function ( config ) {
   // Validação
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( [ 'odd', 'even' ].includes( config.parity ) );
-    m.oAssert( [ m.SetupTurn, m.FlowSegment, m.DeploymentPeriod ].some( flowUnit => config.parent instanceof flowUnit ) );
+    m.oAssert( [ m.SetupTurn, m.FlowSegment, m.RedeploymentPeriod ].some( flowUnit => config.parent instanceof flowUnit ) );
   }
 
   // Definição de propriedades pré-superconstrutor

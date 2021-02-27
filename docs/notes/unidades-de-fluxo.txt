@@ -34,7 +34,7 @@ Estágios
     ------  Blocos
     -------- Segmentos
     ---------- Jogadas
-    ---- Período da Mobilização
+    ---- Período da Remobilização
     ------ Paridade
     -------- Jogadas
 
@@ -77,9 +77,3 @@ Pilha de Jogadas do Período do Combate
 
 Jogada 1 -------------------------- Jogada 2
             Espaço de Intermissão
-
-move.options
-move.expireTime
-move.isRequired
-move.isLocal
-

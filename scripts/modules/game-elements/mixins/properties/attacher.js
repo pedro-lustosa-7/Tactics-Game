@@ -19,35 +19,52 @@ Object.defineProperties( attacher, {
     },
     writable: true, enumerable: true
   },
-  // Vincula 'attachment' a alvo
+  // Vincula vinculado a alvo
   attach: {
     value: function ( attachment, attachmentType = 'external' ) {
       // Validação
       if( m.gameWindow.developmentEnv ) {
-        m.oAssert( attachment instanceof m.Card );
-        m.oAssert( attachment.content.typeset.attachability.some( constructor => this instanceof constructor ) );
+        m.oAssert( attachmentType in this.attachments );
+        m.oAssert( [ m.Card, m.FlowMove ].some( constructor => attachment instanceof constructor ) );
+
+        // Caso vinculado seja uma carta
+        if( attachment instanceof m.Card ) m.oAssert( attachment.content.typeset.attachability.some( constructor => this instanceof constructor ) )
+
+        // Caso vinculado seja uma jogada
+        else {
+          m.oAssert( attachmentType == 'external' );
+          m.oAssert( this instanceof m.Being );
+        }
       }
 
-      // Vinculamento
+      // Se vinculado já estiver em alvo, encerra função
+      if( this.attachments[ attachmentType ].includes( attachment ) ) return false;
+
+      // Relaciona vinculado a alvo
       attachment.attacher = this;
 
-      return !this.attachments[ attachmentType ].includes( attachment ) ? this.attachments[ attachmentType ].push( attachment ) : false;
+      // Adiciona vinculado a alvo
+      this.attachments[ attachmentType ].push( attachment );
+
+      // Retorna vinculado
+      return attachment;
     },
     writable: true, enumerable: true
   },
-  // Desvincula 'attachment' de alvo
+  // Desvincula vinculado de alvo
   detach: {
     value: function ( attachment, attachmentType = 'external' ) {
       // Identificadores
       var targetIndex = this.attachments[ attachmentType ].indexOf( attachment );
 
-      // Validação
+      // Encerra função caso vinculado não esteja em alvo
       if( targetIndex == -1 ) return false;
 
-      // Desvinculamento
+      // Desrelaciona vinculado de alvo
       attachment.attacher = null;
 
-      return this.attachments[ attachmentType ].splice( targetIndex, 1 );
+      // Remove vinculado de alvo e o retorna
+      return this.attachments[ attachmentType ].splice( targetIndex, 1 ).pop();
     },
     writable: true, enumerable: true
   }

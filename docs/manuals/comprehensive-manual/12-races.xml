@@ -368,7 +368,7 @@
                           <value>
                             <paragraph>
                               <sentence>
-                                No período da mobilização, é gerada, em cada início de paridade, 1 jogada optativa local posposta para cada humano ativo do jogador da paridade.
+                                No período da remobilização, é gerada, em cada início de paridade, 1 jogada optativa local posposta para cada humano ativo do jogador da paridade.
                               </sentence>
                               <sentence>
                                 Essas jogadas têm apenas <data name="readiness-to-re-equip-move-options-amount">1</data> opção: <quote>reequipar</quote>, em que <param>Alvo</param> é o vinculante da jogada.
@@ -559,7 +559,7 @@
                               </item>
                               <item>
                                 <sentence>
-                                  Se recebida no período da mobilização, ao fim desse período.
+                                  Se recebida no período da remobilização, ao fim desse período.
                                 </sentence>
                               </item>
                             </list>

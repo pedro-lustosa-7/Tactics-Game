@@ -321,7 +321,7 @@ export { BattleTurn } from './modules/game-elements/flow-units/flow-turns/battle
 export { FlowPeriod } from './modules/game-elements/flow-units/flow-periods/flow-period.js';
 export { BreakPeriod } from './modules/game-elements/flow-units/flow-periods/break-period.js';
 export { CombatPeriod } from './modules/game-elements/flow-units/flow-periods/combat-period.js';
-export { DeploymentPeriod } from './modules/game-elements/flow-units/flow-periods/deployment-period.js';
+export { RedeploymentPeriod } from './modules/game-elements/flow-units/flow-periods/redeployment-period.js';
 
 ///// Blocos
 export { FlowBlock } from './modules/game-elements/flow-units/flow-blocks/flow-block.js';

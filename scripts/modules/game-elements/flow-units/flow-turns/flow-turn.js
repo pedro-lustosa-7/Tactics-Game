@@ -49,10 +49,7 @@ Object.defineProperties( FlowTurn, {
         this.children.active = this.children[0];
 
         // Se turno for um palco do fluxo, controla suas jogadas
-        if( this.isFlowStaging ) {
-          this.unsetMoves();
-          this.setMoves();
-        }
+        if( this.isFlowStaging ) this.unsetMoves().setMoves();
 
         // Retorna turno
         return this;

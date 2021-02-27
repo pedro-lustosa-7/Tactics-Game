@@ -36,7 +36,7 @@ Object.defineProperties( BattleTurn, {
         new m.BreakPeriod( { name: 'precombat', displayName: 'Período Intersticial do Pré-combate', parent: turn } ),
         new m.CombatPeriod( { parent: turn } ),
         new m.BreakPeriod( { name: 'postcombat', displayName: 'Período Intersticial do Pós-combate', parent: turn } ),
-        new m.DeploymentPeriod( { parent: turn } )
+        new m.RedeploymentPeriod( { parent: turn } )
       );
 
       // Retorna paridades do turno
@@ -44,7 +44,7 @@ Object.defineProperties( BattleTurn, {
         // Identificadores
         var paritiesArray = [],
             combatPeriod = this.children.find( period => period instanceof m.CombatPeriod ),
-            deploymentPeriod = this.children.find( period => period instanceof m.DeploymentPeriod );
+            redeploymentPeriod = this.children.find( period => period instanceof m.RedeploymentPeriod );
 
         // Captura das paridades do período do combate
         for( let block of combatPeriod.children ) {
@@ -54,7 +54,7 @@ Object.defineProperties( BattleTurn, {
         }
 
         // Captura das paridades do período da mobilização
-        paritiesArray.push( deploymentPeriod.children );
+        paritiesArray.push( redeploymentPeriod.children );
 
         // Retorna arranjo com as paridades
         return paritiesArray;

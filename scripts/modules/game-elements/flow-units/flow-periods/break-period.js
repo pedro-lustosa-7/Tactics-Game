@@ -47,6 +47,12 @@ Object.defineProperties( BreakPeriod, {
         new m.FlowBlock( { name: 'traits-block', displayName: 'Bloco das Características', parent: period, segments: 3 } ),
         new m.FlowBlock( { name: 'magics-block', displayName: 'Bloco das Magias', parent: period, segments: 20 } )
       )
+
+      /// Gera as jogadas do palco
+      period.setMoves = function () {};
+
+      /// Remove as jogadas do palco, quando concluído
+      period.unsetMoves = function () {};
     }
   }
 } );

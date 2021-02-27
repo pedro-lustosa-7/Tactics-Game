@@ -24,6 +24,9 @@ Object.defineProperties( FlowPeriod, {
 
       /// Tipo de fluxo
       period.flowType = 'period';
+
+      /// Indica que períodos são palcos do fluxo
+      period.isFlowStaging = true;
     }
   }
 } );

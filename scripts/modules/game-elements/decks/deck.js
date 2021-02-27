@@ -11,7 +11,7 @@ export const Deck = function ( config ) {
   // Validação
   if( m.gameWindow.developmentEnv ) m.oAssert( !owner || owner instanceof m.Player );
 
-  // Atribuição de propriedades
+  // Definição de propriedades
 
   /// Nome
   this.name = name || this.name;

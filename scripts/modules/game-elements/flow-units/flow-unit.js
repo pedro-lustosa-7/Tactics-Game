@@ -8,13 +8,10 @@ export const FlowUnit = function ( config ) {
   // Validação
   if( m.gameWindow.developmentEnv ) m.oAssert( this.name && this.displayName && this.flowType );
 
-  // Definição de propriedades pré-superconstrutor
+  // Definição de propriedades
 
   /// Estágio ascendente
   this.parent = config?.parent || this.parent;
-
-  // Superconstrutor
-  PIXI.utils.EventEmitter.call( this );
 }
 
 /// Propriedades do construtor
@@ -62,9 +59,6 @@ Object.defineProperties( FlowUnit, {
         // Ativa estágio
         this.isActive = true;
 
-        // Sinaliza que estágio foi iniciado
-        this.emit( `stage-start` );
-
         // Se estágio for um palco do fluxo, gera suas jogadas
         if( this.isFlowStaging ) this.setMoves();
 
@@ -110,9 +104,6 @@ Object.defineProperties( FlowUnit, {
         // Inicia novo estágio descendente ativo
         this.children.active.start();
 
-        // Sinaliza que estágio progrediu
-        this.emit( `stage-progress` );
-
         // Retorna estágio
         return this;
       }
@@ -131,11 +122,14 @@ Object.defineProperties( FlowUnit, {
         // Desativa estágio
         this.isActive = false;
 
-        // Sinaliza que estágio foi finalizado
-        this.emit( `stage-end` );
+        // Na partida, deixa de apontar estágio como o ativo de sua unidade de fluxo
+        m.gameWindow.currentMatch.flow[ this.flowType ] = null;
 
         // Se estágio for um turno, redefine-o
         if( this instanceof m.FlowTurn ) this.reset()
+
+        // Se estágio for um palco do fluxo, remove suas jogadas
+        else if( this.isFlowStaging ) this.unsetMoves()
 
         // Se estágio for uma jogada não feita, indica que está adiada
         else if( this instanceof m.FlowMove && !this.isDone ) this.isPostponed = true;
@@ -171,10 +165,4 @@ Object.defineProperties( FlowUnit, {
       children.active = null;
     }
   }
-} );
-
-/// Propriedades do protótipo
-FlowUnit.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
-  // Construtor
-  constructor: { value: FlowUnit }
 } );
