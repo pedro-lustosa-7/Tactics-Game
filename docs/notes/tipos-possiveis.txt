@@ -1,16 +1,16 @@
 Tipo Primitivo:
 
-Comandante ( Mínimo / Pequeno / Médio / Grande / Enorme ) | ( Humano / Elfo / Anão / Orc / Gnomo / Halfing / Goblin / Ogro )
+Comandante ( Pequeno / Médio / Grande ) | ( Humano / Orque / Elfo / Anão / Halfing / Gnomo / Goblin / Ogro )
 
 ---------------------------------------------------------------------------------------------------
 
 Criatura ( Física / Astral ) ->
 
-  Criatura Física ( Mínima / Pequena / Média / Grande / Enorme ) | ( Humano / Elfo / Anão / Orc / Gnomo / Halfing / Goblin / Ogro / Constructo )
+  Criatura Física ( Pequena / Média / Grande ) | ( Humano / Orque / Elfo / Anão / Halfing / Gnomo / Goblin / Ogro )
 
-  Criatura Astral ( Apolar / Negativa / Positiva / Bipolar ) | ( Espírito / Demônio / Anjo / Tulpa )
+  Criatura Astral ( Negativa / Apolar / Positiva ) | ( Anjo / Demônio / Espírito / Tulpa )
 
-Ex: Criatura Física Pequena | Orc
+Ex: Criatura Física Pequena | Orque
     Criatura Astral Apolar | Espírito
 
 ---------------------------------------------------------------------------------------------------
@@ -19,7 +19,7 @@ Equipamento | ->
 
   Equipamento | Arma ( Branca / de Disparo ) ( Pequena / Média / Grande )
 
-  Equipamento | Traje ( Leve / Regular / Pesado ) ( Pequeno / Médio / Grande )
+  Equipamento | Traje ( Leve / Médio / Pesado ) ( Pequeno / Médio / Grande )
 
   Equipamento | Apetrecho ( de Criatura / de Armamento / de Traje )
 
@@ -28,7 +28,7 @@ Ex: Equipamento | Arma de Disparo Pequena
 
 ---------------------------------------------------------------------------------------------------
 
-Magia ( Instantânea / Durativa ( Lenta / Rápida ) ) ( Apolar / Negativa / Positiva / Bipolar ) | ( Metoth / Enoth / Powth / Voth / Faoth )
+Magia ( Instantânea / Durativa ( Lenta / Rápida ) ) ( Negativa / Apolar / Positiva ) | ( Metoth / Enoth / Powth / Voth / Faoth )
 
 Ex: Magia Instantânea Apolar | Metoth
     Magia Durativa Rápida Negativa | Faoth
@@ -73,8 +73,8 @@ Atributos
 
 Combatitividade
 
-  Próxima ( Ataque Natural - Espadas - Clavas - Machados - Lanças - Escudos )
+  Próxima ( Ataque Natural - Clavas - Espadas - Machados - Lanças - Escudos )
 
-  Distante ( Ataque Natural - Fundas - Bestas - Arcos )
+  Distante ( Ataque Natural - Fundas - Arcos - Bestas )
 
 ---------------------------------------------------------------------------------------------------

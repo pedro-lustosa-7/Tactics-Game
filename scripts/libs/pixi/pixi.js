@@ -1,6 +1,6 @@
 /*!
- * pixi.js - v5.3.5
- * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+ * pixi.js - v5.3.8
+ * Compiled Sat, 20 Feb 2021 22:31:43 UTC
  *
  * pixi.js is licensed under the MIT License.
  * http://www.opensource.org/licenses/mit-license
@@ -471,8 +471,8 @@ var PIXI = (function (exports) {
 	};
 
 	/*!
-	 * @pixi/polyfill - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/polyfill - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/polyfill is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -707,8 +707,8 @@ var PIXI = (function (exports) {
 	}
 
 	/*!
-	 * @pixi/settings - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/settings - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/settings is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -3458,8 +3458,8 @@ var PIXI = (function (exports) {
 	};
 
 	/*!
-	 * @pixi/constants - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/constants - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/constants is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -3898,8 +3898,8 @@ var PIXI = (function (exports) {
 	})(exports.MSAA_QUALITY || (exports.MSAA_QUALITY = {}));
 
 	/*!
-	 * @pixi/utils - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/utils - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/utils is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -3930,7 +3930,7 @@ var PIXI = (function (exports) {
 	settings.FAIL_IF_MAJOR_PERFORMANCE_CAVEAT = true;
 
 	var saidHello = false;
-	var VERSION = '5.3.5';
+	var VERSION = '5.3.8';
 	/**
 	 * Skips the hello message of renderers that are created after this is run.
 	 *
@@ -4799,8 +4799,8 @@ var PIXI = (function (exports) {
 	});
 
 	/*!
-	 * @pixi/math - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/math - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/math is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -6708,8 +6708,8 @@ var PIXI = (function (exports) {
 	}());
 
 	/*!
-	 * @pixi/display - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/display - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/display is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -8375,8 +8375,8 @@ var PIXI = (function (exports) {
 	Container.prototype.containerUpdateTransform = Container.prototype.updateTransform;
 
 	/*!
-	 * @pixi/accessibility - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/accessibility - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/accessibility is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -8959,8 +8959,8 @@ var PIXI = (function (exports) {
 	}());
 
 	/*!
-	 * @pixi/ticker - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/ticker - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/ticker is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -9802,8 +9802,8 @@ var PIXI = (function (exports) {
 	}());
 
 	/*!
-	 * @pixi/interaction - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/interaction - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/interaction is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -11998,8 +11998,8 @@ var PIXI = (function (exports) {
 	}(eventemitter3));
 
 	/*!
-	 * @pixi/runner - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/runner - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/runner is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -12194,8 +12194,8 @@ var PIXI = (function (exports) {
 	});
 
 	/*!
-	 * @pixi/core - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/core - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/core is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -17900,12 +17900,14 @@ var PIXI = (function (exports) {
 	        // Still mulling over the best way to solve this one..
 	        // will likely need to modify the shader attribute locations at run time!
 	        var vaos = geometry.glVertexArrayObjects[this.CONTEXT_UID];
+	        var incRefCount = false;
 	        if (!vaos) {
 	            this.managedGeometries[geometry.id] = geometry;
 	            geometry.disposeRunner.add(this);
 	            geometry.glVertexArrayObjects[this.CONTEXT_UID] = vaos = {};
+	            incRefCount = true;
 	        }
-	        var vao = vaos[shader.program.id] || this.initGeometryVao(geometry, shader.program);
+	        var vao = vaos[shader.program.id] || this.initGeometryVao(geometry, shader.program, incRefCount);
 	        this._activeGeometry = geometry;
 	        if (this._activeVao !== vao) {
 	            this._activeVao = vao;
@@ -18003,8 +18005,10 @@ var PIXI = (function (exports) {
 	     * @protected
 	     * @param {PIXI.Geometry} geometry - Instance of geometry to to generate Vao for
 	     * @param {PIXI.Program} program - Instance of program
+	     * @param {boolean} [incRefCount=false] - Increment refCount of all geometry buffers
 	     */
-	    GeometrySystem.prototype.initGeometryVao = function (geometry, program) {
+	    GeometrySystem.prototype.initGeometryVao = function (geometry, program, incRefCount) {
+	        if (incRefCount === void 0) { incRefCount = true; }
 	        this.checkCompatibility(geometry, program);
 	        var gl = this.gl;
 	        var CONTEXT_UID = this.CONTEXT_UID;
@@ -18060,7 +18064,9 @@ var PIXI = (function (exports) {
 	                this.managedBuffers[buffer.id] = buffer;
 	                buffer.disposeRunner.add(this);
 	            }
-	            buffer._glBuffers[CONTEXT_UID].refCount++;
+	            if (incRefCount) {
+	                buffer._glBuffers[CONTEXT_UID].refCount++;
+	            }
 	        }
 	        // TODO - maybe make this a data object?
 	        // lets wait to see if we need to first!
@@ -21067,11 +21073,11 @@ var PIXI = (function (exports) {
 	     * @param {PIXI.DisplayObject} displayObject - the displayObject to remove the textures from.
 	     */
 	    TextureGCSystem.prototype.unload = function (displayObject) {
-	        var _a;
 	        var tm = this.renderer.texture;
+	        var texture = displayObject._texture;
 	        // only destroy non generated textures
-	        if ((_a = displayObject._texture) === null || _a === void 0 ? void 0 : _a.framebuffer) {
-	            tm.destroyTexture(displayObject._texture);
+	        if (texture && !texture.framebuffer) {
+	            tm.destroyTexture(texture);
 	        }
 	        for (var i = displayObject.children.length - 1; i >= 0; i--) {
 	            this.unload(displayObject.children[i]);
@@ -23152,8 +23158,8 @@ var PIXI = (function (exports) {
 	var BatchRenderer = BatchPluginFactory.create();
 
 	/*!
-	 * @pixi/app - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/app - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/app is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -23423,8 +23429,8 @@ var PIXI = (function (exports) {
 	Application.registerPlugin(ResizePlugin);
 
 	/*!
-	 * @pixi/extract - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/extract - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/extract is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -26197,8 +26203,8 @@ var PIXI = (function (exports) {
 	};
 
 	/*!
-	 * @pixi/loaders - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/loaders - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/loaders is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -26514,8 +26520,8 @@ var PIXI = (function (exports) {
 	}());
 
 	/*!
-	 * @pixi/particles - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/particles - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/particles is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -27317,8 +27323,8 @@ var PIXI = (function (exports) {
 	}(ObjectRenderer));
 
 	/*!
-	 * @pixi/graphics - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/graphics - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/graphics is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -30571,8 +30577,8 @@ var PIXI = (function (exports) {
 	}(Container));
 
 	/*!
-	 * @pixi/sprite - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/sprite - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/sprite is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -31152,8 +31158,8 @@ var PIXI = (function (exports) {
 	}(Container));
 
 	/*!
-	 * @pixi/text - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/text - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/text is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -33199,8 +33205,8 @@ var PIXI = (function (exports) {
 	}(Sprite));
 
 	/*!
-	 * @pixi/prepare - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/prepare - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/prepare is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -33825,8 +33831,8 @@ var PIXI = (function (exports) {
 	}());
 
 	/*!
-	 * @pixi/spritesheet - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/spritesheet - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/spritesheet is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -34156,8 +34162,8 @@ var PIXI = (function (exports) {
 	}());
 
 	/*!
-	 * @pixi/sprite-tiling - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/sprite-tiling - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/sprite-tiling is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -34557,8 +34563,8 @@ var PIXI = (function (exports) {
 	}(ObjectRenderer));
 
 	/*!
-	 * @pixi/mesh - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/mesh - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/mesh is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -35262,8 +35268,8 @@ var PIXI = (function (exports) {
 	}(Geometry));
 
 	/*!
-	 * @pixi/text-bitmap - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/text-bitmap - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/text-bitmap is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -37048,8 +37054,8 @@ var PIXI = (function (exports) {
 	}());
 
 	/*!
-	 * @pixi/filter-alpha - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/filter-alpha - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/filter-alpha is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -37134,8 +37140,8 @@ var PIXI = (function (exports) {
 	}(Filter));
 
 	/*!
-	 * @pixi/filter-blur - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/filter-blur - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/filter-blur is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -37231,13 +37237,6 @@ var PIXI = (function (exports) {
 	    return fragSource;
 	}
 
-	/*!
-	 * @pixi/constants - v5.3.2
-	 * Compiled Mon, 27 Jul 2020 16:20:05 UTC
-	 *
-	 * @pixi/constants is licensed under the MIT License.
-	 * http://www.opensource.org/licenses/mit-license
-	 */
 	/**
 	 * Different types of environments for WebGL.
 	 *
@@ -37965,8 +37964,8 @@ var PIXI = (function (exports) {
 	}(Filter));
 
 	/*!
-	 * @pixi/filter-color-matrix - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/filter-color-matrix - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/filter-color-matrix is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -38494,8 +38493,8 @@ var PIXI = (function (exports) {
 	ColorMatrixFilter.prototype.grayscale = ColorMatrixFilter.prototype.greyscale;
 
 	/*!
-	 * @pixi/filter-displacement - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/filter-displacement - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/filter-displacement is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -38625,8 +38624,8 @@ var PIXI = (function (exports) {
 	}(Filter));
 
 	/*!
-	 * @pixi/filter-fxaa - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/filter-fxaa - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/filter-fxaa is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -38686,8 +38685,8 @@ var PIXI = (function (exports) {
 	}(Filter));
 
 	/*!
-	 * @pixi/filter-noise - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/filter-noise - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/filter-noise is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -38787,8 +38786,8 @@ var PIXI = (function (exports) {
 	}(Filter));
 
 	/*!
-	 * @pixi/mixin-cache-as-bitmap - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/mixin-cache-as-bitmap - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/mixin-cache-as-bitmap is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -39103,8 +39102,8 @@ var PIXI = (function (exports) {
 	};
 
 	/*!
-	 * @pixi/mixin-get-child-by-name - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/mixin-get-child-by-name - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/mixin-get-child-by-name is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -39150,8 +39149,8 @@ var PIXI = (function (exports) {
 	};
 
 	/*!
-	 * @pixi/mixin-get-global-position - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/mixin-get-global-position - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/mixin-get-global-position is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -40611,8 +40610,8 @@ var PIXI = (function (exports) {
 	}
 
 	/*!
-	 * @pixi/mesh-extras - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/mesh-extras - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/mesh-extras is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -41335,8 +41334,8 @@ var PIXI = (function (exports) {
 	}(SimplePlane));
 
 	/*!
-	 * @pixi/sprite-animated - v5.3.5
-	 * Compiled Thu, 17 Dec 2020 18:26:22 UTC
+	 * @pixi/sprite-animated - v5.3.8
+	 * Compiled Sat, 20 Feb 2021 22:31:43 UTC
 	 *
 	 * @pixi/sprite-animated is licensed under the MIT License.
 	 * http://www.opensource.org/licenses/mit-license
@@ -41576,6 +41575,9 @@ var PIXI = (function (exports) {
 	     * @param {number} deltaTime - Time since last tick.
 	     */
 	    AnimatedSprite.prototype.update = function (deltaTime) {
+	        if (!this._playing) {
+	            return;
+	        }
 	        var elapsed = this.animationSpeed * deltaTime;
 	        var previousFrame = this.currentFrame;
 	        if (this._durations !== null) {
@@ -41707,7 +41709,7 @@ var PIXI = (function (exports) {
 	        /**
 	         * The array of textures used for this AnimatedSprite.
 	         *
-	         * @member {PIXI.Texture[]}
+	         * @member {PIXI.Texture[]|PIXI.AnimatedSprite.FrameObject[]}
 	         */
 	        get: function () {
 	            return this._textures;
@@ -41811,7 +41813,7 @@ var PIXI = (function (exports) {
 	 * @name VERSION
 	 * @type {string}
 	 */
-	var VERSION$1 = '5.3.5';
+	var VERSION$1 = '5.3.8';
 	/**
 	 * @namespace PIXI
 	 */

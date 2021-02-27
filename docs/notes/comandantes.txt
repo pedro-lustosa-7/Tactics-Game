@@ -1,0 +1,18 @@
+25 Comandantes:
+  4 Humanos
+  4 Orques
+  3 Elfos
+  3 Anões
+  2 Halfings
+  2 Ogros
+  1 Gnomo
+  1 Goblin
+  1 Besta
+  1 Constructo
+  1 Morto-Vivo
+  1 Espírito
+  1 Demônio
+
+The Magnate
+Prollo
+
