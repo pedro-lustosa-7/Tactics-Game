@@ -18,26 +18,21 @@ Object.defineProperties( boardScreen, {
         players: {
           odd: new m.Player( { name: 'odd-player' } ), even: new m.Player( { name: 'even-player' } )
         },
-        mainDecks: {
-          odd: new m.MainDeck(), even: new m.MainDeck()
-        },
-        sideDecks: {
-          odd: new m.SideDeck(), even: new m.SideDeck()
+        gameDecks: {
+          odd: new m.MainDeck( { name: 'odd-game-deck' } ), even: new m.MainDeck( { name: 'even-game-deck' } )
         }
       } );
 
       // Abreviações da partida
       var oddPlayer = gameMatch.players.odd,
           evenPlayer = gameMatch.players.even,
-          oddDeck = gameMatch.decks.odd[0],
-          evenDeck = gameMatch.decks.even[0],
-          oddSideDeck = gameMatch.decks.odd[1],
-          evenSideDeck = gameMatch.decks.even[1],
+          oddDeck = gameMatch.decks.odd,
+          evenDeck = gameMatch.decks.even,
           field = gameMatch.environments.field,
           oddPool = gameMatch.environments.pools.odd,
           evenPool = gameMatch.environments.pools.even;
 
-      // Outros elementos da partida
+      // Telas da partida
       var frames = this.frames = {
         1: new m.GameFrame( {
           name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
@@ -56,6 +51,8 @@ Object.defineProperties( boardScreen, {
       // Montagem dos baralhos
 
       /// Ímpar
+
+      //// Principal
       oddDeck.add(
         new m.CommanderTheMagnate(),
         // new m.HumanSwordman(),
@@ -90,7 +87,10 @@ Object.defineProperties( boardScreen, {
         new m.GnomeCrossbowman()
       );
 
-      oddSideDeck.add(
+      //// Coadjuvante
+      oddDeck.sideDeck = new m.SideDeck( { name: 'odd-side-deck', owner: oddPlayer } );
+
+      oddDeck.sideDeck.add(
         new m.HumanSlinger(),
         new m.OrcAxeman(),
         new m.ElfBowman(),
@@ -104,6 +104,8 @@ Object.defineProperties( boardScreen, {
       );
 
       /// Par
+
+      //// Principal
       evenDeck.add(
         new m.CommanderDollo(),
         new m.HumanAxeman(),
@@ -138,7 +140,10 @@ Object.defineProperties( boardScreen, {
         new m.HumanBowman()
       );
 
-      evenSideDeck.add(
+      //// Coadjuvante
+      evenDeck.sideDeck = new m.SideDeck( { name: 'even-side-deck', owner: evenPlayer } );
+
+      evenDeck.sideDeck.add(
         new m.HumanMaceman(),
         new m.OrcMaceman(),
         new m.DwarfCrossbowman(),
@@ -171,19 +176,13 @@ Object.defineProperties( boardScreen, {
       window.evenPlayer = evenPlayer;
 
       window.oddDeck = oddDeck;
-      window.oddSideDeck = oddSideDeck;
       window.evenDeck = evenDeck;
-      window.evenSideDeck = evenSideDeck;
 
       window.field = field;
       window.oddPool = oddPool;
       window.evenPool = evenPool;
 
       window.gameRound = gameMatch.flow.round;
-
-      window.orcBowman = new m.OrcBowman( { level: 3 } );
-      window.ogreMaceman = new m.OgreMaceman( { level: 2 } );
-      window.warHammer = new m.MundaneWarHammer();
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

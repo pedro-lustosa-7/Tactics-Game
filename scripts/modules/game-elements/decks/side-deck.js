@@ -11,8 +11,8 @@ export const SideDeck = function ( config ) {
   // Superconstrutor
   m.Deck.call( this, config );
 
-  // Atribui baralho a seu dono
-  if( this.owner ) this.owner.decks.side = this;
+  // Inclui baralho na lista de baralhos coadjuvantes do dono
+  if( this.owner ) this.owner.decks.side.push( this );
 }
 
 /// Propriedades do construtor

@@ -5,19 +5,16 @@ import * as m from '../../../modules.js';
 
 /// Base do módulo
 export const Deck = function ( config ) {
-  // Identificadores
-  var [ name, owner ] = [ config?.name, config?.owner ];
-
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( !owner || owner instanceof m.Player );
+  if( m.gameWindow.developmentEnv ) {
+    m.oAssert( config.name );
+    m.oAssert( !config.owner || config.owner instanceof m.Player );
+  }
 
-  // Definição de propriedades
+  // Atribuição de propriedades
 
-  /// Nome
-  this.name = name || this.name;
-
-  /// Dono
-  this.owner = owner || this.owner;
+  /// Nome, dono
+  for( let configName of [ 'name', 'owner' ] ) this[ configName ] = config[ configName ] || this[ configName ];
 }
 
 /// Propriedades do construtor

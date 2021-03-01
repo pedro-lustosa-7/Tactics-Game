@@ -12,9 +12,7 @@ export const Pool = function ( config ) {
   var [ name, owner ] = [ config.name, config.owner ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
-    m.oAssert( owner instanceof m.Player );
-  }
+  if( m.gameWindow.developmentEnv ) m.oAssert( owner instanceof m.Player );
 
   // Superconstrutor
   m.Environment.call( this, config );

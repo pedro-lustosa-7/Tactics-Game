@@ -8,7 +8,7 @@ export const FlowUnit = function ( config ) {
   // Validação
   if( m.gameWindow.developmentEnv ) m.oAssert( this.name && this.displayName && this.flowType );
 
-  // Definição de propriedades
+  // Atribuição de propriedades
 
   /// Estágio ascendente
   this.parent = config?.parent || this.parent;

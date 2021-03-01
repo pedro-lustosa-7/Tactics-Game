@@ -12,9 +12,7 @@ export const Field = function ( config ) {
   var [ name, owners ] = [ config.name, config.owners ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
-    m.oAssert( owners.odd instanceof m.Player && owners.even instanceof m.Player );
-  }
+  if( m.gameWindow.developmentEnv ) m.oAssert( Object.keys( owners ).every( parity => owners[ parity ] instanceof m.Player ) );
 
   // Superconstrutor
   m.Environment.call( this, config );

@@ -12,9 +12,7 @@ export const Table = function ( config ) {
   var [ name, pool ] = [ config.name, config.pool ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
-    m.oAssert( pool instanceof m.Pool );
-  }
+  if( m.gameWindow.developmentEnv ) m.oAssert( pool instanceof m.Pool );
 
   // Superconstrutor
   m.Environment.call( this, config );

@@ -391,7 +391,7 @@ Object.defineProperties( Humanoid, {
       let experience = typeset.experience;
 
       /// Posição
-      experience.level = '';
+      experience.status = '';
 
       /// Nível
       experience.level = 0;

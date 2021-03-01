@@ -11,8 +11,8 @@ export const MainDeck = function ( config ) {
   // Superconstrutor
   m.Deck.call( this, config );
 
-  // Atribui baralho a seu dono
-  if( this.owner ) this.owner.decks.main = this;
+  // Inclui baralho na lista de baralhos principais do dono
+  if( this.owner ) this.owner.decks.main.push( this );
 }
 
 /// Propriedades do construtor

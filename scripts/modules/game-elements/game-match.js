@@ -10,15 +10,13 @@ export const GameMatch = function ( config ) {
 
   // Identificadores
   var [ name, players ] = [ config.name, config.players ],
-      mainDecks = config.mainDecks || { odd: players.odd.decks.main, even: players.even.decks.main },
-      sideDecks = config.sideDecks || { odd: players.odd.decks.side, even: players.even.decks.side },
+      gameDecks = config.gameDecks || { odd: players.odd.decks.gameDeck, even: players.even.decks.gameDeck },
       environments = this.environments;
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( [ players.odd, players.even ].every( player => player instanceof m.Player ) );
-    m.oAssert( [ mainDecks.odd, mainDecks.even ].every( deck => deck instanceof m.MainDeck ) );
-    m.oAssert( [ sideDecks.odd, sideDecks.even ].every( deck => deck === null || deck instanceof m.SideDeck ) );
+    m.oAssert( [ gameDecks.odd, gameDecks.even ].every( deck => deck instanceof m.MainDeck ) );
   }
 
   // Atribuição de propriedades
@@ -36,17 +34,15 @@ export const GameMatch = function ( config ) {
   }
 
   /// Baralhos
-  for( let decks of [ mainDecks, sideDecks ] ) {
-    for( let parity in players ) {
-      // Atribuição do jogador ao baralho
-      if( decks[ parity ] ) decks[ parity ].owner = this.players[ parity ];
+  for( let parity in players ) {
+    // Atribuição do jogador ao baralho
+    gameDecks[ parity ].owner = this.players[ parity ];
 
-      // Atribuição do baralho ao jogador
-      this.players[ parity ].decks[ decks == mainDecks ? 'main' : 'side' ] = decks[ parity ];
+    // Atribuição do baralho ao jogador
+    this.players[ parity ].decks.gameDeck = gameDecks[ parity ];
 
-      // Atribuição do baralho à partida
-      if( decks[ parity ] ) this.decks[ parity ].push( decks[ parity ] );
-    }
+    // Atribuição do baralho à partida
+    this.decks[ parity ] = gameDecks[ parity ];
   }
 
   /// Ambientes
@@ -107,17 +103,18 @@ Object.defineProperties( GameMatch, {
       let decks = match.decks;
 
       /// Ímpar
-      decks.odd = [];
+      decks.odd = undefined;
 
       /// Par
-      decks.even = [];
+      decks.even = undefined;
 
       /// Dispõe baralhos em seus róis
       decks.arrange = function () {
         // Disposição dos baralhos em seus respectivos ambientes
         for( let parity of [ 'odd', 'even' ] ) {
           // Captura baralhos do jogador alvo
-          let playerDecks = this[ parity ];
+          let playerGameDeck = this[ parity ],
+              playerDecks = [ playerGameDeck ].concat( playerGameDeck.sideDeck || [] );
 
           for( let deck of playerDecks ) {
             for( let card of deck.cards ) {

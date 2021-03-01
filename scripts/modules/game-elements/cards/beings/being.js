@@ -19,6 +19,42 @@ export const Being = function ( config ) {
     if( stats.command ) {
       m.oAssert( stats.command.total );
       m.oAssert( Object.keys( stats.command ).every( key => [ 'race', 'role', 'experience', 'total' ].includes( key ) ) );
+
+      // Caso comando inclua raças
+      if( stats.command.race )
+        m.oAssert( Object.keys( stats.command.race ).every( key => [
+          'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre', 'joins'
+        ].includes( key ) ) );
+
+      // Caso comando inclua cargos
+      if( stats.command.role ) {
+        m.oAssert( Object.keys( stats.command.role ).every( key => [ 'name', 'type' ].includes( key ) ) );
+
+        // Caso comando inclua nome de cargos
+        if( stats.command.role.name )
+          m.oAssert( Object.keys( stats.command.role.name ).every( key => [
+            'swordman', 'maceman', 'axeman', 'spearman', 'slinger', 'bowman', 'crossbowman', 'theurgist', 'warlock', 'wizard', 'sorcerer', 'joins'
+          ].includes( key ) ) );
+
+        // Caso comando inclua tipo de cargos
+        if( stats.command.role.type )
+          m.oAssert( Object.keys( stats.command.role.type ).every( key => [ 'melee', 'ranged', 'magical', 'joins' ].includes( key ) ) );
+      }
+
+      // Caso comando inclua experiência
+      if( stats.command.experience ) {
+        m.oAssert( Object.keys( stats.command.experience ).every( key => [ 'status', 'level' ].includes( key ) ) );
+
+        // Caso comando inclua posição da experiência
+        if( stats.command.experience.status )
+          m.oAssert( Object.keys( stats.command.experience.status ).every( key => [
+            'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master', 'joins'
+          ].includes( key ) ) );
+
+        // Caso comando inclua nível de experiência
+        if( stats.command.experience.level )
+          m.oAssert( Object.keys( stats.command.experience.level ).every( key => [ '1', '2', '3', '4', 'joins' ].includes( key ) ) );
+      }
     }
   }
 

@@ -8,13 +8,10 @@ export const Player = function ( config ) {
   // Iniciação de propriedades
   Player.init( this );
 
-  // Identificadores
-  var [ name, parity ] = [ config.name, config.parity ];
-
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( name );
-    m.oAssert( !parity || [ 'odd', 'even' ].includes( parity ) );
+    m.oAssert( config.name );
+    m.oAssert( !config.parity || [ 'odd', 'even' ].includes( config.parity ) );
   }
 
   // Atribuição de propriedades
@@ -51,11 +48,14 @@ Object.defineProperties( Player, {
       // Atribuição de propriedades de 'decks'
       let decks = player.decks;
 
-      /// Baralho principal
-      decks.main = null;
+      /// Baralhos principais
+      decks.main = [];
 
-      /// Baralho coadjuvante
-      decks.side = null;
+      /// Baralhos coadjuvantes
+      decks.side = [];
+
+      /// Baralho do jogo
+      decks.gameDeck = null;
     }
   }
 } );
