@@ -96,6 +96,9 @@ export { DwarfAxeman } from './modules/game-elements/cards/beings/humanoids/dwar
 export { DwarfSpearman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-spearman.js';
 export { DwarfCrossbowman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-crossbowman.js';
 
+//////// Comandantes
+export { CommanderTheMagnate } from './modules/game-elements/cards/beings/humanoids/dwarfs/commanders/commander-the-magnate.js';
+
 /////// Halfings
 export { Halfing } from './modules/game-elements/cards/beings/humanoids/halfings/halfing.js';
 
@@ -109,6 +112,9 @@ export { HalfingCrossbowman } from './modules/game-elements/cards/beings/humanoi
 //////// Canalizadores
 export { HalfingTheurgist } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/halfing-theurgist.js';
 export { HalfingSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/halfing-sorcerer.js';
+
+//////// Comandantes
+export { CommanderDollo } from './modules/game-elements/cards/beings/humanoids/halfings/commanders/commander-dollo.js';
 
 /////// Gnomos
 export { Gnome } from './modules/game-elements/cards/beings/humanoids/gnomes/gnome.js';

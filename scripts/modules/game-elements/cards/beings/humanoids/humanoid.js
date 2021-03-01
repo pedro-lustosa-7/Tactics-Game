@@ -12,7 +12,10 @@ export const Humanoid = function ( config ) {
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
     m.oAssert( [
-      'swordman', 'maceman', 'axeman', 'spearman', 'slinger', 'bowman', 'crossbowman', 'theurgist', 'warlock', 'wizard', 'sorcerer'
+      'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master'
+    ].includes( typeset.experience.status ) );
+    m.oAssert( [
+      'civilian', 'swordman', 'maceman', 'axeman', 'spearman', 'slinger', 'bowman', 'crossbowman', 'theurgist', 'warlock', 'wizard', 'sorcerer'
     ].includes( typeset.role.name ) );
   }
 
@@ -27,6 +30,7 @@ export const Humanoid = function ( config ) {
     role.type =
       ( function () {
         switch( role.name ) {
+          case 'civilian':
           case 'swordman':
           case 'maceman':
           case 'axeman':
@@ -373,6 +377,24 @@ Object.defineProperties( Humanoid, {
 
       /// Experiência
       typeset.experience = {};
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = typeset.role;
+
+      /// Nome
+      role.name = '';
+
+      /// Tipo
+      role.type = '';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = typeset.experience;
+
+      /// Posição
+      experience.level = '';
+
+      /// Nível
+      experience.level = 0;
 
       // Atribuição de propriedades de 'content.stats.combativeness'
       let combativeness = content.stats.combativeness;

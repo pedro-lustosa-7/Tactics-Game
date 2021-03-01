@@ -1,0 +1,88 @@
+// Módulos
+import * as m from '../../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const CommanderTheMagnate = function ( config ) {
+  // Iniciação de propriedades
+  CommanderTheMagnate.init( this );
+
+  // Superconstrutor
+  m.Dwarf.call( this, config );
+};
+
+/// Propriedades do construtor
+Object.defineProperties( CommanderTheMagnate, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( commander ) {
+      // Chama 'init' ascendente
+      m.Dwarf.init( commander );
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( commander instanceof CommanderTheMagnate );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      commander.name = 'commander-the-magnate';
+
+      // Atribuição de propriedades de 'content'
+      let content = commander.content;
+
+      //// Título
+      content.title = 'O Magnata';
+
+      /// Imagem
+      content.image = 'card-front';
+
+      /// Epígrafe
+      content.epigraph =
+        'O ditado é que O Magnata foi um dos primeiros a intercambiar relações comerciais entre a superfície e o subterrâneo, e disso fez sua fortuna. ' +
+        'Poucos conhecem seu nome, mas ainda menos conhecem outro referido como magnata.\n' +
+        'Afamado como o anão mais rico que já existiu, O Magnata compra exércitos de mercenários por capricho, e pode empreender guerras quando e onde lhe aprazer.';
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = content.typeset.role;
+
+      /// Nome
+      role.name = 'civilian';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = content.typeset.experience;
+
+      /// Posição
+      experience.status = 'commander';
+
+      // Atribuição de propriedades de 'content.stats'
+      let stats = content.stats;
+
+      /// Comando
+      stats.command = {
+        race: {
+          human: { max: Infinity },
+          dwarf: { max: Infinity },
+          halfing: { max: 2 },
+          gnome: { max: 2 },
+          goblin: { max: 2 },
+          ogre: { max: 1 }
+        },
+        role: {
+          type: {
+            melee: { max: Infinity },
+            ranged: { max: Infinity },
+            magical: { max: 3 }
+          }
+        },
+        total: { min: 4, max: 12 }
+      }
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+CommanderTheMagnate.prototype = Object.create( m.Dwarf.prototype, {
+  // Construtor
+  constructor: { value: CommanderTheMagnate }
+} );

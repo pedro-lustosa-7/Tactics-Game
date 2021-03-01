@@ -30,6 +30,11 @@ Object.defineProperties( MainDeck, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( deck instanceof MainDeck );
 
+      // Atribuição de propriedades iniciais
+
+      /// Baralho coadjuvante vinculado a este baralho
+      deck.sideDeck = null;
+
       // Atribuição de propriedades de 'cards'
       let cards = deck.cards;
 

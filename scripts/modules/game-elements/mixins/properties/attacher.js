@@ -46,8 +46,8 @@ Object.defineProperties( attacher, {
       // Adiciona vinculado a alvo
       this.attachments[ attachmentType ].push( attachment );
 
-      // Retorna vinculado
-      return attachment;
+      // Retorna alvo
+      return this;
     },
     writable: true, enumerable: true
   },
@@ -63,8 +63,11 @@ Object.defineProperties( attacher, {
       // Desrelaciona vinculado de alvo
       attachment.attacher = null;
 
-      // Remove vinculado de alvo e o retorna
-      return this.attachments[ attachmentType ].splice( targetIndex, 1 ).pop();
+      // Remove vinculado de alvo
+      this.attachments[ attachmentType ].splice( targetIndex, 1 );
+
+      // Retorna alvo
+      return this;
     },
     writable: true, enumerable: true
   }

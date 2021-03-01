@@ -29,6 +29,11 @@ Object.defineProperties( SideDeck, {
 
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( deck instanceof SideDeck );
+
+      // Atribuição de propriedades iniciais
+
+      /// Baralho principal vinculado a este baralho
+      deck.mainDeck = null;
     }
   }
 } );

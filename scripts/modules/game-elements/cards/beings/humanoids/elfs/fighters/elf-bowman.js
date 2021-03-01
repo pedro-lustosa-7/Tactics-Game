@@ -88,8 +88,11 @@ export const ElfBowman = function ( config ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneShortbow( { status: 'masterpiece' } ) );
+        this.equip( new m.MundaneShortbow() );
         this.equip( new m.MundaneFalchion() );
+
+        /// Apetrechos
+        this.attachments.embedded.find( attachment => attachment instanceof m.Shortbow ).equip( new m.Poison() );
 
         // Trajes
         this.equip( new m.MundaneGambeson() );

@@ -57,7 +57,8 @@ Object.defineProperties( boardScreen, {
 
       /// Ímpar
       oddDeck.add(
-        new m.HumanSwordman(),
+        new m.CommanderTheMagnate(),
+        // new m.HumanSwordman(),
         new m.OrcBowman(),
         new m.ElfSpearman(),
         new m.DwarfMaceman(),
@@ -104,6 +105,7 @@ Object.defineProperties( boardScreen, {
 
       /// Par
       evenDeck.add(
+        new m.CommanderDollo(),
         new m.HumanAxeman(),
         new m.OrcSpearman(),
         new m.ElfSlinger(),
@@ -132,7 +134,7 @@ Object.defineProperties( boardScreen, {
         new m.DwarfSpearman(),
         new m.ElfWarlock(),
         new m.ElfSwordman(),
-        new m.OgreAxeman(),
+        //new m.OgreAxeman(),
         new m.HumanBowman()
       );
 

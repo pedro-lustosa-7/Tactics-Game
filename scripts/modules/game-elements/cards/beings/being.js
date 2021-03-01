@@ -14,6 +14,12 @@ export const Being = function ( config ) {
     m.oAssert( [
       'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre', 'beast', 'construct', 'undead', 'elemental', 'spirit', 'demon', 'angel', 'tulpa'
     ].includes( typeset.race ) );
+
+    // Caso ente seja um comandante
+    if( stats.command ) {
+      m.oAssert( stats.command.total );
+      m.oAssert( Object.keys( stats.command ).every( key => [ 'race', 'role', 'experience', 'total' ].includes( key ) ) );
+    }
   }
 
   // Atribuição de propriedades pré-superconstrutor

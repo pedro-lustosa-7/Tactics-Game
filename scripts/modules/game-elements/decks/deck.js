@@ -228,10 +228,12 @@ Object.defineProperties( Deck, {
           cards.beings = cards.filter( card => card instanceof m.Being );
 
           // Definição do comandante
-          cards.commander = cards.beings.find( card => card.content.stats?.command ) ?? null;
+          cards.commander = cards.beings.find( card => card.content.stats?.command );
 
           // Definição das criaturas
-          cards.creatures = cards.commander ? cards.beings.slice().splice( cards.beings.indexOf( cards.commander, 1 ) ) : cards.beings;
+          cards.creatures = cards.commander ?
+            cards.beings.slice( 0, cards.beings.indexOf( cards.commander ) ).concat( cards.beings.slice( cards.beings.indexOf( cards.commander ) + 1 ) ) :
+            cards.beings;
 
           // Definição dos ativos
           cards.assets = cards.filter( card => !cards.beings.includes( card ) );
@@ -241,11 +243,172 @@ Object.defineProperties( Deck, {
         }
       }
 
+      /// Valida baralho ou conjunto de baralhos
+      deck.validate = function ( sideDeck ) {
+        // Identificadores
+        var [ cards, commander, creatures ] = [ this.cards, this.cards.commander, this.cards.creatures ],
+            isMainDeck = this instanceof m.MainDeck;
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( !sideDeck || ( isMainDeck && sideDeck instanceof m.SideDeck && this.owner == sideDeck.owner ) );
+          m.oAssert( isMainDeck ? commander : !commander );
+        }
+
+        // Valida quantidade máxima de cartas iguais no(s) baralho(s)
+        if( !validateRepeatedCards() ) return false;
+
+        // Para caso baralho seja o principal
+        if( isMainDeck ) {
+          // Invalida baralho caso seja encontrado mais de um comandante
+          if( creatures.find( creature => creature.content.stats.command ) ) return false;
+
+          // Valida comando de seu comandante
+          if( !validateCommand() ) return false;
+        }
+
+        // Retorna baralho
+        return this;
+
+        // Valida quantidade máxima de cartas iguais no(s) baralho(s)
+        function validateRepeatedCards() {
+          // Identificadores
+          var cardsAmount = {},
+              cardsToValidate = sideDeck ? cards.concat( sideDeck.cards ) : cards;
+
+          // Itera pelas cartas do(s) baralho(s)
+          for( let card of cardsToValidate ) {
+            // Define dados de carta atual, caso isso ainda não tenha sido feito
+            cardsAmount[ card.name ] ??= {
+              amount: 0, max: getModifierRarity( card )
+            };
+
+            // Incrementa quantidade da carta alvo no baralho, e, caso ela tenha ultrapassado seu máximo permitido, invalida baralho
+            if( ++cardsAmount[ card.name ].amount > cardsAmount[ card.name ].max ) return false;
+          }
+
+          // Sinaliza que validação foi concluída com sucesso
+          return true;
+
+          // Retorna quantidade máxima permitida de cartas iguais da carta alvo, segundo sua raridade
+          function getModifierRarity( card ) {
+            switch( card.content.typeset.rarity ) {
+              case 'common':
+                return 4;
+              case 'uncommon':
+                return 3;
+              case 'rare':
+                return 2;
+              case 'unique':
+                return 1;
+            }
+          }
+        }
+
+        // Valida comando de comandantes
+        function validateCommand() {
+          // Identificadores
+          var command = commander.content.stats.command;
+
+          // Iteração de propriedades de 'command'
+          for( let key in command ) {
+            switch( key ) {
+              // Raça
+              case 'race':
+                if( !validateCommandKey( key ) ) return false;
+                break;
+              // Cargo e experiência
+              case 'role':
+              case 'experience':
+                for( let subKey in command[ key ] ) if( !validateCommandKey( key, subKey ) ) return false;
+                break;
+              // Total
+              case 'total':
+                /// Validação da quantidade mínima e máxima de criaturas permitidas no baralho
+                if( creatures.length < ( command.total.min ?? 0 ) || creatures.length > ( command.total.max ?? Infinity ) ) return false;
+            }
+          }
+
+          // Sinaliza que validação foi concluída com sucesso
+          return true;
+
+          // Valida propriedade de 'command'
+          function validateCommandKey( ...keys ) {
+            // Identificadores
+            let commandKey = keys.reduce( ( accumulator, current ) => accumulator[ current ], command ),
+                creatureValues = creatures.map(
+                  creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
+                ),
+                sideDeckCreatureValues = sideDeck?.cards.creatures.map(
+                  creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
+                ),
+                allowedValues = Object.keys( commandKey ).filter( value => value != 'joins' ),
+                valueCounter = 0;
+
+            // Validação de valores permitidos no baralho
+            if( creatureValues.some( creatureValue => !allowedValues.includes( ( creatureValue ).toString() ) ) ) return false;
+
+            // Se aplicável, validação de valores permitidos no baralho coadjuvante
+            if( sideDeckCreatureValues?.some( creatureValue => !allowedValues.includes( ( creatureValue ).toString() ) ) ) return false;
+
+            // Validação por valor
+            for( let value of allowedValues ) {
+              // Identificadores
+              let creaturesFromValue = creatureValues.filter( creatureValue => creatureValue == value ),
+                  commandValue = commandKey[ value ];
+
+              // Incrementa contador de valor caso o baralho contenha criaturas com o valor alvo
+              if( creaturesFromValue.length ) valueCounter++;
+
+              // Validação da quantidade mínima e máxima do valor alvo no baralho
+              if( creaturesFromValue.length < ( commandValue.min ?? 0 ) || creaturesFromValue.length > ( commandValue.max ?? Infinity ) ) return false;
+            }
+
+            // Validação para junções
+            if( commandKey.joins ) {
+              // Validação da quantidade mínima e máxima de junções do valor a existir no baralho
+              if( valueCounter < ( commandKey.joins.min ?? 0 ) || valueCounter > ( commandKey.joins.max ?? Infinity ) ) return false;
+            }
+
+            // Sinaliza que validação foi concluída com sucesso
+            return true;
+          }
+        }
+      }
+
+      /// Vincula baralho principal com coadjuvante
+      deck.attach = function ( attachmentDeck ) {
+        // Identificadores
+        var mainDeck = this instanceof m.MainDeck ? this : attachmentDeck,
+            sideDeck = this instanceof m.SideDeck ? this : attachmentDeck;
+
+        // Se conjunto de baralhos for inválido, encerra função
+        if( !mainDeck.validate( sideDeck ) ) return false;
+
+        // Vinculamento entre os baralhos
+        [ mainDeck.sideDeck, sideDeck.mainDeck ] = [ sideDeck, mainDeck ];
+
+        // Retorna baralho alvo
+        return this;
+      }
+
+      /// Desvincula baralho principal de coadjuvante
+      deck.detach = function () {
+        // Desvinculamento para caso alvo seja o baralho principal
+        if( this instanceof m.MainDeck && this.sideDeck ) this.sideDeck = this.sideDeck.mainDeck = null
+
+        // Desvinculamento para caso alvo seja o baralho coadjuvante
+        else if( this instanceof m.SideDeck && this.mainDeck ) this.mainDeck = this.mainDeck.sideDeck = null;
+
+        // Retorna baralho alvo
+        return this;
+      }
+
       // Atribuição de propriedades de 'cards'
       let cards = deck.cards;
 
       /// Comandante
-      cards.commander = null;
+      cards.commander = undefined;
 
       /// Entes
       cards.beings = [];

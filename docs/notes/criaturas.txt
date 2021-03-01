@@ -78,7 +78,7 @@ Elfos
   Arqueiros
     1. Arco Curto
     2. Arco Curto + Alfange + Jaquetão
-    3. Arco Curto Obra-Prima + Alfange + Jaquetão
+    3. Arco Curto + Alfange + Jaquetão + Veneno
     4. Arco Curto Obra-Prima + Alfange + Jaquetão + Veneno
 
 Anões
@@ -336,10 +336,10 @@ Arqueiros
     2. Arco Longo + Porrete
     3. Arco Longo + Porrete
     4. Arco Longo Obra-Prima + Porrete
-  Elfos
+  Arqueiros
     1. Arco Curto
     2. Arco Curto + Alfange + Jaquetão
-    3. Arco Curto Obra-Prima + Alfange + Jaquetão
+    3. Arco Curto + Alfange + Jaquetão + Veneno
     4. Arco Curto Obra-Prima + Alfange + Jaquetão + Veneno
   Halfings
     1. Arco Curto + Jaquetão
