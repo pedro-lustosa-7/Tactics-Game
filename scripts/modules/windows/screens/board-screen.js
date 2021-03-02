@@ -14,7 +14,7 @@ Object.defineProperties( boardScreen, {
   init: {
     value: function () {
       // Partida
-      var gameMatch = m.gameWindow.currentMatch = new m.GameMatch( {
+      var gameMatch = m.GameMatch.current = new m.GameMatch( {
         players: {
           odd: new m.Player( { name: 'odd-player' } ), even: new m.Player( { name: 'even-player' } )
         },
@@ -32,21 +32,21 @@ Object.defineProperties( boardScreen, {
           oddPool = gameMatch.environments.pools.odd,
           evenPool = gameMatch.environments.pools.even;
 
-      // Telas da partida
-      var frames = this.frames = {
-        1: new m.GameFrame( {
+      // Molduras da partida
+      var frames = this.frames = [
+        new m.GameFrame( {
           name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
         } ),
-        2: new m.GameFrame( {
+        new m.GameFrame( {
           name: '2', y: evenPool.reserve.y, height: evenPool.reserve.height + m.Pool.paddingY, parent: evenPool, substitute: evenPool.reserve
         } ),
-        3: new m.GameFrame( {
+        new m.GameFrame( {
           name: '3', y: field.y, height: field.grids.odd.height + m.Field.paddingY, parent: field, substitute: field.grids.odd
         } ),
-        4: new m.GameFrame( {
+        new m.GameFrame( {
           name: '4', y: field.grids.even.y, height: field.grids.even.height + m.Field.paddingY, parent: field, substitute: field.grids.even
         } )
-      };
+      ];
 
       // Montagem dos baralhos
 
@@ -182,8 +182,6 @@ Object.defineProperties( boardScreen, {
       window.oddPool = oddPool;
       window.evenPool = evenPool;
 
-      window.gameRound = gameMatch.flow.round;
-
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
     },
@@ -192,17 +190,31 @@ Object.defineProperties( boardScreen, {
   enter: {
     value: function () {
       // Eventos
+
+      /// Adiciona evento de exibição das molduras da tela
       window.addEventListener( 'keydown', toggleFrame );
+
+      /// Adiciona evento de alteração da moldura ativa
+      window.addEventListener( 'keydown', changeActiveFrame );
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.enter.call( this );
+
+      // Depuração
+      window.boardScreen = m.GameScreen.current;
+      window.boardFrames = m.GameScreen.current.frames;
     },
     enumerable: true
   },
   leave: {
     value: function () {
       // Eventos
+
+      /// Remove evento de exibição das molduras da tela
       window.removeEventListener( 'keydown', toggleFrame );
+
+      /// Remove evento de alteração da moldura ativa
+      window.removeEventListener( 'keydown', changeActiveFrame );
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.leave.call( this );
@@ -213,14 +225,41 @@ Object.defineProperties( boardScreen, {
 
 // Funções
 
-/// Controla exibição dos frames da tela
+/// Altera moldura ativa
+function changeActiveFrame( event ) {
+  // Filtro para eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return false;
+
+  // Apenas executa função caso combinação de teclas pressionadas seja válida
+  if( !event.ctrlKey || ![ '1', '2', '3', '4' ].includes( event.key ) ) return false;
+
+  // Captura índice de moldura atualmente ativa
+  var activeFrameIndex = boardScreen.frames.findIndex( frame => frame.isActive );
+
+  // Desativa moldura ativa atual
+  boardScreen.frames[ activeFrameIndex ].isActive = false;
+
+  // Ativa moldura alvo
+  boardScreen.frames[ event.key - 1 ].isActive = true;
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+}
+
+/// Controla exibição das molduras da tela
 function toggleFrame( event ) {
-  if( event.repeat ) return;
-  if( !event.ctrlKey || ![ '1', '2', '3', '4' ].includes( event.key ) ) return;
+  // Filtro para eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return false;
 
-  var targetFrame = boardScreen.frames[ event.key ];
+  // Apenas executa função caso combinação de teclas pressionadas seja válida
+  if( event.ctrlKey || ![ '1', '2', '3', '4' ].includes( event.key ) ) return false;
 
+  // Captura moldura alvo
+  var targetFrame = boardScreen.frames[ event.key - 1 ];
+
+  // Alterna exibição de moldura alvo
   targetFrame.visible ? targetFrame.hide() : targetFrame.show();
 
-  event.preventDefault();
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
 }

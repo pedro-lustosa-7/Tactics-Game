@@ -37,7 +37,7 @@ export const HalfingSorcerer = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Feiticeiro ${ content.getDisplayStatus( level ) }`;
+  content.title = `Feiticeiro ${ content.getDisplayStatus( status ) }`;
 
   //// Tipagem
 

@@ -37,7 +37,7 @@ export const OgreMaceman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Claveiro ${ content.getDisplayStatus( level ) }`;
+  content.title = `Claveiro ${ content.getDisplayStatus( status ) }`;
 
   //// Tipagem
 

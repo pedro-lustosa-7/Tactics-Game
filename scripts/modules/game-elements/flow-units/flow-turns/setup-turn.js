@@ -49,12 +49,12 @@ Object.defineProperties( SetupTurn, {
       /// Gera as jogadas do palco
       turn.setMoves = function () {
         // Identificadores
-        var [ parities, gameFlow ] = [ this.children, m.gameWindow.currentMatch.flow ];
+        var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ];
 
         // Geração e captura das jogadas
         for( let parity of parities ) {
           // Gera jogada
-          let move = new m.FlowMove( { parent: parity, owner: m.gameWindow.currentMatch.players[ parity.parity ] } );
+          let move = new m.FlowMove( { parent: parity, owner: m.GameMatch.current.players[ parity.parity ] } );
 
           // Inseri jogada em arranjos pertinentes
           for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( move );
@@ -67,7 +67,7 @@ Object.defineProperties( SetupTurn, {
       /// Remove as jogadas do palco, quando concluído
       turn.unsetMoves = function () {
         // Identificadores
-        var [ parities, gameFlow ] = [ this.children, m.gameWindow.currentMatch.flow ];
+        var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ];
 
         // Remove jogadas de seus arranjos
         for( let parity of parities ) {

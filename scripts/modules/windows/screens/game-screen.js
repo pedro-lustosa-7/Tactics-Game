@@ -9,7 +9,7 @@ export const GameScreen = function () {
   PIXI.Container.call( this );
 }
 
-/// Propriedades iniciais
+/// Propriedades do construtor
 Object.defineProperties( GameScreen, {
   // Retorna tela atual
   current: {

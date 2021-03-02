@@ -43,14 +43,14 @@ Object.defineProperties( RedeploymentPeriod, {
       /// Gera as jogadas do palco
       period.setMoves = function () {
         // Identificadores
-        var [ parities, gameFlow ] = [ this.children, m.gameWindow.currentMatch.flow ];
+        var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ];
 
         // Geração e captura das jogadas
         for( let parity of parities ) {
           // Gera jogadas
           let moves = [
-            new m.FlowMove( { parent: parity, owner: m.gameWindow.currentMatch.players[ parity.parity ], isPostponable: true } ),
-            new m.FlowMove( { parent: parity, owner: m.gameWindow.currentMatch.players[ parity.parity ], isPostponable: true } )
+            new m.FlowMove( { parent: parity, owner: m.GameMatch.current.players[ parity.parity ], isPostponable: true } ),
+            new m.FlowMove( { parent: parity, owner: m.GameMatch.current.players[ parity.parity ], isPostponable: true } )
           ];
 
           // Inseri jogadas em arranjos pertinentes
@@ -64,7 +64,7 @@ Object.defineProperties( RedeploymentPeriod, {
       /// Remove as jogadas do palco, quando concluído
       period.unsetMoves = function () {
         // Identificadores
-        var [ parities, gameFlow ] = [ this.children, m.gameWindow.currentMatch.flow ];
+        var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ];
 
         // Remove jogadas de seus arranjos
         for( let parity of parities ) {

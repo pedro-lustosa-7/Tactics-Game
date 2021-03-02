@@ -58,6 +58,10 @@ export const GameMatch = function ( config ) {
 
 /// Propriedades do construtor
 Object.defineProperties( GameMatch, {
+  // Retorna partida atual
+  current: {
+    value: null, writable: true, enumerable: true
+  },
   // Iniciação de propriedades
   init: {
     value: function ( match ) {

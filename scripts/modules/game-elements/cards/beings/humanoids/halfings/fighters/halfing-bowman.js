@@ -37,7 +37,7 @@ export const HalfingBowman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Arqueiro ${ content.getDisplayStatus( level ) }`;
+  content.title = `Arqueiro ${ content.getDisplayStatus( status ) }`;
 
   //// Tipagem
 

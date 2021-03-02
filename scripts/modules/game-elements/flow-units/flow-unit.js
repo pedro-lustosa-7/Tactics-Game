@@ -54,7 +54,7 @@ Object.defineProperties( FlowUnit, {
         if( this.parent && !this.parent.isActive ) return false;
 
         // Apenas executa função se estágio pertencer à partida atual
-        if( ![ this, this.getParentStage( m.FlowRound ) ].includes( m.gameWindow.currentMatch?.flow.round ) ) return false;
+        if( ![ this, this.getParentStage( m.FlowRound ) ].includes( m.GameMatch.current?.flow.round ) ) return false;
 
         // Ativa estágio
         this.isActive = true;
@@ -63,7 +63,7 @@ Object.defineProperties( FlowUnit, {
         if( this.isFlowStaging ) this.setMoves();
 
         // Na partida, atualiza unidade de fluxo correspondente ao estágio
-        m.gameWindow.currentMatch.flow[ this.flowType ] = this;
+        m.GameMatch.current.flow[ this.flowType ] = this;
 
         // Se estágio for uma jogada, indica que já é jogável
         if( this instanceof m.FlowMove ) this.isDoable = true;
@@ -123,7 +123,7 @@ Object.defineProperties( FlowUnit, {
         this.isActive = false;
 
         // Na partida, deixa de apontar estágio como o ativo de sua unidade de fluxo
-        m.gameWindow.currentMatch.flow[ this.flowType ] = null;
+        m.GameMatch.current.flow[ this.flowType ] = null;
 
         // Se estágio for um turno, redefine-o
         if( this instanceof m.FlowTurn ) this.reset()

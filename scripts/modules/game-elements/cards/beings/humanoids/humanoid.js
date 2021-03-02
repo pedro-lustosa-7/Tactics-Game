@@ -355,17 +355,25 @@ Object.defineProperties( Humanoid, {
       // Atribuição de propriedades de 'content'
       let content = humanoid.content;
 
-      /// Exibe o cargo do humanoide em formato para renderização
-      content.getDisplayStatus = function ( level ) {
-        switch( level ) {
-          case 1:
-            return this.stats.combativeness.channeling ? 'Noviço' : 'Recruta';
-          case 2:
-            return this.stats.combativeness.channeling ? 'Discípulo' : 'Regular';
-          case 3:
-            return this.stats.combativeness.channeling ? 'Adepto' : 'Veterano';
-          case 4:
-            return this.stats.combativeness.channeling ? 'Mestre' : 'de Elite';
+      /// Exibe cargo do humanoide em formato para renderização
+      content.getDisplayStatus = function ( status ) {
+        switch( status ) {
+          case 'rookie':
+            return 'Recruta';
+          case 'regular':
+            return 'Regular';
+          case 'veteran':
+            return 'Veterano';
+          case 'elite':
+            return 'de Elite';
+          case 'novice':
+            return 'Noviço';
+          case 'disciple':
+            return 'Discípulo';
+          case 'adept':
+            return 'Adepto';
+          case 'master':
+            return 'Mestre';
         }
       }
 

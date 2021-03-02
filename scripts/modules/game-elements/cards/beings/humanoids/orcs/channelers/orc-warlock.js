@@ -37,7 +37,7 @@ export const OrcWarlock = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Bruxo ${ content.getDisplayStatus( level ) }`;
+  content.title = `Bruxo ${ content.getDisplayStatus( status ) }`;
 
   //// Tipagem
 

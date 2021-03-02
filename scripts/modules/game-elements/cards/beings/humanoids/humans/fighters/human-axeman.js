@@ -37,7 +37,7 @@ export const HumanAxeman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Machadeiro ${ content.getDisplayStatus( level ) }`;
+  content.title = `Machadeiro ${ content.getDisplayStatus( status ) }`;
 
   //// Tipagem
 

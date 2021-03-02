@@ -107,7 +107,7 @@ Object.defineProperties( Pool, {
           if( slot.card && slot.card != card ) continue;
 
           // Retira carta do ambiente em que estiver, se aplicável
-          if( !m.gameWindow.currentMatch.environments.field.remove( card ) ) this.remove( card, true );
+          if( !m.GameMatch.current.environments.field.remove( card ) ) this.remove( card, true );
 
           // Adapta o tamanho da carta para o da casa
           for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];

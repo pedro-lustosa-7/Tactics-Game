@@ -8,10 +8,6 @@ export const gameWindow = {};
 
 /// Propriedades iniciais
 Object.defineProperties( gameWindow, {
-  // Armazena partida atual, quando existente
-  currentMatch: {
-    value: null, writable: true, enumerable: true
-  },
   // Retorna se código está em ambiente de desenvolvimento
   developmentEnv: {
     value: ( function () {

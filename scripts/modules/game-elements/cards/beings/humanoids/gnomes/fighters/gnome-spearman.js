@@ -37,7 +37,7 @@ export const GnomeSpearman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Lanceiro ${ content.getDisplayStatus( level ) }`;
+  content.title = `Lanceiro ${ content.getDisplayStatus( status ) }`;
 
   //// Tipagem
 

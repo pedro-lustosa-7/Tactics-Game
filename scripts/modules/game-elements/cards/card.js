@@ -81,7 +81,12 @@ export const Card = function ( config ) {
   Object.oAssign( this, m.attacher );
 
   // Eventos
-  this.addListener( 'rightclick', function( event ) {
+
+  /// Exibe conteúdo da carta na tela ativa
+  this.addListener( 'click', m.GameFrame.showContent );
+
+  /// Previne exibição do menu de contexto do navegador
+  this.addListener( 'rightclick', function() {
     m.gameWindow.disableBrowserContextMenu = true;
   } );
 
@@ -120,7 +125,7 @@ Object.defineProperties( Card, {
       /// Ativa carta
       card.activate = function ( target ) {
         // Identificadores
-        var [ match, deck ] = [ m.gameWindow.currentMatch, this.deck ],
+        var [ match, deck ] = [ m.GameMatch.current, this.deck ],
             [ isBeing, isEquipment ] = [ this instanceof m.Being, this instanceof m.Equipment ],
             [ slotName, attacher ] = [ isBeing ? target : null, isEquipment ? target : null ];
 
@@ -180,7 +185,7 @@ Object.defineProperties( Card, {
       /// Inativa carta
       card.inactivate = function ( newActivity ) {
         // Identificadores
-        var [ match, deck ] = [ m.gameWindow.currentMatch, this.deck ],
+        var [ match, deck ] = [ m.GameMatch.current, this.deck ],
             [ isBeing, isEquipment ] = [ this instanceof m.Being, this instanceof m.Equipment ];
 
         // Validação

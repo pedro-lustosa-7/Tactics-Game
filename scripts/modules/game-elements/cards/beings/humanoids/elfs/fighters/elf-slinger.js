@@ -37,7 +37,7 @@ export const ElfSlinger = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Fundeiro ${ content.getDisplayStatus( level ) }`;
+  content.title = `Fundeiro ${ content.getDisplayStatus( status ) }`;
 
   //// Tipagem
 

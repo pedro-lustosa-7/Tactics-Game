@@ -44,7 +44,7 @@ Object.defineProperties( CombatPeriod, {
       /// Gera as jogadas do palco
       period.setMoves = function () {
         // Identificadores
-        var gameFlow = m.gameWindow.currentMatch.flow;
+        var gameFlow = m.GameMatch.current.flow;
 
         // Geração e captura das jogadas
         for( let block of this.children ) {
@@ -57,7 +57,7 @@ Object.defineProperties( CombatPeriod, {
 
             for( let parity of segment.children ) {
               // Captura entes da grade alvo cuja iniciativa corresponda ao número do segmento
-              let fieldBeings = m.gameWindow.currentMatch.environments.field.grids[ parity.parity ].cards.filter(
+              let fieldBeings = m.GameMatch.current.environments.field.grids[ parity.parity ].cards.filter(
                 being => being.content.stats.attributes.current.initiative == segmentNumber
               );
 
@@ -76,7 +76,7 @@ Object.defineProperties( CombatPeriod, {
               // Gera jogada por ente válido
               for( let being of fieldBeings ) {
                 // Gera jogada
-                let move = new m.FlowMove( { parent: parity, owner: m.gameWindow.currentMatch.players[ parity.parity ], isPostponable: true } );
+                let move = new m.FlowMove( { parent: parity, owner: m.GameMatch.current.players[ parity.parity ], isPostponable: true } );
 
                 // Vincula jogada a ente
                 being.attach( move );
@@ -95,7 +95,7 @@ Object.defineProperties( CombatPeriod, {
       /// Remove as jogadas do palco, quando concluído
       period.unsetMoves = function () {
         // Identificadores
-        var gameFlow = m.gameWindow.currentMatch.flow;
+        var gameFlow = m.GameMatch.current.flow;
 
         // Remoção das jogadas capturadas pela partida e, quando aplicável, vinculadas a entes
         while( gameFlow.moves.length ) {
