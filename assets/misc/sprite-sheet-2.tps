@@ -34,7 +34,7 @@
         <key>dataFormat</key>
         <string>pixijs4</string>
         <key>textureFileName</key>
-        <filename>../images/sprite-sheets/sprite-sheet-1.png</filename>
+        <filename>../images/sprite-sheets/sprite-sheet-2.png</filename>
         <key>flipPVR</key>
         <false/>
         <key>pvrCompressionQuality</key>
@@ -132,7 +132,7 @@
             <key>data</key>
             <struct type="DataFile">
                 <key>name</key>
-                <filename>../images/sprite-sheets/sprite-sheet-1.json</filename>
+                <filename>../images/sprite-sheets/sprite-sheet-2.json</filename>
             </struct>
         </map>
         <key>multiPack</key>
@@ -181,38 +181,9 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
-            <key type="filename">../images/source/backgrounds/opening-background.jpg</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>480,270,960,540</rect>
-                <key>scale9Paddings</key>
-                <rect>480,270,960,540</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">../images/source/backgrounds/the-field.jpg</key>
-            <key type="filename">../images/source/backgrounds/the-pool.jpg</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>158,225,315,450</rect>
-                <key>scale9Paddings</key>
-                <rect>158,225,315,450</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
+            <key type="filename">../images/source/cards/card-back-circle.jpg</key>
             <key type="filename">../images/source/cards/card-back.jpg</key>
+            <key type="filename">../images/source/cards/card-front-circle.jpg</key>
             <key type="filename">../images/source/cards/card-front.jpg</key>
             <key type="filename">../images/source/cards/cards-slot-body.jpg</key>
             <struct type="IndividualSpriteSettings">
@@ -223,46 +194,27 @@
                 <key>scale9Enabled</key>
                 <false/>
                 <key>scale9Borders</key>
-                <rect>27,37,53,74</rect>
+                <rect>60,84,120,168</rect>
                 <key>scale9Paddings</key>
-                <rect>27,37,53,74</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">../images/source/icons/arrows/arrow-1.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>16,16,32,32</rect>
-                <key>scale9Paddings</key>
-                <rect>16,16,32,32</rect>
+                <rect>60,84,120,168</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
         </map>
         <key>fileList</key>
         <array>
-            <filename>../images/source/backgrounds/opening-background.jpg</filename>
-            <filename>../images/source/icons/arrows/arrow-1.png</filename>
-            <filename>../images/source/backgrounds/the-field.jpg</filename>
-            <filename>../images/source/cards/cards-slot-body.jpg</filename>
-            <filename>../images/source/backgrounds/the-pool.jpg</filename>
-            <filename>../images/source/cards/card-front.jpg</filename>
+            <filename>../images/source/cards/card-back-circle.jpg</filename>
             <filename>../images/source/cards/card-back.jpg</filename>
+            <filename>../images/source/cards/card-front-circle.jpg</filename>
+            <filename>../images/source/cards/card-front.jpg</filename>
+            <filename>../images/source/cards/cards-slot-body.jpg</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>
         <key>replaceList</key>
         <array/>
         <key>ignoredWarnings</key>
-        <array>
-            <string>try-pro-features</string>
-        </array>
+        <array/>
         <key>commonDivisorX</key>
         <uint>1</uint>
         <key>commonDivisorY</key>

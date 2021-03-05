@@ -52,7 +52,7 @@ Object.defineProperties( MundanePike, {
       content.title = 'Pique';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'A força dos piques está na formação retangular de seu esquadrão, em que um piqueiro resguarda de ataques seu ladeado.';

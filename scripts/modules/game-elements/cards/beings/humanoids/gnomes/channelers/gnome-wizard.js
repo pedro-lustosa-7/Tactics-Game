@@ -105,7 +105,7 @@ Object.defineProperties( GnomeWizard, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Gnomos magos costumam ser polímatas. Muitos atuam como instrutores, educando as novas gerações sobre o controle e o uso responsável de sua energia mágica.';

@@ -52,7 +52,7 @@ Object.defineProperties( MundaneGladius, {
       content.title = 'Gládio';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Gládios eram o padrão de espadeiros até a metalurgia ter sido capaz de produzir espadas maiores. Mas ainda encontram certo uso entre combatentes inexperientes e civis.';

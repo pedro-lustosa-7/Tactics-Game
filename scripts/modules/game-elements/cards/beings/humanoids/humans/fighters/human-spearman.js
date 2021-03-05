@@ -115,7 +115,7 @@ Object.defineProperties( HumanSpearman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Em tempos de guerra, humanos tendem a angariar levas de lanceiros, muitos dos quais inexperientes em embates. Para se profissionalizarem, os recrutas costumam aprender a lutar com alabardas.';

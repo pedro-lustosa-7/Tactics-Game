@@ -100,7 +100,7 @@ Object.defineProperties( HumanWarlock, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'A riqueza e o poder seduzem muitos humanos a pactos com entidades abissais, ainda que sua sociedade costume executar quem encontra praticando bruxaria.';

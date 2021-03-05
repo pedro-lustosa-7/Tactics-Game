@@ -109,7 +109,7 @@ Object.defineProperties( OgreSlinger, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Ogros varões franzinos costumam assumir posições desprestigiadas em sua aldeia. Os que, porém, desejam participar de guerras geralmente são aceitos enquanto fundeiros.';

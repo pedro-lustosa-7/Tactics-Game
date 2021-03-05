@@ -52,7 +52,7 @@ Object.defineProperties( MundaneFlail, {
       content.title = 'Mangual';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Manguais não são muito precisos, mas, por conseguirem desferir ataques em rápida sucessão, eventualmente acertam alguma coisa.';

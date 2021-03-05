@@ -118,7 +118,7 @@ Object.defineProperties( ElfSlinger, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'É comum que, desde pequenos, elfos usem a funda como passatempo. Embora por padrão arqueiros sejam enviados a embates, civis que seriam fundeiros particularmente bons às vezes também são recrutados.';

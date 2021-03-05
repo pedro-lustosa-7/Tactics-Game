@@ -121,7 +121,7 @@ Object.defineProperties( HumanBowman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Desde tempos remotos, arqueiros encabeçam muitos dos exércitos humanos. Os capazes de usar arcos longos costumam desfrutar de uma posição social particularmente prestigiosa.';

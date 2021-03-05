@@ -54,11 +54,11 @@ Object.defineProperties( Reserve, {
   },
   // Largura de casas
   slotWidth: {
-    value: 73, enumerable: true
+    value: m.Card.sizes.poolSlot.width, enumerable: true
   },
   // Altura de casas
   slotHeight: {
-    value: 102, enumerable: true
+    value: m.Card.sizes.poolSlot.height, enumerable: true
   },
   // Espaçamento horizontal entre casas
   slotMarginX: {
@@ -66,7 +66,7 @@ Object.defineProperties( Reserve, {
   },
   // Espaçamento vertical entre casas
   slotMarginY: {
-    value: 10, enumerable: true
+    value: 12.75, enumerable: true
   },
   // Iniciação de propriedades
   init: {

@@ -52,7 +52,7 @@ Object.defineProperties( MundaneCrossbow, {
       content.title = 'Besta';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Bestas são suficientemente precisas mesmo quando usadas por civis, e costumam ser mais letais do que arcos e fundas. Contudo, não podem ser disparadas rapidamente.';

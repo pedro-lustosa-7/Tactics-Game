@@ -52,7 +52,7 @@ Object.defineProperties( MundaneGada, {
       content.title = 'Gada';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Apenas os mais robustos dos combatentes conseguem manejar gadas com eficácia. Mas, nessas ocasiões, sua contribuição em batalhas não costuma passar despercebida.';

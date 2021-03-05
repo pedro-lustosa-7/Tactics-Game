@@ -117,7 +117,7 @@ Object.defineProperties( GoblinCrossbowman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Goblines têm uma visão ruim, pelo que se sentem desconfortáveis usando armas de disparo. Mas para que as fêmeas de sua malta sejam úteis em batalha, costumam enviá-las com bestas quando possível.';

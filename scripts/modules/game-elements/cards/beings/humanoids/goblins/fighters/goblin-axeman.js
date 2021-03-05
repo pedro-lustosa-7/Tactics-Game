@@ -124,7 +124,7 @@ Object.defineProperties( GoblinAxeman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Goblines têm predileção por armas com boa capacidade agonizante, como as que decepam. Quando um alvo é capturado vivo, é comum uma malta se entreter com ele enquanto cozinha seus membros um por um.';

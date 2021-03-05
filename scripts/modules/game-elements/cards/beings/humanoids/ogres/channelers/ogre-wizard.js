@@ -123,7 +123,7 @@ Object.defineProperties( OgreWizard, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Por superstição, ogros costumam proibir a prática de magia em suas aldeias. Todavia, eles permitem que alguns desenvolvam sua energia mágica para que atuem como um antídoto desse veneno.';

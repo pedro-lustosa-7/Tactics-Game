@@ -52,7 +52,7 @@ Object.defineProperties( MundaneLongsword, {
       content.title = 'Montante';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Para um desafortunado sem armadura, poucas armas brancas são mais letais do que um montante habilmente manejado.';

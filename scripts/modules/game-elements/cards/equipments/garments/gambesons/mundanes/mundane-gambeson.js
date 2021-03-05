@@ -46,7 +46,7 @@ Object.defineProperties( MundaneGambeson, {
       content.title = 'Jaquetão';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Jaquetões são vestimentas estofadas com linho, lã ou afins, o que os torna particularmente bons em mitigar a força de impactos concussivos.';

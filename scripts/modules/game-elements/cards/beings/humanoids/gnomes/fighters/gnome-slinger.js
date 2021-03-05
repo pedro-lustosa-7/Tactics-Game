@@ -118,7 +118,7 @@ Object.defineProperties( GnomeSlinger, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'As sociedades gnomas que treinam fundeiros geralmente são motivadas antes por hábitos culturais do que por benefícios bélicos.';

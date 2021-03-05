@@ -124,7 +124,7 @@ Object.defineProperties( GoblinMaceman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Goblines tendem a buscar meios de desabilitar seus alvos de forma rápida e cabal. As maltas com acesso a venenos potentes costumam os untar a armas, das que manguais são particularmente escolhidos.';

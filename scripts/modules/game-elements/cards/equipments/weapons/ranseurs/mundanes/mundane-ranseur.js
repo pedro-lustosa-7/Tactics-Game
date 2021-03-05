@@ -52,7 +52,7 @@ Object.defineProperties( MundaneRanseur, {
       content.title = 'Rawcon';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Rawcones são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de possivelmente desarmar o adversário.';

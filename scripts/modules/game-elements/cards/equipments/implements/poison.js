@@ -35,7 +35,7 @@ Object.defineProperties( Poison, {
       content.title = 'Veneno';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Uma dose de qualquer dos venenos mais potentes é suficiente para em pouco tempo tombar até as maiores criaturas.';

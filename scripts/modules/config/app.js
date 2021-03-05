@@ -21,11 +21,13 @@ Object.defineProperties( app, {
         throw new Error( 'User-agent lacks support for WebGL.' );
       }
 
-      // Iniciação do Pixi
+      // Impede que mensagem sobre as configurações do Pixi seja exibida no console
       PIXI.utils.skipHello();
+
+      // Inicia o Pixi
       var pixiApp = new PIXI.Application( config );
 
-      // Captura de propriedades do Pixi
+      // Captura propriedades do Pixi
       Object.defineProperty( app, 'stage', { value: pixiApp.stage, enumerable: true } );
       Object.defineProperty( app, 'ticker', { value: pixiApp.ticker, enumerable: true } );
       Object.defineProperty( app, 'screen', { value: pixiApp.screen, enumerable: true } );

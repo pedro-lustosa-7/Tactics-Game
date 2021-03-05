@@ -52,7 +52,7 @@ Object.defineProperties( MundaneFalchion, {
       content.title = 'Alfange';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Alfanges são velozes no ataque e na defesa. Em batalhas, costumam ser usados como arma secundária, por os que preferem não estar em engajamentos próximos se puderem evitar.';

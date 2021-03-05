@@ -52,7 +52,7 @@ Object.defineProperties( MundaneShortbow, {
       content.title = 'Arco Curto';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Arcos curtos são um modo econômico de prover um exército com letalidade à distância, assumindo que lá haja arqueiros dedicados.';

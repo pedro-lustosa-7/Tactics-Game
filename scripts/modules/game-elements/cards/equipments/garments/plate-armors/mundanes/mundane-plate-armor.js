@@ -46,7 +46,7 @@ Object.defineProperties( MundanePlateArmor, {
       content.title = 'Armadura de Placas';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Armaduras de placas oferecem ótima cobertura, e a melhor proteção contra perfurações e cortes. Por serem caras, costumam ser usadas apenas por combatentes valiosos.';

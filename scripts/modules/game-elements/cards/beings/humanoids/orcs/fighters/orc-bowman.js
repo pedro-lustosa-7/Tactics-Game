@@ -112,7 +112,7 @@ Object.defineProperties( OrcBowman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Embora careçam de destreza para terem arqueiros tão exímios quanto os de outras raças, a força dos orques lhes permite usar arcos mais potentes do que os de humanoides de tamanho similar.';

@@ -103,7 +103,7 @@ Object.defineProperties( OrcSorcerer, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Orcas por padrão são servis aos homens, mas as com energia mágica são promovidas para xamãs, atuando, por extensão, como alicerces morais e espirituais de sua tribo.';

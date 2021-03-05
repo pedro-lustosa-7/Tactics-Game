@@ -9,10 +9,12 @@ export const GameFrame = function ( config ) {
   GameFrame.init( this );
 
   // Identificadores
-  var [ name, y = 0, height, parent, substitute ] = [ config.name, config.y, config.height, config.parent, config.substitute ];
+  var [ name, parent, substitute ] = [ config.name, config.parent, config.substitute ],
+      y = config.y ?? substitute.y ?? 0,
+      height = config.height ?? substitute.height;
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( name && height && parent );
+  if( m.gameWindow.developmentEnv ) m.oAssert( name && parent && height );
 
   // Superconstrutor
   PIXI.Graphics.call( this );
@@ -22,6 +24,17 @@ export const GameFrame = function ( config ) {
   /// Nome, substituto
   for( let configName of [ 'name', 'substitute' ] ) this[ configName ] = config[ configName ] || this[ configName ];
 
+  /// Tipo
+
+  //// Para molduras em róis
+  if( parent instanceof m.Pool ) this.type = 'poolFrame'
+
+  //// Para molduras em campos
+  else if( parent instanceof m.Field ) this.type = 'fieldFrame';
+
+  /// Posição vertical
+  this.y = y;
+
   /// Atividade
   if( this.name == '1' ) this.isActive = true;
 
@@ -30,11 +43,13 @@ export const GameFrame = function ( config ) {
   /// Geração
   this.lineStyle( 1, 0xFFFFFF, 1, 0 );
   this.beginFill( 0x000000 );
-  this.drawRect( 0, y, parent.width, height );
+  this.drawRect( 0, 0, parent.width, height );
   this.endFill();
 
-  /// Inserção
-  if( this.substitute ) this.visible = false;
+  /// Oculta moldura caso seu substituto esteja visível
+  if( this.substitute?.visible ) this.visible = false;
+
+  /// Inseri moldura na tela
   parent.addChild( this );
 }
 
@@ -50,6 +65,9 @@ Object.defineProperties( GameFrame, {
 
       /// Nome
       frame.name = '';
+
+      /// Tipo
+      frame.type = 'defaultFrame';
 
       /// Elemento a aparacer no lugar da moldura, caso ela esteja oculta
       frame.substitute = null;
@@ -77,19 +95,35 @@ Object.defineProperties( GameFrame, {
 
       /// Passa conteúdo a ser exibido pela moldura
       frame.showContent = function ( card ) {
-        console.log( this.name );
-        console.log( card.target );
+        //debugger;
+        // Identificadores
+        var cardBody = card.body.make.call( {}, m.Card.sizes[ this.type ].width, m.Card.sizes[ this.type ].height, true ),
+            cardContent = card.content;
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
+
+        // Remoção do conteúdo existente na moldura
+        this.removeChildren();
+
+        // Inserção do novo conteúdo na moldura
+
+        /// Imagem da carta
+        this.addChild( cardBody.front );
+        cardBody.front.position.set( this.width * .015, this.height * .5 - cardBody.front.height * .5 );
+
+        window.cardBody = cardBody;
       }
     }
   },
   // Transfere conteúdo passado para sua exibição pela moldura ativa
   showContent: {
-    value: function ( card ) {
+    value: function () {
       // Captura moldura ativa
       var activeFrame = m.GameScreen.current.frames?.find( frame => frame.isActive );
 
       // Exibe conteúdo
-      return activeFrame?.showContent( card ) ?? false;
+      return activeFrame?.showContent( this ) ?? false;
     }
   }
 } );

@@ -115,7 +115,7 @@ Object.defineProperties( HumanSlinger, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Ante a difusão de armas de disparo mais fáceis de usar, as sociedades humanas que treinam fundeiros vêm diminuindo. Alguns, porém, ainda encontram lugar nos campos de batalha.';

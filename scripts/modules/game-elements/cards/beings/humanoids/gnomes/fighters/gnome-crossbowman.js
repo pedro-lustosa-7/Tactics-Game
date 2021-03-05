@@ -118,7 +118,7 @@ Object.defineProperties( GnomeCrossbowman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Em geral, sociedades gnomas preferem lidar com conflitos subjugando mentalmente seus alvos, mas, para casos em que eles devem morrer, besteiros costumam ser usados.';

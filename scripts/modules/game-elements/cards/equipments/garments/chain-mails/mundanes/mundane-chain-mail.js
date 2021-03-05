@@ -46,7 +46,7 @@ Object.defineProperties( MundaneChainMail, {
       content.title = 'Cota de Malhas';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Cotas de malhas são compostas por argolas metálicas entrelaçadas. Seu portador adquire boa proteção contra cortes, mas ainda é vulnerável a concussões.';

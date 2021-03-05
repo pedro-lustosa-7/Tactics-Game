@@ -52,7 +52,7 @@ Object.defineProperties( MundaneLongbow, {
       content.title = 'Arco Longo';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Arcos longos são mais letais do que arcos mais curtos, porém apenas arqueiros com substancial força física conseguem os usar adequadamente.';

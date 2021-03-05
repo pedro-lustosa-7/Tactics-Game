@@ -117,7 +117,7 @@ Object.defineProperties( OrcSpearman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte que habitam suas redondezas, mas também rastreiam e apresam humanoides inconvenientemente pertos do lar.';

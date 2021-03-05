@@ -52,7 +52,7 @@ Object.defineProperties( MundaneRondache, {
       content.title = 'Rodela';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Rodelas são escudos metálicos redondos e de médio porte, que balanceam proteção e mobilidade.';

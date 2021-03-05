@@ -46,7 +46,7 @@ Object.defineProperties( Horn, {
       content.title = 'Berrante';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Em batalhas, berrantes são usados para orientar tropas quanto ao cumprimento de certa ação ou evento.';

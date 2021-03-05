@@ -46,7 +46,7 @@ Object.defineProperties( MundaneBrigandine, {
       content.title = 'Brigantina';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Brigantinas, vestimentas têxteis com placas de metal internas, são muito eficazes na proteção contra perfurações e cortes. Sua cobertura, porém, é relativamente pequena.';

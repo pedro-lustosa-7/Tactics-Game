@@ -46,7 +46,7 @@ Object.defineProperties( MundaneScaleArmor, {
       content.title = 'Armadura Escamada';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Armaduras escamadas são melhores do que cotas de malhas na proteção contra concussões e perfurações, mas à custa de menor cobertura.';

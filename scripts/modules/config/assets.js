@@ -21,12 +21,20 @@ Object.defineProperties( assets, {
   // Atlas de texturas
   textureAtlases: {
     value: ( function () {
+      // Identificadores
       var textureAtlases = [];
-      for( let i = 1, textureAtlas = {}; i <= 1; i++ ) {
+
+      // Itera por atlas de texturas
+      for( let i = 1; i <= 2; i++ ) {
+        let textureAtlas = {};
+
         textureAtlas.name = `sprite-sheet-${i}`;
         textureAtlas.url = m.uri.game.textureAtlases + textureAtlas.name + '.json';
+
         textureAtlases.push( textureAtlas );
       }
+
+      // Retorna conjunto de atlas de texturas
       return textureAtlases;
     } )(),
     enumerable: true
@@ -56,8 +64,10 @@ Object.defineProperties( assets.audios, {
   soundTracks: {
     value: ( function () {
       if( !loadAudio ) return [];
+
       var soundTracks = Array.from( document.querySelectorAll( 'audio[data-type="track"]' ) );
       for( let soundTrack of soundTracks ) soundTrack.volume = .25;
+
       return soundTracks;
     } )(),
     enumerable: true
@@ -65,8 +75,10 @@ Object.defineProperties( assets.audios, {
   soundEffects: {
     value: ( function () {
       if( !loadAudio ) return [];
+
       var soundEffects = Array.from( document.querySelectorAll( 'audio[data-type="effect"]' ) );
       for( let soundEffect of soundEffects ) soundEffect.volume = .1;
+
       return soundEffects;
     } )(),
     enumerable: true

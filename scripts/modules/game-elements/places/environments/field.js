@@ -71,19 +71,19 @@ Object.defineProperties( Field, {
   },
   // Largura de casas
   slotWidth: {
-    value: 106, enumerable: true
+    value: m.Card.sizes.fieldSlot.width, enumerable: true
   },
   // Altura de casas
   slotHeight: {
-    value: 148, enumerable: true
+    value: m.Card.sizes.fieldSlot.height, enumerable: true
   },
   // Espaçamento horizontal entre casas
   slotMarginX: {
-    value: 39.6, enumerable: true
+    value: 38, enumerable: true
   },
   // Espaçamento vertical entre casas
   slotMarginY: {
-    value: 15, enumerable: true
+    value: 19, enumerable: true
   },
   // Iniciação de propriedades
   init: {

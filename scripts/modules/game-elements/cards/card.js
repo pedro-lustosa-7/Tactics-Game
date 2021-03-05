@@ -8,7 +8,7 @@ export const Card = function ( config ) {
   // Identificadores
   var deck = config?.deck,
       [ name, content, typeset ] = [ this.name, this.content, this.content.typeset ],
-      [ cardWidth, cardHeight ] = [ m.Field.slotWidth, m.Field.slotHeight ];
+      [ cardWidth, cardHeight ] = [ Card.sizes.fieldFrame.width, Card.sizes.fieldFrame.height ];
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
@@ -32,50 +32,7 @@ export const Card = function ( config ) {
   deck?.add( this );
 
   /// Corpo
-
-  //// Frente
-  { let front = this.body.front = new PIXI.Container(),
-        textStyle = this.body.front.textStyle = new PIXI.TextStyle( {
-          fontName: m.data.fonts.defaultFamily, tint: 0x000000
-        } ),
-        heading = this.body.front.heading = new PIXI.Graphics(),
-        footer = this.body.front.footer = new PIXI.Graphics();
-
-    // Plano de fundo
-    front.background = new PIXI.Sprite( PIXI.utils.TextureCache[ content.image ] );
-
-    // Configurações do cabeçalho e do rodapé
-    for( let section of [ heading, footer ] ) {
-      // Geração do texto
-      section.content = new PIXI.BitmapText( section == heading ? content.title : content.subtitle, front.textStyle );
-
-      // Inserção do texto
-      section.addChild( section.content );
-
-      // Plano de fundo
-      section.beginFill( 0xFFFFFF );
-      section.drawRect( 0, 0, cardWidth, section.content.height + 2 );
-      section.endFill();
-
-      // Posicionamento do texto
-      section.content.position.set( section.width * .5 - section.content.width * .5, section.height * .5 - section.content.height * .5 );
-    }
-
-    // Posicionamento do rodapé
-    footer.y = cardHeight - footer.height;
-
-    // Inserção dos componentes
-    front.addChild( front.background, footer, heading );
-  }
-
-  //// Verso
-  { let back = this.body.back = new PIXI.Container();
-
-    // Plano de fundo
-    back.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'card-back' ] );
-
-    back.addChild( back.background );
-  }
+  this.body.make( cardWidth, cardHeight );
 
   /// Vinculatividade
   Object.oAssign( this, m.attacher );
@@ -96,6 +53,27 @@ export const Card = function ( config ) {
 
 /// Propriedades do construtor
 Object.defineProperties( Card, {
+  // Tamanhos de cartas
+  sizes: {
+    value: {
+      base: {
+        width: 5, height: 7, ratio: 1
+      },
+      poolSlot: {
+        width: 75, height: 105, ratio: 15
+      },
+      fieldSlot: {
+        width: 110, height: 154, ratio: 22
+      },
+      poolFrame: {
+        width: 160, height: 224, ratio: 32
+      },
+      fieldFrame: {
+        width: 240, height: 336, ratio: 48
+      }
+    },
+    enumerable: true
+  },
   // Iniciação de propriedades
   init: {
     value: function ( card ) {
@@ -277,6 +255,73 @@ Object.defineProperties( Card, {
 
         // Se carta não estiver em lugar passado, retorna falso
         return false;
+      }
+
+      // Atribuição de propriedades de 'body'
+      let body = card.body;
+
+      /// Monta corpo da carta
+      body.make = function ( cardWidth, cardHeight, onlyFront = false ) {
+        // Monta frente da carta
+        makeFront.call( this );
+
+        // Monta verso da carta
+        if( !onlyFront ) makeBack.call( this );
+
+        // Retorna alvo
+        return this;
+
+        // Monta frente da carta
+        function makeFront() {
+          // Identificadores
+          var front = this.front = new PIXI.Container(),
+              textStyle = this.front.textStyle = new PIXI.TextStyle( {
+                fontName: m.data.fonts.defaultFamily, fontSize: 33, tint: 0x000000
+              } ),
+              heading = this.front.heading = new PIXI.Graphics(),
+              footer = this.front.footer = new PIXI.Graphics();
+
+          // Plano de fundo
+          front.background = new PIXI.Sprite( PIXI.utils.TextureCache[ card.content.image ] );
+
+          /// Medidas
+          [ front.background.width, front.background.height ] = [ cardWidth, cardHeight ];
+
+          // Configurações do cabeçalho e do rodapé
+          for( let section of [ heading, footer ] ) {
+            // Geração do texto
+            section.content = new PIXI.BitmapText( section == heading ? card.content.title : card.content.subtitle, front.textStyle );
+
+            // Inserção do texto
+            section.addChild( section.content );
+
+            // Plano de fundo
+            section.beginFill( 0xFFFFFF );
+            section.drawRect( 0, 0, cardWidth, section.content.height + 2 );
+            section.endFill();
+
+            // Posicionamento do texto
+            section.content.position.set( section.width * .5 - section.content.width * .5, section.height * .5 - section.content.height * .5 );
+          }
+
+          // Posicionamento do rodapé
+          footer.y = cardHeight - footer.height;
+
+          // Inserção dos componentes
+          front.addChild( front.background, footer, heading );
+        }
+
+        // Monta verso da carta
+        function makeBack() {
+          // Identificadores
+          var back = this.back = new PIXI.Container();
+
+          // Plano de fundo
+          back.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'card-back-circle' ] );
+
+          // Inserção dos componentes
+          back.addChild( back.background );
+        }
       }
 
       // Atribuição de propriedades de 'content'

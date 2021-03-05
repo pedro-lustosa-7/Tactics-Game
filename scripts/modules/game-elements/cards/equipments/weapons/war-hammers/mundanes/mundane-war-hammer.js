@@ -52,7 +52,7 @@ Object.defineProperties( MundaneWarHammer, {
       content.title = 'Martelo de Guerra';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Martelos de guerra foram projetados para destruir armaduras pesadas – e quem quer que as esteja trajando.';

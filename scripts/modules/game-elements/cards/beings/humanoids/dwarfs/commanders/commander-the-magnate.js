@@ -35,7 +35,7 @@ Object.defineProperties( CommanderTheMagnate, {
       content.title = 'O Magnata';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph =

@@ -35,16 +35,16 @@ Object.defineProperties( boardScreen, {
       // Molduras da partida
       var frames = this.frames = [
         new m.GameFrame( {
-          name: '1', y: oddPool.reserve.y, height: oddPool.reserve.height + m.Pool.paddingY, parent: oddPool, substitute: oddPool.reserve
+          name: '1', parent: oddPool, substitute: oddPool.reserve, height: oddPool.reserve.height + m.Pool.paddingY
         } ),
         new m.GameFrame( {
-          name: '2', y: evenPool.reserve.y, height: evenPool.reserve.height + m.Pool.paddingY, parent: evenPool, substitute: evenPool.reserve
+          name: '2', parent: evenPool, substitute: evenPool.reserve, height: evenPool.reserve.height + m.Pool.paddingY
         } ),
         new m.GameFrame( {
-          name: '3', y: field.y, height: field.grids.odd.height + m.Field.paddingY, parent: field, substitute: field.grids.odd
+          name: '3', parent: field, substitute: field.grids.odd, y: field.y, height: field.grids.odd.height + m.Field.paddingY
         } ),
         new m.GameFrame( {
-          name: '4', y: field.grids.even.y, height: field.grids.even.height + m.Field.paddingY, parent: field, substitute: field.grids.even
+          name: '4', parent: field, substitute: field.grids.even, height: field.grids.even.height + m.Field.paddingY
         } )
       ];
 

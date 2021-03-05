@@ -1,0 +1,52 @@
+{"frames": {
+
+"card-back-circle":
+{
+	"frame": {"x":0,"y":0,"w":240,"h":336},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
+	"sourceSize": {"w":240,"h":336}
+},
+"card-back":
+{
+	"frame": {"x":240,"y":0,"w":240,"h":336},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
+	"sourceSize": {"w":240,"h":336}
+},
+"card-front-circle":
+{
+	"frame": {"x":0,"y":336,"w":240,"h":336},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
+	"sourceSize": {"w":240,"h":336}
+},
+"card-front":
+{
+	"frame": {"x":240,"y":336,"w":240,"h":336},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
+	"sourceSize": {"w":240,"h":336}
+},
+"cards-slot-body":
+{
+	"frame": {"x":0,"y":672,"w":240,"h":336},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
+	"sourceSize": {"w":240,"h":336}
+}},
+"meta": {
+	"app": "https://www.codeandweb.com/texturepacker",
+	"version": "1.0",
+	"image": "sprite-sheet-2.png",
+	"format": "RGBA8888",
+	"size": {"w":512,"h":1024},
+	"scale": "1",
+	"smartupdate": "$TexturePacker:SmartUpdate:c65dd1279d3ec29e02a7ff864ef66a0c:e3e30311671324598ff3893fd48ef2c7:77172e7c3d70e65277fc7b7d7e268b80$"
+}
+}

@@ -52,7 +52,7 @@ Object.defineProperties( MundaneBastardSword, {
       content.title = 'Espada Bastarda';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Chama-se de bastarda qualquer espada pequena o suficiente para o uso com uma mão, mas grande o suficiente para aumentar seu desempenho quando empunhada com duas mãos.';

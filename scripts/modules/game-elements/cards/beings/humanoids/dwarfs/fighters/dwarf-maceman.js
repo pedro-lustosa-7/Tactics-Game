@@ -126,7 +126,7 @@ Object.defineProperties( DwarfMaceman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Claveiros de sociedades anãs costumam formar um pelotão especial de ordem civil, sendo acionados mormente para conter meliantes que estejam trajando armaduras.';

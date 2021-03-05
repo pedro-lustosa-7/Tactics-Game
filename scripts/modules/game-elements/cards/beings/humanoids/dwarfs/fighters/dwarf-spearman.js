@@ -118,7 +118,7 @@ Object.defineProperties( DwarfSpearman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Guerras entre clãs anões comumente são eventos organizados, e entre fileiras de piqueiros. Os que abandonam sua formação são punidos com rigor, mas, após certo número de baixas, esperam-se rendições.';

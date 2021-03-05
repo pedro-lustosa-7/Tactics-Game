@@ -52,7 +52,7 @@ Object.defineProperties( MundaneBardiche, {
       content.title = 'Bardiche';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Poucos são os que desprovidos de proteção arriscam enfrentar bardicheiros. Ainda menos são os que arriscariam uma segunda vez.';

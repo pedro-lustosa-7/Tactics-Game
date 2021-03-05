@@ -35,7 +35,7 @@ Object.defineProperties( Pitch, {
       content.title = 'Piche';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Projéteis banhados em piche tornam-se incendiários, trocando precisão por poder de fogo.';

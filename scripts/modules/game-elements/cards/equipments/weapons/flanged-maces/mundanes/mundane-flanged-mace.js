@@ -52,7 +52,7 @@ Object.defineProperties( MundaneFlangedMace, {
       content.title = 'Maça Flangeada';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Maças flangeadas contrapõem, sobretudo, armaduras pesadas, pois suas flanges minimizam o risco de colisões contra elas serem defletidas.';

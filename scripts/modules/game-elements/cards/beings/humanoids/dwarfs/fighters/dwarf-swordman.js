@@ -125,7 +125,7 @@ Object.defineProperties( DwarfSwordman, {
       let content = creature.content;
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Outrora, legionários eram o núcleo de exércitos anões no subterrâneo. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas de suas Casas e da Lei.';

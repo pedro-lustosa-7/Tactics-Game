@@ -57,7 +57,7 @@ Object.defineProperties( CommanderDollo, {
       content.title = 'Dollo';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph =

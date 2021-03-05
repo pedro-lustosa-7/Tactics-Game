@@ -52,7 +52,7 @@ Object.defineProperties( MundaneSpikedClub, {
       content.title = 'Porrete Cravado';
 
       /// Imagem
-      content.image = 'card-front';
+      content.image = 'card-front-circle';
 
       /// Epígrafe
       content.epigraph = 'Quando em dúvida se um simples porrete resolverá um engajamento, povos rústicos costumam adicionar cravas a ele.';
