@@ -197,6 +197,9 @@ Object.defineProperties( boardScreen, {
       /// Adiciona evento de alteração da moldura ativa
       window.addEventListener( 'keydown', changeActiveFrame );
 
+      /// Adiciona evento de alternamento da exibição das seções de cartas
+      window.addEventListener( 'keydown', toggleCardSections );
+
       // Chama homônimo do protótipo
       m.GameScreen.prototype.enter.call( this );
 
@@ -210,11 +213,8 @@ Object.defineProperties( boardScreen, {
     value: function () {
       // Eventos
 
-      /// Remove evento de exibição das molduras da tela
-      window.removeEventListener( 'keydown', toggleFrame );
-
-      /// Remove evento de alteração da moldura ativa
-      window.removeEventListener( 'keydown', changeActiveFrame );
+      /// Remoção de eventos 'keydown'
+      for( let eventHandler of [ toggleFrame, changeActiveFrame, toggleCardSections ] ) window.removeEventListener( 'keydown', eventHandler );
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.leave.call( this );
@@ -225,40 +225,76 @@ Object.defineProperties( boardScreen, {
 
 // Funções
 
-/// Altera moldura ativa
-function changeActiveFrame( event ) {
-  // Filtro para eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return false;
+/// Controla exibição das molduras da tela
+function toggleFrame( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
 
-  // Apenas executa função caso combinação de teclas pressionadas seja válida
-  if( !event.ctrlKey || ![ '1', '2', '3', '4' ].includes( event.key ) ) return false;
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( event.ctrlKey || ![ '1', '2', '3', '4' ].includes( event.key ) ) return;
 
-  // Captura índice de moldura atualmente ativa
-  var activeFrameIndex = boardScreen.frames.findIndex( frame => frame.isActive );
-
-  // Desativa moldura ativa atual
-  boardScreen.frames[ activeFrameIndex ].isActive = false;
-
-  // Ativa moldura alvo
-  boardScreen.frames[ event.key - 1 ].isActive = true;
+  // Alterna exibição da moldura alvo
+  boardScreen.frames[ event.key - 1 ].toggle();
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
 }
 
-/// Controla exibição das molduras da tela
-function toggleFrame( event ) {
-  // Filtro para eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return false;
+/// Altera moldura ativa
+function changeActiveFrame( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
 
-  // Apenas executa função caso combinação de teclas pressionadas seja válida
-  if( event.ctrlKey || ![ '1', '2', '3', '4' ].includes( event.key ) ) return false;
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( !event.ctrlKey || ![ '1', '2', '3', '4' ].includes( event.key ) ) return;
 
-  // Captura moldura alvo
-  var targetFrame = boardScreen.frames[ event.key - 1 ];
+  // Alteração da moldura ativa
+  m.GameFrame.changeActiveFrame( boardScreen.frames[ event.key - 1 ] );
 
-  // Alterna exibição de moldura alvo
-  targetFrame.visible ? targetFrame.hide() : targetFrame.show();
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+}
+
+/// Alterna exibição das seções de cartas
+function toggleCardSections( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( event.key != '9' ) return;
+
+  // Captura escopos alvos
+  var scopes =
+    event.ctrlKey && event.altKey ? [ 'field', 'frame', 'pool' ] :
+    event.ctrlKey ? [ 'field' ] :
+    event.altKey ? [ 'frame' ] : [ 'pool' ];
+
+  // Define se seções dos escopos devem ser exibidas ou não
+  var scopesBoolean = !m.gameWindow.showCardSections[ scopes[0] ];
+
+  // Itera por escopos alvos
+  for( let scope of scopes ) {
+    // Atualiza exibição das seções em escopo atual
+    m.gameWindow.showCardSections[ scope ] = scopesBoolean;
+
+    // Atualiza exibição das seções em cartas do escopo atual
+    switch( scope ) {
+      case 'field':
+        for( let grid of [ 'odd', 'even' ] ) m.GameMatch.current.environments.field.grids[ grid ].cards.forEach(
+          card => card.body.updateSectionsVisibility( scope )
+        );
+        break;
+      case 'pool':
+        for( let pool of [ 'odd', 'even' ] ) {
+          for( let environment of [ 'table', 'reserve' ] ) m.GameMatch.current.environments.pools[ pool ][ environment ].grid.cards.forEach(
+            card => card.body.updateSectionsVisibility( scope )
+          )
+        }
+        break;
+      case 'frame':
+        for( let frame of boardScreen.frames ) frame.content?.body?.updateSectionsVisibility( scope );
+    }
+  }
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();

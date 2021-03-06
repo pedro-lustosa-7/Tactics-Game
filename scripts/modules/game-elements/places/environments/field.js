@@ -120,10 +120,7 @@ Object.defineProperties( Field, {
         if( !this.remove( card ) ) card.deck.owner.pool.remove( card );
 
         // Adapta o tamanho da carta para o da casa
-        for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
-
-        // Sempre exibe o título e subtítulo da carta
-        for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = true;
+        card.toSize( 'fieldSlot' );
 
         // Captura relação entre carta e sua nova casa
         [ card.slot, slot.card ] = [ slot, card ];

@@ -7,8 +7,7 @@ import * as m from '../../../modules.js';
 export const Card = function ( config ) {
   // Identificadores
   var deck = config?.deck,
-      [ name, content, typeset ] = [ this.name, this.content, this.content.typeset ],
-      [ cardWidth, cardHeight ] = [ Card.sizes.fieldFrame.width, Card.sizes.fieldFrame.height ];
+      [ name, content, typeset ] = [ this.name, this.content, this.content.typeset ];
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
@@ -23,32 +22,32 @@ export const Card = function ( config ) {
   // Superconstrutor
   PIXI.Container.call( this );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações da carta
 
-  /// Geral
-  this.buttonMode = this.interactive = true;
+  /// Corpo
+  this.body.make();
 
   /// Baralho
   deck?.add( this );
 
-  /// Corpo
-  this.body.make( cardWidth, cardHeight );
-
   /// Vinculatividade
   Object.oAssign( this, m.attacher );
+
+  /// Interatividade
+  this.buttonMode = this.interactive = true;
+
+  /// Inserção de elementos
+  this.addChild( this.body.front );
 
   // Eventos
 
   /// Exibe conteúdo da carta na tela ativa
-  this.addListener( 'click', m.GameFrame.showContent );
+  this.addListener( 'click', m.GameFrame.showCardContent );
 
   /// Previne exibição do menu de contexto do navegador
   this.addListener( 'rightclick', function() {
     m.gameWindow.disableBrowserContextMenu = true;
   } );
-
-  // Inserção dos elementos
-  this.addChild( this.body.front );
 }
 
 /// Propriedades do construtor
@@ -57,19 +56,19 @@ Object.defineProperties( Card, {
   sizes: {
     value: {
       base: {
-        width: 5, height: 7, ratio: 1
+        width: 5, height: 7
       },
       poolSlot: {
-        width: 75, height: 105, ratio: 15
+        width: 75, height: 105
       },
       fieldSlot: {
-        width: 110, height: 154, ratio: 22
+        width: 110, height: 154
       },
       poolFrame: {
-        width: 160, height: 224, ratio: 32
+        width: 160, height: 224
       },
       fieldFrame: {
-        width: 240, height: 336, ratio: 48
+        width: 240, height: 336
       }
     },
     enumerable: true
@@ -213,7 +212,7 @@ Object.defineProperties( Card, {
         return this;
       }
 
-      // Alheia carta
+      /// Alheia carta
       card.unlink = function () {
         // Não executa função caso carta já esteja alheia
         if( this.activity == 'unlinked' ) return false;
@@ -237,7 +236,7 @@ Object.defineProperties( Card, {
         return this;
       }
 
-      // Retorna instância do construtor de lugar em que carta está
+      /// Retorna instância do construtor de lugar em que carta está
       card.getParentPlace = function ( placeConstructor ) {
         // Validação
         if( m.gameWindow.developmentEnv )
@@ -257,11 +256,93 @@ Object.defineProperties( Card, {
         return false;
       }
 
+      /// Adapta carta para o tipo de tamanho alvo
+      card.toSize = function ( sizeType ) {
+        // Identificadores
+        var cardFront = this.body.front;
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( sizeType in Card.sizes );
+          m.oAssert( sizeType != 'base' );
+        }
+
+        // Encerra função caso carta já esteja sob o tamanho alvo
+        if( this.width == Card.sizes[ sizeType ].width && this.height == Card.sizes[ sizeType ].height ) return this;
+
+        // Redimensiona carta
+        for( let size of [ 'width', 'height' ] ) this[ size ] = Card.sizes[ sizeType ][ size ];
+
+        // Alça rodapé da carta, para que não aumente o tamanho desta quando for redimensionado
+        cardFront.footer.y = 0;
+
+        // Ajusta seções da frente da carta segundo tipo do tamanho
+        switch( sizeType ) {
+          case 'poolSlot':
+            for( let section of [ 'heading', 'footer' ] ) {
+              // Exibição da seção
+              cardFront[ section ].visible = m.gameWindow.showCardSections.pool;
+
+              // Ajuste da seção
+              adjustFrontSection( section, 2.1 );
+            }
+            break;
+          case 'fieldSlot':
+            for( let section of [ 'heading', 'footer' ] ) {
+              // Exibição da seção
+              cardFront[ section ].visible = m.gameWindow.showCardSections.field;
+
+              // Ajuste da seção
+              adjustFrontSection( section, 1.8 );
+            }
+            break;
+          case 'poolFrame':
+            for( let section of [ 'heading', 'footer' ] ) {
+              // Exibição da seção
+              cardFront[ section ].visible = m.gameWindow.showCardSections.frame;
+
+              // Ajuste da seção
+              adjustFrontSection( section, 1.3 );
+            }
+            break;
+          case 'fieldFrame': {
+            for( let section of [ 'heading', 'footer' ] ) {
+              // Exibição da seção
+              cardFront[ section ].visible = m.gameWindow.showCardSections.frame;
+
+              // Ajuste da seção
+              adjustFrontSection( section, 1 );
+            }
+          }
+        }
+
+        // Recoloca rodapé da carta em sua posição padrão
+        cardFront.footer.y = this.getLocalBounds().height - cardFront.footer.height;
+
+        // Retorna alvo
+        return this;
+
+        // Ajusta seção da face frontal da carta
+        function adjustFrontSection( section, resizeRatio ) {
+          // Redimensionamento da seção
+          cardFront[ section ].scale.set( 1, resizeRatio );
+
+          // Redimensionamento do conteúdo da seção
+          cardFront[ section ].content.scale.set( resizeRatio, 1 );
+
+          // Centralização do conteúdo da seção
+          cardFront[ section ].content.x = cardFront.background.width * .5 - cardFront[ section ].content.width * .5;
+        }
+      }
+
       // Atribuição de propriedades de 'body'
       let body = card.body;
 
       /// Monta corpo da carta
-      body.make = function ( cardWidth, cardHeight, onlyFront = false ) {
+      body.make = function ( onlyFront = false ) {
+        // Identificadores
+        var [ cardWidth, cardHeight ] = [ Card.sizes.fieldFrame.width, Card.sizes.fieldFrame.height ];
+
         // Monta frente da carta
         makeFront.call( this );
 
@@ -302,6 +383,9 @@ Object.defineProperties( Card, {
 
             // Posicionamento do texto
             section.content.position.set( section.width * .5 - section.content.width * .5, section.height * .5 - section.content.height * .5 );
+
+            // Exibição da seção
+            section.visible = m.gameWindow.showCardSections.frame;
           }
 
           // Posicionamento do rodapé
@@ -322,6 +406,15 @@ Object.defineProperties( Card, {
           // Inserção dos componentes
           back.addChild( back.background );
         }
+      }
+
+      /// Atualiza exibição das seções de carta
+      body.updateSectionsVisibility = function( scope ) {
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( scope in m.gameWindow.showCardSections );
+
+        // Atualização da exibição das seções
+        for( let section of [ 'heading', 'footer' ] ) this.front[ section ].visible = m.gameWindow.showCardSections[ scope ];
       }
 
       // Atribuição de propriedades de 'content'

@@ -18,6 +18,13 @@ Object.defineProperties( gameWindow, {
   // Controla exibição do menu de contexto do navegador
   disableBrowserContextMenu: {
     value: false, writable: true, enumerable: true
+  },
+  // Controla exibição das seções de cartas
+  showCardSections: {
+    value: {
+      field: true, pool: true, frame: false
+    },
+    enumerable: true
   }
 } );
 

@@ -110,10 +110,7 @@ Object.defineProperties( Pool, {
           if( !m.GameMatch.current.environments.field.remove( card ) ) this.remove( card, true );
 
           // Adapta o tamanho da carta para o da casa
-          for( let size of [ 'width', 'height' ] ) card[ size ] = slot[ size ];
-
-          // Controla exibição do título e subtítulo da carta
-          for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = m.gameWindow.developmentEnv ? true : false;
+          card.toSize( 'poolSlot' );
 
           // Captura relação entre carta e sua nova casa
           [ card.slot, slot.card ] = [ slot, card ];

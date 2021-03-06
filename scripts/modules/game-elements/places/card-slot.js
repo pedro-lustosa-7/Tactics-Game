@@ -73,7 +73,7 @@ Object.defineProperties( CardSlot, {
       /// Muda aparência da casa para que marque a atividade de sua carta
       slot.toStyle = function ( style ) {
         // Validação
-        if( m.gameWindow.developmentEnv ) [ 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style );
+        if( m.gameWindow.developmentEnv ) m.oAssert( [ 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style ) );
 
         // Define borda de casa e face visível de sua carta
         this.card?.removeChild( this.card.body.back );

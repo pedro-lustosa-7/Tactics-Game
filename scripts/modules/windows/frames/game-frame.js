@@ -67,13 +67,16 @@ Object.defineProperties( GameFrame, {
       frame.name = '';
 
       /// Tipo
-      frame.type = 'defaultFrame';
+      frame.type = 'fieldFrame';
 
       /// Elemento a aparacer no lugar da moldura, caso ela esteja oculta
       frame.substitute = null;
 
       /// Indica se moldura está ativa
       frame.isActive = false;
+
+      /// Conteúdo atualmente exibido pela moldura
+      frame.content = null;
 
       /// Exibe moldura
       frame.show = function () {
@@ -82,6 +85,9 @@ Object.defineProperties( GameFrame, {
 
         // Exibe moldura
         this.visible = true;
+
+        // Retorna moldura
+        return this;
       }
 
       /// Oculta moldura
@@ -91,39 +97,96 @@ Object.defineProperties( GameFrame, {
 
         // Exibe elemento substituto da moldura, se aplicável
         if( this.substitute ) this.substitute.visible = true;
+
+        // Retorna moldura
+        return this;
       }
 
-      /// Passa conteúdo a ser exibido pela moldura
-      frame.showContent = function ( card ) {
-        //debugger;
+      /// Alterna exibição da moldura
+      frame.toggle = function () {
+        // Alternação da exibição de moldura
+        return this.visible ? this.hide() : this.show();
+      }
+
+      /// Exibe na moldura conteúdo de uma carta
+      frame.showCardContent = function ( card ) {
         // Identificadores
-        var cardBody = card.body.make.call( {}, m.Card.sizes[ this.type ].width, m.Card.sizes[ this.type ].height, true ),
-            cardContent = card.content;
+        var displayCard = new PIXI.Container();
 
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
 
-        // Remoção do conteúdo existente na moldura
-        this.removeChildren();
+        // Remoção da carta atualmente exibida
 
-        // Inserção do novo conteúdo na moldura
+        /// Remove carta da moldura
+        if( this.content ) this.removeChild( this.content );
 
-        /// Imagem da carta
-        this.addChild( cardBody.front );
-        cardBody.front.position.set( this.width * .015, this.height * .5 - cardBody.front.height * .5 );
+        /// Remove relação entre carta e moldura
+        this.content = null;
 
-        window.cardBody = cardBody;
+        // Configurações da nova carta a ser exibida
+
+        /// Atributos
+
+        //// Base
+        [ displayCard.body, displayCard.info ] = [ card.body.make.call( {}, true ), card.content ];
+
+        //// Adicionais
+
+        ///// Para o controle da visibilidade das seções da carta
+        displayCard.body.updateSectionsVisibility = card.body.updateSectionsVisibility;
+
+        /// Inserção de elementos
+        displayCard.addChild( displayCard.body.front );
+
+        // Inserção da nova carta a ser exibida
+
+        /// Imagem
+
+        //// Redimensionamento
+        card.toSize.call( displayCard, this.type );
+
+        //// Posicionamento
+        displayCard.position.set( this.width * .015, this.height * .5 - displayCard.height * .5 );
+
+        //// Inserção
+        this.addChild( displayCard );
+
+        /// Relaciona moldura com carta a ser exibida
+        this.content = displayCard;
+
+        // Retorna moldura
+        return this;
       }
     }
   },
-  // Transfere conteúdo passado para sua exibição pela moldura ativa
-  showContent: {
+  // Altera moldura ativa
+  changeActiveFrame: {
+    value: function( newActiveFrame ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( m.GameScreen.current.frames.includes( newActiveFrame ) );
+
+      // Captura moldura ativa atual
+      var activeFrame = m.GameScreen.current.frames.find( frame => frame.isActive );
+
+      // Desativa moldura ativa atual
+      if( activeFrame ) activeFrame.isActive = false;
+
+      // Ativa moldura alvo
+      newActiveFrame.isActive = true;
+
+      // Retorna nova moldura ativa
+      return newActiveFrame;
+    }
+  },
+  // Transfere alvo para moldura ativa
+  showCardContent: {
     value: function () {
       // Captura moldura ativa
       var activeFrame = m.GameScreen.current.frames?.find( frame => frame.isActive );
 
-      // Exibe conteúdo
-      return activeFrame?.showContent( this ) ?? false;
+      // Chama função homônima da moldura ativa
+      return activeFrame?.showCardContent( this ) || false;
     }
   }
 } );
