@@ -75,9 +75,15 @@ Object.defineProperties( CardSlot, {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( [ 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style ) );
 
-        // Define borda de casa e face visível de sua carta
+        // Remoção de elementos
+
+        /// Verso da carta de casa
         this.card?.removeChild( this.card.body.back );
 
+        /// Bordas da casa
+        this.clear();
+
+        // Redefinição das bordas da casa e da face visível de sua carta
         switch( style ) {
           case 'active':
             this.lineStyle( 1, m.data.colors.green[ 0 ], 1, 1 );
@@ -109,8 +115,7 @@ Object.defineProperties( CardSlot, {
       /// Deixa casa sem aparência
       slot.hide = function () {
         // Remoção das bordas
-        this.lineStyle( 0 );
-        this.drawRect( 0, 0, this.width, this.height );
+        this.clear();
 
         // Ocultamento do plano de fundo
         this.background.visible = false;
