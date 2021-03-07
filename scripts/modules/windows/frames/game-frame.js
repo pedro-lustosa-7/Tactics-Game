@@ -129,7 +129,7 @@ Object.defineProperties( GameFrame, {
         /// Atributos
 
         //// Base
-        [ displayCard.body, displayCard.info ] = [ card.body.make.call( {}, true ), card.content ];
+        [ displayCard.body, displayCard.info ] = [ card.body.build.call( {}, true ), new PIXI.Container() ];
 
         //// Adicionais
 
@@ -137,9 +137,9 @@ Object.defineProperties( GameFrame, {
         displayCard.body.updateSectionsVisibility = card.body.updateSectionsVisibility;
 
         /// Inserção de elementos
-        displayCard.addChild( displayCard.body.front );
+        displayCard.addChild( displayCard.body.front, displayCard.info );
 
-        // Inserção da nova carta a ser exibida
+        // Elaboração do conteúdo a ser exibido
 
         /// Imagem
 
@@ -149,11 +149,25 @@ Object.defineProperties( GameFrame, {
         //// Posicionamento
         displayCard.position.set( this.width * .015, this.height * .5 - displayCard.height * .5 );
 
-        //// Inserção
-        this.addChild( displayCard );
+        /// Informações
 
-        /// Relaciona moldura com carta a ser exibida
+        //// Define informações segundo tipo da moldura
+        switch( this.type ) {
+          case 'poolFrame':
+            displayCard.info.title = displayCard.info.addChild( card.content.buildTitle() );
+            break;
+          case 'fieldFrame':
+
+        }
+
+        //// Posicionamento
+        displayCard.info.position.set( displayCard.body.front.width + 10, 0 );
+
+        /// Relaciona conteúdo da moldura com carta a ser exibida
         this.content = displayCard;
+
+        /// Inseri na moldura conteúdo a ser exibido
+        this.addChild( this.content );
 
         // Retorna moldura
         return this;

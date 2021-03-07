@@ -68,6 +68,9 @@ Object.defineProperties( Implement, {
       // Atribuição de propriedades de 'content'
       let content = implement.content;
 
+      /// Ícone do título
+      content.titleIcon = 'dummy-icon';
+
       /// Equipagem do equipamento para renderização
       content.displayEquipage = 'Apetrecho';
 

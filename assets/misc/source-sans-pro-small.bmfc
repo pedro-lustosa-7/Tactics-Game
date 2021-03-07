@@ -30,8 +30,8 @@ useFixedHeight=1
 forceZero=0
 
 # output file
-outWidth=256
-outHeight=512
+outWidth=512
+outHeight=256
 outBitDepth=32
 fontDescFormat=1
 fourChnlPacked=0

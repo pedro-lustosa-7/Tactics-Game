@@ -70,6 +70,9 @@ Object.defineProperties( Gnome, {
       // Atribuição de propriedades de 'content'
       let content = gnome.content;
 
+      /// Ícone do título
+      content.titleIcon = 'dummy-icon';
+
       /// Nome da raça para renderização
       content.displayRace = 'Gnomo';
 

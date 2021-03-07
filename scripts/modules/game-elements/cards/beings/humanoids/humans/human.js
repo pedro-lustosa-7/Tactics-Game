@@ -60,6 +60,9 @@ Object.defineProperties( Human, {
       // Atribuição de propriedades de 'content'
       let content = human.content;
 
+      /// Ícone do título
+      content.titleIcon = 'dummy-icon';
+
       /// Nome da raça para renderização
       content.displayRace = 'Humano';
 

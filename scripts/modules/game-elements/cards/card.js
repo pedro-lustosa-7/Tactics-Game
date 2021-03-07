@@ -12,7 +12,7 @@ export const Card = function ( config ) {
   // Validação
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( !deck || deck instanceof m.Deck );
-    m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
+    m.oAssert( name && content.title && content.titleIcon && content.subtitle && content.image && content.epigraph );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( typeset.attachability.length );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
@@ -25,7 +25,7 @@ export const Card = function ( config ) {
   // Configurações da carta
 
   /// Corpo
-  this.body.make();
+  this.body.build();
 
   /// Baralho
   deck?.add( this );
@@ -339,26 +339,26 @@ Object.defineProperties( Card, {
       let body = card.body;
 
       /// Monta corpo da carta
-      body.make = function ( onlyFront = false ) {
+      body.build = function ( onlyFront = false ) {
         // Identificadores
         var [ cardWidth, cardHeight ] = [ Card.sizes.fieldFrame.width, Card.sizes.fieldFrame.height ];
 
         // Monta frente da carta
-        makeFront.call( this );
+        buildFront.call( this );
 
         // Monta verso da carta
-        if( !onlyFront ) makeBack.call( this );
+        if( !onlyFront ) buildBack.call( this );
 
         // Retorna alvo
         return this;
 
         // Monta frente da carta
-        function makeFront() {
+        function buildFront() {
           // Identificadores
           var front = this.front = new PIXI.Container(),
-              textStyle = this.front.textStyle = new PIXI.TextStyle( {
-                fontName: m.data.fonts.defaultFamily, fontSize: 33, tint: 0x000000
-              } ),
+              textStyle = {
+                fontName: m.data.fonts.sourceSansPro.names.small, tint: 0x000000
+              },
               heading = this.front.heading = new PIXI.Graphics(),
               footer = this.front.footer = new PIXI.Graphics();
 
@@ -371,7 +371,7 @@ Object.defineProperties( Card, {
           // Configurações do cabeçalho e do rodapé
           for( let section of [ heading, footer ] ) {
             // Geração do texto
-            section.content = new PIXI.BitmapText( section == heading ? card.content.title : card.content.subtitle, front.textStyle );
+            section.content = new PIXI.BitmapText( section == heading ? card.content.title : card.content.subtitle, textStyle );
 
             // Inserção do texto
             section.addChild( section.content );
@@ -396,7 +396,7 @@ Object.defineProperties( Card, {
         }
 
         // Monta verso da carta
-        function makeBack() {
+        function buildBack() {
           // Identificadores
           var back = this.back = new PIXI.Container();
 
@@ -423,11 +423,14 @@ Object.defineProperties( Card, {
       /// Título
       content.title = '';
 
+      /// Ícone do título
+      content.titleIcon = '';
+
       /// Subtítulo
       content.subtitle = '';
 
       /// Imagem
-      content.image = undefined;
+      content.image = '';
 
       /// Tipagem
       content.typeset = {};
@@ -437,6 +440,34 @@ Object.defineProperties( Card, {
 
       /// Epígrafe
       content.epigraph = '';
+
+      /// Monta seção renderizável do título da carta
+      content.buildTitle = function () {
+        // Identificadores
+        var titleContainer = new PIXI.Container(),
+            textStyle = {
+              fontName: m.data.fonts.sourceSansPro.names.large
+            },
+            titleText = new PIXI.BitmapText( this.title, textStyle ),
+            titleIcon = new PIXI.Sprite( PIXI.utils.TextureCache[ this.titleIcon ] );
+
+        // Inserção dos elementos
+        titleContainer.addChild( titleText, titleIcon );
+
+        // Redimensionamento do ícone
+        titleIcon.scale.set( .5 );
+
+        // Posicionamento dos elementos
+
+        /// Ícone
+        titleIcon.position.set( 0 );
+
+        /// Título
+        titleText.position.set( titleIcon.width + 10, titleContainer.height * .5 - titleText.height * .5 );
+
+        // Retorna contedor do título
+        return titleContainer;
+      }
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

@@ -29,8 +29,16 @@ Object.defineProperties( data.creators, {
 
 /// Propriedades de 'fonts'
 Object.defineProperties( data.fonts, {
-  defaultFamily: {
-    value: 'Source Sans Pro', enumerable: true
+  sourceSansPro: {
+    value: {
+      family: 'Source Sans Pro',
+      names: {
+        small: 'Source Sans Pro 11r',
+        medium: 'Source Sans Pro 22r',
+        large: 'Source Sans Pro 33r'
+      }
+    },
+    enumerable: true
   },
   defaultPadding: {
     value: 2, enumerable: true

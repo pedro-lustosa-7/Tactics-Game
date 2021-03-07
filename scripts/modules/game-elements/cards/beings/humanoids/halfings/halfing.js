@@ -59,6 +59,9 @@ Object.defineProperties( Halfing, {
       // Atribuição de propriedades de 'content'
       let content = halfing.content;
 
+      /// Ícone do título
+      content.titleIcon = 'dummy-icon';
+
       /// Nome da raça para renderização
       content.displayRace = 'Halfing';
 

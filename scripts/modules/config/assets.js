@@ -53,7 +53,9 @@ Object.defineProperties( assets, {
 Object.defineProperties( assets.fonts, {
   sourceSansPro: {
     value: [
-      m.uri.game.fonts + 'source-sans-pro/source-sans-pro-11r.fnt'
+      m.uri.game.fonts + 'source-sans-pro/source-sans-pro-11r.fnt',
+      m.uri.game.fonts + 'source-sans-pro/source-sans-pro-22r.fnt',
+      m.uri.game.fonts + 'source-sans-pro/source-sans-pro-33r.fnt'
     ],
     enumerable: true
   }

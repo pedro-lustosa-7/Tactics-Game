@@ -105,6 +105,9 @@ Object.defineProperties( Garment, {
       // Atribuição de propriedades de 'content'
       let content = garment.content;
 
+      /// Ícone do título
+      content.titleIcon = 'dummy-icon';
+
       /// Equipagem do equipamento para renderização
       content.displayEquipage = 'Traje';
 

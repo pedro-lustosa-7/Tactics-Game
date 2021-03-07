@@ -30,8 +30,8 @@ Object.defineProperties( openingScreen, {
           // Texto dos menus
           var menuTexts = [ 'Aprender', 'Jogar', 'Baralhos', 'Configurações' ],
               menuTextStyle = new PIXI.TextStyle( {
-                fontFamily: m.data.fonts.defaultFamily, fontSize: 38, padding: m.data.fonts.defaultPadding, fill: 'white', dropShadow: true, dropShadowBlur: 3,
-                dropShadowDistance: 4
+                fontFamily: m.data.fonts.sourceSansPro.family, fontSize: 38, padding: m.data.fonts.defaultPadding, fill: 'white', dropShadow: true,
+                dropShadowBlur: 3, dropShadowDistance: 4
               } ),
               menuContainers = [];
 

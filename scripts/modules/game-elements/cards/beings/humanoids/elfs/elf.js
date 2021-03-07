@@ -60,6 +60,9 @@ Object.defineProperties( Elf, {
       // Atribuição de propriedades de 'content'
       let content = elf.content;
 
+      /// Ícone do título
+      content.titleIcon = 'dummy-icon';
+
       /// Nome da raça para renderização
       content.displayRace = 'Elfo';
 

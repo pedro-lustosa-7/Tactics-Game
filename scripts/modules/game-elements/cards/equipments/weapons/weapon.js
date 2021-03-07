@@ -188,6 +188,9 @@ Object.defineProperties( Weapon, {
       // Atribuição de propriedades de 'content'
       let content = weapon.content;
 
+      /// Ícone do título
+      content.titleIcon = 'dummy-icon';
+
       /// Equipagem do equipamento para renderização
       content.displayEquipage = 'Arma';
 

@@ -19,14 +19,14 @@ Object.defineProperties( loadingScreen, {
 
       // Definição do texto de carregamento
       var loadingTextStyle = new PIXI.TextStyle( {
-            fontFamily: m.data.fonts.defaultFamily, fontSize: 22, padding: m.data.fonts.defaultPadding, fill: 'white'
+            fontFamily: m.data.fonts.sourceSansPro.family, fontSize: 22, padding: m.data.fonts.defaultPadding, fill: 'white'
           } ),
           loadingText = this.loadingText = new PIXI.Text( 'Carregando...', loadingTextStyle ),
           loadingProgress = this.loadingProgress = new PIXI.Text( '0%', loadingTextStyle );
 
       // Definição do texto de iniciar
       var startTextStyle = new PIXI.TextStyle( {
-            fontFamily: m.data.fonts.defaultFamily, fontSize: 26, padding: m.data.fonts.defaultPadding, fill: 'white', fontVariant: 'small-caps'
+            fontFamily: m.data.fonts.sourceSansPro.family, fontSize: 26, padding: m.data.fonts.defaultPadding, fill: 'white', fontVariant: 'small-caps'
           } ),
           startText = new PIXI.Text( 'Iniciar', startTextStyle );
       startText.alpha = .25;

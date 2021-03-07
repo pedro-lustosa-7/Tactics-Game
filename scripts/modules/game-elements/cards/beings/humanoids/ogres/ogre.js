@@ -60,6 +60,9 @@ Object.defineProperties( Ogre, {
       // Atribuição de propriedades de 'content'
       let content = ogre.content;
 
+      /// Ícone do título
+      content.titleIcon = 'dummy-icon';
+
       /// Nome da raça para renderização
       content.displayRace = 'Ogro';
 
