@@ -16,6 +16,10 @@ Object.defineProperties( attributes, {
   current: {
     value: {}, writable: true, enumerable: true
   },
+  // Ícones dos atributos
+  icons: {
+    value: {}, writable: true, enumerable: true
+  },
   // Aumenta valor atual de atributo segundo íntegro passado
   increase: {
     value: function ( amount, attribute = 'health' ) {
@@ -98,6 +102,55 @@ Object.defineProperties( attributes, {
         if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current );
         this.current[ attribute ] = this.base[ attribute ];
       }
+    },
+    writable: true, enumerable: true
+  },
+  // Monta seção renderizável com atributos da carta
+  build: {
+    value: function () {
+      // Identificadores
+      var attributesContainer = new PIXI.Container(),
+          attributeNames = Object.keys( this.base ),
+          attributeTexts = attributeNames.map(
+            name => new PIXI.BitmapText( this.current[ name ].toString() ?? '–', {
+              fontName: m.data.fonts.sourceSansPro.names.medium, fontSize: -16
+            } )
+          ),
+          attributeIcons = attributeNames.map(
+            name => new PIXI.Sprite( PIXI.utils.TextureCache[ this.icons[ name ].name ] )
+          ),
+          attributeContainers = attributeNames.map( name => new PIXI.Container() );
+
+      // Iteração por atributos
+      for( let i = 0, marginRight = 15; i < attributeNames.length; i++ ) {
+        // Captura último contedor de atributo
+        let previousContainer = attributeContainers[ i - 1 ];
+
+        // Inserção dos elementos
+
+        /// Atributo em seu contedor
+        attributeContainers[i].addChild( attributeTexts[i], attributeIcons[i] );
+
+        /// Contedor do atributo no contedor de atributos
+        attributesContainer.addChild( attributeContainers[i] );
+
+        // Redimensionamento do ícone do atributo
+        attributeIcons[i].scale.set( .18 );
+
+        // Posicionamento dos elementos
+
+        /// Ícone
+        attributeIcons[i].position.set( 0, attributeContainers[i].height * .5 - attributeIcons[i].height * .5 );
+
+        /// Texto
+        attributeTexts[i].position.set( attributeIcons[i].width + 5, attributeContainers[i].height * .5 - attributeTexts[i].height * .5 );
+
+        /// Contedor do atributo
+        attributeContainers[i].position.x = previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : 0;
+      }
+
+      // Retorna contedor dos atributos
+      return attributesContainer;
     },
     writable: true, enumerable: true
   }

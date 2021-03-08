@@ -404,6 +404,45 @@ Object.defineProperties( Humanoid, {
       /// Nível
       experience.level = 0;
 
+      // Atribuição de propriedades de 'content.stats.attributes.base'
+      let baseAttributes = content.stats.attributes.base;
+
+      /// Vida
+      baseAttributes.health = 0;
+
+      /// Iniciativa
+      baseAttributes.initiative = 0;
+
+      /// Vigor
+      baseAttributes.stamina = 0;
+
+      /// Agilidade
+      baseAttributes.agility = 0;
+
+      /// Vontade
+      baseAttributes.will = 0;
+
+      // Atribuição de propriedades de 'content.stats.attributes.current'
+      let currentAttributes = content.stats.attributes.current;
+
+      /// Propriedades espelham as dos atributos originais
+      for( let attribute in baseAttributes ) currentAttributes[ attribute ] = baseAttributes[ attribute ];
+
+      // Atribuição de propriedades de 'content.stats.attributes.icons'
+      let attributeIcons = content.stats.attributes.icons;
+
+      /// Iteração por atributos originais
+      for( let attribute in baseAttributes ) {
+        // Propriedades espelham as dos atributos originais
+        attributeIcons[ attribute ] = {};
+
+        // Nome do ícone
+        attributeIcons[ attribute ].name = 'dummy-icon';
+
+        // Texto mostrado pelo ícone ao pairar o mouse sobre si
+        attributeIcons[ attribute ].hoverText = baseAttributes[ attribute ].toString();
+      }
+
       // Atribuição de propriedades de 'content.stats.combativeness'
       let combativeness = content.stats.combativeness;
 

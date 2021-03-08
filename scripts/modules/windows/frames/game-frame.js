@@ -111,29 +111,27 @@ Object.defineProperties( GameFrame, {
       /// Exibe na moldura conteúdo de uma carta
       frame.showCardContent = function ( card ) {
         // Identificadores
-        var displayCard = new PIXI.Container();
+        var [ displayCard, infoSections ] = [ new PIXI.Container(), [] ];
 
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
 
-        // Remoção da carta atualmente exibida
+        // Remoção do conteúdo atualmente exibido
 
-        /// Remove carta da moldura
+        /// Remove conteúdo da moldura
         if( this.content ) this.removeChild( this.content );
 
-        /// Remove relação entre carta e moldura
+        /// Remove relação entre conteúdo e moldura
         this.content = null;
 
-        // Configurações da nova carta a ser exibida
+        // Configurações da carta a ser exibida
 
         /// Atributos
 
         //// Base
         [ displayCard.body, displayCard.info ] = [ card.body.build.call( {}, true ), new PIXI.Container() ];
 
-        //// Adicionais
-
-        ///// Para o controle da visibilidade das seções da carta
+        //// Para o controle da visibilidade das seções da carta
         displayCard.body.updateSectionsVisibility = card.body.updateSectionsVisibility;
 
         /// Inserção de elementos
@@ -141,33 +139,60 @@ Object.defineProperties( GameFrame, {
 
         // Elaboração do conteúdo a ser exibido
 
-        /// Imagem
-
-        //// Redimensionamento
+        /// Redimensionamento da imagem
         card.toSize.call( displayCard, this.type );
 
-        //// Posicionamento
-        displayCard.position.set( this.width * .015, this.height * .5 - displayCard.height * .5 );
+        /// Adição de seções ao contedor de informações
 
-        /// Informações
+        //// Título
+        infoSections.push( displayCard.info.title = displayCard.info.addChild( card.content.buildTitle() ) );
 
-        //// Define informações segundo tipo da moldura
+        //// Atributos
+        if( card.content.stats?.attributes )
+          infoSections.push( displayCard.info.attributes = displayCard.info.addChild( card.content.stats.attributes.build() ) );
+
+        //// Seções segundo tipo da moldura
         switch( this.type ) {
           case 'poolFrame':
-            displayCard.info.title = displayCard.info.addChild( card.content.buildTitle() );
+            displayCard.info.scale.set( 1.5 );
             break;
           case 'fieldFrame':
-
         }
 
-        //// Posicionamento
+        /// Posicionamento das seções de informações
+
+        //// Contedor
         displayCard.info.position.set( displayCard.body.front.width + 10, 0 );
 
-        /// Relaciona conteúdo da moldura com carta a ser exibida
+        //// Título
+        displayCard.info.title.position.x = ( this.width - displayCard.info.getBounds().x ) * .5 - displayCard.info.title.getBounds().width * .5;
+
+        //// Outas seções
+        for( let i = 1, marginTop = 15; i < infoSections.length; i++ ) {
+          // Captura última seção
+          let previousSection = infoSections[ i - 1 ];
+
+          // Posiciona seção atual
+          infoSections[i].position.y = previousSection.position.y + previousSection.height + marginTop;
+        }
+
+        // Inserção da carta a ser exibida
+
+        /// Posicionamento
+        displayCard.position.set( this.width * .015, this.height * .5 - displayCard.height * .5 );
+
+        /// Relaciona conteúdo da moldura com a carta
         this.content = displayCard;
 
-        /// Inseri na moldura conteúdo a ser exibido
+        /// Inseri na moldura a carta
         this.addChild( this.content );
+
+        window.frame = this;
+        window.frameContent = this.content;
+        window.cardImage = displayCard.body.front;
+        window.cardInfo = displayCard.info;
+        window.cardTitle = displayCard.info.title;
+        window.cardAttributes = displayCard.info.attributes;
 
         // Retorna moldura
         return this;

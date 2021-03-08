@@ -12,7 +12,7 @@ export const Card = function ( config ) {
   // Validação
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( !deck || deck instanceof m.Deck );
-    m.oAssert( name && content.title && content.titleIcon && content.subtitle && content.image && content.epigraph );
+    m.oAssert( name && content.title && content.titleIcon.name && content.subtitle && content.image && content.epigraph );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( typeset.attachability.length );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
@@ -356,11 +356,11 @@ Object.defineProperties( Card, {
         function buildFront() {
           // Identificadores
           var front = this.front = new PIXI.Container(),
+              heading = this.front.heading = new PIXI.Graphics(),
+              footer = this.front.footer = new PIXI.Graphics(),
               textStyle = {
                 fontName: m.data.fonts.sourceSansPro.names.small, tint: 0x000000
-              },
-              heading = this.front.heading = new PIXI.Graphics(),
-              footer = this.front.footer = new PIXI.Graphics();
+              };
 
           // Plano de fundo
           front.background = new PIXI.Sprite( PIXI.utils.TextureCache[ card.content.image ] );
@@ -424,7 +424,7 @@ Object.defineProperties( Card, {
       content.title = '';
 
       /// Ícone do título
-      content.titleIcon = '';
+      content.titleIcon = {};
 
       /// Subtítulo
       content.subtitle = '';
@@ -441,21 +441,18 @@ Object.defineProperties( Card, {
       /// Epígrafe
       content.epigraph = '';
 
-      /// Monta seção renderizável do título da carta
+      /// Monta seção renderizável com título da carta
       content.buildTitle = function () {
         // Identificadores
         var titleContainer = new PIXI.Container(),
-            textStyle = {
-              fontName: m.data.fonts.sourceSansPro.names.large
-            },
-            titleText = new PIXI.BitmapText( this.title, textStyle ),
-            titleIcon = new PIXI.Sprite( PIXI.utils.TextureCache[ this.titleIcon ] );
+            titleText = new PIXI.BitmapText( this.title, { fontName: m.data.fonts.sourceSansPro.names.medium } ),
+            titleIcon = new PIXI.Sprite( PIXI.utils.TextureCache[ this.titleIcon.name ] );
 
         // Inserção dos elementos
         titleContainer.addChild( titleText, titleIcon );
 
         // Redimensionamento do ícone
-        titleIcon.scale.set( .5 );
+        titleIcon.scale.set( .34 );
 
         // Posicionamento dos elementos
 
@@ -468,6 +465,15 @@ Object.defineProperties( Card, {
         // Retorna contedor do título
         return titleContainer;
       }
+
+      // Atribuição de propriedades de 'content.titleIcon'
+      let titleIcon = content.titleIcon;
+
+      /// Nome do ícone
+      titleIcon.name = '';
+
+      /// Texto mostrado pelo ícone ao pairar o mouse sobre si
+      titleIcon.hoverText = '';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

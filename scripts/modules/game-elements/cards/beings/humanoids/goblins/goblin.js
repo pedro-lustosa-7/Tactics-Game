@@ -63,11 +63,14 @@ Object.defineProperties( Goblin, {
       // Atribuição de propriedades de 'content'
       let content = goblin.content;
 
-      /// Ícone do título
-      content.titleIcon = 'dummy-icon';
-
       /// Nome da raça para renderização
       content.displayRace = 'Goblin';
+
+      // Atribuição de propriedades de 'content.titleIcon'
+      let titleIcon = content.titleIcon;
+
+      /// Nome do ícone
+      titleIcon.name = 'dummy-icon';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

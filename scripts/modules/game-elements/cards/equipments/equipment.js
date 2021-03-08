@@ -108,7 +108,7 @@ Object.defineProperties( Equipment, {
       let stats = content.stats;
 
       /// Atributos
-      if( [ m.Weapon ].some( constructor => equipment instanceof constructor ) ) stats.attributes = {};
+      if( equipment instanceof m.Weapon ) stats.attributes = {};
 
       /// Efetividade
       if( [ m.Weapon, m.Garment ].some( constructor => equipment instanceof constructor ) ) stats.effectivity = {};
