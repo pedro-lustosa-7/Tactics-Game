@@ -59,28 +59,29 @@ export const HumanSorcerer = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+  { let [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        arcana.enoth = -1;
-        arcana.powth = 2;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
+        paths.powth.skill = 2;
         break;
       case 2:
-        arcana.enoth = -2;
-        arcana.powth = 3;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
+        paths.powth.skill = 3;
         break;
       case 3:
-        arcana.enoth = -3;
-        arcana.powth = 4;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 3 ];
+        paths.powth.skill = 4;
         break;
       case 4:
-        arcana.enoth = -4;
-        arcana.powth = 5;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 4 ];
+        paths.powth.skill = 5;
     }
 
-    channeling.init();
+    // Definição de configurações finais de canalização
+    channeling.close();
   }
 };
 

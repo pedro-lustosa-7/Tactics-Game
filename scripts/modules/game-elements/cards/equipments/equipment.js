@@ -40,8 +40,8 @@ export const Equipment = function ( config ) {
 
     // Atributos
 
-    /// Definição dos atributos originais da carta
-    if( attributes ) Object.oAssign( attributes.base, attributes.current );
+    /// Definição das configurações finais dos atributos
+    attributes?.close();
 
     // Efetividade
 

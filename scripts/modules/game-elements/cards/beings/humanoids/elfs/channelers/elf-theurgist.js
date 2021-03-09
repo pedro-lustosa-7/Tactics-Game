@@ -60,7 +60,7 @@ export const ElfTheurgist = function ( config ) {
 
   //// Estatísticas
   { let fighting = this.content.stats.combativeness.fighting,
-        [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+        [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
     // De lutador e canalizador
     switch( typeset.experience.level ) {
@@ -72,8 +72,8 @@ export const ElfTheurgist = function ( config ) {
         this.equip( new m.MundaneFalchion() );
 
         // Canalização
-        arcana.enoth = +2;
-        arcana.powth = 1;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
+        paths.powth.skill = 1;
         break;
       case 2:
         // Habilidades
@@ -86,9 +86,9 @@ export const ElfTheurgist = function ( config ) {
         this.equip( new m.MundaneGambeson() );
 
         // Canalização
-        arcana.enoth = +3;
-        arcana.powth = 2;
-        arcana.voth = +1;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 3 ];
+        paths.powth.skill = 2;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
         break;
       case 3:
         // Habilidades
@@ -102,9 +102,9 @@ export const ElfTheurgist = function ( config ) {
         this.equip( new m.MundaneGambeson() );
 
         // Canalização
-        arcana.enoth = +4;
-        arcana.powth = 3;
-        arcana.voth = +1;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];
+        paths.powth.skill = 3;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
         break;
       case 4:
         // Habilidades
@@ -118,12 +118,13 @@ export const ElfTheurgist = function ( config ) {
         this.equip( new m.MundaneGambeson() );
 
         // Canalização
-        arcana.enoth = +4;
-        arcana.powth = 4;
-        arcana.voth = +2;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];
+        paths.powth.skill = 4;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
     }
 
-    channeling.init();
+    // Definição de configurações finais de canalização
+    channeling.close();
   }
 };
 

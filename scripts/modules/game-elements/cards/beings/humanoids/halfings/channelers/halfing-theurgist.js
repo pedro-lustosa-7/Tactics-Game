@@ -59,28 +59,29 @@ export const HalfingTheurgist = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+  { let [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        arcana.metoth = 1;
-        arcana.faoth = +2;
+        paths.metoth.skill = 1;
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
         break;
       case 2:
-        arcana.metoth = 2;
-        arcana.faoth = +3;
+        paths.metoth.skill = 2;
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 3 ];
         break;
       case 3:
-        arcana.metoth = 3;
-        arcana.faoth = +4;
+        paths.metoth.skill = 3;
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 4 ];
         break;
       case 4:
-        arcana.metoth = 4;
-        arcana.faoth = +5;
+        paths.metoth.skill = 4;
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 5 ];
     }
 
-    channeling.init();
+    // Definição de configurações finais de canalização
+    channeling.close();
   }
 };
 

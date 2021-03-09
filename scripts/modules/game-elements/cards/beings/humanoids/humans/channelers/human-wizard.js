@@ -59,30 +59,31 @@ export const HumanWizard = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+  { let [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        arcana.metoth = 3;
+        paths.metoth.skill = 3;
         break;
       case 2:
-        arcana.metoth = 3;
-        arcana.voth = +1;
-        arcana.faoth = -1;
+        paths.metoth.skill = 3;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 1 ];
         break;
       case 3:
-        arcana.metoth = 4;
-        arcana.voth = +1;
-        arcana.faoth = -2;
+        paths.metoth.skill = 4;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 2 ];
         break;
       case 4:
-        arcana.metoth = 4;
-        arcana.voth = +2;
-        arcana.faoth = -3;
+        paths.metoth.skill = 4;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
     }
 
-    channeling.init();
+    // Definição de configurações finais de canalização
+    channeling.close();
   }
 };
 

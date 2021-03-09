@@ -151,6 +151,14 @@ Object.defineProperties( GameFrame, {
         if( card.content.stats?.attributes )
           infoSections.push( displayCard.info.attributes = displayCard.info.addChild( card.content.stats.attributes.build() ) );
 
+        //// Luta
+        if( card.content.stats?.combativeness?.fighting )
+          infoSections.push( displayCard.info.fighting = displayCard.info.addChild( card.content.stats.combativeness.fighting.build() ) );
+
+        //// Canalização
+        if( card.content.stats?.combativeness?.channeling )
+          infoSections.push( displayCard.info.channeling = displayCard.info.addChild( card.content.stats.combativeness.channeling.build() ) );
+
         //// Seções segundo tipo da moldura
         switch( this.type ) {
           case 'poolFrame':
@@ -163,9 +171,6 @@ Object.defineProperties( GameFrame, {
 
         //// Contedor
         displayCard.info.position.set( displayCard.body.front.width + 10, 0 );
-
-        //// Título
-        displayCard.info.title.position.x = ( this.width - displayCard.info.getBounds().x ) * .5 - displayCard.info.title.getBounds().width * .5;
 
         //// Outas seções
         for( let i = 1, marginTop = 15; i < infoSections.length; i++ ) {

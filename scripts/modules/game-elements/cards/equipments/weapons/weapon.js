@@ -215,32 +215,11 @@ Object.defineProperties( Weapon, {
       /// Empunhadura
       typeset.wielding = '';
 
-      // Atribuição de propriedades de 'content.stats.attributes.base'
-      let baseAttributes = content.stats.attributes.base;
-
-      /// Vida
-      baseAttributes.health = 0;
-
       // Atribuição de propriedades de 'content.stats.attributes.current'
       let currentAttributes = content.stats.attributes.current;
 
-      /// Propriedades espelham as dos atributos originais
-      for( let attribute in baseAttributes ) currentAttributes[ attribute ] = baseAttributes[ attribute ];
-
-      // Atribuição de propriedades de 'content.stats.attributes.icons'
-      let attributeIcons = content.stats.attributes.icons;
-
-      /// Iteração por atributos originais
-      for( let attribute in baseAttributes ) {
-        // Propriedades espelham as dos atributos originais
-        attributeIcons[ attribute ] = {};
-
-        // Nome do ícone
-        attributeIcons[ attribute ].name = 'dummy-icon';
-
-        // Texto mostrado pelo ícone ao pairar o mouse sobre si
-        attributeIcons[ attribute ].hoverText = baseAttributes[ attribute ].toString();
-      }
+      /// Vida
+      currentAttributes.health = 0;
     }
   }
 } );

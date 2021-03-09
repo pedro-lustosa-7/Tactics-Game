@@ -36,15 +36,19 @@ export const Goblin = function ( config ) {
       }
     }
 
-    /// Definição dos atributos originais da carta
-    Object.oAssign( attributes.base, attributes.current );
+    /// Definição de configurações finais dos atributos
+    attributes.close();
 
     // Combatividade
 
     /// De lutador
     { let rangedWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'ranged' ).map( weapon => weapon.name );
 
+      // Ajuste de habilidades
       for( let weapon of rangedWeapons ) fighting.decrease( 1, weapon );
+
+      // Definição de configurações finais de luta
+      fighting.close();
     }
   }
 }

@@ -60,7 +60,7 @@ export const OgreWizard = function ( config ) {
 
   //// Estatísticas
   { let fighting = this.content.stats.combativeness.fighting,
-        [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+        [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
     // De lutador e canalizador
     switch( typeset.experience.level ) {
@@ -69,7 +69,7 @@ export const OgreWizard = function ( config ) {
         this.equip( new m.Horn( { size: 'large' } ) );
 
         // Canalização
-        arcana.metoth = 1;
+        paths.metoth.skill = 1;
         break;
       case 2:
         // Armas
@@ -79,7 +79,7 @@ export const OgreWizard = function ( config ) {
         this.equip( new m.Horn( { size: 'large' } ) );
 
         // Canalização
-        arcana.metoth = 2;
+        paths.metoth.skill = 2;
         break;
       case 3:
         // Habilidades
@@ -90,7 +90,7 @@ export const OgreWizard = function ( config ) {
         this.equip( new m.MundaneBuckler( { size: 'large' } ) );
 
         // Canalização
-        arcana.metoth = 3;
+        paths.metoth.skill = 3;
         break;
       case 4:
         // Habilidades
@@ -101,10 +101,11 @@ export const OgreWizard = function ( config ) {
         this.equip( new m.MundaneBuckler( { size: 'large', status: 'masterpiece' } ) );
 
         // Canalização
-        arcana.metoth = 4;
+        paths.metoth.skill = 4;
     }
 
-    channeling.init();
+    // Definição de configurações finais de canalização
+    channeling.close();
   }
 };
 

@@ -20,6 +20,26 @@ Object.defineProperties( attributes, {
   icons: {
     value: {}, writable: true, enumerable: true
   },
+  // Define configurações finais de atributos
+  close: {
+    value: function () {
+      // Definição dos atributos originais da carta
+      Object.oAssign( this.base, this.current );
+
+      // Definição dos ícones dos atributos
+      for( let attribute in this.base ) {
+        // Nomes de propriedades espelham os dos atributos originais
+        this.icons[ attribute ] = {};
+
+        // Nome do ícone
+        this.icons[ attribute ].name = 'dummy-icon';
+
+        // Texto mostrado pelo ícone ao pairar o mouse sobre si
+        this.icons[ attribute ].hoverText = this.base[ attribute ].toString();
+      }
+    },
+    writable: true, enumerable: true
+  },
   // Aumenta valor atual de atributo segundo íntegro passado
   increase: {
     value: function ( amount, attribute = 'health' ) {
@@ -110,19 +130,20 @@ Object.defineProperties( attributes, {
     value: function () {
       // Identificadores
       var attributesContainer = new PIXI.Container(),
+          textStyle = {
+            fontName: m.data.fonts.sourceSansPro.names.medium, fontSize: -16
+          },
+          attributesCaption = new PIXI.BitmapText( 'Atributos:', textStyle ),
           attributeNames = Object.keys( this.base ),
-          attributeTexts = attributeNames.map(
-            name => new PIXI.BitmapText( this.current[ name ].toString() ?? '–', {
-              fontName: m.data.fonts.sourceSansPro.names.medium, fontSize: -16
-            } )
-          ),
-          attributeIcons = attributeNames.map(
-            name => new PIXI.Sprite( PIXI.utils.TextureCache[ this.icons[ name ].name ] )
-          ),
+          attributeTexts = attributeNames.map( name => new PIXI.BitmapText( this.current[ name ].toString() ?? '–', textStyle ) ),
+          attributeIcons = attributeNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ this.icons[ name ].name ] ) ),
           attributeContainers = attributeNames.map( name => new PIXI.Container() );
 
+      // Inserção da lengenda
+      attributesContainer.addChild( attributesCaption );
+
       // Iteração por atributos
-      for( let i = 0, marginRight = 15; i < attributeNames.length; i++ ) {
+      for( let i = 0, marginRight = 12; i < attributeNames.length; i++ ) {
         // Captura último contedor de atributo
         let previousContainer = attributeContainers[ i - 1 ];
 
@@ -143,10 +164,11 @@ Object.defineProperties( attributes, {
         attributeIcons[i].position.set( 0, attributeContainers[i].height * .5 - attributeIcons[i].height * .5 );
 
         /// Texto
-        attributeTexts[i].position.set( attributeIcons[i].width + 5, attributeContainers[i].height * .5 - attributeTexts[i].height * .5 );
+        attributeTexts[i].position.set( attributeIcons[i].width + 4, attributeContainers[i].height * .5 - attributeTexts[i].height * .5 );
 
         /// Contedor do atributo
-        attributeContainers[i].position.x = previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : 0;
+        attributeContainers[i].position.x =
+          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : attributesCaption.width + marginRight;
       }
 
       // Retorna contedor dos atributos

@@ -16,7 +16,7 @@ export const Gnome = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
+  { let [ roleType, fighting, channeling ] = [ typeset.role.type, stats.combativeness.fighting, stats.combativeness.channeling ];
 
     // Atributos
 
@@ -37,21 +37,29 @@ export const Gnome = function ( config ) {
       }
     }
 
-    /// Definição dos atributos originais da carta
-    Object.oAssign( attributes.base, attributes.current );
+    /// Definição de configurações finais dos atributos
+    attributes.close();
 
     // Combatividade
 
     /// De lutador
     { let meleeWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'melee' ).map( weapon => weapon.name );
 
+      // Ajuste de habilidades
       for( let weapon of meleeWeapons ) fighting.decrease( 1, weapon );
+
+      // Definição de configurações finais de luta
+      fighting.close();
     }
 
     /// De canalizador
-    { let arcana = this.content.stats.combativeness.channeling.arcana;
+    { let paths = stats.combativeness.channeling.paths;
 
-      arcana.voth = +1;
+      // Ajuste de habilidades
+      [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
+
+      // Para lutadores, define configurações finais de canalização
+      if( roleType != 'magical' ) channeling.close();
     }
   }
 }

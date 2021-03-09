@@ -59,32 +59,33 @@ export const OrcSorcerer = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+  { let [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        arcana.enoth = +1;
-        arcana.voth = -1;
-        arcana.faoth = +1;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 1 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 1 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 1 ];
         break;
       case 2:
-        arcana.enoth = +2;
-        arcana.voth = -1;
-        arcana.faoth = +2;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 1 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
         break;
       case 3:
-        arcana.enoth = +3;
-        arcana.voth = -1;
-        arcana.faoth = +3;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 3 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 1 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 3 ];
         break;
       case 4:
-        arcana.enoth = +5;
-        arcana.voth = -1;
-        arcana.faoth = +3;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 5 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 1 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 3 ];
     }
 
-    channeling.init();
+    // Definição de configurações finais de canalização
+    channeling.close();
   }
 };
 

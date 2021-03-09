@@ -59,29 +59,30 @@ export const HumanWarlock = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+  { let [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        arcana.voth = -2;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 2 ];
         break;
       case 2:
-        arcana.powth = 1;
-        arcana.voth = -3;
+        paths.powth.skill = 1;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
         break;
       case 3:
-        arcana.metoth = 1;
-        arcana.powth = 2;
-        arcana.voth = -3;
+        paths.metoth.skill = 1;
+        paths.powth.skill = 2;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
         break;
       case 4:
-        arcana.metoth = 2;
-        arcana.powth = 2;
-        arcana.voth = -4;
+        paths.metoth.skill = 2;
+        paths.powth.skill = 2;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 4 ];
     }
 
-    channeling.init();
+    // Definição de configurações finais de canalização
+    channeling.close();
   }
 };
 

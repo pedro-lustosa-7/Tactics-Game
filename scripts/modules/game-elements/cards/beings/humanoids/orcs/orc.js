@@ -37,13 +37,18 @@ export const Orc = function ( config ) {
       }
     }
 
-    /// Definição dos atributos originais da carta
-    Object.oAssign( attributes.base, attributes.current );
+    /// Definição de configurações finais dos atributos
+    attributes.close();
 
     // Combatividade
 
     /// De lutador
+
+    //// Ajuste de habilidades
     for( let weapon of [ 'club', 'axe' ] ) fighting.increase( 1, weapon );
+
+    //// Definição de configurações finais de luta
+    fighting.close();
   }
 }
 

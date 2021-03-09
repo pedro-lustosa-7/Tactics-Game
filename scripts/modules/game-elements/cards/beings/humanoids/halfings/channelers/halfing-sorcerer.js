@@ -60,7 +60,7 @@ export const HalfingSorcerer = function ( config ) {
 
   //// Estatísticas
   { let fighting = this.content.stats.combativeness.fighting,
-        [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+        [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
     // De lutador e canalizador
     switch( typeset.experience.level ) {
@@ -69,7 +69,7 @@ export const HalfingSorcerer = function ( config ) {
         this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
 
         // Canalização
-        arcana.powth = 1;
+        paths.powth.skill = 1;
         break;
       case 2:
         // Armas
@@ -79,7 +79,7 @@ export const HalfingSorcerer = function ( config ) {
         this.equip( new m.Pavise( { size: 'small' } ) );
 
         // Canalização
-        arcana.powth = 2;
+        paths.powth.skill = 2;
         break;
       case 3:
         // Armas
@@ -89,7 +89,7 @@ export const HalfingSorcerer = function ( config ) {
         this.equip( new m.Pavise( { size: 'small' } ) );
 
         // Canalização
-        arcana.powth = 3;
+        paths.powth.skill = 3;
         break;
       case 4:
         // Armas
@@ -99,10 +99,11 @@ export const HalfingSorcerer = function ( config ) {
         this.equip( new m.Pavise( { size: 'small' } ) );
 
         // Canalização
-        arcana.powth = 4;
+        paths.powth.skill = 4;
     }
 
-    channeling.init();
+    // Definição de configurações finais de canalização
+    channeling.close();
   }
 };
 

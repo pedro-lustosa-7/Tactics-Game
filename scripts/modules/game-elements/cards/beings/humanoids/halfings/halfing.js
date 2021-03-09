@@ -35,13 +35,18 @@ export const Halfing = function ( config ) {
       }
     }
 
-    /// Definição dos atributos originais da carta
-    Object.oAssign( attributes.base, attributes.current );
+    /// Definição de configurações finais dos atributos
+    attributes.close();
 
     // Combatividade
 
     /// De lutador
+
+    //// Ajuste de habilidades
     for( let weapon of [ 'sling', 'crossbow' ] ) fighting.increase( 1, weapon );
+
+    //// Definição de configurações finais de luta
+    fighting.close();
   }
 }
 

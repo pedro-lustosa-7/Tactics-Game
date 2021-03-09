@@ -59,27 +59,28 @@ export const OrcWarlock = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ channeling, arcana ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.arcana ];
+  { let [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        arcana.enoth = -1;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
         break;
       case 2:
-        arcana.enoth = -2;
-        arcana.voth = -1;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 1 ];
         break;
       case 3:
-        arcana.enoth = -3;
-        arcana.voth = -2;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 3 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 2 ];
         break;
       case 4:
-        arcana.enoth = -4;
-        arcana.voth = -3;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 4 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
     }
 
-    channeling.init();
+    // Definição de configurações finais de canalização
+    channeling.close();
   }
 };
 
