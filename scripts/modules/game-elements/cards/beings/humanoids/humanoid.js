@@ -355,8 +355,9 @@ Object.defineProperties( Humanoid, {
       // Atribuição de propriedades de 'content'
       let content = humanoid.content;
 
-      /// Exibe cargo do humanoide em formato para renderização
+      /// Retorna cargo do humanoide em formato para renderização
       content.getDisplayStatus = function ( status ) {
+        // Retorno do cargo do humanoide
         switch( status ) {
           case 'rookie':
             return 'Recruta';

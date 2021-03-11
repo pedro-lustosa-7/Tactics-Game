@@ -16,7 +16,49 @@ export const CommanderDollo = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let fighting = this.content.stats.combativeness.fighting;
+  { let command = this.content.stats.command,
+        fighting = this.content.stats.combativeness.fighting;
+
+    // De comandante
+
+    /// Quantidade de criaturas
+    command.setScope( 'creature', {
+      min: 5, max: 8
+    } );
+
+    /// Raças
+    command.setScope( 'race', {
+      human: { max: 3 },
+      orc: { max: 3 },
+      elf: { max: 3 },
+      dwarf: { max: 3 },
+      halfing: { max: 3 },
+      gnome: { max: 3 },
+      goblin: { max: 3 },
+      ogre: { max: 3 }
+    } );
+
+    /// Tipos de cargo
+    command.setScope( 'role.type', {
+      melee: { min: 3 },
+      ranged: { min: 1 },
+      magical: { min: 1 }
+    } );
+
+    /// Níveis de experiência
+    command.setScope( 'experience.level', {
+      1: { max: 0 },
+      2: { max: 0 },
+      3: { max: 0 }
+    } );
+
+    /// Junções
+    command.setScope( 'joins', {
+      'race': { min: 2 }
+    } );
+
+    /// Definição de configurações finais de comandante
+    command.close();
 
     // De lutador
 
@@ -84,32 +126,7 @@ Object.defineProperties( CommanderDollo, {
       let stats = content.stats;
 
       /// Comando
-      stats.command = {
-        race: {
-          human: { max: 3 },
-          orc: { max: 3 },
-          elf: { max: 3 },
-          dwarf: { max: 3 },
-          halfing: { max: 3 },
-          gnome: { max: 3 },
-          goblin: { max: 3 },
-          ogre: { max: 3 },
-          joins: { min: 3 }
-        },
-        role: {
-          type: {
-            melee: { min: 3 },
-            ranged: { min: 1 },
-            magical: { min: 1 }
-          }
-        },
-        experience: {
-          level: {
-            4: { max: Infinity }
-          }
-        },
-        total: { min: 5, max: 8 }
-      }
+      stats.command = {};
     }
   }
 } );

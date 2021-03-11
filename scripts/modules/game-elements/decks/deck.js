@@ -305,67 +305,70 @@ Object.defineProperties( Deck, {
         // Valida comando de comandantes
         function validateCommand() {
           // Identificadores
-          var command = commander.content.stats.command;
+          var commandScopes = commander.content.stats.command.scopes;
 
-          // Iteração de propriedades de 'command'
-          for( let key in command ) {
+          // Iteração de propriedades de 'commandScopes'
+          for( let key in commandScopes ) {
             switch( key ) {
+              // Criatura
+              case 'creature': {
+                // Identificadores
+                let creatureNames = creatures.map( creature => creature.name ).filter( ( value, index, array ) => array.indexOf( value ) == index ),
+                    creatureJoins = commandScopes.joins.creature;
+
+                // Validação da quantidade mínima e máxima de criaturas permitidas no baralho
+                if( creatures.length < commandScopes.creature.min || creatures.length > commandScopes.creature.max ) return false;
+
+                // Validação da quantidade mínima e máxima de junções de criaturas a existir no baralho
+                if( ( creatureJoins.min && creatureNames.length - 1 < creatureJoins.min ) || creatureNames.length - 1 > creatureJoins.max ) return false;
+                break;
+              }
               // Raça
               case 'race':
-                if( !validateCommandKey( key ) ) return false;
+                if( !validateScope( key ) ) return false;
                 break;
               // Cargo e experiência
               case 'role':
               case 'experience':
-                for( let subKey in command[ key ] ) if( !validateCommandKey( key, subKey ) ) return false;
-                break;
-              // Total
-              case 'total':
-                /// Validação da quantidade mínima e máxima de criaturas permitidas no baralho
-                if( creatures.length < ( command.total.min ?? 0 ) || creatures.length > ( command.total.max ?? Infinity ) ) return false;
+                for( let subKey in commandScopes[ key ] ) if( !validateScope( key, subKey ) ) return false;
             }
           }
 
           // Sinaliza que validação foi concluída com sucesso
           return true;
 
-          // Valida propriedade de 'command'
-          function validateCommandKey( ...keys ) {
+          // Valida escopo de comando
+          function validateScope( ...keys ) {
             // Identificadores
-            let commandKey = keys.reduce( ( accumulator, current ) => accumulator[ current ], command ),
+            var scopeKey = keys.reduce( ( accumulator, current ) => accumulator[ current ], commandScopes ),
                 creatureValues = creatures.map(
                   creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
                 ),
                 sideDeckCreatureValues = sideDeck?.cards.creatures.map(
                   creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
                 ),
-                allowedValues = Object.keys( commandKey ).filter( value => value != 'joins' ),
-                valueCounter = 0;
-
-            // Validação de valores permitidos no baralho
-            if( creatureValues.some( creatureValue => !allowedValues.includes( ( creatureValue ).toString() ) ) ) return false;
-
-            // Se aplicável, validação de valores permitidos no baralho coadjuvante
-            if( sideDeckCreatureValues?.some( creatureValue => !allowedValues.includes( ( creatureValue ).toString() ) ) ) return false;
+                joinsScopeKey = commandScopes.joins[ keys.join( '.' ) ],
+                joinsCounter = -1;
 
             // Validação por valor
-            for( let value of allowedValues ) {
+            for( let value in scopeKey ) {
               // Identificadores
-              let creaturesFromValue = creatureValues.filter( creatureValue => creatureValue == value ),
-                  commandValue = commandKey[ value ];
+              let scopeValue = scopeKey[ value ],
+                  creaturesFromValue = creatureValues.filter( creatureValue => creatureValue == value ),
+                  sideDeckCreaturesFromValue = sideDeckCreatureValues?.filter( creatureValue => creatureValue == value );
 
-              // Incrementa contador de valor caso o baralho contenha criaturas com o valor alvo
-              if( creaturesFromValue.length ) valueCounter++;
+              // Incrementa contador de junções caso o baralho contenha criaturas com o valor alvo
+              if( creaturesFromValue.length ) joinsCounter++;
 
               // Validação da quantidade mínima e máxima do valor alvo no baralho
-              if( creaturesFromValue.length < ( commandValue.min ?? 0 ) || creaturesFromValue.length > ( commandValue.max ?? Infinity ) ) return false;
+              if( creaturesFromValue.length < scopeValue.min || creaturesFromValue.length > scopeValue.max ) return false;
+
+              // Se aplicável, validação de valores permitidos no baralho coadjuvante
+              if( scopeValue.max == 0 && sideDeckCreaturesFromValue?.length ) return false;
             }
 
-            // Validação para junções
-            if( commandKey.joins ) {
-              // Validação da quantidade mínima e máxima de junções do valor a existir no baralho
-              if( valueCounter < ( commandKey.joins.min ?? 0 ) || valueCounter > ( commandKey.joins.max ?? Infinity ) ) return false;
-            }
+            // Validação da quantidade mínima e máxima de junções do valor a existir no baralho
+            if( ( joinsScopeKey.min && joinsCounter < joinsScopeKey.min ) || joinsCounter > joinsScopeKey.max ) return false;
 
             // Sinaliza que validação foi concluída com sucesso
             return true;

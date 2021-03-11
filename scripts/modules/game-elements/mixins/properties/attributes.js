@@ -35,7 +35,29 @@ Object.defineProperties( attributes, {
         this.icons[ attribute ].name = 'dummy-icon';
 
         // Texto mostrado pelo ícone ao pairar o mouse sobre si
-        this.icons[ attribute ].hoverText = this.base[ attribute ].toString();
+        this.icons[ attribute ].hoverText = this.getDisplayName( attribute );
+      }
+    },
+    writable: true, enumerable: true
+  },
+  // Retorna nome renderizável do atributo
+  getDisplayName: {
+    value: function ( attribute ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.base );
+
+      // Retorno do nome do atributo
+      switch( attribute ) {
+        case 'health':
+          return 'Vida';
+        case 'initiative':
+          return 'Iniciativa';
+        case 'stamina':
+          return 'Vigor';
+        case 'agility':
+          return 'Agilidade';
+        case 'will':
+          return 'Vontade';
       }
     },
     writable: true, enumerable: true
@@ -169,6 +191,11 @@ Object.defineProperties( attributes, {
         /// Contedor do atributo
         attributeContainers[i].position.x =
           previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : attributesCaption.width + marginRight;
+
+        // Atribuição de propriedades
+
+        /// Texto mostrado pelo valor do atributo ao pairar o mouse sobre si
+        attributeTexts[i].hoverText = this.base[ attributeNames[i] ].toString();
       }
 
       // Retorna contedor dos atributos

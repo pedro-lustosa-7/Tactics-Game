@@ -350,3 +350,4 @@ export { attacher } from './modules/game-elements/mixins/properties/attacher.js'
 ///// Cargos
 export { fighter } from './modules/game-elements/mixins/roles/fighter.js';
 export { channeler } from './modules/game-elements/mixins/roles/channeler.js';
+export { commander } from './modules/game-elements/mixins/roles/commander.js';

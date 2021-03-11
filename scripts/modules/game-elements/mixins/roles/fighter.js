@@ -12,31 +12,31 @@ Object.defineProperties( fighter, {
   weapons: {
     value: {
       unarmed: {
-        name: 'unarmed', skill: 5, type: 'melee'
+        name: 'unarmed', displayName: 'Desarmado', skill: 5, type: 'melee'
       },
       club: {
-        name: 'club', skill: 4, type: 'melee'
+        name: 'club', displayName: 'Clavas', skill: 4, type: 'melee'
       },
       sword: {
-        name: 'sword', skill: 2, type: 'melee'
+        name: 'sword', displayName: 'Espadas', skill: 2, type: 'melee'
       },
       axe: {
-        name: 'axe', skill: 3, type: 'melee'
+        name: 'axe', displayName: 'Machados', skill: 3, type: 'melee'
       },
       spear: {
-        name: 'spear', skill: 4, type: 'melee'
+        name: 'spear', displayName: 'Lanças', skill: 4, type: 'melee'
       },
       shield: {
-        name: 'shield', skill: 3, type: 'melee'
+        name: 'shield', displayName: 'Escudos', skill: 3, type: 'melee'
       },
       sling: {
-        name: 'sling', skill: 1, type: 'ranged'
+        name: 'sling', displayName: 'Fundas', skill: 1, type: 'ranged'
       },
       bow: {
-        name: 'bow', skill: 2, type: 'ranged'
+        name: 'bow', displayName: 'Arcos', skill: 2, type: 'ranged'
       },
       crossbow: {
-        name: 'crossbow', skill: 4, type: 'ranged'
+        name: 'crossbow', displayName: 'Bestas', skill: 4, type: 'ranged'
       }
     },
     writable: true, enumerable: true
@@ -57,7 +57,7 @@ Object.defineProperties( fighter, {
         this.icons[ weapon ].name = 'dummy-icon';
 
         // Texto mostrado pelo ícone ao pairar o mouse sobre si
-        this.icons[ weapon ].hoverText = this.weapons[ weapon ].skill.toString();
+        this.icons[ weapon ].hoverText = this.weapons[ weapon ].displayName;
       }
     },
     writable: true, enumerable: true
@@ -136,6 +136,11 @@ Object.defineProperties( fighter, {
         /// Contedor da arma
         fightingContainers[i].position.x =
           previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : fightingCaption.width + marginRight;
+
+        // Atribuição de propriedades
+
+        /// Texto mostrado pelo valor de habilidade com arma ao pairar o mouse sobre si
+        weaponTexts[i].hoverText = this.weapons[ weaponNames[i] ].skill.toString();
       }
 
       // Retorna contedor de luta

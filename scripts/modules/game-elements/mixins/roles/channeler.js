@@ -12,19 +12,19 @@ Object.defineProperties( channeler, {
   paths: {
     value: {
       metoth: {
-        name: 'metoth', skill: 0, polarity: 'apolar'
+        name: 'metoth', displayName: 'Metoth', skill: 0, polarity: 'apolar'
       },
       enoth: {
-        name: 'enoth', skill: 0, polarity: ''
+        name: 'enoth', displayName: 'Enoth', skill: 0, polarity: ''
       },
       powth: {
-        name: 'powth', skill: 0, polarity: 'apolar'
+        name: 'powth', displayName: 'Powth', skill: 0, polarity: 'apolar'
       },
       voth: {
-        name: 'voth', skill: 0, polarity: ''
+        name: 'voth', displayName: 'Voth', skill: 0, polarity: ''
       },
       faoth: {
-        name: 'faoth', skill: 0, polarity: ''
+        name: 'faoth', displayName: 'Faoth', skill: 0, polarity: ''
       }
     },
     writable: true, enumerable: true
@@ -70,7 +70,10 @@ Object.defineProperties( channeler, {
         this.icons[ path ].name = 'dummy-icon';
 
         // Texto mostrado pelo ícone ao pairar o mouse sobre si
-        this.icons[ path ].hoverText = `${mana.current[ path ]}/${mana.current.total}`;
+        this.icons[ path ].hoverText = paths[ path ].displayName;
+
+        // Adendo ao texto suspenso do ícone para sendas com polaridade
+        if( [ 'Positive', 'Negative' ].includes( paths[ path ].polarity ) ) this.icons[ path ].hoverText += ` (${paths[ path ].polarity})`;
       }
     },
     writable: true, enumerable: true
@@ -119,6 +122,11 @@ Object.defineProperties( channeler, {
         /// Contedor da arma
         channelingContainers[i].position.x =
           previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : channelingCaption.width + marginRight;
+
+        // Atribuição de propriedades
+
+        /// Texto mostrado pelo valor de habilidade em senda ao pairar o mouse sobre si
+        pathTexts[i].hoverText = `${this.mana.current[ pathNames[i] ]}/${this.mana.current.total[ pathNames[i] ]}`;
       }
 
       // Retorna contedor de luta
