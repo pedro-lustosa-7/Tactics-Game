@@ -343,11 +343,11 @@ export { FlowMove } from './modules/game-elements/flow-units/flow-moves/flow-mov
 
 //// Misturas
 
-///// Propriedades
-export { attributes } from './modules/game-elements/mixins/properties/attributes.js';
-export { attacher } from './modules/game-elements/mixins/properties/attacher.js';
+///// Estatísticas de cartas
+export { command } from './modules/game-elements/mixins/card-stats/command.js';
+export { attributes } from './modules/game-elements/mixins/card-stats/attributes.js';
+export { fighting } from './modules/game-elements/mixins/card-stats/fighting.js';
+export { channeling } from './modules/game-elements/mixins/card-stats/channeling.js';
 
-///// Cargos
-export { fighter } from './modules/game-elements/mixins/roles/fighter.js';
-export { channeler } from './modules/game-elements/mixins/roles/channeler.js';
-export { commander } from './modules/game-elements/mixins/roles/commander.js';
+///// Extensões
+export { attacher } from './modules/game-elements/mixins/extensions/attacher.js';

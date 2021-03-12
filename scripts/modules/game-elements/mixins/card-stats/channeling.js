@@ -4,10 +4,10 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const channeler = {};
+export const channeling = {};
 
 /// Propriedades iniciais
-Object.defineProperties( channeler, {
+Object.defineProperties( channeling, {
   // Sendas
   paths: {
     value: {

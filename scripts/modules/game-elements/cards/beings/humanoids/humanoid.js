@@ -110,10 +110,10 @@ export const Humanoid = function ( config ) {
     // Combatividade
 
     /// De lutador
-    Object.oAssign( combativeness.fighting, m.fighter );
+    Object.oAssign( combativeness.fighting, m.fighting );
 
     /// De canalizador
-    if( combativeness.channeling ) Object.oAssign( combativeness.channeling, m.channeler );
+    if( combativeness.channeling ) Object.oAssign( combativeness.channeling, m.channeling );
   }
 
   // Superconstrutor

@@ -30,7 +30,7 @@ export const Being = function ( config ) {
   { let effectivity = stats.effectivity;
 
     // Comando
-    if( stats.command ) Object.oAssign( stats.command, m.commander );
+    if( stats.command ) Object.oAssign( stats.command, m.command );
 
     // Efetividade
 

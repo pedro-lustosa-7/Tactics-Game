@@ -4,10 +4,10 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const fighter = {};
+export const fighting = {};
 
 /// Propriedades iniciais
-Object.defineProperties( fighter, {
+Object.defineProperties( fighting, {
   // Armas
   weapons: {
     value: {

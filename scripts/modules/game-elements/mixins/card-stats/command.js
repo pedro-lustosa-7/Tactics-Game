@@ -4,10 +4,10 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const commander = {};
+export const command = {};
 
 /// Propriedades iniciais
-Object.defineProperties( commander, {
+Object.defineProperties( command, {
   // Escopos do comando
   scopes: {
     value: ( function () {
@@ -101,9 +101,6 @@ Object.defineProperties( commander, {
           else targetObject[ property ] = {
             min: 0, max: Infinity
           }
-
-          // Torna propriedade inexpandível
-          Object.preventExtensions( targetObject[ property ] );
         }
       }
     } )(),
@@ -120,9 +117,8 @@ Object.defineProperties( commander, {
       var scope = scopeString.split( '.' ).reduce( ( accumulator, current ) => accumulator[ current ], this.scopes );
 
       // Atribuição de propriedades ao escopo alvo
-      for( let property in properties ) {
+      for( let property in properties )
         typeof scope[ property ] == 'object' ? Object.assign( scope[ property ], properties[ property ] ) : scope[ property ] = properties[ property ];
-      }
 
       // Retorna escopo alvo
       return scope;

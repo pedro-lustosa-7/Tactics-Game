@@ -27,10 +27,8 @@ Object.defineProperties( app, {
       // Inicia o Pixi
       var pixiApp = new PIXI.Application( config );
 
-      // Captura propriedades do Pixi
-      Object.defineProperty( app, 'stage', { value: pixiApp.stage, enumerable: true } );
-      Object.defineProperty( app, 'ticker', { value: pixiApp.ticker, enumerable: true } );
-      Object.defineProperty( app, 'screen', { value: pixiApp.screen, enumerable: true } );
+      // Captura propriedades convenientes do Pixi
+      [ app.stage, app.ticker, app.screen ] = [ pixiApp.stage, pixiApp.ticker, pixiApp.screen ];
 
       // Concede acesso ao Pixi do jogo em ambiente de desenvolvimento
       if( m.gameWindow.developmentEnv ) window.app = pixiApp;
