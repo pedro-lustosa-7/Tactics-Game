@@ -16,27 +16,11 @@ Object.defineProperties( attributes, {
   current: {
     value: {}, writable: true, enumerable: true
   },
-  // Ícones dos atributos
-  icons: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Define configurações finais de atributos
-  close: {
+  // Define valores originais dos atributos
+  setBaseValues: {
     value: function () {
-      // Definição dos atributos originais da carta
+      // Definição dos valores originais
       Object.oAssign( this.base, this.current );
-
-      // Definição dos ícones dos atributos
-      for( let attribute in this.base ) {
-        // Nomes de propriedades espelham os dos atributos originais
-        this.icons[ attribute ] = {};
-
-        // Nome do ícone
-        this.icons[ attribute ].name = 'dummy-icon';
-
-        // Texto mostrado pelo ícone ao pairar o mouse sobre si
-        this.icons[ attribute ].hoverText = this.getDisplayName( attribute );
-      }
     },
     writable: true, enumerable: true
   },
@@ -153,12 +137,12 @@ Object.defineProperties( attributes, {
       // Identificadores
       var attributesContainer = new PIXI.Container(),
           textStyle = {
-            fontName: m.data.fonts.sourceSansPro.names.medium, fontSize: -16
+            fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
           },
           attributesCaption = new PIXI.BitmapText( 'Atributos:', textStyle ),
           attributeNames = Object.keys( this.base ),
+          attributeIcons = attributeNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.attributes[ name ] ] ) ),
           attributeTexts = attributeNames.map( name => new PIXI.BitmapText( this.current[ name ].toString() ?? '–', textStyle ) ),
-          attributeIcons = attributeNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ this.icons[ name ].name ] ) ),
           attributeContainers = attributeNames.map( name => new PIXI.Container() );
 
       // Inserção da lengenda
@@ -194,7 +178,10 @@ Object.defineProperties( attributes, {
 
         // Atribuição de propriedades
 
-        /// Texto mostrado pelo valor do atributo ao pairar o mouse sobre si
+        /// Texto mostrado ao pairar o mouse no ícone
+        attributeIcons[i].hoverText = this.getDisplayName( attributeNames[i] );
+
+        /// Texto mostrado ao pairar o mouse no valor a ladear ícone
         attributeTexts[i].hoverText = this.base[ attributeNames[i] ].toString();
       }
 

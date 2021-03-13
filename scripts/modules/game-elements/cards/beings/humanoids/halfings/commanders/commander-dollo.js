@@ -57,9 +57,6 @@ export const CommanderDollo = function ( config ) {
       'race': { min: 2 }
     } );
 
-    /// Definição de configurações finais de comandante
-    command.close();
-
     // De lutador
 
     /// Habilidades

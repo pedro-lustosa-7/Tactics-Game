@@ -12,55 +12,42 @@ Object.defineProperties( fighting, {
   weapons: {
     value: {
       unarmed: {
-        name: 'unarmed', displayName: 'Desarmado', skill: 5, type: 'melee'
+        name: 'unarmed', displayName: 'Desarmado', skill: 5, baseSkill: 0, type: 'melee'
       },
       club: {
-        name: 'club', displayName: 'Clavas', skill: 4, type: 'melee'
+        name: 'club', displayName: 'Clavas', skill: 4, baseSkill: 0, type: 'melee'
       },
       sword: {
-        name: 'sword', displayName: 'Espadas', skill: 2, type: 'melee'
+        name: 'sword', displayName: 'Espadas', skill: 2, baseSkill: 0, type: 'melee'
       },
       axe: {
-        name: 'axe', displayName: 'Machados', skill: 3, type: 'melee'
+        name: 'axe', displayName: 'Machados', skill: 3, baseSkill: 0, type: 'melee'
       },
       spear: {
-        name: 'spear', displayName: 'Lanças', skill: 4, type: 'melee'
+        name: 'spear', displayName: 'Lanças', skill: 4, baseSkill: 0, type: 'melee'
       },
       shield: {
-        name: 'shield', displayName: 'Escudos', skill: 3, type: 'melee'
+        name: 'shield', displayName: 'Escudos', skill: 3, baseSkill: 0, type: 'melee'
       },
       sling: {
-        name: 'sling', displayName: 'Fundas', skill: 1, type: 'ranged'
+        name: 'sling', displayName: 'Fundas', skill: 1, baseSkill: 0, type: 'ranged'
       },
       bow: {
-        name: 'bow', displayName: 'Arcos', skill: 2, type: 'ranged'
+        name: 'bow', displayName: 'Arcos', skill: 2, baseSkill: 0, type: 'ranged'
       },
       crossbow: {
-        name: 'crossbow', displayName: 'Bestas', skill: 4, type: 'ranged'
+        name: 'crossbow', displayName: 'Bestas', skill: 4, baseSkill: 0, type: 'ranged'
       }
     },
     writable: true, enumerable: true
   },
-  // Ícones das armas
-  icons: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Define configurações finais de lutadores
-  close: {
+  // Define valores originais das habilidades de luta
+  setBaseSkill: {
     value: function () {
-      // Definição dos ícones de luta
-      for( let weapon in this.weapons ) {
-        // Nomes de propriedades espelham os das armas
-        this.icons[ weapon ] = {};
-
-        // Nome do ícone
-        this.icons[ weapon ].name = 'dummy-icon';
-
-        // Texto mostrado pelo ícone ao pairar o mouse sobre si
-        this.icons[ weapon ].hoverText = this.weapons[ weapon ].displayName;
-      }
+      // Definição dos valores originais
+      for( let weapon in this.weapons ) this.weapons[ weapon ].baseSkill = this.weapons[ weapon ].skill;
     },
-    writable: true, enumerable: true
+    enumerable: true
   },
   // Aumenta habilidade em arma segundo íntegro passado, até valor máximo de 10
   increase: {
@@ -98,12 +85,12 @@ Object.defineProperties( fighting, {
       // Identificadores
       var fightingContainer = new PIXI.Container(),
           textStyle = {
-            fontName: m.data.fonts.sourceSansPro.names.medium, fontSize: -16
+            fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
           },
           fightingCaption = new PIXI.BitmapText( 'Luta:', textStyle ),
           weaponNames = Object.keys( this.weapons ),
+          weaponIcons = weaponNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.weapons[ name ] ] ) ),
           weaponTexts = weaponNames.map( name => new PIXI.BitmapText( this.weapons[ name ].skill.toString() ?? '–', textStyle ) ),
-          weaponIcons = weaponNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ this.icons[ name ].name ] ) ),
           fightingContainers = weaponNames.map( name => new PIXI.Container() );
 
       // Inserção da lengenda
@@ -139,8 +126,11 @@ Object.defineProperties( fighting, {
 
         // Atribuição de propriedades
 
-        /// Texto mostrado pelo valor de habilidade com arma ao pairar o mouse sobre si
-        weaponTexts[i].hoverText = this.weapons[ weaponNames[i] ].skill.toString();
+        /// Texto mostrado ao pairar o mouse no ícone
+        weaponIcons[i].hoverText = this.weapons[ weaponNames[i] ].displayName;
+
+        /// Texto mostrado ao pairar o mouse no valor a ladear ícone
+        weaponTexts[i].hoverText = this.weapons[ weaponNames[i] ].baseSkill.toString();
       }
 
       // Retorna contedor de luta

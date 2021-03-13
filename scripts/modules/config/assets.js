@@ -47,12 +47,12 @@ Object.defineProperties( assets, {
     } )(),
     enumerable: true
   },
-  // Ícones
-  icons: {
-    value: {}, enumerable: true
-  },
   // Fontes
   fonts: {
+    value: {}, enumerable: true
+  },
+  // Imagens
+  images: {
     value: {}, enumerable: true
   },
   // Áudios
@@ -63,12 +63,84 @@ Object.defineProperties( assets, {
 
 /// Propriedades de 'fonts'
 Object.defineProperties( assets.fonts, {
+  // Source Sans Pro
   sourceSansPro: {
-    value: [
-      m.uri.game.fonts + 'source-sans-pro/source-sans-pro-11r.fnt',
-      m.uri.game.fonts + 'source-sans-pro/source-sans-pro-22r.fnt',
-      m.uri.game.fonts + 'source-sans-pro/source-sans-pro-33r.fnt'
-    ],
+    value: {
+      // Família da fonte
+      family: 'Source Sans Pro',
+      // Nomes das fontes de bitmap
+      names: {
+        small: 'Source Sans Pro 11r',
+        medium: 'Source Sans Pro 22r',
+        large: 'Source Sans Pro 33r'
+      },
+      // Arquivos das fontes de bitmap
+      files: [
+        m.uri.game.fonts + 'source-sans-pro/source-sans-pro-11r.fnt',
+        m.uri.game.fonts + 'source-sans-pro/source-sans-pro-22r.fnt',
+        m.uri.game.fonts + 'source-sans-pro/source-sans-pro-33r.fnt'
+      ]
+    },
+    enumerable: true
+  },
+  // Preenchimento extra padrão nas extremidades de fontes
+  padding: {
+    value: 2, enumerable: true
+  }
+} );
+
+/// Propriedades de 'images'
+Object.defineProperties( assets.images, {
+  // Ilustrações
+  illustrations: {
+    value: {
+
+    },
+    enumerable: true
+  },
+  // Ícones
+  icons: {
+    value: {
+      // Ícones de raças
+      races: {
+        human: 'dummy-icon',
+        orc: 'dummy-icon',
+        elf: 'dummy-icon',
+        dwarf: 'dummy-icon',
+        halfing: 'dummy-icon',
+        gnome: 'dummy-icon',
+        goblin: 'dummy-icon',
+        ogre: 'dummy-icon'
+      },
+      // Ícones de atributos
+      attributes: {
+        health: 'dummy-icon',
+        initiative: 'dummy-icon',
+        stamina: 'dummy-icon',
+        agility: 'dummy-icon',
+        will: 'dummy-icon'
+      },
+      // Ícones de armas
+      weapons: {
+        unarmed: 'dummy-icon',
+        club: 'dummy-icon',
+        sword: 'dummy-icon',
+        axe: 'dummy-icon',
+        spear: 'dummy-icon',
+        shield: 'dummy-icon',
+        sling: 'dummy-icon',
+        bow: 'dummy-icon',
+        crossbow: 'dummy-icon'
+      },
+      // Ícones de sendas
+      paths: {
+        metoth: 'dummy-icon',
+        enoth: 'dummy-icon',
+        powth: 'dummy-icon',
+        voth: 'dummy-icon',
+        faoth: 'dummy-icon'
+      }
+    },
     enumerable: true
   }
 } );

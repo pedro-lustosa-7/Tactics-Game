@@ -41,9 +41,6 @@ export const CommanderTheMagnate = function ( config ) {
     command.setScope( 'role.type', {
       magical: { max: 3 }
     } );
-
-    /// Definição de configurações finais de comandante
-    command.close();
   }
 };
 

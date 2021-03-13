@@ -12,19 +12,19 @@ Object.defineProperties( channeling, {
   paths: {
     value: {
       metoth: {
-        name: 'metoth', displayName: 'Metoth', skill: 0, polarity: 'apolar'
+        name: 'metoth', displayName: 'Metoth', skill: 0, baseSkill: 0, polarity: 'apolar'
       },
       enoth: {
-        name: 'enoth', displayName: 'Enoth', skill: 0, polarity: ''
+        name: 'enoth', displayName: 'Enoth', skill: 0, baseSkill: 0, polarity: ''
       },
       powth: {
-        name: 'powth', displayName: 'Powth', skill: 0, polarity: 'apolar'
+        name: 'powth', displayName: 'Powth', skill: 0, baseSkill: 0, polarity: 'apolar'
       },
       voth: {
-        name: 'voth', displayName: 'Voth', skill: 0, polarity: ''
+        name: 'voth', displayName: 'Voth', skill: 0, baseSkill: 0, polarity: ''
       },
       faoth: {
-        name: 'faoth', displayName: 'Faoth', skill: 0, polarity: ''
+        name: 'faoth', displayName: 'Faoth', skill: 0, baseSkill: 0, polarity: ''
       }
     },
     writable: true, enumerable: true
@@ -36,47 +36,13 @@ Object.defineProperties( channeling, {
     },
     writable: true, enumerable: true
   },
-  // Ícones das sendas
-  icons: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Define configurações finais de canalização
-  close: {
+  // Define valores originais das habilidades de canalização
+  setBaseSkill: {
     value: function () {
-      // Identificadores
-      var [ paths, mana, totalMana ] = [ this.paths, this.mana, 0 ];
-
-      // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( Object.values( paths ).every( path => !path.skill || [ 'positive', 'apolar', 'negative' ].includes( path.polarity ) ) );
-
-      // Determinação do mana das sendas
-      for( let path in paths ) {
-        // Determina o mana da senda
-        mana.base[ path ] = mana.current[ path ] = paths[ path ].skill * 4;
-
-        // Atualiza variável do mana total
-        totalMana = Math.max( totalMana, mana.base[ path ] );
-      }
-
-      // Determinação do mana total
-      mana.base.total = mana.current.total = totalMana;
-
-      // Definição dos ícones das sendas
-      for( let path in paths ) {
-        // Nomes de propriedades espelham os das sendas
-        this.icons[ path ] = {};
-
-        // Nome do ícone
-        this.icons[ path ].name = 'dummy-icon';
-
-        // Texto mostrado pelo ícone ao pairar o mouse sobre si
-        this.icons[ path ].hoverText = paths[ path ].displayName;
-
-        // Adendo ao texto suspenso do ícone para sendas com polaridade
-        if( [ 'Positive', 'Negative' ].includes( paths[ path ].polarity ) ) this.icons[ path ].hoverText += ` (${paths[ path ].polarity})`;
-      }
+      // Definição dos valores originais
+      for( let path in this.paths ) this.paths[ path ].baseSkill = this.paths[ path ].skill;
     },
-    writable: true, enumerable: true
+    enumerable: true
   },
   // Monta seção renderizável com habilidades de canalização da carta
   build: {
@@ -84,12 +50,12 @@ Object.defineProperties( channeling, {
       // Identificadores
       var channelingContainer = new PIXI.Container(),
           textStyle = {
-            fontName: m.data.fonts.sourceSansPro.names.medium, fontSize: -16
+            fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
           },
           channelingCaption = new PIXI.BitmapText( 'Canalização:', textStyle ),
           pathNames = Object.keys( this.paths ).filter( pathName => this.paths[ pathName ].skill ),
+          pathIcons = pathNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.paths[ name ] ] ) ),
           pathTexts = pathNames.map( name => new PIXI.BitmapText( this.paths[ name ].skill.toString() ?? '–', textStyle ) ),
-          pathIcons = pathNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ this.icons[ name ].name ] ) ),
           channelingContainers = pathNames.map( name => new PIXI.Container() );
 
       // Inserção da lengenda
@@ -125,12 +91,42 @@ Object.defineProperties( channeling, {
 
         // Atribuição de propriedades
 
-        /// Texto mostrado pelo valor de habilidade em senda ao pairar o mouse sobre si
+        /// Texto mostrado ao pairar o mouse no ícone
+        pathIcons[i].hoverText = this.paths[ pathNames[i] ].displayName;
+
+        //// Adendo ao texto para sendas polares
+        if( [ 'positive', 'negative' ].includes( this.paths[ pathNames[i] ].polarity ) ) pathIcons[i].hoverText += ` (${this.paths[ pathNames[i] ].polarity})`;
+
+        /// Texto mostrado ao pairar o mouse no valor a ladear ícone
         pathTexts[i].hoverText = `${this.mana.current[ pathNames[i] ]}/${this.mana.current.total[ pathNames[i] ]}`;
       }
 
       // Retorna contedor de luta
       return channelingContainer;
+    },
+    writable: true, enumerable: true
+  },
+  // Define configurações finais de canalização
+  close: {
+    value: function () {
+      // Identificadores
+      var [ paths, mana, totalMana ] = [ this.paths, this.mana, 0 ];
+
+      // Validação
+      if( m.gameWindow.developmentEnv )
+        m.oAssert( Object.values( paths ).every( path => !path.skill || [ 'positive', 'apolar', 'negative' ].includes( path.polarity ) ) );
+
+      // Determinação do mana das sendas
+      for( let path in paths ) {
+        // Determina o mana da senda
+        mana.base[ path ] = mana.current[ path ] = paths[ path ].skill * 4;
+
+        // Atualiza variável do mana total
+        totalMana = Math.max( totalMana, mana.base[ path ] );
+      }
+
+      // Determinação do mana total
+      mana.base.total = mana.current.total = totalMana;
     },
     writable: true, enumerable: true
   }

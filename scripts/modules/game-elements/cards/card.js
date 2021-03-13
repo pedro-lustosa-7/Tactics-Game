@@ -268,7 +268,7 @@ Object.defineProperties( Card, {
         }
 
         // Encerra função caso carta já esteja sob o tamanho alvo
-        if( this.width == Card.sizes[ sizeType ].width && this.height == Card.sizes[ sizeType ].height ) return this;
+        if( this.width == Card.sizes[ sizeType ].width && this.height == Card.sizes[ sizeType ].height ) return false;
 
         // Redimensiona carta
         for( let size of [ 'width', 'height' ] ) this[ size ] = Card.sizes[ sizeType ][ size ];
@@ -359,7 +359,7 @@ Object.defineProperties( Card, {
               heading = this.front.heading = new PIXI.Graphics(),
               footer = this.front.footer = new PIXI.Graphics(),
               textStyle = {
-                fontName: m.data.fonts.sourceSansPro.names.small, tint: 0x000000
+                fontName: m.assets.fonts.sourceSansPro.names.small, tint: 0x000000
               };
 
           // Plano de fundo
@@ -445,7 +445,7 @@ Object.defineProperties( Card, {
       content.buildTitle = function () {
         // Identificadores
         var titleContainer = new PIXI.Container(),
-            titleText = new PIXI.BitmapText( this.title, { fontName: m.data.fonts.sourceSansPro.names.medium } ),
+            titleText = new PIXI.BitmapText( this.title, { fontName: m.assets.fonts.sourceSansPro.names.medium } ),
             titleIcon = new PIXI.Sprite( PIXI.utils.TextureCache[ this.titleIcon.name ] );
 
         // Inserção dos elementos

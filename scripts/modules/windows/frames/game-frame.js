@@ -147,6 +147,10 @@ Object.defineProperties( GameFrame, {
         //// Título
         infoSections.push( displayCard.info.title = displayCard.info.addChild( card.content.buildTitle() ) );
 
+        //// Comando
+        if( card.content.stats?.command )
+          infoSections.push( displayCard.info.command = displayCard.info.addChild( card.content.stats.command.build( card ) ) );
+
         //// Atributos
         if( card.content.stats?.attributes )
           infoSections.push( displayCard.info.attributes = displayCard.info.addChild( card.content.stats.attributes.build() ) );

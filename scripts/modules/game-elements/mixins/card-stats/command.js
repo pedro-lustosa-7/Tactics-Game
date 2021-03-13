@@ -106,10 +106,6 @@ Object.defineProperties( command, {
     } )(),
     writable: true, enumerable: true
   },
-  // Ícones do comando
-  icons: {
-    value: {}, writable: true, enumerable: true
-  },
   // Atribui valores ao escopo alvo
   setScope: {
     value: function ( scopeString, properties ) {
@@ -127,25 +123,72 @@ Object.defineProperties( command, {
   },
   // Monta seção renderizável com comando da carta
   build: {
-    value: function () {
+    value: function ( card ) {
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( card.content.stats.command == this );
 
-    },
-    writable: true, enumerable: true
-  },
-  // Define configurações finais de comandantes
-  close: {
-    value: function () {
-      // Definição dos ícones de comando
-      for( let race in this.scopes.race ) {
-        // Nomes de propriedades espelham os do escopo de raça
-        this.icons[ race ] = {};
+      // Identificadores
 
-        // Nome do ícone
-        this.icons[ race ].name = 'dummy-icon';
+      /// Base
+      var commandContainer = new PIXI.Container(),
+          textStyle = {
+            fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
+          },
+          commandCaption = new PIXI.BitmapText( 'Comando:', textStyle ),
+          creatures = card.deck.cards.creatures;
 
-        // Texto mostrado pelo ícone ao pairar o mouse sobre si
-        this.icons[ race ].hoverText = '';
+      /// Raças
+      var commandRaces = Object.keys( this.scopes.race ).filter( name => this.scopes.race[ name ].max > 0 ),
+          raceIcons = commandRaces.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.races[ name ] ] ) ),
+          raceTexts = commandRaces.map( name =>
+            new PIXI.BitmapText( creatures.filter( creature => creature.content.typeset.race == name ).length.toString(), textStyle )
+          ),
+          raceContainers = commandRaces.map( name => new PIXI.Container() );
+
+      // Inserção da lengenda
+      commandContainer.addChild( commandCaption );
+
+      // Iteração por escopos
+      for( let i = 0, marginRight = 12; i < commandRaces.length; i++ ) {
+        // Captura último contedor do escopo
+        let previousContainer = raceContainers[ i - 1 ];
+
+        // Inserção dos elementos
+
+        /// Escopo em seu contedor
+        raceContainers[i].addChild( raceTexts[i], raceIcons[i] );
+
+        /// Contedor do escopo no contedor do comando
+        commandContainer.addChild( raceContainers[i] );
+
+        // Redimensionamento do ícone do escopo
+        raceIcons[i].scale.set( .18 );
+
+        // Posicionamento dos elementos
+
+        /// Ícone
+        raceIcons[i].position.set( 0, raceContainers[i].height * .5 - raceIcons[i].height * .5 );
+
+        /// Texto
+        raceTexts[i].position.set( raceIcons[i].width + 4, raceContainers[i].height * .5 - raceTexts[i].height * .5 );
+
+        /// Contedor do escopo
+        raceContainers[i].position.x =
+          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : commandCaption.width + marginRight;
+
+        // Atribuição de propriedades
+
+        /// Texto mostrado ao pairar o mouse no ícone
+        raceIcons[i].hoverText = creatures.find( creature => creature.content.typeset.race == commandRaces[i] ).content.displayRace;
+
+        /// Texto mostrado ao pairar o mouse no valor a ladear ícone
+        raceTexts[i].hoverText =
+          `Mínimo: ${ this.scopes.race[ commandRaces[i] ].min.toString() }\n` +
+          `Máximo: ${ this.scopes.race[ commandRaces[i] ].max == Infinity ? '∞' : this.scopes.race[ commandRaces[i] ].max.toString() }`;
       }
+
+      // Retorna contedor de comando
+      return commandContainer;
     },
     writable: true, enumerable: true
   }

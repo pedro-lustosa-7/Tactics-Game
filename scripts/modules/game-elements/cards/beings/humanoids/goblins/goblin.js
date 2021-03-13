@@ -36,8 +36,8 @@ export const Goblin = function ( config ) {
       }
     }
 
-    /// Definição de configurações finais dos atributos
-    attributes.close();
+    /// Definição dos valores originais dos atributos
+    attributes.setBaseValues();
 
     // Combatividade
 
@@ -47,8 +47,8 @@ export const Goblin = function ( config ) {
       // Ajuste de habilidades
       for( let weapon of rangedWeapons ) fighting.decrease( 1, weapon );
 
-      // Definição de configurações finais de luta
-      fighting.close();
+      // Definição dos valores originais das habilidades de luta
+      fighting.setBaseSkill();
     }
   }
 }

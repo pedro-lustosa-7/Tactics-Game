@@ -40,8 +40,8 @@ export const Equipment = function ( config ) {
 
     // Atributos
 
-    /// Definição das configurações finais dos atributos
-    attributes?.close();
+    /// Definição dos valores originais dos atributos
+    attributes?.setBaseValues();
 
     // Efetividade
 

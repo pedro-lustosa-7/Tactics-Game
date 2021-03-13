@@ -36,8 +36,8 @@ export const Human = function ( config ) {
       }
     }
 
-    /// Definição de configurações finais dos atributos
-    attributes.close();
+    /// Definição dos valores originais dos atributos
+    attributes.setBaseValues();
 
     // Combatividade
 
@@ -46,8 +46,8 @@ export const Human = function ( config ) {
     //// Ajuste de habilidades
     for( let weapon of [ 'sword', 'shield' ] ) fighting.increase( 1, weapon );
 
-    //// Definição de configurações finais de luta
-    fighting.close();
+    //// Definição dos valores originais das habilidades de luta
+    fighting.setBaseSkill();
   }
 }
 
