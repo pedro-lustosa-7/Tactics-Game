@@ -112,6 +112,19 @@ Object.defineProperties( assets.images, {
         goblin: 'dummy-icon',
         ogre: 'dummy-icon'
       },
+      // Tipos de cargo
+      roleTypes: {
+        melee: 'dummy-icon',
+        ranged: 'dummy-icon',
+        magical: 'dummy-icon'
+      },
+      // Níveis de experiência
+      experienceLevels: {
+        1: 'dummy-icon',
+        2: 'dummy-icon',
+        3: 'dummy-icon',
+        4: 'dummy-icon'
+      },
       // Ícones de atributos
       attributes: {
         health: 'dummy-icon',

@@ -123,52 +123,92 @@ Object.defineProperties( command, {
   },
   // Monta seção renderizável com comando da carta
   build: {
-    value: function ( card ) {
+    value: function * ( card ) {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( card.content.stats.command == this );
 
       // Identificadores
-
-      /// Base
-      var commandContainer = new PIXI.Container(),
+      var [ scope, scopeJoins, scopeContainer, scopeCaption, scopeNames, scopeIcons, scopeTexts, scopeContainers, scopePath, scopeIconsPath ] = [],
           textStyle = {
             fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
           },
-          commandCaption = new PIXI.BitmapText( 'Comando:', textStyle ),
           creatures = card.deck.cards.creatures;
 
-      /// Raças
-      var raceContainer = new PIXI.Container(),
-          commandRaces = Object.keys( this.scopes.race ).filter( name => this.scopes.race[ name ].max > 0 ),
-          raceIcons = commandRaces.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.races[ name ] ] ) ),
-          raceTexts = commandRaces.map( name =>
-            new PIXI.BitmapText( creatures.filter( creature => creature.content.typeset.race == name ).length.toString(), textStyle )
-          ),
-          raceContainers = commandRaces.map( name => new PIXI.Container() );
+      // Seção de raça
 
-      // Inserção da legenda
-      commandContainer.addChild( commandCaption );
+      /// Identificadores
+      [ scope, scopeJoins ] = [ this.scopes.race, this.scopes.joins.race ],
+      [ scopePath, scopeIconsPath ] = [ 'race', 'races' ],
+      scopeCaption = new PIXI.BitmapText( 'Raça:', textStyle );
 
-      // Inserção dos escopos nos contedores
-      for( let scopeArray of [
-        [ raceContainer, commandRaces, raceIcons, raceTexts, raceContainers, 'race' ]
-      ] )
-        buildScopeContainer.call( this, ...scopeArray );
+      /// Define informações adicionais do escopo
+      getCurrentScopeData();
 
-      // Atribuição de propriedades
+      /// Elabora conteúdo renderizável
+      buildScopeContainer();
 
-      /// Texto mostrado ao pairar o mouse nos ícones da raça
-      raceIcons.forEach(
-        ( icon, index ) => icon.hoverText ??= creatures.find( creature => creature.content.typeset.race == commandRaces[ index ] ).content.displayRace
-      );
+      /// Definição do texto mostrado ao pairar o mouse nos ícones da seção do escopo
+      scopeIcons.forEach( ( icon, index ) => icon.hoverText ??= m.displayTexts.getRace( scopeNames[ index ] ) );
 
-      // Retorna contedor de comando
-      return commandContainer;
+      /// Retorna contedor do escopo
+      yield scopeContainer;
 
-      function buildScopeContainer( scopeContainer, scopeNames, scopeIcons, scopeTexts, scopeContainers, scopePath ) {
+      // Seção do tipo do cargo
+
+      /// Identificadores
+      [ scope, scopeJoins ] = [ this.scopes.role.type, this.scopes.joins[ 'role.type' ] ],
+      [ scopePath, scopeIconsPath ] = [ 'role.type', 'roleTypes' ],
+      scopeCaption = new PIXI.BitmapText( 'Tipo de Cargo:', textStyle );
+
+      /// Define informações adicionais do escopo
+      getCurrentScopeData();
+
+      /// Elabora conteúdo renderizável
+      buildScopeContainer();
+
+      /// Definição do texto mostrado ao pairar o mouse nos ícones da seção
+      scopeIcons.forEach( ( icon, index ) => icon.hoverText ??= m.displayTexts.getRoleType( scopeNames[ index ] ) );
+
+      /// Retorna contedor da seção
+      yield scopeContainer;
+
+      // Seção do nível de experiência
+
+      /// Identificadores
+      [ scope, scopeJoins ] = [ this.scopes.experience.level, this.scopes.joins[ 'experience.level' ] ],
+      [ scopePath, scopeIconsPath ] = [ 'experience.level', 'experienceLevels' ],
+      scopeCaption = new PIXI.BitmapText( 'Nível de Experiência:', textStyle );
+
+      /// Define informações adicionais do escopo
+      getCurrentScopeData();
+
+      /// Elabora conteúdo renderizável
+      buildScopeContainer();
+
+      /// Definição do texto mostrado ao pairar o mouse nos ícones da seção
+      scopeIcons.forEach( ( icon, index ) => icon.hoverText ??= m.displayTexts.getExperienceLevel( scopeNames[ index ] ) );
+
+      /// Retorna contedor da seção
+      return scopeContainer;
+
+      // Define informações do escopo atual
+      function getCurrentScopeData() {
         // Identificadores
-        var scope = scopePath.split( '.' ).reduce( ( accumulator, current ) => accumulator[ current ], this.scopes ),
-            scopeJoins = this.scopes.joins[ scopePath ];
+        var scopePathArray = scopePath.split( '.' ),
+            creatureValues = creatures.map( creature => scopePathArray.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset ) );
+
+        // Atribuição de valores do escopo
+        scopeContainer = new PIXI.Container(),
+        scopeNames = Object.keys( scope ).filter( name => scope[ name ].max > 0 ),
+        scopeIcons = scopeNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ scopeIconsPath ][ name ] ] ) ),
+        scopeTexts = scopeNames.map( name => new PIXI.BitmapText( creatureValues.filter( value => value == name ).length.toString(), textStyle ) ),
+        scopeContainers = scopeNames.map( name => new PIXI.Container() );
+      };
+
+      // Elabora seção do escopo atual
+      function buildScopeContainer() {
+        // Inserção da legenda
+        scopeContainer.addChild( scopeCaption );
 
         // Adiciona ao escopo alvo seus dados de junções, se pertinente
         if( scopeJoins.min > 0 || scopeJoins.max < Infinity ) {
@@ -181,23 +221,20 @@ Object.defineProperties( command, {
           scopeIcons[ scopeIcons.length - 1 ].hoverText = 'Junções';
         }
 
-        // Iteração por nomes do escopo
+        // Iteração por componentes do escopo
         for( let i = 0, marginRight = 12; i < scopeContainers.length; i++ ) {
-          // Captura último contedor de um nome do escopo
+          // Captura último contedor de um componente do escopo
           let previousContainer = scopeContainers[ i - 1 ];
 
           // Inserção dos elementos
 
-          /// Nome do escopo em seu contedor
+          /// Componente do escopo em seu contedor
           scopeContainers[i].addChild( scopeTexts[i], scopeIcons[i] );
 
-          /// Contedor de um nome do escopo no contedor do escopo
+          /// Contedor de um componente do escopo no contedor do escopo
           scopeContainer.addChild( scopeContainers[i] );
 
-          /// Contedor do escopo no contedor do comando
-          commandContainer.addChild( scopeContainer );
-
-          // Redimensionamento do ícone de um nome do escopo
+          // Redimensionamento do ícone de um componente do escopo
           scopeIcons[i].scale.set( .18 );
 
           // Posicionamento dos elementos
@@ -208,9 +245,9 @@ Object.defineProperties( command, {
           /// Texto
           scopeTexts[i].position.set( scopeIcons[i].width + 4, scopeContainers[i].height * .5 - scopeTexts[i].height * .5 );
 
-          /// Contedor de um nome do escopo
+          /// Contedor de um componente do escopo
           scopeContainers[i].position.x =
-            previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : commandCaption.width + marginRight / 2;
+            previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : scopeCaption.width + marginRight / 2;
 
           // Atribuição de propriedades
 
@@ -222,11 +259,8 @@ Object.defineProperties( command, {
             ( `Mínimo: ${ scopeJoins.min.toString() }\n` +
               `Máximo: ${ scopeJoins.max == Infinity ? '∞' : scopeJoins.max.toString() }`
             );
-
-          // Ocultamento dos contedores do escopo após o primeiro
-          if( commandContainer.children.indexOf( scopeContainer ) > 1 ) scopeContainer.visible = false;
         }
-      }
+      };
     },
     writable: true, enumerable: true
   }

@@ -14,6 +14,7 @@ export { app } from './modules/config/app.js';
 export { data } from './modules/config/data.js';
 export { uri } from './modules/config/uri.js';
 export { assets } from './modules/config/assets.js';
+export { displayTexts } from './modules/config/display-texts.js';
 
 /// Telas
 export { GameScreen } from './modules/windows/screens/game-screen.js';

@@ -111,7 +111,7 @@ Object.defineProperties( GameFrame, {
       /// Exibe na moldura conteúdo de uma carta
       frame.showCardContent = function ( card ) {
         // Identificadores
-        var [ displayCard, infoSections ] = [ new PIXI.Container(), [] ];
+        var displayCard = new PIXI.Container();
 
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
@@ -134,6 +134,15 @@ Object.defineProperties( GameFrame, {
         //// Para o controle da visibilidade das seções da carta
         displayCard.body.updateSectionsVisibility = card.body.updateSectionsVisibility;
 
+        //// Componentes da área de informações
+        for( let componentName of [ 'heading', 'command', 'cardData', 'cardFlavor' ] ) {
+          // Cria e inseri componente
+          displayCard.info[ componentName ] = displayCard.info.addChild( new PIXI.Container() );
+
+          // Cria objeto de seções do componente
+          displayCard.info[ componentName ].sections = {};
+        }
+
         /// Inserção de elementos
         displayCard.addChild( displayCard.body.front, displayCard.info );
 
@@ -142,47 +151,71 @@ Object.defineProperties( GameFrame, {
         /// Redimensionamento da imagem
         card.toSize.call( displayCard, this.type );
 
-        /// Adição de seções ao contedor de informações
+        /// Adição de seções a área de informações
 
         //// Título
-        infoSections.push( displayCard.info.title = displayCard.info.addChild( card.content.buildTitle() ) );
+        displayCard.info.heading.sections.title = displayCard.info.heading.addChild( card.content.buildTitle() );
 
         //// Comando
-        if( card.content.stats?.command )
-          infoSections.push( displayCard.info.command = displayCard.info.addChild( card.content.stats.command.build( card ) ) );
+        if( m.GameScreen.current == m.boardScreen ) {
+          let commander = card.deck.owner.decks.gameDeck.cards.commander,
+              build = commander.content.stats.command.build( commander );
+
+          // Seção da raça
+          displayCard.info.command.sections.race = displayCard.info.command.addChild( build.next().value );
+
+          // Seção do tipo de cargo
+          displayCard.info.command.sections.roleType = displayCard.info.command.addChild( build.next().value );
+
+          // Seção do nível de experiência
+          displayCard.info.command.sections.experienceLevel = displayCard.info.command.addChild( build.next().value );
+        }
 
         //// Atributos
         if( card.content.stats?.attributes )
-          infoSections.push( displayCard.info.attributes = displayCard.info.addChild( card.content.stats.attributes.build() ) );
+          displayCard.info.cardData.sections.attributes = displayCard.info.cardData.addChild( card.content.stats.attributes.build() );
 
         //// Luta
         if( card.content.stats?.combativeness?.fighting )
-          infoSections.push( displayCard.info.fighting = displayCard.info.addChild( card.content.stats.combativeness.fighting.build() ) );
+          displayCard.info.cardData.sections.fighting = displayCard.info.cardData.addChild( card.content.stats.combativeness.fighting.build() );
 
         //// Canalização
         if( card.content.stats?.combativeness?.channeling )
-          infoSections.push( displayCard.info.channeling = displayCard.info.addChild( card.content.stats.combativeness.channeling.build() ) );
+          displayCard.info.cardData.sections.channeling = displayCard.info.cardData.addChild( card.content.stats.combativeness.channeling.build() );
 
-        //// Seções segundo tipo da moldura
+        /// Ajustes em área de informações segundo moldura
         switch( this.type ) {
           case 'poolFrame':
+            // Redimensiona área de informações
             displayCard.info.scale.set( 1.5 );
             break;
           case 'fieldFrame':
         }
 
-        /// Posicionamento das seções de informações
+        /// Posicionamento da área de informações
 
         //// Contedor
         displayCard.info.position.set( displayCard.body.front.width + 10, 0 );
 
-        //// Outas seções
-        for( let i = 1, marginTop = 15; i < infoSections.length; i++ ) {
-          // Captura última seção
-          let previousSection = infoSections[ i - 1 ];
+        //// Componetes
+        for( let componentName of [ 'command', 'cardData', 'cardFlavor' ] ) {
+          let component = displayCard.info[ componentName ],
+              sections = Object.values( component.sections ),
+              marginY = 14;
 
-          // Posiciona seção atual
-          infoSections[i].position.y = previousSection.position.y + previousSection.height + marginTop;
+          // Posicionamento
+          component.y = displayCard.info.heading.y + displayCard.info.heading.height + marginY;
+
+          for( let i = 0; i < sections.length; i++ ) {
+            // Captura última seção
+            let previousSection = sections[ i - 1 ];
+
+            // Posiciona seção atual
+            sections[i].position.y = previousSection ? previousSection.position.y + previousSection.height + marginY : 0;
+          }
+
+          // Oculta componentes outros que o de nome 'cardData'
+          if( componentName != 'cardData' ) component.visible = false;
         }
 
         // Inserção da carta a ser exibida
@@ -200,8 +233,10 @@ Object.defineProperties( GameFrame, {
         window.frameContent = this.content;
         window.cardImage = displayCard.body.front;
         window.cardInfo = displayCard.info;
-        window.cardTitle = displayCard.info.title;
-        window.cardAttributes = displayCard.info.attributes;
+        window.cardHeading = displayCard.info.heading;
+        window.cardCommand = displayCard.info.command;
+        window.cardData = displayCard.info.cardData;
+        window.cardFlavor = displayCard.info.cardFlavor;
 
         // Retorna moldura
         return this;
