@@ -139,6 +139,10 @@ Object.defineProperties( assets.images, {
         powth: 'dummy-icon',
         voth: 'dummy-icon',
         faoth: 'dummy-icon'
+      },
+      // Miscelânea
+      misc: {
+        joins: 'dummy-icon'
       }
     },
     enumerable: true

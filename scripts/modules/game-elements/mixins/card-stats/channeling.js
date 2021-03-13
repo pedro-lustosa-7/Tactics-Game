@@ -58,11 +58,11 @@ Object.defineProperties( channeling, {
           pathTexts = pathNames.map( name => new PIXI.BitmapText( this.paths[ name ].skill.toString() ?? '–', textStyle ) ),
           channelingContainers = pathNames.map( name => new PIXI.Container() );
 
-      // Inserção da lengenda
+      // Inserção da legenda
       channelingContainer.addChild( channelingCaption );
 
       // Iteração por armas
-      for( let i = 0, marginRight = 12; i < pathNames.length; i++ ) {
+      for( let i = 0, marginRight = 12; i < channelingContainers.length; i++ ) {
         // Captura último contedor de arma
         let previousContainer = channelingContainers[ i - 1 ];
 
@@ -87,7 +87,7 @@ Object.defineProperties( channeling, {
 
         /// Contedor da arma
         channelingContainers[i].position.x =
-          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : channelingCaption.width + marginRight;
+          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : channelingCaption.width + marginRight / 2;
 
         // Atribuição de propriedades
 

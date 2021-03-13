@@ -93,11 +93,11 @@ Object.defineProperties( fighting, {
           weaponTexts = weaponNames.map( name => new PIXI.BitmapText( this.weapons[ name ].skill.toString() ?? '–', textStyle ) ),
           fightingContainers = weaponNames.map( name => new PIXI.Container() );
 
-      // Inserção da lengenda
+      // Inserção da legenda
       fightingContainer.addChild( fightingCaption );
 
       // Iteração por armas
-      for( let i = 0, marginRight = 12; i < weaponNames.length; i++ ) {
+      for( let i = 0, marginRight = 12; i < fightingContainers.length; i++ ) {
         // Captura último contedor de arma
         let previousContainer = fightingContainers[ i - 1 ];
 
@@ -122,7 +122,7 @@ Object.defineProperties( fighting, {
 
         /// Contedor da arma
         fightingContainers[i].position.x =
-          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : fightingCaption.width + marginRight;
+          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : fightingCaption.width + marginRight / 2;
 
         // Atribuição de propriedades
 

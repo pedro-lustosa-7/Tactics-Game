@@ -138,57 +138,95 @@ Object.defineProperties( command, {
           creatures = card.deck.cards.creatures;
 
       /// Raças
-      var commandRaces = Object.keys( this.scopes.race ).filter( name => this.scopes.race[ name ].max > 0 ),
+      var raceContainer = new PIXI.Container(),
+          commandRaces = Object.keys( this.scopes.race ).filter( name => this.scopes.race[ name ].max > 0 ),
           raceIcons = commandRaces.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.races[ name ] ] ) ),
           raceTexts = commandRaces.map( name =>
             new PIXI.BitmapText( creatures.filter( creature => creature.content.typeset.race == name ).length.toString(), textStyle )
           ),
           raceContainers = commandRaces.map( name => new PIXI.Container() );
 
-      // Inserção da lengenda
+      // Inserção da legenda
       commandContainer.addChild( commandCaption );
 
-      // Iteração por escopos
-      for( let i = 0, marginRight = 12; i < commandRaces.length; i++ ) {
-        // Captura último contedor do escopo
-        let previousContainer = raceContainers[ i - 1 ];
+      // Inserção dos escopos nos contedores
+      for( let scopeArray of [
+        [ raceContainer, commandRaces, raceIcons, raceTexts, raceContainers, 'race' ]
+      ] )
+        buildScopeContainer.call( this, ...scopeArray );
 
-        // Inserção dos elementos
+      // Atribuição de propriedades
 
-        /// Escopo em seu contedor
-        raceContainers[i].addChild( raceTexts[i], raceIcons[i] );
-
-        /// Contedor do escopo no contedor do comando
-        commandContainer.addChild( raceContainers[i] );
-
-        // Redimensionamento do ícone do escopo
-        raceIcons[i].scale.set( .18 );
-
-        // Posicionamento dos elementos
-
-        /// Ícone
-        raceIcons[i].position.set( 0, raceContainers[i].height * .5 - raceIcons[i].height * .5 );
-
-        /// Texto
-        raceTexts[i].position.set( raceIcons[i].width + 4, raceContainers[i].height * .5 - raceTexts[i].height * .5 );
-
-        /// Contedor do escopo
-        raceContainers[i].position.x =
-          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : commandCaption.width + marginRight;
-
-        // Atribuição de propriedades
-
-        /// Texto mostrado ao pairar o mouse no ícone
-        raceIcons[i].hoverText = creatures.find( creature => creature.content.typeset.race == commandRaces[i] ).content.displayRace;
-
-        /// Texto mostrado ao pairar o mouse no valor a ladear ícone
-        raceTexts[i].hoverText =
-          `Mínimo: ${ this.scopes.race[ commandRaces[i] ].min.toString() }\n` +
-          `Máximo: ${ this.scopes.race[ commandRaces[i] ].max == Infinity ? '∞' : this.scopes.race[ commandRaces[i] ].max.toString() }`;
-      }
+      /// Texto mostrado ao pairar o mouse nos ícones da raça
+      raceIcons.forEach(
+        ( icon, index ) => icon.hoverText ??= creatures.find( creature => creature.content.typeset.race == commandRaces[ index ] ).content.displayRace
+      );
 
       // Retorna contedor de comando
       return commandContainer;
+
+      function buildScopeContainer( scopeContainer, scopeNames, scopeIcons, scopeTexts, scopeContainers, scopePath ) {
+        // Identificadores
+        var scope = scopePath.split( '.' ).reduce( ( accumulator, current ) => accumulator[ current ], this.scopes ),
+            scopeJoins = this.scopes.joins[ scopePath ];
+
+        // Adiciona ao escopo alvo seus dados de junções, se pertinente
+        if( scopeJoins.min > 0 || scopeJoins.max < Infinity ) {
+          // Adição de dados a arranjos do escopo
+          scopeIcons.push( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.joins ] ) );
+          scopeTexts.push( new PIXI.BitmapText( ( scopeTexts.filter( text => text != 0 ).length - 1 ).toString(), textStyle ) );
+          scopeContainers.push( new PIXI.Container() );
+
+          // Para junções, definição do texto mostrado ao pairar o mouse em seu ícone
+          scopeIcons[ scopeIcons.length - 1 ].hoverText = 'Junções';
+        }
+
+        // Iteração por nomes do escopo
+        for( let i = 0, marginRight = 12; i < scopeContainers.length; i++ ) {
+          // Captura último contedor de um nome do escopo
+          let previousContainer = scopeContainers[ i - 1 ];
+
+          // Inserção dos elementos
+
+          /// Nome do escopo em seu contedor
+          scopeContainers[i].addChild( scopeTexts[i], scopeIcons[i] );
+
+          /// Contedor de um nome do escopo no contedor do escopo
+          scopeContainer.addChild( scopeContainers[i] );
+
+          /// Contedor do escopo no contedor do comando
+          commandContainer.addChild( scopeContainer );
+
+          // Redimensionamento do ícone de um nome do escopo
+          scopeIcons[i].scale.set( .18 );
+
+          // Posicionamento dos elementos
+
+          /// Ícone
+          scopeIcons[i].position.set( 0, scopeContainers[i].height * .5 - scopeIcons[i].height * .5 );
+
+          /// Texto
+          scopeTexts[i].position.set( scopeIcons[i].width + 4, scopeContainers[i].height * .5 - scopeTexts[i].height * .5 );
+
+          /// Contedor de um nome do escopo
+          scopeContainers[i].position.x =
+            previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : commandCaption.width + marginRight / 2;
+
+          // Atribuição de propriedades
+
+          /// Texto mostrado ao pairar o mouse no valor a ladear ícone
+          scopeTexts[i].hoverText = scopeNames[i] ?
+            ( `Mínimo: ${ scope[ scopeNames[i] ].min.toString() }\n` +
+              `Máximo: ${ scope[ scopeNames[i] ].max == Infinity ? '∞' : scope[ scopeNames[i] ].max.toString() }`
+            ) :
+            ( `Mínimo: ${ scopeJoins.min.toString() }\n` +
+              `Máximo: ${ scopeJoins.max == Infinity ? '∞' : scopeJoins.max.toString() }`
+            );
+
+          // Ocultamento dos contedores do escopo após o primeiro
+          if( commandContainer.children.indexOf( scopeContainer ) > 1 ) scopeContainer.visible = false;
+        }
+      }
     },
     writable: true, enumerable: true
   }

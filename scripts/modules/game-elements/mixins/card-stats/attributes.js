@@ -145,11 +145,11 @@ Object.defineProperties( attributes, {
           attributeTexts = attributeNames.map( name => new PIXI.BitmapText( this.current[ name ].toString() ?? '–', textStyle ) ),
           attributeContainers = attributeNames.map( name => new PIXI.Container() );
 
-      // Inserção da lengenda
+      // Inserção da legenda
       attributesContainer.addChild( attributesCaption );
 
       // Iteração por atributos
-      for( let i = 0, marginRight = 12; i < attributeNames.length; i++ ) {
+      for( let i = 0, marginRight = 12; i < attributeContainers.length; i++ ) {
         // Captura último contedor de atributo
         let previousContainer = attributeContainers[ i - 1 ];
 
@@ -174,7 +174,7 @@ Object.defineProperties( attributes, {
 
         /// Contedor do atributo
         attributeContainers[i].position.x =
-          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : attributesCaption.width + marginRight;
+          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : attributesCaption.width + marginRight / 2;
 
         // Atribuição de propriedades
 
