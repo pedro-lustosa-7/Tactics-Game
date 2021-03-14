@@ -101,6 +101,12 @@ Object.defineProperties( assets.images, {
   // Ícones
   icons: {
     value: {
+      // De tipos primitivos
+      primitiveTypes: {
+        creature: 'dummy-icon',
+        equipment: 'dummy-icon',
+        magic: 'dummy-icon'
+      },
       // De atributos
       attributes: {
         health: 'dummy-icon',

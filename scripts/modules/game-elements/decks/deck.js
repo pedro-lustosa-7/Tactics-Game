@@ -243,7 +243,8 @@ Object.defineProperties( Deck, {
       /// Valida baralho ou conjunto de baralhos
       deck.validate = function ( sideDeck ) {
         // Identificadores
-        var [ cards, commander, creatures ] = [ this.cards, this.cards.commander, this.cards.creatures ],
+        var cards = this.cards,
+            [ commander, creatures ] = [ cards.commander, cards.creatures ],
             isMainDeck = this instanceof m.MainDeck;
 
         // Validação
@@ -310,17 +311,15 @@ Object.defineProperties( Deck, {
           // Iteração de propriedades de 'commandScopes'
           for( let key in commandScopes ) {
             switch( key ) {
-              // Criatura
-              case 'creature': {
+              // Criatura, equipamento e magia
+              case 'creature':
+              case 'equipment':
+              case 'magic': {
                 // Identificadores
-                let creatureNames = creatures.map( creature => creature.name ).filter( ( value, index, array ) => array.indexOf( value ) == index ),
-                    creatureJoins = commandScopes.joins.creature;
+                let primitiveType = cards[ key + 's' ];
 
-                // Validação da quantidade mínima e máxima de criaturas permitidas no baralho
-                if( creatures.length < commandScopes.creature.min || creatures.length > commandScopes.creature.max ) return false;
-
-                // Validação da quantidade mínima e máxima de junções de criaturas a existir no baralho
-                if( ( creatureJoins.min && creatureNames.length - 1 < creatureJoins.min ) || creatureNames.length - 1 > creatureJoins.max ) return false;
+                // Validação da quantidade mínima e máxima do valor alvo no baralho
+                if( primitiveType.length < commandScopes[ key ].min || primitiveType.length > commandScopes[ key ].max ) return false;
                 break;
               }
               // Raça

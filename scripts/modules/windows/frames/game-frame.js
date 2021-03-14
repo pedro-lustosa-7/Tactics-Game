@@ -108,6 +108,29 @@ Object.defineProperties( GameFrame, {
         return this.visible ? this.hide() : this.show();
       }
 
+      /// Alterna conteúdo visível na área de informações da moldura entre o de dados da carta e o passado no argumento
+      frame.toggleVisibleInfoComponent = function ( componentName ) {
+        // Apenas executa função se em moldura existir um conteúdo
+        if( !this.content ) return false;
+
+        // Identificadores
+        var component = this.content.info[ componentName ],
+            componentsName = [ 'command', 'cardFlavor' ],
+            componentsToHideName = componentsName.filter( name => name != componentName );
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( componentsName.includes( componentName ) );
+
+        // Omite componentes outros que os alvos da troca de visibilidade
+        for( let componentName of componentsToHideName ) this.content.info[ componentName ].visible = false;
+
+        // Troca visibilidade entre componente alvo e o de dados da carta
+        [ component.visible, this.content.info.cardData.visible ] = component.visible ? [ false, true ] : [ true, false ];
+
+        // Retorna moldura
+        return this;
+      }
+
       /// Exibe na moldura conteúdo de uma carta
       frame.showCardContent = function ( card ) {
         // Identificadores
@@ -160,6 +183,9 @@ Object.defineProperties( GameFrame, {
         if( m.GameScreen.current == m.boardScreen ) {
           let commander = card.deck.owner.decks.gameDeck.cards.commander,
               build = commander.content.stats.command.build( commander );
+
+          // Seção dos tipos primitivos
+          displayCard.info.command.sections.primitiveType = displayCard.info.command.addChild( build.next().value );
 
           // Seção da raça
           displayCard.info.command.sections.race = displayCard.info.command.addChild( build.next().value );

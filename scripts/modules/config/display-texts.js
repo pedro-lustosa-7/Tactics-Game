@@ -11,6 +11,23 @@ export const displayTexts = {};
 
 /// Propriedades iniciais
 Object.defineProperties( displayTexts, {
+  // Para tipos primitivos
+  getPrimitiveType: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'creature':
+          return 'Criatura';
+        case 'equipment':
+          return 'Equipamento';
+        case 'magic':
+          return 'Magia';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
   // Para atributos
   getAttribute: {
     value: function ( string ) {

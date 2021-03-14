@@ -197,6 +197,9 @@ Object.defineProperties( boardScreen, {
       /// Adiciona evento de alteração da moldura ativa
       window.addEventListener( 'keydown', changeActiveFrame );
 
+      /// Adiciona evento de mudança do componente visível na área de informações da moldura ativa
+      window.addEventListener( 'keydown', changeActiveFrameInfoComponent );
+
       /// Adiciona evento de alternamento da exibição das seções de cartas
       window.addEventListener( 'keydown', toggleCardSections );
 
@@ -214,7 +217,8 @@ Object.defineProperties( boardScreen, {
       // Eventos
 
       /// Remoção de eventos 'keydown'
-      for( let eventHandler of [ toggleFrame, changeActiveFrame, toggleCardSections ] ) window.removeEventListener( 'keydown', eventHandler );
+      for( let eventHandler of [ toggleFrame, changeActiveFrame, changeActiveFrameInfoComponent, toggleCardSections ] )
+        window.removeEventListener( 'keydown', eventHandler );
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.leave.call( this );
@@ -250,6 +254,25 @@ function changeActiveFrame( event ) {
 
   // Alteração da moldura ativa
   m.GameFrame.changeActiveFrame( boardScreen.frames[ event.key - 1 ] );
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+}
+
+/// Altera componente visível na área de informações da moldura ativa
+function changeActiveFrameInfoComponent( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( event.key != '8' ) return;
+
+  // Identificadores
+  var activeFrame = boardScreen.frames.find( frame => frame.isActive ),
+      componentName = !event.ctrlKey ? 'command' : 'cardFlavor';
+
+  // Alteração do componente visível na área de informações
+  activeFrame.toggleVisibleInfoComponent( componentName );
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();

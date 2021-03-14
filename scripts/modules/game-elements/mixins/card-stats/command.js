@@ -15,6 +15,10 @@ Object.defineProperties( command, {
       var scopes = {
         // Escopo da quantidade de criaturas
         creature: {},
+        // Escopo da quantidade de equipamentos
+        equipment: {},
+        // Escopo da quantidade de magias
+        magic: {},
         // Escopo das raças
         race: {
           human: {},
@@ -28,20 +32,6 @@ Object.defineProperties( command, {
         },
         // Escopo dos cargos
         role: {
-          // Por nome
-          name: {
-            maceman: {},
-            swordman: {},
-            axeman: {},
-            spearman: {},
-            slinger: {},
-            bowman: {},
-            crossbowman: {},
-            theurgist: {},
-            warlock: {},
-            wizard: {},
-            sorcerer: {}
-          },
           // Por tipo
           type: {
             melee: {},
@@ -51,17 +41,6 @@ Object.defineProperties( command, {
         },
         // Escopo da experiência
         experience: {
-          // Por condição
-          status: {
-            rookie: {},
-            regular: {},
-            veteran: {},
-            elite: {},
-            novice: {},
-            disciple: {},
-            adept: {},
-            master: {}
-          },
           // Por nível
           level: {
             1: {},
@@ -72,11 +51,8 @@ Object.defineProperties( command, {
         },
         // Junções
         joins: {
-          'creature': {},
           'race': {},
-          'role.name': {},
           'role.type': {},
-          'experience.status': {},
           'experience.level': {}
         }
       };
@@ -134,7 +110,27 @@ Object.defineProperties( command, {
           },
           creatures = card.deck.cards.creatures;
 
-      // Seção de raça
+      // Seção dos tipos primitivos
+
+      /// Identificadores
+      scope = this.scopes,
+      scopeContainer = new PIXI.Container(),
+      scopeCaption = new PIXI.BitmapText( 'Tipo Primitivo:', textStyle ),
+      scopeNames = [ 'creature', 'equipment', 'magic' ].filter( name => scope[ name ].max > 0 ),
+      scopeIcons = scopeNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.primitiveTypes[ name ] ] ) ),
+      scopeTexts = scopeNames.map( name => new PIXI.BitmapText( card.deck.cards[ name + 's' ].length.toString(), textStyle ) ),
+      scopeContainers = scopeNames.map( name => new PIXI.Container() );
+
+      /// Elabora conteúdo renderizável
+      buildScopeContainer();
+
+      /// Definição do texto mostrado ao pairar o mouse nos ícones da seção do escopo
+      scopeIcons.forEach( ( icon, index ) => icon.hoverText = m.displayTexts.getPrimitiveType( scopeNames[ index ] ) );
+
+      /// Retorna contedor do escopo
+      yield scopeContainer;
+
+      // Seção da raça
 
       /// Identificadores
       [ scope, scopeJoins ] = [ this.scopes.race, this.scopes.joins.race ],
@@ -203,7 +199,7 @@ Object.defineProperties( command, {
         scopeIcons = scopeNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ scopeIconsPath ][ name ] ] ) ),
         scopeTexts = scopeNames.map( name => new PIXI.BitmapText( creatureValues.filter( value => value == name ).length.toString(), textStyle ) ),
         scopeContainers = scopeNames.map( name => new PIXI.Container() );
-      };
+      }
 
       // Elabora seção do escopo atual
       function buildScopeContainer() {
@@ -211,7 +207,7 @@ Object.defineProperties( command, {
         scopeContainer.addChild( scopeCaption );
 
         // Adiciona ao escopo alvo seus dados de junções, se pertinente
-        if( scopeJoins.min > 0 || scopeJoins.max < Infinity ) {
+        if( scopeJoins?.min > 0 || scopeJoins?.max < Infinity ) {
           // Adição de dados a arranjos do escopo
           scopeIcons.push( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.joins ] ) );
           scopeTexts.push( new PIXI.BitmapText( ( scopeTexts.filter( text => text != 0 ).length - 1 ).toString(), textStyle ) );
@@ -260,7 +256,7 @@ Object.defineProperties( command, {
               `Máximo: ${ scopeJoins.max == Infinity ? '∞' : scopeJoins.max.toString() }`
             );
         }
-      };
+      }
     },
     writable: true, enumerable: true
   }
