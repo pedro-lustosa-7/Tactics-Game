@@ -102,20 +102,8 @@ Object.defineProperties( Garment, {
         return this;
       }
 
-      // Atribuição de propriedades de 'content'
-      let content = garment.content;
-
-      /// Equipagem do equipamento para renderização
-      content.displayEquipage = 'Traje';
-
-      // Atribuição de propriedades de 'content.titleIcon'
-      let titleIcon = content.titleIcon;
-
-      /// Nome do ícone
-      titleIcon.name = 'dummy-icon';
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = garment.content.typeset;
 
       /// Vinculamento
       typeset.attachability = [ m.Humanoid ];

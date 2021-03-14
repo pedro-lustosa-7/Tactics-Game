@@ -352,34 +352,8 @@ Object.defineProperties( Humanoid, {
       /// Traje secundário
       garments.secondary = {};
 
-      // Atribuição de propriedades de 'content'
-      let content = humanoid.content;
-
-      /// Retorna cargo do humanoide em formato para renderização
-      content.getDisplayStatus = function ( status ) {
-        // Retorno do cargo do humanoide
-        switch( status ) {
-          case 'rookie':
-            return 'Recruta';
-          case 'regular':
-            return 'Regular';
-          case 'veteran':
-            return 'Veterano';
-          case 'elite':
-            return 'de Elite';
-          case 'novice':
-            return 'Noviço';
-          case 'disciple':
-            return 'Discípulo';
-          case 'adept':
-            return 'Adepto';
-          case 'master':
-            return 'Mestre';
-        }
-      }
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = humanoid.content.typeset;
 
       /// Cargo
       typeset.role = {};
@@ -406,7 +380,7 @@ Object.defineProperties( Humanoid, {
       experience.level = 0;
 
       // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+      let currentAttributes = humanoid.content.stats.attributes.current;
 
       /// Vida
       currentAttributes.health = 0;
@@ -424,7 +398,7 @@ Object.defineProperties( Humanoid, {
       currentAttributes.will = 0;
 
       // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = content.stats.combativeness;
+      let combativeness = humanoid.content.stats.combativeness;
 
       /// Habilidade de luta
       combativeness.fighting = {};

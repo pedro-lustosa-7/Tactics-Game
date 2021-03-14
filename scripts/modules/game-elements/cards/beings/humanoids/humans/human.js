@@ -62,20 +62,8 @@ Object.defineProperties( Human, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( human instanceof Human );
 
-      // Atribuição de propriedades de 'content'
-      let content = human.content;
-
-      /// Nome da raça para renderização
-      content.displayRace = 'Humano';
-
-      // Atribuição de propriedades de 'content.titleIcon'
-      let titleIcon = content.titleIcon;
-
-      /// Nome do ícone
-      titleIcon.name = 'dummy-icon';
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = human.content.typeset;
 
       /// Raça
       typeset.race = 'human';
@@ -83,18 +71,26 @@ Object.defineProperties( Human, {
       /// Tamanho
       typeset.size = 'medium';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = content.stats.attributes;
+      // Atribuição de propriedades de 'content.stats.attributes.current'
+      let currentAttributes = human.content.stats.attributes.current;
 
-      /// Atributos
-      attributes.current.health = 36;
-      attributes.current.initiative = 5;
-      attributes.current.stamina = 5;
-      attributes.current.agility = 5;
-      attributes.current.will = 5;
+      /// Vida
+      currentAttributes.health = 36;
+
+      /// Iniciativa
+      currentAttributes.initiative = 5;
+
+      /// Vigor
+      currentAttributes.stamina = 5;
+
+      /// Agilidade
+      currentAttributes.agility = 5;
+
+      /// Vontade
+      currentAttributes.will = 5;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      content.stats.effectivity.natural.current = {
+      human.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
           name: 'unarmed',

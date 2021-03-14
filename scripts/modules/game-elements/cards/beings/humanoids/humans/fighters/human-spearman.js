@@ -37,7 +37,7 @@ export const HumanSpearman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Lanceiro ${ content.getDisplayStatus( status ) }`;
+  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceStatus( status ) }`;
 
   //// Tipagem
 

@@ -64,20 +64,8 @@ Object.defineProperties( Goblin, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( goblin instanceof Goblin );
 
-      // Atribuição de propriedades de 'content'
-      let content = goblin.content;
-
-      /// Nome da raça para renderização
-      content.displayRace = 'Goblin';
-
-      // Atribuição de propriedades de 'content.titleIcon'
-      let titleIcon = content.titleIcon;
-
-      /// Nome do ícone
-      titleIcon.name = 'dummy-icon';
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = goblin.content.typeset;
 
       /// Raça
       typeset.race = 'goblin';
@@ -85,18 +73,26 @@ Object.defineProperties( Goblin, {
       /// Tamanho
       typeset.size = 'small';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = content.stats.attributes;
+      // Atribuição de propriedades de 'content.stats.attributes.current'
+      let currentAttributes = goblin.content.stats.attributes.current;
 
-      /// Atributos
-      attributes.current.health = 16;
-      attributes.current.initiative = 8;
-      attributes.current.stamina = 4;
-      attributes.current.agility = 6;
-      attributes.current.will = 3;
+      /// Vida
+      currentAttributes.health = 16;
+
+      /// Iniciativa
+      currentAttributes.initiative = 8;
+
+      /// Vigor
+      currentAttributes.stamina = 4;
+
+      /// Agilidade
+      currentAttributes.agility = 6;
+
+      /// Vontade
+      currentAttributes.will = 3;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      content.stats.effectivity.natural.current = {
+      goblin.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
           name: 'unarmed',

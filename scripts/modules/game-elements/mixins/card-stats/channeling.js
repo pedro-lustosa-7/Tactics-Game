@@ -12,19 +12,19 @@ Object.defineProperties( channeling, {
   paths: {
     value: {
       metoth: {
-        name: 'metoth', displayName: 'Metoth', skill: 0, baseSkill: 0, polarity: 'apolar'
+        name: 'metoth', skill: 0, baseSkill: 0, polarity: 'apolar'
       },
       enoth: {
-        name: 'enoth', displayName: 'Enoth', skill: 0, baseSkill: 0, polarity: ''
+        name: 'enoth', skill: 0, baseSkill: 0, polarity: ''
       },
       powth: {
-        name: 'powth', displayName: 'Powth', skill: 0, baseSkill: 0, polarity: 'apolar'
+        name: 'powth', skill: 0, baseSkill: 0, polarity: 'apolar'
       },
       voth: {
-        name: 'voth', displayName: 'Voth', skill: 0, baseSkill: 0, polarity: ''
+        name: 'voth', skill: 0, baseSkill: 0, polarity: ''
       },
       faoth: {
-        name: 'faoth', displayName: 'Faoth', skill: 0, baseSkill: 0, polarity: ''
+        name: 'faoth', skill: 0, baseSkill: 0, polarity: ''
       }
     },
     writable: true, enumerable: true
@@ -92,13 +92,14 @@ Object.defineProperties( channeling, {
         // Atribuição de propriedades
 
         /// Texto mostrado ao pairar o mouse no ícone
-        pathIcons[i].hoverText = this.paths[ pathNames[i] ].displayName;
+        pathIcons[i].hoverText = m.displayTexts.getPath( this.paths[ pathNames[i] ] );
 
         //// Adendo ao texto para sendas polares
-        if( [ 'positive', 'negative' ].includes( this.paths[ pathNames[i] ].polarity ) ) pathIcons[i].hoverText += ` (${this.paths[ pathNames[i] ].polarity})`;
+        if( [ 'positive', 'negative' ].includes( this.paths[ pathNames[i] ].polarity ) )
+          pathIcons[i].hoverText += ` (${ m.displayTexts.getPolarity( this.paths[ pathNames[i] ].polarity ) })`;
 
         /// Texto mostrado ao pairar o mouse no valor a ladear ícone
-        pathTexts[i].hoverText = `${this.mana.current[ pathNames[i] ]}/${this.mana.current.total[ pathNames[i] ]}`;
+        pathTexts[i].hoverText = `${ this.mana.current[ pathNames[i] ] }/${ this.mana.current.total[ pathNames[i] ] }`;
       }
 
       // Retorna contedor de luta

@@ -37,7 +37,7 @@ export const GnomeCrossbowman = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Besteiro ${ content.getDisplayStatus( status ) }`;
+  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceStatus( status ) }`;
 
   //// Tipagem
 

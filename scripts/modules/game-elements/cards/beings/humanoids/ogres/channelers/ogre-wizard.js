@@ -37,7 +37,7 @@ export const OgreWizard = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Mago ${ content.getDisplayStatus( status ) }`;
+  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceStatus( status ) }`;
 
   //// Tipagem
 

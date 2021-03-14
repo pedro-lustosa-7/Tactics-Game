@@ -62,20 +62,8 @@ Object.defineProperties( Ogre, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( ogre instanceof Ogre );
 
-      // Atribuição de propriedades de 'content'
-      let content = ogre.content;
-
-      /// Nome da raça para renderização
-      content.displayRace = 'Ogro';
-
-      // Atribuição de propriedades de 'content.titleIcon'
-      let titleIcon = content.titleIcon;
-
-      /// Nome do ícone
-      titleIcon.name = 'dummy-icon';
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = ogre.content.typeset;
 
       /// Raça
       typeset.race = 'ogre';
@@ -83,18 +71,26 @@ Object.defineProperties( Ogre, {
       /// Tamanho
       typeset.size = 'large';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = content.stats.attributes;
+      // Atribuição de propriedades de 'content.stats.attributes.current'
+      let currentAttributes = ogre.content.stats.attributes.current;
 
-      /// Atributos
-      attributes.current.health = 56;
-      attributes.current.initiative = 3;
-      attributes.current.stamina = 5;
-      attributes.current.agility = 2;
-      attributes.current.will = 5;
+      /// Vida
+      currentAttributes.health = 56;
+
+      /// Iniciativa
+      currentAttributes.initiative = 3;
+
+      /// Vigor
+      currentAttributes.stamina = 5;
+
+      /// Agilidade
+      currentAttributes.agility = 2;
+
+      /// Vontade
+      currentAttributes.will = 5;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      content.stats.effectivity.natural.current = {
+      ogre.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
           name: 'unarmed',

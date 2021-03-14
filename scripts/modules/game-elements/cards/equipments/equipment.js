@@ -10,7 +10,6 @@ export const Equipment = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( content.displayEquipage );
     m.oAssert( [ 'weapon', 'garment', 'implement' ].includes( typeset.equipage ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
     m.oAssert( [ 'normal', 'masterpiece', 'magical', 'artifact' ].includes( typeset.status ) );
@@ -21,7 +20,7 @@ export const Equipment = function ( config ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = content.displayEquipage;
+  content.subtitle = m.displayTexts.getEquipage( typeset.equipage );
 
   //// Tipagem
 
@@ -66,14 +65,8 @@ Object.defineProperties( Equipment, {
       /// Indica se equipamento é um vinculado embutido
       equipment.isEmbedded = false;
 
-      // Atribuição de propriedades de 'content'
-      let content = equipment.content;
-
-      /// Equipagem do equipamento para renderização
-      content.displayEquipage = '';
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = equipment.content.typeset;
 
       /// Ambiente
       typeset.environment = 'physical';
@@ -105,7 +98,7 @@ Object.defineProperties( Equipment, {
       typeset.status = '';
 
       // Atribuição de propriedades de 'content.stats'
-      let stats = content.stats;
+      let stats = equipment.content.stats;
 
       /// Atributos
       if( equipment instanceof m.Weapon ) stats.attributes = {};

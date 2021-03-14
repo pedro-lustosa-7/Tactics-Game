@@ -185,20 +185,8 @@ Object.defineProperties( Weapon, {
         return this.attacher.hands.release( this );
       }
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
-
-      /// Equipagem do equipamento para renderização
-      content.displayEquipage = 'Arma';
-
-      // Atribuição de propriedades de 'content.titleIcon'
-      let titleIcon = content.titleIcon;
-
-      /// Nome do ícone
-      titleIcon.name = 'dummy-icon';
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = weapon.content.typeset;
 
       /// Vinculamento
       typeset.attachability = [ m.Humanoid ];
@@ -216,7 +204,7 @@ Object.defineProperties( Weapon, {
       typeset.wielding = '';
 
       // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+      let currentAttributes = weapon.content.stats.attributes.current;
 
       /// Vida
       currentAttributes.health = 0;

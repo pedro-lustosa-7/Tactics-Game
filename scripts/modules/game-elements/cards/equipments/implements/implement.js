@@ -65,20 +65,8 @@ Object.defineProperties( Implement, {
         return attacher.hands.release( this );
       }
 
-      // Atribuição de propriedades de 'content'
-      let content = implement.content;
-
-      /// Equipagem do equipamento para renderização
-      content.displayEquipage = 'Apetrecho';
-
-      // Atribuição de propriedades de 'content.titleIcon'
-      let titleIcon = content.titleIcon;
-
-      /// Nome do ícone
-      titleIcon.name = 'dummy-icon';
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = implement.content.typeset;
 
       /// Equipagem
       typeset.equipage = 'implement';

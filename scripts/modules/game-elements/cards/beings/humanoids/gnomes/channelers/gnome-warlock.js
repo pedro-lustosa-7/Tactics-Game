@@ -37,7 +37,7 @@ export const GnomeWarlock = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Bruxo ${ content.getDisplayStatus( status ) }`;
+  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceStatus( status ) }`;
 
   //// Tipagem
 

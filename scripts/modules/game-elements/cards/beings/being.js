@@ -10,7 +10,6 @@ export const Being = function ( config ) {
 
   // Validação
   if( m.gameWindow.developmentEnv ) {
-    m.oAssert( content.displayRace );
     m.oAssert( [
       'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre', 'beast', 'construct', 'undead', 'elemental', 'spirit', 'demon', 'angel', 'tulpa'
     ].includes( typeset.race ) );
@@ -21,7 +20,7 @@ export const Being = function ( config ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = content.displayRace;
+  content.subtitle = m.displayTexts.getRace( typeset.race );
 
   //// Tipagem
   for( let keyName of [ 'environment', 'rarity' ] ) typeset[ keyName ] = typeset[ keyName ]( this );
@@ -61,14 +60,8 @@ Object.defineProperties( Being, {
       /// Indica se ente é biótico
       being.isBiotic = being instanceof m.Humanoid;
 
-      // Atribuição de propriedades de 'content'
-      let content = being.content;
-
-      /// Nome da raça para renderização
-      content.displayRace = '';
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = being.content.typeset;
 
       /// Ambiente
       typeset.environment = ( being ) => ![ 'spirit', 'angel', 'demon', 'tulpa' ].includes( being.content.typeset.race ) ? 'physical' : 'astral';
@@ -115,7 +108,7 @@ Object.defineProperties( Being, {
       typeset.size = null;
 
       // Atribuição de propriedades de 'content.stats'
-      let stats = content.stats;
+      let stats = being.content.stats;
 
       /// Atributos
       stats.attributes = {};

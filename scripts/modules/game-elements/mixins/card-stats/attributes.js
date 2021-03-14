@@ -24,28 +24,6 @@ Object.defineProperties( attributes, {
     },
     writable: true, enumerable: true
   },
-  // Retorna nome renderizável do atributo
-  getDisplayName: {
-    value: function ( attribute ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.base );
-
-      // Retorno do nome do atributo
-      switch( attribute ) {
-        case 'health':
-          return 'Vida';
-        case 'initiative':
-          return 'Iniciativa';
-        case 'stamina':
-          return 'Vigor';
-        case 'agility':
-          return 'Agilidade';
-        case 'will':
-          return 'Vontade';
-      }
-    },
-    writable: true, enumerable: true
-  },
   // Aumenta valor atual de atributo segundo íntegro passado
   increase: {
     value: function ( amount, attribute = 'health' ) {
@@ -179,7 +157,7 @@ Object.defineProperties( attributes, {
         // Atribuição de propriedades
 
         /// Texto mostrado ao pairar o mouse no ícone
-        attributeIcons[i].hoverText = this.getDisplayName( attributeNames[i] );
+        attributeIcons[i].hoverText = m.displayTexts.getAttribute( attributeNames[i] );
 
         /// Texto mostrado ao pairar o mouse no valor a ladear ícone
         attributeTexts[i].hoverText = this.base[ attributeNames[i] ].toString();

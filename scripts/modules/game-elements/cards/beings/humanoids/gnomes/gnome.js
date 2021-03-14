@@ -78,20 +78,8 @@ Object.defineProperties( Gnome, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( gnome instanceof Gnome );
 
-      // Atribuição de propriedades de 'content'
-      let content = gnome.content;
-
-      /// Nome da raça para renderização
-      content.displayRace = 'Gnomo';
-
-      // Atribuição de propriedades de 'content.titleIcon'
-      let titleIcon = content.titleIcon;
-
-      /// Nome do ícone
-      titleIcon.name = 'dummy-icon';
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = gnome.content.typeset;
 
       /// Raça
       typeset.race = 'gnome';
@@ -99,24 +87,32 @@ Object.defineProperties( Gnome, {
       /// Tamanho
       typeset.size = 'small';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = content.stats.attributes;
+      // Atribuição de propriedades de 'content.stats.attributes.current'
+      let currentAttributes = gnome.content.stats.attributes.current;
 
-      /// Atributos
-      attributes.current.health = 21;
-      attributes.current.initiative = 6;
-      attributes.current.stamina = 8;
-      attributes.current.agility = 5;
-      attributes.current.will = 8;
+      /// Vida
+      currentAttributes.health = 21;
+
+      /// Iniciativa
+      currentAttributes.initiative = 6;
+
+      /// Vigor
+      currentAttributes.stamina = 8;
+
+      /// Agilidade
+      currentAttributes.agility = 5;
+
+      /// Vontade
+      currentAttributes.will = 8;
 
       // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = content.stats.combativeness;
+      let combativeness = gnome.content.stats.combativeness;
 
       /// Habilidade de canalização
       combativeness.channeling = {};
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      content.stats.effectivity.natural.current = {
+      gnome.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
           name: 'unarmed',

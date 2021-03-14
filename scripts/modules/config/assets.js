@@ -101,7 +101,15 @@ Object.defineProperties( assets.images, {
   // Ícones
   icons: {
     value: {
-      // Ícones de raças
+      // De atributos
+      attributes: {
+        health: 'dummy-icon',
+        initiative: 'dummy-icon',
+        stamina: 'dummy-icon',
+        agility: 'dummy-icon',
+        will: 'dummy-icon'
+      },
+      // De raças
       races: {
         human: 'dummy-icon',
         orc: 'dummy-icon',
@@ -112,28 +120,26 @@ Object.defineProperties( assets.images, {
         goblin: 'dummy-icon',
         ogre: 'dummy-icon'
       },
-      // Tipos de cargo
+      // De tipos de cargo
       roleTypes: {
         melee: 'dummy-icon',
         ranged: 'dummy-icon',
         magical: 'dummy-icon'
       },
-      // Níveis de experiência
+      // De níveis de experiência
       experienceLevels: {
         1: 'dummy-icon',
         2: 'dummy-icon',
         3: 'dummy-icon',
         4: 'dummy-icon'
       },
-      // Ícones de atributos
-      attributes: {
-        health: 'dummy-icon',
-        initiative: 'dummy-icon',
-        stamina: 'dummy-icon',
-        agility: 'dummy-icon',
-        will: 'dummy-icon'
+      // De equipagens
+      equipages: {
+        weapon: 'dummy-icon',
+        garment: 'dummy-icon',
+        implement: 'dummy-icon'
       },
-      // Ícones de armas
+      // De armas
       weapons: {
         unarmed: 'dummy-icon',
         club: 'dummy-icon',
@@ -145,7 +151,7 @@ Object.defineProperties( assets.images, {
         bow: 'dummy-icon',
         crossbow: 'dummy-icon'
       },
-      // Ícones de sendas
+      // De sendas
       paths: {
         metoth: 'dummy-icon',
         enoth: 'dummy-icon',
@@ -153,7 +159,7 @@ Object.defineProperties( assets.images, {
         voth: 'dummy-icon',
         faoth: 'dummy-icon'
       },
-      // Miscelânea
+      // De miscelânea
       misc: {
         joins: 'dummy-icon'
       }

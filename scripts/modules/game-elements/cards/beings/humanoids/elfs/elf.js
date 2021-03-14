@@ -62,20 +62,8 @@ Object.defineProperties( Elf, {
       // Validação
       if( m.gameWindow.developmentEnv ) m.oAssert( elf instanceof Elf );
 
-      // Atribuição de propriedades de 'content'
-      let content = elf.content;
-
-      /// Nome da raça para renderização
-      content.displayRace = 'Elfo';
-
-      // Atribuição de propriedades de 'content.titleIcon'
-      let titleIcon = content.titleIcon;
-
-      /// Nome do ícone
-      titleIcon.name = 'dummy-icon';
-
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+      let typeset = elf.content.typeset;
 
       /// Raça
       typeset.race = 'elf';
@@ -83,18 +71,26 @@ Object.defineProperties( Elf, {
       /// Tamanho
       typeset.size = 'medium';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = content.stats.attributes;
+      // Atribuição de propriedades de 'content.stats.attributes.current'
+      let currentAttributes = elf.content.stats.attributes.current;
 
-      /// Atributos
-      attributes.current.health = 32;
-      attributes.current.initiative = 5;
-      attributes.current.stamina = 4;
-      attributes.current.agility = 7;
-      attributes.current.will = 10;
+      /// Vida
+      currentAttributes.health = 32;
+
+      /// Iniciativa
+      currentAttributes.initiative = 5;
+
+      /// Vigor
+      currentAttributes.stamina = 4;
+
+      /// Agilidade
+      currentAttributes.agility = 7;
+
+      /// Vontade
+      currentAttributes.will = 10;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      content.stats.effectivity.natural.current = {
+      elf.content.stats.effectivity.natural.current = {
         // Ataques
         attacks: [ {
           name: 'unarmed',

@@ -12,31 +12,31 @@ Object.defineProperties( fighting, {
   weapons: {
     value: {
       unarmed: {
-        name: 'unarmed', displayName: 'Desarmado', skill: 5, baseSkill: 0, type: 'melee'
+        name: 'unarmed', skill: 5, baseSkill: 0, type: 'melee'
       },
       club: {
-        name: 'club', displayName: 'Clavas', skill: 4, baseSkill: 0, type: 'melee'
+        name: 'club', skill: 4, baseSkill: 0, type: 'melee'
       },
       sword: {
-        name: 'sword', displayName: 'Espadas', skill: 2, baseSkill: 0, type: 'melee'
+        name: 'sword', skill: 2, baseSkill: 0, type: 'melee'
       },
       axe: {
-        name: 'axe', displayName: 'Machados', skill: 3, baseSkill: 0, type: 'melee'
+        name: 'axe', skill: 3, baseSkill: 0, type: 'melee'
       },
       spear: {
-        name: 'spear', displayName: 'Lanças', skill: 4, baseSkill: 0, type: 'melee'
+        name: 'spear', skill: 4, baseSkill: 0, type: 'melee'
       },
       shield: {
-        name: 'shield', displayName: 'Escudos', skill: 3, baseSkill: 0, type: 'melee'
+        name: 'shield', skill: 3, baseSkill: 0, type: 'melee'
       },
       sling: {
-        name: 'sling', displayName: 'Fundas', skill: 1, baseSkill: 0, type: 'ranged'
+        name: 'sling', skill: 1, baseSkill: 0, type: 'ranged'
       },
       bow: {
-        name: 'bow', displayName: 'Arcos', skill: 2, baseSkill: 0, type: 'ranged'
+        name: 'bow', skill: 2, baseSkill: 0, type: 'ranged'
       },
       crossbow: {
-        name: 'crossbow', displayName: 'Bestas', skill: 4, baseSkill: 0, type: 'ranged'
+        name: 'crossbow', skill: 4, baseSkill: 0, type: 'ranged'
       }
     },
     writable: true, enumerable: true
@@ -127,7 +127,7 @@ Object.defineProperties( fighting, {
         // Atribuição de propriedades
 
         /// Texto mostrado ao pairar o mouse no ícone
-        weaponIcons[i].hoverText = this.weapons[ weaponNames[i] ].displayName;
+        weaponIcons[i].hoverText = m.displayTexts.getWeapon( this.weapons[ weaponNames[i] ] );
 
         /// Texto mostrado ao pairar o mouse no valor a ladear ícone
         weaponTexts[i].hoverText = this.weapons[ weaponNames[i] ].baseSkill.toString();

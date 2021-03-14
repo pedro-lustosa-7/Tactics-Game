@@ -37,7 +37,7 @@ export const GnomeTheurgist = function ( config ) {
   /// Conteúdo
 
   //// Título
-  content.title = `Teurgo ${ content.getDisplayStatus( status ) }`;
+  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceStatus( status ) }`;
 
   //// Tipagem
 

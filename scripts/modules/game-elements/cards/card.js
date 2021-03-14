@@ -12,7 +12,7 @@ export const Card = function ( config ) {
   // Validação
   if( m.gameWindow.developmentEnv ) {
     m.oAssert( !deck || deck instanceof m.Deck );
-    m.oAssert( name && content.title && content.titleIcon.name && content.subtitle && content.image && content.epigraph );
+    m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( typeset.attachability.length );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
@@ -423,9 +423,6 @@ Object.defineProperties( Card, {
       /// Título
       content.title = '';
 
-      /// Ícone do título
-      content.titleIcon = {};
-
       /// Subtítulo
       content.subtitle = '';
 
@@ -446,7 +443,16 @@ Object.defineProperties( Card, {
         // Identificadores
         var titleContainer = new PIXI.Container(),
             titleText = new PIXI.BitmapText( this.title, { fontName: m.assets.fonts.sourceSansPro.names.medium } ),
-            titleIcon = new PIXI.Sprite( PIXI.utils.TextureCache[ this.titleIcon.name ] );
+            titleIcon = ( function () {
+              // Identificadores
+              var iconPath =
+                card instanceof m.Being ? { super: 'races', sub: card.content.typeset.race } :
+                card instanceof m.Equipment ? { super: 'equipages', sub: card.content.typeset.equipage } :
+                { super: 'paths', sub: card.content.typeset.path };
+
+              // Retorna ícone do título
+              return new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconPath.super ][ iconPath.sub ] ] );
+            } )();
 
         // Inserção dos elementos
         titleContainer.addChild( titleText, titleIcon );
@@ -465,15 +471,6 @@ Object.defineProperties( Card, {
         // Retorna contedor do título
         return titleContainer;
       }
-
-      // Atribuição de propriedades de 'content.titleIcon'
-      let titleIcon = content.titleIcon;
-
-      /// Nome do ícone
-      titleIcon.name = '';
-
-      /// Texto mostrado pelo ícone ao pairar o mouse sobre si
-      titleIcon.hoverText = '';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
