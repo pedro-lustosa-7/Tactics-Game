@@ -115,14 +115,13 @@ Object.defineProperties( GameFrame, {
 
         // Identificadores
         var component = this.content.info[ componentName ],
-            componentsName = [ 'command', 'cardFlavor' ],
-            componentsToHideName = componentsName.filter( name => name != componentName );
+            visibleComponent = this.content.info.bodyComponents.find( component => component.visible );
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( componentsName.includes( componentName ) );
+        if( m.gameWindow.developmentEnv ) m.oAssert( [ 'command', 'cardFlavor' ].includes( componentName ) );
 
-        // Omite componentes outros que os alvos da troca de visibilidade
-        for( let componentName of componentsToHideName ) this.content.info[ componentName ].visible = false;
+        // Se aplicável, omite componente atualmente visível caso não tenha relação com os alvos da troca de visibilidade
+        if( ![ componentName, 'cardData' ].includes( visibleComponent.name ) ) visibleComponent.visible = false;
 
         // Troca visibilidade entre componente alvo e o de dados da carta
         [ component.visible, this.content.info.cardData.visible ] = component.visible ? [ false, true ] : [ true, false ];
@@ -157,14 +156,26 @@ Object.defineProperties( GameFrame, {
         //// Para o controle da visibilidade das seções da carta
         displayCard.body.updateSectionsVisibility = card.body.updateSectionsVisibility;
 
+        //// Para captura dos componentes no corpo da área de informações
+        displayCard.info.bodyComponents = [];
+
         //// Componentes da área de informações
         for( let componentName of [ 'heading', 'command', 'cardData', 'cardFlavor' ] ) {
           // Cria e inseri componente
           displayCard.info[ componentName ] = displayCard.info.addChild( new PIXI.Container() );
 
+          // Nomeia componente
+          displayCard.info[ componentName ].name = componentName;
+
           // Cria objeto de seções do componente
           displayCard.info[ componentName ].sections = {};
+
+          // Inseri componente na lista de componentes do corpo da área de informações, se aplicável
+          if( componentName != 'heading' ) displayCard.info.bodyComponents.push( displayCard.info[ componentName ] );
         }
+
+        /// Interação de componentes
+        displayCard.body.front.interactive = true;
 
         /// Inserção de elementos
         displayCard.addChild( displayCard.body.front, displayCard.info );
@@ -209,6 +220,15 @@ Object.defineProperties( GameFrame, {
         if( card.content.stats?.combativeness?.channeling )
           displayCard.info.cardData.sections.channeling = displayCard.info.cardData.addChild( card.content.stats.combativeness.channeling.build() );
 
+        //// Epígrafe
+        displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild(
+          card.content.buildEpigraph( this.width - ( displayCard.body.front.getBounds().width + 30 ) )
+        );
+
+        //// Crédito pela ilustração da carta
+        if( this.type == 'fieldFrame' )
+          displayCard.info.cardFlavor.sections.artistInfo = displayCard.info.cardFlavor.addChild( m.data.buildArtistInfo( card.content.image ) );
+
         /// Ajustes em área de informações segundo moldura
         switch( this.type ) {
           case 'poolFrame':
@@ -218,20 +238,21 @@ Object.defineProperties( GameFrame, {
           case 'fieldFrame':
         }
 
-        /// Posicionamento da área de informações
+        /// Posicionamentos
 
-        //// Contedor
+        //// Do contedor da área de informações
         displayCard.info.position.set( displayCard.body.front.width + 10, 0 );
 
-        //// Componetes
-        for( let componentName of [ 'command', 'cardData', 'cardFlavor' ] ) {
-          let component = displayCard.info[ componentName ],
-              sections = Object.values( component.sections ),
+        //// Dos componetes no corpo da área de informações
+        for( let component of displayCard.info.bodyComponents ) {
+          // Identificadores
+          let sections = Object.values( component.sections ),
               marginY = 14;
 
           // Posicionamento
           component.y = displayCard.info.heading.y + displayCard.info.heading.height + marginY;
 
+          // Itera por seções do componente alvo
           for( let i = 0; i < sections.length; i++ ) {
             // Captura última seção
             let previousSection = sections[ i - 1 ];
@@ -241,19 +262,49 @@ Object.defineProperties( GameFrame, {
           }
 
           // Oculta componentes outros que o de nome 'cardData'
-          if( componentName != 'cardData' ) component.visible = false;
+          if( component.name != 'cardData' ) component.visible = false;
         }
 
-        // Inserção da carta a ser exibida
-
-        /// Posicionamento
+        //// Da carta a ser exibida
         displayCard.position.set( this.width * .015, this.height * .5 - displayCard.height * .5 );
 
-        /// Relaciona conteúdo da moldura com a carta
+        //// Da seção de informações do artista, se existente
+        if( displayCard.info.cardFlavor.sections.artistInfo ) {
+          let artistInfo = displayCard.info.cardFlavor.sections.artistInfo;
+
+          artistInfo.y = this.height - displayCard.y * 2 - displayCard.info.cardFlavor.y - artistInfo.height;
+        }
+
+        // Relaciona conteúdo da moldura com a carta
         this.content = displayCard;
 
-        /// Inseri na moldura a carta
+        // Inseri na moldura a carta
         this.addChild( this.content );
+
+        // Adiciona evento para exibição de seção temática da carta via o mouse
+        this.content.body.front.addListener( 'mouseover', function() {
+          // Identificadores
+          var visibleComponent = frame.content.info.bodyComponents.find( component => component.visible ),
+              cardFlavor = frame.content.info.cardFlavor;
+
+          // Não executa função caso componente já esteja visível
+          if( cardFlavor == visibleComponent ) return;
+
+          // Adiciona evento para restaurar visibilidade de componente atualmente visível após saída do mouse
+          frame.content.body.front.once( 'mouseout', resetVisibleComponent );
+
+          // Troca visibilidade entre 'cardFlavor' e 'visibleComponent'
+          return [ visibleComponent.visible, cardFlavor.visible ] = [ false, true ];
+
+          // Restaura visibilidade do componente originalmente visível no corpo da área de informações
+          function resetVisibleComponent() {
+            // Não executa função caso componente visível não seja mais o da temática da carta
+            if( !cardFlavor.visible ) return;
+
+            // Restauração da visibilidade
+            return [ cardFlavor.visible, visibleComponent.visible ] = [ false, true ];
+          }
+        } );
 
         window.frame = this;
         window.frameContent = this.content;

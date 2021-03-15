@@ -38,7 +38,7 @@ Object.defineProperties( Poison, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Uma dose de qualquer dos venenos mais potentes é suficiente para em pouco tempo tombar até as maiores criaturas.';
+      content.epigraph = 'Uma dose de qualquer dos venenos mais potentes é suficiente para tombar até as maiores criaturas.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

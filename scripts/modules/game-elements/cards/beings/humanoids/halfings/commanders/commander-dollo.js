@@ -101,7 +101,7 @@ Object.defineProperties( CommanderDollo, {
       /// Epígrafe
       content.epigraph =
         'Oriundo de uma vila pouco percebida pelas imediações, Dollo desde pequeno ansiava por explorar o mundo. ' +
-        'Na juventude, partiu, pois, para uma vida de desbravamentos, e, com o tempo, conquistou a confiança de outros aventureiros, os quais lidera sob o grupo Irmandade Livre.\n' +
+        'Na juventude, partiu, pois, para uma vida de desbravamentos, e, com o tempo, conquistou a confiança de outros aventureiros, os quais lidera sob o grupo Irmandade Livre.\n\n' +
         'A Irmandade Livre escolhe suas causas, motivada por tesouros, justiça, ou simplesmente uma boa história.';
 
       // Atribuição de propriedades de 'content.typeset.role'

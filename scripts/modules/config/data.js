@@ -12,7 +12,9 @@ Object.defineProperties( data, {
   creators: {
     value: {
       // Programadores
-      coders: [ 'Pedro Lustosa' ]
+      coders: [ 'Pedro Lustosa' ],
+      // Artistas
+      artists: {}
     },
     enumerable: true
   },
@@ -35,6 +37,34 @@ Object.defineProperties( data, {
       blue: [
         0x0000ff /* hsl( 240deg, 100%, 50% ) */
       ]
+    },
+    enumerable: true
+  },
+  // Monta seção renderizável informando criador de uma imagem
+  buildArtistInfo: {
+    value: function ( imageName, imageType = 'illustrations' ) {
+      // Identificadores
+      var artistContainer = new PIXI.Container(),
+          textStyle = {
+            fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
+          },
+          imageArtist = '',
+          artistNames = Object.keys( this.creators.artists );
+
+      // Itera por nome de artistas
+      for( let name of artistNames ) {
+        // Captura artista de 'imageName'
+        if( this.creators.artists[ name ][ imageType ].includes( imageName ) ) {
+          imageArtist = name;
+          break;
+        }
+      }
+
+      // Inserção do texto sobre artista da imagem
+      artistContainer.addChild( new PIXI.BitmapText( `Imagem feita por ${ imageArtist }`, textStyle ) );
+
+      // Retorna contedor do artista
+      return artistContainer;
     },
     enumerable: true
   }

@@ -96,7 +96,7 @@ Object.defineProperties( Card, {
       /// Valor
       card.value = 0;
 
-      /// Atividade da carta
+      /// Atividade
       card.activity = 'unlinked';
 
       /// Ativa carta
@@ -470,6 +470,22 @@ Object.defineProperties( Card, {
 
         // Retorna contedor do título
         return titleContainer;
+      }
+
+      /// Monta seção renderizável com epígrafe da carta
+      content.buildEpigraph = function ( maxWidth = 0 ) {
+        // Identificadores
+        var epigraphContainer = new PIXI.Container(),
+            textStyle = {
+              fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16, maxWidth: maxWidth
+            },
+            epigraphText = new PIXI.BitmapText( this.epigraph, textStyle );
+
+        // Inserção da epígrafe
+        epigraphContainer.addChild( epigraphText );
+
+        // Retorna contedor da epígrafe
+        return epigraphContainer;
       }
 
       // Atribuição de propriedades de 'content.typeset'

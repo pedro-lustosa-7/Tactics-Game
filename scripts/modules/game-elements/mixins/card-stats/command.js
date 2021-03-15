@@ -100,15 +100,15 @@ Object.defineProperties( command, {
   // Monta seção renderizável com comando da carta
   build: {
     value: function * ( card ) {
-      // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( card.content.stats.command == this );
-
       // Identificadores
       var [ scope, scopeJoins, scopeContainer, scopeCaption, scopeNames, scopeIcons, scopeTexts, scopeContainers, scopePath, scopeIconsPath ] = [],
           textStyle = {
             fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
           },
           creatures = card.deck.cards.creatures;
+
+      // Validação
+      if( m.gameWindow.developmentEnv ) m.oAssert( card.content.stats.command == this );
 
       // Seção dos tipos primitivos
 
