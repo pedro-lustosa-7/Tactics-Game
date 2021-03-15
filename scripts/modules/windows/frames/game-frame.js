@@ -133,7 +133,8 @@ Object.defineProperties( GameFrame, {
       /// Exibe na moldura conteúdo de uma carta
       frame.showCardContent = function ( card ) {
         // Identificadores
-        var displayCard = new PIXI.Container();
+        var displayCard = new PIXI.Container(),
+            isFieldFrame = this.type == 'fieldFrame';
 
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
@@ -193,7 +194,7 @@ Object.defineProperties( GameFrame, {
         //// Comando
         if( m.GameScreen.current == m.boardScreen ) {
           let commander = card.deck.owner.decks.gameDeck.cards.commander,
-              build = commander.content.stats.command.build( commander );
+              build = commander.content.stats.command.build( commander, isFieldFrame );
 
           // Seção dos tipos primitivos
           displayCard.info.command.sections.primitiveType = displayCard.info.command.addChild( build.next().value );
@@ -210,15 +211,15 @@ Object.defineProperties( GameFrame, {
 
         //// Atributos
         if( card.content.stats?.attributes )
-          displayCard.info.cardData.sections.attributes = displayCard.info.cardData.addChild( card.content.stats.attributes.build() );
+          displayCard.info.cardData.sections.attributes = displayCard.info.cardData.addChild( card.content.stats.attributes.build( isFieldFrame ) );
 
         //// Luta
         if( card.content.stats?.combativeness?.fighting )
-          displayCard.info.cardData.sections.fighting = displayCard.info.cardData.addChild( card.content.stats.combativeness.fighting.build() );
+          displayCard.info.cardData.sections.fighting = displayCard.info.cardData.addChild( card.content.stats.combativeness.fighting.build( isFieldFrame ) );
 
         //// Canalização
         if( card.content.stats?.combativeness?.channeling )
-          displayCard.info.cardData.sections.channeling = displayCard.info.cardData.addChild( card.content.stats.combativeness.channeling.build() );
+          displayCard.info.cardData.sections.channeling = displayCard.info.cardData.addChild( card.content.stats.combativeness.channeling.build( isFieldFrame ) );
 
         //// Epígrafe
         displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild(
@@ -226,17 +227,11 @@ Object.defineProperties( GameFrame, {
         );
 
         //// Crédito pela ilustração da carta
-        if( this.type == 'fieldFrame' )
+        if( isFieldFrame )
           displayCard.info.cardFlavor.sections.artistInfo = displayCard.info.cardFlavor.addChild( m.data.buildArtistInfo( card.content.image ) );
 
-        /// Ajustes em área de informações segundo moldura
-        switch( this.type ) {
-          case 'poolFrame':
-            // Redimensiona área de informações
-            displayCard.info.scale.set( 1.5 );
-            break;
-          case 'fieldFrame':
-        }
+        /// Ajusta tamanho de área de informações
+        if( !isFieldFrame ) displayCard.info.scale.set( 1.5 );
 
         /// Posicionamentos
 

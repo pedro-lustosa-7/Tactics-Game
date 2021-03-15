@@ -46,11 +46,11 @@ Object.defineProperties( channeling, {
   },
   // Monta seção renderizável com habilidades de canalização da carta
   build: {
-    value: function () {
+    value: function ( captionAtTop = false ) {
       // Identificadores
       var channelingContainer = new PIXI.Container(),
           textStyle = {
-            fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
+            fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
           },
           channelingCaption = new PIXI.BitmapText( 'Canalização:', textStyle ),
           pathNames = Object.keys( this.paths ).filter( pathName => this.paths[ pathName ].skill ),
@@ -61,20 +61,20 @@ Object.defineProperties( channeling, {
       // Inserção da legenda
       channelingContainer.addChild( channelingCaption );
 
-      // Iteração por armas
-      for( let i = 0, marginRight = 12; i < channelingContainers.length; i++ ) {
-        // Captura último contedor de arma
+      // Iteração por sendas
+      for( let i = 0, margin = 10; i < channelingContainers.length; i++ ) {
+        // Captura último contedor de senda
         let previousContainer = channelingContainers[ i - 1 ];
 
         // Inserção dos elementos
 
-        /// Arma em seu contedor
+        /// Senda em seu contedor
         channelingContainers[i].addChild( pathTexts[i], pathIcons[i] );
 
-        /// Contedor da arma no contedor de luta
+        /// Contedor da senda no contedor de canalização
         channelingContainer.addChild( channelingContainers[i] );
 
-        // Redimensionamento do ícone da arma
+        // Redimensionamento do ícone da senda
         pathIcons[i].scale.set( .18 );
 
         // Posicionamento dos elementos
@@ -85,9 +85,14 @@ Object.defineProperties( channeling, {
         /// Texto
         pathTexts[i].position.set( pathIcons[i].width + 4, channelingContainers[i].height * .5 - pathTexts[i].height * .5 );
 
-        /// Contedor da arma
-        channelingContainers[i].position.x =
-          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : channelingCaption.width + marginRight / 2;
+        /// Contedor da senda
+        captionAtTop ?
+          channelingContainers[i].position.set(
+            previousContainer ? previousContainer.position.x + previousContainer.width + margin : 0,
+            channelingCaption.height + margin / 2
+          ) :
+          channelingContainers[i].position.x =
+            previousContainer ? previousContainer.position.x + previousContainer.width + margin : channelingCaption.width + margin;
 
         // Atribuição de propriedades
 
@@ -102,7 +107,7 @@ Object.defineProperties( channeling, {
         pathTexts[i].hoverText = `${ this.mana.current[ pathNames[i] ] }/${ this.mana.current.total[ pathNames[i] ] }`;
       }
 
-      // Retorna contedor de luta
+      // Retorna contedor de canalização
       return channelingContainer;
     },
     writable: true, enumerable: true

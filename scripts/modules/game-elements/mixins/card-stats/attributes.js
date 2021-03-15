@@ -111,11 +111,11 @@ Object.defineProperties( attributes, {
   },
   // Monta seção renderizável com atributos da carta
   build: {
-    value: function () {
+    value: function ( captionAtTop = false ) {
       // Identificadores
       var attributesContainer = new PIXI.Container(),
           textStyle = {
-            fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
+            fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
           },
           attributesCaption = new PIXI.BitmapText( 'Atributos:', textStyle ),
           attributeNames = Object.keys( this.base ),
@@ -127,7 +127,7 @@ Object.defineProperties( attributes, {
       attributesContainer.addChild( attributesCaption );
 
       // Iteração por atributos
-      for( let i = 0, marginRight = 12; i < attributeContainers.length; i++ ) {
+      for( let i = 0, margin = 10; i < attributeContainers.length; i++ ) {
         // Captura último contedor de atributo
         let previousContainer = attributeContainers[ i - 1 ];
 
@@ -151,8 +151,13 @@ Object.defineProperties( attributes, {
         attributeTexts[i].position.set( attributeIcons[i].width + 4, attributeContainers[i].height * .5 - attributeTexts[i].height * .5 );
 
         /// Contedor do atributo
-        attributeContainers[i].position.x =
-          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : attributesCaption.width + marginRight / 2;
+        captionAtTop ?
+          attributeContainers[i].position.set(
+            previousContainer ? previousContainer.position.x + previousContainer.width + margin : 0,
+            attributesCaption.height + margin / 2
+          ) :
+          attributeContainers[i].position.x =
+            previousContainer ? previousContainer.position.x + previousContainer.width + margin : attributesCaption.width + margin;
 
         // Atribuição de propriedades
 

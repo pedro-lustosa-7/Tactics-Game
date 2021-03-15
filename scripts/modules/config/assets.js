@@ -66,20 +66,10 @@ Object.defineProperties( assets.fonts, {
   // Source Sans Pro
   sourceSansPro: {
     value: {
-      // Família da fonte
-      family: 'Source Sans Pro',
-      // Nomes das fontes de bitmap
-      names: {
-        small: 'Source Sans Pro 11r',
-        medium: 'Source Sans Pro 22r',
-        large: 'Source Sans Pro 33r'
-      },
-      // Arquivos das fontes de bitmap
-      files: [
-        m.uri.game.fonts + 'source-sans-pro/source-sans-pro-11r.fnt',
-        m.uri.game.fonts + 'source-sans-pro/source-sans-pro-22r.fnt',
-        m.uri.game.fonts + 'source-sans-pro/source-sans-pro-33r.fnt'
-      ]
+      // Nome da fonte
+      name: 'Source Sans Pro',
+      // Arquivo da fonte
+      file: m.uri.game.fonts + 'source-sans-pro/source-sans-pro.fnt'
     },
     enumerable: true
   },

@@ -81,11 +81,11 @@ Object.defineProperties( fighting, {
   },
   // Monta seção renderizável com habilidades de luta da carta
   build: {
-    value: function () {
+    value: function ( captionAtTop = false ) {
       // Identificadores
       var fightingContainer = new PIXI.Container(),
           textStyle = {
-            fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
+            fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
           },
           fightingCaption = new PIXI.BitmapText( 'Luta:', textStyle ),
           weaponNames = Object.keys( this.weapons ),
@@ -97,7 +97,7 @@ Object.defineProperties( fighting, {
       fightingContainer.addChild( fightingCaption );
 
       // Iteração por armas
-      for( let i = 0, marginRight = 12; i < fightingContainers.length; i++ ) {
+      for( let i = 0, margin = 10; i < fightingContainers.length; i++ ) {
         // Captura último contedor de arma
         let previousContainer = fightingContainers[ i - 1 ];
 
@@ -121,8 +121,13 @@ Object.defineProperties( fighting, {
         weaponTexts[i].position.set( weaponIcons[i].width + 4, fightingContainers[i].height * .5 - weaponTexts[i].height * .5 );
 
         /// Contedor da arma
-        fightingContainers[i].position.x =
-          previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : fightingCaption.width + marginRight / 2;
+        captionAtTop ?
+          fightingContainers[i].position.set(
+            previousContainer ? previousContainer.position.x + previousContainer.width + margin : 0,
+            fightingCaption.height + margin / 2
+          ) :
+          fightingContainers[i].position.x =
+            previousContainer ? previousContainer.position.x + previousContainer.width + margin : fightingCaption.width + margin;
 
         // Atribuição de propriedades
 

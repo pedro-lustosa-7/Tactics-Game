@@ -19,14 +19,14 @@ Object.defineProperties( loadingScreen, {
 
       // Definição do texto de carregamento
       var loadingTextStyle = new PIXI.TextStyle( {
-            fontFamily: m.assets.fonts.sourceSansPro.family, fontSize: 22, padding: m.assets.fonts.padding, fill: 'white'
+            fontFamily: m.assets.fonts.sourceSansPro.name, fontSize: 22, padding: m.assets.fonts.padding, fill: 'white'
           } ),
           loadingText = this.loadingText = new PIXI.Text( 'Carregando...', loadingTextStyle ),
           loadingProgress = this.loadingProgress = new PIXI.Text( '0%', loadingTextStyle );
 
       // Definição do texto de iniciar
       var startTextStyle = new PIXI.TextStyle( {
-            fontFamily: m.assets.fonts.sourceSansPro.family, fontSize: 26, padding: m.assets.fonts.padding, fill: 'white', fontVariant: 'small-caps'
+            fontFamily: m.assets.fonts.sourceSansPro.name, fontSize: 26, padding: m.assets.fonts.padding, fill: 'white', fontVariant: 'small-caps'
           } ),
           startText = new PIXI.Text( 'Iniciar', startTextStyle );
       startText.alpha = .25;
@@ -49,7 +49,7 @@ Object.defineProperties( loadingScreen, {
       }
 
       // Carregamento de texturas e afins
-      loader.add( [ ...m.assets.textureAtlases, ...m.assets.fonts.sourceSansPro.files ] );
+      loader.add( [ ...m.assets.textureAtlases, m.assets.fonts.sourceSansPro.file ] );
       loader.onProgress.add( ( loader ) => loadingProgress.text = loader.progress + '%' );
       loader.load( function () {
         startText.buttonMode = startText.interactive = true;

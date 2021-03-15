@@ -359,7 +359,7 @@ Object.defineProperties( Card, {
               heading = this.front.heading = new PIXI.Graphics(),
               footer = this.front.footer = new PIXI.Graphics(),
               textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.names.small, tint: 0x000000
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -11, tint: 0x000000
               };
 
           // Plano de fundo
@@ -442,7 +442,7 @@ Object.defineProperties( Card, {
       content.buildTitle = function () {
         // Identificadores
         var titleContainer = new PIXI.Container(),
-            titleText = new PIXI.BitmapText( this.title, { fontName: m.assets.fonts.sourceSansPro.names.medium } ),
+            titleText = new PIXI.BitmapText( this.title, { fontName: m.assets.fonts.sourceSansPro.name } ),
             titleIcon = ( function () {
               // Identificadores
               var iconPath =
@@ -477,7 +477,7 @@ Object.defineProperties( Card, {
         // Identificadores
         var epigraphContainer = new PIXI.Container(),
             textStyle = {
-              fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16, maxWidth: maxWidth
+              fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: maxWidth
             },
             epigraphText = new PIXI.BitmapText( this.epigraph, textStyle );
 

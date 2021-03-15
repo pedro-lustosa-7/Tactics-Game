@@ -99,11 +99,11 @@ Object.defineProperties( command, {
   },
   // Monta seção renderizável com comando da carta
   build: {
-    value: function * ( card ) {
+    value: function * ( card, captionAtTop ) {
       // Identificadores
       var [ scope, scopeJoins, scopeContainer, scopeCaption, scopeNames, scopeIcons, scopeTexts, scopeContainers, scopePath, scopeIconsPath ] = [],
           textStyle = {
-            fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
+            fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
           },
           creatures = card.deck.cards.creatures;
 
@@ -218,7 +218,7 @@ Object.defineProperties( command, {
         }
 
         // Iteração por componentes do escopo
-        for( let i = 0, marginRight = 12; i < scopeContainers.length; i++ ) {
+        for( let i = 0, margin = 10; i < scopeContainers.length; i++ ) {
           // Captura último contedor de um componente do escopo
           let previousContainer = scopeContainers[ i - 1 ];
 
@@ -242,8 +242,13 @@ Object.defineProperties( command, {
           scopeTexts[i].position.set( scopeIcons[i].width + 4, scopeContainers[i].height * .5 - scopeTexts[i].height * .5 );
 
           /// Contedor de um componente do escopo
-          scopeContainers[i].position.x =
-            previousContainer ? previousContainer.position.x + previousContainer.width + marginRight : scopeCaption.width + marginRight / 2;
+          captionAtTop ?
+            scopeContainers[i].position.set(
+              previousContainer ? previousContainer.position.x + previousContainer.width + margin : 0,
+              scopeCaption.height + margin / 2
+            ) :
+            scopeContainers[i].position.x =
+              previousContainer ? previousContainer.position.x + previousContainer.width + margin : scopeCaption.width + margin;
 
           // Atribuição de propriedades
 

@@ -46,7 +46,7 @@ Object.defineProperties( data, {
       // Identificadores
       var artistContainer = new PIXI.Container(),
           textStyle = {
-            fontName: m.assets.fonts.sourceSansPro.names.medium, fontSize: -16
+            fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
           },
           imageArtist = '',
           artistNames = Object.keys( this.creators.artists );
