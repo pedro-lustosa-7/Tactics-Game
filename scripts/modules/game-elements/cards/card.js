@@ -41,8 +41,8 @@ export const Card = function ( config ) {
 
   // Eventos
 
-  /// Exibe conteúdo da carta na tela ativa
-  this.addListener( 'click', m.GameFrame.showCardContent );
+  /// Exibe conteúdo da carta na moldura ativa
+  this.addListener( 'click', m.GameFrame.showCard );
 
   /// Previne exibição do menu de contexto do navegador
   this.addListener( 'rightclick', function() {
@@ -437,56 +437,6 @@ Object.defineProperties( Card, {
 
       /// Epígrafe
       content.epigraph = '';
-
-      /// Monta seção renderizável com título da carta
-      content.buildTitle = function () {
-        // Identificadores
-        var titleContainer = new PIXI.Container(),
-            titleText = new PIXI.BitmapText( this.title, { fontName: m.assets.fonts.sourceSansPro.name } ),
-            titleIcon = ( function () {
-              // Identificadores
-              var iconPath =
-                card instanceof m.Being ? { super: 'races', sub: card.content.typeset.race } :
-                card instanceof m.Equipment ? { super: 'equipages', sub: card.content.typeset.equipage } :
-                { super: 'paths', sub: card.content.typeset.path };
-
-              // Retorna ícone do título
-              return new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconPath.super ][ iconPath.sub ] ] );
-            } )();
-
-        // Inserção dos elementos
-        titleContainer.addChild( titleText, titleIcon );
-
-        // Redimensionamento do ícone
-        titleIcon.scale.set( .34 );
-
-        // Posicionamento dos elementos
-
-        /// Ícone
-        titleIcon.position.set( 0 );
-
-        /// Título
-        titleText.position.set( titleIcon.width + 10, titleContainer.height * .5 - titleText.height * .5 );
-
-        // Retorna contedor do título
-        return titleContainer;
-      }
-
-      /// Monta seção renderizável com epígrafe da carta
-      content.buildEpigraph = function ( maxWidth = 0 ) {
-        // Identificadores
-        var epigraphContainer = new PIXI.Container(),
-            textStyle = {
-              fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: maxWidth
-            },
-            epigraphText = new PIXI.BitmapText( this.epigraph, textStyle );
-
-        // Inserção da epígrafe
-        epigraphContainer.addChild( epigraphText );
-
-        // Retorna contedor da epígrafe
-        return epigraphContainer;
-      }
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

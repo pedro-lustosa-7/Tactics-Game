@@ -114,20 +114,23 @@ Object.defineProperties( assets.images, {
         halfing: 'dummy-icon',
         gnome: 'dummy-icon',
         goblin: 'dummy-icon',
-        ogre: 'dummy-icon'
+        ogre: 'dummy-icon',
+        joins: 'dummy-icon'
       },
       // De tipos de cargo
       roleTypes: {
         melee: 'dummy-icon',
         ranged: 'dummy-icon',
-        magical: 'dummy-icon'
+        magical: 'dummy-icon',
+        joins: 'dummy-icon'
       },
       // De níveis de experiência
       experienceLevels: {
         1: 'dummy-icon',
         2: 'dummy-icon',
         3: 'dummy-icon',
-        4: 'dummy-icon'
+        4: 'dummy-icon',
+        joins: 'dummy-icon'
       },
       // De equipagens
       equipages: {
@@ -155,10 +158,6 @@ Object.defineProperties( assets.images, {
         voth: 'dummy-icon',
         faoth: 'dummy-icon'
       },
-      // De miscelânea
-      misc: {
-        joins: 'dummy-icon'
-      }
     },
     enumerable: true
   }

@@ -272,7 +272,7 @@ function changeActiveFrameInfoComponent( event ) {
       componentName = !event.ctrlKey ? 'command' : 'cardFlavor';
 
   // Alteração do componente visível na área de informações
-  activeFrame.toggleVisibleInfoComponent( componentName );
+  activeFrame.content.toggleVisibleComponent( componentName );
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
@@ -315,7 +315,7 @@ function toggleCardSections( event ) {
         }
         break;
       case 'frame':
-        for( let frame of boardScreen.frames ) frame.content?.body?.updateSectionsVisibility( scope );
+        for( let frame of boardScreen.frames ) frame.content.card?.body.updateSectionsVisibility( scope );
     }
   }
 

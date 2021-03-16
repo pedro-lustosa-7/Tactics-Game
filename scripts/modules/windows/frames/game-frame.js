@@ -76,7 +76,7 @@ Object.defineProperties( GameFrame, {
       frame.isActive = false;
 
       /// Conteúdo atualmente exibido pela moldura
-      frame.content = null;
+      frame.content = {};
 
       /// Exibe moldura
       frame.show = function () {
@@ -108,44 +108,28 @@ Object.defineProperties( GameFrame, {
         return this.visible ? this.hide() : this.show();
       }
 
-      /// Alterna conteúdo visível na área de informações da moldura entre o de dados da carta e o passado no argumento
-      frame.toggleVisibleInfoComponent = function ( componentName ) {
-        // Apenas executa função se em moldura existir um conteúdo
-        if( !this.content ) return false;
+      // Atribuição de propriedades de 'content'
+      let content = frame.content;
 
-        // Identificadores
-        var component = this.content.info[ componentName ],
-            visibleComponent = this.content.info.bodyComponents.find( component => component.visible );
-
-        // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( [ 'command', 'cardFlavor' ].includes( componentName ) );
-
-        // Se aplicável, omite componente atualmente visível caso não tenha relação com os alvos da troca de visibilidade
-        if( ![ componentName, 'cardData' ].includes( visibleComponent.name ) ) visibleComponent.visible = false;
-
-        // Troca visibilidade entre componente alvo e o de dados da carta
-        [ component.visible, this.content.info.cardData.visible ] = component.visible ? [ false, true ] : [ true, false ];
-
-        // Retorna moldura
-        return this;
-      }
+      /// Carta exibida pela moldura
+      content.card = null;
 
       /// Exibe na moldura conteúdo de uma carta
-      frame.showCardContent = function ( card ) {
+      content.showCard = function ( card ) {
         // Identificadores
         var displayCard = new PIXI.Container(),
-            isFieldFrame = this.type == 'fieldFrame';
+            isFieldFrame = frame.type == 'fieldFrame';
 
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
 
-        // Remoção do conteúdo atualmente exibido
+        // Remoção da carta atualmente exibida
 
-        /// Remove conteúdo da moldura
-        if( this.content ) this.removeChild( this.content );
+        /// Remove carta da moldura
+        if( this.card ) frame.removeChild( this.card );
 
-        /// Remove relação entre conteúdo e moldura
-        this.content = null;
+        /// Remove relação entre carta e conteúdo da moldura
+        this.card = null;
 
         // Configurações da carta a ser exibida
 
@@ -175,7 +159,7 @@ Object.defineProperties( GameFrame, {
           if( componentName != 'heading' ) displayCard.info.bodyComponents.push( displayCard.info[ componentName ] );
         }
 
-        /// Interação de componentes
+        /// Interatividade de componentes
         displayCard.body.front.interactive = true;
 
         /// Inserção de elementos
@@ -184,51 +168,231 @@ Object.defineProperties( GameFrame, {
         // Elaboração do conteúdo a ser exibido
 
         /// Redimensionamento da imagem
-        card.toSize.call( displayCard, this.type );
+        card.toSize.call( displayCard, frame.type );
 
         /// Adição de seções a área de informações
 
         //// Título
-        displayCard.info.heading.sections.title = displayCard.info.heading.addChild( card.content.buildTitle() );
+        displayCard.info.heading.sections.title = displayCard.info.heading.addChild( buildTitle() );
 
         //// Comando
         if( m.GameScreen.current == m.boardScreen ) {
           let commander = card.deck.owner.decks.gameDeck.cards.commander,
-              build = commander.content.stats.command.build( commander, isFieldFrame );
+              scopes = commander.content.stats.command.scopes,
+              creatures = commander.deck.cards.creatures;
 
           // Seção dos tipos primitivos
-          displayCard.info.command.sections.primitiveType = displayCard.info.command.addChild( build.next().value );
+          displayCard.info.command.sections.primitiveType = displayCard.info.command.addChild( buildSection( {
+            caption: 'Tipo Primitivo:',
+            sections: { creature: null, equipment: null, magic: null },
+            sectionsFilter: ( name ) => scopes[ name ].max > 0,
+            iconsKey: 'primitiveTypes',
+            textsCallback: ( name ) => commander.deck.cards[ name + 's' ].length.toString()
+          } ) );
+
+          // Definição dos textos suspensos
+          for( let i = 0; i < displayCard.info.command.sections.primitiveType.names.length; i++ ) {
+            let name = displayCard.info.command.sections.primitiveType.names[i],
+                icon = displayCard.info.command.sections.primitiveType.icons[i],
+                text = displayCard.info.command.sections.primitiveType.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getPrimitiveType( name );
+
+            // Do texto alvo
+            text.hoverText =
+              `Mínimo: ${ scopes[ name ].min.toString() }\n` +
+              `Máximo: ${ scopes[ name ].max == Infinity ? '∞' : scopes[ name ].max.toString() }`
+          }
 
           // Seção da raça
-          displayCard.info.command.sections.race = displayCard.info.command.addChild( build.next().value );
+          displayCard.info.command.sections.race = displayCard.info.command.addChild( buildSection( {
+            caption: 'Raça:',
+            sections: Object.assign( {}, scopes.race, { joins: scopes.joins[ 'race' ] } ),
+            sectionsFilter: ( name ) => scopes.race[ name ]?.max > 0 || ( name == 'joins' && scopes.joins[ 'race' ].max > 0 ),
+            iconsKey: 'races',
+            textsCallback: function ( name ) {
+              // Para raças
+              if( name != 'joins' ) return creatures.filter( creature => creature.content.typeset.race == name ).length.toString();
+
+              // Para junções
+              let creatureValues = creatures.map( creature => creature.content.typeset.race );
+
+              return Math.max( ( creatureValues.filter( ( value, index, array ) => array.indexOf( value ) == index ).length - 1 ), 0 ).toString();
+            }
+          } ) );
+
+          // Definição dos textos suspensos
+          for( let i = 0; i < displayCard.info.command.sections.race.names.length; i++ ) {
+            let name = displayCard.info.command.sections.race.names[i],
+                icon = displayCard.info.command.sections.race.icons[i],
+                text = displayCard.info.command.sections.race.texts[i],
+                scope = name != 'joins' ? scopes.race[ name ] : scopes.joins[ 'race' ];
+
+            // Do ícone alvo
+            icon.hoverText = name != 'joins' ? m.displayTexts.getRace( name ) : 'Junções';
+
+            // Do texto alvo
+            text.hoverText =
+              `Mínimo: ${ scope.min.toString() }\n` +
+              `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }`
+          }
 
           // Seção do tipo de cargo
-          displayCard.info.command.sections.roleType = displayCard.info.command.addChild( build.next().value );
+          displayCard.info.command.sections.roleType = displayCard.info.command.addChild( buildSection( {
+            caption: 'Tipo de Cargo:',
+            sections: Object.assign( {}, scopes.role.type, { joins: scopes.joins[ 'role.type' ] } ),
+            sectionsFilter: ( name ) => scopes.role.type[ name ]?.max > 0 || ( name == 'joins' && scopes.joins[ 'role.type' ].max > 0 ),
+            iconsKey: 'roleTypes',
+            textsCallback: function ( name ) {
+              // Para tipos de cargo
+              if( name != 'joins' ) return creatures.filter( creature => creature.content.typeset.role.type == name ).length.toString();
+
+              // Para junções
+              let creatureValues = creatures.map( creature => creature.content.typeset.role.type );
+
+              return Math.max( ( creatureValues.filter( ( value, index, array ) => array.indexOf( value ) == index ).length - 1 ), 0 ).toString();
+            }
+          } ) );
+
+          // Definição dos textos suspensos
+          for( let i = 0; i < displayCard.info.command.sections.roleType.names.length; i++ ) {
+            let name = displayCard.info.command.sections.roleType.names[i],
+                icon = displayCard.info.command.sections.roleType.icons[i],
+                text = displayCard.info.command.sections.roleType.texts[i],
+                scope = name != 'joins' ? scopes.role.type[ name ] : scopes.joins[ 'role.type' ];
+
+            // Do ícone alvo
+            icon.hoverText = name != 'joins' ? m.displayTexts.getRoleType( name ) : 'Junções';
+
+            // Do texto alvo
+            text.hoverText =
+              `Mínimo: ${ scope.min.toString() }\n` +
+              `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }`
+          }
 
           // Seção do nível de experiência
-          displayCard.info.command.sections.experienceLevel = displayCard.info.command.addChild( build.next().value );
+          displayCard.info.command.sections.experienceLevel = displayCard.info.command.addChild( buildSection( {
+            caption: 'Nível de Experiência:',
+            sections: Object.assign( {}, scopes.experience.level, { joins: scopes.joins[ 'experience.level' ] } ),
+            sectionsFilter: ( name ) => scopes.experience.level[ name ]?.max > 0 || ( name == 'joins' && scopes.joins[ 'experience.level' ].max > 0 ),
+            iconsKey: 'experienceLevels',
+            textsCallback: function ( name ) {
+              // Para níveis de experiência
+              if( name != 'joins' ) return creatures.filter( creature => creature.content.typeset.experience.level == name ).length.toString();
+
+              // Para junções
+              let creatureValues = creatures.map( creature => creature.content.typeset.experience.level );
+
+              return Math.max( ( creatureValues.filter( ( value, index, array ) => array.indexOf( value ) == index ).length - 1 ), 0 ).toString();
+            }
+          } ) );
+
+          // Definição dos textos suspensos
+          for( let i = 0; i < displayCard.info.command.sections.experienceLevel.names.length; i++ ) {
+            let name = displayCard.info.command.sections.experienceLevel.names[i],
+                icon = displayCard.info.command.sections.experienceLevel.icons[i],
+                text = displayCard.info.command.sections.experienceLevel.texts[i],
+                scope = name != 'joins' ? scopes.experience.level[ name ] : scopes.joins[ 'experience.level' ];
+
+            // Do ícone alvo
+            icon.hoverText = name != 'joins' ? m.displayTexts.getExperienceLevel( name ) : 'Junções';
+
+            // Do texto alvo
+            text.hoverText =
+              `Mínimo: ${ scope.min.toString() }\n` +
+              `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }`
+          }
         }
 
         //// Atributos
-        if( card.content.stats?.attributes )
-          displayCard.info.cardData.sections.attributes = displayCard.info.cardData.addChild( card.content.stats.attributes.build( isFieldFrame ) );
+        if( card.content.stats?.attributes ) {
+          let cardAttributes = card.content.stats.attributes;
+
+          // Montagem da seção renderizável
+          displayCard.info.cardData.sections.attributes = displayCard.info.cardData.addChild( buildSection( {
+            caption: 'Atributos:',
+            sections: cardAttributes.current,
+            iconsKey: 'attributes',
+            textsCallback: ( name ) => cardAttributes.current[ name ].toString()
+          } ) );
+
+          // Definição dos textos suspensos
+          for( let i = 0; i < displayCard.info.cardData.sections.attributes.names.length; i++ ) {
+            let name = displayCard.info.cardData.sections.attributes.names[i],
+                icon = displayCard.info.cardData.sections.attributes.icons[i],
+                text = displayCard.info.cardData.sections.attributes.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getAttribute( name );
+
+            // Do texto alvo
+            text.hoverText = m.displayTexts.getAttribute( cardAttributes.base[ name ].toString() );
+          }
+        }
 
         //// Luta
-        if( card.content.stats?.combativeness?.fighting )
-          displayCard.info.cardData.sections.fighting = displayCard.info.cardData.addChild( card.content.stats.combativeness.fighting.build( isFieldFrame ) );
+        if( card.content.stats?.combativeness?.fighting ) {
+          let cardFighting = card.content.stats.combativeness.fighting;
+
+          // Montagem da seção renderizável
+          displayCard.info.cardData.sections.fighting = displayCard.info.cardData.addChild( buildSection( {
+            caption: 'Luta:',
+            sections: cardFighting.weapons,
+            iconsKey: 'weapons',
+            textsCallback: ( name ) => cardFighting.weapons[ name ].skill.toString()
+          } ) );
+
+          // Definição dos textos suspensos
+          for( let i = 0; i < displayCard.info.cardData.sections.fighting.names.length; i++ ) {
+            let name = displayCard.info.cardData.sections.fighting.names[i],
+                icon = displayCard.info.cardData.sections.fighting.icons[i],
+                text = displayCard.info.cardData.sections.fighting.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getWeapon( name );
+
+            // Do texto alvo
+            text.hoverText = cardFighting.weapons[ name ].baseSkill.toString();
+          }
+        }
 
         //// Canalização
-        if( card.content.stats?.combativeness?.channeling )
-          displayCard.info.cardData.sections.channeling = displayCard.info.cardData.addChild( card.content.stats.combativeness.channeling.build( isFieldFrame ) );
+        if( card.content.stats?.combativeness?.channeling ) {
+          let cardChanneling = card.content.stats.combativeness.channeling;
+
+          // Montagem da seção renderizável
+          displayCard.info.cardData.sections.channeling = displayCard.info.cardData.addChild( buildSection( {
+            caption: 'Canalização:',
+            sections: cardChanneling.paths,
+            sectionsFilter: ( name ) => cardChanneling.paths[ name ].skill,
+            iconsKey: 'paths',
+            textsCallback: ( name ) => cardChanneling.paths[ name ].skill.toString()
+          } ) );
+
+          // Definição dos textos suspensos
+          for( let i = 0; i < displayCard.info.cardData.sections.channeling.names.length; i++ ) {
+            let name = displayCard.info.cardData.sections.channeling.names[i],
+                icon = displayCard.info.cardData.sections.channeling.icons[i],
+                text = displayCard.info.cardData.sections.channeling.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getPath( name );
+
+            /// Adendo ao texto para sendas polares
+            if( [ 'positive', 'negative' ].includes( cardChanneling.paths[ name ].polarity ) )
+              icon.hoverText += ` (${ m.displayTexts.getPolarity( cardChanneling.paths[ name ].polarity ) })`;
+
+            // Do texto alvo
+            text.hoverText = `${ cardChanneling.mana.current[ name ] }/${ cardChanneling.mana.current.total[ name ] }`;
+          }
+        }
 
         //// Epígrafe
-        displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild(
-          card.content.buildEpigraph( this.width - ( displayCard.body.front.getBounds().width + 30 ) )
-        );
+        displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildEpigraph() );
 
         //// Crédito pela ilustração da carta
-        if( isFieldFrame )
-          displayCard.info.cardFlavor.sections.artistInfo = displayCard.info.cardFlavor.addChild( m.data.buildArtistInfo( card.content.image ) );
+        if( isFieldFrame ) displayCard.info.cardFlavor.sections.artistInfo = displayCard.info.cardFlavor.addChild( buildArtistInfo() );
 
         /// Ajusta tamanho de área de informações
         if( !isFieldFrame ) displayCard.info.scale.set( 1.5 );
@@ -261,32 +425,32 @@ Object.defineProperties( GameFrame, {
         }
 
         //// Da carta a ser exibida
-        displayCard.position.set( this.width * .015, this.height * .5 - displayCard.height * .5 );
+        displayCard.position.set( frame.width * .015, frame.height * .5 - displayCard.height * .5 );
 
         //// Da seção de informações do artista, se existente
         if( displayCard.info.cardFlavor.sections.artistInfo ) {
           let artistInfo = displayCard.info.cardFlavor.sections.artistInfo;
 
-          artistInfo.y = this.height - displayCard.y * 2 - displayCard.info.cardFlavor.y - artistInfo.height;
+          artistInfo.y = frame.height - displayCard.y * 2 - displayCard.info.cardFlavor.y - artistInfo.height;
         }
 
-        // Relaciona conteúdo da moldura com a carta
-        this.content = displayCard;
+        // Relaciona carta a ser exibida com carta do conteúdo da moldura
+        this.card = displayCard;
 
-        // Inseri na moldura a carta
-        this.addChild( this.content );
+        // Inseri carta na moldura
+        frame.addChild( this.card );
 
         // Adiciona evento para exibição de seção temática da carta via o mouse
-        this.content.body.front.addListener( 'mouseover', function() {
+        this.card.body.front.addListener( 'mouseover', function() {
           // Identificadores
-          var visibleComponent = frame.content.info.bodyComponents.find( component => component.visible ),
-              cardFlavor = frame.content.info.cardFlavor;
+          var visibleComponent = frame.content.card.info.bodyComponents.find( component => component.visible ),
+              cardFlavor = frame.content.card.info.cardFlavor;
 
           // Não executa função caso componente já esteja visível
           if( cardFlavor == visibleComponent ) return;
 
           // Adiciona evento para restaurar visibilidade de componente atualmente visível após saída do mouse
-          frame.content.body.front.once( 'mouseout', resetVisibleComponent );
+          frame.content.card.body.front.once( 'mouseout', resetVisibleComponent );
 
           // Troca visibilidade entre 'cardFlavor' e 'visibleComponent'
           return [ visibleComponent.visible, cardFlavor.visible ] = [ false, true ];
@@ -301,16 +465,152 @@ Object.defineProperties( GameFrame, {
           }
         } );
 
-        window.frame = this;
-        window.frameContent = this.content;
-        window.cardImage = displayCard.body.front;
-        window.cardInfo = displayCard.info;
-        window.cardHeading = displayCard.info.heading;
-        window.cardCommand = displayCard.info.command;
-        window.cardData = displayCard.info.cardData;
-        window.cardFlavor = displayCard.info.cardFlavor;
+        // Retorna conteúdo da moldura
+        return this;
 
-        // Retorna moldura
+        // Monta título da carta a ser exibida
+        function buildTitle() {
+          // Identificadores
+          var titleContainer = new PIXI.Container(),
+              titleText = new PIXI.BitmapText( card.content.title, { fontName: m.assets.fonts.sourceSansPro.name } ),
+              titleIcon = ( function () {
+                // Identificadores
+                var iconPath =
+                  card instanceof m.Being ? { super: 'races', sub: card.content.typeset.race } :
+                  card instanceof m.Equipment ? { super: 'equipages', sub: card.content.typeset.equipage } :
+                  { super: 'paths', sub: card.content.typeset.path };
+
+                // Retorna ícone do título
+                return new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconPath.super ][ iconPath.sub ] ] );
+              } )();
+
+          // Inserção dos elementos
+          titleContainer.addChild( titleText, titleIcon );
+
+          // Redimensionamento do ícone
+          titleIcon.scale.set( .34 );
+
+          // Posicionamento dos elementos
+
+          /// Ícone
+          titleIcon.position.set( 0 );
+
+          /// Título
+          titleText.position.set( titleIcon.width + 10, titleContainer.height * .5 - titleText.height * .5 );
+
+          // Retorna contedor do título
+          return titleContainer;
+        }
+
+        // Monta uma seção padrão da carta a ser exibida
+        function buildSection( config ) {
+          // Identificadores
+          var sectionContainer = new PIXI.Container(),
+              textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
+              },
+              sectionsCaption = new PIXI.BitmapText( config.caption, textStyle ),
+              sectionNames = !config.sectionsFilter ? Object.keys( config.sections ) : Object.keys( config.sections ).filter( config.sectionsFilter ),
+              sectionContainers = sectionNames.map( name => new PIXI.Container() ),
+              sectionIcons = sectionNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.iconsKey ][ name ] ] ) ),
+              sectionTexts = sectionNames.map( name => new PIXI.BitmapText( config.textsCallback( name ), textStyle ) );
+
+          // Inserção da legenda
+          sectionContainer.addChild( sectionsCaption );
+
+          // Iteração por contedores da seção
+          for( let i = 0, margin = 10; i < sectionContainers.length; i++ ) {
+            // Captura último contedor de seção
+            let previousContainer = sectionContainers[ i - 1 ];
+
+            // Inserção dos elementos
+
+            /// Seção em seu contedor
+            sectionContainers[i].addChild( sectionTexts[i], sectionIcons[i] );
+
+            /// Contedor da seção no contedor de seções
+            sectionContainer.addChild( sectionContainers[i] );
+
+            // Redimensionamento do ícone da seção
+            sectionIcons[i].scale.set( .18 );
+
+            // Posicionamento dos elementos
+
+            /// Ícone
+            sectionIcons[i].position.set( 0, sectionContainers[i].height * .5 - sectionIcons[i].height * .5 );
+
+            /// Texto
+            sectionTexts[i].position.set( sectionIcons[i].width + 4, sectionContainers[i].height * .5 - sectionTexts[i].height * .5 );
+
+            /// Contedor da seção
+            isFieldFrame ?
+              sectionContainers[i].position.set(
+                previousContainer ? previousContainer.position.x + previousContainer.width + margin : 0,
+                sectionsCaption.height + margin / 2
+              ) :
+              sectionContainers[i].position.x =
+                previousContainer ? previousContainer.position.x + previousContainer.width + margin : sectionsCaption.width + margin;
+          }
+
+          // Captura informações das seções em seu contedor
+          [ sectionContainer.names, sectionContainer.icons, sectionContainer.texts ] = [ sectionNames, sectionIcons, sectionTexts ];
+
+          // Retorna contedor da seção
+          return sectionContainer;
+        }
+
+        // Monta epígrafe da carta a ser exibida
+        function buildEpigraph() {
+          // Identificadores
+          var epigraphContainer = new PIXI.Container(),
+              textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
+              },
+              epigraphText = new PIXI.BitmapText( card.content.epigraph, textStyle );
+
+          // Inserção da epígrafe
+          epigraphContainer.addChild( epigraphText );
+
+          // Retorna contedor da epígrafe
+          return epigraphContainer;
+        }
+
+        // Monta seção sobre ilustrador da carta a ser exibida
+        function buildArtistInfo() {
+          // Identificadores
+          var artistContainer = new PIXI.Container(),
+              textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
+              },
+              artistText = new PIXI.BitmapText( `Imagem feita por ${ m.data.getImageArtist( card.content.image ) }`, textStyle );
+
+          // Inserção do texto sobre artista da imagem
+          artistContainer.addChild( artistText );
+
+          // Retorna contedor do artista
+          return artistContainer;
+        }
+      }
+
+      /// Alterna conteúdo visível na área de informações da moldura entre o de dados da carta e o passado no argumento
+      content.toggleVisibleComponent = function ( componentName ) {
+        // Apenas executa função se em moldura existir uma carta
+        if( !this.card ) return false;
+
+        // Identificadores
+        var component = this.card.info[ componentName ],
+            visibleComponent = this.card.info.bodyComponents.find( component => component.visible );
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( [ 'command', 'cardFlavor' ].includes( componentName ) );
+
+        // Se aplicável, omite componente atualmente visível caso não tenha relação com os alvos da troca de visibilidade
+        if( ![ componentName, 'cardData' ].includes( visibleComponent.name ) ) visibleComponent.visible = false;
+
+        // Troca visibilidade entre componente alvo e o de dados da carta
+        [ component.visible, this.card.info.cardData.visible ] = component.visible ? [ false, true ] : [ true, false ];
+
+        // Retorna conteúdo da moldura
         return this;
       }
     }
@@ -335,13 +635,13 @@ Object.defineProperties( GameFrame, {
     }
   },
   // Transfere alvo para moldura ativa
-  showCardContent: {
+  showCard: {
     value: function () {
       // Captura moldura ativa
       var activeFrame = m.GameScreen.current.frames?.find( frame => frame.isActive );
 
       // Chama função homônima da moldura ativa
-      return activeFrame?.showCardContent( this ) || false;
+      return activeFrame?.content.showCard( this ) || false;
     }
   }
 } );

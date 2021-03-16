@@ -40,16 +40,11 @@ Object.defineProperties( data, {
     },
     enumerable: true
   },
-  // Monta seção renderizável informando criador de uma imagem
-  buildArtistInfo: {
+  // Retorna nome do artista de uma imagem
+  getImageArtist: {
     value: function ( imageName, imageType = 'illustrations' ) {
       // Identificadores
-      var artistContainer = new PIXI.Container(),
-          textStyle = {
-            fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
-          },
-          imageArtist = '',
-          artistNames = Object.keys( this.creators.artists );
+      var [ imageArtist, artistNames ] = [ '', Object.keys( this.creators.artists ) ];
 
       // Itera por nome de artistas
       for( let name of artistNames ) {
@@ -60,11 +55,8 @@ Object.defineProperties( data, {
         }
       }
 
-      // Inserção do texto sobre artista da imagem
-      artistContainer.addChild( new PIXI.BitmapText( `Imagem feita por ${ imageArtist }`, textStyle ) );
-
-      // Retorna contedor do artista
-      return artistContainer;
+      // Retorna nome do artista
+      return imageArtist;
     },
     enumerable: true
   }
