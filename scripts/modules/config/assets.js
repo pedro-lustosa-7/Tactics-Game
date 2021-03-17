@@ -97,6 +97,13 @@ Object.defineProperties( assets.images, {
         equipment: 'dummy-icon',
         magic: 'dummy-icon'
       },
+      // De estatísticas diversas
+      stats: {
+        modifier: 'dummy-icon',
+        penetration: 'dummy-icon',
+        recovery: 'dummy-icon',
+        range: 'dummy-icon'
+      },
       // De atributos
       attributes: {
         health: 'dummy-icon',
@@ -134,7 +141,6 @@ Object.defineProperties( assets.images, {
       },
       // De equipagens
       equipages: {
-        weapon: 'dummy-icon',
         garment: 'dummy-icon',
         implement: 'dummy-icon'
       },
@@ -149,6 +155,16 @@ Object.defineProperties( assets.images, {
         sling: 'dummy-icon',
         bow: 'dummy-icon',
         crossbow: 'dummy-icon'
+      },
+      // De danos
+      damages: {
+        concussion: 'dummy-icon',
+        slashing: 'dummy-icon',
+        piercing: 'dummy-icon',
+        fire: 'dummy-icon',
+        shock: 'dummy-icon',
+        magic: 'dummy-icon',
+        ethereal: 'dummy-icon'
       },
       // De sendas
       paths: {

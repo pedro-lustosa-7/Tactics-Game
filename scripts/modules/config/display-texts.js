@@ -28,6 +28,25 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
+  // Para estatísticas diversas
+  getStat: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'modifier':
+          return 'Modificador';
+        case 'penetration':
+          return 'Penetração';
+        case 'recovery':
+          return 'Recuperação';
+        case 'range':
+          return 'Alcance';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
   // Para atributos
   getAttribute: {
     value: function ( string ) {
@@ -218,6 +237,73 @@ Object.defineProperties( displayTexts, {
           return 'Arcos';
         case 'crossbow':
           return 'Bestas';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para ataques
+  getAttack: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'unarmed':
+          return 'Desarmado';
+        case 'bash':
+          return 'Bater';
+        case 'cut':
+          return 'Cortar';
+        case 'thrust':
+          return 'Perfurar';
+        case 'throw':
+          return 'Arremessar';
+        case 'shoot':
+          return 'Disparar';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para defesas
+  getDefense: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'dodge':
+          return 'Esquivar';
+        case 'block':
+          return 'Bloquear';
+        case 'repel':
+          return 'Repelir';
+        case 'cover':
+          return 'Cobrir';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para danos
+  getDamage: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'concussion':
+          return 'Dano concussivo';
+        case 'slashing':
+          return 'Dano cortante';
+        case 'piercing':
+          return 'Dano perfurante';
+        case 'fire':
+          return 'Dano ígneo';
+        case 'shock':
+          return 'Dano elétrico';
+        case 'magic':
+          return 'Dano mágico';
+        case 'ethereal':
+          return 'Dano etéreo';
         default:
           return defaultFallback;
       }
