@@ -48,7 +48,7 @@ Object.defineProperties( Halberd, {
           name: 'thrust',
           modifier: 0,
           damage: {
-            piercing: 4
+            pierce: 4
           },
           penetration: 0,
           recovery: 3,
@@ -57,7 +57,7 @@ Object.defineProperties( Halberd, {
           name: 'cut',
           modifier: 1,
           damage: {
-            slashing: 4
+            slash: 4
           },
           penetration: 2,
           recovery: 3,

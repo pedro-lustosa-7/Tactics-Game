@@ -49,7 +49,7 @@ Object.defineProperties( Flail, {
           modifier: -2,
           damage: {
             concussion: 2,
-            piercing: 1
+            pierce: 1
           },
           penetration: 0,
           recovery: 5,

@@ -28,14 +28,16 @@ Object.defineProperties( PlateArmor, {
 
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       garment.content.stats.effectivity.current = {
-        // Defesas
-        defenses: [ {
-          name: 'cover',
-          modifier: 8
-        } ],
+        // Cobertura
+        coverage: 8,
         // Resistências
         resistances: {
-          concussion: 2, piercing: 5, slashing: 6
+          // Físicas
+          concussion: 2, pierce: 5, slash: 6,
+          // Energéticas
+          fire: 0, shock: 0, mana: 0,
+          // Astrais
+          ether: 0
         }
       }
     }

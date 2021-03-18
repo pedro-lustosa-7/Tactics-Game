@@ -108,7 +108,12 @@ Object.defineProperties( Dwarf, {
         } ],
         // Resistências
         resistances: {
-          magic: 3
+          // Físicas
+          concussion: 0, pierce: 0, slash: 0,
+          // Energéticas
+          fire: 0, shock: 0, mana: 3,
+          // Astrais
+          ether: 0
         }
       }
     }

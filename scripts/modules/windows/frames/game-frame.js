@@ -182,7 +182,10 @@ Object.defineProperties( GameFrame, {
         if( card instanceof m.Humanoid ) buildHumanoidSection()
 
         //// Dados da carta para armas
-        else if( card instanceof m.Weapon ) buildWeaponSection();
+        else if( card instanceof m.Weapon ) buildWeaponSection()
+
+        //// Dados da carta para trajes
+        else if( card instanceof m.Garment ) buildGarmentSection();
 
         //// Epígrafe
         displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildEpigraph() );
@@ -334,10 +337,11 @@ Object.defineProperties( GameFrame, {
         function buildCommandSection( commander ) {
           // Identificadores
           var scopes = commander.content.stats.command.scopes,
-              creatures = commander.deck.cards.creatures;
+              creatures = commander.deck.cards.creatures,
+              commandSections = displayCard.info.command.sections;
 
           // Seção dos tipos primitivos
-          displayCard.info.command.sections.primitiveType = displayCard.info.command.addChild( buildSection( {
+          commandSections.primitiveType = displayCard.info.command.addChild( buildSection( {
             caption: 'Tipo Primitivo:',
             sections: { creature: null, equipment: null, magic: null },
             sectionsFilter: ( name ) => scopes[ name ].max > 0,
@@ -345,118 +349,155 @@ Object.defineProperties( GameFrame, {
             textsCallback: ( name ) => commander.deck.cards[ name + 's' ].length.toString()
           } ) );
 
-          // Definição dos textos suspensos
-          for( let i = 0; i < displayCard.info.command.sections.primitiveType.names.length; i++ ) {
-            let name = displayCard.info.command.sections.primitiveType.names[i],
-                icon = displayCard.info.command.sections.primitiveType.icons[i],
-                text = displayCard.info.command.sections.primitiveType.texts[i];
+          /// Definição dos textos suspensos
+          for( let i = 0; i < commandSections.primitiveType.names.length; i++ ) {
+            let name = commandSections.primitiveType.names[i],
+                icon = commandSections.primitiveType.icons[i],
+                text = commandSections.primitiveType.texts[i];
 
             // Do ícone alvo
             icon.hoverText = m.displayTexts.getPrimitiveType( name );
 
             // Do texto alvo
-            text.hoverText =
-              `Mínimo: ${ scopes[ name ].min.toString() }\n` +
-              `Máximo: ${ scopes[ name ].max == Infinity ? '∞' : scopes[ name ].max.toString() }`
+            text.hoverText = getTextsHoverText( scopes[ name ] );
           }
 
           // Seção da raça
-          displayCard.info.command.sections.race = displayCard.info.command.addChild( buildSection( {
+          commandSections.race = displayCard.info.command.addChild( buildSection( {
             caption: 'Raça:',
-            sections: Object.assign( {}, scopes.race, { joins: scopes.joins[ 'race' ] } ),
-            sectionsFilter: ( name ) => scopes.race[ name ]?.max > 0 || ( name == 'joins' && scopes.joins[ 'race' ].max > 0 ),
+            sections: scopes.race,
+            sectionsFilter: ( name ) => scopes.race[ name ].max > 0,
             iconsKey: 'races',
-            textsCallback: function ( name ) {
-              // Para raças
-              if( name != 'joins' ) return creatures.filter( creature => creature.content.typeset.race == name ).length.toString();
-
-              // Para junções
-              let creatureValues = creatures.map( creature => creature.content.typeset.race );
-
-              return Math.max( ( creatureValues.filter( ( value, index, array ) => array.indexOf( value ) == index ).length - 1 ), 0 ).toString();
-            }
+            textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.race == name ).length.toString()
           } ) );
 
-          // Definição dos textos suspensos
-          for( let i = 0; i < displayCard.info.command.sections.race.names.length; i++ ) {
-            let name = displayCard.info.command.sections.race.names[i],
-                icon = displayCard.info.command.sections.race.icons[i],
-                text = displayCard.info.command.sections.race.texts[i],
-                scope = name != 'joins' ? scopes.race[ name ] : scopes.joins[ 'race' ];
+          /// Definição dos textos suspensos
+          for( let i = 0; i < commandSections.race.names.length; i++ ) {
+            let name = commandSections.race.names[i],
+                icon = commandSections.race.icons[i],
+                text = commandSections.race.texts[i];
 
             // Do ícone alvo
-            icon.hoverText = name != 'joins' ? m.displayTexts.getRace( name ) : 'Junções';
+            icon.hoverText = m.displayTexts.getRace( name );
 
             // Do texto alvo
-            text.hoverText =
-              `Mínimo: ${ scope.min.toString() }\n` +
-              `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }`
+            text.hoverText = getTextsHoverText( scopes.race[ name ] );
+          }
+
+          /// Adição das junções
+          if( scopes.joins.race.max > 0 ) {
+            // Montagem da seção renderizável
+            buildSection( {
+              insertInto: { section: commandSections.race, position: commandSections.race.containers.length },
+              sections: { joins: null },
+              iconsKey: 'misc',
+              textsCallback: () => Math.max( ( commandSections.race.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
+            } );
+
+            // Captura do índice das junções
+            let joinsIndex = commandSections.race.names.indexOf( 'joins' );
+
+            // Definição dos textos suspensos
+
+            /// Do ícone
+            commandSections.race.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
+
+            /// Do texto
+            commandSections.race.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins.race );
           }
 
           // Seção do tipo de cargo
-          displayCard.info.command.sections.roleType = displayCard.info.command.addChild( buildSection( {
+          commandSections.roleType = displayCard.info.command.addChild( buildSection( {
             caption: 'Tipo de Cargo:',
-            sections: Object.assign( {}, scopes.role.type, { joins: scopes.joins[ 'role.type' ] } ),
-            sectionsFilter: ( name ) => scopes.role.type[ name ]?.max > 0 || ( name == 'joins' && scopes.joins[ 'role.type' ].max > 0 ),
+            sections: scopes.role.type,
+            sectionsFilter: ( name ) => scopes.role.type[ name ].max > 0,
             iconsKey: 'roleTypes',
-            textsCallback: function ( name ) {
-              // Para tipos de cargo
-              if( name != 'joins' ) return creatures.filter( creature => creature.content.typeset.role.type == name ).length.toString();
-
-              // Para junções
-              let creatureValues = creatures.map( creature => creature.content.typeset.role.type );
-
-              return Math.max( ( creatureValues.filter( ( value, index, array ) => array.indexOf( value ) == index ).length - 1 ), 0 ).toString();
-            }
+            textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.role.type == name ).length.toString()
           } ) );
 
-          // Definição dos textos suspensos
-          for( let i = 0; i < displayCard.info.command.sections.roleType.names.length; i++ ) {
-            let name = displayCard.info.command.sections.roleType.names[i],
-                icon = displayCard.info.command.sections.roleType.icons[i],
-                text = displayCard.info.command.sections.roleType.texts[i],
-                scope = name != 'joins' ? scopes.role.type[ name ] : scopes.joins[ 'role.type' ];
+          /// Definição dos textos suspensos
+          for( let i = 0; i < commandSections.roleType.names.length; i++ ) {
+            let name = commandSections.roleType.names[i],
+                icon = commandSections.roleType.icons[i],
+                text = commandSections.roleType.texts[i];
 
             // Do ícone alvo
-            icon.hoverText = name != 'joins' ? m.displayTexts.getRoleType( name ) : 'Junções';
+            icon.hoverText = m.displayTexts.getRoleType( name );
 
             // Do texto alvo
-            text.hoverText =
-              `Mínimo: ${ scope.min.toString() }\n` +
-              `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }`
+            text.hoverText = getTextsHoverText( scopes.role.type[ name ] );
+          }
+
+          /// Adição das junções
+          if( scopes.joins[ 'role.type' ].max > 0 ) {
+            // Montagem da seção renderizável
+            buildSection( {
+              insertInto: { section: commandSections.roleType, position: commandSections.roleType.containers.length },
+              sections: { joins: null },
+              iconsKey: 'misc',
+              textsCallback: () => Math.max( ( commandSections.roleType.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
+            } );
+
+            // Captura do índice das junções
+            let joinsIndex = commandSections.roleType.names.indexOf( 'joins' );
+
+            // Definição dos textos suspensos
+
+            /// Do ícone
+            commandSections.roleType.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
+
+            /// Do texto
+            commandSections.roleType.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins[ 'role.type' ] );
           }
 
           // Seção do nível de experiência
-          displayCard.info.command.sections.experienceLevel = displayCard.info.command.addChild( buildSection( {
+          commandSections.experienceLevel = displayCard.info.command.addChild( buildSection( {
             caption: 'Nível de Experiência:',
-            sections: Object.assign( {}, scopes.experience.level, { joins: scopes.joins[ 'experience.level' ] } ),
-            sectionsFilter: ( name ) => scopes.experience.level[ name ]?.max > 0 || ( name == 'joins' && scopes.joins[ 'experience.level' ].max > 0 ),
+            sections: scopes.experience.level,
+            sectionsFilter: ( name ) => scopes.experience.level[ name ].max > 0,
             iconsKey: 'experienceLevels',
-            textsCallback: function ( name ) {
-              // Para níveis de experiência
-              if( name != 'joins' ) return creatures.filter( creature => creature.content.typeset.experience.level == name ).length.toString();
-
-              // Para junções
-              let creatureValues = creatures.map( creature => creature.content.typeset.experience.level );
-
-              return Math.max( ( creatureValues.filter( ( value, index, array ) => array.indexOf( value ) == index ).length - 1 ), 0 ).toString();
-            }
+            textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.experience.level == name ).length.toString()
           } ) );
 
-          // Definição dos textos suspensos
-          for( let i = 0; i < displayCard.info.command.sections.experienceLevel.names.length; i++ ) {
-            let name = displayCard.info.command.sections.experienceLevel.names[i],
-                icon = displayCard.info.command.sections.experienceLevel.icons[i],
-                text = displayCard.info.command.sections.experienceLevel.texts[i],
-                scope = name != 'joins' ? scopes.experience.level[ name ] : scopes.joins[ 'experience.level' ];
+          /// Definição dos textos suspensos
+          for( let i = 0; i < commandSections.experienceLevel.names.length; i++ ) {
+            let name = commandSections.experienceLevel.names[i],
+                icon = commandSections.experienceLevel.icons[i],
+                text = commandSections.experienceLevel.texts[i];
 
             // Do ícone alvo
-            icon.hoverText = name != 'joins' ? m.displayTexts.getExperienceLevel( name ) : 'Junções';
+            icon.hoverText = m.displayTexts.getExperienceLevel( name );
 
             // Do texto alvo
-            text.hoverText =
-              `Mínimo: ${ scope.min.toString() }\n` +
-              `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }`
+            text.hoverText = getTextsHoverText( scopes.experience.level[ name ] );
+          }
+
+          /// Adição das junções
+          if( scopes.joins[ 'experience.level' ].max > 0 ) {
+            // Montagem da seção renderizável
+            buildSection( {
+              insertInto: { section: commandSections.experienceLevel, position: commandSections.experienceLevel.containers.length },
+              sections: { joins: null },
+              iconsKey: 'misc',
+              textsCallback: () => Math.max( ( commandSections.experienceLevel.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
+            } );
+
+            // Captura do índice das junções
+            let joinsIndex = commandSections.experienceLevel.names.indexOf( 'joins' );
+
+            // Definição dos textos suspensos
+
+            /// Do ícone
+            commandSections.experienceLevel.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
+
+            /// Do texto
+            commandSections.experienceLevel.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins[ 'experience.level' ] );
+          }
+
+          // Retorna texto suspenso de texto do escopo passado
+          function getTextsHoverText( scope ) {
+            return `Mínimo: ${ scope.min.toString() }\n` +
+                   `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }`;
           }
         }
 
@@ -464,12 +505,14 @@ Object.defineProperties( GameFrame, {
         function buildHumanoidSection() {
           // Identificadores
           var cardStats = card.content.stats,
-              [ cardAttributes, cardFighting, cardChanneling ] = [ cardStats.attributes, cardStats.combativeness.fighting, cardStats.combativeness.channeling ];
+              [ cardAttributes, cardFighting, cardChanneling ] = [ cardStats.attributes, cardStats.combativeness.fighting, cardStats.combativeness.channeling ],
+              cardEffectivity = cardStats.effectivity,
+              cardDataSections = displayCard.info.cardData.sections;
 
           // Atributos
 
           /// Montagem da seção renderizável
-          displayCard.info.cardData.sections.attributes = displayCard.info.cardData.addChild( buildSection( {
+          cardDataSections.attributes = displayCard.info.cardData.addChild( buildSection( {
             caption: 'Atributos:',
             sections: cardAttributes.current,
             iconsKey: 'attributes',
@@ -477,10 +520,10 @@ Object.defineProperties( GameFrame, {
           } ) );
 
           /// Definição dos textos suspensos
-          for( let i = 0; i < displayCard.info.cardData.sections.attributes.names.length; i++ ) {
-            let name = displayCard.info.cardData.sections.attributes.names[i],
-                icon = displayCard.info.cardData.sections.attributes.icons[i],
-                text = displayCard.info.cardData.sections.attributes.texts[i];
+          for( let i = 0; i < cardDataSections.attributes.names.length; i++ ) {
+            let name = cardDataSections.attributes.names[i],
+                icon = cardDataSections.attributes.icons[i],
+                text = cardDataSections.attributes.texts[i];
 
             // Do ícone alvo
             icon.hoverText = m.displayTexts.getAttribute( name );
@@ -492,7 +535,7 @@ Object.defineProperties( GameFrame, {
           // Luta
           if( cardFighting ) {
             // Montagem da seção renderizável
-            displayCard.info.cardData.sections.fighting = displayCard.info.cardData.addChild( buildSection( {
+            cardDataSections.fighting = displayCard.info.cardData.addChild( buildSection( {
               caption: 'Luta:',
               sections: cardFighting.weapons,
               iconsKey: 'weapons',
@@ -500,10 +543,10 @@ Object.defineProperties( GameFrame, {
             } ) );
 
             // Definição dos textos suspensos
-            for( let i = 0; i < displayCard.info.cardData.sections.fighting.names.length; i++ ) {
-              let name = displayCard.info.cardData.sections.fighting.names[i],
-                  icon = displayCard.info.cardData.sections.fighting.icons[i],
-                  text = displayCard.info.cardData.sections.fighting.texts[i];
+            for( let i = 0; i < cardDataSections.fighting.names.length; i++ ) {
+              let name = cardDataSections.fighting.names[i],
+                  icon = cardDataSections.fighting.icons[i],
+                  text = cardDataSections.fighting.texts[i];
 
               // Do ícone alvo
               icon.hoverText = m.displayTexts.getWeapon( name );
@@ -516,7 +559,7 @@ Object.defineProperties( GameFrame, {
           // Canalização
           if( cardChanneling ) {
             // Montagem da seção renderizável
-            displayCard.info.cardData.sections.channeling = displayCard.info.cardData.addChild( buildSection( {
+            cardDataSections.channeling = displayCard.info.cardData.addChild( buildSection( {
               caption: 'Canalização:',
               sections: cardChanneling.paths,
               sectionsFilter: ( name ) => cardChanneling.paths[ name ].skill,
@@ -525,10 +568,10 @@ Object.defineProperties( GameFrame, {
             } ) );
 
             // Definição dos textos suspensos
-            for( let i = 0; i < displayCard.info.cardData.sections.channeling.names.length; i++ ) {
-              let name = displayCard.info.cardData.sections.channeling.names[i],
-                  icon = displayCard.info.cardData.sections.channeling.icons[i],
-                  text = displayCard.info.cardData.sections.channeling.texts[i];
+            for( let i = 0; i < cardDataSections.channeling.names.length; i++ ) {
+              let name = cardDataSections.channeling.names[i],
+                  icon = cardDataSections.channeling.icons[i],
+                  text = cardDataSections.channeling.texts[i];
 
               // Do ícone alvo
               icon.hoverText = m.displayTexts.getPath( name );
@@ -539,6 +582,51 @@ Object.defineProperties( GameFrame, {
 
               // Do texto alvo
               text.hoverText = `${ cardChanneling.mana.current[ name ] }/${ cardChanneling.mana.current.total[ name ] }`;
+            }
+          }
+
+          // Resistências
+          humanoidResistances: {
+            // Identificadores
+            let displayResistances = {},
+                resistancesArray = [
+                  cardEffectivity.natural.current.resistances, card.garments.primary.resistances, card.garments.secondary.resistances
+                ].filter( resistances => resistances );
+
+            // Itera por fontes de resistências
+            for( let resistances of resistancesArray ) {
+              for( let resistance in resistances ) {
+                // Atribui ao objeto de resistências para renderização valor inicial de resistência alvo
+                displayResistances[ resistance ] ??= 0;
+
+                // Adiciona ao objeto de resistências para renderização valor de resistência alvo
+                displayResistances[ resistance ] += resistances[ resistance ];
+              }
+            }
+
+            // Encerra bloco caso o valor de todas as resistências para renderização seja 0
+            if( Object.values( displayResistances ).every( resistance => !resistance ) ) break humanoidResistances;
+
+            // Montagem da seção renderizável
+            cardDataSections.resistances = displayCard.info.cardData.addChild( buildSection( {
+              caption: 'Resistências:',
+              sections: displayResistances,
+              sectionsFilter: ( name ) => displayResistances[ name ],
+              iconsKey: 'damages',
+              textsCallback: ( name ) => displayResistances[ name ].toString()
+            } ) );
+
+            // Definição dos textos suspensos
+            for( let i = 0; i < cardDataSections.resistances.names.length; i++ ) {
+              let name = cardDataSections.resistances.names[i],
+                  icon = cardDataSections.resistances.icons[i],
+                  text = cardDataSections.resistances.texts[i];
+
+              // Do ícone alvo
+              icon.hoverText = m.displayTexts.getDamage( name );
+
+              // Do texto alvo
+              text.hoverText = cardEffectivity.natural.base.resistances[ name ];
             }
           }
         }
@@ -625,6 +713,61 @@ Object.defineProperties( GameFrame, {
               text.hoverText = cardEffectivity.base.defenses[ index ][ name ];
             }
           } );
+        }
+
+        // Monta seções de dados da carta para trajes
+        function buildGarmentSection() {
+          // Identificadores
+          var cardEffectivity = card.content.stats.effectivity,
+              [ cardCoverage, cardResistances ] = [ cardEffectivity.current.coverage, cardEffectivity.current.resistances ],
+              cardDataSections = displayCard.info.cardData.sections;
+
+          // Cobertura
+
+          /// Montagem da seção renderizável
+          cardDataSections.coverage = displayCard.info.cardData.addChild( buildSection( {
+            caption: 'Cobertura:',
+            sections: { coverage: null },
+            iconsKey: 'stats',
+            textsCallback: () => cardCoverage.toString()
+          } ) );
+
+          /// Definição dos textos suspensos
+          for( let i = 0; i < cardDataSections.coverage.names.length; i++ ) {
+            let name = cardDataSections.coverage.names[i],
+                icon = cardDataSections.coverage.icons[i],
+                text = cardDataSections.coverage.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getStat( name );
+
+            // Do texto alvo
+            text.hoverText = cardEffectivity.base[ name ].toString();
+          }
+
+          // Resistências
+
+          /// Montagem da seção renderizável
+          cardDataSections.resistances = displayCard.info.cardData.addChild( buildSection( {
+            caption: 'Resistências:',
+            sections: cardResistances,
+            sectionsFilter: ( name ) => cardResistances[ name ] > 0,
+            iconsKey: 'damages',
+            textsCallback: ( name ) => cardResistances[ name ].toString()
+          } ) );
+
+          /// Definição dos textos suspensos
+          for( let i = 0; i < cardDataSections.resistances.names.length; i++ ) {
+            let name = cardDataSections.resistances.names[i],
+                icon = cardDataSections.resistances.icons[i],
+                text = cardDataSections.resistances.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getDamage( name );
+
+            // Do texto alvo
+            text.hoverText = cardEffectivity.base.resistances[ name ].toString();
+          }
         }
 
         // Monta uma seção padrão da carta a ser exibida

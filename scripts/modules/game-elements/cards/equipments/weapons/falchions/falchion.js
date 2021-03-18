@@ -48,7 +48,7 @@ Object.defineProperties( Falchion, {
           name: 'cut',
           modifier: 2,
           damage: {
-            slashing: 3
+            slash: 3
           },
           penetration: 0,
           recovery: 5,

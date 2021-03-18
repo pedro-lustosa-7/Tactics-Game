@@ -48,7 +48,7 @@ Object.defineProperties( Shortbow, {
           name: 'shoot',
           modifier: 0,
           damage: {
-            piercing: 1
+            pierce: 1
           },
           penetration: 0,
           recovery: 5,

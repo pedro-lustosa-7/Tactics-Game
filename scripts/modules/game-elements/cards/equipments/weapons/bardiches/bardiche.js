@@ -48,7 +48,7 @@ Object.defineProperties( Bardiche, {
           name: 'cut',
           modifier: 1,
           damage: {
-            slashing: 7
+            slash: 7
           },
           penetration: 2,
           recovery: 2,

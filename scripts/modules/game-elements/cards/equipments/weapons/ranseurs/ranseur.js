@@ -48,7 +48,7 @@ Object.defineProperties( Ranseur, {
           name: 'thrust',
           modifier: 0,
           damage: {
-            piercing: 4
+            pierce: 4
           },
           penetration: 0,
           recovery: 4,

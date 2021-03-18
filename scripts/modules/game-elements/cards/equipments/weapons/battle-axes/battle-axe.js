@@ -48,7 +48,7 @@ Object.defineProperties( BattleAxe, {
           name: 'cut',
           modifier: 2,
           damage: {
-            slashing: 5
+            slash: 5
           },
           penetration: 1,
           recovery: 1,

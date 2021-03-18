@@ -102,7 +102,8 @@ Object.defineProperties( assets.images, {
         modifier: 'dummy-icon',
         penetration: 'dummy-icon',
         recovery: 'dummy-icon',
-        range: 'dummy-icon'
+        range: 'dummy-icon',
+        coverage: 'dummy-icon'
       },
       // De atributos
       attributes: {
@@ -121,23 +122,20 @@ Object.defineProperties( assets.images, {
         halfing: 'dummy-icon',
         gnome: 'dummy-icon',
         goblin: 'dummy-icon',
-        ogre: 'dummy-icon',
-        joins: 'dummy-icon'
+        ogre: 'dummy-icon'
       },
       // De tipos de cargo
       roleTypes: {
         melee: 'dummy-icon',
         ranged: 'dummy-icon',
-        magical: 'dummy-icon',
-        joins: 'dummy-icon'
+        magical: 'dummy-icon'
       },
       // De níveis de experiência
       experienceLevels: {
         1: 'dummy-icon',
         2: 'dummy-icon',
         3: 'dummy-icon',
-        4: 'dummy-icon',
-        joins: 'dummy-icon'
+        4: 'dummy-icon'
       },
       // De equipagens
       equipages: {
@@ -159,12 +157,12 @@ Object.defineProperties( assets.images, {
       // De danos
       damages: {
         concussion: 'dummy-icon',
-        slashing: 'dummy-icon',
-        piercing: 'dummy-icon',
+        pierce: 'dummy-icon',
+        slash: 'dummy-icon',
         fire: 'dummy-icon',
         shock: 'dummy-icon',
-        magic: 'dummy-icon',
-        ethereal: 'dummy-icon'
+        mana: 'dummy-icon',
+        ether: 'dummy-icon'
       },
       // De sendas
       paths: {
@@ -174,6 +172,10 @@ Object.defineProperties( assets.images, {
         voth: 'dummy-icon',
         faoth: 'dummy-icon'
       },
+      // Miscelânia
+      misc: {
+        joins: 'dummy-icon'
+      }
     },
     enumerable: true
   }

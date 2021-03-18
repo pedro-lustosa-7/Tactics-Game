@@ -48,7 +48,7 @@ Object.defineProperties( Pike, {
           name: 'thrust',
           modifier: -1,
           damage: {
-            piercing: 5
+            pierce: 5
           },
           penetration: 0,
           recovery: 2,

@@ -28,14 +28,16 @@ Object.defineProperties( Brigandine, {
 
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       garment.content.stats.effectivity.current = {
-        // Defesas
-        defenses: [ {
-          name: 'cover',
-          modifier: 4
-        } ],
+        // Cobertura
+        coverage: 4,
         // Resistências
         resistances: {
-          concussion: 2, piercing: 4, slashing: 5
+          // Físicas
+          concussion: 2, pierce: 4, slash: 5,
+          // Energéticas
+          fire: 0, shock: 0, mana: 0,
+          // Astrais
+          ether: 0
         }
       }
     }

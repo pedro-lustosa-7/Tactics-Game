@@ -48,7 +48,7 @@ Object.defineProperties( BastardSword, {
           name: 'cut',
           modifier: 1,
           damage: {
-            slashing: 5
+            slash: 5
           },
           penetration: 0,
           recovery: 3,
@@ -57,7 +57,7 @@ Object.defineProperties( BastardSword, {
           name: 'thrust',
           modifier: 0,
           damage: {
-            piercing: 3
+            pierce: 3
           },
           penetration: 0,
           recovery: 4,

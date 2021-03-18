@@ -48,7 +48,7 @@ Object.defineProperties( Longbow, {
           name: 'shoot',
           modifier: 0,
           damage: {
-            piercing: 2
+            pierce: 2
           },
           penetration: 1,
           recovery: 4,

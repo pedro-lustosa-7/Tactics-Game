@@ -28,14 +28,16 @@ Object.defineProperties( ChainMail, {
 
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       garment.content.stats.effectivity.current = {
-        // Defesas
-        defenses: [ {
-          name: 'cover',
-          modifier: 4
-        } ],
+        // Cobertura
+        coverage: 6,
         // Resistências
         resistances: {
-          concussion: 0, piercing: 2, slashing: 4
+          // Físicas
+          concussion: 0, pierce: 2, slash: 4,
+          // Energéticas
+          fire: 0, shock: 0, mana: 0,
+          // Astrais
+          ether: 0
         }
       }
     }

@@ -61,7 +61,7 @@ Object.defineProperties( MundaneSpikedClub, {
       let attacks = weapon.content.stats.effectivity.current.attacks;
 
       /// Ataques
-      attacks.find( attack => attack.name == 'bash' ).damage.piercing = 1;
+      attacks.find( attack => attack.name == 'bash' ).damage.pierce = 1;
     }
   }
 } );

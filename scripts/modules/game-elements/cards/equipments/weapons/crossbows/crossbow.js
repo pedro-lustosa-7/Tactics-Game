@@ -48,7 +48,7 @@ Object.defineProperties( Crossbow, {
           name: 'shoot',
           modifier: 0,
           damage: {
-            piercing: 2
+            pierce: 2
           },
           penetration: 2,
           recovery: 0,

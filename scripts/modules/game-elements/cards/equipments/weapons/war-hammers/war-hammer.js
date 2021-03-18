@@ -57,7 +57,7 @@ Object.defineProperties( WarHammer, {
           name: 'thrust',
           modifier: 0,
           damage: {
-            piercing: 2
+            pierce: 2
           },
           penetration: 5,
           recovery: 0,

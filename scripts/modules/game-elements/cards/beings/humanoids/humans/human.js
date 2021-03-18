@@ -108,7 +108,14 @@ Object.defineProperties( Human, {
           recovery: 3,
         } ],
         // Resistências
-        resistances: {}
+        resistances: {
+          // Físicas
+          concussion: 0, pierce: 0, slash: 0,
+          // Energéticas
+          fire: 0, shock: 0, mana: 0,
+          // Astrais
+          ether: 0
+        }
       }
     }
   }

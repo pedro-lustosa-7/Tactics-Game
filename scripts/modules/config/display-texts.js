@@ -41,6 +41,8 @@ Object.defineProperties( displayTexts, {
           return 'Recuperação';
         case 'range':
           return 'Alcance';
+        case 'coverage':
+          return 'Cobertura';
         default:
           return defaultFallback;
       }
@@ -291,19 +293,19 @@ Object.defineProperties( displayTexts, {
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'concussion':
-          return 'Dano concussivo';
-        case 'slashing':
-          return 'Dano cortante';
-        case 'piercing':
-          return 'Dano perfurante';
+          return 'Concussão';
+        case 'pierce':
+          return 'Perfuração';
+        case 'slash':
+          return 'Corte';
         case 'fire':
-          return 'Dano ígneo';
+          return 'Fogo';
         case 'shock':
-          return 'Dano elétrico';
-        case 'magic':
-          return 'Dano mágico';
-        case 'ethereal':
-          return 'Dano etéreo';
+          return 'Choque';
+        case 'mana':
+          return 'Mana';
+        case 'ether':
+          return 'Éter';
         default:
           return defaultFallback;
       }
@@ -342,6 +344,19 @@ Object.defineProperties( displayTexts, {
           return 'Positivo';
         case 'negative':
           return 'Negativo';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para valores não categorizados
+  getMisc: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'joins':
+          return 'Junções';
         default:
           return defaultFallback;
       }

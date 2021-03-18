@@ -48,7 +48,7 @@ Object.defineProperties( Spear, {
           name: 'thrust',
           modifier: 0,
           damage: {
-            piercing: 4
+            pierce: 4
           },
           penetration: 0,
           recovery: 4,
@@ -63,10 +63,10 @@ Object.defineProperties( Spear, {
           recovery: 3,
           range: 'M4'
         }, {
-          name: 'shoot',
-          modifier: -3,
+          name: 'throw',
+          modifier: -1,
           damage: {
-            piercing: 4
+            pierce: 4
           },
           penetration: 0,
           recovery: 0,

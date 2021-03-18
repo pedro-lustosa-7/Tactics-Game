@@ -28,14 +28,16 @@ Object.defineProperties( Gambeson, {
 
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       garment.content.stats.effectivity.current = {
-        // Defesas
-        defenses: [ {
-          name: 'cover',
-          modifier: 6
-        } ],
+        // Cobertura
+        coverage: 6,
         // Resistências
         resistances: {
-          concussion: 3, piercing: 1, slashing: 2
+          // Físicas
+          concussion: 3, pierce: 1, slash: 2,
+          // Energéticas
+          fire: 0, shock: 0, mana: 0,
+          // Astrais
+          ether: 0
         }
       }
     }

@@ -48,7 +48,7 @@ Object.defineProperties( Pollaxe, {
           name: 'cut',
           modifier: 0,
           damage: {
-            slashing: 4
+            slash: 4
           },
           penetration: 1,
           recovery: 3,
@@ -57,7 +57,7 @@ Object.defineProperties( Pollaxe, {
           name: 'thrust',
           modifier: 0,
           damage: {
-            piercing: 3
+            pierce: 3
           },
           penetration: 0,
           recovery: 3,

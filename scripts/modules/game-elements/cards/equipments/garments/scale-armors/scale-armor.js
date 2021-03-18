@@ -28,14 +28,16 @@ Object.defineProperties( ScaleArmor, {
 
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       garment.content.stats.effectivity.current = {
-        // Defesas
-        defenses: [ {
-          name: 'cover',
-          modifier: 5
-        } ],
+        // Cobertura
+        coverage: 5,
         // Resistências
         resistances: {
-          concussion: 1, piercing: 3, slashing: 4
+          // Físicas
+          concussion: 1, pierce: 3, slash: 4,
+          // Energéticas
+          fire: 0, shock: 0, mana: 0,
+          // Astrais
+          ether: 0
         }
       }
     }

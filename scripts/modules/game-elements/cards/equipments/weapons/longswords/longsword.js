@@ -48,7 +48,7 @@ Object.defineProperties( Longsword, {
           name: 'cut',
           modifier: 1,
           damage: {
-            slashing: 6
+            slash: 6
           },
           penetration: 0,
           recovery: 3,
