@@ -145,7 +145,7 @@ Object.defineProperties( GameFrame, {
         displayCard.info.bodyComponents = [];
 
         //// Componentes da área de informações
-        for( let componentName of [ 'heading', 'command', 'cardData', 'cardFlavor' ] ) {
+        for( let componentName of [ 'cardHeading', 'cardStats', 'cardTypeset', 'cardCommand', 'cardEffects', 'cardFlavor' ] ) {
           // Cria e inseri componente
           displayCard.info[ componentName ] = displayCard.info.addChild( new PIXI.Container() );
 
@@ -156,7 +156,7 @@ Object.defineProperties( GameFrame, {
           displayCard.info[ componentName ].sections = {};
 
           // Inseri componente na lista de componentes do corpo da área de informações, se aplicável
-          if( componentName != 'heading' ) displayCard.info.bodyComponents.push( displayCard.info[ componentName ] );
+          if( componentName != 'cardHeading' ) displayCard.info.bodyComponents.push( displayCard.info[ componentName ] );
         }
 
         /// Interatividade de componentes
@@ -173,25 +173,28 @@ Object.defineProperties( GameFrame, {
         /// Adição de seções a área de informações
 
         //// Título
-        displayCard.info.heading.sections.title = displayCard.info.heading.addChild( buildTitle() );
+        displayCard.info.cardHeading.sections.title = displayCard.info.cardHeading.addChild( buildTitle() );
+
+        //// Estatísticas da carta para humanoides
+        if( card instanceof m.Humanoid ) buildHumanoidSection()
+
+        //// Estatísticas da carta para armas
+        else if( card instanceof m.Weapon ) buildWeaponSection()
+
+        //// Estatísticas da carta para trajes
+        else if( card instanceof m.Garment ) buildGarmentSection();
 
         //// Comando
         if( m.GameScreen.current == m.boardScreen ) buildCommandSection( card.deck.owner.decks.gameDeck.cards.commander );
-
-        //// Dados da carta para humanoides
-        if( card instanceof m.Humanoid ) buildHumanoidSection()
-
-        //// Dados da carta para armas
-        else if( card instanceof m.Weapon ) buildWeaponSection()
-
-        //// Dados da carta para trajes
-        else if( card instanceof m.Garment ) buildGarmentSection();
 
         //// Epígrafe
         displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildEpigraph() );
 
         //// Crédito pela ilustração da carta
         if( isFieldFrame ) displayCard.info.cardFlavor.sections.artistInfo = displayCard.info.cardFlavor.addChild( buildArtistInfo() );
+
+        //// Menu de componentes da área de informações
+        displayCard.info.cardHeading.sections.componentsMenu = displayCard.info.cardHeading.addChild( buildComponentsMenu() );
 
         /// Ajusta tamanho de área de informações
         if( !isFieldFrame ) displayCard.info.scale.set( 1.5 );
@@ -201,14 +204,14 @@ Object.defineProperties( GameFrame, {
         //// Do contedor da área de informações
         displayCard.info.position.set( displayCard.body.front.width + 10, 0 );
 
-        //// Dos componetes no corpo da área de informações
+        //// Dos componentes no corpo da área de informações
         for( let component of displayCard.info.bodyComponents ) {
           // Identificadores
           let marginY = 14,
               sections = Object.values( component.sections ).flat();
 
           // Posicionamento
-          component.y = displayCard.info.heading.y + displayCard.info.heading.height + marginY;
+          component.y = displayCard.info.cardHeading.y + displayCard.info.cardHeading.height + marginY;
 
           // Itera por seções do componente alvo
           for( let i = 0; i < sections.length; i++ ) {
@@ -219,12 +222,19 @@ Object.defineProperties( GameFrame, {
             sections[i].position.y = previousSection ? previousSection.position.y + previousSection.height + marginY : 0;
           }
 
-          // Oculta componentes outros que o de nome 'cardData'
-          if( component.name != 'cardData' ) component.visible = false;
+          // Oculta componentes outros que o de nome 'cardStats'
+          if( component.name != 'cardStats' ) component.visible = false;
         }
 
         //// Da carta a ser exibida
         displayCard.position.set( frame.width * .015, frame.height * .5 - displayCard.height * .5 );
+
+        //// Do menu de componentes da área de informações
+        componentsMenuPosition: {
+          let componentsMenu = displayCard.info.cardHeading.sections.componentsMenu;
+
+          componentsMenu.x = frame.width - displayCard.x * 2 - displayCard.body.front.getBounds().width - ( componentsMenu.width + 10 );
+        }
 
         //// Da seção de informações do artista, se existente
         if( displayCard.info.cardFlavor.sections.artistInfo ) {
@@ -276,7 +286,8 @@ Object.defineProperties( GameFrame, {
                 // Identificadores
                 var iconPath =
                   card instanceof m.Being ? { super: 'races', sub: card.content.typeset.race } :
-                  card instanceof m.Equipment ? { super: 'equipages', sub: card.content.typeset.equipage } :
+                  card instanceof m.Weapon ? { super: 'weapons', sub: card.content.typeset.role.name } :
+                  [ m.Garment, m.Implement ].some( constructor => card instanceof constructor ) ? { super: 'equipages', sub: card.content.typeset.equipage } :
                   { super: 'paths', sub: card.content.typeset.path };
 
                 // Retorna ícone do título
@@ -289,16 +300,54 @@ Object.defineProperties( GameFrame, {
           // Redimensionamento do ícone
           titleIcon.scale.set( .34 );
 
-          // Posicionamento dos elementos
-
-          /// Ícone
-          titleIcon.position.set( 0 );
-
-          /// Título
+          // Posicionamento do texto
           titleText.position.set( titleIcon.width + 10, titleContainer.height * .5 - titleText.height * .5 );
 
           // Retorna contedor do título
           return titleContainer;
+        }
+
+        // Monta menu de componentes da área de informações da moldura
+        function buildComponentsMenu() {
+          // Identificadores
+          var componentsMenu = new PIXI.Container(),
+              menuOptions = componentsMenu.options = {},
+              previousOption = null,
+              marginX = 8;
+
+          // Itera por componentes da área de informações
+          for( let component of displayCard.info.bodyComponents ) {
+            let assetName = component.name.slice( component.name.search( /(?<=card)./ ) ).toLowerCase();
+
+            // Filtra apenas componentes com seções
+            if( !Object.keys( displayCard.info[ component.name ].sections ).length ) continue;
+
+            // Define opção do menu, enquanto um ícone do componente alvo
+            let option = menuOptions[ component.name ] = componentsMenu.addChild(
+              new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.cardComponents[ assetName ] ] )
+            );
+
+            // Define texto suspenso da opção alvo
+            option.hoverText = m.displayTexts.getCardComponent( assetName );
+
+            // Redimensiona opção alvo
+            option.scale.set( .12 );
+
+            // Posiciona opção alvo
+            option.x = previousOption ? previousOption.x + previousOption.width + marginX : 0;
+
+            // Torna opção alvo interativa
+            option.interactive = option.buttonMode = true;
+
+            // Adiciona evento para exibição do componente da opção
+            option.addListener( 'click', frame.content.showComponent.bind( frame.content, component.name ) );
+
+            // Atualiza última opção do menu
+            previousOption = option;
+          }
+
+          // Retorna menu de componentes
+          return componentsMenu;
         }
 
         // Monta epígrafe da carta a ser exibida
@@ -338,10 +387,10 @@ Object.defineProperties( GameFrame, {
           // Identificadores
           var scopes = commander.content.stats.command.scopes,
               creatures = commander.deck.cards.creatures,
-              commandSections = displayCard.info.command.sections;
+              commandSections = displayCard.info.cardCommand.sections;
 
           // Seção dos tipos primitivos
-          commandSections.primitiveType = displayCard.info.command.addChild( buildSection( {
+          commandSections.primitiveType = displayCard.info.cardCommand.addChild( buildSection( {
             caption: 'Tipo Primitivo:',
             sections: { creature: null, equipment: null, magic: null },
             sectionsFilter: ( name ) => scopes[ name ].max > 0,
@@ -363,7 +412,7 @@ Object.defineProperties( GameFrame, {
           }
 
           // Seção da raça
-          commandSections.race = displayCard.info.command.addChild( buildSection( {
+          commandSections.race = displayCard.info.cardCommand.addChild( buildSection( {
             caption: 'Raça:',
             sections: scopes.race,
             sectionsFilter: ( name ) => scopes.race[ name ].max > 0,
@@ -407,7 +456,7 @@ Object.defineProperties( GameFrame, {
           }
 
           // Seção do tipo de cargo
-          commandSections.roleType = displayCard.info.command.addChild( buildSection( {
+          commandSections.roleType = displayCard.info.cardCommand.addChild( buildSection( {
             caption: 'Tipo de Cargo:',
             sections: scopes.role.type,
             sectionsFilter: ( name ) => scopes.role.type[ name ].max > 0,
@@ -451,7 +500,7 @@ Object.defineProperties( GameFrame, {
           }
 
           // Seção do nível de experiência
-          commandSections.experienceLevel = displayCard.info.command.addChild( buildSection( {
+          commandSections.experienceLevel = displayCard.info.cardCommand.addChild( buildSection( {
             caption: 'Nível de Experiência:',
             sections: scopes.experience.level,
             sectionsFilter: ( name ) => scopes.experience.level[ name ].max > 0,
@@ -501,18 +550,18 @@ Object.defineProperties( GameFrame, {
           }
         }
 
-        // Monta seções de dados da carta para humanoides
+        // Monta seções de estatísticas da carta para humanoides
         function buildHumanoidSection() {
           // Identificadores
           var cardStats = card.content.stats,
               [ cardAttributes, cardFighting, cardChanneling ] = [ cardStats.attributes, cardStats.combativeness.fighting, cardStats.combativeness.channeling ],
               cardEffectivity = cardStats.effectivity,
-              cardDataSections = displayCard.info.cardData.sections;
+              cardStatsSections = displayCard.info.cardStats.sections;
 
           // Atributos
 
           /// Montagem da seção renderizável
-          cardDataSections.attributes = displayCard.info.cardData.addChild( buildSection( {
+          cardStatsSections.attributes = displayCard.info.cardStats.addChild( buildSection( {
             caption: 'Atributos:',
             sections: cardAttributes.current,
             iconsKey: 'attributes',
@@ -520,10 +569,10 @@ Object.defineProperties( GameFrame, {
           } ) );
 
           /// Definição dos textos suspensos
-          for( let i = 0; i < cardDataSections.attributes.names.length; i++ ) {
-            let name = cardDataSections.attributes.names[i],
-                icon = cardDataSections.attributes.icons[i],
-                text = cardDataSections.attributes.texts[i];
+          for( let i = 0; i < cardStatsSections.attributes.names.length; i++ ) {
+            let name = cardStatsSections.attributes.names[i],
+                icon = cardStatsSections.attributes.icons[i],
+                text = cardStatsSections.attributes.texts[i];
 
             // Do ícone alvo
             icon.hoverText = m.displayTexts.getAttribute( name );
@@ -535,7 +584,7 @@ Object.defineProperties( GameFrame, {
           // Luta
           if( cardFighting ) {
             // Montagem da seção renderizável
-            cardDataSections.fighting = displayCard.info.cardData.addChild( buildSection( {
+            cardStatsSections.fighting = displayCard.info.cardStats.addChild( buildSection( {
               caption: 'Luta:',
               sections: cardFighting.weapons,
               iconsKey: 'weapons',
@@ -543,10 +592,10 @@ Object.defineProperties( GameFrame, {
             } ) );
 
             // Definição dos textos suspensos
-            for( let i = 0; i < cardDataSections.fighting.names.length; i++ ) {
-              let name = cardDataSections.fighting.names[i],
-                  icon = cardDataSections.fighting.icons[i],
-                  text = cardDataSections.fighting.texts[i];
+            for( let i = 0; i < cardStatsSections.fighting.names.length; i++ ) {
+              let name = cardStatsSections.fighting.names[i],
+                  icon = cardStatsSections.fighting.icons[i],
+                  text = cardStatsSections.fighting.texts[i];
 
               // Do ícone alvo
               icon.hoverText = m.displayTexts.getWeapon( name );
@@ -559,7 +608,7 @@ Object.defineProperties( GameFrame, {
           // Canalização
           if( cardChanneling ) {
             // Montagem da seção renderizável
-            cardDataSections.channeling = displayCard.info.cardData.addChild( buildSection( {
+            cardStatsSections.channeling = displayCard.info.cardStats.addChild( buildSection( {
               caption: 'Canalização:',
               sections: cardChanneling.paths,
               sectionsFilter: ( name ) => cardChanneling.paths[ name ].skill,
@@ -568,10 +617,10 @@ Object.defineProperties( GameFrame, {
             } ) );
 
             // Definição dos textos suspensos
-            for( let i = 0; i < cardDataSections.channeling.names.length; i++ ) {
-              let name = cardDataSections.channeling.names[i],
-                  icon = cardDataSections.channeling.icons[i],
-                  text = cardDataSections.channeling.texts[i];
+            for( let i = 0; i < cardStatsSections.channeling.names.length; i++ ) {
+              let name = cardStatsSections.channeling.names[i],
+                  icon = cardStatsSections.channeling.icons[i],
+                  text = cardStatsSections.channeling.texts[i];
 
               // Do ícone alvo
               icon.hoverText = m.displayTexts.getPath( name );
@@ -608,7 +657,7 @@ Object.defineProperties( GameFrame, {
             if( Object.values( displayResistances ).every( resistance => !resistance ) ) break humanoidResistances;
 
             // Montagem da seção renderizável
-            cardDataSections.resistances = displayCard.info.cardData.addChild( buildSection( {
+            cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildSection( {
               caption: 'Resistências:',
               sections: displayResistances,
               sectionsFilter: ( name ) => displayResistances[ name ],
@@ -617,10 +666,10 @@ Object.defineProperties( GameFrame, {
             } ) );
 
             // Definição dos textos suspensos
-            for( let i = 0; i < cardDataSections.resistances.names.length; i++ ) {
-              let name = cardDataSections.resistances.names[i],
-                  icon = cardDataSections.resistances.icons[i],
-                  text = cardDataSections.resistances.texts[i];
+            for( let i = 0; i < cardStatsSections.resistances.names.length; i++ ) {
+              let name = cardStatsSections.resistances.names[i],
+                  icon = cardStatsSections.resistances.icons[i],
+                  text = cardStatsSections.resistances.texts[i];
 
               // Do ícone alvo
               icon.hoverText = m.displayTexts.getDamage( name );
@@ -631,18 +680,18 @@ Object.defineProperties( GameFrame, {
           }
         }
 
-        // Monta seções de dados da carta para armas
+        // Monta seções de estatísticas da carta para armas
         function buildWeaponSection() {
           // Identificadores
           var cardEffectivity = card.content.stats.effectivity,
               [ cardAttacks, cardDefenses ] = [ cardEffectivity.current.attacks, cardEffectivity.current.defenses ],
-              attacksArray = displayCard.info.cardData.sections.attacks = [],
-              defensesArray = displayCard.info.cardData.sections.defenses = [];
+              attacksArray = displayCard.info.cardStats.sections.attacks = [],
+              defensesArray = displayCard.info.cardStats.sections.defenses = [];
 
           // Ataques
           cardAttacks.forEach( function ( attack, index ) {
             // Montagem de estatísticas gerais da seção renderizável
-            attacksArray.push( displayCard.info.cardData.addChild( buildSection( {
+            attacksArray.push( displayCard.info.cardStats.addChild( buildSection( {
               caption: m.displayTexts.getAttack( attack.name ) + ':',
               sections: attack,
               sectionsFilter: ( name ) => ![ 'name', 'damage' ].includes( name ),
@@ -689,7 +738,7 @@ Object.defineProperties( GameFrame, {
           // Defesas
           cardDefenses.forEach( function ( defense, index ) {
             // Montagem da seção renderizável
-            defensesArray.push( displayCard.info.cardData.addChild( buildSection( {
+            defensesArray.push( displayCard.info.cardStats.addChild( buildSection( {
               caption: m.displayTexts.getDefense( defense.name ) + ':',
               sections: defense,
               sectionsFilter: ( name ) => name != 'name',
@@ -715,17 +764,17 @@ Object.defineProperties( GameFrame, {
           } );
         }
 
-        // Monta seções de dados da carta para trajes
+        // Monta seções de estatísticas da carta para trajes
         function buildGarmentSection() {
           // Identificadores
           var cardEffectivity = card.content.stats.effectivity,
               [ cardCoverage, cardResistances ] = [ cardEffectivity.current.coverage, cardEffectivity.current.resistances ],
-              cardDataSections = displayCard.info.cardData.sections;
+              cardStatsSections = displayCard.info.cardStats.sections;
 
           // Cobertura
 
           /// Montagem da seção renderizável
-          cardDataSections.coverage = displayCard.info.cardData.addChild( buildSection( {
+          cardStatsSections.coverage = displayCard.info.cardStats.addChild( buildSection( {
             caption: 'Cobertura:',
             sections: { coverage: null },
             iconsKey: 'stats',
@@ -733,10 +782,10 @@ Object.defineProperties( GameFrame, {
           } ) );
 
           /// Definição dos textos suspensos
-          for( let i = 0; i < cardDataSections.coverage.names.length; i++ ) {
-            let name = cardDataSections.coverage.names[i],
-                icon = cardDataSections.coverage.icons[i],
-                text = cardDataSections.coverage.texts[i];
+          for( let i = 0; i < cardStatsSections.coverage.names.length; i++ ) {
+            let name = cardStatsSections.coverage.names[i],
+                icon = cardStatsSections.coverage.icons[i],
+                text = cardStatsSections.coverage.texts[i];
 
             // Do ícone alvo
             icon.hoverText = m.displayTexts.getStat( name );
@@ -748,7 +797,7 @@ Object.defineProperties( GameFrame, {
           // Resistências
 
           /// Montagem da seção renderizável
-          cardDataSections.resistances = displayCard.info.cardData.addChild( buildSection( {
+          cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildSection( {
             caption: 'Resistências:',
             sections: cardResistances,
             sectionsFilter: ( name ) => cardResistances[ name ] > 0,
@@ -757,10 +806,10 @@ Object.defineProperties( GameFrame, {
           } ) );
 
           /// Definição dos textos suspensos
-          for( let i = 0; i < cardDataSections.resistances.names.length; i++ ) {
-            let name = cardDataSections.resistances.names[i],
-                icon = cardDataSections.resistances.icons[i],
-                text = cardDataSections.resistances.texts[i];
+          for( let i = 0; i < cardStatsSections.resistances.names.length; i++ ) {
+            let name = cardStatsSections.resistances.names[i],
+                icon = cardStatsSections.resistances.icons[i],
+                text = cardStatsSections.resistances.texts[i];
 
             // Do ícone alvo
             icon.hoverText = m.displayTexts.getDamage( name );
@@ -862,7 +911,29 @@ Object.defineProperties( GameFrame, {
         }
       }
 
-      /// Alterna conteúdo visível na área de informações da moldura entre o de dados da carta e o passado no argumento
+      /// Muda componente visível na área de informações da moldura para o de nome passado no argumento
+      content.showComponent = function ( componentName ) {
+        // Apenas executa função se em moldura existir uma carta
+        if( !this.card ) return false;
+
+        // Identificadores
+        var component = this.card.info[ componentName ],
+            visibleComponent = this.card.info.bodyComponents.find( component => component.visible );
+
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( this.card.info.bodyComponents.some( component => component.name == componentName ) );
+
+        // Encerra função caso componente alvo já seja o visível
+        if( component == visibleComponent ) return false;
+
+        // Troca visibilidade entre componente alvo e componente atualmente visível
+        [ component.visible, visibleComponent.visible ] = [ true, false ];
+
+        // Retorna conteúdo da moldura
+        return this;
+      }
+
+      /// Alterna conteúdo visível na área de informações da moldura entre o de estatísticas da carta e o de nome passado no argumento
       content.toggleVisibleComponent = function ( componentName ) {
         // Apenas executa função se em moldura existir uma carta
         if( !this.card ) return false;
@@ -872,13 +943,19 @@ Object.defineProperties( GameFrame, {
             visibleComponent = this.card.info.bodyComponents.find( component => component.visible );
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( [ 'command', 'cardFlavor' ].includes( componentName ) );
+        if( m.gameWindow.developmentEnv ) {
+          m.oAssert( componentName != 'cardStats' );
+          m.oAssert( this.card.info.bodyComponents.some( component => component.name == componentName ) );
+        }
+
+        // Encerra função caso componente alvo não contenha nenhuma seção
+        if( !Object.keys( component.sections ).length ) return false;
 
         // Se aplicável, omite componente atualmente visível caso não tenha relação com os alvos da troca de visibilidade
-        if( ![ componentName, 'cardData' ].includes( visibleComponent.name ) ) visibleComponent.visible = false;
+        if( ![ componentName, 'cardStats' ].includes( visibleComponent.name ) ) visibleComponent.visible = false;
 
-        // Troca visibilidade entre componente alvo e o de dados da carta
-        [ component.visible, this.card.info.cardData.visible ] = component.visible ? [ false, true ] : [ true, false ];
+        // Troca visibilidade entre componente alvo e o de estatísticas da carta
+        [ component.visible, this.card.info.cardStats.visible ] = component.visible ? [ false, true ] : [ true, false ];
 
         // Retorna conteúdo da moldura
         return this;

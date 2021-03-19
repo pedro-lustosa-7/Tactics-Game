@@ -350,6 +350,27 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
+  // Para componentes de cartas
+  getCardComponent: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'command':
+          return 'Comando';
+        case 'stats':
+          return 'Estatísticas';
+        case 'typeset':
+          return 'Tipagem';
+        case 'effects':
+          return 'Efeitos';
+        case 'flavor':
+          return 'Temática';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
   // Para valores não categorizados
   getMisc: {
     value: function ( string ) {

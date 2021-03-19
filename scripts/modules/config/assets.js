@@ -172,6 +172,14 @@ Object.defineProperties( assets.images, {
         voth: 'dummy-icon',
         faoth: 'dummy-icon'
       },
+      // De componentes de cartas
+      cardComponents: {
+        command: 'dummy-icon',
+        stats: 'dummy-icon',
+        typeset: 'dummy-icon',
+        effects: 'dummy-icon',
+        flavor: 'dummy-icon'
+      },
       // Miscelânia
       misc: {
         joins: 'dummy-icon'

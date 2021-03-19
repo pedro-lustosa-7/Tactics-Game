@@ -64,13 +64,13 @@ Ataque Distante
 Tipos de Dano
 
  Físico
-  Concussivo  Perfurante  Cortante
+  Concussão  Perfuração  Corte
 
  Elemental
-  Mágico      Ígnio       Elétrico
+  Fogo       Choque      Mana      
 
  Astral
-  Etéreo
+  Éter
 
 ---------------------------------------------------------------------------------------------------
 
@@ -139,7 +139,7 @@ Definindo Pontos de Ataque e Defesa
 Pontos de Ataque:
   Ao fazer cada novo ataque, um atacante deve escolher uma forma de ataque primário, que determinará seus pontos de ataque máximos.
   Essa forma de ataque pode ser:
-    Arma Primária || Arma Secundária || Rajada Etérea
+    Arma Primária || Arma Secundária || Rajada Mânica
   
   É preciso que se aloque no mínimo 1 ponto de ataque em uma parada de combate. Por sua vez, o máximo de pontos de ataque que se pode alocar é igual aos pontos correntes na forma de ataque escolhida, que, por conta disso, não pode exceder 10.
 

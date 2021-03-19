@@ -269,7 +269,10 @@ function changeActiveFrameInfoComponent( event ) {
 
   // Identificadores
   var activeFrame = boardScreen.frames.find( frame => frame.isActive ),
-      componentName = !event.ctrlKey ? 'command' : 'cardFlavor';
+      componentName =
+        event.ctrlKey && event.altKey ? 'cardFlavor' :
+        event.ctrlKey ? 'cardCommand' :
+        event.altKey ? 'cardEffects' : 'cardTypeset';
 
   // Alteração do componente visível na área de informações
   activeFrame.content.toggleVisibleComponent( componentName );

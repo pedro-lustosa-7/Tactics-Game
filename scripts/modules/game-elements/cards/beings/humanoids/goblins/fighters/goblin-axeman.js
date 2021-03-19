@@ -127,7 +127,7 @@ Object.defineProperties( GoblinAxeman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Goblines têm predileção por armas com boa capacidade agonizante, como as que decepam. Quando um alvo é capturado vivo, é comum uma malta se entreter com ele enquanto cozinha seus membros um por um.';
+      content.epigraph = 'Goblines têm predileção por armas com boa capacidade agonizante, como as que decepam. Quando um alvo é capturado vivo, é comum uma malta se entreter com ele enquanto cozinha seus membros de um a um.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;
