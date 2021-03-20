@@ -124,7 +124,13 @@ Object.defineProperties( assets.images, {
         goblin: 'dummy-icon',
         ogre: 'dummy-icon'
       },
-      // De tipos de cargo
+      // De equipagens
+      equipages: {
+        weapon: 'dummy-icon',
+        garment: 'dummy-icon',
+        implement: 'dummy-icon'
+      },
+      // De tipos de atuação
       roleTypes: {
         melee: 'dummy-icon',
         ranged: 'dummy-icon',
@@ -136,11 +142,6 @@ Object.defineProperties( assets.images, {
         2: 'dummy-icon',
         3: 'dummy-icon',
         4: 'dummy-icon'
-      },
-      // De equipagens
-      equipages: {
-        garment: 'dummy-icon',
-        implement: 'dummy-icon'
       },
       // De armas
       weapons: {

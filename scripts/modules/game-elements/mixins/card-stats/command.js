@@ -13,11 +13,11 @@ Object.defineProperties( command, {
     value: ( function () {
       // Define escopos
       var scopes = {
-        // Escopo da quantidade de criaturas
+        // Escopo das criaturas
         creature: {},
-        // Escopo da quantidade de equipamentos
+        // Escopo dos equipamentos
         equipment: {},
-        // Escopo da quantidade de magias
+        // Escopo das magias
         magic: {},
         // Escopo das raças
         race: {
@@ -30,7 +30,7 @@ Object.defineProperties( command, {
           goblin: {},
           ogre: {}
         },
-        // Escopo dos cargos
+        // Escopo das atuações
         role: {
           // Por tipo
           type: {

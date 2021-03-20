@@ -19,6 +19,13 @@ Object.defineProperties( attacher, {
     },
     writable: true, enumerable: true
   },
+  // Limite de vinculados
+  maxAttachments: {
+    value: {
+      weapon: 0, garment: 0, implement: 0, magic: 0
+    },
+    writable: true, enumerable: true
+  },
   // Vincula vinculado a alvo
   attach: {
     value: function ( attachment, attachmentType = 'external' ) {

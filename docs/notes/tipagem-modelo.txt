@@ -1,0 +1,39 @@
+Ente:
+  Raça: Humano                               Ambiente: Físico
+  
+  Tamanho: Médio                             Pontuação de Peso: 3
+  
+  Atuação: Espadeiro (Combatente Próximo)    Mãos: 2
+
+  Experiência: 2                             Raridade: Incomun
+    
+  Vinculados: Armas: 0/3   Trajes: 0/2   Apetrechos: 0/2   Magias: 0/3
+
+Arma:
+  Equipagem: Arma                            Ambiente: Físico
+  
+  Tamanho: Médio                             Peso: Médio
+  
+  Atuação: Espada (Combate Próximo)          Empunhadura: Unimanual
+  
+  Posição: Normal                            Raridade: Incomun
+  
+  Vinculados: Apetrechos: 0/1   Magias: 0/1
+
+Traje:
+  Equipagem: Traje                           Ambiente: Físico
+  
+  Tamanho: Médio                             Peso: Médio
+  
+  Posição: Normal                            Raridade: Incomun
+  
+  Vinculados: Magias: 0/1
+
+Apetrecho:
+  Equipagem: Apetrecho                       Ambiente: Físico
+  
+  Tamanho: Médio                             Peso: Médio
+  
+  Uso: Dinâmico                              Empunhadura: Unimanual
+  
+  Posição: Normal                            Raridade: Incomun

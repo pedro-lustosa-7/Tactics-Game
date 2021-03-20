@@ -102,6 +102,12 @@ Object.defineProperties( Garment, {
         return this;
       }
 
+      // Atribuição de propriedades de 'maxAttachments'
+      let maxAttachments = garment.maxAttachments;
+
+      /// Magias
+      maxAttachments.magic = 1;
+
       // Atribuição de propriedades de 'content.typeset'
       let typeset = garment.content.typeset;
 

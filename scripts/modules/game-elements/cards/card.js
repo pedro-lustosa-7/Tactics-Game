@@ -30,9 +30,6 @@ export const Card = function ( config ) {
   /// Baralho
   deck?.add( this );
 
-  /// Vinculatividade
-  Object.oAssign( this, m.attacher );
-
   /// Interatividade
   this.buttonMode = this.interactive = true;
 
@@ -98,6 +95,9 @@ Object.defineProperties( Card, {
 
       /// Atividade
       card.activity = 'unlinked';
+
+      /// Vinculatividade
+      Object.oAssign( card, m.attacher );
 
       /// Ativa carta
       card.activate = function ( target ) {

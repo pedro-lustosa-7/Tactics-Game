@@ -52,7 +52,7 @@ Object.defineProperties( Poison, {
       /// Peso
       typeset.weight = 'light';
 
-      /// Condição
+      /// Posição
       typeset.status = 'normal';
 
       /// Empunhadura

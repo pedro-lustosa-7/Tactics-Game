@@ -29,7 +29,7 @@ export const Weapon = function ( config ) {
   //// Tipagem
   { let role = typeset.role;
 
-    // Tipo da função
+    // Tipo de atuação
     role.type =
       ( function () {
         switch( role.name ) {
@@ -112,21 +112,25 @@ Object.defineProperties( Weapon, {
           }
 
           // Para vinculados embutidos
-          if( attachmentType == 'embedded' ) m.oAssert( !equipment.deck );
+          else if( attachmentType == 'embedded' ) m.oAssert( !equipment.deck );
         }
 
         // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
         if( this.attachments[ attachmentType ].includes( equipment ) ) return false;
 
-        // Validação da quantidade de equipamentos
-        { let [ currentEquipments, maxEquipments ] = [ [], 1 ];
+        // Validação segundo equipagem
+        equipageValidation: {
+          let equipage = equipment.content.typeset.equipage,
+              currentEquipments = [];
 
-          // Captura apetrechos atualmente em alvo
+          // Captura equipamentos de mesma equipagem atualmente em alvo
           for( let attachmentType in this.attachments )
-            currentEquipments = currentEquipments.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof m.Implement ) );
+            currentEquipments = currentEquipments.concat(
+              this.attachments[ attachmentType ].filter( attachment => attachment.content?.typeset.equipage == equipage
+            ) );
 
           // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
-          if( currentEquipments.length >= maxEquipments ) return false;
+          if( currentEquipments.length >= this.maxAttachments[ equipage ] ) return false;
         }
 
         // Desequipa equipamento de vinculante atual, se existente
@@ -185,6 +189,15 @@ Object.defineProperties( Weapon, {
         return this.attacher.hands.release( this );
       }
 
+      // Atribuição de propriedades de 'maxAttachments'
+      let maxAttachments = weapon.maxAttachments;
+
+      /// Apetrechos
+      maxAttachments.implement = 1;
+
+      /// Magias
+      maxAttachments.magic = 1;
+
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;
 
@@ -197,7 +210,7 @@ Object.defineProperties( Weapon, {
       /// Equipagem
       typeset.equipage = 'weapon';
 
-      /// Função
+      /// Atuação
       typeset.role = {};
 
       /// Empunhadura

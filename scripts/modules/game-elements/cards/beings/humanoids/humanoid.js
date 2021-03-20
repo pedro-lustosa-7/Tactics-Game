@@ -26,7 +26,7 @@ export const Humanoid = function ( config ) {
   //// Tipagem
   { let role = typeset.role;
 
-    // Tipo do cargo
+    // Tipo de atuação
     role.type =
       ( function () {
         switch( role.name ) {
@@ -161,7 +161,7 @@ Object.defineProperties( Humanoid, {
           }
 
           // Para vinculados embutidos
-          if( attachmentType == 'embedded' ) m.oAssert( !equipment.deck );
+          else if( attachmentType == 'embedded' ) m.oAssert( !equipment.deck );
         }
 
         // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
@@ -175,18 +175,20 @@ Object.defineProperties( Humanoid, {
 
         // Validação segundo equipagem
         equipageValidation: {
-          let constructor = equipment instanceof m.Weapon ? m.Weapon : equipment instanceof m.Garment ? m.Garment : m.Implement,
-              [ currentEquipments, maxEquipments ] = [ [], constructor == m.Weapon ? 3 : 2 ];
+          let equipage = equipment.content.typeset.equipage,
+              currentEquipments = [];
 
           // Captura equipamentos de mesma equipagem atualmente em alvo
           for( let attachmentType in this.attachments )
-            currentEquipments = currentEquipments.concat( this.attachments[ attachmentType ].filter( attachment => attachment instanceof constructor ) );
+            currentEquipments = currentEquipments.concat(
+              this.attachments[ attachmentType ].filter( attachment => attachment.content?.typeset.equipage == equipage
+            ) );
 
           // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
-          if( currentEquipments.length >= maxEquipments ) return false;
+          if( currentEquipments.length >= this.maxAttachments[ equipage ] ) return false;
 
           // Filtra trajes
-          if( constructor != m.Garment ) break equipageValidation;
+          if( equipage != 'garment' ) break equipageValidation;
 
           // Validação entre trajes
           if( currentEquipments.length ) {
@@ -247,6 +249,21 @@ Object.defineProperties( Humanoid, {
         // Retorna equipamento desvinculado
         return equipment;
       }
+
+      // Atribuição de propriedades de 'maxAttachments'
+      let maxAttachments = humanoid.maxAttachments;
+
+      /// Armas
+      maxAttachments.weapon = 3;
+
+      /// Trajes
+      maxAttachments.garment = 2;
+
+      /// Apetrechos
+      maxAttachments.implement = 2;
+
+      /// Magias
+      maxAttachments.magic = 3;
 
       // Atribuição de propriedades de 'hands'
       let hands = humanoid.hands;
@@ -355,7 +372,7 @@ Object.defineProperties( Humanoid, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = humanoid.content.typeset;
 
-      /// Cargo
+      /// Atuação
       typeset.role = {};
 
       /// Experiência

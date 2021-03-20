@@ -27,7 +27,7 @@ export const MundaneSpikedClub = function ( config ) {
   ///// Tamanho
   typeset.size = size;
 
-  ///// Condição
+  ///// Posição
   typeset.status = status;
 
   // Superconstrutor

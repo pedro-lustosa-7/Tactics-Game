@@ -21,7 +21,7 @@ export const CommanderDollo = function ( config ) {
 
     // De comandante
 
-    /// Quantidade de criaturas
+    /// Criaturas
     command.setScope( 'creature', {
       min: 5, max: 8
     } );
@@ -38,7 +38,7 @@ export const CommanderDollo = function ( config ) {
       ogre: { max: 3 }
     } );
 
-    /// Tipos de cargo
+    /// Tipos de atuação
     command.setScope( 'role.type', {
       melee: { min: 3 },
       ranged: { min: 1 },

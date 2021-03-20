@@ -145,7 +145,7 @@ Object.defineProperties( GameFrame, {
         displayCard.info.bodyComponents = [];
 
         //// Componentes da área de informações
-        for( let componentName of [ 'cardHeading', 'cardStats', 'cardTypeset', 'cardCommand', 'cardEffects', 'cardFlavor' ] ) {
+        for( let componentName of [ 'cardHeading', 'cardTypeset', 'cardStats', 'cardCommand', 'cardEffects', 'cardFlavor' ] ) {
           // Cria e inseri componente
           displayCard.info[ componentName ] = displayCard.info.addChild( new PIXI.Container() );
 
@@ -155,8 +155,14 @@ Object.defineProperties( GameFrame, {
           // Cria objeto de seções do componente
           displayCard.info[ componentName ].sections = {};
 
-          // Inseri componente na lista de componentes do corpo da área de informações, se aplicável
-          if( componentName != 'cardHeading' ) displayCard.info.bodyComponents.push( displayCard.info[ componentName ] );
+          // Filtra 'cardHeading'
+          if( componentName == 'cardHeading' ) continue;
+
+          // Inseri componente na lista de componentes do corpo da área de informações
+          displayCard.info.bodyComponents.push( displayCard.info[ componentName ] );
+
+          // Oculta componentes no corpo da área de informações outros que o primeiro
+          if( displayCard.info.bodyComponents[0].name != componentName ) displayCard.info[ componentName ].visible = false;
         }
 
         /// Interatividade de componentes
@@ -175,17 +181,29 @@ Object.defineProperties( GameFrame, {
         //// Título
         displayCard.info.cardHeading.sections.title = displayCard.info.cardHeading.addChild( buildTitle() );
 
-        //// Estatísticas da carta para humanoides
-        if( card instanceof m.Humanoid ) buildHumanoidSection()
+        //// Seções para entes
+        if( card instanceof m.Being ) {
+          // Tipagem da carta
+          buildBeingTypeset();
 
-        //// Estatísticas da carta para armas
-        else if( card instanceof m.Weapon ) buildWeaponSection()
+          // Estatísticas da carta para humanoides
+          if( card instanceof m.Humanoid ) buildHumanoidStats();
+        }
 
-        //// Estatísticas da carta para trajes
-        else if( card instanceof m.Garment ) buildGarmentSection();
+        //// Seções para equipamentos
+        else if( card instanceof m.Equipment ) {
+          // Tipagem da carta
+          buildEquipmentTypeset();
+
+          // Estatísticas da carta para armas
+          if( card instanceof m.Weapon ) buildWeaponStats()
+
+          // Estatísticas da carta para trajes
+          else if( card instanceof m.Garment ) buildGarmentStats();
+        }
 
         //// Comando
-        if( m.GameScreen.current == m.boardScreen ) buildCommandSection( card.deck.owner.decks.gameDeck.cards.commander );
+        if( m.GameScreen.current == m.boardScreen ) buildCommandSections( card.deck.owner.decks.gameDeck.cards.commander );
 
         //// Epígrafe
         displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildEpigraph() );
@@ -221,9 +239,6 @@ Object.defineProperties( GameFrame, {
             // Posiciona seção atual
             sections[i].position.y = previousSection ? previousSection.position.y + previousSection.height + marginY : 0;
           }
-
-          // Oculta componentes outros que o de nome 'cardStats'
-          if( component.name != 'cardStats' ) component.visible = false;
         }
 
         //// Da carta a ser exibida
@@ -350,208 +365,171 @@ Object.defineProperties( GameFrame, {
           return componentsMenu;
         }
 
-        // Monta epígrafe da carta a ser exibida
-        function buildEpigraph() {
+        // Monta seções da tipagem para entes
+        function buildBeingTypeset() {
           // Identificadores
-          var epigraphContainer = new PIXI.Container(),
-              textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
-              },
-              epigraphText = new PIXI.BitmapText( card.content.epigraph, textStyle );
+          var cardTypeset = card.content.typeset,
+              typesetRows = displayCard.info.cardTypeset.sections.rows = [];
 
-          // Inserção da epígrafe
-          epigraphContainer.addChild( epigraphText );
+          // Geração das primeiras fileiras
+          for( let i = 1; i <= 4; i++ ) typesetRows.push( displayCard.info.cardTypeset.addChild( new PIXI.Container() ) );
 
-          // Retorna contedor da epígrafe
-          return epigraphContainer;
+          // Primeira fileira
+          typesetRows[0].addChild(
+            // Raça
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'race' ) + ':',
+              text: m.displayTexts.getRace( cardTypeset.race )
+            } ),
+            // Ambiente
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'environment' ) + ':',
+              text: m.displayTexts.getEnvironment( cardTypeset.environment )
+            } )
+          );
+
+          // Segunda fileira
+          typesetRows[1].addChild(
+            // Tamanho
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'size' ) + ':',
+              text: m.displayTexts.getSize( cardTypeset.size )
+            } ),
+            // Contagem de peso
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getMisc( 'weightScore' ) + ':',
+              text: card.weightScore.toString()
+            } )
+          );
+
+          // Terceira fileira
+          typesetRows[2].addChild(
+            // Atuação
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'role' ) + ':',
+              text: m.displayTexts.getRoleName( cardTypeset.role.name ),
+              icon: { super: 'roleTypes', sub: cardTypeset.role.type, hoverText: m.displayTexts.getRoleType( cardTypeset.role.type ) }
+            } ),
+            // Mãos
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getMisc( 'hands' ) + ':',
+              text: card.hands.available.toString()
+            } )
+          );
+
+          // Quarta fileira
+          typesetRows[3].addChild(
+            // Experiência
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'experience' ) + ':',
+              text: m.displayTexts.getExperienceStatus( cardTypeset.experience.status ),
+              icon: { super: 'experienceLevels', sub: cardTypeset.experience.level, hoverText: m.displayTexts.getExperienceLevel( cardTypeset.experience.level ) }
+            } ),
+            // Raridade
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
+              text: m.displayTexts.getRarity( cardTypeset.rarity )
+            } )
+          );
+
+          // Posicionamento das seções posteriores das fileiras atuais
+          setLatterSectionsPosition( typesetRows );
+
+          // Monta seção de vinculados
+          typesetRows.push( displayCard.info.cardTypeset.addChild( buildAttachmentsSection() ) );
         }
 
-        // Monta seção sobre ilustrador da carta a ser exibida
-        function buildArtistInfo() {
+        // Monta seções da tipagem para equipamentos
+        function buildEquipmentTypeset() {
           // Identificadores
-          var artistContainer = new PIXI.Container(),
-              textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
-              },
-              artistText = new PIXI.BitmapText( `Imagem feita por ${ m.data.getImageArtist( card.content.image ) }`, textStyle );
+          var cardTypeset = card.content.typeset,
+              typesetRows = displayCard.info.cardTypeset.sections.rows = [];
 
-          // Inserção do texto sobre artista da imagem
-          artistContainer.addChild( artistText );
+          // Geração das primeiras fileiras
+          for( let i = 1; i <= 3; i++ ) typesetRows.push( displayCard.info.cardTypeset.addChild( new PIXI.Container() ) );
 
-          // Retorna contedor do artista
-          return artistContainer;
+          // Primeira fileira
+          typesetRows[0].addChild(
+            // Equipagem
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'equipage' ) + ':',
+              text: m.displayTexts.getEquipage( cardTypeset.equipage )
+            } ),
+            // Ambiente
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'environment' ) + ':',
+              text: m.displayTexts.getEnvironment( cardTypeset.environment )
+            } )
+          );
+
+          // Segunda fileira
+          typesetRows[1].addChild(
+            // Tamanho
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'size' ) + ':',
+              text: m.displayTexts.getSize( cardTypeset.size )
+            } ),
+            // Peso
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'weight' ) + ':',
+              text: m.displayTexts.getWeight( cardTypeset.weight )
+            } )
+          );
+
+          // Terceira fileira
+          typesetRows[2].addChild(
+            // Posição
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'status' ) + ':',
+              text: m.displayTexts.getStatus( cardTypeset.status )
+            } ),
+            // Raridade
+            buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
+              text: m.displayTexts.getRarity( cardTypeset.rarity )
+            } )
+          );
+
+          // Para armas e apetrechos, adiciona fileira adicional
+          if( [ m.Weapon, m.Implement ].some( constructor => card instanceof constructor ) ) {
+            // Adição da nova fileira
+            typesetRows.splice( 2, 0, displayCard.info.cardTypeset.addChild( new PIXI.Container() ) );
+
+            // Definição da primeira seção
+            let firstSection = card instanceof m.Weapon ?
+              // Atuação
+              buildSingleComponentSection( {
+                caption: m.displayTexts.getTypeset( 'role' ) + ':',
+                text: m.displayTexts.getWeapon( cardTypeset.role.name ),
+                icon: { super: 'roleTypes', sub: cardTypeset.role.type, hoverText: m.displayTexts.getRoleType( cardTypeset.role.type ) }
+              } ) :
+              // Uso
+              buildSingleComponentSection( {
+                caption: m.displayTexts.getTypeset( 'usage' ) + ':',
+                text: m.displayTexts.getUsage( cardTypeset.usage )
+              } );
+
+            // Inserção dos componentes da fileira
+            typesetRows[2].addChild(
+              // Primeira seção
+              firstSection,
+              // Empunhadura
+              buildSingleComponentSection( {
+                caption: m.displayTexts.getTypeset( 'wielding' ) + ':',
+                text: m.displayTexts.getWielding( cardTypeset.wielding )
+              } )
+            );
+          }
+
+          // Posicionamento das seções posteriores das fileiras atuais
+          setLatterSectionsPosition( typesetRows );
+
+          // Caso equipamento não seja um apetrecho, monta sua seção de vinculados
+          if( !( card instanceof m.Implement ) ) typesetRows.push( displayCard.info.cardTypeset.addChild( buildAttachmentsSection() ) );
         }
 
-        // Monta seções do comando
-        function buildCommandSection( commander ) {
-          // Identificadores
-          var scopes = commander.content.stats.command.scopes,
-              creatures = commander.deck.cards.creatures,
-              commandSections = displayCard.info.cardCommand.sections;
-
-          // Seção dos tipos primitivos
-          commandSections.primitiveType = displayCard.info.cardCommand.addChild( buildSection( {
-            caption: 'Tipo Primitivo:',
-            sections: { creature: null, equipment: null, magic: null },
-            sectionsFilter: ( name ) => scopes[ name ].max > 0,
-            iconsKey: 'primitiveTypes',
-            textsCallback: ( name ) => commander.deck.cards[ name + 's' ].length.toString()
-          } ) );
-
-          /// Definição dos textos suspensos
-          for( let i = 0; i < commandSections.primitiveType.names.length; i++ ) {
-            let name = commandSections.primitiveType.names[i],
-                icon = commandSections.primitiveType.icons[i],
-                text = commandSections.primitiveType.texts[i];
-
-            // Do ícone alvo
-            icon.hoverText = m.displayTexts.getPrimitiveType( name );
-
-            // Do texto alvo
-            text.hoverText = getTextsHoverText( scopes[ name ] );
-          }
-
-          // Seção da raça
-          commandSections.race = displayCard.info.cardCommand.addChild( buildSection( {
-            caption: 'Raça:',
-            sections: scopes.race,
-            sectionsFilter: ( name ) => scopes.race[ name ].max > 0,
-            iconsKey: 'races',
-            textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.race == name ).length.toString()
-          } ) );
-
-          /// Definição dos textos suspensos
-          for( let i = 0; i < commandSections.race.names.length; i++ ) {
-            let name = commandSections.race.names[i],
-                icon = commandSections.race.icons[i],
-                text = commandSections.race.texts[i];
-
-            // Do ícone alvo
-            icon.hoverText = m.displayTexts.getRace( name );
-
-            // Do texto alvo
-            text.hoverText = getTextsHoverText( scopes.race[ name ] );
-          }
-
-          /// Adição das junções
-          if( scopes.joins.race.max > 0 ) {
-            // Montagem da seção renderizável
-            buildSection( {
-              insertInto: { section: commandSections.race, position: commandSections.race.containers.length },
-              sections: { joins: null },
-              iconsKey: 'misc',
-              textsCallback: () => Math.max( ( commandSections.race.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
-            } );
-
-            // Captura do índice das junções
-            let joinsIndex = commandSections.race.names.indexOf( 'joins' );
-
-            // Definição dos textos suspensos
-
-            /// Do ícone
-            commandSections.race.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
-
-            /// Do texto
-            commandSections.race.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins.race );
-          }
-
-          // Seção do tipo de cargo
-          commandSections.roleType = displayCard.info.cardCommand.addChild( buildSection( {
-            caption: 'Tipo de Cargo:',
-            sections: scopes.role.type,
-            sectionsFilter: ( name ) => scopes.role.type[ name ].max > 0,
-            iconsKey: 'roleTypes',
-            textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.role.type == name ).length.toString()
-          } ) );
-
-          /// Definição dos textos suspensos
-          for( let i = 0; i < commandSections.roleType.names.length; i++ ) {
-            let name = commandSections.roleType.names[i],
-                icon = commandSections.roleType.icons[i],
-                text = commandSections.roleType.texts[i];
-
-            // Do ícone alvo
-            icon.hoverText = m.displayTexts.getRoleType( name );
-
-            // Do texto alvo
-            text.hoverText = getTextsHoverText( scopes.role.type[ name ] );
-          }
-
-          /// Adição das junções
-          if( scopes.joins[ 'role.type' ].max > 0 ) {
-            // Montagem da seção renderizável
-            buildSection( {
-              insertInto: { section: commandSections.roleType, position: commandSections.roleType.containers.length },
-              sections: { joins: null },
-              iconsKey: 'misc',
-              textsCallback: () => Math.max( ( commandSections.roleType.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
-            } );
-
-            // Captura do índice das junções
-            let joinsIndex = commandSections.roleType.names.indexOf( 'joins' );
-
-            // Definição dos textos suspensos
-
-            /// Do ícone
-            commandSections.roleType.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
-
-            /// Do texto
-            commandSections.roleType.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins[ 'role.type' ] );
-          }
-
-          // Seção do nível de experiência
-          commandSections.experienceLevel = displayCard.info.cardCommand.addChild( buildSection( {
-            caption: 'Nível de Experiência:',
-            sections: scopes.experience.level,
-            sectionsFilter: ( name ) => scopes.experience.level[ name ].max > 0,
-            iconsKey: 'experienceLevels',
-            textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.experience.level == name ).length.toString()
-          } ) );
-
-          /// Definição dos textos suspensos
-          for( let i = 0; i < commandSections.experienceLevel.names.length; i++ ) {
-            let name = commandSections.experienceLevel.names[i],
-                icon = commandSections.experienceLevel.icons[i],
-                text = commandSections.experienceLevel.texts[i];
-
-            // Do ícone alvo
-            icon.hoverText = m.displayTexts.getExperienceLevel( name );
-
-            // Do texto alvo
-            text.hoverText = getTextsHoverText( scopes.experience.level[ name ] );
-          }
-
-          /// Adição das junções
-          if( scopes.joins[ 'experience.level' ].max > 0 ) {
-            // Montagem da seção renderizável
-            buildSection( {
-              insertInto: { section: commandSections.experienceLevel, position: commandSections.experienceLevel.containers.length },
-              sections: { joins: null },
-              iconsKey: 'misc',
-              textsCallback: () => Math.max( ( commandSections.experienceLevel.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
-            } );
-
-            // Captura do índice das junções
-            let joinsIndex = commandSections.experienceLevel.names.indexOf( 'joins' );
-
-            // Definição dos textos suspensos
-
-            /// Do ícone
-            commandSections.experienceLevel.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
-
-            /// Do texto
-            commandSections.experienceLevel.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins[ 'experience.level' ] );
-          }
-
-          // Retorna texto suspenso de texto do escopo passado
-          function getTextsHoverText( scope ) {
-            return `Mínimo: ${ scope.min.toString() }\n` +
-                   `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }`;
-          }
-        }
-
-        // Monta seções de estatísticas da carta para humanoides
-        function buildHumanoidSection() {
+        // Monta seções de estatísticas para humanoides
+        function buildHumanoidStats() {
           // Identificadores
           var cardStats = card.content.stats,
               [ cardAttributes, cardFighting, cardChanneling ] = [ cardStats.attributes, cardStats.combativeness.fighting, cardStats.combativeness.channeling ],
@@ -561,8 +539,8 @@ Object.defineProperties( GameFrame, {
           // Atributos
 
           /// Montagem da seção renderizável
-          cardStatsSections.attributes = displayCard.info.cardStats.addChild( buildSection( {
-            caption: 'Atributos:',
+          cardStatsSections.attributes = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+            caption: m.displayTexts.getStat( 'attributes' ) + ':',
             sections: cardAttributes.current,
             iconsKey: 'attributes',
             textsCallback: ( name ) => cardAttributes.current[ name ].toString()
@@ -584,8 +562,8 @@ Object.defineProperties( GameFrame, {
           // Luta
           if( cardFighting ) {
             // Montagem da seção renderizável
-            cardStatsSections.fighting = displayCard.info.cardStats.addChild( buildSection( {
-              caption: 'Luta:',
+            cardStatsSections.fighting = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+              caption: m.displayTexts.getStat( 'fighting' ) + ':',
               sections: cardFighting.weapons,
               iconsKey: 'weapons',
               textsCallback: ( name ) => cardFighting.weapons[ name ].skill.toString()
@@ -608,8 +586,8 @@ Object.defineProperties( GameFrame, {
           // Canalização
           if( cardChanneling ) {
             // Montagem da seção renderizável
-            cardStatsSections.channeling = displayCard.info.cardStats.addChild( buildSection( {
-              caption: 'Canalização:',
+            cardStatsSections.channeling = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+              caption: m.displayTexts.getStat( 'channeling' ) + ':',
               sections: cardChanneling.paths,
               sectionsFilter: ( name ) => cardChanneling.paths[ name ].skill,
               iconsKey: 'paths',
@@ -657,8 +635,8 @@ Object.defineProperties( GameFrame, {
             if( Object.values( displayResistances ).every( resistance => !resistance ) ) break humanoidResistances;
 
             // Montagem da seção renderizável
-            cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildSection( {
-              caption: 'Resistências:',
+            cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+              caption: m.displayTexts.getStat( 'resistances' ) + ':',
               sections: displayResistances,
               sectionsFilter: ( name ) => displayResistances[ name ],
               iconsKey: 'damages',
@@ -680,8 +658,8 @@ Object.defineProperties( GameFrame, {
           }
         }
 
-        // Monta seções de estatísticas da carta para armas
-        function buildWeaponSection() {
+        // Monta seções de estatísticas para armas
+        function buildWeaponStats() {
           // Identificadores
           var cardEffectivity = card.content.stats.effectivity,
               [ cardAttacks, cardDefenses ] = [ cardEffectivity.current.attacks, cardEffectivity.current.defenses ],
@@ -691,7 +669,7 @@ Object.defineProperties( GameFrame, {
           // Ataques
           cardAttacks.forEach( function ( attack, index ) {
             // Montagem de estatísticas gerais da seção renderizável
-            attacksArray.push( displayCard.info.cardStats.addChild( buildSection( {
+            attacksArray.push( displayCard.info.cardStats.addChild( buildMultiComponentSection( {
               caption: m.displayTexts.getAttack( attack.name ) + ':',
               sections: attack,
               sectionsFilter: ( name ) => ![ 'name', 'damage' ].includes( name ),
@@ -703,7 +681,7 @@ Object.defineProperties( GameFrame, {
             let attackSection = attacksArray[ index ];
 
             // Montagem das estatísticas de dano da seção renderizável
-            buildSection( {
+            buildMultiComponentSection( {
               insertInto: { section: attackSection, position: 1 },
               sections: attack.damage,
               iconsKey: 'damages',
@@ -738,7 +716,7 @@ Object.defineProperties( GameFrame, {
           // Defesas
           cardDefenses.forEach( function ( defense, index ) {
             // Montagem da seção renderizável
-            defensesArray.push( displayCard.info.cardStats.addChild( buildSection( {
+            defensesArray.push( displayCard.info.cardStats.addChild( buildMultiComponentSection( {
               caption: m.displayTexts.getDefense( defense.name ) + ':',
               sections: defense,
               sectionsFilter: ( name ) => name != 'name',
@@ -764,8 +742,8 @@ Object.defineProperties( GameFrame, {
           } );
         }
 
-        // Monta seções de estatísticas da carta para trajes
-        function buildGarmentSection() {
+        // Monta seções de estatísticas para trajes
+        function buildGarmentStats() {
           // Identificadores
           var cardEffectivity = card.content.stats.effectivity,
               [ cardCoverage, cardResistances ] = [ cardEffectivity.current.coverage, cardEffectivity.current.resistances ],
@@ -774,8 +752,8 @@ Object.defineProperties( GameFrame, {
           // Cobertura
 
           /// Montagem da seção renderizável
-          cardStatsSections.coverage = displayCard.info.cardStats.addChild( buildSection( {
-            caption: 'Cobertura:',
+          cardStatsSections.coverage = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+            caption: m.displayTexts.getStat( 'coverage' ) + ':',
             sections: { coverage: null },
             iconsKey: 'stats',
             textsCallback: () => cardCoverage.toString()
@@ -797,8 +775,8 @@ Object.defineProperties( GameFrame, {
           // Resistências
 
           /// Montagem da seção renderizável
-          cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildSection( {
-            caption: 'Resistências:',
+          cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+            caption: m.displayTexts.getStat( 'resistances' ) + ':',
             sections: cardResistances,
             sectionsFilter: ( name ) => cardResistances[ name ] > 0,
             iconsKey: 'damages',
@@ -819,95 +797,405 @@ Object.defineProperties( GameFrame, {
           }
         }
 
-        // Monta uma seção padrão da carta a ser exibida
-        function buildSection( config ) {
+        // Monta seções do comando
+        function buildCommandSections( commander ) {
+          // Identificadores
+          var scopes = commander.content.stats.command.scopes,
+              creatures = commander.deck.cards.creatures,
+              commandSections = displayCard.info.cardCommand.sections;
+
+          // Seção dos tipos primitivos
+          commandSections.primitiveType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+            caption: m.displayTexts.getMisc( 'primitiveType' ) + ':',
+            sections: { creature: null, equipment: null, magic: null },
+            sectionsFilter: ( name ) => scopes[ name ].max > 0,
+            iconsKey: 'primitiveTypes',
+            textsCallback: ( name ) => commander.deck.cards[ name + 's' ].length.toString()
+          } ) );
+
+          /// Definição dos textos suspensos
+          for( let i = 0; i < commandSections.primitiveType.names.length; i++ ) {
+            let name = commandSections.primitiveType.names[i],
+                icon = commandSections.primitiveType.icons[i],
+                text = commandSections.primitiveType.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getPrimitiveType( name );
+
+            // Do texto alvo
+            text.hoverText = getTextsHoverText( scopes[ name ] );
+          }
+
+          // Seção da raça
+          commandSections.race = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+            caption: m.displayTexts.getTypeset( 'race' ) + ':',
+            sections: scopes.race,
+            sectionsFilter: ( name ) => scopes.race[ name ].max > 0,
+            iconsKey: 'races',
+            textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.race == name ).length.toString()
+          } ) );
+
+          /// Definição dos textos suspensos
+          for( let i = 0; i < commandSections.race.names.length; i++ ) {
+            let name = commandSections.race.names[i],
+                icon = commandSections.race.icons[i],
+                text = commandSections.race.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getRace( name );
+
+            // Do texto alvo
+            text.hoverText = getTextsHoverText( scopes.race[ name ] );
+          }
+
+          /// Adição das junções
+          if( scopes.joins.race.max > 0 ) {
+            // Montagem da seção renderizável
+            buildMultiComponentSection( {
+              insertInto: { section: commandSections.race, position: commandSections.race.containers.length },
+              sections: { joins: null },
+              iconsKey: 'misc',
+              textsCallback: () => Math.max( ( commandSections.race.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
+            } );
+
+            // Captura do índice das junções
+            let joinsIndex = commandSections.race.names.indexOf( 'joins' );
+
+            // Definição dos textos suspensos
+
+            /// Do ícone
+            commandSections.race.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
+
+            /// Do texto
+            commandSections.race.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins.race );
+          }
+
+          // Seção do tipo de atuação
+          commandSections.roleType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+            caption: m.displayTexts.getTypeset( 'roleType' ) + ':',
+            sections: scopes.role.type,
+            sectionsFilter: ( name ) => scopes.role.type[ name ].max > 0,
+            iconsKey: 'roleTypes',
+            textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.role.type == name ).length.toString()
+          } ) );
+
+          /// Definição dos textos suspensos
+          for( let i = 0; i < commandSections.roleType.names.length; i++ ) {
+            let name = commandSections.roleType.names[i],
+                icon = commandSections.roleType.icons[i],
+                text = commandSections.roleType.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getRoleType( name );
+
+            // Do texto alvo
+            text.hoverText = getTextsHoverText( scopes.role.type[ name ] );
+          }
+
+          /// Adição das junções
+          if( scopes.joins[ 'role.type' ].max > 0 ) {
+            // Montagem da seção renderizável
+            buildMultiComponentSection( {
+              insertInto: { section: commandSections.roleType, position: commandSections.roleType.containers.length },
+              sections: { joins: null },
+              iconsKey: 'misc',
+              textsCallback: () => Math.max( ( commandSections.roleType.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
+            } );
+
+            // Captura do índice das junções
+            let joinsIndex = commandSections.roleType.names.indexOf( 'joins' );
+
+            // Definição dos textos suspensos
+
+            /// Do ícone
+            commandSections.roleType.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
+
+            /// Do texto
+            commandSections.roleType.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins[ 'role.type' ] );
+          }
+
+          // Seção do nível de experiência
+          commandSections.experienceLevel = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+            caption: m.displayTexts.getTypeset( 'experienceLevel' ) + ':',
+            sections: scopes.experience.level,
+            sectionsFilter: ( name ) => scopes.experience.level[ name ].max > 0,
+            iconsKey: 'experienceLevels',
+            textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.experience.level == name ).length.toString()
+          } ) );
+
+          /// Definição dos textos suspensos
+          for( let i = 0; i < commandSections.experienceLevel.names.length; i++ ) {
+            let name = commandSections.experienceLevel.names[i],
+                icon = commandSections.experienceLevel.icons[i],
+                text = commandSections.experienceLevel.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getExperienceLevel( name );
+
+            // Do texto alvo
+            text.hoverText = getTextsHoverText( scopes.experience.level[ name ] );
+          }
+
+          /// Adição das junções
+          if( scopes.joins[ 'experience.level' ].max > 0 ) {
+            // Montagem da seção renderizável
+            buildMultiComponentSection( {
+              insertInto: { section: commandSections.experienceLevel, position: commandSections.experienceLevel.containers.length },
+              sections: { joins: null },
+              iconsKey: 'misc',
+              textsCallback: () => Math.max( ( commandSections.experienceLevel.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
+            } );
+
+            // Captura do índice das junções
+            let joinsIndex = commandSections.experienceLevel.names.indexOf( 'joins' );
+
+            // Definição dos textos suspensos
+
+            /// Do ícone
+            commandSections.experienceLevel.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
+
+            /// Do texto
+            commandSections.experienceLevel.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins[ 'experience.level' ] );
+          }
+
+          // Retorna texto suspenso de texto do escopo passado
+          function getTextsHoverText( scope ) {
+            return `Mínimo: ${ scope.min.toString() }\n` +
+                   `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }`;
+          }
+        }
+
+        // Monta epígrafe da carta a ser exibida
+        function buildEpigraph() {
+          // Identificadores
+          var epigraphContainer = new PIXI.Container(),
+              textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
+              },
+              epigraphText = new PIXI.BitmapText( card.content.epigraph, textStyle );
+
+          // Inserção da epígrafe
+          epigraphContainer.addChild( epigraphText );
+
+          // Retorna contedor da epígrafe
+          return epigraphContainer;
+        }
+
+        // Monta seção sobre ilustrador da carta a ser exibida
+        function buildArtistInfo() {
+          // Identificadores
+          var artistContainer = new PIXI.Container(),
+              textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
+              },
+              artistText = new PIXI.BitmapText( `Imagem feita por ${ m.data.getImageArtist( card.content.image ) }`, textStyle );
+
+          // Inserção do texto sobre artista da imagem
+          artistContainer.addChild( artistText );
+
+          // Retorna contedor do artista
+          return artistContainer;
+        }
+
+        // Monta seção de uma legenda e um componente
+        function buildSingleComponentSection( config ) {
           // Identificadores
           var sectionContainer = new PIXI.Container(),
               textStyle = {
                 fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
               },
-              sectionsCaption = !config.insertInto ? new PIXI.BitmapText( config.caption, textStyle ) : config.insertInto.section.caption,
-              sectionNames = !config.sectionsFilter ? Object.keys( config.sections ) : Object.keys( config.sections ).filter( config.sectionsFilter ),
-              sectionContainers = sectionNames.map( name => new PIXI.Container() ),
-              sectionIcons = sectionNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.iconsKey ][ name ] ] ) ),
-              sectionTexts = sectionNames.map( name => new PIXI.BitmapText( config.textsCallback( name ), textStyle ) ),
+              sectionCaption = new PIXI.BitmapText( config.caption, textStyle ),
+              sectionText = new PIXI.BitmapText( config.text, textStyle ),
+              sectionIcon = config.icon ? new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.icon.super ][ config.icon.sub ] ] ) : null,
+              marginX = 5;
+
+          // Inserção dos elementos
+
+          /// Legenda e texto
+          sectionContainer.addChild( sectionCaption, sectionText );
+
+          /// Ícone
+          if( sectionIcon ) sectionContainer.addChild( sectionIcon );
+
+          // Redimensionamento do ícone
+          sectionIcon?.scale.set( .18 );
+
+          // Posicionamento dos elementos
+
+          /// Texto
+          sectionText.position.set( sectionCaption.x + sectionCaption.width + marginX, sectionContainer.height * .5 - sectionText.height * .5 );
+
+          /// Ícone
+          sectionIcon?.position.set( sectionText.x + sectionText.width + marginX, sectionContainer.height * .5 - sectionIcon.height * .5 );
+
+          // Definição do texto suspenso do ícone
+          if( sectionIcon ) sectionIcon.hoverText = config.icon.hoverText || '';
+
+          // Retorna contedor da seção
+          return sectionContainer;
+        }
+
+        // Monta seção de uma legenda e múltiplos componentes
+        function buildMultiComponentSection( config ) {
+          // Identificadores
+          var sectionContainer = new PIXI.Container(),
+              textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
+              },
+              sectionCaption = !config.insertInto ? new PIXI.BitmapText( config.caption, textStyle ) : config.insertInto.section.caption,
+              componentNames = !config.sectionsFilter ? Object.keys( config.sections ) : Object.keys( config.sections ).filter( config.sectionsFilter ),
+              componentContainers = componentNames.map( () => new PIXI.Container() ),
+              componentIcons = componentNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.iconsKey ][ name ] ] ) ),
+              componentTexts = componentNames.map( name => new PIXI.BitmapText( config.textsCallback( name ), textStyle ) ),
               marginX = 10;
 
           // Inserção da legenda
-          if( !config.insertInto ) sectionContainer.addChild( sectionsCaption );
+          if( !config.insertInto ) sectionContainer.addChild( sectionCaption );
 
-          // Iteração por contedores da seção
-          for( let i = 0; i < sectionContainers.length; i++ ) {
-            // Captura último contedor de seção
-            let previousContainer = sectionContainers[ i - 1 ];
+          // Iteração por contedores de componentes
+          for( let i = 0; i < componentContainers.length; i++ ) {
+            // Captura último contedor
+            let previousContainer = componentContainers[ i - 1 ];
 
             // Inserção dos elementos
 
-            /// Seção em seu contedor
-            sectionContainers[i].addChild( sectionTexts[i], sectionIcons[i] );
+            /// Componente em seu contedor
+            componentContainers[i].addChild( componentTexts[i], componentIcons[i] );
 
-            /// Contedor da seção no contedor de seções
-            sectionContainer.addChild( sectionContainers[i] );
+            /// Contedor do componente no contedor da seção
+            sectionContainer.addChild( componentContainers[i] );
 
-            // Redimensionamento do ícone da seção
-            sectionIcons[i].scale.set( .18 );
+            // Redimensionamento do ícone do componente
+            componentIcons[i].scale.set( .18 );
 
-            // Posicionamento dos elementos
+            // Posicionamento do componente
 
             /// Ícone
-            sectionIcons[i].position.set( 0, sectionContainers[i].height * .5 - sectionIcons[i].height * .5 );
+            componentIcons[i].position.set( 0, componentContainers[i].height * .5 - componentIcons[i].height * .5 );
 
             /// Texto
-            sectionTexts[i].position.set( sectionIcons[i].width + 4, sectionContainers[i].height * .5 - sectionTexts[i].height * .5 );
+            componentTexts[i].position.set( componentIcons[i].width + 4, componentContainers[i].height * .5 - componentTexts[i].height * .5 );
 
-            /// Contedor da seção
+            /// Contedor
             isFieldFrame ?
-              sectionContainers[i].position.set(
+              componentContainers[i].position.set(
                 previousContainer ? previousContainer.position.x + previousContainer.width + marginX : 0,
-                sectionsCaption.height + 2
+                sectionCaption.y + sectionCaption.height + 2
               ) :
-              sectionContainers[i].position.x =
+              componentContainers[i].position.x =
                 previousContainer ? previousContainer.position.x + previousContainer.width + marginX :
-                !config.insertInto ? sectionsCaption.width + marginX : 0;
+                !config.insertInto ? sectionCaption.x + sectionCaption.width + marginX : 0;
           }
 
-          // Captura informações das seções em seu contedor
-          [ sectionContainer.caption, sectionContainer.names ] = [ sectionsCaption, sectionNames ],
-          [ sectionContainer.containers, sectionContainer.icons, sectionContainer.texts ] = [ sectionContainers, sectionIcons, sectionTexts ];
+          // Armazena na seção informações de seus componentes
+          [ sectionContainer.caption, sectionContainer.names ] = [ sectionCaption, componentNames ],
+          [ sectionContainer.containers, sectionContainer.icons, sectionContainer.texts ] = [ componentContainers, componentIcons, componentTexts ];
 
-          // Se aplicável, inseri seção em uma superseção
+          // Se aplicável, ajusta posicionamento de componente inserido após montagem da seção
           if( config.insertInto ) {
-            let [ superSection, position ] = [ config.insertInto.section, config.insertInto.position ],
-                previousContainer = superSection.containers[ position - 1 ],
-                nextContainer = superSection.containers[ position ];
+            let [ section, position ] = [ config.insertInto.section, config.insertInto.position ],
+                previousContainer = section.containers[ position - 1 ],
+                nextContainer = section.containers[ position ];
 
-            // Inserção da subseção na superseção
-            superSection.addChildAt( sectionContainer, position );
+            // Inserção do novo componente na seção
+            section.addChildAt( sectionContainer, position );
 
-            // Inserção das propriedades da subseção nas propriedades da superseção
-            for( let property of [ 'names', 'containers', 'icons', 'texts' ] ) superSection[ property ].splice( position, 0, ...sectionContainer[ property ] );
+            // Inserção das propriedades do novo componente nas propriedades da seção
+            for( let property of [ 'names', 'containers', 'icons', 'texts' ] ) section[ property ].splice( position, 0, ...sectionContainer[ property ] );
 
-            // Ajustes de posicionamento dos contedores da superseção
+            // Ajustes de posicionamento dos componentes da seção
 
-            /// Posicionamento da subseção
+            /// Posicionamento do novo componente
             sectionContainer.position.x =
               previousContainer ? previousContainer.x + previousContainer.width + marginX :
-              !isFieldFrame ? superSection.caption.width + marginX : 0;
+              !isFieldFrame ? section.caption.x + section.caption.width + marginX : 0;
 
-            /// Posicionamento das seções após subseção
+            /// Posicionamento dos componentes após o novo
             if( nextContainer ) {
-              for( let i = superSection.containers.indexOf( nextContainer ), previousContainer = sectionContainer; i < superSection.containers.length; i++ ) {
-                // Posiciona contedor alvo
-                superSection.containers[i].x = previousContainer.x + previousContainer.width + marginX;
+              for( let i = section.containers.indexOf( nextContainer ), previousContainer = sectionContainer; i < section.containers.length; i++ ) {
+                // Posiciona componente alvo
+                section.containers[i].x = previousContainer.x + previousContainer.width + marginX;
 
-                // Atualiza contedor anterior ao próximo a ser o alvo
-                previousContainer = superSection.containers[i];
+                // Atualiza componente anterior ao próximo a ser o alvo
+                previousContainer = section.containers[i];
               }
             }
           }
 
           // Retorna contedor da seção
           return sectionContainer;
+        }
+
+        // Monta seção de vinculados da carta
+        function buildAttachmentsSection() {
+          // Identificadores
+          var attachmentsSection,
+              equipmentAttachments = { weapon: 0, garment: 0, implement: 0 },
+              magicAttachments = { magic: 0 },
+              attachmentsArray = Object.values( card.attachments ).flat().filter( attachment => attachment instanceof m.Card );
+
+          // Itera por vinculados da carta
+          for( let attachment of attachmentsArray ) {
+            // Incrementa contagem de equipamentos vinculados
+            if( attachment instanceof m.Equipment ) equipmentAttachments[ attachment.content.typeset.equipage ]++;
+          }
+
+          // Montagem da seção renderizável
+          attachmentsSection = buildMultiComponentSection( {
+            caption: m.displayTexts.getMisc( 'attachments' ) + ':',
+            sections: equipmentAttachments,
+            sectionsFilter: ( name ) => card.maxAttachments[name],
+            iconsKey: 'equipages',
+            textsCallback: ( name ) => equipmentAttachments[ name ].toString() + '/' + card.maxAttachments[ name ].toString()
+          } );
+
+          // Definição dos textos suspensos
+          for( let i = 0; i < attachmentsSection.names.length; i++ ) {
+            let name = attachmentsSection.names[i],
+                icon = attachmentsSection.icons[i],
+                text = attachmentsSection.texts[i];
+
+            // Do ícone alvo
+            icon.hoverText = m.displayTexts.getEquipage( name );
+
+            // Do texto alvo
+            text.hoverText = attachmentsArray.filter(
+              attachment => attachment.content.typeset.equipage == name
+            ).reduce( ( accumulator, current ) => accumulator += current.content.title + '\n', '' );
+          }
+
+          // Adição das magias
+
+          /// Montagem da seção renderizável
+          buildMultiComponentSection( {
+            insertInto: { section: attachmentsSection, position: attachmentsSection.containers.length },
+            sections: magicAttachments,
+            iconsKey: 'primitiveTypes',
+            textsCallback: ( name ) => magicAttachments[ name ].toString() + '/' + card.maxAttachments[ name ].toString()
+          } );
+
+          /// Captura do índice das magias
+          let magicIndex = attachmentsSection.names.indexOf( 'magic' );
+
+          /// Definição dos textos suspensos
+
+          //// Do ícone
+          attachmentsSection.icons[ magicIndex ].hoverText = m.displayTexts.getPrimitiveType( 'magic' );
+
+          // Retorna seção de vinculados
+          return attachmentsSection;
+        }
+
+        // Define posicionamento das seções posteriores em componentes com mais de uma seção por fileira
+        function setLatterSectionsPosition( rows ) {
+          // Define margem horizontal entre as seções
+          var marginX = isFieldFrame ? 20 : 60;
+
+          // Captura seção anterior de maior largura
+          var firstColumnWidth = rows.map( row => row.children[0].width ).reduce( ( accumulator, current ) => Math.max( accumulator, current ) );
+
+          // Define posicionamento das seções posteriores
+          rows.map( row => row.children[1] ).forEach( ( section ) => section.position.x = firstColumnWidth + marginX );
         }
       }
 
@@ -933,29 +1221,30 @@ Object.defineProperties( GameFrame, {
         return this;
       }
 
-      /// Alterna conteúdo visível na área de informações da moldura entre o de estatísticas da carta e o de nome passado no argumento
+      /// Alterna conteúdo visível na área de informações da moldura entre componente de nome passado no argumento e o primeiro do corpo da área de informações
       content.toggleVisibleComponent = function ( componentName ) {
         // Apenas executa função se em moldura existir uma carta
         if( !this.card ) return false;
 
         // Identificadores
-        var component = this.card.info[ componentName ],
+        var targetComponent = this.card.info[ componentName ],
+            firstComponent = this.card.info.bodyComponents[0],
             visibleComponent = this.card.info.bodyComponents.find( component => component.visible );
 
         // Validação
         if( m.gameWindow.developmentEnv ) {
-          m.oAssert( componentName != 'cardStats' );
+          m.oAssert( targetComponent != firstComponent );
           m.oAssert( this.card.info.bodyComponents.some( component => component.name == componentName ) );
         }
 
         // Encerra função caso componente alvo não contenha nenhuma seção
-        if( !Object.keys( component.sections ).length ) return false;
+        if( !Object.keys( targetComponent.sections ).length ) return false;
 
         // Se aplicável, omite componente atualmente visível caso não tenha relação com os alvos da troca de visibilidade
-        if( ![ componentName, 'cardStats' ].includes( visibleComponent.name ) ) visibleComponent.visible = false;
+        if( ![ targetComponent, firstComponent ].includes( visibleComponent ) ) visibleComponent.visible = false;
 
         // Troca visibilidade entre componente alvo e o de estatísticas da carta
-        [ component.visible, this.card.info.cardStats.visible ] = component.visible ? [ false, true ] : [ true, false ];
+        [ targetComponent.visible, firstComponent.visible ] = targetComponent.visible ? [ false, true ] : [ true, false ];
 
         // Retorna conteúdo da moldura
         return this;

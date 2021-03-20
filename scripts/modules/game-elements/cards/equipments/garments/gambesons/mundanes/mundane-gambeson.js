@@ -54,7 +54,7 @@ Object.defineProperties( MundaneGambeson, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Condição
+      /// Posição
       typeset.status = 'normal';
     }
   }

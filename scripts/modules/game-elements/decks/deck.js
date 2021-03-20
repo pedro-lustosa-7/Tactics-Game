@@ -46,7 +46,7 @@ Object.defineProperties( Deck, {
           m.oAssert( cards.every( card => card instanceof m.Card ) );
           m.oAssert( cards.every( card => !card.deck ) );
           m.oAssert( cards.every( card => !card.isEmbedded ) );
-          m.oAssert( cards.every( card => !card.attachments?.external.length ) );
+          m.oAssert( cards.every( card => !card.attachments.external.length ) );
         }
 
         // Encerra função caso cartas a serem adicionadas façam com que baralho ultrapasse seu tamanho máximo
@@ -61,11 +61,9 @@ Object.defineProperties( Deck, {
           card.deck = this;
 
           // Vincula baralho a vinculados e subvinculados embutidos de carta, se aplicável
-          if( card.attachments ) {
-            for( let attachment of card.attachments.embedded ) {
-              attachment.deck = this;
-              for( let subAttachment of attachment.attachments.embedded ) subAttachment.deck = this;
-            }
+          for( let attachment of card.attachments.embedded ) {
+            attachment.deck = this;
+            for( let subAttachment of attachment.attachments.embedded ) subAttachment.deck = this;
           }
         }
 
@@ -326,7 +324,7 @@ Object.defineProperties( Deck, {
               case 'race':
                 if( !validateScope( key ) ) return false;
                 break;
-              // Cargo e experiência
+              // Atuação e experiência
               case 'role':
               case 'experience':
                 for( let subKey in commandScopes[ key ] ) if( !validateScope( key, subKey ) ) return false;

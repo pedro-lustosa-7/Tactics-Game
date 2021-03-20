@@ -63,7 +63,7 @@ Object.defineProperties( Pavise, {
       /// Peso
       typeset.weight = 'heavy';
 
-      /// Condição
+      /// Posição
       typeset.status = 'normal';
 
       /// Empunhadura

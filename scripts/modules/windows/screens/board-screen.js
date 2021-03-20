@@ -272,7 +272,7 @@ function changeActiveFrameInfoComponent( event ) {
       componentName =
         event.ctrlKey && event.altKey ? 'cardFlavor' :
         event.ctrlKey ? 'cardCommand' :
-        event.altKey ? 'cardEffects' : 'cardTypeset';
+        event.altKey ? 'cardEffects' : 'cardStats';
 
   // Alteração do componente visível na área de informações
   activeFrame.content.toggleVisibleComponent( componentName );

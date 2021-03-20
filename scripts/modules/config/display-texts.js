@@ -28,11 +28,54 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
+  // Para tipagens
+  getTypeset: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'race':
+          return 'Raça';
+        case 'equipage':
+          return 'Equipagem';
+        case 'environment':
+          return 'Ambiente';
+        case 'size':
+          return 'Tamanho';
+        case 'weight':
+          return 'Peso';
+        case 'role':
+          return 'Atuação';
+        case 'roleType':
+          return 'Tipo de Atuação';
+        case 'experience':
+          return 'Experiência';
+        case 'experienceLevel':
+          return 'Nível de Experiência';
+        case 'status':
+          return 'Posição';
+        case 'wielding':
+          return 'Empunhadura';
+        case 'usage':
+          return 'Uso';
+        case 'rarity':
+          return 'Raridade';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
   // Para estatísticas diversas
   getStat: {
     value: function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
+        case 'attributes':
+          return 'Atributos';
+        case 'fighting':
+          return 'Luta';
+        case 'channeling':
+          return 'Canalização';
         case 'modifier':
           return 'Modificador';
         case 'penetration':
@@ -43,6 +86,8 @@ Object.defineProperties( displayTexts, {
           return 'Alcance';
         case 'coverage':
           return 'Cobertura';
+        case 'resistances':
+          return 'Resistências';
         default:
           return defaultFallback;
       }
@@ -97,7 +142,75 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
-  // Para nomes de cargo
+  // Para equipagens
+  getEquipage: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'weapon':
+          return 'Arma';
+        case 'garment':
+          return 'Traje';
+        case 'implement':
+          return 'Apetrecho';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para ambientes
+  getEnvironment: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'physical':
+          return 'Físico';
+        case 'astral':
+          return 'Astral';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para tamanhos
+  getSize: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case null:
+          return 'Nulo';
+        case 'small':
+          return 'Pequeno';
+        case 'medium':
+          return 'Médio';
+        case 'large':
+          return 'Grande';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para pesos
+  getWeight: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'light':
+          return 'Leve';
+        case 'medium':
+          return 'Médio';
+        case 'heavy':
+          return 'Pesado';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para nomes de atuação
   getRoleName: {
     value: function ( string ) {
       // Retorna texto equivalente a 'string'
@@ -132,17 +245,17 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
-  // Para tipos de cargo
+  // Para tipos de atuação
   getRoleType: {
     value: function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'melee':
-          return 'Combatente Próximo';
+          return 'Combate Próximo';
         case 'ranged':
-          return 'Combatente Distante';
+          return 'Combate Distante';
         case 'magical':
-          return 'Combatente Mágico';
+          return 'Combate Mágico';
         default:
           return defaultFallback;
       }
@@ -199,17 +312,72 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
-  // Para equipagens
-  getEquipage: {
+  // Para posições
+  getStatus: {
     value: function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
-        case 'weapon':
-          return 'Arma';
-        case 'garment':
-          return 'Traje';
-        case 'implement':
-          return 'Apetrecho';
+        case 'normal':
+          return 'Normal';
+        case 'masterpiece':
+          return 'Obra-Prima';
+        case 'magical':
+          return 'Mágico';
+        case 'artifact':
+          return 'Artefato';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para empunhaduras
+  getWielding: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'no-handed':
+          return 'Amanual';
+        case 'one-handed':
+          return 'Unimanual';
+        case 'two-handed':
+          return 'Bimanual';
+        case 'multi-handed':
+          return 'Multimanual';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para usos
+  getUsage: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'static':
+          return 'Estático';
+        case 'dynamic':
+          return 'Dinâmico';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para raridades
+  getRarity: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'common':
+          return 'Comum';
+        case 'uncommon':
+          return 'Incomum';
+        case 'rare':
+          return 'Raro';
+        case 'unique':
+          return 'Único';
         default:
           return defaultFallback;
       }
@@ -224,21 +392,21 @@ Object.defineProperties( displayTexts, {
         case 'unarmed':
           return 'Desarmado';
         case 'club':
-          return 'Clavas';
+          return 'Clava';
         case 'sword':
-          return 'Espadas';
+          return 'Espada';
         case 'axe':
-          return 'Machados';
+          return 'Machado';
         case 'spear':
-          return 'Lanças';
+          return 'Lança';
         case 'shield':
-          return 'Escudos';
+          return 'Escudo';
         case 'sling':
-          return 'Fundas';
+          return 'Funda';
         case 'bow':
-          return 'Arcos';
+          return 'Arco';
         case 'crossbow':
-          return 'Bestas';
+          return 'Besta';
         default:
           return defaultFallback;
       }
@@ -376,6 +544,14 @@ Object.defineProperties( displayTexts, {
     value: function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
+        case 'primitiveType':
+          return 'Tipo Primitivo';
+        case 'attachments':
+          return 'Vinculados';
+        case 'weightScore':
+          return 'Contagem de Peso';
+        case 'hands':
+          return 'Mãos';
         case 'joins':
           return 'Junções';
         default:

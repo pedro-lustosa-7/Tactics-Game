@@ -94,7 +94,7 @@ Object.defineProperties( Equipment, {
       /// Peso
       typeset.weight = '';
 
-      /// Condição
+      /// Posição
       typeset.status = '';
 
       // Atribuição de propriedades de 'content.stats'

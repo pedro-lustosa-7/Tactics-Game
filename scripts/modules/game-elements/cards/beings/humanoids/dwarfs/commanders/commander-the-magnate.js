@@ -20,7 +20,7 @@ export const CommanderTheMagnate = function ( config ) {
 
     // De comandante
 
-    /// Quantidade de criaturas
+    /// Criaturas
     command.setScope( 'creature', {
       min: 4, max: 12
     } );
@@ -37,7 +37,7 @@ export const CommanderTheMagnate = function ( config ) {
       elf: { max: 0 }
     } );
 
-    /// Tipos de cargo
+    /// Tipos de atuação
     command.setScope( 'role.type', {
       magical: { max: 3 }
     } );
