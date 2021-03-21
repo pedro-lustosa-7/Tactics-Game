@@ -351,4 +351,5 @@ export { fighting } from './modules/game-elements/mixins/card-stats/fighting.js'
 export { channeling } from './modules/game-elements/mixins/card-stats/channeling.js';
 
 ///// Extensões
-export { attacher } from './modules/game-elements/mixins/extensions/attacher.js';
+export { attachable } from './modules/game-elements/mixins/extensions/attachable.js';
+export { equipable } from './modules/game-elements/mixins/extensions/equipable.js';

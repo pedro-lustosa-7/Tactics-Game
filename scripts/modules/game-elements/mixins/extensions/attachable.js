@@ -4,10 +4,10 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const attacher = {};
+export const attachable = {};
 
 /// Propriedades iniciais
-Object.defineProperties( attacher, {
+Object.defineProperties( attachable, {
   // Vinculante do alvo
   attacher: {
     value: null, writable: true, numerable: true

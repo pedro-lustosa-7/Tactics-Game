@@ -33,6 +33,9 @@ export const Card = function ( config ) {
   /// Interatividade
   this.buttonMode = this.interactive = true;
 
+  /// Equipabilidade
+  if( [ 'weapon', 'garment', 'implement' ].some( equipage => this.maxAttachments[ equipage ] ) ) Object.oAssign( this, m.equipable );
+
   /// Inserção de elementos
   this.addChild( this.body.front );
 
@@ -97,7 +100,7 @@ Object.defineProperties( Card, {
       card.activity = 'unlinked';
 
       /// Vinculatividade
-      Object.oAssign( card, m.attacher );
+      Object.oAssign( card, m.attachable );
 
       /// Ativa carta
       card.activate = function ( target ) {
