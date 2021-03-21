@@ -76,6 +76,8 @@ Object.defineProperties( displayTexts, {
           return 'Luta';
         case 'channeling':
           return 'Canalização';
+        case 'effectivity':
+          return 'Efetividade';
         case 'modifier':
           return 'Modificador';
         case 'penetration':

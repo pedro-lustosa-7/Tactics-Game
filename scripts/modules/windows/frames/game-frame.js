@@ -541,7 +541,7 @@ Object.defineProperties( GameFrame, {
           /// Montagem da seção renderizável
           cardStatsSections.attributes = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
             caption: m.displayTexts.getStat( 'attributes' ) + ':',
-            sections: cardAttributes.current,
+            components: cardAttributes.current,
             iconsKey: 'attributes',
             textsCallback: ( name ) => cardAttributes.current[ name ].toString()
           } ) );
@@ -564,7 +564,7 @@ Object.defineProperties( GameFrame, {
             // Montagem da seção renderizável
             cardStatsSections.fighting = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
               caption: m.displayTexts.getStat( 'fighting' ) + ':',
-              sections: cardFighting.weapons,
+              components: cardFighting.weapons,
               iconsKey: 'weapons',
               textsCallback: ( name ) => cardFighting.weapons[ name ].skill.toString()
             } ) );
@@ -588,8 +588,8 @@ Object.defineProperties( GameFrame, {
             // Montagem da seção renderizável
             cardStatsSections.channeling = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
               caption: m.displayTexts.getStat( 'channeling' ) + ':',
-              sections: cardChanneling.paths,
-              sectionsFilter: ( name ) => cardChanneling.paths[ name ].skill,
+              components: cardChanneling.paths,
+              componentsFilter: ( name ) => cardChanneling.paths[ name ].skill,
               iconsKey: 'paths',
               textsCallback: ( name ) => cardChanneling.paths[ name ].skill.toString()
             } ) );
@@ -609,6 +609,81 @@ Object.defineProperties( GameFrame, {
 
               // Do texto alvo
               text.hoverText = `${ cardChanneling.mana.current[ name ] }/${ cardChanneling.mana.current.total[ name ] }`;
+            }
+          }
+
+          // Efetividade
+          humanoidEffectivity: {
+            // Iniciação da seção
+            let effectivitySection = cardStatsSections.effectivity = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+              caption: m.displayTexts.getStat( 'effectivity' ) + ':',
+              components: {},
+              iconsKey: '',
+              textsCallback: () => ''
+            } ) );
+
+            // Para armas
+            for( let rank of [ 'primary', 'secondary' ] ) {
+              let [ component, source ] = [ {}, cardEffectivity[ rank ].source ],
+                  sourceRole = source?.content.typeset.role?.name;
+
+              // Filtra apetrechos
+              if( source instanceof m.Implement ) continue;
+
+              // Define componente para mostrar habilidade desarmada caso não exista nenhuma arma na efetividade alvo
+              if( !source ) component.unarmed = cardFighting.weapons.unarmed.skill.toString()
+
+              // Do contrário, define componente para mostrar habilidade com arma da efetividade alvo
+              else component[ sourceRole ] = cardFighting.weapons[ sourceRole ].skill.toString();
+
+              // Monta componente
+              buildMultiComponentSection( {
+                insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                components: component,
+                iconsKey: 'weapons',
+                textsCallback: ( name ) => component[ name ]
+              } );
+
+              // Encerra iteração caso não haja uma arma na efetividade alvo
+              if( !source ) break;
+            }
+
+            // Para trajes
+            for( let rank of [ 'primary', 'secondary' ] ) {
+              let [ component, source ] = [ {}, card.garments[ rank ].source ];
+
+              // Encerra iteração caso não exista traje na posição alvo
+              if( !source ) break;
+
+              // Define componente para mostrar traje alvo
+              component[ source.content.typeset.equipage ] = '';
+
+              // Monta componente
+              buildMultiComponentSection( {
+                insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                components: component,
+                iconsKey: 'equipages',
+                textsCallback: ( name ) => component[ name ]
+              } );
+            }
+
+            // Para apetrechos
+            implementComponents: {
+              // Captura apetrechos em uso
+              let inUseImplements = Object.values( card.attachments ).flat().filter( attachment => attachment instanceof m.Implement && attachment.isInUse );
+
+              // Itera por apetrechos em uso
+              for( let implement of inUseImplements ) {
+                let component = { implement: '' };
+
+                // Monta componente
+                buildMultiComponentSection( {
+                  insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                  components: component,
+                  iconsKey: 'equipages',
+                  textsCallback: ( name ) => component[ name ]
+                } );
+              }
             }
           }
 
@@ -637,8 +712,8 @@ Object.defineProperties( GameFrame, {
             // Montagem da seção renderizável
             cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
               caption: m.displayTexts.getStat( 'resistances' ) + ':',
-              sections: displayResistances,
-              sectionsFilter: ( name ) => displayResistances[ name ],
+              components: displayResistances,
+              componentsFilter: ( name ) => displayResistances[ name ],
               iconsKey: 'damages',
               textsCallback: ( name ) => displayResistances[ name ].toString()
             } ) );
@@ -653,7 +728,7 @@ Object.defineProperties( GameFrame, {
               icon.hoverText = m.displayTexts.getDamage( name );
 
               // Do texto alvo
-              text.hoverText = cardEffectivity.natural.base.resistances[ name ];
+              text.hoverText = cardEffectivity.natural.base.resistances[ name ].toString();
             }
           }
         }
@@ -671,8 +746,8 @@ Object.defineProperties( GameFrame, {
             // Montagem de estatísticas gerais da seção renderizável
             attacksArray.push( displayCard.info.cardStats.addChild( buildMultiComponentSection( {
               caption: m.displayTexts.getAttack( attack.name ) + ':',
-              sections: attack,
-              sectionsFilter: ( name ) => ![ 'name', 'damage' ].includes( name ),
+              components: attack,
+              componentsFilter: ( name ) => ![ 'name', 'damage' ].includes( name ),
               iconsKey: 'stats',
               textsCallback: ( name ) => attack[ name ].toString()
             } ) ) );
@@ -683,7 +758,7 @@ Object.defineProperties( GameFrame, {
             // Montagem das estatísticas de dano da seção renderizável
             buildMultiComponentSection( {
               insertInto: { section: attackSection, position: 1 },
-              sections: attack.damage,
+              components: attack.damage,
               iconsKey: 'damages',
               textsCallback: ( name ) => attack.damage[ name ].toString()
             } );
@@ -718,8 +793,8 @@ Object.defineProperties( GameFrame, {
             // Montagem da seção renderizável
             defensesArray.push( displayCard.info.cardStats.addChild( buildMultiComponentSection( {
               caption: m.displayTexts.getDefense( defense.name ) + ':',
-              sections: defense,
-              sectionsFilter: ( name ) => name != 'name',
+              components: defense,
+              componentsFilter: ( name ) => name != 'name',
               iconsKey: 'stats',
               textsCallback: ( name ) => defense[ name ].toString()
             } ) ) );
@@ -754,7 +829,7 @@ Object.defineProperties( GameFrame, {
           /// Montagem da seção renderizável
           cardStatsSections.coverage = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
             caption: m.displayTexts.getStat( 'coverage' ) + ':',
-            sections: { coverage: null },
+            components: { coverage: null },
             iconsKey: 'stats',
             textsCallback: () => cardCoverage.toString()
           } ) );
@@ -777,8 +852,8 @@ Object.defineProperties( GameFrame, {
           /// Montagem da seção renderizável
           cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
             caption: m.displayTexts.getStat( 'resistances' ) + ':',
-            sections: cardResistances,
-            sectionsFilter: ( name ) => cardResistances[ name ] > 0,
+            components: cardResistances,
+            componentsFilter: ( name ) => cardResistances[ name ] > 0,
             iconsKey: 'damages',
             textsCallback: ( name ) => cardResistances[ name ].toString()
           } ) );
@@ -807,8 +882,8 @@ Object.defineProperties( GameFrame, {
           // Seção dos tipos primitivos
           commandSections.primitiveType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
             caption: m.displayTexts.getMisc( 'primitiveType' ) + ':',
-            sections: { creature: null, equipment: null, magic: null },
-            sectionsFilter: ( name ) => scopes[ name ].max > 0,
+            components: { creature: null, equipment: null, magic: null },
+            componentsFilter: ( name ) => scopes[ name ].max > 0,
             iconsKey: 'primitiveTypes',
             textsCallback: ( name ) => commander.deck.cards[ name + 's' ].length.toString()
           } ) );
@@ -829,8 +904,8 @@ Object.defineProperties( GameFrame, {
           // Seção da raça
           commandSections.race = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
             caption: m.displayTexts.getTypeset( 'race' ) + ':',
-            sections: scopes.race,
-            sectionsFilter: ( name ) => scopes.race[ name ].max > 0,
+            components: scopes.race,
+            componentsFilter: ( name ) => scopes.race[ name ].max > 0,
             iconsKey: 'races',
             textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.race == name ).length.toString()
           } ) );
@@ -853,7 +928,7 @@ Object.defineProperties( GameFrame, {
             // Montagem da seção renderizável
             buildMultiComponentSection( {
               insertInto: { section: commandSections.race, position: commandSections.race.containers.length },
-              sections: { joins: null },
+              components: { joins: null },
               iconsKey: 'misc',
               textsCallback: () => Math.max( ( commandSections.race.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
             } );
@@ -873,8 +948,8 @@ Object.defineProperties( GameFrame, {
           // Seção do tipo de atuação
           commandSections.roleType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
             caption: m.displayTexts.getTypeset( 'roleType' ) + ':',
-            sections: scopes.role.type,
-            sectionsFilter: ( name ) => scopes.role.type[ name ].max > 0,
+            components: scopes.role.type,
+            componentsFilter: ( name ) => scopes.role.type[ name ].max > 0,
             iconsKey: 'roleTypes',
             textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.role.type == name ).length.toString()
           } ) );
@@ -897,7 +972,7 @@ Object.defineProperties( GameFrame, {
             // Montagem da seção renderizável
             buildMultiComponentSection( {
               insertInto: { section: commandSections.roleType, position: commandSections.roleType.containers.length },
-              sections: { joins: null },
+              components: { joins: null },
               iconsKey: 'misc',
               textsCallback: () => Math.max( ( commandSections.roleType.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
             } );
@@ -917,8 +992,8 @@ Object.defineProperties( GameFrame, {
           // Seção do nível de experiência
           commandSections.experienceLevel = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
             caption: m.displayTexts.getTypeset( 'experienceLevel' ) + ':',
-            sections: scopes.experience.level,
-            sectionsFilter: ( name ) => scopes.experience.level[ name ].max > 0,
+            components: scopes.experience.level,
+            componentsFilter: ( name ) => scopes.experience.level[ name ].max > 0,
             iconsKey: 'experienceLevels',
             textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.experience.level == name ).length.toString()
           } ) );
@@ -941,7 +1016,7 @@ Object.defineProperties( GameFrame, {
             // Montagem da seção renderizável
             buildMultiComponentSection( {
               insertInto: { section: commandSections.experienceLevel, position: commandSections.experienceLevel.containers.length },
-              sections: { joins: null },
+              components: { joins: null },
               iconsKey: 'misc',
               textsCallback: () => Math.max( ( commandSections.experienceLevel.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
             } );
@@ -1043,7 +1118,7 @@ Object.defineProperties( GameFrame, {
                 fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
               },
               sectionCaption = !config.insertInto ? new PIXI.BitmapText( config.caption, textStyle ) : config.insertInto.section.caption,
-              componentNames = !config.sectionsFilter ? Object.keys( config.sections ) : Object.keys( config.sections ).filter( config.sectionsFilter ),
+              componentNames = !config.componentsFilter ? Object.keys( config.components ) : Object.keys( config.components ).filter( config.componentsFilter ),
               componentContainers = componentNames.map( () => new PIXI.Container() ),
               componentIcons = componentNames.map( name => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.iconsKey ][ name ] ] ) ),
               componentTexts = componentNames.map( name => new PIXI.BitmapText( config.textsCallback( name ), textStyle ) ),
@@ -1097,6 +1172,9 @@ Object.defineProperties( GameFrame, {
                 previousContainer = section.containers[ position - 1 ],
                 nextContainer = section.containers[ position ];
 
+            // Ajusta identidade do componente anterior caso ele também tenha sido adicionado após formação da seção
+            if( previousContainer && previousContainer.parent != section ) previousContainer = previousContainer.parent;
+
             // Inserção do novo componente na seção
             section.addChildAt( sectionContainer, position );
 
@@ -1143,8 +1221,8 @@ Object.defineProperties( GameFrame, {
           // Montagem da seção renderizável
           attachmentsSection = buildMultiComponentSection( {
             caption: m.displayTexts.getMisc( 'attachments' ) + ':',
-            sections: equipmentAttachments,
-            sectionsFilter: ( name ) => card.maxAttachments[name],
+            components: equipmentAttachments,
+            componentsFilter: ( name ) => card.maxAttachments[name],
             iconsKey: 'equipages',
             textsCallback: ( name ) => equipmentAttachments[ name ].toString() + '/' + card.maxAttachments[ name ].toString()
           } );
@@ -1169,7 +1247,7 @@ Object.defineProperties( GameFrame, {
           /// Montagem da seção renderizável
           buildMultiComponentSection( {
             insertInto: { section: attachmentsSection, position: attachmentsSection.containers.length },
-            sections: magicAttachments,
+            components: magicAttachments,
             iconsKey: 'primitiveTypes',
             textsCallback: ( name ) => magicAttachments[ name ].toString() + '/' + card.maxAttachments[ name ].toString()
           } );

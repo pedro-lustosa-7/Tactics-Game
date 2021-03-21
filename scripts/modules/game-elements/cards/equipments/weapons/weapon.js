@@ -102,14 +102,29 @@ Object.defineProperties( Weapon, {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
 
-        // Adiciona equipamento a mãos do vinculante
-        return this.attacher.hands.put( this, rank );
+        // Encerra função caso equipamento já esteja sendo usado
+        if( this.isInUse ) return false;
+
+        // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
+        if( !this.attacher.hands.put( this, rank ) ) return false;
+
+        // Sinaliza que equipamento está sendo usado
+        this.isInUse = true;
+
+        // Retorna equipamento
+        return this;
       }
 
       /// Desusa arma
       weapon.disuse = function() {
-        // Remove equipamento de mãos do vinculante
-        return this.attacher.hands.release( this );
+        // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
+        if( !this.attacher.hands.release( this ) ) return false;
+
+        // Sinaliza que equipamento não está mais sendo usado
+        this.isInUse = false;
+
+        // Retorna equipamento
+        return this;
       }
 
       // Atribuição de propriedades de 'maxAttachments'

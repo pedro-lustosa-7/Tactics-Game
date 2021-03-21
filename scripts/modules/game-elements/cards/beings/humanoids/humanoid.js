@@ -180,7 +180,7 @@ Object.defineProperties( Humanoid, {
           m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
         }
 
-        // Não usa equipamento caso ele já esteja sendo usado
+        // Não coloca equipamento em mãos caso ele já esteja lá
         if( [ humanoidEffectivity.primary.source, humanoidEffectivity.secondary.source ].includes( equipment ) ) return false;
 
         // Libera mãos para uso do equipamento

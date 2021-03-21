@@ -53,20 +53,23 @@ Object.defineProperties( Garment, {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
 
-        // Encerra função caso traje já esteja sendo usado
-        if( Object.keys( attacherGarments ).some( rank => attacherGarments[ rank ].source == this ) ) return false;
+        // Encerra função caso equipamento já esteja sendo usado
+        if( this.isInUse ) return false;
 
         // Identifica se traje alvo é o primário ou secundário
-        var rank =
-          ( function () {
-            if( !attacherGarments.primary.source || garmentWeight == 'heavy' ) return 'primary';
+        var rank = ( function () {
+          // Caso vinculante esteja sem trajes ou peso de traje alvo seja pesado, ele é o primário
+          if( !attacherGarments.primary.source || garmentWeight == 'heavy' ) return 'primary';
 
-            if( garmentWeight == 'light' ) return 'secondary';
+          // Caso peso de traje alvo seja leve, ele é o secundário
+          if( garmentWeight == 'light' ) return 'secondary';
 
-            if( attacherGarments.primary.source.content.typeset.weight == 'light' ) return 'primary';
+          // Caso peso de traje já em vinculante seja leve, o novo é o primário
+          if( attacherGarments.primary.source.content.typeset.weight == 'light' ) return 'primary';
 
-            return 'secondary';
-          } )();
+          // Caso nenhuma das condições tenha sido atendida, ele é o secundário
+          return 'secondary';
+        } )();
 
         // Reajusta posição de traje já em alvo para que ele não seja sobrescrito pelo novo
         if( rank == 'primary' && attacherGarments.primary.source ) attacherGarments.secondary = attacherGarments.primary;
@@ -75,7 +78,10 @@ Object.defineProperties( Garment, {
         attacherGarments[ rank ] = Object.assign( {}, garmentEffectivity );
         attacherGarments[ rank ].source = this;
 
-        // Retorna traje
+        // Sinaliza que equipamento está sendo usado
+        this.isInUse = true;
+
+        // Retorna equipamento
         return this;
       }
 
@@ -88,7 +94,7 @@ Object.defineProperties( Garment, {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( rank );
 
-        // Remove traje de vinculante
+        // Remove equipamento de vinculante
         switch( rank ) {
           case 'primary':
             attacherGarments.primary = attacherGarments.secondary;
@@ -98,7 +104,10 @@ Object.defineProperties( Garment, {
             attacherGarments.secondary = {};
         }
 
-        // Retorna traje
+        // Sinaliza que equipamento não está mais sendo usado
+        this.isInUse = false;
+
+        // Retorna equipamento
         return this;
       }
 

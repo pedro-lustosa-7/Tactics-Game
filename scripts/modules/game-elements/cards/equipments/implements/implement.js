@@ -41,15 +41,24 @@ Object.defineProperties( Implement, {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
 
-        // Encerra função caso equipamento seja amanual
-        if( wielding == 'no-handed' ) return this;
+        // Encerra função caso equipamento já esteja sendo usado
+        if( this.isInUse ) return false;
 
-        // Adiciona equipamento a mãos do vinculante
-        { let attacherEffectivity = this.attacher.content.stats.effectivity,
+        // Colocação do equipamento em mãos do vinculante, se aplicável
+        if( wielding != 'no-handed' ) {
+          // Identificadores
+          let attacherEffectivity = this.attacher.content.stats.effectivity,
               rank = !attacherEffectivity.primary.source && attacherEffectivity.secondary.source ? 'primary' : 'secondary';
 
-          return attacher.hands.put( this, rank );
+          // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
+          if( !attacher.hands.put( this, rank ) ) return false;
         }
+
+        // Sinaliza que equipamento está sendo usado
+        this.isInUse = true;
+
+        // Retorna equipamento
+        return this;
       }
 
       /// Desusa apetrecho
@@ -58,11 +67,17 @@ Object.defineProperties( Implement, {
         var attacher = this.attacher,
             wielding = this.content.typeset.wielding;
 
-        // Encerra função caso equipamento seja amanual
-        if( wielding == 'no-handed' ) return this;
+        // Remoção do equipamento de mãos do vinculante, se aplicável
+        if( wielding != 'no-handed' ) {
+          // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
+          if( !attacher.hands.release( this ) ) return false;
+        }
 
-        // Remove equipamento de mãos do vinculante
-        return attacher.hands.release( this );
+        // Sinaliza que equipamento não está mais sendo usado
+        this.isInUse = false;
+
+        // Retorna equipamento
+        return this;
       }
 
       // Atribuição de propriedades de 'content.typeset'

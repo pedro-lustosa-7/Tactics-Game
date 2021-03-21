@@ -65,6 +65,9 @@ Object.defineProperties( Equipment, {
       /// Indica se equipamento é um vinculado embutido
       equipment.isEmbedded = false;
 
+      /// Indica se equipamento está sendo usado
+      equipment.isInUse = false;
+
       // Atribuição de propriedades de 'content.typeset'
       let typeset = equipment.content.typeset;
 
