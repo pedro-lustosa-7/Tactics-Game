@@ -53,6 +53,10 @@ Object.defineProperties( attachable, {
       // Adiciona vinculado a alvo
       this.attachments[ attachmentType ].push( attachment );
 
+      // Sinaliza mudança de vínculos
+      m.events.cardChange.attachment.emit( this );
+      m.events.cardChange.attacher.emit( attachment );
+
       // Retorna alvo
       return this;
     },
@@ -72,6 +76,10 @@ Object.defineProperties( attachable, {
 
       // Remove vinculado de alvo
       this.attachments[ attachmentType ].splice( targetIndex, 1 );
+
+      // Sinaliza mudança de vínculos
+      m.events.cardChange.attachment.emit( this );
+      m.events.cardChange.attacher.emit( attachment );
 
       // Retorna alvo
       return this;

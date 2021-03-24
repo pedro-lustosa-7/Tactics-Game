@@ -121,6 +121,9 @@ Object.defineProperties( Pool, {
           // Se ambiente for a reserva, altera cor de casa
           if( environment instanceof m.Reserve ) slot.toStyle( 'withdrawn' );
 
+          // Sinaliza mudança de posicionamento no rol
+          m.events.cardChange.poolSlot.emit( card );
+
           // Inseri carta na casa e a retorna
           return slot.addChild( card );
         }

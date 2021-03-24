@@ -113,7 +113,12 @@ export const Humanoid = function ( config ) {
     Object.oAssign( combativeness.fighting, m.fighting );
 
     /// De canalizador
-    if( combativeness.channeling ) Object.oAssign( combativeness.channeling, m.channeling );
+    if( combativeness.channeling ) {
+      Object.oAssign( combativeness.channeling, m.channeling );
+
+      /// Carta detentora do mana
+      combativeness.channeling.mana.source = this;
+    }
   }
 
   // Superconstrutor

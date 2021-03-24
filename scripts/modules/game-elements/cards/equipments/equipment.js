@@ -110,7 +110,12 @@ Object.defineProperties( Equipment, {
       if( [ m.Weapon, m.Garment ].some( constructor => equipment instanceof constructor ) ) stats.effectivity = {};
 
       // Atribuição de propriedades de 'content.stats.attributes'
-      if( stats.attributes ) Object.oAssign( stats.attributes, m.attributes );
+      if( stats.attributes ) {
+        Object.oAssign( stats.attributes, m.attributes );
+
+        // Carta detentora dos atributos
+        stats.attributes.source = equipment;
+      }
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       if( stats.effectivity ) {

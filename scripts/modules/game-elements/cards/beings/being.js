@@ -122,6 +122,9 @@ Object.defineProperties( Being, {
       // Atribuição de propriedades de 'content.stats.attributes'
       Object.oAssign( stats.attributes, m.attributes );
 
+      /// Carta detentora dos atributos
+      stats.attributes.source = being;
+
       // Atribuição de propriedades de 'content.stats.effectivity'
       let effectivity = stats.effectivity;
 

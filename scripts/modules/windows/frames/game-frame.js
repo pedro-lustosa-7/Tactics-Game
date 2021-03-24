@@ -114,37 +114,41 @@ Object.defineProperties( GameFrame, {
       /// Carta exibida pela moldura
       content.card = null;
 
-      /// Exibe na moldura conteúdo de uma carta
-      content.showCard = function ( card ) {
-        // Identificadores
-        var displayCard = new PIXI.Container(),
-            isFieldFrame = frame.type == 'fieldFrame';
-
+      /// Prepara moldura para exibir o conteúdo de uma nova carta
+      content.init = function ( card ) {
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
 
-        // Remoção da carta atualmente exibida
+        // Remoção da carta atualmente exibida, se aplicável
+        if( this.card ) {
+          // Encerra função caso carta alvo já seja a exibida na moldura
+          if( this.card.source == card ) return false;
 
-        /// Remove carta da moldura
-        if( this.card ) frame.removeChild( this.card );
+          // Remove carta da moldura
+          frame.removeChild( this.card );
 
-        /// Remove relação entre carta e conteúdo da moldura
-        this.card = null;
+          // Remove eventos de atualização de dados da carta
+          for( let scopeName of [ 'content', 'usage' ] ) m.events.cardChange[ scopeName ].remove( this.card.source, frame.content.build );
+
+          // Remove relação entre carta e conteúdo da moldura
+          this.card = null;
+        }
 
         // Configurações da carta a ser exibida
 
-        /// Atributos
+        /// Declaração
+        var displayCard = this.card = new PIXI.Container();
 
-        //// Base
-        [ displayCard.body, displayCard.info ] = [ card.body.build.call( {}, true ), new PIXI.Container() ];
+        /// Atributos fundamentais
+        [ displayCard.source, displayCard.body, displayCard.info ] = [ card, card.body.build.call( {}, true ), new PIXI.Container() ];
 
-        //// Para o controle da visibilidade das seções da carta
+        /// Controle da visibilidade das seções da carta
         displayCard.body.updateSectionsVisibility = card.body.updateSectionsVisibility;
 
-        //// Para captura dos componentes no corpo da área de informações
+        /// Arranjo a conter componentes no corpo da área de informações
         displayCard.info.bodyComponents = [];
 
-        //// Componentes da área de informações
+        /// Componentes da área de informações
         for( let componentName of [ 'cardHeading', 'cardTypeset', 'cardStats', 'cardCommand', 'cardEffects', 'cardFlavor' ] ) {
           // Cria e inseri componente
           displayCard.info[ componentName ] = displayCard.info.addChild( new PIXI.Container() );
@@ -168,62 +172,101 @@ Object.defineProperties( GameFrame, {
         /// Interatividade de componentes
         displayCard.body.front.interactive = true;
 
+        /// Adição de eventos
+
+        //// Para exibição de seção temática da carta quando mouse pairar em sua imagem
+        displayCard.body.front.addListener( 'mouseover', frame.content.toggleCardFlavor );
+
+        //// Adiciona eventos de atualização de dados da carta
+        for( let scopeName of [ 'content', 'usage' ] ) m.events.cardChange[ scopeName ].add( displayCard.source, frame.content.build );
+
         /// Inserção de elementos
+
+        //// Componentes da carta a ser exibida em seu contedor
         displayCard.addChild( displayCard.body.front, displayCard.info );
+
+        //// Contedor da carta a ser exibida na moldura
+        frame.addChild( displayCard );
+
+        // Monta conteúdo da carta a ser exibida
+        return this.build( true );
+      }
+
+      /// Monta conteúdo da moldura
+      content.build = function ( isFirstBuild = false ) {
+        // Identificadores
+        var [ displayCard, sourceCard ] = [ frame.content.card, frame.content.card.source ],
+            isFieldFrame = frame.type == 'fieldFrame';
+
+        // Para montagens após primeira, prepara componentes dinâmicos para redefinição
+        if( !isFirstBuild ) {
+          // Limpa seções dos componentes dinâmicos
+          [ displayCard.info.cardTypeset.sections, displayCard.info.cardStats.sections ] = [ {}, {} ];
+
+          // Remove conteúdo existente nos componentes dinâmicos
+          displayCard.info.cardTypeset.removeChildren();
+          displayCard.info.cardStats.removeChildren();
+        }
 
         // Elaboração do conteúdo a ser exibido
 
         /// Redimensionamento da imagem
-        card.toSize.call( displayCard, frame.type );
+        if( isFirstBuild ) sourceCard.toSize.call( displayCard, frame.type );
 
         /// Adição de seções a área de informações
 
         //// Título
-        displayCard.info.cardHeading.sections.title = displayCard.info.cardHeading.addChild( buildTitle() );
+        if( isFirstBuild ) displayCard.info.cardHeading.sections.title = displayCard.info.cardHeading.addChild( buildTitle() );
 
         //// Seções para entes
-        if( card instanceof m.Being ) {
+        if( sourceCard instanceof m.Being ) {
           // Tipagem da carta
           buildBeingTypeset();
 
           // Estatísticas da carta para humanoides
-          if( card instanceof m.Humanoid ) buildHumanoidStats();
+          if( sourceCard instanceof m.Humanoid ) buildHumanoidStats();
         }
 
         //// Seções para equipamentos
-        else if( card instanceof m.Equipment ) {
+        else if( sourceCard instanceof m.Equipment ) {
           // Tipagem da carta
           buildEquipmentTypeset();
 
           // Estatísticas da carta para armas
-          if( card instanceof m.Weapon ) buildWeaponStats()
+          if( sourceCard instanceof m.Weapon ) buildWeaponStats()
 
           // Estatísticas da carta para trajes
-          else if( card instanceof m.Garment ) buildGarmentStats();
+          else if( sourceCard instanceof m.Garment ) buildGarmentStats();
         }
 
         //// Comando
-        if( m.GameScreen.current == m.boardScreen ) buildCommandSections( card.deck.owner.decks.gameDeck.cards.commander );
+        if( isFirstBuild ) {
+          // Para a tela da partida
+          if( m.GameScreen.current == m.boardScreen ) buildCommandSections( sourceCard.deck.owner.decks.gameDeck.cards.commander );
+        }
 
         //// Epígrafe
-        displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildEpigraph() );
+        if( isFirstBuild ) displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildEpigraph() );
 
         //// Crédito pela ilustração da carta
-        if( isFieldFrame ) displayCard.info.cardFlavor.sections.artistInfo = displayCard.info.cardFlavor.addChild( buildArtistInfo() );
+        if( isFirstBuild && isFieldFrame ) displayCard.info.cardFlavor.sections.artistInfo = displayCard.info.cardFlavor.addChild( buildArtistInfo() );
 
         //// Menu de componentes da área de informações
-        displayCard.info.cardHeading.sections.componentsMenu = displayCard.info.cardHeading.addChild( buildComponentsMenu() );
+        if( isFirstBuild ) displayCard.info.cardHeading.sections.componentsMenu = displayCard.info.cardHeading.addChild( buildComponentsMenu() );
 
         /// Ajusta tamanho de área de informações
-        if( !isFieldFrame ) displayCard.info.scale.set( 1.5 );
+        if( isFirstBuild && !isFieldFrame ) displayCard.info.scale.set( 1.5 );
 
         /// Posicionamentos
 
         //// Do contedor da área de informações
-        displayCard.info.position.set( displayCard.body.front.width + 10, 0 );
+        if( isFirstBuild ) displayCard.info.position.set( displayCard.body.front.width + 10, 0 );
 
         //// Dos componentes no corpo da área de informações
         for( let component of displayCard.info.bodyComponents ) {
+          // Filtra componentes estáticos
+          if( !isFirstBuild && ![ 'cardTypeset', 'cardStats' ].includes( component.name ) ) continue;
+
           // Identificadores
           let marginY = 14,
               sections = Object.values( component.sections ).flat();
@@ -240,6 +283,9 @@ Object.defineProperties( GameFrame, {
             sections[i].position.y = previousSection ? previousSection.position.y + previousSection.height + marginY : 0;
           }
         }
+
+        //// Encerra função caso não seja a primeira montagem da carta
+        if( !isFirstBuild ) return frame.content;
 
         //// Da carta a ser exibida
         displayCard.position.set( frame.width * .015, frame.height * .5 - displayCard.height * .5 );
@@ -258,52 +304,21 @@ Object.defineProperties( GameFrame, {
           artistInfo.y = frame.height - displayCard.y * 2 - displayCard.info.cardFlavor.y - artistInfo.height;
         }
 
-        // Relaciona carta a ser exibida com carta do conteúdo da moldura
-        this.card = displayCard;
-
-        // Inseri carta na moldura
-        frame.addChild( this.card );
-
-        // Adiciona evento para exibição de seção temática da carta via o mouse
-        this.card.body.front.addListener( 'mouseover', function() {
-          // Identificadores
-          var visibleComponent = frame.content.card.info.bodyComponents.find( component => component.visible ),
-              cardFlavor = frame.content.card.info.cardFlavor;
-
-          // Não executa função caso componente já esteja visível
-          if( cardFlavor == visibleComponent ) return;
-
-          // Adiciona evento para restaurar visibilidade de componente atualmente visível após saída do mouse
-          frame.content.card.body.front.once( 'mouseout', resetVisibleComponent );
-
-          // Troca visibilidade entre 'cardFlavor' e 'visibleComponent'
-          return [ visibleComponent.visible, cardFlavor.visible ] = [ false, true ];
-
-          // Restaura visibilidade do componente originalmente visível no corpo da área de informações
-          function resetVisibleComponent() {
-            // Não executa função caso componente visível não seja mais o da temática da carta
-            if( !cardFlavor.visible ) return;
-
-            // Restauração da visibilidade
-            return [ cardFlavor.visible, visibleComponent.visible ] = [ false, true ];
-          }
-        } );
-
         // Retorna conteúdo da moldura
-        return this;
+        return frame.content;
 
         // Monta título da carta a ser exibida
         function buildTitle() {
           // Identificadores
           var titleContainer = new PIXI.Container(),
-              titleText = new PIXI.BitmapText( card.content.title, { fontName: m.assets.fonts.sourceSansPro.name } ),
+              titleText = new PIXI.BitmapText( sourceCard.content.title, { fontName: m.assets.fonts.sourceSansPro.name } ),
               titleIcon = ( function () {
                 // Identificadores
                 var iconPath =
-                  card instanceof m.Being ? { super: 'races', sub: card.content.typeset.race } :
-                  card instanceof m.Weapon ? { super: 'weapons', sub: card.content.typeset.role.name } :
-                  [ m.Garment, m.Implement ].some( constructor => card instanceof constructor ) ? { super: 'equipages', sub: card.content.typeset.equipage } :
-                  { super: 'paths', sub: card.content.typeset.path };
+                  sourceCard instanceof m.Being ? { super: 'races', sub: sourceCard.content.typeset.race } :
+                  sourceCard instanceof m.Weapon ? { super: 'weapons', sub: sourceCard.content.typeset.role.name } :
+                  [ m.Garment, m.Implement ].some( constructor => sourceCard instanceof constructor ) ?
+                    { super: 'equipages', sub: sourceCard.content.typeset.equipage } : { super: 'paths', sub: sourceCard.content.typeset.path };
 
                 // Retorna ícone do título
                 return new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconPath.super ][ iconPath.sub ] ] );
@@ -368,7 +383,7 @@ Object.defineProperties( GameFrame, {
         // Monta seções da tipagem para entes
         function buildBeingTypeset() {
           // Identificadores
-          var cardTypeset = card.content.typeset,
+          var cardTypeset = sourceCard.content.typeset,
               typesetRows = displayCard.info.cardTypeset.sections.rows = [];
 
           // Geração das primeiras fileiras
@@ -398,7 +413,7 @@ Object.defineProperties( GameFrame, {
             // Contagem de peso
             buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'weightScore' ) + ':',
-              text: card.weightScore.toString()
+              text: sourceCard.weightScore.toString()
             } )
           );
 
@@ -413,7 +428,7 @@ Object.defineProperties( GameFrame, {
             // Mãos
             buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'hands' ) + ':',
-              text: card.hands.available.toString()
+              text: sourceCard.hands.available.toString()
             } )
           );
 
@@ -442,7 +457,7 @@ Object.defineProperties( GameFrame, {
         // Monta seções da tipagem para equipamentos
         function buildEquipmentTypeset() {
           // Identificadores
-          var cardTypeset = card.content.typeset,
+          var cardTypeset = sourceCard.content.typeset,
               typesetRows = displayCard.info.cardTypeset.sections.rows = [];
 
           // Geração das primeiras fileiras
@@ -491,12 +506,12 @@ Object.defineProperties( GameFrame, {
           );
 
           // Para armas e apetrechos, adiciona fileira adicional
-          if( [ m.Weapon, m.Implement ].some( constructor => card instanceof constructor ) ) {
+          if( [ m.Weapon, m.Implement ].some( constructor => sourceCard instanceof constructor ) ) {
             // Adição da nova fileira
             typesetRows.splice( 2, 0, displayCard.info.cardTypeset.addChild( new PIXI.Container() ) );
 
             // Definição da primeira seção
-            let firstSection = card instanceof m.Weapon ?
+            let firstSection = sourceCard instanceof m.Weapon ?
               // Atuação
               buildSingleComponentSection( {
                 caption: m.displayTexts.getTypeset( 'role' ) + ':',
@@ -525,13 +540,13 @@ Object.defineProperties( GameFrame, {
           setLatterSectionsPosition( typesetRows );
 
           // Caso equipamento não seja um apetrecho, monta sua seção de vinculados
-          if( !( card instanceof m.Implement ) ) typesetRows.push( displayCard.info.cardTypeset.addChild( buildAttachmentsSection() ) );
+          if( !( sourceCard instanceof m.Implement ) ) typesetRows.push( displayCard.info.cardTypeset.addChild( buildAttachmentsSection() ) );
         }
 
         // Monta seções de estatísticas para humanoides
         function buildHumanoidStats() {
           // Identificadores
-          var cardStats = card.content.stats,
+          var cardStats = sourceCard.content.stats,
               [ cardAttributes, cardFighting, cardChanneling ] = [ cardStats.attributes, cardStats.combativeness.fighting, cardStats.combativeness.channeling ],
               cardEffectivity = cardStats.effectivity,
               cardStatsSections = displayCard.info.cardStats.sections;
@@ -650,7 +665,7 @@ Object.defineProperties( GameFrame, {
 
             // Para trajes
             for( let rank of [ 'primary', 'secondary' ] ) {
-              let [ component, source ] = [ {}, card.garments[ rank ].source ];
+              let [ component, source ] = [ {}, sourceCard.garments[ rank ].source ];
 
               // Encerra iteração caso não exista traje na posição alvo
               if( !source ) break;
@@ -670,7 +685,7 @@ Object.defineProperties( GameFrame, {
             // Para apetrechos
             implementComponents: {
               // Captura apetrechos em uso
-              let inUseImplements = Object.values( card.attachments ).flat().filter( attachment => attachment instanceof m.Implement && attachment.isInUse );
+              let inUseImplements = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Implement && attachment.isInUse );
 
               // Itera por apetrechos em uso
               for( let implement of inUseImplements ) {
@@ -692,7 +707,7 @@ Object.defineProperties( GameFrame, {
             // Identificadores
             let displayResistances = {},
                 resistancesArray = [
-                  cardEffectivity.natural.current.resistances, card.garments.primary.resistances, card.garments.secondary.resistances
+                  cardEffectivity.natural.current.resistances, sourceCard.garments.primary.resistances, sourceCard.garments.secondary.resistances
                 ].filter( resistances => resistances );
 
             // Itera por fontes de resistências
@@ -736,7 +751,7 @@ Object.defineProperties( GameFrame, {
         // Monta seções de estatísticas para armas
         function buildWeaponStats() {
           // Identificadores
-          var cardEffectivity = card.content.stats.effectivity,
+          var cardEffectivity = sourceCard.content.stats.effectivity,
               [ cardAttacks, cardDefenses ] = [ cardEffectivity.current.attacks, cardEffectivity.current.defenses ],
               attacksArray = displayCard.info.cardStats.sections.attacks = [],
               defensesArray = displayCard.info.cardStats.sections.defenses = [];
@@ -820,7 +835,7 @@ Object.defineProperties( GameFrame, {
         // Monta seções de estatísticas para trajes
         function buildGarmentStats() {
           // Identificadores
-          var cardEffectivity = card.content.stats.effectivity,
+          var cardEffectivity = sourceCard.content.stats.effectivity,
               [ cardCoverage, cardResistances ] = [ cardEffectivity.current.coverage, cardEffectivity.current.resistances ],
               cardStatsSections = displayCard.info.cardStats.sections;
 
@@ -1047,7 +1062,7 @@ Object.defineProperties( GameFrame, {
               textStyle = {
                 fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
               },
-              epigraphText = new PIXI.BitmapText( card.content.epigraph, textStyle );
+              epigraphText = new PIXI.BitmapText( sourceCard.content.epigraph, textStyle );
 
           // Inserção da epígrafe
           epigraphContainer.addChild( epigraphText );
@@ -1063,7 +1078,7 @@ Object.defineProperties( GameFrame, {
               textStyle = {
                 fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
               },
-              artistText = new PIXI.BitmapText( `Imagem feita por ${ m.data.getImageArtist( card.content.image ) }`, textStyle );
+              artistText = new PIXI.BitmapText( `Imagem feita por ${ m.data.getImageArtist( sourceCard.content.image ) }`, textStyle );
 
           // Inserção do texto sobre artista da imagem
           artistContainer.addChild( artistText );
@@ -1132,6 +1147,9 @@ Object.defineProperties( GameFrame, {
             // Captura último contedor
             let previousContainer = componentContainers[ i - 1 ];
 
+            // Atribuição do nome alvo ao texto e ao ícone
+            [ componentTexts[i].name, componentIcons[i].name ] = [ componentNames[i] ];
+
             // Inserção dos elementos
 
             /// Componente em seu contedor
@@ -1176,7 +1194,7 @@ Object.defineProperties( GameFrame, {
             if( previousContainer && previousContainer.parent != section ) previousContainer = previousContainer.parent;
 
             // Inserção do novo componente na seção
-            section.addChildAt( sectionContainer, position );
+            section.addChildAt( sectionContainer, position + 1 );
 
             // Inserção das propriedades do novo componente nas propriedades da seção
             for( let property of [ 'names', 'containers', 'icons', 'texts' ] ) section[ property ].splice( position, 0, ...sectionContainer[ property ] );
@@ -1210,7 +1228,7 @@ Object.defineProperties( GameFrame, {
           var attachmentsSection,
               equipmentAttachments = { weapon: 0, garment: 0, implement: 0 },
               magicAttachments = { magic: 0 },
-              attachmentsArray = Object.values( card.attachments ).flat().filter( attachment => attachment instanceof m.Card );
+              attachmentsArray = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Card );
 
           // Itera por vinculados da carta
           for( let attachment of attachmentsArray ) {
@@ -1222,9 +1240,9 @@ Object.defineProperties( GameFrame, {
           attachmentsSection = buildMultiComponentSection( {
             caption: m.displayTexts.getMisc( 'attachments' ) + ':',
             components: equipmentAttachments,
-            componentsFilter: ( name ) => card.maxAttachments[name],
+            componentsFilter: ( name ) => sourceCard.maxAttachments[name],
             iconsKey: 'equipages',
-            textsCallback: ( name ) => equipmentAttachments[ name ].toString() + '/' + card.maxAttachments[ name ].toString()
+            textsCallback: ( name ) => equipmentAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
           } );
 
           // Definição dos textos suspensos
@@ -1249,7 +1267,7 @@ Object.defineProperties( GameFrame, {
             insertInto: { section: attachmentsSection, position: attachmentsSection.containers.length },
             components: magicAttachments,
             iconsKey: 'primitiveTypes',
-            textsCallback: ( name ) => magicAttachments[ name ].toString() + '/' + card.maxAttachments[ name ].toString()
+            textsCallback: ( name ) => magicAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
           } );
 
           /// Captura do índice das magias
@@ -1327,6 +1345,31 @@ Object.defineProperties( GameFrame, {
         // Retorna conteúdo da moldura
         return this;
       }
+
+      /// Altera conteúdo visível na área de informações para o da temática da carta durante tempo em que ponteiro do mouse pairar na imagem da carta
+      content.toggleCardFlavor = function() {
+        // Identificadores
+        var visibleComponent = frame.content.card.info.bodyComponents.find( component => component.visible ),
+            cardFlavor = frame.content.card.info.cardFlavor;
+
+        // Não executa função caso temática da carta já esteja visível
+        if( cardFlavor == visibleComponent ) return;
+
+        // Adiciona evento para restaurar visibilidade de componente atualmente visível na área de informações
+        frame.content.card.body.front.once( 'mouseout', resetVisibleComponent );
+
+        // Troca visibilidade entre a temática da carta e o componente atualmente visível
+        return [ visibleComponent.visible, cardFlavor.visible ] = [ false, true ];
+
+        // Restaura visibilidade do componente originalmente visível no corpo da área de informações
+        function resetVisibleComponent() {
+          // Não executa função caso componente visível não seja mais o da temática da carta
+          if( !cardFlavor.visible ) return;
+
+          // Restauração da visibilidade
+          return [ cardFlavor.visible, visibleComponent.visible ] = [ false, true ];
+        }
+      }
     }
   },
   // Altera moldura ativa
@@ -1348,14 +1391,14 @@ Object.defineProperties( GameFrame, {
       return newActiveFrame;
     }
   },
-  // Transfere alvo para moldura ativa
+  // Exibe o conteúdo da carta alvo na moldura ativa
   showCard: {
     value: function () {
       // Captura moldura ativa
       var activeFrame = m.GameScreen.current.frames?.find( frame => frame.isActive );
 
-      // Chama função homônima da moldura ativa
-      return activeFrame?.content.showCard( this ) || false;
+      // Delega exibição da carta para moldura ativa
+      return activeFrame?.content.init( this ) || false;
     }
   }
 } );

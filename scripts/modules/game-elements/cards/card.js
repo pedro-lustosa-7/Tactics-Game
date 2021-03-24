@@ -105,7 +105,8 @@ Object.defineProperties( Card, {
       /// Ativa carta
       card.activate = function ( target ) {
         // Identificadores
-        var [ match, deck ] = [ m.GameMatch.current, this.deck ],
+        var formerActivity = this.activity,
+            [ match, deck ] = [ m.GameMatch.current, this.deck ],
             [ isBeing, isEquipment ] = [ this instanceof m.Being, this instanceof m.Equipment ],
             [ slotName, attacher ] = [ isBeing ? target : null, isEquipment ? target : null ];
 
@@ -129,22 +130,28 @@ Object.defineProperties( Card, {
           if( !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
         }
 
-        // Remove carta da lista de cartas sob sua atividade atual, se aplicável
-        if( !this.isEmbedded ) deck.cards[ this.activity ]?.splice( deck.cards[ this.activity ].indexOf( this ), 1 );
+        // Procedimentos para caso carta ainda não esteja ativa
+        if( formerActivity != 'active' ) {
+          // Remove carta da lista de cartas sob sua atividade atual, se aplicável
+          if( !this.isEmbedded ) deck.cards[ formerActivity ]?.splice( deck.cards[ formerActivity ].indexOf( this ), 1 );
 
-        // Altera atividade
-        this.activity = 'active';
+          // Altera atividade
+          this.activity = 'active';
+
+          // Adiciona carta à lista de cartas de sua nova atividade, se aplicável
+          if( !this.isEmbedded ) deck.cards.active?.push( this );
+
+          // Ativa vinculados embutidos da carta
+          for( let attachment of this.attachments.embedded ) attachment.activate( this );
+
+          // Sinaliza mudança de atividade
+          m.events.cardChange.active.emit( this );
+        }
 
         // Altera estilo de casa atual da carta
         this.slot?.toStyle( 'active' );
 
-        // Adiciona carta à lista de cartas de sua nova atividade, se aplicável
-        if( !this.isEmbedded ) deck.cards[ this.activity ]?.push( this );
-
-        // Ativa vinculados embutidos da carta
-        for( let attachment of this.attachments.embedded ) attachment.activate( this );
-
-        // Caso a carta seja um ente, encerra função
+        // Caso carta seja um ente, encerra função
         if( isBeing ) return this;
 
         // Usa equipamento, se estático
@@ -210,6 +217,9 @@ Object.defineProperties( Card, {
             if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity );
           }
         }
+
+        // Sinaliza mudança de atividade
+        m.events.cardChange[ newActivity ].emit( this );
 
         // Retorna carta
         return this;

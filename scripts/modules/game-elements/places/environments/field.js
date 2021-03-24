@@ -131,6 +131,9 @@ Object.defineProperties( Field, {
         // Vincula carta à casa
         slot.attach( card );
 
+        // Sinaliza mudança de posicionamento no campo
+        m.events.cardChange.fieldSlot.emit( card );
+
         // Inseri carta na casa e a retorna
         return slot.addChild( card );
       };

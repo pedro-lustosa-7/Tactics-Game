@@ -54,8 +54,12 @@ Object.defineProperties( Implement, {
           if( !attacher.hands.put( this, rank ) ) return false;
         }
 
-        // Sinaliza que equipamento está sendo usado
+        // Identifica que equipamento está sendo usado
         this.isInUse = true;
+
+        // Sinaliza mudança de uso
+        m.events.cardChange.use.emit( this );
+        m.events.cardChange.use.emit( this.attacher );
 
         // Retorna equipamento
         return this;
@@ -73,8 +77,12 @@ Object.defineProperties( Implement, {
           if( !attacher.hands.release( this ) ) return false;
         }
 
-        // Sinaliza que equipamento não está mais sendo usado
+        // Identifica que equipamento não está mais sendo usado
         this.isInUse = false;
+
+        // Sinaliza mudança de uso
+        m.events.cardChange.disuse.emit( this );
+        m.events.cardChange.disuse.emit( this.attacher );
 
         // Retorna equipamento
         return this;
