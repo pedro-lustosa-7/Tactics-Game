@@ -110,8 +110,8 @@ Object.defineProperties( Field, {
           m.oAssert( typeof slotName == 'string' && slotName.length == 2 );
         }
 
-        // Casa alvo
-        var slot = this.grids[ card.deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
+        // Casas original e alvo
+        var [ formerSlot, slot ] = [ card.slot, this.grids[ card.deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) ) ];
 
         // Não coloca carta caso outra já exista na casa alvo
         if( slot.card ) return false;
@@ -131,11 +131,14 @@ Object.defineProperties( Field, {
         // Vincula carta à casa
         slot.attach( card );
 
-        // Sinaliza mudança de posicionamento no campo
-        m.events.cardChange.fieldSlot.emit( card );
+        // Inseri carta na casa
+        slot.addChild( card );
 
-        // Inseri carta na casa e a retorna
-        return slot.addChild( card );
+        // Sinaliza mudança de posicionamento no campo
+        m.events.cardChange.fieldSlot.emit( card, formerSlot );
+
+        // Retorna carta
+        return card;
       };
 
       /// Remove carta do ambiente

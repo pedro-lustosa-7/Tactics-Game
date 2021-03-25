@@ -80,8 +80,52 @@ Object.defineProperties( events.cardChange, {
   attribute: {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-attribute', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-attribute', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-attribute', 'card-change-content' ], ...argumentList )
+      remove: ( target, handler ) => target.removeListener( 'card-change-attribute', handler )
+    },
+    enumerable: true
+  },
+  // Mudança de vida
+  health: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-health', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-health', handler ),
+      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-health', 'card-change-attribute', 'card-change-content' ], ...argumentList )
+    },
+    enumerable: true
+  },
+  // Mudança de iniciativa
+  initiative: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-initiative', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-initiative', handler ),
+      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-initiative', 'card-change-attribute', 'card-change-content' ], ...argumentList )
+    },
+    enumerable: true
+  },
+  // Mudança de vigor
+  stamina: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-stamina', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-stamina', handler ),
+      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-stamina', 'card-change-attribute', 'card-change-content' ], ...argumentList )
+    },
+    enumerable: true
+  },
+  // Mudança de agilidade
+  agility: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-agility', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-agility', handler ),
+      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-agility', 'card-change-attribute', 'card-change-content' ], ...argumentList )
+    },
+    enumerable: true
+  },
+  // Mudança de vontade
+  will: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-will', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-will', handler ),
+      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-will', 'card-change-attribute', 'card-change-content' ], ...argumentList )
     },
     enumerable: true
   },
@@ -89,8 +133,52 @@ Object.defineProperties( events.cardChange, {
   mana: {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-mana', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-mana', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana', 'card-change-content' ], ...argumentList )
+      remove: ( target, handler ) => target.removeListener( 'card-change-mana', handler )
+    },
+    enumerable: true
+  },
+  // Mudança de mana em Metoth
+  manaMetoth: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-mana-metoth', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-mana-metoth', handler ),
+      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana-metoth', 'card-change-mana', 'card-change-content' ], ...argumentList )
+    },
+    enumerable: true
+  },
+  // Mudança de mana em Enoth
+  manaEnoth: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-mana-enoth', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-mana-enoth', handler ),
+      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana-enoth', 'card-change-mana', 'card-change-content' ], ...argumentList )
+    },
+    enumerable: true
+  },
+  // Mudança de mana em Powth
+  manaPowth: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-mana-powth', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-mana-powth', handler ),
+      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana-powth', 'card-change-mana', 'card-change-content' ], ...argumentList )
+    },
+    enumerable: true
+  },
+  // Mudança de mana em Voth
+  manaVoth: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-mana-voth', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-mana-voth', handler ),
+      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana-voth', 'card-change-mana', 'card-change-content' ], ...argumentList )
+    },
+    enumerable: true
+  },
+  // Mudança de mana em Faoth
+  manaFaoth: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-mana-faoth', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-mana-faoth', handler ),
+      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana-faoth', 'card-change-mana', 'card-change-content' ], ...argumentList )
     },
     enumerable: true
   },

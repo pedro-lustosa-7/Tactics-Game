@@ -198,6 +198,9 @@ Object.defineProperties( GameFrame, {
         var [ displayCard, sourceCard ] = [ frame.content.card, frame.content.card.source ],
             isFieldFrame = frame.type == 'fieldFrame';
 
+        // Trata argumento 'isFirstBuild' para que ele desreleve valores via eventos
+        if( typeof isFirstBuild != 'boolean' ) isFirstBuild = false;
+
         // Para montagens após primeira, prepara componentes dinâmicos para redefinição
         if( !isFirstBuild ) {
           // Limpa seções dos componentes dinâmicos
@@ -561,17 +564,25 @@ Object.defineProperties( GameFrame, {
             textsCallback: ( name ) => cardAttributes.current[ name ].toString()
           } ) );
 
-          /// Definição dos textos suspensos
+          /// Configurações pós-montagem
           for( let i = 0; i < cardStatsSections.attributes.names.length; i++ ) {
             let name = cardStatsSections.attributes.names[i],
                 icon = cardStatsSections.attributes.icons[i],
-                text = cardStatsSections.attributes.texts[i];
+                text = cardStatsSections.attributes.texts[i],
+                baseStat = cardAttributes.base[ name ];
 
-            // Do ícone alvo
+            // Ajuste de cor do texto
+            if( text.text > baseStat ) text.tint = m.data.colors.green[0]
+
+            else if( text.text < baseStat ) text.tint = m.data.colors.red[0];
+
+            // Textos suspensos
+
+            /// Do ícone alvo
             icon.hoverText = m.displayTexts.getAttribute( name );
 
-            // Do texto alvo
-            text.hoverText = cardAttributes.base[ name ].toString();
+            /// Do texto alvo
+            text.hoverText = baseStat.toString();
           }
 
           // Luta
@@ -584,16 +595,18 @@ Object.defineProperties( GameFrame, {
               textsCallback: ( name ) => cardFighting.weapons[ name ].skill.toString()
             } ) );
 
-            // Definição dos textos suspensos
+            // Configurações pós-montagem
             for( let i = 0; i < cardStatsSections.fighting.names.length; i++ ) {
               let name = cardStatsSections.fighting.names[i],
                   icon = cardStatsSections.fighting.icons[i],
                   text = cardStatsSections.fighting.texts[i];
 
-              // Do ícone alvo
+              // Textos suspensos
+
+              /// Do ícone alvo
               icon.hoverText = m.displayTexts.getWeapon( name );
 
-              // Do texto alvo
+              /// Do texto alvo
               text.hoverText = cardFighting.weapons[ name ].baseSkill.toString();
             }
           }
@@ -609,21 +622,29 @@ Object.defineProperties( GameFrame, {
               textsCallback: ( name ) => cardChanneling.paths[ name ].skill.toString()
             } ) );
 
-            // Definição dos textos suspensos
+            // Configurações pós-montagem
             for( let i = 0; i < cardStatsSections.channeling.names.length; i++ ) {
               let name = cardStatsSections.channeling.names[i],
                   icon = cardStatsSections.channeling.icons[i],
-                  text = cardStatsSections.channeling.texts[i];
+                  text = cardStatsSections.channeling.texts[i],
+                  pathPolarity = cardChanneling.paths[ name ].polarity;
 
-              // Do ícone alvo
+              // Textos suspensos
+
+              /// Do ícone alvo
               icon.hoverText = m.displayTexts.getPath( name );
 
-              /// Adendo ao texto para sendas polares
-              if( [ 'positive', 'negative' ].includes( cardChanneling.paths[ name ].polarity ) )
-                icon.hoverText += ` (${ m.displayTexts.getPolarity( cardChanneling.paths[ name ].polarity ) })`;
-
-              // Do texto alvo
+              /// Do texto alvo
               text.hoverText = `${ cardChanneling.mana.current[ name ] }/${ cardChanneling.mana.current.total[ name ] }`;
+
+              // Adendo para sendas polares
+              if( [ 'positive', 'negative' ].includes( pathPolarity ) ) {
+                // Ajusta cor do texto segundo polaridade da senda
+                text.tint = pathPolarity == 'positive' ? m.data.colors.green[0] : m.data.colors.red[0];
+
+                // Acrescenta polaridade em texto suspenso do ícone
+                icon.hoverText += ` (${ m.displayTexts.getPolarity( pathPolarity ) })`;
+              }
             }
           }
 
@@ -685,7 +706,8 @@ Object.defineProperties( GameFrame, {
             // Para apetrechos
             implementComponents: {
               // Captura apetrechos em uso
-              let inUseImplements = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Implement && attachment.isInUse );
+              let inUseImplements =
+                Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Implement && attachment.isInUse );
 
               // Itera por apetrechos em uso
               for( let implement of inUseImplements ) {
@@ -733,17 +755,25 @@ Object.defineProperties( GameFrame, {
               textsCallback: ( name ) => displayResistances[ name ].toString()
             } ) );
 
-            // Definição dos textos suspensos
+            // Configurações pós-montagem
             for( let i = 0; i < cardStatsSections.resistances.names.length; i++ ) {
               let name = cardStatsSections.resistances.names[i],
                   icon = cardStatsSections.resistances.icons[i],
-                  text = cardStatsSections.resistances.texts[i];
+                  text = cardStatsSections.resistances.texts[i],
+                  baseStat = cardEffectivity.natural.base.resistances[ name ];
 
-              // Do ícone alvo
+              // Ajuste de cor do texto
+              if( text.text > baseStat ) text.tint = m.data.colors.green[0]
+
+              else if( text.text < baseStat ) text.tint = m.data.colors.red[0];
+
+              // Textos suspensos
+
+              /// Do ícone alvo
               icon.hoverText = m.displayTexts.getDamage( name );
 
-              // Do texto alvo
-              text.hoverText = cardEffectivity.natural.base.resistances[ name ].toString();
+              /// Do texto alvo
+              text.hoverText = baseStat.toString();
             }
           }
         }
@@ -778,28 +808,26 @@ Object.defineProperties( GameFrame, {
               textsCallback: ( name ) => attack.damage[ name ].toString()
             } );
 
-            // Definição dos textos suspensos
+            // Configurações pós-montagem
             for( let i = 0; i < attackSection.names.length; i++ ) {
               let name = attackSection.names[i],
                   icon = attackSection.icons[i],
-                  text = attackSection.texts[i];
+                  text = attackSection.texts[i],
+                  baseStat = name in attack.damage ? cardEffectivity.base.attacks[ index ].damage[ name ] : cardEffectivity.base.attacks[ index ][ name ],
+                  iconHoverText = name in attack.damage ? m.displayTexts.getDamage( name ) : m.displayTexts.getStat( name );
 
-              // Para o caso de danos
-              if( name in attack.damage ) {
-                // Do ícone alvo
-                icon.hoverText = m.displayTexts.getDamage( name );
+              // Ajuste de cor do texto
+              if( text.text > baseStat ) text.tint = m.data.colors.green[0]
 
-                // Do texto alvo
-                text.hoverText = cardEffectivity.base.attacks[ index ].damage[ name ];
-              }
-              // Para os demais casos
-              else {
-                // Do ícone alvo
-                icon.hoverText = m.displayTexts.getStat( name );
+              else if( text.text < baseStat ) text.tint = m.data.colors.red[0];
 
-                // Do texto alvo
-                text.hoverText = cardEffectivity.base.attacks[ index ][ name ];
-              }
+              // Textos suspensos
+
+              /// Do ícone alvo
+              icon.hoverText = iconHoverText;
+
+              /// Do texto alvo
+              text.hoverText = baseStat.toString();
             }
           } );
 
@@ -817,17 +845,25 @@ Object.defineProperties( GameFrame, {
             // Captura seção de ataque atual
             let defenseSection = defensesArray[ index ];
 
-            // Definição dos textos suspensos
+            // Configurações pós-montagem
             for( let i = 0; i < defenseSection.names.length; i++ ) {
               let name = defenseSection.names[i],
                   icon = defenseSection.icons[i],
-                  text = defenseSection.texts[i];
+                  text = defenseSection.texts[i],
+                  baseStat = cardEffectivity.base.defenses[ index ][ name ];
 
-              // Do ícone alvo
+              // Ajuste de cor do texto
+              if( text.text > baseStat ) text.tint = m.data.colors.green[0]
+
+              else if( text.text < baseStat ) text.tint = m.data.colors.red[0];
+
+              // Textos suspensos
+
+              /// Do ícone alvo
               icon.hoverText = m.displayTexts.getStat( name );
 
-              // Do texto alvo
-              text.hoverText = cardEffectivity.base.defenses[ index ][ name ];
+              /// Do texto alvo
+              text.hoverText = baseStat.toString();
             }
           } );
         }
@@ -849,17 +885,25 @@ Object.defineProperties( GameFrame, {
             textsCallback: () => cardCoverage.toString()
           } ) );
 
-          /// Definição dos textos suspensos
+          /// Configurações pós-montagem
           for( let i = 0; i < cardStatsSections.coverage.names.length; i++ ) {
             let name = cardStatsSections.coverage.names[i],
                 icon = cardStatsSections.coverage.icons[i],
-                text = cardStatsSections.coverage.texts[i];
+                text = cardStatsSections.coverage.texts[i],
+                baseStat = cardEffectivity.base[ name ];
 
-            // Do ícone alvo
+            // Ajuste de cor do texto
+            if( text.text > baseStat ) text.tint = m.data.colors.green[0]
+
+            else if( text.text < baseStat ) text.tint = m.data.colors.red[0];
+
+            // Textos suspensos
+
+            /// Do ícone alvo
             icon.hoverText = m.displayTexts.getStat( name );
 
-            // Do texto alvo
-            text.hoverText = cardEffectivity.base[ name ].toString();
+            /// Do texto alvo
+            text.hoverText = baseStat.toString();
           }
 
           // Resistências
@@ -873,17 +917,25 @@ Object.defineProperties( GameFrame, {
             textsCallback: ( name ) => cardResistances[ name ].toString()
           } ) );
 
-          /// Definição dos textos suspensos
+          /// Configurações pós-montagem
           for( let i = 0; i < cardStatsSections.resistances.names.length; i++ ) {
             let name = cardStatsSections.resistances.names[i],
                 icon = cardStatsSections.resistances.icons[i],
-                text = cardStatsSections.resistances.texts[i];
+                text = cardStatsSections.resistances.texts[i],
+                baseStat = cardEffectivity.base.resistances[ name ];
 
-            // Do ícone alvo
+            // Ajuste de cor do texto
+            if( text.text > baseStat ) text.tint = m.data.colors.green[0]
+
+            else if( text.text < baseStat ) text.tint = m.data.colors.red[0];
+
+            // Textos suspensos
+
+            /// Do ícone alvo
             icon.hoverText = m.displayTexts.getDamage( name );
 
-            // Do texto alvo
-            text.hoverText = cardEffectivity.base.resistances[ name ].toString();
+            /// Do texto alvo
+            text.hoverText = baseStat.toString();
           }
         }
 
@@ -903,16 +955,21 @@ Object.defineProperties( GameFrame, {
             textsCallback: ( name ) => commander.deck.cards[ name + 's' ].length.toString()
           } ) );
 
-          /// Definição dos textos suspensos
+          /// Configurações pós-montagem
           for( let i = 0; i < commandSections.primitiveType.names.length; i++ ) {
             let name = commandSections.primitiveType.names[i],
                 icon = commandSections.primitiveType.icons[i],
                 text = commandSections.primitiveType.texts[i];
 
-            // Do ícone alvo
+            // Ajuste de cor do texto
+            if( text.text < scopes[ name ].min || text.text > scopes[ name ].max ) text.tint = m.data.colors.red[0];
+
+            // Textos suspensos
+
+            /// Do ícone alvo
             icon.hoverText = m.displayTexts.getPrimitiveType( name );
 
-            // Do texto alvo
+            /// Do texto alvo
             text.hoverText = getTextsHoverText( scopes[ name ] );
           }
 
@@ -925,16 +982,21 @@ Object.defineProperties( GameFrame, {
             textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.race == name ).length.toString()
           } ) );
 
-          /// Definição dos textos suspensos
+          /// Configurações pós-montagem
           for( let i = 0; i < commandSections.race.names.length; i++ ) {
             let name = commandSections.race.names[i],
                 icon = commandSections.race.icons[i],
                 text = commandSections.race.texts[i];
 
-            // Do ícone alvo
+            // Ajuste de cor do texto
+            if( text.text < scopes.race[ name ].min || text.text > scopes.race[ name ].max ) text.tint = m.data.colors.red[0];
+
+            // Textos suspensos
+
+            /// Do ícone alvo
             icon.hoverText = m.displayTexts.getRace( name );
 
-            // Do texto alvo
+            /// Do texto alvo
             text.hoverText = getTextsHoverText( scopes.race[ name ] );
           }
 
@@ -948,16 +1010,21 @@ Object.defineProperties( GameFrame, {
               textsCallback: () => Math.max( ( commandSections.race.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
             } );
 
-            // Captura do índice das junções
-            let joinsIndex = commandSections.race.names.indexOf( 'joins' );
+            // Captura de dados das junções
+            let joinsIndex = commandSections.race.names.indexOf( 'joins' ),
+                icon = commandSections.race.icons[ joinsIndex ],
+                text = commandSections.race.texts[ joinsIndex ];
 
-            // Definição dos textos suspensos
+            // Ajuste de cor do texto
+            if( text.text < scopes.joins[ 'race' ].min || text.text > scopes.joins[ 'race' ].max ) text.tint = m.data.colors.red[0];
+
+            // Textos suspensos
 
             /// Do ícone
-            commandSections.race.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
+            icon.hoverText = m.displayTexts.getMisc( 'joins' );
 
             /// Do texto
-            commandSections.race.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins.race );
+            text.hoverText = getTextsHoverText( scopes.joins[ 'race' ] );
           }
 
           // Seção do tipo de atuação
@@ -969,16 +1036,21 @@ Object.defineProperties( GameFrame, {
             textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.role.type == name ).length.toString()
           } ) );
 
-          /// Definição dos textos suspensos
+          /// Configurações pós-montagem
           for( let i = 0; i < commandSections.roleType.names.length; i++ ) {
             let name = commandSections.roleType.names[i],
                 icon = commandSections.roleType.icons[i],
                 text = commandSections.roleType.texts[i];
 
-            // Do ícone alvo
+            // Ajuste de cor do texto
+            if( text.text < scopes.role.type[ name ].min || text.text > scopes.role.type[ name ].max ) text.tint = m.data.colors.red[0];
+
+            // Textos suspensos
+
+            /// Do ícone alvo
             icon.hoverText = m.displayTexts.getRoleType( name );
 
-            // Do texto alvo
+            /// Do texto alvo
             text.hoverText = getTextsHoverText( scopes.role.type[ name ] );
           }
 
@@ -992,10 +1064,15 @@ Object.defineProperties( GameFrame, {
               textsCallback: () => Math.max( ( commandSections.roleType.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
             } );
 
-            // Captura do índice das junções
-            let joinsIndex = commandSections.roleType.names.indexOf( 'joins' );
+            // Captura de dados das junções
+            let joinsIndex = commandSections.roleType.names.indexOf( 'joins' ),
+                icon = commandSections.roleType.icons[ joinsIndex ],
+                text = commandSections.roleType.texts[ joinsIndex ];
 
-            // Definição dos textos suspensos
+            // Ajuste de cor do texto
+            if( text.text < scopes.joins[ 'role.type' ].min || text.text > scopes.joins[ 'role.type' ].max ) text.tint = m.data.colors.red[0];
+
+            // Textos suspensos
 
             /// Do ícone
             commandSections.roleType.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
@@ -1019,10 +1096,15 @@ Object.defineProperties( GameFrame, {
                 icon = commandSections.experienceLevel.icons[i],
                 text = commandSections.experienceLevel.texts[i];
 
-            // Do ícone alvo
+            // Ajuste de cor do texto
+            if( text.text < scopes.experience.level[ name ].min || text.text > scopes.experience.level[ name ].max ) text.tint = m.data.colors.red[0];
+
+            // Textos suspensos
+
+            /// Do ícone alvo
             icon.hoverText = m.displayTexts.getExperienceLevel( name );
 
-            // Do texto alvo
+            /// Do texto alvo
             text.hoverText = getTextsHoverText( scopes.experience.level[ name ] );
           }
 
@@ -1036,10 +1118,15 @@ Object.defineProperties( GameFrame, {
               textsCallback: () => Math.max( ( commandSections.experienceLevel.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
             } );
 
-            // Captura do índice das junções
-            let joinsIndex = commandSections.experienceLevel.names.indexOf( 'joins' );
+            // Captura de dados das junções
+            let joinsIndex = commandSections.experienceLevel.names.indexOf( 'joins' ),
+                icon = commandSections.experienceLevel.icons[ joinsIndex ],
+                text = commandSections.experienceLevel.texts[ joinsIndex ];
 
-            // Definição dos textos suspensos
+            // Ajuste de cor do texto
+            if( text.text < scopes.joins[ 'experience.level' ].min || text.text > scopes.joins[ 'experience.level' ].max ) text.tint = m.data.colors.red[0];
+
+            // Textos suspensos
 
             /// Do ícone
             commandSections.experienceLevel.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
@@ -1118,8 +1205,14 @@ Object.defineProperties( GameFrame, {
           /// Ícone
           sectionIcon?.position.set( sectionText.x + sectionText.width + marginX, sectionContainer.height * .5 - sectionIcon.height * .5 );
 
-          // Definição do texto suspenso do ícone
-          if( sectionIcon ) sectionIcon.hoverText = config.icon.hoverText || '';
+          // Configurações adicionais do ícone
+          if( sectionIcon ) {
+            // Interatividade
+            sectionIcon.interactive = true;
+
+            // Texto suspenso
+            sectionIcon.hoverText = config.icon.hoverText || '';
+          }
 
           // Retorna contedor da seção
           return sectionContainer;
@@ -1147,8 +1240,8 @@ Object.defineProperties( GameFrame, {
             // Captura último contedor
             let previousContainer = componentContainers[ i - 1 ];
 
-            // Atribuição do nome alvo ao texto e ao ícone
-            [ componentTexts[i].name, componentIcons[i].name ] = [ componentNames[i] ];
+            // Interatividade do ícone e do texto
+            componentTexts[i].interactive = componentIcons[i].interactive = true;
 
             // Inserção dos elementos
 
@@ -1245,16 +1338,18 @@ Object.defineProperties( GameFrame, {
             textsCallback: ( name ) => equipmentAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
           } );
 
-          // Definição dos textos suspensos
+          // Configurações pós-montagem
           for( let i = 0; i < attachmentsSection.names.length; i++ ) {
             let name = attachmentsSection.names[i],
                 icon = attachmentsSection.icons[i],
                 text = attachmentsSection.texts[i];
 
-            // Do ícone alvo
+            // Textos suspensos
+
+            /// Do ícone alvo
             icon.hoverText = m.displayTexts.getEquipage( name );
 
-            // Do texto alvo
+            /// Do texto alvo
             text.hoverText = attachmentsArray.filter(
               attachment => attachment.content.typeset.equipage == name
             ).reduce( ( accumulator, current ) => accumulator += current.content.title + '\n', '' );
@@ -1273,7 +1368,7 @@ Object.defineProperties( GameFrame, {
           /// Captura do índice das magias
           let magicIndex = attachmentsSection.names.indexOf( 'magic' );
 
-          /// Definição dos textos suspensos
+          /// Textos suspensos
 
           //// Do ícone
           attachmentsSection.icons[ magicIndex ].hoverText = m.displayTexts.getPrimitiveType( 'magic' );

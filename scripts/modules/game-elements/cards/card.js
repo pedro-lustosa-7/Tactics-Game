@@ -145,7 +145,7 @@ Object.defineProperties( Card, {
           for( let attachment of this.attachments.embedded ) attachment.activate( this );
 
           // Sinaliza mudança de atividade
-          m.events.cardChange.active.emit( this );
+          m.events.cardChange.active.emit( this, formerActivity );
         }
 
         // Altera estilo de casa atual da carta
@@ -172,7 +172,8 @@ Object.defineProperties( Card, {
       /// Inativa carta
       card.inactivate = function ( newActivity ) {
         // Identificadores
-        var [ match, deck ] = [ m.GameMatch.current, this.deck ],
+        var formerActivity = this.activity,
+            [ match, deck ] = [ m.GameMatch.current, this.deck ],
             [ isBeing, isEquipment ] = [ this instanceof m.Being, this instanceof m.Equipment ];
 
         // Validação
@@ -185,7 +186,7 @@ Object.defineProperties( Card, {
         }
 
         // Encerra função caso carta já esteja com atividade alvo
-        if( this.activity == newActivity ) return false;
+        if( formerActivity == newActivity ) return false;
 
         // Procedimento para entes
         if( isBeing  ) {
@@ -200,16 +201,16 @@ Object.defineProperties( Card, {
         }
 
         // Remove carta da lista de cartas sob sua atividade atual, se aplicável
-        if( !this.isEmbedded ) deck.cards[ this.activity ]?.splice( deck.cards[ this.activity ].indexOf( this ), 1 );
+        if( !this.isEmbedded ) deck.cards[ formerActivity ]?.splice( deck.cards[ formerActivity ].indexOf( this ), 1 );
 
         // Altera atividade
         this.activity = newActivity;
 
-        // Altera estilo de casa atual da carta
-        this.slot?.toStyle( newActivity );
-
         // Adiciona carta à lista de cartas de sua nova atividade, se aplicável
         if( !this.isEmbedded ) deck.cards[ this.activity ]?.push( this );
+
+        // Altera estilo de casa atual da carta
+        this.slot?.toStyle( newActivity );
 
         // Inativa vinculados de carta
         for( let attachmentType in this.attachments ) {
@@ -219,7 +220,7 @@ Object.defineProperties( Card, {
         }
 
         // Sinaliza mudança de atividade
-        m.events.cardChange[ newActivity ].emit( this );
+        m.events.cardChange[ newActivity ].emit( this, formerActivity );
 
         // Retorna carta
         return this;

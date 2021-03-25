@@ -31,6 +31,10 @@ Object.defineProperties( attributes, {
   // Aumenta valor atual de atributo segundo íntegro passado
   increase: {
     value: function ( amount, attribute = 'health' ) {
+      // Identificadores
+      var defaultLimit = 10,
+          formerAttribute = this.current[ attribute ];
+
       // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( attribute in this.current );
@@ -38,14 +42,20 @@ Object.defineProperties( attributes, {
         m.oAssert( Number.isInteger( amount ) );
       }
 
-      // Atributos outros que a vida
-      if( attribute != 'health' ) this.current[ attribute ] = Math.min( this.current[ attribute ] + amount, 10 )
+      // Para caso atributo alvo não seja vida
+      if( attribute != 'health' ) {
+        // Não executa função caso atributo já esteja em seu limite
+        if( formerAttribute >= defaultLimit ) return formerAttribute;
 
-      // Vida
-      else this.current[ attribute ] = Math.round( this.current[ attribute ] * ( 1 + ( .05 * amount ) ) );
+        // Define novo valor do atributo
+        this.current[ attribute ] = Math.min( formerAttribute + amount, defaultLimit );
+      }
+
+      // Para caso atributo seja a vida, define seu novo valor
+      else this.current[ attribute ] = Math.round( formerAttribute * ( 1 + ( .05 * amount ) ) );
 
       // Sinaliza mudança de atributo
-      if( this.source._events ) m.events.cardChange.attribute.emit( this.source );
+      if( this.source._events ) m.events.cardChange[ attribute ].emit( this.source, formerAttribute );
 
       // Retorna atributo alvo
       return this.current[ attribute ];
@@ -55,6 +65,10 @@ Object.defineProperties( attributes, {
   // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
   decrease: {
     value: function ( amount, attribute = 'health' ) {
+      // Identificadores
+      var defaultLimit = 1,
+          formerAttribute = this.current[ attribute ];
+
       // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( attribute in this.current );
@@ -62,14 +76,17 @@ Object.defineProperties( attributes, {
         m.oAssert( Number.isInteger( amount ) );
       }
 
-      // Atributos outros que a vida
-      if( attribute != 'health' ) this.current[ attribute ] = Math.max( this.current[ attribute ] - amount, 1 )
+      // Não executa função caso atributo já esteja em seu limite
+      if( formerAttribute <= defaultLimit ) return formerAttribute;
 
-      // Vida
-      else this.current[ attribute ] = Math.max( Math.round( this.current[ attribute ] * ( 1 - ( .05 * amount ) ) ), 1 );
+      // Define novo valor de atributos outros que a vida
+      if( attribute != 'health' ) this.current[ attribute ] = Math.max( formerAttribute - amount, defaultLimit )
+
+      // Define novo valor da vida
+      else this.current[ attribute ] = Math.max( Math.round( formerAttribute * ( 1 - ( .05 * amount ) ) ), defaultLimit );
 
       // Sinaliza mudança de atributo
-      if( this.source._events ) m.events.cardChange.attribute.emit( this.source );
+      if( this.source._events ) m.events.cardChange[ attribute ].emit( this.source, formerAttribute );
 
       // Retorna atributo alvo
       return this.current[ attribute ];
@@ -79,6 +96,10 @@ Object.defineProperties( attributes, {
   // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor original
   restore: {
     value: function ( amount, attribute = 'health' ) {
+      // Identificadores
+      var defaultLimit = this.base[ attribute ],
+          formerAttribute = this.current[ attribute ];
+
       // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( attribute in this.current );
@@ -86,14 +107,14 @@ Object.defineProperties( attributes, {
         m.oAssert( Number.isInteger( amount ) );
       }
 
-      // Retorna valor original do atributo caso valor atual seja igual a ele ou maior
-      if( this.current[ attribute ] >= this.base[ attribute ] ) return this.base[ attribute ];
+      // Não executa função caso atributo já esteja em seu limite
+      if( formerAttribute >= defaultLimit ) return formerAttribute;
 
       // Restaura valor do atributo
-      this.current[ attribute ] = Math.min( this.current[ attribute ] + amount, this.base[ attribute ] );
+      this.current[ attribute ] = Math.min( formerAttribute + amount, defaultLimit );
 
       // Sinaliza mudança de atributo
-      if( this.source._events ) m.events.cardChange.attribute.emit( this.source );
+      if( this.source._events ) m.events.cardChange[ attribute ].emit( this.source, formerAttribute );
 
       // Retorna atributo alvo
       return this.current[ attribute ];
@@ -103,6 +124,10 @@ Object.defineProperties( attributes, {
   // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
   reduce: {
     value: function ( amount, attribute = 'health' ) {
+      // Identificadores
+      var defaultLimit = 0,
+          formerAttribute = this.current[ attribute ];
+
       // Validação
       if( m.gameWindow.developmentEnv ) {
         m.oAssert( attribute in this.current );
@@ -110,11 +135,14 @@ Object.defineProperties( attributes, {
         m.oAssert( Number.isInteger( amount ) );
       }
 
+      // Não executa função caso atributo já esteja em seu limite
+      if( formerAttribute <= defaultLimit ) return formerAttribute;
+
       // Reduz valor do atributo
-      this.current[ attribute ] = Math.max( this.current[ attribute ] - amount, 0 );
+      this.current[ attribute ] = Math.max( formerAttribute - amount, defaultLimit );
 
       // Sinaliza mudança de atributo
-      if( this.source._events ) m.events.cardChange.attribute.emit( this.source );
+      if( this.source._events ) m.events.cardChange[ attribute ].emit( this.source, formerAttribute );
 
       // Retorna atributo alvo
       return this.current[ attribute ];
@@ -129,12 +157,22 @@ Object.defineProperties( attributes, {
 
       // Redefinição dos atributos alvos
       for( let attribute of attributes ) {
-        if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current );
-        this.current[ attribute ] = this.base[ attribute ];
-      }
+        // Identificadores
+        let defaultLimit = this.base[ attribute ],
+            formerAttribute = this.current[ attribute ];
 
-      // Sinaliza mudança de atributo
-      if( this.source._events ) m.events.cardChange.attribute.emit( this.source );
+        // Validação
+        if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current );
+
+        // Filtra atributos já em seu limite
+        if( formerAttribute == defaultLimit ) continue;
+
+        // Redefine atributo alvo
+        this.current[ attribute ] = defaultLimit;
+
+        // Sinaliza mudança de atributo
+        if( this.source._events ) m.events.cardChange[ attribute ].emit( this.source, formerAttribute );
+      }
 
       // Retorna atributos atuais
       return this.current;

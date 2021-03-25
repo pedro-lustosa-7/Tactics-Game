@@ -93,7 +93,8 @@ Object.defineProperties( Pool, {
       /// Coloca carta em seu ambiente
       pool.put = function ( card ) {
         // Identificadores
-        var environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
+        var formerSlot = card.slot,
+            environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
 
         // Validação
         if( m.gameWindow.developmentEnv ) {
@@ -121,11 +122,14 @@ Object.defineProperties( Pool, {
           // Se ambiente for a reserva, altera cor de casa
           if( environment instanceof m.Reserve ) slot.toStyle( 'withdrawn' );
 
-          // Sinaliza mudança de posicionamento no rol
-          m.events.cardChange.poolSlot.emit( card );
+          // Inseri carta na casa
+          slot.addChild( card );
 
-          // Inseri carta na casa e a retorna
-          return slot.addChild( card );
+          // Sinaliza mudança de posicionamento no rol
+          m.events.cardChange.poolSlot.emit( card, formerSlot );
+
+          // Retorna carta
+          return card;
         }
 
         // Indica que carta não pôde ser colocada no ambiente

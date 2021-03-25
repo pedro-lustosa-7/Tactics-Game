@@ -40,6 +40,10 @@ Object.defineProperties( channeling, {
       source: null,
       // Aumenta valor atual de mana de uma senda, mas sem que ele ultrapasse seu valor original
       restore: function ( amount, path ) {
+        // Identificadores
+        var defaultLimit = this.base[ path ],
+            formerMana = this.current[ path ];
+
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( path in this.current );
@@ -47,20 +51,24 @@ Object.defineProperties( channeling, {
           m.oAssert( Number.isInteger( amount ) );
         }
 
-        // Retorna valor original do mana caso valor atual seja igual a ele ou maior
-        if( this.current[ path ] >= this.base[ path ] ) return this.base[ path ];
+        // Não executa função caso mana já esteja em seu limite
+        if( formerMana >= defaultLimit ) return formerMana;
 
         // Restaura valor do mana
-        this.current[ path ] = Math.min( this.current[ path ] + amount, this.base[ path ] );
+        this.current[ path ] = Math.min( formerMana + amount, defaultLimit );
 
         // Sinaliza mudança de mana
-        if( this.source._events ) m.events.cardChange.mana.emit( this.source );
+        if( this.source._events ) m.events.cardChange[ 'mana' + path[0].toUpperCase() + path.slice( 1 ) ].emit( this.source, formerMana );
 
         // Retorna mana alvo
         return this.current[ path ];
       },
       // Diminui valor atual de mana de uma senda segundo íntegro passado, até o valor mínimo de 0
       reduce: function ( amount, path ) {
+        // Identificadores
+        var defaultLimit = 0,
+            formerMana = this.current[ path ];
+
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( path in this.current );
@@ -68,11 +76,14 @@ Object.defineProperties( channeling, {
           m.oAssert( Number.isInteger( amount ) );
         }
 
+        // Não executa função caso mana já esteja em seu limite
+        if( formerMana <= defaultLimit ) return formerMana;
+
         // Reduz valor do mana
-        this.current[ path ] = Math.max( this.current[ path ] - amount, 0 );
+        this.current[ path ] = Math.max( formerMana - amount, defaultLimit );
 
         // Sinaliza mudança de mana
-        if( this.source._events ) m.events.cardChange.mana.emit( this.source );
+        if( this.source._events ) m.events.cardChange[ 'mana' + path[0].toUpperCase() + path.slice( 1 ) ].emit( this.source, formerMana );
 
         // Retorna mana alvo
         return this.current[ path ];
@@ -84,12 +95,22 @@ Object.defineProperties( channeling, {
 
         // Redefinição do mana das sendas alvos
         for( let path of paths ) {
-          if( m.gameWindow.developmentEnv ) m.oAssert( path in this.current );
-          this.current[ path ] = this.base[ path ];
-        }
+          // Identificadores
+          let defaultLimit = this.base[ path ],
+              formerMana = this.current[ path ];
 
-        // Sinaliza mudança de mana
-        if( this.source._events ) m.events.cardChange.mana.emit( this.source );
+          // Validação
+          if( m.gameWindow.developmentEnv ) m.oAssert( path in this.current );
+
+          // Filtra sendas cujo mana já está em seu limite
+          if( formerMana == defaultLimit ) continue;
+
+          // Redefine mana alvo
+          this.current[ path ] = defaultLimit;
+
+          // Sinaliza mudança de mana
+          if( this.source._events ) m.events.cardChange[ 'mana' + path[0].toUpperCase() + path.slice( 1 ) ].emit( this.source, formerMana );
+        }
 
         // Retorna mana atual das sendas
         return this.current;
