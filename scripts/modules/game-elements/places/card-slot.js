@@ -86,20 +86,20 @@ Object.defineProperties( CardSlot, {
         // Redefinição das bordas da casa e da face visível de sua carta
         switch( style ) {
           case 'active':
-            this.lineStyle( 1, m.data.colors.green[ 0 ], 1, 1 );
+            this.lineStyle( 1, m.data.colors.green, 1, 1 );
             break;
           case 'suspended':
-            this.lineStyle( 1, m.data.colors.blue[ 0 ], 1, 1 );
+            this.lineStyle( 1, m.data.colors.blue, 1, 1 );
             break;
           case 'withdrawn':
-            this.lineStyle( 1, m.data.colors.red[ 0 ], 1, 1 );
+            this.lineStyle( 1, m.data.colors.red, 1, 1 );
             break;
           case 'ended':
-            this.lineStyle( 1, m.data.colors.white[ 0 ], 1, 1 );
+            this.lineStyle( 1, m.data.colors.semiwhite, 1, 1 );
             this.card?.addChild( this.card.body.back );
             break;
           case 'empty':
-            this.lineStyle( 1, m.data.colors.white[ 0 ], 1, 1 );
+            this.lineStyle( 1, m.data.colors.semiwhite, 1, 1 );
         }
 
         // Renderização das bordas

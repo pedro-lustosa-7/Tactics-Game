@@ -76,14 +76,17 @@ Object.defineProperties( equipable, {
       // Se aplicável, adiciona peso do equipamento à contagem de peso de seu vinculante
       if( 'weightScore' in this ) this.weightScore += modifierWeight;
 
-      // Se equipamento não for um vinculado embutido, encerra função
-      if( attachmentType != 'embedded' ) return equipment;
+      // Para caso equipamento seja um vinculado embutido
+      if( attachmentType == 'embedded' ) {
+        // Identifica equipamento como um vinculado embutido
+        equipment.isEmbedded = true;
 
-      // Identifica equipamento como um vinculado embutido
-      equipment.isEmbedded = true;
+        // Alinha baralho do equipamento com o de seu vinculante
+        equipment.deck = this.deck;
+      }
 
-      // Alinha baralho do equipamento com o de seu vinculante
-      equipment.deck = this.deck;
+      // Sinaliza mudança de equipamento
+      m.events.cardChange.equipmentIn.emit( this, equipment );
 
       // Retorna equipamento vinculado
       return equipment;
@@ -111,6 +114,9 @@ Object.defineProperties( equipable, {
 
       // Se aplicável, retira peso do equipamento da contagem de peso de seu vinculante
       if( 'weightScore' in this ) this.weightScore -= getModifierWeight( equipment.content.typeset.weight );
+
+      // Sinaliza mudança de equipamento
+      m.events.cardChange.equipmentOut.emit( this, equipment );
 
       // Retorna equipamento desvinculado
       return equipment;

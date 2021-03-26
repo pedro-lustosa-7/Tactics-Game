@@ -58,8 +58,8 @@ Object.defineProperties( Implement, {
         this.isInUse = true;
 
         // Sinaliza mudança de uso
-        m.events.cardChange.use.emit( this );
-        m.events.cardChange.use.emit( this.attacher );
+        m.events.cardChange.useIn.emit( this );
+        m.events.cardChange.useIn.emit( this.attacher, this );
 
         // Retorna equipamento
         return this;
@@ -81,8 +81,8 @@ Object.defineProperties( Implement, {
         this.isInUse = false;
 
         // Sinaliza mudança de uso
-        m.events.cardChange.disuse.emit( this );
-        m.events.cardChange.disuse.emit( this.attacher );
+        m.events.cardChange.useOut.emit( this );
+        m.events.cardChange.useOut.emit( this.attacher, this );
 
         // Retorna equipamento
         return this;

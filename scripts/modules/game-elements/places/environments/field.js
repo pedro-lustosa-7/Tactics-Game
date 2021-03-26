@@ -104,14 +104,15 @@ Object.defineProperties( Field, {
 
       /// Coloca carta em dada casa do ambiente
       field.put = function ( card, slotName ) {
+        // Identificadores
+        var formerSlot = card.slot,
+            slot = this.grids[ card.deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
+
         // Validação
         if( m.gameWindow.developmentEnv ) {
           m.oAssert( card instanceof m.Being );
           m.oAssert( typeof slotName == 'string' && slotName.length == 2 );
         }
-
-        // Casas original e alvo
-        var [ formerSlot, slot ] = [ card.slot, this.grids[ card.deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) ) ];
 
         // Não coloca carta caso outra já exista na casa alvo
         if( slot.card ) return false;

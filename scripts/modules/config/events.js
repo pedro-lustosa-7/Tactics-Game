@@ -29,7 +29,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-active', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-active', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-active', 'card-change-activity' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-active', 'card-change-activity' )
     },
     enumerable: true
   },
@@ -46,7 +46,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-suspended', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-suspended', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-suspended', 'card-change-inactive', 'card-change-activity' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-suspended', 'card-change-inactive', 'card-change-activity' )
     },
     enumerable: true
   },
@@ -55,7 +55,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-withdrawn', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-withdrawn', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-withdrawn', 'card-change-inactive', 'card-change-activity' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-withdrawn', 'card-change-inactive', 'card-change-activity' )
     },
     enumerable: true
   },
@@ -64,7 +64,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-ended', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-ended', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-ended', 'card-change-inactive', 'card-change-activity' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-ended', 'card-change-inactive', 'card-change-activity' )
     },
     enumerable: true
   },
@@ -89,7 +89,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-health', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-health', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-health', 'card-change-attribute', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-health', 'card-change-attribute', 'card-change-content' )
     },
     enumerable: true
   },
@@ -98,7 +98,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-initiative', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-initiative', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-initiative', 'card-change-attribute', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-initiative', 'card-change-attribute', 'card-change-content' )
     },
     enumerable: true
   },
@@ -107,7 +107,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-stamina', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-stamina', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-stamina', 'card-change-attribute', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-stamina', 'card-change-attribute', 'card-change-content' )
     },
     enumerable: true
   },
@@ -116,7 +116,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-agility', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-agility', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-agility', 'card-change-attribute', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-agility', 'card-change-attribute', 'card-change-content' )
     },
     enumerable: true
   },
@@ -125,7 +125,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-will', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-will', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-will', 'card-change-attribute', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-will', 'card-change-attribute', 'card-change-content' )
     },
     enumerable: true
   },
@@ -142,7 +142,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-mana-metoth', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-mana-metoth', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana-metoth', 'card-change-mana', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-mana-metoth', 'card-change-mana', 'card-change-content' )
     },
     enumerable: true
   },
@@ -151,7 +151,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-mana-enoth', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-mana-enoth', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana-enoth', 'card-change-mana', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-mana-enoth', 'card-change-mana', 'card-change-content' )
     },
     enumerable: true
   },
@@ -160,7 +160,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-mana-powth', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-mana-powth', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana-powth', 'card-change-mana', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-mana-powth', 'card-change-mana', 'card-change-content' )
     },
     enumerable: true
   },
@@ -169,7 +169,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-mana-voth', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-mana-voth', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana-voth', 'card-change-mana', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-mana-voth', 'card-change-mana', 'card-change-content' )
     },
     enumerable: true
   },
@@ -178,7 +178,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-mana-faoth', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-mana-faoth', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-mana-faoth', 'card-change-mana', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-mana-faoth', 'card-change-mana', 'card-change-content' )
     },
     enumerable: true
   },
@@ -187,16 +187,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-resistance', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-resistance', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-resistance', 'card-change-content' ], ...argumentList )
-    },
-    enumerable: true
-  },
-  // Mudança de vinculante
-  attacher: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-attacher', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-attacher', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-attacher', 'card-change-content' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-resistance', 'card-change-content' )
     },
     enumerable: true
   },
@@ -204,34 +195,77 @@ Object.defineProperties( events.cardChange, {
   attachment: {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-attachment', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-attachment', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-attachment', 'card-change-content' ], ...argumentList )
+      remove: ( target, handler ) => target.removeListener( 'card-change-attachment', handler )
+    },
+    enumerable: true
+  },
+  // Ganho de vinculado
+  attachmentIn: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-attachment-in', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-attachment-in', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-attachment-in', 'card-change-attachment', 'card-change-content' )
+    },
+    enumerable: true
+  },
+  // Saída de vinculado
+  attachmentOut: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-attachment-out', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-attachment-out', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-attachment-out', 'card-change-attachment', 'card-change-content' )
+    },
+    enumerable: true
+  },
+  // Mudança de equipamento
+  equipment: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-equipment', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-equipment', handler )
+    },
+    enumerable: true
+  },
+  // Ganho de equipamento
+  equipmentIn: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-equipment-in', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-equipment-in', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-equipment-in', 'card-change-equipment', 'card-change-content' )
+    },
+    enumerable: true
+  },
+  // Saída de equipamento
+  equipmentOut: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-equipment-out', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-equipment-out', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-equipment-out', 'card-change-equipment', 'card-change-content' )
     },
     enumerable: true
   },
   // Mudança de uso
-  usage: {
+  use: {
     value: {
-      add: ( target, handler ) => target.addListener( 'card-change-usage', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-usage', handler )
+      add: ( target, handler ) => target.addListener( 'card-change-use', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-use', handler )
     },
     enumerable: true
   },
   // Mudança de uso para estado usado
-  use: {
+  useIn: {
     value: {
-      add: ( target, handler ) => target.addListener( 'card-change-use', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-use', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-use', 'card-change-usage' ], ...argumentList )
+      add: ( target, handler ) => target.addListener( 'card-change-use-in', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-use-in', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-use-in', 'card-change-use' )
     },
     enumerable: true
   },
   // Mudança de uso para estado desusado
-  disuse: {
+  useOut: {
     value: {
-      add: ( target, handler ) => target.addListener( 'card-change-disuse', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-disuse', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-disuse', 'card-change-usage' ], ...argumentList )
+      add: ( target, handler ) => target.addListener( 'card-change-use-out', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-use-out', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-use-out', 'card-change-use' )
     },
     enumerable: true
   },
@@ -248,7 +282,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-pool-slot', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-pool-slot', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-pool-slot', 'card-change-slot' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-pool-slot', 'card-change-slot' )
     },
     enumerable: true
   },
@@ -257,7 +291,7 @@ Object.defineProperties( events.cardChange, {
     value: {
       add: ( target, handler ) => target.addListener( 'card-change-field-slot', handler ),
       remove: ( target, handler ) => target.removeListener( 'card-change-field-slot', handler ),
-      emit: ( target, ...argumentList ) => emitEvents( target, [ 'card-change-field-slot', 'card-change-slot' ], ...argumentList )
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-field-slot', 'card-change-slot' )
     },
     enumerable: true
   }
@@ -267,6 +301,10 @@ Object.defineProperties( events.cardChange, {
 // Funções
 
 /// Emissão de eventos
-function emitEvents( target, eventNames, ...argumentList ) {
-  for( let eventName of eventNames ) target.emit( eventName, ...argumentList );
+function emitEvents( target, contextData, ...eventNames ) {
+  // Identificadores
+  var triggerEvent = eventNames[0];
+
+  // Emite eventos passados
+  for( let eventName of eventNames ) target.emit( eventName, { triggerEvent: triggerEvent, contextData: contextData } );
 }

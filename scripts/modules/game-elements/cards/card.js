@@ -373,7 +373,7 @@ Object.defineProperties( Card, {
               heading = this.front.heading = new PIXI.Graphics(),
               footer = this.front.footer = new PIXI.Graphics(),
               textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -11, tint: 0x000000
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -11, tint: m.data.colors.black
               };
 
           // Plano de fundo
@@ -391,7 +391,7 @@ Object.defineProperties( Card, {
             section.addChild( section.content );
 
             // Plano de fundo
-            section.beginFill( 0xFFFFFF );
+            section.beginFill( m.data.colors.white );
             section.drawRect( 0, 0, cardWidth, section.content.height + 2 );
             section.endFill();
 
