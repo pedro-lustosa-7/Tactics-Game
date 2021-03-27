@@ -172,13 +172,10 @@ Object.defineProperties( assets.images, {
         voth: 'dummy-icon',
         faoth: 'dummy-icon'
       },
-      // De componentes de cartas
-      cardComponents: {
-        typeset: 'dummy-icon',
-        stats: 'dummy-icon',
-        command: 'dummy-icon',
-        effects: 'dummy-icon',
-        flavor: 'dummy-icon'
+      // De botões
+      buttons: {
+        roundGray: 'round-button-gray',
+        roundRed: 'round-button-red'
       },
       // Miscelânia
       misc: {

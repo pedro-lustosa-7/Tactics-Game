@@ -351,22 +351,18 @@ Object.defineProperties( GameFrame, {
           var componentsMenu = new PIXI.Container(),
               menuOptions = componentsMenu.options = {},
               previousOption = null,
-              marginX = 8;
+              marginX = 8,
+              visibleComponent = displayCard.info.bodyComponents.find( component => component.visible );
 
           // Itera por componentes da área de informações
           for( let component of displayCard.info.bodyComponents ) {
-            let assetName = component.name.slice( component.name.search( /(?<=card)./ ) ).toLowerCase();
-
             // Filtra apenas componentes com seções
             if( !Object.keys( displayCard.info[ component.name ].sections ).length ) continue;
 
             // Define opção do menu, enquanto um ícone do componente alvo
             let option = menuOptions[ component.name ] = componentsMenu.addChild(
-              new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.cardComponents[ assetName ] ] )
+              new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.buttons[ component == visibleComponent ? 'roundRed' : 'roundGray' ] ] )
             );
-
-            // Define texto suspenso da opção alvo
-            option.hoverText = m.displayTexts.getCardComponent( assetName );
 
             // Redimensiona opção alvo
             option.scale.set( .12 );
@@ -376,6 +372,9 @@ Object.defineProperties( GameFrame, {
 
             // Torna opção alvo interativa
             option.interactive = option.buttonMode = true;
+
+            // Define texto suspenso da opção alvo
+            option.hoverText = m.displayTexts.getCardComponent( component.name.slice( component.name.search( /(?<=card)./ ) ).toLowerCase() );
 
             // Adição de eventos
 
@@ -1546,7 +1545,8 @@ Object.defineProperties( GameFrame, {
 
         // Identificadores
         var component = this.card.info[ componentName ],
-            visibleComponent = this.card.info.bodyComponents.find( component => component.visible );
+            visibleComponent = this.card.info.bodyComponents.find( component => component.visible ),
+            componentsMenuOptions = this.card.info.cardHeading.sections.componentsMenu.options;
 
         // Validação
         if( m.gameWindow.developmentEnv ) m.oAssert( this.card.info.bodyComponents.some( component => component.name == componentName ) );
@@ -1554,8 +1554,16 @@ Object.defineProperties( GameFrame, {
         // Encerra função caso componente alvo já seja o visível
         if( component == visibleComponent ) return false;
 
-        // Troca visibilidade entre componente alvo e componente atualmente visível
-        [ component.visible, visibleComponent.visible ] = [ true, false ];
+        // Troca ícone dos botões de componentes do cabeçalho da área de informações
+
+        /// Do componente atualmente visível
+        componentsMenuOptions[ visibleComponent.name ].texture = PIXI.utils.TextureCache[ m.assets.images.icons.buttons.roundGray ];
+
+        /// Do componente alvo
+        componentsMenuOptions[ componentName ].texture = PIXI.utils.TextureCache[ m.assets.images.icons.buttons.roundRed ];
+
+        // Troca visibilidade entre componente atualmente visível e componente alvo
+        [ visibleComponent.visible, component.visible ] = [ false, true ];
 
         // Retorna conteúdo da moldura
         return this;

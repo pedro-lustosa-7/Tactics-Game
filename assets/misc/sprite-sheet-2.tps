@@ -200,6 +200,8 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">../images/source/icons/buttons/round-button-gray.png</key>
+            <key type="filename">../images/source/icons/buttons/round-button-red.png</key>
             <key type="filename">../images/source/icons/dummy-icon.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -224,6 +226,8 @@
             <filename>../images/source/cards/card-front.jpg</filename>
             <filename>../images/source/cards/cards-slot-body.jpg</filename>
             <filename>../images/source/icons/dummy-icon.png</filename>
+            <filename>../images/source/icons/buttons/round-button-gray.png</filename>
+            <filename>../images/source/icons/buttons/round-button-red.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>
