@@ -316,7 +316,10 @@ Object.defineProperties( GameFrame, {
         function buildTitle() {
           // Identificadores
           var titleContainer = new PIXI.Container(),
-              titleText = new PIXI.BitmapText( sourceCard.content.title, { fontName: m.assets.fonts.sourceSansPro.name } ),
+              textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -22
+              },
+              titleText = new PIXI.BitmapText( sourceCard.content.title, textStyle ),
               titleIcon = ( function () {
                 // Identificadores
                 var iconPath =
@@ -374,8 +377,13 @@ Object.defineProperties( GameFrame, {
             // Torna opção alvo interativa
             option.interactive = option.buttonMode = true;
 
-            // Adiciona evento para exibição do componente da opção
+            // Adição de eventos
+
+            /// Para exibição do componente da opção
             option.addListener( 'click', frame.content.showComponent.bind( frame.content, component.name ) );
+
+            /// Para exibição de texto suspenso do ícone
+            option.addListener( 'mouseover', m.gameWindow.showHoverText );
 
             // Atualiza última opção do menu
             previousOption = option;
@@ -399,12 +407,12 @@ Object.defineProperties( GameFrame, {
             // Raça
             typesetRows[0].raceSection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'race' ) + ':',
-              text: m.displayTexts.getRace( cardTypeset.race )
+              text: { value: m.displayTexts.getRace( cardTypeset.race ) }
             } ),
             // Ambiente
             typesetRows[0].environmentSection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'environment' ) + ':',
-              text: m.displayTexts.getEnvironment( cardTypeset.environment )
+              text: { value: m.displayTexts.getEnvironment( cardTypeset.environment ) }
             } )
           );
 
@@ -413,12 +421,12 @@ Object.defineProperties( GameFrame, {
             // Tamanho
             typesetRows[1].sizeSection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'size' ) + ':',
-              text: m.displayTexts.getSize( cardTypeset.size )
+              text: { value: m.displayTexts.getSize( cardTypeset.size ) }
             } ),
             // Contagem de peso
             typesetRows[1].weightScoreSection = buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'weightScore' ) + ':',
-              text: sourceCard.weightScore.toString()
+              text: { value: sourceCard.weightScore.toString() }
             } )
           );
 
@@ -427,13 +435,17 @@ Object.defineProperties( GameFrame, {
             // Atuação
             typesetRows[2].roleSection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'role' ) + ':',
-              text: m.displayTexts.getRoleName( cardTypeset.role.name ),
-              icon: { super: 'roleTypes', sub: cardTypeset.role.type, hoverText: m.displayTexts.getRoleType( cardTypeset.role.type ) }
+              text: { value: m.displayTexts.getRoleName( cardTypeset.role.name ) },
+              icon: {
+                super: 'roleTypes',
+                sub: cardTypeset.role.type,
+                hoverText: m.displayTexts.getRoleType( cardTypeset.role.type, { person: true } )
+              }
             } ),
             // Mãos
             typesetRows[2].handsSection = buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'hands' ) + ':',
-              text: sourceCard.hands.available.toString()
+              text: { value: sourceCard.hands.available.toString() }
             } )
           );
 
@@ -442,13 +454,17 @@ Object.defineProperties( GameFrame, {
             // Experiência
             typesetRows[3].experienceSection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'experience' ) + ':',
-              text: m.displayTexts.getExperienceStatus( cardTypeset.experience.status ),
-              icon: { super: 'experienceLevels', sub: cardTypeset.experience.level, hoverText: m.displayTexts.getExperienceLevel( cardTypeset.experience.level ) }
+              text: { value: m.displayTexts.getExperienceStatus( cardTypeset.experience.status ) },
+              icon: {
+                super: 'experienceLevels',
+                sub: cardTypeset.experience.level,
+                hoverText: m.displayTexts.getExperienceLevel( cardTypeset.experience.level.toString() )
+              }
             } ),
             // Raridade
             typesetRows[3].raritySection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-              text: m.displayTexts.getRarity( cardTypeset.rarity )
+              text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
             } )
           );
 
@@ -473,12 +489,12 @@ Object.defineProperties( GameFrame, {
             // Equipagem
             typesetRows[0].equipageSection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'equipage' ) + ':',
-              text: m.displayTexts.getEquipage( cardTypeset.equipage )
+              text: { value: m.displayTexts.getEquipage( cardTypeset.equipage ) }
             } ),
             // Ambiente
             typesetRows[0].environmentSection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'environment' ) + ':',
-              text: m.displayTexts.getEnvironment( cardTypeset.environment )
+              text: { value: m.displayTexts.getEnvironment( cardTypeset.environment ) }
             } )
           );
 
@@ -487,12 +503,12 @@ Object.defineProperties( GameFrame, {
             // Tamanho
             typesetRows[1].sizeSection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'size' ) + ':',
-              text: m.displayTexts.getSize( cardTypeset.size )
+              text: { value: m.displayTexts.getSize( cardTypeset.size ) }
             } ),
             // Peso
             typesetRows[1].weightSection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'weight' ) + ':',
-              text: m.displayTexts.getWeight( cardTypeset.weight )
+              text: { value: m.displayTexts.getWeight( cardTypeset.weight ) }
             } )
           );
 
@@ -501,12 +517,12 @@ Object.defineProperties( GameFrame, {
             // Posição
             typesetRows[2].statusSection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'status' ) + ':',
-              text: m.displayTexts.getStatus( cardTypeset.status )
+              text: { value: m.displayTexts.getStatus( cardTypeset.status ) }
             } ),
             // Raridade
             typesetRows[2].raritySection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-              text: m.displayTexts.getRarity( cardTypeset.rarity )
+              text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
             } )
           );
 
@@ -520,13 +536,17 @@ Object.defineProperties( GameFrame, {
               // Atuação
               typesetRows[2].roleSection = buildSingleComponentSection( {
                 caption: m.displayTexts.getTypeset( 'role' ) + ':',
-                text: m.displayTexts.getWeapon( cardTypeset.role.name ),
-                icon: { super: 'roleTypes', sub: cardTypeset.role.type, hoverText: m.displayTexts.getRoleType( cardTypeset.role.type ) }
+                text: { value: m.displayTexts.getWeapon( cardTypeset.role.name ) },
+                icon: {
+                  super: 'roleTypes',
+                  sub: cardTypeset.role.type,
+                  hoverText: m.displayTexts.getRoleType( cardTypeset.role.type )
+                }
               } ) :
               // Uso
               typesetRows[2].usageSection = buildSingleComponentSection( {
                 caption: m.displayTexts.getTypeset( 'usage' ) + ':',
-                text: m.displayTexts.getUsage( cardTypeset.usage )
+                text: { value: m.displayTexts.getUsage( cardTypeset.usage ) }
               } );
 
             // Inserção dos componentes da fileira
@@ -536,7 +556,7 @@ Object.defineProperties( GameFrame, {
               // Empunhadura
               typesetRows[2].wieldingSection = buildSingleComponentSection( {
                 caption: m.displayTexts.getTypeset( 'wielding' ) + ':',
-                text: m.displayTexts.getWielding( cardTypeset.wielding )
+                text: { value: m.displayTexts.getWielding( cardTypeset.wielding ) }
               } )
             );
           }
@@ -560,7 +580,7 @@ Object.defineProperties( GameFrame, {
 
           /// Montagem da seção renderizável
           cardStatsSections.attributes = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-            caption: m.displayTexts.getStat( 'attributes' ) + ':',
+            caption: m.displayTexts.getStat( 'attributes', { plural: true } ) + ':',
             components: cardAttributes.current,
             iconsKey: 'attributes',
             textsCallback: ( name ) => cardAttributes.current[ name ].toString()
@@ -584,7 +604,7 @@ Object.defineProperties( GameFrame, {
             icon.hoverText = m.displayTexts.getAttribute( name );
 
             /// Do texto alvo
-            text.hoverText = baseStat.toString();
+            text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
           }
 
           // Luta
@@ -610,10 +630,10 @@ Object.defineProperties( GameFrame, {
               // Textos suspensos
 
               /// Do ícone alvo
-              icon.hoverText = m.displayTexts.getWeapon( name );
+              icon.hoverText = m.displayTexts.getWeapon( name, { plural: true } );
 
               /// Do texto alvo
-              text.hoverText = baseStat.toString();
+              text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
             }
           }
 
@@ -641,7 +661,9 @@ Object.defineProperties( GameFrame, {
               icon.hoverText = m.displayTexts.getPath( name );
 
               /// Do texto alvo
-              text.hoverText = `${ cardChanneling.mana.current[ name ] }/${ cardChanneling.mana.current.total[ name ] }`;
+              text.hoverText =
+                `Mana base: ${ cardChanneling.mana.base[ name ] }/${ cardChanneling.mana.base.total }\n` +
+                `Mana atual: ${ cardChanneling.mana.current[ name ] }/${ cardChanneling.mana.current.total }`;
 
               // Adendo para sendas polares
               if( [ 'positive', 'negative' ].includes( pathPolarity ) ) {
@@ -754,7 +776,7 @@ Object.defineProperties( GameFrame, {
 
             // Montagem da seção renderizável
             cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-              caption: m.displayTexts.getStat( 'resistances' ) + ':',
+              caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
               components: displayResistances,
               componentsFilter: ( name ) => displayResistances[ name ],
               iconsKey: 'damages',
@@ -776,10 +798,10 @@ Object.defineProperties( GameFrame, {
               // Textos suspensos
 
               /// Do ícone alvo
-              icon.hoverText = m.displayTexts.getDamage( name );
+              icon.hoverText = 'Contra ' + m.displayTexts.getDamage( name );
 
               /// Do texto alvo
-              text.hoverText = baseStat.toString();
+              text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
             }
           }
         }
@@ -820,7 +842,7 @@ Object.defineProperties( GameFrame, {
                   icon = attackSection.icons[i],
                   text = attackSection.texts[i],
                   baseStat = name in attack.damage ? cardEffectivity.base.attacks[ index ].damage[ name ] : cardEffectivity.base.attacks[ index ][ name ],
-                  iconHoverText = name in attack.damage ? m.displayTexts.getDamage( name ) : m.displayTexts.getStat( name );
+                  iconHoverText = name in attack.damage ? 'Dano de ' + m.displayTexts.getDamage( name ) : m.displayTexts.getStat( name );
 
               // Ajuste de cor do texto
               if( text.text > baseStat ) text.tint = m.data.colors.green
@@ -833,7 +855,7 @@ Object.defineProperties( GameFrame, {
               icon.hoverText = iconHoverText;
 
               /// Do texto alvo
-              text.hoverText = baseStat.toString();
+              text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
             }
           } );
 
@@ -869,7 +891,7 @@ Object.defineProperties( GameFrame, {
               icon.hoverText = m.displayTexts.getStat( name );
 
               /// Do texto alvo
-              text.hoverText = baseStat.toString();
+              text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
             }
           } );
         }
@@ -884,39 +906,24 @@ Object.defineProperties( GameFrame, {
           // Cobertura
 
           /// Montagem da seção renderizável
-          cardStatsSections.coverage = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
+          cardStatsSections.coverage = displayCard.info.cardStats.addChild( buildSingleComponentSection( {
             caption: m.displayTexts.getStat( 'coverage' ) + ':',
-            components: { coverage: null },
-            iconsKey: 'stats',
-            textsCallback: () => cardCoverage.toString()
+            text: {
+              value: cardCoverage.toString(),
+              hoverText: cardCoverage != cardEffectivity.base.coverage ? 'Base: ' + cardEffectivity.base.coverage.toString() : ''
+            }
           } ) );
 
-          /// Configurações pós-montagem
-          for( let i = 0; i < cardStatsSections.coverage.names.length; i++ ) {
-            let name = cardStatsSections.coverage.names[i],
-                icon = cardStatsSections.coverage.icons[i],
-                text = cardStatsSections.coverage.texts[i],
-                baseStat = cardEffectivity.base[ name ];
+          /// Ajuste de cor do texto
+          if( cardStatsSections.coverage.text > cardEffectivity.base.coverage ) cardStatsSections.coverage.text.tint = m.data.colors.green
 
-            // Ajuste de cor do texto
-            if( text.text > baseStat ) text.tint = m.data.colors.green
-
-            else if( text.text < baseStat ) text.tint = m.data.colors.red;
-
-            // Textos suspensos
-
-            /// Do ícone alvo
-            icon.hoverText = m.displayTexts.getStat( name );
-
-            /// Do texto alvo
-            text.hoverText = baseStat.toString();
-          }
+          else if( cardStatsSections.coverage.text < cardEffectivity.base.coverage ) cardStatsSections.coverage.text.tint = m.data.colors.red;
 
           // Resistências
 
           /// Montagem da seção renderizável
           cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-            caption: m.displayTexts.getStat( 'resistances' ) + ':',
+            caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
             components: cardResistances,
             componentsFilter: ( name ) => cardResistances[ name ] > 0,
             iconsKey: 'damages',
@@ -938,10 +945,10 @@ Object.defineProperties( GameFrame, {
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = m.displayTexts.getDamage( name );
+            icon.hoverText = 'Contra ' + m.displayTexts.getDamage( name );
 
             /// Do texto alvo
-            text.hoverText = baseStat.toString();
+            text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
           }
         }
 
@@ -973,7 +980,7 @@ Object.defineProperties( GameFrame, {
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = m.displayTexts.getPrimitiveType( name );
+            icon.hoverText = m.displayTexts.getPrimitiveType( name, { plural: true } );
 
             /// Do texto alvo
             text.hoverText = getTextsHoverText( scopes[ name ] );
@@ -1000,7 +1007,7 @@ Object.defineProperties( GameFrame, {
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = m.displayTexts.getRace( name );
+            icon.hoverText = m.displayTexts.getRace( name, { plural: true } );
 
             /// Do texto alvo
             text.hoverText = getTextsHoverText( scopes.race[ name ] );
@@ -1027,7 +1034,7 @@ Object.defineProperties( GameFrame, {
             // Textos suspensos
 
             /// Do ícone
-            icon.hoverText = m.displayTexts.getMisc( 'joins' );
+            icon.hoverText = m.displayTexts.getMisc( 'joins', { plural: true } );
 
             /// Do texto
             text.hoverText = getTextsHoverText( scopes.joins[ 'race' ] );
@@ -1054,7 +1061,7 @@ Object.defineProperties( GameFrame, {
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = m.displayTexts.getRoleType( name );
+            icon.hoverText = m.displayTexts.getRoleType( name, { person: true, plural: true } );
 
             /// Do texto alvo
             text.hoverText = getTextsHoverText( scopes.role.type[ name ] );
@@ -1081,7 +1088,7 @@ Object.defineProperties( GameFrame, {
             // Textos suspensos
 
             /// Do ícone
-            commandSections.roleType.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
+            commandSections.roleType.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins', { plural: true } );
 
             /// Do texto
             commandSections.roleType.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins[ 'role.type' ] );
@@ -1135,7 +1142,7 @@ Object.defineProperties( GameFrame, {
             // Textos suspensos
 
             /// Do ícone
-            commandSections.experienceLevel.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins' );
+            commandSections.experienceLevel.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins', { plural: true } );
 
             /// Do texto
             commandSections.experienceLevel.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins[ 'experience.level' ] );
@@ -1188,7 +1195,7 @@ Object.defineProperties( GameFrame, {
                 fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
               },
               sectionCaption = new PIXI.BitmapText( config.caption, textStyle ),
-              sectionText = new PIXI.BitmapText( config.text, textStyle ),
+              sectionText = new PIXI.BitmapText( config.text.value, textStyle ),
               sectionIcon = config.icon ? new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.icon.super ][ config.icon.sub ] ] ) : null,
               marginX = 5;
 
@@ -1211,20 +1218,23 @@ Object.defineProperties( GameFrame, {
           /// Ícone
           sectionIcon?.position.set( sectionText.x + sectionText.width + marginX, sectionContainer.height * .5 - sectionIcon.height * .5 );
 
-          // Configurações adicionais do ícone
-          if( sectionIcon ) {
-            // Interatividade
-            sectionIcon.interactive = true;
+          // Captura de elementos pelo contedor
+          [ sectionContainer.caption, sectionContainer.text, sectionContainer.icon ] = [ sectionCaption, sectionText, sectionIcon ];
 
-            // Texto suspenso
-            sectionIcon.hoverText = config.icon.hoverText || '';
+          // Para caso elementos contenham um texto suspenso
+          for( let elementName of [ 'text', 'icon' ] ) {
+            // Filtra elementos sem texto suspenso
+            if( !config[ elementName ]?.hoverText ) continue;
 
-            // Captura de ícone pelo contedor
-            sectionContainer.icon = sectionIcon;
+            // Torna elemento interativo
+            sectionContainer[ elementName ].interactive = true;
+
+            // Define texto suspenso
+            sectionContainer[ elementName ].hoverText = config[ elementName ].hoverText;
+
+            // Adiciona evento para exibição do texto suspenso
+            sectionContainer[ elementName ].addListener( 'mouseover', m.gameWindow.showHoverText );
           }
-
-          // Captura de legenda e de texto pelo contedor
-          [ sectionContainer.caption, sectionContainer.text ] = [ sectionCaption, sectionText ];
 
           // Retorna contedor da seção
           return sectionContainer;
@@ -1251,12 +1261,6 @@ Object.defineProperties( GameFrame, {
           for( let i = 0; i < componentContainers.length; i++ ) {
             // Captura último contedor
             let previousContainer = componentContainers[ i - 1 ];
-
-            // Nomeia ícone e texto
-            componentTexts[i].name = componentIcons[i].name = componentNames[i];
-
-            // Torna ícone e texto interativos
-            componentTexts[i].interactive = componentIcons[i].interactive = true;
 
             // Inserção dos elementos
 
@@ -1286,6 +1290,18 @@ Object.defineProperties( GameFrame, {
               componentContainers[i].position.x =
                 previousContainer ? previousContainer.position.x + previousContainer.width + marginX :
                 !config.insertInto ? sectionCaption.x + sectionCaption.width + marginX : 0;
+
+            // Configurações adicionais do ícone e do texto
+            for( let element of [ componentIcons[i], componentTexts[i] ] ) {
+              // Nomeação
+              element.name = componentNames[i];
+
+              // Interatividade
+              element.interactive = true;
+
+              // Adição de evento para exibição de texto suspenso
+              element.addListener( 'mouseover', m.gameWindow.showHoverText );
+            }
           }
 
           // Armazena na seção informações de seus componentes
@@ -1346,7 +1362,7 @@ Object.defineProperties( GameFrame, {
 
           // Montagem da seção renderizável
           attachmentsSection = buildMultiComponentSection( {
-            caption: m.displayTexts.getMisc( 'attachments' ) + ':',
+            caption: m.displayTexts.getMisc( 'attachments', { plural: true } ) + ':',
             components: equipmentAttachments,
             componentsFilter: ( name ) => sourceCard.maxAttachments[name],
             iconsKey: 'equipages',
@@ -1362,12 +1378,33 @@ Object.defineProperties( GameFrame, {
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = m.displayTexts.getEquipage( name );
+            icon.hoverText = m.displayTexts.getEquipage( name, { plural: true } );
 
             /// Do texto alvo
-            text.hoverText = attachmentsArray.filter(
-              attachment => attachment.content.typeset.equipage == name
-            ).reduce( ( accumulator, current ) => accumulator += current.content.title + '\n', '' );
+            text.hoverText = attachmentsArray.filter( attachment => attachment.content.typeset.equipage == name ).reduce( function ( accumulator, current ) {
+              // Captura vinculados de alvo
+              let attachmentsArray = Object.values( current.attachments ).flat().filter( attachment => attachment instanceof m.Card );
+
+              // Inicia linha de texto suspenso com título de alvo
+              accumulator += current.content.title;
+
+              // Inclui adendo sobre origem de alvo
+              accumulator += current.isEmbedded ? ` (Embutido` : ` (Em ${ current.slot.name.slice( current.slot.name.indexOf( '-' ) + 1 ) }`;
+
+              // Inclui vinculados de alvo, se existentes
+              if( attachmentsArray.length ) {
+                // Inicia frase sobre vinculados
+                accumulator += '; com ';
+
+                // Acrescenta nome de vinculados
+                accumulator += attachmentsArray.map( attachment => attachment.content.title.toLowerCase() +
+                  ( attachment.isEmbedded ? '' : ` de ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }` )
+                ).join( ', ' );
+              }
+
+              // Encerra adendo e linha atual
+              return accumulator += ')\n';
+            }, '' );
           }
 
           // Adição das magias
@@ -1386,7 +1423,7 @@ Object.defineProperties( GameFrame, {
           /// Textos suspensos
 
           //// Do ícone
-          attachmentsSection.icons[ magicIndex ].hoverText = m.displayTexts.getPrimitiveType( 'magic' );
+          attachmentsSection.icons[ magicIndex ].hoverText = m.displayTexts.getPrimitiveType( 'magic', { plural: true } );
 
           // Identifica seção de vinculados como tal
           attachmentsSection.attachmentsSection = attachmentsSection;
@@ -1440,31 +1477,35 @@ Object.defineProperties( GameFrame, {
             [ sourceTypeset, sourceStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
             cardInfo = frame.content.card.info,
             [ cardTypeset, cardStats ] = [ cardInfo.cardTypeset, cardInfo.cardStats ],
-            [ eventTarget, contextData ] = [ eventData.triggerEvent.slice( 'card-change-'.length ), eventData.contextData ];
+            [ eventType, contextData ] = [ eventData.triggerEvent.slice( 'card-change-'.length ), eventData.contextData ];
 
         // Para atributos
-        if( cardStats?.sections.attributes?.names.includes( eventTarget ) ) {
+        if( cardStats?.sections.attributes?.names.includes( eventType ) ) {
           // Captura texto do atributo alterado
-          let text = cardStats.sections.attributes.texts.find( text => text.name == eventTarget );
+          let text = cardStats.sections.attributes.texts.find( text => text.name == eventType );
 
           // Atualiza valor do texto
-          text.text = sourceStats.attributes.current[ eventTarget ].toString();
+          text.text = sourceStats.attributes.current[ eventType ].toString();
 
           // Atualiza cor do texto
-          text.tint = text.text > sourceStats.attributes.base[ eventTarget ] ? m.data.colors.green :
-                      text.text < sourceStats.attributes.base[ eventTarget ] ? m.data.colors.red :
+          text.tint = text.text > sourceStats.attributes.base[ eventType ] ? m.data.colors.green :
+                      text.text < sourceStats.attributes.base[ eventType ] ? m.data.colors.red :
                       m.data.colors.white;
+
+          // Atualiza texto suspenso do texto
+          text.hoverText = text.text != sourceStats.attributes.base[ eventType ] ? 'Base: ' + sourceStats.attributes.base[ eventType ].toString() : '';
 
           // Retorna conteúdo da moldura
           return frame.content;
         }
 
         // Para mana
-        if( eventTarget.startsWith( 'mana-' ) ) {
+        if( eventType.startsWith( 'mana-' ) ) {
           // Atualiza textos suspensos de canalização
           cardStats.sections.channeling.texts.forEach(
             text => text.hoverText =
-              `${sourceStats.combativeness.channeling.mana.current[ text.name ]}/${sourceStats.combativeness.channeling.mana.current.total[ text.name ]}`
+              `Mana base: ${ sourceStats.combativeness.channeling.mana.base[ text.name ] }/${ sourceStats.combativeness.channeling.mana.base.total }\n` +
+              `Mana atual: ${ sourceStats.combativeness.channeling.mana.current[ text.name ] }/${ sourceStats.combativeness.channeling.mana.current.total }`
           );
 
           // Retorna conteúdo da moldura
@@ -1472,13 +1513,13 @@ Object.defineProperties( GameFrame, {
         }
 
         // Para vinculados
-        if( eventTarget.startsWith( 'attachment-' ) ) {
+        if( eventType.startsWith( 'attachment-' ) ) {
           // Remonta seção de vinculados
           return frame.content.build( true, cardTypeset.sections.rows.find( row => row.attachmentsSection ) );
         }
 
         // Para equipamentos vinculados
-        if( eventTarget.startsWith( 'equipment-' ) ) {
+        if( eventType.startsWith( 'equipment-' ) ) {
           // Atualiza pontuação de peso, se aplicável
           if( sourceCard.weightScore )
             cardTypeset.sections.rows.find( row => row.weightScoreSection ).weightScoreSection.text.text = sourceCard.weightScore.toString();
@@ -1488,7 +1529,7 @@ Object.defineProperties( GameFrame, {
         }
 
         // Para efetividade e resistências, se aplicável
-        if( cardStats && eventTarget.startsWith( 'use-' ) ) {
+        if( cardStats && eventType.startsWith( 'use-' ) ) {
           // Atualiza mãos disponíveis, se aplicável
           if( sourceCard.hands )
             cardTypeset.sections.rows.find( row => row.handsSection ).handsSection.text.text = sourceCard.hands.available.toString();

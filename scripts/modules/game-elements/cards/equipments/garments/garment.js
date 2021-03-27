@@ -83,7 +83,9 @@ Object.defineProperties( Garment, {
 
         // Sinaliza mudança de uso
         m.events.cardChange.useIn.emit( this );
-        m.events.cardChange.useIn.emit( this.attacher, this );
+
+        // Propaga evento de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.useIn.emit( eventTarget, this );
 
         // Retorna equipamento
         return this;
@@ -113,7 +115,9 @@ Object.defineProperties( Garment, {
 
         // Sinaliza mudança de uso
         m.events.cardChange.useOut.emit( this );
-        m.events.cardChange.useOut.emit( this.attacher, this );
+
+        // Propaga evento de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.useOut.emit( eventTarget, this );
 
         // Retorna equipamento
         return this;

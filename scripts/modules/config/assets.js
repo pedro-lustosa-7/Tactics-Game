@@ -102,8 +102,7 @@ Object.defineProperties( assets.images, {
         modifier: 'dummy-icon',
         penetration: 'dummy-icon',
         recovery: 'dummy-icon',
-        range: 'dummy-icon',
-        coverage: 'dummy-icon'
+        range: 'dummy-icon'
       },
       // De atributos
       attributes: {
@@ -175,9 +174,9 @@ Object.defineProperties( assets.images, {
       },
       // De componentes de cartas
       cardComponents: {
-        command: 'dummy-icon',
-        stats: 'dummy-icon',
         typeset: 'dummy-icon',
+        stats: 'dummy-icon',
+        command: 'dummy-icon',
         effects: 'dummy-icon',
         flavor: 'dummy-icon'
       },

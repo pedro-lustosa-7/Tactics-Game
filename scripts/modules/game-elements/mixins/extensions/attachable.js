@@ -56,6 +56,9 @@ Object.defineProperties( attachable, {
       // Sinaliza mudança de vinculado
       m.events.cardChange.attachmentIn.emit( this, attachment );
 
+      // Propaga evento de mudança de vinculado por vinculantes do alvo
+      for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.attachmentIn.emit( eventTarget, attachment );
+
       // Retorna alvo
       return this;
     },
@@ -78,6 +81,9 @@ Object.defineProperties( attachable, {
 
       // Sinaliza mudança de vinculado
       m.events.cardChange.attachmentOut.emit( this, attachment );
+
+      // Propaga evento de mudança de vinculado por vinculantes do alvo
+      for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.attachmentOut.emit( eventTarget, attachment );
 
       // Retorna alvo
       return this;

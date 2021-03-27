@@ -88,6 +88,9 @@ Object.defineProperties( equipable, {
       // Sinaliza mudança de equipamento
       m.events.cardChange.equipmentIn.emit( this, equipment );
 
+      // Propaga evento de mudança de equipamento por vinculantes do alvo
+      for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.equipmentIn.emit( eventTarget, equipment );
+
       // Retorna equipamento vinculado
       return equipment;
     },
@@ -117,6 +120,9 @@ Object.defineProperties( equipable, {
 
       // Sinaliza mudança de equipamento
       m.events.cardChange.equipmentOut.emit( this, equipment );
+
+      // Propaga evento de mudança de equipamento por vinculantes do alvo
+      for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.equipmentOut.emit( eventTarget, equipment );
 
       // Retorna equipamento desvinculado
       return equipment;

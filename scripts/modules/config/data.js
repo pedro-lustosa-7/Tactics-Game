@@ -31,6 +31,8 @@ Object.defineProperties( data, {
       white: 0xe6e6e6, // hsl( 0deg, 0%, 100% )
       // Vermelho
       red: 0xff0000, // hsl( 0deg, 100%, 50% )
+      // Bege
+      beige: 0xd9bf8c, // hsl( 40deg, 50%, 70% )
       // Verde
       green: 0x00ff00, // hsl( 120deg, 100%, 50% )
       // Azul
