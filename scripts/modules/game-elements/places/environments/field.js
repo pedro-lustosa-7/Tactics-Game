@@ -12,7 +12,7 @@ export const Field = function ( config ) {
   var [ name, owners ] = [ config.name, config.owners ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( Object.keys( owners ).every( parity => owners[ parity ] instanceof m.Player ) );
+  if( m.app.isInDevelopment ) m.oAssert( Object.keys( owners ).every( parity => owners[ parity ] instanceof m.Player ) );
 
   // Superconstrutor
   m.Environment.call( this, config );
@@ -92,7 +92,7 @@ Object.defineProperties( Field, {
       m.Environment.init( field );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( field instanceof Field );
+      if( m.app.isInDevelopment ) m.oAssert( field instanceof Field );
 
       // Atribuição de propriedades iniciais
 
@@ -109,7 +109,7 @@ Object.defineProperties( Field, {
             slot = this.grids[ card.deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( card instanceof m.Being );
           m.oAssert( typeof slotName == 'string' && slotName.length == 2 );
         }
@@ -148,7 +148,7 @@ Object.defineProperties( Field, {
         var fieldGridCards = this.grids[ card.deck.owner.parity ].cards;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
+        if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
 
         // Não executa função caso carta não esteja em sua grade
         if( !fieldGridCards.includes( card ) ) return false;
@@ -178,7 +178,7 @@ Object.defineProperties( Field, {
         var [ gridsParity, removedCards ] = [ gridsParity.length ? gridsParity : [ 'odd', 'even' ], [] ];
 
         // Validação
-        if( m.gameWindow.developmentEnv ) gridsParity.every( parity => parity in this.grids );
+        if( m.app.isInDevelopment ) gridsParity.every( parity => parity in this.grids );
 
         // Limpeza das grades
         for( let parity of gridsParity ) {

@@ -18,7 +18,7 @@ Object.defineProperties( FlangedMace, {
       m.Weapon.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof FlangedMace );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof FlangedMace );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;

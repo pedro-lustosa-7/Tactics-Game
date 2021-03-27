@@ -27,7 +27,7 @@ export const HumanWizard = function ( config ) {
     } )();
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
   // Atribuição de propriedades pré-superconstrutor
 
@@ -96,7 +96,7 @@ Object.defineProperties( HumanWizard, {
       m.Human.init( creature );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof HumanWizard );
+      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanWizard );
 
       // Atribuição de propriedades de 'content'
       let content = creature.content;

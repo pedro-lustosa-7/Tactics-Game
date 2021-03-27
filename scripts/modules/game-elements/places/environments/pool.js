@@ -12,7 +12,7 @@ export const Pool = function ( config ) {
   var [ name, owner ] = [ config.name, config.owner ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( owner instanceof m.Player );
+  if( m.app.isInDevelopment ) m.oAssert( owner instanceof m.Player );
 
   // Superconstrutor
   m.Environment.call( this, config );
@@ -71,7 +71,7 @@ Object.defineProperties( Pool, {
       m.Environment.init( pool );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( pool instanceof Pool );
+      if( m.app.isInDevelopment ) m.oAssert( pool instanceof Pool );
 
       // Atribuição de propriedades iniciais
 
@@ -97,7 +97,7 @@ Object.defineProperties( Pool, {
             environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( card instanceof m.Card );
           m.oAssert( this.owner == card.deck.owner );
         }
@@ -143,7 +143,7 @@ Object.defineProperties( Pool, {
             poolGridCards = [ m.Table, m.Reserve ].some( environment => cardEnvironment instanceof environment ) ? cardEnvironment.grid.cards : null;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( card instanceof m.Card );
           m.oAssert( this.owner == card.deck.owner );
         }
@@ -176,7 +176,7 @@ Object.defineProperties( Pool, {
         var [ environmentsName, removedCards ] = [ environmentsName.length ? environmentsName : [ 'table', 'reserve' ], [] ];
 
         // Validação
-        if( m.gameWindow.developmentEnv ) environmentsName.every( name => name in this );
+        if( m.app.isInDevelopment ) environmentsName.every( name => name in this );
 
         // Limpeza dos ambientes
         for( let name of environmentsName ) {

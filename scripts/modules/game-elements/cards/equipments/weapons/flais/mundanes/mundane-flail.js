@@ -13,7 +13,7 @@ export const MundaneFlail = function ( config ) {
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( [ 'normal', 'masterpiece' ].includes( status ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( status ) );
 
   // Atribuição de propriedades pré-superconstrutor
 
@@ -43,7 +43,7 @@ Object.defineProperties( MundaneFlail, {
       m.Flail.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof MundaneFlail );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneFlail );
 
       // Atribuição de propriedades de 'content'
       let content = weapon.content;

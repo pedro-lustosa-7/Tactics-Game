@@ -9,7 +9,7 @@ export const BattleTurn = function ( config ) {
   BattleTurn.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.BattleStep );
+  if( m.app.isInDevelopment ) m.oAssert( config.parent instanceof m.BattleStep );
 
   // Superconstrutor
   m.FlowTurn.call( this, config );
@@ -24,7 +24,7 @@ Object.defineProperties( BattleTurn, {
       m.FlowTurn.init( turn );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( turn instanceof BattleTurn );
+      if( m.app.isInDevelopment ) m.oAssert( turn instanceof BattleTurn );
 
       // Atribuição de propriedades iniciais
 

@@ -296,12 +296,12 @@ function toggleCardSections( event ) {
     event.altKey ? [ 'frame' ] : [ 'pool' ];
 
   // Define se seções dos escopos devem ser exibidas ou não
-  var scopesBoolean = !m.gameWindow.showCardSections[ scopes[0] ];
+  var scopesBoolean = !m.app.showCardSections[ scopes[0] ];
 
   // Itera por escopos alvos
   for( let scope of scopes ) {
     // Atualiza exibição das seções em escopo atual
-    m.gameWindow.showCardSections[ scope ] = scopesBoolean;
+    m.app.showCardSections[ scope ] = scopesBoolean;
 
     // Atualiza exibição das seções em cartas do escopo atual
     switch( scope ) {

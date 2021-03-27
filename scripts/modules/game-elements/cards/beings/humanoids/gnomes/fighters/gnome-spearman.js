@@ -27,7 +27,7 @@ export const GnomeSpearman = function ( config ) {
     } )();
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
   // Atribuição de propriedades pré-superconstrutor
 
@@ -118,7 +118,7 @@ Object.defineProperties( GnomeSpearman, {
       m.Gnome.init( creature );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof GnomeSpearman );
+      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeSpearman );
 
       // Atribuição de propriedades de 'content'
       let content = creature.content;

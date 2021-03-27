@@ -37,7 +37,7 @@ Object.defineProperties( MundaneChainMail, {
       m.ChainMail.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof MundaneChainMail );
+      if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundaneChainMail );
 
       // Atribuição de propriedades de 'content'
       let content = garment.content;

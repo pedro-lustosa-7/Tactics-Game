@@ -9,7 +9,7 @@ export const Garment = function ( config ) {
   var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
   }
 
@@ -40,7 +40,7 @@ Object.defineProperties( Garment, {
       m.Equipment.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof Garment );
+      if( m.app.isInDevelopment ) m.oAssert( garment instanceof Garment );
 
       // Atribuição de propriedades iniciais
 
@@ -51,7 +51,7 @@ Object.defineProperties( Garment, {
             [ garmentWeight, garmentEffectivity ] = [ this.content.typeset.weight, this.content.stats.effectivity.current ];
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
+        if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
 
         // Encerra função caso equipamento já esteja sendo usado
         if( this.isInUse ) return false;
@@ -98,7 +98,7 @@ Object.defineProperties( Garment, {
             rank = Object.keys( attacherGarments ).find( rank => attacherGarments[ rank ].source == this );
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( rank );
+        if( m.app.isInDevelopment ) m.oAssert( rank );
 
         // Remove equipamento de vinculante
         switch( rank ) {

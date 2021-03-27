@@ -9,7 +9,7 @@ export const Equipment = function ( config ) {
   var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( [ 'weapon', 'garment', 'implement' ].includes( typeset.equipage ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
     m.oAssert( [ 'normal', 'masterpiece', 'magical', 'artifact' ].includes( typeset.status ) );
@@ -58,7 +58,7 @@ Object.defineProperties( Equipment, {
       m.Card.init( equipment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( equipment instanceof Equipment );
+      if( m.app.isInDevelopment ) m.oAssert( equipment instanceof Equipment );
 
       // Atribuição de propriedades iniciais
 

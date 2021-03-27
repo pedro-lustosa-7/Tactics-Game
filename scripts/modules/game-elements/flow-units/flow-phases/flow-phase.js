@@ -18,7 +18,7 @@ Object.defineProperties( FlowPhase, {
       m.FlowUnit.init( phase );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( phase instanceof FlowPhase );
+      if( m.app.isInDevelopment ) m.oAssert( phase instanceof FlowPhase );
 
       // Atribuição de propriedades iniciais
 

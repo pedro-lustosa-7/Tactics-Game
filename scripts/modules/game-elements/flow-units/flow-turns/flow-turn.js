@@ -18,7 +18,7 @@ Object.defineProperties( FlowTurn, {
       m.FlowUnit.init( turn );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( turn instanceof FlowTurn );
+      if( m.app.isInDevelopment ) m.oAssert( turn instanceof FlowTurn );
 
       // Atribuição de propriedades iniciais
 

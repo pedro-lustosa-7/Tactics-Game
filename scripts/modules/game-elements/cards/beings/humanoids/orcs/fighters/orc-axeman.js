@@ -27,7 +27,7 @@ export const OrcAxeman = function ( config ) {
     } )();
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
   // Atribuição de propriedades pré-superconstrutor
 
@@ -110,7 +110,7 @@ Object.defineProperties( OrcAxeman, {
       m.Orc.init( creature );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof OrcAxeman );
+      if( m.app.isInDevelopment ) m.oAssert( creature instanceof OrcAxeman );
 
       // Atribuição de propriedades de 'content'
       let content = creature.content;

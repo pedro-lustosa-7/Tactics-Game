@@ -9,7 +9,7 @@ export const FlowBlock = function ( config ) {
   FlowBlock.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( config.name && config.displayName );
     m.oAssert( config.parent instanceof m.FlowPeriod );
   }
@@ -40,7 +40,7 @@ Object.defineProperties( FlowBlock, {
       m.FlowUnit.init( block );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( block instanceof FlowBlock );
+      if( m.app.isInDevelopment ) m.oAssert( block instanceof FlowBlock );
 
       // Atribuição de propriedades iniciais
 

@@ -9,7 +9,7 @@ export const BreakPeriod = function ( config ) {
   BreakPeriod.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( config.name && config.displayName );
     m.oAssert( config.parent instanceof m.BattleTurn );
   }
@@ -35,7 +35,7 @@ Object.defineProperties( BreakPeriod, {
       m.FlowPeriod.init( period );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( period instanceof BreakPeriod );
+      if( m.app.isInDevelopment ) m.oAssert( period instanceof BreakPeriod );
 
       // Atribuição de propriedades iniciais
 

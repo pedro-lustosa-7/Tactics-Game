@@ -12,7 +12,7 @@ export const CardGrid = function ( config ) {
   var [ name, owner, environment ] = [ config.name, config.owner, config.environment ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( owner instanceof m.Player );
     m.oAssert( [ m.Field, m.Table, m.Reserve ].includes( environment ) );
   }
@@ -101,7 +101,7 @@ Object.defineProperties( CardGrid, {
   init: {
     value: function ( cardGrid ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( cardGrid instanceof CardGrid );
+      if( m.app.isInDevelopment ) m.oAssert( cardGrid instanceof CardGrid );
 
       // Atribuição de propriedades iniciais
 

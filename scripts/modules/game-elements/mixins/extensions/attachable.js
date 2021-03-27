@@ -30,7 +30,7 @@ Object.defineProperties( attachable, {
   attach: {
     value: function ( attachment, attachmentType = 'external' ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) {
+      if( m.app.isInDevelopment ) {
         m.oAssert( attachmentType in this.attachments );
         m.oAssert( [ m.Card, m.FlowMove ].some( constructor => attachment instanceof constructor ) );
 

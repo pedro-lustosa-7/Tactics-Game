@@ -9,7 +9,7 @@ export const DeploymentStep = function ( config ) {
   DeploymentStep.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.SetupPhase );
+  if( m.app.isInDevelopment ) m.oAssert( config.parent instanceof m.SetupPhase );
 
   // Superconstrutor
   m.FlowStep.call( this, config );
@@ -24,7 +24,7 @@ Object.defineProperties( DeploymentStep, {
       m.FlowStep.init( step );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( step instanceof DeploymentStep );
+      if( m.app.isInDevelopment ) m.oAssert( step instanceof DeploymentStep );
 
       // Atribuição de propriedades iniciais
 

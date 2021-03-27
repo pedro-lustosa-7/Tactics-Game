@@ -12,7 +12,7 @@ export const Table = function ( config ) {
   var [ name, pool ] = [ config.name, config.pool ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( pool instanceof m.Pool );
+  if( m.app.isInDevelopment ) m.oAssert( pool instanceof m.Pool );
 
   // Superconstrutor
   m.Environment.call( this, config );
@@ -75,7 +75,7 @@ Object.defineProperties( Table, {
       m.Environment.init( table );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( table instanceof Table );
+      if( m.app.isInDevelopment ) m.oAssert( table instanceof Table );
 
       // Atribuição de propriedades iniciais
 

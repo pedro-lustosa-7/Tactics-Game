@@ -26,7 +26,7 @@ Object.defineProperties( Poison, {
       m.Implement.init( implement );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( implement instanceof Poison );
+      if( m.app.isInDevelopment ) m.oAssert( implement instanceof Poison );
 
       // Atribuição de propriedades de 'content'
       let content = implement.content;

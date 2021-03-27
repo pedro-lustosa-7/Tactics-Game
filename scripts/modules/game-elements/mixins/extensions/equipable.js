@@ -16,7 +16,7 @@ Object.defineProperties( equipable, {
           modifierWeight = getModifierWeight( equipmentWeight );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) {
+      if( m.app.isInDevelopment ) {
         m.oAssert( equipment instanceof m.Equipment );
         m.oAssert( !equipment.isEmbedded );
         m.oAssert( attachmentType in this.attachments );
@@ -100,7 +100,7 @@ Object.defineProperties( equipable, {
   unequip: {
     value: function ( equipment ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) {
+      if( m.app.isInDevelopment ) {
         m.oAssert( equipment instanceof m.Equipment );
         m.oAssert( this.deck == equipment.deck );
         m.oAssert( !equipment.isEmbedded );

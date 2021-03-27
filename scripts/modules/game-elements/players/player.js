@@ -9,7 +9,7 @@ export const Player = function ( config ) {
   Player.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( config.name );
     m.oAssert( !config.parity || [ 'odd', 'even' ].includes( config.parity ) );
   }
@@ -26,7 +26,7 @@ Object.defineProperties( Player, {
   init: {
     value: function ( player ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( player instanceof Player );
+      if( m.app.isInDevelopment ) m.oAssert( player instanceof Player );
 
       // Atribuição de propriedades iniciais
 

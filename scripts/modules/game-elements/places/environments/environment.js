@@ -15,7 +15,7 @@ Object.defineProperties( Environment, {
   init: {
     value: function ( environment ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( environment instanceof Environment );
+      if( m.app.isInDevelopment ) m.oAssert( environment instanceof Environment );
 
       // Atribuição de propriedades iniciais
 

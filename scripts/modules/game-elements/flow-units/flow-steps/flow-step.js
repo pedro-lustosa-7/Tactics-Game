@@ -18,7 +18,7 @@ Object.defineProperties( FlowStep, {
       m.FlowUnit.init( step );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( step instanceof FlowStep );
+      if( m.app.isInDevelopment ) m.oAssert( step instanceof FlowStep );
 
       // Atribuição de propriedades iniciais
 

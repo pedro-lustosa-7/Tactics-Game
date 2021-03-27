@@ -62,7 +62,7 @@ Object.defineProperties( Goblin, {
       m.Humanoid.init( goblin );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( goblin instanceof Goblin );
+      if( m.app.isInDevelopment ) m.oAssert( goblin instanceof Goblin );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = goblin.content.typeset;

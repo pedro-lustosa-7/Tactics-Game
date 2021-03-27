@@ -45,7 +45,7 @@ Object.defineProperties( channeling, {
             formerMana = this.current[ path ];
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( path in this.current );
           m.oAssert( path != 'total' );
           m.oAssert( amount >= 0 );
@@ -74,7 +74,7 @@ Object.defineProperties( channeling, {
             formerMana = this.current[ path ];
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( path in this.current );
           m.oAssert( path != 'total' );
           m.oAssert( amount >= 0 );
@@ -111,7 +111,7 @@ Object.defineProperties( channeling, {
               formerMana = this.current[ path ];
 
           // Validação
-          if( m.gameWindow.developmentEnv ) m.oAssert( path in this.current );
+          if( m.app.isInDevelopment ) m.oAssert( path in this.current );
 
           // Filtra mana total
           if( path == 'total' ) continue;
@@ -150,7 +150,7 @@ Object.defineProperties( channeling, {
       var [ paths, mana, totalMana ] = [ this.paths, this.mana, 0 ];
 
       // Validação
-      if( m.gameWindow.developmentEnv )
+      if( m.app.isInDevelopment )
         m.oAssert( Object.values( paths ).every( path => !path.skill || [ 'positive', 'apolar', 'negative' ].includes( path.polarity ) ) );
 
       // Determinação do mana das sendas

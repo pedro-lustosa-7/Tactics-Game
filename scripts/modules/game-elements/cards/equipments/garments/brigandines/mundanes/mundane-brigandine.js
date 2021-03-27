@@ -37,7 +37,7 @@ Object.defineProperties( MundaneBrigandine, {
       m.Brigandine.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof MundaneBrigandine );
+      if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundaneBrigandine );
 
       // Atribuição de propriedades de 'content'
       let content = garment.content;

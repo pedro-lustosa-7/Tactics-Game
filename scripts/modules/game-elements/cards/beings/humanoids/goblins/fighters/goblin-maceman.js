@@ -27,7 +27,7 @@ export const GoblinMaceman = function ( config ) {
     } )();
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
   // Atribuição de propriedades pré-superconstrutor
 
@@ -118,7 +118,7 @@ Object.defineProperties( GoblinMaceman, {
       m.Goblin.init( creature );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof GoblinMaceman );
+      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GoblinMaceman );
 
       // Atribuição de propriedades de 'content'
       let content = creature.content;

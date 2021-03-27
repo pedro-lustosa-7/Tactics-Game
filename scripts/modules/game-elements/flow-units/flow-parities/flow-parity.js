@@ -9,7 +9,7 @@ export const FlowParity = function ( config ) {
   FlowParity.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( [ 'odd', 'even' ].includes( config.parity ) );
     m.oAssert( [ m.SetupTurn, m.FlowSegment, m.RedeploymentPeriod ].some( flowUnit => config.parent instanceof flowUnit ) );
   }
@@ -38,7 +38,7 @@ Object.defineProperties( FlowParity, {
       m.FlowUnit.init( parity );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( parity instanceof FlowParity );
+      if( m.app.isInDevelopment ) m.oAssert( parity instanceof FlowParity );
 
       // Atribuição de propriedades iniciais
 

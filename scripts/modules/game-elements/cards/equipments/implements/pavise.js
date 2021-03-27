@@ -37,7 +37,7 @@ Object.defineProperties( Pavise, {
       m.Implement.init( implement );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( implement instanceof Pavise );
+      if( m.app.isInDevelopment ) m.oAssert( implement instanceof Pavise );
 
       // Atribuição de propriedades de 'content'
       let content = implement.content;

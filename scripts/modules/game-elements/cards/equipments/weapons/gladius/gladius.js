@@ -18,7 +18,7 @@ Object.defineProperties( Gladius, {
       m.Weapon.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Gladius );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Gladius );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;

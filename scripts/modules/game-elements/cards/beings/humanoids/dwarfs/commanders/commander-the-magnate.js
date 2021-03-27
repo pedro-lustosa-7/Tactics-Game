@@ -53,7 +53,7 @@ Object.defineProperties( CommanderTheMagnate, {
       m.Dwarf.init( commander );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( commander instanceof CommanderTheMagnate );
+      if( m.app.isInDevelopment ) m.oAssert( commander instanceof CommanderTheMagnate );
 
       // Atribuição de propriedades iniciais
 

@@ -6,7 +6,7 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Deck = function ( config ) {
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( config.name );
     m.oAssert( !config.owner || config.owner instanceof m.Player );
   }
@@ -23,7 +23,7 @@ Object.defineProperties( Deck, {
   init: {
     value: function ( deck ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( deck instanceof Deck );
+      if( m.app.isInDevelopment ) m.oAssert( deck instanceof Deck );
 
       // Atribuição de propriedades iniciais
 
@@ -42,7 +42,7 @@ Object.defineProperties( Deck, {
         var deckType = this.constructor;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( cards.every( card => card instanceof m.Card ) );
           m.oAssert( cards.every( card => !card.deck ) );
           m.oAssert( cards.every( card => !card.isEmbedded ) );
@@ -74,7 +74,7 @@ Object.defineProperties( Deck, {
       /// Remove cartas do baralho
       deck.remove = function ( ...cards ) {
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( cards.every( card => card instanceof m.Card ) );
           m.oAssert( cards.every( card => !card.attachments.external.length ) );
         }
@@ -105,7 +105,7 @@ Object.defineProperties( Deck, {
             newCards = cardsSet.map( set => set.new );
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           [ oldCards, newCards ].every( card => card instanceof m.Card );
           oldCards.every( card => card.deck == this );
           newCards.every( card => !card.deck );
@@ -126,7 +126,7 @@ Object.defineProperties( Deck, {
             newCardsDeck = newCards[0].deck;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           [ oldCards, newCards ].every( card => card instanceof m.Card );
           oldCards.every( card => card.deck == this );
           newCards.every( card => card.deck == newCardsDeck );
@@ -246,7 +246,7 @@ Object.defineProperties( Deck, {
             isMainDeck = this instanceof m.MainDeck;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( !sideDeck || ( isMainDeck && sideDeck instanceof m.SideDeck && this.owner == sideDeck.owner ) );
           m.oAssert( isMainDeck ? commander : !commander );
         }

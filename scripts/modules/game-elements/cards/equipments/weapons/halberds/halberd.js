@@ -18,7 +18,7 @@ Object.defineProperties( Halberd, {
       m.Weapon.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Halberd );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Halberd );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;

@@ -18,7 +18,7 @@ Object.defineProperties( Gambeson, {
       m.Garment.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof Gambeson );
+      if( m.app.isInDevelopment ) m.oAssert( garment instanceof Gambeson );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = garment.content.typeset;

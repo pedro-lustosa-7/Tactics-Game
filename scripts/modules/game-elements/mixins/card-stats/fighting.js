@@ -53,7 +53,7 @@ Object.defineProperties( fighting, {
   increase: {
     value: function ( amount, weapon ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) {
+      if( m.app.isInDevelopment ) {
         m.oAssert( weapon in this.weapons );
         m.oAssert( amount >= 0 );
         m.oAssert( Number.isInteger( amount ) );
@@ -68,7 +68,7 @@ Object.defineProperties( fighting, {
   decrease: {
     value: function ( amount, weapon ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) {
+      if( m.app.isInDevelopment ) {
         m.oAssert( weapon in this.weapons );
         m.oAssert( amount >= 0 );
         m.oAssert( Number.isInteger( amount ) );

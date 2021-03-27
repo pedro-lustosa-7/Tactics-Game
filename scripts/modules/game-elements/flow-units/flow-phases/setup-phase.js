@@ -9,7 +9,7 @@ export const SetupPhase = function ( config ) {
   SetupPhase.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.FlowRound );
+  if( m.app.isInDevelopment ) m.oAssert( config.parent instanceof m.FlowRound );
 
   // Superconstrutor
   m.FlowPhase.call( this, config );
@@ -24,7 +24,7 @@ Object.defineProperties( SetupPhase, {
       m.FlowPhase.init( phase );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( phase instanceof SetupPhase );
+      if( m.app.isInDevelopment ) m.oAssert( phase instanceof SetupPhase );
 
       // Atribuição de propriedades iniciais
 

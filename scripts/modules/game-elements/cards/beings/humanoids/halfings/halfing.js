@@ -59,7 +59,7 @@ Object.defineProperties( Halfing, {
       m.Humanoid.init( halfing );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( halfing instanceof Halfing );
+      if( m.app.isInDevelopment ) m.oAssert( halfing instanceof Halfing );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = halfing.content.typeset;

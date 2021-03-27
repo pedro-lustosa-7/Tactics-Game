@@ -14,7 +14,7 @@ export const GameFrame = function ( config ) {
       height = config.height ?? substitute.height;
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( name && parent && height );
+  if( m.app.isInDevelopment ) m.oAssert( name && parent && height );
 
   // Superconstrutor
   PIXI.Graphics.call( this );
@@ -59,7 +59,7 @@ Object.defineProperties( GameFrame, {
   init: {
     value: function ( frame ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( frame instanceof GameFrame );
+      if( m.app.isInDevelopment ) m.oAssert( frame instanceof GameFrame );
 
       // Atribuição de propriedades iniciais
 
@@ -117,7 +117,7 @@ Object.defineProperties( GameFrame, {
       /// Prepara moldura para exibir o conteúdo de uma nova carta
       content.init = function ( card ) {
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof m.Card );
+        if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
 
         // Remoção da carta atualmente exibida, se aplicável
         if( this.card ) {
@@ -382,7 +382,7 @@ Object.defineProperties( GameFrame, {
             option.addListener( 'click', frame.content.showComponent.bind( frame.content, component.name ) );
 
             /// Para exibição de texto suspenso do ícone
-            option.addListener( 'mouseover', m.gameWindow.showHoverText );
+            option.addListener( 'mouseover', m.app.showHoverText );
 
             // Atualiza última opção do menu
             previousOption = option;
@@ -1232,7 +1232,7 @@ Object.defineProperties( GameFrame, {
             sectionContainer[ elementName ].hoverText = config[ elementName ].hoverText;
 
             // Adiciona evento para exibição do texto suspenso
-            sectionContainer[ elementName ].addListener( 'mouseover', m.gameWindow.showHoverText );
+            sectionContainer[ elementName ].addListener( 'mouseover', m.app.showHoverText );
           }
 
           // Retorna contedor da seção
@@ -1299,7 +1299,7 @@ Object.defineProperties( GameFrame, {
               element.interactive = true;
 
               // Adição de evento para exibição de texto suspenso
-              element.addListener( 'mouseover', m.gameWindow.showHoverText );
+              element.addListener( 'mouseover', m.app.showHoverText );
             }
           }
 
@@ -1446,7 +1446,7 @@ Object.defineProperties( GameFrame, {
         // Posiciona componentes do corpo da área de informações
         function positionBodyComponents( bodyComponents = displayCard.info.bodyComponents ) {
           // Validação
-          if( m.gameWindow.developmentEnv ) m.oAssert( bodyComponents.every( component => displayCard.info.bodyComponents.includes( component ) ) );
+          if( m.app.isInDevelopment ) m.oAssert( bodyComponents.every( component => displayCard.info.bodyComponents.includes( component ) ) );
 
           // Iteração por componentes
           for( let component of bodyComponents ) {
@@ -1549,7 +1549,7 @@ Object.defineProperties( GameFrame, {
             componentsMenuOptions = this.card.info.cardHeading.sections.componentsMenu.options;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( this.card.info.bodyComponents.some( component => component.name == componentName ) );
+        if( m.app.isInDevelopment ) m.oAssert( this.card.info.bodyComponents.some( component => component.name == componentName ) );
 
         // Encerra função caso componente alvo já seja o visível
         if( component == visibleComponent ) return false;
@@ -1580,7 +1580,7 @@ Object.defineProperties( GameFrame, {
             visibleComponent = this.card.info.bodyComponents.find( component => component.visible );
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( targetComponent != firstComponent );
           m.oAssert( this.card.info.bodyComponents.some( component => component.name == componentName ) );
         }
@@ -1628,7 +1628,7 @@ Object.defineProperties( GameFrame, {
   changeActiveFrame: {
     value: function( newActiveFrame ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( m.GameScreen.current.frames.includes( newActiveFrame ) );
+      if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current.frames.includes( newActiveFrame ) );
 
       // Captura moldura ativa atual
       var activeFrame = m.GameScreen.current.frames.find( frame => frame.isActive );

@@ -36,7 +36,7 @@ Object.defineProperties( attributes, {
           formerAttribute = this.current[ attribute ];
 
       // Validação
-      if( m.gameWindow.developmentEnv ) {
+      if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.current );
         m.oAssert( amount >= 0 );
         m.oAssert( Number.isInteger( amount ) );
@@ -70,7 +70,7 @@ Object.defineProperties( attributes, {
           formerAttribute = this.current[ attribute ];
 
       // Validação
-      if( m.gameWindow.developmentEnv ) {
+      if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.current );
         m.oAssert( amount >= 0 );
         m.oAssert( Number.isInteger( amount ) );
@@ -101,7 +101,7 @@ Object.defineProperties( attributes, {
           formerAttribute = this.current[ attribute ];
 
       // Validação
-      if( m.gameWindow.developmentEnv ) {
+      if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.current );
         m.oAssert( amount >= 0 );
         m.oAssert( Number.isInteger( amount ) );
@@ -129,7 +129,7 @@ Object.defineProperties( attributes, {
           formerAttribute = this.current[ attribute ];
 
       // Validação
-      if( m.gameWindow.developmentEnv ) {
+      if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.current );
         m.oAssert( amount >= 0 );
         m.oAssert( Number.isInteger( amount ) );
@@ -162,7 +162,7 @@ Object.defineProperties( attributes, {
             formerAttribute = this.current[ attribute ];
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( attribute in this.current );
+        if( m.app.isInDevelopment ) m.oAssert( attribute in this.current );
 
         // Filtra atributos já em seu limite
         if( formerAttribute == defaultLimit ) continue;

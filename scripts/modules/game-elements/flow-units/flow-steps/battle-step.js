@@ -9,7 +9,7 @@ export const BattleStep = function ( config ) {
   BattleStep.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.BattlePhase );
+  if( m.app.isInDevelopment ) m.oAssert( config.parent instanceof m.BattlePhase );
 
   // Superconstrutor
   m.FlowStep.call( this, config );
@@ -24,7 +24,7 @@ Object.defineProperties( BattleStep, {
       m.FlowStep.init( step );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( step instanceof BattleStep );
+      if( m.app.isInDevelopment ) m.oAssert( step instanceof BattleStep );
 
       // Atribuição de propriedades iniciais
 

@@ -18,7 +18,7 @@ Object.defineProperties( Pollaxe, {
       m.Weapon.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Pollaxe );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Pollaxe );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;

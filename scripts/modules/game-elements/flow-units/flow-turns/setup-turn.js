@@ -9,7 +9,7 @@ export const SetupTurn = function ( config ) {
   SetupTurn.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( [ m.ArrangementStep, m.DeploymentStep, m.AllocationStep ].some( flowUnit => config.parent instanceof flowUnit ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ m.ArrangementStep, m.DeploymentStep, m.AllocationStep ].some( flowUnit => config.parent instanceof flowUnit ) );
 
   // Superconstrutor
   m.FlowTurn.call( this, config );
@@ -24,7 +24,7 @@ Object.defineProperties( SetupTurn, {
       m.FlowTurn.init( turn );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( turn instanceof SetupTurn );
+      if( m.app.isInDevelopment ) m.oAssert( turn instanceof SetupTurn );
 
       // Atribuição de propriedades iniciais
 

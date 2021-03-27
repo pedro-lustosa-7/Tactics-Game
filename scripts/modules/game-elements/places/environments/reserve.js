@@ -12,7 +12,7 @@ export const Reserve = function ( config ) {
   var [ name, pool ] = [ config.name, config.pool ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( pool instanceof m.Pool );
+  if( m.app.isInDevelopment ) m.oAssert( pool instanceof m.Pool );
 
   // Superconstrutor
   m.Environment.call( this, config );
@@ -75,7 +75,7 @@ Object.defineProperties( Reserve, {
       m.Environment.init( reserve );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( reserve instanceof Reserve );
+      if( m.app.isInDevelopment ) m.oAssert( reserve instanceof Reserve );
 
       // Atribuição de propriedades iniciais
 

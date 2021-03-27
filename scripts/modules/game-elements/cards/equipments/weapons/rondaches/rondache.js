@@ -18,7 +18,7 @@ Object.defineProperties( Rondache, {
       m.Weapon.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Rondache );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Rondache );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;

@@ -6,7 +6,7 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const FlowUnit = function ( config ) {
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( this.name && this.displayName && this.flowType );
+  if( m.app.isInDevelopment ) m.oAssert( this.name && this.displayName && this.flowType );
 
   // Atribuição de propriedades
 
@@ -20,7 +20,7 @@ Object.defineProperties( FlowUnit, {
   init: {
     value: function ( flowUnit ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( flowUnit instanceof FlowUnit );
+      if( m.app.isInDevelopment ) m.oAssert( flowUnit instanceof FlowUnit );
 
       // Atribuição de propriedades iniciais
 
@@ -141,7 +141,7 @@ Object.defineProperties( FlowUnit, {
       /// Retorna estágio ascendente
       flowUnit.getParentStage = function ( stageConstructor ) {
         // Validação
-        if( m.gameWindow.developmentEnv )
+        if( m.app.isInDevelopment )
           m.oAssert( [ m.FlowRound, m.FlowPhase, m.FlowStep, m.FlowPeriod, m.FlowTurn, m.FlowBlock, m.FlowSegment, m.FlowParity ].includes( stageConstructor ) );
 
         // Captura ascendente direto de alvo

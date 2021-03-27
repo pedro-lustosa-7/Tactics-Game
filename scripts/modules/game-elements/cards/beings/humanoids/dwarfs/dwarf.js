@@ -59,7 +59,7 @@ Object.defineProperties( Dwarf, {
       m.Humanoid.init( dwarf );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( dwarf instanceof Dwarf );
+      if( m.app.isInDevelopment ) m.oAssert( dwarf instanceof Dwarf );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = dwarf.content.typeset;

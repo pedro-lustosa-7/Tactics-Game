@@ -9,7 +9,7 @@ export const Being = function ( config ) {
   var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( [
       'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre', 'beast', 'construct', 'undead', 'elemental', 'spirit', 'demon', 'angel', 'tulpa'
     ].includes( typeset.race ) );
@@ -53,7 +53,7 @@ Object.defineProperties( Being, {
       m.Card.init( being );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( being instanceof Being );
+      if( m.app.isInDevelopment ) m.oAssert( being instanceof Being );
 
       // Atribuição de propriedades iniciais
 

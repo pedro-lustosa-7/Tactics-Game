@@ -13,7 +13,7 @@ export const MundaneHalberd = function ( config ) {
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( [ 'normal', 'masterpiece' ].includes( status ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( status ) );
 
   // Atribuição de propriedades pré-superconstrutor
 
@@ -43,7 +43,7 @@ Object.defineProperties( MundaneHalberd, {
       m.Halberd.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof MundaneHalberd );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneHalberd );
 
       // Atribuição de propriedades de 'content'
       let content = weapon.content;

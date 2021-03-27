@@ -10,7 +10,7 @@ export const Card = function ( config ) {
       [ name, content, typeset ] = [ this.name, this.content, this.content.typeset ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( !deck || deck instanceof m.Deck );
     m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
@@ -45,9 +45,7 @@ export const Card = function ( config ) {
   this.addListener( 'click', m.GameFrame.showCard );
 
   /// Previne exibição do menu de contexto do navegador
-  this.addListener( 'rightclick', function() {
-    m.gameWindow.disableBrowserContextMenu = true;
-  } );
+  this.addListener( 'rightclick', () => m.app.disableBrowserContextMenu = true );
 }
 
 /// Propriedades do construtor
@@ -77,7 +75,7 @@ Object.defineProperties( Card, {
   init: {
     value: function ( card ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( card instanceof Card );
+      if( m.app.isInDevelopment ) m.oAssert( card instanceof Card );
 
       // Atribuição de propriedades iniciais
 
@@ -111,7 +109,7 @@ Object.defineProperties( Card, {
             [ slotName, attacher ] = [ isBeing ? target : null, isEquipment ? target : null ];
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( deck instanceof m.MainDeck );
 
           // Para vinculados embutidos
@@ -177,7 +175,7 @@ Object.defineProperties( Card, {
             [ isBeing, isEquipment ] = [ this instanceof m.Being, this instanceof m.Equipment ];
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( deck instanceof m.MainDeck );
           m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
 
@@ -253,7 +251,7 @@ Object.defineProperties( Card, {
       /// Retorna instância do construtor de lugar em que carta está
       card.getParentPlace = function ( placeConstructor ) {
         // Validação
-        if( m.gameWindow.developmentEnv )
+        if( m.app.isInDevelopment )
           m.oAssert( [ m.Environment, m.Field, m.Pool, m.Table, m.Reserve, m.CardGrid, m.CardSlot ].includes( placeConstructor ) );
 
         // Captura ascendente direto de carta
@@ -276,7 +274,7 @@ Object.defineProperties( Card, {
         var cardFront = this.body.front;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( sizeType in Card.sizes );
           m.oAssert( sizeType != 'base' );
         }
@@ -295,7 +293,7 @@ Object.defineProperties( Card, {
           case 'poolSlot':
             for( let section of [ 'heading', 'footer' ] ) {
               // Exibição da seção
-              cardFront[ section ].visible = m.gameWindow.showCardSections.pool;
+              cardFront[ section ].visible = m.app.showCardSections.pool;
 
               // Ajuste da seção
               adjustFrontSection( section, 2.1 );
@@ -304,7 +302,7 @@ Object.defineProperties( Card, {
           case 'fieldSlot':
             for( let section of [ 'heading', 'footer' ] ) {
               // Exibição da seção
-              cardFront[ section ].visible = m.gameWindow.showCardSections.field;
+              cardFront[ section ].visible = m.app.showCardSections.field;
 
               // Ajuste da seção
               adjustFrontSection( section, 1.8 );
@@ -313,7 +311,7 @@ Object.defineProperties( Card, {
           case 'poolFrame':
             for( let section of [ 'heading', 'footer' ] ) {
               // Exibição da seção
-              cardFront[ section ].visible = m.gameWindow.showCardSections.frame;
+              cardFront[ section ].visible = m.app.showCardSections.frame;
 
               // Ajuste da seção
               adjustFrontSection( section, 1.3 );
@@ -322,7 +320,7 @@ Object.defineProperties( Card, {
           case 'fieldFrame': {
             for( let section of [ 'heading', 'footer' ] ) {
               // Exibição da seção
-              cardFront[ section ].visible = m.gameWindow.showCardSections.frame;
+              cardFront[ section ].visible = m.app.showCardSections.frame;
 
               // Ajuste da seção
               adjustFrontSection( section, 1 );
@@ -399,7 +397,7 @@ Object.defineProperties( Card, {
             section.content.position.set( section.width * .5 - section.content.width * .5, section.height * .5 - section.content.height * .5 );
 
             // Exibição da seção
-            section.visible = m.gameWindow.showCardSections.frame;
+            section.visible = m.app.showCardSections.frame;
           }
 
           // Posicionamento do rodapé
@@ -425,10 +423,10 @@ Object.defineProperties( Card, {
       /// Atualiza exibição das seções de carta
       body.updateSectionsVisibility = function( scope ) {
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( scope in m.gameWindow.showCardSections );
+        if( m.app.isInDevelopment ) m.oAssert( scope in m.app.showCardSections );
 
         // Atualização da exibição das seções
-        for( let section of [ 'heading', 'footer' ] ) this.front[ section ].visible = m.gameWindow.showCardSections[ scope ];
+        for( let section of [ 'heading', 'footer' ] ) this.front[ section ].visible = m.app.showCardSections[ scope ];
       }
 
       // Atribuição de propriedades de 'content'

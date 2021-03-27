@@ -9,7 +9,7 @@ export const Implement = function ( config ) {
   var [ content, typeset ] = [ this.content, this.content.typeset ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( [ 'no-handed', 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
     m.oAssert( typeset.usage != 'static' || typeset.wielding == 'no-handed' );
     m.oAssert( typeset.wielding == 'no-handed' || typeset.attachability.every( constructor => constructor == m.Humanoid ) );
@@ -28,7 +28,7 @@ Object.defineProperties( Implement, {
       m.Equipment.init( implement );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( implement instanceof Implement );
+      if( m.app.isInDevelopment ) m.oAssert( implement instanceof Implement );
 
       // Atribuição de propriedades iniciais
 
@@ -39,7 +39,7 @@ Object.defineProperties( Implement, {
             wielding = this.content.typeset.wielding;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
+        if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
 
         // Encerra função caso equipamento já esteja sendo usado
         if( this.isInUse ) return false;

@@ -14,7 +14,7 @@ export const GameMatch = function ( config ) {
       environments = this.environments;
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( [ players.odd, players.even ].every( player => player instanceof m.Player ) );
     m.oAssert( [ gameDecks.odd, gameDecks.even ].every( deck => deck instanceof m.MainDeck ) );
   }
@@ -66,7 +66,7 @@ Object.defineProperties( GameMatch, {
   init: {
     value: function ( match ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( match instanceof GameMatch );
+      if( m.app.isInDevelopment ) m.oAssert( match instanceof GameMatch );
 
       // Atribuição de propriedades iniciais
 

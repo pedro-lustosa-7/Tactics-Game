@@ -27,7 +27,7 @@ export const HumanMaceman = function ( config ) {
     } )();
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
 
   // Atribuição de propriedades pré-superconstrutor
 
@@ -120,7 +120,7 @@ Object.defineProperties( HumanMaceman, {
       m.Human.init( creature );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( creature instanceof HumanMaceman );
+      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanMaceman );
 
       // Atribuição de propriedades de 'content'
       let content = creature.content;

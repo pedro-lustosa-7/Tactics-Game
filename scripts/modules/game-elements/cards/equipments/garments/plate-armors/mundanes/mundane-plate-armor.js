@@ -37,7 +37,7 @@ Object.defineProperties( MundanePlateArmor, {
       m.PlateArmor.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof MundanePlateArmor );
+      if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundanePlateArmor );
 
       // Atribuição de propriedades de 'content'
       let content = garment.content;

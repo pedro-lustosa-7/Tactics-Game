@@ -9,7 +9,7 @@ export const RedeploymentPeriod = function ( config ) {
   RedeploymentPeriod.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.BattleTurn );
+  if( m.app.isInDevelopment ) m.oAssert( config.parent instanceof m.BattleTurn );
 
   // Superconstrutor
   m.FlowPeriod.call( this, config );
@@ -24,7 +24,7 @@ Object.defineProperties( RedeploymentPeriod, {
       m.FlowPeriod.init( period );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( period instanceof RedeploymentPeriod );
+      if( m.app.isInDevelopment ) m.oAssert( period instanceof RedeploymentPeriod );
 
       // Atribuição de propriedades iniciais
 

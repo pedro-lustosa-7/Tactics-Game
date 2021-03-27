@@ -9,7 +9,7 @@ export const Humanoid = function ( config ) {
   var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
     m.oAssert( [
       'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master'
@@ -134,7 +134,7 @@ Object.defineProperties( Humanoid, {
       m.Being.init( humanoid );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( humanoid instanceof Humanoid );
+      if( m.app.isInDevelopment ) m.oAssert( humanoid instanceof Humanoid );
 
       // Atribuição de propriedades iniciais
 
@@ -179,7 +179,7 @@ Object.defineProperties( Humanoid, {
             modifierWielding = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
 
         // Validação
-        if( m.gameWindow.developmentEnv ) {
+        if( m.app.isInDevelopment ) {
           m.oAssert( humanoid.activity == 'active' );
           m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
           m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
@@ -231,7 +231,7 @@ Object.defineProperties( Humanoid, {
             rank = Object.keys( effectivity ).find( rank => effectivity[ rank ].source == equipment );
 
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
+        if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
 
         // Remove equipamento de efetividade de humanoide, ou encerra função caso ele não esteja em uso
         switch( rank ) {

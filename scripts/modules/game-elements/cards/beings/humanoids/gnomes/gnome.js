@@ -76,7 +76,7 @@ Object.defineProperties( Gnome, {
       m.Humanoid.init( gnome );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( gnome instanceof Gnome );
+      if( m.app.isInDevelopment ) m.oAssert( gnome instanceof Gnome );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = gnome.content.typeset;

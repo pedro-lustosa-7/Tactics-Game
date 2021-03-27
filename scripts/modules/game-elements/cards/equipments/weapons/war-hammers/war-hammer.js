@@ -18,7 +18,7 @@ Object.defineProperties( WarHammer, {
       m.Weapon.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof WarHammer );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WarHammer );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;

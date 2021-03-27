@@ -82,7 +82,7 @@ Object.defineProperties( CommanderDollo, {
       m.Halfing.init( commander );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( commander instanceof CommanderDollo );
+      if( m.app.isInDevelopment ) m.oAssert( commander instanceof CommanderDollo );
 
       // Atribuição de propriedades iniciais
 

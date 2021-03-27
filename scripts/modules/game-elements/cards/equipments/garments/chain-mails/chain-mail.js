@@ -18,7 +18,7 @@ Object.defineProperties( ChainMail, {
       m.Garment.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof ChainMail );
+      if( m.app.isInDevelopment ) m.oAssert( garment instanceof ChainMail );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = garment.content.typeset;

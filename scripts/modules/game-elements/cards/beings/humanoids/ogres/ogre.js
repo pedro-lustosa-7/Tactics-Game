@@ -60,7 +60,7 @@ Object.defineProperties( Ogre, {
       m.Humanoid.init( ogre );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( ogre instanceof Ogre );
+      if( m.app.isInDevelopment ) m.oAssert( ogre instanceof Ogre );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = ogre.content.typeset;

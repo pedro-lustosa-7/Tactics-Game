@@ -18,7 +18,7 @@ Object.defineProperties( Brigandine, {
       m.Garment.init( garment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( garment instanceof Brigandine );
+      if( m.app.isInDevelopment ) m.oAssert( garment instanceof Brigandine );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = garment.content.typeset;

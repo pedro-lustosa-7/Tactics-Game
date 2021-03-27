@@ -60,7 +60,7 @@ Object.defineProperties( Human, {
       m.Humanoid.init( human );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( human instanceof Human );
+      if( m.app.isInDevelopment ) m.oAssert( human instanceof Human );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = human.content.typeset;

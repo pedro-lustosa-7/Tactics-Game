@@ -1,8 +1,5 @@
 // Módulos
 
-/// Contedor de propriedades gerais do jogo
-export { gameWindow } from './modules/windows/game-window.js';
-
 /// Bibliotecas
 
 //// The Wheel
@@ -17,14 +14,16 @@ export { assets } from './modules/config/assets.js';
 export { displayTexts } from './modules/config/display-texts.js';
 export { events } from './modules/config/events.js';
 
-/// Telas
-export { GameScreen } from './modules/windows/screens/game-screen.js';
-export { loadingScreen } from './modules/windows/screens/loading-screen.js';
-export { openingScreen } from './modules/windows/screens/opening-screen.js';
-export { boardScreen } from './modules/windows/screens/board-screen.js';
+/// Interface do usuário
 
-/// Frames
-export { GameFrame } from './modules/windows/frames/game-frame.js';
+//// Telas
+export { GameScreen } from './modules/user-interface/screens/game-screen.js';
+export { loadingScreen } from './modules/user-interface/screens/loading-screen.js';
+export { openingScreen } from './modules/user-interface/screens/opening-screen.js';
+export { boardScreen } from './modules/user-interface/screens/board-screen.js';
+
+//// Molduras
+export { GameFrame } from './modules/user-interface/frames/game-frame.js';
 
 /// Elementos do jogo
 

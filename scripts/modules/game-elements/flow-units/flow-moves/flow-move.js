@@ -9,7 +9,7 @@ export const FlowMove = function ( config ) {
   FlowMove.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( [ m.FlowSegment, m.FlowParity ].some( flowUnit => config.parent instanceof flowUnit ) );
     m.oAssert( !this.children.length );
   }
@@ -32,7 +32,7 @@ Object.defineProperties( FlowMove, {
       m.FlowUnit.init( move );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( move instanceof FlowMove );
+      if( m.app.isInDevelopment ) m.oAssert( move instanceof FlowMove );
 
       // Atribuição de propriedades iniciais
 

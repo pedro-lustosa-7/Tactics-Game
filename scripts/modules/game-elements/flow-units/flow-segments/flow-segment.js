@@ -9,7 +9,7 @@ export const FlowSegment = function ( config ) {
   FlowSegment.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( config.name && config.displayName );
     m.oAssert( config.parent instanceof m.FlowBlock );
   }
@@ -48,7 +48,7 @@ Object.defineProperties( FlowSegment, {
       m.FlowUnit.init( segment );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( segment instanceof FlowSegment );
+      if( m.app.isInDevelopment ) m.oAssert( segment instanceof FlowSegment );
 
       // Atribuição de propriedades iniciais
 

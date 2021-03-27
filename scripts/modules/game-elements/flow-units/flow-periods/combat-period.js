@@ -9,7 +9,7 @@ export const CombatPeriod = function ( config ) {
   CombatPeriod.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( config.parent instanceof m.BattleTurn );
+  if( m.app.isInDevelopment ) m.oAssert( config.parent instanceof m.BattleTurn );
 
   // Superconstrutor
   m.FlowPeriod.call( this, config );
@@ -24,7 +24,7 @@ Object.defineProperties( CombatPeriod, {
       m.FlowPeriod.init( period );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( period instanceof CombatPeriod );
+      if( m.app.isInDevelopment ) m.oAssert( period instanceof CombatPeriod );
 
       // Atribuição de propriedades iniciais
 

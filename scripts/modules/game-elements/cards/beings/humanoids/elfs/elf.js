@@ -60,7 +60,7 @@ Object.defineProperties( Elf, {
       m.Humanoid.init( elf );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( elf instanceof Elf );
+      if( m.app.isInDevelopment ) m.oAssert( elf instanceof Elf );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = elf.content.typeset;

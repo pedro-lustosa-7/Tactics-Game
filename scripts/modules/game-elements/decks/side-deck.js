@@ -28,7 +28,7 @@ Object.defineProperties( SideDeck, {
       m.Deck.init( deck );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( deck instanceof SideDeck );
+      if( m.app.isInDevelopment ) m.oAssert( deck instanceof SideDeck );
 
       // Atribuição de propriedades iniciais
 

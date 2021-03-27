@@ -18,7 +18,7 @@ Object.defineProperties( BastardSword, {
       m.Weapon.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof BastardSword );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof BastardSword );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;

@@ -18,7 +18,7 @@ Object.defineProperties( Crossbow, {
       m.Weapon.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Crossbow );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Crossbow );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;

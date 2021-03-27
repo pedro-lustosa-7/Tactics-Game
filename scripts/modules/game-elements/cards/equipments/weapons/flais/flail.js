@@ -18,7 +18,7 @@ Object.defineProperties( Flail, {
       m.Weapon.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Flail );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Flail );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;

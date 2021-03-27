@@ -9,7 +9,7 @@ export const FlowRound = function ( config ) {
   FlowRound.init( this );
 
   // Validação
-  if( m.gameWindow.developmentEnv ) m.oAssert( !config?.parent );
+  if( m.app.isInDevelopment ) m.oAssert( !config?.parent );
 
   // Definição de propriedades pré-superconstrutor
 
@@ -29,7 +29,7 @@ Object.defineProperties( FlowRound, {
       m.FlowUnit.init( round );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( round instanceof FlowRound );
+      if( m.app.isInDevelopment ) m.oAssert( round instanceof FlowRound );
 
       // Atribuição de propriedades iniciais
 

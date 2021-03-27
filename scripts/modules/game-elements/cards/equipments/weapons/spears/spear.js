@@ -18,7 +18,7 @@ Object.defineProperties( Spear, {
       m.Weapon.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Spear );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Spear );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = weapon.content.typeset;

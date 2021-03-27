@@ -61,7 +61,7 @@ Object.defineProperties( Orc, {
       m.Humanoid.init( orc );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( orc instanceof Orc );
+      if( m.app.isInDevelopment ) m.oAssert( orc instanceof Orc );
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = orc.content.typeset;

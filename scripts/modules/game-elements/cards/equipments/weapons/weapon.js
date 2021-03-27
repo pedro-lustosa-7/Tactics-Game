@@ -9,7 +9,7 @@ export const Weapon = function ( config ) {
   var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( [ 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
     m.oAssert( [ 'club', 'sword', 'axe', 'spear', 'shield', 'sling', 'bow', 'crossbow' ].includes( typeset.role.name ) );
@@ -93,14 +93,14 @@ Object.defineProperties( Weapon, {
       m.Equipment.init( weapon );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( weapon instanceof Weapon );
+      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Weapon );
 
       // Atribuição de propriedades iniciais
 
       /// Usa arma
       weapon.use = function( rank = 'primary' ) {
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( this.activity == 'active' );
+        if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
 
         // Encerra função caso equipamento já esteja sendo usado
         if( this.isInUse ) return false;

@@ -18,7 +18,7 @@ Object.defineProperties( FlowPeriod, {
       m.FlowUnit.init( period );
 
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( period instanceof FlowPeriod );
+      if( m.app.isInDevelopment ) m.oAssert( period instanceof FlowPeriod );
 
       // Atribuição de propriedades iniciais
 

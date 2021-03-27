@@ -12,7 +12,7 @@ export const CardSlot = function ( config ) {
   var [ name, owner, environment = m.Field, style ] = [ config.name, config.owner, config.environment, config.style ];
 
   // Validação
-  if( m.gameWindow.developmentEnv ) {
+  if( m.app.isInDevelopment ) {
     m.oAssert( name );
     m.oAssert( owner instanceof m.Player );
   }
@@ -54,7 +54,7 @@ Object.defineProperties( CardSlot, {
   init: {
     value: function ( slot ) {
       // Validação
-      if( m.gameWindow.developmentEnv ) m.oAssert( slot instanceof CardSlot );
+      if( m.app.isInDevelopment ) m.oAssert( slot instanceof CardSlot );
 
       // Atribuição de propriedades iniciais
 
@@ -73,7 +73,7 @@ Object.defineProperties( CardSlot, {
       /// Muda aparência da casa para que marque a atividade de sua carta
       slot.toStyle = function ( style ) {
         // Validação
-        if( m.gameWindow.developmentEnv ) m.oAssert( [ 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style ) );
+        if( m.app.isInDevelopment ) m.oAssert( [ 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style ) );
 
         // Remoção de elementos
 
