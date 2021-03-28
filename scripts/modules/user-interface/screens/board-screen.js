@@ -203,6 +203,15 @@ Object.defineProperties( boardScreen, {
       /// Adiciona evento de mudança do componente visível na área de informações da moldura ativa
       window.addEventListener( 'keydown', changeActiveFrameInfoComponent );
 
+      /// Adiciona evento para filtrar exibição de cartas segundo propriedades da carta na moldura ativa
+      window.addEventListener( 'keydown', showCardsByActiveFrameCardProperties );
+
+      /// Adiciona evento para filtrar exibição de cartas segundo sua atividade
+      window.addEventListener( 'keydown', showCardsByActivity );
+
+      /// Adiciona evento para desfazer filtros de exibição de cartas
+      window.addEventListener( 'keyup', showAllCards );
+
       /// Adiciona evento de alternamento da exibição das seções de cartas
       window.addEventListener( 'keydown', toggleCardSections );
 
@@ -221,8 +230,14 @@ Object.defineProperties( boardScreen, {
       this.contextMenu.destroy( true );
 
       // Remove eventos 'keydown'
-      for( let eventHandler of [ toggleFrame, changeActiveFrame, changeActiveFrameInfoComponent, toggleCardSections ] )
+      for( let eventHandler of [
+        toggleFrame, changeActiveFrame, changeActiveFrameInfoComponent, showCardsByActiveFrameCardProperties, showCardsByActivity, toggleCardSections
+      ] )
         window.removeEventListener( 'keydown', eventHandler );
+
+      // Remove eventos 'keyup'
+      for( let eventHandler of [ showAllCards ] )
+        window.removeEventListener( 'keyup', eventHandler );
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.leave.call( this );
@@ -239,10 +254,10 @@ function toggleFrame( event ) {
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.ctrlKey || ![ '1', '2', '3', '4' ].includes( event.key ) ) return;
+  if( event.ctrlKey || ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) ) return;
 
   // Alterna exibição da moldura alvo
-  boardScreen.frames[ event.key - 1 ].toggle();
+  boardScreen.frames[ event.code.slice( 'Digit'.length ) - 1 ].toggle();
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
@@ -254,10 +269,10 @@ function changeActiveFrame( event ) {
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( !event.ctrlKey || ![ '1', '2', '3', '4' ].includes( event.key ) ) return;
+  if( !event.ctrlKey || ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) ) return;
 
   // Alteração da moldura ativa
-  m.GameFrame.changeActiveFrame( boardScreen.frames[ event.key - 1 ] );
+  m.GameFrame.changeActiveFrame( boardScreen.frames[ event.code.slice( 'Digit'.length ) - 1 ] );
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
@@ -269,17 +284,133 @@ function changeActiveFrameInfoComponent( event ) {
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.key != '8' ) return;
+  if( event.code != 'Digit5' ) return;
 
   // Identificadores
-  var activeFrame = boardScreen.frames.find( frame => frame.isActive ),
-      componentName =
-        event.ctrlKey && event.altKey ? 'cardFlavor' :
-        event.ctrlKey ? 'cardCommand' :
-        event.altKey ? 'cardEffects' : 'cardStats';
+  var activeFrameContent = boardScreen.frames.find( frame => frame.isActive ).content,
+      targetComponent =
+        event.shiftKey && event.ctrlKey  ? activeFrameContent.card?.info.cardFlavor :
+        event.shiftKey                   ? activeFrameContent.card?.info.cardEffects :
+        event.ctrlKey                    ? activeFrameContent.card?.info.cardCommand : activeFrameContent.card?.info.cardStats;
 
   // Alteração do componente visível na área de informações
-  activeFrame.content.toggleVisibleComponent( componentName );
+  activeFrameContent.toggleVisibleComponent( targetComponent );
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+}
+
+/// Filtra exibição de cartas segundo propriedades da carta na moldura ativa
+function showCardsByActiveFrameCardProperties() {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( event.code != 'Digit6' ) return;
+
+  // Captura carta ativa
+  var activeCard = boardScreen.frames.find( frame => frame.isActive ).content.card?.source;
+
+  // Encerra função caso não exista uma carta em moldura ativa
+  if( !activeCard ) return;
+
+  // Captura escopo alvo
+  var scope =
+    event.shiftKey ? 'inUse' :
+    event.ctrlKey  ? 'attachments' : 'owned';
+
+  // Executa filtro segundo escopo
+  switch( scope ) {
+    // Para cartas pertencentes à ativa
+    case 'owned':
+      applyFilter( function ( card ) {
+        // Para entes
+        if( card instanceof m.Being ) return false;
+
+        // Para equipamentos
+        if( card instanceof m.Equipment ) return activeCard.attachments.external.includes( card );
+
+        // Para magias
+        return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) );
+      } );
+      break;
+    // Para cartas vinculadas à ativa
+    case 'attachments':
+      applyFilter( ( card ) => activeCard.attachments.external.includes( card ) );
+      break;
+    // Para cartas em uso pela ativa
+    case 'inUse':
+      applyFilter( function ( card ) {
+        // Para entes
+        if( card instanceof m.Being ) return false;
+
+        // Para equipamentos
+        if( card instanceof m.Equipment ) return activeCard.attachments.external.includes( card ) && card.isInUse;
+
+        // Para magias
+        return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) ) && card.isInUse;
+      } );
+  }
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+
+  // Aplica filtro de visibilidade das cartas
+  function applyFilter( filterCallback ) {
+    // Itera por baralhos da partida
+    for( let deck of [ 'odd', 'even' ] ) {
+      // No baralho do jogo, apenas deixa visível cartas que atenderem ao filtro
+      m.GameMatch.current.decks[ deck ].cards.forEach( ( card ) => card.visible = card == activeCard || filterCallback( card ) ? true : false );
+
+      // Se aplicável, oculta todas as cartas do baralho coadjuvante
+      m.GameMatch.current.decks[ deck ].sideDeck?.cards.forEach( card => card.visible = false );
+    }
+  }
+}
+
+/// Filtra exibição de cartas segundo sua atividade
+function showCardsByActivity( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( event.code != 'Digit7' ) return;
+
+  // Identifica atividade alvo
+  var targetActivity =
+    event.shiftKey && event.ctrlKey ? [ 'ended' ] :
+    event.shiftKey                  ? [ 'withdrawn' ] :
+    event.ctrlKey                   ? [ 'active' ] : [ 'suspended' ];
+
+  // Itera por baralhos da partida
+  for( let deck of [ 'odd', 'even' ] ) {
+    // No baralho do jogo, apenas deixa visível cartas da atividade alvo
+    m.GameMatch.current.decks[ deck ].cards.forEach( card => card.visible = card.activity == targetActivity ? true : false );
+
+    // Se aplicável, oculta todas as cartas do baralho coadjuvante
+    m.GameMatch.current.decks[ deck ].sideDeck?.cards.forEach( card => card.visible = false );
+  }
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+}
+
+/// Desfaz filtros de exibição de cartas, de modo a mostrar todas
+function showAllCards( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( ![ 'Digit6', 'Digit7' ].includes( event.code ) ) return;
+
+  // Itera por baralhos da partida
+  for( let deck of [ 'odd', 'even' ] ) {
+    // Revela todas as cartas do baralho do jogo
+    m.GameMatch.current.decks[ deck ].cards.forEach( card => card.visible = true );
+
+    // Se aplicável, revela todas as cartas do baralho coadjuvante
+    m.GameMatch.current.decks[ deck ].sideDeck?.cards.forEach( card => card.visible = true );
+  }
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
@@ -291,13 +422,13 @@ function toggleCardSections( event ) {
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.key != '9' ) return;
+  if( event.code != 'Digit9' ) return;
 
   // Captura escopos alvos
   var scopes =
-    event.ctrlKey && event.altKey ? [ 'field', 'frame', 'pool' ] :
-    event.ctrlKey ? [ 'field' ] :
-    event.altKey ? [ 'frame' ] : [ 'pool' ];
+    event.shiftKey && event.ctrlKey ? [ 'field', 'frame', 'pool' ] :
+    event.shiftKey                  ? [ 'frame' ]  :
+    event.ctrlKey                   ? [ 'field' ] : [ 'pool' ];
 
   // Define se seções dos escopos devem ser exibidas ou não
   var scopesBoolean = !m.app.showCardSections[ scopes[0] ];

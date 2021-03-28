@@ -12,19 +12,19 @@ Object.defineProperties( channeling, {
   paths: {
     value: {
       metoth: {
-        name: 'metoth', skill: 0, baseSkill: 0, polarity: 'apolar'
+        name: 'metoth', skill: 0, baseSkill: 0, polarity: 'apolar', magics: []
       },
       enoth: {
-        name: 'enoth', skill: 0, baseSkill: 0, polarity: ''
+        name: 'enoth', skill: 0, baseSkill: 0, polarity: '', magics: []
       },
       powth: {
-        name: 'powth', skill: 0, baseSkill: 0, polarity: 'apolar'
+        name: 'powth', skill: 0, baseSkill: 0, polarity: 'apolar', magics: []
       },
       voth: {
-        name: 'voth', skill: 0, baseSkill: 0, polarity: ''
+        name: 'voth', skill: 0, baseSkill: 0, polarity: '', magics: []
       },
       faoth: {
-        name: 'faoth', skill: 0, baseSkill: 0, polarity: ''
+        name: 'faoth', skill: 0, baseSkill: 0, polarity: '', magics: []
       }
     },
     writable: true, enumerable: true

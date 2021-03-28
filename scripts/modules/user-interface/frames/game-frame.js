@@ -175,7 +175,7 @@ Object.defineProperties( GameFrame, {
         /// Adição de eventos
 
         //// Para exibição de seção temática da carta quando mouse pairar em sua imagem
-        displayCard.body.front.addListener( 'mouseover', frame.content.toggleCardFlavor );
+        displayCard.body.front.addListener( 'mouseover', this.toggleCardFlavor, this );
 
         //// Adiciona eventos de atualização de dados da carta
         for( let scopeName of [ 'content', 'use' ] ) m.events.cardChange[ scopeName ].add( displayCard.source, frame.content.update );
@@ -379,7 +379,7 @@ Object.defineProperties( GameFrame, {
             // Adição de eventos
 
             /// Para exibição do componente da opção
-            option.addListener( 'click', frame.content.showComponent.bind( frame.content, component.name ) );
+            option.addListener( 'click', frame.content.changeVisibleComponent.bind( frame.content, component ) );
 
             /// Para exibição de texto suspenso do ícone
             option.addListener( 'mouseover', m.app.showHoverText );
@@ -1538,80 +1538,88 @@ Object.defineProperties( GameFrame, {
         }
       }
 
-      /// Muda componente visível na área de informações da moldura para o de nome passado no argumento
-      content.showComponent = function ( componentName ) {
+      /// Muda componente visível na área de informações da moldura para o passado no argumento
+      content.changeVisibleComponent = function ( newComponent ) {
         // Apenas executa função se em moldura existir uma carta
         if( !this.card ) return false;
 
         // Identificadores
-        var component = this.card.info[ componentName ],
-            visibleComponent = this.card.info.bodyComponents.find( component => component.visible ),
-            componentsMenuOptions = this.card.info.cardHeading.sections.componentsMenu.options;
+        var componentsMenuOptions = this.card.info.cardHeading.sections.componentsMenu.options;
 
         // Validação
-        if( m.app.isInDevelopment ) m.oAssert( this.card.info.bodyComponents.some( component => component.name == componentName ) );
+        if( m.app.isInDevelopment ) m.oAssert( this.card.info.bodyComponents.includes( newComponent ) );
 
-        // Encerra função caso componente alvo já seja o visível
-        if( component == visibleComponent ) return false;
+        // Oculta componente atualmente visível na área de informações
+        this.hideVisibleComponent();
 
-        // Troca ícone dos botões de componentes do cabeçalho da área de informações
+        // Troca ícone de botão do componente no cabeçalho da área de informações
+        componentsMenuOptions[ newComponent.name ].texture = PIXI.utils.TextureCache[ m.assets.images.icons.buttons.roundRed ];
 
-        /// Do componente atualmente visível
-        componentsMenuOptions[ visibleComponent.name ].texture = PIXI.utils.TextureCache[ m.assets.images.icons.buttons.roundGray ];
+        // Revela componente
+        newComponent.visible = true;
 
-        /// Do componente alvo
-        componentsMenuOptions[ componentName ].texture = PIXI.utils.TextureCache[ m.assets.images.icons.buttons.roundRed ];
-
-        // Troca visibilidade entre componente atualmente visível e componente alvo
-        [ visibleComponent.visible, component.visible ] = [ false, true ];
-
-        // Retorna conteúdo da moldura
-        return this;
+        // Retorna componente visível
+        return newComponent;
       }
 
-      /// Alterna conteúdo visível na área de informações da moldura entre componente de nome passado no argumento e o primeiro do corpo da área de informações
-      content.toggleVisibleComponent = function ( componentName ) {
+      /// Oculta componente atualmente visível na área de informações
+      content.hideVisibleComponent = function () {
         // Apenas executa função se em moldura existir uma carta
         if( !this.card ) return false;
 
         // Identificadores
-        var targetComponent = this.card.info[ componentName ],
-            firstComponent = this.card.info.bodyComponents[0],
-            visibleComponent = this.card.info.bodyComponents.find( component => component.visible );
+        var visibleComponent = this.card.info.bodyComponents.find( component => component.visible ),
+            componentsMenuOptions = this.card.info.cardHeading.sections.componentsMenu.options;
+
+        // Encerra função caso não haja um componente visível
+        if( !visibleComponent ) return false;
+
+        // Troca ícone de botão do componente no cabeçalho da área de informações
+        componentsMenuOptions[ visibleComponent.name ].texture = PIXI.utils.TextureCache[ m.assets.images.icons.buttons.roundGray ];
+
+        // Omite componente
+        visibleComponent.visible = false;
+
+        // Retorna componente omitido
+        return visibleComponent;
+      }
+
+      /// Alterna conteúdo visível na área de informações entre componente passado e o primeiro do corpo da área de informações
+      content.toggleVisibleComponent = function ( component ) {
+        // Apenas executa função se em moldura existir uma carta
+        if( !this.card ) return false;
+
+        // Identificadores
+        var visibleComponent = this.card.info.bodyComponents.find( component => component.visible ),
+            firstComponent = this.card.info.bodyComponents[0];
 
         // Validação
         if( m.app.isInDevelopment ) {
-          m.oAssert( targetComponent != firstComponent );
-          m.oAssert( this.card.info.bodyComponents.some( component => component.name == componentName ) );
+          m.oAssert( component != firstComponent );
+          m.oAssert( this.card.info.bodyComponents.includes( component ) );
         }
 
         // Encerra função caso componente alvo não contenha nenhuma seção
-        if( !Object.keys( targetComponent.sections ).length ) return false;
+        if( !Object.keys( component.sections ).length ) return false;
 
-        // Se aplicável, omite componente atualmente visível caso não tenha relação com os alvos da troca de visibilidade
-        if( ![ targetComponent, firstComponent ].includes( visibleComponent ) ) visibleComponent.visible = false;
-
-        // Troca visibilidade entre componente alvo e o de estatísticas da carta
-        [ targetComponent.visible, firstComponent.visible ] = targetComponent.visible ? [ false, true ] : [ true, false ];
-
-        // Retorna conteúdo da moldura
-        return this;
+        // Determina qual componente será o novo a estar visível, e o revela
+        return this.changeVisibleComponent( component == visibleComponent ? firstComponent : component );
       }
 
       /// Altera conteúdo visível na área de informações para o da temática da carta durante tempo em que ponteiro do mouse pairar na imagem da carta
       content.toggleCardFlavor = function() {
         // Identificadores
-        var visibleComponent = frame.content.card.info.bodyComponents.find( component => component.visible ),
-            cardFlavor = frame.content.card.info.cardFlavor;
+        var visibleComponent = this.card.info.bodyComponents.find( component => component.visible ),
+            cardFlavor = this.card.info.cardFlavor;
 
         // Não executa função caso temática da carta já esteja visível
         if( cardFlavor == visibleComponent ) return;
 
         // Adiciona evento para restaurar visibilidade de componente atualmente visível na área de informações
-        frame.content.card.body.front.once( 'mouseout', resetVisibleComponent );
+        this.card.body.front.once( 'mouseout', resetVisibleComponent );
 
         // Troca visibilidade entre a temática da carta e o componente atualmente visível
-        return [ visibleComponent.visible, cardFlavor.visible ] = [ false, true ];
+        return this.changeVisibleComponent( cardFlavor );
 
         // Restaura visibilidade do componente originalmente visível no corpo da área de informações
         function resetVisibleComponent() {
@@ -1619,7 +1627,7 @@ Object.defineProperties( GameFrame, {
           if( !cardFlavor.visible ) return;
 
           // Restauração da visibilidade
-          return [ cardFlavor.visible, visibleComponent.visible ] = [ false, true ];
+          return frame.content.changeVisibleComponent( visibleComponent );
         }
       }
     }
