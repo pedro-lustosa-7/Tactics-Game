@@ -7,6 +7,11 @@ import * as m from '../../../modules.js';
 export const GameScreen = function () {
   // Superconstrutor
   PIXI.Container.call( this );
+
+  // Configurações da tela
+
+  /// Interatividade
+  this.interactive = true;
 }
 
 /// Propriedades do construtor

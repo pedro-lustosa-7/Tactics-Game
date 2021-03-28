@@ -25,6 +25,9 @@ export { boardScreen } from './modules/user-interface/screens/board-screen.js';
 //// Molduras
 export { GameFrame } from './modules/user-interface/frames/game-frame.js';
 
+//// Menus
+export { GameContextMenu } from './modules/user-interface/menus/game-context-menu.js';
+
 /// Elementos do jogo
 
 //// Partida

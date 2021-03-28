@@ -189,6 +189,9 @@ Object.defineProperties( boardScreen, {
   },
   enter: {
     value: function () {
+      // Gera e inseri menu de contexto da tela
+      this.addChild( this.contextMenu = new m.GameContextMenu() );
+
       // Eventos
 
       /// Adiciona evento de exibição das molduras da tela
@@ -214,9 +217,10 @@ Object.defineProperties( boardScreen, {
   },
   leave: {
     value: function () {
-      // Eventos
+      // Remove menu de contexto
+      this.contextMenu.destroy( true );
 
-      /// Remoção de eventos 'keydown'
+      // Remove eventos 'keydown'
       for( let eventHandler of [ toggleFrame, changeActiveFrame, changeActiveFrameInfoComponent, toggleCardSections ] )
         window.removeEventListener( 'keydown', eventHandler );
 

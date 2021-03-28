@@ -19,10 +19,6 @@ Object.defineProperties( app, {
     } )(),
     enumerable: true
   },
-  // Controla exibição do menu de contexto do navegador
-  disableBrowserContextMenu: {
-    value: false, writable: true, enumerable: true
-  },
   // Controla exibição das seções de cartas
   showCardSections: {
     value: {
@@ -119,22 +115,3 @@ Object.defineProperties( app, {
     enumerable: true
   }
 } );
-
-// Eventos
-
-/// Para desabilitar menu de contexto do navegador
-window.addEventListener( 'contextmenu', disableContextMenu );
-
-// Funções
-
-/// Desabilita exibição do menu de contexto do navegador em momentos pedidos pelo jogo
-function disableContextMenu( event ) {
-  // Não executa função caso aplicativo não tenha sinalizado que menu de contexto do navegador deva ser desabilitado
-  if( !app.disableBrowserContextMenu ) return;
-
-  // Redefine configuração para desabilitar menu de contexto do navegador
-  app.disableBrowserContextMenu = false;
-
-  // Impede exibição do menu de contexto
-  return event.preventDefault();
-};

@@ -44,8 +44,8 @@ export const Card = function ( config ) {
   /// Exibe conteúdo da carta na moldura ativa
   this.addListener( 'click', m.GameFrame.showCard );
 
-  /// Previne exibição do menu de contexto do navegador
-  this.addListener( 'rightclick', () => m.app.disableBrowserContextMenu = true );
+  /// Mostra menu de contexto do jogo
+  this.addListener( 'rightclick', m.GameContextMenu.showContextMenu );
 }
 
 /// Propriedades do construtor
