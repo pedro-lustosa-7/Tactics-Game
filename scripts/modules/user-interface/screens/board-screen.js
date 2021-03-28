@@ -35,16 +35,16 @@ Object.defineProperties( boardScreen, {
       // Molduras da partida
       var frames = this.frames = [
         new m.GameFrame( {
-          name: '1', parent: oddPool, substitute: oddPool.reserve, height: oddPool.reserve.height + m.Pool.paddingY
+          name: 'frame-1', parent: oddPool, substitute: oddPool.reserve, height: oddPool.reserve.height + m.Pool.paddingY
         } ),
         new m.GameFrame( {
-          name: '2', parent: evenPool, substitute: evenPool.reserve, height: evenPool.reserve.height + m.Pool.paddingY
+          name: 'frame-2', parent: evenPool, substitute: evenPool.reserve, height: evenPool.reserve.height + m.Pool.paddingY
         } ),
         new m.GameFrame( {
-          name: '3', parent: field, substitute: field.grids.odd, y: field.y, height: field.grids.odd.height + m.Field.paddingY
+          name: 'frame-3', parent: field, substitute: field.grids.odd, y: field.y, height: field.grids.odd.height + m.Field.paddingY
         } ),
         new m.GameFrame( {
-          name: '4', parent: field, substitute: field.grids.even, height: field.grids.even.height + m.Field.paddingY
+          name: 'frame-4', parent: field, substitute: field.grids.even, height: field.grids.even.height + m.Field.paddingY
         } )
       ];
 
@@ -317,10 +317,28 @@ function showCardsByActiveFrameCardProperties() {
   // Captura escopo alvo
   var scope =
     event.shiftKey ? 'inUse' :
-    event.ctrlKey  ? 'attachments' : 'owned';
+    event.ctrlKey  ? 'owned' : 'attachments';
 
   // Executa filtro segundo escopo
   switch( scope ) {
+    // Para cartas vinculadas à ativa
+    case 'attachments':
+      applyFilter( function ( card ) {
+        // Para entes
+        if( card instanceof m.Being ) return false;
+
+        // Para demais casos
+        for( let attachment of activeCard.attachments.external ) {
+          // Verifica se vinculado direto é igual carta alvo
+          if( attachment == card ) return true;
+
+          // Verifica se um dos vinculados de vinculado é igual carta alvo
+          if( attachment.attachments.external.includes( card ) ) return true;
+        }
+
+        return false;
+      } );
+      break;
     // Para cartas pertencentes à ativa
     case 'owned':
       applyFilter( function ( card ) {
@@ -328,27 +346,43 @@ function showCardsByActiveFrameCardProperties() {
         if( card instanceof m.Being ) return false;
 
         // Para equipamentos
-        if( card instanceof m.Equipment ) return activeCard.attachments.external.includes( card );
+        if( card instanceof m.Equipment ) {
+          for( let attachment of activeCard.attachments.external ) {
+            // Verifica se vinculado direto é igual carta alvo
+            if( attachment == card ) return true;
+
+            // Verifica se um dos vinculados de vinculado é igual carta alvo
+            if( attachment.attachments.external.includes( card ) ) return true;
+          }
+
+          return false;
+        }
 
         // Para magias
         return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) );
       } );
       break;
-    // Para cartas vinculadas à ativa
-    case 'attachments':
-      applyFilter( ( card ) => activeCard.attachments.external.includes( card ) );
-      break;
     // Para cartas em uso pela ativa
     case 'inUse':
       applyFilter( function ( card ) {
-        // Para entes
-        if( card instanceof m.Being ) return false;
+        // Para cartas que não estão em uso e entes
+        if( !card.isInUse || card instanceof m.Being ) return false;
 
         // Para equipamentos
-        if( card instanceof m.Equipment ) return activeCard.attachments.external.includes( card ) && card.isInUse;
+        if( card instanceof m.Equipment ) {
+          for( let attachment of activeCard.attachments.external ) {
+            // Verifica se vinculado direto é igual carta alvo
+            if( attachment == card ) return true;
+
+            // Verifica se um dos vinculados de vinculado é igual carta alvo
+            if( attachment.attachments.external.includes( card ) ) return true;
+          }
+
+          return false;
+        }
 
         // Para magias
-        return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) ) && card.isInUse;
+        return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) );
       } );
   }
 

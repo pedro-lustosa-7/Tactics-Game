@@ -36,7 +36,7 @@ export const GameFrame = function ( config ) {
   this.y = y;
 
   /// Atividade
-  if( this.name == '1' ) this.isActive = true;
+  if( this.name == 'frame-1' ) this.isActive = true;
 
   // Configurações da moldura
 
@@ -375,6 +375,9 @@ Object.defineProperties( GameFrame, {
 
             // Define texto suspenso da opção alvo
             option.hoverText = m.displayTexts.getCardComponent( component.name.slice( component.name.search( /(?<=card)./ ) ).toLowerCase() );
+
+            // Define nome para o texto suspenso
+            option.hoverTextName = `${frame.name}-cardHeading-hover-text`;
 
             // Adição de eventos
 
@@ -1231,6 +1234,9 @@ Object.defineProperties( GameFrame, {
             // Define texto suspenso
             sectionContainer[ elementName ].hoverText = config[ elementName ].hoverText;
 
+            // Define nome para o texto suspenso
+            sectionContainer[ elementName ].hoverTextName = `${frame.name}-bodyComponent-hover-text`;
+
             // Adiciona evento para exibição do texto suspenso
             sectionContainer[ elementName ].addListener( 'mouseover', m.app.showHoverText );
           }
@@ -1297,6 +1303,9 @@ Object.defineProperties( GameFrame, {
 
               // Interatividade
               element.interactive = true;
+
+              // Definição do nome de textos suspensos
+              element.hoverTextName = `${frame.name}-bodyComponent-hover-text`;
 
               // Adição de evento para exibição de texto suspenso
               element.addListener( 'mouseover', m.app.showHoverText );
@@ -1569,10 +1578,14 @@ Object.defineProperties( GameFrame, {
 
         // Identificadores
         var visibleComponent = this.card.info.bodyComponents.find( component => component.visible ),
-            componentsMenuOptions = this.card.info.cardHeading.sections.componentsMenu.options;
+            componentsMenuOptions = this.card.info.cardHeading.sections.componentsMenu.options,
+            hoverText = m.GameScreen.current.children.find( child => child.name == `${frame.name}-bodyComponent-hover-text` );
 
         // Encerra função caso não haja um componente visível
         if( !visibleComponent ) return false;
+
+        // Remove texto suspenso de moldura, caso exista
+        if( hoverText ) m.app.removeHoverText( hoverText );
 
         // Troca ícone de botão do componente no cabeçalho da área de informações
         componentsMenuOptions[ visibleComponent.name ].texture = PIXI.utils.TextureCache[ m.assets.images.icons.buttons.roundGray ];

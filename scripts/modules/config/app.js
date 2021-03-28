@@ -72,6 +72,9 @@ Object.defineProperties( app, {
             },
             hoverText = new PIXI.BitmapText( element.hoverText, textStyle );
 
+        // Nomeação do contedor do texto suspenso
+        textContainer.name = element.hoverTextName || 'hover-text';
+
         // Inserção de elementos
 
         /// Do texto suspenso em seu contedor
@@ -100,17 +103,22 @@ Object.defineProperties( app, {
         }
 
         // Evento para retirada do texto suspenso
-        element.once( 'mouseout', function () {
-          // Remoção do contedor da tela
-          m.GameScreen.current.removeChild( textContainer );
-
-          // Destruição do contedor
-          textContainer.destroy( true );
-        } );
+        element.once( 'mouseout', app.removeHoverText.bind( app, textContainer ) );
 
         // Retorna contedor do texto suspenso
         return textContainer;
       }
+    },
+    enumerable: true
+  },
+  // Remove texto suspenso alvo
+  removeHoverText: {
+    value: function ( hoverTextContainer ) {
+      // Remoção do texto suspenso da tela
+      m.GameScreen.current.removeChild( hoverTextContainer );
+
+      // Destruição do texto suspenso
+      hoverTextContainer.destroy( true );
     },
     enumerable: true
   }
