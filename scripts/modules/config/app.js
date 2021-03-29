@@ -10,7 +10,14 @@ export const app = {};
 Object.defineProperties( app, {
   // Canvas do jogo
   view: {
-    value: document.getElementById( 'game-screen' ), enumerable: true
+    value: document.getElementById( 'game-canvas' ), enumerable: true
+  },
+  // Medidas da tela do jogo
+  canvasSize: {
+    value: ( function () {
+      return { width: 1920, height: 960 };
+    } )(),
+    enumerable: true
   },
   // Identifica se jogo está em ambiente de desenvolvimento
   isInDevelopment: {
@@ -40,7 +47,7 @@ Object.defineProperties( app, {
 
       // Inicia o Pixi
       var pixiApp = new PIXI.Application( {
-        width: 1920, height: 1080, view: app.view, resizeTo: window, antialias: true, resolution: window.devicePixelRatio
+        view: app.view, width: app.canvasSize.width, height: app.canvasSize.height, resolution: window.devicePixelRatio, antialias: true
       } );
 
       // Captura propriedades convenientes do Pixi
@@ -48,6 +55,9 @@ Object.defineProperties( app, {
 
       // Concede acesso ao Pixi do jogo em ambiente de desenvolvimento
       if( app.isInDevelopment ) window.app = pixiApp;
+
+      // Renderiza primeira tela do jogo
+      return m.GameScreen.init();
     },
     enumerable: true
   },

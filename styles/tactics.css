@@ -1,8 +1,8 @@
 #tactics
-  { padding: 0; margin: 0; background-color: black; overflow: hidden }
+  { padding: 0; margin: 0 }
 
-#tactics > .screen
-  { display: flex; justify-content: center }
+#tactics .game-container
+  { display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; background-color: black }
 
 #tactics audio
   { display: none }

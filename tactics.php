@@ -22,10 +22,12 @@
     <script src='scripts/tactics.js' type='module'></script>
   </head>
   <body id="tactics">
-    <!-- Tela de Renderização -->
-    <canvas id="game-screen" class="screen">
 
-    </canvas>
+    <!-- Jogo -->
+    <div class="game-container">
+      <canvas id="game-canvas" class="screen"></canvas>
+    </div>
+
     <!-- Trilha sonora -->
     <?
       # Identificadores
