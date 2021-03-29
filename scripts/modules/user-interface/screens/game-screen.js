@@ -28,7 +28,7 @@ Object.defineProperties( GameScreen, {
 
       // Transita para tela inicial
       firstScreen.init();
-      m.app.stage.addChild( firstScreen );
+      m.app.pixi.stage.addChild( firstScreen );
 
       // Captura tela inicial
       this.current = firstScreen;
@@ -46,14 +46,14 @@ Object.defineProperties( GameScreen, {
 
       // Sai da tela atual
       this.current.leave();
-      m.app.stage.removeChild( this.current );
+      m.app.pixi.stage.removeChild( this.current );
 
       // Atualiza tela atual
       this.current = newScreen;
 
       // Entra na nova tela
       newScreen.enter();
-      m.app.stage.addChild( newScreen );
+      m.app.pixi.stage.addChild( newScreen );
     },
     enumerable: true
   }

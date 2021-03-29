@@ -20,8 +20,8 @@ Object.defineProperties( openingScreen, {
           previousMenuSound = m.assets.audios.soundEffects.find( soundEffect => soundEffect.dataset.name == 'click-2' );
 
       // Configurações do plano de fundo
-      background.width = m.app.screen.width;
-      background.height = m.app.screen.height;
+      background.width = m.app.pixi.screen.width;
+      background.height = m.app.pixi.screen.height;
       this.addChild( background );
 
       // Definição dos menus

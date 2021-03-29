@@ -87,6 +87,9 @@ Object.defineProperties( GameMatch, {
 
       /// Inicia uma partida
       match.begin = function () {
+        // Dispõe ambientes
+        this.environments.arrange();
+
         // Dispõe baralhos
         this.decks.arrange();
 
@@ -146,6 +149,41 @@ Object.defineProperties( GameMatch, {
 
       /// Róis
       environments.pools = {};
+
+      /// Dispõe na tela atual ambientes da partida
+      environments.arrange = function () {
+        // Identificadores
+        var [ field, pools ] = [ environments.field, environments.pools ];
+
+        // Inclusão dos ambientes
+        m.GameScreen.current.addChild( field, pools.odd, pools.even );
+
+        switch( m.app.layoutMode ) {
+          case 1:
+            // Posicionamento do campo
+            field.position.set( m.app.pixi.screen.width * .5 - field.width * .5, m.app.pixi.screen.height * .5 - field.height * .5 );
+
+            // Posicionamento dos róis
+            pools.odd.position.set( 0, m.app.pixi.screen.height * .5 - pools.odd.height * .5 );
+            pools.even.position.set( m.app.pixi.screen.width - pools.even.width, m.app.pixi.screen.height * .5 - pools.even.height * .5 );
+
+            // Controla visibilidade dos róis
+            [ pools.odd.visible, pools.even.visible ] = [ true, true ];
+            break;
+          case 2:
+          // Posicionamento dos róis
+          pools.odd.position.set( 0, m.app.pixi.screen.height * .5 - pools.odd.height * .5 );
+          pools.even.position.set( 0, m.app.pixi.screen.height * .5 - pools.even.height * .5 );
+
+          // Posicionamento do campo
+          field.position.set( pools.odd.width + 25, m.app.pixi.screen.height * .5 - field.height * .5 );
+
+          // Controla visibilidade dos róis
+          [ pools.odd.visible, pools.even.visible ] = [ true, false ];
+        }
+
+
+      }
 
       // Atribuição de propriedades de 'environments.pools'
       let pools = environments.pools;

@@ -12,10 +12,34 @@ Object.defineProperties( app, {
   view: {
     value: document.getElementById( 'game-canvas' ), enumerable: true
   },
-  // Medidas da tela do jogo
-  canvasSize: {
+  // Modo de layout padrão do jogo
+  layoutMode: {
+    value: 1, writable: true, enumerable: true
+  },
+  // Medidas padrões do canvas do jogo
+  defaultViewSize: {
+    value: {
+      width: 1920, height: 960
+    },
+    enumerable: true
+  },
+  // Controla exibição das seções de cartas
+  showCardSections: {
     value: ( function () {
-      return { width: 1920, height: 960 };
+      // Identificadores
+      var showCardSections = {};
+
+      // Define se por padrão mostra seções de cartas no campo
+      showCardSections.field = screen.availWidth >= 1400 && screen.availHeight >= 700 ? true : false;
+
+      // Define se por padrão mostra seções de cartas em róis
+      showCardSections.pool = screen.availWidth >= 1900 && screen.availHeight >= 950 ? true : false;
+
+      // Define se por padrão mostra seções de cartas em molduras
+      showCardSections.frame = false;
+
+      // Retorna objeto de controle da exibição de seção de cartas
+      return showCardSections;
     } )(),
     enumerable: true
   },
@@ -26,19 +50,20 @@ Object.defineProperties( app, {
     } )(),
     enumerable: true
   },
-  // Controla exibição das seções de cartas
-  showCardSections: {
-    value: {
-      field: true, pool: true, frame: false
-    },
-    enumerable: true
-  },
   // Inicia Pixi do jogo
   init: {
     value: function () {
       // Validação para execução do jogo
+
+      /// Verifica se tamanho de tela do dispositivo atende requisitos mínimos
+      if( screen.availWidth < 1200 || screen.availHeight < 600 ) {
+        alert( 'Para jogar este jogo, é preciso o acessar em um dispositivo com pelo menos 1200 píxeis de largura e 600 píxeis de altura disponíveis.' );
+        throw new Error( 'User device does not have enough screen size.' );
+      }
+
+      /// Verifica se navegador suporta WebGL
       if( !PIXI.utils.isWebGLSupported() ) {
-        alert( 'Para jogar este jogo, é preciso o acessar por um navegador que suporte WebGL.' );
+        alert( 'Para jogar este jogo, é preciso o acessar em um navegador que suporte WebGL.' );
         throw new Error( 'User-agent lacks support for WebGL.' );
       }
 
@@ -46,18 +71,33 @@ Object.defineProperties( app, {
       PIXI.utils.skipHello();
 
       // Inicia o Pixi
-      var pixiApp = new PIXI.Application( {
-        view: app.view, width: app.canvasSize.width, height: app.canvasSize.height, resolution: window.devicePixelRatio, antialias: true
+      app.pixi = new PIXI.Application( {
+        view: app.view, width: app.defaultViewSize.width, height: app.defaultViewSize.height, resolution: window.devicePixelRatio, antialias: true
       } );
 
-      // Captura propriedades convenientes do Pixi
-      [ app.stage, app.ticker, app.screen ] = [ pixiApp.stage, pixiApp.ticker, pixiApp.screen ];
+      // Define largura e altura máximas do canvas
+      [ app.view.style.maxWidth, app.view.style.maxHeight ] = [ app.defaultViewSize.width * 1.25 + 'px', app.defaultViewSize.height * 1.25 + 'px' ];
+
+      // Ajusta tamanho do canvas
+      app.adjustViewSize();
+
+      // Adiciona evento para ajuste do tamanho do canvas
+      window.addEventListener( 'resize', app.adjustViewSize );
 
       // Concede acesso ao Pixi do jogo em ambiente de desenvolvimento
-      if( app.isInDevelopment ) window.app = pixiApp;
+      if( app.isInDevelopment ) window.pixi = app.pixi;
 
       // Renderiza primeira tela do jogo
       return m.GameScreen.init();
+    },
+    enumerable: true
+  },
+  // Ajusta tamanho do canvas
+  adjustViewSize: {
+    value: function () {
+      // A partir da relação entre a proporção da janela e do canvas, determina uma medida deste para ser igual a da janela e ajusta sua outra proporcionalmente.
+      [ app.view.style.width, app.view.style.height ] =
+        ( window.innerWidth / window.innerHeight > app.view.width / app.view.height ) ? [ 'auto', '100vh' ] : [ '100vw', 'auto' ];
     },
     enumerable: true
   },

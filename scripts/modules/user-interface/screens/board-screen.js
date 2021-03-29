@@ -35,16 +35,32 @@ Object.defineProperties( boardScreen, {
       // Molduras da partida
       var frames = this.frames = [
         new m.GameFrame( {
-          name: 'frame-1', parent: oddPool, substitute: oddPool.reserve, height: oddPool.reserve.height + m.Pool.paddingY
+          name: 'frame-1',
+          parent: oddPool,
+          substitute: oddPool.reserve,
+          height: oddPool.reserve.height + m.Pool.paddingY,
+          y: oddPool.reserve.y - m.Pool.paddingY / 2
         } ),
         new m.GameFrame( {
-          name: 'frame-2', parent: evenPool, substitute: evenPool.reserve, height: evenPool.reserve.height + m.Pool.paddingY
+          name: 'frame-2',
+          parent: evenPool,
+          substitute: evenPool.reserve,
+          height: evenPool.reserve.height + m.Pool.paddingY,
+          y: evenPool.reserve.y - m.Pool.paddingY / 2
         } ),
         new m.GameFrame( {
-          name: 'frame-3', parent: field, substitute: field.grids.odd, y: field.y, height: field.grids.odd.height + m.Field.paddingY
+          name: 'frame-3',
+          parent: field,
+          substitute: field.grids.odd,
+          height: field.grids.odd.height + m.Field.paddingY,
+          y: field.grids.odd.y - m.Field.paddingY / 2
         } ),
         new m.GameFrame( {
-          name: 'frame-4', parent: field, substitute: field.grids.even, height: field.grids.even.height + m.Field.paddingY
+          name: 'frame-4',
+          parent: field,
+          substitute: field.grids.even,
+          height: field.grids.even.height + m.Field.paddingY,
+          y: field.grids.even.y - m.Field.paddingY / 2
         } )
       ];
 
@@ -156,19 +172,6 @@ Object.defineProperties( boardScreen, {
         new m.MundanePike()
       );
 
-      // Posicionamento do campo
-      field.position.set( m.app.screen.width * .5 - field.width * .5, m.app.screen.height * .5 - field.height * .5 );
-
-      // Posicionamento dos róis
-      oddPool.position.set( 0, m.app.screen.height * .5 - oddPool.height * .5 );
-      evenPool.position.set( m.app.screen.width - ( evenPool.width ), m.app.screen.height * .5 - evenPool.height * .5 );
-
-      // Inclusão dos ambientes
-      this.addChild( field, oddPool, evenPool );
-
-      // Disposição de baralhos nos róis
-      gameMatch.begin();
-
       // Depuração
       window.gameMatch = gameMatch;
 
@@ -189,6 +192,9 @@ Object.defineProperties( boardScreen, {
   },
   enter: {
     value: function () {
+      // Inicia partida
+      gameMatch.begin();
+
       // Gera e inseri menu de contexto da tela
       this.addChild( this.contextMenu = new m.GameContextMenu() );
 
@@ -215,6 +221,9 @@ Object.defineProperties( boardScreen, {
       /// Adiciona evento de alternamento da exibição das seções de cartas
       window.addEventListener( 'keydown', toggleCardSections );
 
+      /// Adiciona evento de alternamento do modo de layout
+      window.addEventListener( 'keydown', changeLayoutMode );
+
       // Chama homônimo do protótipo
       m.GameScreen.prototype.enter.call( this );
 
@@ -239,8 +248,37 @@ Object.defineProperties( boardScreen, {
       for( let eventHandler of [ showAllCards ] )
         window.removeEventListener( 'keyup', eventHandler );
 
+      // Redefine modo de layout
+      m.app.setLayout();
+
       // Chama homônimo do protótipo
       m.GameScreen.prototype.leave.call( this );
+    },
+    enumerable: true
+  },
+  // Atribui layout a ser usado pela tela
+  setLayout: {
+    value: function ( layoutMode = 1 ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 1, 2 ].includes( layoutMode ) );
+
+      // Atribuição do modo de layout
+      m.app.layoutMode = layoutMode;
+
+      // Atualiza tamanho do canvas segundo seu modo de layout
+      switch( layoutMode ) {
+        case 1:
+          [ m.app.view.width, m.app.view.height ] = [ m.app.defaultViewSize.width, m.app.defaultViewSize.height ];
+          break;
+        case 2:
+          [ m.app.view.width, m.app.view.height ] = [ 1800, 900 ];
+      }
+
+      // Redimensiona tela do jogo
+      for( let size of [ 'width', 'height' ] ) m.app.pixi.screen[ size ] = m.app.view[ size ];
+
+      // Ajusta tamanho do canvas
+      m.app.adjustViewSize();
     },
     enumerable: true
   }
@@ -335,7 +373,6 @@ function showCardsByActiveFrameCardProperties() {
           // Verifica se um dos vinculados de vinculado é igual carta alvo
           if( attachment.attachments.external.includes( card ) ) return true;
         }
-
         return false;
       } );
       break;
@@ -354,7 +391,6 @@ function showCardsByActiveFrameCardProperties() {
             // Verifica se um dos vinculados de vinculado é igual carta alvo
             if( attachment.attachments.external.includes( card ) ) return true;
           }
-
           return false;
         }
 
@@ -377,7 +413,6 @@ function showCardsByActiveFrameCardProperties() {
             // Verifica se um dos vinculados de vinculado é igual carta alvo
             if( attachment.attachments.external.includes( card ) ) return true;
           }
-
           return false;
         }
 
@@ -489,6 +524,35 @@ function toggleCardSections( event ) {
       case 'frame':
         for( let frame of boardScreen.frames ) frame.content.card?.body.updateSectionsVisibility( scope );
     }
+  }
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+}
+
+/// Alterna modo de layout
+function changeLayoutMode( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( event.code != 'Digit0' ) return;
+
+  // Alterna modo de layout
+  if( event.ctrlKey ) {
+    // Alternação do modo de layout
+    boardScreen.setLayout( m.app.layoutMode == 1 ? 2 : 1 );
+
+    // Ajuste do ambientes da partida
+    m.GameMatch.current.environments.arrange()
+  }
+  // Modifica layout de modo atual
+  else {
+    // Comando apenas aplicável ao modo de layout 2
+    if( m.app.layoutMode != 2 ) return;
+
+    // Alterna visibilidade dos róis
+    for( let pool of [ 'odd', 'even' ] ) m.GameMatch.current.environments.pools[ pool ].visible = !m.GameMatch.current.environments.pools[ pool ].visible;
   }
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
