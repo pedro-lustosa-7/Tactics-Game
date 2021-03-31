@@ -67,6 +67,13 @@ Object.defineProperties( Gada, {
         // Resistências
         resistances: {}
       }
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = weapon.content.effects;
+
+      /// Descrição
+      effects.description =
+        'Sempre atordoa alvo que for atingido por ataque "bater".';
     }
   }
 } );

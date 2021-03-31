@@ -76,6 +76,13 @@ Object.defineProperties( Crossbow, {
         // Resistências
         resistances: {}
       }
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = weapon.content.effects;
+
+      /// Descrição
+      effects.description =
+        'Ataque "disparar" incapaz de desferir ataques de oportunidade.';
     }
   }
 } );

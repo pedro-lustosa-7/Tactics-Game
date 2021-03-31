@@ -272,8 +272,12 @@ Object.defineProperties( GameFrame, {
         //// Comando
         if( m.GameScreen.current == m.boardScreen ) buildCommandSections( sourceCard.deck.owner.decks.gameDeck.cards.commander );
 
+        //// Efeitos
+        if( sourceCard.content.effects.description )
+          displayCard.info.cardEffects.sections.description = displayCard.info.cardEffects.addChild( buildTextBlock( sourceCard.content.effects.description ) );
+
         //// Epígrafe
-        displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildEpigraph() );
+        displayCard.info.cardFlavor.sections.epigraph = displayCard.info.cardFlavor.addChild( buildTextBlock( sourceCard.content.epigraph ) );
 
         //// Crédito pela ilustração da carta
         if( isFieldFrame ) displayCard.info.cardFlavor.sections.artistInfo = displayCard.info.cardFlavor.addChild( buildArtistInfo() );
@@ -1157,22 +1161,6 @@ Object.defineProperties( GameFrame, {
           }
         }
 
-        // Monta epígrafe da carta a ser exibida
-        function buildEpigraph() {
-          // Identificadores
-          var epigraphContainer = new PIXI.Container(),
-              textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
-              },
-              epigraphText = new PIXI.BitmapText( sourceCard.content.epigraph, textStyle );
-
-          // Inserção da epígrafe
-          epigraphContainer.addChild( epigraphText );
-
-          // Retorna contedor da epígrafe
-          return epigraphContainer;
-        }
-
         // Monta seção sobre ilustrador da carta a ser exibida
         function buildArtistInfo() {
           // Identificadores
@@ -1396,6 +1384,9 @@ Object.defineProperties( GameFrame, {
               // Inicia linha de texto suspenso com título de alvo
               accumulator += current.content.title;
 
+              // Adiciona descritor de obra-prima, se aplicável
+              if( current.content.typeset.status == 'masterpiece' ) accumulator += ` ${ m.displayTexts.getStatus( 'masterpiece' ) }`;
+
               // Inclui adendo sobre origem de alvo
               accumulator += current.isEmbedded ? ` (Embutido` : ` (Em ${ current.slot.name.slice( current.slot.name.indexOf( '-' ) + 1 ) }`;
 
@@ -1406,7 +1397,7 @@ Object.defineProperties( GameFrame, {
 
                 // Acrescenta nome de vinculados
                 accumulator += attachmentsArray.map( attachment => attachment.content.title.toLowerCase() +
-                  ( attachment.isEmbedded ? '' : ` de ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }` )
+                  ( attachment.isEmbedded ? ' embutido' : ` em ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }` )
                 ).join( ', ' );
               }
 
@@ -1438,6 +1429,22 @@ Object.defineProperties( GameFrame, {
 
           // Retorna seção de vinculados
           return attachmentsSection;
+        }
+
+        // Monta seção de um bloco de texto
+        function buildTextBlock( textSource ) {
+          // Identificadores
+          var textContainer = new PIXI.Container(),
+              textStyle = {
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
+              },
+              bitmapText = new PIXI.BitmapText( textSource, textStyle );
+
+          // Inserção do texto em seu contedor
+          textContainer.addChild( bitmapText );
+
+          // Retorna contedor do bloco de texto
+          return textContainer;
         }
 
         // Define posicionamento das seções posteriores em componentes com mais de uma seção por fileira

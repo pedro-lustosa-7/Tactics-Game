@@ -67,6 +67,13 @@ Object.defineProperties( FlangedMace, {
         // Resistências
         resistances: {}
       }
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = weapon.content.effects;
+
+      /// Descrição
+      effects.description =
+        'Penetração de ataque "bater" não afeta armaduras leves.';
     }
   }
 } );

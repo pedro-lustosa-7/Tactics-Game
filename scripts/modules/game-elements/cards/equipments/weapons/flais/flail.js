@@ -68,6 +68,13 @@ Object.defineProperties( Flail, {
         // Resistências
         resistances: {}
       }
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = weapon.content.effects;
+
+      /// Descrição
+      effects.description =
+        'Ataque "bater" é imbloqueável.';
     }
   }
 } );

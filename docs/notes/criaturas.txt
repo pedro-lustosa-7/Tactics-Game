@@ -80,6 +80,11 @@ Elfos
     2. Arco Curto + Alfange + Jaquetão
     3. Arco Curto + Alfange + Jaquetão + Veneno
     4. Arco Curto Obra-Prima + Alfange + Jaquetão + Veneno
+  Teurgos
+    1. Alfange
+    2. Alfange + Jaquetão
+    3. Alfange + Alfange + Jaquetão
+    4. Alfange Obra-Prima + Alfange Obra-Prima + Jaquetão
 
 Anões
   Claveiros
@@ -134,6 +139,11 @@ Halfings
     2. Besta + Cota de Malhas + Jaquetão
     3. Besta + Cota de Malhas + Jaquetão
     4. Besta + Cota de Malhas + Jaquetão
+  Feiticeiros
+    1. Besta
+    2. Besta + Pavês
+    3. Besta + Pavês
+    4. Besta + Pavês
     
 Gnomos
   Lanceiros
@@ -164,10 +174,15 @@ Goblines
     3. Bardiche + Brigantina + Veneno
     4. Bardiche Obra-Prima + Brigantina + Veneno
   Besteiros
-    1. Besta + Gládio
-    2. Besta + Gládio
-    3. Besta + Gládio
-    4. Besta + Gládio
+    1. Besta
+    2. Besta
+    3. Besta
+    4. Besta
+  Feiticeiros
+    1. Gládio
+    2. Gládio
+    3. Gládio
+    4. Gládio
 
 Ogros
   Claveiros
@@ -185,6 +200,11 @@ Ogros
     2. Funda
     3. Funda Obra-Prima
     4. Funda Obra-Prima
+  Magos
+    1. Berrante
+    2. Porrete Liso + Berrante
+    3. Porrete Liso + Broquel
+    4. Porrete Liso + Broquel Obra-Prima
 
 -------------------------------------------------------------------------------------
 
@@ -369,8 +389,33 @@ Besteiros
     3. Besta + Jaquetão
     4. Besta Obra-Prima + Jaquetão
   Goblines
-    1. Besta + Gládio
-    2. Besta + Gládio
-    3. Besta + Gládio
-    4. Besta + Gládio
+    1. Besta
+    2. Besta
+    3. Besta
+    4. Besta
 
+Teurgos
+  Elfos
+    1. Alfange
+    2. Alfange + Jaquetão
+    3. Alfange + Alfange + Jaquetão
+    4. Alfange Obra-Prima + Alfange Obra-Prima + Jaquetão
+
+Magos
+  Ogros
+    1. Berrante
+    2. Porrete Liso + Berrante
+    3. Porrete Liso + Broquel
+    4. Porrete Liso + Broquel Obra-Prima
+
+Feiticeiros
+  Halfings
+    1. Besta
+    2. Besta + Pavês
+    3. Besta + Pavês
+    4. Besta + Pavês
+  Goblines
+    1. Gládio
+    2. Gládio
+    3. Gládio
+    4. Gládio

@@ -121,7 +121,7 @@ Object.defineProperties( ElfSlinger, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'É comum que, desde pequenos, elfos usem a funda como passatempo. Embora por padrão arqueiros sejam enviados a embates, civis que seriam fundeiros particularmente bons às vezes também são recrutados.';
+      content.epigraph = 'É comum que, desde pequenos, elfos usem a funda como passatempo. Embora por preferência arqueiros sejam enviados a embates, os que seriam fundeiros particularmente bons às vezes também são recrutados.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

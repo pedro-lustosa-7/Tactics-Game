@@ -66,38 +66,30 @@ export const GoblinCrossbowman = function ( config ) {
       case 1:
         // Habilidades
         fighting.increase( 1, 'crossbow' );
-        fighting.increase( 1, 'sword' );
 
         // Armas
         this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
-        this.equip( new m.MundaneGladius( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 2, 'crossbow' );
-        fighting.increase( 2, 'sword' );
 
         // Armas
         this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
-        this.equip( new m.MundaneGladius( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 3, 'crossbow' );
-        fighting.increase( 2, 'sword' );
 
         // Armas
         this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
-        this.equip( new m.MundaneGladius( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 4, 'crossbow' );
-        fighting.increase( 3, 'sword' );
 
         // Armas
         this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
-        this.equip( new m.MundaneGladius( { size: 'small' } ) );
     }
   }
 };
@@ -120,7 +112,7 @@ Object.defineProperties( GoblinCrossbowman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Goblines têm uma visão ruim, pelo que se sentem desconfortáveis usando armas de disparo. Mas para que as fêmeas de sua malta sejam úteis em batalha, costumam enviá-las com bestas quando possível.';
+      content.epigraph = 'Goblines têm uma visão ruim, pelo que se sentem desconfortáveis usando armas de disparo. Mas, para terem maior utilidade em batalhas, quando oportuno maltas costumam armar suas fêmeas com bestas.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

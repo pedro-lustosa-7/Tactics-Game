@@ -85,6 +85,13 @@ Object.defineProperties( Spear, {
         // Resistências
         resistances: {}
       }
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = weapon.content.effects;
+
+      /// Descrição
+      effects.description =
+        'Ataque "arremessar" afasta arma se não eliminar alvo ou se, caso alvo seja um ente inimigo, houver outro ente inimigo na zona de engajamento em que ataque foi feito.';
     }
   }
 } );

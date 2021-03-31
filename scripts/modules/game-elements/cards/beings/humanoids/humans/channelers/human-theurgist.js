@@ -105,7 +105,7 @@ Object.defineProperties( HumanTheurgist, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Humanos tendem a se agrupar em templos para escutarem sermões de seus teurgos, que costumam os educar acerca de sua responsabilidade social e espiritual.';
+      content.epigraph = 'Humanos costumam se agrupar em templos para escutarem sermões de seus teurgos, que os educam acerca de sua responsabilidade social e espiritual.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

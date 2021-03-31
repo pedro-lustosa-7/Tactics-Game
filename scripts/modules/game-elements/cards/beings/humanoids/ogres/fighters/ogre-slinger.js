@@ -112,7 +112,7 @@ Object.defineProperties( OgreSlinger, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Ogros varões franzinos costumam assumir posições desprestigiadas em sua aldeia. Os que, porém, desejam participar de guerras geralmente são aceitos enquanto fundeiros.';
+      content.epigraph = 'Ogros varões franzinos costumam ocupar posições desprestigiadas em sua aldeia. Os que, porém, desejam participar de embates geralmente são aceitos enquanto fundeiros.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

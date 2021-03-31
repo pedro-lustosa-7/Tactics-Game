@@ -127,7 +127,7 @@ Object.defineProperties( GnomeSpearman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Lanceiros costumam ser os únicos lutadores próximos da linha de defesa de sociedades gnomas. Como lá, porém, guerras são raras, normalmente apenas uma ínfima parcela de seus gnomos atua nesse cargo.';
+      content.epigraph = 'Lanceiros costumam ser os únicos lutadores próximos da linha de defesa de sociedades gnomas. Como lá, porém, guerras são raras, normalmente apenas uma ínfima parcela de gnomos já atuou nesse cargo.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

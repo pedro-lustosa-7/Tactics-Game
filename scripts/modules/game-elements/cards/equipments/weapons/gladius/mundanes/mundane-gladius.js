@@ -55,7 +55,7 @@ Object.defineProperties( MundaneGladius, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Gládios eram o padrão de espadeiros até a metalurgia ter sido capaz de produzir espadas maiores. Mas ainda encontram certo uso entre combatentes inexperientes e civis.';
+      content.epigraph = 'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram de uso comum entre espadeiros. Na atualidade, eles ainda encontram certo uso por civis precavidos.';
     }
   }
 } );

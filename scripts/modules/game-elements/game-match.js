@@ -181,8 +181,6 @@ Object.defineProperties( GameMatch, {
           // Controla visibilidade dos róis
           [ pools.odd.visible, pools.even.visible ] = [ true, false ];
         }
-
-
       }
 
       // Atribuição de propriedades de 'environments.pools'

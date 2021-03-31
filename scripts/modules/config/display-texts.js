@@ -287,7 +287,7 @@ Object.defineProperties( displayTexts, {
         case 'veteran':
           return config?.plural ? 'Veteranos' : 'Veterano';
         case 'elite':
-          return config?.plural ? 'de Elites' : 'de Elite';
+          return config?.plural ? 'Elitistas' : 'Elitista';
         case 'novice':
           return config?.plural ? 'Noviços' : 'Noviço';
         case 'disciple':

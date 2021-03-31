@@ -63,7 +63,7 @@ export const Weapon = function ( config ) {
       for( let damageType in attack.damage ) {
         attack.damage[ damageType ] *= modifierSize;
 
-        if( [ 'concussion', 'slash', 'pierce' ].includes( damageType ) ) attack.damage[ damageType ] += modifierMasterpiece;
+        if( [ 'concussion', 'pierce', 'slash' ].includes( damageType ) ) attack.damage[ damageType ] += modifierMasterpiece;
       }
       // Penetração
       attack.penetration *= modifierSize;
@@ -72,8 +72,12 @@ export const Weapon = function ( config ) {
       attack.recovery += modifierMasterpiece;
 
       // Alcance
-      let digitIndex = attack.range.search( /\d/ );
-      attack.range = attack.range.slice( 0, digitIndex ) + ( Number( attack.range.slice( digitIndex ) ) + modifierSize );
+
+      /// Caso não seja arremessar
+      if( attack.name != 'throw' ) {
+        let digitIndex = attack.range.search( /\d/ );
+        attack.range = attack.range.slice( 0, digitIndex ) + ( Number( attack.range.slice( digitIndex ) ) + modifierSize );
+      }
     }
 
     /// Defesas

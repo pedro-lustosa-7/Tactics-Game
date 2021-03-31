@@ -105,7 +105,7 @@ Object.defineProperties( HumanWizard, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Poucos são os que atendem aos requisitos para ingressar em academias arcanas, geralmente regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem sua energia mágica.';
+      content.epigraph = 'Poucos são os que atendem aos requisitos para ingressar em academias arcanas, geralmente regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem seu mana.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

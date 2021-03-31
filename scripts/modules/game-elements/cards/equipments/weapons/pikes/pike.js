@@ -67,6 +67,14 @@ Object.defineProperties( Pike, {
         // Resistências
         resistances: {}
       }
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = weapon.content.effects;
+
+      /// Descrição
+      effects.description =
+        'Seu portador ganha 1 ataque de oportunidade para cada ataque inimigo que for declarado em sua zona de engajamento e que não o tenha como alvo. ' +
+        'Esse ataque de oportunidade deverá ter como alvo aquele que tiver o acionado, e deverá usar esta arma.';
     }
   }
 } );

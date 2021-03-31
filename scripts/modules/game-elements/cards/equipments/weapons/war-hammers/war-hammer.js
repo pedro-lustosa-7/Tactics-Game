@@ -76,6 +76,14 @@ Object.defineProperties( WarHammer, {
         // Resistências
         resistances: {}
       }
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = weapon.content.effects;
+
+      /// Descrição
+      effects.description =
+        'Penetração de ataque "bater" não afeta armaduras leves.\n\n' +
+        'Arma é afastada se ataque "estocar" não eliminar alvo que for atingido.';
     }
   }
 } );

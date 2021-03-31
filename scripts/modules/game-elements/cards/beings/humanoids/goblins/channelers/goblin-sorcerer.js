@@ -59,24 +59,53 @@ export const GoblinSorcerer = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
+  { let fighting = this.content.stats.combativeness.fighting,
+        [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
-    // De canalizador
+    // De lutador e canalizador
     switch( typeset.experience.level ) {
       case 1:
+        // Habilidades
+        fighting.increase( 1, 'sword' );
+
+        // Armas
+        this.equip( new m.MundaneGladius( { size: 'small' } ) );
+
+        // Canalização
         paths.powth.skill = 2;
         break;
       case 2:
+        // Habilidades
+        fighting.increase( 2, 'sword' );
+
+        // Armas
+        this.equip( new m.MundaneGladius( { size: 'small' } ) );
+
+        // Canalização
         paths.metoth.skill = 1;
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
         paths.powth.skill = 2;
         break;
       case 3:
+        // Habilidades
+        fighting.increase( 2, 'sword' );
+
+        // Armas
+        this.equip( new m.MundaneGladius( { size: 'small' } ) );
+
+        // Canalização
         paths.metoth.skill = 1;
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
         paths.powth.skill = 3;
         break;
       case 4:
+        // Habilidades
+        fighting.increase( 3, 'sword' );
+
+        // Armas
+        this.equip( new m.MundaneGladius( { size: 'small' } ) );
+
+        // Canalização
         paths.metoth.skill = 2;
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
         paths.powth.skill = 3;
@@ -105,7 +134,7 @@ Object.defineProperties( GoblinSorcerer, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Goblines canalizadores costumam comandar sua malta. A mortalidade entre eles, porém, é elevada, pois apenas um punhado conquista espaço em alguma posição cobiçada.';
+      content.epigraph = 'Goblines canalizadores costumam ocupar cargos de comando em sua malta. A mortalidade entre eles, porém, é elevada, pois apenas um punhado abosca alguma posição cobiçada.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

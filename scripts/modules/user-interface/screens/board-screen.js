@@ -71,36 +71,14 @@ Object.defineProperties( boardScreen, {
       //// Principal
       oddDeck.add(
         new m.CommanderTheMagnate(),
-        // new m.HumanSwordman(),
-        new m.OrcBowman(),
-        new m.ElfSpearman(),
-        new m.DwarfMaceman(),
-        new m.HalfingSwordman(),
-        new m.GnomeSlinger(),
-        new m.GoblinAxeman(),
-        new m.OgreMaceman(),
-        new m.HumanSorcerer(),
-        new m.ElfWizard(),
-        new m.GnomeTheurgist(),
-        new m.GoblinSorcerer(),
-        new m.HalfingSpearman(),
-        new m.MundaneAspis(),
-        new m.MundaneBuckler(),
-        new m.MundaneFalchion(),
-        new m.MundaneGladius(),
-        new m.MundanePollaxe(),
-        new m.MundaneRondache(),
-        new m.MundaneShortbow(),
+        new m.MundaneFlangedMace(),
+        new m.MundaneWarHammer(),
+        new m.MundaneGada(),
+        new m.MundaneFlail(),
         new m.MundaneSpear(),
-        new m.MundaneGambeson(),
-        new m.MundaneScaleArmor(),
-        new m.MundanePlateArmor(),
-        new m.Pavise(),
-        new m.Poison(),
-        new m.DwarfAxeman(),
-        new m.GnomeWarlock(),
-        new m.GoblinCrossbowman(),
-        new m.GnomeCrossbowman()
+        new m.MundaneRanseur(),
+        new m.MundanePike(),
+        new m.MundaneCrossbow()
       );
 
       //// Coadjuvante

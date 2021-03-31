@@ -120,7 +120,7 @@ Object.defineProperties( OrcSpearman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte que habitam suas redondezas, mas também rastreiam e apresam humanoides inconvenientemente pertos do lar.';
+      content.epigraph = 'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte a habitarem as redondezas de seu lar, mas também rastreiam e apresam humanoides inconvenientemente por perto.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

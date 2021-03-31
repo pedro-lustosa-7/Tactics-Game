@@ -447,6 +447,9 @@ Object.defineProperties( Card, {
       /// Estatísticas
       content.stats = {};
 
+      /// Efeitos
+      content.effects = {};
+
       /// Epígrafe
       content.epigraph = '';
 
@@ -464,6 +467,15 @@ Object.defineProperties( Card, {
 
       /// Raridade
       typeset.rarity = '';
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Eventos
+      effects.events = [];
+
+      /// Descrição
+      effects.description = '';
     }
   }
 } );
