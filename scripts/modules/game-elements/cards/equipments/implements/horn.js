@@ -55,7 +55,7 @@ Object.defineProperties( Horn, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = [ m.Humanoid ];
+      typeset.attachability = m.Humanoid;
 
       /// Uso
       typeset.usage = 'dynamic';

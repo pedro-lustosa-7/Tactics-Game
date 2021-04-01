@@ -156,7 +156,7 @@ Object.defineProperties( Weapon, {
       let typeset = weapon.content.typeset;
 
       /// Vinculamento
-      typeset.attachability = [ m.Humanoid ];
+      typeset.attachability = m.Humanoid;
 
       /// Uso
       typeset.usage = 'dynamic';

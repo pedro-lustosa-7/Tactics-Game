@@ -44,7 +44,7 @@ Object.defineProperties( Poison, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = [ m.Weapon ];
+      typeset.attachability = m.Weapon;
 
       /// Uso
       typeset.usage = 'dynamic';

@@ -44,7 +44,7 @@ Object.defineProperties( Pitch, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = [ m.Shortbow, m.Longbow, m.Crossbow ];
+      typeset.attachability = m.Weapon;
 
       /// Uso
       typeset.usage = 'dynamic';

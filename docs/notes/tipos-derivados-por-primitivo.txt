@@ -1,37 +1,38 @@
-Comandante
-  Raça
+Ente
   Ambiente
-  Ativação
-  Tamanho
-
-
-Criatura
-  Raça
-  Ambiente
-  Ativação
-  Polaridade
-  Tamanho
+  Vinculamento
+  Uso
   Raridade
-
+  Raça
+  Tamanho
+  Atuação ( Apenas humanoides )
+  Experiência ( Apenas humanoides )
 
 Equipamento
   Ambiente
-  Ativação
-  Tamanho
-  Equipagem
-  Alcance
-  Peso
   Vinculamento
+  Uso
   Raridade
-
+  Equipagem
+  Tamanho
+  Peso
+  Posição
+  Empunhadura ( Apenas armas e apetrechos )
+  Atuação ( Apenas armas )
+  
 
 Magia
   Ambiente
-  Ativação
-  Alcance
-  Arcano
-  Polaridade
-  Tempo de Canalização
-  Duração
   Vinculamento
+  Uso
   Raridade
+  Senda
+  Polaridade
+  Duração
+  Alcance
+  
+  
+  Alcance: R0                           Velocidade: 0
+  
+  Custo de Mana:                        Potência: 
+  

@@ -33,16 +33,22 @@ Object.defineProperties( displayTexts, {
     value: function ( string, config ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
+        case 'environment':
+          return config?.plural ? 'Ambientes' : 'Ambiente';
+        case 'attachability':
+          return config?.plural ? 'Vinculamentos' : 'Vinculamento';
         case 'race':
           return config?.plural ? 'Raças' : 'Raça';
         case 'equipage':
           return config?.plural ? 'Equipagens' : 'Equipagem';
-        case 'environment':
-          return config?.plural ? 'Ambientes' : 'Ambiente';
+        case 'path':
+          return config?.plural ? 'Sendas' : 'Senda';
         case 'size':
           return config?.plural ? 'Tamanhos' : 'Tamanho';
         case 'weight':
           return config?.plural ? 'Pesos' : 'Peso';
+        case 'polarity':
+          return config?.plural ? 'Polaridades' : 'Polaridade';
         case 'role':
           return config?.plural ? 'Atuações' : 'Atuação';
         case 'roleType':
@@ -57,6 +63,8 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Empunhaduras' : 'Empunhadura';
         case 'usage':
           return config?.plural ? 'Usos' : 'Uso';
+        case 'duration':
+          return config?.plural ? 'Durações' : 'Duração';
         case 'rarity':
           return config?.plural ? 'Raridades' : 'Raridade';
         default:
@@ -78,6 +86,8 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Canalizações' : 'Canalização';
         case 'effectivity':
           return config?.plural ? 'Efetividades' : 'Efetividade';
+        case 'resistances':
+          return config?.plural ? 'Resistências' : 'Resistência';
         case 'modifier':
           return config?.plural ? 'Modificadores' : 'Modificador';
         case 'penetration':
@@ -88,8 +98,12 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Alcances' : 'Alcance';
         case 'coverage':
           return config?.plural ? 'Coberturas' : 'Cobertura';
-        case 'resistances':
-          return config?.plural ? 'Resistências' : 'Resistência';
+        case 'speed':
+          return config?.plural ? 'Velocidades' : 'Velocidade';
+        case 'manaCost':
+          return config?.plural ? 'Custos de mana' : 'Custo de mana';
+        case 'potency':
+          return config?.plural ? 'Potências' : 'Potência';
         default:
           return defaultFallback;
       }
@@ -111,6 +125,51 @@ Object.defineProperties( displayTexts, {
           return 'Agilidade';
         case 'will':
           return 'Vontade';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para ambientes
+  getEnvironment: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'physical':
+          return 'Físico';
+        case 'astral':
+          return 'Astral';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para vinculamentos
+  getAttachability: {
+    value: function ( string, config ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case null:
+        case undefined:
+          return 'Invinculável';
+        case 'Being':
+          return config?.plural ? 'Entes' : 'Ente';
+        case 'Humanoid':
+          return config?.plural ? 'Humanoides' : 'Humanoide';
+        case 'Equipment':
+          return config?.plural ? 'Equipamentos' : 'Equipamento';
+        case 'Weapon':
+          return config?.plural ? 'Armas' : 'Arma';
+        case 'Garment':
+          return config?.plural ? 'Trajes' : 'Traje';
+        case 'Implement':
+          return config?.plural ? 'Apetrechos' : 'Apetrecho';
+        case 'Magic':
+          return config?.plural ? 'Magias' : 'Magia';
+        case 'CardSlot':
+          return config?.plural ? 'Casas' : 'Casa';
         default:
           return defaultFallback;
       }
@@ -155,21 +214,6 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Trajes' : 'Traje';
         case 'implement':
           return config?.plural ? 'Apetrechos' : 'Apetrecho';
-        default:
-          return defaultFallback;
-      }
-    },
-    enumerable: true
-  },
-  // Para ambientes
-  getEnvironment: {
-    value: function ( string ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'physical':
-          return 'Físico';
-        case 'astral':
-          return 'Astral';
         default:
           return defaultFallback;
       }
@@ -517,12 +561,31 @@ Object.defineProperties( displayTexts, {
     value: function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
-        case 'apolar':
-          return 'Apolar';
         case 'positive':
           return 'Positivo';
+        case 'apolar':
+          return 'Apolar';
         case 'negative':
           return 'Negativo';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para durações
+  getDuration: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'immediate':
+          return 'Imediato';
+        case 'sustained':
+          return 'Sustentado';
+        case 'persistent':
+          return 'Persistente';
+        case 'permanent':
+          return 'Permanente';
         default:
           return defaultFallback;
       }

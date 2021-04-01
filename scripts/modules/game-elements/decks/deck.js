@@ -172,7 +172,8 @@ Object.defineProperties( Deck, {
               cardValue +=
                 card.content.stats?.command ? '1' :
                 card instanceof m.Being     ? '2' :
-                card instanceof m.Equipment ? '3' : '0';
+                card instanceof m.Equipment ? '3' :
+                card instanceof m.Magic     ? '4' : '0';
 
               // Por tipo derivado
               switch( cardValue ) {
@@ -197,7 +198,12 @@ Object.defineProperties( Deck, {
                   break;
                 // Para magias
                 case '4':
-                  cardValue += '0';
+                  cardValue +=
+                    card instanceof m.Metoth   ? '1' :
+                    card instanceof m.Enoth    ? '2' :
+                    card instanceof m.Powth    ? '3' :
+                    card instanceof m.Voth     ? '4' :
+                    card instanceof m.Faoth    ? '5' : '0';
                   break;
                 default:
                   cardValue += '0';
@@ -235,6 +241,9 @@ Object.defineProperties( Deck, {
 
           // Definição dos equipamentos
           cards.equipments = cards.assets.filter( card => card instanceof m.Equipment );
+
+          // Definição das magias
+          cards.magics = cards.assets.filter( card => card instanceof m.Magic );
         }
       }
 

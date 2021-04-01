@@ -55,7 +55,7 @@ Object.defineProperties( Pavise, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = [ m.Humanoid ];
+      typeset.attachability = m.Humanoid;
 
       /// Uso
       typeset.usage = 'static';

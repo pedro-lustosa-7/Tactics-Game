@@ -14,7 +14,6 @@ export const Card = function ( config ) {
     m.oAssert( !deck || deck instanceof m.Deck );
     m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
-    m.oAssert( typeset.attachability.length );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
   }
@@ -460,7 +459,7 @@ Object.defineProperties( Card, {
       typeset.environment = '';
 
       /// Vinculamento
-      typeset.attachability = [];
+      typeset.attachability = null;
 
       /// Uso
       typeset.usage = '';

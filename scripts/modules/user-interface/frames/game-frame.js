@@ -269,6 +269,15 @@ Object.defineProperties( GameFrame, {
           else if( sourceCard instanceof m.Garment ) buildGarmentStats();
         }
 
+        //// Seções para magias
+        else if( sourceCard instanceof m.Magic ) {
+          // Tipagem da carta
+          buildMagicTypeset();
+
+          // Estatísticas da carta
+          buildMagicStats();
+        }
+
         //// Comando
         if( m.GameScreen.current == m.boardScreen ) buildCommandSections( sourceCard.deck.owner.decks.gameDeck.cards.commander );
 
@@ -497,10 +506,10 @@ Object.defineProperties( GameFrame, {
               caption: m.displayTexts.getTypeset( 'equipage' ) + ':',
               text: { value: m.displayTexts.getEquipage( cardTypeset.equipage ) }
             } ),
-            // Ambiente
-            typesetRows[0].environmentSection = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'environment' ) + ':',
-              text: { value: m.displayTexts.getEnvironment( cardTypeset.environment ) }
+            // Vinculamento
+            typesetRows[0].attachabilitySection = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'attachability' ) + ':',
+              text: { value: m.displayTexts.getAttachability( cardTypeset.attachability.name, { plural: true } ) }
             } )
           );
 
@@ -572,6 +581,64 @@ Object.defineProperties( GameFrame, {
 
           // Caso equipamento não seja um apetrecho, monta sua seção de vinculados
           if( !( sourceCard instanceof m.Implement ) ) typesetRows.push( displayCard.info.cardTypeset.addChild( buildAttachmentsSection() ) );
+        }
+
+        // Monta seções da tipagem para magias
+        function buildMagicTypeset() {
+          // Identificadores
+          var cardTypeset = sourceCard.content.typeset,
+              typesetRows = displayCard.info.cardTypeset.sections.rows = [];
+
+          // Geração das fileiras
+          for( let i = 1; i <= 3; i++ ) typesetRows.push( displayCard.info.cardTypeset.addChild( new PIXI.Container() ) );
+
+          // Primeira fileira
+          typesetRows[0].addChild(
+            // Senda
+            typesetRows[0].pathSection = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'path' ) + ':',
+              text: { value: m.displayTexts.getPath( cardTypeset.path ) }
+            } ),
+            // Vinculamento
+            typesetRows[0].attachabilitySection = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'attachability' ) + ':',
+              text: { value: m.displayTexts.getAttachability( cardTypeset.attachability?.name, { plural: true } ) }
+            } )
+          );
+
+          // Segunda fileira
+          typesetRows[1].addChild(
+            // Polaridade
+            typesetRows[1].polaritySection = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'polarity' ) + ':',
+              text: { value: m.displayTexts.getPolarity( cardTypeset.polarity ) }
+            } ),
+            // Duração
+            typesetRows[1].durationSection = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'duration' ) + ':',
+              text: { value: m.displayTexts.getDuration( cardTypeset.duration ) }
+            } )
+          );
+
+          // Terceira fileira
+          typesetRows[2].addChild(
+            // Uso
+            typesetRows[2].usageSection = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'usage' ) + ':',
+              text: { value: m.displayTexts.getUsage( cardTypeset.usage ) }
+            } ),
+            // Raridade
+            typesetRows[2].raritySection = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
+              text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
+            } )
+          );
+
+          // Posicionamento das seções posteriores das fileiras atuais
+          setLatterSectionsPosition( typesetRows );
+
+          // Monta seção de vinculados
+          typesetRows.push( displayCard.info.cardTypeset.addChild( buildAttachmentsSection() ) );
         }
 
         // Monta seções de estatísticas para humanoides
@@ -956,6 +1023,51 @@ Object.defineProperties( GameFrame, {
             /// Do texto alvo
             text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
           }
+        }
+
+        // Monta seções de estatísticas para magias
+        function buildMagicStats() {
+          // Identificadores
+          var cardStats = sourceCard.content.stats,
+              statsRows = displayCard.info.cardStats.sections.rows = [];
+
+          // Geração das fileiras
+          for( let i = 1; i <= 2; i++ ) statsRows.push( displayCard.info.cardStats.addChild( new PIXI.Container() ) );
+
+          // Primeira fileira
+          statsRows[0].addChild(
+            // Alcance
+            statsRows[0].rangeSection = buildSingleComponentSection( {
+              caption: m.displayTexts.getStat( 'range' ) + ':',
+              text: { value: cardStats.range }
+            } ),
+            // Velocidade
+            statsRows[0].speedSection = buildSingleComponentSection( {
+              caption: m.displayTexts.getStat( 'speed' ) + ':',
+              text: { value: cardStats.speed.toString() }
+            } )
+          );
+
+          // Segunda fileira
+          statsRows[1].addChild(
+            // Mana
+            statsRows[1].manaSection = buildSingleComponentSection( {
+              caption: m.displayTexts.getStat( 'manaCost' ) + ':',
+              text: {
+                value: `${ cardStats.manaCost.current.min }/${ cardStats.manaCost.current.max }`,
+                hoverText: Object.keys( cardStats.manaCost.current ).some( range => cardStats.manaCost.current[ range ] != cardStats.manaCost.base[ range ] ) ?
+                  `Custo base: ${ cardStats.manaCost.base.min }/${ cardStats.manaCost.base.max }` : ''
+              }
+            } ),
+            // Potência
+            statsRows[1].potencySection = buildSingleComponentSection( {
+              caption: m.displayTexts.getStat( 'potency' ) + ':',
+              text: { value: cardStats.potency.toString() }
+            } )
+          );
+
+          // Posicionamento das seções posteriores das fileiras atuais
+          setLatterSectionsPosition( statsRows );
         }
 
         // Monta seções do comando

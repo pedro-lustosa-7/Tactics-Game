@@ -74,6 +74,7 @@ Object.defineProperties( boardScreen, {
         new m.MundaneFlangedMace(),
         new m.MundaneWarHammer(),
         new m.MundaneGada(),
+        new m.MagicExpel(),
         new m.MundaneFlail(),
         new m.MundaneSpear(),
         new m.MundaneRanseur(),
@@ -373,7 +374,8 @@ function showCardsByActiveFrameCardProperties() {
         }
 
         // Para magias
-        return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) );
+        if( card instanceof m.Magic )
+          return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) );
       } );
       break;
     // Para cartas em uso pela ativa
@@ -395,7 +397,8 @@ function showCardsByActiveFrameCardProperties() {
         }
 
         // Para magias
-        return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) );
+        if( card instanceof m.Magic )
+          return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) );
       } );
   }
 

@@ -10,7 +10,7 @@ Ente:
   Vinculados: Armas: 0/3   Trajes: 0/2   Apetrechos: 0/2   Magias: 0/3
 
 Arma:
-  Equipagem: Arma                            Ambiente: Físico
+  Equipagem: Arma                            Vinculamento: Ente
   
   Tamanho: Médio                             Peso: Médio
   
@@ -21,7 +21,7 @@ Arma:
   Vinculados: Apetrechos: 0/1   Magias: 0/1
 
 Traje:
-  Equipagem: Traje                           Ambiente: Físico
+  Equipagem: Traje                           Vinculamento: Ente
   
   Tamanho: Médio                             Peso: Médio
   
@@ -30,10 +30,19 @@ Traje:
   Vinculados: Magias: 0/1
 
 Apetrecho:
-  Equipagem: Apetrecho                       Ambiente: Físico
+  Equipagem: Apetrecho                       Vinculamento: Ente
   
   Tamanho: Médio                             Peso: Médio
   
   Uso: Dinâmico                              Empunhadura: Unimanual
   
   Posição: Normal                            Raridade: Incomun
+
+Magia:
+  Senda: Metoth                              Vinculamento: Ente
+  
+  Polaridade: Apolar                         Duração: Persistente
+  
+  Uso: Estático                              Raridade: Comum
+  
+  Vinculados: Magias: 0/1

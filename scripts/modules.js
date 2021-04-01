@@ -161,22 +161,6 @@ export { Equipment } from './modules/game-elements/cards/equipments/equipment.js
 ////// Armas
 export { Weapon } from './modules/game-elements/cards/equipments/weapons/weapon.js';
 
-/////// Gládios
-export { Gladius } from './modules/game-elements/cards/equipments/weapons/gladius/gladius.js';
-export { MundaneGladius } from './modules/game-elements/cards/equipments/weapons/gladius/mundanes/mundane-gladius.js';
-
-/////// Alfanges
-export { Falchion } from './modules/game-elements/cards/equipments/weapons/falchions/falchion.js';
-export { MundaneFalchion } from './modules/game-elements/cards/equipments/weapons/falchions/mundanes/mundane-falchion.js';
-
-/////// Espadas Bastardas
-export { BastardSword } from './modules/game-elements/cards/equipments/weapons/bastard-swords/bastard-sword.js';
-export { MundaneBastardSword } from './modules/game-elements/cards/equipments/weapons/bastard-swords/mundanes/mundane-bastard-sword.js';
-
-/////// Montantes
-export { Longsword } from './modules/game-elements/cards/equipments/weapons/longswords/longsword.js';
-export { MundaneLongsword } from './modules/game-elements/cards/equipments/weapons/longswords/mundanes/mundane-longsword.js';
-
 /////// Porretes
 export { Club } from './modules/game-elements/cards/equipments/weapons/clubs/club.js';
 export { MundaneClub } from './modules/game-elements/cards/equipments/weapons/clubs/mundanes/mundane-club.js';
@@ -197,6 +181,22 @@ export { MundaneGada } from './modules/game-elements/cards/equipments/weapons/ga
 /////// Manguais
 export { Flail } from './modules/game-elements/cards/equipments/weapons/flais/flail.js';
 export { MundaneFlail } from './modules/game-elements/cards/equipments/weapons/flais/mundanes/mundane-flail.js';
+
+/////// Gládios
+export { Gladius } from './modules/game-elements/cards/equipments/weapons/gladius/gladius.js';
+export { MundaneGladius } from './modules/game-elements/cards/equipments/weapons/gladius/mundanes/mundane-gladius.js';
+
+/////// Alfanges
+export { Falchion } from './modules/game-elements/cards/equipments/weapons/falchions/falchion.js';
+export { MundaneFalchion } from './modules/game-elements/cards/equipments/weapons/falchions/mundanes/mundane-falchion.js';
+
+/////// Espadas Bastardas
+export { BastardSword } from './modules/game-elements/cards/equipments/weapons/bastard-swords/bastard-sword.js';
+export { MundaneBastardSword } from './modules/game-elements/cards/equipments/weapons/bastard-swords/mundanes/mundane-bastard-sword.js';
+
+/////// Montantes
+export { Longsword } from './modules/game-elements/cards/equipments/weapons/longswords/longsword.js';
+export { MundaneLongsword } from './modules/game-elements/cards/equipments/weapons/longswords/mundanes/mundane-longsword.js';
 
 /////// Machados de Guerra
 export { BattleAxe } from './modules/game-elements/cards/equipments/weapons/battle-axes/battle-axe.js';
@@ -287,6 +287,25 @@ export { Pavise } from './modules/game-elements/cards/equipments/implements/pavi
 export { Horn } from './modules/game-elements/cards/equipments/implements/horn.js';
 export { Poison } from './modules/game-elements/cards/equipments/implements/poison.js';
 export { Pitch } from './modules/game-elements/cards/equipments/implements/pitch.js';
+
+///// Magias
+export { Magic } from './modules/game-elements/cards/magics/magic.js';
+
+////// Metoth
+export { Metoth } from './modules/game-elements/cards/magics/metoth/metoth.js';
+export { MagicExpel } from './modules/game-elements/cards/magics/metoth/magic-expel.js';
+
+////// Enoth
+export { Enoth } from './modules/game-elements/cards/magics/enoth/enoth.js';
+
+////// Powth
+export { Powth } from './modules/game-elements/cards/magics/powth/powth.js';
+
+////// Voth
+export { Voth } from './modules/game-elements/cards/magics/voth/voth.js';
+
+////// Faoth
+export { Faoth } from './modules/game-elements/cards/magics/faoth/faoth.js';
 
 //// Baralhos
 export { Deck } from './modules/game-elements/decks/deck.js';

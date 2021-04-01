@@ -10,6 +10,7 @@ export const Being = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
+    m.oAssert( typeof typeset.attachability == 'function' );
     m.oAssert( [
       'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre', 'beast', 'construct', 'undead', 'elemental', 'spirit', 'demon', 'angel', 'tulpa'
     ].includes( typeset.race ) );
@@ -67,15 +68,17 @@ Object.defineProperties( Being, {
       typeset.environment = ( being ) => ![ 'spirit', 'angel', 'demon', 'tulpa' ].includes( being.content.typeset.race ) ? 'physical' : 'astral';
 
       /// Vinculamento
-      typeset.attachability = [ m.CardSlot ];
+      typeset.attachability = m.CardSlot;
 
       /// Uso
       typeset.usage = 'static';
 
       /// Raridade
       typeset.rarity = function ( being ) {
+        // Para comandantes
         if( being.content.stats.command ) return 'unique';
 
+        // Para criaturas astrais
         if( being.content.typeset.environment == 'astral' )
           switch( being.content.typeset.race ) {
             case 'tulpa':
@@ -88,6 +91,7 @@ Object.defineProperties( Being, {
               return 'unique';
           }
 
+        // Para humanoides
         if( being instanceof m.Humanoid )
           switch( being.content.typeset.experience.level ) {
             case 1:

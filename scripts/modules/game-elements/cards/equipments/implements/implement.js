@@ -12,7 +12,7 @@ export const Implement = function ( config ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( [ 'no-handed', 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
     m.oAssert( typeset.usage != 'static' || typeset.wielding == 'no-handed' );
-    m.oAssert( typeset.wielding == 'no-handed' || typeset.attachability.every( constructor => constructor == m.Humanoid ) );
+    m.oAssert( typeset.wielding == 'no-handed' || typeset.attachability == m.Humanoid );
   }
 
   // Superconstrutor

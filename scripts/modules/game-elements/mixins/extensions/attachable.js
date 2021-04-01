@@ -35,7 +35,7 @@ Object.defineProperties( attachable, {
         m.oAssert( [ m.Card, m.FlowMove ].some( constructor => attachment instanceof constructor ) );
 
         // Caso vinculado seja uma carta
-        if( attachment instanceof m.Card ) m.oAssert( attachment.content.typeset.attachability.some( constructor => this instanceof constructor ) )
+        if( attachment instanceof m.Card ) m.oAssert( this instanceof attachment.content.typeset.attachability );
 
         // Caso vinculado seja uma jogada
         else {
