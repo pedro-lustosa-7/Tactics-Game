@@ -131,27 +131,11 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
-  // Para ambientes
-  getEnvironment: {
-    value: function ( string ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'physical':
-          return 'Físico';
-        case 'astral':
-          return 'Astral';
-        default:
-          return defaultFallback;
-      }
-    },
-    enumerable: true
-  },
   // Para vinculamentos
   getAttachability: {
     value: function ( string, config ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
-        case null:
         case undefined:
           return 'Invinculável';
         case 'Being':
@@ -250,6 +234,21 @@ Object.defineProperties( displayTexts, {
           return 'Médio';
         case 'heavy':
           return 'Pesado';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para ambientes
+  getEnvironment: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'physical':
+          return 'Físico';
+        case 'astral':
+          return 'Astral';
         default:
           return defaultFallback;
       }
@@ -579,9 +578,9 @@ Object.defineProperties( displayTexts, {
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'immediate':
-          return 'Imediato';
+          return 'Imediata';
         case 'sustained':
-          return 'Sustentado';
+          return 'Sustentada';
         case 'persistent':
           return 'Persistente';
         case 'permanent':

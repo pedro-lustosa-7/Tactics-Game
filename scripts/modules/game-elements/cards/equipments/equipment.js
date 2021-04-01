@@ -10,7 +10,7 @@ export const Equipment = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( typeof typeset.attachability == 'function' );
+    m.oAssert( typeset.attachability );
     m.oAssert( [ 'weapon', 'garment', 'implement' ].includes( typeset.equipage ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
     m.oAssert( [ 'normal', 'masterpiece', 'magical', 'artifact' ].includes( typeset.status ) );
@@ -26,7 +26,18 @@ export const Equipment = function ( config ) {
   //// Tipagem
 
   ///// Raridade
-  typeset.rarity = typeset.rarity();
+  typeset.rarity = ( function () {
+    switch( typeset.status ) {
+      case 'normal':
+        return 'common';
+      case 'masterpiece':
+        return 'uncommon';
+      case 'magical':
+        return 'rare';
+      case 'artifact':
+        return 'unique';
+    }
+  } )();
 
   // Superconstrutor
   m.Card.call( this, config );
@@ -71,23 +82,6 @@ Object.defineProperties( Equipment, {
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = equipment.content.typeset;
-
-      /// Ambiente
-      typeset.environment = 'physical';
-
-      /// Raridade
-      typeset.rarity = function () {
-        switch( this.status ) {
-          case 'normal':
-            return 'common';
-          case 'masterpiece':
-            return 'uncommon';
-          case 'magical':
-            return 'rare';
-          case 'artifact':
-            return 'unique';
-        }
-      };
 
       /// Equipagem
       typeset.equipage = '';

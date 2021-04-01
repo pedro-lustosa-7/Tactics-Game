@@ -57,9 +57,6 @@ Object.defineProperties( Magic, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = magic.content.typeset;
 
-      /// Ambiente
-      typeset.environment = 'astral';
-
       /// Senda
       typeset.path = '';
 

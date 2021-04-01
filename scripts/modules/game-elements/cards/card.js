@@ -13,7 +13,6 @@ export const Card = function ( config ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( !deck || deck instanceof m.Deck );
     m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
-    m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
   }
@@ -454,9 +453,6 @@ Object.defineProperties( Card, {
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
-
-      /// Ambiente
-      typeset.environment = '';
 
       /// Vinculamento
       typeset.attachability = null;

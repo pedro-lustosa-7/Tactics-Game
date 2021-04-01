@@ -10,10 +10,11 @@ export const Being = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( typeof typeset.attachability == 'function' );
+    m.oAssert( typeset.attachability );
     m.oAssert( [
       'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre', 'beast', 'construct', 'undead', 'elemental', 'spirit', 'demon', 'angel', 'tulpa'
     ].includes( typeset.race ) );
+    m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -24,7 +25,38 @@ export const Being = function ( config ) {
   content.subtitle = m.displayTexts.getRace( typeset.race );
 
   //// Tipagem
-  for( let keyName of [ 'environment', 'rarity' ] ) typeset[ keyName ] = typeset[ keyName ]( this );
+
+  ///// Raridade
+  typeset.rarity = ( function () {
+    // Para comandantes
+    if( stats.command ) return 'unique';
+
+    // Para criaturas astrais
+    if( typeset.environment == 'astral' )
+      switch( typeset.race ) {
+        case 'tulpa':
+          return 'common';
+        case 'spirit':
+          return 'uncommon';
+        case 'demon':
+          return 'rare';
+        case 'angel':
+          return 'unique';
+      }
+
+    // Para humanoides
+    if( this instanceof m.Humanoid )
+      switch( typeset.experience.level ) {
+        case 1:
+          return 'common';
+        case 2:
+          return 'uncommon';
+        case 3:
+          return 'rare';
+        case 4:
+          return 'unique';
+      }
+  } ).call( this );
 
   //// Estatísticas
   { let effectivity = stats.effectivity;
@@ -64,52 +96,20 @@ Object.defineProperties( Being, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = being.content.typeset;
 
-      /// Ambiente
-      typeset.environment = ( being ) => ![ 'spirit', 'angel', 'demon', 'tulpa' ].includes( being.content.typeset.race ) ? 'physical' : 'astral';
-
       /// Vinculamento
       typeset.attachability = m.CardSlot;
 
       /// Uso
       typeset.usage = 'static';
 
-      /// Raridade
-      typeset.rarity = function ( being ) {
-        // Para comandantes
-        if( being.content.stats.command ) return 'unique';
-
-        // Para criaturas astrais
-        if( being.content.typeset.environment == 'astral' )
-          switch( being.content.typeset.race ) {
-            case 'tulpa':
-              return 'common';
-            case 'spirit':
-              return 'uncommon';
-            case 'demon':
-              return 'rare';
-            case 'angel':
-              return 'unique';
-          }
-
-        // Para humanoides
-        if( being instanceof m.Humanoid )
-          switch( being.content.typeset.experience.level ) {
-            case 1:
-              return 'common';
-            case 2:
-              return 'uncommon';
-            case 3:
-              return 'rare';
-            case 4:
-              return 'unique';
-          }
-      }
-
       /// Raça
       typeset.race = '';
 
       /// Tamanho
       typeset.size = null;
+
+      /// Ambiente
+      typeset.environment = 'physical';
 
       // Atribuição de propriedades de 'content.stats'
       let stats = being.content.stats;
