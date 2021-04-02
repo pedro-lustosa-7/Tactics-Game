@@ -38,13 +38,13 @@ Object.defineProperties( MagicExpel, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Testando.';
+      content.epigraph = '?';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Uso
-      typeset.usage = 'dynamic';
+      /// Vinculamento
+      typeset.attachability = m.CardSlot;
 
       /// Raridade
       typeset.rarity = 'common';
@@ -56,17 +56,27 @@ Object.defineProperties( MagicExpel, {
       let stats = content.stats;
 
       /// Alcance
-      stats.range = 'R1';
+      stats.range = 'R0';
 
       /// Velocidade
-      stats.speed = 1;
+      stats.speed = 0;
+
+      // Atribuição de propriedades de 'content.stats.manaCost.current'
+      let currentMana = stats.manaCost.current;
+
+      /// Custo Mínimo
+      currentMana.min = 1;
+
+      /// Custo Máximo
+      currentMana.max = 10;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Testando efeitos.';
+        'Dono transfere para a casa alvo 1 de mana por segmento. Se inafetado, esse mana permanece lá até o fim da rodada.\n\n' +
+        'Em períodos da remobilização, metothês nessa casa podem usar a ação “absorver”, que remove n do mana da casa e restaura n do mana de Metoth do acionante.';
     }
   }
 } );

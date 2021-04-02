@@ -1,29 +1,25 @@
 Metoth:
 
-Expelir
-Atar
-Queimar
-Consumir
+Esculpir      ( Shape )
+Expelir       ( Expel )
+Entrelaçar    ( Weave )
+Reciclar      ( Scavenge )
 
-Rasgar
-Congelar
-Delir
-Espetar
+Espetar       ( Prick )
+Rasgar        ( Tear )
+Congelar      ( Freeze )
+Suprimir      ( Suppress )
 
-Atrair
-Encobrir
+Atrair        ( Attract )
+Murchar       ( Wither )
+Consumir      ( Consume )
 
-Arremedar
-Refletir
+Acelerar      ( Quicken )
+Estender      ( Extend )
+Potencializar ( Empower )
 
-Fortalecer
-Acelerar
-Estender
-
-
-Resgatar
-
-Comungar
+Queimar       ( Burn )
+Refletir      ( Reflect )
 
 ---------------------------------------------------------------------------------------------------
 

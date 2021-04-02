@@ -71,15 +71,22 @@ Object.defineProperties( boardScreen, {
       //// Principal
       oddDeck.add(
         new m.CommanderTheMagnate(),
-        new m.MundaneFlangedMace(),
-        new m.MundaneWarHammer(),
-        new m.MundaneGada(),
+        new m.MagicShape(),
         new m.MagicExpel(),
-        new m.MundaneFlail(),
-        new m.MundaneSpear(),
-        new m.MundaneRanseur(),
-        new m.MundanePike(),
-        new m.MundaneCrossbow()
+        new m.MagicWeave(),
+        new m.MagicScavenge(),
+        new m.MagicPrick(),
+        new m.MagicTear(),
+        new m.MagicFreeze(),
+        new m.MagicSuppress(),
+        new m.MagicAttract(),
+        new m.MagicWither(),
+        new m.MagicConsume(),
+        new m.MagicQuicken(),
+        new m.MagicExtend(),
+        new m.MagicEmpower(),
+        new m.MagicBurn(),
+        new m.MagicReflect(),
       );
 
       //// Coadjuvante

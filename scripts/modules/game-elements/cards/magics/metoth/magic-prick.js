@@ -1,0 +1,88 @@
+// Módulos
+import * as m from '../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const MagicPrick = function ( config ) {
+  // Iniciação de propriedades
+  MagicPrick.init( this );
+
+  // Superconstrutor
+  m.Metoth.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( MagicPrick, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( magic ) {
+      // Chama 'init' ascendente
+      m.Metoth.init( magic );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicPrick );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      magic.name = 'magic-prick';
+
+      // Atribuição de propriedades de 'content'
+      let content = magic.content;
+
+      /// Título
+      content.title = 'Espetar';
+
+      /// Imagem
+      content.image = 'card-front-circle';
+
+      /// Epígrafe
+      content.epigraph = '?';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Vinculamento
+      typeset.attachability = m.Humanoid;
+
+      /// Raridade
+      typeset.rarity = 'common';
+
+      /// Duração
+      typeset.duration = 'immediate';
+
+      // Atribuição de propriedades de 'content.stats'
+      let stats = content.stats;
+
+      /// Alcance
+      stats.range = 'R4';
+
+      /// Velocidade
+      stats.speed = 1;
+
+      // Atribuição de propriedades de 'content.stats.manaCost.current'
+      let currentMana = stats.manaCost.current;
+
+      /// Custo Mínimo
+      currentMana.min = 1;
+
+      /// Custo Máximo
+      currentMana.max = 1;
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Alvo deve estar ocupado com uma canalização.\n\n' +
+        'Interrompe a ação de alvo.';
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+MagicPrick.prototype = Object.create( m.Metoth.prototype, {
+  // Construtor
+  constructor: { value: MagicPrick }
+} );

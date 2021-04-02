@@ -31,8 +31,3 @@ Magia
   Duração
   Alcance
   
-  
-  Alcance: R0                           Velocidade: 0
-  
-  Custo de Mana:                        Potência: 
-  

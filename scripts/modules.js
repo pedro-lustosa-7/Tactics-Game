@@ -293,7 +293,22 @@ export { Magic } from './modules/game-elements/cards/magics/magic.js';
 
 ////// Metoth
 export { Metoth } from './modules/game-elements/cards/magics/metoth/metoth.js';
+export { MagicShape } from './modules/game-elements/cards/magics/metoth/magic-shape.js';
 export { MagicExpel } from './modules/game-elements/cards/magics/metoth/magic-expel.js';
+export { MagicWeave } from './modules/game-elements/cards/magics/metoth/magic-weave.js';
+export { MagicScavenge } from './modules/game-elements/cards/magics/metoth/magic-scavenge.js';
+export { MagicPrick } from './modules/game-elements/cards/magics/metoth/magic-prick.js';
+export { MagicTear } from './modules/game-elements/cards/magics/metoth/magic-tear.js';
+export { MagicFreeze } from './modules/game-elements/cards/magics/metoth/magic-freeze.js';
+export { MagicSuppress } from './modules/game-elements/cards/magics/metoth/magic-suppress.js';
+export { MagicAttract } from './modules/game-elements/cards/magics/metoth/magic-attract.js';
+export { MagicWither } from './modules/game-elements/cards/magics/metoth/magic-wither.js';
+export { MagicConsume } from './modules/game-elements/cards/magics/metoth/magic-consume.js';
+export { MagicQuicken } from './modules/game-elements/cards/magics/metoth/magic-quicken.js';
+export { MagicExtend } from './modules/game-elements/cards/magics/metoth/magic-extend.js';
+export { MagicEmpower } from './modules/game-elements/cards/magics/metoth/magic-empower.js';
+export { MagicBurn } from './modules/game-elements/cards/magics/metoth/magic-burn.js';
+export { MagicReflect } from './modules/game-elements/cards/magics/metoth/magic-reflect.js';
 
 ////// Enoth
 export { Enoth } from './modules/game-elements/cards/magics/enoth/enoth.js';

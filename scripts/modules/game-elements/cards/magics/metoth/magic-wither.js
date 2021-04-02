@@ -1,0 +1,89 @@
+// Módulos
+import * as m from '../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const MagicWither = function ( config ) {
+  // Iniciação de propriedades
+  MagicWither.init( this );
+
+  // Superconstrutor
+  m.Metoth.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( MagicWither, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( magic ) {
+      // Chama 'init' ascendente
+      m.Metoth.init( magic );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicWither );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      magic.name = 'magic-wither';
+
+      // Atribuição de propriedades de 'content'
+      let content = magic.content;
+
+      /// Título
+      content.title = 'Murchar';
+
+      /// Imagem
+      content.image = 'card-front-circle';
+
+      /// Epígrafe
+      content.epigraph = '?';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Vinculamento
+      typeset.attachability = m.CardSlot;
+
+      /// Raridade
+      typeset.rarity = 'common';
+
+      /// Duração
+      typeset.duration = 'persistent';
+
+      // Atribuição de propriedades de 'content.stats'
+      let stats = content.stats;
+
+      /// Alcance
+      stats.range = 'R3';
+
+      /// Velocidade
+      stats.speed = 3;
+
+      // Atribuição de propriedades de 'content.stats.manaCost.current'
+      let currentMana = stats.manaCost.current;
+
+      /// Custo Mínimo
+      currentMana.min = 2;
+
+      /// Custo Máximo
+      currentMana.max = 10;
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Na casa alvo: ação “canalizar” é desabilitada; todo mana vinculado a si é removido; fontes de dano mânicas são negadas. ' +
+        'Em adição, enquanto nessa casa, seu ocupante e seus vinculados não podem ser o alvo de magias.\n\n' +
+        'Esta magia persiste por n turnos, sendo n igual ao mana tributado dividido por 2 e arredondado para baixo.';
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+MagicWither.prototype = Object.create( m.Metoth.prototype, {
+  // Construtor
+  constructor: { value: MagicWither }
+} );

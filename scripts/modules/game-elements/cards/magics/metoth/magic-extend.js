@@ -1,0 +1,79 @@
+// Módulos
+import * as m from '../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const MagicExtend = function ( config ) {
+  // Iniciação de propriedades
+  MagicExtend.init( this );
+
+  // Superconstrutor
+  m.Metoth.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( MagicExtend, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( magic ) {
+      // Chama 'init' ascendente
+      m.Metoth.init( magic );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicExtend );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      magic.name = 'magic-extend';
+
+      // Atribuição de propriedades de 'content'
+      let content = magic.content;
+
+      /// Título
+      content.title = 'Estender';
+
+      /// Imagem
+      content.image = 'card-front-circle';
+
+      /// Epígrafe
+      content.epigraph = '?';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Vinculamento
+      typeset.attachability = m.Magic;
+
+      /// Raridade
+      typeset.rarity = 'common';
+
+      /// Duração
+      typeset.duration = 'immediate';
+
+      // Atribuição de propriedades de 'content.stats'
+      let stats = content.stats;
+
+      /// Alcance
+      stats.range = 'R0';
+
+      /// Velocidade
+      stats.speed = 0;
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Alvo deve ser uma magia do dono com custo de mana, e com alcance entre R1 e R4.\n\n' +
+        'Após tributado metade do mana tributado de alvo – arredondado para cima –, ele aumenta seu alcance em 1.';
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+MagicExtend.prototype = Object.create( m.Metoth.prototype, {
+  // Construtor
+  constructor: { value: MagicExtend }
+} );

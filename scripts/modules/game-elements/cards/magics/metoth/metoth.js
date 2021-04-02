@@ -23,6 +23,9 @@ Object.defineProperties( Metoth, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = magic.content.typeset;
 
+      /// Uso
+      typeset.usage = 'static';
+
       /// Senda
       typeset.path = 'metoth';
     }

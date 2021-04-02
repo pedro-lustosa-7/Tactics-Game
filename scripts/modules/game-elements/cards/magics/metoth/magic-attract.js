@@ -1,0 +1,88 @@
+// Módulos
+import * as m from '../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const MagicAttract = function ( config ) {
+  // Iniciação de propriedades
+  MagicAttract.init( this );
+
+  // Superconstrutor
+  m.Metoth.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( MagicAttract, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( magic ) {
+      // Chama 'init' ascendente
+      m.Metoth.init( magic );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicAttract );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      magic.name = 'magic-attract';
+
+      // Atribuição de propriedades de 'content'
+      let content = magic.content;
+
+      /// Título
+      content.title = 'Atrair';
+
+      /// Imagem
+      content.image = 'card-front-circle';
+
+      /// Epígrafe
+      content.epigraph = '?';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Vinculamento
+      typeset.attachability = m.CardSlot;
+
+      /// Raridade
+      typeset.rarity = 'common';
+
+      /// Duração
+      typeset.duration = 'persistent';
+
+      // Atribuição de propriedades de 'content.stats'
+      let stats = content.stats;
+
+      /// Alcance
+      stats.range = 'R1';
+
+      /// Velocidade
+      stats.speed = 2;
+
+      // Atribuição de propriedades de 'content.stats.manaCost.current'
+      let currentMana = stats.manaCost.current;
+
+      /// Custo Mínimo
+      currentMana.min = 2;
+
+      /// Custo Máximo
+      currentMana.max = 10;
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Se seu alcance permitir, toda magia que mirar uma casa adjacente a alvo altera seu alvo para o desta magia.\n\n' +
+        'Esta magia persiste por n turnos, sendo n igual ao mana tributado dividido por 2 e arredondado para baixo.';
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+MagicAttract.prototype = Object.create( m.Metoth.prototype, {
+  // Construtor
+  constructor: { value: MagicAttract }
+} );
