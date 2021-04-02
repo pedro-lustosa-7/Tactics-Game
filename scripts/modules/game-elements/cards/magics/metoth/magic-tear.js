@@ -58,8 +58,8 @@ Object.defineProperties( MagicTear, {
       /// Alcance
       stats.range = 'G2';
 
-      /// Velocidade
-      stats.speed = 2;
+      /// Custo de fluxo
+      stats.flowCost = 2;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;

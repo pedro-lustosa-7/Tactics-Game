@@ -164,6 +164,9 @@ Object.defineProperties( app, {
   // Remove texto suspenso alvo
   removeHoverText: {
     value: function ( hoverTextContainer ) {
+      // Retorna função caso texto suspenso alvo já tenha sido removido
+      if( !hoverTextContainer.parent ) return false;
+
       // Remoção do texto suspenso da tela
       m.GameScreen.current.removeChild( hoverTextContainer );
 

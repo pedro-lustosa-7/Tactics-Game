@@ -58,8 +58,8 @@ Object.defineProperties( MagicAttract, {
       /// Alcance
       stats.range = 'R1';
 
-      /// Velocidade
-      stats.speed = 2;
+      /// Custo de fluxo
+      stats.flowCost = 2;
 
       // Atribuição de propriedades de 'content.stats.manaCost.current'
       let currentMana = stats.manaCost.current;

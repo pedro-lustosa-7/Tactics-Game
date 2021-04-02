@@ -98,10 +98,10 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Alcances' : 'Alcance';
         case 'coverage':
           return config?.plural ? 'Coberturas' : 'Cobertura';
-        case 'speed':
-          return config?.plural ? 'Velocidades' : 'Velocidade';
         case 'manaCost':
           return config?.plural ? 'Custos de mana' : 'Custo de mana';
+        case 'flowCost':
+          return config?.plural ? 'Custos de fluxo' : 'Custo de fluxo';
         case 'potency':
           return config?.plural ? 'Potências' : 'Potência';
         default:
@@ -596,8 +596,8 @@ Object.defineProperties( displayTexts, {
     value: function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
-        case 'typeset':
-          return 'Tipagem';
+        case 'data':
+          return 'Dados';
         case 'stats':
           return 'Estatísticas';
         case 'command':
@@ -627,6 +627,8 @@ Object.defineProperties( displayTexts, {
           return 'Mãos';
         case 'joins':
           return config?.plural ? 'Junções' : 'Junção';
+        case 'target':
+          return config?.plural ? 'Alvos' : 'Alvo';
         default:
           return defaultFallback;
       }

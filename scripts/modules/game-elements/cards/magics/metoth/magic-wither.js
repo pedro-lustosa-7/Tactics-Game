@@ -58,8 +58,8 @@ Object.defineProperties( MagicWither, {
       /// Alcance
       stats.range = 'R3';
 
-      /// Velocidade
-      stats.speed = 3;
+      /// Custo de fluxo
+      stats.flowCost = 3;
 
       // Atribuição de propriedades de 'content.stats.manaCost.current'
       let currentMana = stats.manaCost.current;

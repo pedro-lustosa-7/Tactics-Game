@@ -58,8 +58,8 @@ Object.defineProperties( MagicExtend, {
       /// Alcance
       stats.range = 'R0';
 
-      /// Velocidade
-      stats.speed = 0;
+      /// Custo de fluxo
+      stats.flowCost = 0;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
@@ -67,7 +67,7 @@ Object.defineProperties( MagicExtend, {
       /// Descrição
       effects.description =
         'Alvo deve ser uma magia do dono com custo de mana, e com alcance entre R1 e R4.\n\n' +
-        'Após tributado metade do mana tributado de alvo – arredondado para cima –, ele aumenta seu alcance em 1.';
+        'Após tributado metade do mana tributado de alvo – arredondado para cima –, o alcance de alvo é aumentado em 1.';
     }
   }
 } );

@@ -13,7 +13,7 @@ export const Magic = function ( config ) {
     m.oAssert( [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ].includes( typeset.path ) );
     m.oAssert( [ 'positive', 'apolar', 'negative' ].includes( typeset.polarity ) );
     m.oAssert( [ 'immediate', 'sustained', 'persistent', 'permanent' ].includes( typeset.duration ) );
-    m.oAssert( stats.speed <= 10 && stats.speed >= 0 );
+    m.oAssert( stats.flowCost <= 10 && stats.flowCost >= 0 );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -57,6 +57,9 @@ Object.defineProperties( Magic, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = magic.content.typeset;
 
+      /// Uso
+      typeset.usage = 'dynamic';
+
       /// Senda
       typeset.path = '';
 
@@ -72,8 +75,8 @@ Object.defineProperties( Magic, {
       /// Alcance
       stats.range = '';
 
-      /// Velocidade
-      stats.speed = 0;
+      /// Custo de fluxo
+      stats.flowCost = 0;
 
       /// Custo de mana
       stats.manaCost = {};
@@ -94,7 +97,7 @@ Object.defineProperties( Magic, {
       let currentCost = manaCost.current;
 
       /// Custo mínimo
-      currentCost.min = 0;
+      currentCost.min = 1;
 
       /// Custo máximo
       currentCost.max = 20;

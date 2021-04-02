@@ -58,8 +58,8 @@ Object.defineProperties( MagicFreeze, {
       /// Alcance
       stats.range = 'G2';
 
-      /// Velocidade
-      stats.speed = 3;
+      /// Custo de fluxo
+      stats.flowCost = 3;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;

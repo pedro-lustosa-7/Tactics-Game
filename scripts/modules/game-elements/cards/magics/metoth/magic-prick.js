@@ -58,8 +58,8 @@ Object.defineProperties( MagicPrick, {
       /// Alcance
       stats.range = 'R4';
 
-      /// Velocidade
-      stats.speed = 1;
+      /// Custo de fluxo
+      stats.flowCost = 1;
 
       // Atribuição de propriedades de 'content.stats.manaCost.current'
       let currentMana = stats.manaCost.current;

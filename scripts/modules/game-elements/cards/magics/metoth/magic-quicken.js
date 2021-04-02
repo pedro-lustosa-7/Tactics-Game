@@ -58,16 +58,16 @@ Object.defineProperties( MagicQuicken, {
       /// Alcance
       stats.range = 'R0';
 
-      /// Velocidade
-      stats.speed = 0;
+      /// Custo de fluxo
+      stats.flowCost = 0;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma magia do dono com custo de mana, e com velocidade superior a 0.\n\n' +
-        'Após tributado metade do mana tributado de alvo – arredondado para cima –, ele é usado 1 segmento mais cedo.';
+        'Alvo deve ser uma magia do dono com custos de mana e de fluxo.\n\n' +
+        'Após tributado metade do mana tributado de alvo – arredondado para cima –, o custo de fluxo de alvo é reduzido em 1.';
     }
   }
 } );
