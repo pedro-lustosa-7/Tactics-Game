@@ -38,7 +38,7 @@ Object.defineProperties( MagicConsume, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'A energia espiritual é convertível em mana, à custa da absorção de seu ente pelo canalizador. Este, porém, pode sofrer dissociação da personalidade até que o ser astral seja completamente dissolvido.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -59,7 +59,7 @@ Object.defineProperties( MagicConsume, {
       stats.range = 'R1';
 
       /// Custo de fluxo
-      stats.flowCost = 0;
+      stats.flowCost = 2;
 
       // Atribuição de propriedades de 'content.stats.manaCost.current'
       let currentMana = stats.manaCost.current;
@@ -75,8 +75,8 @@ Object.defineProperties( MagicConsume, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ser um espírito ou tulpa, e seu ectoplasma atual deve ser menor ou igual ao mana base de Metoth do dono.\n\n' +
-        'Alvo é afastado, e dono restaura até n de seu mana de Metoth, em que n equivale ao valor do ectoplasma de alvo quando afastado.';
+        'Alvo deve ser um espírito ou tulpa, e sua energia atual deve ser menor ou igual ao mana base de Metoth do dono.\n\n' +
+        'Alvo é afastado, e dono restaura até n de seu mana de Metoth, em que n equivale ao valor da energia de alvo quando afastado.';
     }
   }
 } );

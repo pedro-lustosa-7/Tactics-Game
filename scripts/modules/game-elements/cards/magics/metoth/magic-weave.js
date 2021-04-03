@@ -38,7 +38,7 @@ Object.defineProperties( MagicWeave, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Laços mágicos entre dois canalizadores costumam ser criados para que eles executem magias de um modo que sozinhos não teriam o mana necessário para o fazer.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -50,7 +50,7 @@ Object.defineProperties( MagicWeave, {
       typeset.rarity = 'uncommon';
 
       /// Duração
-      typeset.duration = 'sustained';
+      typeset.duration = 'permanent';
 
       // Atribuição de propriedades de 'content.stats'
       let stats = content.stats;
@@ -65,10 +65,10 @@ Object.defineProperties( MagicWeave, {
       let currentMana = stats.manaCost.current;
 
       /// Custo Mínimo
-      currentMana.min = 1;
+      currentMana.min = 2;
 
       /// Custo Máximo
-      currentMana.max = 1;
+      currentMana.max = 2;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
@@ -76,8 +76,8 @@ Object.defineProperties( MagicWeave, {
       /// Descrição
       effects.description =
         'Alvo deve ser um canalizador que não o dono.\n\n' +
-        'Sempre que o mana de uma senda do dono ou de alvo estiver para ser restaurado ou reduzido, se o outro puder fazer o processo com seu mana da mesma senda ele pode transferi-lo para si.\n\n' +
-        'O alvo original do processo ainda se responsabiliza pelo que mais ele acarretar, como o uso de magias.';
+        'Quando algum mana do dono ou de alvo estiver para mudar, se o outro puder fazer até metade do processo com seu mana da mesma senda, a parcela que puder fazer lhe será transferida.\n\n' +
+        'Esta magia se vincula ao dono e a alvo, e é afastada se um ou ambos forem inativados.';
     }
   }
 } );

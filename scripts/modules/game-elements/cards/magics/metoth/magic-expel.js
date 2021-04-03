@@ -38,7 +38,7 @@ Object.defineProperties( MagicExpel, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'As primeiras habilidades aprendidas por metothês comumente abarcam sentir e absorver o mana livre, assim como liberar o seu próprio.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

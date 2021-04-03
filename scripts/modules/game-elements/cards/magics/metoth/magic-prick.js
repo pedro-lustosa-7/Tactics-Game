@@ -38,7 +38,7 @@ Object.defineProperties( MagicPrick, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Embora normalmente isto seja apenas uma forma impertinente de chamar a atenção, uma agulhada mental costuma bastar para quebrar a concentração requerida para canalizações.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

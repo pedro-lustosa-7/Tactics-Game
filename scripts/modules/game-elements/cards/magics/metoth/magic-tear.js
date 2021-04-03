@@ -38,7 +38,7 @@ Object.defineProperties( MagicTear, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que junta os fios.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -67,7 +67,7 @@ Object.defineProperties( MagicTear, {
       /// Descrição
       effects.description =
         'Alvo deve ser uma magia em uso persistente ou permanente.\n\n' +
-        'Após tributado um mana igual à potência de alvo, alvo é afastado. Se a esse mana for aditado 3, alvo é, ao invés disso, findado.';
+        'Após tributado um mana maior ou igual à potência de alvo, alvo é afastado. Se esse mana for maior do que a potência por pelo menos 3 unidades, alvo é, ao invés disso, findado.';
     }
   }
 } );

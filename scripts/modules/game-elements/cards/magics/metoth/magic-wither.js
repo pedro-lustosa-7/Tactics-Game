@@ -37,8 +37,8 @@ Object.defineProperties( MagicWither, {
       /// Imagem
       content.image = 'card-front-circle';
 
+      content.epigraph = 'Lugares podem ser magicamente esterelizados a ponto de canalizadores lá não conseguirem sentir seu próprio mana.';
       /// Epígrafe
-      content.epigraph = '?';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -75,7 +75,7 @@ Object.defineProperties( MagicWither, {
 
       /// Descrição
       effects.description =
-        'Na casa alvo: ação “canalizar” é desabilitada; todo mana vinculado a si é removido; fontes de dano mânicas são negadas. ' +
+        'Na casa alvo, ação “canalizar” é desabilitada, e todo mana vinculado a si é removido.\n\n' +
         'Em adição, enquanto nessa casa, seu ocupante e seus vinculados não podem ser o alvo de magias.\n\n' +
         'Esta magia persiste por n turnos, sendo n igual ao mana tributado dividido por 2 e arredondado para baixo.';
     }

@@ -38,7 +38,7 @@ Object.defineProperties( MagicReflect, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Polos de magias são como faces de moedas: ambos podem ser vistos se alternada a perspectiva.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

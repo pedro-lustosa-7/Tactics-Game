@@ -38,7 +38,7 @@ Object.defineProperties( MagicAttract, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothês comumente podem reproduzir tal fenômeno, de modo a deixar lugares com uma atração mágica irresistível.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -59,7 +59,7 @@ Object.defineProperties( MagicAttract, {
       stats.range = 'R1';
 
       /// Custo de fluxo
-      stats.flowCost = 2;
+      stats.flowCost = 3;
 
       // Atribuição de propriedades de 'content.stats.manaCost.current'
       let currentMana = stats.manaCost.current;
@@ -75,7 +75,8 @@ Object.defineProperties( MagicAttract, {
 
       /// Descrição
       effects.description =
-        'Se seu alcance permitir, toda magia que mirar uma casa adjacente a alvo altera seu alvo para o desta magia.\n\n' +
+        'Se seu alcance permitir, toda magia cujo alvo seja uma casa adjacente ao alvo desta magia altera seu alvo para o desta magia.\n\n' +
+        'Em adição, todo mana em casas adjacentes ao alvo desta magia é transferido para esse alvo, e lá permanece após o fim da magia.\n\n' +
         'Esta magia persiste por n turnos, sendo n igual ao mana tributado dividido por 2 e arredondado para baixo.';
     }
   }

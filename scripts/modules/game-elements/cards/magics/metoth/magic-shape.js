@@ -38,7 +38,7 @@ Object.defineProperties( MagicShape, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'O mana empregado por outras sendas não é mais que uma derivação do usado por metothês, que está em seu estado bruto.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

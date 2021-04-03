@@ -38,7 +38,7 @@ Object.defineProperties( MagicSuppress, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'A magia do inimigo mais inócua é aquela que nunca é usada.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -67,7 +67,7 @@ Object.defineProperties( MagicSuppress, {
       /// Descrição
       effects.description =
         'Esta magia apenas pode ser usada na intermissão de uso de alvo, que deve ser uma magia não sustentada.\n\n' +
-        'Após tributado um mana igual à potência de alvo vezes 1.5 – arredondado para cima –, alvo é afastado. Se a esse mana for aditado 5, alvo é, ao invés disso, findado.';
+        'Após tributado um mana maior ou igual à potência de alvo vezes 1.5 – arredondado para cima –, alvo é afastado. Se esse mana for maior do que a potência por pelo menos 5 unidades, alvo é, ao invés disso, findado.';
     }
   }
 } );

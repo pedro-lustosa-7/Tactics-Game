@@ -38,7 +38,7 @@ Object.defineProperties( MagicExtend, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Quando se domina a manipulação mânica em sua forma mais pura, é possível projetar o efeito de magias para uma distância superior a usual.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
