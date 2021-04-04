@@ -87,6 +87,7 @@ Object.defineProperties( boardScreen, {
         new m.MagicEmpower(),
         new m.MagicBurn(),
         new m.MagicReflect(),
+        new m.ElfWizard( { level: 1 } )
       );
 
       //// Coadjuvante
@@ -381,8 +382,7 @@ function showCardsByActiveFrameCardProperties() {
         }
 
         // Para magias
-        if( card instanceof m.Magic )
-          return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) );
+        if( card instanceof m.Magic ) return card.channeler == activeCard;
       } );
       break;
     // Para cartas em uso pela ativa
@@ -404,8 +404,7 @@ function showCardsByActiveFrameCardProperties() {
         }
 
         // Para magias
-        if( card instanceof m.Magic )
-          return Object.values( activeCard.content.stats?.combativeness?.channeling?.paths ?? {} ).some( path => path.magics.includes( card ) );
+        if( card instanceof m.Magic ) return card.channeler == activeCard;
       } );
   }
 

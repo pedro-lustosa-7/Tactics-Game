@@ -73,7 +73,7 @@ Object.defineProperties( CardSlot, {
       /// Muda aparência da casa para que marque a atividade de sua carta
       slot.toStyle = function ( style ) {
         // Validação
-        if( m.app.isInDevelopment ) m.oAssert( [ 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style ) );
+        if( m.app.isInDevelopment ) m.oAssert( [ 'inUse', 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style ) );
 
         // Remoção de elementos
 
@@ -85,11 +85,14 @@ Object.defineProperties( CardSlot, {
 
         // Redefinição das bordas da casa e da face visível de sua carta
         switch( style ) {
-          case 'active':
+          case 'inUse':
             this.lineStyle( 1, m.data.colors.green, 1, 1 );
             break;
-          case 'suspended':
+          case 'active':
             this.lineStyle( 1, m.data.colors.blue, 1, 1 );
+            break;
+          case 'suspended':
+            this.lineStyle( 1, m.data.colors.yellow, 1, 1 );
             break;
           case 'withdrawn':
             this.lineStyle( 1, m.data.colors.red, 1, 1 );
@@ -124,6 +127,27 @@ Object.defineProperties( CardSlot, {
         return this;
       }
     }
+  },
+  // Atualiza aparência de casa da carta
+  updateSlotStyle: {
+    value: function ( eventData ) {
+      // Identificadores
+      var eventType = eventData.triggerEvent.slice( 'card-change-'.length );
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this instanceof m.Card );
+        m.oAssert( this.slot instanceof m.CardSlot );
+        m.oAssert( [ 'activity-', 'use-' ].some( type => eventType.startsWith( type ) ) );
+      }
+
+      // Filtra entes ativos, visto que a aparência de suas casas já é definida na função de ocupação de casas do campo
+      if( this instanceof m.Being && this.activity == 'active' ) return;
+
+      // Delega mudança de estilo para casa em que carta está e segundo evento gerado
+      return this.slot.toStyle( eventType == 'use-in' ? 'inUse' : this.activity );
+    },
+    enumerable: true
   }
 } );
 

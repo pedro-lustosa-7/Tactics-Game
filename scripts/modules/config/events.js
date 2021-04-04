@@ -27,44 +27,44 @@ Object.defineProperties( events.cardChange, {
   // Mudança para estado ativo
   active: {
     value: {
-      add: ( target, handler ) => target.addListener( 'card-change-active', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-active', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-active', 'card-change-activity' )
+      add: ( target, handler ) => target.addListener( 'card-change-activity-active', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-activity-active', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-activity-active', 'card-change-activity' )
     },
     enumerable: true
   },
   // Mudança para estado inativo
   inactive: {
     value: {
-      add: ( target, handler ) => target.addListener( 'card-change-inactive', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-inactive', handler )
+      add: ( target, handler ) => target.addListener( 'card-change-activity-inactive', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-activity-inactive', handler )
     },
     enumerable: true
   },
   // Mudança para estado suspenso
   suspended: {
     value: {
-      add: ( target, handler ) => target.addListener( 'card-change-suspended', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-suspended', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-suspended', 'card-change-inactive', 'card-change-activity' )
+      add: ( target, handler ) => target.addListener( 'card-change-activity-suspended', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-activity-suspended', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-activity-suspended', 'card-change-activity-inactive', 'card-change-activity' )
     },
     enumerable: true
   },
   // Mudança para estado afastado
   withdrawn: {
     value: {
-      add: ( target, handler ) => target.addListener( 'card-change-withdrawn', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-withdrawn', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-withdrawn', 'card-change-inactive', 'card-change-activity' )
+      add: ( target, handler ) => target.addListener( 'card-change-activity-withdrawn', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-activity-withdrawn', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-activity-withdrawn', 'card-change-activity-inactive', 'card-change-activity' )
     },
     enumerable: true
   },
   // Mudança para estado findado
   ended: {
     value: {
-      add: ( target, handler ) => target.addListener( 'card-change-ended', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-ended', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-ended', 'card-change-inactive', 'card-change-activity' )
+      add: ( target, handler ) => target.addListener( 'card-change-activity-ended', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-activity-ended', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-activity-ended', 'card-change-activity-inactive', 'card-change-activity' )
     },
     enumerable: true
   },

@@ -119,7 +119,7 @@ Object.defineProperties( Pool, {
           // Adiciona carta à lista de cartas em sua grade
           environment.grid.cards.push( card );
 
-          // Se ambiente for a reserva, altera cor de casa
+          // Se ambiente for a reserva, altera estilo de casa para indicar que está ocupada
           if( environment instanceof m.Reserve ) slot.toStyle( 'withdrawn' );
 
           // Inseri carta na casa

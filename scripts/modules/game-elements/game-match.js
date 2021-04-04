@@ -125,6 +125,15 @@ Object.defineProperties( GameMatch, {
 
           for( let deck of playerDecks ) {
             for( let card of deck.cards ) {
+              // Adiciona evento para atualizar listas de atividade do baralho do jogo em função de mudança de atividade da carta
+              m.events.cardChange.activity.add( card, playerGameDeck.updateActivityList );
+
+              // Adiciona evento para atualizar estilo de casa de uma carta conforme atividade desta
+              m.events.cardChange.activity.add( card, m.CardSlot.updateSlotStyle );
+
+              // Adiciona evento para atualizar estilo de casa de uma carta conforme uso desta
+              if( !( card instanceof m.Being ) ) m.events.cardChange.use.add( card, m.CardSlot.updateSlotStyle );
+
               // Coloca carta em seu respectivo ambiente
               match.environments.pools[ parity ].put( card );
 
@@ -137,8 +146,23 @@ Object.defineProperties( GameMatch, {
 
       /// Remove dos ambientes da partida todas as cartas de baralhos
       decks.clear = function () {
-        // Remoção das cartas
-        for( let parity of [ 'odd', 'even' ] ) match.environments.pools[ parity ].clear();
+        // Iteração por paridades
+        for( let parity of [ 'odd', 'even' ] ) {
+          // Remoção das cartas
+          match.environments.pools[ parity ].clear();
+
+          // Remoção de eventos das cartas
+          this[ parity ].cards.concat( this[ parity ].sideDeck?.cards || [] ).forEach( function ( card ) {
+            // Remove evento para atualizar listas de atividade do baralho do jogo em função de mudança de atividade da carta
+            m.events.cardChange.activity.remove( card, decks[ parity ].updateActivityList );
+
+            // Remove evento para atualizar estilo de casa de uma carta conforme atividade desta
+            m.events.cardChange.activity.remove( card, m.CardSlot.updateSlotStyle );
+
+            // Remove evento para atualizar estilo de casa de uma carta conforme uso desta
+            m.events.cardChange.use.remove( card, m.CardSlot.updateSlotStyle );
+          } );
+        }
       }
 
       // Atribuição de propriedades de 'environments'

@@ -108,7 +108,7 @@ Object.defineProperties( app, {
       if( !this.hoverText ) return false;
 
       // Programa montagem do texto suspenso
-      var buildHoverTextTimeout = setTimeout( buildHoverText, 600, this );
+      var buildHoverTextTimeout = setTimeout( buildHoverText, 500, this );
 
       // Cancela montagem do texto suspenso caso mouse tenha saído do elemento alvo
       this.once( 'mouseout', () => clearTimeout( buildHoverTextTimeout ) );

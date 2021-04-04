@@ -103,8 +103,8 @@ Object.defineProperties( Card, {
         // Identificadores
         var formerActivity = this.activity,
             [ match, deck ] = [ m.GameMatch.current, this.deck ],
-            [ isBeing, isEquipment ] = [ this instanceof m.Being, this instanceof m.Equipment ],
-            [ slotName, attacher ] = [ isBeing ? target : null, isEquipment ? target : null ];
+            [ isBeing, isEquipment, isMagic ] = [ this instanceof m.Being, this instanceof m.Equipment, this instanceof m.Magic ],
+            [ slotName, attacher, channeler ] = [ isBeing ? target : null, isEquipment ? target : null, isMagic ? target : null ];
 
         // Validação
         if( m.app.isInDevelopment ) {
@@ -112,6 +112,9 @@ Object.defineProperties( Card, {
 
           // Para vinculados embutidos
           if( this.isEmbedded ) m.oAssert( this.attacher.activity == 'active' );
+
+          // Para magias
+          if( isMagic ) m.oAssert( formerActivity != 'active' );
         }
 
         // Procedimento para entes
@@ -121,9 +124,24 @@ Object.defineProperties( Card, {
         }
 
         // Procedimento para equipamentos
-        if( isEquipment ) {
+        else if( isEquipment ) {
           // Equipa vinculados externos, ou encerra função caso isso não tenha sido possível
           if( !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
+        }
+
+        // Procedimento para magias
+        else if( isMagic ) {
+          // Captura arranjo de magias conhecidas do canalizador a ser dono da magia alvo
+          let knowMagics = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
+
+          // Encerra função caso canalizador já conheça magia alvo
+          if( knowMagics.includes( this ) ) return false;
+
+          // Adiciona magia alvo à lista de magias do canalizador
+          knowMagics.push( this );
+
+          // Identifica que canalizador é o dono da magia
+          this.channeler = channeler;
         }
 
         // Procedimentos para caso carta ainda não esteja ativa
@@ -145,10 +163,10 @@ Object.defineProperties( Card, {
         }
 
         // Altera estilo de casa atual da carta
-        this.slot?.toStyle( 'active' );
+        this.slot?.toStyle( isBeing ? 'inUse' : 'active' );
 
-        // Caso carta seja um ente, encerra função
-        if( isBeing ) return this;
+        // Caso carta não seja um equipamento, encerra função
+        if( !isEquipment ) return this;
 
         // Usa equipamento, se estático
         if( this.content.typeset.usage == 'static' ) this.use();
@@ -170,7 +188,7 @@ Object.defineProperties( Card, {
         // Identificadores
         var formerActivity = this.activity,
             [ match, deck ] = [ m.GameMatch.current, this.deck ],
-            [ isBeing, isEquipment ] = [ this instanceof m.Being, this instanceof m.Equipment ];
+            [ isBeing, isEquipment, isMagic ] = [ this instanceof m.Being, this instanceof m.Equipment, this instanceof m.Magic ];
 
         // Validação
         if( m.app.isInDevelopment ) {
@@ -196,6 +214,21 @@ Object.defineProperties( Card, {
           if( this.activity == 'active' ) this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
         }
 
+        // Procedimento para magias, se com um dono
+        if( isMagic && this.channeler ) {
+          // Captura arranjo de magias conhecidas do dono da magia
+          let knowMagics = this.channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
+
+          // Encerra função caso canalizador não conheça magia alvo
+          if( !knowMagics.includes( this ) ) return false;
+
+          // Remove magia alvo da lista de magias do canalizador
+          knowMagics.splice( knowMagics.indexOf( this ), 1 );
+
+          // Desrelaciona canalizador de magia
+          this.channeler = null;
+        }
+
         // Remove carta da lista de cartas sob sua atividade atual, se aplicável
         if( !this.isEmbedded ) deck.cards[ formerActivity ]?.splice( deck.cards[ formerActivity ].indexOf( this ), 1 );
 
@@ -211,6 +244,7 @@ Object.defineProperties( Card, {
         // Inativa vinculados de carta
         for( let attachmentType in this.attachments ) {
           for( let attachment of this.attachments[attachmentType] ) {
+            // Inativação de equipamentos
             if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity );
           }
         }

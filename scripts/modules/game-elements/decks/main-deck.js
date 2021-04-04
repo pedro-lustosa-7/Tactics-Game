@@ -35,6 +35,24 @@ Object.defineProperties( MainDeck, {
       /// Baralho coadjuvante vinculado a este baralho
       deck.sideDeck = null;
 
+      /// Atualiza colocação de carta alvo em listas de atividade do baralho
+      deck.updateActivityList = function ( eventData ) {
+        // Identificadores
+        var formerActivity = eventData.contextData;
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( this instanceof m.Card );
+          m.oAssert( formerActivity == 'unlinked' || deck.cards[ formerActivity ].includes( this ) );
+        }
+
+        // Remove carta da lista de cartas sob sua atividade atual
+        deck.cards[ formerActivity ]?.splice( deck.cards[ formerActivity ].indexOf( this ), 1 );
+
+        // Adiciona carta à lista de cartas de sua nova atividade
+        deck.cards[ this.activity ]?.push( this );
+      }
+
       // Atribuição de propriedades de 'cards'
       let cards = deck.cards;
 

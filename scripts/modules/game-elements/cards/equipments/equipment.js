@@ -80,6 +80,89 @@ Object.defineProperties( Equipment, {
       /// Indica se equipamento está sendo usado
       equipment.isInUse = false;
 
+      /// Ativa equipamento
+      equipment.activate = function ( attacher ) {
+        // Identificadores
+        var formerActivity = this.activity,
+            [ match, deck ] = [ m.GameMatch.current, this.deck ];
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( deck instanceof m.MainDeck );
+
+          // Para vinculados embutidos
+          if( this.isEmbedded ) m.oAssert( this.attacher.activity == 'active' );
+        }
+
+        // Equipa vinculados externos, ou encerra função caso isso não tenha sido possível
+        if( !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
+
+        // Procedimentos para caso carta ainda não esteja ativa
+        if( formerActivity != 'active' ) {
+          // Altera atividade
+          this.activity = 'active';
+
+          // Ativa vinculados embutidos da carta
+          for( let attachment of this.attachments.embedded ) attachment.activate( this );
+
+          // Sinaliza mudança de atividade
+          m.events.cardChange.active.emit( this, formerActivity );
+        }
+
+        // Usa carta, se estática
+        if( this.content.typeset.usage == 'static' ) this.use();
+
+        // Validação de uso automático para armas
+        useWeapons: if( this instanceof m.Weapon ) {
+          if( !attacher.hands.available ) break useWeapons;
+          if( attacher.hands.available == 1 && this.content.typeset.wielding == 'two-handed' ) break useWeapons;
+
+          this.use( !attacher.content.stats.effectivity.primary.source ? 'primary' : 'secondary' );
+        }
+
+        // Retorna carta
+        return this;
+      }
+
+      /// Inativa equipamento
+      equipment.inactivate = function ( newActivity ) {
+        // Identificadores
+        var formerActivity = this.activity,
+            [ match, deck ] = [ m.GameMatch.current, this.deck ];
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( deck instanceof m.MainDeck );
+          m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
+
+          // Para vinculados embutidos
+          if( this.isEmbedded ) m.oAssert( this.attacher.activity != 'active' || this.content.typeset.usage == 'dynamic' );
+        }
+
+        // Encerra função caso carta já esteja com atividade alvo
+        if( this.activity == newActivity ) return false;
+
+        // Para equipamentos ativos: desequipa equipamento, ou, se ele for um vinculado embutido, apenas o desusa
+        if( this.activity == 'active' ) this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
+
+        // Altera atividade
+        this.activity = newActivity;
+
+        // Inativa vinculados de carta
+        for( let attachmentType in this.attachments ) {
+          for( let attachment of this.attachments[attachmentType] ) {
+            // Inativação de equipamentos
+            if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity );
+          }
+        }
+
+        // Sinaliza mudança de atividade
+        m.events.cardChange[ newActivity ].emit( this, formerActivity );
+
+        // Retorna carta
+        return this;
+      }
+
       // Atribuição de propriedades de 'content.typeset'
       let typeset = equipment.content.typeset;
 

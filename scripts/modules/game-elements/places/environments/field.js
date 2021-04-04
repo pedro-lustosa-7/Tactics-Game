@@ -135,6 +135,9 @@ Object.defineProperties( Field, {
         // Inseri carta na casa
         slot.addChild( card );
 
+        // Altera estilo de casa para indicar que está ocupada
+        slot.toStyle( 'inUse' );
+
         // Sinaliza mudança de posicionamento no campo
         m.events.cardChange.fieldSlot.emit( card, formerSlot );
 

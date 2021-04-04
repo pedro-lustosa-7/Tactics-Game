@@ -53,8 +53,80 @@ Object.defineProperties( Magic, {
       /// Indica se magia está sendo usada
       magic.isInUse = false;
 
+      /// Indica canalizador dono da magia
+      magic.channeler = null;
+
       /// Indica magia que se opõe a atual
       magic.oppositeMagic = {};
+
+      /// Ativa magia
+      magic.activate = function ( channeler ) {
+        // Identificadores
+        var [ match, deck ] = [ m.GameMatch.current, this.deck ],
+            channelerMagics = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( deck instanceof m.MainDeck );
+          m.oAssert( this.activity == 'suspended' );
+          m.oAssert( !this.channeler );
+          m.oAssert( !channelerMagics.includes( this ) );
+        }
+
+        // Identifica que canalizador passado é o dono da magia
+        this.channeler = channeler;
+
+        // Adiciona magia alvo à lista de magias de seu canalizador
+        channelerMagics.push( this );
+
+        // Altera atividade
+        this.activity = 'active';
+
+        // Sinaliza mudança de atividade
+        m.events.cardChange.active.emit( this, 'suspended' );
+
+        // Retorna carta
+        return this;
+      }
+
+      /// Inativa magia
+      magic.inactivate = function ( newActivity ) {
+        // Identificadores
+        var formerActivity = this.activity,
+            [ match, deck ] = [ m.GameMatch.current, this.deck ],
+            channelerMagics = this.channeler?.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( deck instanceof m.MainDeck );
+          m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
+          m.oAssert( !channelerMagics || channelerMagics.includes( this ) );
+        }
+
+        // Encerra função caso carta já esteja com atividade alvo
+        if( formerActivity == newActivity ) return false;
+
+        // Procedimentos para magias com um dono
+        if( this.channeler ) {
+          // Desrelaciona canalizador de magia
+          this.channeler = null;
+
+          // Remove magia alvo da lista de magias do canalizador
+          channelerMagics.splice( channelerMagics.indexOf( this ), 1 );
+        }
+
+        // Altera atividade
+        this.activity = newActivity;
+
+        // Inativa vinculados de carta
+        for( let attachment of this.attachments.external ) attachment.inactivate( newActivity );
+
+        // Sinaliza mudança de atividade
+        m.events.cardChange[ newActivity ].emit( this, formerActivity );
+
+        // Retorna carta
+        return this;
+      }
 
       // Atribuição de propriedades de 'maxAttachments'
       let maxAttachments = magic.maxAttachments;

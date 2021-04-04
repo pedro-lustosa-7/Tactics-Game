@@ -93,6 +93,70 @@ Object.defineProperties( Being, {
       /// Indica se ente é biótico
       being.isBiotic = being instanceof m.Humanoid;
 
+      /// Ativa ente
+      being.activate = function ( slotName ) {
+        // Identificadores
+        var formerActivity = this.activity,
+            [ match, deck ] = [ m.GameMatch.current, this.deck ];
+
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.MainDeck );
+
+        // Coloca carta no campo, ou encerra função caso isso não tenha sido possível
+        if( !match.environments.field.put( this, slotName ) ) return false;
+
+        // Encerra função caso carta já esteja ativa
+        if( formerActivity == 'active' ) return this;
+
+        // Altera atividade
+        this.activity = 'active';
+
+        // Ativa vinculados embutidos da carta
+        for( let attachment of this.attachments.embedded ) attachment.activate( this );
+
+        // Sinaliza mudança de atividade
+        m.events.cardChange.active.emit( this, formerActivity );
+
+        // Retorna carta
+        return this;
+      }
+
+      /// Inativa ente
+      being.inactivate = function ( newActivity ) {
+        // Identificadores
+        var formerActivity = this.activity,
+            [ match, deck ] = [ m.GameMatch.current, this.deck ];
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( deck instanceof m.MainDeck );
+          m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
+        }
+
+        // Encerra função caso carta já esteja com atividade alvo
+        if( formerActivity == newActivity ) return false;
+
+        // Coloca carta no rol, ou encerra função caso isso não tenha sido possível
+        if( this.activity == 'active' && !deck.owner.pool.put( this ) ) return false;
+
+        // Altera atividade
+        this.activity = newActivity;
+
+        // Inativa vinculados da carta
+        for( let attachmentType in this.attachments ) {
+          for( let attachment of this.attachments[attachmentType] ) {
+            // Inativação de equipamentos
+            if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity );
+          }
+        }
+
+        // Sinaliza mudança de atividade
+        m.events.cardChange[ newActivity ].emit( this, formerActivity );
+
+        // Retorna carta
+        return this;
+      }
+
       // Atribuição de propriedades de 'content.typeset'
       let typeset = being.content.typeset;
 
