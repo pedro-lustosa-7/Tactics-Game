@@ -52,23 +52,23 @@ Object.defineProperties( MagicWither, {
       /// Duração
       typeset.duration = 'persistent';
 
-      // Atribuição de propriedades de 'content.stats'
-      let stats = content.stats;
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = content.stats.current;
 
       /// Alcance
-      stats.range = 'R3';
+      currentStats.range = 'R3';
 
       /// Custo de fluxo
-      stats.flowCost = 3;
+      currentStats.flowCost = 3;
 
-      // Atribuição de propriedades de 'content.stats.manaCost.current'
-      let currentMana = stats.manaCost.current;
+      // Atribuição de propriedades de 'content.stats.current.manaCost'
+      let currentManaCost = currentStats.manaCost;
 
-      /// Custo Mínimo
-      currentMana.min = 2;
+      /// Custo de mana mínimo
+      currentManaCost.min = 2;
 
-      /// Custo Máximo
-      currentMana.max = 10;
+      /// Custo de mana máximo
+      currentManaCost.max = 10;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;

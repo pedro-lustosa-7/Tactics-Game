@@ -503,7 +503,10 @@ Object.defineProperties( GameFrame, {
             // Alvo
             sectionRows[0].targetSection = buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'target' ) + ':',
-              text: { value: m.displayTexts.getAttachability( cardTypeset.attachability.name ) }
+              text: {
+                value: m.displayTexts.getAttachability( cardTypeset.attachability.name ),
+                hoverText: sourceCard.attacher ? `Vinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot.name }` : ''
+              }
             } )
           );
 
@@ -596,7 +599,10 @@ Object.defineProperties( GameFrame, {
             // Alvo
             sectionRows[0].targetSection = buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'target' ) + ':',
-              text: { value: m.displayTexts.getAttachability( cardTypeset.attachability?.name ) }
+              text: {
+                value: m.displayTexts.getAttachability( cardTypeset.attachability?.name ),
+                hoverText: sourceCard.attacher ? `Vinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot.name }` : ''
+              }
             } )
           );
 
@@ -605,12 +611,18 @@ Object.defineProperties( GameFrame, {
             // Polaridade
             sectionRows[1].polaritySection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'polarity' ) + ':',
-              text: { value: m.displayTexts.getPolarity( cardTypeset.polarity ) }
+              text: {
+                value: m.displayTexts.getPolarity( cardTypeset.polarity ),
+                hoverText: sourceCard.oppositeMagic.title ? `Magia oposta: ${ sourceCard.oppositeMagic.title }` : ''
+              }
             } ),
             // Alcance
             sectionRows[1].rangeSection = buildSingleComponentSection( {
               caption: m.displayTexts.getStat( 'range' ) + ':',
-              text: { value: cardStats.range }
+              text: {
+                value: cardStats.current.range,
+                hoverText: cardStats.current.range != cardStats.base.range ? `Base: ${ cardStats.base.range }` : ''
+              }
             } )
           );
 
@@ -620,19 +632,22 @@ Object.defineProperties( GameFrame, {
             sectionRows[2].manaCostSection = buildSingleComponentSection( {
               caption: m.displayTexts.getStat( 'manaCost' ) + ':',
               text: {
-                value: cardStats.manaCost.current.min == cardStats.manaCost.current.max ?
-                  cardStats.manaCost.current.min.toString() : `${ cardStats.manaCost.current.min }–${ cardStats.manaCost.current.max }`,
-                hoverText: Object.keys( cardStats.manaCost.current ).some( range => cardStats.manaCost.current[ range ] != cardStats.manaCost.base[ range ] ) ?
-                  'Custo base: ' + (
-                    cardStats.manaCost.base.min == cardStats.manaCost.base.max ?
-                      cardStats.manaCost.base.min.toString() : `${ cardStats.manaCost.base.min }–${ cardStats.manaCost.base.max }`
+                value: cardStats.current.manaCost.min == cardStats.current.manaCost.max ?
+                  cardStats.current.manaCost.min.toString() : `${ cardStats.current.manaCost.min }–${ cardStats.current.manaCost.max }`,
+                hoverText: Object.keys( cardStats.current.manaCost ).some( range => cardStats.current.manaCost[ range ] != cardStats.base.manaCost[ range ] ) ?
+                  'Base: ' + (
+                    cardStats.base.manaCost.min == cardStats.base.manaCost.max ?
+                      cardStats.base.manaCost.min.toString() : `${ cardStats.base.manaCost.min }–${ cardStats.base.manaCost.max }`
                   ) : ''
               }
             } ),
             // Custo de fluxo
             sectionRows[2].flowCostSection = buildSingleComponentSection( {
               caption: m.displayTexts.getStat( 'flowCost' ) + ':',
-              text: { value: cardStats.flowCost.toString() }
+              text: {
+                value: cardStats.current.flowCost.toString(),
+                hoverText: cardStats.current.flowCost != cardStats.base.flowCost ? `Base: ${ cardStats.base.flowCost }` : ''
+              }
             } )
           );
 
@@ -1297,7 +1312,7 @@ Object.defineProperties( GameFrame, {
           // Para caso elementos contenham um texto suspenso
           for( let elementName of [ 'text', 'icon' ] ) {
             // Filtra elementos sem texto suspenso
-            if( !config[ elementName ]?.hoverText ) continue;
+            if( !config[ elementName ] || !( 'hoverText' in config[ elementName ] ) ) continue;
 
             // Torna elemento interativo
             sectionContainer[ elementName ].interactive = true;
@@ -1614,6 +1629,19 @@ Object.defineProperties( GameFrame, {
         if( eventType.startsWith( 'attachment-' ) ) {
           // Remonta seção de vinculados
           return frame.content.build( true, cardData.sections.rows.find( row => row.attachmentsSection ) );
+        }
+
+        // Para vinculantes
+        if( eventType.startsWith( 'attacher-' ) ) {
+          // Captura seção sobre alvo
+          let targetSection = cardData.sections.rows.find( row => row.targetSection )?.targetSection;
+
+          // Se aplicável, atualiza texto suspenso sobre alvo
+          if( targetSection )
+            targetSection.text.hoverText = sourceCard.attacher ? `Vinculado a ${sourceCard.attacher.content.title} em ${sourceCard.attacher.slot.name}` : '';
+
+          // Retorna conteúdo da moldura
+          return frame.content;
         }
 
         // Para equipamentos vinculados

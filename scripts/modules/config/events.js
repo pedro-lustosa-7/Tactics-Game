@@ -191,6 +191,32 @@ Object.defineProperties( events.cardChange, {
     },
     enumerable: true
   },
+  // Mudança de vinculante
+  attacher: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-attacher', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-attacher', handler )
+    },
+    enumerable: true
+  },
+  // Ganho de vinculante
+  attacherIn: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-attacher-in', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-attacher-in', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-attacher-in', 'card-change-attacher', 'card-change-content' )
+    },
+    enumerable: true
+  },
+  // Saída de vinculante
+  attacherOut: {
+    value: {
+      add: ( target, handler ) => target.addListener( 'card-change-attacher-out', handler ),
+      remove: ( target, handler ) => target.removeListener( 'card-change-attacher-out', handler ),
+      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-attacher-out', 'card-change-attacher', 'card-change-content' )
+    },
+    enumerable: true
+  },
   // Mudança de vinculado
   attachment: {
     value: {

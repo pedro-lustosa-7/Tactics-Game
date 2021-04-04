@@ -13,7 +13,12 @@ export const Magic = function ( config ) {
     m.oAssert( [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ].includes( typeset.path ) );
     m.oAssert( [ 'positive', 'apolar', 'negative' ].includes( typeset.polarity ) );
     m.oAssert( [ 'immediate', 'sustained', 'persistent', 'permanent' ].includes( typeset.duration ) );
-    m.oAssert( stats.flowCost <= 10 && stats.flowCost >= 0 );
+    m.oAssert( [ 'R0', 'R1', 'R2', 'R3', 'R4', 'R5', 'G1', 'G2' ].includes( stats.current.range ) );
+    m.oAssert( [ 'min', 'max' ].every( value => stats.current.manaCost[ value ] >= 0 && stats.current.manaCost[ value ] <= 20 ) );
+    m.oAssert( stats.current.flowCost >= 0 && stats.current.flowCost <= 10 );
+
+    // Para magias polares
+    if( typeset.polarity != 'apolar' ) m.oAssert( Object.values( this.oppositeMagic ).every( value => value ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -25,8 +30,8 @@ export const Magic = function ( config ) {
 
   //// Estatísticas
 
-  ///// Custo de mana original
-  Object.oAssign( stats.manaCost.base, stats.manaCost.current );
+  ///// Originais
+  Object.oAssign( stats.base, stats.current );
 
   // Superconstrutor
   m.Card.call( this, config );
@@ -48,11 +53,23 @@ Object.defineProperties( Magic, {
       /// Indica se magia está sendo usada
       magic.isInUse = false;
 
+      /// Indica magia que se opõe a atual
+      magic.oppositeMagic = {};
+
       // Atribuição de propriedades de 'maxAttachments'
       let maxAttachments = magic.maxAttachments;
 
       /// Magias
       maxAttachments.magic = 1;
+
+      // Atribuição de propriedades de 'oppositeMagic'
+      let oppositeMagic = magic.oppositeMagic;
+
+      /// Título da magia oposta
+      oppositeMagic.title = '';
+
+      /// Construtor da magia oposta
+      oppositeMagic.constructor = null;
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = magic.content.typeset;
@@ -72,35 +89,35 @@ Object.defineProperties( Magic, {
       // Atribuição de propriedades de 'content.stats'
       let stats = magic.content.stats;
 
-      /// Alcance
-      stats.range = '';
-
-      /// Custo de fluxo
-      stats.flowCost = 0;
-
-      /// Custo de mana
-      stats.manaCost = {};
-
-      /// Potência
-      stats.potency = 0;
-
-      // Atribuição de propriedades de 'content.stats.manaCost'
-      let manaCost = stats.manaCost;
-
       /// Original
-      manaCost.base = {};
+      stats.base = {};
 
       /// Atual
-      manaCost.current = {};
+      stats.current = {};
 
-      // Atribuição de propriedades de 'content.stats.manaCost.current'
-      let currentCost = manaCost.current;
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = stats.current;
 
-      /// Custo mínimo
-      currentCost.min = 1;
+      /// Alcance
+      currentStats.range = '';
 
-      /// Custo máximo
-      currentCost.max = 20;
+      /// Custo de fluxo
+      currentStats.flowCost = 0;
+
+      /// Custo de mana
+      currentStats.manaCost = {};
+
+      /// Potência
+      currentStats.potency = 0;
+
+      // Atribuição de propriedades de 'content.stats.current.manaCost'
+      let currentManaCost = currentStats.manaCost;
+
+      /// Custo de mana mínimo
+      currentManaCost.min = 1;
+
+      /// Custo de mana máximo
+      currentManaCost.max = 20;
     }
   }
 } );

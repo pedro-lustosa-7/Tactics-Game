@@ -52,23 +52,23 @@ Object.defineProperties( MagicPrick, {
       /// Duração
       typeset.duration = 'immediate';
 
-      // Atribuição de propriedades de 'content.stats'
-      let stats = content.stats;
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = content.stats.current;
 
       /// Alcance
-      stats.range = 'R4';
+      currentStats.range = 'R4';
 
       /// Custo de fluxo
-      stats.flowCost = 1;
+      currentStats.flowCost = 1;
 
-      // Atribuição de propriedades de 'content.stats.manaCost.current'
-      let currentMana = stats.manaCost.current;
+      // Atribuição de propriedades de 'content.stats.current.manaCost'
+      let currentManaCost = currentStats.manaCost;
 
-      /// Custo Mínimo
-      currentMana.min = 1;
+      /// Custo de mana mínimo
+      currentManaCost.min = 1;
 
-      /// Custo Máximo
-      currentMana.max = 1;
+      /// Custo de mana máximo
+      currentManaCost.max = 1;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;

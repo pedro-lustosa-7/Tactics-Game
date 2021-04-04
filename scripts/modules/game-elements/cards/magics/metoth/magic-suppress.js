@@ -52,21 +52,21 @@ Object.defineProperties( MagicSuppress, {
       /// Duração
       typeset.duration = 'immediate';
 
-      // Atribuição de propriedades de 'content.stats'
-      let stats = content.stats;
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = content.stats.current;
 
       /// Alcance
-      stats.range = 'R3';
+      currentStats.range = 'R3';
 
       /// Custo de fluxo
-      stats.flowCost = 0;
+      currentStats.flowCost = 0;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Esta magia apenas pode ser usada na intermissão de uso de alvo, que deve ser uma magia não sustentada.\n\n' +
+        'Esta magia apenas pode ser usada na intermissão de uso de alvo, que deve ser uma magia não sustentada e com custo de mana.\n\n' +
         'Após tributado um mana maior ou igual à potência de alvo vezes 1.5 – arredondado para cima –, alvo é afastado. Se esse mana for maior do que a potência por pelo menos 5 unidades, alvo é, ao invés disso, findado.';
     }
   }

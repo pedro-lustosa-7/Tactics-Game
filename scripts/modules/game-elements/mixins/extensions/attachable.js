@@ -29,6 +29,9 @@ Object.defineProperties( attachable, {
   // Vincula vinculado a alvo
   attach: {
     value: function ( attachment, attachmentType = 'external' ) {
+      // Identificadores
+      var formerAttacher = attachment.attacher;
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( attachmentType in this.attachments );
@@ -52,6 +55,9 @@ Object.defineProperties( attachable, {
 
       // Adiciona vinculado a alvo
       this.attachments[ attachmentType ].push( attachment );
+
+      // Sinaliza mudança de vinculante
+      m.events.cardChange.attacherIn.emit( attachment, formerAttacher );
 
       // Sinaliza mudança de vinculado
       m.events.cardChange.attachmentIn.emit( this, attachment );
@@ -78,6 +84,9 @@ Object.defineProperties( attachable, {
 
       // Remove vinculado de alvo
       this.attachments[ attachmentType ].splice( targetIndex, 1 );
+
+      // Sinaliza mudança de vinculante
+      m.events.cardChange.attacherOut.emit( attachment, this );
 
       // Sinaliza mudança de vinculado
       m.events.cardChange.attachmentOut.emit( this, attachment );

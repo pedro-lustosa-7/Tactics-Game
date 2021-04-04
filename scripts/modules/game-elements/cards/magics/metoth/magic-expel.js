@@ -52,23 +52,23 @@ Object.defineProperties( MagicExpel, {
       /// Duração
       typeset.duration = 'sustained';
 
-      // Atribuição de propriedades de 'content.stats'
-      let stats = content.stats;
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = content.stats.current;
 
       /// Alcance
-      stats.range = 'R0';
+      currentStats.range = 'R0';
 
       /// Custo de fluxo
-      stats.flowCost = 0;
+      currentStats.flowCost = 0;
 
-      // Atribuição de propriedades de 'content.stats.manaCost.current'
-      let currentMana = stats.manaCost.current;
+      // Atribuição de propriedades de 'content.stats.current.manaCost'
+      let currentManaCost = currentStats.manaCost;
 
-      /// Custo Mínimo
-      currentMana.min = 1;
+      /// Custo de mana mínimo
+      currentManaCost.min = 1;
 
-      /// Custo Máximo
-      currentMana.max = 10;
+      /// Custo de mana máximo
+      currentManaCost.max = 10;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;

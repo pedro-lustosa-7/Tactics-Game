@@ -52,23 +52,23 @@ Object.defineProperties( MagicWeave, {
       /// Duração
       typeset.duration = 'permanent';
 
-      // Atribuição de propriedades de 'content.stats'
-      let stats = content.stats;
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = content.stats.current;
 
       /// Alcance
-      stats.range = 'R1';
+      currentStats.range = 'R1';
 
       /// Custo de fluxo
-      stats.flowCost = 1;
+      currentStats.flowCost = 1;
 
-      // Atribuição de propriedades de 'content.stats.manaCost.current'
-      let currentMana = stats.manaCost.current;
+      // Atribuição de propriedades de 'content.stats.current.manaCost'
+      let currentManaCost = currentStats.manaCost;
 
-      /// Custo Mínimo
-      currentMana.min = 2;
+      /// Custo de mana mínimo
+      currentManaCost.min = 2;
 
-      /// Custo Máximo
-      currentMana.max = 2;
+      /// Custo de mana máximo
+      currentManaCost.max = 2;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;

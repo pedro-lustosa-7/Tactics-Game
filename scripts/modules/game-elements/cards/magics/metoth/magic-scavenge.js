@@ -52,23 +52,23 @@ Object.defineProperties( MagicScavenge, {
       /// Duração
       typeset.duration = 'immediate';
 
-      // Atribuição de propriedades de 'content.stats'
-      let stats = content.stats;
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = content.stats.current;
 
       /// Alcance
-      stats.range = 'G2';
+      currentStats.range = 'G2';
 
       /// Custo de fluxo
-      stats.flowCost = 2;
+      currentStats.flowCost = 2;
 
-      // Atribuição de propriedades de 'content.stats.manaCost.current'
-      let currentMana = stats.manaCost.current;
+      // Atribuição de propriedades de 'content.stats.current.manaCost'
+      let currentManaCost = currentStats.manaCost;
 
-      /// Custo Mínimo
-      currentMana.min = 0;
+      /// Custo de mana mínimo
+      currentManaCost.min = 0;
 
-      /// Custo Máximo
-      currentMana.max = 0;
+      /// Custo de mana máximo
+      currentManaCost.max = 0;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;

@@ -52,14 +52,14 @@ Object.defineProperties( MagicReflect, {
       /// Duração
       typeset.duration = 'immediate';
 
-      // Atribuição de propriedades de 'content.stats'
-      let stats = content.stats;
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = content.stats.current;
 
       /// Alcance
-      stats.range = 'R2';
+      currentStats.range = 'R2';
 
       /// Custo de fluxo
-      stats.flowCost = 0;
+      currentStats.flowCost = 0;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
