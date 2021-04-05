@@ -217,6 +217,23 @@ Object.defineProperties( GameFrame, {
             positionBodyComponents( [ displayCard.info.cardData ] );
           }
 
+          // Remontagem das seções de dados
+          if( targetSections.includes( displayCard.info.cardData ) ) {
+            // Remoção de seções existentes
+            displayCard.info.cardData.removeChildren();
+
+            // Limpeza do objeto de seções
+            displayCard.info.cardData.sections = {};
+
+            // Remontagem das seções
+            sourceCard instanceof m.Being ? buildBeingData() :
+            sourceCard instanceof m.Equipment ? buildEquipmentData() :
+            sourceCard instanceof m.Magic ? buildMagicData() : null;
+
+            // Posicionamento das novas seções
+            positionBodyComponents( [ displayCard.info.cardData ] );
+          }
+
           // Remontagem das seções de estatísticas
           if( targetSections.includes( displayCard.info.cardStats ) ) {
             // Remoção de seções existentes
@@ -1593,76 +1610,70 @@ Object.defineProperties( GameFrame, {
             [ eventType, contextData ] = [ eventData.triggerEvent.slice( 'card-change-'.length ), eventData.contextData ];
 
         // Para atributos
-        if( cardStats?.sections.attributes?.names.includes( eventType ) ) {
-          // Captura texto do atributo alterado
-          let text = cardStats.sections.attributes.texts.find( text => text.name == eventType );
+        if( eventType.startsWith( 'attribute-' ) ) {
+          // Identificadores
+          let targetAttribute = eventType.slice( 'attribute-'.length ),
+              attributeText = cardStats.sections.attributes.texts.find( text => text.name == targetAttribute );
 
           // Atualiza valor do texto
-          text.text = sourceStats.attributes.current[ eventType ].toString();
+          attributeText.text = sourceStats.attributes.current[ targetAttribute ].toString();
 
           // Atualiza cor do texto
-          text.tint = text.text > sourceStats.attributes.base[ eventType ] ? m.data.colors.green :
-                      text.text < sourceStats.attributes.base[ eventType ] ? m.data.colors.red :
-                      m.data.colors.white;
+          attributeText.tint =
+            attributeText.text > sourceStats.attributes.base[ targetAttribute ] ? m.data.colors.green :
+            attributeText.text < sourceStats.attributes.base[ targetAttribute ] ? m.data.colors.red :
+            m.data.colors.white;
 
           // Atualiza texto suspenso do texto
-          text.hoverText = text.text != sourceStats.attributes.base[ eventType ] ? 'Base: ' + sourceStats.attributes.base[ eventType ].toString() : '';
-
-          // Retorna conteúdo da moldura
-          return frame.content;
+          attributeText.hoverText = attributeText.text != sourceStats.attributes.base[ targetAttribute ] ?
+            'Base: ' + sourceStats.attributes.base[ targetAttribute ].toString() : '';
         }
 
         // Para mana
-        if( eventType.startsWith( 'mana-' ) ) {
+        else if( eventType.startsWith( 'mana-' ) ) {
           // Atualiza textos suspensos de canalização
           cardStats.sections.channeling.texts.forEach(
             text => text.hoverText =
               `Mana base: ${ sourceStats.combativeness.channeling.mana.base[ text.name ] }/${ sourceStats.combativeness.channeling.mana.base.total }\n` +
               `Mana atual: ${ sourceStats.combativeness.channeling.mana.current[ text.name ] }/${ sourceStats.combativeness.channeling.mana.current.total }`
           );
-
-          // Retorna conteúdo da moldura
-          return frame.content;
         }
 
         // Para vinculados
-        if( eventType.startsWith( 'attachment-' ) ) {
+        else if( eventType.startsWith( 'attachment-' ) ) {
           // Remonta seção de vinculados
-          return frame.content.build( true, cardData.sections.rows.find( row => row.attachmentsSection ) );
+          frame.content.build( true, cardData.sections.rows.find( row => row.attachmentsSection ) );
         }
 
         // Para vinculantes
-        if( eventType.startsWith( 'attacher-' ) ) {
+        else if( eventType.startsWith( 'attacher-' ) ) {
           // Captura seção sobre alvo
           let targetSection = cardData.sections.rows.find( row => row.targetSection )?.targetSection;
 
           // Se aplicável, atualiza texto suspenso sobre alvo
           if( targetSection )
             targetSection.text.hoverText = sourceCard.attacher ? `Vinculado a ${sourceCard.attacher.content.title} em ${sourceCard.attacher.slot.name}` : '';
-
-          // Retorna conteúdo da moldura
-          return frame.content;
         }
 
         // Para equipamentos vinculados
-        if( eventType.startsWith( 'equipment-' ) ) {
+        else if( eventType.startsWith( 'equipment-' ) ) {
           // Atualiza pontuação de peso, se aplicável
           if( sourceCard.weightScore )
             cardData.sections.rows.find( row => row.weightScoreSection ).weightScoreSection.text.text = sourceCard.weightScore.toString();
-
-          // Retorna conteúdo da moldura
-          return frame.content;
         }
 
-        // Para efetividade e resistências, se aplicável
-        if( cardStats && eventType.startsWith( 'use-' ) ) {
+        // Para os demais dados e estatísticas
+        else if( eventType.startsWith( 'use-' ) ) {
           // Atualiza mãos disponíveis, se aplicável
           if( sourceCard.hands )
             cardData.sections.rows.find( row => row.handsSection ).handsSection.text.text = sourceCard.hands.available.toString();
 
-          // Remonta componente de estatísticas
-          return frame.content.build( true, cardStats );
+          // Remonta componente alvo
+          frame.content.build( true, sourceCard instanceof m.Magic ? cardData : cardStats );
         }
+
+        // Retorna conteúdo da moldura
+        return frame.content;
       }
 
       /// Muda componente visível na área de informações da moldura para o passado no argumento

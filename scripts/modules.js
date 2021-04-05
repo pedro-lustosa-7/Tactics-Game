@@ -93,6 +93,9 @@ export { ElfWizard } from './modules/game-elements/cards/beings/humanoids/elfs/c
 /////// Anões
 export { Dwarf } from './modules/game-elements/cards/beings/humanoids/dwarfs/dwarf.js';
 
+//////// Comandantes
+export { CommanderTheMagnate } from './modules/game-elements/cards/beings/humanoids/dwarfs/commanders/commander-the-magnate.js';
+
 //////// Lutadores
 export { DwarfMaceman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-maceman.js';
 export { DwarfSwordman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-swordman.js';
@@ -100,11 +103,11 @@ export { DwarfAxeman } from './modules/game-elements/cards/beings/humanoids/dwar
 export { DwarfSpearman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-spearman.js';
 export { DwarfCrossbowman } from './modules/game-elements/cards/beings/humanoids/dwarfs/fighters/dwarf-crossbowman.js';
 
-//////// Comandantes
-export { CommanderTheMagnate } from './modules/game-elements/cards/beings/humanoids/dwarfs/commanders/commander-the-magnate.js';
-
 /////// Halfings
 export { Halfing } from './modules/game-elements/cards/beings/humanoids/halfings/halfing.js';
+
+//////// Comandantes
+export { CommanderDollo } from './modules/game-elements/cards/beings/humanoids/halfings/commanders/commander-dollo.js';
 
 //////// Lutadores
 export { HalfingSwordman } from './modules/game-elements/cards/beings/humanoids/halfings/fighters/halfing-swordman.js';
@@ -116,9 +119,6 @@ export { HalfingCrossbowman } from './modules/game-elements/cards/beings/humanoi
 //////// Canalizadores
 export { HalfingTheurgist } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/halfing-theurgist.js';
 export { HalfingSorcerer } from './modules/game-elements/cards/beings/humanoids/halfings/channelers/halfing-sorcerer.js';
-
-//////// Comandantes
-export { CommanderDollo } from './modules/game-elements/cards/beings/humanoids/halfings/commanders/commander-dollo.js';
 
 /////// Gnomos
 export { Gnome } from './modules/game-elements/cards/beings/humanoids/gnomes/gnome.js';
@@ -390,3 +390,4 @@ export { channeling } from './modules/game-elements/mixins/card-stats/channeling
 ///// Extensões
 export { attachable } from './modules/game-elements/mixins/extensions/attachable.js';
 export { equipable } from './modules/game-elements/mixins/extensions/equipable.js';
+export { channable } from './modules/game-elements/mixins/extensions/channable.js';

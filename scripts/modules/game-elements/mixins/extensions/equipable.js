@@ -8,7 +8,7 @@ export const equipable = {};
 
 /// Propriedades iniciais
 Object.defineProperties( equipable, {
-  /// Equipa alvo
+  // Equipa alvo
   equip: {
     value: function ( equipment, attachmentType = 'embedded' ) {
       // Identificadores

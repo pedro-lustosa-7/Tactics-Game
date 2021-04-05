@@ -71,6 +71,7 @@ Object.defineProperties( boardScreen, {
       //// Principal
       oddDeck.add(
         new m.CommanderTheMagnate(),
+        new m.ElfWizard( { level: 1 } ),
         new m.MagicShape(),
         new m.MagicExpel(),
         new m.MagicWeave(),
@@ -86,8 +87,7 @@ Object.defineProperties( boardScreen, {
         new m.MagicExtend(),
         new m.MagicEmpower(),
         new m.MagicBurn(),
-        new m.MagicReflect(),
-        new m.ElfWizard( { level: 1 } )
+        new m.MagicReflect()
       );
 
       //// Coadjuvante

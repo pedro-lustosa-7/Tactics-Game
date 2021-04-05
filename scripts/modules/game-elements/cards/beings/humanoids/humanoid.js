@@ -114,10 +114,14 @@ export const Humanoid = function ( config ) {
 
     /// De canalizador
     if( combativeness.channeling ) {
+      // Habilidades de canalização
       Object.oAssign( combativeness.channeling, m.channeling );
 
-      /// Carta detentora do mana
+      // Carta detentora do mana
       combativeness.channeling.mana.source = this;
+
+      // Capacidade canalizar
+      Object.oAssign( this, m.channable );
     }
   }
 

@@ -128,6 +128,45 @@ Object.defineProperties( Magic, {
         return this;
       }
 
+      /// Usa magia
+      magic.use = function () {
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
+
+        // Encerra função caso magia já esteja sendo usada
+        if( this.isInUse ) return false;
+
+        // Identifica que magia está sendo usada
+        this.isInUse = true;
+
+        // Sinaliza mudança de uso
+        m.events.cardChange.useIn.emit( this );
+
+        // Propaga evento de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.useIn.emit( eventTarget, this );
+
+        // Retorna magia
+        return this;
+      }
+
+      /// Desusa magia
+      magic.disuse = function () {
+        // Encerra função caso magia não esteja sendo usada
+        if( !this.isInUse ) return false;
+
+        // Identifica que magia não está mais sendo usada
+        this.isInUse = false;
+
+        // Sinaliza mudança de uso
+        m.events.cardChange.useOut.emit( this );
+
+        // Propaga evento de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.useOut.emit( eventTarget, this );
+
+        // Retorna magia
+        return this;
+      }
+
       // Atribuição de propriedades de 'maxAttachments'
       let maxAttachments = magic.maxAttachments;
 
