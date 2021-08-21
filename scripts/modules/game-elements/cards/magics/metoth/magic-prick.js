@@ -58,24 +58,27 @@ Object.defineProperties( MagicPrick, {
       /// Alcance
       currentStats.range = 'R4';
 
-      /// Custo de fluxo
-      currentStats.flowCost = 1;
+      // Atribuição de propriedades de 'content.stats.current.flowCost'
+      let currentFlowCost = currentStats.flowCost;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost'
-      let currentManaCost = currentStats.manaCost;
+      /// Custo de fluxo para canalização
+      currentFlowCost.toChannel = 1;
 
-      /// Custo de mana mínimo
-      currentManaCost.min = 1;
+      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+      let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana máximo
-      currentManaCost.max = 1;
+      /// Custo de mana mínimo para canalização
+      currentManaCostToChannel.min = 1;
+
+      /// Custo de mana máximo para canalização
+      currentManaCostToChannel.max = 1;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Alvo deve estar ocupado com uma canalização.\n\n' +
+        'Alvo deve estar ocupado com uma canalização ou sustentação de magia.\n\n' +
         'Interrompe a ação de alvo.';
     }
   }

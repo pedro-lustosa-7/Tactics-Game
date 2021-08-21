@@ -58,9 +58,6 @@ Object.defineProperties( MagicReflect, {
       /// Alcance
       currentStats.range = 'R2';
 
-      /// Custo de fluxo
-      currentStats.flowCost = 0;
-
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 

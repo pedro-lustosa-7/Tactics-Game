@@ -58,16 +58,13 @@ Object.defineProperties( MagicEmpower, {
       /// Alcance
       currentStats.range = 'R0';
 
-      /// Custo de fluxo
-      currentStats.flowCost = 0;
-
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
         'Alvo deve ser uma magia do dono com custo de mana.\n\n' +
-        'É acrescentado à potência de alvo o mana tributado desta magia multiplicado por 2.';
+        'É acrescentado à potência de alvo o mana tributado para esta magia multiplicado por 2.';
     }
   }
 } );

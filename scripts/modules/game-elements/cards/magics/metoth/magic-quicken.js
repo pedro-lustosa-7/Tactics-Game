@@ -58,16 +58,13 @@ Object.defineProperties( MagicQuicken, {
       /// Alcance
       currentStats.range = 'R0';
 
-      /// Custo de fluxo
-      currentStats.flowCost = 0;
-
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma magia do dono com custos de mana e de fluxo.\n\n' +
-        'Após tributado metade do mana tributado de alvo – arredondado para cima –, o custo de fluxo de alvo é reduzido em 1.';
+        'Alvo deve ser uma magia do dono com custos de mana e de fluxo para canalização.\n\n' +
+        'Após tributado metade do mana tributado para canalização de alvo – arredondado para cima –, o custo de fluxo de canalização de alvo é reduzido em 1.';
     }
   }
 } );

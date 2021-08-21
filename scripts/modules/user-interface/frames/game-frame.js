@@ -645,25 +645,95 @@ Object.defineProperties( GameFrame, {
 
           // Terceira fileira
           sectionRows[2].addChild(
-            // Custo de mana
-            sectionRows[2].manaCostSection = buildSingleComponentSection( {
-              caption: m.displayTexts.getStat( 'manaCost' ) + ':',
-              text: {
-                value: cardStats.current.manaCost.min == cardStats.current.manaCost.max ?
-                  cardStats.current.manaCost.min.toString() : `${ cardStats.current.manaCost.min }–${ cardStats.current.manaCost.max }`,
-                hoverText: Object.keys( cardStats.current.manaCost ).some( range => cardStats.current.manaCost[ range ] != cardStats.base.manaCost[ range ] ) ?
-                  'Base: ' + (
-                    cardStats.base.manaCost.min == cardStats.base.manaCost.max ?
-                      cardStats.base.manaCost.min.toString() : `${ cardStats.base.manaCost.min }–${ cardStats.base.manaCost.max }`
-                  ) : ''
-              }
-            } ),
             // Custo de fluxo
             sectionRows[2].flowCostSection = buildSingleComponentSection( {
               caption: m.displayTexts.getStat( 'flowCost' ) + ':',
               text: {
-                value: cardStats.current.flowCost.toString(),
-                hoverText: cardStats.current.flowCost != cardStats.base.flowCost ? `Base: ${ cardStats.base.flowCost }` : ''
+                value: cardStats.current.flowCost.toChannel.toString() + (
+                  cardStats.current.flowCost.toSustain ? ` + ${ cardStats.current.flowCost.toSustain }` : ''
+                ),
+                hoverText: ( function () {
+                  // Identificadores
+                  var [ text, currentFlowCost, baseFlowCost ] = [ '', cardStats.current.flowCost, cardStats.base.flowCost ];
+
+                  // Texto a ser incondicionalmente exibido
+                  text += `Segmentos para canalização: ${ currentFlowCost.toChannel }`;
+
+                  // Para caso valor atual de custo para canalização seja diferente do original
+                  if( currentFlowCost.toChannel != baseFlowCost.toChannel ) text += ` (Base: ${ baseFlowCost.toChannel })`;
+
+                  // Para caso haja custo para sustentação
+                  if( baseFlowCost.toSustain ) {
+                    // Acrescenta ao texto custo atual de sustentação
+                    text += `\nSegmentos para sustentação: ${ currentFlowCost.toSustain }`;
+
+                    // Para caso valor atual de custo para sustentação seja diferente do original
+                    if( currentFlowCost.toSustain != baseFlowCost.toSustain ) text += ` (Base: ${ baseFlowCost.toSustain })`;
+                  }
+
+                  // Retorna texto
+                  return text;
+                } )()
+              }
+            } ),
+            // Custo de mana
+            sectionRows[2].manaCostSection = buildSingleComponentSection( {
+              caption: m.displayTexts.getStat( 'manaCost' ) + ':',
+              text: {
+                value: ( function () {
+                  // Identificadores
+                  var [ text, currentManaCost ] = [ '', cardStats.current.manaCost ];
+
+                  // Exibição do custo de canalização
+                  text += currentManaCost.toChannel.min == currentManaCost.toChannel.max ?
+                    currentManaCost.toChannel.min.toString() : `${ currentManaCost.toChannel.min }–${ currentManaCost.toChannel.max }`;
+
+                  // Se não houver custo de sustentação, retorna texto
+                  if( !currentManaCost.toSustain ) return text;
+
+                  // Exibição do custo de sustentação
+                  text += ` + ${ currentManaCost.toSustain }`;
+
+                  // Se diferente de vinte, acrescenta custo máximo de uso
+                  if( currentManaCost.maxUsage != 20 ) text += ` (${ currentManaCost.maxUsage })`;
+
+                  // Retorna texto
+                  return text;
+                } )(),
+                hoverText: ( function () {
+                  // Identificadores
+                  var [ text, currentManaCost, baseManaCost ] = [ '', cardStats.current.manaCost, cardStats.base.manaCost ];
+
+                  // Exibição do custo de mana mínimo para canalização
+                  text += `Custo mínimo para canalização: ${ currentManaCost.toChannel.min }`;
+
+                  // Acrescenta custo de mana mínimo original, se diferente
+                  if( currentManaCost.toChannel.min != baseManaCost.toChannel.min ) text += ` (Base: ${ baseManaCost.toChannel.min })`;
+
+                  // Exibição do custo de mana máximo para canalização
+                  text += `\nCusto máximo para canalização: ${ currentManaCost.toChannel.max }`;
+
+                  // Acrescenta custo de mana máximo original, se diferente
+                  if( currentManaCost.toChannel.max != baseManaCost.toChannel.max ) text += ` (Base: ${ baseManaCost.toChannel.max })`;
+
+                  // Se não houver custo de sustentação, retorna texto
+                  if( !baseManaCost.toSustain ) return text;
+
+                  // Exibição do custo de sustentação
+                  text += `\nCusto para sustentação: ${ currentManaCost.toSustain }`;
+
+                  // Acrescenta custo de sustentação original, se diferente
+                  if( currentManaCost.toSustain != baseManaCost.toSustain ) text += ` (Base: ${ baseManaCost.toSustain })`;
+
+                  // Exibição do custo máximo de uso
+                  text += `\nCusto máximo de uso: ${ currentManaCost.maxUsage }`;
+
+                  // Acrescenta custo máximo de uso original, se diferente
+                  if( currentManaCost.maxUsage != baseManaCost.maxUsage ) text += ` (Base: ${ baseManaCost.maxUsage })`;
+
+                  // Retorna texto
+                  return text;
+                } )()
               }
             } )
           );
@@ -1551,7 +1621,9 @@ Object.defineProperties( GameFrame, {
           // Identificadores
           var textContainer = new PIXI.Container(),
               textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
+                fontName: m.assets.fonts.sourceSansPro.name,
+                fontSize: textSource.length <= 400 ? -16 : -15,
+                maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
               },
               bitmapText = new PIXI.BitmapText( textSource, textStyle );
 

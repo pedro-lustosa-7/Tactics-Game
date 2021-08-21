@@ -58,24 +58,39 @@ Object.defineProperties( MagicExpel, {
       /// Alcance
       currentStats.range = 'R0';
 
-      /// Custo de fluxo
-      currentStats.flowCost = 0;
+      // Atribuição de propriedades de 'content.stats.current.flowCost'
+      let currentFlowCost = currentStats.flowCost;
+
+      /// Custo de fluxo para canalização
+      currentFlowCost.toChannel = 0;
+
+      /// Custo de fluxo para sustentação
+      currentFlowCost.toSustain = 1;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost'
       let currentManaCost = currentStats.manaCost;
 
-      /// Custo de mana mínimo
-      currentManaCost.min = 1;
+      /// Custo de mana para sustentação
+      currentManaCost.toSustain = 1;
 
-      /// Custo de mana máximo
-      currentManaCost.max = 10;
+      /// Custo de mana máximo para uso da magia
+      currentManaCost.maxUsage = 10;
+
+      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+      let currentManaCostToChannel = currentManaCost.toChannel;
+
+      /// Custo de mana mínimo para canalização
+      currentManaCostToChannel.min = 1;
+
+      /// Custo de mana máximo para canalização
+      currentManaCostToChannel.max = 1;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Dono transfere para a casa alvo 1 de mana por segmento. Se inafetado, esse mana permanece lá até o fim da rodada.\n\n' +
+        'Dono transfere para a casa alvo todo mana que tributar. Se inafetado, esse mana permanece lá até o fim da rodada.\n\n' +
         'Em períodos da remobilização, metothês nessa casa podem usar a ação “absorver”, que remove n do mana da casa e restaura n do mana de Metoth do acionante.';
     }
   }

@@ -58,17 +58,20 @@ Object.defineProperties( MagicWither, {
       /// Alcance
       currentStats.range = 'R3';
 
-      /// Custo de fluxo
-      currentStats.flowCost = 3;
+      // Atribuição de propriedades de 'content.stats.current.flowCost'
+      let currentFlowCost = currentStats.flowCost;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost'
-      let currentManaCost = currentStats.manaCost;
+      /// Custo de fluxo para canalização
+      currentFlowCost.toChannel = 3;
 
-      /// Custo de mana mínimo
-      currentManaCost.min = 2;
+      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+      let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana máximo
-      currentManaCost.max = 10;
+      /// Custo de mana mínimo para canalização
+      currentManaCostToChannel.min = 2;
+
+      /// Custo de mana máximo para canalização
+      currentManaCostToChannel.max = 10;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;

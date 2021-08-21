@@ -58,15 +58,12 @@ Object.defineProperties( MagicSuppress, {
       /// Alcance
       currentStats.range = 'R3';
 
-      /// Custo de fluxo
-      currentStats.flowCost = 0;
-
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Esta magia apenas pode ser usada na intermissão de uso de alvo, que deve ser uma magia não sustentada e com custo de mana.\n\n' +
+        'Esta magia apenas pode ser usada na intermissão de canalização de alvo, que deve ser uma magia com custo de mana.\n\n' +
         'Após tributado um mana maior ou igual à potência de alvo vezes 1.5 – arredondado para cima –, alvo é afastado. Se esse mana for maior do que a potência por pelo menos 5 unidades, alvo é, ao invés disso, findado.';
     }
   }
