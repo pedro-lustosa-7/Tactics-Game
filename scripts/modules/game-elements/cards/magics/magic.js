@@ -247,6 +247,9 @@ Object.defineProperties( Magic, {
       /// Custo de mana para sustentação
       currentManaCost.toSustain = 0;
 
+      /// Custo de mana para persistência
+      currentManaCost.toPersist = 0;
+
       /// Custo de mana máximo para uso da magia
       currentManaCost.maxUsage = 20;
 

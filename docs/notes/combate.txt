@@ -1,11 +1,11 @@
-       Quadro de Combatividade
+Quadro de Combatividade
 
          Coluna     Coluna
-Fileira    *          *         Arma Primária
+Fileira    *          *       Arma Primária
 
-Fileira    *          *       ( Arma Secundária | Rajada Mágica )
+Fileira    *          *       ( Arma Secundária | Raio de Mana )
 
-Fileira    *          *         Agilidade
+Fileira    *          *       Agilidade
 
 ---------------------------------------------------------------------------------------------------
 
@@ -21,14 +21,14 @@ Arma de Exemplo:
     No caso do exemplo, isso significa: Use para essa arma o maior nível de domínio do vinculante dentre os de Clava, Espada e Lança, mas após adicionar 1 ponto em Clava e retirar 1 ponto em Lança.
 
   Bloqueio: Cla 2 Esp -2 Lan 0
-    Bloqueio significa: 
+    Bloqueio significa:
 
   Dano: Per 2 Cor 1 Con 1 + 3 Ign
     Dano significa: A arma causa um tipo de dano primário igual àquele que tiver o maior valor final dentre os tipos de dano antes de '+', e um tipo de dano secundário igual àquele que tiver o maior valor final dentre os tipos de dano depois de '+', se aplicável. O valor final de cada tipo de dano é igual a seu valor base, indicado ao lado do tipo de dano, menos o valor desse tipo de dano resistido pelo objeto atingido.
 
   Resistência: Per 4 Cor 3 Con 2
     Resistência significa: Esse valor é subtraído do tipo de dano da arma para determinar qual tipo de dano a arma causará no alvo, e qual será o valor desse dano.
-  
+
   Efeitos:
     Além das estatísticas acima, armas podem ter efeitos diversos, apontados em sua carta.
 
@@ -43,13 +43,13 @@ Se com 1 arma bimanual:
 Se com 2 armas, sendo ao menos 1 multimanual:
 
  Arma Primária Multimanual = Nível de Domínio da Arma * .6 ( Arredondado )
- 
+
  Arma Secundária Multimanual = Nível de Domínio da Arma * .4 ( Arredondado )
 
 Se com 2 armas, sendo ao menos 1 unimanual:
 
 Arma Unimanual Primária = Nível de Domínio da Arma
- 
+
 Arma Unimanual Secundária = Nível de Domínio da Arma * .8 ( Arredondado )
 
 ---------------------------------------------------------------------------------------------------
@@ -67,7 +67,7 @@ Tipos de Dano
   Concussão  Perfuração  Corte
 
  Elemental
-  Fogo       Choque      Mana      
+  Fogo       Choque      Mana
 
  Astral
   Éter
@@ -139,8 +139,8 @@ Definindo Pontos de Ataque e Defesa
 Pontos de Ataque:
   Ao fazer cada novo ataque, um atacante deve escolher uma forma de ataque primário, que determinará seus pontos de ataque máximos.
   Essa forma de ataque pode ser:
-    Arma Primária || Arma Secundária || Rajada Mânica
-  
+    Arma Primária || Arma Secundária || Raio de Mana
+
   É preciso que se aloque no mínimo 1 ponto de ataque em uma parada de combate. Por sua vez, o máximo de pontos de ataque que se pode alocar é igual aos pontos correntes na forma de ataque escolhida, que, por conta disso, não pode exceder 10.
 
 Pontos de Defesa:
@@ -155,7 +155,7 @@ Pontos de Defesa:
     1. Os pontos de ataque forem maior do que os pontos de defesa, o ataque foi desferido com sucesso, e o defensor perderá uma quantidade de vida igual ao dano da forma de ataque vezes o número de pontos de ataque que excederam os de defesa.
 
     2. Os pontos de defesa forem maior do que os pontos de ataque, o ataque falhou em atingir o alvo, e:
-    
+
       2.1 Se a forma de defesa da parada foi "Arma Primária" ou "Arma Secundária", o ataque atingiu essa arma, que perderá uma quantidade de durabilidade igual ao dano da forma de ataque vezes o número de pontos de ataque que excederam o bônus de defesa, se existente. Um bônus de defesa maior que os pontos de ataque, contudo, eveita que o dano seja infligido à arma.
 
       2.2 Se a forma de defesa da parada foi "Agilidade", nenhum dano é infligido.
@@ -178,7 +178,7 @@ Recuperação de Pontos do Quadro de Combatividade
 
 A arma primária e a arma secundária têm recuperação, enquanto um atributo de sua carta de equipamento. Armas com alta recuperação mantêm mais pontos dentre os usados na forma de [ataque/defesa] da arma, que podem ser usados para se defender de outros ataques no palco do fluxo, ou para desferir ataques de oportunidade.
 
-A agilidade e a rajada etérica não têm recuperação, pelo que seus pontos usados como forma de [ataque/defesa] ou bônus são integralmente perdidos pelo resto do palco do fluxo.
+A agilidade e o raio de mana não têm recuperação, pelo que seus pontos usados como forma de [ataque/defesa] ou bônus são integralmente perdidos pelo resto do palco do fluxo.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -205,7 +205,7 @@ Ações de Uma Tropa em Um Turno:
 
 ---------------------------------------------------------------------------------------------------
 
-Bloco 4:
+Bloco 3:
   Segmento 6:
     Paridade Ímpar:
       Comandante A
@@ -233,3 +233,47 @@ Bloco 2:
   Segmento 2:
     Paridade Par:
       Criatura F
+
+---------------------------------------------------------------------------------------------------
+Uso de Magias:
+
+Lógica de uso de magias:
+
+1. O canalizador aciona "Canalizar", e, se aplicável, escolhe, nesta ordem, o alvo da magia e o mana que tributará para sua canalização.
+
+2. Caso ainda não esteja ativa, a magia alvo de "Canalizar" é então ativada, e se vincula indefinidamente ao canalizador, que passa agora a ser reconhecido como seu dono.
+
+3. O canalizador ocupa-se por uma quantidade de segmentos igual ao custo de fluxo de canalização da magia.
+
+4. Se o canalizador for interrompido durante a canalização da magia, seu mana e seu vínculo com essa magia não são comprometidos, mas ele não pode mais realizar outras canalizações durante o turno em que se estiver.
+
+5. Ao completar o custo de fluxo de canalização da magia, o mana reservado para sua canalização é tributado, e se transforma na potência dessa magia.
+
+6. Uma intermissão de canalização é então lançada. Nessa intermissão, é possível realizar ações em resposta à canalização que dono estará prestes a fazer, como, por exemplo, iniciar a canalização de outras magias.
+
+7. Ao fim da intermissão de canalização lançada pela magia, ela é canalizada, tornando-se, por extensão, uma magia em uso.
+
+8. Se a magia for:
+  8.1 Imediata: ela entra em desuso imediatamente após sua canalização.
+
+  8.2 Sustentada: para que a magia continue em uso, dono pode tributar seu custo de fluxo e de mana para sustentação, em que:
+    8.2.1 O mana para sustentação não é convertido em potência, e apenas é tributado ao fim do custo de fluxo para sustentação.
+    8.2.2 Ao fim do custo de fluxo para sustentação, dono pode pagar novamente os custos de fluxo e de mana para sustentação da magia para que ela continue em uso, desde e até que o mana total já tributado para a magia não exceda seu custo de uso máximo.
+    8.2.3 Dono continua ocupado durante o período em que estiver sustentando a magia.
+
+  8.3 Persistente: a magia continua em uso por uma quantidade de turnos relativa a sua potência base e ao seu efeito, em que:
+    8.3.1 A potência base da magia é igual àquela definida ao fim de seu custo de canalização.
+    8.3.2 Para efeitos da duração da magia, o fim de cada turno dela é igual, em cada novo turno do período do combate, ao início do segmento do bloco em que ela começou seu uso.
+    8.3.3 Ao fim de cada turno da magia, sua potência é reduzida linearmente, de modo a chegar a zero ao fim do último turno de persistência da magia.
+
+  8.4 Permanente: a magia continua em uso por uma quantidade indefinida de turnos.
+
+9. Uma magia que entra em desuso ainda conserva seu vínculo com o dono, e seu estado ativo.
+
+10. Se o dono for suspendido, suas magias em uso continuam em uso, e, caso entrem em desuso após a suspensão de dono, continuam a conservar seu vínculo com ele, e seu estado ativo.
+
+11. Se o dono for removido, suas magias em uso continuam em uso, e, caso entrem em desuso após a remoção de dono, sua atividade muda para a do dono, e então não conservam mais seu vínculo com ele.
+
+12. Uma magia que é vinculada a outra magia:
+  12.1 Por extensão, ativa a canalização de alvo no momento desse vínculo, e é desvinculada após o custo de fluxo para canalização de alvo ter se encerrado, de maneira bem-sucedida ou não.
+  12.2 O mana reservado para a vinculante é tributado ao mesmo tempo que o mana de alvo o é, mas ele não se acrescenta a sua potência.

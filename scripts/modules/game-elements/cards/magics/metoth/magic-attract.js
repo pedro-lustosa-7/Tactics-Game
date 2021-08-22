@@ -56,7 +56,7 @@ Object.defineProperties( MagicAttract, {
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R1';
+      currentStats.range = 'R2';
 
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;
@@ -78,9 +78,9 @@ Object.defineProperties( MagicAttract, {
 
       /// Descrição
       effects.description =
-        'Se seu alcance permitir, toda magia cujo alvo seja uma casa adjacente ao alvo desta magia altera seu alvo para o desta magia.\n\n' +
-        'Em adição, todo mana em casas adjacentes ao alvo desta magia é transferido para esse alvo, e lá permanece após o fim da magia.\n\n' +
-        'Esta magia persiste por n turnos, sendo n igual ao mana tributado dividido por 2 e arredondado para baixo.';
+        'Se seu alcance permitir, toda magia cujo alvo for uma casa adjacente ao alvo desta magia altera o alvo para o desta magia.\n\n' +
+        'Em adição, todo mana em casas adjacentes ao alvo desta magia é transferido para ele, e lá permanece após o fim da magia.\n\n' +
+        'Esta magia persiste por n turnos, sendo n sua potência base dividida por 2 e arredondada para baixo.';
     }
   }
 } );

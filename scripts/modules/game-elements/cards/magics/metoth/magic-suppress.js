@@ -44,7 +44,7 @@ Object.defineProperties( MagicSuppress, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Magic;
+      typeset.attachability = m.Being;
 
       /// Raridade
       typeset.rarity = 'rare';
@@ -63,8 +63,8 @@ Object.defineProperties( MagicSuppress, {
 
       /// Descrição
       effects.description =
-        'Esta magia apenas pode ser usada na intermissão de canalização de alvo, que deve ser uma magia com custo de mana.\n\n' +
-        'Após tributado um mana maior ou igual à potência de alvo vezes 1.5 – arredondado para cima –, alvo é afastado. Se esse mana for maior do que a potência por pelo menos 5 unidades, alvo é, ao invés disso, findado.';
+        'Alvo deve ter lançado uma intermissão de canalização ainda aberta, e a magia que canalizará deve ter custo de mana.\n\n' +
+        'O custo de mana desta magia é igual ou à potência da magia a ser usada por alvo vezes 1.5 – arredondado para cima – ou a esse valor somado a 5. No primeiro caso, essa magia de alvo é afastada; no segundo, findada.';
     }
   }
 } );

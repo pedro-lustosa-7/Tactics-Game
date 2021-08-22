@@ -56,16 +56,16 @@ Object.defineProperties( MagicBurn, {
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R0';
+      currentStats.range = 'G2';
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma magia do dono com custo de mana, e de uma senda que não Metoth.\n\n' +
-        'Ao canalizar ou sustentar alvo, após o mana de sua senda se exaurir dono pode acrescentar até todo seu mana de Metoth atual aos tributos para o uso de alvo.\n\n' +
-        'Após seu uso, esta magia é findada.';
+        'Alvo deve ser uma magia sua livre ou do dono, com custo de mana, e de uma senda que não Metoth para qual dono ainda tenha mana.\n\n' +
+        'Ao definir o custo de mana para canalização de alvo, dono pode adicionar a ele seu mana de Metoth caso o mana da senda de alvo acabe.\n\n' +
+        'Após a conversão desse mana em potência, esta magia é findada.';
     }
   }
 } );

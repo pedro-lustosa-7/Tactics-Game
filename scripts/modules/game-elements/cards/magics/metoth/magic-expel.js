@@ -90,8 +90,8 @@ Object.defineProperties( MagicExpel, {
 
       /// Descrição
       effects.description =
-        'Dono transfere para a casa alvo todo mana que tributar. Se inafetado, esse mana permanece lá até o fim da rodada.\n\n' +
-        'Em períodos da remobilização, metothês nessa casa podem usar a ação “absorver”, que remove n do mana da casa e restaura n do mana de Metoth do acionante.';
+        'Dono transfere para alvo todo mana que tributar, que permanece lá após o fim da magia.\n\n' +
+        'Em períodos da remobilização, metothês em alvo podem usar a ação “absorver”, que remove n do mana lá e restaura n do mana de Metoth do acionante.';
     }
   }
 } );

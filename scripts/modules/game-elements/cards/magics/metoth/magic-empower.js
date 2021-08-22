@@ -56,15 +56,16 @@ Object.defineProperties( MagicEmpower, {
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R0';
+      currentStats.range = 'G2';
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma magia do dono com custo de mana.\n\n' +
-        'É acrescentado à potência de alvo o mana tributado para esta magia multiplicado por 2.';
+        'Alvo deve ser uma magia sua livre ou do dono, e com custo de mana.\n\n' +
+        'Dobra a potência de alvo, após ela ser aferida.\n\n' +
+        'O custo de mana para canalização desta magia é igual à metade do para canalização de alvo, arredondado para cima, e tributado ao mesmo tempo que o de alvo.';
     }
   }
 } );

@@ -69,8 +69,8 @@ Object.defineProperties( MagicTear, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma magia em uso persistente ou permanente.\n\n' +
-        'Após tributado um mana maior ou igual à potência de alvo, alvo é afastado. Se esse mana for maior do que a potência por pelo menos 3 unidades, alvo é, ao invés disso, findado.';
+        'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
+        'O custo de mana desta magia é igual ou à potência de alvo ou a esse valor somado a 3. No primeiro caso, alvo é afastado; no segundo, findado.';
     }
   }
 } );

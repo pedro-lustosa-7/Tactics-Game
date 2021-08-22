@@ -56,7 +56,7 @@ Object.defineProperties( MagicWither, {
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R3';
+      currentStats.range = 'R2';
 
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;
@@ -78,9 +78,9 @@ Object.defineProperties( MagicWither, {
 
       /// Descrição
       effects.description =
-        'Na casa alvo, ação “canalizar” é desabilitada, e todo mana vinculado a si é removido.\n\n' +
-        'Em adição, enquanto nessa casa, seu ocupante e seus vinculados não podem ser o alvo de magias.\n\n' +
-        'Esta magia persiste por n turnos, sendo n igual ao mana tributado dividido por 2 e arredondado para baixo.';
+        'Em alvo, ação “canalizar” é desabilitada, e todo mana vinculado a si é removido.\n\n' +
+        'Em adição, enquanto lá, seu ocupante e seus vinculados não podem ser o alvo de magias.\n\n' +
+        'Esta magia persiste por n turnos, sendo n sua potência base dividida por 2 e arredondada para baixo.';
     }
   }
 } );

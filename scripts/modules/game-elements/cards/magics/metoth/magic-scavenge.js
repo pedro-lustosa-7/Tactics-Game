@@ -79,7 +79,7 @@ Object.defineProperties( MagicScavenge, {
       /// Descrição
       effects.description =
         'Alvo deve ser uma magia sua afastada.\n\n' +
-        'Finda alvo, e restaura 4 de mana de Metoth do dono.';
+        'Finda alvo, e restaura 4 do mana de Metoth do dono.';
     }
   }
 } );

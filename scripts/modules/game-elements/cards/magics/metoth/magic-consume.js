@@ -62,7 +62,7 @@ Object.defineProperties( MagicConsume, {
       let currentFlowCost = currentStats.flowCost;
 
       /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 2;
+      currentFlowCost.toChannel = 1;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
@@ -79,7 +79,7 @@ Object.defineProperties( MagicConsume, {
       /// Descrição
       effects.description =
         'Alvo deve ser um espírito ou tulpa, e sua energia atual deve ser menor ou igual ao mana base de Metoth do dono.\n\n' +
-        'Alvo é afastado, e dono restaura até n de seu mana de Metoth, em que n equivale ao valor da energia de alvo quando afastado.';
+        'Alvo é findado, e dono restaura até n de seu mana de Metoth, em que n equivale à energia de alvo quando findado.';
     }
   }
 } );

@@ -44,7 +44,7 @@ Object.defineProperties( MagicPrick, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Humanoid;
+      typeset.attachability = m.Being;
 
       /// Raridade
       typeset.rarity = 'common';
@@ -78,7 +78,7 @@ Object.defineProperties( MagicPrick, {
 
       /// Descrição
       effects.description =
-        'Alvo deve estar ocupado com uma canalização ou sustentação de magia.\n\n' +
+        'Alvo deve estar canalizando ou sustentando uma magia.\n\n' +
         'Interrompe a ação de alvo.';
     }
   }

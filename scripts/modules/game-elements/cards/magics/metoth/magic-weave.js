@@ -44,7 +44,7 @@ Object.defineProperties( MagicWeave, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Humanoid;
+      typeset.attachability = m.Being;
 
       /// Raridade
       typeset.rarity = 'uncommon';

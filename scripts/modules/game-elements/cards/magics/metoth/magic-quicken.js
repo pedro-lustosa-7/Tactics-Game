@@ -38,7 +38,7 @@ Object.defineProperties( MagicQuicken, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias de forma mais veloz que o usual.';
+      content.epigraph = 'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias de forma mais rápida que o usual.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -56,15 +56,16 @@ Object.defineProperties( MagicQuicken, {
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R0';
+      currentStats.range = 'G2';
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma magia do dono com custos de mana e de fluxo para canalização.\n\n' +
-        'Após tributado metade do mana tributado para canalização de alvo – arredondado para cima –, o custo de fluxo de canalização de alvo é reduzido em 1.';
+        'Alvo deve ser uma magia sua livre ou do dono, com custo de mana, e com custo de fluxo para canalização.\n\n' +
+        'Reduz em 1 o custo de fluxo para canalização de alvo.\n\n' +
+        'O custo de mana para canalização desta magia é igual à metade do para canalização de alvo, arredondado para cima, e tributado ao mesmo tempo que o de alvo.';
     }
   }
 } );

@@ -44,7 +44,7 @@ Object.defineProperties( MagicReflect, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Magic;
+      typeset.attachability = m.Being;
 
       /// Raridade
       typeset.rarity = 'rare';
@@ -56,16 +56,16 @@ Object.defineProperties( MagicReflect, {
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R2';
+      currentStats.range = 'R3';
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma magia polar de uma senda de que dono tenha mana base.\n\n' +
-        'Dono canaliza a magia oposta a alvo, substituindo o mana da senda de alvo por seu mana de Metoth, sob uma quantidade igual à potência de alvo.\n\n' +
-        'Após seu uso, esta magia é findada.';
+        'Alvo deve ter lançado uma intermissão de canalização ainda aberta, e a magia que canalizará deve: ser de uma senda para que dono tenha mana base; ser polar; ter custo de mana.\n\n' +
+        'Dono canaliza a magia oposta a de alvo, mas com um custo de mana igual à potência dessa magia, e usando seu mana de Metoth.\n\n' +
+        'Após a conversão desse mana em potência, esta magia é findada.';
     }
   }
 } );
