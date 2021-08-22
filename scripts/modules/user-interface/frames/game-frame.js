@@ -1621,9 +1621,7 @@ Object.defineProperties( GameFrame, {
           // Identificadores
           var textContainer = new PIXI.Container(),
               textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name,
-                fontSize: textSource.length <= 400 ? -16 : -15,
-                maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
+                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
               },
               bitmapText = new PIXI.BitmapText( textSource, textStyle );
 

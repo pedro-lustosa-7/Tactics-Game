@@ -315,6 +315,11 @@ export { Enoth } from './modules/game-elements/cards/magics/enoth/enoth.js';
 
 ////// Powth
 export { Powth } from './modules/game-elements/cards/magics/powth/powth.js';
+export { MagicManaBolt } from './modules/game-elements/cards/magics/powth/magic-mana-bolt.js';
+export { MagicMagicMissiles } from './modules/game-elements/cards/magics/powth/magic-magic-missiles.js';
+export { MagicArcaneArmor } from './modules/game-elements/cards/magics/powth/magic-arcane-armor.js';
+export { MagicManaDisruption } from './modules/game-elements/cards/magics/powth/magic-mana-disruption.js';
+export { MagicEnergyWall } from './modules/game-elements/cards/magics/powth/magic-energy-wall.js';
 
 ////// Voth
 export { Voth } from './modules/game-elements/cards/magics/voth/voth.js';

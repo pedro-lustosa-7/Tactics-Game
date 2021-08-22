@@ -25,12 +25,28 @@ Refletir      ( Reflect )
 
 Powth:
 
-Mísseis Mágicos
+Mísseis Mágicos           - G1, dano mânico pequeno distribuído por n alvos.
+Escudo Arcano             - R0, imune a fontes de dano mânicas.
+Esfera Resiliente         - 
+Muralha de Energia        - R4, imunidade a engajamentos e fontes de dano tópicas.
 
-Relâmpago
-Cadeia Elétrica
-
+Dardos Flamejantes
 Bola de Fogo
+Anel Ígneo                - 
+Chuva Incandescente       -
+
+Orbe Elétrico
+Arco Voltaico
+Relâmpago
+Tempestade de Raios
+
+Vendaval                  - Prejudica ataques distantes de disparadores (Penalidade de -1 por casa distante passa a ser de -2 )
+Disco Eólico              - Concede habilidade de levitação.
+Névoa Mortal              - Teste de fortitude: Se falhar, é afastado.
+Névoa Mental              - Teste de vontade: Se falhar, ?
+
+Âncora Física             - G1, Criaturas físicas não podem realizar ações durante sustentação desta magia.
+Âncora Etérea             - G1, Criaturas astrais não podem realizar ações durante sustentação desta magia.
 
 ---------------------------------------------------------------------------------------------------
 

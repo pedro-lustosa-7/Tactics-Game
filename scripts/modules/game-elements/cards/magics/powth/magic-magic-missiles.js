@@ -1,0 +1,91 @@
+// Módulos
+import * as m from '../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const MagicMagicMissiles = function ( config ) {
+  // Iniciação de propriedades
+  MagicMagicMissiles.init( this );
+
+  // Superconstrutor
+  m.Powth.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( MagicMagicMissiles, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( magic ) {
+      // Chama 'init' ascendente
+      m.Powth.init( magic );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicMagicMissiles );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      magic.name = 'magic-magic-missiles';
+
+      // Atribuição de propriedades de 'content'
+      let content = magic.content;
+
+      /// Título
+      content.title = 'Mísseis Mágicos';
+
+      /// Imagem
+      content.image = 'card-front-circle';
+
+      /// Epígrafe
+      content.epigraph = '?';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Vinculamento
+      typeset.attachability = m.Being;
+
+      /// Raridade
+      typeset.rarity = 'common';
+
+      /// Duração
+      typeset.duration = 'immediate';
+
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = content.stats.current;
+
+      /// Alcance
+      currentStats.range = 'R5';
+
+      // Atribuição de propriedades de 'content.stats.current.flowCost'
+      let currentFlowCost = currentStats.flowCost;
+
+      /// Custo de fluxo para canalização
+      currentFlowCost.toChannel = 2;
+
+      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+
+      /// Custo de mana mínimo para canalização
+      currentManaCostToChannel.min = 1;
+
+      /// Custo de mana máximo para canalização
+      currentManaCostToChannel.max = 4;
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Para cada mana tributado, gera 1 instância de 1 ponto de ataque e 3 pontos de dano mânico.\n\n' +
+        'Dono, então, designa a cada instância um alvo, que pode ser ilimitadamente escolhido.';
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+MagicMagicMissiles.prototype = Object.create( m.Powth.prototype, {
+  // Construtor
+  constructor: { value: MagicMagicMissiles }
+} );
