@@ -28,6 +28,9 @@ Object.defineProperties( MagicManaDisruption, {
       /// Nome
       magic.name = 'magic-mana-disruption';
 
+      /// Indica se magia é disparada
+      magic.isShot = true;
+
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 
@@ -90,9 +93,9 @@ Object.defineProperties( MagicManaDisruption, {
 
       /// Descrição
       effects.description =
-        'Ao início de cada custo de fluxo desta magia, dono deve escolher 1 magia afastada, que é findada ao fim do custo de fluxo corrente.\n\n' +
-        'Ao ser usada, gera 1 instância de 1 ponto de ataque e 4 pontos de dano mânico. Cada sustentação adiciona a ela 1 ponto de ataque.\n\n' +
-        'Ao ser desusada, a instância atinge os ocupantes: de alvo, se esta magia foi completada; da casa de dono, do contrário.';
+        'Ao início de cada custo de fluxo desta magia, dono deve escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
+        'Ao ser usada, gera 1 ataque de 1 ponto e 4 pontos de dano mânico. Cada sustentação adiciona ao ataque 1 ponto.\n\n' +
+        'Ao ser desusada, o ataque é disparado contra os ocupantes: de alvo, se esta magia foi completada; da casa de dono, do contrário.';
     }
   }
 } );

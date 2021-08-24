@@ -67,6 +67,9 @@ Object.defineProperties( Magic, {
       /// Indica magia que se opõe a atual
       magic.oppositeMagic = {};
 
+      /// Indica se magia é disparada
+      magic.isShot = false;
+
       /// Ativa magia
       magic.activate = function ( channeler ) {
         // Identificadores

@@ -79,7 +79,7 @@ Object.defineProperties( MagicWither, {
       /// Descrição
       effects.description =
         'Em alvo, ação “canalizar” é desabilitada, e todo mana vinculado a si é removido.\n\n' +
-        'Em adição, enquanto lá, seu ocupante e seus vinculados não podem ser o alvo de magias.\n\n' +
+        'Em adição, o alvo e seus vinculados – diretos ou não – não podem ser o alvo de magias que não sejam disparadas.\n\n' +
         'Esta magia persiste por n turnos, sendo n sua potência base dividida por 2 e arredondada para baixo.';
     }
   }

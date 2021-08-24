@@ -28,6 +28,9 @@ Object.defineProperties( MagicMagicMissiles, {
       /// Nome
       magic.name = 'magic-magic-missiles';
 
+      /// Indica se magia é disparada
+      magic.isShot = true;
+
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 
@@ -78,8 +81,8 @@ Object.defineProperties( MagicMagicMissiles, {
 
       /// Descrição
       effects.description =
-        'Para cada mana tributado, gera 1 instância de 1 ponto de ataque e 3 pontos de dano mânico.\n\n' +
-        'Dono, então, designa a cada instância um alvo, que pode ser ilimitadamente escolhido.';
+        'Para cada mana tributado, gera 1 ataque de 1 ponto e 3 pontos de dano mânico.\n\n' +
+        'Dono, então, dispara cada ataque contra um alvo, que pode ser ilimitadamente escolhido.';
     }
   }
 } );

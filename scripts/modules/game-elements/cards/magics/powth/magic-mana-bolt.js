@@ -28,6 +28,9 @@ Object.defineProperties( MagicManaBolt, {
       /// Nome
       magic.name = 'magic-mana-bolt';
 
+      /// Indica se magia é disparada
+      magic.isShot = true;
+
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 
@@ -72,8 +75,8 @@ Object.defineProperties( MagicManaBolt, {
 
       /// Descrição
       effects.description =
-        'Executa ação "disparar" contra alvo, em que a quantidade de pontos de ataque é igual ao mana tributado, e cada ponto de ataque é convertido em 5 pontos de dano mânico.\n\n' +
-        'Modificadores aplicáveis a "disparar" outros que o de distância são ignorados.';
+        'Dispara contra alvo 1 ataque, cujos pontos são iguais ao mana tributado e se convertem, discretamente, em 5 pontos de dano mânico.\n\n' +
+        'O ataque desta magia é afetado pelo modificador de distância padrão da ação "disparar".';
     }
   }
 } );
