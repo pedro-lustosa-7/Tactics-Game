@@ -30,6 +30,8 @@ Object.defineProperties( ScaleArmor, {
       garment.content.stats.effectivity.current = {
         // Cobertura
         coverage: 5,
+        // Condutividade
+        conductivity: 1,
         // Resistências
         resistances: {
           // Físicas

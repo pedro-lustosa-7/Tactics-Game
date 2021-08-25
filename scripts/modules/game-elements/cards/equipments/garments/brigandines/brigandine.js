@@ -30,6 +30,8 @@ Object.defineProperties( Brigandine, {
       garment.content.stats.effectivity.current = {
         // Cobertura
         coverage: 4,
+        // Condutividade
+        conductivity: 1,
         // Resistências
         resistances: {
           // Físicas

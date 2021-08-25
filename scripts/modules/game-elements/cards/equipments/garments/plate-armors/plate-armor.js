@@ -30,12 +30,14 @@ Object.defineProperties( PlateArmor, {
       garment.content.stats.effectivity.current = {
         // Cobertura
         coverage: 8,
+        // Condutividade
+        conductivity: 2,
         // Resistências
         resistances: {
           // Físicas
           concussion: 2, pierce: 5, slash: 6,
           // Energéticas
-          fire: 0, shock: 0, mana: 0,
+          fire: 0, shock: 2, mana: 0,
           // Astrais
           ether: 0
         }

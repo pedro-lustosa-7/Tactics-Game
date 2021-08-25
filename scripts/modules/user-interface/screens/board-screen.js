@@ -92,7 +92,11 @@ Object.defineProperties( boardScreen, {
         new m.MagicMagicMissiles(),
         new m.MagicArcaneArmor(),
         new m.MagicManaDisruption(),
-        new m.MagicEnergyWall()
+        new m.MagicEnergyWall(),
+        new m.MagicVoltaicOutburst(),
+        new m.MagicChargedAura(),
+        new m.MagicThunderStrike(),
+        new m.MagicThunderstorm()
       );
 
       //// Coadjuvante

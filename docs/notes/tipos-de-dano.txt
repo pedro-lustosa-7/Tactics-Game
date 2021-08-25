@@ -1,0 +1,18 @@
+Concussão:
+  1. Caso dano seja igual ou superior a um quarto da vida de alvo, este é atordoado.
+
+Corte:
+  1. Caso alvo tenha proteção contra corte, o que restar desse dano é convertido em dano concussivo.
+  2. Caso penetração do dano cortante seja maior do que proteção contra corte de traje, afaste este, e aplica dano inteiro a alvo, enquanto cortante.
+
+Fogo:
+  1. Teto do dano igual a um oitavo da vida do alvo por segmento, arredondado para cima. Se dano exceder teto, o valor excedente passa para segmento seguinte.  O dano do primeiro segmento é executado por completo. O dos demais é gradualmente reduzido em 20% para cada novo segmento por que persistir, até se fixar em um percentual de redução máxima igual à agilidade atual da carta vezes 10. Cartas atingidas por esse dano não podem executar ações durante segmentos em que dano estiver vigente, e: caso o dano tenha excedido 1 segmento, perdem toda sua agilidade e tornam-se ocupadas; caso dano tenha se contido a 1 segmento.
+
+Choque:
+  1. Caso dano seja igual ou superior a um quinto da vida de alvo – arredondada para cima –, este é atordoado.
+
+Mana:
+  1. Sem efeitos especiais.
+
+Éter:
+  1. Apenas aplica seu dano caso por meio dele vida de alvo chegue a zero.

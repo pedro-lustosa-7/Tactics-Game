@@ -30,6 +30,8 @@ Object.defineProperties( Gambeson, {
       garment.content.stats.effectivity.current = {
         // Cobertura
         coverage: 6,
+        // Condutividade
+        conductivity: 0,
         // Resistências
         resistances: {
           // Físicas

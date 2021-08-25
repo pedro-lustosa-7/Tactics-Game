@@ -30,12 +30,14 @@ Object.defineProperties( ChainMail, {
       garment.content.stats.effectivity.current = {
         // Cobertura
         coverage: 6,
+        // Condutividade
+        conductivity: 2,
         // Resistências
         resistances: {
           // Físicas
           concussion: 0, pierce: 2, slash: 4,
           // Energéticas
-          fire: 0, shock: 0, mana: 0,
+          fire: 0, shock: 1, mana: 0,
           // Astrais
           ether: 0
         }

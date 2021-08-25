@@ -11,6 +11,8 @@ export const Garment = function ( config ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
+    m.oAssert( stats.effectivity.current.coverage >= 1 && stats.effectivity.current.coverage <= 10 );
+    m.oAssert( stats.effectivity.current.conductivity >= -1 && stats.effectivity.current.conductivity <= 2 );
   }
 
   // Atribuição de propriedades pré-superconstrutor

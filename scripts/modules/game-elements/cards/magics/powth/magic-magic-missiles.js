@@ -81,7 +81,7 @@ Object.defineProperties( MagicMagicMissiles, {
 
       /// Descrição
       effects.description =
-        'Para cada mana tributado, gera 1 ataque de 1 ponto e 3 pontos de dano mânico.\n\n' +
+        'Para cada mana tributado, gera 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
         'Dono, então, dispara cada ataque contra um alvo, que pode ser ilimitadamente escolhido.';
     }
   }

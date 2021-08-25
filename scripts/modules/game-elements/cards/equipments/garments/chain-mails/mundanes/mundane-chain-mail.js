@@ -49,7 +49,7 @@ Object.defineProperties( MundaneChainMail, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Cotas de malhas são compostas por argolas metálicas entrelaçadas. Seu portador adquire boa proteção contra cortes, mas ainda é vulnerável a concussões.';
+      content.epigraph = 'Cotas de malhas são compostas por argolas metálicas entrelaçadas. Elas impedem cortes de atingirem seu portador, mas não o protegem contra concussões.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

@@ -320,6 +320,10 @@ export { MagicMagicMissiles } from './modules/game-elements/cards/magics/powth/m
 export { MagicArcaneArmor } from './modules/game-elements/cards/magics/powth/magic-arcane-armor.js';
 export { MagicManaDisruption } from './modules/game-elements/cards/magics/powth/magic-mana-disruption.js';
 export { MagicEnergyWall } from './modules/game-elements/cards/magics/powth/magic-energy-wall.js';
+export { MagicVoltaicOutburst } from './modules/game-elements/cards/magics/powth/magic-voltaic-outburst.js';
+export { MagicChargedAura } from './modules/game-elements/cards/magics/powth/magic-charged-aura.js';
+export { MagicThunderStrike } from './modules/game-elements/cards/magics/powth/magic-thunder-strike.js';
+export { MagicThunderstorm } from './modules/game-elements/cards/magics/powth/magic-thunderstorm.js';
 
 ////// Voth
 export { Voth } from './modules/game-elements/cards/magics/voth/voth.js';

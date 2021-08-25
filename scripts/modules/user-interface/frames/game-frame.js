@@ -1091,24 +1091,28 @@ Object.defineProperties( GameFrame, {
         function buildGarmentStats() {
           // Identificadores
           var cardEffectivity = sourceCard.content.stats.effectivity,
-              [ cardCoverage, cardResistances ] = [ cardEffectivity.current.coverage, cardEffectivity.current.resistances ],
+              cardResistances = cardEffectivity.current.resistances,
               cardStatsSections = displayCard.info.cardStats.sections;
 
-          // Cobertura
+          // Cobertura & Condutividade
+          for( let stat of [ 'coverage', 'conductivity' ] ) {
+            // Identificadores
+            let [ currentStat, baseStat ] = [ cardEffectivity.current[ stat ], cardEffectivity.base[ stat ] ];
 
-          /// Montagem da seção renderizável
-          cardStatsSections.coverage = displayCard.info.cardStats.addChild( buildSingleComponentSection( {
-            caption: m.displayTexts.getStat( 'coverage' ) + ':',
-            text: {
-              value: cardCoverage.toString(),
-              hoverText: cardCoverage != cardEffectivity.base.coverage ? 'Base: ' + cardEffectivity.base.coverage.toString() : ''
-            }
-          } ) );
+            // Montagem da seção renderizável
+            cardStatsSections[ stat ] = displayCard.info.cardStats.addChild( buildSingleComponentSection( {
+              caption: m.displayTexts.getStat( stat ) + ':',
+              text: {
+                value: currentStat.toString(),
+                hoverText: currentStat != baseStat ? 'Base: ' + baseStat.toString() : ''
+              }
+            } ) );
 
-          /// Ajuste de cor do texto
-          if( cardStatsSections.coverage.text > cardEffectivity.base.coverage ) cardStatsSections.coverage.text.tint = m.data.colors.green
+            // Ajuste de cor do texto
+            if( cardStatsSections[ stat ].text > baseStat ) cardStatsSections[ stat ].text.tint = m.data.colors.green
 
-          else if( cardStatsSections.coverage.text < cardEffectivity.base.coverage ) cardStatsSections.coverage.text.tint = m.data.colors.red;
+            else if( cardStatsSections[ stat ].text < baseStat ) cardStatsSections[ stat ].text.tint = m.data.colors.red;
+          }
 
           // Resistências
 

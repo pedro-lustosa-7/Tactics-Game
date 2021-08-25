@@ -98,10 +98,12 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Alcances' : 'Alcance';
         case 'coverage':
           return config?.plural ? 'Coberturas' : 'Cobertura';
-        case 'manaCost':
-          return config?.plural ? 'Custos de mana' : 'Custo de mana';
+        case 'conductivity':
+          return config?.plural ? 'Condutividades' : 'Condutividade';
         case 'flowCost':
           return config?.plural ? 'Custos de fluxo' : 'Custo de fluxo';
+        case 'manaCost':
+          return config?.plural ? 'Custos de mana' : 'Custo de mana';
         case 'potency':
           return config?.plural ? 'Potências' : 'Potência';
         default:
