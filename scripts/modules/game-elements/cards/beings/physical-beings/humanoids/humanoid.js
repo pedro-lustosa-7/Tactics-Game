@@ -1,0 +1,354 @@
+// Módulos
+import * as m from '../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const Humanoid = function ( config ) {
+  // Identificadores
+  var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
+
+  // Validação
+  if( m.app.isInDevelopment ) {
+    m.oAssert( [ 'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre' ].includes( typeset.race ) );
+    m.oAssert( [ 'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master' ].includes( typeset.experience.status ) );
+    m.oAssert( [
+      'civilian', 'maceman', 'swordman', 'axeman', 'spearman', 'slinger', 'bowman', 'crossbowman', 'theurgist', 'warlock', 'wizard', 'sorcerer'
+    ].includes( typeset.role.name ) );
+  }
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Conteúdo
+
+  //// Tipagem
+  typeset: {
+    let role = typeset.role;
+
+    // Raridade
+    typeset.rarity = ( function () {
+      switch( typeset.experience.level ) {
+        case 0:
+        case 1:
+          return 'common';
+        case 2:
+          return 'uncommon';
+        case 3:
+          return 'rare';
+        case 4:
+          return 'unique';
+      }
+    } )();
+
+    // Tipo de atuação
+    role.type = ( function () {
+      switch( role.name ) {
+        case 'civilian':
+        case 'maceman':
+        case 'swordman':
+        case 'axeman':
+        case 'spearman':
+          return 'melee';
+        case 'slinger':
+        case 'bowman':
+        case 'crossbowman':
+          return 'ranged';
+        case 'theurgist':
+        case 'warlock':
+        case 'wizard':
+        case 'sorcerer':
+          return 'magical';
+      }
+    } )();
+  }
+
+  //// Estatísticas
+  stats: {
+    let [ roleType, combativeness ] = [ typeset.role.type, stats.combativeness ];
+
+    // Atributos
+    switch( typeset.experience.level ) {
+      case 0:
+        for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 2, attribute );
+        break;
+      case 1:
+        if( roleType == 'melee' ) {
+          for( let attribute of [ 'initiative', 'will' ] ) attributes.decrease( 2, attribute );
+        }
+        else if( roleType == 'ranged' ) {
+          for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.decrease( 1, attribute );
+        }
+        else if( roleType == 'magical' ) {
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( 2, attribute );
+        }
+        break;
+      case 2:
+        if( roleType == 'melee' ) {
+          attributes.increase( 1, 'health' );
+          attributes.decrease( 1, 'initiative' );
+        }
+        else if( roleType == 'magical' ) {
+          attributes.decrease( 1, 'health' );
+          attributes.increase( 1, 'initiative' );
+        }
+        break;
+      case 3:
+        if( roleType == 'melee' ) {
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 1, attribute );
+          attributes.decrease( 1, 'will' );
+        }
+        else if( roleType == 'ranged' ) {
+          attributes.increase( 1, 'initiative' );
+        }
+        else if( roleType == 'magical' ) {
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.decrease( 1, attribute );
+          attributes.increase( 2, 'initiative' );
+          attributes.increase( 1, 'will' );
+        }
+        break;
+      case 4:
+        if( roleType == 'melee' ) {
+          for( let attribute of [ 'health', 'stamina', 'agility' ] ) attributes.increase( 2, attribute );
+        }
+        else if( roleType == 'ranged' ) {
+          for( let attribute of [ 'health', 'initiative', 'stamina', 'agility', 'will' ] ) attributes.increase( 1, attribute );
+        }
+        else if( roleType == 'magical' ) {
+          for( let attribute of [ 'initiative', 'will' ] ) attributes.increase( 2, attribute );
+        }
+        break;
+      default:
+        throw new Error( 'Invalid value for content.typeset.experience.level' );
+    }
+
+    // Combatividade
+
+    /// De lutador
+    Object.oAssign( combativeness.fighting, m.fighting );
+
+    /// De canalizador
+    if( combativeness.channeling ) {
+      // Habilidades de canalização
+      Object.oAssign( combativeness.channeling, m.channeling );
+
+      // Carta detentora do mana
+      combativeness.channeling.mana.source = this;
+
+      // Capacidade de canalizar
+      Object.oAssign( this, m.channable );
+    }
+  }
+
+  // Superconstrutor
+  m.PhysicalBeing.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( Humanoid, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( humanoid ) {
+      // Chama 'init' ascendente
+      m.PhysicalBeing.init( humanoid );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( humanoid instanceof Humanoid );
+
+      // Atribuição de propriedades iniciais
+
+      /// Indica se ente é biótico
+      humanoid.isBiotic = true;
+
+      /// Mãos
+      humanoid.hands = {};
+
+      /// Contagem de peso
+      humanoid.weightScore = 0;
+
+      /// Trajes
+      humanoid.garments = {};
+
+      // Atribuição de propriedades de 'maxAttachments'
+      let maxAttachments = humanoid.maxAttachments;
+
+      /// Armas
+      maxAttachments.weapon = 3;
+
+      /// Trajes
+      maxAttachments.garment = 2;
+
+      /// Apetrechos
+      maxAttachments.implement = 2;
+
+      /// Magias
+      maxAttachments.magic = 3;
+
+      // Atribuição de propriedades de 'hands'
+      let hands = humanoid.hands;
+
+      /// Totais
+      hands.total = 2;
+
+      /// Disponíveis
+      hands.available = hands.total;
+
+      /// Coloca equipamento em mãos
+      hands.put = function ( equipment, rank ) {
+        // Identificadores
+        var [ humanoidEffectivity, equipmentEffectivity ] = [ humanoid.content.stats.effectivity, equipment.content.stats.effectivity?.current ],
+            wielding = equipment.content.typeset.wielding,
+            modifierWielding = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( humanoid.activity == 'active' );
+          m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
+          m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
+        }
+
+        // Não coloca equipamento em mãos caso ele já esteja lá
+        if( [ humanoidEffectivity.primary.source, humanoidEffectivity.secondary.source ].includes( equipment ) ) return false;
+
+        // Libera mãos para uso do equipamento
+        humanoidEffectivity[ rank ].source?.disuse();
+        if( this.available - modifierWielding < 0 ) humanoidEffectivity.primary.source.disuse();
+
+        // Ajustes para armas
+        if( equipment instanceof m.Weapon ) {
+          // Reajusta efetividade alvo para primária caso não exista nenhum equipamento lá
+          if( !humanoidEffectivity.primary.source ) rank = 'primary';
+
+          // Reajusta posição de arma ainda usada por humanoide para que ela não seja sobrescrita pela nova
+          if( rank == 'primary' && humanoidEffectivity.primary.source ) humanoidEffectivity.secondary = humanoidEffectivity.primary;
+        }
+
+        // Adiciona equipamento à efetividade de humanoide
+        humanoidEffectivity[ rank ] = Object.assign( {}, equipmentEffectivity ?? {} );
+        humanoidEffectivity[ rank ].source = equipment;
+
+        // Ajuste da efetividade natural de humanoide
+
+        /// Para armas, define-a como sua secundária, caso esta não exista
+        if( equipment instanceof m.Weapon && !humanoidEffectivity.secondary.source )
+          humanoidEffectivity.secondary = Object.assign( {}, humanoidEffectivity.natural.current )
+
+        /// Para apetrechos, define-a como sua primária, caso esta não exista
+        else if( equipment instanceof m.Implement && !humanoidEffectivity.primary.source )
+          humanoidEffectivity.primary = Object.assign( {}, humanoidEffectivity.natural.current );
+
+        // Atualiza mãos disponíveis de humanoide
+        this.available -= modifierWielding;
+
+        // Retorna equipamento
+        return equipment;
+      }
+
+      /// Remove equipamento de mãos
+      hands.release = function ( equipment ) {
+        // Identificadores
+        var effectivity = humanoid.content.stats.effectivity,
+            wielding = equipment.content.typeset.wielding,
+            modifierWielding = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
+            rank = Object.keys( effectivity ).find( rank => effectivity[ rank ].source == equipment );
+
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
+
+        // Remove equipamento de efetividade de humanoide, ou encerra função caso ele não esteja em uso
+        switch( rank ) {
+          case 'primary':
+            if( effectivity.secondary.source?.content.typeset.equipage == 'implement' ) {
+              effectivity.primary = Object.assign( {}, effectivity.natural.current );
+            } else {
+              effectivity.primary = effectivity.secondary;
+              effectivity.secondary = effectivity.primary.source ? Object.assign( {}, effectivity.natural.current ) : {};
+            }
+            break;
+          case 'secondary':
+            effectivity.secondary = effectivity.primary.source ? Object.assign( {}, effectivity.natural.current ) : {};
+            break;
+          default:
+            return false;
+        }
+
+        // Atualiza mãos disponíveis de humanoide
+        this.available += modifierWielding;
+
+        // Retorna equipamento
+        return equipment;
+      }
+
+      // Atribuição de propriedades de 'garments'
+      let garments = humanoid.garments;
+
+      /// Traje primário
+      garments.primary = {};
+
+      /// Traje secundário
+      garments.secondary = {};
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = humanoid.content.typeset;
+
+      /// Atuação
+      typeset.role = {};
+
+      /// Experiência
+      typeset.experience = {};
+
+      // Atribuição de propriedades de 'content.typeset.role'
+      let role = typeset.role;
+
+      /// Nome
+      role.name = '';
+
+      /// Tipo
+      role.type = '';
+
+      // Atribuição de propriedades de 'content.typeset.experience'
+      let experience = typeset.experience;
+
+      /// Posição
+      experience.status = '';
+
+      /// Nível
+      experience.level = 0;
+
+      // Atribuição de propriedades de 'content.stats.attributes.current'
+      let currentAttributes = humanoid.content.stats.attributes.current;
+
+      /// Vida
+      currentAttributes.health = 0;
+
+      /// Iniciativa
+      currentAttributes.initiative = 0;
+
+      /// Vigor
+      currentAttributes.stamina = 0;
+
+      /// Agilidade
+      currentAttributes.agility = 0;
+
+      /// Vontade
+      currentAttributes.will = 0;
+
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = humanoid.content.stats.combativeness;
+
+      /// Habilidade de luta
+      combativeness.fighting = {};
+
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      let currentNaturalEffectivity = humanoid.content.stats.effectivity.natural.current;
+
+      /// Condutividade
+      currentNaturalEffectivity.conductivity = 1;
+    }
+  }
+} );
+
+/// Propriedades do protótipo
+Humanoid.prototype = Object.create( m.PhysicalBeing.prototype, {
+  // Construtor
+  constructor: { value: Humanoid }
+} );

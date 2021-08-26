@@ -31,12 +31,12 @@ Object.defineProperties( ChainMail, {
         // Cobertura
         coverage: 6,
         // Condutividade
-        conductivity: 2,
+        conductivity: 3,
         // Resistências
         resistances: {
           // Físicas
           concussion: 0, pierce: 2, slash: 4,
-          // Energéticas
+          // Elementais
           fire: 0, shock: 1, mana: 0,
           // Astrais
           ether: 0

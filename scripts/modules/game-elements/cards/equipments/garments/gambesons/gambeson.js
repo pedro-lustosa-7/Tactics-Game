@@ -31,12 +31,12 @@ Object.defineProperties( Gambeson, {
         // Cobertura
         coverage: 6,
         // Condutividade
-        conductivity: 0,
+        conductivity: 1,
         // Resistências
         resistances: {
           // Físicas
           concussion: 3, pierce: 1, slash: 2,
-          // Energéticas
+          // Elementais
           fire: 0, shock: 0, mana: 0,
           // Astrais
           ether: 0

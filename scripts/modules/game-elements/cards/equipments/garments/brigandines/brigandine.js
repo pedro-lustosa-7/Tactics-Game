@@ -31,12 +31,12 @@ Object.defineProperties( Brigandine, {
         // Cobertura
         coverage: 4,
         // Condutividade
-        conductivity: 1,
+        conductivity: 2,
         // Resistências
         resistances: {
           // Físicas
           concussion: 2, pierce: 4, slash: 5,
-          // Energéticas
+          // Elementais
           fire: 0, shock: 0, mana: 0,
           // Astrais
           ether: 0

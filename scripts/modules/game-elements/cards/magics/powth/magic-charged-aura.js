@@ -44,7 +44,7 @@ Object.defineProperties( MagicChargedAura, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Humanoid;
+      typeset.attachability = m.PhysicalBeing;
 
       /// Raridade
       typeset.rarity = 'common';

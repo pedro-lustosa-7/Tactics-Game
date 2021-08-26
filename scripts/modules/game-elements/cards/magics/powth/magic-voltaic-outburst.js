@@ -44,7 +44,7 @@ Object.defineProperties( MagicVoltaicOutburst, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Humanoid;
+      typeset.attachability = m.PhysicalBeing;
 
       /// Raridade
       typeset.rarity = 'common';
@@ -90,9 +90,9 @@ Object.defineProperties( MagicVoltaicOutburst, {
 
       /// Descrição
       effects.description =
-        'Alvo deve compartilhar sua casa com ao menos 1 ocupante, e ambos devem ter condutividade não negativa.\n\n' +
+        'Alvo deve compartilhar sua casa com ao menos 1 ocupante, e ambos devem ter condutividade.\n\n' +
         'Ao ser usada, gera 1 ataque de 10 pontos e 1 ponto de dano de choque. Cada sustentação adiciona ao ataque 1 ponto de dano.\n\n' +
-        'Ao ser desusada, se esta magia foi completada o ataque mira todos na casa de alvo com condutividade não negativa.';
+        'Ao ser desusada, se esta magia foi completada o ataque mira todos na casa de alvo com condutividade.';
     }
   }
 } );

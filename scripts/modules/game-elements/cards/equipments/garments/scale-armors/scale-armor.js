@@ -31,12 +31,12 @@ Object.defineProperties( ScaleArmor, {
         // Cobertura
         coverage: 5,
         // Condutividade
-        conductivity: 1,
+        conductivity: 2,
         // Resistências
         resistances: {
           // Físicas
           concussion: 1, pierce: 3, slash: 4,
-          // Energéticas
+          // Elementais
           fire: 0, shock: 0, mana: 0,
           // Astrais
           ether: 0

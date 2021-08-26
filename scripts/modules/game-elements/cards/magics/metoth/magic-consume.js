@@ -44,7 +44,7 @@ Object.defineProperties( MagicConsume, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Being;
+      typeset.attachability = m.AstralBeing;
 
       /// Raridade
       typeset.rarity = 'uncommon';

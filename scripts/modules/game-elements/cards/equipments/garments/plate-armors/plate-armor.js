@@ -31,12 +31,12 @@ Object.defineProperties( PlateArmor, {
         // Cobertura
         coverage: 8,
         // Condutividade
-        conductivity: 2,
+        conductivity: 3,
         // Resistências
         resistances: {
           // Físicas
           concussion: 2, pierce: 5, slash: 6,
-          // Energéticas
+          // Elementais
           fire: 0, shock: 2, mana: 0,
           // Astrais
           ether: 0

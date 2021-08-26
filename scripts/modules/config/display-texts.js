@@ -142,6 +142,10 @@ Object.defineProperties( displayTexts, {
           return 'Invinculável';
         case 'Being':
           return config?.plural ? 'Entes' : 'Ente';
+        case 'PhysicalBeing':
+          return config?.plural ? 'Entes Físicos' : 'Ente Físico';
+        case 'AstralBeing':
+          return config?.plural ? 'Entes Astrais' : 'Ente Astral';
         case 'Humanoid':
           return config?.plural ? 'Humanoides' : 'Humanoide';
         case 'Equipment':

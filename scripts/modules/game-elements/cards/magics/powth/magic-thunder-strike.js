@@ -78,9 +78,9 @@ Object.defineProperties( MagicThunderStrike, {
 
       /// Descrição
       effects.description =
-        '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo, se com condutividade não negativa.\n\n' +
+        '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo, se ele tiver condutividade.\n\n' +
         'Se lá houver mais ocupantes, o ataque mira o com maior condutividade ou, dentre estes, o primeiro a ter ocupado alvo.\n\n' +
-        'Caso o alvo do ataque tenha condutividade 0, seu jogador pode pagar 1 ponto de destino incontestável para negá-lo.';
+        'Caso o alvo do ataque tenha condutividade 1, seu jogador pode pagar 1 ponto de destino incontestável para negá-lo.';
     }
   }
 } );

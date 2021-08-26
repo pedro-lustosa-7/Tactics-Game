@@ -12,7 +12,7 @@ export const Garment = function ( config ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
     m.oAssert( stats.effectivity.current.coverage >= 1 && stats.effectivity.current.coverage <= 10 );
-    m.oAssert( stats.effectivity.current.conductivity >= -1 && stats.effectivity.current.conductivity <= 2 );
+    m.oAssert( stats.effectivity.current.conductivity >= 0 && stats.effectivity.current.conductivity <= 3 );
   }
 
   // Atribuição de propriedades pré-superconstrutor

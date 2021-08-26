@@ -41,7 +41,7 @@ Object.defineProperties( attachable, {
         if( attachment instanceof m.Card ) m.oAssert( this instanceof attachment.content.typeset.attachability );
 
         // Caso vinculado seja uma jogada
-        else {
+        else if( attachment instanceof m.FlowMove ) {
           m.oAssert( attachmentType == 'external' );
           m.oAssert( this instanceof m.Being );
         }

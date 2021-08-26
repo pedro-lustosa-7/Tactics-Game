@@ -11,10 +11,8 @@ export const Being = function ( config ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( typeset.attachability );
-    m.oAssert( [
-      'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre', 'beast', 'construct', 'undead', 'elemental', 'spirit', 'demon', 'angel', 'tulpa'
-    ].includes( typeset.race ) );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
+    m.oAssert( stats.effectivity.natural.current.conductivity >= 0 && stats.effectivity.natural.current.conductivity <= 3 );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -27,39 +25,11 @@ export const Being = function ( config ) {
   //// Tipagem
 
   ///// Raridade
-  typeset.rarity = ( function () {
-    // Para comandantes
-    if( stats.command ) return 'unique';
-
-    // Para criaturas astrais
-    if( typeset.environment == 'astral' )
-      switch( typeset.race ) {
-        case 'tulpa':
-          return 'common';
-        case 'spirit':
-          return 'uncommon';
-        case 'demon':
-          return 'rare';
-        case 'angel':
-          return 'unique';
-      }
-
-    // Para humanoides
-    if( this instanceof m.Humanoid )
-      switch( typeset.experience.level ) {
-        case 1:
-          return 'common';
-        case 2:
-          return 'uncommon';
-        case 3:
-          return 'rare';
-        case 4:
-          return 'unique';
-      }
-  } ).call( this );
+  if( stats.command ) typeset.rarity = 'unique';
 
   //// Estatísticas
-  { let effectivity = stats.effectivity;
+  stats: {
+    let effectivity = stats.effectivity;
 
     // Comando
     if( stats.command ) Object.oAssign( stats.command, m.command );
@@ -91,7 +61,7 @@ Object.defineProperties( Being, {
       // Atribuição de propriedades iniciais
 
       /// Indica se ente é biótico
-      being.isBiotic = being instanceof m.Humanoid;
+      being.isBiotic = false;
 
       /// Ativa ente
       being.activate = function ( slotName ) {
@@ -169,11 +139,8 @@ Object.defineProperties( Being, {
       /// Raça
       typeset.race = '';
 
-      /// Tamanho
-      typeset.size = null;
-
       /// Ambiente
-      typeset.environment = 'physical';
+      typeset.environment = '';
 
       // Atribuição de propriedades de 'content.stats'
       let stats = being.content.stats;
@@ -194,7 +161,7 @@ Object.defineProperties( Being, {
       stats.attributes.source = being;
 
       // Atribuição de propriedades de 'content.stats.effectivity'
-      let effectivity = stats.effectivity;
+      let effectivity = being.content.stats.effectivity;
 
       /// Primária
       effectivity.primary = {};
@@ -206,13 +173,35 @@ Object.defineProperties( Being, {
       effectivity.natural = {};
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural'
-      let natural = effectivity.natural;
+      let naturalEffectivity = effectivity.natural;
 
       /// Original
-      natural.base = {};
+      naturalEffectivity.base = {};
 
       /// Atual
-      natural.current = {};
+      naturalEffectivity.current = {};
+
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      let currentNaturalEffectivity = naturalEffectivity.current;
+
+      /// Ataques
+      currentNaturalEffectivity.attacks = [];
+
+      /// Defesas
+      currentNaturalEffectivity.defenses = [];
+
+      /// Condutividade
+      currentNaturalEffectivity.conductivity = 0;
+
+      /// Resistências
+      currentNaturalEffectivity.resistances = {
+        // Físicas
+        concussion: 0, pierce: 0, slash: 0,
+        // Elementais
+        fire: 0, shock: 0, mana: 0,
+        // Astrais
+        ether: 0
+      };
     }
   }
 } );
