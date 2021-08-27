@@ -37,7 +37,7 @@ Object.defineProperties( PlateArmor, {
           // Físicas
           concussion: 2, pierce: 5, slash: 6,
           // Elementais
-          fire: 0, shock: 2, mana: 0,
+          fire: 2, shock: 2, mana: 0,
           // Astrais
           ether: 0
         }

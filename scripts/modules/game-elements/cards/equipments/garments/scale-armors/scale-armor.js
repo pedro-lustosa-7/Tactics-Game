@@ -37,7 +37,7 @@ Object.defineProperties( ScaleArmor, {
           // Físicas
           concussion: 1, pierce: 3, slash: 4,
           // Elementais
-          fire: 0, shock: 0, mana: 0,
+          fire: 1, shock: 0, mana: 0,
           // Astrais
           ether: 0
         }

@@ -78,7 +78,7 @@ Object.defineProperties( MagicArcaneArmor, {
 
       /// Descrição
       effects.description =
-        'Concede a alvo 4 pontos de resistência contra mana e contra éter.\n\n' +
+        'Concede a alvo 4 pontos de resistência contra mana.\n\n' +
         'Esta magia persiste por n turnos, sendo n sua potência base.';
     }
   }

@@ -28,6 +28,9 @@ Object.defineProperties( MagicThunderStrike, {
       /// Nome
       magic.name = 'magic-thunder-strike';
 
+      /// Indica se magia é disparada
+      magic.isShot = true;
+
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 
