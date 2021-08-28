@@ -452,9 +452,25 @@ Object.defineProperties( GameFrame, {
             // Contagem de peso
             sectionRows[1].weightScoreSection = buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'weightScore' ) + ':',
-              text: { value: sourceCard.weightScore.toString() }
+              text: {
+                value: sourceCard.weightScore.current.toString(),
+                hoverText:
+                  Object.values( sourceCard.attachments ).flat().reduce( function( accumulator, current ) {
+                    // Validação
+                    if( !( current instanceof m.Equipment ) ) return accumulator += '';
+
+                    // Identificadores
+                    var weightModifier = m.Equipment.getWeightScoreModifier( current );
+
+                    // Retorna modificador da contagem de peso do equipamento
+                    return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.title }\n`: '';
+                  }, '' )
+              }
             } )
           );
+
+          // Ajuste de cor do texto da contagem de peso
+          if( sectionRows[1].weightScoreSection.text.text >= sourceCard.weightScore.max ) sectionRows[1].weightScoreSection.text.tint = m.data.colors.red;
 
           // Terceira fileira
           sectionRows[2].addChild(
@@ -490,7 +506,11 @@ Object.defineProperties( GameFrame, {
             // Raridade
             sectionRows[3].raritySection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-              text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
+              text: {
+                value: m.displayTexts.getRarity( cardTypeset.rarity ),
+                hoverText: m.Card.getRarityModifier( sourceCard ) == 1 ?
+                  'Somente 1 carta no conjunto de baralhos.' : `Até ${ m.Card.getRarityModifier( sourceCard ) } cartas no conjunto de baralhos.`
+              }
             } )
           );
 
@@ -551,7 +571,11 @@ Object.defineProperties( GameFrame, {
             // Raridade
             sectionRows[2].raritySection = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-              text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
+              text: {
+                value: m.displayTexts.getRarity( cardTypeset.rarity ),
+                hoverText: m.Card.getRarityModifier( sourceCard ) == 1 ?
+                  'Somente 1 carta no conjunto de baralhos.' : `Até ${ m.Card.getRarityModifier( sourceCard ) } cartas no conjunto de baralhos.`
+              }
             } )
           );
 
@@ -776,7 +800,11 @@ Object.defineProperties( GameFrame, {
               // Raridade
               sectionRows[3].raritySection = buildSingleComponentSection( {
                 caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-                text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
+                text: {
+                  value: m.displayTexts.getRarity( cardTypeset.rarity ),
+                  hoverText: m.Card.getRarityModifier( sourceCard ) == 1 ?
+                    'Somente 1 carta no conjunto de baralhos.' : `Até ${ m.Card.getRarityModifier( sourceCard ) } cartas no conjunto de baralhos.`
+                }
               } )
           );
 
@@ -1760,8 +1788,28 @@ Object.defineProperties( GameFrame, {
         // Para equipamentos vinculados
         else if( eventType.startsWith( 'equipment-' ) ) {
           // Atualiza pontuação de peso, se aplicável
-          if( sourceCard.weightScore )
-            cardData.sections.rows.find( row => row.weightScoreSection ).weightScoreSection.text.text = sourceCard.weightScore.toString();
+          if( sourceCard.weightScore ) {
+            // Identificadores
+            let weightScoreSection = cardData.sections.rows.find( row => row.weightScoreSection ).weightScoreSection;
+
+            // Atualiza valor do texto
+            weightScoreSection.text.text = sourceCard.weightScore.current.toString();
+
+            // Atualiza texto suspenso
+            weightScoreSection.text.hoverText = Object.values( sourceCard.attachments ).flat().reduce( function( accumulator, current ) {
+              // Validação
+              if( !( current instanceof m.Equipment ) ) return accumulator += '';
+
+              // Identificadores
+              var weightModifier = m.Equipment.getWeightScoreModifier( current );
+
+              // Retorna modificador da contagem de peso do equipamento
+              return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.title }\n`: '';
+            }, '' );
+
+            // Atualiza cor do texto
+            weightScoreSection.text.tint = weightScoreSection.text.text >= sourceCard.weightScore.max ? m.data.colors.red : m.data.colors.white;
+          }
         }
 
         // Para os demais dados e estatísticas

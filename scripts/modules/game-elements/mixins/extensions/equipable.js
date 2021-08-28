@@ -13,7 +13,7 @@ Object.defineProperties( equipable, {
     value: function ( equipment, attachmentType = 'embedded' ) {
       // Identificadores
       var [ equipmentSize, equipmentWeight ] = [ equipment.content.typeset.size, equipment.content.typeset.weight ],
-          modifierWeight = getModifierWeight( equipmentWeight );
+          weightModifier = m.Equipment.getWeightScoreModifier( equipment );
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -38,7 +38,7 @@ Object.defineProperties( equipable, {
       if( equipmentSize && this.content.typeset.size != equipmentSize ) return false;
 
       // Apenas equipa vinculante se sua contagem de peso permitir
-      if( 'weightScore' in this && this.weightScore + modifierWeight > 5 ) return false;
+      if( this.weightScore && this.weightScore.current + weightModifier > this.weightScore.max ) return false;
 
       // Validação segundo equipagem
       equipageValidation: {
@@ -74,7 +74,7 @@ Object.defineProperties( equipable, {
       this.attach( equipment, attachmentType );
 
       // Se aplicável, adiciona peso do equipamento à contagem de peso de seu vinculante
-      if( 'weightScore' in this ) this.weightScore += modifierWeight;
+      if( this.weightScore ) this.weightScore.current += weightModifier;
 
       // Para caso equipamento seja um vinculado embutido
       if( attachmentType == 'embedded' ) {
@@ -116,7 +116,7 @@ Object.defineProperties( equipable, {
       this.detach( equipment );
 
       // Se aplicável, retira peso do equipamento da contagem de peso de seu vinculante
-      if( 'weightScore' in this ) this.weightScore -= getModifierWeight( equipment.content.typeset.weight );
+      if( this.weightScore ) this.weightScore.current -= m.Equipment.getWeightScoreModifier( equipment );
 
       // Sinaliza mudança de equipamento
       m.events.cardChange.equipmentOut.emit( this, equipment );
@@ -130,17 +130,3 @@ Object.defineProperties( equipable, {
     writable: true, enumerable: true
   }
 } );
-
-// Retorna modificador de peso passado
-function getModifierWeight( weight ) {
-  switch( weight ) {
-    case 'light':
-      return 0;
-    case 'medium':
-      return 1;
-    case 'heavy':
-      return 2;
-    default:
-      return null;
-  }
-}

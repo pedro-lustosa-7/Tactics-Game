@@ -21,12 +21,12 @@ export const Garment = function ( config ) {
 
   //// Estatísticas
   { let resistances = stats.effectivity.current.resistances,
-        modifierSize = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
+        sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
     // Efetividade
 
     /// Resistências
-    for( let resistance in resistances ) resistances[resistance] *= modifierSize;
+    for( let resistance in resistances ) resistances[resistance] *= sizeModifier;
   }
 
   // Superconstrutor

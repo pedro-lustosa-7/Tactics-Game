@@ -163,7 +163,7 @@ Object.defineProperties( Humanoid, {
       humanoid.hands = {};
 
       /// Contagem de peso
-      humanoid.weightScore = 0;
+      humanoid.weightScore = {};
 
       /// Trajes
       humanoid.garments = {};
@@ -197,7 +197,7 @@ Object.defineProperties( Humanoid, {
         // Identificadores
         var [ humanoidEffectivity, equipmentEffectivity ] = [ humanoid.content.stats.effectivity, equipment.content.stats.effectivity?.current ],
             wielding = equipment.content.typeset.wielding,
-            modifierWielding = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
+            wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
 
         // Validação
         if( m.app.isInDevelopment ) {
@@ -211,7 +211,7 @@ Object.defineProperties( Humanoid, {
 
         // Libera mãos para uso do equipamento
         humanoidEffectivity[ rank ].source?.disuse();
-        if( this.available - modifierWielding < 0 ) humanoidEffectivity.primary.source.disuse();
+        if( this.available - wieldingModifier < 0 ) humanoidEffectivity.primary.source.disuse();
 
         // Ajustes para armas
         if( equipment instanceof m.Weapon ) {
@@ -237,7 +237,7 @@ Object.defineProperties( Humanoid, {
           humanoidEffectivity.primary = Object.assign( {}, humanoidEffectivity.natural.current );
 
         // Atualiza mãos disponíveis de humanoide
-        this.available -= modifierWielding;
+        this.available -= wieldingModifier;
 
         // Retorna equipamento
         return equipment;
@@ -248,7 +248,7 @@ Object.defineProperties( Humanoid, {
         // Identificadores
         var effectivity = humanoid.content.stats.effectivity,
             wielding = equipment.content.typeset.wielding,
-            modifierWielding = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
+            wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
             rank = Object.keys( effectivity ).find( rank => effectivity[ rank ].source == equipment );
 
         // Validação
@@ -272,11 +272,20 @@ Object.defineProperties( Humanoid, {
         }
 
         // Atualiza mãos disponíveis de humanoide
-        this.available += modifierWielding;
+        this.available += wieldingModifier;
 
         // Retorna equipamento
         return equipment;
       }
+
+      // Atribuição de propriedades de 'weightScore'
+      let weightScore = humanoid.weightScore;
+
+      /// Contagem atual
+      weightScore.current = 0;
+
+      /// Contagem máxima
+      weightScore.max = 5;
 
       // Atribuição de propriedades de 'garments'
       let garments = humanoid.garments;

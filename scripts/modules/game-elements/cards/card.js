@@ -348,6 +348,27 @@ Object.defineProperties( Card, {
       /// Descrição
       effects.description = '';
     }
+  },
+  // Retorna limite de cartas iguais permitidas no conjunto de baralhos de um jogador
+  getRarityModifier: {
+    value: function ( card ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( card instanceof Card );
+
+      // Identificação do modificador de raridade
+      switch( card.content.typeset.rarity ) {
+        case 'common':
+          return 4;
+        case 'uncommon':
+          return 3;
+        case 'rare':
+          return 2;
+        case 'unique':
+          return 1;
+        default:
+          return null;
+      }
+    }
   }
 } );
 

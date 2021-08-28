@@ -285,7 +285,7 @@ Object.defineProperties( Deck, {
           for( let card of cardsToValidate ) {
             // Define dados de carta atual, caso isso ainda não tenha sido feito
             cardsAmount[ card.name ] ??= {
-              amount: 0, max: getModifierRarity( card )
+              amount: 0, max: m.Card.getRarityModifier( card )
             };
 
             // Incrementa quantidade da carta alvo no baralho, e, caso ela tenha ultrapassado seu máximo permitido, invalida baralho
@@ -294,20 +294,6 @@ Object.defineProperties( Deck, {
 
           // Sinaliza que validação foi concluída com sucesso
           return true;
-
-          // Retorna quantidade máxima permitida de cartas iguais da carta alvo, segundo sua raridade
-          function getModifierRarity( card ) {
-            switch( card.content.typeset.rarity ) {
-              case 'common':
-                return 4;
-              case 'uncommon':
-                return 3;
-              case 'rare':
-                return 2;
-              case 'unique':
-                return 1;
-            }
-          }
         }
 
         // Valida comando de comandantes

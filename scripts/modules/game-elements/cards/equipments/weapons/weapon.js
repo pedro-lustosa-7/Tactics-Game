@@ -49,11 +49,11 @@ export const Weapon = function ( config ) {
 
   //// Estatísticas
   { let [ attributes, attacks, defenses ] = [ stats.attributes, stats.effectivity.current.attacks, stats.effectivity.current.defenses ],
-        modifierMasterpiece = typeset.status == 'masterpiece' ? 1 : 0,
-        modifierSize = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
+        masterpieceModifier = typeset.status == 'masterpiece' ? 1 : 0,
+        sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
     // Atributos
-    attributes.increase( 4 * modifierMasterpiece + 10 * ( modifierSize - 1 ), 'health' );
+    attributes.increase( 4 * masterpieceModifier + 10 * ( sizeModifier - 1 ), 'health' );
 
     // Efetividade
 
@@ -61,27 +61,27 @@ export const Weapon = function ( config ) {
     for( let attack of attacks ) {
       // Dano
       for( let damageType in attack.damage ) {
-        attack.damage[ damageType ] *= modifierSize;
+        attack.damage[ damageType ] *= sizeModifier;
 
-        if( [ 'concussion', 'pierce', 'slash' ].includes( damageType ) ) attack.damage[ damageType ] += modifierMasterpiece;
+        if( [ 'concussion', 'pierce', 'slash' ].includes( damageType ) ) attack.damage[ damageType ] += masterpieceModifier;
       }
       // Penetração
-      attack.penetration *= modifierSize;
+      attack.penetration *= sizeModifier;
 
       // Recuperação
-      attack.recovery += modifierMasterpiece;
+      attack.recovery += masterpieceModifier;
 
       // Alcance
 
       /// Caso não seja arremessar
       if( attack.name != 'throw' ) {
         let digitIndex = attack.range.search( /\d/ );
-        attack.range = attack.range.slice( 0, digitIndex ) + ( Number( attack.range.slice( digitIndex ) ) + modifierSize );
+        attack.range = attack.range.slice( 0, digitIndex ) + ( Number( attack.range.slice( digitIndex ) ) + sizeModifier );
       }
     }
 
     /// Defesas
-    if( modifierMasterpiece ) for( let defense of defenses ) defense.recovery += modifierMasterpiece;
+    if( masterpieceModifier ) for( let defense of defenses ) defense.recovery += masterpieceModifier;
   }
 
   // Superconstrutor

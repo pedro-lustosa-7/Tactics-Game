@@ -206,6 +206,25 @@ Object.defineProperties( Equipment, {
         effectivity.current = {};
       }
     }
+  },
+  // Retorna modificador para contagem de peso
+  getWeightScoreModifier: {
+    value: function ( equipment ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( equipment instanceof Equipment );
+
+      // Identificação do modificador de peso
+      switch( equipment.content.typeset.weight ) {
+        case 'light':
+          return 0;
+        case 'medium':
+          return 1;
+        case 'heavy':
+          return 2;
+        default:
+          return null;
+      }
+    }
   }
 } );
 
