@@ -84,7 +84,11 @@ Object.defineProperties( boardScreen, {
         new m.MagicFlamingDarts(),
         new m.MagicFireRing(),
         new m.MagicFireball(),
-        new m.MagicFieryRain()
+        new m.MagicFieryRain(),
+        new m.MagicRockBurst(),
+        new m.MagicEarthDen(),
+        new m.MagicFissure(),
+        new m.MagicEarthquake()
       );
 
       //// Coadjuvante

@@ -745,11 +745,39 @@ Object.defineProperties( GameFrame, {
               caption: m.displayTexts.getTypeset( 'duration' ) + ':',
               text: { value: m.displayTexts.getDuration( cardTypeset.duration ) }
             } ),
-            // Raridade
-            sectionRows[3].raritySection = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-              text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
-            } )
+            // Varia seção em função da tela
+            m.GameScreen.current == m.boardScreen ?
+              // Potência
+              sectionRows[3].potencySection = buildSingleComponentSection( {
+                caption: m.displayTexts.getStat( 'potency' ) + ':',
+                text: {
+                  value: cardStats.current.potency.toString(),
+                  hoverText: ( function () {
+                    // Identificadores
+                    var [ text, currentPotency, basePotency ] = [ '', cardStats.current.potency, cardStats.base.potency ];
+
+                    // Não exibe texto suspenso caso não haja potência atual
+                    if( !currentPotency ) return '';
+
+                    // Exibição da potência atual
+                    text += `Potência atual: ${ currentPotency }`;
+
+                    // Acrescenta potência base, se diferente
+                    if( currentPotency != basePotency ) text += ` (Base: ${ basePotency })`;
+
+                    // Exibição do custo para persistência
+                    if( cardTypeset.duration == 'persistent' ) text += `\nCusto para persistência: ${ cardStats.current.manaCost.toPersist }`;
+
+                    // Retorna texto
+                    return text;
+                  } )()
+                }
+              } ) :
+              // Raridade
+              sectionRows[3].raritySection = buildSingleComponentSection( {
+                caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
+                text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
+              } )
           );
 
           // Posicionamento das seções posteriores das fileiras atuais

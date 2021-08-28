@@ -322,6 +322,10 @@ export { Enoth } from './modules/game-elements/cards/magics/enoth/enoth.js';
 ////// Powth
 export { Powth } from './modules/game-elements/cards/magics/powth/powth.js';
 export { MagicManaBolt } from './modules/game-elements/cards/magics/powth/magic-mana-bolt.js';
+export { MagicRockBurst } from './modules/game-elements/cards/magics/powth/magic-rock-burst.js';
+export { MagicEarthDen } from './modules/game-elements/cards/magics/powth/magic-earth-den.js';
+export { MagicFissure } from './modules/game-elements/cards/magics/powth/magic-fissure.js';
+export { MagicEarthquake } from './modules/game-elements/cards/magics/powth/magic-earthquake.js';
 export { MagicFlamingDarts } from './modules/game-elements/cards/magics/powth/magic-flaming-darts.js';
 export { MagicFireRing } from './modules/game-elements/cards/magics/powth/magic-fire-ring.js';
 export { MagicFireball } from './modules/game-elements/cards/magics/powth/magic-fireball.js';

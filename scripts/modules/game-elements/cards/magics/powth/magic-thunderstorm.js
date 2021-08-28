@@ -90,7 +90,7 @@ Object.defineProperties( MagicThunderstorm, {
 
       /// Descrição
       effects.description =
-        'Ao ser usada, dono dispara contra alvo 1 ataque de 5 pontos e 6 pontos de dano de choque. Cada sustentação dispara outro ataque igual, mas dono pode diferir seu alvo.\n\n' +
+        'Ao ser usada, dono dispara contra alvo 1 ataque de 5 pontos e 6 pontos de dano de choque. Cada sustentação dispara um ataque igual, mas dono pode diferir seu alvo.\n\n' +
         'Os ataques desta magia seguem as mesmas regras do ataque da magia "relâmpago".';
     }
   }

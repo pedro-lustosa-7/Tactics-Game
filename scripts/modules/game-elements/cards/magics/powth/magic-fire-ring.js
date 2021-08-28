@@ -79,7 +79,7 @@ Object.defineProperties( MagicFireRing, {
       /// Descrição
       effects.description =
         'Por padrão, desabilita as ações: “engajar” e “atacar”, entre alvo e entes físicos; "desengajar" e "suspender", apenas para alvo.\n\n' +
-        'Entes com resistência contra fogo acima de 1 ainda podem as acionar, após, na primeira vez, 1 ataque de 3 pontos e 5 pontos de dano de fogo. Se esse acionante for alvo, esta magia é desusada.\n\n' +
+        'Entes avolitivos ou com resistência contra fogo ainda podem as acionar, após, na primeira vez, 1 ataque de 4 pontos e 4 pontos de dano de fogo. Se esse acionante for alvo, esta magia é desusada.\n\n' +
         'Esta magia persiste por n turnos, sendo n sua potência base.';
     }
   }
