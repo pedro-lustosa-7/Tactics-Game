@@ -71,7 +71,7 @@ Object.defineProperties( MagicWither, {
       currentManaCostToChannel.min = 2;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 10;
+      currentManaCostToChannel.max = 8;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
@@ -79,8 +79,8 @@ Object.defineProperties( MagicWither, {
       /// Descrição
       effects.description =
         'Em alvo, ação “canalizar” é desabilitada, e todo mana vinculado a si é removido.\n\n' +
-        'Em adição, o alvo e seus vinculados – diretos ou não – não podem ser o alvo de magias que não sejam disparadas.\n\n' +
-        'Esta magia persiste por n turnos, sendo n sua potência base dividida por 2 e arredondada para baixo.';
+        'Em adição, o alvo e seus vinculados – diretos ou não – não podem ser mirados por magias que não sejam disparadas.\n\n' +
+        'A potência desta magia se reduz em 2 por turno.';
     }
   }
 } );

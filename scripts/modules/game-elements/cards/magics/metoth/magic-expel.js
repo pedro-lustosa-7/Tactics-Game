@@ -38,7 +38,7 @@ Object.defineProperties( MagicExpel, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'As primeiras habilidades aprendidas por metothês comumente abarcam sentir e absorver o mana livre, assim como liberar o seu próprio.';
+      content.epigraph = 'As primeiras habilidades aprendidas por metothês comumente abarcam sentir e absorver o mana livre, assim como expelir o seu próprio.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -90,8 +90,8 @@ Object.defineProperties( MagicExpel, {
 
       /// Descrição
       effects.description =
-        'Dono transfere para alvo todo mana que tributar, que permanece lá após o fim da magia.\n\n' +
-        'Em períodos da remobilização, metothês em alvo podem usar a ação “absorver”, que remove n do mana lá e restaura n do mana de Metoth do acionante.';
+        'Dono transfere para alvo todo mana que tributar, que permanece lá após o fim desta magia.\n\n' +
+        'Em períodos da remobilização, metothês em alvo podem acionar “absorver”, que restaura o mana de Metoth do acionante transferindo para ele até todo mana lá.';
     }
   }
 } );

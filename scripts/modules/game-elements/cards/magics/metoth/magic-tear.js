@@ -69,8 +69,9 @@ Object.defineProperties( MagicTear, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
-        'O custo de mana desta magia é igual ou à potência de alvo ou a esse valor somado a 3. No primeiro caso, alvo é afastado; no segundo, findado.';
+        'Alvo deve ser uma magia em uso, persistente ou permanente.\n\n' +
+        'Afasta ou finda alvo.\n\n' +
+        'O custo de mana desta magia é igual: para afastar, à potência de alvo; para findar, a esse valor somado a 3.';
     }
   }
 } );

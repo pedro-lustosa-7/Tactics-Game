@@ -32,7 +32,7 @@ Object.defineProperties( MagicFireRing, {
       let content = magic.content;
 
       /// Título
-      content.title = 'Anel de Fogo';
+      content.title = 'Anel Ígneo';
 
       /// Imagem
       content.image = 'card-front-circle';
@@ -78,9 +78,9 @@ Object.defineProperties( MagicFireRing, {
 
       /// Descrição
       effects.description =
-        'Por padrão, desabilita as ações: “engajar” e “atacar”, entre alvo e entes físicos; "desengajar" e "suspender", apenas para alvo.\n\n' +
+        'Desabilita as ações: “engajar” e – para ataques próximos – “atacar”, entre alvo e entes físicos; "desengajar" e "suspender", para alvo.\n\n' +
         'Entes avolitivos ou com resistência contra fogo ainda podem as acionar, após, na primeira vez, 1 ataque de 4 pontos e 4 pontos de dano de fogo. Se esse acionante for alvo, esta magia é desusada.\n\n' +
-        'Esta magia persiste por n turnos, sendo n sua potência base.';
+        'A potência desta magia se reduz em 1 por turno.';
     }
   }
 } );

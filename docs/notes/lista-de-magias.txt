@@ -2,25 +2,26 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
 
   Modifica ou impede a ação de magias; restaura ou modifica disponibilidade do mana.
 
-  Esculpir      ( Shape )
   Expelir       ( Expel )
+  Esculpir      ( Shape )
   Entrelaçar    ( Weave )
-  Reciclar      ( Scavenge )
+  Queimar       ( Burn )
+
+  Atrair        ( Attract )
+  Murchar       ( Wither )
 
   Espetar       ( Prick )
   Rasgar        ( Tear )
   Congelar      ( Freeze )
   Suprimir      ( Suppress )
 
-  Atrair        ( Attract )
-  Murchar       ( Wither )
-  Consumir      ( Consume )
-
   Acelerar      ( Quicken )
   Estender      ( Extend )
   Potencializar ( Empower )
 
-  Queimar       ( Burn )
+  Consumir      ( Consume )
+  Reciclar      ( Scavenge )
+
   Refletir      ( Reflect )
 
 ---------------------------------------------------------------------------------------------------
@@ -35,28 +36,32 @@ Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
 
   Mormente causa dano direto a entes, mas alguns efeitos também controlam o campo de modo a beneficiá-los ou, geralmente, prejudicá-los.
 
-  Mísseis Mágicos           - G1, dano mânico pequeno distribuído por n alvos.
-  Escudo Arcano             - R0, imune a fontes de dano mânicas.
-  Esfera Resiliente         -
-  Muralha de Energia        - R4, imunidade a engajamentos e fontes de dano tópicas.
+  Raio de Mana        ( Mana Bolt )
 
-  Dardos Flamejantes
-  Bola de Fogo
-  Anel Ígneo                -
-  Chuva Incandescente       -
+  Mísseis Mágicos     ( Magic Missile )
+  Armadura Arcana     ( Mage Armor )
+  Disrupção Mânica    ( Mana Disruption )
+  Muralha de Energia  ( Energy Wall )
 
-  Orbe Elétrico
-  Arco Voltaico
-  Relâmpago
-  Tempestade de Raios
+  Erupção Voltaica    ( Voltaic Outburst )
+  Aura Eletrificante  ( Charged Aura )
+  Relâmpago           ( Thunder Strike )
+  Trovoada            ( Thunderstorm )
 
-  Vendaval                  - Prejudica ataques distantes de disparadores (Penalidade de -1 por casa distante passa a ser de -2 )
-  Disco Eólico              - Concede habilidade de levitação.
-  Névoa Mortal              - Teste de fortitude: Se falhar, é afastado.
-  Névoa Mental              - Teste de vontade: Se falhar, ?
+  Redemoinho          ( Whirlwind )
+  Casulo Eólico       ( Air Cocoon )
+  Miasma              ( Miasma )
+  Ventos Auspiciosos  ( Auspicious Winds )
 
-  Âncora Física             - G1, Criaturas físicas não podem realizar ações durante sustentação desta magia.
-  Âncora Etérea             - G1, Criaturas astrais não podem realizar ações durante sustentação desta magia.
+  Dardos Flamejantes  ( Flaming Darts )
+  Anel Ígneo          ( Fire Ring )
+  Bola de Fogo        ( Fireball )
+  Chuva Incandescente ( Fiery Rain )
+
+  Rajada de Pedras    ( Rock Burst )
+  Reduto Telúrico     ( Earth Den )
+  Fissura             ( Fissure )
+  Terremoto           ( Earthquake )
 
 ---------------------------------------------------------------------------------------------------
 

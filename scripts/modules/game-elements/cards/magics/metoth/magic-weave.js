@@ -79,8 +79,8 @@ Object.defineProperties( MagicWeave, {
       /// Descrição
       effects.description =
         'Alvo deve ser um canalizador que não o dono.\n\n' +
-        'Quando algum mana do dono ou de alvo estiver para mudar, se o outro puder fazer até metade do processo com seu mana da mesma senda, a parcela que puder fazer lhe será transferida.\n\n' +
-        'Esta magia se vincula ao dono e a alvo, e é afastada se um ou ambos forem inativados.';
+        'Quando algum mana do dono ou de alvo estiver para mudar, se o outro puder fazer até metade do processo com seu mana da mesma senda, essa parcela que puder fazer lhe será transferida.\n\n' +
+        'Esta magia é afastada se dono ou alvo forem inativados.';
     }
   }
 } );

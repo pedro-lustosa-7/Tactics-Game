@@ -79,8 +79,8 @@ Object.defineProperties( MagicEnergyWall, {
       /// Descrição
       effects.description =
         'Esta magia afeta todas as casas: na fileira de dono, se ela for B; na grade de dono, do contrário.\n\n' +
-        'Entre entes nas casas afetadas e não afetadas, são desabilitados: disparos mágicos; as ações "engajar" e "disparar".\n\n' +
-        'Esta magia persiste por n turnos, sendo n sua potência base dividida por 5 e arredondada para baixo.';
+        'Entre entes nas casas afetadas e não afetadas, são desabilitados: disparos mágicos; as ações "engajar" e "atacar".\n\n' +
+        'A potência desta magia se reduz em 5 por turno.';
     }
   }
 } );

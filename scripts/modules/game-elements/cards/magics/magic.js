@@ -37,9 +37,15 @@ export const Magic = function ( config ) {
   content.subtitle = m.displayTexts.getPath( typeset.path );
 
   //// Estatísticas
+  stats: {
+    let currentManaCost = stats.current.manaCost;
 
-  ///// Originais
-  Object.oAssign( stats.base, stats.current );
+    // Custo de mana padrão para persistência
+    if( typeset.duration == 'persistent' ) currentManaCost.toPersist ||= currentManaCost.toChannel.min;
+
+    // Definição das estatísticas originais
+    Object.oAssign( stats.base, stats.current );
+  }
 
   // Superconstrutor
   m.Card.call( this, config );

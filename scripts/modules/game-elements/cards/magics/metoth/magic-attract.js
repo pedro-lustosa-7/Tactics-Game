@@ -71,16 +71,16 @@ Object.defineProperties( MagicAttract, {
       currentManaCostToChannel.min = 2;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 10;
+      currentManaCostToChannel.max = 8;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Havendo alcance, todo disparo mágico a mirar um alvo adjacente ao desta magia o altera para este ou, não sendo casa, é negado.\n\n' +
-        'Em adição, todo mana em casas adjacentes ao alvo desta magia é transferido para ele, e lá permanece após o fim da magia.\n\n' +
-        'Esta magia persiste por n turnos, sendo n sua potência base dividida por 2 e arredondada para baixo.';
+        'Havendo alcance, todo disparo mágico contra um alvo adjacente ao desta magia o altera para este ou, não sendo casa, é negado.\n\n' +
+        'Em adição, todo mana em casas adjacentes ao alvo é transferido para ele, e lá permanece após o fim desta magia.\n\n' +
+        'A potência desta magia se reduz em 2 por turno.';
     }
   }
 } );

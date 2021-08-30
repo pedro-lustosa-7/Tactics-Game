@@ -65,13 +65,13 @@ Object.defineProperties( MagicEarthquake, {
       currentFlowCost.toChannel = 5;
 
       /// Custo de fluxo para sustentação
-      currentFlowCost.toSustain = 1;
+      currentFlowCost.toSustain = 2;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost'
       let currentManaCost = currentStats.manaCost;
 
       /// Custo de mana para sustentação
-      currentManaCost.toSustain = 2;
+      currentManaCost.toSustain = 3;
 
       /// Custo de mana máximo para uso da magia
       currentManaCost.maxUsage = 12;
@@ -90,8 +90,7 @@ Object.defineProperties( MagicEarthquake, {
 
       /// Descrição
       effects.description =
-        'Ao ser usada, todos os entes físicos no campo que não flutuem se tornam indefesos durante o segmento atual.\n\n' +
-        'Cada sustentação estende o tempo de uso desta magia por 1 segmento.';
+        'Durante o uso desta magia, todos os entes físicos no campo que não flutuem se tornam indefesos.\n\n';
     }
   }
 } );

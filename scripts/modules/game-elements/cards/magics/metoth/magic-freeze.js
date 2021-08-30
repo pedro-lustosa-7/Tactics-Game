@@ -69,9 +69,9 @@ Object.defineProperties( MagicFreeze, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
-        'Os efeitos de alvo são desabilitados por n turnos, sendo n a divisão – arredondada para baixo – da potência base desta magia por um terço da potência atual de alvo – arredondado para cima.\n\n' +
-        'A duração de alvo desconsidera o tempo durante o que ele estiver vinculado a esta magia.';
+        'Alvo deve ser uma magia em uso, persistente ou permanente.\n\n' +
+        'Desabilita os efeitos de alvo, mas conserva sua potência atual.\n\n' +
+        'O custo de mana mínimo desta magia é igual a 1/3 – arredondado para cima – da potência atual de alvo. Por turno, a potência desta magia se reduz sob esse mesmo valor.';
     }
   }
 } );

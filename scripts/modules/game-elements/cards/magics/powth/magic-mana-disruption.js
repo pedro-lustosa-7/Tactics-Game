@@ -74,19 +74,19 @@ Object.defineProperties( MagicManaDisruption, {
       let currentManaCost = currentStats.manaCost;
 
       /// Custo de mana para sustentação
-      currentManaCost.toSustain = 2;
+      currentManaCost.toSustain = 1;
 
       /// Custo de mana máximo para uso da magia
-      currentManaCost.maxUsage = 10;
+      currentManaCost.maxUsage = 5;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
       let currentManaCostToChannel = currentManaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 2;
+      currentManaCostToChannel.min = 1;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 2;
+      currentManaCostToChannel.max = 1;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;

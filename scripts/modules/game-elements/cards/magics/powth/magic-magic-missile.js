@@ -4,16 +4,16 @@ import * as m from '../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicArcaneArmor = function ( config ) {
+export const MagicMagicMissile = function ( config ) {
   // Iniciação de propriedades
-  MagicArcaneArmor.init( this );
+  MagicMagicMissile.init( this );
 
   // Superconstrutor
   m.Powth.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicArcaneArmor, {
+Object.defineProperties( MagicMagicMissile, {
   // Iniciação de propriedades
   init: {
     value: function ( magic ) {
@@ -21,18 +21,21 @@ Object.defineProperties( MagicArcaneArmor, {
       m.Powth.init( magic );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicArcaneArmor );
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicMagicMissile );
 
       // Atribuição de propriedades iniciais
 
       /// Nome
-      magic.name = 'magic-arcane-armor';
+      magic.name = 'magic-magic-missile';
+
+      /// Indica se magia é disparada
+      magic.isShot = true;
 
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 
       /// Título
-      content.title = 'Armadura Arcana';
+      content.title = 'Mísseis Mágicos';
 
       /// Imagem
       content.image = 'card-front-circle';
@@ -50,13 +53,13 @@ Object.defineProperties( MagicArcaneArmor, {
       typeset.rarity = 'common';
 
       /// Duração
-      typeset.duration = 'persistent';
+      typeset.duration = 'immediate';
 
       // Atribuição de propriedades de 'content.stats.current'
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R1';
+      currentStats.range = 'R5';
 
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;
@@ -78,14 +81,14 @@ Object.defineProperties( MagicArcaneArmor, {
 
       /// Descrição
       effects.description =
-        'Concede a alvo 4 pontos de resistência contra mana.\n\n' +
-        'Esta magia persiste por n turnos, sendo n sua potência base.';
+        'Para cada mana tributado, gera 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
+        'Dono, então, dispara cada ataque contra um alvo, que pode ser ilimitadamente escolhido.';
     }
   }
 } );
 
 /// Propriedades do protótipo
-MagicArcaneArmor.prototype = Object.create( m.Powth.prototype, {
+MagicMagicMissile.prototype = Object.create( m.Powth.prototype, {
   // Construtor
-  constructor: { value: MagicArcaneArmor }
+  constructor: { value: MagicMagicMissile }
 } );

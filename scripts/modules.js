@@ -299,21 +299,21 @@ export { Magic } from './modules/game-elements/cards/magics/magic.js';
 
 ////// Metoth
 export { Metoth } from './modules/game-elements/cards/magics/metoth/metoth.js';
-export { MagicShape } from './modules/game-elements/cards/magics/metoth/magic-shape.js';
 export { MagicExpel } from './modules/game-elements/cards/magics/metoth/magic-expel.js';
+export { MagicShape } from './modules/game-elements/cards/magics/metoth/magic-shape.js';
 export { MagicWeave } from './modules/game-elements/cards/magics/metoth/magic-weave.js';
-export { MagicScavenge } from './modules/game-elements/cards/magics/metoth/magic-scavenge.js';
+export { MagicBurn } from './modules/game-elements/cards/magics/metoth/magic-burn.js';
+export { MagicAttract } from './modules/game-elements/cards/magics/metoth/magic-attract.js';
+export { MagicWither } from './modules/game-elements/cards/magics/metoth/magic-wither.js';
 export { MagicPrick } from './modules/game-elements/cards/magics/metoth/magic-prick.js';
 export { MagicTear } from './modules/game-elements/cards/magics/metoth/magic-tear.js';
 export { MagicFreeze } from './modules/game-elements/cards/magics/metoth/magic-freeze.js';
 export { MagicSuppress } from './modules/game-elements/cards/magics/metoth/magic-suppress.js';
-export { MagicAttract } from './modules/game-elements/cards/magics/metoth/magic-attract.js';
-export { MagicWither } from './modules/game-elements/cards/magics/metoth/magic-wither.js';
-export { MagicConsume } from './modules/game-elements/cards/magics/metoth/magic-consume.js';
 export { MagicQuicken } from './modules/game-elements/cards/magics/metoth/magic-quicken.js';
 export { MagicExtend } from './modules/game-elements/cards/magics/metoth/magic-extend.js';
 export { MagicEmpower } from './modules/game-elements/cards/magics/metoth/magic-empower.js';
-export { MagicBurn } from './modules/game-elements/cards/magics/metoth/magic-burn.js';
+export { MagicConsume } from './modules/game-elements/cards/magics/metoth/magic-consume.js';
+export { MagicScavenge } from './modules/game-elements/cards/magics/metoth/magic-scavenge.js';
 export { MagicReflect } from './modules/game-elements/cards/magics/metoth/magic-reflect.js';
 
 ////// Enoth
@@ -322,23 +322,26 @@ export { Enoth } from './modules/game-elements/cards/magics/enoth/enoth.js';
 ////// Powth
 export { Powth } from './modules/game-elements/cards/magics/powth/powth.js';
 export { MagicManaBolt } from './modules/game-elements/cards/magics/powth/magic-mana-bolt.js';
-export { MagicRockBurst } from './modules/game-elements/cards/magics/powth/magic-rock-burst.js';
-export { MagicEarthDen } from './modules/game-elements/cards/magics/powth/magic-earth-den.js';
-export { MagicFissure } from './modules/game-elements/cards/magics/powth/magic-fissure.js';
-export { MagicEarthquake } from './modules/game-elements/cards/magics/powth/magic-earthquake.js';
-export { MagicFlamingDarts } from './modules/game-elements/cards/magics/powth/magic-flaming-darts.js';
-export { MagicFireRing } from './modules/game-elements/cards/magics/powth/magic-fire-ring.js';
-export { MagicFireball } from './modules/game-elements/cards/magics/powth/magic-fireball.js';
-export { MagicFieryRain } from './modules/game-elements/cards/magics/powth/magic-fiery-rain.js';
+export { MagicMagicMissile } from './modules/game-elements/cards/magics/powth/magic-magic-missile.js';
+export { MagicMageArmor } from './modules/game-elements/cards/magics/powth/magic-mage-armor.js';
+export { MagicManaDisruption } from './modules/game-elements/cards/magics/powth/magic-mana-disruption.js';
+export { MagicEnergyWall } from './modules/game-elements/cards/magics/powth/magic-energy-wall.js';
 export { MagicVoltaicOutburst } from './modules/game-elements/cards/magics/powth/magic-voltaic-outburst.js';
 export { MagicChargedAura } from './modules/game-elements/cards/magics/powth/magic-charged-aura.js';
 export { MagicThunderStrike } from './modules/game-elements/cards/magics/powth/magic-thunder-strike.js';
 export { MagicThunderstorm } from './modules/game-elements/cards/magics/powth/magic-thunderstorm.js';
-export { MagicMagicMissiles } from './modules/game-elements/cards/magics/powth/magic-magic-missiles.js';
-export { MagicArcaneArmor } from './modules/game-elements/cards/magics/powth/magic-arcane-armor.js';
-export { MagicManaDisruption } from './modules/game-elements/cards/magics/powth/magic-mana-disruption.js';
-export { MagicEnergyWall } from './modules/game-elements/cards/magics/powth/magic-energy-wall.js';
-
+export { MagicWhirlwind } from './modules/game-elements/cards/magics/powth/magic-whirlwind.js';
+export { MagicAirCocoon } from './modules/game-elements/cards/magics/powth/magic-air-cocoon.js';
+export { MagicMiasma } from './modules/game-elements/cards/magics/powth/magic-miasma.js';
+export { MagicAuspiciousWinds } from './modules/game-elements/cards/magics/powth/magic-auspicious-winds.js';
+export { MagicFlamingDarts } from './modules/game-elements/cards/magics/powth/magic-flaming-darts.js';
+export { MagicFireRing } from './modules/game-elements/cards/magics/powth/magic-fire-ring.js';
+export { MagicFireball } from './modules/game-elements/cards/magics/powth/magic-fireball.js';
+export { MagicFieryRain } from './modules/game-elements/cards/magics/powth/magic-fiery-rain.js';
+export { MagicRockBurst } from './modules/game-elements/cards/magics/powth/magic-rock-burst.js';
+export { MagicEarthDen } from './modules/game-elements/cards/magics/powth/magic-earth-den.js';
+export { MagicFissure } from './modules/game-elements/cards/magics/powth/magic-fissure.js';
+export { MagicEarthquake } from './modules/game-elements/cards/magics/powth/magic-earthquake.js';
 
 ////// Voth
 export { Voth } from './modules/game-elements/cards/magics/voth/voth.js';

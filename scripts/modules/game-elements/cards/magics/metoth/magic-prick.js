@@ -78,7 +78,7 @@ Object.defineProperties( MagicPrick, {
 
       /// Descrição
       effects.description =
-        'Alvo deve estar canalizando ou sustentando uma magia.\n\n' +
+        'Alvo deve estar ocupado com "canalizar" ou "sustentar".\n\n' +
         'Interrompe a ação de alvo.';
     }
   }

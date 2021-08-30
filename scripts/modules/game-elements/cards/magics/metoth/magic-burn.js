@@ -38,7 +38,7 @@ Object.defineProperties( MagicBurn, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Embora alguns canalizadores consigam usar o mana bruto como complemento direto do lapidado, esse é um processo que os mataria por desgaste se repetido frequentemente.';
+      content.epigraph = 'Embora alguns canalizadores consigam usar o mana bruto como complemento direto do lapidado, esse é um processo que os desgastaria fatalmente se repetido com frequência.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

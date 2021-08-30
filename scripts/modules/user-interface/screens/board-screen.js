@@ -73,8 +73,8 @@ Object.defineProperties( boardScreen, {
         new m.CommanderTheMagnate(),
         new m.ElfWizard( { level: 1 } ),
         new m.MagicManaBolt(),
-        new m.MagicMagicMissiles(),
-        new m.MagicArcaneArmor(),
+        new m.MagicMagicMissile(),
+        new m.MagicMageArmor(),
         new m.MagicManaDisruption(),
         new m.MagicEnergyWall(),
         new m.MagicVoltaicOutburst(),
@@ -88,7 +88,11 @@ Object.defineProperties( boardScreen, {
         new m.MagicRockBurst(),
         new m.MagicEarthDen(),
         new m.MagicFissure(),
-        new m.MagicEarthquake()
+        new m.MagicEarthquake(),
+        new m.MagicWhirlwind(),
+        new m.MagicAirCocoon(),
+        new m.MagicMiasma(),
+        new m.MagicAuspiciousWinds()
       );
 
       //// Coadjuvante

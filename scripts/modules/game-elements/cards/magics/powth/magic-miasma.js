@@ -4,16 +4,16 @@ import * as m from '../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicMagicMissiles = function ( config ) {
+export const MagicMiasma = function ( config ) {
   // Iniciação de propriedades
-  MagicMagicMissiles.init( this );
+  MagicMiasma.init( this );
 
   // Superconstrutor
   m.Powth.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicMagicMissiles, {
+Object.defineProperties( MagicMiasma, {
   // Iniciação de propriedades
   init: {
     value: function ( magic ) {
@@ -21,21 +21,18 @@ Object.defineProperties( MagicMagicMissiles, {
       m.Powth.init( magic );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicMagicMissiles );
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicMiasma );
 
       // Atribuição de propriedades iniciais
 
       /// Nome
-      magic.name = 'magic-magic-missiles';
-
-      /// Indica se magia é disparada
-      magic.isShot = true;
+      magic.name = 'magic-miasma';
 
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 
       /// Título
-      content.title = 'Mísseis Mágicos';
+      content.title = 'Miasma';
 
       /// Imagem
       content.image = 'card-front-circle';
@@ -47,19 +44,19 @@ Object.defineProperties( MagicMagicMissiles, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Being;
+      typeset.attachability = m.CardSlot;
 
       /// Raridade
-      typeset.rarity = 'common';
+      typeset.rarity = 'uncommon';
 
       /// Duração
-      typeset.duration = 'immediate';
+      typeset.duration = 'persistent';
 
       // Atribuição de propriedades de 'content.stats.current'
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R5';
+      currentStats.range = 'R4';
 
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;
@@ -71,24 +68,25 @@ Object.defineProperties( MagicMagicMissiles, {
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 1;
+      currentManaCostToChannel.min = 2;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 4;
+      currentManaCostToChannel.max = 8;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Para cada mana tributado, gera 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
-        'Dono, então, dispara cada ataque contra um alvo, que pode ser ilimitadamente escolhido.';
+        'Em períodos do combate, ao fim de cada 3 segmentos durante os que entes físicos estiverem em alvo, reduz em 1 o vigor destes.\n\n' +
+        'Ao fim de períodos do combate, o jogador que usar esta magia pode pagar 1 ponto de destino contestável para afastar os que, no período corrente, estiveram em alvo por 15 segmentos ou mais.\n\n' +
+        'A potência desta magia se reduz em 2 por turno.';
     }
   }
 } );
 
 /// Propriedades do protótipo
-MagicMagicMissiles.prototype = Object.create( m.Powth.prototype, {
+MagicMiasma.prototype = Object.create( m.Powth.prototype, {
   // Construtor
-  constructor: { value: MagicMagicMissiles }
+  constructor: { value: MagicMiasma }
 } );

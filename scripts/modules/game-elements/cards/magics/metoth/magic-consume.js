@@ -79,7 +79,7 @@ Object.defineProperties( MagicConsume, {
       /// Descrição
       effects.description =
         'Alvo deve ser um espírito ou tulpa, e sua energia atual deve ser menor ou igual ao mana base de Metoth do dono.\n\n' +
-        'Alvo é findado, e dono restaura até n de seu mana de Metoth, em que n equivale à energia de alvo quando findado.';
+        'Alvo é findado, e dono restaura 1 de mana de Metoth para cada ponto da energia atual de alvo.';
     }
   }
 } );

@@ -76,7 +76,7 @@ Object.defineProperties( MagicManaBolt, {
       /// Descrição
       effects.description =
         'Dispara contra alvo 1 ataque, cujos pontos são iguais ao mana tributado e se convertem, discretamente, em 5 pontos de dano de mana.\n\n' +
-        'O ataque desta magia é afetado pelo modificador de distância padrão da ação "disparar".';
+        'O ataque desta magia é afetado pelo modificador de distância padrão do ataque "disparar".';
     }
   }
 } );

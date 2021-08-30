@@ -47,16 +47,13 @@ export const Equipment = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ attributes, effectivity ] = [ stats.attributes, stats.effectivity ];
+  stats: {
+    let [ attributes, effectivity ] = [ stats.attributes, stats.effectivity ];
 
-    // Atributos
-
-    /// Definição dos valores originais dos atributos
+    // Definição dos valores originais dos atributos
     attributes?.setBaseValues();
 
-    // Efetividade
-
-    /// Definição da efetividade original da carta
+    // Definição da efetividade original da carta
     if( effectivity ) Object.oAssign( effectivity.base, effectivity.current );
   }
 }
