@@ -38,7 +38,7 @@ Object.defineProperties( MagicAuspiciousWinds, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'O vento em si marcha conosco em direção à batalha, e impulsiona nossas tropas e flechas para a vitória.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -90,7 +90,8 @@ Object.defineProperties( MagicAuspiciousWinds, {
 
       /// Descrição
       effects.description =
-        'Durante o uso desta magia: o alcance dos ataques "disparar" do jogador que usar esta magia é aumentado em 1, até R5; o outro jogador não pode atacar com "disparar" e "arremessar".\n\n';
+        'Durante o uso desta magia: o alcance dos ataques "disparar" do jogador que a usar é aumentado em 1, até R5; o outro jogador não pode atacar com "disparar" e "arremessar".\n\n' +
+        'Caso esta magia seja sustentada até seu custo máximo de mana, ao ser desusada afasta cartas "Miasma" em uso do outro jogador, se aplicável.';
     }
   }
 } );

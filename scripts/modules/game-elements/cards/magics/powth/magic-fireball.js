@@ -41,7 +41,7 @@ Object.defineProperties( MagicFireball, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'O ar se ignizou em um fogo anatural, que combustava oxigênio, e crescia como uma bola giratória. Difícil de conduzir, ela explodiu antes de acertar o alvo, mas propagou seu calor para todos por perto.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

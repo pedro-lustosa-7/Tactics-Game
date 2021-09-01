@@ -38,7 +38,7 @@ Object.defineProperties( MagicScavenge, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Magias interrompidas imperfeitamente deixam resíduos mânicos, que podem ser coletados por os que souberem onde procurar.';
+      content.epigraph = 'Magias interrompidas imperfeitamente deixam resíduos mânicos, que podem ser absorvidos por os que souberem como os procurar.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

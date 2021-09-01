@@ -38,7 +38,7 @@ Object.defineProperties( MagicFreeze, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Mesmo quando um canalizador tem poder suficiente para confrontar grandes magias, às vezes do que ele realmente precisa é apenas que elas se silenciem por certo tempo.';
+      content.epigraph = 'Mesmo quando um canalizador tem poder suficiente para confrontar grandes magias, às vezes ele apenas precisa que elas se silenciem durante um tempo.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

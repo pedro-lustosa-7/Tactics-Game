@@ -38,7 +38,7 @@ Object.defineProperties( MagicMiasma, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas nota que há algo de errado com o ar que respira quando é tarde demais.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

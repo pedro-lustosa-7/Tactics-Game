@@ -38,7 +38,7 @@ Object.defineProperties( MagicFissure, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Onde até pouco o solo era liso e hirto, uma rachadura de grandes proporções o engoliu, e o sepultou nas profundezas da terra.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

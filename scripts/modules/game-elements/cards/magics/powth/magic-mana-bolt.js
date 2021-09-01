@@ -41,7 +41,7 @@ Object.defineProperties( MagicManaBolt, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'O canalizador concentrou uma grande quantidade do seu mana no braço, até o disparar pela palma da mão contra o agressor em investida.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

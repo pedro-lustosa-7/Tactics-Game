@@ -41,7 +41,7 @@ Object.defineProperties( MagicThunderstorm, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Investiram contra o canalizador, que sozinho contemplava o céu, em transe. Então, um raio atingiu o grupo. E outro, e outro, e outro. Antes de chegarem perto dele, os que restaram bateram em retirada.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

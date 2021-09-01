@@ -38,7 +38,7 @@ Object.defineProperties( MagicAirCocoon, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Correntes de ar fortes o cercaram, envolvendo-o em uma bolha quase palpável. Esse vento acompanhava seus passos – como se orbitando seu corpo –, e defletia com facilidade as flechas que o miravam.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -90,7 +90,7 @@ Object.defineProperties( MagicAirCocoon, {
 
       /// Descrição
       effects.description =
-        'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".\n\n';
+        'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".';
     }
   }
 } );

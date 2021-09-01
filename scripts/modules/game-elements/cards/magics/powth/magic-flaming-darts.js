@@ -41,7 +41,7 @@ Object.defineProperties( MagicFlamingDarts, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Projéteis feitos de puro fogo desceram contra o soldado, e chamuscaram seu corpo. Ele não conseguiu apagar as chamas antes que um inimigo aproveitasse a distração para o lancear fatalmente.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

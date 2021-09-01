@@ -41,7 +41,7 @@ Object.defineProperties( MagicThunderStrike, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'O capitão nos motivava do palanque, sob um céu sem nuvens. Um clarão de energia então nos cegou, e um ruído estrondoso nos ensurdeceu; ao nos recuperarmos, encontramos lá apenas seu corpo, torrado.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

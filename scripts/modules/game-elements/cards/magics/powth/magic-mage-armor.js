@@ -38,7 +38,7 @@ Object.defineProperties( MagicMageArmor, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Fui envolvido por uma aura de energia azul e cintilante. Embora muito sutil para afetar a arremetida de uma espada, sabia que ela interromperia bem qualquer energia mânica que tentasse a atravessar.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

@@ -38,7 +38,7 @@ Object.defineProperties( MagicEarthquake, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'E eis que um terremoto irrompeu no campo de batalha. Por um longo momento, todos precisaram parar de se gladiar para lhe dar a devida atenção, de boa vontade ou não.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -90,7 +90,7 @@ Object.defineProperties( MagicEarthquake, {
 
       /// Descrição
       effects.description =
-        'Durante o uso desta magia, todos os entes físicos no campo que não flutuem se tornam indefesos.\n\n';
+        'Durante o uso desta magia, todos os entes físicos no campo que não flutuem se tornam indefesos.';
     }
   }
 } );

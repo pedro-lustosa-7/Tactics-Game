@@ -41,7 +41,7 @@ Object.defineProperties( MagicManaDisruption, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'É possível limpar o resíduo mânico de locais o ajuntando em uma esfera de energia. Dificilmente se encontra mana suficiente para um disparo letal, mas isso impede seu uso para outros propósitos.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

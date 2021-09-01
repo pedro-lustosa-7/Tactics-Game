@@ -38,7 +38,7 @@ Object.defineProperties( MagicEarthDen, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Abaixo de nossos pés, o inimigo se esconde. O covarde moldou a terra para lhe tunelar um abrigo, mas sua magia não pode sustentar essa estrutura indefinidamente. Em algum momento, ele terá de subir.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

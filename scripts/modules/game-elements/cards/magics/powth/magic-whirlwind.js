@@ -38,7 +38,7 @@ Object.defineProperties( MagicWhirlwind, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Bem, fiz um redemoinho próximo ao local da batalha, e o conduzi para seu centro. E ele encerrou a luta, conforme me pediram; não tenho culpa de para onde seus ventos também levaram alguns dos nossos.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -79,7 +79,8 @@ Object.defineProperties( MagicWhirlwind, {
       /// Descrição
       effects.description =
         'Alvo deve ser uma zona de engajamento.\n\n' +
-        'Os ocupantes de alvo tornam-se esgotados, e dono pode mover cada um para zonas de engajamento já criadas ou casas vazias de seu respectivo jogador, sob uma restrição de alcance igual ao mana tributado menos 1.\n\n';
+        'Os ocupantes de alvo esgotam-se, e dono pode mover cada um para zonas de engajamento criadas ou casas vazias do respectivo jogador, sob alcance máximo igual ao mana tributado menos 1.\n\n' +
+        'Para cada um que dono mover, o oponente pode pagar 1 ponto de destino incontestável e mover um outro, sob restrições iguais.';
     }
   }
 } );

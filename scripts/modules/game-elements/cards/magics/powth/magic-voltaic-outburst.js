@@ -38,7 +38,7 @@ Object.defineProperties( MagicVoltaicOutburst, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Uma corrente elétrica ganhou força circulando por minha armadura, até subitamente se projetar para meus agressores, através de raios distintos.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

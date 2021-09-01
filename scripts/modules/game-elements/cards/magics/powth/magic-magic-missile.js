@@ -41,7 +41,7 @@ Object.defineProperties( MagicMagicMissile, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Projéteis compridos, estalantes com o mana, tomaram forma em torno do canalizador, e, impulsionados por sua vontade, dispararam acima do campo de batalha até colidirem contra seus alvos.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

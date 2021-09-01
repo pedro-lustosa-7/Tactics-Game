@@ -38,7 +38,7 @@ Object.defineProperties( MagicEnergyWall, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Vi-o circundar nosso acampamento, e converter sua energia mágica em uma barreira de mana sólido. Ela levou uma tarde para ser tecida, mas garantiu nossa proteção durante a noite.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

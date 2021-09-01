@@ -41,7 +41,7 @@ Object.defineProperties( MagicFieryRain, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Nuvens do inferno se assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, o qual nenhum dos gritos pôde abafar. E então, não sobrou ninguém.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

@@ -38,7 +38,7 @@ Object.defineProperties( MagicQuicken, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias de forma mais rápida que o usual.';
+      content.epigraph = 'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias de forma mais rápida do que o usual.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
