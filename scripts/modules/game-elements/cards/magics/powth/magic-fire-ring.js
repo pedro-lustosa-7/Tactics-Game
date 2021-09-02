@@ -82,6 +82,11 @@ Object.defineProperties( MagicFireRing, {
         'Entes avolitivos ou com resistência contra fogo ainda podem as acionar, após, na primeira vez, 1 ataque de 4 pontos e 4 pontos de dano de fogo. Se esse acionante for alvo, esta magia é desusada.\n\n' +
         'A potência desta magia se reduz em 1 por turno.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

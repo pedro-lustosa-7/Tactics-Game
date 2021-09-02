@@ -94,6 +94,11 @@ Object.defineProperties( MagicVoltaicOutburst, {
         'Ao ser usada, gera 1 ataque de 10 pontos e 1 ponto de dano de choque. Cada sustentação adiciona ao ataque 1 ponto de dano.\n\n' +
         'Ao ser desusada, se esta magia foi completada o ataque mira todos na casa de alvo com condutividade.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

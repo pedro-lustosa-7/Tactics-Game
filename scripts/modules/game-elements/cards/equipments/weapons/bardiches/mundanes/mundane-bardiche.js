@@ -57,6 +57,11 @@ Object.defineProperties( MundaneBardiche, {
       /// Epígrafe
       content.epigraph = 'Poucos são os que desprovidos de proteção arriscam enfrentar bardicheiros. Ainda menos são os que arriscariam uma segunda vez.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
+    enumerable: true, writable: true
   }
 } );
 

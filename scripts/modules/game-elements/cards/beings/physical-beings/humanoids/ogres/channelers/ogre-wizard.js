@@ -10,21 +10,19 @@ export const OgreWizard = function ( config ) {
 
   // Identificadores
   var level = config?.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
-
-  var status =
-    ( function() {
-      switch( level ) {
-        case 1:
-          return 'novice';
-        case 2:
-          return 'disciple';
-        case 3:
-          return 'adept';
-        case 4:
-          return 'master';
-      }
-    } )();
+      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
+      status = ( function() {
+        switch( level ) {
+          case 1:
+            return 'novice';
+          case 2:
+            return 'disciple';
+          case 3:
+            return 'adept';
+          case 4:
+            return 'master';
+        }
+      } )();
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
@@ -42,7 +40,8 @@ export const OgreWizard = function ( config ) {
   //// Tipagem
 
   ///// Experiência
-  { let experience = typeset.experience;
+  experience: {
+    let experience = typeset.experience;
 
     // Posição
     experience.status = status;
@@ -59,7 +58,8 @@ export const OgreWizard = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let fighting = this.content.stats.combativeness.fighting,
+  stats: {
+    let fighting = this.content.stats.combativeness.fighting,
         [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
     // De lutador e canalizador
@@ -141,6 +141,11 @@ Object.defineProperties( OgreWizard, {
       /// Habilidade de canalização
       combativeness.channeling = {};
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
+    enumerable: true, writable: true
   }
 } );
 

@@ -92,6 +92,11 @@ Object.defineProperties( MagicAirCocoon, {
       effects.description =
         'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

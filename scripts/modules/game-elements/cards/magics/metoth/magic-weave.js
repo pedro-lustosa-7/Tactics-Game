@@ -82,6 +82,11 @@ Object.defineProperties( MagicWeave, {
         'Quando algum mana do dono ou de alvo estiver para mudar, se o outro puder fazer até metade do processo com seu mana da mesma senda, essa parcela que puder fazer lhe será transferida.\n\n' +
         'Esta magia é afastada se dono ou alvo forem inativados.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

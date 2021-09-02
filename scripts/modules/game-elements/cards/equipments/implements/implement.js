@@ -6,7 +6,8 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const Implement = function ( config ) {
   // Identificadores
-  var [ content, typeset ] = [ this.content, this.content.typeset ];
+  var [ content, typeset ] = [ this.content, this.content.typeset ],
+      sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -14,6 +15,11 @@ export const Implement = function ( config ) {
     m.oAssert( typeset.usage != 'static' || typeset.wielding == 'no-handed' );
     m.oAssert( typeset.wielding == 'no-handed' || typeset.attachability == m.Humanoid );
   }
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Ordem da carta em grades
+  this.gridOrder = this.constructor.gridOrder + sizeModifier - 1;
 
   // Superconstrutor
   m.Equipment.call( this, config );

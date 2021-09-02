@@ -85,6 +85,11 @@ Object.defineProperties( MagicThunderStrike, {
         'Se lá houver mais ocupantes, o ataque mira o com maior condutividade ou, dentre estes, o primeiro a ter ocupado alvo.\n\n' +
         'Caso o alvo do ataque tenha condutividade 1, seu jogador pode pagar 1 ponto de destino incontestável para negá-lo.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

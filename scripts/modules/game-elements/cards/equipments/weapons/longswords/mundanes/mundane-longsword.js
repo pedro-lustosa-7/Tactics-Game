@@ -57,6 +57,11 @@ Object.defineProperties( MundaneLongsword, {
       /// Epígrafe
       content.epigraph = 'Para um desafortunado sem armadura, poucas armas brancas são mais letais do que um montante habilmente manejado.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
+    enumerable: true, writable: true
   }
 } );
 

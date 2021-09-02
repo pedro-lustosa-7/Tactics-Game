@@ -84,6 +84,11 @@ Object.defineProperties( MagicFireball, {
         '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, ao disparo é adicionado o dígito do alcance requerido para o uso desta magia.\n\n' +
         'O jogador que usar esta magia pode pagar 1 ponto de destino contestável para que ela altere seu alvo para um ente físico e seus pontos de dano para 8.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

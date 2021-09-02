@@ -57,6 +57,11 @@ Object.defineProperties( MundaneGladius, {
       /// Epígrafe
       content.epigraph = 'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram de uso comum entre espadeiros. Na atualidade, eles ainda encontram certo uso por civis precavidos.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
+    enumerable: true, writable: true
   }
 } );
 

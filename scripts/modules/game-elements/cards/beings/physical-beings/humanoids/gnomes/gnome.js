@@ -16,7 +16,8 @@ export const Gnome = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ roleType, fighting, channeling ] = [ typeset.role.type, stats.combativeness.fighting, stats.combativeness.channeling ];
+  stats: {
+    let [ roleType, fighting, channeling ] = [ typeset.role.type, stats.combativeness.fighting, stats.combativeness.channeling ];
 
     // Atributos
 

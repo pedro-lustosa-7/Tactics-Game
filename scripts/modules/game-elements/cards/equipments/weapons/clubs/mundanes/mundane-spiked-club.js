@@ -63,6 +63,11 @@ Object.defineProperties( MundaneSpikedClub, {
       /// Ataques
       attacks.find( attack => attack.name == 'bash' ).damage.pierce = 1;
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
+    enumerable: true, writable: true
   }
 } );
 

@@ -57,6 +57,11 @@ Object.defineProperties( MundanePollaxe, {
       /// Epígrafe
       content.epigraph = 'Achas costumam ser as armas de haste mais estimadas pela nobreza. Abundam manuais que ensinam seu uso em duelos, e é comum que os campeões destes desde pequenos pratiquem o manejo de uma.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
+    enumerable: true, writable: true
   }
 } );
 

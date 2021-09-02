@@ -81,6 +81,11 @@ Object.defineProperties( MagicPrick, {
         'Alvo deve estar ocupado com "canalizar" ou "sustentar".\n\n' +
         'Interrompe a ação de alvo.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

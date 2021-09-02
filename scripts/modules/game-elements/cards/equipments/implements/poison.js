@@ -58,6 +58,11 @@ Object.defineProperties( Poison, {
       /// Empunhadura
       typeset.wielding = 'no-handed';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 2,
+    enumerable: true, writable: true
   }
 } );
 

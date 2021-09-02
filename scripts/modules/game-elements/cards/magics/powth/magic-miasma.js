@@ -82,6 +82,11 @@ Object.defineProperties( MagicMiasma, {
         'Ao fim de períodos do combate, o jogador que usar esta magia pode pagar 1 ponto de destino contestável para afastar os que, no período corrente, estiveram em alvo por 15 segmentos ou mais.\n\n' +
         'A potência desta magia se reduz em 2 por turno.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

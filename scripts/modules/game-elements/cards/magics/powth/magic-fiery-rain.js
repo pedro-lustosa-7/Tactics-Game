@@ -93,6 +93,11 @@ Object.defineProperties( MagicFieryRain, {
         'Ao ser usada, 1 ataque de 3 pontos e 2 pontos de dano de fogo é disparado contra todos os entes físicos no campo por 5 segmentos.\n\n' +
         'Cada sustentação estende o efeito desta magia por 1 segmento.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

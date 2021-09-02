@@ -10,21 +10,19 @@ export const HumanCrossbowman = function ( config ) {
 
   // Identificadores
   var level = config?.level ?? 2,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
-
-  var status =
-    ( function() {
-      switch( level ) {
-        case 1:
-          return 'rookie';
-        case 2:
-          return 'regular';
-        case 3:
-          return 'veteran';
-        case 4:
-          return 'elite';
-      }
-    } )();
+      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
+      status = ( function() {
+        switch( level ) {
+          case 1:
+            return 'rookie';
+          case 2:
+            return 'regular';
+          case 3:
+            return 'veteran';
+          case 4:
+            return 'elite';
+        }
+      } )();
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 1, 2, 3, 4 ].includes( level ) );
@@ -42,7 +40,8 @@ export const HumanCrossbowman = function ( config ) {
   //// Tipagem
 
   ///// Experiência
-  { let experience = typeset.experience;
+  experience: {
+    let experience = typeset.experience;
 
     // Posição
     experience.status = status;
@@ -59,7 +58,8 @@ export const HumanCrossbowman = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let fighting = this.content.stats.combativeness.fighting;
+  stats: {
+    let fighting = this.content.stats.combativeness.fighting;
 
     // De lutador
     switch( typeset.experience.level ) {
@@ -135,6 +135,11 @@ Object.defineProperties( HumanCrossbowman, {
       /// Nome
       role.name = 'crossbowman';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
+    enumerable: true, writable: true
   }
 } );
 

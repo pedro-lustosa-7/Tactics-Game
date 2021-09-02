@@ -78,6 +78,11 @@ Object.defineProperties( MagicManaBolt, {
         'Dispara contra alvo 1 ataque, cujos pontos são iguais ao mana tributado e se convertem, discretamente, em 5 pontos de dano de mana.\n\n' +
         'O ataque desta magia é afetado pelo modificador de distância padrão do ataque "disparar".';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

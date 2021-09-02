@@ -81,6 +81,11 @@ Object.defineProperties( MagicConsume, {
         'Alvo deve ser um espírito ou tulpa, e sua energia atual deve ser menor ou igual ao mana base de Metoth do dono.\n\n' +
         'Alvo é findado, e dono restaura 1 de mana de Metoth para cada ponto da energia atual de alvo.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

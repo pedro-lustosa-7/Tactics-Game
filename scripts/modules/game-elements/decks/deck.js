@@ -205,17 +205,19 @@ Object.defineProperties( Deck, {
                     card instanceof m.Voth     ? '4' :
                     card instanceof m.Faoth    ? '5' : '0';
                   break;
+                // Para comandantes e caso imprevistos
                 default:
                   cardValue += '0';
               }
 
-              // Por valor
-              cardValue += card.value;
+              // Por ordem em grades
+              cardValue += 100 + card.gridOrder;
 
               // Captura da pontuação da carta
               cardValues.push( Number( cardValue ) );
             }
 
+            // Compara valor da primeira carta com a segunda, e as ordena crescentemente
             return cardValues[0] - cardValues[1];
           } );
         }

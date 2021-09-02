@@ -82,6 +82,11 @@ Object.defineProperties( MagicWither, {
         'Em adição, o alvo e seus vinculados – diretos ou não – não podem ser mirados por magias que não sejam disparadas.\n\n' +
         'A potência desta magia se reduz em 2 por turno.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

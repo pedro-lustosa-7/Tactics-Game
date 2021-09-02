@@ -6,7 +6,8 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const Garment = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
+      sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -20,14 +21,17 @@ export const Garment = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let resistances = stats.effectivity.current.resistances,
-        sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
+  stats: {
+    let resistances = stats.effectivity.current.resistances;
 
     // Efetividade
 
     /// Resistências
     for( let resistance in resistances ) resistances[resistance] *= sizeModifier;
   }
+
+  /// Ordem da carta em grades
+  this.gridOrder = this.constructor.gridOrder + sizeModifier - 1;
 
   // Superconstrutor
   m.Equipment.call( this, config );

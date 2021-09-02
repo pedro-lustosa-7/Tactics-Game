@@ -57,6 +57,11 @@ Object.defineProperties( MundaneClub, {
       /// Epígrafe
       content.epigraph = 'Ainda que haja armas mais sofisticadas para cada situação de luta, em muitas um simples porrete basta.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
+    enumerable: true, writable: true
   }
 } );
 

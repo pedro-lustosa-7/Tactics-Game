@@ -82,6 +82,11 @@ Object.defineProperties( MagicWhirlwind, {
         'Os ocupantes de alvo esgotam-se, e dono pode mover cada um para zonas de engajamento criadas ou casas vazias do respectivo jogador, sob alcance máximo igual ao mana tributado menos 1.\n\n' +
         'Para cada um que dono mover, o oponente pode pagar 1 ponto de destino incontestável e mover um outro, sob restrições iguais.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

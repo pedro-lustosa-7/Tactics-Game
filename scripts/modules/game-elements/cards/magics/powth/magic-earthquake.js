@@ -92,6 +92,11 @@ Object.defineProperties( MagicEarthquake, {
       effects.description =
         'Durante o uso desta magia, todos os entes físicos no campo que não flutuem se tornam indefesos.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

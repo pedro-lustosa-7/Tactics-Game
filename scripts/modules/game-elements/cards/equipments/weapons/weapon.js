@@ -27,28 +27,29 @@ export const Weapon = function ( config ) {
   /// Conteúdo
 
   //// Tipagem
-  { let role = typeset.role;
+  typeset: {
+    let role = typeset.role;
 
     // Tipo de atuação
-    role.type =
-      ( function () {
-        switch( role.name ) {
-          case 'sword':
-          case 'club':
-          case 'axe':
-          case 'spear':
-          case 'shield':
-            return 'melee';
-          case 'sling':
-          case 'bow':
-          case 'crossbow':
-            return 'ranged';
-        }
-      } )();
+    role.type = ( function () {
+      switch( role.name ) {
+        case 'sword':
+        case 'club':
+        case 'axe':
+        case 'spear':
+        case 'shield':
+          return 'melee';
+        case 'sling':
+        case 'bow':
+        case 'crossbow':
+          return 'ranged';
+      }
+    } )();
   }
 
   //// Estatísticas
-  { let [ attributes, attacks, defenses ] = [ stats.attributes, stats.effectivity.current.attacks, stats.effectivity.current.defenses ],
+  stats: {
+    let [ attributes, attacks, defenses ] = [ stats.attributes, stats.effectivity.current.attacks, stats.effectivity.current.defenses ],
         masterpieceModifier = typeset.status == 'masterpiece' ? 1 : 0,
         sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
@@ -83,6 +84,18 @@ export const Weapon = function ( config ) {
     /// Defesas
     if( masterpieceModifier ) for( let defense of defenses ) defense.recovery += masterpieceModifier;
   }
+
+  /// Ordem da carta em grades
+  this.gridOrder = this.constructor.gridOrder + ( function () {
+    switch( typeset.size ) {
+      case 'small':
+        return typeset.status == 'masterpiece' ? 1 : 0;
+      case 'medium':
+        return typeset.status == 'masterpiece' ? 3 : 2;
+      case 'large':
+        return typeset.status == 'masterpiece' ? 5 : 4;
+    }
+  } )();
 
   // Superconstrutor
   m.Equipment.call( this, config );

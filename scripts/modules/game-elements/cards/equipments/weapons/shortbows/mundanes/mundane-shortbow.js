@@ -57,6 +57,11 @@ Object.defineProperties( MundaneShortbow, {
       /// Epígrafe
       content.epigraph = 'Arcos curtos são um modo econômico de prover um exército com letalidade à distância, assumindo que lá haja arqueiros dedicados.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
+    enumerable: true, writable: true
   }
 } );
 

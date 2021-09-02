@@ -47,6 +47,9 @@ export const Magic = function ( config ) {
     Object.oAssign( stats.base, stats.current );
   }
 
+  /// Ordem da carta em grades
+  this.gridOrder = this.constructor.gridOrder;
+
   // Superconstrutor
   m.Card.call( this, config );
 }

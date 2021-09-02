@@ -139,6 +139,9 @@ export const Humanoid = function ( config ) {
     }
   }
 
+  /// Ordem da carta em grades para não comandantes
+  if( !stats.command ) this.gridOrder = this.constructor.gridOrder + typeset.experience.level - 1;
+
   // Superconstrutor
   m.PhysicalBeing.call( this, config );
 }

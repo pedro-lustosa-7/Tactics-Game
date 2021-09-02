@@ -67,6 +67,11 @@ Object.defineProperties( MagicBurn, {
         'Ao definir o custo de mana para canalização de alvo, dono pode adicionar a ele seu mana de Metoth caso o mana da senda de alvo acabe.\n\n' +
         'Após a conversão desse mana em potência, esta magia é findada.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

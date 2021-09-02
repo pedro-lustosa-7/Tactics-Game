@@ -93,6 +93,11 @@ Object.defineProperties( CommanderTheMagnate, {
       /// Comando
       stats.command = {};
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.commanders,
+    enumerable: true, writable: true
   }
 } );
 

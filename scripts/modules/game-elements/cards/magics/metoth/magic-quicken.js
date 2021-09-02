@@ -67,6 +67,11 @@ Object.defineProperties( MagicQuicken, {
         'Reduz em 1 o custo de fluxo para canalização de alvo.\n\n' +
         'O custo de mana para canalização desta magia é igual à metade do para canalização de alvo, arredondado para cima, e tributado ao mesmo tempo que o de alvo.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

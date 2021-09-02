@@ -67,6 +67,11 @@ Object.defineProperties( MagicReflect, {
         'Dono canaliza a magia oposta a de alvo, mas com um custo de mana igual à potência dessa magia, e usando seu mana de Metoth.\n\n' +
         'Após a conversão desse mana em potência, esta magia é findada.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

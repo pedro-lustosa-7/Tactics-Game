@@ -67,6 +67,11 @@ Object.defineProperties( MagicSuppress, {
         'Afasta ou finda a magia que alvo está para canalizar.\n\n' +
         'O custo de mana desta magia é igual: para afastar, à potência da magia mirada vezes 1.5, arredondado para cima; para findar, a esse valor somado a 5.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

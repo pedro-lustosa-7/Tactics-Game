@@ -93,6 +93,11 @@ Object.defineProperties( MagicShape, {
         'Alvo deve ser o dono.\n\n' +
         'Dono escolhe uma de suas sendas que não Metoth, e restaura 1 de mana dessa senda para cada mana que tributar.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

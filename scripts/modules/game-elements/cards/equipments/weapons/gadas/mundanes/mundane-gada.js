@@ -57,6 +57,11 @@ Object.defineProperties( MundaneGada, {
       /// Epígrafe
       content.epigraph = 'Apenas os mais robustos dos combatentes conseguem manejar gadas com eficácia. Mas, nessas ocasiões, sua contribuição em batalhas não costuma passar despercebida.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
+    enumerable: true, writable: true
   }
 } );
 

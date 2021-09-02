@@ -82,6 +82,11 @@ Object.defineProperties( MagicAttract, {
         'Em adição, todo mana em casas adjacentes ao alvo é transferido para ele, e lá permanece após o fim desta magia.\n\n' +
         'A potência desta magia se reduz em 2 por turno.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

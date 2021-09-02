@@ -82,6 +82,11 @@ Object.defineProperties( MagicChargedAura, {
         'Caso esse dano o atordoe, a parada: se ele tiver a iniciado, é encerrada; do contrário, prossegue, com ele indefeso.\n\n' +
         'A potência desta magia se reduz em 1 por turno.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

@@ -13,6 +13,7 @@ export const Card = function ( config ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( !deck || deck instanceof m.Deck );
     m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
+    m.oAssert( this.isToken || this.gridOrder );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
   }
@@ -91,6 +92,12 @@ Object.defineProperties( Card, {
 
       /// Valor
       card.value = 0;
+
+      /// Ordem da carta em grades
+      card.gridOrder = 0;
+
+      /// Indica se carta é uma ficha
+      card.isToken = false;
 
       /// Atividade
       card.activity = 'unlinked';

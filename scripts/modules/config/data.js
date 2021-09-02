@@ -42,6 +42,17 @@ Object.defineProperties( data, {
     },
     enumerable: true
   },
+  // Quantidade de cartas do jogo
+  cardsAmount: {
+    value: {
+      commanders: 0,
+      beings: 0,
+      equipments: 0,
+      magics: 0,
+      total: 0
+    },
+    enumerable: true
+  },
   // Retorna nome do artista de uma imagem
   getImageArtist: {
     value: function ( imageName, imageType = 'illustrations' ) {

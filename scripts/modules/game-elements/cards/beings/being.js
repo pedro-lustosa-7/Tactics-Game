@@ -43,6 +43,9 @@ export const Being = function ( config ) {
     Object.oAssign( effectivity.natural.base, effectivity.natural.current );
   }
 
+  /// Para comandantes, ordem da carta em grades
+  if( stats.command ) this.gridOrder = this.constructor.gridOrder;
+
   // Superconstrutor
   m.Card.call( this, config );
 }

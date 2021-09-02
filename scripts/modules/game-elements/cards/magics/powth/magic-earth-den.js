@@ -82,6 +82,11 @@ Object.defineProperties( MagicEarthDen, {
         'Alvo se esgota ao início de cada período do combate, mas não pode ser mirado por ataques, magias ou disparos mágicos.\n\n' +
         'A potência desta magia se reduz em 1 por turno.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

@@ -271,10 +271,6 @@ export { Garment } from './modules/game-elements/cards/equipments/garments/garme
 export { Gambeson } from './modules/game-elements/cards/equipments/garments/gambesons/gambeson.js';
 export { MundaneGambeson } from './modules/game-elements/cards/equipments/garments/gambesons/mundanes/mundane-gambeson.js';
 
-/////// Brigantinas
-export { Brigandine } from './modules/game-elements/cards/equipments/garments/brigandines/brigandine.js';
-export { MundaneBrigandine } from './modules/game-elements/cards/equipments/garments/brigandines/mundanes/mundane-brigandine.js';
-
 /////// Cotas de Malhas
 export { ChainMail } from './modules/game-elements/cards/equipments/garments/chain-mails/chain-mail.js';
 export { MundaneChainMail } from './modules/game-elements/cards/equipments/garments/chain-mails/mundanes/mundane-chain-mail.js';
@@ -282,6 +278,10 @@ export { MundaneChainMail } from './modules/game-elements/cards/equipments/garme
 /////// Armaduras de Escamas
 export { ScaleArmor } from './modules/game-elements/cards/equipments/garments/scale-armors/scale-armor.js';
 export { MundaneScaleArmor } from './modules/game-elements/cards/equipments/garments/scale-armors/mundanes/mundane-scale-armor.js';
+
+/////// Brigantinas
+export { Brigandine } from './modules/game-elements/cards/equipments/garments/brigandines/brigandine.js';
+export { MundaneBrigandine } from './modules/game-elements/cards/equipments/garments/brigandines/mundanes/mundane-brigandine.js';
 
 /////// Armaduras de Placas
 export { PlateArmor } from './modules/game-elements/cards/equipments/garments/plate-armors/plate-armor.js';

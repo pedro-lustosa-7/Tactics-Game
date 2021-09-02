@@ -73,6 +73,11 @@ Object.defineProperties( MagicTear, {
         'Afasta ou finda alvo.\n\n' +
         'O custo de mana desta magia é igual: para afastar, à potência de alvo; para findar, a esse valor somado a 3.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

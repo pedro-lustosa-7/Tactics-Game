@@ -82,6 +82,11 @@ Object.defineProperties( MagicEnergyWall, {
         'Entre entes nas casas afetadas e não afetadas, são desabilitados: disparos mágicos; as ações "engajar" e "atacar".\n\n' +
         'A potência desta magia se reduz em 5 por turno.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 

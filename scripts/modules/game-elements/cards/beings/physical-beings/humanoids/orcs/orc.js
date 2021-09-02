@@ -16,7 +16,8 @@ export const Orc = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
+  stats: {
+    let [ roleType, fighting ] = [ typeset.role.type, stats.combativeness.fighting ];
 
     // Atributos
 

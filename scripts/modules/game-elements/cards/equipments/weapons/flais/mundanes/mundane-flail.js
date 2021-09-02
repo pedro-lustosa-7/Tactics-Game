@@ -57,6 +57,11 @@ Object.defineProperties( MundaneFlail, {
       /// Epígrafe
       content.epigraph = 'Manguais não são muito precisos, mas, por conseguirem desferir ataques em rápida sucessão, eventualmente acertam alguma coisa.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
+    enumerable: true, writable: true
   }
 } );
 

@@ -73,6 +73,11 @@ Object.defineProperties( MagicFreeze, {
         'Desabilita os efeitos de alvo, mas conserva sua potência atual.\n\n' +
         'O custo de mana mínimo desta magia é igual a 1/3 – arredondado para cima – da potência atual de alvo. Por turno, a potência desta magia se reduz sob esse mesmo valor.';
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
   }
 } );
 
