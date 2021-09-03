@@ -47,7 +47,7 @@ Object.defineProperties( MagicFieryRain, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.CardSlot;
+      typeset.attachability = null;
 
       /// Raridade
       typeset.rarity = 'rare';

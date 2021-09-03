@@ -44,7 +44,7 @@ Object.defineProperties( MagicEnergyWall, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.CardSlot;
+      typeset.attachability = null;
 
       /// Raridade
       typeset.rarity = 'rare';
@@ -56,7 +56,7 @@ Object.defineProperties( MagicEnergyWall, {
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R0';
+      currentStats.range = 'G1';
 
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;

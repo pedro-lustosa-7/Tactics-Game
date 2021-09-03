@@ -99,33 +99,32 @@ Faoth – Destino ( Similaridades: D&D - Escola de Advinhação | CoD - Tempo, D
 
   Incrementam ou prejudicam o acesso a pontos de destino, instauram efeitos que modificam regras da partida, geralmente de modo a expandir o que se pode fazer ao usar pontos de destino.
 
-  O Herói     ( Apolar )    ( 14 - 10 - 6 - 2 )
-  O Bufão     ( Positivo )  (  8 -  6 - 4 - 2 )
-  A Caça      ( Negativo )  (  8 -  6 - 4 - 2 )
+  O Campeão    ( The Champion )
+  O Aspirante  ( The Seeker )
+  A Caça       ( The Prey )
+  O Regente    ( The Ruler )
 
-  O Festim    ( Positivo )  ( 14 - 9 - 4 )
-  A Fera      ( Negativa )  ( 14 - 9 - 4 )
+  A Riqueza    ( The Hoard )
+  O Ídolo      ( The Idol )
+  A Hóstia     ( The Host )
 
-  O Portão    ( Apolar )    ( 14 - 12 - 10 - 8 - 6 - 4 - 2 )
-  A Trégua    ( Positivo )  ( 12 - 10 - 8 - 6 - 4 )
-  A Cela      ( Negativo )  ( 16 - 14 - 12 - 10 - 8 - 6 - 4 )
+  A Primavera  ( The Spring )
+  O Inverno    ( The Winter )
 
-  O Guardião  ( Positivo )  ( 18 - 15 - 12 - 9 - 6 - 3 )
-  O Dodô      ( Negativo )  ( 14 - 12 - 10 - 8 - 6 - 4 - 2 )
+  O Cálice     ( The Chalice )
+  O Gênio      ( The Genie )
+  O Vácuo      ( The Void )
 
-  A Riqueza   ( Apolar )    ( 20 - 18 - 16 - 14 - 12 - 10 - 8 - 6 - 4 - 2 )
-  O Éter      ( Apolar )    ( 20 - 18 - 16 - 14 - 12 - 10 - 8 - 6 - 4 - 2 )
-  A Parteira  ( Positivo )  ( 15 - Especial - 3 )
-  A Oferenda  ( Negativo )  ( 15 - 12 - 9 - 6 - 3 )
+  O Festim     ( The Feast )
+  A Fera       ( The Beast )
 
-  A Primavera ( Positivo )  ( 16 - 13 - 10 - 7 - 4 - 1 )
-  O Inverno   ( Negativo )  ( 16 - 13 - 10 - 7 - 4 - 1 )
+  O Portão     ( The Gate )
+  O Guardião   ( The Warden )
+  A Cela       ( The Cell )
 
-  A Espiral   ( Apolar )    (  )
-  A Visão     ( Apolar )    (  )
+  O Enredo     ( The Plot )
 
-  O Gênio     ( Positivo )  ( 20 - 18 - 16 - 14 - 12 - 10 - 8 - 6 - 4 - 2 )
-  O Abismo    ( Negativo )  ( 20 - 18 - 16 - 14 - 12 - 10 - 8 - 6 - 4 - 2 )
-
-  O Enredo    ( Apolar )    ( 30 - 25 - 20 - 15 - 10 - 5 )
-  O Fim       ( Apolar )    ( 40 - 39 - 38 - 37 - 36 - 35 - 34 - 33 - 32 - 31 - 30 ... - 10 )
+  A Visão      ( The Vision )
+  A Trégua     ( The Truce )
+  O Engodo     ( The Lure )
+  O Fim        ( The End )
