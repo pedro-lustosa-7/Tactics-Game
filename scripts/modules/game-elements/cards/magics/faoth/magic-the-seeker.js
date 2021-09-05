@@ -47,7 +47,7 @@ Object.defineProperties( MagicTheSeeker, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+      typeset.attachability = m.Being;
 
       /// Raridade
       typeset.rarity = 'common';
@@ -84,9 +84,9 @@ Object.defineProperties( MagicTheSeeker, {
 
       /// Descrição
       effects.description =
-        'Em pré-combates, se ativo, alvo escolhe 1 carta não findada do oponente. A escolha pode ser a mesma do último turno.\n\n' +
-        'Em combates, caso alvo mire essa escolha, no pré-combate seguinte o jogador de alvo recebe 1 ponto de destino intransitivo.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por ponto de destino que o jogador de alvo usar por este, até ser igual a 2.';
+        'A cada pré-combate em que alvo estiver ativo e sem um aspirado, ele escolhe 1 ente ativo do oponente para o ser, até sua inativação.\n\n' +
+        'Quando aplicável, atos de alvo contra o aspirado ou contra seus vinculados usam automática e gratuitamente pontos de destino.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 2 por ponto de destino que o jogador de alvo usar via ele, até ser igual a 2.';
     }
   },
   // Ordem inicial das variações desta carta na grade

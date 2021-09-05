@@ -71,18 +71,18 @@ Object.defineProperties( MagicTheIdol, {
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 24;
+      currentManaCostToChannel.min = 20;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 24;
+      currentManaCostToChannel.max = 20;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Em pré-combates, o usuário desta magia recebe 1 ponto de destino intransitivo para cada relíquia sua suspensa, sob o limite de 3 pontos.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 4 por relíquia suspensa que seu usuário tenha ao iniciar sua canalização, até ser igual a 12.';
+        'Em pré-combates, o usuário desta magia recebe 1 ponto de destino intransitivo para cada relíquia sua suspensa, até o máximo de 3 pontos.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 3 por combate durante o que ao menos 1 relíquia de seu usuário esteve sempre suspensa, até ser igual a 2.';
     }
   },
   // Ordem inicial das variações desta carta na grade

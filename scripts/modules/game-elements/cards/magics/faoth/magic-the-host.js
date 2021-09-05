@@ -71,18 +71,18 @@ Object.defineProperties( MagicTheHost, {
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 24;
+      currentManaCostToChannel.min = 20;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 24;
+      currentManaCostToChannel.max = 20;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'O usuário desta magia recebe 1 ponto de destino transitivo assim que um ente biótico seu for afastado. Esse efeito também se aplica aos que estiverem afastados quando esta magia for usada.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 4 por ente biótico afastado que seu usuário tenha ao iniciar sua canalização, até ser igual a 4.';
+        'O usuário desta magia recebe 1 ponto de destino transitivo assim que um ente biótico seu for afastado, de modo também retroativo.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 3 por ente biótico de seu usuário que tenha sido afastado, até ser igual a 2.';
     }
   },
   // Ordem inicial das variações desta carta na grade

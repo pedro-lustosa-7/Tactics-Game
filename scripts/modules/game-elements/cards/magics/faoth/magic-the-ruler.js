@@ -79,8 +79,8 @@ Object.defineProperties( MagicTheRuler, {
       /// Descrição
       effects.description =
         'Alvo deve ser uma criatura do usuário desta magia.\n\n' +
-        'Caso alvo esteja ativo, o comandante de seu jogador: pode ser suspenso; não o derrota se removido. Porém, a remoção de alvo derrota seu jogador se seu comandante estiver inativo.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por combate em que alvo esteve ininterruptamente ativo, até ser igual a 2.';
+        'Se alvo estiver ativo, o comandante de seu jogador: pode ser suspenso; não o derrota se removido. Porém, a remoção de alvo derrota seu jogador se seu comandante estiver inativo.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 2 por combate durante o que alvo esteve sempre ativo, até ser igual a 2.';
     }
   },
   // Ordem inicial das variações desta carta na grade

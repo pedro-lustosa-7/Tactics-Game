@@ -75,8 +75,9 @@ Object.defineProperties( MagicTheHoard, {
 
       /// Descrição
       effects.description =
-        'Pontos de destino intransitivos que o usuário desta magia tenha ou receba são imediatamente convertidos para transitivos.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por ponto de destino que seu usuário tenha ao iniciar sua canalização, até ser igual a 2.';
+        'Converte para transitivos pontos de destino intransitivos do usuário desta magia, de modo também retroativo.\n\n' +
+        'Se desusada, pontos já convertidos continuam como transitivos.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 2 por ponto de destino atual de seu usuário, até ser igual a 2. Sua canalização é impedida caso esse custo ultrapasse o que lhe foi definido.';
     }
   },
   // Ordem inicial das variações desta carta na grade

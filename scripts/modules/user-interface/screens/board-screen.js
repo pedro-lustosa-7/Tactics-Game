@@ -78,7 +78,9 @@ Object.defineProperties( boardScreen, {
         new m.MagicTheRuler(),
         new m.MagicTheHoard(),
         new m.MagicTheIdol(),
-        new m.MagicTheHost()
+        new m.MagicTheHost(),
+        new m.MagicTheSpring(),
+        new m.MagicTheWinter()
       );
 
       //// Coadjuvante
