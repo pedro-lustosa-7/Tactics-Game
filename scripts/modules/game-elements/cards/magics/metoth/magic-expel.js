@@ -91,7 +91,7 @@ Object.defineProperties( MagicExpel, {
       /// Descrição
       effects.description =
         'Dono transfere para alvo todo mana que tributar, que permanece lá após o fim desta magia.\n\n' +
-        'Em períodos da remobilização, metothês em alvo podem acionar “absorver”, que restaura o mana de Metoth do acionante transferindo para ele até todo mana lá.';
+        'Em remobilizações, metothês em alvo podem acionar “absorver”, que restaura o mana de Metoth do acionante transferindo para ele até todo mana lá.';
     }
   },
   // Ordem inicial das variações desta carta na grade

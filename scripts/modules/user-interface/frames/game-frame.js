@@ -654,7 +654,7 @@ Object.defineProperties( GameFrame, {
               caption: m.displayTexts.getTypeset( 'polarity' ) + ':',
               text: {
                 value: m.displayTexts.getPolarity( cardTypeset.polarity ),
-                hoverText: sourceCard.oppositeMagic.title ? `Magia oposta: ${ sourceCard.oppositeMagic.title }` : ''
+                hoverText: sourceCard.oppositeMagic ? `Magia oposta: ${ new sourceCard.oppositeMagic().content.title }` : ''
               }
             } ),
             // Alcance

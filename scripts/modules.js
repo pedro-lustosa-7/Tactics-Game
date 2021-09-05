@@ -309,11 +309,11 @@ export { MagicPrick } from './modules/game-elements/cards/magics/metoth/magic-pr
 export { MagicTear } from './modules/game-elements/cards/magics/metoth/magic-tear.js';
 export { MagicFreeze } from './modules/game-elements/cards/magics/metoth/magic-freeze.js';
 export { MagicSuppress } from './modules/game-elements/cards/magics/metoth/magic-suppress.js';
+export { MagicConsume } from './modules/game-elements/cards/magics/metoth/magic-consume.js';
+export { MagicScavenge } from './modules/game-elements/cards/magics/metoth/magic-scavenge.js';
 export { MagicQuicken } from './modules/game-elements/cards/magics/metoth/magic-quicken.js';
 export { MagicExtend } from './modules/game-elements/cards/magics/metoth/magic-extend.js';
 export { MagicEmpower } from './modules/game-elements/cards/magics/metoth/magic-empower.js';
-export { MagicConsume } from './modules/game-elements/cards/magics/metoth/magic-consume.js';
-export { MagicScavenge } from './modules/game-elements/cards/magics/metoth/magic-scavenge.js';
 export { MagicReflect } from './modules/game-elements/cards/magics/metoth/magic-reflect.js';
 
 ////// Enoth
@@ -348,6 +348,13 @@ export { Voth } from './modules/game-elements/cards/magics/voth/voth.js';
 
 ////// Faoth
 export { Faoth } from './modules/game-elements/cards/magics/faoth/faoth.js';
+export { MagicTheChampion } from './modules/game-elements/cards/magics/faoth/magic-the-champion.js';
+export { MagicTheSeeker } from './modules/game-elements/cards/magics/faoth/magic-the-seeker.js';
+export { MagicThePrey } from './modules/game-elements/cards/magics/faoth/magic-the-prey.js';
+export { MagicTheRuler } from './modules/game-elements/cards/magics/faoth/magic-the-ruler.js';
+export { MagicTheHoard } from './modules/game-elements/cards/magics/faoth/magic-the-hoard.js';
+export { MagicTheIdol } from './modules/game-elements/cards/magics/faoth/magic-the-idol.js';
+export { MagicTheHost } from './modules/game-elements/cards/magics/faoth/magic-the-host.js';
 
 //// Baralhos
 export { Deck } from './modules/game-elements/decks/deck.js';

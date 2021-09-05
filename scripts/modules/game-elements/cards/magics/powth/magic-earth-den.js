@@ -79,7 +79,7 @@ Object.defineProperties( MagicEarthDen, {
       /// Descrição
       effects.description =
         'Alvo deve ser o dono e estar na retaguarda. Esta magia é desusada caso ele se desloque da casa em que a usou.\n\n' +
-        'Alvo se esgota ao início de cada período do combate, mas não pode ser mirado por ataques, magias ou disparos mágicos.\n\n' +
+        'Alvo se esgota ao início de cada combate, mas não pode ser mirado por ataques, magias ou disparos mágicos.\n\n' +
         'A potência desta magia se reduz em 1 por turno.';
     }
   },

@@ -7,12 +7,12 @@ import * as m from '../../../modules.js';
 export const Card = function ( config ) {
   // Identificadores
   var deck = config?.deck,
-      [ name, content, typeset ] = [ this.name, this.content, this.content.typeset ];
+      [ content, typeset ] = [ this.content, this.content.typeset ];
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( !deck || deck instanceof m.Deck );
-    m.oAssert( name && content.title && content.subtitle && content.image && content.epigraph );
+    m.oAssert( this.name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( this.isToken || this.gridOrder );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );

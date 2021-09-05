@@ -72,27 +72,13 @@ Object.defineProperties( boardScreen, {
       oddDeck.add(
         new m.CommanderTheMagnate(),
         new m.ElfWizard( { level: 1 } ),
-        new m.MagicFireRing(),
-        new m.MagicManaDisruption(),
-        new m.MagicVoltaicOutburst(),
-        new m.MagicRockBurst(),
-        new m.MagicMageArmor(),
-        new m.MagicChargedAura(),
-        new m.MagicThunderStrike(),
-        new m.MagicManaBolt(),
-        new m.MagicThunderstorm(),
-        new m.MagicEnergyWall(),
-        new m.MagicMagicMissile(),
-        new m.MagicFieryRain(),
-        new m.MagicFlamingDarts(),
-        new m.MagicFireball(),
-        new m.MagicAirCocoon(),
-        new m.MagicEarthDen(),
-        new m.MagicMiasma(),
-        new m.MagicFissure(),
-        new m.MagicEarthquake(),
-        new m.MagicAuspiciousWinds(),
-        new m.MagicWhirlwind()
+        new m.MagicTheChampion(),
+        new m.MagicTheSeeker(),
+        new m.MagicThePrey(),
+        new m.MagicTheRuler(),
+        new m.MagicTheHoard(),
+        new m.MagicTheIdol(),
+        new m.MagicTheHost()
       );
 
       //// Coadjuvante

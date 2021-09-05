@@ -20,8 +20,7 @@ export const Magic = function ( config ) {
     m.oAssert( stats.current.manaCost.toChannel.min <= stats.current.manaCost.toChannel.max );
 
     // Para magias polares
-    typeset.polarity != 'apolar' ? m.oAssert( Object.values( this.oppositeMagic ).every( value => value ) ) :
-                                   m.oAssert( Object.values( this.oppositeMagic ).every( value => !value ) );
+    typeset.polarity != 'apolar' ? m.oAssert( this.oppositeMagic ) : m.oAssert( !this.oppositeMagic );
 
     // Para magias sustentadas
     typeset.duration == 'sustained' ?
@@ -74,7 +73,7 @@ Object.defineProperties( Magic, {
       magic.channeler = null;
 
       /// Indica magia que se opõe a atual
-      magic.oppositeMagic = {};
+      magic.oppositeMagic = null;
 
       /// Indica se magia é disparada
       magic.isShot = false;
@@ -192,15 +191,6 @@ Object.defineProperties( Magic, {
 
       /// Magias
       maxAttachments.magic = 1;
-
-      // Atribuição de propriedades de 'oppositeMagic'
-      let oppositeMagic = magic.oppositeMagic;
-
-      /// Título da magia oposta
-      oppositeMagic.title = '';
-
-      /// Construtor da magia oposta
-      oppositeMagic.constructor = null;
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = magic.content.typeset;

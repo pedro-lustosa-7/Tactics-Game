@@ -43,9 +43,6 @@ Object.defineProperties( MagicEnergyWall, {
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = null;
-
       /// Raridade
       typeset.rarity = 'rare';
 

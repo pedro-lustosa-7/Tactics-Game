@@ -64,8 +64,8 @@ Object.defineProperties( MagicSuppress, {
       /// Descrição
       effects.description =
         'Alvo deve ter lançado uma intermissão de canalização ainda aberta, e a magia que canalizará deve ter custo de mana.\n\n' +
-        'Afasta ou finda a magia que alvo está para canalizar.\n\n' +
-        'O custo de mana desta magia é igual: para afastar, à potência da magia mirada vezes 1.5, arredondado para cima; para findar, a esse valor somado a 5.';
+        'Afasta a magia que alvo canalizará. O usuário desta magia pode usar 1 ponto de destino contestável para, ao invés disso, findá-la.\n\n' +
+        'O custo de mana desta magia é igual à potência da magia mirada vezes 1.5, arredondado para cima.';
     }
   },
   // Ordem inicial das variações desta carta na grade
