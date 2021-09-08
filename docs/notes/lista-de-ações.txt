@@ -1,0 +1,19 @@
+No Período do Combate:
+  Engajar
+  Desengajar
+  Manejar
+  Atacar
+  Canalizar
+  Sustentar
+
+No Período da Remobilização:
+  Ativar
+    Mobilizar
+    Equipar
+  Suspender
+    Recuar
+    Desequipar
+  Mover
+    Posicionar
+    Transferir
+  Manejar

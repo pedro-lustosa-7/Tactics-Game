@@ -63,8 +63,8 @@ Object.defineProperties( MagicReflect, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ter lançado uma intermissão de canalização ainda aberta, e a magia que canalizará deve: ser de uma senda para que dono tenha mana base; ser polar; ter custo de mana.\n\n' +
-        'Dono canaliza a magia oposta a de alvo, mas com um custo de mana igual à potência dessa magia, e usando seu mana de Metoth.\n\n' +
+        'Alvo deve ter lançado uma intermissão de canalização ainda aberta, cuja magia deve: ser de uma senda de dono; ser polar; ter potência igual ou maior que o custo mínimo de sua magia oposta.\n\n' +
+        'Dono canaliza a magia oposta a de alvo, mas usando seu mana de Metoth, sob um custo igual à potência da magia de alvo.\n\n' +
         'Após a conversão desse mana em potência, esta magia é findada.';
     }
   },

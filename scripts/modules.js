@@ -357,6 +357,15 @@ export { MagicTheIdol } from './modules/game-elements/cards/magics/faoth/magic-t
 export { MagicTheHost } from './modules/game-elements/cards/magics/faoth/magic-the-host.js';
 export { MagicTheSpring } from './modules/game-elements/cards/magics/faoth/magic-the-spring.js';
 export { MagicTheWinter } from './modules/game-elements/cards/magics/faoth/magic-the-winter.js';
+export { MagicTheChalice } from './modules/game-elements/cards/magics/faoth/magic-the-chalice.js';
+export { MagicTheGenie } from './modules/game-elements/cards/magics/faoth/magic-the-genie.js';
+export { MagicTheVoid } from './modules/game-elements/cards/magics/faoth/magic-the-void.js';
+export { MagicTheFeast } from './modules/game-elements/cards/magics/faoth/magic-the-feast.js';
+export { MagicTheBeast } from './modules/game-elements/cards/magics/faoth/magic-the-beast.js';
+export { MagicTheGate } from './modules/game-elements/cards/magics/faoth/magic-the-gate.js';
+export { MagicTheCastle } from './modules/game-elements/cards/magics/faoth/magic-the-castle.js';
+export { MagicTheCell } from './modules/game-elements/cards/magics/faoth/magic-the-cell.js';
+export { MagicThePlot } from './modules/game-elements/cards/magics/faoth/magic-the-plot.js';
 
 //// Baralhos
 export { Deck } from './modules/game-elements/decks/deck.js';

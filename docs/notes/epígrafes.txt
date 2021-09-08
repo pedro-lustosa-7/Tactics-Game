@@ -1,25 +1,5 @@
 Faoth
 
-  O Herói
-
-  "O herói sempre vence." | "The hero always wins."
-
-  O Bufão
-
-  "Ele acha que sabe lutar..." | "He thinks he knows how to fight..."
-
-  A Caça
-
-  "Ah, esse cheiro de medo..." | "Ah, such a fearful smell..."
-
-  O Festim
-
-  "Comemoremos as venturas que hão de vir." | "Let us celebrate the blessings to come."
-
-  A Fera
-
-  "Ela está sempre faminta." | "It's always hungry."
-
   O Portão
 
   "Apenas tu passarás." | "Just you may pass."
@@ -35,10 +15,6 @@ Faoth
   O Guardião
 
   "Estamos protegidos por um anjo da guarda." | "We are protected by a guardian angel."
-
-  O Dodô
-
-  "O que é gostoso acaba rápido." | "What tastes good ends quickly."
 
   A Riqueza
 

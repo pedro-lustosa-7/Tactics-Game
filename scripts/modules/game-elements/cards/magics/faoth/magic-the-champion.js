@@ -38,7 +38,7 @@ Object.defineProperties( MagicTheChampion, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Foi-lhe dada uma coroa, e ele saiu vencendo, e para vencer.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -78,8 +78,8 @@ Object.defineProperties( MagicTheChampion, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma criatura do usuário desta magia.\n\n' +
-        'Se feitos por ou contra alvo, atos para que seu jogador possa usar pontos de destino os usam automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção derrota seu jogador.\n\n' +
+        'Alvo deve ser uma criatura sua.\n\n' +
+        'Se feitos por ou contra alvo, atos para os quais você possa usar pontos de destino os usam automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção o derrota.\n\n' +
         'O custo de mana mínimo desta magia aumenta em 2 por combate após o primeiro, até ser igual a seu custo máximo.';
     }
   },

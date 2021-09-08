@@ -41,7 +41,7 @@ Object.defineProperties( MagicThePrey, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Ah, esse seu cheiro de medo...';
+      content.epigraph = 'Ah, esse teu cheiro de medo...';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -85,7 +85,7 @@ Object.defineProperties( MagicThePrey, {
       /// Descrição
       effects.description =
         'Para atos contra alvo, seu jogador não pode usar pontos de destino.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por ponto de destino que o jogador de alvo usar via ele, até ser igual a 2.';
+        'O custo de mana mínimo desta magia diminui em 2 por ponto de destino que o jogador de alvo use via ele, até ser igual a 2.';
     }
   },
   // Ordem inicial das variações desta carta na grade

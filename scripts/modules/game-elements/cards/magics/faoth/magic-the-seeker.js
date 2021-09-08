@@ -86,7 +86,7 @@ Object.defineProperties( MagicTheSeeker, {
       effects.description =
         'A cada pré-combate em que alvo estiver ativo e sem um aspirado, ele escolhe 1 ente ativo do oponente para o ser, até sua inativação.\n\n' +
         'Quando aplicável, atos de alvo contra o aspirado ou contra seus vinculados usam automática e gratuitamente pontos de destino.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por ponto de destino que o jogador de alvo usar via ele, até ser igual a 2.';
+        'O custo de mana mínimo desta magia diminui em 2 por ponto de destino que o jogador de alvo use via ele, até ser igual a 2.';
     }
   },
   // Ordem inicial das variações desta carta na grade

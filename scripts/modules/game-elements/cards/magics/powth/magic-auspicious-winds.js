@@ -87,8 +87,8 @@ Object.defineProperties( MagicAuspiciousWinds, {
 
       /// Descrição
       effects.description =
-        'Durante o uso desta magia: o alcance dos ataques "disparar" do jogador que a usar é aumentado em 1, até R5; o outro jogador não pode atacar com "disparar" e "arremessar".\n\n' +
-        'Caso esta magia seja sustentada até seu custo máximo de mana, ao ser desusada afasta cartas "Miasma" em uso do outro jogador, se aplicável.';
+        'Durante o uso desta magia: o alcance dos ataques "disparar" de suas tropas é aumentado em 1, até R5; as tropas do oponente não podem atacar com "disparar" e "arremessar".\n\n' +
+        'Caso esta magia seja sustentada até seu custo máximo de mana, ao ser desusada afasta cartas "Miasma" em uso do oponente, se aplicável.';
     }
   },
   // Ordem inicial das variações desta carta na grade
