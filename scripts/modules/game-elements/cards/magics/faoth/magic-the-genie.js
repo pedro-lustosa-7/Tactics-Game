@@ -81,8 +81,8 @@ Object.defineProperties( MagicTheGenie, {
 
       /// Descrição
       effects.description =
-        'Em pré-combates, você pode ilimitadamente usar 1 ponto de destino incontestável para suspender 1 magia sua afastada.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por magia que você use, até ser igual a 5.';
+        'Em pré-combates, podes ilimitadamente usar 1 ponto de destino incontestável para suspender 1 magia tua afastada.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 2 por magia que uses, até ser igual a 5.';
     }
   },
   // Ordem inicial das variações desta carta na grade

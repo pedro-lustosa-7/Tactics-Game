@@ -75,8 +75,8 @@ Object.defineProperties( MagicTheHoard, {
 
       /// Descrição
       effects.description =
-        'Converte para transitivos seus pontos de destino intransitivos, de modo também retroativo.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 3 por ponto de destino atual seu, até ser igual a 3.\n\n' +
+        'Converte para transitivos teus pontos de destino intransitivos, de modo também retroativo.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 3 por ponto de destino atual teu, até ser igual a 3.\n\n' +
         'A canalização desta magia é impedida caso em seu decorrer seu custo de mana mínimo ultrapasse o mana a ser tributado.';
     }
   },

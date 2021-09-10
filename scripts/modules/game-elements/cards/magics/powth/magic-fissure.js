@@ -79,7 +79,7 @@ Object.defineProperties( MagicFissure, {
       /// Descrição
       effects.description =
         'Alvo usa 2 pontos de agilidade. Caso não possa o fazer, é afastado.\n\n' +
-        'Você pode usar 1 ponto de destino contestável para, ao invés disso, afastar alvo caso ele esteja esgotado.';
+        'Podes usar 1 ponto de destino contestável para, ao invés disso, afastar alvo caso ele esteja esgotado.';
     }
   },
   // Ordem inicial das variações desta carta na grade

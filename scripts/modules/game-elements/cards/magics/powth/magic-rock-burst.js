@@ -94,7 +94,7 @@ Object.defineProperties( MagicRockBurst, {
       /// Descrição
       effects.description =
         'Ao ser usada, dono dispara contra os entes físicos em alvo 1 ataque de 1 ponto, 4 pontos de dano de concussão e 2 pontos de penetração. Cada sustentação gera um efeito igual.\n\n' +
-        'Você pode usar 1 ponto de destino incontestável para que, ao fim do uso desta magia, os que tiverem recebido um dano total de no mínimo 8 fiquem atordoados.';
+        'Podes usar 1 ponto de destino incontestável para que, ao fim do uso desta magia, os que tiverem recebido um dano total de no mínimo 8 fiquem atordoados.';
     }
   },
   // Ordem inicial das variações desta carta na grade

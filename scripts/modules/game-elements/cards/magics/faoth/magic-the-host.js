@@ -81,8 +81,8 @@ Object.defineProperties( MagicTheHost, {
 
       /// Descrição
       effects.description =
-        'Você recebe 1 ponto de destino transitivo assim que um ente de baralho seu for afastado, de modo também retroativo.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 3 por ente de baralho seu que tenha sido afastado, até ser igual a 3.';
+        'Recebes 1 ponto de destino transitivo assim que um ente de baralho teu for afastado, de modo também retroativo.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 3 por ente de baralho teu que tenha sido afastado, até ser igual a 3.';
     }
   },
   // Ordem inicial das variações desta carta na grade

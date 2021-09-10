@@ -78,8 +78,8 @@ Object.defineProperties( MagicTheChampion, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma criatura sua.\n\n' +
-        'Se feitos por ou contra alvo, atos para os quais você possa usar pontos de destino os usam automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção o derrota.\n\n' +
+        'Alvo deve ser uma criatura tua.\n\n' +
+        'Se feitos por ou contra alvo, atos para os quais possas usar pontos de destino os usam automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção te derrota.\n\n' +
         'O custo de mana mínimo desta magia aumenta em 2 por combate após o primeiro, até ser igual a seu custo máximo.';
     }
   },

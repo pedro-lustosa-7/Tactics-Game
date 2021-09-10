@@ -81,7 +81,7 @@ Object.defineProperties( MagicTheBeast, {
 
       /// Descrição
       effects.description =
-        'Em pré-combates, você escolhe 1 ente suspenso do oponente, que é então afastado caso ele não use 1 ponto de destino contestável.\n\n' +
+        'Em pré-combates, escolhes 1 ente suspenso do oponente, que é então afastado caso ele não use 1 ponto de destino contestável.\n\n' +
         'O custo de mana mínimo desta magia diminui em 3 por ente de baralho do oponente que tenha sido afastado, até ser igual a 4.';
     }
   },

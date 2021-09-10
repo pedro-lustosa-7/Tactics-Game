@@ -366,6 +366,10 @@ export { MagicTheGate } from './modules/game-elements/cards/magics/faoth/magic-t
 export { MagicTheCastle } from './modules/game-elements/cards/magics/faoth/magic-the-castle.js';
 export { MagicTheCell } from './modules/game-elements/cards/magics/faoth/magic-the-cell.js';
 export { MagicThePlot } from './modules/game-elements/cards/magics/faoth/magic-the-plot.js';
+export { MagicTheVision } from './modules/game-elements/cards/magics/faoth/magic-the-vision.js';
+export { MagicTheTruce } from './modules/game-elements/cards/magics/faoth/magic-the-truce.js';
+export { MagicTheLure } from './modules/game-elements/cards/magics/faoth/magic-the-lure.js';
+export { MagicTheEnd } from './modules/game-elements/cards/magics/faoth/magic-the-end.js';
 
 //// Baralhos
 export { Deck } from './modules/game-elements/decks/deck.js';

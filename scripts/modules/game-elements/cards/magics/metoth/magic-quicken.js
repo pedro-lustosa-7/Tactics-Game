@@ -63,7 +63,7 @@ Object.defineProperties( MagicQuicken, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ser uma magia sua livre ou do dono, com custo de mana, e com custo de fluxo para canalização.\n\n' +
+        'Alvo deve ser uma magia tua livre ou do dono, com custo de mana, e com custo de fluxo para canalização.\n\n' +
         'Reduz em 1 o custo de fluxo para canalização de alvo.\n\n' +
         'O custo de mana para canalização desta magia é igual à metade do para canalização de alvo, arredondado para cima, e tributado ao mesmo tempo que o de alvo.';
     }

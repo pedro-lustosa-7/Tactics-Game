@@ -79,7 +79,7 @@ Object.defineProperties( MagicMiasma, {
       /// Descrição
       effects.description =
         'Em combates, ao fim de cada 3 segmentos durante os que entes bióticos estiverem em alvo, reduz em 1 o vigor destes.\n\n' +
-        'Em pós-combates, você pode usar 1 ponto de destino contestável para afastar os que, no último combate, estiveram em alvo por 15 segmentos ou mais.\n\n' +
+        'Em pós-combates, podes usar 1 ponto de destino contestável para afastar os que, no último combate, estiveram em alvo por 15 segmentos ou mais.\n\n' +
         'A potência desta magia se reduz em 2 por turno.';
     }
   },

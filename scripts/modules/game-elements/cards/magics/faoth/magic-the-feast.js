@@ -81,9 +81,9 @@ Object.defineProperties( MagicTheFeast, {
 
       /// Descrição
       effects.description =
-        'Em paradas de destino, você pode usar 1 ponto de destino adicional para negar uma contestação, em resposta a ela.\n\n' +
+        'Em paradas de destino, podes usar 1 ponto de destino adicional para negar uma contestação, em resposta a ela.\n\n' +
         'Porém, se o oponente – em resposta e possibilitado por um efeito próprio – também usar outro ponto, essa contestação procede.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 3 por parada de destino resolvida em seu favor, até ser igual a 4.';
+        'O custo de mana mínimo desta magia diminui em 3 por parada de destino resolvida em teu favor, até ser igual a 4.';
     }
   },
   // Ordem inicial das variações desta carta na grade

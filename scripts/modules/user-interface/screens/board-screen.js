@@ -89,7 +89,11 @@ Object.defineProperties( boardScreen, {
         new m.MagicTheGate(),
         new m.MagicTheCastle(),
         new m.MagicTheCell(),
-        new m.MagicThePlot()
+        new m.MagicThePlot(),
+        new m.MagicTheVision(),
+        new m.MagicTheTruce(),
+        new m.MagicTheLure(),
+        new m.MagicTheEnd()
       );
 
       //// Coadjuvante

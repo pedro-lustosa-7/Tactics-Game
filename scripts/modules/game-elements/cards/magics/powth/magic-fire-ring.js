@@ -38,7 +38,7 @@ Object.defineProperties( MagicFireRing, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. As chamas emanavam um calor escaldante, mas as recebi como dádiva, pois elas dissuadiram a corja de me atacar.';
+      content.epigraph = 'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. As chamas emanavam um calor escaldante, mas as recebi como dádiva, pois elas dissuadiram aquela corja de me atacar.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

@@ -38,7 +38,7 @@ Object.defineProperties( MagicThePlot, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Personagens fictícios são sujeitos aos eventos de um narrador; personagens reais são sujeitos aos eventos de um canalizador.';
+      content.epigraph = 'Personagens fictícios são sujeitos aos eventos de um narrador; personagens reais, aos eventos de um canalizador.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -75,8 +75,8 @@ Object.defineProperties( MagicThePlot, {
 
       /// Descrição
       effects.description =
-        'A potência atual desta magia substitui a potência atual de todas suas magias permanentes, de modo também retroativo.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 5 por magia permanente atualmente em uso por você, até ser igual a 5.\n\n' +
+        'A potência atual desta magia substitui a potência atual de todas tuas magias permanentes, de modo também retroativo.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 5 por magia permanente atualmente em uso por ti, até ser igual a 5.\n\n' +
         'A canalização desta magia é impedida caso em seu decorrer seu custo de mana mínimo ultrapasse o mana a ser tributado.';
     }
   },

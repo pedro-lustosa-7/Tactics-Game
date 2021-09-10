@@ -70,7 +70,7 @@ Object.defineProperties( MagicTear, {
       /// Descrição
       effects.description =
         'Alvo deve ser uma magia em uso, persistente ou permanente.\n\n' +
-        'Afasta alvo. Você pode usar 1 ponto de destino incontestável para, ao invés disso, findá-lo.\n\n' +
+        'Afasta alvo. Podes usar 1 ponto de destino incontestável para, ao invés disso, findá-lo.\n\n' +
         'O custo de mana desta magia é igual à potência atual de alvo.';
     }
   },
