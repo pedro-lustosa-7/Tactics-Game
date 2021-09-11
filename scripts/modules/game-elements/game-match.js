@@ -183,6 +183,7 @@ Object.defineProperties( GameMatch, {
         m.GameScreen.current.addChild( field, pools.odd, pools.even );
 
         switch( m.app.layoutMode ) {
+          // Layout a ladear campo com róis
           case 1:
             // Posicionamento do campo
             field.position.set( m.app.pixi.screen.width * .5 - field.width * .5, m.app.pixi.screen.height * .5 - field.height * .5 );
@@ -194,6 +195,7 @@ Object.defineProperties( GameMatch, {
             // Controla visibilidade dos róis
             [ pools.odd.visible, pools.even.visible ] = [ true, true ];
             break;
+          // Layout a exibir róis de um lado e campo de outro
           case 2:
           // Posicionamento dos róis
           pools.odd.position.set( 0, m.app.pixi.screen.height * .5 - pools.odd.height * .5 );
