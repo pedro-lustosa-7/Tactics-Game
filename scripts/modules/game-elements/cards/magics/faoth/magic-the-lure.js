@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheLure, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Os que se apressam em sua investida são os mais suscetíveis a tropeçarem de encontro ao inimigo.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

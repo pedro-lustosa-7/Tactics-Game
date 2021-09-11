@@ -150,8 +150,10 @@ Object.defineProperties( channeling, {
       var [ paths, mana, totalMana ] = [ this.paths, this.mana, 0 ];
 
       // Validação
-      if( m.app.isInDevelopment )
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Object.values( paths ).every( path => path.skill >= 0 && path.skill <= 5 ) );
         m.oAssert( Object.values( paths ).every( path => !path.skill || [ 'positive', 'apolar', 'negative' ].includes( path.polarity ) ) );
+      }
 
       // Determinação do mana das sendas
       for( let path in paths ) {

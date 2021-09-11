@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheGenie, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Para que limitar teus desejos quando podes desejar mais desejos.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

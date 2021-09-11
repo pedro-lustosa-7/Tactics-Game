@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheWinter, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Os que não tomam providências para a chegada do inverno morrem de frio e fome.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

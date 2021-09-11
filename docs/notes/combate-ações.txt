@@ -1,49 +1,79 @@
 Tropas:
-
   Estado de Disponibilidade:
     Disponível:
-      Aposta: Tropas aguardando por 1 turno; podem ser acionadas durante um espaço de intercessão.
-      Ocioso: Tropas aguardando por mais de 1 turno; podem ser acionadas durante um espaço de intercessão.
+      Preparado: Se o fluxo estiver em sua jogada local.
+      Aposto: Se aguardando por até 1 turno; podem ser acionados durante uma intermissão.
+      Ocioso: Se aguardando por mais de 1 turno; podem ser acionados durante uma intermissão.
     Indisponível:
-      Postergada:
-      Ocupado:
-        Atarefado:
-        Engajado:
+      Despreparado: Se o fluxo ainda não alcançou sua jogada local.
+      Ocupado: Se estiver realizando uma ação.
+      Esgotado: Se tiver realizado todas suas ações do período.
 
 Jogadas do Período do Combate:
   Opção:
     Ação:
+      Engajar
+      Desengajar
+      Manejar
       Atacar
-      Conjurar
       Canalizar
-      Entregar
-      Manipular
-      Locomover
-      Reagir
+      Sustentar
+      Conjurar
     Inação:
       Aguardar
 
-Ações:
+Jogadas do Período da Remobilização:
+  Ativar
+    Mobilizar
+    Equipar
+  Suspender
+    Recuar
+    Desequipar
+  Mover
+    Posicionar
+    Transferir
+  Manejar
 
+Ações:
   Grau de Dedicação:
     Ação Proativa:
       Ação Plena:
         Atacar
-        Conjurar
         Canalizar
+        Conjurar
       Ação Parcial:
-        Entregar
-        Manipular
-        Locomover
+        Engajar
+        Desengajar
+        Manejar
+      Ação Colateral:
+        Sustentar
     Ação Reativa:
       Reagir
 
-  Grau de Duração:
-    Ação Imediata:      Terminada antes de seu espaço de intercessão.
-    Ação Durativa:
-      Ação Rápida:      Terminada depois de seu espaço de intercessão.
-      Ação Prolongada:  Terminada ao início da mesma paridade do mesmo segmento do próximo bloco.
-      Ação Lenta:       Terminada ao início da mesma paridade do mesmo segmento do mesmo bloco do próximo turno.
+Grau de Completude:
+  Ação Incompleta:
+    Ação em Progresso: Ação que está em andamento.
+    Ação Interrompida: Ação que foi interrompida.
+      Ação Abortada: Ação que foi voluntariamente interrompida.
+      Ação Impedida: Ação que foi involuntariamente interrompida.
+  Ação Completa: Ação que se completou.
+
+Estado de Ocorrência:
+  Ação Pontual: Em um turno, ação realizada dentro de seu bloco padrão.
+  Ação Deslocada:
+    Ação Adiantada: Em um turno, ação realizada antes de seu bloco padrão.
+    Ação Adiada: Em um turno, ação realizada após seu bloco padrão.
+
+Estado de Agência:
+  Ação Individual
+  Ação Mútua
+
+Grau de Duração:
+  Ação Imediata:      Terminada antes de seu espaço de intercessão.
+  Ação Durativa:
+    Ação Rápida:      Terminada depois de seu espaço de intercessão.
+    Ação Prolongada:  Terminada ao início da mesma paridade do mesmo segmento do próximo bloco.
+    Ação Lenta:       Terminada ao início da mesma paridade do mesmo segmento do mesmo bloco do próximo turno.
 
     Atacar -> Ataque Corporal -> Ação Rápida
               Ataque Distante -> Ação Imediata
@@ -56,26 +86,6 @@ Ações:
    Locomover -> Ação Progressiva
 
    Reagir ->    Ação Imediata
-
-
-  Grau de Completude:
-    Ação Incompleta:
-      Ação Iniciada: Ação que está em andamento.
-      Ação Interrompida: Ação que foi interrompida.
-        Ação Suspensa: Ação que foi voluntariamente interrompida.
-        Ação Impedida: Ação que foi involuntariamente interrompida.
-    Ação Completa: Ação que se completou.
-
-  Estado de Ocorrência:
-    Ação Pontual: Em um turno, ação realizada dentro de seu bloco padrão.
-    Ação Deslocada:
-      Ação Adiantada: Em um turno, ação realizada antes de seu bloco padrão.
-      Ação Adiada: Em um turno, ação realizada após seu bloco padrão.
-
-
-  Estado de Agência:
-    Ação Individual
-    Ação Mútua
 
 ---------------------------------------------------------------------------------------------------
   Efeitos:

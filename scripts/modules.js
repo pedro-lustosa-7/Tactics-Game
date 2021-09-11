@@ -275,7 +275,7 @@ export { MundaneGambeson } from './modules/game-elements/cards/equipments/garmen
 export { ChainMail } from './modules/game-elements/cards/equipments/garments/chain-mails/chain-mail.js';
 export { MundaneChainMail } from './modules/game-elements/cards/equipments/garments/chain-mails/mundanes/mundane-chain-mail.js';
 
-/////// Armaduras de Escamas
+/////// Armaduras Escamadas
 export { ScaleArmor } from './modules/game-elements/cards/equipments/garments/scale-armors/scale-armor.js';
 export { MundaneScaleArmor } from './modules/game-elements/cards/equipments/garments/scale-armors/mundanes/mundane-scale-armor.js';
 

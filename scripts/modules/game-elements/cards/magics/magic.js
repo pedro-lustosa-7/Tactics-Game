@@ -87,7 +87,7 @@ Object.defineProperties( Magic, {
         // Validação
         if( m.app.isInDevelopment ) {
           m.oAssert( deck instanceof m.MainDeck );
-          m.oAssert( this.activity == 'suspended' );
+          m.oAssert( this.activity != 'ended' );
           m.oAssert( !this.channeler );
           m.oAssert( !channelerMagics.includes( this ) );
         }

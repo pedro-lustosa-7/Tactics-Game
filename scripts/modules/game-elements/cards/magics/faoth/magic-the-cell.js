@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheCell, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Todo beligerante é prisioneiro de sua guerra, e os mais prudentes nunca abandonam seu posto.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

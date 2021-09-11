@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheCastle, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Em minha fortaleza os justos encontram abrigo, e os vis, a muralha.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

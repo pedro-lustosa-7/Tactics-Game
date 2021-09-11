@@ -909,8 +909,17 @@ Object.defineProperties( GameFrame, {
 
               /// Do texto alvo
               text.hoverText =
-                `Mana base: ${ cardChanneling.mana.base[ name ] }/${ cardChanneling.mana.base.total }\n` +
-                `Mana atual: ${ cardChanneling.mana.current[ name ] }/${ cardChanneling.mana.current.total }`;
+                //// Mana da senda atual
+                `Mana da senda: ${ cardChanneling.mana.current[ name ] }` +
+
+                //// Mana da senda base
+                ( cardChanneling.mana.current[ name ] == cardChanneling.mana.base[ name ] ? '' : ` (Base: ${ cardChanneling.mana.base[ name ] })` ) +
+
+                //// Mana total atual
+                `\nMana total: ${ cardChanneling.mana.current.total }` +
+
+                //// Mana total base
+                ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ? '' : ` (Base: ${ cardChanneling.mana.base.total })` );
 
               // Adendo para sendas polares
               if( [ 'positive', 'negative' ].includes( pathPolarity ) ) {
@@ -1761,11 +1770,24 @@ Object.defineProperties( GameFrame, {
 
         // Para mana
         else if( eventType.startsWith( 'mana-' ) ) {
-          // Atualiza textos suspensos de canalização
+          // Identificadores
+          let cardChanneling = sourceStats.combativeness.channeling;
+
+          // Itera por textos de canalização
           cardStats.sections.channeling.texts.forEach(
+            // Atualiza textos suspensos
             text => text.hoverText =
-              `Mana base: ${ sourceStats.combativeness.channeling.mana.base[ text.name ] }/${ sourceStats.combativeness.channeling.mana.base.total }\n` +
-              `Mana atual: ${ sourceStats.combativeness.channeling.mana.current[ text.name ] }/${ sourceStats.combativeness.channeling.mana.current.total }`
+              /// Mana da senda atual
+              `Mana da senda: ${ cardChanneling.mana.current[ text.name ] }` +
+
+              /// Mana da senda base
+              ( cardChanneling.mana.current[ text.name ] == cardChanneling.mana.base[ text.name ] ? '' : ` (Base: ${cardChanneling.mana.base[ text.name ]})` ) +
+
+              /// Mana total atual
+              `\nMana total: ${ cardChanneling.mana.current.total }` +
+
+              /// Mana total base
+              ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ? '' : ` (Base: ${ cardChanneling.mana.base.total })` )
           );
         }
 

@@ -38,7 +38,7 @@ Object.defineProperties( MagicTheChalice, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Deste cálice transborda mana divino; seus bebedores serão abençoados em suas mais primorosas magias.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

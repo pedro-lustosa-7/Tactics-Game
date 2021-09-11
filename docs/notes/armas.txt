@@ -9,7 +9,7 @@ Equipamento             Raridade
   Artefato                Único
 
 Defesas por ataque:
-  
+
 Unarmed -> Dodge
 Bash -> Block | Dodge
 Cut -> Block | Dodge
@@ -31,7 +31,7 @@ Clavas:                               ( Clubs )
   Mangual                             ( Flail )
 Espadas:                            ( Swords )
   Gládio                              ( Gladius )
-  Alfange                             ( Falchion ) 
+  Alfange                             ( Falchion )
   Espada Bastarda                     ( Bastard Sword )
   Montante                            ( Longsword )
 Machados:                           ( Axes )
@@ -60,7 +60,7 @@ Bestas:
 
 Trajes:
   1. Jaquetão                   ( Gambeson )
-  2. Brigantina                 ( Brigandine )
-  3. Cota de Malhas             ( Chain Mail )
-  4. Armadura Escamada        ( Scale Armor )
+  2. Cota de Malhas             ( Chain Mail )
+  3. Armadura Escamada          ( Scale Armor )
+  4. Brigantina                 ( Brigandine )
   5. Armadura de Placas         ( Plate Armor )

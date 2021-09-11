@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheHost, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Nossos deuses são instigados a bênçãos sombrias pelo sangue de seus servos.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

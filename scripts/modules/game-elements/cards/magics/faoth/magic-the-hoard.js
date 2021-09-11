@@ -38,7 +38,7 @@ Object.defineProperties( MagicTheHoard, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Não existe excesso de riqueza para quem pode enriquecer.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

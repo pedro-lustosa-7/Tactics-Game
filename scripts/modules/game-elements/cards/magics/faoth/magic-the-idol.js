@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheIdol, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Quem não pode adorar um criador diretamente encontra uma mediação em suas obras.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

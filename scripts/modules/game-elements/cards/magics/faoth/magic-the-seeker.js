@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheSeeker, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Nossas aspirações nos movem, e o destino eventualmente favorece os que continuam em seu encalço.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

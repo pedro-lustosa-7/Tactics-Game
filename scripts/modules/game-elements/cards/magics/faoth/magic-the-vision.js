@@ -38,7 +38,7 @@ Object.defineProperties( MagicTheVision, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o captor foi o tempo.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

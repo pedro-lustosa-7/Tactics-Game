@@ -38,7 +38,7 @@ Object.defineProperties( MagicTheRuler, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'É mais fácil ser reputado como um líder ao, primeiro, portar-se como tal.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
