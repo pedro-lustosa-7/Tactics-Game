@@ -667,15 +667,41 @@ Object.defineProperties( GameFrame, {
             } )
           );
 
+          // Se aplicável, ajusta cor da seção de alcance a partir da diferença entre seu valor atual e o base
+          if( cardStats.current.range != cardStats.base.range ) {
+            // Identificadores
+            let [ currentRange, baseRange ] = [ cardStats.current.range, cardStats.base.range ],
+                [ currentDigit, baseDigit ] = [ currentRange.slice( currentRange.search( /\d/ ) ), baseRange.slice( baseRange.search( /\d/ ) ) ];
+
+            // Ajuste de cor
+            sectionRows[1].rangeSection.text.tint = currentDigit > baseDigit ? m.data.colors.green : m.data.colors.red;
+          }
+
           // Terceira fileira
           sectionRows[2].addChild(
             // Custo de fluxo
             sectionRows[2].flowCostSection = buildSingleComponentSection( {
               caption: m.displayTexts.getStat( 'flowCost' ) + ':',
               text: {
-                value: cardStats.current.flowCost.toChannel.toString() + (
-                  cardStats.current.flowCost.toSustain ? ` + ${ cardStats.current.flowCost.toSustain }` : ''
-                ),
+                value: ( function () {
+                  // Identificadores
+                  var [ textsArray, currentFlowCost ] = [ [], cardStats.current.flowCost ];
+
+                  // Exibição do custo de canalização
+                  textsArray.push( { channelCost: currentFlowCost.toChannel.toString() } );
+
+                  // Se não houver custo de sustentação, retorna arranjo de textos
+                  if( !currentFlowCost.toSustain ) return textsArray;
+
+                  // Exibição do conteúdo antes do custo de sustentação
+                  textsArray.push( { beforeSustainCost: ' + ' } );
+
+                  // Exibição do custo de sustentação
+                  textsArray.push( { sustainCost: currentFlowCost.toSustain.toString() } );
+
+                  // Retorna arranjo de textos
+                  return textsArray;
+                } )(),
                 hoverText: ( function () {
                   // Identificadores
                   var [ text, currentFlowCost, baseFlowCost ] = [ '', cardStats.current.flowCost, cardStats.base.flowCost ];
@@ -706,23 +732,43 @@ Object.defineProperties( GameFrame, {
               text: {
                 value: ( function () {
                   // Identificadores
-                  var [ text, currentManaCost ] = [ '', cardStats.current.manaCost ];
+                  var [ textsArray, currentManaCost ] = [ [], cardStats.current.manaCost ];
 
-                  // Exibição do custo de canalização
-                  text += currentManaCost.toChannel.min == currentManaCost.toChannel.max ?
-                    currentManaCost.toChannel.min.toString() : `${ currentManaCost.toChannel.min }–${ currentManaCost.toChannel.max }`;
+                  // Exibição do custo mínimo de canalização
+                  textsArray.push( { channelMinCost: currentManaCost.toChannel.min.toString() } );
 
-                  // Se não houver custo de sustentação, retorna texto
-                  if( !currentManaCost.toSustain ) return text;
+                  // Para caso custo máximo seja distinto do mínimo
+                  if( currentManaCost.toChannel.min != currentManaCost.toChannel.max ) {
+                    // Exibição do separador de custo
+                    textsArray.push( { channelCostSeparator: '–' } );
+
+                    // Exibição do custo máximo de canalização
+                    textsArray.push( { channelMaxCost: currentManaCost.toChannel.max.toString() } );
+                  }
+
+                  // Se não houver custo de sustentação, retorna arranjo de textos
+                  if( !currentManaCost.toSustain ) return textsArray;
+
+                  // Exibição do conteúdo antes do custo de sustentação
+                  textsArray.push( { beforeSustainCost: ' + ' } );
 
                   // Exibição do custo de sustentação
-                  text += ` + ${ currentManaCost.toSustain }`;
+                  textsArray.push( { sustainCost: currentManaCost.toSustain.toString() } );
 
-                  // Se diferente de vinte, acrescenta custo máximo de uso
-                  if( currentManaCost.maxUsage != 20 ) text += ` (${ currentManaCost.maxUsage })`;
+                  // Se custo máximo de uso for vinte, retorna arranjo de textos
+                  if( currentManaCost.maxUsage == 20 ) return textsArray;
 
-                  // Retorna texto
-                  return text;
+                  // Exibição do conteúdo antes do custo máximo de uso
+                  textsArray.push( { beforeMaxUsage: ' (' } );
+
+                  // Exibição do custo máximo de uso
+                  textsArray.push( { maxUsage: currentManaCost.maxUsage.toString() } );
+
+                  // Exibição do conteúdo depois do custo máximo de uso
+                  textsArray.push( { afterMaxUsage: ')' } );
+
+                  // Retorna arranjo de textos
+                  return textsArray;
                 } )(),
                 hoverText: ( function () {
                   // Identificadores
@@ -761,6 +807,53 @@ Object.defineProperties( GameFrame, {
               }
             } )
           );
+
+          // Ajuste de cor do texto das seções
+          changeTextTint: {
+            // Identificadores
+            let [ flowCostSections, manaCostSections ] = [ sectionRows[2].flowCostSection.text.sections, sectionRows[2].manaCostSection.text.sections ],
+                flowObject = {
+                  'channelCost': [ 'toChannel' ], 'sustainCost': [ 'toSustain' ]
+                },
+                manaObject = {
+                  'channelMinCost': [ 'toChannel', 'min' ], 'channelMaxCost': [ 'toChannel', 'max' ], 'sustainCost': [ 'toSustain' ], 'maxUsage': [ 'maxUsage' ]
+                };
+
+            // Atualização de cor para seções do custo de fluxo
+            for( let sectionName in flowObject ) {
+              // Filtra seções que não existem
+              if( !flowCostSections[ sectionName ] ) continue;
+
+              // Captura valor atual e original da estatística alvo
+              let currentStat = flowObject[ sectionName ].reduce( ( accumulator, current ) => accumulator[ current ], cardStats.current.flowCost ),
+                  baseStat = flowObject[ sectionName ].reduce( ( accumulator, current ) => accumulator[ current ], cardStats.base.flowCost );
+
+              // Filtra estatísticas iguais
+              if( currentStat == baseStat ) continue;
+
+              // Aplica mudança de cor
+              flowCostSections[ sectionName ].tint = currentStat < baseStat ? m.data.colors.green : m.data.colors.red;
+            }
+
+            // Atualização de cor para seções do custo de mana
+            for( let sectionName in manaObject ) {
+              // Filtra seções que não existem
+              if( !manaCostSections[ sectionName ] ) continue;
+
+              // Captura valor atual e original da estatística alvo
+              let currentStat = manaObject[ sectionName ].reduce( ( accumulator, current ) => accumulator[ current ], cardStats.current.manaCost ),
+                  baseStat = manaObject[ sectionName ].reduce( ( accumulator, current ) => accumulator[ current ], cardStats.base.manaCost );
+
+              // Filtra estatísticas iguais
+              if( currentStat == baseStat ) continue;
+
+              // Aplica mudança de cor segundo seção
+              manaCostSections[ sectionName ].tint =
+                [ 'channelMinCost', 'sustainCost' ].includes( sectionName ) ?
+                  ( currentStat < baseStat ? m.data.colors.green : m.data.colors.red ) :
+                  ( currentStat < baseStat ? m.data.colors.red : m.data.colors.green );
+            }
+          }
 
           // Quarta fileira
           sectionRows[3].addChild(
@@ -807,6 +900,10 @@ Object.defineProperties( GameFrame, {
                 }
               } )
           );
+
+          // Se aplicável, ajusta cor da seção de potência a partir da diferença entre seu valor atual e o base
+          if( sectionRows[3].potencySection && cardStats.current.potency != cardStats.base.potency )
+            sectionRows[3].potencySection.text.tint = cardStats.current.potency > cardStats.base.potency ? m.data.colors.green : m.data.colors.red;
 
           // Posicionamento das seções posteriores das fileiras atuais
           setLatterSectionsPosition( sectionRows );
@@ -1438,8 +1535,9 @@ Object.defineProperties( GameFrame, {
               textStyle = {
                 fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
               },
+              textsArray = Array.isArray( config.text.value ) ? config.text.value : null,
               sectionCaption = new PIXI.BitmapText( config.caption, textStyle ),
-              sectionText = new PIXI.BitmapText( config.text.value, textStyle ),
+              sectionText = textsArray ? new PIXI.Container() : new PIXI.BitmapText( config.text.value, textStyle ),
               sectionIcon = config.icon ? new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ config.icon.super ][ config.icon.sub ] ] ) : null,
               marginX = 5;
 
@@ -1450,6 +1548,26 @@ Object.defineProperties( GameFrame, {
 
           /// Ícone
           if( sectionIcon ) sectionContainer.addChild( sectionIcon );
+
+          /// Subtextos da seção de texto, caso ela seja um contedor
+          if( textsArray ) textsArray.forEach( function ( text, index )  {
+            // Identificadores
+            var textEntry = Object.entries( text )[0],
+                bitmapText = new PIXI.BitmapText( textEntry[1], textStyle ),
+                lastText = index ? sectionText.getChildAt( index - 1 ) : null;
+
+            // Criação da seção de textos
+            sectionText.sections ??= {};
+
+            // Inserção do texto em seu contedor
+            sectionText.addChild( bitmapText );
+
+            // Posiciona texto em seu contedor
+            bitmapText.x = lastText ? lastText.x + lastText.width : 0;
+
+            // Captura do fragmento de texto por sua seção
+            sectionText.sections[ textEntry[0] ] = bitmapText;
+          } );
 
           // Redimensionamento do ícone
           sectionIcon?.scale.set( .18 );
