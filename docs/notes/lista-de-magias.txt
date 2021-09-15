@@ -1,6 +1,6 @@
 Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primórdio )
 
-  Modifica ou impede a ação de magias; restaura ou modifica disponibilidade do mana.
+  Aprimora canalizações; impede ou dissipa magias; restaura mana, ou modifica sua atribuição.
 
   Expelir       ( Expel )
   Esculpir      ( Shape )
@@ -28,13 +28,13 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
 
 Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Necromancia | CoD - Vida, Matéria, Morte )
 
-  Modifica entes, concedendo-lhes novas capacidades, aprimorando as existentes, ou os enfraquecendo.
+  Aprimora ou enfraquece entes.
 
 ---------------------------------------------------------------------------------------------------
 
 Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
 
-  Mormente causa dano direto a entes, mas alguns efeitos também controlam o campo de modo a beneficiá-los ou, geralmente, prejudicá-los.
+  Causa dano direto a entes; oferece proteção contra ataques; controla o campo de modo a, mormente, desabilitar ou restringir entes.
 
   Raio de Mana        ( Mana Bolt )
 
@@ -67,37 +67,35 @@ Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
 
 Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Encantamento | CoD - Mente, Espírito )
 
-  Manipula as ações de entes, invoca fichas de criaturas, prejudica ou beneficia entes através de testes relacionados à vontade.
+  Expande ações e magias de dono; manipula ações e vontade de alvos; invoca fichas de criaturas.
 
-Alento (Positiva, Persisntente, 1-5 mana)
-  +1 de vontade por mana.
-Desalento (Negativa, Persisntente, 1-5 mana)
-  -1 de vontade por mana.
+Telepatia           ( Telepathy )
 
-Bravura
-Cólera
+Alento              ( Liveliness )
+Bravura             ( Bravery )
+Admiração           ( Awe )
+Inspiração          ( Inspiration )
 
-Admiração
-  Entes com vontade menor que ( potência da magia X 2 ) não podem atacar alvo. Entes com vontade igual precisam usar 1 ponto de destino para atacar alvo.
-Temor
-  -10 de vontade para ente engajado com alvo, compartilhado com outros entes engajados sob +2 de penalidade por ente engajado.
+Desalento           ( Unliveliness )
+Fúria               ( Rage )
+Temor               ( Fear )
+Submissão           ( Submission )
 
-Perspicácia
-Inépcia
+Projeção Astral     ( Astral Projection )
+Aquisição Akástica
 
-Subversão
-  Afasta submissão de ente; controla ficha de oponente.
-Submissão
-  Controla ente.
 
-Telepatia
-Meditação
+Chamado Silvestre
+Apelo Celestial
+Evocação Abissal
+Comunhão Mortuária
+Animação Elemental
 
 ---------------------------------------------------------------------------------------------------
 
 Faoth – Destino ( Similaridades: D&D - Escola de Advinhação | CoD - Tempo, Destino )
 
-  Incrementam ou prejudicam o acesso a pontos de destino, instauram efeitos que modificam regras da partida, geralmente de modo a expandir o que se pode fazer ao usar pontos de destino.
+  Fornece pontos de destino; instaura efeitos que modificam regras da partida; limita ou expande ações, geralmente de modo vinculado a pontos de destino.
 
   O Campeão    ( The Champion )
   O Aspirante  ( The Seeker )

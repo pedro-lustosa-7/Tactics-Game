@@ -85,7 +85,7 @@ Object.defineProperties( MagicTheIdol, {
       /// Descrição
       effects.description =
         'Alvo deve ser uma relíquia tua.\n\n' +
-        'Em pré-combates, recebes 1 ponto de destino intransitivo se alvo estiver suspenso.\n\n' +
+        'Em pré-combates, ganhas 1 ponto de destino intransitivo se alvo estiver suspenso.\n\n' +
         'O custo de mana mínimo desta magia diminui em 3 por combate durante o que alvo esteve sempre suspenso, até ser igual a 3.';
     }
   },

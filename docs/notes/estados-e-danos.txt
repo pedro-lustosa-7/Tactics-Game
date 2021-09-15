@@ -1,17 +1,50 @@
 Tipos de Estados:
-  Encoleirado:
-
-  Apossado:
-    Torna-se preparado, mas sob o controle do oponente.
-
   Indefeso:
-    Enquanto estiver nesse estado, não pode [fazer/ reagir a] ações.
-
-  Incendiado:
-    Como indefeso, mas recebe dano de fogo ao fim de cada segmento em que estiver nesse estado.
+    1. Não pode acionar.
+    2. Não pode reagir.
 
   Atordoado:
-    Como indefeso, mas se torna esgotado. Sempre dura 1 combate.
+    1. Torna-se esgotado.
+    2. Não pode reagir.
+
+  Incendiado ( Até 4 marcadores ):
+    1. Não pode acionar.
+    2. Não pode reagir.
+    3. Recebe X de dano de fogo por segmento.
+    4. Ao fim de cada segmento, 1 marcador é removido.
+
+  Alentado ( Até 5 marcadores ):
+    1. Ganha 1 de vontade a cada marcador.
+    2. Ganha 1 de iniciativa a cada 2 marcadores.
+
+  Desalentado ( Até 5 marcadores ):
+    1. Perde 1 de vontade a cada marcador.
+    2. Perde 1 de iniciativa a cada 2 marcadores.
+
+  Encorajado ( Até 5 marcadores ):
+    1. Vontade nunca pode ser reduzida para menos do que quantidade de seus marcadores.
+    2. Subtrai seus marcadores dos marcadores de "Temível" em alvo.
+    3. Com 3 marcadores, na remobilização não pode acionar "Recuar".
+
+  Enfurecido ( Até 5 marcadores ):
+    1. Ganha 1 de bônus de ataque próximo a cada marcador.
+    2. Ganha 1 de vontade a cada marcador.
+    3. Ganha 1 de custo de fluxo para canalização a cada marcador.
+    4. Com 3 marcadores, não pode acionar "sustentar" e "conjurar".
+
+  Admirável ( Até 10 marcadores ):
+    1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino incontestável para acionar "atacar" ou "canalizar" em alvo.
+
+  Temível ( Até 10 marcadores ):
+    1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino contestável para acionar "engajar" em alvo, ou não acionar "desengajar" no combate.
+
+  Apossado:
+    1. É controlado pelo oponente até estar esgotado.
+
+  Projetado:
+    1. Torna-se um espírito.
+    2. Inicia estado com 20 de energia.
+    3. Para magias, custo de mana é substituído por custo de energia, mas alvo ainda não pode canalizar magias: de sendas não aprendidas; com custo de mana acima de seu base para a senda alvo.
 
 Tipos de Dano:
   Concussão:

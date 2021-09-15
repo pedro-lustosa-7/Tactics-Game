@@ -78,7 +78,7 @@ Object.defineProperties( MagicChargedAura, {
 
       /// Descrição
       effects.description =
-        'Em paradas de combate com alvo lançadas por armas de alcance superior a M3, seu outro participante recebe 1 ponto de dano de choque por ponto de ataque da parada, após a definição destes.\n\n' +
+        'Em paradas de combate com alvo lançadas por armas de alcance superior a M3, seu outro participante sofre 1 ponto de dano de choque por ponto de ataque da parada, após a definição destes.\n\n' +
         'Caso esse dano o atordoe, a parada: se ele tiver a iniciado, é encerrada; do contrário, prossegue, com ele indefeso.\n\n' +
         'A potência desta magia se reduz em 1 por turno.';
     }

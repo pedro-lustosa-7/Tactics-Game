@@ -45,7 +45,7 @@ Ações:
         Engajar
         Desengajar
         Manejar
-      Ação Colateral:
+      Ação Livre:
         Sustentar
     Ação Reativa:
       Reagir

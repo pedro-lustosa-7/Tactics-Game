@@ -345,6 +345,15 @@ export { MagicEarthquake } from './modules/game-elements/cards/magics/powth/magi
 
 ////// Voth
 export { Voth } from './modules/game-elements/cards/magics/voth/voth.js';
+export { MagicTelepathy } from './modules/game-elements/cards/magics/voth/magic-telepathy.js';
+export { MagicLiveliness } from './modules/game-elements/cards/magics/voth/magic-liveliness.js';
+export { MagicUnliveliness } from './modules/game-elements/cards/magics/voth/magic-unliveliness.js';
+export { MagicBravery } from './modules/game-elements/cards/magics/voth/magic-bravery.js';
+export { MagicRage } from './modules/game-elements/cards/magics/voth/magic-rage.js';
+export { MagicAwe } from './modules/game-elements/cards/magics/voth/magic-awe.js';
+export { MagicFear } from './modules/game-elements/cards/magics/voth/magic-fear.js';
+export { MagicInspiration } from './modules/game-elements/cards/magics/voth/magic-inspiration.js';
+export { MagicSubmission } from './modules/game-elements/cards/magics/voth/magic-submission.js';
 
 ////// Faoth
 export { Faoth } from './modules/game-elements/cards/magics/faoth/faoth.js';
