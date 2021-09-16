@@ -22,13 +22,13 @@ Tipos de Estados:
     2. Perde 1 de iniciativa a cada 2 marcadores.
 
   Encorajado ( Até 5 marcadores ):
-    1. Vontade nunca pode ser reduzida para menos do que quantidade de seus marcadores.
-    2. Subtrai seus marcadores dos marcadores de "Temível" em alvo.
-    3. Com 3 marcadores, na remobilização não pode acionar "Recuar".
+    1. Restaura 1 de vontade a cada marcador.
+    2. Subtrai seus marcadores dos marcadores de temível em alvo.
+    3. Com 3 marcadores, não pode acionar "recuar".
 
   Enfurecido ( Até 5 marcadores ):
     1. Ganha 1 de bônus de ataque próximo a cada marcador.
-    2. Ganha 1 de vontade a cada marcador.
+    2. Impede redução de vontade para menos do que quantidade de seus marcadores.
     3. Ganha 1 de custo de fluxo para canalização a cada marcador.
     4. Com 3 marcadores, não pode acionar "sustentar" e "conjurar".
 
@@ -36,19 +36,27 @@ Tipos de Estados:
     1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino incontestável para acionar "atacar" ou "canalizar" em alvo.
 
   Temível ( Até 10 marcadores ):
-    1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino contestável para acionar "engajar" em alvo, ou não acionar "desengajar" no combate.
+    1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino contestável para acionar "engajar" em alvo, ou não acionar "desengajar" no combate se em sua zona de engajamento.
+
+  Avolitivo:
+    1. Vontade sempre igual a 0.
+    2. Nunca deserta.
 
   Apossado:
     1. É controlado pelo oponente até estar esgotado.
+    2. Torna-se avolitivo.
+    3. Sai desse estado ao se esgotar.
 
   Projetado:
     1. Torna-se um espírito.
     2. Inicia estado com 20 de energia.
     3. Para magias, custo de mana é substituído por custo de energia, mas alvo ainda não pode canalizar magias: de sendas não aprendidas; com custo de mana acima de seu base para a senda alvo.
 
+-------------------------------------------------------------------------
+
 Tipos de Dano:
   Concussão:
-    Caso dano seja igual ou superior a 1/4 da vida de alvo, ele é atordoado.
+    Caso dano seja igual ou superior a 1/4 da vida de alvo, ele é atordoado por 1 segmento.
 
   Perfuração:
 
@@ -62,7 +70,7 @@ Tipos de Dano:
     Após todo dano de fogo ter sido aplicado, alvo não está mais incendiado.
 
   Choque:
-    Caso dano seja igual ou superior a 1/5 da vida de alvo – arredondada para cima –, ele é atordoado.
+    Caso dano seja igual ou superior a 1/5 da vida de alvo – arredondada para cima –, ele é atordoado por 2 segmentos.
 
   Mana:
     Sem efeitos especiais.

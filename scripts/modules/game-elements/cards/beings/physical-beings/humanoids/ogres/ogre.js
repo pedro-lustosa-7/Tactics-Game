@@ -82,10 +82,10 @@ Object.defineProperties( Ogre, {
       currentAttributes.initiative = 3;
 
       /// Vigor
-      currentAttributes.stamina = 5;
+      currentAttributes.stamina = 4;
 
       /// Agilidade
-      currentAttributes.agility = 2;
+      currentAttributes.agility = 3;
 
       /// Vontade
       currentAttributes.will = 5;

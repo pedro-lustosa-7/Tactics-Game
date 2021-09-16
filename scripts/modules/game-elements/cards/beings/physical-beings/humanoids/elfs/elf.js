@@ -88,7 +88,7 @@ Object.defineProperties( Elf, {
       currentAttributes.agility = 7;
 
       /// Vontade
-      currentAttributes.will = 10;
+      currentAttributes.will = 8;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
       let currentNaturalEffectivity = elf.content.stats.effectivity.natural.current;

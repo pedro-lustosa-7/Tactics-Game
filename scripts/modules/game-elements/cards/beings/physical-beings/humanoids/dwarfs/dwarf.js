@@ -31,7 +31,7 @@ export const Dwarf = function ( config ) {
         attributes.decrease( 1, 'will' );
       }
       else if( roleType == 'magical' ) {
-        attributes.decrease( 2, 'stamina' );
+        attributes.decrease( 1, 'stamina' );
         attributes.decrease( 2, 'agility' );
       }
     }
@@ -81,13 +81,13 @@ Object.defineProperties( Dwarf, {
       currentAttributes.initiative = 4;
 
       /// Vigor
-      currentAttributes.stamina = 10;
+      currentAttributes.stamina = 8;
 
       /// Agilidade
       currentAttributes.agility = 4;
 
       /// Vontade
-      currentAttributes.will = 7;
+      currentAttributes.will = 6;
 
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
       let currentNaturalEffectivity = dwarf.content.stats.effectivity.natural.current;

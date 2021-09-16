@@ -84,7 +84,7 @@ Object.defineProperties( Goblin, {
       currentAttributes.initiative = 8;
 
       /// Vigor
-      currentAttributes.stamina = 4;
+      currentAttributes.stamina = 5;
 
       /// Agilidade
       currentAttributes.agility = 6;

@@ -98,13 +98,13 @@ Object.defineProperties( Gnome, {
       currentAttributes.initiative = 6;
 
       /// Vigor
-      currentAttributes.stamina = 8;
+      currentAttributes.stamina = 7;
 
       /// Agilidade
       currentAttributes.agility = 5;
 
       /// Vontade
-      currentAttributes.will = 8;
+      currentAttributes.will = 7;
 
       // Atribuição de propriedades de 'content.stats.combativeness'
       let combativeness = gnome.content.stats.combativeness;
