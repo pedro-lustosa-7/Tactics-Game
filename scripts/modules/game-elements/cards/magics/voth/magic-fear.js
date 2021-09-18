@@ -56,7 +56,7 @@ Object.defineProperties( MagicFear, {
       typeset.polarity = 'negative';
 
       /// Duração
-      typeset.duration = 'sustained';
+      typeset.duration = 'persistent';
 
       // Atribuição de propriedades de 'content.stats.current'
       let currentStats = content.stats.current;
@@ -70,35 +70,23 @@ Object.defineProperties( MagicFear, {
       /// Custo de fluxo para canalização
       currentFlowCost.toChannel = 2;
 
-      /// Custo de fluxo para sustentação
-      currentFlowCost.toSustain = 2;
-
-      // Atribuição de propriedades de 'content.stats.current.manaCost'
-      let currentManaCost = currentStats.manaCost;
-
-      /// Custo de mana para sustentação
-      currentManaCost.toSustain = 1;
-
-      /// Custo de mana máximo para uso da magia
-      currentManaCost.maxUsage = 5;
-
       // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentManaCost.toChannel;
+      let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
       currentManaCostToChannel.min = 1;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 1;
+      currentManaCostToChannel.max = 5;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Alvo não deve ter o máximo de marcadores de temível, e esta magia é desusada tão logo isso ocorra.\n\n' +
-        'Ao ser [usada/sustentada], alvo ganha 2 marcadores de temível.\n\n' +
-        'Se dono estiver projetado, esta magia é uma ação parcial, com alcance G1.';
+        'Alvo não deve ter o máximo de marcadores de temível.\n\n' +
+        'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por potência atual desta magia, ajustados com ela.\n\n' +
+        'A potência desta magia se reduz em 1 por turno. Em adição, se dono estiver projetado, ela é uma ação parcial, com alcance G1.';
     }
   },
   // Ordem inicial das variações desta carta na grade

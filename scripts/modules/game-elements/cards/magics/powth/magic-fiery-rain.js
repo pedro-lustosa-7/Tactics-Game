@@ -56,7 +56,7 @@ Object.defineProperties( MagicFieryRain, {
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'G1';
+      currentStats.range = 'G0';
 
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;

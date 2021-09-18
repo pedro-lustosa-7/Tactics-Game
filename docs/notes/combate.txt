@@ -247,9 +247,9 @@ Lógica de uso de magias:
 
 9. Uma magia que entra em desuso ainda conserva seu vínculo com o dono, e seu estado ativo.
 
-10. Se o dono for suspendido, suas magias em uso continuam em uso, e, caso entrem em desuso após a suspensão de dono, continuam a conservar seu vínculo com ele, e seu estado ativo.
+10. Se o dono for suspendido, suas magias em uso continuam em uso, e, caso entrem em desuso após a suspensão do dono, continuam a conservar seu vínculo com ele, e seu estado ativo.
 
-11. Se o dono for removido, suas magias em uso continuam em uso, e, caso entrem em desuso após a remoção de dono, sua atividade muda para a do dono, e então não conservam mais seu vínculo com ele.
+11. Se o dono for removido, suas magias em uso continuam em uso, e, caso entrem em desuso após a remoção do dono, sua atividade muda para a do dono, e então não conservam mais seu vínculo com ele.
 
 12. Uma magia que é vinculada a outra magia:
   12.1 Por extensão, ativa a canalização de alvo no momento desse vínculo, e é desvinculada após o custo de fluxo para canalização de alvo ter se encerrado, de maneira bem-sucedida ou não.

@@ -48,8 +48,8 @@ Tipos de Estados:
     3. Sai desse estado ao se esgotar.
 
   Projetado:
-    1. Torna-se um espírito.
-    2. Inicia estado com 20 de energia.
+    1. Altera raça para espírito.
+    2. Inicia estado com: Energia igual ao dobro do vigor de sua raça original; poder igual a seu nível de experiência; iniciativa e vontade iguais aos valores atuais de sua raça original.
     3. Para magias, custo de mana é substituído por custo de energia, mas alvo ainda não pode canalizar magias: de sendas não aprendidas; com custo de mana acima de seu base para a senda alvo.
 
 -------------------------------------------------------------------------

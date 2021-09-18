@@ -80,7 +80,11 @@ Object.defineProperties( boardScreen, {
         new m.MagicAwe,
         new m.MagicFear,
         new m.MagicInspiration,
-        new m.MagicSubmission
+        new m.MagicSubmission,
+        new m.MagicAstralProjection,
+        new m.MagicAkashicBorrowing,
+        new m.MagicCosmoenergy,
+        new m.MagicPhysicalTakeover
       );
 
       //// Coadjuvante

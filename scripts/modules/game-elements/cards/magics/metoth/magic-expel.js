@@ -74,7 +74,7 @@ Object.defineProperties( MagicExpel, {
       currentManaCost.toSustain = 1;
 
       /// Custo de mana máximo para uso da magia
-      currentManaCost.maxUsage = 10;
+      currentManaCost.maxUsage = 4;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
       let currentManaCostToChannel = currentManaCost.toChannel;
@@ -91,7 +91,8 @@ Object.defineProperties( MagicExpel, {
       /// Descrição
       effects.description =
         'Dono transfere para alvo todo mana que tributar, que permanece lá após o fim desta magia.\n\n' +
-        'Em remobilizações, metothês em alvo podem acionar “absorver”, que restaura o mana de Metoth do acionante transferindo para ele até todo mana lá.';
+        'Em remobilizações, metothês em alvo podem acionar “absorver”, que restaura o mana de Metoth do acionante transferindo para ele até todo mana lá.\n\n' +
+        'Esta magia é uma ação parcial.';
     }
   },
   // Ordem inicial das variações desta carta na grade

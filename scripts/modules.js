@@ -354,6 +354,10 @@ export { MagicAwe } from './modules/game-elements/cards/magics/voth/magic-awe.js
 export { MagicFear } from './modules/game-elements/cards/magics/voth/magic-fear.js';
 export { MagicInspiration } from './modules/game-elements/cards/magics/voth/magic-inspiration.js';
 export { MagicSubmission } from './modules/game-elements/cards/magics/voth/magic-submission.js';
+export { MagicAstralProjection } from './modules/game-elements/cards/magics/voth/magic-astral-projection.js';
+export { MagicAkashicBorrowing } from './modules/game-elements/cards/magics/voth/magic-akashic-borrowing.js';
+export { MagicCosmoenergy } from './modules/game-elements/cards/magics/voth/magic-cosmoenergy.js';
+export { MagicPhysicalTakeover } from './modules/game-elements/cards/magics/voth/magic-physical-takeover.js';
 
 ////// Faoth
 export { Faoth } from './modules/game-elements/cards/magics/faoth/faoth.js';

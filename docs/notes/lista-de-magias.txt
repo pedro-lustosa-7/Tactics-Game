@@ -67,7 +67,7 @@ Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
 
 Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Encantamento | CoD - Mente, Espírito )
 
-  Expande ações e magias de dono; manipula ações e vontade de alvos; invoca fichas de criaturas.
+  Expande ações e magias do dono; manipula ações e vontade de alvos; invoca fichas de criaturas.
 
 Telepatia           ( Telepathy )
 
@@ -82,8 +82,9 @@ Temor               ( Fear )
 Submissão           ( Submission )
 
 Projeção Astral     ( Astral Projection )
-Aquisição Akástica
-
+Empréstimo Akáshico ( Akashic Borrowing )
+Cosmoenergia        ( Cosmoenergy )
+Usurpação Corporal  ( Physical Takeover )
 
 Chamado Silvestre
 Apelo Celestial

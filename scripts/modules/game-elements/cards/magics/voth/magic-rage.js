@@ -68,10 +68,10 @@ Object.defineProperties( MagicRage, {
       let currentFlowCost = currentStats.flowCost;
 
       /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 2;
+      currentFlowCost.toChannel = 0;
 
       /// Custo de fluxo para sustentação
-      currentFlowCost.toSustain = 2;
+      currentFlowCost.toSustain = 1;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost'
       let currentManaCost = currentStats.manaCost;

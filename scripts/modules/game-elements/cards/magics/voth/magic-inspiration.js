@@ -68,7 +68,7 @@ Object.defineProperties( MagicInspiration, {
       let currentFlowCost = currentStats.flowCost;
 
       /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 2;
+      currentFlowCost.toChannel = 1;
 
       /// Custo de fluxo para sustentação
       currentFlowCost.toSustain = 2;

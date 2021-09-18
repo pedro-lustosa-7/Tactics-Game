@@ -1,8 +1,8 @@
 Cargos de Luta
 
   Luta Próxima
-    Espadeiro
     Claveiro
+    Espadeiro
     Machadeiro
     Lanceiro
 
@@ -28,12 +28,12 @@ Domínio Base de Armas:
   Armas Próximas:
     Desarmado:
       Base: 5
+    Clava:
+      Base: 4
     Espada:
       Base: 2
     Machado:
       Base: 3
-    Clava:
-      Base: 4
     Lança:
       Base: 4
     Escudos:

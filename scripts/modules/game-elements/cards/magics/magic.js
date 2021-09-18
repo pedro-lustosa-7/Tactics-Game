@@ -13,8 +13,8 @@ export const Magic = function ( config ) {
     m.oAssert( [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ].includes( typeset.path ) );
     m.oAssert( [ 'positive', 'apolar', 'negative' ].includes( typeset.polarity ) );
     m.oAssert( [ 'immediate', 'sustained', 'persistent', 'permanent' ].includes( typeset.duration ) );
-    m.oAssert( [ 'R0', 'R1', 'R2', 'R3', 'R4', 'R5', 'G1', 'G2' ].includes( stats.current.range ) );
-    m.oAssert( stats.current.flowCost.toChannel >= 0 && stats.current.flowCost.toChannel <= 5 );
+    m.oAssert( [ 'R0', 'R1', 'R2', 'R3', 'R4', 'R5', 'G0', 'G1', 'G2' ].includes( stats.current.range ) );
+    m.oAssert( stats.current.flowCost.toChannel >= 0 && stats.current.flowCost.toChannel <= stats.current.flowCost.maxChanneling );
     m.oAssert( stats.current.manaCost.maxUsage >= 0 && stats.current.manaCost.maxUsage <= 20 );
     m.oAssert( [ 'min', 'max' ].every( value => stats.current.manaCost.toChannel[ value ] >= 0 ) );
     m.oAssert( stats.current.manaCost.toChannel.min <= stats.current.manaCost.toChannel.max );
@@ -24,8 +24,7 @@ export const Magic = function ( config ) {
 
     // Para magias sustentadas
     typeset.duration == 'sustained' ?
-      m.oAssert( [ 'flowCost', 'manaCost' ].every( value => stats.current[ value ].toSustain > 0 && stats.current[ value ].toSustain <= 5 ) ) :
-      m.oAssert( [ 'flowCost', 'manaCost' ].every( value => !stats.current[ value ].toSustain ) );
+      m.oAssert( stats.current.flowCost.toSustain > 0 ) : m.oAssert( [ 'flowCost', 'manaCost' ].every( value => !stats.current[ value ].toSustain ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -239,6 +238,9 @@ Object.defineProperties( Magic, {
 
       /// Custo de fluxo para sustentação
       currentFlowCost.toSustain = 0;
+
+      /// Custo de fluxo máximo para canalização
+      currentFlowCost.maxChanneling = 5;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost'
       let currentManaCost = currentStats.manaCost;
