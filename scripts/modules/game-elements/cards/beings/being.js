@@ -10,6 +10,7 @@ export const Being = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
+    m.oAssert( !this.isSummoned || this.isToken );
     m.oAssert( typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( stats.effectivity.natural.current.conductivity >= 0 && stats.effectivity.natural.current.conductivity <= 3 );
@@ -20,7 +21,7 @@ export const Being = function ( config ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = m.displayTexts.getRace( typeset.race );
+  content.subtitle ||= m.displayTexts.getRace( typeset.race );
 
   //// Tipagem
 
@@ -65,6 +66,12 @@ Object.defineProperties( Being, {
 
       /// Indica se ente é biótico
       being.isBiotic = false;
+
+      /// Indica se ente é uma conjuração
+      being.isSummoned = false;
+
+      /// Indica conjurador do ente
+      being.summoner = null;
 
       /// Ativa ente
       being.activate = function ( slotName ) {

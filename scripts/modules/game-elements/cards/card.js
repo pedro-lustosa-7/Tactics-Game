@@ -15,13 +15,16 @@ export const Card = function ( config ) {
     m.oAssert( this.name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( this.isToken || this.gridOrder );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
-    m.oAssert( [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
+    m.oAssert( ( this.isToken && !typeset.rarity ) || [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
   }
 
   // Superconstrutor
   PIXI.Container.call( this );
 
   // Configurações da carta
+
+  /// Nome
+  if( this.isToken ) this.name += '-token';
 
   /// Corpo
   this.body.build();

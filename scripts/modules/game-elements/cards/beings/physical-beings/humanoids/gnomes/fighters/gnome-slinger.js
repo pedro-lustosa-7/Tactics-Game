@@ -121,7 +121,7 @@ Object.defineProperties( GnomeSlinger, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'É comum que em suas sociedades muitos gnomos recebam treinamento com fundas, mas isso é motivado por, antes, hábitos culturais do que benefícios bélicos.';
+      content.epigraph = 'É comum que em suas sociedades muitos gnomos manejem fundas, embora isso seja derivado de motivações antes culturais do que bélicas.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

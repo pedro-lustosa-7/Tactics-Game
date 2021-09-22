@@ -32,7 +32,7 @@ Object.defineProperties( attributes, {
   increase: {
     value: function ( amount, attribute = 'health' ) {
       // Identificadores
-      var defaultLimit = 10,
+      var defaultLimit = attribute != 'energy' ? 10 : 20,
           formerAttribute = this.current[ attribute ];
 
       // Validação
@@ -51,7 +51,7 @@ Object.defineProperties( attributes, {
         this.current[ attribute ] = Math.min( formerAttribute + amount, defaultLimit );
       }
 
-      // Para caso atributo seja a vida, define seu novo valor
+      // Para caso atributo alvo seja a vida, define seu novo valor
       else this.current[ attribute ] = Math.round( formerAttribute * ( 1 + ( .05 * amount ) ) );
 
       // Sinaliza mudança de atributo

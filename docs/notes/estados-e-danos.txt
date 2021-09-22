@@ -76,4 +76,4 @@ Tipos de Dano:
     Sem efeitos especiais.
 
   Éter:
-    Apenas aplica seu dano caso por meio de si vida de alvo chegue a zero.
+    Caso alvo seja um ente físico, apenas aplica seu dano caso ele reduza a vida desse alvo para 0.

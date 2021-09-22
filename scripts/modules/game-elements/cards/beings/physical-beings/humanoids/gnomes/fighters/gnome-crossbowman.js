@@ -121,7 +121,7 @@ Object.defineProperties( GnomeCrossbowman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Em geral, gnomos preferem lidar com combates subjugando mentalmente seus confrontantes, mas, para casos em que a neutralização destes demande rapidez, besteiros costumam ser a resposta mais segura.';
+      content.epigraph = 'Em geral, gnomos preferem lidar com combates subjugando mentalmente seus confrontantes, mas, para casos em que a neutralização destes demande rapidez, besteiros costumam ser a melhor resposta.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

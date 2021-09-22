@@ -166,6 +166,9 @@ Object.defineProperties( channeling, {
 
       // Determinação do mana total
       mana.base.total = mana.current.total = totalMana;
+
+      // Atribuição da capacidade de conjurar, se aplicável
+      if( paths.voth.skill ) Object.oAssign( mana.source, m.summonable );
     },
     writable: true, enumerable: true
   }

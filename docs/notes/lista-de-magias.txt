@@ -2,27 +2,31 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
 
   Aprimora canalizações; impede ou dissipa magias; restaura mana, ou modifica sua atribuição.
 
-  Expelir       ( Expel )
-  Esculpir      ( Shape )
-  Entrelaçar    ( Weave )
-  Queimar       ( Burn )
+  Magias:
+    Expelir       ( Expel )
+    Esculpir      ( Shape )
+    Entrelaçar    ( Weave )
+    Queimar       ( Burn )
 
-  Atrair        ( Attract )
-  Murchar       ( Wither )
+    Atrair        ( Attract )
+    Murchar       ( Wither )
 
-  Espetar       ( Prick )
-  Rasgar        ( Tear )
-  Congelar      ( Freeze )
-  Suprimir      ( Suppress )
+    Espetar       ( Prick )
+    Rasgar        ( Tear )
+    Congelar      ( Freeze )
+    Suprimir      ( Suppress )
 
-  Acelerar      ( Quicken )
-  Estender      ( Extend )
-  Potencializar ( Empower )
+    Acelerar      ( Quicken )
+    Estender      ( Extend )
+    Potencializar ( Empower )
 
-  Consumir      ( Consume )
-  Reciclar      ( Scavenge )
+    Consumir      ( Consume )
+    Reciclar      ( Scavenge )
 
-  Refletir      ( Reflect )
+    Refletir      ( Reflect )
+
+  Outros:
+    1. Todo metothê tem acesso à ação "absorver".
 
 ---------------------------------------------------------------------------------------------------
 
@@ -36,32 +40,36 @@ Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
 
   Causa dano direto a entes; oferece proteção contra ataques; controla o campo de modo a, mormente, desabilitar ou restringir entes.
 
-  Raio de Mana        ( Mana Bolt )
+  Magias:
+    Raio de Mana        ( Mana Bolt )
 
-  Mísseis Mágicos     ( Magic Missile )
-  Armadura Arcana     ( Mage Armor )
-  Disrupção Mânica    ( Mana Disruption )
-  Muralha de Energia  ( Energy Wall )
+    Mísseis Mágicos     ( Magic Missile )
+    Armadura Arcana     ( Mage Armor )
+    Disrupção Mânica    ( Mana Disruption )
+    Muralha de Energia  ( Energy Wall )
 
-  Erupção Voltaica    ( Voltaic Outburst )
-  Aura Eletrificante  ( Charged Aura )
-  Relâmpago           ( Thunder Strike )
-  Trovoada            ( Thunderstorm )
+    Erupção Voltaica    ( Voltaic Outburst )
+    Aura Eletrificante  ( Charged Aura )
+    Relâmpago           ( Thunder Strike )
+    Trovoada            ( Thunderstorm )
 
-  Redemoinho          ( Whirlwind )
-  Casulo Eólico       ( Air Cocoon )
-  Miasma              ( Miasma )
-  Ventos Auspiciosos  ( Auspicious Winds )
+    Redemoinho          ( Whirlwind )
+    Casulo Eólico       ( Air Cocoon )
+    Miasma              ( Miasma )
+    Ventos Auspiciosos  ( Auspicious Winds )
 
-  Dardos Flamejantes  ( Flaming Darts )
-  Anel Ígneo          ( Fire Ring )
-  Bola de Fogo        ( Fireball )
-  Chuva Incandescente ( Fiery Rain )
+    Dardos Flamejantes  ( Flaming Darts )
+    Anel Ígneo          ( Fire Ring )
+    Bola de Fogo        ( Fireball )
+    Chuva Incandescente ( Fiery Rain )
 
-  Rajada de Pedras    ( Rock Burst )
-  Reduto Telúrico     ( Earth Den )
-  Fissura             ( Fissure )
-  Terremoto           ( Earthquake )
+    Rajada de Pedras    ( Rock Burst )
+    Reduto Telúrico     ( Earth Den )
+    Fissura             ( Fissure )
+    Terremoto           ( Earthquake )
+
+  Outros:
+    1. Carta "Raio de Mana" apenas existe enquanto uma forma de ataque, a que todos os powthês têm acesso enquanto efetividade secundária padrão.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -69,28 +77,32 @@ Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Enca
 
   Expande ações e magias do dono; manipula ações e vontade de alvos; invoca fichas de criaturas.
 
-Telepatia           ( Telepathy )
+  Magias:
+    Telepatia           ( Telepathy )
 
-Alento              ( Liveliness )
-Bravura             ( Bravery )
-Admiração           ( Awe )
-Inspiração          ( Inspiration )
+    Alento              ( Liveliness )
+    Bravura             ( Bravery )
+    Admiração           ( Awe )
+    Inspiração          ( Inspiration )
 
-Desalento           ( Unliveliness )
-Fúria               ( Rage )
-Temor               ( Fear )
-Submissão           ( Submission )
+    Desalento           ( Unliveliness )
+    Fúria               ( Rage )
+    Temor               ( Fear )
+    Submissão           ( Submission )
 
-Projeção Astral     ( Astral Projection )
-Empréstimo Akáshico ( Akashic Borrowing )
-Cosmoenergia        ( Cosmoenergy )
-Usurpação Corporal  ( Physical Takeover )
+    Projeção Astral     ( Astral Projection )
+    Empréstimo Akáshico ( Akashic Borrowing )
+    Cosmoenergia        ( Cosmoenergy )
+    Usurpação Corporal  ( Physical Takeover )
 
-Chamado Silvestre
-Apelo Celestial
-Evocação Abissal
-Comunhão Mortuária
-Animação Elemental
+    Chamado Silvestre
+    Apelo Celestial
+    Evocação Abissal
+    Comunhão Mortuária
+    Animação Elemental
+
+  Outros:
+    1. Todo vothê tem acesso à ação "conjurar".
 
 ---------------------------------------------------------------------------------------------------
 
@@ -98,32 +110,33 @@ Faoth – Destino ( Similaridades: D&D - Escola de Advinhação | CoD - Tempo, D
 
   Fornece pontos de destino; instaura efeitos que modificam regras da partida; limita ou expande ações, geralmente de modo vinculado a pontos de destino.
 
-  O Campeão    ( The Champion )
-  O Aspirante  ( The Seeker )
-  A Caça       ( The Prey )
-  O Regente    ( The Ruler )
+  Magias:
+    O Campeão    ( The Champion )
+    O Aspirante  ( The Seeker )
+    A Caça       ( The Prey )
+    O Regente    ( The Ruler )
 
-  A Riqueza    ( The Hoard )
-  O Ídolo      ( The Idol )
-  A Hóstia     ( The Host )
+    A Riqueza    ( The Hoard )
+    O Ídolo      ( The Idol )
+    A Hóstia     ( The Host )
 
-  A Primavera  ( The Spring )
-  O Inverno    ( The Winter )
+    A Primavera  ( The Spring )
+    O Inverno    ( The Winter )
 
-  O Cálice     ( The Chalice )
-  O Gênio      ( The Genie )
-  O Vazio      ( The Void )
+    O Cálice     ( The Chalice )
+    O Gênio      ( The Genie )
+    O Vazio      ( The Void )
 
-  O Festim     ( The Feast )
-  A Fera       ( The Beast )
+    O Festim     ( The Feast )
+    A Fera       ( The Beast )
 
-  O Portão     ( The Gate )
-  O Castelo    ( The Castle )
-  A Cela       ( The Cell )
+    O Portão     ( The Gate )
+    O Castelo    ( The Castle )
+    A Cela       ( The Cell )
 
-  O Enredo     ( The Plot )
+    O Enredo     ( The Plot )
 
-  A Visão      ( The Vision )
-  A Trégua     ( The Truce )
-  O Engodo     ( The Lure )
-  O Fim        ( The End )
+    A Visão      ( The Vision )
+    A Trégua     ( The Truce )
+    O Engodo     ( The Lure )
+    O Fim        ( The End )

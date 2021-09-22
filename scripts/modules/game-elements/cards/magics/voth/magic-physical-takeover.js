@@ -76,7 +76,7 @@ Object.defineProperties( MagicPhysicalTakeover, {
       /// Descrição
       effects.description =
         'Dono deve estar projetado, e alvo deve ser uma carta de baralho do oponente, com vontade atual menor que a de dono.\n\n' +
-        'Suspende dono – não ativável – e move alvo para sua casa, agora controlado por ti. Ele apenas pode ativar cartas do oponente.\n\n' +
+        'Suspende dono – não ativável – e move alvo – agora controlado por ti – para sua casa. Ele apenas pode ativar cartas do oponente.\n\n' +
         'O custo de mana desta magia é igual ao dobro do vigor atual de alvo. Por turno, sua potência se reduz pela vontade base de alvo.';
     }
   },

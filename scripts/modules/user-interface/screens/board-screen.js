@@ -71,7 +71,7 @@ Object.defineProperties( boardScreen, {
       //// Principal
       oddDeck.add(
         new m.CommanderTheMagnate(),
-        new m.ElfWizard( { level: 1 } ),
+        new m.HumanTheurgist( { level: 3 } ),
         new m.MagicTelepathy,
         new m.MagicLiveliness,
         new m.MagicUnliveliness,
@@ -84,7 +84,11 @@ Object.defineProperties( boardScreen, {
         new m.MagicAstralProjection,
         new m.MagicAkashicBorrowing,
         new m.MagicCosmoenergy,
-        new m.MagicPhysicalTakeover
+        new m.MagicPhysicalTakeover,
+        new m.Angel( { summoner: new m.HumanTheurgist( { level: 3 } ) } ),
+        new m.Demon( { summoner: new m.HumanWarlock( { level: 3 } ) } ),
+        new m.Spirit( { summoner: new m.HumanWarlock( { level: 3 } ) } ),
+        new m.Tulpa( { summoner: new m.HumanWarlock( { level: 3 } ) } )
       );
 
       //// Coadjuvante

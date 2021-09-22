@@ -187,6 +187,14 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Goblines' : 'Goblin';
         case 'ogre':
           return config?.plural ? 'Ogros' : 'Ogro';
+        case 'tulpa':
+          return config?.plural ? 'Tulpas' : 'Tulpa';
+        case 'spirit':
+          return config?.plural ? 'Espíritos' : 'Espírito';
+        case 'demon':
+          return config?.plural ? 'Demônios' : 'Demônio';
+        case 'angel':
+          return config?.plural ? 'Anjos' : 'Anjo';
         default:
           return defaultFallback;
       }

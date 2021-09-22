@@ -9,7 +9,7 @@ export const AstralBeing = function ( config ) {
   var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ 'spirit', 'demon', 'angel', 'tulpa' ].includes( typeset.race ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 'tulpa', 'spirit', 'demon', 'angel' ].includes( typeset.race ) );
 
   // Superconstrutor
   m.Being.call( this, config );
@@ -26,14 +26,43 @@ Object.defineProperties( AstralBeing, {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof AstralBeing );
 
+      // Atribuição de propriedades iniciais
+
+      /// Indica se carta é uma ficha
+      astralBeing.isToken = true;
+
+      /// Indica se ente é uma conjuração
+      astralBeing.isSummoned = true;
+
+      // Atribuição de propriedades de 'content'
+      let content = astralBeing.content;
+
+      /// Subtítulo
+      content.subtitle = m.displayTexts.getAttachability( 'AstralBeing' );
+
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = astralBeing.content.typeset;
+      let typeset = content.typeset;
 
       /// Ambiente
       typeset.environment = 'astral';
 
+      // Atribuição de propriedades de 'content.stats.attributes.current'
+      let currentAttributes = content.stats.attributes.current;
+
+      /// Energia
+      currentAttributes.energy = 0;
+
+      /// Iniciativa
+      currentAttributes.initiative = 0;
+
+      /// Poder
+      currentAttributes.power = 0;
+
+      /// Vontade
+      currentAttributes.will = 0;
+
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = astralBeing.content.stats.effectivity.natural.current;
+      let currentNaturalEffectivity = content.stats.effectivity.natural.current;
 
       /// Resistências
       Object.assign( currentNaturalEffectivity.resistances, {
