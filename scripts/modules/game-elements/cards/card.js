@@ -14,6 +14,7 @@ export const Card = function ( config ) {
     m.oAssert( !deck || deck instanceof m.Deck );
     m.oAssert( this.name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( this.isToken || this.gridOrder );
+    m.oAssert( !this.isToken || this.caller );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( ( this.isToken && !typeset.rarity ) || [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
   }
@@ -102,6 +103,9 @@ Object.defineProperties( Card, {
       /// Indica se carta é uma ficha
       card.isToken = false;
 
+      /// Indica convocante da carta
+      card.caller = null;
+
       /// Atividade
       card.activity = 'unlinked';
 
@@ -117,7 +121,7 @@ Object.defineProperties( Card, {
         this.inactivate( 'suspended' );
 
         // Remove carta da lista de cartas sob sua atividade atual, se aplicável
-        if( !this.isEmbedded ) this.deck.cards[ this.activity ]?.splice( this.deck.cards[ this.activity ].indexOf( this ), 1 );
+        if( this.deck && !this.isEmbedded ) this.deck.cards[ this.activity ]?.splice( this.deck.cards[ this.activity ].indexOf( this ), 1 );
 
         // Se carta estiver em seu rol, retira-a de lá
         if( card.slot ) card.deck.owner.pool.remove( card, true );

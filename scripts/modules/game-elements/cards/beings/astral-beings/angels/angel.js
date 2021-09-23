@@ -13,7 +13,7 @@ export const Angel = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner instanceof m.PhysicalBeing );
+    m.oAssert( summoner.summonings );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'positive' );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 3 );
   }
@@ -89,6 +89,11 @@ Object.defineProperties( Angel, {
         ether: Infinity
       } );
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.beings,
+    enumerable: true, writable: true
   }
 } );
 

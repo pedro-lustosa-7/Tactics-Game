@@ -71,7 +71,7 @@ Object.defineProperties( boardScreen, {
       //// Principal
       oddDeck.add(
         new m.CommanderTheMagnate(),
-        new m.HumanTheurgist( { level: 3 } ),
+        new m.HumanTheurgist( { level: 1 } ),
         new m.MagicTelepathy,
         new m.MagicLiveliness,
         new m.MagicUnliveliness,
@@ -84,11 +84,7 @@ Object.defineProperties( boardScreen, {
         new m.MagicAstralProjection,
         new m.MagicAkashicBorrowing,
         new m.MagicCosmoenergy,
-        new m.MagicPhysicalTakeover,
-        new m.Angel( { summoner: new m.HumanTheurgist( { level: 3 } ) } ),
-        new m.Demon( { summoner: new m.HumanWarlock( { level: 3 } ) } ),
-        new m.Spirit( { summoner: new m.HumanWarlock( { level: 3 } ) } ),
-        new m.Tulpa( { summoner: new m.HumanWarlock( { level: 3 } ) } )
+        new m.MagicPhysicalTakeover
       );
 
       //// Coadjuvante
@@ -189,6 +185,11 @@ Object.defineProperties( boardScreen, {
       window.field = field;
       window.oddPool = oddPool;
       window.evenPool = evenPool;
+
+      window.angel = new m.Angel( { summoner: new m.HumanTheurgist( { level: 3, deck: oddDeck } ) } );
+      window.demon = new m.Demon( { summoner: new m.HumanWarlock( { level: 3, deck: oddDeck } ) } );
+      window.spirit = new m.Spirit( { summoner: new m.HumanWarlock( { level: 3, deck: oddDeck } ) } );
+      window.tulpa = new m.Tulpa( { summoner: new m.HumanWarlock( { level: 3, deck: oddDeck } ) } );
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

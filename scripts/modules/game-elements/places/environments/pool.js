@@ -99,6 +99,7 @@ Object.defineProperties( Pool, {
         // Validação
         if( m.app.isInDevelopment ) {
           m.oAssert( card instanceof m.Card );
+          m.oAssert( card.deck );
           m.oAssert( this.owner == card.deck.owner );
         }
 
@@ -145,6 +146,7 @@ Object.defineProperties( Pool, {
         // Validação
         if( m.app.isInDevelopment ) {
           m.oAssert( card instanceof m.Card );
+          m.oAssert( card.deck );
           m.oAssert( this.owner == card.deck.owner );
         }
 

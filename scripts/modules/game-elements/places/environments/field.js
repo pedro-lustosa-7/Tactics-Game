@@ -105,8 +105,8 @@ Object.defineProperties( Field, {
       /// Coloca carta em dada casa do ambiente
       field.put = function ( card, slotName ) {
         // Identificadores
-        var formerSlot = card.slot,
-            slot = this.grids[ card.deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
+        var [ formerSlot, deck ] = [ card.slot, card.deck ?? card.caller.deck ],
+            slot = this.grids[ deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
 
         // Validação
         if( m.app.isInDevelopment ) {
@@ -118,7 +118,7 @@ Object.defineProperties( Field, {
         if( slot.card ) return false;
 
         // Retira carta do ambiente em que estiver, se aplicável
-        if( !this.remove( card ) ) card.deck.owner.pool.remove( card );
+        if( !this.remove( card ) && card.deck ) deck.owner.pool.remove( card );
 
         // Adapta o tamanho da carta para o da casa
         card.toSize( 'fieldSlot' );
@@ -127,7 +127,7 @@ Object.defineProperties( Field, {
         [ card.slot, slot.card ] = [ slot, card ];
 
         // Adiciona carta à lista de cartas em sua grade
-        this.grids[ card.deck.owner.parity ].cards.push( card );
+        this.grids[ deck.owner.parity ].cards.push( card );
 
         // Vincula carta à casa
         slot.attach( card );
@@ -148,7 +148,8 @@ Object.defineProperties( Field, {
       /// Remove carta do ambiente
       field.remove = function ( card ) {
         // Identificadores
-        var fieldGridCards = this.grids[ card.deck.owner.parity ].cards;
+        var deck = card.deck ?? card.caller.deck,
+            fieldGridCards = this.grids[ deck.owner.parity ].cards;
 
         // Validação
         if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );

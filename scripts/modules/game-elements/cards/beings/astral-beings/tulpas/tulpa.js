@@ -13,7 +13,7 @@ export const Tulpa = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner instanceof m.PhysicalBeing );
+    m.oAssert( summoner.summonings );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.metoth.skill );
   }
 
@@ -28,11 +28,11 @@ export const Tulpa = function ( config ) {
   stats: {
     // Definição dos valores originais dos atributos
 
-    /// Outros que a energia
-    for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
-
     /// Energia
     attributes.base.energy = summoner.content.stats.combativeness.channeling.mana.base.metoth;
+
+    /// Outros atributos
+    for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
   }
 }
 
@@ -76,6 +76,11 @@ Object.defineProperties( Tulpa, {
       /// Energia
       currentAttributes.energy = 2;
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.beings,
+    enumerable: true, writable: true
   }
 } );
 

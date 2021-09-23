@@ -44,7 +44,9 @@ Object.defineProperties( Deck, {
         // Validação
         if( m.app.isInDevelopment ) {
           m.oAssert( cards.every( card => card instanceof m.Card ) );
+          m.oAssert( cards.every( card => card.activity == 'unlinked' ) );
           m.oAssert( cards.every( card => !card.deck ) );
+          m.oAssert( cards.every( card => !card.isToken ) );
           m.oAssert( cards.every( card => !card.isEmbedded ) );
           m.oAssert( cards.every( card => !card.attachments.external.length ) );
         }

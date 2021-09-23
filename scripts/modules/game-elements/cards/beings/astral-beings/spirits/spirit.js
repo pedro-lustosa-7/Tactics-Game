@@ -13,8 +13,7 @@ export const Spirit = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner instanceof m.PhysicalBeing );
-    m.oAssert( summoner.content.stats.attributes.base.will > 3 );
+    m.oAssert( summoner.summonings );
     m.oAssert( !power || ( power >= 1 && power <= 5 ) );
   }
 
@@ -90,6 +89,11 @@ Object.defineProperties( Spirit, {
       /// Iniciativa
       currentAttributes.initiative = 4;
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.beings,
+    enumerable: true, writable: true
   }
 } );
 

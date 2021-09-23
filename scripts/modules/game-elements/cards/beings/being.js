@@ -70,14 +70,11 @@ Object.defineProperties( Being, {
       /// Indica se ente é uma conjuração
       being.isSummoned = false;
 
-      /// Indica conjurador do ente
-      being.summoner = null;
-
       /// Ativa ente
       being.activate = function ( slotName ) {
         // Identificadores
-        var formerActivity = this.activity,
-            [ match, deck ] = [ m.GameMatch.current, this.deck ];
+        var match = m.GameMatch.current,
+            [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ];
 
         // Validação
         if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.MainDeck );
@@ -104,8 +101,8 @@ Object.defineProperties( Being, {
       /// Inativa ente
       being.inactivate = function ( newActivity ) {
         // Identificadores
-        var formerActivity = this.activity,
-            [ match, deck ] = [ m.GameMatch.current, this.deck ];
+        var match = m.GameMatch.current,
+            [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ];
 
         // Validação
         if( m.app.isInDevelopment ) {
@@ -116,8 +113,16 @@ Object.defineProperties( Being, {
         // Encerra função caso carta já esteja com atividade alvo
         if( formerActivity == newActivity ) return false;
 
-        // Coloca carta no rol, ou encerra função caso isso não tenha sido possível
-        if( this.activity == 'active' && !deck.owner.pool.put( this ) ) return false;
+        // Para caso carta seja do baralho
+        if( this.deck ) {
+          // Se ativa, coloca carta no rol, ou encerra função caso isso não tenha sido possível
+          if( this.activity == 'active' && !deck.owner.pool.put( this ) ) return false;
+        }
+        // Do contrário
+        else {
+          // Se ativa, retira carta do campo, ou encerra função caso isso não tenha sido possível
+          if( this.activity == 'active' && !m.GameMatch.current.environments.field.remove( this ) ) return false;
+        }
 
         // Altera atividade
         this.activity = newActivity;
@@ -132,6 +137,9 @@ Object.defineProperties( Being, {
 
         // Sinaliza mudança de atividade
         m.events.cardChange[ newActivity ].emit( this, formerActivity );
+
+        // Caso carta não seja de baralho, alheia-a
+        if( !this.deck ) this.unlink();
 
         // Retorna carta
         return this;

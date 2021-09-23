@@ -13,8 +13,7 @@ export const Demon = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner instanceof m.PhysicalBeing );
-    m.oAssert( summoner.content.stats.attributes.base.will > 5 );
+    m.oAssert( summoner.summonings );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
   }
@@ -102,6 +101,11 @@ Object.defineProperties( Demon, {
         ether: 2
       } );
     }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.beings,
+    enumerable: true, writable: true
   }
 } );
 

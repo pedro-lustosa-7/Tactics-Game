@@ -6,10 +6,19 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const AstralBeing = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var summoner = config.summoner,
+      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ 'tulpa', 'spirit', 'demon', 'angel' ].includes( typeset.race ) );
+  if( m.app.isInDevelopment ) {
+    m.oAssert( summoner.deck instanceof m.MainDeck );
+    m.oAssert( [ 'tulpa', 'spirit', 'demon', 'angel' ].includes( typeset.race ) );
+  }
+
+  // Configurações da carta
+
+  /// Indica convocante de ente
+  this.caller = summoner;
 
   // Superconstrutor
   m.Being.call( this, config );

@@ -226,7 +226,7 @@ Object.defineProperties( GameFrame, {
             displayCard.info.cardData.sections = {};
 
             // Remontagem das seções
-            sourceCard instanceof m.Being ? buildBeingData() :
+            sourceCard instanceof m.Humanoid ? buildHumanoidData() :
             sourceCard instanceof m.Equipment ? buildEquipmentData() :
             sourceCard instanceof m.Magic ? buildMagicData() : null;
 
@@ -260,18 +260,20 @@ Object.defineProperties( GameFrame, {
         /// Redimensionamento da imagem
         sourceCard.toSize.call( displayCard, frame.type );
 
-        /// Adição de seções a área de informações
+        /// Adição de seções à área de informações
 
         //// Título
         displayCard.info.cardHeading.sections.title = displayCard.info.cardHeading.addChild( buildTitle() );
 
         //// Seções para entes
         if( sourceCard instanceof m.Being ) {
-          // Dados gerais da carta
-          buildBeingData();
+          if( sourceCard instanceof m.Humanoid ) {
+            // Dados gerais da carta para humanoides
+            buildHumanoidData();
 
-          // Estatísticas da carta para humanoides
-          if( sourceCard instanceof m.Humanoid ) buildHumanoidStats();
+            // Estatísticas da carta para humanoides
+            buildHumanoidStats();
+          }
         }
 
         //// Seções para equipamentos
@@ -420,7 +422,7 @@ Object.defineProperties( GameFrame, {
         }
 
         // Monta seções de dados para entes
-        function buildBeingData() {
+        function buildHumanoidData() {
           // Identificadores
           var cardTypeset = sourceCard.content.typeset,
               sectionRows = displayCard.info.cardData.sections.rows = [];

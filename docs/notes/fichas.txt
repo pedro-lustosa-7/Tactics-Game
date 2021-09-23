@@ -1,6 +1,6 @@
 Ação "Conjurar"
 
-  A ação "conjurar" é disponível a vothês, em mobilizações e remobilizações. Por meio dela fichas de entes astrais e elementais ocupam casas do campo.
+  A ação "conjurar" é disponível em mobilizações e remobilizações, a vothês com vontade base de no mínimo 3. Por meio dela fichas de entes astrais e elementais ocupam casas do campo.
 
   Entes Astrais:
     Atributos:
@@ -69,7 +69,7 @@ Ação "Conjurar"
           3.4 Vontade em 0.
 
       Espíritos:
-        1. Para que sejam conjuráveis através da ação "conjurar", espíritos precisam apenas que seu conjurador tenha vontade base acima de 3.
+        1. Não há pré-requisitos para que a opção de conjuração de espíritos esteja habilitada.
         2. Ao conjurar um espírito, vothê escolhe seu poder, que pode ser, no máximo, igual a seu nível em Voth.
         3. Um vothê não pode conjurar novos espíritos se seu nível de Voth menos a soma do poder dos espíritos que já mantém no campo for igual a 0.
         4. Todo espírito inicia seus atributos com:
@@ -80,10 +80,9 @@ Ação "Conjurar"
 
       Demônios:
         1. Para sua opção de conjuração estar habilitada, o vothê precisa que:
-          1.1 Sua vontade base seja acima de 5.
-          1.2 A magia "Evocação Abissal" esteja em uso.
-          1.3 Sua polaridade em Voth seja negativa.
-          1.4 Seu nível em Voth seja de no mínimo 2.
+          1.1 A magia "Evocação Abissal" esteja em uso.
+          1.2 Sua polaridade em Voth seja negativa.
+          1.3 Seu nível em Voth seja de no mínimo 2.
         2. Cada vothê pode manter no campo 1 demônio a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de conjuração é desabilitada.
         3. Todo demônio inicia seus atributos com:
           3.1 Energia atual e base em 10.
