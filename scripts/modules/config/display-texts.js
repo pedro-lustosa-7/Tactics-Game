@@ -127,6 +127,10 @@ Object.defineProperties( displayTexts, {
           return 'Agilidade';
         case 'will':
           return 'Vontade';
+        case 'energy':
+          return 'Energia';
+        case 'power':
+          return 'Poder';
         default:
           return defaultFallback;
       }

@@ -110,7 +110,9 @@ Object.defineProperties( assets.images, {
         initiative: 'dummy-icon',
         stamina: 'dummy-icon',
         agility: 'dummy-icon',
-        will: 'dummy-icon'
+        will: 'dummy-icon',
+        energy: 'dummy-icon',
+        power: 'dummy-icon'
       },
       // De raças
       races: {
@@ -121,7 +123,11 @@ Object.defineProperties( assets.images, {
         halfing: 'dummy-icon',
         gnome: 'dummy-icon',
         goblin: 'dummy-icon',
-        ogre: 'dummy-icon'
+        ogre: 'dummy-icon',
+        tulpa: 'dummy-icon',
+        spirit: 'dummy-icon',
+        demon: 'dummy-icon',
+        angel: 'dummy-icon'
       },
       // De equipagens
       equipages: {

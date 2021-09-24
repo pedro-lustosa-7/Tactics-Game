@@ -61,12 +61,6 @@ Object.defineProperties( Deck, {
 
           // Vincula baralho à carta
           card.deck = this;
-
-          // Vincula baralho a vinculados e subvinculados embutidos de carta, se aplicável
-          for( let attachment of card.attachments.embedded ) {
-            attachment.deck = this;
-            for( let subAttachment of attachment.attachments.embedded ) subAttachment.deck = this;
-          }
         }
 
         // Formata baralho
@@ -91,9 +85,6 @@ Object.defineProperties( Deck, {
 
           // Remove baralho de carta
           card.deck = null;
-
-          // Remove baralho de vinculados embutidos de carta
-          for( let attachment of card.attachments.embedded ) attachment.deck = null;
         }
 
         // Formata baralho

@@ -80,7 +80,7 @@ Object.defineProperties( Magic, {
       /// Ativa magia
       magic.activate = function ( channeler ) {
         // Identificadores
-        var [ match, deck ] = [ m.GameMatch.current, this.deck ],
+        var [ match, deck ] = [ m.GameMatch.current, this.deck ?? this.caller.deck ],
             channelerMagics = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
 
         // Validação
@@ -110,8 +110,8 @@ Object.defineProperties( Magic, {
       /// Inativa magia
       magic.inactivate = function ( newActivity ) {
         // Identificadores
-        var formerActivity = this.activity,
-            [ match, deck ] = [ m.GameMatch.current, this.deck ],
+        var match = m.GameMatch.current,
+            [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ],
             channelerMagics = this.channeler?.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
 
         // Validação

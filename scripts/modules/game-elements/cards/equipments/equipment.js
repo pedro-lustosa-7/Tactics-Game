@@ -80,8 +80,8 @@ Object.defineProperties( Equipment, {
       /// Ativa equipamento
       equipment.activate = function ( attacher ) {
         // Identificadores
-        var formerActivity = this.activity,
-            [ match, deck ] = [ m.GameMatch.current, this.deck ];
+        var match = m.GameMatch.current,
+            [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ];
 
         // Validação
         if( m.app.isInDevelopment ) {
@@ -124,8 +124,8 @@ Object.defineProperties( Equipment, {
       /// Inativa equipamento
       equipment.inactivate = function ( newActivity ) {
         // Identificadores
-        var formerActivity = this.activity,
-            [ match, deck ] = [ m.GameMatch.current, this.deck ];
+        var match = m.GameMatch.current,
+            [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ];
 
         // Validação
         if( m.app.isInDevelopment ) {

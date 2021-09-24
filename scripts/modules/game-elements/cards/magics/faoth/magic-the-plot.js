@@ -38,7 +38,7 @@ Object.defineProperties( MagicThePlot, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Personagens fictícios são sujeitos aos eventos de um narrador; personagens reais, aos eventos de um canalizador.';
+      content.epigraph = 'Personagens fictícios são movidos pelos eventos de um narrador; personagens reais, pelos de um canalizador.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

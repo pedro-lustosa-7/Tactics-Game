@@ -43,6 +43,12 @@ Object.defineProperties( AstralBeing, {
       /// Indica se ente é uma conjuração
       astralBeing.isSummoned = true;
 
+      // Atribuição de propriedades de 'maxAttachments'
+      let maxAttachments = astralBeing.maxAttachments;
+
+      /// Magias
+      maxAttachments.magic = 1;
+
       // Atribuição de propriedades de 'content'
       let content = astralBeing.content;
 

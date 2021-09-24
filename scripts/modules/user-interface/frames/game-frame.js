@@ -267,12 +267,19 @@ Object.defineProperties( GameFrame, {
 
         //// Seções para entes
         if( sourceCard instanceof m.Being ) {
+          // Para humanoides
           if( sourceCard instanceof m.Humanoid ) {
-            // Dados gerais da carta para humanoides
+            // Dados gerais da carta
             buildHumanoidData();
 
-            // Estatísticas da carta para humanoides
+            // Estatísticas da carta
             buildHumanoidStats();
+          }
+
+          // Para entes astrais
+          else if( sourceCard instanceof m.AstralBeing ) {
+            // Dados gerais da carta
+            buildAstralBeingData();
           }
         }
 
@@ -292,7 +299,7 @@ Object.defineProperties( GameFrame, {
         else if( sourceCard instanceof m.Magic ) buildMagicData();
 
         //// Comando
-        if( m.GameScreen.current == m.boardScreen ) buildCommandSections( sourceCard.deck.owner.decks.gameDeck.cards.commander );
+        if( sourceCard.content.stats.command ) buildCommandSections( sourceCard );
 
         //// Efeitos
         if( sourceCard.content.effects.description )
@@ -352,7 +359,8 @@ Object.defineProperties( GameFrame, {
                   sourceCard instanceof m.Being ? { super: 'races', sub: sourceCard.content.typeset.race } :
                   sourceCard instanceof m.Weapon ? { super: 'weapons', sub: sourceCard.content.typeset.role.name } :
                   [ m.Garment, m.Implement ].some( constructor => sourceCard instanceof constructor ) ?
-                    { super: 'equipages', sub: sourceCard.content.typeset.equipage } : { super: 'paths', sub: sourceCard.content.typeset.path };
+                    { super: 'equipages', sub: sourceCard.content.typeset.equipage } :
+                  sourceCard instanceof m.Magic ? { super: 'paths', sub: sourceCard.content.typeset.path } : null;
 
                 // Retorna ícone do título
                 return new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconPath.super ][ iconPath.sub ] ] );
@@ -421,7 +429,7 @@ Object.defineProperties( GameFrame, {
           return componentsMenu;
         }
 
-        // Monta seções de dados para entes
+        // Monta seções de dados para humanoides
         function buildHumanoidData() {
           // Identificadores
           var cardTypeset = sourceCard.content.typeset,
@@ -518,6 +526,70 @@ Object.defineProperties( GameFrame, {
 
           // Posicionamento das seções posteriores das fileiras atuais
           setLatterSectionsPosition( sectionRows );
+
+          // Monta seção de vinculados
+          sectionRows.push( displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+        }
+
+        // Monta seções de dados para entes astrais
+        function buildAstralBeingData() {
+          // Identificadores
+          var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
+              [ cardAttributes, cardEffectivity ] = [ cardStats.attributes, cardStats.effectivity ],
+              sectionRows = displayCard.info.cardData.sections.rows = [];
+
+          // Geração das primeiras fileiras
+          for( let i = 1; i <= 2; i++ ) sectionRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
+
+          // Primeira fileira
+          sectionRows[0].addChild(
+            // Raça
+            sectionRows[0].raceSection = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'race' ) + ':',
+              text: { value: m.displayTexts.getRace( cardTypeset.race ) }
+            } ),
+            // Ambiente
+            sectionRows[0].environmentSection = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'environment' ) + ':',
+              text: { value: m.displayTexts.getEnvironment( cardTypeset.environment ) }
+            } )
+          );
+
+          // Segunda fileira
+
+          /// Montagem da seção de atributos
+          sectionRows[1].addChild(
+            sectionRows.attributes = buildMultiComponentSection( {
+              caption: m.displayTexts.getStat( 'attributes', { plural: true } ) + ':',
+              components: cardAttributes.current,
+              iconsKey: 'attributes',
+              textsCallback: ( name ) => cardAttributes.current[ name ] != Infinity ? cardAttributes.current[ name ].toString() : '∞'
+            } )
+          );
+
+          /// Configurações pós-montagem da seção de atributos
+          for( let i = 0; i < sectionRows.attributes.names.length; i++ ) {
+            let name = sectionRows.attributes.names[i],
+                icon = sectionRows.attributes.icons[i],
+                text = sectionRows.attributes.texts[i],
+                baseStat = cardAttributes.base[ name ];
+
+            // Ajuste de cor do texto
+            if( text.text > baseStat ) text.tint = m.data.colors.green
+
+            else if( text.text < baseStat ) text.tint = m.data.colors.red;
+
+            // Textos suspensos
+
+            /// Do ícone alvo
+            icon.hoverText = m.displayTexts.getAttribute( name );
+
+            /// Do texto alvo
+            text.hoverText = ![ baseStat.toString(), '∞' ].includes( text.text ) ? 'Base: ' + baseStat.toString() : '';
+          }
+
+          // Posicionamento das seções posteriores das fileiras atuais
+          setLatterSectionsPosition( sectionRows.filter( row => row.children.length == 2 ) );
 
           // Monta seção de vinculados
           sectionRows.push( displayCard.info.cardData.addChild( buildAttachmentsSection() ) );

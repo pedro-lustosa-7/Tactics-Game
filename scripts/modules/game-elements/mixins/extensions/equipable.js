@@ -13,13 +13,27 @@ Object.defineProperties( equipable, {
     value: function ( equipment, attachmentType = 'embedded' ) {
       // Identificadores
       var [ equipmentSize, equipmentWeight ] = [ equipment.content.typeset.size, equipment.content.typeset.weight ],
-          weightModifier = m.Equipment.getWeightScoreModifier( equipment );
+          weightModifier = m.Equipment.getWeightScoreModifier( equipment ),
+          targetBeing = ( function () {
+            // Identificadores
+            var targetBeing = this;
+
+            // Busca ente a que pertence o equipamento
+            while( targetBeing && !( targetBeing instanceof m.Being ) ) targetBeing = targetBeing.attacher;
+
+            // Caso ente vinculante atual tenha um convocante, altera seu alvo para esse convocante
+            targetBeing &&= targetBeing.caller ?? targetBeing;
+
+            // Retorna convocante
+            return targetBeing;
+          } ).call( this );
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( equipment instanceof m.Equipment );
         m.oAssert( !equipment.isEmbedded );
         m.oAssert( attachmentType in this.attachments );
+        m.oAssert( targetBeing );
 
         // Para vinculados externos
         if( attachmentType == 'external' ) {
@@ -28,7 +42,10 @@ Object.defineProperties( equipable, {
         }
 
         // Para vinculados embutidos
-        else if( attachmentType == 'embedded' ) m.oAssert( !equipment.deck );
+        else if( attachmentType == 'embedded' ) {
+          m.oAssert( equipment.activity == 'unlinked' );
+          m.oAssert( !equipment.deck );
+        }
       }
 
       // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
@@ -81,8 +98,8 @@ Object.defineProperties( equipable, {
         // Identifica equipamento como um vinculado embutido
         equipment.isEmbedded = true;
 
-        // Alinha baralho do equipamento com o de seu vinculante
-        equipment.deck = this.deck;
+        // Define convocante enquanto ente a que equipamento se vincula
+        equipment.caller = targetBeing;
       }
 
       // Sinaliza mudança de equipamento

@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheVoid, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'No vazio há apenas o que nunca existiu. Lá o pensamento não chega. E nenhuma resposta vem.';
+      content.epigraph = 'No vazio há apenas o que nunca existiu. Lá o pensamento não chega; nenhuma resposta vem.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

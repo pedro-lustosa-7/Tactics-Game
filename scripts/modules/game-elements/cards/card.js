@@ -121,7 +121,7 @@ Object.defineProperties( Card, {
         this.inactivate( 'suspended' );
 
         // Remove carta da lista de cartas sob sua atividade atual, se aplicável
-        if( this.deck && !this.isEmbedded ) this.deck.cards[ this.activity ]?.splice( this.deck.cards[ this.activity ].indexOf( this ), 1 );
+        if( this.deck ) this.deck.cards[ this.activity ]?.splice( this.deck.cards[ this.activity ].indexOf( this ), 1 );
 
         // Se carta estiver em seu rol, retira-a de lá
         if( card.slot ) card.deck.owner.pool.remove( card, true );
