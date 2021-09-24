@@ -91,6 +91,9 @@ Object.defineProperties( Equipment, {
           if( this.isEmbedded ) m.oAssert( this.attacher.activity == 'active' );
         }
 
+        // Sinaliza início da mudança de atividade
+        m.events.cardActivityStart.active.emit( this );
+
         // Equipa vinculados externos, ou encerra função caso isso não tenha sido possível
         if( !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
 
@@ -102,8 +105,8 @@ Object.defineProperties( Equipment, {
           // Ativa vinculados embutidos da carta
           for( let attachment of this.attachments.embedded ) attachment.activate( this );
 
-          // Sinaliza mudança de atividade
-          m.events.cardChange.active.emit( this, formerActivity );
+          // Sinaliza fim da mudança de atividade
+          m.events.cardActivityEnd.active.emit( this, formerActivity );
         }
 
         // Usa carta, se estática
@@ -139,6 +142,9 @@ Object.defineProperties( Equipment, {
         // Encerra função caso carta já esteja com atividade alvo
         if( this.activity == newActivity ) return false;
 
+        // Sinaliza início da mudança de atividade
+        m.events.cardActivityStart[ newActivity ].emit( this, newActivity );
+
         // Para equipamentos ativos: desequipa equipamento, ou, se ele for um vinculado embutido, apenas o desusa
         if( this.activity == 'active' ) this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
 
@@ -153,8 +159,8 @@ Object.defineProperties( Equipment, {
           }
         }
 
-        // Sinaliza mudança de atividade
-        m.events.cardChange[ newActivity ].emit( this, formerActivity );
+        // Sinaliza fim da mudança de atividade
+        m.events.cardActivityEnd[ newActivity ].emit( this, formerActivity );
 
         // Retorna carta
         return this;

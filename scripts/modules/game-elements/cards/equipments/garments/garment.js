@@ -62,6 +62,12 @@ Object.defineProperties( Garment, {
         // Encerra função caso equipamento já esteja sendo usado
         if( this.isInUse ) return false;
 
+        // Sinaliza início da mudança de uso
+        m.events.cardUseStart.useIn.emit( this );
+
+        // Propaga início de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, this );
+
         // Identifica se traje alvo é o primário ou secundário
         var rank = ( function () {
           // Caso vinculante esteja sem trajes ou peso de traje alvo seja pesado, ele é o primário
@@ -87,11 +93,11 @@ Object.defineProperties( Garment, {
         // Identifica que equipamento está sendo usado
         this.isInUse = true;
 
-        // Sinaliza mudança de uso
-        m.events.cardChange.useIn.emit( this );
+        // Sinaliza fim da mudança de uso
+        m.events.cardUseEnd.useIn.emit( this );
 
-        // Propaga evento de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.useIn.emit( eventTarget, this );
+        // Propaga fim de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, this );
 
         // Retorna equipamento
         return this;
@@ -106,6 +112,12 @@ Object.defineProperties( Garment, {
         // Validação
         if( m.app.isInDevelopment ) m.oAssert( rank );
 
+        // Sinaliza início da mudança de uso
+        m.events.cardUseStart.useOut.emit( this );
+
+        // Propaga início de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, this );
+
         // Remove equipamento de vinculante
         switch( rank ) {
           case 'primary':
@@ -119,11 +131,11 @@ Object.defineProperties( Garment, {
         // Identifica que equipamento não está mais sendo usado
         this.isInUse = false;
 
-        // Sinaliza mudança de uso
-        m.events.cardChange.useOut.emit( this );
+        // Sinaliza fim da mudança de uso
+        m.events.cardUseEnd.useOut.emit( this );
 
-        // Propaga evento de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.useOut.emit( eventTarget, this );
+        // Propaga fim de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, this );
 
         // Retorna equipamento
         return this;

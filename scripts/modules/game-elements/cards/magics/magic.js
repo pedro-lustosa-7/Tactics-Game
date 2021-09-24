@@ -86,10 +86,13 @@ Object.defineProperties( Magic, {
         // Validação
         if( m.app.isInDevelopment ) {
           m.oAssert( deck instanceof m.MainDeck );
-          m.oAssert( this.activity != 'ended' );
+          m.oAssert( [ 'suspended', 'withdrawn' ].includes( this.activity ) );
           m.oAssert( !this.channeler );
           m.oAssert( !channelerMagics.includes( this ) );
         }
+
+        // Sinaliza início da mudança de atividade
+        m.events.cardActivityStart.active.emit( this );
 
         // Identifica que canalizador passado é o dono da magia
         this.channeler = channeler;
@@ -100,8 +103,8 @@ Object.defineProperties( Magic, {
         // Altera atividade
         this.activity = 'active';
 
-        // Sinaliza mudança de atividade
-        m.events.cardChange.active.emit( this, 'suspended' );
+        // Sinaliza fim da mudança de atividade
+        m.events.cardActivityEnd.active.emit( this, 'suspended' );
 
         // Retorna carta
         return this;
@@ -124,6 +127,9 @@ Object.defineProperties( Magic, {
         // Encerra função caso carta já esteja com atividade alvo
         if( formerActivity == newActivity ) return false;
 
+        // Sinaliza início da mudança de atividade
+        m.events.cardActivityStart[ newActivity ].emit( this, newActivity );
+
         // Procedimentos para magias com um dono
         if( this.channeler ) {
           // Desrelaciona canalizador de magia
@@ -139,8 +145,8 @@ Object.defineProperties( Magic, {
         // Inativa vinculados de carta
         for( let attachment of this.attachments.external ) attachment.inactivate( newActivity );
 
-        // Sinaliza mudança de atividade
-        m.events.cardChange[ newActivity ].emit( this, formerActivity );
+        // Sinaliza fim da mudança de atividade
+        m.events.cardActivityEnd[ newActivity ].emit( this, formerActivity );
 
         // Retorna carta
         return this;
@@ -154,14 +160,20 @@ Object.defineProperties( Magic, {
         // Encerra função caso magia já esteja sendo usada
         if( this.isInUse ) return false;
 
+        // Sinaliza início da mudança de uso
+        m.events.cardUseStart.useIn.emit( this );
+
+        // Propaga início de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, this );
+
         // Identifica que magia está sendo usada
         this.isInUse = true;
 
-        // Sinaliza mudança de uso
-        m.events.cardChange.useIn.emit( this );
+        // Sinaliza fim da mudança de uso
+        m.events.cardUseEnd.useIn.emit( this );
 
-        // Propaga evento de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.useIn.emit( eventTarget, this );
+        // Propaga fim de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, this );
 
         // Retorna magia
         return this;
@@ -172,14 +184,20 @@ Object.defineProperties( Magic, {
         // Encerra função caso magia não esteja sendo usada
         if( !this.isInUse ) return false;
 
+        // Sinaliza início da mudança de uso
+        m.events.cardUseStart.useOut.emit( this );
+
+        // Propaga início de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, this );
+
         // Identifica que magia não está mais sendo usada
         this.isInUse = false;
 
-        // Sinaliza mudança de uso
-        m.events.cardChange.useOut.emit( this );
+        // Sinaliza fim da mudança de uso
+        m.events.cardUseEnd.useOut.emit( this );
 
-        // Propaga evento de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.useOut.emit( eventTarget, this );
+        // Propaga fim de mudança de uso por vinculantes do alvo
+        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, this );
 
         // Retorna magia
         return this;

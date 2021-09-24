@@ -126,9 +126,6 @@ Object.defineProperties( Pool, {
           // Inseri carta na casa
           slot.addChild( card );
 
-          // Sinaliza mudança de posicionamento no rol
-          m.events.cardChange.poolSlot.emit( card, formerSlot );
-
           // Retorna carta
           return card;
         }

@@ -8,66 +8,34 @@ export const events = {};
 
 /// Propriedades iniciais
 Object.defineProperties( events, {
-  // Para mudanças no estado de cartas
-  cardChange: {
+  // Para início de mudanças no conteúdo de cartas
+  cardContentStart: {
+    value: {}, enumerable: true
+  },
+  // Para fim de mudanças no conteúdo de cartas
+  cardContentEnd: {
+    value: {}, enumerable: true
+  },
+  // Para início de mudanças na atividade de cartas
+  cardActivityStart: {
+    value: {}, enumerable: true
+  },
+  // Para fim de mudanças na atividade de cartas
+  cardActivityEnd: {
+    value: {}, enumerable: true
+  },
+  // Para início de mudanças no uso de cartas
+  cardUseStart: {
+    value: {}, enumerable: true
+  },
+  // Para fim de mudanças no uso de cartas
+  cardUseEnd: {
     value: {}, enumerable: true
   }
 } );
 
-/// Propriedades de 'cardChange'
-Object.defineProperties( events.cardChange, {
-  // Mudança de atividade
-  activity: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-activity', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-activity', handler )
-    },
-    enumerable: true
-  },
-  // Mudança para estado ativo
-  active: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-activity-active', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-activity-active', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-activity-active', 'card-change-activity' )
-    },
-    enumerable: true
-  },
-  // Mudança para estado inativo
-  inactive: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-activity-inactive', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-activity-inactive', handler )
-    },
-    enumerable: true
-  },
-  // Mudança para estado suspenso
-  suspended: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-activity-suspended', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-activity-suspended', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-activity-suspended', 'card-change-activity-inactive', 'card-change-activity' )
-    },
-    enumerable: true
-  },
-  // Mudança para estado afastado
-  withdrawn: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-activity-withdrawn', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-activity-withdrawn', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-activity-withdrawn', 'card-change-activity-inactive', 'card-change-activity' )
-    },
-    enumerable: true
-  },
-  // Mudança para estado findado
-  ended: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-activity-ended', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-activity-ended', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-activity-ended', 'card-change-activity-inactive', 'card-change-activity' )
-    },
-    enumerable: true
-  },
+/// Propriedades de 'cardContentStart'
+Object.defineProperties( events.cardContentStart, {
   // Mudança de conteúdo
   content: {
     value: {
@@ -190,7 +158,595 @@ Object.defineProperties( events.cardChange, {
       emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-resistance', 'card-change-content' )
     },
     enumerable: true
+  }
+} );
+
+/// Propriedades de 'cardContentEnd'
+Object.defineProperties( events.cardContentEnd, {
+
+} );
+
+/// Propriedades de 'cardActivityStart'
+Object.defineProperties( events.cardActivityStart, {
+  // Qualquer mudança de atividade
+  any: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-start-any', handler, config.context ) :
+          target[ method ]( 'card-activity-start-any', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-start-any', handler, config.context ) :
+          target.removeListener( 'card-activity-start-any', handler );
+      }
+    },
+    enumerable: true
   },
+  // Mudança para estado ativo
+  active: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-start-active', handler, config.context ) :
+          target[ method ]( 'card-activity-start-active', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-start-active', handler, config.context ) :
+          target.removeListener( 'card-activity-start-active', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents( target, contextData, 'card-activity-start-active', 'card-activity-start-any' );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado inativo
+  inactive: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-start-inactive', handler, config.context ) :
+          target[ method ]( 'card-activity-start-inactive', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-start-inactive', handler, config.context ) :
+          target.removeListener( 'card-activity-start-inactive', handler );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado suspenso
+  suspended: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-start-suspended', handler, config.context ) :
+          target[ method ]( 'card-activity-start-suspended', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-start-suspended', handler, config.context ) :
+          target.removeListener( 'card-activity-start-suspended', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents( target, contextData, 'card-activity-start-suspended', 'card-activity-start-inactive', 'card-activity-start-any' );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado removido
+  removed: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-start-removed', handler, config.context ) :
+          target[ method ]( 'card-activity-start-removed', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-start-removed', handler, config.context ) :
+          target.removeListener( 'card-activity-start-removed', handler );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado afastado
+  withdrawn: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-start-withdrawn', handler, config.context ) :
+          target[ method ]( 'card-activity-start-withdrawn', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-start-withdrawn', handler, config.context ) :
+          target.removeListener( 'card-activity-start-withdrawn', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents(
+          target, contextData, 'card-activity-start-withdrawn', 'card-activity-start-removed', 'card-activity-start-inactive', 'card-activity-start-any'
+        );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado findado
+  ended: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-start-ended', handler, config.context ) :
+          target[ method ]( 'card-activity-start-ended', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-start-ended', handler, config.context ) :
+          target.removeListener( 'card-activity-start-ended', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents(
+          target, contextData, 'card-activity-start-ended', 'card-activity-start-removed', 'card-activity-start-inactive', 'card-activity-start-any'
+        );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado alheio
+  unlinked: {
+    // Adiciona evento
+    add: function ( target, handler, config ) {
+      // Identificadores
+      var method = config.once ? 'once' : 'addListener';
+
+      // Adição do evento
+      return config.context ?
+        target[ method ]( 'card-activity-start-unlinked', handler, config.context ) :
+        target[ method ]( 'card-activity-start-unlinked', handler );
+    },
+    // Remove evento
+    remove: function ( target, handler, config ) {
+      // Remoção do evento
+      return config.context ?
+        target.removeListener( 'card-activity-start-unlinked', handler, config.context ) :
+        target.removeListener( 'card-activity-start-unlinked', handler );
+    },
+    // Emite evento
+    emit: function ( target, contextData ) {
+      return emitEvents( target, contextData, 'card-activity-start-unlinked', 'card-activity-start-any' );
+    }
+  }
+} );
+
+/// Propriedades de 'cardActivityEnd'
+Object.defineProperties( events.cardActivityEnd, {
+  // Qualquer mudança de atividade
+  any: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-end-any', handler, config.context ) :
+          target[ method ]( 'card-activity-end-any', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-end-any', handler, config.context ) :
+          target.removeListener( 'card-activity-end-any', handler );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado ativo
+  active: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-end-active', handler, config.context ) :
+          target[ method ]( 'card-activity-end-active', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-end-active', handler, config.context ) :
+          target.removeListener( 'card-activity-end-active', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents( target, contextData, 'card-activity-end-active', 'card-activity-end-any' );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado inativo
+  inactive: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-end-inactive', handler, config.context ) :
+          target[ method ]( 'card-activity-end-inactive', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-end-inactive', handler, config.context ) :
+          target.removeListener( 'card-activity-end-inactive', handler );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado suspenso
+  suspended: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-end-suspended', handler, config.context ) :
+          target[ method ]( 'card-activity-end-suspended', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-end-suspended', handler, config.context ) :
+          target.removeListener( 'card-activity-end-suspended', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents( target, contextData, 'card-activity-end-suspended', 'card-activity-end-inactive', 'card-activity-end-any' );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado removido
+  removed: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-end-removed', handler, config.context ) :
+          target[ method ]( 'card-activity-end-removed', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-end-removed', handler, config.context ) :
+          target.removeListener( 'card-activity-end-removed', handler );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado afastado
+  withdrawn: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-end-withdrawn', handler, config.context ) :
+          target[ method ]( 'card-activity-end-withdrawn', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-end-withdrawn', handler, config.context ) :
+          target.removeListener( 'card-activity-end-withdrawn', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents(
+          target, contextData, 'card-activity-end-withdrawn', 'card-activity-end-removed', 'card-activity-end-inactive', 'card-activity-end-any'
+        );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado findado
+  ended: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-activity-end-ended', handler, config.context ) :
+          target[ method ]( 'card-activity-end-ended', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-activity-end-ended', handler, config.context ) :
+          target.removeListener( 'card-activity-end-ended', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents(
+          target, contextData, 'card-activity-end-ended', 'card-activity-end-removed', 'card-activity-end-inactive', 'card-activity-end-any'
+        );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado alheio
+  unlinked: {
+    // Adiciona evento
+    add: function ( target, handler, config ) {
+      // Identificadores
+      var method = config.once ? 'once' : 'addListener';
+
+      // Adição do evento
+      return config.context ?
+        target[ method ]( 'card-activity-end-unlinked', handler, config.context ) :
+        target[ method ]( 'card-activity-end-unlinked', handler );
+    },
+    // Remove evento
+    remove: function ( target, handler, config ) {
+      // Remoção do evento
+      return config.context ?
+        target.removeListener( 'card-activity-end-unlinked', handler, config.context ) :
+        target.removeListener( 'card-activity-end-unlinked', handler );
+    },
+    // Emite evento
+    emit: function ( target, contextData ) {
+      return emitEvents( target, contextData, 'card-activity-end-unlinked', 'card-activity-end-any' );
+    }
+  }
+} );
+
+/// Propriedades de 'cardUseStart'
+Object.defineProperties( events.cardUseStart, {
+  // Qualquer mudança de uso
+  any: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-use-start-any', handler, config.context ) :
+          target[ method ]( 'card-use-start-any', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-use-start-any', handler, config.context ) :
+          target.removeListener( 'card-use-start-any', handler );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado usado
+  useIn: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-use-start-use-in', handler, config.context ) :
+          target[ method ]( 'card-use-start-use-in', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-use-start-use-in', handler, config.context ) :
+          target.removeListener( 'card-use-start-use-in', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents( target, contextData, 'card-use-start-use-in', 'card-use-start-any' );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado desusado
+  useOut: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-use-start-use-out', handler, config.context ) :
+          target[ method ]( 'card-use-start-use-out', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-use-start-use-out', handler, config.context ) :
+          target.removeListener( 'card-use-start-use-out', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents( target, contextData, 'card-use-start-use-out', 'card-use-start-any' );
+      }
+    },
+    enumerable: true
+  }
+} );
+
+/// Propriedades de 'cardUseEnd'
+Object.defineProperties( events.cardUseEnd, {
+  // Qualquer mudança de uso
+  any: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-use-end-any', handler, config.context ) :
+          target[ method ]( 'card-use-end-any', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-use-end-any', handler, config.context ) :
+          target.removeListener( 'card-use-end-any', handler );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado usado
+  useIn: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-use-end-use-in', handler, config.context ) :
+          target[ method ]( 'card-use-end-use-in', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-use-end-use-in', handler, config.context ) :
+          target.removeListener( 'card-use-end-use-in', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents( target, contextData, 'card-use-end-use-in', 'card-use-end-any' );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança para estado desusado
+  useOut: {
+    value: {
+      // Adiciona evento
+      add: function ( target, handler, config ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( 'card-use-end-use-out', handler, config.context ) :
+          target[ method ]( 'card-use-end-use-out', handler );
+      },
+      // Remove evento
+      remove: function ( target, handler, config ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( 'card-use-end-use-out', handler, config.context ) :
+          target.removeListener( 'card-use-end-use-out', handler );
+      },
+      // Emite evento
+      emit: function ( target, contextData ) {
+        return emitEvents( target, contextData, 'card-use-end-use-out', 'card-use-end-any' );
+      }
+    },
+    enumerable: true
+  }
+} );
+
+{
   // Mudança de vinculante
   attacher: {
     value: {
@@ -268,60 +824,8 @@ Object.defineProperties( events.cardChange, {
       emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-equipment-out', 'card-change-equipment', 'card-change-content' )
     },
     enumerable: true
-  },
-  // Mudança de uso
-  use: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-use', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-use', handler )
-    },
-    enumerable: true
-  },
-  // Mudança de uso para estado usado
-  useIn: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-use-in', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-use-in', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-use-in', 'card-change-use' )
-    },
-    enumerable: true
-  },
-  // Mudança de uso para estado desusado
-  useOut: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-use-out', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-use-out', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-use-out', 'card-change-use' )
-    },
-    enumerable: true
-  },
-  // Mudança de casa
-  slot: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-slot', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-slot', handler )
-    },
-    enumerable: true
-  },
-  // Mudança de posicionamento em rol
-  poolSlot: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-pool-slot', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-pool-slot', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-pool-slot', 'card-change-slot' )
-    },
-    enumerable: true
-  },
-  // Mudança de posicionamento no campo
-  fieldSlot: {
-    value: {
-      add: ( target, handler ) => target.addListener( 'card-change-field-slot', handler ),
-      remove: ( target, handler ) => target.removeListener( 'card-change-field-slot', handler ),
-      emit: ( target, contextData ) => emitEvents( target, contextData, 'card-change-field-slot', 'card-change-slot' )
-    },
-    enumerable: true
   }
-} );
+}
 
 
 // Funções

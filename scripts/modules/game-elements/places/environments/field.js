@@ -138,9 +138,6 @@ Object.defineProperties( Field, {
         // Altera estilo de casa para indicar que está ocupada
         slot.toStyle( 'inUse' );
 
-        // Sinaliza mudança de posicionamento no campo
-        m.events.cardChange.fieldSlot.emit( card, formerSlot );
-
         // Retorna carta
         return card;
       };
