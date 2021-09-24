@@ -79,6 +79,9 @@ Object.defineProperties( Being, {
         // Validação
         if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.MainDeck );
 
+        // Sinaliza início da mudança de atividade
+        m.events.cardActivityStart.active.emit( this );
+
         // Coloca carta no campo, ou encerra função caso isso não tenha sido possível
         if( !match.environments.field.put( this, slotName ) ) return false;
 
@@ -91,8 +94,8 @@ Object.defineProperties( Being, {
         // Ativa vinculados embutidos da carta
         for( let attachment of this.attachments.embedded ) attachment.activate( this );
 
-        // Sinaliza mudança de atividade
-        m.events.cardChange.active.emit( this, formerActivity );
+        // Sinaliza fim da mudança de atividade
+        m.events.cardActivityEnd.active.emit( this, formerActivity );
 
         // Retorna carta
         return this;
@@ -112,6 +115,9 @@ Object.defineProperties( Being, {
 
         // Encerra função caso carta já esteja com atividade alvo
         if( formerActivity == newActivity ) return false;
+
+        // Sinaliza início da mudança de atividade
+        m.events.cardActivityStart[ newActivity ].emit( this, newActivity );
 
         // Para caso carta seja do baralho
         if( this.deck ) {
@@ -135,8 +141,8 @@ Object.defineProperties( Being, {
           }
         }
 
-        // Sinaliza mudança de atividade
-        m.events.cardChange[ newActivity ].emit( this, formerActivity );
+        // Sinaliza fim da mudança de atividade
+        m.events.cardActivityEnd[ newActivity ].emit( this, formerActivity );
 
         // Caso carta não seja de baralho, alheia-a
         if( !this.deck ) this.unlink();

@@ -126,13 +126,13 @@ Object.defineProperties( GameMatch, {
           for( let deck of playerDecks ) {
             for( let card of deck.cards ) {
               // Adiciona evento para atualizar listas de atividade do baralho do jogo em função de mudança de atividade da carta
-              m.events.cardChange.activity.add( card, playerGameDeck.updateActivityList );
+              m.events.cardActivityEnd.any.add( card, playerGameDeck.updateActivityList );
 
               // Adiciona evento para atualizar estilo de casa de uma carta conforme atividade desta
-              m.events.cardChange.activity.add( card, m.CardSlot.updateSlotStyle );
+              m.events.cardActivityEnd.any.add( card, m.CardSlot.updateSlotStyle );
 
               // Adiciona evento para atualizar estilo de casa de uma carta conforme uso desta
-              if( !( card instanceof m.Being ) ) m.events.cardChange.use.add( card, m.CardSlot.updateSlotStyle );
+              if( !( card instanceof m.Being ) ) m.events.cardUseEnd.any.add( card, m.CardSlot.updateSlotStyle );
 
               // Coloca carta em seu respectivo ambiente
               match.environments.pools[ parity ].put( card );
@@ -154,13 +154,13 @@ Object.defineProperties( GameMatch, {
           // Remoção de eventos das cartas
           this[ parity ].cards.concat( this[ parity ].sideDeck?.cards || [] ).forEach( function ( card ) {
             // Remove evento para atualizar listas de atividade do baralho do jogo em função de mudança de atividade da carta
-            m.events.cardChange.activity.remove( card, decks[ parity ].updateActivityList );
+            m.events.cardActivityEnd.any.remove( card, decks[ parity ].updateActivityList );
 
             // Remove evento para atualizar estilo de casa de uma carta conforme atividade desta
-            m.events.cardChange.activity.remove( card, m.CardSlot.updateSlotStyle );
+            m.events.cardActivityEnd.any.remove( card, m.CardSlot.updateSlotStyle );
 
             // Remove evento para atualizar estilo de casa de uma carta conforme uso desta
-            m.events.cardChange.use.remove( card, m.CardSlot.updateSlotStyle );
+            m.events.cardUseEnd.any.remove( card, m.CardSlot.updateSlotStyle );
           } );
         }
       }
