@@ -95,7 +95,7 @@ Object.defineProperties( Being, {
         for( let attachment of this.attachments.embedded ) attachment.activate( this );
 
         // Sinaliza fim da mudança de atividade
-        m.events.cardActivityEnd.active.emit( this, formerActivity );
+        m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
 
         // Retorna carta
         return this;
@@ -117,7 +117,7 @@ Object.defineProperties( Being, {
         if( formerActivity == newActivity ) return false;
 
         // Sinaliza início da mudança de atividade
-        m.events.cardActivityStart[ newActivity ].emit( this, newActivity );
+        m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
 
         // Para caso carta seja do baralho
         if( this.deck ) {
@@ -142,7 +142,7 @@ Object.defineProperties( Being, {
         }
 
         // Sinaliza fim da mudança de atividade
-        m.events.cardActivityEnd[ newActivity ].emit( this, formerActivity );
+        m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
 
         // Caso carta não seja de baralho, alheia-a
         if( !this.deck ) this.unlink();

@@ -44,7 +44,8 @@ export const Gnome = function ( config ) {
     // Combatividade
 
     /// De lutador
-    { let meleeWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'melee' ).map( weapon => weapon.name );
+    fighting: {
+      let meleeWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'melee' ).map( weapon => weapon.name );
 
       // Ajuste de habilidades
       for( let weapon of meleeWeapons ) fighting.decrease( 1, weapon );
@@ -54,7 +55,8 @@ export const Gnome = function ( config ) {
     }
 
     /// De canalizador
-    { let paths = stats.combativeness.channeling.paths;
+    channeling: {
+      let paths = stats.combativeness.channeling.paths;
 
       // Ajuste de habilidades
       [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];

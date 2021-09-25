@@ -16,7 +16,8 @@ export const CommanderTheMagnate = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let command = this.content.stats.command;
+  stats: {
+    let command = this.content.stats.command;
 
     // De comandante
 

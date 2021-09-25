@@ -26,8 +26,8 @@ Object.defineProperties( summonable, {
         m.oAssert( !summonings[ creatureRace ]?.includes( creature ) );
       }
 
-      // Ativa criatura
-      creature.activate( slotName );
+      // Ativa criatura, ou encerra função caso isso não tenha sido possível
+      if( !creature.activate( slotName ) ) return false;
 
       // Adiciona criatura às conjurações de seu conjurador
       summonings.push( creature );
@@ -38,8 +38,13 @@ Object.defineProperties( summonable, {
       // Adiciona criatura ao arranjo de conjurações para sua raça
       summonings[ creatureRace ].push( creature );
 
-      // Adiciona evento para desconjurar criatura ao ser inativada
-      m.events.cardChange.inactive.add( creature, this.unsummon );
+      // Adiciona evento para inativar criatura quando seu convocante for inativado
+      m.events.cardActivityEnd.inactive.add( this, function () {
+        if( creature.activity != 'unlinked' ) creature.inactivate( 'withdrawn' );
+      }, { once: true } );
+
+      // Adiciona evento para desconjurar criatura ao ser alheada
+      m.events.cardActivityEnd.unlinked.add( creature, this.unsummon, { context: this, once: true } );
 
       // Retorna conjurações do conjurador
       return summonings;
@@ -50,8 +55,8 @@ Object.defineProperties( summonable, {
   unsummon: {
     value: function ( eventData ) {
       // Identificadores
-      var creature = this,
-          [ caller, summonings, creatureRace ] = [ creature.caller, creature.caller.summonings, creature.content.typeset.race ];
+      var creature = eventData.eventTarget,
+          [ summonings, creatureRace ] = [ this.summonings, creature.content.typeset.race ];
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -64,9 +69,6 @@ Object.defineProperties( summonable, {
 
       // Remove criatura das conjurações de seu conjurador para sua raça
       summonings[ creatureRace ].splice( summonings[ creatureRace ].indexOf( creature ), 1 );
-
-      // Remove evento para desconjurar criatura ao ser inativada
-      m.events.cardChange.inactive.remove( creature, this.unsummon );
 
       // Retorna conjurações do conjurador
       return summonings;

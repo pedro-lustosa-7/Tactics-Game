@@ -38,19 +38,19 @@ Object.defineProperties( MainDeck, {
       /// Atualiza colocação de carta alvo em listas de atividade do baralho
       deck.updateActivityList = function ( eventData ) {
         // Identificadores
-        var formerActivity = eventData.contextData;
+        var { eventTarget, formerActivity } = eventData;
 
         // Validação
         if( m.app.isInDevelopment ) {
-          m.oAssert( this instanceof m.Card );
-          m.oAssert( formerActivity == 'unlinked' || deck.cards[ formerActivity ].includes( this ) );
+          m.oAssert( eventTarget instanceof m.Card );
+          m.oAssert( formerActivity == 'unlinked' || this.cards[ formerActivity ].includes( eventTarget ) );
         }
 
         // Remove carta da lista de cartas sob sua atividade atual
-        deck.cards[ formerActivity ]?.splice( deck.cards[ formerActivity ].indexOf( this ), 1 );
+        this.cards[ formerActivity ]?.splice( this.cards[ formerActivity ].indexOf( eventTarget ), 1 );
 
         // Adiciona carta à lista de cartas de sua nova atividade
-        deck.cards[ this.activity ]?.push( this );
+        this.cards[ eventTarget.activity ]?.push( eventTarget );
       }
 
       // Atribuição de propriedades de 'cards'

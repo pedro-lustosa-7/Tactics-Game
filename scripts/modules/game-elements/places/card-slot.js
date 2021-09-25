@@ -132,20 +132,23 @@ Object.defineProperties( CardSlot, {
   updateSlotStyle: {
     value: function ( eventData ) {
       // Identificadores
-      var eventType = eventData.triggerEvent.slice( 'card-change-'.length );
+      var { eventTarget, eventCategory, eventType } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( this instanceof m.Card );
-        m.oAssert( this.slot instanceof m.CardSlot );
-        m.oAssert( [ 'activity-', 'use-' ].some( type => eventType.startsWith( type ) ) );
+        m.oAssert( eventTarget instanceof m.Card );
+        m.oAssert( eventTarget.activity == 'unlinked' || eventTarget.slot instanceof m.CardSlot );
+        m.oAssert( [ 'card-activity', 'card-use' ].some( category => eventCategory == category ) );
       }
 
+      // Filtra cartas alheias
+      if( eventTarget.activity == 'unlinked' ) return;
+
       // Filtra entes ativos, visto que a aparência de suas casas já é definida na função de ocupação de casas do campo
-      if( this instanceof m.Being && this.activity == 'active' ) return;
+      if( eventTarget instanceof m.Being && eventTarget.activity == 'active' ) return;
 
       // Delega mudança de estilo para casa em que carta está e segundo evento gerado
-      return this.slot.toStyle( eventType == 'use-in' ? 'inUse' : this.activity );
+      return eventTarget.slot.toStyle( eventType == 'use-in' ? 'inUse' : eventTarget.activity );
     },
     enumerable: true
   }

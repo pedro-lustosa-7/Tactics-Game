@@ -80,7 +80,8 @@ Object.defineProperties( Magic, {
       /// Ativa magia
       magic.activate = function ( channeler ) {
         // Identificadores
-        var [ match, deck ] = [ m.GameMatch.current, this.deck ?? this.caller.deck ],
+        var match = m.GameMatch.current,
+            [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ],
             channelerMagics = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
 
         // Validação
@@ -104,7 +105,7 @@ Object.defineProperties( Magic, {
         this.activity = 'active';
 
         // Sinaliza fim da mudança de atividade
-        m.events.cardActivityEnd.active.emit( this, 'suspended' );
+        m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
 
         // Retorna carta
         return this;
@@ -128,7 +129,7 @@ Object.defineProperties( Magic, {
         if( formerActivity == newActivity ) return false;
 
         // Sinaliza início da mudança de atividade
-        m.events.cardActivityStart[ newActivity ].emit( this, newActivity );
+        m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
 
         // Procedimentos para magias com um dono
         if( this.channeler ) {
@@ -146,7 +147,7 @@ Object.defineProperties( Magic, {
         for( let attachment of this.attachments.external ) attachment.inactivate( newActivity );
 
         // Sinaliza fim da mudança de atividade
-        m.events.cardActivityEnd[ newActivity ].emit( this, formerActivity );
+        m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
 
         // Retorna carta
         return this;
@@ -161,19 +162,13 @@ Object.defineProperties( Magic, {
         if( this.isInUse ) return false;
 
         // Sinaliza início da mudança de uso
-        m.events.cardUseStart.useIn.emit( this );
-
-        // Propaga início de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, this );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
 
         // Identifica que magia está sendo usada
         this.isInUse = true;
 
         // Sinaliza fim da mudança de uso
-        m.events.cardUseEnd.useIn.emit( this );
-
-        // Propaga fim de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, this );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
         // Retorna magia
         return this;
@@ -185,19 +180,13 @@ Object.defineProperties( Magic, {
         if( !this.isInUse ) return false;
 
         // Sinaliza início da mudança de uso
-        m.events.cardUseStart.useOut.emit( this );
-
-        // Propaga início de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, this );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { disuseTarget: this } );
 
         // Identifica que magia não está mais sendo usada
         this.isInUse = false;
 
         // Sinaliza fim da mudança de uso
-        m.events.cardUseEnd.useOut.emit( this );
-
-        // Propaga fim de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, this );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { disuseTarget: this } );
 
         // Retorna magia
         return this;

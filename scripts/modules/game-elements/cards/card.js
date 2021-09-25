@@ -117,11 +117,14 @@ Object.defineProperties( Card, {
         // Não executa função caso carta já esteja alheia
         if( this.activity == 'unlinked' ) return false;
 
-        // Suspende carta
-        this.inactivate( 'suspended' );
+        // Caso carta esteja ativa ou suspensa, finda-a antes de a alhear
+        if( [ 'suspended', 'active' ].includes( this.activity ) ) this.inactivate( 'ended' );
 
-        // Remove carta da lista de cartas sob sua atividade atual, se aplicável
-        if( this.deck ) this.deck.cards[ this.activity ]?.splice( this.deck.cards[ this.activity ].indexOf( this ), 1 );
+        // Identificadores
+        var formerActivity = this.activity;
+
+        // Sinaliza início da mudança de atividade
+        m.events.cardActivityStart.unlinked.emit( this );
 
         // Se carta estiver em seu rol, retira-a de lá
         if( card.slot ) card.deck.owner.pool.remove( card, true );
@@ -131,6 +134,9 @@ Object.defineProperties( Card, {
 
         // Alheia vinculados embutidos de carta
         for( let attachment of this.attachments.embedded ) attachment.unlink();
+
+        // Sinaliza fim da mudança de atividade
+        m.events.cardActivityEnd.unlinked.emit( this, { formerActivity: formerActivity } );
 
         // Retorna carta
         return this;

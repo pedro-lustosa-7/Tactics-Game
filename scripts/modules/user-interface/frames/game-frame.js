@@ -128,7 +128,8 @@ Object.defineProperties( GameFrame, {
           frame.removeChild( this.card );
 
           // Remove eventos de atualização de dados da carta
-          for( let scopeName of [ 'content', 'use' ] ) m.events.cardChange[ scopeName ].remove( this.card.source, frame.content.update );
+          for( let scopeName of [ 'cardContentEnd', 'cardAttachabilityEnd', 'cardUseEnd' ] )
+            m.events[ scopeName ].any.remove( this.card.source, frame.content.update, { context: frame.content } );
 
           // Remove relação entre carta e conteúdo da moldura
           this.card = null;
@@ -178,7 +179,8 @@ Object.defineProperties( GameFrame, {
         displayCard.body.front.addListener( 'mouseover', this.toggleCardFlavor, this );
 
         //// Adiciona eventos de atualização de dados da carta
-        for( let scopeName of [ 'content', 'use' ] ) m.events.cardChange[ scopeName ].add( displayCard.source, frame.content.update );
+        for( let scopeName of [ 'cardContentEnd', 'cardAttachabilityEnd', 'cardUseEnd' ] )
+          m.events[ scopeName ].any.add( displayCard.source, frame.content.update, { context: frame.content } );
 
         /// Inserção de elementos
 
@@ -1934,16 +1936,16 @@ Object.defineProperties( GameFrame, {
       /// Atualiza conteúdo da moldura
       content.update = function ( eventData ) {
         // Identificadores
-        var sourceCard = frame.content.card.source,
+        var sourceCard = this.card.source,
             [ sourceTypeset, sourceStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
-            cardInfo = frame.content.card.info,
+            cardInfo = this.card.info,
             [ cardData, cardStats ] = [ cardInfo.cardData, cardInfo.cardStats ],
-            [ eventType, contextData ] = [ eventData.triggerEvent.slice( 'card-change-'.length ), eventData.contextData ];
+            { eventTarget, eventCategory, eventType } = eventData;
 
         // Para atributos
-        if( eventType.startsWith( 'attribute-' ) ) {
+        if( eventType in sourceStats.attributes.base ) {
           // Identificadores
-          let targetAttribute = eventType.slice( 'attribute-'.length ),
+          let targetAttribute = eventType,
               attributeText = cardStats.sections.attributes.texts.find( text => text.name == targetAttribute );
 
           // Atualiza valor do texto
@@ -1986,7 +1988,7 @@ Object.defineProperties( GameFrame, {
         // Para vinculados
         else if( eventType.startsWith( 'attachment-' ) ) {
           // Remonta seção de vinculados
-          frame.content.build( true, cardData.sections.rows.find( row => row.attachmentsSection ) );
+          this.build( true, cardData.sections.rows.find( row => row.attachmentsSection ) );
         }
 
         // Para vinculantes
@@ -2026,14 +2028,14 @@ Object.defineProperties( GameFrame, {
           }
         }
 
-        // Para os demais dados e estatísticas
-        else if( eventType.startsWith( 'use-' ) ) {
+        // Para eventos de uso
+        else if( eventCategory == 'card-use' ) {
           // Atualiza mãos disponíveis, se aplicável
           if( sourceCard.hands )
             cardData.sections.rows.find( row => row.handsSection ).handsSection.text.text = sourceCard.hands.available.toString();
 
           // Remonta componente alvo
-          frame.content.build( true, sourceCard instanceof m.Magic ? cardData : cardStats );
+          this.build( true, sourceCard instanceof m.Magic ? cardData : cardStats );
         }
 
         // Retorna conteúdo da moldura

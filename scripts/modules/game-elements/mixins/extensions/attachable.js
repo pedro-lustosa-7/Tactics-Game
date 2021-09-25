@@ -50,20 +50,25 @@ Object.defineProperties( attachable, {
       // Se vinculado já estiver em alvo, encerra função
       if( this.attachments[ attachmentType ].includes( attachment ) ) return false;
 
+      // Sinaliza início da mudança de vinculante
+      m.events.cardAttachabilityStart.attacherIn.emit( attachment, { newAttacher: this } );
+
+      // Sinaliza início da mudança de vinculado
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+        m.events.cardAttachabilityStart.attachmentIn.emit( eventTarget, { attacher: this, attachment: attachment } );
+
       // Relaciona vinculado a alvo
       attachment.attacher = this;
 
       // Adiciona vinculado a alvo
       this.attachments[ attachmentType ].push( attachment );
 
-      // Sinaliza mudança de vinculante
-      m.events.cardChange.attacherIn.emit( attachment, formerAttacher );
+      // Sinaliza fim da mudança de vinculante
+      m.events.cardAttachabilityEnd.attacherIn.emit( attachment, { formerAttacher: formerAttacher } );
 
-      // Sinaliza mudança de vinculado
-      m.events.cardChange.attachmentIn.emit( this, attachment );
-
-      // Propaga evento de mudança de vinculado por vinculantes do alvo
-      for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.attachmentIn.emit( eventTarget, attachment );
+      // Sinaliza fim da mudança de vinculado
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+        m.events.cardAttachabilityEnd.attachmentIn.emit( eventTarget, { attacher: this, attachment: attachment } );
 
       // Retorna alvo
       return this;
@@ -79,20 +84,25 @@ Object.defineProperties( attachable, {
       // Encerra função caso vinculado não esteja em alvo
       if( targetIndex == -1 ) return false;
 
+      // Sinaliza início da mudança de vinculante
+      m.events.cardAttachabilityStart.attacherOut.emit( attachment );
+
+      // Sinaliza início da mudança de vinculado
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+        m.events.cardAttachabilityStart.attachmentOut.emit( eventTarget, { attacher: this, attachment: attachment } );
+
       // Desrelaciona vinculado de alvo
       attachment.attacher = null;
 
       // Remove vinculado de alvo
       this.attachments[ attachmentType ].splice( targetIndex, 1 );
 
-      // Sinaliza mudança de vinculante
-      m.events.cardChange.attacherOut.emit( attachment, this );
+      // Sinaliza fim da mudança de vinculante
+      m.events.cardAttachabilityEnd.attacherOut.emit( attachment, { formerAttacher: this } );
 
-      // Sinaliza mudança de vinculado
-      m.events.cardChange.attachmentOut.emit( this, attachment );
-
-      // Propaga evento de mudança de vinculado por vinculantes do alvo
-      for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.attachmentOut.emit( eventTarget, attachment );
+      // Sinaliza fim da mudança de vinculado
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+        m.events.cardAttachabilityEnd.attachmentOut.emit( eventTarget, { attacher: this, attachment: attachment } );
 
       // Retorna alvo
       return this;

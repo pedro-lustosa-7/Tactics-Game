@@ -51,10 +51,7 @@ Object.defineProperties( Implement, {
         if( this.isInUse ) return false;
 
         // Sinaliza início da mudança de uso
-        m.events.cardUseStart.useIn.emit( this );
-
-        // Propaga início de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, this );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
 
         // Colocação do equipamento em mãos do vinculante, se aplicável
         if( wielding != 'no-handed' ) {
@@ -70,10 +67,7 @@ Object.defineProperties( Implement, {
         this.isInUse = true;
 
         // Sinaliza fim da mudança de uso
-        m.events.cardUseEnd.useIn.emit( this );
-
-        // Propaga fim de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, this );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
         // Retorna equipamento
         return this;
@@ -85,11 +79,11 @@ Object.defineProperties( Implement, {
         var attacher = this.attacher,
             wielding = this.content.typeset.wielding;
 
-        // Sinaliza início da mudança de uso
-        m.events.cardUseStart.useOut.emit( this );
+        // Encerra função caso equipamento não esteja sendo usado
+        if( !this.isInUse ) return false;
 
-        // Propaga início de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, this );
+        // Sinaliza início da mudança de uso
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { disuseTarget: this } );
 
         // Remoção do equipamento de mãos do vinculante, se aplicável
         if( wielding != 'no-handed' ) {
@@ -101,10 +95,7 @@ Object.defineProperties( Implement, {
         this.isInUse = false;
 
         // Sinaliza fim da mudança de uso
-        m.events.cardUseEnd.useOut.emit( this );
-
-        // Propaga fim de mudança de uso por vinculantes do alvo
-        for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, this );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { disuseTarget: this } );
 
         // Retorna equipamento
         return this;

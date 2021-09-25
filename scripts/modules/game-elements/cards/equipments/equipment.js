@@ -106,11 +106,14 @@ Object.defineProperties( Equipment, {
           for( let attachment of this.attachments.embedded ) attachment.activate( this );
 
           // Sinaliza fim da mudança de atividade
-          m.events.cardActivityEnd.active.emit( this, formerActivity );
+          m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
         }
 
         // Usa carta, se estática
-        if( this.content.typeset.usage == 'static' ) this.use();
+        if( this.content.typeset.usage == 'static' ) this.use()
+
+        // Usa carta, se seu vinculante for um equipamento ativo
+        else if( this.attacher instanceof Equipment && this.attacher.activity == 'active' ) this.use();
 
         // Validação de uso automático para armas
         useWeapons: if( this instanceof m.Weapon ) {
@@ -143,7 +146,7 @@ Object.defineProperties( Equipment, {
         if( this.activity == newActivity ) return false;
 
         // Sinaliza início da mudança de atividade
-        m.events.cardActivityStart[ newActivity ].emit( this, newActivity );
+        m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
 
         // Para equipamentos ativos: desequipa equipamento, ou, se ele for um vinculado embutido, apenas o desusa
         if( this.activity == 'active' ) this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
@@ -160,7 +163,7 @@ Object.defineProperties( Equipment, {
         }
 
         // Sinaliza fim da mudança de atividade
-        m.events.cardActivityEnd[ newActivity ].emit( this, formerActivity );
+        m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
 
         // Retorna carta
         return this;

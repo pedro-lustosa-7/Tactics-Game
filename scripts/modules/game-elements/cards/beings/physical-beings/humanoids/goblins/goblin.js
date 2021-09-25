@@ -43,7 +43,8 @@ export const Goblin = function ( config ) {
     // Combatividade
 
     /// De lutador
-    { let rangedWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'ranged' ).map( weapon => weapon.name );
+    fighting: {
+      let rangedWeapons = Object.values( fighting.weapons ).filter( weapon => weapon.type == 'ranged' ).map( weapon => weapon.name );
 
       // Ajuste de habilidades
       for( let weapon of rangedWeapons ) fighting.decrease( 1, weapon );

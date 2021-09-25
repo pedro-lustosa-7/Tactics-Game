@@ -84,6 +84,10 @@ Object.defineProperties( equipable, {
         }
       }
 
+      // Sinaliza início da mudança de equipamento
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+        m.events.cardContentStart.equipmentIn.emit( eventTarget, { attacher: this, equipment: equipment } );
+
       // Desequipa equipamento de vinculante atual, se existente
       equipment.attacher?.unequip( equipment );
 
@@ -102,11 +106,9 @@ Object.defineProperties( equipable, {
         equipment.caller = targetBeing;
       }
 
-      // Sinaliza mudança de equipamento
-      m.events.cardChange.equipmentIn.emit( this, equipment );
-
-      // Propaga evento de mudança de equipamento por vinculantes do alvo
-      for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.equipmentIn.emit( eventTarget, equipment );
+      // Sinaliza fim da mudança de equipamento
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+        m.events.cardContentEnd.equipmentIn.emit( eventTarget, { attacher: this, equipment: equipment } );
 
       // Retorna equipamento vinculado
       return equipment;
@@ -119,12 +121,16 @@ Object.defineProperties( equipable, {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( equipment instanceof m.Equipment );
-        m.oAssert( this.deck == equipment.deck );
         m.oAssert( !equipment.isEmbedded );
+        m.oAssert( this.deck == equipment.deck );
       }
 
       // Encerra função caso equipamento não esteja em vinculante alvo
       if( equipment.attacher != this ) return false;
+
+      // Sinaliza início da mudança de equipamento
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+        m.events.cardContentStart.equipmentOut.emit( eventTarget, { attacher: this, equipment: equipment } );
 
       // Desusa equipamento
       equipment.disuse();
@@ -135,11 +141,9 @@ Object.defineProperties( equipable, {
       // Se aplicável, retira peso do equipamento da contagem de peso de seu vinculante
       if( this.weightScore ) this.weightScore.current -= m.Equipment.getWeightScoreModifier( equipment );
 
-      // Sinaliza mudança de equipamento
-      m.events.cardChange.equipmentOut.emit( this, equipment );
-
-      // Propaga evento de mudança de equipamento por vinculantes do alvo
-      for( let eventTarget = this.attacher; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardChange.equipmentOut.emit( eventTarget, equipment );
+      // Sinaliza fim da mudança de equipamento
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
+        m.events.cardContentEnd.equipmentOut.emit( eventTarget, { attacher: this, equipment: equipment } );
 
       // Retorna equipamento desvinculado
       return equipment;

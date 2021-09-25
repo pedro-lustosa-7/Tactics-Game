@@ -16,7 +16,8 @@ export const CommanderDollo = function ( config ) {
   /// Conteúdo
 
   //// Estatísticas
-  { let command = this.content.stats.command,
+  stats: {
+    let command = this.content.stats.command,
         fighting = this.content.stats.combativeness.fighting;
 
     // De comandante

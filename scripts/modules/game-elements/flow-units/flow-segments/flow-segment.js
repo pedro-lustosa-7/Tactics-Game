@@ -28,7 +28,8 @@ export const FlowSegment = function ( config ) {
   // Definição de propriedades pós-superconstrutor
 
   /// Estágios descendentes
-  { let parentPeriod = this.getParentStage( m.FlowPeriod );
+  children: {
+    let parentPeriod = this.getParentStage( m.FlowPeriod );
 
     if( parentPeriod instanceof m.CombatPeriod ) {
       this.children.push(
