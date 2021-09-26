@@ -47,7 +47,7 @@ Object.defineProperties( AstralBeing, {
       let maxAttachments = astralBeing.maxAttachments;
 
       /// Magias
-      maxAttachments.magic = 1;
+      maxAttachments.magic = 3;
 
       // Atribuição de propriedades de 'content'
       let content = astralBeing.content;

@@ -58,7 +58,7 @@ Object.defineProperties( Angel, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Anjos habitam Celéstia, um plano tão sutil que não se sabe de espíritos para lá atraídos que tenham voltado. Detêm extremo poder e luminosidade, mas, sempre impassíveis e distantes, são inescrutáveis.';
+      content.epigraph = 'Anjos habitam Celéstia, um plano tão sutil que não se sabe de espíritos para lá atraídos que tenham voltado. Detêm extremo poder e positividade, mas, sempre impassíveis e distantes, são inescrutáveis.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

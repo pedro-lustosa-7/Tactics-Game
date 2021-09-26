@@ -202,33 +202,20 @@ Object.defineProperties( GameFrame, {
 
         // Para montagens após primeira
         if( isUpdate ) {
-          let attachmentsSection = displayCard.info.cardData.sections.rows?.find( row => row.attachmentsSection );
-
-          // Remontagem da seção de vinculados
-          if( targetSections.includes( attachmentsSection ) ) {
-            // Captura fileiras do componente onde seção está
-            let sectionRows = displayCard.info.cardData.sections.rows;
-
-            // Remoção da seção existente
-            displayCard.info.cardData.removeChild( sectionRows.pop() );
-
-            // Remontagem da seção
-            sectionRows.push( displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
-
-            // Posicionamento da nova seção
-            positionBodyComponents( [ displayCard.info.cardData ] );
-          }
+          // Identificadores
+          let [ cardDataSections, cardStatsSections ] = [ displayCard.info.cardData.sections, displayCard.info.cardStats?.sections ];
 
           // Remontagem das seções de dados
           if( targetSections.includes( displayCard.info.cardData ) ) {
             // Remoção de seções existentes
             displayCard.info.cardData.removeChildren();
 
-            // Limpeza do objeto de seções
-            displayCard.info.cardData.sections = {};
+            // Limpeza do conteúdo de seções e fileiras
+            [ displayCard.info.cardData.sections, displayCard.info.cardData.rows ] = [ {}, [] ];
 
             // Remontagem das seções
             sourceCard instanceof m.Humanoid ? buildHumanoidData() :
+            sourceCard instanceof m.AstralBeing ? buildAstralBeingData() :
             sourceCard instanceof m.Equipment ? buildEquipmentData() :
             sourceCard instanceof m.Magic ? buildMagicData() : null;
 
@@ -251,6 +238,50 @@ Object.defineProperties( GameFrame, {
 
             // Posicionamento das novas seções
             positionBodyComponents( [ displayCard.info.cardStats ] );
+          }
+
+          // Remontagem da seção de vinculados
+          if( targetSections.includes( cardDataSections.attachments ) ) {
+            // Captura fileiras do componente onde seção está
+            let cardDataRows = displayCard.info.cardData.rows;
+
+            // Remoção da seção existente
+            displayCard.info.cardData.removeChild( cardDataRows.pop() );
+
+            // Remontagem da seção
+            cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+
+            // Posicionamento da nova seção
+            positionBodyComponents( [ displayCard.info.cardData ] );
+          }
+
+          // Remontagem da seção de resistências
+          if( targetSections.includes( cardDataSections.resistances || cardStatsSections?.resistances ) ) {
+            // Identificadores
+            let targetComponent = cardDataSections.resistances ? displayCard.info.cardData : displayCard.info.cardStats,
+                cardDataRows = displayCard.info.cardData.rows,
+                resistancesSection = buildResistancesSection();
+
+            // Remoção da seção existente
+            targetComponent.removeChild( targetComponent.sections.resistances );
+
+            // Remoção da seção em seu arranjo de fileiras, se aplicável
+            if( targetComponent == displayCard.info.cardData ) cardDataRows.splice( cardDataRows.indexOf( targetComponent.sections.resistances ), 1 );
+
+            // Remoção da propriedade da seção
+            delete targetComponent.sections.resistances;
+
+            // Para caso nova seção de resistências exista
+            if( resistancesSection ) {
+              // Adição da nova seção
+              targetComponent.sections.resistances = targetComponent.addChild( resistancesSection );
+
+              // Adição da nova seção em seu arranjo de fileiras, se aplicável
+              if( targetComponent == displayCard.info.cardData ) cardDataRows.push( resistancesSection );
+            }
+
+            // Posicionamento da nova seção
+            positionBodyComponents( [ targetComponent ] );
           }
 
           // Retorna conteúdo da moldura
@@ -435,34 +466,38 @@ Object.defineProperties( GameFrame, {
         function buildHumanoidData() {
           // Identificadores
           var cardTypeset = sourceCard.content.typeset,
-              sectionRows = displayCard.info.cardData.sections.rows = [];
+              cardDataSections = displayCard.info.cardData.sections,
+              cardDataRows = displayCard.info.cardData.rows = [];
 
           // Geração das primeiras fileiras
-          for( let i = 1; i <= 4; i++ ) sectionRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
+          for( let i = 1; i <= 4; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
 
           // Primeira fileira
-          sectionRows[0].addChild(
+          cardDataRows[0].addChild(
             // Raça
-            sectionRows[0].raceSection = buildSingleComponentSection( {
+            cardDataSections.race = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'race' ) + ':',
               text: { value: m.displayTexts.getRace( cardTypeset.race ) }
             } ),
             // Ambiente
-            sectionRows[0].environmentSection = buildSingleComponentSection( {
+            cardDataSections.environment = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'environment' ) + ':',
-              text: { value: m.displayTexts.getEnvironment( cardTypeset.environment ) }
+              text: {
+                value: m.displayTexts.getEnvironment( cardTypeset.environment ),
+                hoverText: sourceCard.caller ? `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` : ''
+              }
             } )
           );
 
           // Segunda fileira
-          sectionRows[1].addChild(
+          cardDataRows[1].addChild(
             // Tamanho
-            sectionRows[1].sizeSection = buildSingleComponentSection( {
+            cardDataSections.size = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'size' ) + ':',
               text: { value: m.displayTexts.getSize( cardTypeset.size ) }
             } ),
             // Contagem de peso
-            sectionRows[1].weightScoreSection = buildSingleComponentSection( {
+            cardDataSections.weightScore = buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'weightScore' ) + ':',
               text: {
                 value: sourceCard.weightScore.current.toString(),
@@ -482,12 +517,12 @@ Object.defineProperties( GameFrame, {
           );
 
           // Ajuste de cor do texto da contagem de peso
-          if( sectionRows[1].weightScoreSection.text.text >= sourceCard.weightScore.max ) sectionRows[1].weightScoreSection.text.tint = m.data.colors.red;
+          if( cardDataSections.weightScore.text.text >= sourceCard.weightScore.max ) cardDataSections.weightScore.text.tint = m.data.colors.red;
 
           // Terceira fileira
-          sectionRows[2].addChild(
+          cardDataRows[2].addChild(
             // Atuação
-            sectionRows[2].roleSection = buildSingleComponentSection( {
+            cardDataSections.role = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'role' ) + ':',
               text: { value: m.displayTexts.getRoleName( cardTypeset.role.name ) },
               icon: {
@@ -497,16 +532,16 @@ Object.defineProperties( GameFrame, {
               }
             } ),
             // Mãos
-            sectionRows[2].handsSection = buildSingleComponentSection( {
+            cardDataSections.hands = buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'hands' ) + ':',
               text: { value: sourceCard.hands.available.toString() }
             } )
           );
 
           // Quarta fileira
-          sectionRows[3].addChild(
+          cardDataRows[3].addChild(
             // Experiência
-            sectionRows[3].experienceSection = buildSingleComponentSection( {
+            cardDataSections.experience = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'experience' ) + ':',
               text: { value: m.displayTexts.getExperienceStatus( cardTypeset.experience.status ) },
               icon: {
@@ -516,7 +551,7 @@ Object.defineProperties( GameFrame, {
               }
             } ),
             // Raridade
-            sectionRows[3].raritySection = buildSingleComponentSection( {
+            cardDataSections.rarity = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
               text: {
                 value: m.displayTexts.getRarity( cardTypeset.rarity ),
@@ -527,10 +562,10 @@ Object.defineProperties( GameFrame, {
           );
 
           // Posicionamento das seções posteriores das fileiras atuais
-          setLatterSectionsPosition( sectionRows );
+          setLatterSectionsPosition( cardDataRows.filter( row => row.children.length == 2 ) );
 
           // Monta seção de vinculados
-          sectionRows.push( displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+          cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
         }
 
         // Monta seções de dados para entes astrais
@@ -538,30 +573,38 @@ Object.defineProperties( GameFrame, {
           // Identificadores
           var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
               [ cardAttributes, cardEffectivity ] = [ cardStats.attributes, cardStats.effectivity ],
-              sectionRows = displayCard.info.cardData.sections.rows = [];
+              cardDataSections = displayCard.info.cardData.sections,
+              cardDataRows = displayCard.info.cardData.rows = [];
 
           // Geração das primeiras fileiras
-          for( let i = 1; i <= 2; i++ ) sectionRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
+          for( let i = 1; i <= 3; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
 
           // Primeira fileira
-          sectionRows[0].addChild(
+          cardDataRows[0].addChild(
             // Raça
-            sectionRows[0].raceSection = buildSingleComponentSection( {
+            cardDataSections.race = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'race' ) + ':',
               text: { value: m.displayTexts.getRace( cardTypeset.race ) }
-            } ),
-            // Ambiente
-            sectionRows[0].environmentSection = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'environment' ) + ':',
-              text: { value: m.displayTexts.getEnvironment( cardTypeset.environment ) }
             } )
           );
 
           // Segunda fileira
+          cardDataRows[1].addChild(
+            // Ambiente
+            cardDataSections.environment = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'environment' ) + ':',
+              text: {
+                value: m.displayTexts.getEnvironment( cardTypeset.environment ),
+                hoverText: sourceCard.caller ? `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` : ''
+              }
+            } )
+          );
+
+          // Terceira fileira
 
           /// Montagem da seção de atributos
-          sectionRows[1].addChild(
-            sectionRows.attributes = buildMultiComponentSection( {
+          cardDataRows[2].addChild(
+            cardDataSections.attributes = buildMultiComponentSection( {
               caption: m.displayTexts.getStat( 'attributes', { plural: true } ) + ':',
               components: cardAttributes.current,
               iconsKey: 'attributes',
@@ -570,10 +613,10 @@ Object.defineProperties( GameFrame, {
           );
 
           /// Configurações pós-montagem da seção de atributos
-          for( let i = 0; i < sectionRows.attributes.names.length; i++ ) {
-            let name = sectionRows.attributes.names[i],
-                icon = sectionRows.attributes.icons[i],
-                text = sectionRows.attributes.texts[i],
+          for( let i = 0; i < cardDataSections.attributes.names.length; i++ ) {
+            let name = cardDataSections.attributes.names[i],
+                icon = cardDataSections.attributes.icons[i],
+                text = cardDataSections.attributes.texts[i],
                 baseStat = cardAttributes.base[ name ];
 
             // Ajuste de cor do texto
@@ -590,31 +633,38 @@ Object.defineProperties( GameFrame, {
             text.hoverText = ![ baseStat.toString(), '∞' ].includes( text.text ) ? 'Base: ' + baseStat.toString() : '';
           }
 
-          // Posicionamento das seções posteriores das fileiras atuais
-          setLatterSectionsPosition( sectionRows.filter( row => row.children.length == 2 ) );
+          // Resistências
+          resistancesSection: {
+            // Montagem da seção renderizável
+            let resistancesSection = buildResistancesSection();
+
+            // Adição da seção em seu componente
+            if( resistancesSection ) cardDataRows.push( cardDataSections.resistances = displayCard.info.cardData.addChild( resistancesSection ) );
+          }
 
           // Monta seção de vinculados
-          sectionRows.push( displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+          cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
         }
 
         // Monta seções de dados para equipamentos
         function buildEquipmentData() {
           // Identificadores
           var cardTypeset = sourceCard.content.typeset,
-              sectionRows = displayCard.info.cardData.sections.rows = [];
+              cardDataSections = displayCard.info.cardData.sections,
+              cardDataRows = displayCard.info.cardData.rows = [];
 
           // Geração das primeiras fileiras
-          for( let i = 1; i <= 3; i++ ) sectionRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
+          for( let i = 1; i <= 3; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
 
           // Primeira fileira
-          sectionRows[0].addChild(
+          cardDataRows[0].addChild(
             // Equipagem
-            sectionRows[0].equipageSection = buildSingleComponentSection( {
+            cardDataSections.equipage = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'equipage' ) + ':',
               text: { value: m.displayTexts.getEquipage( cardTypeset.equipage ) }
             } ),
             // Alvo
-            sectionRows[0].targetSection = buildSingleComponentSection( {
+            cardDataSections.target = buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'target' ) + ':',
               text: {
                 value: m.displayTexts.getAttachability( cardTypeset.attachability.name ),
@@ -624,28 +674,28 @@ Object.defineProperties( GameFrame, {
           );
 
           // Segunda fileira
-          sectionRows[1].addChild(
+          cardDataRows[1].addChild(
             // Tamanho
-            sectionRows[1].sizeSection = buildSingleComponentSection( {
+            cardDataSections.size = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'size' ) + ':',
               text: { value: m.displayTexts.getSize( cardTypeset.size ) }
             } ),
             // Peso
-            sectionRows[1].weightSection = buildSingleComponentSection( {
+            cardDataSections.weight = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'weight' ) + ':',
               text: { value: m.displayTexts.getWeight( cardTypeset.weight ) }
             } )
           );
 
           // Terceira fileira
-          sectionRows[2].addChild(
+          cardDataRows[2].addChild(
             // Posição
-            sectionRows[2].statusSection = buildSingleComponentSection( {
+            cardDataSections.status = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'status' ) + ':',
               text: { value: m.displayTexts.getStatus( cardTypeset.status ) }
             } ),
             // Raridade
-            sectionRows[2].raritySection = buildSingleComponentSection( {
+            cardDataSections.rarity = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
               text: {
                 value: m.displayTexts.getRarity( cardTypeset.rarity ),
@@ -658,12 +708,12 @@ Object.defineProperties( GameFrame, {
           // Para armas e apetrechos, adiciona fileira adicional
           if( [ m.Weapon, m.Implement ].some( constructor => sourceCard instanceof constructor ) ) {
             // Adição da nova fileira
-            sectionRows.splice( 2, 0, displayCard.info.cardData.addChild( new PIXI.Container() ) );
+            cardDataRows.splice( 2, 0, displayCard.info.cardData.addChild( new PIXI.Container() ) );
 
             // Definição da primeira seção
             let firstSection = sourceCard instanceof m.Weapon ?
               // Atuação
-              sectionRows[2].roleSection = buildSingleComponentSection( {
+              cardDataSections.role = buildSingleComponentSection( {
                 caption: m.displayTexts.getTypeset( 'role' ) + ':',
                 text: { value: m.displayTexts.getWeapon( cardTypeset.role.name ) },
                 icon: {
@@ -673,17 +723,17 @@ Object.defineProperties( GameFrame, {
                 }
               } ) :
               // Uso
-              sectionRows[2].usageSection = buildSingleComponentSection( {
+              cardDataSections.usage = buildSingleComponentSection( {
                 caption: m.displayTexts.getTypeset( 'usage' ) + ':',
                 text: { value: m.displayTexts.getUsage( cardTypeset.usage ) }
               } );
 
             // Inserção dos componentes da fileira
-            sectionRows[2].addChild(
+            cardDataRows[2].addChild(
               // Primeira seção
               firstSection,
               // Empunhadura
-              sectionRows[2].wieldingSection = buildSingleComponentSection( {
+              cardDataSections.wielding = buildSingleComponentSection( {
                 caption: m.displayTexts.getTypeset( 'wielding' ) + ':',
                 text: { value: m.displayTexts.getWielding( cardTypeset.wielding ) }
               } )
@@ -691,30 +741,32 @@ Object.defineProperties( GameFrame, {
           }
 
           // Posicionamento das seções posteriores das fileiras atuais
-          setLatterSectionsPosition( sectionRows );
+          setLatterSectionsPosition( cardDataRows.filter( row => row.children.length == 2 ) );
 
           // Caso equipamento não seja um apetrecho, monta sua seção de vinculados
-          if( !( sourceCard instanceof m.Implement ) ) sectionRows.push( displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+          if( !( sourceCard instanceof m.Implement ) )
+            cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
         }
 
         // Monta seções de dados para magias
         function buildMagicData() {
           // Identificadores
           var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
-              sectionRows = displayCard.info.cardData.sections.rows = [];
+              cardDataSections = displayCard.info.cardData.sections,
+              cardDataRows = displayCard.info.cardData.rows = [];
 
           // Geração das fileiras
-          for( let i = 1; i <= 4; i++ ) sectionRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
+          for( let i = 1; i <= 4; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
 
           // Primeira fileira
-          sectionRows[0].addChild(
+          cardDataRows[0].addChild(
             // Senda
-            sectionRows[0].pathSection = buildSingleComponentSection( {
+            cardDataSections.path = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'path' ) + ':',
               text: { value: m.displayTexts.getPath( cardTypeset.path ) }
             } ),
             // Alvo
-            sectionRows[0].targetSection = buildSingleComponentSection( {
+            cardDataSections.target = buildSingleComponentSection( {
               caption: m.displayTexts.getMisc( 'target' ) + ':',
               text: {
                 value: m.displayTexts.getAttachability( cardTypeset.attachability?.name ),
@@ -724,9 +776,9 @@ Object.defineProperties( GameFrame, {
           );
 
           // Segunda fileira
-          sectionRows[1].addChild(
+          cardDataRows[1].addChild(
             // Polaridade
-            sectionRows[1].polaritySection = buildSingleComponentSection( {
+            cardDataSections.polarity = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'polarity' ) + ':',
               text: {
                 value: m.displayTexts.getPolarity( cardTypeset.polarity ),
@@ -734,7 +786,7 @@ Object.defineProperties( GameFrame, {
               }
             } ),
             // Alcance
-            sectionRows[1].rangeSection = buildSingleComponentSection( {
+            cardDataSections.range = buildSingleComponentSection( {
               caption: m.displayTexts.getStat( 'range' ) + ':',
               text: {
                 value: cardStats.current.range,
@@ -750,13 +802,13 @@ Object.defineProperties( GameFrame, {
                 [ currentDigit, baseDigit ] = [ currentRange.slice( currentRange.search( /\d/ ) ), baseRange.slice( baseRange.search( /\d/ ) ) ];
 
             // Ajuste de cor
-            sectionRows[1].rangeSection.text.tint = currentDigit > baseDigit ? m.data.colors.green : m.data.colors.red;
+            cardDataSections.range.text.tint = currentDigit > baseDigit ? m.data.colors.green : m.data.colors.red;
           }
 
           // Terceira fileira
-          sectionRows[2].addChild(
+          cardDataRows[2].addChild(
             // Custo de fluxo
-            sectionRows[2].flowCostSection = buildSingleComponentSection( {
+            cardDataSections.flowCost = buildSingleComponentSection( {
               caption: m.displayTexts.getStat( 'flowCost' ) + ':',
               text: {
                 value: ( function () {
@@ -803,7 +855,7 @@ Object.defineProperties( GameFrame, {
               }
             } ),
             // Custo de mana
-            sectionRows[2].manaCostSection = buildSingleComponentSection( {
+            cardDataSections.manaCost = buildSingleComponentSection( {
               caption: m.displayTexts.getStat( 'manaCost' ) + ':',
               text: {
                 value: ( function () {
@@ -887,7 +939,7 @@ Object.defineProperties( GameFrame, {
           // Ajuste de cor do texto das seções
           changeTextTint: {
             // Identificadores
-            let [ flowCostSections, manaCostSections ] = [ sectionRows[2].flowCostSection.text.sections, sectionRows[2].manaCostSection.text.sections ],
+            let [ flowCostSections, manaCostSections ] = [ cardDataSections.flowCost.text.sections, cardDataSections.manaCost.text.sections ],
                 flowObject = {
                   'channelCost': [ 'toChannel' ], 'sustainCost': [ 'toSustain' ]
                 },
@@ -932,16 +984,16 @@ Object.defineProperties( GameFrame, {
           }
 
           // Quarta fileira
-          sectionRows[3].addChild(
+          cardDataRows[3].addChild(
             // Duração
-            sectionRows[3].durationSection = buildSingleComponentSection( {
+            cardDataSections.duration = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'duration' ) + ':',
               text: { value: m.displayTexts.getDuration( cardTypeset.duration ) }
             } ),
             // Varia seção em função da tela
             m.GameScreen.current == m.boardScreen ?
               // Potência
-              sectionRows[3].potencySection = buildSingleComponentSection( {
+              cardDataSections.potency = buildSingleComponentSection( {
                 caption: m.displayTexts.getStat( 'potency' ) + ':',
                 text: {
                   value: cardStats.current.potency.toString(),
@@ -967,7 +1019,7 @@ Object.defineProperties( GameFrame, {
                 }
               } ) :
               // Raridade
-              sectionRows[3].raritySection = buildSingleComponentSection( {
+              cardDataSections.rarity = buildSingleComponentSection( {
                 caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
                 text: {
                   value: m.displayTexts.getRarity( cardTypeset.rarity ),
@@ -978,14 +1030,14 @@ Object.defineProperties( GameFrame, {
           );
 
           // Se aplicável, ajusta cor da seção de potência a partir da diferença entre seu valor atual e o base
-          if( sectionRows[3].potencySection && cardStats.current.potency != cardStats.base.potency )
-            sectionRows[3].potencySection.text.tint = cardStats.current.potency > cardStats.base.potency ? m.data.colors.green : m.data.colors.red;
+          if( cardDataSections.potency && cardStats.current.potency != cardStats.base.potency )
+            cardDataSections.potency.text.tint = cardStats.current.potency > cardStats.base.potency ? m.data.colors.green : m.data.colors.red;
 
           // Posicionamento das seções posteriores das fileiras atuais
-          setLatterSectionsPosition( sectionRows );
+          setLatterSectionsPosition( cardDataRows.filter( row => row.children.length == 2 ) );
 
           // Monta seção de vinculados
-          sectionRows.push( displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+          cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
         }
 
         // Monta seções de estatísticas para humanoides
@@ -1003,7 +1055,7 @@ Object.defineProperties( GameFrame, {
             caption: m.displayTexts.getStat( 'attributes', { plural: true } ) + ':',
             components: cardAttributes.current,
             iconsKey: 'attributes',
-            textsCallback: ( name ) => cardAttributes.current[ name ].toString()
+            textsCallback: ( name ) => cardAttributes.current[ name ] != Infinity ? cardAttributes.current[ name ].toString() : '∞'
           } ) );
 
           /// Configurações pós-montagem
@@ -1024,7 +1076,7 @@ Object.defineProperties( GameFrame, {
             icon.hoverText = m.displayTexts.getAttribute( name );
 
             /// Do texto alvo
-            text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
+            text.hoverText = ![ baseStat.toString(), '∞' ].includes( text.text ) ? 'Base: ' + baseStat.toString() : '';
           }
 
           // Luta
@@ -1106,7 +1158,7 @@ Object.defineProperties( GameFrame, {
           }
 
           // Efetividade
-          humanoidEffectivity: {
+          effectivitySection: {
             // Iniciação da seção
             let effectivitySection = cardStatsSections.effectivity = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
               caption: m.displayTexts.getStat( 'effectivity' ) + ':',
@@ -1182,56 +1234,12 @@ Object.defineProperties( GameFrame, {
           }
 
           // Resistências
-          humanoidResistances: {
-            // Identificadores
-            let displayResistances = {},
-                resistancesArray = [
-                  cardEffectivity.natural.current.resistances, sourceCard.garments.primary.resistances, sourceCard.garments.secondary.resistances
-                ].filter( resistances => resistances );
-
-            // Itera por fontes de resistências
-            for( let resistances of resistancesArray ) {
-              for( let resistance in resistances ) {
-                // Atribui ao objeto de resistências para renderização valor inicial de resistência alvo
-                displayResistances[ resistance ] ??= 0;
-
-                // Adiciona ao objeto de resistências para renderização valor de resistência alvo
-                displayResistances[ resistance ] += resistances[ resistance ];
-              }
-            }
-
-            // Encerra bloco caso o valor de todas as resistências para renderização seja 0
-            if( Object.values( displayResistances ).every( resistance => !resistance ) ) break humanoidResistances;
-
+          resistancesSection: {
             // Montagem da seção renderizável
-            cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-              caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
-              components: displayResistances,
-              componentsFilter: ( name ) => displayResistances[ name ],
-              iconsKey: 'damages',
-              textsCallback: ( name ) => displayResistances[ name ].toString()
-            } ) );
+            let resistancesSection = buildResistancesSection();
 
-            // Configurações pós-montagem
-            for( let i = 0; i < cardStatsSections.resistances.names.length; i++ ) {
-              let name = cardStatsSections.resistances.names[i],
-                  icon = cardStatsSections.resistances.icons[i],
-                  text = cardStatsSections.resistances.texts[i],
-                  baseStat = cardEffectivity.natural.base.resistances[ name ];
-
-              // Ajuste de cor do texto
-              if( text.text > baseStat ) text.tint = m.data.colors.green
-
-              else if( text.text < baseStat ) text.tint = m.data.colors.red;
-
-              // Textos suspensos
-
-              /// Do ícone alvo
-              icon.hoverText = 'Contra ' + m.displayTexts.getDamage( name );
-
-              /// Do texto alvo
-              text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
-            }
+            // Adição da seção em seu componente
+            if( resistancesSection ) cardStatsSections.resistances = displayCard.info.cardStats.addChild( resistancesSection );
           }
         }
 
@@ -1790,6 +1798,64 @@ Object.defineProperties( GameFrame, {
           return sectionContainer;
         }
 
+        // Monta seção de resistências da carta
+        function buildResistancesSection() {
+          // Identificadores
+          var resistancesSection,
+              [ cardEffectivity, cardGarments ] = [ sourceCard.content.stats.effectivity, sourceCard.garments ],
+              displayResistances = {},
+              resistancesArray = [
+                cardEffectivity.natural.current.resistances, cardGarments?.primary.resistances, cardGarments?.secondary.resistances
+              ].filter( resistances => resistances );
+
+          // Itera por fontes de resistências
+          for( let resistances of resistancesArray ) {
+            for( let resistance in resistances ) {
+              // Atribui ao objeto de resistências para renderização valor inicial de resistência alvo
+              displayResistances[ resistance ] ??= 0;
+
+              // Adiciona ao objeto de resistências para renderização valor de resistência alvo
+              displayResistances[ resistance ] += resistances[ resistance ];
+            }
+          }
+
+          // Encerra função caso o valor de todas as resistências para renderização seja 0
+          if( Object.values( displayResistances ).every( resistance => !resistance ) ) return null;
+
+          // Montagem da seção renderizável
+          resistancesSection = buildMultiComponentSection( {
+            caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
+            components: displayResistances,
+            componentsFilter: ( name ) => displayResistances[ name ],
+            iconsKey: 'damages',
+            textsCallback: ( name ) => displayResistances[ name ] != Infinity ? displayResistances[ name ].toString() : '∞'
+          } );
+
+          // Configurações pós-montagem
+          for( let i = 0; i < resistancesSection.names.length; i++ ) {
+            let name = resistancesSection.names[i],
+                icon = resistancesSection.icons[i],
+                text = resistancesSection.texts[i],
+                baseStat = cardEffectivity.natural.base.resistances[ name ];
+
+            // Ajuste de cor do texto
+            if( text.text > baseStat ) text.tint = m.data.colors.green
+
+            else if( text.text < baseStat ) text.tint = m.data.colors.red;
+
+            // Textos suspensos
+
+            /// Do ícone alvo
+            icon.hoverText = 'Contra ' + m.displayTexts.getDamage( name );
+
+            /// Do texto alvo
+            text.hoverText = ![ baseStat.toString(), '∞' ].includes( text.text ) ? 'Base: ' + baseStat.toString() : '';
+          }
+
+          // Retorna seção de resistências
+          return resistancesSection;
+        }
+
         // Monta seção de vinculados da carta
         function buildAttachmentsSection() {
           // Identificadores
@@ -1802,6 +1868,9 @@ Object.defineProperties( GameFrame, {
           for( let attachment of attachmentsArray ) {
             // Incrementa contagem de equipamentos vinculados
             if( attachment instanceof m.Equipment ) equipmentAttachments[ attachment.content.typeset.equipage ]++;
+
+            // Incrementa contagem de magias vinculadas
+            else if( attachment instanceof m.Magic ) magicAttachments.magic++;
           }
 
           // Montagem da seção renderizável
@@ -1872,8 +1941,33 @@ Object.defineProperties( GameFrame, {
           //// Do ícone
           attachmentsSection.icons[ magicIndex ].hoverText = m.displayTexts.getPrimitiveType( 'magic', { plural: true } );
 
-          // Identifica seção de vinculados como tal
-          attachmentsSection.attachmentsSection = attachmentsSection;
+          //// Do texto
+          attachmentsSection.texts[ magicIndex ].hoverText = attachmentsArray.filter( attachment => attachment instanceof m.Magic ).reduce(
+            function ( accumulator, current ) {
+              // Captura vinculados de alvo
+              let attachmentsArray = Object.values( current.attachments ).flat().filter( attachment => attachment instanceof m.Card );
+
+              // Inicia linha de texto suspenso com título de alvo
+              accumulator += current.content.title;
+
+              // Inclui adendo sobre origem de alvo
+              accumulator += ` (Em ${ current.slot.name.slice( current.slot.name.indexOf( '-' ) + 1 ) }`;
+
+              // Inclui vinculados de alvo, se existentes
+              if( attachmentsArray.length ) {
+                // Inicia frase sobre vinculados
+                accumulator += '; com ';
+
+                // Acrescenta nome de vinculados
+                accumulator += attachmentsArray.map( attachment => attachment.content.title.toLowerCase() +
+                  ` em ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`
+                ).join( ', ' );
+              }
+
+              // Encerra adendo e linha atual
+              return accumulator += ')\n';
+            },
+          '' );
 
           // Retorna seção de vinculados
           return attachmentsSection;
@@ -1916,18 +2010,18 @@ Object.defineProperties( GameFrame, {
           for( let component of bodyComponents ) {
             // Identificadores
             let marginY = 14,
-                sections = Object.values( component.sections ).flat();
+                rows = Object.values( component.rows ?? component.sections ).flat();
 
             // Posicionamento
             component.y = displayCard.info.cardHeading.y + displayCard.info.cardHeading.height + marginY;
 
             // Itera por seções do componente alvo
-            for( let i = 0; i < sections.length; i++ ) {
+            for( let i = 0; i < rows.length; i++ ) {
               // Captura última seção
-              let previousSection = sections[ i - 1 ];
+              let previousRow = rows[ i - 1 ];
 
               // Posiciona seção atual
-              sections[i].position.y = previousSection ? previousSection.position.y + previousSection.height + marginY : 0;
+              rows[i].position.y = previousRow ? previousRow.position.y + previousRow.height + marginY : 0;
             }
           }
         }
@@ -1943,23 +2037,23 @@ Object.defineProperties( GameFrame, {
             { eventTarget, eventCategory, eventType } = eventData;
 
         // Para atributos
-        if( eventType in sourceStats.attributes.base ) {
+        if( eventType in sourceStats.attributes.current ) {
           // Identificadores
-          let targetAttribute = eventType,
-              attributeText = cardStats.sections.attributes.texts.find( text => text.name == targetAttribute );
+          let [ targetAttribute, targetComponent ] = [ eventType, sourceCard.isToken ? cardData : cardStats ],
+              attributeText = targetComponent.sections.attributes.texts.find( text => text.name == targetAttribute ),
+              [ currentValue, baseValue ] = [ sourceStats.attributes.current[ targetAttribute ], sourceStats.attributes.base[ targetAttribute ] ];
 
           // Atualiza valor do texto
-          attributeText.text = sourceStats.attributes.current[ targetAttribute ].toString();
+          attributeText.text = currentValue != Infinity ? currentValue.toString() : '∞';
 
           // Atualiza cor do texto
           attributeText.tint =
-            attributeText.text > sourceStats.attributes.base[ targetAttribute ] ? m.data.colors.green :
-            attributeText.text < sourceStats.attributes.base[ targetAttribute ] ? m.data.colors.red :
+            currentValue > baseValue ? m.data.colors.green :
+            currentValue < baseValue ? m.data.colors.red :
             m.data.colors.white;
 
           // Atualiza texto suspenso do texto
-          attributeText.hoverText = attributeText.text != sourceStats.attributes.base[ targetAttribute ] ?
-            'Base: ' + sourceStats.attributes.base[ targetAttribute ].toString() : '';
+          attributeText.hoverText = ![ baseValue.toString(), '∞' ].includes( attributeText.text ) ? 'Base: ' + baseValue.toString() : '';
         }
 
         // Para mana
@@ -1988,13 +2082,13 @@ Object.defineProperties( GameFrame, {
         // Para vinculados
         else if( eventType.startsWith( 'attachment-' ) ) {
           // Remonta seção de vinculados
-          this.build( true, cardData.sections.rows.find( row => row.attachmentsSection ) );
+          this.build( true, cardData.sections.attachments );
         }
 
         // Para vinculantes
         else if( eventType.startsWith( 'attacher-' ) ) {
           // Captura seção sobre alvo
-          let targetSection = cardData.sections.rows.find( row => row.targetSection )?.targetSection;
+          let targetSection = cardData.sections.target;
 
           // Se aplicável, atualiza texto suspenso sobre alvo
           if( targetSection )
@@ -2006,7 +2100,7 @@ Object.defineProperties( GameFrame, {
           // Atualiza pontuação de peso, se aplicável
           if( sourceCard.weightScore ) {
             // Identificadores
-            let weightScoreSection = cardData.sections.rows.find( row => row.weightScoreSection ).weightScoreSection;
+            let weightScoreSection = cardData.sections.weightScore;
 
             // Atualiza valor do texto
             weightScoreSection.text.text = sourceCard.weightScore.current.toString();
@@ -2028,18 +2122,24 @@ Object.defineProperties( GameFrame, {
           }
         }
 
+        // Para eventos de resistência
+        else if( eventType == 'resistance' ) {
+          // Remonta seção de resistências
+          this.build( true, sourceCard instanceof m.Humanoid ? cardStats.sections.resistances : cardData.sections.resistances );
+        }
+
         // Para eventos de uso
         else if( eventCategory == 'card-use' ) {
           // Atualiza mãos disponíveis, se aplicável
           if( sourceCard.hands )
-            cardData.sections.rows.find( row => row.handsSection ).handsSection.text.text = sourceCard.hands.available.toString();
+            cardData.sections.hands.text.text = sourceCard.hands.available.toString();
 
           // Remonta componente alvo
           this.build( true, sourceCard instanceof m.Magic ? cardData : cardStats );
         }
 
         // Retorna conteúdo da moldura
-        return frame.content;
+        return this;
       }
 
       /// Muda componente visível na área de informações da moldura para o passado no argumento
