@@ -12,16 +12,27 @@ Object.defineProperties( app, {
   view: {
     value: document.getElementById( 'game-canvas' ), enumerable: true
   },
-  // Modo de layout padrão do jogo
-  layoutMode: {
-    value: 1, writable: true, enumerable: true
-  },
   // Medidas padrões do canvas do jogo
   defaultViewSize: {
     value: {
       width: 1920, height: 960
     },
     enumerable: true
+  },
+  // Modo de layout padrão do jogo
+  layoutMode: {
+    value: 1, writable: true, enumerable: true
+  },
+  // Identifica se jogo está em ambiente de desenvolvimento
+  isInDevelopment: {
+    value: ( function () {
+      return true;
+    } )(),
+    enumerable: true
+  },
+  // Identifica se jogo está no modo de controle, que permite que usuário alterne o comportamento de algumas funcionalidades
+  isInControl: {
+    value: false, writable: true, enumerable: true
   },
   // Controla exibição das seções de cartas
   showCardSections: {
@@ -40,13 +51,6 @@ Object.defineProperties( app, {
 
       // Retorna objeto de controle da exibição de seção de cartas
       return showCardSections;
-    } )(),
-    enumerable: true
-  },
-  // Identifica se jogo está em ambiente de desenvolvimento
-  isInDevelopment: {
-    value: ( function () {
-      return true;
     } )(),
     enumerable: true
   },
@@ -84,6 +88,12 @@ Object.defineProperties( app, {
       // Adiciona evento para ajuste do tamanho do canvas
       window.addEventListener( 'resize', app.adjustViewSize );
 
+      // Adiciona evento para entrar no modo de controle
+      window.addEventListener( 'keydown', app.changeControlMode );
+
+      // Adiciona evento para sair do modo de controle
+      window.addEventListener( 'keyup', app.changeControlMode );
+
       // Concede acesso ao Pixi do jogo em ambiente de desenvolvimento
       if( app.isInDevelopment ) window.pixi = app.pixi;
 
@@ -95,9 +105,26 @@ Object.defineProperties( app, {
   // Ajusta tamanho do canvas
   adjustViewSize: {
     value: function () {
-      // A partir da relação entre a proporção da janela e do canvas, determina uma medida deste para ser igual a da janela e ajusta sua outra proporcionalmente.
+      // A partir da relação entre a proporção da janela e do canvas, determina uma medida deste para ser igual a da janela e ajusta sua outra proporcionalmente
       [ app.view.style.width, app.view.style.height ] =
         ( window.innerWidth / window.innerHeight > app.view.width / app.view.height ) ? [ 'auto', '100vh' ] : [ '100vw', 'auto' ];
+    },
+    enumerable: true
+  },
+  // Altera modo do jogo entre de controle ou não
+  changeControlMode: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso tecla de controle seja a alvo
+      if( event.key != 'Control' ) return;
+
+      // Caso evento alvo seja o 'keydown', ativa modo de controle
+      if( event.type == 'keydown' ) app.isInControl = true
+
+      // Caso evento alvo seja o 'keyup', desativa modo de controle
+      else if( event.type == 'keyup' ) app.isInControl = false;
     },
     enumerable: true
   },

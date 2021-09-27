@@ -10,7 +10,7 @@ export const Being = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( !this.isSummoned || this.isToken );
+    m.oAssert( ( !this.isSummoned && !this.isBounded ) || this.isToken );
     m.oAssert( typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( stats.effectivity.natural.current.conductivity >= 0 && stats.effectivity.natural.current.conductivity <= 3 );
@@ -69,6 +69,9 @@ Object.defineProperties( Being, {
 
       /// Indica se ente é uma conjuração
       being.isSummoned = false;
+
+      /// Indica se ente precisa de seu convocante para permanecer ativo
+      being.isBounded = false;
 
       /// Ativa ente
       being.activate = function ( slotName ) {

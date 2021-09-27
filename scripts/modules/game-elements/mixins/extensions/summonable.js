@@ -38,10 +38,11 @@ Object.defineProperties( summonable, {
       // Adiciona criatura ao arranjo de conjurações para sua raça
       summonings[ creatureRace ].push( creature );
 
-      // Adiciona evento para inativar criatura quando seu convocante for inativado
-      m.events.cardActivityEnd.inactive.add( this, function () {
-        if( creature.activity != 'unlinked' ) creature.inactivate( 'withdrawn' );
-      }, { once: true } );
+      // Se criatura for dependente, adiciona evento para a inativar quando seu convocante for inativado
+      if( creature.isBounded )
+        m.events.cardActivityEnd.inactive.add( this, function () {
+          if( creature.activity != 'unlinked' ) creature.inactivate( 'withdrawn' );
+        }, { once: true } );
 
       // Adiciona evento para desconjurar criatura ao ser alheada
       m.events.cardActivityEnd.unlinked.add( creature, this.unsummon, { context: this, once: true } );

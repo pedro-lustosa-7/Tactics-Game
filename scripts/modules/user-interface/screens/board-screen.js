@@ -84,7 +84,9 @@ Object.defineProperties( boardScreen, {
         new m.MagicAstralProjection,
         new m.MagicAkashicBorrowing,
         new m.MagicCosmoenergy,
-        new m.MagicPhysicalTakeover
+        new m.MagicPhysicalTakeover,
+        new m.MagicCelestialAppeal,
+        new m.MagicAbyssalEvocation
       );
 
       //// Coadjuvante
@@ -177,11 +179,6 @@ Object.defineProperties( boardScreen, {
       window.field = field;
       window.oddPool = oddPool;
       window.evenPool = evenPool;
-
-      window.angel = new m.Angel( { summoner: new m.HumanTheurgist( { level: 3, deck: oddDeck } ) } );
-      window.demon = new m.Demon( { summoner: new m.HumanWarlock( { level: 3, deck: oddDeck } ) } );
-      window.spirit = new m.Spirit( { summoner: new m.HumanWarlock( { level: 3, deck: oddDeck } ) } );
-      window.tulpa = new m.Tulpa( { summoner: new m.HumanWarlock( { level: 3, deck: oddDeck } ) } );
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
@@ -290,10 +287,13 @@ function toggleFrame( event ) {
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.ctrlKey || ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) ) return;
+  if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) ) return;
 
-  // Alterna exibição da moldura alvo
-  boardScreen.frames[ event.code.slice( 'Digit'.length ) - 1 ].toggle();
+  // Identifica moldura alvo
+  var targetFrame = boardScreen.frames[ event.code.slice( 'Digit'.length ) - 1 ];
+
+  // Se sem a tecla de controle pressionada, alterna exibição da moldura alvo; do contrário, mostra-a
+  !event.ctrlKey ? targetFrame.toggle() : targetFrame.show();
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();

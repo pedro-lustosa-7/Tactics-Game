@@ -68,14 +68,14 @@ Object.defineProperties( MagicPhysicalTakeover, {
       let currentFlowCost = currentStats.flowCost;
 
       /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 2;
+      currentFlowCost.toChannel = 3;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Dono deve estar projetado, e alvo deve ser uma carta de baralho do oponente, com vontade atual menor que a de dono.\n\n' +
+        'Dono deve estar projetado; alvo deve ser do baralho do oponente. Se a vontade atual deste for a maior, esta magia não surte efeito.\n\n' +
         'Suspende dono – não ativável – e move alvo – agora controlado por ti – para sua casa. Ele apenas pode ativar cartas do oponente.\n\n' +
         'O custo de mana desta magia é igual ao dobro do vigor atual de alvo. Por turno, sua potência se reduz pela vontade base de alvo.';
     }

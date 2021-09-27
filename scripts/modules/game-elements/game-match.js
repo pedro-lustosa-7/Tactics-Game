@@ -95,6 +95,9 @@ Object.defineProperties( GameMatch, {
 
         // Inicia rodada
         this.flow.round.start();
+
+        // Exibe molduras do campo
+        for( let frame of [ 2, 3 ] ) m.GameScreen.current.frames[ frame ].show();
       }
 
       // Atribuição de propriedades de 'players'

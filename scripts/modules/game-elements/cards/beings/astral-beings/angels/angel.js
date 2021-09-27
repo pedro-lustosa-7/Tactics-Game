@@ -48,6 +48,9 @@ Object.defineProperties( Angel, {
       /// Nome
       astralBeing.name = 'angel';
 
+      /// Indica se ente precisa de seu convocante para permanecer ativo
+      astralBeing.isBounded = false;
+
       // Atribuição de propriedades de 'content'
       let content = astralBeing.content;
 

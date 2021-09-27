@@ -2262,11 +2262,35 @@ Object.defineProperties( GameFrame, {
   // Exibe o conteúdo da carta alvo na moldura ativa
   showCard: {
     value: function () {
-      // Captura moldura ativa
-      var activeFrame = m.GameScreen.current.frames?.find( frame => frame.isActive );
+      // Para caso jogo esteja no modo de controle
+      if( m.app.isInControl ) {
+        // Captura moldura ativa
+        var activeFrame = m.GameScreen.current.frames?.find( frame => frame.isActive );
 
-      // Delega exibição da carta para moldura ativa
-      return activeFrame?.content.init( this ) || false;
+        // Delega exibição da carta para moldura ativa
+        return activeFrame?.content.init( this ) || false;
+      }
+      // Para caso jogo não esteja no modo de controle
+      else {
+        // Identifica tela em que jogo está
+        switch( m.GameScreen.current ) {
+          // Tela de partidas
+          case m.boardScreen:
+            // Identificadores
+            var deck = this.deck ?? this.caller.deck,
+                frames = m.boardScreen.frames;
+
+            // Identifica paridade do jogador, e delega exibição da carta em função dela e da etapa atual do fluxo
+            switch( deck.owner.parity ) {
+              case 'odd':
+                return m.GameMatch.current.flow.step.name == 'arrangement-step' ? frames[2].content.init( this ) : frames[0].content.init( this );
+              case 'even':
+                return m.GameMatch.current.flow.step.name == 'arrangement-step' ? frames[3].content.init( this ) : frames[1].content.init( this );
+            }
+          default:
+            return false;
+        }
+      }
     }
   }
 } );
