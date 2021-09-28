@@ -124,7 +124,7 @@ Object.defineProperties( OgreMaceman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Em aldeias ogras, claveiros são por padrão guerreiros de segunda classe: homens de porte físico mediano, que representam o corpo dos lutadores de sua aldeia e da população masculina desta.';
+      content.epigraph = 'Em aldeias ogras, claveiros são por padrão guerreiros de segunda classe: homens de porte físico mediano, que constituem a maior parte [dos lutadores/da população masculina] de sua aldeia.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

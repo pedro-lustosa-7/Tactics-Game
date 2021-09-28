@@ -35,16 +35,10 @@ export const GameFrame = function ( config ) {
   /// Posição vertical
   this.y = y;
 
-  /// Atividade
-  if( this.name == 'frame-1' ) this.isActive = true;
-
   // Configurações da moldura
 
   /// Geração
-  this.lineStyle( 1, m.data.colors.semiwhite, 1, 0 );
-  this.beginFill( m.data.colors.black );
-  this.drawRect( 0, 0, parent.width, height );
-  this.endFill();
+  this.draw( parent.width, height );
 
   /// Oculta moldura caso seu substituto esteja visível
   if( this.substitute?.visible ) this.visible = false;
@@ -72,8 +66,8 @@ Object.defineProperties( GameFrame, {
       /// Elemento a aparacer no lugar da moldura, caso ela esteja oculta
       frame.substitute = null;
 
-      /// Indica se moldura está ativa
-      frame.isActive = false;
+      /// Indica se moldura tem prioridade na exibição de conteúdo
+      frame.isInFocus = false;
 
       /// Conteúdo atualmente exibido pela moldura
       frame.content = {};
@@ -106,6 +100,30 @@ Object.defineProperties( GameFrame, {
       frame.toggle = function () {
         // Alternação da exibição de moldura
         return this.visible ? this.hide() : this.show();
+      }
+
+      /// Renderiza moldura
+      frame.draw = function ( targetWidth, targetHeight ) {
+        // Identificadores
+        var [ frameWidth, frameHeight ] = [ targetWidth ?? this.width, targetHeight ?? this.height ];
+
+        // Limpa renderização atual
+        this.clear();
+
+        // Renderiza sua borda
+        this.lineStyle( 1, this.isInFocus ? m.data.colors.green : m.data.colors.semiwhite, 1, 0 );
+
+        // Confere-lhe um plano de fundo
+        this.beginFill( m.data.colors.black );
+
+        // Corporifica-o
+        this.drawRect( 0, 0, frameWidth, frameHeight );
+
+        // Encerra preenchimento do plano de fundo
+        this.endFill();
+
+        // Retorna moldura
+        return this;
       }
 
       // Atribuição de propriedades de 'content'
@@ -2240,56 +2258,64 @@ Object.defineProperties( GameFrame, {
       }
     }
   },
-  // Altera moldura ativa
-  changeActiveFrame: {
-    value: function( newActiveFrame ) {
+  // Define moldura em foco
+  setFocusedFrame: {
+    value: function( targetFrame ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current.frames.includes( newActiveFrame ) );
+      if( m.app.isInDevelopment ) m.oAssert( m.GameScreen.current.frames.includes( targetFrame ) );
 
-      // Captura moldura ativa atual
-      var activeFrame = m.GameScreen.current.frames.find( frame => frame.isActive );
+      // Captura moldura atualmente em foco, se existente
+      var focusedFrame = m.GameScreen.current.frames.find( frame => frame.isInFocus );
 
-      // Desativa moldura ativa atual
-      if( activeFrame ) activeFrame.isActive = false;
+      // Para caso exista uma moldura em foco
+      if( focusedFrame ) {
+        // Desfaz foco da moldura
+        focusedFrame.isInFocus = false;
 
-      // Ativa moldura alvo
-      newActiveFrame.isActive = true;
+        // Atualiza renderização da moldura
+        focusedFrame.draw();
 
-      // Retorna nova moldura ativa
-      return newActiveFrame;
+        // Caso moldura alvo tenha sido a em foco, encerra a função
+        if( targetFrame == focusedFrame ) return targetFrame;
+      }
+
+      // Coloca moldura alvo em foco
+      targetFrame.isInFocus = true;
+
+      // Atualiza renderização da moldura
+      targetFrame.draw();
+
+      // Retorna moldura alvo
+      return targetFrame;
     }
   },
-  // Exibe o conteúdo da carta alvo na moldura ativa
+  // Exibe o conteúdo da carta alvo em dada moldura
   showCard: {
     value: function () {
-      // Para caso jogo esteja no modo de controle
-      if( m.app.isInControl ) {
-        // Captura moldura ativa
-        var activeFrame = m.GameScreen.current.frames?.find( frame => frame.isActive );
+      // Captura moldura em foco, se existente
+      var focusedFrame = m.GameScreen.current.frames?.find( frame => frame.isInFocus );
 
-        // Delega exibição da carta para moldura ativa
-        return activeFrame?.content.init( this ) || false;
-      }
-      // Para caso jogo não esteja no modo de controle
-      else {
-        // Identifica tela em que jogo está
-        switch( m.GameScreen.current ) {
-          // Tela de partidas
-          case m.boardScreen:
-            // Identificadores
-            var deck = this.deck ?? this.caller.deck,
-                frames = m.boardScreen.frames;
+      // Se aplicável, delega exibição da carta para moldura em foco
+      if( focusedFrame ) return focusedFrame.content.init( this );
 
-            // Identifica paridade do jogador, e delega exibição da carta em função dela e da etapa atual do fluxo
-            switch( deck.owner.parity ) {
-              case 'odd':
-                return m.GameMatch.current.flow.step.name == 'arrangement-step' ? frames[2].content.init( this ) : frames[0].content.init( this );
-              case 'even':
-                return m.GameMatch.current.flow.step.name == 'arrangement-step' ? frames[3].content.init( this ) : frames[1].content.init( this );
-            }
-          default:
-            return false;
+      // Identifica tela em que jogo está
+      switch( m.GameScreen.current ) {
+        // Tela de partidas
+        case m.boardScreen: {
+          // Identificadores
+          let deck = this.deck ?? this.caller.deck,
+              frames = m.boardScreen.frames;
+
+          // Identifica paridade do jogador, e delega exibição da carta em função dela e da etapa atual do fluxo
+          switch( deck.owner.parity ) {
+            case 'odd':
+              return m.GameMatch.current.flow.step.name == 'arrangement-step' ? frames[2].content.init( this ) : frames[0].content.init( this );
+            case 'even':
+              return m.GameMatch.current.flow.step.name == 'arrangement-step' ? frames[3].content.init( this ) : frames[1].content.init( this );
+          }
         }
+        default:
+          return false;
       }
     }
   }

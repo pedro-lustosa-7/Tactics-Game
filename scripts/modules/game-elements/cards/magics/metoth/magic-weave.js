@@ -50,7 +50,7 @@ Object.defineProperties( MagicWeave, {
       typeset.rarity = 'uncommon';
 
       /// Duração
-      typeset.duration = 'permanent';
+      typeset.duration = 'persistent';
 
       // Atribuição de propriedades de 'content.stats.current'
       let currentStats = content.stats.current;
@@ -71,16 +71,16 @@ Object.defineProperties( MagicWeave, {
       currentManaCostToChannel.min = 2;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 2;
+      currentManaCostToChannel.max = 8;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Alvo deve ser um canalizador que não o dono.\n\n' +
-        'Quando algum mana de dono ou de alvo estiver para mudar, se o outro puder fazer até metade do processo com seu mana da mesma senda, essa parcela que puder fazer lhe será transferida.\n\n' +
-        'Esta magia é afastada se dono ou alvo forem inativados.';
+        'Ao definir [ganhos/custos] de mana de dono ou de alvo, se ao outro for aplicável até metade do processo, o máximo dessa parcela – arredondada para baixo – lhe será transferido.\n\n' +
+        'Para magias a que o efeito é aplicado, seu mana total é o usado por outras mecânicas, como potência ou custo máximo de uso.\n\n' +
+        'A potência desta magia se reduz em 2 por turno.';
     }
   },
   // Ordem inicial das variações desta carta na grade

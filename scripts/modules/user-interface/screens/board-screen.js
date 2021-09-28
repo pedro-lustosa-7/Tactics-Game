@@ -86,7 +86,8 @@ Object.defineProperties( boardScreen, {
         new m.MagicCosmoenergy,
         new m.MagicPhysicalTakeover,
         new m.MagicCelestialAppeal,
-        new m.MagicAbyssalEvocation
+        new m.MagicAbyssalEvocation,
+        new m.MagicWeave
       );
 
       //// Coadjuvante
@@ -195,20 +196,20 @@ Object.defineProperties( boardScreen, {
 
       // Eventos
 
+      /// Adiciona evento de definição da moldura em foco
+      window.addEventListener( 'keydown', setFocusedFrame );
+
       /// Adiciona evento de exibição das molduras da tela
       window.addEventListener( 'keydown', toggleFrame );
 
-      /// Adiciona evento de alteração da moldura ativa
-      window.addEventListener( 'keydown', changeActiveFrame );
-
-      /// Adiciona evento de mudança do componente visível na área de informações da moldura ativa
-      window.addEventListener( 'keydown', changeActiveFrameInfoComponent );
-
-      /// Adiciona evento para filtrar exibição de cartas segundo propriedades da carta na moldura ativa
-      window.addEventListener( 'keydown', showCardsByActiveFrameCardProperties );
+      /// Adiciona evento de mudança do componente visível na área de informações de molduras
+      window.addEventListener( 'keydown', changeFrameInfoComponent );
 
       /// Adiciona evento para filtrar exibição de cartas segundo sua atividade
       window.addEventListener( 'keydown', showCardsByActivity );
+
+      /// Adiciona evento para filtrar exibição de cartas segundo propriedades da carta alvo
+      window.addEventListener( 'keydown', showCardsByTargetCardProperties );
 
       /// Adiciona evento para desfazer filtros de exibição de cartas
       window.addEventListener( 'keyup', showAllCards );
@@ -235,13 +236,12 @@ Object.defineProperties( boardScreen, {
 
       // Remove eventos 'keydown'
       for( let eventHandler of [
-        toggleFrame, changeActiveFrame, changeActiveFrameInfoComponent, showCardsByActiveFrameCardProperties, showCardsByActivity, toggleCardSections
+        setFocusedFrame, toggleFrame, changeFrameInfoComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections
       ] )
         window.removeEventListener( 'keydown', eventHandler );
 
       // Remove eventos 'keyup'
-      for( let eventHandler of [ showAllCards ] )
-        window.removeEventListener( 'keyup', eventHandler );
+      for( let eventHandler of [ showAllCards ] ) window.removeEventListener( 'keyup', eventHandler );
 
       // Redefine modo de layout
       m.app.setLayout();
@@ -281,6 +281,21 @@ Object.defineProperties( boardScreen, {
 
 // Funções
 
+/// Define moldura em foco
+function setFocusedFrame( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.ctrlKey || !event.shiftKey || !event.altKey ) return;
+
+  // Alteração da moldura em foco
+  m.GameFrame.setFocusedFrame( boardScreen.frames[ event.code.slice( 'Digit'.length ) - 1 ] );
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+}
+
 /// Controla exibição das molduras da tela
 function toggleFrame( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
@@ -292,147 +307,33 @@ function toggleFrame( event ) {
   // Identifica moldura alvo
   var targetFrame = boardScreen.frames[ event.code.slice( 'Digit'.length ) - 1 ];
 
-  // Se sem a tecla de controle pressionada, alterna exibição da moldura alvo; do contrário, mostra-a
-  !event.ctrlKey ? targetFrame.toggle() : targetFrame.show();
+  // Se moldura alvo estiver em foco ou uma tecla de controle foi pressionada, sempre mostra moldura; do contrário, alterna sua exibição
+  targetFrame.isInFocus || [ event.shiftKey, event.ctrlKey, event.altKey ].some( key => key ) ? targetFrame.show() : targetFrame.toggle();
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
 }
 
-/// Altera moldura ativa
-function changeActiveFrame( event ) {
+/// Altera componente visível na área de informações de molduras
+function changeFrameInfoComponent( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( !event.ctrlKey || ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) ) return;
-
-  // Alteração da moldura ativa
-  m.GameFrame.changeActiveFrame( boardScreen.frames[ event.code.slice( 'Digit'.length ) - 1 ] );
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Altera componente visível na área de informações da moldura ativa
-function changeActiveFrameInfoComponent( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit5' ) return;
+  if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
 
   // Identificadores
-  var activeFrameContent = boardScreen.frames.find( frame => frame.isActive ).content,
+  var targetFrameContent = boardScreen.frames[ event.code.slice( 'Digit'.length ) - 1 ].content,
       targetComponent =
-        event.shiftKey && event.ctrlKey  ? activeFrameContent.card?.info.cardFlavor :
-        event.shiftKey                   ? activeFrameContent.card?.info.cardEffects :
-        event.ctrlKey                    ? activeFrameContent.card?.info.cardCommand : activeFrameContent.card?.info.cardStats;
+        event.shiftKey && event.ctrlKey ? targetFrameContent.card?.info.cardCommand :
+        event.shiftKey                  ? targetFrameContent.card?.info.cardStats :
+        event.ctrlKey                   ? targetFrameContent.card?.info.cardEffects : null;
 
   // Alteração do componente visível na área de informações
-  activeFrameContent.toggleVisibleComponent( targetComponent );
+  if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
-}
-
-/// Filtra exibição de cartas segundo propriedades da carta na moldura ativa
-function showCardsByActiveFrameCardProperties() {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit6' ) return;
-
-  // Captura carta ativa
-  var activeCard = boardScreen.frames.find( frame => frame.isActive ).content.card?.source;
-
-  // Encerra função caso não exista uma carta em moldura ativa
-  if( !activeCard ) return;
-
-  // Captura escopo alvo
-  var scope =
-    event.shiftKey ? 'inUse' :
-    event.ctrlKey  ? 'owned' : 'attachments';
-
-  // Executa filtro segundo escopo
-  switch( scope ) {
-    // Para cartas vinculadas à ativa
-    case 'attachments':
-      applyFilter( function ( card ) {
-        // Para entes
-        if( card instanceof m.Being ) return false;
-
-        // Para demais casos
-        for( let attachment of activeCard.attachments.external ) {
-          // Verifica se vinculado direto é igual carta alvo
-          if( attachment == card ) return true;
-
-          // Verifica se um dos vinculados de vinculado é igual carta alvo
-          if( attachment.attachments.external.includes( card ) ) return true;
-        }
-        return false;
-      } );
-      break;
-    // Para cartas pertencentes à ativa
-    case 'owned':
-      applyFilter( function ( card ) {
-        // Para entes
-        if( card instanceof m.Being ) return false;
-
-        // Para equipamentos
-        if( card instanceof m.Equipment ) {
-          for( let attachment of activeCard.attachments.external ) {
-            // Verifica se vinculado direto é igual carta alvo
-            if( attachment == card ) return true;
-
-            // Verifica se um dos vinculados de vinculado é igual carta alvo
-            if( attachment.attachments.external.includes( card ) ) return true;
-          }
-          return false;
-        }
-
-        // Para magias
-        if( card instanceof m.Magic ) return card.channeler == activeCard;
-      } );
-      break;
-    // Para cartas em uso pela ativa
-    case 'inUse':
-      applyFilter( function ( card ) {
-        // Para cartas que não estão em uso e entes
-        if( !card.isInUse || card instanceof m.Being ) return false;
-
-        // Para equipamentos
-        if( card instanceof m.Equipment ) {
-          for( let attachment of activeCard.attachments.external ) {
-            // Verifica se vinculado direto é igual carta alvo
-            if( attachment == card ) return true;
-
-            // Verifica se um dos vinculados de vinculado é igual carta alvo
-            if( attachment.attachments.external.includes( card ) ) return true;
-          }
-          return false;
-        }
-
-        // Para magias
-        if( card instanceof m.Magic ) return card.channeler == activeCard;
-      } );
-  }
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-
-  // Aplica filtro de visibilidade das cartas
-  function applyFilter( filterCallback ) {
-    // Itera por baralhos da partida
-    for( let deck of [ 'odd', 'even' ] ) {
-      // No baralho do jogo, apenas deixa visível cartas que atenderem ao filtro
-      m.GameMatch.current.decks[ deck ].cards.forEach( ( card ) => card.visible = card == activeCard || filterCallback( card ) ? true : false );
-
-      // Se aplicável, oculta todas as cartas do baralho coadjuvante
-      m.GameMatch.current.decks[ deck ].sideDeck?.cards.forEach( card => card.visible = false );
-    }
-  }
 }
 
 /// Filtra exibição de cartas segundo sua atividade
@@ -441,7 +342,7 @@ function showCardsByActivity( event ) {
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit7' ) return;
+  if( event.code != 'Digit5' ) return;
 
   // Identifica atividade alvo
   var targetActivity =
@@ -462,13 +363,131 @@ function showCardsByActivity( event ) {
   return event.preventDefault();
 }
 
+/// Filtra exibição de cartas segundo propriedades da carta alvo
+function showCardsByTargetCardProperties() {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( event.code != 'Digit6' ) return;
+
+  // Captura carta alvo
+  var targetCard = ( function () {
+    // Captura posição atual do mouse
+    var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global;
+
+    // Itera por baralhos principais
+    for( let deck of [ 'odd', 'even' ] ) {
+      // Se aplicável, encontra carta em que mouse está pairando
+      let targetCard = m.GameMatch.current.decks[ deck ].cards.find( function ( card ) {
+        // Captura medidas da carta
+        var cardBounds = card.getBounds();
+
+        // Identifica se mouse está sobre carta
+        return ( mousePositions.x >= cardBounds.x && mousePositions.x <= cardBounds.x + cardBounds.width ) &&
+               ( mousePositions.y >= cardBounds.y && mousePositions.y <= cardBounds.y + cardBounds.height );
+      } );
+
+      // Caso uma carta alvo tenha sido encontrada, retorna-a
+      if( targetCard ) return targetCard;
+    }
+  } )();
+
+  // Encerra função caso não haja uma carta alvo
+  if( !targetCard ) return;
+
+  // Captura escopo alvo
+  var scope =
+    event.shiftKey ? 'inUse' :
+    event.ctrlKey  ? 'owned' : 'attachments';
+
+  // Executa filtro segundo escopo
+  switch( scope ) {
+    // Para cartas vinculadas à ativa
+    case 'attachments':
+      applyFilter( function ( card ) {
+        // Para entes
+        if( card instanceof m.Being ) return false;
+
+        // Para demais casos
+        for( let attachment of targetCard.attachments.external ) {
+          // Verifica se vinculado direto é igual carta alvo
+          if( attachment == card ) return true;
+
+          // Verifica se um dos vinculados de vinculado é igual carta alvo
+          if( attachment.attachments.external.includes( card ) ) return true;
+        }
+        return false;
+      } );
+      break;
+    // Para cartas pertencentes à ativa
+    case 'owned':
+      applyFilter( function ( card ) {
+        // Para entes
+        if( card instanceof m.Being ) return false;
+
+        // Para equipamentos
+        if( card instanceof m.Equipment ) {
+          for( let attachment of targetCard.attachments.external ) {
+            // Verifica se vinculado direto é igual carta alvo
+            if( attachment == card ) return true;
+
+            // Verifica se um dos vinculados de vinculado é igual carta alvo
+            if( attachment.attachments.external.includes( card ) ) return true;
+          }
+          return false;
+        }
+
+        // Para magias
+        if( card instanceof m.Magic ) return card.channeler == targetCard;
+      } );
+      break;
+    // Para cartas em uso pela ativa
+    case 'inUse':
+      applyFilter( function ( card ) {
+        // Para cartas que não estão em uso e entes
+        if( !card.isInUse || card instanceof m.Being ) return false;
+
+        // Para equipamentos
+        if( card instanceof m.Equipment ) {
+          for( let attachment of targetCard.attachments.external ) {
+            // Verifica se vinculado direto é igual carta alvo
+            if( attachment == card ) return true;
+
+            // Verifica se um dos vinculados de vinculado é igual carta alvo
+            if( attachment.attachments.external.includes( card ) ) return true;
+          }
+          return false;
+        }
+
+        // Para magias
+        if( card instanceof m.Magic ) return card.channeler == targetCard;
+      } );
+  }
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+
+  // Aplica filtro de visibilidade das cartas
+  function applyFilter( filterCallback ) {
+    // Itera por baralhos da partida
+    for( let deck of [ 'odd', 'even' ] ) {
+      // No baralho do jogo, apenas deixa visível cartas que atenderem ao filtro
+      m.GameMatch.current.decks[ deck ].cards.forEach( ( card ) => card.visible = card == targetCard || filterCallback( card ) ? true : false );
+
+      // Se aplicável, oculta todas as cartas do baralho coadjuvante
+      m.GameMatch.current.decks[ deck ].sideDeck?.cards.forEach( card => card.visible = false );
+    }
+  }
+}
+
 /// Desfaz filtros de exibição de cartas, de modo a mostrar todas
 function showAllCards( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( ![ 'Digit6', 'Digit7' ].includes( event.code ) ) return;
+  if( ![ 'Digit5', 'Digit6' ].includes( event.code ) ) return;
 
   // Itera por baralhos da partida
   for( let deck of [ 'odd', 'even' ] ) {

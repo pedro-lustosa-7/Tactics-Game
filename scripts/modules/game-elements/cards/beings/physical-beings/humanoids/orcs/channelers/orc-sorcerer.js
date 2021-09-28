@@ -107,7 +107,7 @@ Object.defineProperties( OrcSorcerer, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Orcas por tradição são servis aos orques, mas as com mana são promovidas para xamãs de sua tribo, atuando, por extensão, como seu alicerce moral e espiritual.';
+      content.epigraph = 'Orcas são tradicionalmente servis aos orques, mas as com mana são promovidas para xamãs de sua tribo, atuando, por extensão, como seu alicerce moral e espiritual.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

@@ -109,7 +109,7 @@ Object.defineProperties( GnomeWizard, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Gnomos magos costumam ser polímatas. Muitos atuam como educadores, ensinando as novas gerações a controlar e a usar responsavelmente seus poderes mágicos.';
+      content.epigraph = 'Gnomos magos costumam ser polímatas. Muitos atuam como educadores, ensinando novas gerações a controlar e a usar responsavelmente sua capacidade mágica.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;
