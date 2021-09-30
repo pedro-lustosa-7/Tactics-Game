@@ -1,8 +1,11 @@
-Ação "Conjurar"
+Convocações
+  Toda ficha é convocada por um ente de baralho, de modo, pois, a se criar uma relação entre ela e o ente via que se ativou, alcunhado de convocante.
 
-  A ação "conjurar" é disponível em mobilizações e remobilizações, a vothês com vontade base de no mínimo 3. Por meio dela fichas de entes astrais e elementais ocupam casas do campo.
+  A ação "conjurar" é um meio de se convocar fichas. Ela é, em mobilizações e remobilizações, disponível a vothês com vontade base de no mínimo 3.
 
   Entes Astrais:
+    Todos os entes astrais: são conjurações; tem o tipo de ambiente como astral; são imunes a danos físicos, de fogo e de choque.
+
     Atributos:
       Entes astrais têm 4 atributos:
         1. Energia: De 1 a 20, equivale à vida de entes físicos.
@@ -21,8 +24,8 @@ Ação "Conjurar"
 
       Espíritos e Demônios:
         No combate, as ações de espíritos e demônios são:
-          1. Atacar: Através das formas de ataque 'Abater' e 'Reprimir'.
-            1.1 Abater:
+          1. Atacar: Através das formas de ataque 'arrebatar' e 'reprimir'.
+            1.1 Arrebatar:
               1.1.1 Apenas pode ser usada contra entes físicos.
               1.1.2 Usa 2 pontos de energia para gerar cada ponto de ataque, até 10.
               1.1.3 Seu dano é etéreo, e igual ao poder do ente.
@@ -58,7 +61,7 @@ Ação "Conjurar"
         1. Mover: Funciona do mesmo modo que com entes físicos.
         2. Remover: Remove ente astral do campo.
 
-    Modo de Conjuração:
+    Modo de Convocação:
       Tulpas:
         1. Para sua opção de conjuração estar habilitada, o vothê também precisa ser um metothê.
         2. Ao conjurar uma tulpa, o vothê tributa 2 pontos de mana de Metoth, que se torna a energia atual da tulpa.
@@ -102,3 +105,58 @@ Ação "Conjurar"
           3.2 Iniciativa em 10.
           3.3 Poder infinito.
           3.4 Vontade em 0.
+
+  Constructos:
+    Todos os constructos são imunes a todos os danos, exceto de mana.
+
+    Atributos:
+      Constructos têm 3 atributos:
+        1. Vida: Como a vida de outros entes físicos.
+        2. Iniciativa: Como a iniciativa de outros entes físicos.
+        3. Agilidade: Como a agilidade de outros entes físicos.
+
+    Vinculamento:
+      Constructos por padrão não são dependentes de seu dono.
+
+    Ações:
+      Salamandras:
+        No combate, salamandras têm 3 ações:
+          1. Engajar: Como "engajar" de outros entes.
+          2. Desengajar: Como "desengajar" de outros entes.
+          3. Atacar: Através da forma de ataque 'Incendiar'.
+            1.1 Incendiar:
+              1.1.1 Seus pontos de ataque máximos são iguais a sua agilidade atual.
+              1.1.2 Cada ponto de ataque é convertido em: 6 pontos de dano de fogo, para salamandras douradas; 10 pontos de dano de fogo, para salamandras aniladas.
+              1.1.3 Caso uma salamandra anilada remova um alvo através desta ação, ele é findado.
+
+        Salamandras perdem 8 pontos de vida em cada pós-combate. Salamandras aniladas, porém, restauram 1 ponto de vida para cada 2 pontos de dano infligidos.
+
+        Em adição, salamandras aniladas se tornam incontroláveis a partir de um pós-combate caso dono esteja inativo ou caso não tenham usado a ação "atacar" no último combate.
+        Uma salamandra incontrolável atacará – com o mínimo de pontos necessários para remoção do alvo – o ente físico a quem possam infligir o maior dano, relevando sua vida atual e sua resistência contra fogo, e dentre os em sua casa ou, caso ocupada por apenas ela, os com que possa engajar. Se não for possível acionar 'atacar', ela aguardará até o ser.
+
+        Após uma salamandra se tornar incontrolável, não é possível recuperar o controle sobre ela.
+
+    Modo de Convocação:
+      Salamandras Douradas:
+        1. Para sua opção de conjuração estar habilitada, o vothê precisa que:
+          1.1 A magia "Animação Pirótica" esteja em uso.
+          1.2 O vothê também seja um powthê.
+          1.3 O vothê não seja o convocante de nenhuma salamandra anilada ainda ativa.
+        2. Cada vothê pode manter no campo 1 salamandra dourada a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de conjuração é desabilitada.
+        3. Toda salamandra dourada inicia seus atributos com:
+          3.1 Vida em 24.
+          3.2 Iniciativa em 5.
+          3.3 Agilidade igual ao dobro do nível em Powth do convocante.
+      Salamandras Aniladas:
+        1. Para sua opção de conjuração estar habilitada, o vothê precisa que:
+          1.1 A magia "Animação Pirótica" esteja em uso.
+          1.2 Sua polaridade em Voth seja negativa.
+          1.3 Seu nível em Voth seja de no mínimo 3.
+          1.4 O vothê também seja um powthê.
+          1.5 O vothê não seja o convocante de nenhuma salamandra dourada ainda ativa.
+        2. Cada vothê pode manter no campo apenas 1 salamandra anilada.
+        3. Toda salamandra anilada inicia seus atributos com:
+          3.1 Vida em 32.
+          3.2 Iniciativa em 5.
+          3.3 Agilidade igual ao dobro do nível em Powth do convocante.
+          3.4 Resistência contra mana igual a 1.

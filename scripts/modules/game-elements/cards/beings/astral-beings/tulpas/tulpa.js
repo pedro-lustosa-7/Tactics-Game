@@ -56,7 +56,7 @@ Object.defineProperties( Tulpa, {
       let content = astralBeing.content;
 
       /// Título
-      content.title = 'Tulpa';
+      content.title = m.displayTexts.getRace( 'tulpa' );
 
       /// Imagem
       content.image = 'card-front-circle';

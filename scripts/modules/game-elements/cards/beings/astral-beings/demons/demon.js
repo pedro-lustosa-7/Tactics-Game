@@ -64,7 +64,7 @@ Object.defineProperties( Demon, {
       let content = astralBeing.content;
 
       /// Título
-      content.title = 'Demônio';
+      content.title = m.displayTexts.getRace( 'demon' );
 
       /// Imagem
       content.image = 'card-front-circle';

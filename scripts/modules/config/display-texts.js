@@ -152,6 +152,8 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Entes Astrais' : 'Ente Astral';
         case 'Humanoid':
           return config?.plural ? 'Humanoides' : 'Humanoide';
+        case 'Construct':
+          return config?.plural ? 'Constructos' : 'Constructo';
         case 'Equipment':
           return config?.plural ? 'Equipamentos' : 'Equipamento';
         case 'Weapon':
@@ -191,6 +193,8 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Goblines' : 'Goblin';
         case 'ogre':
           return config?.plural ? 'Ogros' : 'Ogro';
+        case 'salamander':
+          return config?.plural ? 'Salamandras' : 'Salamandra';
         case 'tulpa':
           return config?.plural ? 'Tulpas' : 'Tulpa';
         case 'spirit':

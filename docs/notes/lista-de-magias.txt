@@ -96,10 +96,10 @@ Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Enca
     Usurpação Corporal  ( Physical Takeover )
 
     Chamado Silvestre
-    Apelo Celestial
-    Evocação Abissal
+    Apelo Celestial     ( Celestial Appeal )
+    Evocação Abissal    ( Abyssal Evocation )
     Comunhão Mortuária
-    Animação Pirótica
+    Animação Pirótica   ( Pyrotic Animation )
 
   Outros:
     1. Todo vothê com vontade base de no mínimo 3 tem acesso à ação "conjurar".

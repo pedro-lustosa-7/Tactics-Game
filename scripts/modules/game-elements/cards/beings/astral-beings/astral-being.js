@@ -6,8 +6,8 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const AstralBeing = function ( config ) {
   // Identificadores
-  var summoner = config.summoner,
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { summoner } = config,
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -15,7 +15,7 @@ export const AstralBeing = function ( config ) {
     m.oAssert( [ 'tulpa', 'spirit', 'demon', 'angel' ].includes( typeset.race ) );
   }
 
-  // Configurações da carta
+  // Atribuição de propriedades pré-superconstrutor
 
   /// Indica convocante de ente
   this.caller = summoner;

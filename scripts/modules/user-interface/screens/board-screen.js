@@ -181,6 +181,17 @@ Object.defineProperties( boardScreen, {
       window.oddPool = oddPool;
       window.evenPool = evenPool;
 
+
+      window.positiveSummoner = new m.HumanTheurgist( { level: 3, deck: oddDeck } );
+      window.negativeSummoner = new m.HumanWarlock( { level: 4, deck: oddDeck } );
+
+      window.angel = new m.Angel( { summoner: window.positiveSummoner } );
+      window.demon = new m.Demon( { summoner: window.negativeSummoner } );
+      window.spirit = new m.Spirit( { summoner: window.positiveSummoner } );
+      window.tulpa = new m.Tulpa( { summoner: window.negativeSummoner } );
+      window.goldenSalamander = new m.GoldenSalamander( { summoner: window.negativeSummoner } );
+      window.indigoSalamander = new m.IndigoSalamander( { summoner: window.negativeSummoner } );
+
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
     },

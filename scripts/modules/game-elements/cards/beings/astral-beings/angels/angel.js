@@ -55,7 +55,7 @@ Object.defineProperties( Angel, {
       let content = astralBeing.content;
 
       /// Título
-      content.title = 'Anjo';
+      content.title = m.displayTexts.getRace( 'angel' );
 
       /// Imagem
       content.image = 'card-front-circle';

@@ -1,0 +1,71 @@
+// Módulos
+import * as m from '../../../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const GoldenSalamander = function ( config ) {
+  // Iniciação de propriedades
+  GoldenSalamander.init( this );
+
+  // Identificadores
+  var { summoner } = config,
+      { content, content: { typeset }, content: { stats } } = this;
+
+  // Validação
+  if( m.app.isInDevelopment ) {
+    m.oAssert( summoner.summonings );
+    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
+  }
+
+  // Superconstrutor
+  m.Salamander.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( GoldenSalamander, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( salamander ) {
+      // Chama 'init' ascendente
+      m.Salamander.init( salamander );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( salamander instanceof GoldenSalamander );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      salamander.name = 'golden-salamander';
+
+      // Atribuição de propriedades de 'content'
+      let content = salamander.content;
+
+      /// Título
+      content.title = 'Salamandra Dourada';
+
+      /// Imagem
+      content.image = 'card-front-circle';
+
+      /// Epígrafe
+      content.epigraph = '?';
+
+      // Atribuição de propriedades de 'content.stats.attributes.current'
+      let currentAttributes = salamander.content.stats.attributes.current;
+
+      /// Vida
+      currentAttributes.health = 24;
+    }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.beings,
+    enumerable: true, writable: true
+  }
+} );
+
+/// Propriedades do protótipo
+GoldenSalamander.prototype = Object.create( m.Salamander.prototype, {
+  // Construtor
+  constructor: { value: GoldenSalamander }
+} );

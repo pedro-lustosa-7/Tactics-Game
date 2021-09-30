@@ -66,7 +66,7 @@ Object.defineProperties( Spirit, {
       let content = astralBeing.content;
 
       /// Título
-      content.title = 'Espírito';
+      content.title = m.displayTexts.getRace( 'spirit' );
 
       /// Imagem
       content.image = 'card-front-circle';

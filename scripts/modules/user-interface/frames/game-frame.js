@@ -233,9 +233,9 @@ Object.defineProperties( GameFrame, {
 
             // Remontagem das seções
             sourceCard instanceof m.Humanoid ? buildHumanoidData() :
-            sourceCard instanceof m.AstralBeing ? buildAstralBeingData() :
             sourceCard instanceof m.Equipment ? buildEquipmentData() :
-            sourceCard instanceof m.Magic ? buildMagicData() : null;
+            sourceCard instanceof m.Magic ? buildMagicData() :
+            sourceCard.isToken ? buildTokenData() : null;
 
             // Posicionamento das novas seções
             positionBodyComponents( [ displayCard.info.cardData ] );
@@ -327,10 +327,10 @@ Object.defineProperties( GameFrame, {
             buildHumanoidStats();
           }
 
-          // Para entes astrais
-          else if( sourceCard instanceof m.AstralBeing ) {
+          // Para fichas de criaturas
+          else if( sourceCard.isToken ) {
             // Dados gerais da carta
-            buildAstralBeingData();
+            buildTokenData();
           }
         }
 
@@ -586,8 +586,8 @@ Object.defineProperties( GameFrame, {
           cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
         }
 
-        // Monta seções de dados para entes astrais
-        function buildAstralBeingData() {
+        // Monta seções de dados para fichas de criaturas
+        function buildTokenData() {
           // Identificadores
           var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
               [ cardAttributes, cardEffectivity ] = [ cardStats.attributes, cardStats.effectivity ],
