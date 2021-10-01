@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheTruce, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Deixemos de lado nossas armas e tratemos nossas feridas, para assim voltarmos à guerra com o corpo e a mente descansados.';
+      content.epigraph = 'Na paz encontramos tempo para planejar novas operações de guerra.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

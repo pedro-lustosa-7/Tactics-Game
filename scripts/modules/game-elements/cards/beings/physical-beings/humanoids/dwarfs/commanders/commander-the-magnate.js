@@ -72,9 +72,9 @@ Object.defineProperties( CommanderTheMagnate, {
 
       /// Epígrafe
       content.epigraph =
-        'O ditado é que o Magnata foi um dos primeiros a intercambiar relações comerciais entre a superfície e o subterrâneo, e disso fez sua fortuna. ' +
+        'O ditado é que o Magnata foi um dos primeiros a impulsionar relações comerciais entre a superfície e o subterrâneo, e disso fez sua fortuna. ' +
         'Poucos conhecem seu nome, mas ainda menos conhecem outro referido como magnata.\n\n' +
-        'Afamado como o anão mais rico que já existiu, o Magnata compra exércitos de mercenários por capricho, e pode empreender guerras quando e onde lhe aprazer.';
+        'Afamado como o anão mais rico que já existiu, o Magnata financia guerras por capricho, e pode contratar levas de mercenários ao estalar dos dedos.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

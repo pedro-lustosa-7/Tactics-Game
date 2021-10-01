@@ -129,7 +129,7 @@ Object.defineProperties( DwarfMaceman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Claveiros de sociedades anãs costumam formar um pelotão especial de ordem civil, sendo acionados mormente para conter meliantes que estejam trajando armaduras.';
+      content.epigraph = 'Claveiros de sociedades anãs costumam formar um pelotão especial de ordem civil, sendo acionados mormente para conter infratores que trajem armaduras.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;
