@@ -50,7 +50,7 @@ Convocações
       Anjos:
         No combate, as ações de anjos são:
           1. Expulsar:
-            1.1 Remove 1 demônio.
+            1.1 Remove 1 demônio ou 1 salamandra anilada.
           2. Dissipar:
             2.1 Afasta 1 magia negativa.
           3. Amparar:
@@ -140,10 +140,9 @@ Convocações
       Salamandras Douradas:
         1. Para sua opção de conjuração estar habilitada, o vothê precisa que:
           1.1 A magia "Animação Pirótica" esteja em uso.
-          1.2 O vothê também seja um powthê.
-          1.3 O vothê não seja o convocante de nenhuma salamandra anilada ainda ativa.
-        2. Cada vothê pode manter no campo 1 salamandra dourada a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de conjuração é desabilitada.
-        3. Toda salamandra dourada inicia seus atributos com:
+          1.2 Seu nível em Voth seja de no mínimo 2.
+          1.3 Ele também seja um powthê.
+        2. Toda salamandra dourada inicia seus atributos com:
           3.1 Vida em 24.
           3.2 Iniciativa em 5.
           3.3 Agilidade igual ao dobro do nível em Powth do convocante.
@@ -151,12 +150,12 @@ Convocações
         1. Para sua opção de conjuração estar habilitada, o vothê precisa que:
           1.1 A magia "Animação Pirótica" esteja em uso.
           1.2 Sua polaridade em Voth seja negativa.
-          1.3 Seu nível em Voth seja de no mínimo 3.
-          1.4 O vothê também seja um powthê.
-          1.5 O vothê não seja o convocante de nenhuma salamandra dourada ainda ativa.
-        2. Cada vothê pode manter no campo apenas 1 salamandra anilada.
-        3. Toda salamandra anilada inicia seus atributos com:
-          3.1 Vida em 32.
-          3.2 Iniciativa em 5.
-          3.3 Agilidade igual ao dobro do nível em Powth do convocante.
-          3.4 Resistência contra mana igual a 1.
+          1.3 Seu nível em Voth seja de no mínimo 2.
+          1.4 Ele também seja um powthê.
+        2. Toda salamandra anilada inicia seus atributos com:
+          2.1 Vida em 32.
+          2.2 Iniciativa em 5.
+          2.3 Agilidade igual ao dobro do nível em Powth do convocante.
+          2.4 Resistência contra mana igual a 1.
+
+      Cada vothê pode manter no campo 1 salamandra – quer dourada, quer anilada – a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de conjuração é desabilitada.

@@ -87,7 +87,7 @@ Object.defineProperties( boardScreen, {
         new m.MagicPhysicalTakeover,
         new m.MagicCelestialAppeal,
         new m.MagicAbyssalEvocation,
-        new m.MagicWeave
+        new m.MagicPyroticAnimation
       );
 
       //// Coadjuvante

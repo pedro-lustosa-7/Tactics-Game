@@ -1,0 +1,82 @@
+// Módulos
+import * as m from '../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const MagicBurn = function ( config ) {
+  // Iniciação de propriedades
+  MagicBurn.init( this );
+
+  // Superconstrutor
+  m.Metoth.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( MagicBurn, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( magic ) {
+      // Chama 'init' ascendente
+      m.Metoth.init( magic );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicBurn );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      magic.name = 'magic-burn';
+
+      // Atribuição de propriedades de 'content'
+      let content = magic.content;
+
+      /// Título
+      content.title = 'Queimar';
+
+      /// Imagem
+      content.image = 'card-front-circle';
+
+      /// Epígrafe
+      content.epigraph = 'Embora alguns canalizadores consigam usar o mana bruto como complemento direto do lapidado, esse é um processo que os desgastaria fatalmente se repetido com frequência.';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Vinculamento
+      typeset.attachability = m.Magic;
+
+      /// Raridade
+      typeset.rarity = 'rare';
+
+      /// Duração
+      typeset.duration = 'immediate';
+
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = content.stats.current;
+
+      /// Alcance
+      currentStats.range = 'G2';
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Alvo deve ser uma magia tua livre ou de dono, com custo de mana, e de uma senda que não Metoth para qual dono ainda tenha mana.\n\n' +
+        'Ao definir o custo de mana para canalização de alvo, dono pode adicionar a ele seu mana de Metoth caso o mana da senda de alvo acabe.\n\n' +
+        'Após a conversão desse mana em potência, esta magia é findada.';
+    }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
+  }
+} );
+
+/// Propriedades do protótipo
+MagicBurn.prototype = Object.create( m.Metoth.prototype, {
+  // Construtor
+  constructor: { value: MagicBurn }
+} );
