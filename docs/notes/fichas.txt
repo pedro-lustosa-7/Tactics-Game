@@ -107,7 +107,7 @@ Convocações
           3.4 Vontade em 0.
 
   Constructos:
-    Todos os constructos são imunes a todos os danos, exceto de mana.
+    Todos os constructos são imunes a danos de éter e de choque.
 
     Atributos:
       Constructos têm 3 atributos:
@@ -136,6 +136,14 @@ Convocações
 
         Após uma salamandra se tornar incontrolável, não é possível recuperar o controle sobre ela.
 
+      Golens:
+        No combate, golens têm 3 ações:
+          1. Engajar: Como "engajar" de outros entes.
+          2. Desengajar: Como "desengajar" de outros entes.
+          3. Atacar: Através da forma de ataque 'Bater'.
+            3.1 Bater:
+              3.1 Um ataque de até 5 pontos e 10 pontos de dano de concussão.
+
     Modo de Convocação:
       Salamandras Douradas:
         1. Para sua opção de conjuração estar habilitada, o vothê precisa que:
@@ -146,6 +154,8 @@ Convocações
           3.1 Vida em 24.
           3.2 Iniciativa em 5.
           3.3 Agilidade igual ao dobro do nível em Powth do convocante.
+          3.4 Imunidade a todos os danos, à exceção do de mana.
+
       Salamandras Aniladas:
         1. Para sua opção de conjuração estar habilitada, o vothê precisa que:
           1.1 A magia "Animação Pirótica" esteja em uso.
@@ -156,6 +166,16 @@ Convocações
           2.1 Vida em 32.
           2.2 Iniciativa em 5.
           2.3 Agilidade igual ao dobro do nível em Powth do convocante.
-          2.4 Resistência contra mana igual a 1.
+          2.4 Resistência contra mana igual a 1, e imunidade aos demais danos.
 
       Cada vothê pode manter no campo 1 salamandra – quer dourada, quer anilada – a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de conjuração é desabilitada.
+
+      Golens:
+        1. Golens são convocáveis por qualquer ente, através do efeito da relíquia "Bigorna da Criação". Para serem convocados, é preciso que o dono dessa relíquia a use, de modo a na remobilização ele:
+          1.1 Findar 1 ente ativo em sua grade.
+          1.2 Colocar na casa do ente findado uma ficha de golem.
+        2. Todo golem inicia seus atributos com:
+          2.1 Vida em 60.
+          2.2 Iniciativa em 6.
+          2.3 Agilidade em 2.
+          2.4 Resistência contra fogo de 5, contra concussão de 8, contra corte de 15, e imunidade a danos perfurantes.

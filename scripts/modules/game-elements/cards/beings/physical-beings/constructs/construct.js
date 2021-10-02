@@ -9,7 +9,7 @@ export const Construct = function ( config ) {
   var { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ 'salamander' ].includes( typeset.race ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 'salamander', 'golem' ].includes( typeset.race ) );
 
   // Superconstrutor
   m.PhysicalBeing.call( this, config );

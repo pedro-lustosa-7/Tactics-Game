@@ -163,6 +163,7 @@ export { Construct } from './modules/game-elements/cards/beings/physical-beings/
 export { Salamander } from './modules/game-elements/cards/beings/physical-beings/constructs/salamanders/salamander.js';
 export { GoldenSalamander } from './modules/game-elements/cards/beings/physical-beings/constructs/salamanders/golden-salamanders/golden-salamander.js';
 export { IndigoSalamander } from './modules/game-elements/cards/beings/physical-beings/constructs/salamanders/indigo-salamanders/indigo-salamander.js';
+export { Golem } from './modules/game-elements/cards/beings/physical-beings/constructs/golems/golem.js';
 
 ////// Entes Astrais
 export { AstralBeing } from './modules/game-elements/cards/beings/astral-beings/astral-being.js';

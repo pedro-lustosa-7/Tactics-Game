@@ -195,6 +195,8 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Ogros' : 'Ogro';
         case 'salamander':
           return config?.plural ? 'Salamandras' : 'Salamandra';
+        case 'golem':
+          return config?.plural ? 'Golens' : 'Golem';
         case 'tulpa':
           return config?.plural ? 'Tulpas' : 'Tulpa';
         case 'spirit':

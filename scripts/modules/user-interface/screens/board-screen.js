@@ -191,6 +191,7 @@ Object.defineProperties( boardScreen, {
       window.tulpa = new m.Tulpa( { summoner: window.negativeSummoner } );
       window.goldenSalamander = new m.GoldenSalamander( { summoner: window.negativeSummoner } );
       window.indigoSalamander = new m.IndigoSalamander( { summoner: window.negativeSummoner } );
+      window.golem = new m.Golem( { caller: window.negativeSummoner } );
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );
