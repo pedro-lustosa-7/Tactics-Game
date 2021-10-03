@@ -491,8 +491,8 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
-  // Para ataques
-  getAttack: {
+  // Para manobras
+  getManeuver: {
     value: function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
@@ -504,21 +504,12 @@ Object.defineProperties( displayTexts, {
           return 'Cortar';
         case 'thrust':
           return 'Perfurar';
-        case 'throw':
-          return 'Arremessar';
         case 'shoot':
           return 'Disparar';
-        default:
-          return defaultFallback;
-      }
-    },
-    enumerable: true
-  },
-  // Para defesas
-  getDefense: {
-    value: function ( string ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
+        case 'throw':
+          return 'Arremessar';
+        case 'burn':
+          return 'Incendiar';
         case 'dodge':
           return 'Esquivar';
         case 'block':

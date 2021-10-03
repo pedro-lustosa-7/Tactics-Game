@@ -102,7 +102,8 @@ Object.defineProperties( assets.images, {
         modifier: 'dummy-icon',
         penetration: 'dummy-icon',
         recovery: 'dummy-icon',
-        range: 'dummy-icon'
+        range: 'dummy-icon',
+        conductivity: 'dummy-icon'
       },
       // De atributos
       attributes: {
