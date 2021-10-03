@@ -55,6 +55,20 @@ Object.defineProperties( GoldenSalamander, {
 
       /// Vida
       currentAttributes.health = 24;
+
+      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
+      let currentNaturalEffectivity = content.stats.effectivity.natural.current;
+
+      /// Ataques
+      currentNaturalEffectivity.attacks.push( {
+        name: 'burn',
+        modifier: 0,
+        damage: {
+          fire: 6
+        },
+        recovery: 4,
+        range: 'M0'
+      } );
     }
   },
   // Ordem inicial das variações desta carta na grade

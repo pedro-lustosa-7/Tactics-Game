@@ -81,8 +81,8 @@ Object.defineProperties( MagicAbyssalEvocation, {
 
       /// Descrição
       effects.description =
-        'Em remobilizações, teus canalizadores com ao menos 2 níveis negativos em Voth ganham a opção "demônio" na ação "conjurar".\n\n' +
-        'Essa opção se torna desabilitada a um canalizador enquanto ele for o convocante de 1 demônio ativo por 2 níveis de Voth.';
+        'Dono deve ter polaridade negativa em Voth.\n\n' +
+        'Em remobilizações, teus canalizadores com ao menos 2 níveis negativos em Voth ganham a opção "demônio" na ação "conjurar", que é desabilitada a um canalizador enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -87,6 +87,27 @@ Object.defineProperties( Golem, {
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
       let currentNaturalEffectivity = content.stats.effectivity.natural.current;
 
+      /// Ataques
+      currentNaturalEffectivity.attacks.push( {
+        name: 'bash',
+        modifier: 0,
+        damage: {
+          concussion: 10
+        },
+        recovery: 3,
+        range: 'M3'
+      } );
+
+      /// Defesas
+      currentNaturalEffectivity.defenses.push( {
+        name: 'dodge',
+        modifier: 0,
+        recovery: 3
+      } );
+
+      /// Condutividade
+      currentNaturalEffectivity.conductivity = 1;
+
       /// Resistências
       Object.assign( currentNaturalEffectivity.resistances, {
         // Físicas

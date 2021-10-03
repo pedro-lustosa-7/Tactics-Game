@@ -1,0 +1,94 @@
+// Módulos
+import * as m from '../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const MagicDeathCommunion = function ( config ) {
+  // Iniciação de propriedades
+  MagicDeathCommunion.init( this );
+
+  // Superconstrutor
+  m.Voth.call( this, config );
+}
+
+/// Propriedades do construtor
+Object.defineProperties( MagicDeathCommunion, {
+  // Iniciação de propriedades
+  init: {
+    value: function ( magic ) {
+      // Chama 'init' ascendente
+      m.Voth.init( magic );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicDeathCommunion );
+
+      // Atribuição de propriedades iniciais
+
+      /// Nome
+      magic.name = 'magic-death-communion';
+
+      // Atribuição de propriedades de 'content'
+      let content = magic.content;
+
+      /// Título
+      content.title = 'Comunhão Mortuária';
+
+      /// Imagem
+      content.image = 'card-front-circle';
+
+      /// Epígrafe
+      content.epigraph = '?';
+
+      // Atribuição de propriedades de 'content.typeset'
+      let typeset = content.typeset;
+
+      /// Raridade
+      typeset.rarity = 'uncommon';
+
+      /// Duração
+      typeset.duration = 'permanent';
+
+      // Atribuição de propriedades de 'content.stats.current'
+      let currentStats = content.stats.current;
+
+      /// Alcance
+      currentStats.range = 'G0';
+
+      // Atribuição de propriedades de 'content.stats.current.flowCost'
+      let currentFlowCost = currentStats.flowCost;
+
+      /// Custo de fluxo para canalização
+      currentFlowCost.toChannel = 4;
+
+      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+
+      /// Custo de mana mínimo para canalização
+      currentManaCostToChannel.min = 10;
+
+      /// Custo de mana máximo para canalização
+      currentManaCostToChannel.max = 10;
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Dono deve ter ao menos 1 nível em Enoth.\n\n' +
+        'Em pré-combates, por ente de baralho teu afastado, ocupas uma zona de engajamento – nova ou não – com 1 ficha de zumbi vezes metade – arredondada para cima – do nível em Enoth de dono.\n\n' +
+        'Essas fichas, de controle automático, miram entes do oponente com "atacar", ou com "engajar", ou aguardam, nessa preferência.';
+    }
+  },
+  // Ordem inicial das variações desta carta na grade
+  gridOrder: {
+    value: ++m.data.cardsAmount.magics,
+    enumerable: true, writable: true
+  }
+} );
+
+/// Propriedades do protótipo
+MagicDeathCommunion.prototype = Object.create( m.Voth.prototype, {
+  // Construtor
+  constructor: { value: MagicDeathCommunion }
+} );

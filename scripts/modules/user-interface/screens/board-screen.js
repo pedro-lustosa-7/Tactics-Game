@@ -85,8 +85,10 @@ Object.defineProperties( boardScreen, {
         new m.MagicAkashicBorrowing,
         new m.MagicCosmoenergy,
         new m.MagicPhysicalTakeover,
+        new m.MagicNatureCall,
         new m.MagicCelestialAppeal,
         new m.MagicAbyssalEvocation,
+        new m.MagicDeathCommunion,
         new m.MagicPyroticAnimation
       );
 
@@ -182,7 +184,7 @@ Object.defineProperties( boardScreen, {
       window.evenPool = evenPool;
 
 
-      window.positiveSummoner = new m.HumanTheurgist( { level: 3, deck: oddDeck } );
+      window.positiveSummoner = new m.GnomeTheurgist( { level: 2, deck: oddDeck } );
       window.negativeSummoner = new m.HumanWarlock( { level: 4, deck: oddDeck } );
 
       window.angel = new m.Angel( { summoner: window.positiveSummoner } );

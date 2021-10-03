@@ -60,6 +60,17 @@ Object.defineProperties( IndigoSalamander, {
       // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
       let currentNaturalEffectivity = content.stats.effectivity.natural.current;
 
+      /// Ataques
+      currentNaturalEffectivity.attacks.push( {
+        name: 'burn',
+        modifier: 0,
+        damage: {
+          fire: 10
+        },
+        recovery: 4,
+        range: 'M0'
+      } );
+
       /// Resistências
       Object.assign( currentNaturalEffectivity.resistances, {
         // Elementais

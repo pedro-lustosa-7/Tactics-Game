@@ -369,8 +369,10 @@ export { MagicAstralProjection } from './modules/game-elements/cards/magics/voth
 export { MagicAkashicBorrowing } from './modules/game-elements/cards/magics/voth/spells/magic-akashic-borrowing.js';
 export { MagicCosmoenergy } from './modules/game-elements/cards/magics/voth/spells/magic-cosmoenergy.js';
 export { MagicPhysicalTakeover } from './modules/game-elements/cards/magics/voth/spells/magic-physical-takeover.js';
+export { MagicNatureCall } from './modules/game-elements/cards/magics/voth/spells/magic-nature-call.js';
 export { MagicCelestialAppeal } from './modules/game-elements/cards/magics/voth/spells/magic-celestial-appeal.js';
 export { MagicAbyssalEvocation } from './modules/game-elements/cards/magics/voth/spells/magic-abyssal-evocation.js';
+export { MagicDeathCommunion } from './modules/game-elements/cards/magics/voth/spells/magic-death-communion.js';
 export { MagicPyroticAnimation } from './modules/game-elements/cards/magics/voth/spells/magic-pyrotic-animation.js';
 
 ////// Faoth
