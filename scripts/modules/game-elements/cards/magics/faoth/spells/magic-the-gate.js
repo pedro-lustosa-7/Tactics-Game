@@ -38,7 +38,7 @@ Object.defineProperties( MagicTheGate, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Só encontrou aberto o portão quem lá chegou primeiro.';
+      content.epigraph = 'Só encontra aberto o portão quem lá chega primeiro.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

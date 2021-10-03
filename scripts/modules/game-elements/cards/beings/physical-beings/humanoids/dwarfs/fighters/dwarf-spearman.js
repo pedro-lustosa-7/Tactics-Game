@@ -121,7 +121,7 @@ Object.defineProperties( DwarfSpearman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Guerras entre clãs anões comumente são eventos organizados, e entre fileiras de piqueiros. Os que abandonam sua formação são punidos com rigor, mas, após certo número de baixas, esperam-se rendições.';
+      content.epigraph = 'Anões guerreiam entre si comumente via batalhas programadas de fileiras de piqueiros. Quem abandona sua formação é punido com rigor, mas, após certo número de baixas, rendições são permitidas.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;
