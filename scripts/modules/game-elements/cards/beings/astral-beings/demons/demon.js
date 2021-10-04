@@ -90,11 +90,11 @@ Object.defineProperties( Demon, {
       /// Poder
       currentAttributes.power = 5;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = content.stats.effectivity.natural.current;
+      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+      let currentResistances = content.stats.effectivity.resistances.current;
 
       /// Resistências
-      Object.assign( currentNaturalEffectivity.resistances, {
+      Object.assign( currentResistances, {
         // Elementais
         mana: 1,
         // Astrais

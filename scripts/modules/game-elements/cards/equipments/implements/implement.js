@@ -6,7 +6,7 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const Implement = function ( config ) {
   // Identificadores
-  var [ content, typeset ] = [ this.content, this.content.typeset ],
+  var { content, content: { typeset } } = this,
       sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
   // Validação
@@ -56,8 +56,8 @@ Object.defineProperties( Implement, {
         // Colocação do equipamento em mãos do vinculante, se aplicável
         if( wielding != 'no-handed' ) {
           // Identificadores
-          let attacherEffectivity = this.attacher.content.stats.effectivity,
-              rank = !attacherEffectivity.primary.source && attacherEffectivity.secondary.source ? 'primary' : 'secondary';
+          let attacherManeuvers = this.attacher.content.stats.effectivity.maneuvers,
+              rank = !attacherManeuvers.primary.source && attacherManeuvers.secondary.source ? 'primary' : 'secondary';
 
           // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
           if( !attacher.hands.put( this, rank ) ) return false;

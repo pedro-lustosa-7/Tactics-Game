@@ -6,7 +6,7 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const Garment = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
+  var { content, content: { typeset }, content: { stats } } = this,
       sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
   // Validação
@@ -53,7 +53,7 @@ Object.defineProperties( Garment, {
       /// Usa traje
       garment.use = function () {
         // Identificadores
-        var [ attacher, attacherGarments ] = [ this.attacher, this.attacher.garments ],
+        var [ attacher, attacherGarments, attacherEffectivity ] = [ this.attacher, this.attacher.garments, this.attacher.content.stats.effectivity ],
             [ garmentWeight, garmentEffectivity ] = [ this.content.typeset.weight, this.content.stats.effectivity.current ];
 
         // Validação
@@ -83,9 +83,18 @@ Object.defineProperties( Garment, {
         // Reajusta posição de traje já em alvo para que ele não seja sobrescrito pelo novo
         if( rank == 'primary' && attacherGarments.primary.source ) attacherGarments.secondary = attacherGarments.primary;
 
-        // Vincula traje a trajes usados por vinculante
+        // Adiciona efetividade do traje aos trajes do vinculante
         attacherGarments[ rank ] = Object.assign( {}, garmentEffectivity );
+
+        // Captura traje, na categoria alvo
         attacherGarments[ rank ].source = this;
+
+        // Atualiza condutividade atual de seu vinculante
+        attacherEffectivity.conductivity.current = attacherGarments.primary.conductivity;
+
+        // Atualiza resistências atuais de seu vinculante
+        for( let resistance in garmentEffectivity.resistances )
+          attacherEffectivity.resistances.current[ resistance ] += garmentEffectivity.resistances[ resistance ];
 
         // Identifica que equipamento está sendo usado
         this.isInUse = true;
@@ -100,7 +109,8 @@ Object.defineProperties( Garment, {
       /// Desusa traje
       garment.disuse = function() {
         // Identificadores
-        var [ attacher, attacherGarments ] = [ this.attacher, this.attacher.garments ],
+        var [ attacher, attacherGarments, attacherEffectivity ] = [ this.attacher, this.attacher.garments, this.attacher.content.stats.effectivity ],
+            garmentEffectivity = this.content.stats.effectivity.current,
             rank = Object.keys( attacherGarments ).find( rank => attacherGarments[ rank ].source == this );
 
         // Validação
@@ -121,6 +131,13 @@ Object.defineProperties( Garment, {
           case 'secondary':
             attacherGarments.secondary = {};
         }
+
+        // Atualiza condutividade atual de seu vinculante
+        attacherEffectivity.conductivity.current = attacherGarments.primary.conductivity ?? attacherEffectivity.conductivity.base;
+
+        // Atualiza resistências atuais de seu vinculante
+        for( let resistance in garmentEffectivity.resistances )
+          attacherEffectivity.resistances.current[ resistance ] -= garmentEffectivity.resistances[ resistance ];
 
         // Identifica que equipamento não está mais sendo usado
         this.isInUse = false;

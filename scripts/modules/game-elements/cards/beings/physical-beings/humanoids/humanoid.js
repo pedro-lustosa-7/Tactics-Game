@@ -6,7 +6,8 @@ import * as m from '../../../../../../modules.js';
 /// Base do módulo
 export const Humanoid = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
+  var { content, content: { typeset }, content: { stats } } = this,
+      { attributes } = stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -198,7 +199,7 @@ Object.defineProperties( Humanoid, {
       /// Coloca equipamento em mãos
       hands.put = function ( equipment, rank ) {
         // Identificadores
-        var [ humanoidEffectivity, equipmentEffectivity ] = [ humanoid.content.stats.effectivity, equipment.content.stats.effectivity?.current ],
+        var [ humanoidManeuvers, equipmentEffectivity ] = [ humanoid.content.stats.effectivity.maneuvers, equipment.content.stats.effectivity?.current ],
             wielding = equipment.content.typeset.wielding,
             wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
 
@@ -210,34 +211,38 @@ Object.defineProperties( Humanoid, {
         }
 
         // Não coloca equipamento em mãos caso ele já esteja lá
-        if( [ humanoidEffectivity.primary.source, humanoidEffectivity.secondary.source ].includes( equipment ) ) return false;
+        if( [ humanoidManeuvers.primary.source, humanoidManeuvers.secondary.source ].includes( equipment ) ) return false;
 
-        // Libera mãos para uso do equipamento
-        humanoidEffectivity[ rank ].source?.disuse();
-        if( this.available - wieldingModifier < 0 ) humanoidEffectivity.primary.source.disuse();
+        // Libera mão da categoria alvo
+        humanoidManeuvers[ rank ].source?.disuse();
+
+        // Libera mão da categoria primária, caso mãos livres atuais ainda não sejam suficientes para colocar em mãos equipamento alvo
+        if( this.available - wieldingModifier < 0 ) humanoidManeuvers.primary.source.disuse();
 
         // Ajustes para armas
         if( equipment instanceof m.Weapon ) {
-          // Reajusta efetividade alvo para primária caso não exista nenhum equipamento lá
-          if( !humanoidEffectivity.primary.source ) rank = 'primary';
+          // Reajusta manobras alvo para primária caso não exista nenhum equipamento lá
+          if( !humanoidManeuvers.primary.source ) rank = 'primary';
 
           // Reajusta posição de arma ainda usada por humanoide para que ela não seja sobrescrita pela nova
-          if( rank == 'primary' && humanoidEffectivity.primary.source ) humanoidEffectivity.secondary = humanoidEffectivity.primary;
+          if( rank == 'primary' && humanoidManeuvers.primary.source ) humanoidManeuvers.secondary = humanoidManeuvers.primary;
         }
 
-        // Adiciona equipamento à efetividade de humanoide
-        humanoidEffectivity[ rank ] = Object.assign( {}, equipmentEffectivity ?? {} );
-        humanoidEffectivity[ rank ].source = equipment;
+        // Adiciona efetividade do equipamento às manobras de humanoide
+        humanoidManeuvers[ rank ] = Object.assign( {}, equipmentEffectivity ?? {} );
 
-        // Ajuste da efetividade natural de humanoide
+        // Captura equipamento, na categoria alvo
+        humanoidManeuvers[ rank ].source = equipment;
 
-        /// Para armas, define-a como sua secundária, caso esta não exista
-        if( equipment instanceof m.Weapon && !humanoidEffectivity.secondary.source )
-          humanoidEffectivity.secondary = Object.assign( {}, humanoidEffectivity.natural.current )
+        // Ajuste das manobras naturais de humanoide
 
-        /// Para apetrechos, define-a como sua primária, caso esta não exista
-        else if( equipment instanceof m.Implement && !humanoidEffectivity.primary.source )
-          humanoidEffectivity.primary = Object.assign( {}, humanoidEffectivity.natural.current );
+        /// Para armas, define-as como manobras secundárias, caso estas não existam
+        if( equipment instanceof m.Weapon && !humanoidManeuvers.secondary.source )
+          humanoidManeuvers.secondary = Object.assign( {}, humanoidManeuvers.natural.current )
+
+        /// Para apetrechos, define-as como manobras primárias, caso estas não existam
+        else if( equipment instanceof m.Implement && !humanoidManeuvers.primary.source )
+          humanoidManeuvers.primary = Object.assign( {}, humanoidManeuvers.natural.current );
 
         // Atualiza mãos disponíveis de humanoide
         this.available -= wieldingModifier;
@@ -249,26 +254,26 @@ Object.defineProperties( Humanoid, {
       /// Remove equipamento de mãos
       hands.release = function ( equipment ) {
         // Identificadores
-        var effectivity = humanoid.content.stats.effectivity,
+        var maneuvers = humanoid.content.stats.effectivity.maneuvers,
             wielding = equipment.content.typeset.wielding,
             wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
-            rank = Object.keys( effectivity ).find( rank => effectivity[ rank ].source == equipment );
+            rank = Object.keys( maneuvers ).find( rank => maneuvers[ rank ].source == equipment );
 
         // Validação
         if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
 
-        // Remove equipamento de efetividade de humanoide, ou encerra função caso ele não esteja em uso
+        // Remove equipamento de manobras de humanoide, ou encerra função caso ele não esteja em uso
         switch( rank ) {
           case 'primary':
-            if( effectivity.secondary.source?.content.typeset.equipage == 'implement' ) {
-              effectivity.primary = Object.assign( {}, effectivity.natural.current );
+            if( maneuvers.secondary.source?.content.typeset.equipage == 'implement' ) {
+              maneuvers.primary = Object.assign( {}, maneuvers.natural.current );
             } else {
-              effectivity.primary = effectivity.secondary;
-              effectivity.secondary = effectivity.primary.source ? Object.assign( {}, effectivity.natural.current ) : {};
+              maneuvers.primary = maneuvers.secondary;
+              maneuvers.secondary = maneuvers.primary.source ? Object.assign( {}, maneuvers.natural.current ) : {};
             }
             break;
           case 'secondary':
-            effectivity.secondary = effectivity.primary.source ? Object.assign( {}, effectivity.natural.current ) : {};
+            maneuvers.secondary = maneuvers.primary.source ? Object.assign( {}, maneuvers.natural.current ) : {};
             break;
           default:
             return false;
@@ -350,11 +355,11 @@ Object.defineProperties( Humanoid, {
       /// Habilidade de luta
       combativeness.fighting = {};
 
-      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = humanoid.content.stats.effectivity.natural.current;
+      // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
+      let conductivity = humanoid.content.stats.effectivity.conductivity;
 
-      /// Condutividade
-      currentNaturalEffectivity.conductivity = 1;
+      /// Atual
+      conductivity.current = 1;
     }
   }
 } );

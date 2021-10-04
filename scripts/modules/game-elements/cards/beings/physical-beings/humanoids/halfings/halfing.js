@@ -6,7 +6,8 @@ import * as m from '../../../../../../../modules.js';
 /// Base do módulo
 export const Halfing = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
+  var { content, content: { typeset }, content: { stats } } = this,
+      { attributes } = stats;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -89,11 +90,11 @@ Object.defineProperties( Halfing, {
       /// Vontade
       currentAttributes.will = 4;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = halfing.content.stats.effectivity.natural.current;
+      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+      let currentNaturalManeuvers = halfing.content.stats.effectivity.maneuvers.natural.current;
 
       /// Ataques
-      currentNaturalEffectivity.attacks.push( {
+      currentNaturalManeuvers.attacks.push( {
         name: 'unarmed',
         modifier: 0,
         damage: {
@@ -104,7 +105,7 @@ Object.defineProperties( Halfing, {
       } );
 
       /// Defesas
-      currentNaturalEffectivity.defenses.push( {
+      currentNaturalManeuvers.defenses.push( {
         name: 'dodge',
         modifier: 0,
         recovery: 3

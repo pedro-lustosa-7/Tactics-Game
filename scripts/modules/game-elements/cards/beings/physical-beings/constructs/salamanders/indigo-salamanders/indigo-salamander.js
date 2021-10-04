@@ -52,16 +52,16 @@ Object.defineProperties( IndigoSalamander, {
       content.epigraph = 'Um fogo imbuído com perversidade emite mais calor, mas se torna mais bravio. Alcunhado de fogo maldito, fortalece-se ante a agonia de quem consome, e é embevecido pela vontade de destruir.';
 
       // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = salamander.content.stats.attributes.current;
+      let currentAttributes = content.stats.attributes.current;
 
       /// Vida
       currentAttributes.health = 32;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = content.stats.effectivity.natural.current;
+      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+      let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
 
       /// Ataques
-      currentNaturalEffectivity.attacks.push( {
+      currentNaturalManeuvers.attacks.push( {
         name: 'burn',
         modifier: 0,
         damage: {
@@ -71,8 +71,11 @@ Object.defineProperties( IndigoSalamander, {
         range: 'M0'
       } );
 
+      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+      let currentResistances = content.stats.effectivity.resistances.current;
+
       /// Resistências
-      Object.assign( currentNaturalEffectivity.resistances, {
+      Object.assign( currentResistances, {
         // Elementais
         mana: 1
       } );

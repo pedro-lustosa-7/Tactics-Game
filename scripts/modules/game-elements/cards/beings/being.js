@@ -6,14 +6,14 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Being = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( ( !this.isSummoned && !this.isBounded ) || this.isToken );
     m.oAssert( typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
-    m.oAssert( stats.effectivity.natural.current.conductivity >= 0 && stats.effectivity.natural.current.conductivity <= 3 );
+    m.oAssert( stats.effectivity.conductivity.current >= 0 && stats.effectivity.conductivity.current <= 3 );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -37,11 +37,17 @@ export const Being = function ( config ) {
 
     // Efetividade
 
-    /// Primária
-    Object.assign( effectivity.primary, effectivity.natural.current );
+    /// Manobras primárias
+    Object.assign( effectivity.maneuvers.primary, effectivity.maneuvers.natural.current );
 
-    /// Natural
-    Object.oAssign( effectivity.natural.base, effectivity.natural.current );
+    /// Manobras originais
+    Object.oAssign( effectivity.maneuvers.natural.base, effectivity.maneuvers.natural.current );
+
+    /// Condutividade original
+    effectivity.conductivity.base = effectivity.conductivity.current;
+
+    /// Resistências originais
+    Object.oAssign( effectivity.resistances.base, effectivity.resistances.current );
   }
 
   /// Para comandantes, ordem da carta em grades
@@ -190,38 +196,44 @@ Object.defineProperties( Being, {
       // Atribuição de propriedades de 'content.stats.effectivity'
       let effectivity = being.content.stats.effectivity;
 
-      /// Primária
-      effectivity.primary = {};
-
-      /// Secundária
-      effectivity.secondary = {};
-
-      /// Natural
-      effectivity.natural = {};
-
-      // Atribuição de propriedades de 'content.stats.effectivity.natural'
-      let naturalEffectivity = effectivity.natural;
-
-      /// Original
-      naturalEffectivity.base = {};
-
-      /// Atual
-      naturalEffectivity.current = {};
-
-      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = naturalEffectivity.current;
-
-      /// Ataques
-      currentNaturalEffectivity.attacks = [];
-
-      /// Defesas
-      currentNaturalEffectivity.defenses = [];
+      /// Manobras
+      effectivity.maneuvers = {};
 
       /// Condutividade
-      currentNaturalEffectivity.conductivity = 0;
+      effectivity.conductivity = {};
 
       /// Resistências
-      currentNaturalEffectivity.resistances = {
+      effectivity.resistances = {};
+
+      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers'
+      let maneuvers = effectivity.maneuvers;
+
+      /// Primária
+      maneuvers.primary = {};
+
+      /// Secundária
+      maneuvers.secondary = {};
+
+      /// Natural
+      maneuvers.natural = {};
+
+      // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
+      let conductivity = effectivity.conductivity;
+
+      /// Original
+      conductivity.base = 0;
+
+      /// Atual
+      conductivity.current = 0;
+
+      // Atribuição de propriedades de 'content.stats.effectivity.resistances'
+      let resistances = effectivity.resistances;
+
+      /// Original
+      resistances.base = {};
+
+      /// Atual
+      resistances.current = {
         // Físicas
         concussion: 0, pierce: 0, slash: 0,
         // Elementais
@@ -229,6 +241,24 @@ Object.defineProperties( Being, {
         // Astrais
         ether: 0
       };
+
+      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural'
+      let naturalManeuvers = maneuvers.natural;
+
+      /// Original
+      naturalManeuvers.base = {};
+
+      /// Atual
+      naturalManeuvers.current = {};
+
+      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+      let currentNaturalManeuvers = naturalManeuvers.current;
+
+      /// Ataques
+      currentNaturalManeuvers.attacks = [];
+
+      /// Defesas
+      currentNaturalManeuvers.defenses = [];
     }
   }
 } );

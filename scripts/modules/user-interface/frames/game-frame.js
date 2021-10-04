@@ -307,7 +307,7 @@ Object.defineProperties( GameFrame, {
               targetComponent.sections.resistances = targetComponent.addChild( resistancesSection );
 
               // Adição da nova seção em seu arranjo de fileiras, se aplicável
-              if( targetComponent == displayCard.info.cardData ) cardDataRows.push( resistancesSection );
+              if( targetComponent == displayCard.info.cardData ) cardDataRows.splice( cardDataRows.length - 2, 0, resistancesSection );
             }
 
             // Posicionamento da nova seção
@@ -533,7 +533,7 @@ Object.defineProperties( GameFrame, {
 
                     // Retorna modificador da contagem de peso do equipamento
                     return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.title }\n`: '';
-                  }, '' )
+                  }, '' ).trimEnd()
               }
             } )
           );
@@ -638,12 +638,12 @@ Object.defineProperties( GameFrame, {
             let name = cardDataSections.attributes.names[i],
                 icon = cardDataSections.attributes.icons[i],
                 text = cardDataSections.attributes.texts[i],
-                baseStat = cardAttributes.base[ name ];
+                [ currentValue, baseValue ] = [ cardAttributes.current[ name ], cardAttributes.base[ name ] ];
 
             // Ajuste de cor do texto
-            if( text.text > baseStat ) text.tint = m.data.colors.green
+            if( currentValue > baseValue ) text.tint = m.data.colors.green
 
-            else if( text.text < baseStat ) text.tint = m.data.colors.red;
+            else if( currentValue < baseValue ) text.tint = m.data.colors.red;
 
             // Textos suspensos
 
@@ -651,7 +651,16 @@ Object.defineProperties( GameFrame, {
             icon.hoverText = m.displayTexts.getAttribute( name );
 
             /// Do texto alvo
-            text.hoverText = ![ baseStat.toString(), '∞' ].includes( text.text ) ? 'Base: ' + baseStat.toString() : '';
+            text.hoverText = ( function () {
+              // Para caso valor atual e base sejam iguais
+              if( currentValue == baseValue ) return '';
+
+              // Para caso valor base seja infinito
+              if( baseValue == Infinity ) return 'Base: ∞';
+
+              // Para os demais casos
+              return 'Base: ' + baseValue.toString();
+            } )();
           }
 
           // Resistências
@@ -1084,12 +1093,12 @@ Object.defineProperties( GameFrame, {
             let name = cardStatsSections.attributes.names[i],
                 icon = cardStatsSections.attributes.icons[i],
                 text = cardStatsSections.attributes.texts[i],
-                baseStat = cardAttributes.base[ name ];
+                [ currentValue, baseValue ] = [ cardAttributes.current[ name ], cardAttributes.base[ name ] ];
 
             // Ajuste de cor do texto
-            if( text.text > baseStat ) text.tint = m.data.colors.green
+            if( currentValue > baseValue ) text.tint = m.data.colors.green
 
-            else if( text.text < baseStat ) text.tint = m.data.colors.red;
+            else if( currentValue < baseValue ) text.tint = m.data.colors.red;
 
             // Textos suspensos
 
@@ -1097,7 +1106,16 @@ Object.defineProperties( GameFrame, {
             icon.hoverText = m.displayTexts.getAttribute( name );
 
             /// Do texto alvo
-            text.hoverText = ![ baseStat.toString(), '∞' ].includes( text.text ) ? 'Base: ' + baseStat.toString() : '';
+            text.hoverText = ( function () {
+              // Para caso valor atual e base sejam iguais
+              if( currentValue == baseValue ) return '';
+
+              // Para caso valor base seja infinito
+              if( baseValue == Infinity ) return 'Base: ∞';
+
+              // Para os demais casos
+              return 'Base: ' + baseValue.toString();
+            } )();
           }
 
           // Luta
@@ -1198,7 +1216,7 @@ Object.defineProperties( GameFrame, {
             weaponComponents: {
               // Itera por efetividade da carta
               for( let rank of [ 'primary', 'secondary' ] ) {
-                let [ component, source ] = [ {}, cardEffectivity[ rank ].source ],
+                let [ component, source ] = [ {}, cardEffectivity.maneuvers[ rank ].source ],
                     sourceRole = source?.content.typeset.role?.name;
 
                 // Filtra apetrechos
@@ -1273,6 +1291,41 @@ Object.defineProperties( GameFrame, {
               }
             }
 
+            // Adição da condutividade
+            conductivityComponent: {
+              // Identificadores
+              let cardConductivity = cardEffectivity.conductivity;
+
+              // Monta componente
+              buildMultiComponentSection( {
+                insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                components: { conductivity: cardConductivity.current },
+                componentsFilter: ( name ) => cardEffectivity[ name ].current || cardEffectivity[ name ].base,
+                iconsKey: 'stats',
+                textsCallback: ( name ) => cardEffectivity[ name ].current.toString()
+              } );
+
+              // Configura componente
+
+              /// Identificadores
+              let conductivityIndex = cardStatsSections.effectivity.names.indexOf( 'conductivity' ),
+                  conductivityIcon = cardStatsSections.effectivity.icons[ conductivityIndex ],
+                  conductivityText = cardStatsSections.effectivity.texts[ conductivityIndex ];
+
+              /// Ajuste de cor do texto
+              if( cardConductivity.current > cardConductivity.base ) conductivityText.tint = m.data.colors.green
+
+              else if( cardConductivity.current < cardConductivity.base ) conductivityText.tint = m.data.colors.red;
+
+              /// Textos suspensos
+
+              //// Do ícone
+              conductivityIcon.hoverText = m.displayTexts.getStat( 'conductivity' );
+
+              //// Do texto
+              conductivityText.hoverText = cardConductivity.current != cardConductivity.base ? 'Base: ' + cardConductivity.base.toString() : '';
+            }
+
             // Configurações pós-montagem
             function* configEffectivitySection() {
               for( let i = 0, source = yield; true; i++, source = yield ) {
@@ -1287,7 +1340,7 @@ Object.defineProperties( GameFrame, {
 
                 // Eventos
 
-                /// Exibição do conteúdo do ícone da efetividade
+                /// Exibição do conteúdo apontado pelo ícone
                 if( source ) icon.addListener( 'click', frame.content.init.bind( frame.content, source ) );
               }
             }
@@ -1426,9 +1479,9 @@ Object.defineProperties( GameFrame, {
           cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
             caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
             components: cardResistances,
-            componentsFilter: ( name ) => cardResistances[ name ] > 0,
+            componentsFilter: ( name ) => cardResistances[ name ],
             iconsKey: 'damages',
-            textsCallback: ( name ) => cardResistances[ name ].toString()
+            textsCallback: ( name ) => cardResistances[ name ] != Infinity ? cardResistances[ name ].toString() : '∞'
           } ) );
 
           /// Configurações pós-montagem
@@ -1436,12 +1489,12 @@ Object.defineProperties( GameFrame, {
             let name = cardStatsSections.resistances.names[i],
                 icon = cardStatsSections.resistances.icons[i],
                 text = cardStatsSections.resistances.texts[i],
-                baseStat = cardEffectivity.base.resistances[ name ];
+                [ currentValue, baseValue ] = [ cardResistances[ name ], cardEffectivity.base.resistances[ name ] ];
 
             // Ajuste de cor do texto
-            if( text.text > baseStat ) text.tint = m.data.colors.green
+            if( currentValue > baseValue ) text.tint = m.data.colors.green
 
-            else if( text.text < baseStat ) text.tint = m.data.colors.red;
+            else if( currentValue < baseValue ) text.tint = m.data.colors.red;
 
             // Textos suspensos
 
@@ -1449,7 +1502,16 @@ Object.defineProperties( GameFrame, {
             icon.hoverText = 'Contra ' + m.displayTexts.getDamage( name );
 
             /// Do texto alvo
-            text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
+            text.hoverText = ( function () {
+              // Para caso valor atual e base sejam iguais
+              if( currentValue == baseValue ) return '';
+
+              // Para caso valor base seja infinito
+              if( baseValue == Infinity ) return 'Base: ∞';
+
+              // Para os demais casos
+              return 'Base: ' + baseValue.toString();
+            } )();
           }
         }
 
@@ -1862,33 +1924,19 @@ Object.defineProperties( GameFrame, {
         function buildResistancesSection() {
           // Identificadores
           var resistancesSection,
-              [ cardEffectivity, cardGarments ] = [ sourceCard.content.stats.effectivity, sourceCard.garments ],
-              displayResistances = {},
-              resistancesArray = [
-                cardEffectivity.natural.current.resistances, cardGarments?.primary.resistances, cardGarments?.secondary.resistances
-              ].filter( resistances => resistances );
-
-          // Itera por fontes de resistências
-          for( let resistances of resistancesArray ) {
-            for( let resistance in resistances ) {
-              // Atribui ao objeto de resistências para renderização valor inicial de resistência alvo
-              displayResistances[ resistance ] ??= 0;
-
-              // Adiciona ao objeto de resistências para renderização valor de resistência alvo
-              displayResistances[ resistance ] += resistances[ resistance ];
-            }
-          }
+              cardResistances = sourceCard.content.stats.effectivity.resistances,
+              externalResistances = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Garment );
 
           // Encerra função caso o valor de todas as resistências para renderização seja 0
-          if( Object.values( displayResistances ).every( resistance => !resistance ) ) return null;
+          if( [ 'base', 'current' ].every( origin => Object.values( cardResistances[ origin ] ).every( resistance => !resistance ) ) ) return null;
 
           // Montagem da seção renderizável
           resistancesSection = buildMultiComponentSection( {
             caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
-            components: displayResistances,
-            componentsFilter: ( name ) => displayResistances[ name ],
+            components: cardResistances.current,
+            componentsFilter: ( name ) => cardResistances.current[ name ] || cardResistances.base[ name ],
             iconsKey: 'damages',
-            textsCallback: ( name ) => displayResistances[ name ] != Infinity ? displayResistances[ name ].toString() : '∞'
+            textsCallback: ( name ) => cardResistances.current[ name ] != Infinity ? cardResistances.current[ name ].toString() : '∞'
           } );
 
           // Configurações pós-montagem
@@ -1896,12 +1944,12 @@ Object.defineProperties( GameFrame, {
             let name = resistancesSection.names[i],
                 icon = resistancesSection.icons[i],
                 text = resistancesSection.texts[i],
-                baseStat = cardEffectivity.natural.base.resistances[ name ];
+                [ currentValue, baseValue ] = [ cardResistances.current[ name ], cardResistances.base[ name ] ];
 
             // Ajuste de cor do texto
-            if( text.text > baseStat ) text.tint = m.data.colors.green
+            if( currentValue > baseValue ) text.tint = m.data.colors.green
 
-            else if( text.text < baseStat ) text.tint = m.data.colors.red;
+            else if( currentValue < baseValue ) text.tint = m.data.colors.red;
 
             // Textos suspensos
 
@@ -1909,7 +1957,27 @@ Object.defineProperties( GameFrame, {
             icon.hoverText = 'Contra ' + m.displayTexts.getDamage( name );
 
             /// Do texto alvo
-            text.hoverText = ![ baseStat.toString(), '∞' ].includes( text.text ) ? 'Base: ' + baseStat.toString() : '';
+            text.hoverText = ( function () {
+              // Não exibe texto suspenso caso valor atual e base sejam iguais
+              if( currentValue == baseValue ) return '';
+
+              // Captura em um arranjo todas as fontes de resistência da carta alvo
+              let resistancesArray = [ [ 'Base', cardResistances.base[ name ] ] ].concat( externalResistances.map( function ( attachment ) {
+                    return [ attachment.content.title, attachment.content.stats.effectivity.current.resistances[ name ] ];
+                  } ) );
+
+              // Cria texto suspenso a partir das fontes de resistência
+              return resistancesArray.reduce( function ( accumulator, current ) {
+                // Filtra valores nulos
+                if( !current[1] ) return accumulator += '';
+
+                // Trata valores infinitos
+                if( current[1] == Infinity ) current[1] = '∞';
+
+                // Monta texto para valor alvo
+                return accumulator += `${ current[1] } de ${ current[0] }\n`;
+              }, '' ).trimEnd();
+            } )();
           }
 
           // Retorna seção de resistências
@@ -2110,7 +2178,16 @@ Object.defineProperties( GameFrame, {
             m.data.colors.white;
 
           // Atualiza texto suspenso do texto
-          attributeText.hoverText = ![ baseValue.toString(), '∞' ].includes( attributeText.text ) ? 'Base: ' + baseValue.toString() : '';
+          attributeText.hoverText = ( function () {
+            // Para caso valor atual e base sejam iguais
+            if( currentValue == baseValue ) return '';
+
+            // Para caso valor base seja infinito
+            if( baseValue == Infinity ) return 'Base: ∞';
+
+            // Para os demais casos
+            return 'Base: ' + baseValue.toString();
+          } )();
         }
 
         // Para mana

@@ -7,7 +7,7 @@ import * as m from '../../../modules.js';
 export const Card = function ( config ) {
   // Identificadores
   var deck = config?.deck,
-      [ content, typeset ] = [ this.content, this.content.typeset ];
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {

@@ -6,7 +6,7 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const Weapon = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {

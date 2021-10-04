@@ -51,16 +51,16 @@ Object.defineProperties( GoldenSalamander, {
       content.epigraph = 'O fogo mágico, quando imbuído com intento, comumente se afigura como uma salamandra agigantada. Suas chamas são domadas de modo a direcionarem para os inimigos de seu mestre o desejo de combustar.';
 
       // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = salamander.content.stats.attributes.current;
+      let currentAttributes = content.stats.attributes.current;
 
       /// Vida
       currentAttributes.health = 24;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = content.stats.effectivity.natural.current;
+      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+      let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
 
       /// Ataques
-      currentNaturalEffectivity.attacks.push( {
+      currentNaturalManeuvers.attacks.push( {
         name: 'burn',
         modifier: 0,
         damage: {

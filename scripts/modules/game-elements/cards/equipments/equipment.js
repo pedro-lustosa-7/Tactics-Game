@@ -6,7 +6,8 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Equipment = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { content, content: { typeset }, content: { stats } } = this,
+      { attributes, effectivity } = stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -48,8 +49,6 @@ export const Equipment = function ( config ) {
 
   //// Estatísticas
   stats: {
-    let [ attributes, effectivity ] = [ stats.attributes, stats.effectivity ];
-
     // Definição dos valores originais dos atributos
     attributes?.setBaseValues();
 
@@ -104,10 +103,10 @@ Object.defineProperties( Equipment, {
 
           // Ativa vinculados embutidos da carta
           for( let attachment of this.attachments.embedded ) attachment.activate( this );
-
-          // Sinaliza fim da mudança de atividade
-          m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
         }
+
+        // Sinaliza fim da mudança de atividade
+        m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
 
         // Usa carta, se estática
         if( this.content.typeset.usage == 'static' ) this.use()
@@ -120,7 +119,7 @@ Object.defineProperties( Equipment, {
           if( !attacher.hands.available ) break useWeapons;
           if( attacher.hands.available == 1 && this.content.typeset.wielding == 'two-handed' ) break useWeapons;
 
-          this.use( !attacher.content.stats.effectivity.primary.source ? 'primary' : 'secondary' );
+          this.use( !attacher.content.stats.effectivity.maneuvers.primary.source ? 'primary' : 'secondary' );
         }
 
         // Retorna carta

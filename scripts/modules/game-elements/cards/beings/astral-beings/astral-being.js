@@ -79,11 +79,11 @@ Object.defineProperties( AstralBeing, {
       /// Vontade
       currentAttributes.will = 0;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = content.stats.effectivity.natural.current;
+      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+      let currentResistances = content.stats.effectivity.resistances.current;
 
       /// Resistências
-      Object.assign( currentNaturalEffectivity.resistances, {
+      Object.assign( currentResistances, {
         // Físicas
         concussion: Infinity, pierce: Infinity, slash: Infinity,
         // Elementais

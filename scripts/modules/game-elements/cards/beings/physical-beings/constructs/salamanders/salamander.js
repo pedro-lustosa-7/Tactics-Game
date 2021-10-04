@@ -76,11 +76,11 @@ Object.defineProperties( Salamander, {
       /// Iniciativa
       currentAttributes.initiative = 5;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = salamander.content.stats.effectivity.natural.current;
+      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+      let currentResistances = salamander.content.stats.effectivity.resistances.current;
 
       /// Resistências
-      Object.assign( currentNaturalEffectivity.resistances, {
+      Object.assign( currentResistances, {
         // Físicas
         concussion: Infinity, pierce: Infinity, slash: Infinity,
         // Elementais

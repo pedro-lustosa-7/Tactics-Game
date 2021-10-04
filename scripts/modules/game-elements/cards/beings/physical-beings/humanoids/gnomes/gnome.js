@@ -6,7 +6,8 @@ import * as m from '../../../../../../../modules.js';
 /// Base do módulo
 export const Gnome = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats, attributes ] = [ this.content, this.content.typeset, this.content.stats, this.content.stats.attributes ];
+  var { content, content: { typeset }, content: { stats } } = this,
+      { attributes } = stats;
 
   // Superconstrutor
   m.Humanoid.call( this, config );
@@ -114,11 +115,11 @@ Object.defineProperties( Gnome, {
       /// Habilidade de canalização
       combativeness.channeling = {};
 
-      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = gnome.content.stats.effectivity.natural.current;
+      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+      let currentNaturalManeuvers = gnome.content.stats.effectivity.maneuvers.natural.current;
 
       /// Ataques
-      currentNaturalEffectivity.attacks.push( {
+      currentNaturalManeuvers.attacks.push( {
         name: 'unarmed',
         modifier: 0,
         damage: {
@@ -129,7 +130,7 @@ Object.defineProperties( Gnome, {
       } );
 
       /// Defesas
-      currentNaturalEffectivity.defenses.push( {
+      currentNaturalManeuvers.defenses.push( {
         name: 'dodge',
         modifier: 0,
         recovery: 3

@@ -84,11 +84,11 @@ Object.defineProperties( Golem, {
       /// Agilidade
       currentAttributes.agility = 2;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.natural.current'
-      let currentNaturalEffectivity = content.stats.effectivity.natural.current;
+      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+      let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
 
       /// Ataques
-      currentNaturalEffectivity.attacks.push( {
+      currentNaturalManeuvers.attacks.push( {
         name: 'bash',
         modifier: 0,
         damage: {
@@ -99,17 +99,23 @@ Object.defineProperties( Golem, {
       } );
 
       /// Defesas
-      currentNaturalEffectivity.defenses.push( {
+      currentNaturalManeuvers.defenses.push( {
         name: 'dodge',
         modifier: 0,
         recovery: 3
       } );
 
-      /// Condutividade
-      currentNaturalEffectivity.conductivity = 1;
+      // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
+      let conductivity = content.stats.effectivity.conductivity;
+
+      /// Atual
+      conductivity.current = 1;
+
+      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+      let currentResistances = content.stats.effectivity.resistances.current;
 
       /// Resistências
-      Object.assign( currentNaturalEffectivity.resistances, {
+      Object.assign( currentResistances, {
         // Físicas
         concussion: 8, pierce: Infinity, slash: 15,
         // Elementais
