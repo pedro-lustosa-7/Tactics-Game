@@ -41,7 +41,7 @@ Object.defineProperties( MagicCosmoenergy, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Os que se alinham com as vibrações do universo são sempre saciados por sua energia.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

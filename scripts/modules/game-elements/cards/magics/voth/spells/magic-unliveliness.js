@@ -41,7 +41,7 @@ Object.defineProperties( MagicUnliveliness, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Percebeste quão fútil a vida é, e sentes em teus ombros seu fardo? Não continues, então, a inutilmente arrastar a tua; é tempo de ires atrás de teu descanso, e eu posso te ajudar a encontrá-lo.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

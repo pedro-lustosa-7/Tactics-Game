@@ -41,7 +41,7 @@ Object.defineProperties( MagicLiveliness, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'A vivacidade de espírito se reflete em um forte aterramento mental, e em uma disposição para realizar cada ação com presteza.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

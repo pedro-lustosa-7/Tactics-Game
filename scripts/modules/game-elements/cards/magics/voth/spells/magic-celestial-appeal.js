@@ -41,7 +41,7 @@ Object.defineProperties( MagicCelestialAppeal, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja causa é justa, e o poder mágico, notável.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

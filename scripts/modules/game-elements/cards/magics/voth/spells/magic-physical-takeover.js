@@ -41,7 +41,7 @@ Object.defineProperties( MagicPhysicalTakeover, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'O corpo físico é um veículo para interação com a densidade de seu plano, e os sem escrúpulos para alijarem motoristas desestimulados a lutar pelo seu dispõem de muitos para conduzir.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

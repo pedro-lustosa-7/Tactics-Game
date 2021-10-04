@@ -125,7 +125,7 @@ Object.defineProperties( HalfingSorcerer, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'A fragilidade de halfings leva muitas de suas vilas a integrarem seus canalizadores a um pelotão de powthês, prontos para protegê-la em embates arriscados demais para lanças e fundas.';
+      content.epigraph = 'A fragilidade de halfings leva muitas de suas vilas a integrarem seus canalizadores a um pelotão de powthes, prontos para protegê-la em embates arriscados demais para lanças e fundas.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

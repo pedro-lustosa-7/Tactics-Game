@@ -38,7 +38,7 @@ Object.defineProperties( MagicTheEnd, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Quando as preces são feitas por um faothê, a vitória chega por meios que o destino foi coagido a trazer.';
+      content.epigraph = 'Quando as preces são feitas por um faothe, a vitória chega por meios que o destino foi coagido a trazer.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

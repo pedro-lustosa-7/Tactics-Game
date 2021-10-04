@@ -41,7 +41,7 @@ Object.defineProperties( MagicRockBurst, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Pensaram que o haviam encurralado. Mas, ao comando do powthê, uma saraivada de pedras e cacos voou contra seus perseguidores, e, quando se deram conta, ele escapara.';
+      content.epigraph = 'Pensaram que o haviam encurralado. Mas, ao comando do powthe, uma saraivada de pedras e cacos voou contra seus perseguidores, e, quando se deram conta, ele escapara.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

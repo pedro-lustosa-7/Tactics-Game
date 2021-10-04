@@ -41,7 +41,7 @@ Object.defineProperties( MagicInspiration, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Alguém suficientemente devotado a uma atividade encontra em si mesma toda motivação necessária para continuar a fazê-la.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

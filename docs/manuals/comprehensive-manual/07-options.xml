@@ -216,7 +216,7 @@
             <list name="summon-elemental-parameters-definitions-list">
               <item>
                 <sentence>
-                  <param>Agente</param> deve ser um vothê e powthê ativo.
+                  <param>Agente</param> deve ser um vothe e powthe ativo.
                 </sentence>
               </item>
               <item>
@@ -245,7 +245,7 @@
             <list name="summon-astral-being-parameters-definitions-list">
               <item>
                 <sentence>
-                  <param>Agente</param> deve ser um vothê ativo.
+                  <param>Agente</param> deve ser um vothe ativo.
                 </sentence>
               </item>
               <item>
@@ -274,7 +274,7 @@
             <list name="summon-tulpa-parameters-definitions-list">
               <item>
                 <sentence>
-                  <param>Agente</param> deve ser um vothê e metothê ativo.
+                  <param>Agente</param> deve ser um vothe e metothe ativo.
                 </sentence>
               </item>
               <item>

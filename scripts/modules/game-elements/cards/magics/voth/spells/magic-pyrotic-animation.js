@@ -38,7 +38,7 @@ Object.defineProperties( MagicPyroticAnimation, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'O fogo é uma energia destrutiva desnorteada. Vothes, entretanto, podem conferir um pouco de sua vontade a ele, no intuito de que seja orientado quanto ao melhor uso de seu poder.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -76,7 +76,7 @@ Object.defineProperties( MagicPyroticAnimation, {
       /// Descrição
       effects.description =
         'Dono deve ter ao menos 1 nível em Powth.\n\n' +
-        'Em remobilizações, teus canalizadores powthês ganham na ação "conjurar" as opções "salamandra dourada" e "salamandra anilada", se com ao menos 2 níveis em Voth e, para a última, polaridade negativa nessa senda. ' +
+        'Em remobilizações, teus canalizadores powthes ganham na ação "conjurar" as opções "salamandra dourada" e "salamandra anilada", se com ao menos 2 níveis em Voth e, para a última, polaridade negativa nessa senda. ' +
         'Essas opções são desabilitadas a um canalizador enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.';
     }
   },

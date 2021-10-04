@@ -38,7 +38,7 @@ Object.defineProperties( MagicAttract, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothês comumente podem reproduzir tal fenômeno, de modo a deixar lugares com uma atração mágica irresistível.';
+      content.epigraph = 'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem reproduzir tal fenômeno, de modo a deixar lugares com uma atração mágica irresistível.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

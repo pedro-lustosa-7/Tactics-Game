@@ -41,7 +41,7 @@ Object.defineProperties( MagicSubmission, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'A maioria, pouco capaz de pensar por si mesma, busca uma vida de subserviência a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso as direcionando para a causa correta.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

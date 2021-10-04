@@ -26,7 +26,7 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
     Refletir      ( Reflect )
 
   Outros:
-    1. Todo metothê tem acesso à ação "absorver".
+    1. Todo metothe tem acesso à ação "absorver".
 
 ---------------------------------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
     Terremoto           ( Earthquake )
 
   Outros:
-    1. Carta "Raio de Mana" apenas existe enquanto uma forma de ataque, a que todos os powthês têm acesso enquanto efetividade secundária padrão.
+    1. Carta "Raio de Mana" apenas existe enquanto uma forma de ataque, a que todos os powthes têm acesso enquanto efetividade secundária padrão.
 
 ---------------------------------------------------------------------------------------------------
 
@@ -102,7 +102,7 @@ Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Enca
     Animação Pirótica   ( Pyrotic Animation )
 
   Outros:
-    1. Todo vothê com vontade base de no mínimo 3 tem acesso à ação "conjurar".
+    1. Todo vothe com vontade base de no mínimo 3 tem acesso à ação "conjurar".
 
 ---------------------------------------------------------------------------------------------------
 
