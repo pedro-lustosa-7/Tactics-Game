@@ -153,7 +153,7 @@ Convocações
         2. Toda salamandra dourada inicia seus atributos com:
           3.1 Vida em 24.
           3.2 Iniciativa em 5.
-          3.3 Agilidade igual ao dobro do nível em Powth do convocante.
+          3.3 Agilidade em 7.
           3.4 Imunidade a todos os danos, à exceção do de mana.
 
       Salamandras Aniladas:
@@ -165,7 +165,7 @@ Convocações
         2. Toda salamandra anilada inicia seus atributos com:
           2.1 Vida em 32.
           2.2 Iniciativa em 5.
-          2.3 Agilidade igual ao dobro do nível em Powth do convocante.
+          2.3 Agilidade em 7.
           2.4 Resistência contra mana igual a 1, e imunidade aos demais danos.
 
       Cada vothe pode manter no campo 1 salamandra – quer dourada, quer anilada – a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de conjuração é desabilitada.

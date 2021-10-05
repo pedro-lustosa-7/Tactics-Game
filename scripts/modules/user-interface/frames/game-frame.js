@@ -663,6 +663,10 @@ Object.defineProperties( GameFrame, {
             } )();
           }
 
+          // Efetividade
+          if( Object.keys( cardStats.combativeness.fighting.weapons ).length )
+            cardDataRows.push( cardDataSections.effectivity = displayCard.info.cardData.addChild( buildEffectivitySection() ) );
+
           // Resistências
           resistancesSection: {
             // Montagem da seção renderizável
@@ -1197,154 +1201,7 @@ Object.defineProperties( GameFrame, {
           }
 
           // Efetividade
-          effectivitySection: {
-            // Identificadores
-            let configGenerator = configEffectivitySection();
-
-            // Iniciação da seção
-            let effectivitySection = cardStatsSections.effectivity = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-              caption: m.displayTexts.getStat( 'effectivity' ) + ':',
-              components: {},
-              iconsKey: '',
-              textsCallback: () => ''
-            } ) );
-
-            // Iniciação do iterador
-            configGenerator.next();
-
-            // Para armas
-            weaponComponents: {
-              // Itera por efetividade da carta
-              for( let rank of [ 'primary', 'secondary' ] ) {
-                let [ component, source ] = [ {}, cardEffectivity.maneuvers[ rank ].source ],
-                    sourceRole = source?.content.typeset.role?.name;
-
-                // Filtra apetrechos
-                if( source instanceof m.Implement ) continue;
-
-                // Define componente para mostrar habilidade desarmada caso não exista nenhuma arma na efetividade alvo
-                if( !source ) component.unarmed = cardFighting.weapons.unarmed.skill.toString()
-
-                // Do contrário, define componente para mostrar habilidade com arma da efetividade alvo
-                else component[ sourceRole ] = cardFighting.weapons[ sourceRole ].skill.toString();
-
-                // Monta componente
-                buildMultiComponentSection( {
-                  insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
-                  components: component,
-                  iconsKey: 'weapons',
-                  textsCallback: ( name ) => component[ name ]
-                } );
-
-                // Configura seção recém-criada
-                configGenerator.next( source );
-
-                // Encerra iteração caso não haja uma arma na efetividade alvo
-                if( !source ) break;
-              }
-            }
-
-            // Para trajes
-            garmentComponents: {
-              for( let rank of [ 'primary', 'secondary' ] ) {
-                let [ component, source ] = [ {}, sourceCard.garments[ rank ].source ];
-
-                // Encerra iteração caso não exista traje na posição alvo
-                if( !source ) break;
-
-                // Define componente para mostrar traje alvo
-                component[ source.content.typeset.equipage ] = '';
-
-                // Monta componente
-                buildMultiComponentSection( {
-                  insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
-                  components: component,
-                  iconsKey: 'equipages',
-                  textsCallback: ( name ) => component[ name ]
-                } );
-
-                // Configura seção recém-criada
-                configGenerator.next( source );
-              }
-            }
-
-            // Para apetrechos
-            implementComponents: {
-              // Captura apetrechos em uso
-              let inUseImplements =
-                Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Implement && attachment.isInUse );
-
-              // Itera por apetrechos em uso
-              for( let implement of inUseImplements ) {
-                let component = { implement: '' };
-
-                // Monta componente
-                buildMultiComponentSection( {
-                  insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
-                  components: component,
-                  iconsKey: 'equipages',
-                  textsCallback: ( name ) => component[ name ]
-                } );
-
-                // Configura seção recém-criada
-                configGenerator.next( implement );
-              }
-            }
-
-            // Adição da condutividade
-            conductivityComponent: {
-              // Identificadores
-              let cardConductivity = cardEffectivity.conductivity;
-
-              // Monta componente
-              buildMultiComponentSection( {
-                insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
-                components: { conductivity: cardConductivity.current },
-                componentsFilter: ( name ) => cardEffectivity[ name ].current || cardEffectivity[ name ].base,
-                iconsKey: 'stats',
-                textsCallback: ( name ) => cardEffectivity[ name ].current.toString()
-              } );
-
-              // Configura componente
-
-              /// Identificadores
-              let conductivityIndex = cardStatsSections.effectivity.names.indexOf( 'conductivity' ),
-                  conductivityIcon = cardStatsSections.effectivity.icons[ conductivityIndex ],
-                  conductivityText = cardStatsSections.effectivity.texts[ conductivityIndex ];
-
-              /// Ajuste de cor do texto
-              if( cardConductivity.current > cardConductivity.base ) conductivityText.tint = m.data.colors.green
-
-              else if( cardConductivity.current < cardConductivity.base ) conductivityText.tint = m.data.colors.red;
-
-              /// Textos suspensos
-
-              //// Do ícone
-              conductivityIcon.hoverText = m.displayTexts.getStat( 'conductivity' );
-
-              //// Do texto
-              conductivityText.hoverText = cardConductivity.current != cardConductivity.base ? 'Base: ' + cardConductivity.base.toString() : '';
-            }
-
-            // Configurações pós-montagem
-            function* configEffectivitySection() {
-              for( let i = 0, source = yield; true; i++, source = yield ) {
-                let name = cardStatsSections.effectivity.names[i],
-                    icon = cardStatsSections.effectivity.icons[i],
-                    text = cardStatsSections.effectivity.texts[i];
-
-                // Textos suspensos
-
-                /// Do ícone alvo
-                icon.hoverText = source?.content.title ?? 'Desarmado';
-
-                // Eventos
-
-                /// Exibição do conteúdo apontado pelo ícone
-                if( source ) icon.addListener( 'click', frame.content.init.bind( frame.content, source ) );
-              }
-            }
-          }
+          cardStatsSections.effectivity = displayCard.info.cardStats.addChild( buildEffectivitySection() );
 
           // Resistências
           resistancesSection: {
@@ -1918,6 +1775,208 @@ Object.defineProperties( GameFrame, {
 
           // Retorna contedor da seção
           return sectionContainer;
+        }
+
+        // Monta seção de efetividade da carta
+        function buildEffectivitySection() {
+          // Identificadores
+          var effectivitySection = buildMultiComponentSection( {
+                caption: m.displayTexts.getStat( 'effectivity' ) + ':',
+                components: {},
+                iconsKey: '',
+                textsCallback: () => ''
+              } ),
+              [ cardFighting, cardEffectivity ] = [ sourceCard.content.stats.combativeness.fighting, sourceCard.content.stats.effectivity ],
+              configGenerator = configEffectivitySection();
+
+          // Iniciação do iterador
+          configGenerator.next();
+
+          // Para manobras e armas
+          maneuverComponents: {
+            // Itera por efetividade da carta
+            for( let rank of [ 'primary', 'secondary' ] ) {
+              let [ component, source ] = [ {}, cardEffectivity.maneuvers[ rank ].source ];
+
+              // Para caso manobras provenham da própria carta
+              if( !source ) {
+                // Captura todas as manobras da categoria alvo
+                let maneuvers = Object.values( cardEffectivity.maneuvers[ rank ] ).flat();
+
+                // Itera por manobras da categoria alvo
+                for( let maneuver of maneuvers ) {
+                  // Filtra esquiva
+                  if( maneuver.name == 'dodge' ) continue;
+
+                  // Define componente para mostrar manobra
+                  component[ maneuver.name ] = cardFighting.weapons[ maneuver.name ].skill.toString();
+
+                  // Monta componente
+                  buildMultiComponentSection( {
+                    insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                    components: component,
+                    iconsKey: 'maneuvers',
+                    textsCallback: ( name ) => component[ name ]
+                  } );
+
+                  // Configura seção recém-criada
+                  configGenerator.next( maneuver );
+                }
+
+                // Encerra iteração
+                break;
+              }
+
+              // Filtra apetrechos
+              if( source instanceof m.Implement ) continue;
+
+              // Captura atuação da arma
+              let sourceRole = source.content.typeset.role.name;
+
+              // Define componente para mostrar habilidade com arma da categoria de manobra alvo
+              component[ sourceRole ] = cardFighting.weapons[ sourceRole ].skill.toString();
+
+              // Monta componente
+              buildMultiComponentSection( {
+                insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                components: component,
+                iconsKey: 'weapons',
+                textsCallback: ( name ) => component[ name ]
+              } );
+
+              // Configura seção recém-criada
+              configGenerator.next( source );
+            }
+          }
+
+          // Para trajes
+          garmentComponents: {
+            for( let rank of [ 'primary', 'secondary' ] ) {
+              let [ component, source ] = [ {}, sourceCard.garments?.[ rank ].source ];
+
+              // Encerra iteração caso não exista traje na posição alvo
+              if( !source ) break;
+
+              // Define componente para mostrar traje alvo
+              component[ source.content.typeset.equipage ] = '';
+
+              // Monta componente
+              buildMultiComponentSection( {
+                insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                components: component,
+                iconsKey: 'equipages',
+                textsCallback: ( name ) => component[ name ]
+              } );
+
+              // Configura seção recém-criada
+              configGenerator.next( source );
+            }
+          }
+
+          // Para apetrechos
+          implementComponents: {
+            // Captura apetrechos em uso
+            let inUseImplements =
+              Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Implement && attachment.isInUse );
+
+            // Itera por apetrechos em uso
+            for( let implement of inUseImplements ) {
+              let component = { implement: '' };
+
+              // Monta componente
+              buildMultiComponentSection( {
+                insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+                components: component,
+                iconsKey: 'equipages',
+                textsCallback: ( name ) => component[ name ]
+              } );
+
+              // Configura seção recém-criada
+              configGenerator.next( implement );
+            }
+          }
+
+          // Adição da condutividade
+          conductivityComponent: {
+            // Identificadores
+            let cardConductivity = cardEffectivity.conductivity;
+
+            // Encerra bloco caso carta tenha condutividade nula
+            if( !cardConductivity.current && !cardConductivity.base ) break conductivityComponent;
+
+            // Monta componente
+            buildMultiComponentSection( {
+              insertInto: { section: effectivitySection, position: effectivitySection.containers.length },
+              components: { conductivity: cardConductivity.current },
+              iconsKey: 'stats',
+              textsCallback: ( name ) => cardEffectivity[ name ].current.toString()
+            } );
+
+            // Configura componente
+
+            /// Identificadores
+            let conductivityIndex = effectivitySection.names.indexOf( 'conductivity' ),
+                conductivityIcon = effectivitySection.icons[ conductivityIndex ],
+                conductivityText = effectivitySection.texts[ conductivityIndex ];
+
+            /// Ajuste de cor do texto
+            if( cardConductivity.current > cardConductivity.base ) conductivityText.tint = m.data.colors.green
+
+            else if( cardConductivity.current < cardConductivity.base ) conductivityText.tint = m.data.colors.red;
+
+            /// Textos suspensos
+
+            //// Do ícone
+            conductivityIcon.hoverText = m.displayTexts.getStat( 'conductivity' );
+
+            //// Do texto
+            conductivityText.hoverText = cardConductivity.current != cardConductivity.base ? 'Base: ' + cardConductivity.base.toString() : '';
+          }
+
+          // Retorna seção de efetividade
+          return effectivitySection;
+
+          // Configurações pós-montagem
+          function* configEffectivitySection() {
+            for( let i = 0, target = yield; true; i++, target = yield ) {
+              let icon = effectivitySection.icons[i],
+                  isEquipment = target instanceof m.Equipment;
+
+              // Textos suspensos
+
+              /// Do ícone alvo
+              icon.hoverText = isEquipment ? target.content.title : buildManeuverHoverText( target );
+
+              // Eventos
+
+              /// Exibição do equipamento apontado pelo ícone, se aplicável
+              if( isEquipment ) icon.addListener( 'click', frame.content.init.bind( frame.content, target ) );
+            }
+
+            // Monta texto suspenso com informações sobre manobra alvo
+            function buildManeuverHoverText( target ) {
+              // Identificadores
+              var hoverText = '';
+
+              // Adiciona nome da manobra ao texto suspenso
+              hoverText += m.displayTexts.getManeuver( target.name ) + ':';
+
+              // Adiciona modificador ao texto suspenso, se existente
+              if( target.modifier ) hoverText += `\n  Modificador: ${ target.modifier }`;
+
+              // Adiciona danos ao texto suspenso
+              for( let damageType in target.damage ) hoverText += `\n  Dano de ${ m.displayTexts.getDamage( damageType ) }: ${ target.damage[ damageType ] }`;
+
+              // Adiciona recuperação ao texto suspenso, se existente
+              if( target.recovery ) hoverText += `\n  Recuperação: ${ target.recovery }`;
+
+              // Adiciona alcance ao texto suspenso
+              hoverText += `\n  Alcance: ${ target.range }`;
+
+              // Retorna texto suspenso
+              return hoverText;
+            }
+          }
         }
 
         // Monta seção de resistências da carta

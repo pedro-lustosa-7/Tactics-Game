@@ -125,7 +125,9 @@ export const Humanoid = function ( config ) {
     // Combatividade
 
     /// De lutador
-    Object.oAssign( combativeness.fighting, m.fighting );
+
+    //// Adiciona armas de equipamentos à propriedade 'weapons'
+    combativeness.fighting.addEquipmentWeapons();
 
     /// De canalizador
     if( combativeness.channeling ) {
@@ -349,11 +351,13 @@ Object.defineProperties( Humanoid, {
       /// Vontade
       currentAttributes.will = 0;
 
-      // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = humanoid.content.stats.combativeness;
+      // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
+      let fightingWeapons = humanoid.content.stats.combativeness.fighting.weapons;
 
-      /// Habilidade de luta
-      combativeness.fighting = {};
+      /// Desarmado
+      fightingWeapons.unarmed = {
+        name: 'unarmed', skill: 5, baseSkill: 0, type: 'melee'
+      };
 
       // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
       let conductivity = humanoid.content.stats.effectivity.conductivity;

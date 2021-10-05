@@ -84,6 +84,14 @@ Object.defineProperties( Golem, {
       /// Agilidade
       currentAttributes.agility = 2;
 
+      // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
+      let fightingWeapons = content.stats.combativeness.fighting.weapons;
+
+      /// Bater
+      fightingWeapons.bash = {
+        name: 'bash', skill: 5, baseSkill: 5, type: 'melee'
+      };
+
       // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
       let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
 

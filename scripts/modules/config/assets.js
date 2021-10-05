@@ -163,6 +163,22 @@ Object.defineProperties( assets.images, {
         bow: 'dummy-icon',
         crossbow: 'dummy-icon'
       },
+      // De manobras
+      maneuvers: {
+        unarmed: 'dummy-icon',
+        bash: 'dummy-icon',
+        cut: 'dummy-icon',
+        thrust: 'dummy-icon',
+        shoot: 'dummy-icon',
+        throw: 'dummy-icon',
+        burn: 'dummy-icon',
+        rapture: 'dummy-icon',
+        repress: 'dummy-icon',
+        dodge: 'dummy-icon',
+        block: 'dummy-icon',
+        repel: 'dummy-icon',
+        cover: 'dummy-icon'
+      },
       // De danos
       damages: {
         concussion: 'dummy-icon',

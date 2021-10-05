@@ -193,6 +193,12 @@ Object.defineProperties( Being, {
       /// Carta detentora dos atributos
       stats.attributes.source = being;
 
+      // Atribuição de propriedades de 'content.stats.combativeness'
+      let combativeness = being.content.stats.combativeness;
+
+      /// Habilidade de luta
+      combativeness.fighting = {};
+
       // Atribuição de propriedades de 'content.stats.effectivity'
       let effectivity = being.content.stats.effectivity;
 
@@ -204,6 +210,9 @@ Object.defineProperties( Being, {
 
       /// Resistências
       effectivity.resistances = {};
+
+      // Atribuição de propriedades de 'content.stats.combativeness.fighting'
+      Object.oAssign( combativeness.fighting, m.fighting );
 
       // Atribuição de propriedades de 'content.stats.effectivity.maneuvers'
       let maneuvers = effectivity.maneuvers;

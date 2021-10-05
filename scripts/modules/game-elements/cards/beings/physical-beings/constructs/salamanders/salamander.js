@@ -8,7 +8,7 @@ export const Salamander = function ( config ) {
   // Identificadores
   var { summoner } = config,
       { content, content: { typeset }, content: { stats } } = this,
-      { attributes } = stats;
+      { attributes, combativeness } = stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -21,16 +21,6 @@ export const Salamander = function ( config ) {
   /// Indica convocante de ente
   this.caller = summoner;
 
-  /// Conteúdo
-
-  //// Estatísticas
-  stats: {
-    // Ajuste nos valores atuais dos atributos
-
-    /// Agilidade
-    attributes.current.agility = summoner.content.stats.combativeness.channeling.paths.powth.skill * 2;
-  }
-
   // Superconstrutor
   m.Construct.call( this, config );
 
@@ -42,6 +32,9 @@ export const Salamander = function ( config ) {
   stats: {
     // Definição dos valores originais dos atributos
     attributes.setBaseValues();
+
+    // Ajuste na habilidade de luta
+    combativeness.fighting.weapons.burn.skill += summoner.content.stats.combativeness.channeling.paths.powth.skill;
   }
 }
 
@@ -75,6 +68,17 @@ Object.defineProperties( Salamander, {
 
       /// Iniciativa
       currentAttributes.initiative = 5;
+
+      /// Agilidade
+      currentAttributes.agility = 7;
+
+      // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
+      let fightingWeapons = salamander.content.stats.combativeness.fighting.weapons;
+
+      /// Incendiar
+      fightingWeapons.burn = {
+        name: 'burn', skill: 3, baseSkill: 3, type: 'melee'
+      };
 
       // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
       let currentResistances = salamander.content.stats.effectivity.resistances.current;

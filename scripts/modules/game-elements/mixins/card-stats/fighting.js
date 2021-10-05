@@ -10,34 +10,41 @@ export const fighting = {};
 Object.defineProperties( fighting, {
   // Armas
   weapons: {
-    value: {
-      unarmed: {
-        name: 'unarmed', skill: 5, baseSkill: 0, type: 'melee'
-      },
-      club: {
-        name: 'club', skill: 4, baseSkill: 0, type: 'melee'
-      },
-      sword: {
-        name: 'sword', skill: 2, baseSkill: 0, type: 'melee'
-      },
-      axe: {
-        name: 'axe', skill: 3, baseSkill: 0, type: 'melee'
-      },
-      spear: {
-        name: 'spear', skill: 4, baseSkill: 0, type: 'melee'
-      },
-      shield: {
-        name: 'shield', skill: 3, baseSkill: 0, type: 'melee'
-      },
-      sling: {
-        name: 'sling', skill: 1, baseSkill: 0, type: 'ranged'
-      },
-      bow: {
-        name: 'bow', skill: 2, baseSkill: 0, type: 'ranged'
-      },
-      crossbow: {
-        name: 'crossbow', skill: 4, baseSkill: 0, type: 'ranged'
-      }
+    value: {}, writable: true, enumerable: true
+  },
+  // Adiciona armas de equipamentos à propriedade 'weapons'
+  addEquipmentWeapons: {
+    value: function () {
+      // Identificadores
+      var equipmentWeapons = {
+        club: {
+          name: 'club', skill: 4, baseSkill: 0, type: 'melee'
+        },
+        sword: {
+          name: 'sword', skill: 2, baseSkill: 0, type: 'melee'
+        },
+        axe: {
+          name: 'axe', skill: 3, baseSkill: 0, type: 'melee'
+        },
+        spear: {
+          name: 'spear', skill: 4, baseSkill: 0, type: 'melee'
+        },
+        shield: {
+          name: 'shield', skill: 3, baseSkill: 0, type: 'melee'
+        },
+        sling: {
+          name: 'sling', skill: 1, baseSkill: 0, type: 'ranged'
+        },
+        bow: {
+          name: 'bow', skill: 2, baseSkill: 0, type: 'ranged'
+        },
+        crossbow: {
+          name: 'crossbow', skill: 4, baseSkill: 0, type: 'ranged'
+        }
+      };
+
+      // Adiciona armas de equipamentos à propriedade, desde que já não existam
+      for( let weapon in equipmentWeapons ) this.weapons[ weapon ] ??= equipmentWeapons[ weapon ];
     },
     writable: true, enumerable: true
   },
@@ -47,7 +54,7 @@ Object.defineProperties( fighting, {
       // Definição dos valores originais
       for( let weapon in this.weapons ) this.weapons[ weapon ].baseSkill = this.weapons[ weapon ].skill;
     },
-    enumerable: true
+    writable: true, enumerable: true
   },
   // Aumenta habilidade em arma segundo íntegro passado, até valor máximo de 10
   increase: {

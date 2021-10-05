@@ -510,6 +510,10 @@ Object.defineProperties( displayTexts, {
           return 'Arremessar';
         case 'burn':
           return 'Incendiar';
+        case 'rapture':
+          return 'Arrebatar';
+        case 'repress':
+          return 'Reprimir';
         case 'dodge':
           return 'Esquivar';
         case 'block':
