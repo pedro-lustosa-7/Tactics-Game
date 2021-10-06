@@ -41,7 +41,7 @@ Object.defineProperties( MagicFear, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Por onde o velho andarilho passava, um senso de perdição e desespero o seguiam. Em sua jornada, ele raramente precisou de outra companhia para convencer arruaceiros a saírem de seu caminho.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
