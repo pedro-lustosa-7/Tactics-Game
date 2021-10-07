@@ -8,6 +8,16 @@ export const events = {};
 
 /// Propriedades iniciais
 Object.defineProperties( events, {
+  // Para interações entre cadeia de ouvintes de dado evento e seu emissor
+  current: {
+    value: {
+      // Indica se evento está impedido de prosseguir
+      isPrevented: false,
+      // Indica se evento prosseguirá, mas com ajustes
+      isAdjusted: false
+    },
+    writable: true, enumerable: true
+  },
   // Para início de mudanças no conteúdo de cartas
   cardContentStart: {
     value: {}, enumerable: true
@@ -242,6 +252,44 @@ Object.defineProperties( events.cardContentStart, {
     },
     enumerable: true
   },
+  // Mudança de efetividade
+  effectivity: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'card-content-start-effectivity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'card-content-start-effectivity', target, handler, config )
+    },
+    enumerable: true
+  },
+  // Mudança de manobra
+  maneuver: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'card-content-start-maneuver', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'card-content-start-maneuver', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'card-content-start-maneuver', 'card-content-start-effectivity', 'card-content-start-any' );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança de condutividade
+  conductivity: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'card-content-start-conductivity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'card-content-start-conductivity', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'card-content-start-conductivity', 'card-content-start-effectivity', 'card-content-start-any' );
+      }
+    },
+    enumerable: true
+  },
   // Mudança de resistência
   resistance: {
     value: {
@@ -251,7 +299,7 @@ Object.defineProperties( events.cardContentStart, {
       remove: ( target, handler, config ) => removeEvent( 'card-content-start-resistance', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-resistance', 'card-content-start-any' );
+        return emitEvents( target, eventData, 'card-content-start-resistance', 'card-content-start-effectivity', 'card-content-start-any' );
       }
     },
     enumerable: true
@@ -496,6 +544,44 @@ Object.defineProperties( events.cardContentEnd, {
     },
     enumerable: true
   },
+  // Mudança de efetividade
+  effectivity: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'card-content-end-effectivity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'card-content-end-effectivity', target, handler, config )
+    },
+    enumerable: true
+  },
+  // Mudança de manobra
+  maneuver: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'card-content-end-maneuver', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'card-content-end-maneuver', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'card-content-end-maneuver', 'card-content-end-effectivity', 'card-content-end-any' );
+      }
+    },
+    enumerable: true
+  },
+  // Mudança de condutividade
+  conductivity: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'card-content-end-conductivity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'card-content-end-conductivity', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'card-content-end-conductivity', 'card-content-end-effectivity', 'card-content-start-any' );
+      }
+    },
+    enumerable: true
+  },
   // Mudança de resistência
   resistance: {
     value: {
@@ -505,7 +591,7 @@ Object.defineProperties( events.cardContentEnd, {
       remove: ( target, handler, config ) => removeEvent( 'card-content-end-resistance', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-resistance', 'card-content-end-any' );
+        return emitEvents( target, eventData, 'card-content-end-resistance', 'card-content-end-effectivity', 'card-content-end-any' );
       }
     },
     enumerable: true
@@ -1069,6 +1155,11 @@ function emitEvents( target, eventData, ...eventNames ) {
     m.oAssert( typeof eventData == 'object' );
     m.oAssert( offset );
   }
+
+  // Redefine evento atual
+  events.current = {
+    isPrevented: false, isAdjusted: false
+  };
 
   // Adiciona aos dados de evento aquele que engatilhou ativação da cadeia de eventos
   eventData.eventName = eventNames[0];

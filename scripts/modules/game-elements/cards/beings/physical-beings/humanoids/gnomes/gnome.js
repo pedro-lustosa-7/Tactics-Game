@@ -40,7 +40,7 @@ export const Gnome = function ( config ) {
     }
 
     /// Definição dos valores originais dos atributos
-    attributes.setBaseValues();
+    Object.oAssign( attributes.base, attributes.current );
 
     // Combatividade
 

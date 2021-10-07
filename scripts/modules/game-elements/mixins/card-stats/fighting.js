@@ -12,6 +12,10 @@ Object.defineProperties( fighting, {
   weapons: {
     value: {}, writable: true, enumerable: true
   },
+  // Carta detentora da habilidade de luta
+  source: {
+    value: null, writable: true, enumerable: true
+  },
   // Adiciona armas de equipamentos à propriedade 'weapons'
   addEquipmentWeapons: {
     value: function () {
@@ -43,8 +47,57 @@ Object.defineProperties( fighting, {
         }
       };
 
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.source instanceof m.Humanoid );
+
       // Adiciona armas de equipamentos à propriedade, desde que já não existam
       for( let weapon in equipmentWeapons ) this.weapons[ weapon ] ??= equipmentWeapons[ weapon ];
+    },
+    writable: true, enumerable: true
+  },
+  // Adiciona armas de entes astrais à propriedade 'weapons'
+  addAstralBeingWeapons: {
+    value: function () {
+      // Identificadores
+      var astralBeingWeapons = {
+            rapture: {
+              name: 'rapture', skill: 0, baseSkill: 0, type: 'melee'
+            },
+            repress: {
+              name: 'repress', skill: 0, baseSkill: 0, type: 'melee'
+            }
+          },
+          astralAttacks = [
+            { name: 'rapture', modifier: 0, damage: { ether: 0 }, recovery: 0, range: 'M0' },
+            { name: 'repress', modifier: 0, damage: { ether: 0 }, recovery: 0, range: 'M0' }
+          ];
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.source instanceof m.AstralBeing );
+
+      // Adiciona armas de entes astrais à propriedade, desde que já não existam
+      for( let weapon in astralBeingWeapons ) this.weapons[ weapon ] ??= astralBeingWeapons[ weapon ];
+
+      // Define valor inicial da habilidade de reprimir
+      updateRepressSkill( { eventTarget: this.source } );
+
+      // Evento para atualizar habilidade de reprimir conforme variação da energia de seu lutador
+      m.events.cardContentEnd.energy.add( this.source, updateRepressSkill );
+
+      // Adição de ataques das habilidades às manobras do lutador alvo
+      for( let attack of astralAttacks ) {
+        // Identificadores
+        let sourceManeuvers = this.source.content.stats.effectivity.maneuvers;
+
+        // Filtra ataques de mesmo nome que já existam
+        if( sourceManeuvers.natural.current.attacks.find( sourceAttack => sourceAttack.name == attack.name ) ) continue;
+
+        // Define dano do ataque
+        attack.damage.ether = this.source.content.stats.attributes.current.power;
+
+        // Adiciona ataque ao arranjo de ataques do lutador alvo
+        for( let origin of [ 'base', 'current' ] ) sourceManeuvers.natural[ origin ].attacks.push( attack );
+      }
     },
     writable: true, enumerable: true
   },
@@ -87,3 +140,21 @@ Object.defineProperties( fighting, {
     writable: true, enumerable: true
   }
 } );
+
+// Funções
+
+/// Atualiza habilidade de reprimir conforme variação da energia de seu lutador
+function updateRepressSkill( eventData ) {
+  // Identificadores
+  var { eventTarget: astralBeing } = eventData,
+      weaponRepress = astralBeing.content.stats.combativeness.fighting.weapons.repress;
+
+  // Sinaliza início da mudança de manobra
+  m.events.cardContentStart.maneuver.emit( astralBeing, { trigger: 'updateRepressSkill', maneuverTarget: weaponRepress } );
+
+  // Define e retorna novo valor da habilidade de reprimir
+  weaponRepress.skill = Math.ceil( astralBeing.content.stats.attributes.current.energy / 4 );
+
+  // Sinaliza fim da mudança de manobra
+  m.events.cardContentEnd.maneuver.emit( astralBeing, { trigger: 'updateRepressSkill', maneuverTarget: weaponRepress } );
+}

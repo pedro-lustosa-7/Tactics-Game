@@ -225,7 +225,7 @@ Object.defineProperties( GameFrame, {
       }
 
       /// Monta conteúdo da moldura
-      content.build = function ( isUpdate = false, ...targetSections ) {
+      content.build = function ( isUpdate = false, updateTarget = null ) {
         // Identificadores
         var [ displayCard, sourceCard ] = [ this.card, this.card.source ],
             isFieldFrame = frame.type == 'fieldFrame';
@@ -233,89 +233,122 @@ Object.defineProperties( GameFrame, {
         // Para montagens após primeira
         if( isUpdate ) {
           // Identificadores
-          let [ cardDataSections, cardStatsSections ] = [ displayCard.info.cardData.sections, displayCard.info.cardStats?.sections ];
+          let [ cardDataSections, cardStatsSections ] = [ displayCard.info.cardData.sections, displayCard.info.cardStats?.sections ],
+              cardDataRows = displayCard.info.cardData.rows,
+              sectionRowIndex = cardDataRows.indexOf( updateTarget );
 
-          // Remontagem das seções de dados
-          if( targetSections.includes( displayCard.info.cardData ) ) {
-            // Remoção de seções existentes
-            displayCard.info.cardData.removeChildren();
+          // Identifica alvo da remontagem
+          switch( updateTarget ) {
+            // Remontagem do componente de dados
+            case displayCard.info.cardData: {
+              // Remoção de seções existentes
+              displayCard.info.cardData.removeChildren();
 
-            // Limpeza do conteúdo de seções e fileiras
-            [ displayCard.info.cardData.sections, displayCard.info.cardData.rows ] = [ {}, [] ];
+              // Limpeza do conteúdo de seções e fileiras
+              [ displayCard.info.cardData.sections, displayCard.info.cardData.rows ] = [ {}, [] ];
 
-            // Remontagem das seções
-            sourceCard instanceof m.Humanoid ? buildHumanoidData() :
-            sourceCard instanceof m.Equipment ? buildEquipmentData() :
-            sourceCard instanceof m.Magic ? buildMagicData() :
-            sourceCard.isToken ? buildTokenData() : null;
+              // Remontagem das seções
+              sourceCard instanceof m.Humanoid ? buildHumanoidData() :
+              sourceCard instanceof m.Equipment ? buildEquipmentData() :
+              sourceCard instanceof m.Magic ? buildMagicData() :
+              sourceCard.isToken ? buildTokenData() : null;
 
-            // Posicionamento das novas seções
-            positionBodyComponents( [ displayCard.info.cardData ] );
-          }
+              // Reposicionamento das seções do componente alvo
+              positionBodyComponents( [ displayCard.info.cardData ] );
 
-          // Remontagem das seções de estatísticas
-          if( targetSections.includes( displayCard.info.cardStats ) ) {
-            // Remoção de seções existentes
-            displayCard.info.cardStats.removeChildren();
+              // Retorna conteúdo da moldura
+              return this;
+            }
+            // Remontagem do componente de estatísticas
+            case displayCard.info.cardStats: {
+              // Remoção de seções existentes
+              displayCard.info.cardStats.removeChildren();
 
-            // Limpeza do objeto de seções
-            displayCard.info.cardStats.sections = {};
+              // Limpeza do objeto de seções
+              displayCard.info.cardStats.sections = {};
 
-            // Remontagem das seções
-            sourceCard instanceof m.Humanoid ? buildHumanoidStats() :
-            sourceCard instanceof m.Weapon ? buildWeaponStats() :
-            sourceCard instanceof m.Garment ? buildGarmentStats() : null;
+              // Remontagem das seções
+              sourceCard instanceof m.Humanoid ? buildHumanoidStats() :
+              sourceCard instanceof m.Weapon ? buildWeaponStats() :
+              sourceCard instanceof m.Garment ? buildGarmentStats() : null;
 
-            // Posicionamento das novas seções
-            positionBodyComponents( [ displayCard.info.cardStats ] );
-          }
+              // Reposicionamento das seções do componente alvo
+              positionBodyComponents( [ displayCard.info.cardStats ] );
 
-          // Remontagem da seção de vinculados
-          if( targetSections.includes( cardDataSections.attachments ) ) {
-            // Captura fileiras do componente onde seção está
-            let cardDataRows = displayCard.info.cardData.rows;
+              // Retorna conteúdo da moldura
+              return this;
+            }
+            // Remontagem da seção de efetividade
+            case cardDataSections.effectivity:
+            case cardStatsSections?.effectivity: {
+              // Identificadores
+              let targetComponent = cardDataSections.effectivity ? displayCard.info.cardData : displayCard.info.cardStats,
+                  effectivitySection = buildEffectivitySection();
 
-            // Remoção da seção existente
-            displayCard.info.cardData.removeChild( cardDataRows.pop() );
+              // Remoção da seção existente
+              targetComponent.removeChild( updateTarget );
 
-            // Remontagem da seção
-            cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+              // Remoção da seção em seu arranjo de fileiras, se aplicável
+              if( sectionRowIndex != -1 ) cardDataRows.splice( sectionRowIndex, 1 );
 
-            // Posicionamento da nova seção
-            positionBodyComponents( [ displayCard.info.cardData ] );
-          }
-
-          // Remontagem da seção de resistências
-          if( targetSections.includes( cardDataSections.resistances || cardStatsSections?.resistances ) ) {
-            // Identificadores
-            let targetComponent = cardDataSections.resistances ? displayCard.info.cardData : displayCard.info.cardStats,
-                cardDataRows = displayCard.info.cardData.rows,
-                resistancesSection = buildResistancesSection();
-
-            // Remoção da seção existente
-            targetComponent.removeChild( targetComponent.sections.resistances );
-
-            // Remoção da seção em seu arranjo de fileiras, se aplicável
-            if( targetComponent == displayCard.info.cardData ) cardDataRows.splice( cardDataRows.indexOf( targetComponent.sections.resistances ), 1 );
-
-            // Remoção da propriedade da seção
-            delete targetComponent.sections.resistances;
-
-            // Para caso nova seção de resistências exista
-            if( resistancesSection ) {
               // Adição da nova seção
-              targetComponent.sections.resistances = targetComponent.addChild( resistancesSection );
+              targetComponent.sections.effectivity = targetComponent.addChild( effectivitySection );
 
               // Adição da nova seção em seu arranjo de fileiras, se aplicável
-              if( targetComponent == displayCard.info.cardData ) cardDataRows.splice( cardDataRows.length - 2, 0, resistancesSection );
+              if( sectionRowIndex != -1 ) cardDataRows.splice( sectionRowIndex, 0, effectivitySection );
+
+              // Reposicionamento das seções do componente alvo
+              positionBodyComponents( [ targetComponent ] );
+
+              // Retorna conteúdo da moldura
+              return this;
             }
+            // Remontagem da seção de resistências
+            case cardDataSections.resistances:
+            case cardStatsSections?.resistances: {
+              // Identificadores
+              let targetComponent = cardDataSections.resistances ? displayCard.info.cardData : displayCard.info.cardStats,
+                  resistancesSection = buildResistancesSection();
 
-            // Posicionamento da nova seção
-            positionBodyComponents( [ targetComponent ] );
+              // Remoção da seção em seu componente, se aplicável
+              if( updateTarget.children.length ) targetComponent.removeChild( updateTarget );
+
+              // Remoção da seção em seu arranjo de fileiras, se aplicável
+              if( sectionRowIndex != -1 ) cardDataRows.splice( sectionRowIndex, 1 );
+
+              // Atualiza seção de resistências
+              targetComponent.sections.resistances = resistancesSection;
+
+              // Adição da nova seção em seu componente, se com conteúdo
+              if( resistancesSection.children.length ) targetComponent.addChild( resistancesSection );
+
+              // Adição da nova seção em seu arranjo de fileiras, se aplicável
+              if( sectionRowIndex != -1 ) cardDataRows.splice( sectionRowIndex, 0, resistancesSection );
+
+              // Reposicionamento das seções do componente alvo
+              positionBodyComponents( [ targetComponent ] );
+
+              // Retorna conteúdo da moldura
+              return this;
+            }
+            // Remontagem da seção de vinculados
+            case cardDataSections.attachments: {
+              // Remoção da seção existente
+              displayCard.info.cardData.removeChild( cardDataRows.splice( sectionRowIndex, 1 ).pop() );
+
+              // Remontagem da seção
+              cardDataRows.splice( sectionRowIndex, 0, cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+
+              // Reposicionamento das seções do componente alvo
+              positionBodyComponents( [ displayCard.info.cardData ] );
+
+              // Retorna conteúdo da moldura
+              return this;
+            }
+            // Retorna erro caso nenhum dos casos tenha sido correspondido
+            default:
+              throw new Error( 'Invalid argument for "updateTarget".' );
           }
-
-          // Retorna conteúdo da moldura
-          return this;
         }
 
         // Elaboração do conteúdo da área de informações
@@ -668,13 +701,12 @@ Object.defineProperties( GameFrame, {
             cardDataRows.push( cardDataSections.effectivity = displayCard.info.cardData.addChild( buildEffectivitySection() ) );
 
           // Resistências
-          resistancesSection: {
-            // Montagem da seção renderizável
-            let resistancesSection = buildResistancesSection();
 
-            // Adição da seção em seu componente
-            if( resistancesSection ) cardDataRows.push( cardDataSections.resistances = displayCard.info.cardData.addChild( resistancesSection ) );
-          }
+          /// Montagem da seção renderizável
+          cardDataRows.push( cardDataSections.resistances = buildResistancesSection() );
+
+          /// Adição da seção em seu componente
+          if( cardDataSections.resistances.children.length ) displayCard.info.cardData.addChild( cardDataSections.resistances );
 
           // Monta seção de vinculados
           cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
@@ -1201,16 +1233,17 @@ Object.defineProperties( GameFrame, {
           }
 
           // Efetividade
+
+          /// Montagem da seção renderizável
           cardStatsSections.effectivity = displayCard.info.cardStats.addChild( buildEffectivitySection() );
 
           // Resistências
-          resistancesSection: {
-            // Montagem da seção renderizável
-            let resistancesSection = buildResistancesSection();
 
-            // Adição da seção em seu componente
-            if( resistancesSection ) cardStatsSections.resistances = displayCard.info.cardStats.addChild( resistancesSection );
-          }
+          /// Montagem da seção renderizável
+          cardStatsSections.resistances = buildResistancesSection();
+
+          /// Adição da seção em seu componente, se com conteúdo
+          if( cardStatsSections.resistances.children.length ) displayCard.info.cardStats.addChild( cardStatsSections.resistances );
         }
 
         // Monta seções de estatísticas para armas
@@ -1796,7 +1829,7 @@ Object.defineProperties( GameFrame, {
           maneuverComponents: {
             // Itera por efetividade da carta
             for( let rank of [ 'primary', 'secondary' ] ) {
-              let [ component, source ] = [ {}, cardEffectivity.maneuvers[ rank ].source ];
+              let source = cardEffectivity.maneuvers[ rank ].source;
 
               // Para caso manobras provenham da própria carta
               if( !source ) {
@@ -1809,7 +1842,7 @@ Object.defineProperties( GameFrame, {
                   if( maneuver.name == 'dodge' ) continue;
 
                   // Define componente para mostrar manobra
-                  component[ maneuver.name ] = cardFighting.weapons[ maneuver.name ].skill.toString();
+                  let component = { [ maneuver.name ]: maneuver.name != 'rapture' ? cardFighting.weapons[ maneuver.name ].skill.toString() : '—' };
 
                   // Monta componente
                   buildMultiComponentSection( {
@@ -1834,7 +1867,7 @@ Object.defineProperties( GameFrame, {
               let sourceRole = source.content.typeset.role.name;
 
               // Define componente para mostrar habilidade com arma da categoria de manobra alvo
-              component[ sourceRole ] = cardFighting.weapons[ sourceRole ].skill.toString();
+              let component = { [ sourceRole ]: cardFighting.weapons[ sourceRole ].skill.toString() };
 
               // Monta componente
               buildMultiComponentSection( {
@@ -1852,13 +1885,13 @@ Object.defineProperties( GameFrame, {
           // Para trajes
           garmentComponents: {
             for( let rank of [ 'primary', 'secondary' ] ) {
-              let [ component, source ] = [ {}, sourceCard.garments?.[ rank ].source ];
+              let source = sourceCard.garments?.[ rank ].source;
 
               // Encerra iteração caso não exista traje na posição alvo
               if( !source ) break;
 
               // Define componente para mostrar traje alvo
-              component[ source.content.typeset.equipage ] = '';
+              let component = { [ source.content.typeset.equipage ]: '' };
 
               // Monta componente
               buildMultiComponentSection( {
@@ -1987,7 +2020,8 @@ Object.defineProperties( GameFrame, {
               externalResistances = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Garment );
 
           // Encerra função caso o valor de todas as resistências para renderização seja 0
-          if( [ 'base', 'current' ].every( origin => Object.values( cardResistances[ origin ] ).every( resistance => !resistance ) ) ) return null;
+          if( [ 'base', 'current' ].every( origin => Object.values( cardResistances[ origin ] ).every( resistance => !resistance ) ) )
+            return new PIXI.Container();
 
           // Montagem da seção renderizável
           resistancesSection = buildMultiComponentSection( {
@@ -2194,7 +2228,7 @@ Object.defineProperties( GameFrame, {
           for( let component of bodyComponents ) {
             // Identificadores
             let marginY = 14,
-                rows = Object.values( component.rows ?? component.sections ).flat();
+                rows = Object.values( component.rows ?? component.sections ).flat().filter( row => row.children.length );
 
             // Posicionamento
             component.y = displayCard.info.cardHeading.y + displayCard.info.cardHeading.height + marginY;
@@ -2272,20 +2306,19 @@ Object.defineProperties( GameFrame, {
           );
         }
 
-        // Para vinculados
-        else if( eventType.startsWith( 'attachment-' ) ) {
-          // Remonta seção de vinculados
-          this.build( true, cardData.sections.attachments );
+        // Para manobras
+        else if( eventType == 'maneuver' ) {
+          // Remonta seção de efetividade
+          this.build( true, sourceCard.isToken ? cardData.sections.effectivity : cardStats.sections.effectivity );
+
+          // Atualiza mãos disponíveis, se aplicável
+          if( sourceCard.hands ) cardData.sections.hands.text.text = sourceCard.hands.available.toString();
         }
 
-        // Para vinculantes
-        else if( eventType.startsWith( 'attacher-' ) ) {
-          // Captura seção sobre alvo
-          let targetSection = cardData.sections.target;
-
-          // Se aplicável, atualiza texto suspenso sobre alvo
-          if( targetSection )
-            targetSection.text.hoverText = sourceCard.attacher ? `Vinculado a ${sourceCard.attacher.content.title} em ${sourceCard.attacher.slot.name}` : '';
+        // Para resistências
+        else if( eventType == 'resistance' && eventData.resistance == 'any' ) {
+          // Remonta seção de resistências
+          this.build( true, sourceCard.isToken ? cardData.sections.resistances : cardStats.sections.resistances );
         }
 
         // Para equipamentos vinculados
@@ -2315,20 +2348,26 @@ Object.defineProperties( GameFrame, {
           }
         }
 
-        // Para eventos de resistência
-        else if( eventType == 'resistance' ) {
-          // Remonta seção de resistências
-          this.build( true, sourceCard instanceof m.Humanoid ? cardStats.sections.resistances : cardData.sections.resistances );
+        // Para vinculantes
+        else if( eventType.startsWith( 'attacher-' ) ) {
+          // Captura seção sobre alvo
+          let targetSection = cardData.sections.target;
+
+          // Se aplicável, atualiza texto suspenso sobre alvo
+          if( targetSection )
+            targetSection.text.hoverText = sourceCard.attacher ? `Vinculado a ${sourceCard.attacher.content.title} em ${sourceCard.attacher.slot.name}` : '';
         }
 
-        // Para eventos de uso
-        else if( eventCategory == 'card-use' ) {
-          // Atualiza mãos disponíveis, se aplicável
-          if( sourceCard.hands )
-            cardData.sections.hands.text.text = sourceCard.hands.available.toString();
+        // Para vinculados
+        else if( eventType.startsWith( 'attachment-' ) ) {
+          // Remonta seção de vinculados
+          this.build( true, cardData.sections.attachments );
+        }
 
-          // Remonta componente alvo
-          this.build( true, sourceCard instanceof m.Magic ? cardData : cardStats );
+        // Para eventos de uso de trajes ou apetrechos
+        else if( eventCategory == 'card-use' && [ m.Garment, m.Implement ].some( constructor => eventData.useTarget instanceof constructor ) ) {
+          // Remonta seção de efetividade, se aplicável
+          if( sourceCard instanceof m.Being ) this.build( true, sourceCard.isToken ? cardData.sections.effectivity : cardStats.sections.effectivity );
         }
 
         // Retorna conteúdo da moldura

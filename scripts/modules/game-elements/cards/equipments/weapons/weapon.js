@@ -151,7 +151,7 @@ Object.defineProperties( Weapon, {
         if( !this.isInUse ) return false;
 
         // Sinaliza início da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { disuseTarget: this } );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
         // Desusa equipamentos vinculados
         for( let attachmentType in this.attachments ) {
@@ -167,7 +167,7 @@ Object.defineProperties( Weapon, {
         this.isInUse = false;
 
         // Sinaliza fim da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { disuseTarget: this } );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
 
         // Retorna equipamento
         return this;

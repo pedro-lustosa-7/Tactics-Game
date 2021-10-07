@@ -214,6 +214,9 @@ Object.defineProperties( Being, {
       // Atribuição de propriedades de 'content.stats.combativeness.fighting'
       Object.oAssign( combativeness.fighting, m.fighting );
 
+      /// Carta detentora da habilidade de luta
+      combativeness.fighting.source = being;
+
       // Atribuição de propriedades de 'content.stats.effectivity.maneuvers'
       let maneuvers = effectivity.maneuvers;
 
@@ -236,20 +239,10 @@ Object.defineProperties( Being, {
       conductivity.current = 0;
 
       // Atribuição de propriedades de 'content.stats.effectivity.resistances'
-      let resistances = effectivity.resistances;
+      Object.oAssign( effectivity.resistances, m.resistances );
 
-      /// Original
-      resistances.base = {};
-
-      /// Atual
-      resistances.current = {
-        // Físicas
-        concussion: 0, pierce: 0, slash: 0,
-        // Elementais
-        fire: 0, shock: 0, mana: 0,
-        // Astrais
-        ether: 0
-      };
+      /// Carta detentora das resistências
+      effectivity.resistances.source = being;
 
       // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural'
       let naturalManeuvers = maneuvers.natural;

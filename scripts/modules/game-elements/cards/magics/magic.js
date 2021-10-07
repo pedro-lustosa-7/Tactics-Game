@@ -180,13 +180,13 @@ Object.defineProperties( Magic, {
         if( !this.isInUse ) return false;
 
         // Sinaliza início da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { disuseTarget: this } );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
         // Identifica que magia não está mais sendo usada
         this.isInUse = false;
 
         // Sinaliza fim da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { disuseTarget: this } );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
 
         // Retorna magia
         return this;

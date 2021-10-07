@@ -464,6 +464,7 @@ export { command } from './modules/game-elements/mixins/card-stats/command.js';
 export { attributes } from './modules/game-elements/mixins/card-stats/attributes.js';
 export { fighting } from './modules/game-elements/mixins/card-stats/fighting.js';
 export { channeling } from './modules/game-elements/mixins/card-stats/channeling.js';
+export { resistances } from './modules/game-elements/mixins/card-stats/resistances.js';
 
 ///// Extensões
 export { attachable } from './modules/game-elements/mixins/extensions/attachable.js';

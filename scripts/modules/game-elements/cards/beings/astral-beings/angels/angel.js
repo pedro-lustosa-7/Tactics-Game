@@ -9,7 +9,8 @@ export const Angel = function ( config ) {
   Angel.init( this );
 
   // Identificadores
-  var [ summoner, attributes ] = [ config.summoner, this.content.stats.attributes ];
+  var summoner = config.summoner,
+      attributes = this.content.stats.attributes;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -28,7 +29,7 @@ export const Angel = function ( config ) {
   //// Estatísticas
   stats: {
     // Definição dos valores originais dos atributos
-    attributes.setBaseValues();
+    Object.oAssign( attributes.base, attributes.current );
   }
 }
 

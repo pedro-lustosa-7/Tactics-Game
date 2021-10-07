@@ -215,6 +215,9 @@ Object.defineProperties( Humanoid, {
         // Não coloca equipamento em mãos caso ele já esteja lá
         if( [ humanoidManeuvers.primary.source, humanoidManeuvers.secondary.source ].includes( equipment ) ) return false;
 
+        // Sinaliza início da mudança de manobra
+        m.events.cardContentStart.maneuver.emit( humanoid, { trigger: 'put', maneuverTarget: equipment } );
+
         // Libera mão da categoria alvo
         humanoidManeuvers[ rank ].source?.disuse();
 
@@ -249,6 +252,9 @@ Object.defineProperties( Humanoid, {
         // Atualiza mãos disponíveis de humanoide
         this.available -= wieldingModifier;
 
+        // Sinaliza fim da mudança de manobra
+        m.events.cardContentEnd.maneuver.emit( humanoid, { trigger: 'put', maneuverTarget: equipment } );
+
         // Retorna equipamento
         return equipment;
       }
@@ -263,6 +269,9 @@ Object.defineProperties( Humanoid, {
 
         // Validação
         if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
+
+        // Sinaliza início da mudança de manobra
+        m.events.cardContentStart.maneuver.emit( humanoid, { trigger: 'release', maneuverTarget: equipment } );
 
         // Remove equipamento de manobras de humanoide, ou encerra função caso ele não esteja em uso
         switch( rank ) {
@@ -283,6 +292,9 @@ Object.defineProperties( Humanoid, {
 
         // Atualiza mãos disponíveis de humanoide
         this.available += wieldingModifier;
+
+        // Sinaliza fim da mudança de manobra
+        m.events.cardContentEnd.maneuver.emit( humanoid, { trigger: 'release', maneuverTarget: equipment } );
 
         // Retorna equipamento
         return equipment;

@@ -20,14 +20,6 @@ Object.defineProperties( attributes, {
   source: {
     value: null, writable: true, enumerable: true
   },
-  // Define valores originais dos atributos
-  setBaseValues: {
-    value: function () {
-      // Definição dos valores originais
-      Object.oAssign( this.base, this.current );
-    },
-    writable: true, enumerable: true
-  },
   // Aumenta valor atual de atributo segundo íntegro passado
   increase: {
     value: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {

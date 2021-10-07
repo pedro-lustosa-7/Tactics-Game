@@ -9,7 +9,8 @@ export const Demon = function ( config ) {
   Demon.init( this );
 
   // Identificadores
-  var [ summoner, attributes ] = [ config.summoner, this.content.stats.attributes ];
+  var summoner = config.summoner,
+      [ attributes, combativeness ] = [ this.content.stats.attributes, this.content.stats.combativeness ];
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -40,7 +41,10 @@ export const Demon = function ( config ) {
   //// Estatísticas
   stats: {
     // Definição dos valores originais dos atributos
-    attributes.setBaseValues();
+    Object.oAssign( attributes.base, attributes.current );
+
+    // Definição das habilidades de luta
+    combativeness.fighting.addAstralBeingWeapons();
   }
 }
 

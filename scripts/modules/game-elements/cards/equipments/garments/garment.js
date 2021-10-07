@@ -93,8 +93,7 @@ Object.defineProperties( Garment, {
         attacherEffectivity.conductivity.current = attacherGarments.primary.conductivity;
 
         // Atualiza resistências atuais de seu vinculante
-        for( let resistance in garmentEffectivity.resistances )
-          attacherEffectivity.resistances.current[ resistance ] += garmentEffectivity.resistances[ resistance ];
+        attacherEffectivity.resistances.modify( garmentEffectivity.resistances );
 
         // Identifica que equipamento está sendo usado
         this.isInUse = true;
@@ -120,7 +119,7 @@ Object.defineProperties( Garment, {
         if( !this.isInUse ) return false;
 
         // Sinaliza início da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { disuseTarget: this } );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
         // Remove equipamento de vinculante
         switch( rank ) {
@@ -136,14 +135,13 @@ Object.defineProperties( Garment, {
         attacherEffectivity.conductivity.current = attacherGarments.primary.conductivity ?? attacherEffectivity.conductivity.base;
 
         // Atualiza resistências atuais de seu vinculante
-        for( let resistance in garmentEffectivity.resistances )
-          attacherEffectivity.resistances.current[ resistance ] -= garmentEffectivity.resistances[ resistance ];
+        attacherEffectivity.resistances.modify( garmentEffectivity.resistances, true );
 
         // Identifica que equipamento não está mais sendo usado
         this.isInUse = false;
 
         // Sinaliza fim da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { disuseTarget: this } );
+        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
 
         // Retorna equipamento
         return this;

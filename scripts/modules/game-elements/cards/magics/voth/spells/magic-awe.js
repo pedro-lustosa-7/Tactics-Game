@@ -41,7 +41,7 @@ Object.defineProperties( MagicAwe, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Vothes podem infundir a até o mais torpe dos goblines uma forte aura de sublimidade, de modo a torná-los tão admiráveis que os machucar é concebível apenas à mais obstinada das mentes.';
+      content.epigraph = 'Vothes podem imbuir até o mais torpe dos goblines com uma forte aura de sublimidade, de modo a torná-lo tão admirável que o machucar é concebível apenas à mais obstinada das mentes.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

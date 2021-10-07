@@ -9,7 +9,8 @@ export const Spirit = function ( config ) {
   Spirit.init( this );
 
   // Identificadores
-  var [ summoner, power, attributes ] = [ config.summoner, config.power, this.content.stats.attributes ];
+  var { summoner, power } = config,
+      [ attributes, combativeness ] = [ this.content.stats.attributes, this.content.stats.combativeness ];
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -42,7 +43,10 @@ export const Spirit = function ( config ) {
   //// Estatísticas
   stats: {
     // Definição dos valores originais dos atributos
-    attributes.setBaseValues();
+    Object.oAssign( attributes.base, attributes.current );
+
+    // Definição das habilidades de luta
+    combativeness.fighting.addAstralBeingWeapons();
   }
 }
 

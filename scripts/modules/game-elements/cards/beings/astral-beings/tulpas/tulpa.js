@@ -9,7 +9,8 @@ export const Tulpa = function ( config ) {
   Tulpa.init( this );
 
   // Identificadores
-  var [ summoner, attributes ] = [ config.summoner, this.content.stats.attributes ];
+  var summoner = config.summoner,
+      attributes = this.content.stats.attributes;
 
   // Validação
   if( m.app.isInDevelopment ) {
