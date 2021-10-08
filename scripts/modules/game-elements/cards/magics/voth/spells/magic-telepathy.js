@@ -38,7 +38,7 @@ Object.defineProperties( MagicTelepathy, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'O pensamento de outrem chega até mim como uma forte intuição, para qual imagino um significado.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
