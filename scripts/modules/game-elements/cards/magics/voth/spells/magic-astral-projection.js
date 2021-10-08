@@ -82,8 +82,8 @@ Object.defineProperties( MagicAstralProjection, {
       /// Descrição
       effects.description =
         'Alvo deve ser o dono.\n\n' +
-        'Ao ser sustentada, esta magia é desusada, e dono: é repreparado; torna-se projetado.\n\n' +
-        'Fichas dependentes de dono são removidas quando esta magia for sustentada.';
+        'Ao ser sustentada, esta magia é desusada, e dono: é repreparado; torna-se projetado até o fim do combate atual.\n\n' +
+        'Enquanto projetado, dono é considerado inativo para o que concernir a suas fichas dependentes.';
     }
   },
   // Ordem inicial das variações desta carta na grade

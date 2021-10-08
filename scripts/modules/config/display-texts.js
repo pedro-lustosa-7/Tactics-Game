@@ -193,6 +193,8 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Goblines' : 'Goblin';
         case 'ogre':
           return config?.plural ? 'Ogros' : 'Ogro';
+        case 'undead':
+          return config?.plural ? 'Mortos-vivos' : 'Morto-vivo';
         case 'salamander':
           return config?.plural ? 'Salamandras' : 'Salamandra';
         case 'golem':

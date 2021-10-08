@@ -125,6 +125,7 @@ Object.defineProperties( assets.images, {
         gnome: 'dummy-icon',
         goblin: 'dummy-icon',
         ogre: 'dummy-icon',
+        undead: 'dummy-icon',
         salamander: 'dummy-icon',
         golem: 'dummy-icon',
         tulpa: 'dummy-icon',

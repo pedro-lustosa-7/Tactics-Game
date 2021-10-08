@@ -74,7 +74,7 @@ Object.defineProperties( MagicShape, {
       currentManaCost.toSustain = 1;
 
       /// Custo de mana máximo para uso da magia
-      currentManaCost.maxUsage = 4;
+      currentManaCost.maxUsage = 8;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
       let currentManaCostToChannel = currentManaCost.toChannel;
@@ -91,8 +91,7 @@ Object.defineProperties( MagicShape, {
       /// Descrição
       effects.description =
         'Alvo deve ser o dono.\n\n' +
-        'Dono escolhe uma de suas sendas que não Metoth, e restaura 1 de mana dessa senda para cada mana que tributar.\n\n' +
-        'Esta magia é uma ação parcial.';
+        'Dono escolhe uma de suas sendas que não Metoth, e restaura 1 de mana dessa senda para cada mana que tributar.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -88,7 +88,7 @@ Object.defineProperties( boardScreen, {
         new m.MagicNatureCall,
         new m.MagicCelestialAppeal,
         new m.MagicAbyssalEvocation,
-        new m.MagicDeathCommunion,
+        new m.MagicMacabreCommunion,
         new m.MagicPyroticAnimation
       );
 
@@ -186,14 +186,20 @@ Object.defineProperties( boardScreen, {
 
       window.positiveSummoner = new m.GnomeTheurgist( { level: 2, deck: oddDeck } );
       window.negativeSummoner = new m.HumanWarlock( { level: 4, deck: oddDeck } );
+      window.undeadBeing = new m.OgreAxeman( { level: 3, deck: oddDeck } );
 
-      window.angel = new m.Angel( { summoner: window.positiveSummoner } );
-      window.demon = new m.Demon( { summoner: window.negativeSummoner } );
-      window.spirit = new m.Spirit( { summoner: window.positiveSummoner } );
-      window.tulpa = new m.Tulpa( { summoner: window.negativeSummoner } );
+      window.undeadBeing.activity = 'withdrawn';
+
+      window.undead = new m.Undead( { caller: window.negativeSummoner, being: window.undeadBeing } );
       window.goldenSalamander = new m.GoldenSalamander( { summoner: window.negativeSummoner } );
       window.indigoSalamander = new m.IndigoSalamander( { summoner: window.negativeSummoner } );
       window.golem = new m.Golem( { caller: window.negativeSummoner } );
+      window.tulpa = new m.Tulpa( { summoner: window.negativeSummoner } );
+      window.spirit = new m.Spirit( { summoner: window.positiveSummoner } );
+      window.demon = new m.Demon( { summoner: window.negativeSummoner } );
+      window.angel = new m.Angel( { summoner: window.positiveSummoner } );
+
+      window.undeadBeing.activity = 'unlinked';
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

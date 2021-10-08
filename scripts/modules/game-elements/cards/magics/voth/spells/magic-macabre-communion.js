@@ -4,16 +4,16 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicDeathCommunion = function ( config ) {
+export const MagicMacabreCommunion = function ( config ) {
   // Iniciação de propriedades
-  MagicDeathCommunion.init( this );
+  MagicMacabreCommunion.init( this );
 
   // Superconstrutor
   m.Voth.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicDeathCommunion, {
+Object.defineProperties( MagicMacabreCommunion, {
   // Iniciação de propriedades
   init: {
     value: function ( magic ) {
@@ -21,24 +21,24 @@ Object.defineProperties( MagicDeathCommunion, {
       m.Voth.init( magic );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicDeathCommunion );
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicMacabreCommunion );
 
       // Atribuição de propriedades iniciais
 
       /// Nome
-      magic.name = 'magic-death-communion';
+      magic.name = 'magic-macabre-communion';
 
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 
       /// Título
-      content.title = 'Comunhão Mortuária';
+      content.title = 'Comunhão Macabra';
 
       /// Imagem
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Quem controla a matéria e a mente tem pouca dificuldade em expressar seus pensamentos aos mortos. Quando estes pavimentam campos de batalha, tal habilidade costuma ser apreciada.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -88,7 +88,7 @@ Object.defineProperties( MagicDeathCommunion, {
 } );
 
 /// Propriedades do protótipo
-MagicDeathCommunion.prototype = Object.create( m.Voth.prototype, {
+MagicMacabreCommunion.prototype = Object.create( m.Voth.prototype, {
   // Construtor
-  constructor: { value: MagicDeathCommunion }
+  constructor: { value: MagicMacabreCommunion }
 } );

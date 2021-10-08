@@ -49,7 +49,7 @@ Object.defineProperties( IndigoSalamander, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Um fogo imbuído com perversidade emite mais calor, mas se torna mais bravio. Alcunhado de fogo maldito, fortalece-se ante a agonia de quem consome, e é embevecido pela vontade de destruir.';
+      content.epigraph = 'Um fogo imbuído com perversidade emite mais calor, mas se torna mais bravio. Alcunhado de fogo maldito, fortalece-se ante a agonia de quem consome, e é embevecido pela vontade de extinguir.';
 
       // Atribuição de propriedades de 'content.stats.attributes.current'
       let currentAttributes = content.stats.attributes.current;

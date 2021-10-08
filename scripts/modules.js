@@ -160,6 +160,7 @@ export { OgreWizard } from './modules/game-elements/cards/beings/physical-beings
 
 ////// Constructos
 export { Construct } from './modules/game-elements/cards/beings/physical-beings/constructs/construct.js';
+export { Undead } from './modules/game-elements/cards/beings/physical-beings/constructs/undeads/undead.js';
 export { Salamander } from './modules/game-elements/cards/beings/physical-beings/constructs/salamanders/salamander.js';
 export { GoldenSalamander } from './modules/game-elements/cards/beings/physical-beings/constructs/salamanders/golden-salamanders/golden-salamander.js';
 export { IndigoSalamander } from './modules/game-elements/cards/beings/physical-beings/constructs/salamanders/indigo-salamanders/indigo-salamander.js';
@@ -372,7 +373,7 @@ export { MagicPhysicalTakeover } from './modules/game-elements/cards/magics/voth
 export { MagicNatureCall } from './modules/game-elements/cards/magics/voth/spells/magic-nature-call.js';
 export { MagicCelestialAppeal } from './modules/game-elements/cards/magics/voth/spells/magic-celestial-appeal.js';
 export { MagicAbyssalEvocation } from './modules/game-elements/cards/magics/voth/spells/magic-abyssal-evocation.js';
-export { MagicDeathCommunion } from './modules/game-elements/cards/magics/voth/spells/magic-death-communion.js';
+export { MagicMacabreCommunion } from './modules/game-elements/cards/magics/voth/spells/magic-macabre-communion.js';
 export { MagicPyroticAnimation } from './modules/game-elements/cards/magics/voth/spells/magic-pyrotic-animation.js';
 
 ////// Faoth

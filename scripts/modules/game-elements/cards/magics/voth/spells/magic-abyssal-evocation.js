@@ -41,7 +41,7 @@ Object.defineProperties( MagicAbyssalEvocation, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Após atraídos via rituais sombrios, demônios costumam atender a seus vivos com solicitude, pois uma subordinação de interesse mútuo se mantém no pós-vida, embora tenham então poder para invertê-la.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

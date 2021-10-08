@@ -38,7 +38,7 @@ Object.defineProperties( MagicPyroticAnimation, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'O fogo é uma energia destrutiva desnorteada. Vothes, entretanto, podem conferir um pouco de sua vontade a ele, no intuito de que seja orientado quanto ao melhor uso de seu poder.';
+      content.epigraph = 'O fogo é uma energia destrutiva desnorteada. Vothes, entretanto, podem conferir um pouco de sua vontade a ele, no intuito de que seja orientado quanto ao que destruir.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
