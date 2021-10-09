@@ -38,7 +38,7 @@ Object.defineProperties( MagicNatureCall, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'O santuário fora encantado para ser reverenciado pela fauna de sua floresta. Os animais regularmente o visitavam, e lá enxergavam os demais como iguais, apenas agredindo quem ameaçasse a estrutura.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

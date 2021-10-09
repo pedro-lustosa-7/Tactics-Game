@@ -70,14 +70,14 @@ Object.defineProperties( Being, {
 
       // Atribuição de propriedades iniciais
 
-      /// Indica se ente é biótico
-      being.isBiotic = false;
-
       /// Indica se ente é uma conjuração
       being.isSummoned = false;
 
       /// Indica se ente precisa de seu convocante para permanecer ativo
       being.isBounded = false;
+
+      /// Indica se ente não é controlável por seu jogador
+      being.isUncontrollable = false;
 
       /// Ativa ente
       being.activate = function ( slotName ) {

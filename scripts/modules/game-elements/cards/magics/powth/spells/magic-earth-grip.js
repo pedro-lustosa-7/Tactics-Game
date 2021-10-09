@@ -4,16 +4,16 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicRockBurst = function ( config ) {
+export const MagicEarthGrip = function ( config ) {
   // Iniciação de propriedades
-  MagicRockBurst.init( this );
+  MagicEarthGrip.init( this );
 
   // Superconstrutor
   m.Powth.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicRockBurst, {
+Object.defineProperties( MagicEarthGrip, {
   // Iniciação de propriedades
   init: {
     value: function ( magic ) {
@@ -21,80 +21,66 @@ Object.defineProperties( MagicRockBurst, {
       m.Powth.init( magic );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicRockBurst );
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicEarthGrip );
 
       // Atribuição de propriedades iniciais
 
       /// Nome
-      magic.name = 'magic-rock-burst';
-
-      /// Indica se magia é disparada
-      magic.isShot = true;
+      magic.name = 'magic-earth-grip';
 
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 
       /// Título
-      content.title = 'Rajada de Pedras';
+      content.title = 'Aperto da Terra';
 
       /// Imagem
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Pensaram que o haviam encurralado. Mas, ao comando do powthe, uma saraivada de pedras e cacos voou contra seus perseguidores, e, quando se deram conta, ele escapara.';
+      content.epigraph = 'O ogro pensou que o encurralara, mas, ao avançar contra o canalizador, seus pés afundaram na terra. Enquanto ele tentava os libertar, o powthe, sorrindo, desejou-lhe boa sorte antes de ir embora.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.CardSlot;
+      typeset.attachability = m.PhysicalBeing;
 
       /// Raridade
       typeset.rarity = 'common';
 
       /// Duração
-      typeset.duration = 'sustained';
+      typeset.duration = 'persistent';
 
       // Atribuição de propriedades de 'content.stats.current'
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R3';
+      currentStats.range = 'R1';
 
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;
 
       /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 2;
-
-      /// Custo de fluxo para sustentação
-      currentFlowCost.toSustain = 1;
-
-      // Atribuição de propriedades de 'content.stats.current.manaCost'
-      let currentManaCost = currentStats.manaCost;
-
-      /// Custo de mana para sustentação
-      currentManaCost.toSustain = 1;
-
-      /// Custo de mana máximo para uso da magia
-      currentManaCost.maxUsage = 4;
+      currentFlowCost.toChannel = 1;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentManaCost.toChannel;
+      let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
       currentManaCostToChannel.min = 1;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 1;
+      currentManaCostToChannel.max = 4;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Ao ser usada, dono dispara contra os entes físicos em alvo 1 ataque de 1 ponto, 4 pontos de dano de concussão e 2 pontos de penetração. Cada sustentação replica esse efeito.\n\n' +
-        'Podes usar 1 ponto de destino incontestável para que, ao fim do uso desta magia, os que tiverem sofrido um dano total de no mínimo 8 fiquem atordoados por 1 segmento.';
+        'Esta magia não surte efeito caso alvo levite.\n\n' +
+        'Alvo não pode: acionar "engajar", "desengajar", "mover", "recuar" e – para ataques próximos – "atacar"; usar pontos de agilidade; levitar.\n\n' +
+        'A potência desta magia se reduz em 1 por turno.';
     }
   },
   // Ordem inicial das variações desta carta na grade
@@ -105,7 +91,7 @@ Object.defineProperties( MagicRockBurst, {
 } );
 
 /// Propriedades do protótipo
-MagicRockBurst.prototype = Object.create( m.Powth.prototype, {
+MagicEarthGrip.prototype = Object.create( m.Powth.prototype, {
   // Construtor
-  constructor: { value: MagicRockBurst }
+  constructor: { value: MagicEarthGrip }
 } );

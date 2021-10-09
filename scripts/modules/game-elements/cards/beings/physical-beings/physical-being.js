@@ -26,6 +26,14 @@ Object.defineProperties( PhysicalBeing, {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( physicalBeing instanceof PhysicalBeing );
 
+      // Atribuição de propriedades iniciais
+
+      /// Indica se ente é biótico
+      physicalBeing.isBiotic = false;
+
+      /// Indica se ente pode levitar
+      physicalBeing.isLevitable = false;
+
       // Atribuição de propriedades de 'content.typeset'
       let typeset = physicalBeing.content.typeset;
 

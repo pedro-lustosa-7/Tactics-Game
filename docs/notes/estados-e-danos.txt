@@ -38,14 +38,9 @@ Tipos de Estados:
   Temível ( Até 10 marcadores ):
     1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino contestável para acionar "engajar" em alvo, ou não acionar "desengajar" no combate se em sua zona de engajamento.
 
-  Avolitivo:
-    1. Vontade sempre igual a 0.
-    2. Nunca deserta.
-
   Apossado:
     1. É controlado pelo oponente até estar esgotado.
-    2. Torna-se avolitivo.
-    3. Sai desse estado ao se esgotar.
+    2. Sai desse estado ao se esgotar.
 
   Projetado:
     1. Altera raça para espírito.

@@ -21,6 +21,11 @@ export const IndigoSalamander = function ( config ) {
 
   // Superconstrutor
   m.Salamander.call( this, config );
+
+  // Configurações da carta
+
+  /// Adiciona evento que torna salamandra incontrolável caso seu convocante seja inativado
+  m.events.cardActivityEnd.inactive.add( summoner, this.uncontrol, { context: this } );
 }
 
 /// Propriedades do construtor
@@ -38,6 +43,15 @@ Object.defineProperties( IndigoSalamander, {
 
       /// Nome
       salamander.name = 'indigo-salamander';
+
+      // Torna salamandra incontrolável
+      salamander.uncontrol = function ( eventData ) {
+        // Não executa função caso salamandra não esteja ativa
+        if( this.activity != 'active' ) return false;
+
+        // Alteração da propriedade sobre seu controle
+        return this.isUncontrollable = true;
+      }
 
       // Atribuição de propriedades de 'content'
       let content = salamander.content;

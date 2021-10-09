@@ -68,10 +68,10 @@ Object.defineProperties( MagicEarthDen, {
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 1;
+      currentManaCostToChannel.min = 2;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 4;
+      currentManaCostToChannel.max = 8;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
@@ -79,8 +79,8 @@ Object.defineProperties( MagicEarthDen, {
       /// Descrição
       effects.description =
         'Alvo deve ser o dono e estar na retaguarda. Esta magia é desusada caso ele se desloque da casa em que a usou.\n\n' +
-        'Alvo se esgota ao início de cada combate, mas não pode ser mirado por ataques, magias ou disparos mágicos.\n\n' +
-        'A potência desta magia se reduz em 1 por turno.';
+        'Em combates, alvo: inicia o período esgotado; não pode ser o alvo direto de ações; não é afetado por ataques e disparos mágicos.\n\n' +
+        'A potência desta magia se reduz em 2 por turno.';
     }
   },
   // Ordem inicial das variações desta carta na grade

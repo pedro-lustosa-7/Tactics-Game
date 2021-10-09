@@ -38,7 +38,7 @@ Object.defineProperties( MagicAkashicBorrowing, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'É dito que, nos ermos do astral, uma biblioteca armazena a história de cada partícula do universo. A cada visita, é possível vivenciar um pouco do passado e futuro, e alugar parte das experiências.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

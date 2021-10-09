@@ -115,7 +115,6 @@ Object.defineProperties( boardScreen, {
         new m.CommanderDollo(),
         new m.MagicFireRing(),
         new m.MagicVoltaicOutburst(),
-        new m.MagicRockBurst(),
         new m.MagicChargedAura(),
         new m.DwarfAxeman(),
         new m.MundanePlateArmor(),
@@ -141,8 +140,8 @@ Object.defineProperties( boardScreen, {
         new m.MagicManaDisruption(),
         new m.HalfingCrossbowman(),
         new m.GnomeSpearman(),
-        new m.HumanAxeman()
-        //new m.OrcSpearman(),
+        new m.HumanAxeman(),
+        new m.OrcSpearman()
         // new m.DwarfSpearman(),
         // new m.ElfWarlock(),
         // new m.MundaneGambeson(),

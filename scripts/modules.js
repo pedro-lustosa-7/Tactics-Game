@@ -350,7 +350,7 @@ export { MagicFlamingDarts } from './modules/game-elements/cards/magics/powth/sp
 export { MagicFireRing } from './modules/game-elements/cards/magics/powth/spells/magic-fire-ring.js';
 export { MagicFireball } from './modules/game-elements/cards/magics/powth/spells/magic-fireball.js';
 export { MagicFieryRain } from './modules/game-elements/cards/magics/powth/spells/magic-fiery-rain.js';
-export { MagicRockBurst } from './modules/game-elements/cards/magics/powth/spells/magic-rock-burst.js';
+export { MagicEarthGrip } from './modules/game-elements/cards/magics/powth/spells/magic-earth-grip.js';
 export { MagicEarthDen } from './modules/game-elements/cards/magics/powth/spells/magic-earth-den.js';
 export { MagicFissure } from './modules/game-elements/cards/magics/powth/spells/magic-fissure.js';
 export { MagicEarthquake } from './modules/game-elements/cards/magics/powth/spells/magic-earthquake.js';

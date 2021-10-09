@@ -75,6 +75,11 @@ Object.defineProperties( Undead, {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( undead instanceof Undead );
 
+      // Atribuição de propriedades iniciais
+
+      /// Indica se ente não é controlável por seu jogador
+      undead.isUncontrollable = true;
+
       // Atribuição de propriedades de 'content'
       let content = undead.content;
 

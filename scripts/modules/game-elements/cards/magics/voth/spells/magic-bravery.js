@@ -41,7 +41,7 @@ Object.defineProperties( MagicBravery, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'O melhor recurso motivacional para deixar soldados afoitos para lutarem até a morte costuma ser o mana de vothes.';
+      content.epigraph = 'O melhor recurso motivacional a fazer soldados ficarem afoitos para lutarem até a morte costuma ser o mana de vothes.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
