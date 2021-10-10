@@ -31,12 +31,6 @@ Object.defineProperties( Construct, {
       /// Indica se carta é uma ficha
       construct.isToken = true;
 
-      // Atribuição de propriedades de 'maxAttachments'
-      let maxAttachments = construct.maxAttachments;
-
-      /// Magias
-      maxAttachments.magic = 3;
-
       // Atribuição de propriedades de 'content'
       let content = construct.content;
 

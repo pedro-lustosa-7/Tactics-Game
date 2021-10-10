@@ -158,6 +158,12 @@ export { OgreSlinger } from './modules/game-elements/cards/beings/physical-being
 ///////// Canalizadores
 export { OgreWizard } from './modules/game-elements/cards/beings/physical-beings/humanoids/ogres/channelers/ogre-wizard.js';
 
+////// Bestas
+export { Beast } from './modules/game-elements/cards/beings/physical-beings/beasts/beast.js';
+export { Bear } from './modules/game-elements/cards/beings/physical-beings/beasts/bears/bear.js';
+export { Wolf } from './modules/game-elements/cards/beings/physical-beings/beasts/wolves/wolf.js';
+export { Swarm } from './modules/game-elements/cards/beings/physical-beings/beasts/swarms/swarm.js';
+
 ////// Constructos
 export { Construct } from './modules/game-elements/cards/beings/physical-beings/constructs/construct.js';
 export { Undead } from './modules/game-elements/cards/beings/physical-beings/constructs/undeads/undead.js';

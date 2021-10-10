@@ -106,6 +106,15 @@ Convocações
           3.3 Poder infinito.
           3.4 Vontade em 0.
 
+  Bestas:
+    Bestas são por padrão incontroláveis.
+    Ursos e lobos têm ataques sem efeitos especiais; enxames atacam com "enxamear", em que:
+      1. Nenhuma forma de defesa pode ser usada contra o ataque, pelo que a cobertura de trajes é o único modo de mitigá-lo.
+      2. O ataque é desferido durante uma quantidade de segmentos igual a seus pontos.
+      3. 1 ponto de ataque – e, por extensão, de dano – é aplicado por segmento.
+      4. Durante o ataque, o defensor torna-se ocupado.
+      5. Caso o defensor sofra mais de cinco pontos de dano advindos do ataque, ele é atordoado.
+
   Constructos:
     Todos os constructos são imunes a danos de éter e de choque.
 

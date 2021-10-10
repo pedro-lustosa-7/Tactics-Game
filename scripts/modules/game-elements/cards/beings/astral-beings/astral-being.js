@@ -12,6 +12,7 @@ export const AstralBeing = function ( config ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( summoner.deck instanceof m.MainDeck );
+    m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
     m.oAssert( [ 'tulpa', 'spirit', 'demon', 'angel' ].includes( typeset.race ) );
   }
 
@@ -45,12 +46,6 @@ Object.defineProperties( AstralBeing, {
 
       /// Indica se ente precisa de seu convocante para permanecer ativo
       astralBeing.isBounded = true;
-
-      // Atribuição de propriedades de 'maxAttachments'
-      let maxAttachments = astralBeing.maxAttachments;
-
-      /// Magias
-      maxAttachments.magic = 3;
 
       // Atribuição de propriedades de 'content'
       let content = astralBeing.content;

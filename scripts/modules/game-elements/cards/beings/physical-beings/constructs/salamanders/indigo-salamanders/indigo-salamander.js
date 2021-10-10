@@ -16,7 +16,7 @@ export const IndigoSalamander = function ( config ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( summoner.summonings );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 3 );
+    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
   }
 
   // Superconstrutor

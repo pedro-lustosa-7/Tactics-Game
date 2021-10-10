@@ -16,6 +16,8 @@ export const Undead = function ( config ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( caller.deck instanceof m.MainDeck );
+    m.oAssert( caller.content.stats.combativeness.channeling.paths.voth.skill );
+    m.oAssert( caller.content.stats.combativeness.channeling.paths.enoth.skill );
     m.oAssert( being instanceof m.Being );
     m.oAssert( being.activity == 'withdrawn' );
     m.oAssert( being.isBiotic && !being.isToken );

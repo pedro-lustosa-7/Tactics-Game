@@ -152,6 +152,8 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Entes Astrais' : 'Ente Astral';
         case 'Humanoid':
           return config?.plural ? 'Humanoides' : 'Humanoide';
+        case 'Beast':
+          return config?.plural ? 'Bestas' : 'Besta';
         case 'Construct':
           return config?.plural ? 'Constructos' : 'Constructo';
         case 'Equipment':
@@ -193,6 +195,12 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Goblines' : 'Goblin';
         case 'ogre':
           return config?.plural ? 'Ogros' : 'Ogro';
+        case 'bear':
+          return config?.plural ? 'Ursos' : 'Urso';
+        case 'wolf':
+          return config?.plural ? 'Lobos' : 'Lobo';
+        case 'swarm':
+          return config?.plural ? 'Enxames' : 'Enxame';
         case 'undead':
           return config?.plural ? 'Mortos-vivos' : 'Morto-vivo';
         case 'salamander':
@@ -510,6 +518,12 @@ Object.defineProperties( displayTexts, {
           return 'Disparar';
         case 'throw':
           return 'Arremessar';
+        case 'scratch':
+          return 'Arranhar';
+        case 'bite':
+          return 'Morder';
+        case 'swarm':
+          return 'Enxamear';
         case 'burn':
           return 'Incendiar';
         case 'rapture':

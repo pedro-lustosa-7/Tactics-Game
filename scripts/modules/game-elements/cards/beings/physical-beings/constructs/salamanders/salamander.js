@@ -13,6 +13,7 @@ export const Salamander = function ( config ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( summoner.deck instanceof m.MainDeck );
+    m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
     m.oAssert( summoner.content.stats.combativeness.channeling.paths.powth.skill );
   }
 

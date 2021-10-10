@@ -160,6 +160,12 @@ Object.defineProperties( Being, {
         return this;
       }
 
+      // Atribuição de propriedades de 'maxAttachments'
+      let maxAttachments = being.maxAttachments;
+
+      /// Magias
+      maxAttachments.magic = 3;
+
       // Atribuição de propriedades de 'content.typeset'
       let typeset = being.content.typeset;
 

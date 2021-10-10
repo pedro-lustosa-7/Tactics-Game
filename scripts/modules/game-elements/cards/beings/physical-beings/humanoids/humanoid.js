@@ -186,9 +186,6 @@ Object.defineProperties( Humanoid, {
       /// Apetrechos
       maxAttachments.implement = 2;
 
-      /// Magias
-      maxAttachments.magic = 3;
-
       // Atribuição de propriedades de 'hands'
       let hands = humanoid.hands;
 
