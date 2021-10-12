@@ -132,7 +132,7 @@ Convocações
         No combate, mortos-vivos têm apenas 1 opção:
           1. Atacar: Através da forma de ataque "Desarmado", que é igual ao ataque de seu ente modelo.
 
-      Mortos-vivos sempre espelham seu tamanho, vida, e ataques em um ente modelo, enquanto sendo um ente de baralho biótico afastado.
+      Mortos-vivos sempre espelham seu tamanho, vida, e ataques em um ente modelo, enquanto sendo um ente de baralho com vigor afastado.
 
       Salamandras:
         No combate, salamandras têm 3 ações:
@@ -164,7 +164,7 @@ Convocações
         1. Para serem convocáveis, o vothe precisa que:
           1.1 A magia "Comunhão Macabra" esteja em uso.
           1.2 Ele também seja um enothe.
-          1.3 Pelo menos 1 ente de baralho biótico de seu jogador esteja afastado.
+          1.3 Pelo menos 1 ente de baralho com vigor de seu jogador esteja afastado.
         2. Todo morto-vivo inicia seus atributos com:
           2.1 Vida igual à de seu ente modelo.
           2.2 Iniciativa em 1.

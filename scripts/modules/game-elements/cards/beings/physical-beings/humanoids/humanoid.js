@@ -162,9 +162,6 @@ Object.defineProperties( Humanoid, {
 
       // Atribuição de propriedades iniciais
 
-      /// Indica se ente é biótico
-      humanoid.isBiotic = true;
-
       /// Mãos
       humanoid.hands = {};
 

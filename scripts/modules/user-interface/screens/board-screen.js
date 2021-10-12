@@ -72,24 +72,11 @@ Object.defineProperties( boardScreen, {
       oddDeck.add(
         new m.CommanderTheMagnate(),
         new m.HumanTheurgist( { level: 1 } ),
-        new m.MagicTelepathy,
-        new m.MagicLiveliness,
-        new m.MagicUnliveliness,
-        new m.MagicBravery,
-        new m.MagicRage,
-        new m.MagicAwe,
-        new m.MagicFear,
-        new m.MagicInspiration,
-        new m.MagicSubmission,
-        new m.MagicAstralProjection,
-        new m.MagicAkashicBorrowing,
-        new m.MagicCosmoenergy,
-        new m.MagicPhysicalTakeover,
-        new m.MagicNatureCall,
-        new m.MagicCelestialAppeal,
-        new m.MagicAbyssalEvocation,
-        new m.MagicMacabreCommunion,
-        new m.MagicPyroticAnimation
+        new m.MagicStrengthness(),
+        new m.MagicWeakness(),
+        new m.MagicRegeneration(),
+        new m.MagicDecay(),
+        new m.MagicPainTwist()
       );
 
       //// Coadjuvante
@@ -181,21 +168,6 @@ Object.defineProperties( boardScreen, {
       window.field = field;
       window.oddPool = oddPool;
       window.evenPool = evenPool;
-
-
-      window.positiveSummoner = new m.GnomeTheurgist( { level: 2, deck: oddDeck } );
-      window.negativeSummoner = new m.HumanWarlock( { level: 4, deck: oddDeck } );
-
-      window.bear = new m.Bear( { caller: window.positiveSummoner } );
-      window.wolf = new m.Wolf( { caller: window.positiveSummoner } );
-      window.swarm = new m.Swarm( { caller: window.positiveSummoner } );
-      window.goldenSalamander = new m.GoldenSalamander( { summoner: window.negativeSummoner } );
-      window.indigoSalamander = new m.IndigoSalamander( { summoner: window.negativeSummoner } );
-      window.golem = new m.Golem( { caller: window.negativeSummoner } );
-      window.tulpa = new m.Tulpa( { summoner: window.negativeSummoner } );
-      window.spirit = new m.Spirit( { summoner: window.positiveSummoner } );
-      window.demon = new m.Demon( { summoner: window.negativeSummoner } );
-      window.angel = new m.Angel( { summoner: window.positiveSummoner } );
 
       // Chama homônimo do protótipo
       m.GameScreen.prototype.init.call( this );

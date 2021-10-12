@@ -1,6 +1,6 @@
 Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primórdio )
 
-  Aprimora canalizações; impede ou dissipa magias; restaura mana, ou modifica sua atribuição.
+  Facilita canalizações; impede ou dissipa magias; restaura mana; modifica magias, comumente aprimorando suas estatísticas.
 
   Magias:
     Expelir       ( Expel )
@@ -16,12 +16,12 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
     Congelar      ( Freeze )
     Suprimir      ( Suppress )
 
+    Consumir      ( Consume )
+    Reciclar      ( Scavenge )
+
     Acelerar      ( Quicken )
     Estender      ( Extend )
     Potencializar ( Empower )
-
-    Consumir      ( Consume )
-    Reciclar      ( Scavenge )
 
     Refletir      ( Reflect )
 
@@ -34,11 +34,36 @@ Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Ne
 
   Aprimora ou enfraquece entes.
 
+  Magias:
+    Fortalecimento      ( Strengthness )
+    Regeneração         ( Regeneration )
+    Enfraquecimento     ( Weakness )
+    Deterioração        ( Decay )
+    Dor Dirigida        ( Pain Twist )
+
+    Pele Cascosa        ( Barkskin )
+    Pele Rochosa        ( Stoneskin )
+    Pele Ferrosa        ( Ironskin )
+
+    Sopro de Vida       ( Blow of Life )
+    Parada Cardíaca     ( Heartstop )
+
+    Consagração
+    Lâmina Sanguinolenta
+    Destruição
+
+    Crescimento
+    Encolhimento
+
+    Hipogravidade
+    Desolação
+    Hipergravidade
+
 ---------------------------------------------------------------------------------------------------
 
 Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
 
-  Causa dano direto a entes; oferece proteção contra ataques; controla o campo de modo a, mormente, desabilitar ou restringir entes.
+  Causa dano direto a entes; desabilita entes, ou restringi suas ações; oferece proteção contra ataques.
 
   Magias:
     Raio de Mana        ( Mana Bolt )
@@ -75,7 +100,7 @@ Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
 
 Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Encantamento | CoD - Mente, Espírito )
 
-  Expande ações e magias do dono; manipula ações e vontade de alvos; invoca fichas de criaturas.
+  Possibilita controlar cartas fora do baralho alvo, como as do oponente e fichas; manipula ações, vontade e disponibilidade de entes; manipula entes astrais.
 
   Magias:
     Telepatia           ( Telepathy )
@@ -108,7 +133,7 @@ Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Enca
 
 Faoth – Destino ( Similaridades: D&D - Escola de Advinhação | CoD - Tempo, Destino )
 
-  Fornece pontos de destino; instaura efeitos que modificam regras da partida; limita ou expande ações, geralmente de modo vinculado a pontos de destino.
+  Fornece pontos de destino; expande modos de usar pontos de destino; modifica regras da partida; manipula fluxo da partida.
 
   Magias:
     O Campeão    ( The Champion )

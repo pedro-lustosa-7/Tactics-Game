@@ -20,7 +20,7 @@ export const Undead = function ( config ) {
     m.oAssert( caller.content.stats.combativeness.channeling.paths.enoth.skill );
     m.oAssert( being instanceof m.Being );
     m.oAssert( being.activity == 'withdrawn' );
-    m.oAssert( being.isBiotic && !being.isToken );
+    m.oAssert( being.content.stats.attributes.base.stamina && !being.isToken );
     m.oAssert( being.deck == caller.deck );
   }
 

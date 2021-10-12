@@ -336,6 +336,11 @@ export { MagicReflect } from './modules/game-elements/cards/magics/metoth/spells
 
 ////// Enoth
 export { Enoth } from './modules/game-elements/cards/magics/enoth/enoth.js';
+export { MagicStrengthness } from './modules/game-elements/cards/magics/enoth/spells/magic-strengthness.js';
+export { MagicWeakness } from './modules/game-elements/cards/magics/enoth/spells/magic-weakness.js';
+export { MagicRegeneration } from './modules/game-elements/cards/magics/enoth/spells/magic-regeneration.js';
+export { MagicDecay } from './modules/game-elements/cards/magics/enoth/spells/magic-decay.js';
+export { MagicPainTwist } from './modules/game-elements/cards/magics/enoth/spells/magic-pain-twist.js';
 
 ////// Powth
 export { Powth } from './modules/game-elements/cards/magics/powth/powth.js';
@@ -471,6 +476,7 @@ export { command } from './modules/game-elements/mixins/card-stats/command.js';
 export { attributes } from './modules/game-elements/mixins/card-stats/attributes.js';
 export { fighting } from './modules/game-elements/mixins/card-stats/fighting.js';
 export { channeling } from './modules/game-elements/mixins/card-stats/channeling.js';
+export { conductivity } from './modules/game-elements/mixins/card-stats/conductivity.js';
 export { resistances } from './modules/game-elements/mixins/card-stats/resistances.js';
 
 ///// Extensões

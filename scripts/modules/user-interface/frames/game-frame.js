@@ -1820,10 +1820,10 @@ Object.defineProperties( GameFrame, {
                 textsCallback: () => ''
               } ),
               [ cardFighting, cardEffectivity ] = [ sourceCard.content.stats.combativeness.fighting, sourceCard.content.stats.effectivity ],
-              configGenerator = configEffectivitySection();
+              configIterator = configEffectivitySection();
 
           // Iniciação do iterador
-          configGenerator.next();
+          configIterator.next();
 
           // Para manobras e armas
           maneuverComponents: {
@@ -1853,7 +1853,7 @@ Object.defineProperties( GameFrame, {
                   } );
 
                   // Configura seção recém-criada
-                  configGenerator.next( maneuver );
+                  configIterator.next( maneuver );
                 }
 
                 // Encerra iteração
@@ -1878,7 +1878,7 @@ Object.defineProperties( GameFrame, {
               } );
 
               // Configura seção recém-criada
-              configGenerator.next( source );
+              configIterator.next( source );
             }
           }
 
@@ -1902,7 +1902,7 @@ Object.defineProperties( GameFrame, {
               } );
 
               // Configura seção recém-criada
-              configGenerator.next( source );
+              configIterator.next( source );
             }
           }
 
@@ -1925,7 +1925,7 @@ Object.defineProperties( GameFrame, {
               } );
 
               // Configura seção recém-criada
-              configGenerator.next( implement );
+              configIterator.next( implement );
             }
           }
 
@@ -2016,8 +2016,7 @@ Object.defineProperties( GameFrame, {
         function buildResistancesSection() {
           // Identificadores
           var resistancesSection,
-              cardResistances = sourceCard.content.stats.effectivity.resistances,
-              externalResistances = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Garment );
+              cardResistances = sourceCard.content.stats.effectivity.resistances;
 
           // Encerra função caso o valor de todas as resistências para renderização seja 0
           if( [ 'base', 'current' ].every( origin => Object.values( cardResistances[ origin ] ).every( resistance => !resistance ) ) )
@@ -2054,7 +2053,10 @@ Object.defineProperties( GameFrame, {
               // Não exibe texto suspenso caso valor atual e base sejam iguais
               if( currentValue == baseValue ) return '';
 
-              // Captura em um arranjo todas as fontes de resistência da carta alvo
+              // Captura em um arranjo fontes de resistências externas da carta
+              let externalResistances = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Garment );
+
+              // Captura em um arranjo todas as fontes de resistência da carta alvo, mapeando seu valor com sua origem
               let resistancesArray = [ [ 'Base', cardResistances.base[ name ] ] ].concat( externalResistances.map( function ( attachment ) {
                     return [ attachment.content.title, attachment.content.stats.effectivity.current.resistances[ name ] ];
                   } ) );

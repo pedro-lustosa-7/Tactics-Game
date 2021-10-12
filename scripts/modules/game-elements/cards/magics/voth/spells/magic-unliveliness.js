@@ -96,7 +96,7 @@ Object.defineProperties( MagicUnliveliness, {
 
       /// Descrição
       effects.description =
-        'Alvo não deve ter o máximo de marcadores de desalentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
+        'Alvo deve ter vontade e não ter o máximo de marcadores de desalentado. Esta magia é desusada tão logo o último ocorra.\n\n' +
         'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de alentado; do contrário, ganha 1 marcador de desalentado.\n\n' +
         'Se dono estiver projetado, esta magia é uma ação livre, com alcance G1.';
     }

@@ -13,6 +13,14 @@ Tipos de Estados:
     3. Recebe X de dano de fogo por segmento.
     4. Ao fim de cada segmento, 1 marcador é removido.
 
+  Fortalecido ( Até 5 marcadores ):
+    1. Ganha 1 de vigor a cada marcador.
+    2. Ganha 5% de vida base a cada marcador.
+
+  Enfraquecido ( Até 5 marcadores ):
+    1. Perde 1 de vigor a cada marcador.
+    2. Perde 5% de vida base a cada marcador, até mínimo de 1 de vida.
+
   Alentado ( Até 5 marcadores ):
     1. Ganha 1 de vontade a cada marcador.
     2. Ganha 1 de iniciativa a cada 2 marcadores.
@@ -28,15 +36,23 @@ Tipos de Estados:
 
   Enfurecido ( Até 5 marcadores ):
     1. Ganha 1 de bônus de ataque próximo a cada marcador.
-    2. Impede redução de vontade para menos do que quantidade de seus marcadores.
-    3. Ganha 1 de custo de fluxo para canalização a cada marcador.
+    2. Ganha 1 de custo de fluxo para canalização a cada marcador.
+    3. Impede redução de vontade para menos do que quantidade de seus marcadores.
     4. Com 3 marcadores, não pode acionar "sustentar" e "conjurar".
 
+  Enfermo ( Até 10 marcadores ):
+    1. Ganha 1 de penalidade de ataque próximo a cada marcador.
+    2. Ganha 1 de penalidade de ataque distante a cada 2 marcadores.
+    3. Ganha 1 de custo de fluxo para canalização a cada 2 marcadores.
+    4. No pós-combate:
+      4.1 Se quantidade de marcadores for maior que o vigor de alvo, este é afastado.
+      4.2 Se quantidade de marcadores for igual ao vigor de alvo ou até 2 pontos menor, oponente pode pagar 1 ponto de destino contestável para afastar alvo.
+
   Admirável ( Até 10 marcadores ):
-    1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino incontestável para acionar "atacar" ou "canalizar" em alvo.
+    1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino incontestável para mirar alvo em "atacar" ou "canalizar".
 
   Temível ( Até 10 marcadores ):
-    1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino contestável para acionar "engajar" em alvo, ou não acionar "desengajar" no combate se em sua zona de engajamento.
+    1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino contestável para mirar alvo em "engajar", ou não acionar "desengajar" em pré-combates quando em sua zona de engajamento.
 
   Apossado:
     1. É controlado pelo oponente até estar esgotado.
@@ -44,8 +60,8 @@ Tipos de Estados:
 
   Projetado:
     1. Altera raça para espírito.
-    2. Inicia estado com: Energia igual ao dobro do vigor de sua raça original; poder igual a seu nível de experiência; iniciativa e vontade iguais aos valores atuais de sua raça original.
-    3. Para magias, custo de mana é substituído por custo de energia, mas alvo ainda não pode canalizar magias: de sendas não aprendidas; com custo de mana acima de seu base para a senda alvo.
+    2. Inicia estado com: Energia igual ao dobro do vigor atual de sua raça original; poder igual a seu nível de experiência; iniciativa e vontade iguais aos valores atuais de sua raça original.
+    3. Para magias, custo de mana é substituído por custo de energia, mas alvo ainda não pode canalizar magias: de sendas sem níveis; com custo de mana acima de seu base para a senda alvo.
 
 -------------------------------------------------------------------------
 

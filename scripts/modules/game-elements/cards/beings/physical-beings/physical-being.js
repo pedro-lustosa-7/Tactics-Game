@@ -28,9 +28,6 @@ Object.defineProperties( PhysicalBeing, {
 
       // Atribuição de propriedades iniciais
 
-      /// Indica se ente é biótico
-      physicalBeing.isBiotic = false;
-
       /// Indica se ente pode levitar
       physicalBeing.isLevitable = false;
 

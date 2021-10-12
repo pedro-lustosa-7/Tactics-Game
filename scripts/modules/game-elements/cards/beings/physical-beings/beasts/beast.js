@@ -55,9 +55,6 @@ Object.defineProperties( Beast, {
       /// Indica se ente não é controlável por seu jogador
       beast.isUncontrollable = true;
 
-      /// Indica se ente é biótico
-      beast.isBiotic = true;
-
       // Atribuição de propriedades de 'content'
       let content = beast.content;
 

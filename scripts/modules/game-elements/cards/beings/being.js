@@ -43,7 +43,7 @@ export const Being = function ( config ) {
     /// Manobras originais
     Object.oAssign( effectivity.maneuvers.natural.base, effectivity.maneuvers.natural.current );
 
-    /// Condutividade original
+    /// Condutividade natural
     effectivity.conductivity.base = effectivity.conductivity.current;
 
     /// Resistências originais
@@ -236,13 +236,10 @@ Object.defineProperties( Being, {
       maneuvers.natural = {};
 
       // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
-      let conductivity = effectivity.conductivity;
+      Object.oAssign( effectivity.conductivity, m.conductivity );
 
-      /// Original
-      conductivity.base = 0;
-
-      /// Atual
-      conductivity.current = 0;
+      /// Carta detentora da condutividade
+      effectivity.conductivity.source = being;
 
       // Atribuição de propriedades de 'content.stats.effectivity.resistances'
       Object.oAssign( effectivity.resistances, m.resistances );
