@@ -4,13 +4,14 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const channeling = {};
+export const channeling = function () {
+  // Captura carta alvo
+  var sourceCard = this;
 
-/// Propriedades iniciais
-Object.defineProperties( channeling, {
-  // Sendas
-  paths: {
-    value: {
+  // Objeto da mistura
+  return {
+    // Sendas
+    paths: {
       metoth: {
         name: 'metoth', skill: 0, baseSkill: 0, polarity: 'apolar', magics: []
       },
@@ -27,17 +28,12 @@ Object.defineProperties( channeling, {
         name: 'faoth', skill: 0, baseSkill: 0, polarity: '', magics: []
       }
     },
-    writable: true, enumerable: true
-  },
-  // Mana
-  mana: {
-    value: {
+    // Mana
+    mana: {
       // Mana original
       base: {},
       // Mana atual
       current: {},
-      // Carta detentora do mana
-      source: null,
       // Aumenta valor atual de mana de uma senda, mas sem que ele ultrapasse seu valor original
       restore: function ( amount, path ) {
         // Identificadores
@@ -56,7 +52,7 @@ Object.defineProperties( channeling, {
         if( formerValue >= defaultLimit ) return formerValue;
 
         // Sinaliza início da mudança de mana
-        if( this.source._events ) m.events.cardContentStart[ manaEvent ].emit( this.source, { method: 'restore', path: path, newValue: amount } );
+        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'restore', path: path, newValue: amount } );
 
         // Restaura valor do mana da senda
         this.current[ path ] = Math.min( formerValue + amount, defaultLimit );
@@ -65,7 +61,7 @@ Object.defineProperties( channeling, {
         this.current.total = Object.values( this.current ).reduce( ( accumulator, current ) => Math.max( accumulator, current ) );
 
         // Sinaliza fim da mudança de mana
-        if( this.source._events ) m.events.cardContentEnd[ manaEvent ].emit( this.source, { method: 'restore', path: path, formerValue: formerValue } );
+        if( sourceCard._events ) m.events.cardContentEnd[ manaEvent ].emit( sourceCard, { method: 'restore', path: path, formerValue: formerValue } );
 
         // Retorna mana alvo
         return this.current[ path ];
@@ -88,7 +84,7 @@ Object.defineProperties( channeling, {
         if( formerValue <= defaultLimit ) return formerValue;
 
         // Sinaliza início da mudança de mana
-        if( this.source._events ) m.events.cardContentStart[ manaEvent ].emit( this.source, { method: 'reduce', path: path, newValue: amount } );
+        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'reduce', path: path, newValue: amount } );
 
         // Reduz valor do mana da senda
         this.current[ path ] = Math.max( formerValue - amount, defaultLimit );
@@ -100,7 +96,7 @@ Object.defineProperties( channeling, {
         for( let manaPath in this.current ) this.current[ manaPath ] = Math.min( this.current[ manaPath ], this.current.total );
 
         // Sinaliza fim da mudança de mana
-        if( this.source._events ) m.events.cardContentEnd[ manaEvent ].emit( this.source, { method: 'reduce', path: path, formerValue: formerValue } );
+        if( sourceCard._events ) m.events.cardContentEnd[ manaEvent ].emit( sourceCard, { method: 'reduce', path: path, formerValue: formerValue } );
 
         // Retorna mana alvo
         return this.current[ path ];
@@ -126,7 +122,7 @@ Object.defineProperties( channeling, {
           if( formerValue == defaultLimit ) continue;
 
           // Sinaliza início da mudança de mana
-          if( this.source._events ) m.events.cardContentStart[ manaEvent ].emit( this.source, { method: 'reset', path: path } );
+          if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'reset', path: path } );
 
           // Redefine mana alvo
           this.current[ path ] = defaultLimit;
@@ -135,26 +131,20 @@ Object.defineProperties( channeling, {
           this.current.total = Math.max( this.current[ path ], this.current.total );
 
           // Sinaliza fim da mudança de mana
-          if( this.source._events ) m.events.cardContentEnd[ manaEvent ].emit( this.source, { method: 'reset', path: path, formerValue: formerValue } );
+          if( sourceCard._events ) m.events.cardContentEnd[ manaEvent ].emit( sourceCard, { method: 'reset', path: path, formerValue: formerValue } );
         }
 
         // Retorna mana atual das sendas
         return this.current;
       }
     },
-    writable: true, enumerable: true
-  },
-  // Define valores originais das habilidades de canalização
-  setBaseSkill: {
-    value: function () {
+    // Define valores originais das habilidades de canalização
+    setBaseSkill: function () {
       // Definição dos valores originais
       for( let path in this.paths ) this.paths[ path ].baseSkill = this.paths[ path ].skill;
     },
-    enumerable: true
-  },
-  // Define configurações finais de canalização
-  close: {
-    value: function () {
+    // Define configurações finais de canalização
+    close: function () {
       // Identificadores
       var [ paths, mana, totalMana ] = [ this.paths, this.mana, 0 ];
 
@@ -177,8 +167,7 @@ Object.defineProperties( channeling, {
       mana.base.total = mana.current.total = totalMana;
 
       // Atribuição da capacidade de conjurar, se aplicável
-      if( paths.voth.skill && mana.source.content.stats.attributes.base.will >= 3 ) Object.oAssign( mana.source, m.summonable );
-    },
-    writable: true, enumerable: true
+      if( paths.voth.skill && sourceCard.content.stats.attributes.base.will >= 3 ) Object.oAssign( sourceCard, m.summonable.call( sourceCard ) );
+    }
   }
-} );
+};

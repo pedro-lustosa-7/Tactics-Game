@@ -4,25 +4,18 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const attributes = {};
+export const attributes = function () {
+  // Captura carta alvo
+  var sourceCard = this;
 
-/// Propriedades iniciais
-Object.defineProperties( attributes, {
-  // Atributos originais
-  base: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Atributos atuais
-  current: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Carta detentora dos atributos
-  source: {
-    value: null, writable: true, enumerable: true
-  },
-  // Aumenta valor atual de atributo segundo íntegro passado
-  increase: {
-    value: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
+  // Objeto da mistura
+  return {
+    // Atributos originais
+    base: {},
+    // Atributos atuais
+    current: {},
+    // Aumenta valor atual de atributo segundo íntegro passado
+    increase: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
       // Identificadores
       var defaultLimit = attribute != 'energy' ? 10 : 20,
           formerValue = this.current[ attribute ];
@@ -38,23 +31,20 @@ Object.defineProperties( attributes, {
       if( attribute != 'health' && formerValue >= defaultLimit ) return formerValue;
 
       // Sinaliza início da mudança de atributo
-      if( this.source._events ) m.events.cardContentStart[ attribute ].emit( this.source, { method: 'increase', attribute: attribute, newValue: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'increase', attribute: attribute, newValue: amount } );
 
       // Define novo valor do atributo
       this.current[ attribute ] = attribute != 'health' ?
         Math.min( formerValue + amount, defaultLimit ) : Math.round( formerValue * ( 1 + ( .05 * amount ) ) );
 
       // Sinaliza fim da mudança de atributo
-      if( this.source._events ) m.events.cardContentEnd[ attribute ].emit( this.source, { method: 'increase', attribute: attribute, formerValue: formerValue } );
+      if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'increase', attribute: attribute, formerValue: formerValue } );
 
       // Retorna atributo alvo
       return this.current[ attribute ];
     },
-    writable: true, enumerable: true
-  },
-  // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
-  decrease: {
-    value: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
+    // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
+    decrease: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
       // Identificadores
       var defaultLimit = 1,
           formerValue = this.current[ attribute ];
@@ -70,23 +60,20 @@ Object.defineProperties( attributes, {
       if( formerValue <= defaultLimit ) return formerValue;
 
       // Sinaliza início da mudança de atributo
-      if( this.source._events ) m.events.cardContentStart[ attribute ].emit( this.source, { method: 'decrease', attribute: attribute, newValue: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'decrease', attribute: attribute, newValue: amount } );
 
       // Define novo valor do atributo
       this.current[ attribute ] = attribute != 'health' ?
         Math.max( formerValue - amount, defaultLimit ) : Math.max( Math.round( formerValue * ( 1 - ( .05 * amount ) ) ), defaultLimit );
 
       // Sinaliza fim da mudança de atributo
-      if( this.source._events ) m.events.cardContentEnd[ attribute ].emit( this.source, { method: 'decrease', attribute: attribute, formerValue: formerValue } );
+      if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'decrease', attribute: attribute, formerValue: formerValue } );
 
       // Retorna atributo alvo
       return this.current[ attribute ];
     },
-    writable: true, enumerable: true
-  },
-  // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor original
-  restore: {
-    value: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
+    // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor original
+    restore: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
       // Identificadores
       var defaultLimit = this.base[ attribute ],
           formerValue = this.current[ attribute ];
@@ -102,22 +89,19 @@ Object.defineProperties( attributes, {
       if( formerValue >= defaultLimit ) return formerValue;
 
       // Sinaliza início da mudança de atributo
-      if( this.source._events ) m.events.cardContentStart[ attribute ].emit( this.source, { method: 'restore', attribute: attribute, newValue: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'restore', attribute: attribute, newValue: amount } );
 
       // Restaura valor do atributo
       this.current[ attribute ] = Math.min( formerValue + amount, defaultLimit );
 
       // Sinaliza fim da mudança de atributo
-      if( this.source._events ) m.events.cardContentEnd[ attribute ].emit( this.source, { method: 'restore', attribute: attribute, formerValue: formerValue } );
+      if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'restore', attribute: attribute, formerValue: formerValue } );
 
       // Retorna atributo alvo
       return this.current[ attribute ];
     },
-    writable: true, enumerable: true
-  },
-  // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
-  reduce: {
-    value: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
+    // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
+    reduce: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
       // Identificadores
       var defaultLimit = 0,
           formerValue = this.current[ attribute ];
@@ -133,22 +117,19 @@ Object.defineProperties( attributes, {
       if( formerValue <= defaultLimit ) return formerValue;
 
       // Sinaliza início da mudança de atributo
-      if( this.source._events ) m.events.cardContentStart[ attribute ].emit( this.source, { method: 'reduce', attribute: attribute, newValue: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'reduce', attribute: attribute, newValue: amount } );
 
       // Reduz valor do atributo
       this.current[ attribute ] = Math.max( formerValue - amount, defaultLimit );
 
       // Sinaliza fim da mudança de atributo
-      if( this.source._events ) m.events.cardContentEnd[ attribute ].emit( this.source, { method: 'reduce', attribute: attribute, formerValue: formerValue } );
+      if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'reduce', attribute: attribute, formerValue: formerValue } );
 
       // Retorna atributo alvo
       return this.current[ attribute ];
     },
-    writable: true, enumerable: true
-  },
-  // Redefine valor atual de atributo para seu valor original
-  reset: {
-    value: function ( ...attributes ) {
+    // Redefine valor atual de atributo para seu valor original
+    reset: function ( ...attributes ) {
       // Por padrão, aplica a função a todos os atributos atuais
       if( !attributes.length ) attributes = Object.keys( this.current );
 
@@ -165,18 +146,17 @@ Object.defineProperties( attributes, {
         if( formerValue == defaultLimit ) continue;
 
         // Sinaliza início da mudança de atributo
-        if( this.source._events ) m.events.cardContentStart[ attribute ].emit( this.source, { method: 'reset', attribute: attribute } );
+        if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'reset', attribute: attribute } );
 
         // Redefine atributo alvo
         this.current[ attribute ] = defaultLimit;
 
         // Sinaliza fim da mudança de atributo
-        if( this.source._events ) m.events.cardContentEnd[ attribute ].emit( this.source, { method: 'reset', attribute: attribute, formerValue: formerValue } );
+        if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'reset', attribute: attribute, formerValue: formerValue } );
       }
 
       // Retorna atributos atuais
       return this.current;
-    },
-    writable: true, enumerable: true
+    }
   }
-} );
+};

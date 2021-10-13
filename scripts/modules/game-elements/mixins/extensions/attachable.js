@@ -4,31 +4,24 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const attachable = {};
+export const attachable = function () {
+  // Captura carta alvo
+  var sourceCard = this;
 
-/// Propriedades iniciais
-Object.defineProperties( attachable, {
-  // Vinculante do alvo
-  attacher: {
-    value: null, writable: true, numerable: true
-  },
-  // Vinculados do alvo
-  attachments: {
-    value: {
+  // Objeto da mistura
+  return {
+    // Vinculante do alvo
+    attacher: null,
+    // Vinculados do alvo
+    attachments: {
       embedded: [], external: []
     },
-    writable: true, enumerable: true
-  },
-  // Limite de vinculados
-  maxAttachments: {
-    value: {
+    // Limite de vinculados
+    maxAttachments: {
       weapon: 0, garment: 0, implement: 0, magic: 0
     },
-    writable: true, enumerable: true
-  },
-  // Vincula vinculado a alvo
-  attach: {
-    value: function ( attachment, attachmentType = 'external' ) {
+    // Vincula vinculado a alvo
+    attach: function ( attachment, attachmentType = 'external' ) {
       // Identificadores
       var formerAttacher = attachment.attacher;
 
@@ -73,11 +66,8 @@ Object.defineProperties( attachable, {
       // Retorna alvo
       return this;
     },
-    writable: true, enumerable: true
-  },
-  // Desvincula vinculado de alvo
-  detach: {
-    value: function ( attachment, attachmentType = 'external' ) {
+    // Desvincula vinculado de alvo
+    detach: function ( attachment, attachmentType = 'external' ) {
       // Identificadores
       var targetIndex = this.attachments[ attachmentType ].indexOf( attachment );
 
@@ -106,7 +96,6 @@ Object.defineProperties( attachable, {
 
       // Retorna alvo
       return this;
-    },
-    writable: true, enumerable: true
+    }
   }
-} );
+};

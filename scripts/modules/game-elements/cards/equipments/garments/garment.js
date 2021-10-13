@@ -90,7 +90,7 @@ Object.defineProperties( Garment, {
         attacherGarments[ rank ].source = this;
 
         // Atualiza condutividade atual de seu vinculante
-        attacherEffectivity.conductivity.current = attacherGarments.primary.conductivity;
+        attacherEffectivity.conductivity.add( this );
 
         // Atualiza resistências atuais de seu vinculante
         attacherEffectivity.resistances.modify( garmentEffectivity.resistances );
@@ -132,7 +132,7 @@ Object.defineProperties( Garment, {
         }
 
         // Atualiza condutividade atual de seu vinculante
-        attacherEffectivity.conductivity.current = attacherGarments.primary.conductivity ?? attacherEffectivity.conductivity.base;
+        attacherEffectivity.conductivity.remove( this );
 
         // Atualiza resistências atuais de seu vinculante
         attacherEffectivity.resistances.modify( garmentEffectivity.resistances, true );

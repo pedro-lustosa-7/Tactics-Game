@@ -4,44 +4,118 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const conductivity = {};
+export const conductivity = function () {
+  // Captura carta alvo
+  var sourceCard = this;
 
-/// Propriedades iniciais
-Object.defineProperties( conductivity, {
-  // Condutividade original
-  base: {
-    value: 0, writable: true, enumerable: true
-  },
-  // Condutividade atual
-  current: {
-    value: 0, writable: true, enumerable: true
-  },
-  // Carta detentora da condutividade
-  source: {
-    value: null, writable: true, enumerable: true
-  },
-  // Atualiza valor atual de condutividade
-  update: {
-    value: function () {
-      // // Identificadores
-      // var formerValue = this.current,
-      //     sourceAttachments = Object.values( this.source.attachments ).flat();
-      //
-      // // Itera por vinculados do alvo
-      // for( let attachment of sourceAttachments ) {
-      //   // Filtra vinculados que não sejam trajes
-      //   if( !( attachment instanceof m.Garment ) ) continue;
-      // }
-      //
-      // // Sinaliza início da mudança da condutividade
-      // if( this.source._events ) m.events.cardContentStart.conductivity.emit( this.source, { newValue: newConductivity } );
-      //
-      // // Sinaliza fim da mudança da condutividade
-      // if( this.source._events ) m.events.cardContentEnd.conductivity.emit( this.source, { formerValue: formerValue } );
-      //
-      // // Retorna condutividade atual
-      // return this.current;
+  // Objeto da mistura
+  return {
+    // Condutividade original
+    base: 0,
+    // Condutividade atual
+    current: 0,
+    // Fonte de condutividade atualmente usada
+    source: null,
+    // Total de fontes de condutividade
+    sources: [],
+    // Adiciona nova fonte de condutividade
+    add: function ( source, value = source?.content?.stats?.effectivity?.current?.conductivity ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ m.Garment, m.Magic ].some( constructor => source instanceof constructor ) );
+        m.oAssert( value >= 0 && value <= 3 );
+        m.oAssert( Number.isInteger( value ) );
+      }
+
+      // Não executa função caso fonte passada já esteja no arranjo de fontes
+      if( this.sources.map( object => object.source ).includes( source ) ) return false;
+
+      // Adiciona fonte de condutividade ao arranjo
+      this.sources.push( { source: source, value: value } );
+
+      // Atualiza condutividade atual de alvo
+      return updateConductivity( sourceCard );
     },
-    writable: true, enumerable: true
+    // Remove nova fonte de condutividade
+    remove: function ( source ) {
+      // Identificadores
+      var sourceIndex = this.sources.map( object => object.source ).indexOf( source );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ m.Garment, m.Magic ].some( constructor => source instanceof constructor ) );
+
+      // Não executa função caso fonte passada não esteja no arranjo de fontes
+      if( sourceIndex == -1 ) return false;
+
+      // Remove fonte de condutividade do arranjo
+      this.sources.splice( sourceIndex, 1 );
+
+      // Atualiza condutividade atual de alvo
+      return updateConductivity( sourceCard );
+    }
   }
-} );
+};
+
+// Funções
+
+/// Atualiza condutividade de alvo
+function updateConductivity( sourceCard ) {
+  // Identificadores
+  var conductivity = sourceCard.content.stats.effectivity.conductivity,
+      newSource = null,
+      [ formerValue, newValue ] = [ conductivity.current, conductivity.base ];
+
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.Being );
+
+  // Itera por fontes de condutividade do alvo
+  for( let sourceObject of conductivity.sources ) {
+    // Identificadores
+    let { source, value } = sourceObject;
+
+    // Para caso fonte seja um traje
+    if( source instanceof m.Garment ) {
+      // Identificadores
+      let garmentRank = Object.entries( sourceCard.garments ).find( entry => entry[1].source == source )[0],
+          garmentEffectivity = source.content.stats.effectivity.current;
+
+      // Para caso traje seja primário e cubra todo o vinculante
+      if( garmentRank == 'primary' && garmentEffectivity.coverage == 10 ) {
+        // Altera nova fonte e valor da condutividade
+        [ newSource, newValue ] = [ source, garmentEffectivity.conductivity ];
+
+        // Encerra iteração
+        break;
+      }
+
+      // Se valor da condutividade alvo for maior que o novo, atualiza-o para esse valor
+      if( garmentEffectivity.conductivity > newValue ) [ newSource, newValue ] = [ source, garmentEffectivity.conductivity ];
+    }
+    // Para caso fonte seja uma magia
+    else if( source instanceof m.Magic ) {
+      // Filtra casos em que condutividade de um traje seja maior do que a da magia
+      if( Object.values( sourceCard.garments ).some( rank => rank.source?.content.stats.effectivity.current.conductivity > value ) ) continue;
+
+      // Altera nova fonte e valor da condutividade
+      [ newSource, newValue ] = [ source, value ];
+    }
+  }
+
+  // Altera fonte da condutividade
+  conductivity.source = newSource;
+
+  // Encerra função caso condutividade de alvo não precise ser alterada
+  if( formerValue == newValue ) return conductivity.current;
+
+  // Sinaliza início da mudança da condutividade
+  if( sourceCard._events ) m.events.cardContentStart.conductivity.emit( sourceCard, { newValue: newValue } );
+
+  // Altera valor da condutividade
+  conductivity.current = newValue;
+
+  // Sinaliza fim da mudança da condutividade
+  if( sourceCard._events ) m.events.cardContentEnd.conductivity.emit( sourceCard, { formerValue: formerValue } );
+
+  // Retorna condutividade atual do alvo
+  return conductivity.current;
+}

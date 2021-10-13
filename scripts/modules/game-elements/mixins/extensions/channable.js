@@ -4,13 +4,14 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const channable = {};
+export const channable = function () {
+  // Captura carta alvo
+  var sourceCard = this;
 
-/// Propriedades iniciais
-Object.defineProperties( channable, {
-  // Canaliza magia
-  channel: {
-    value: function ( magic ) {
+  // Objeto da mistura
+  return {
+    // Canaliza magia
+    channel: function ( magic ) {
       // Identificadores
       var channeling = this.content.stats.combativeness.channeling,
           [ channelerPaths, channelerMana ] = [ channeling.paths, channeling.mana ];
@@ -35,7 +36,6 @@ Object.defineProperties( channable, {
 
       // Usa magia
       return magic.use();
-    },
-    writable: true, enumerable: true
+    }
   }
-} );
+};

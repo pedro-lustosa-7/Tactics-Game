@@ -4,17 +4,16 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const summonable = {};
+export const summonable = function () {
+  // Captura carta alvo
+  var sourceCard = this;
 
-/// Propriedades iniciais
-Object.defineProperties( summonable, {
-  // Conjurações
-  summonings: {
-    value: [], writable: true, enumerable: true
-  },
-  // Conjura criatura
-  summon: {
-    value: function ( creature, slotName ) {
+  // Objeto da mistura
+  return {
+    // Conjurações
+    summonings: [],
+    // Conjura criatura
+    summon: function ( creature, slotName ) {
       // Identificadores
       var [ summonings, creatureRace ] = [ this.summonings, creature.content.typeset.race ];
 
@@ -50,11 +49,8 @@ Object.defineProperties( summonable, {
       // Retorna conjurações do conjurador
       return summonings;
     },
-    writable: true, enumerable: true
-  },
-  // Remove criatura conjurada
-  unsummon: {
-    value: function ( eventData ) {
+    // Remove criatura conjurada
+    unsummon: function ( eventData ) {
       // Identificadores
       var creature = eventData.eventTarget,
           [ summonings, creatureRace ] = [ this.summonings, creature.content.typeset.race ];
@@ -73,7 +69,6 @@ Object.defineProperties( summonable, {
 
       // Retorna conjurações do conjurador
       return summonings;
-    },
-    writable: true, enumerable: true
+    }
   }
-} );
+};

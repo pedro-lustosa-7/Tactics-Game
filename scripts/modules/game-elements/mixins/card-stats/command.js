@@ -4,13 +4,14 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const command = {};
+export const command = function () {
+  // Captura carta alvo
+  var sourceCard = this;
 
-/// Propriedades iniciais
-Object.defineProperties( command, {
-  // Escopos do comando
-  scopes: {
-    value: ( function () {
+  // Objeto da mistura
+  return {
+    // Escopos do comando
+    scopes: ( function () {
       // Define escopos
       var scopes = {
         // Escopo das criaturas
@@ -80,11 +81,8 @@ Object.defineProperties( command, {
         }
       }
     } )(),
-    writable: true, enumerable: true
-  },
-  // Atribui valores ao escopo alvo
-  setScope: {
-    value: function ( scopeString, properties ) {
+    // Atribui valores ao escopo alvo
+    setScope: function ( scopeString, properties ) {
       // Identificadores
       var scope = scopeString.split( '.' ).reduce( ( accumulator, current ) => accumulator[ current ], this.scopes );
 
@@ -94,7 +92,6 @@ Object.defineProperties( command, {
 
       // Retorna escopo alvo
       return scope;
-    },
-    writable: true, enumerable: true
+    }
   }
-} );
+};

@@ -1963,7 +1963,10 @@ Object.defineProperties( GameFrame, {
             conductivityIcon.hoverText = m.displayTexts.getStat( 'conductivity' );
 
             //// Do texto
-            conductivityText.hoverText = cardConductivity.current != cardConductivity.base ? 'Base: ' + cardConductivity.base.toString() : '';
+            conductivityText.hoverText = cardConductivity.current == cardConductivity.base ? '' : (
+              `Fonte: ${ cardConductivity.source.content.title }` +
+              `\nCondutividade base: ${ cardConductivity.base }`
+            );
           }
 
           // Retorna seção de efetividade

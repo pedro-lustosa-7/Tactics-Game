@@ -67,7 +67,7 @@ Object.defineProperties( FlowMove, {
       move.isPostponed = false;
 
       /// Vinculatividade
-      Object.oAssign( move, m.attachable );
+      Object.oAssign( move, m.attachable.call( move ) );
     }
   }
 } );

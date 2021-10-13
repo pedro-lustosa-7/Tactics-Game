@@ -4,21 +4,16 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const fighting = {};
+export const fighting = function () {
+  // Captura carta alvo
+  var sourceCard = this;
 
-/// Propriedades iniciais
-Object.defineProperties( fighting, {
-  // Armas
-  weapons: {
-    value: {}, writable: true, enumerable: true
-  },
-  // Carta detentora da habilidade de luta
-  source: {
-    value: null, writable: true, enumerable: true
-  },
-  // Adiciona armas de equipamentos à propriedade 'weapons'
-  addEquipmentWeapons: {
-    value: function () {
+  // Objeto da mistura
+  return {
+    // Armas
+    weapons: {},
+    // Adiciona armas de equipamentos à propriedade 'weapons'
+    addEquipmentWeapons: function () {
       // Identificadores
       var equipmentWeapons = {
         club: {
@@ -48,16 +43,13 @@ Object.defineProperties( fighting, {
       };
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.source instanceof m.Humanoid );
+      if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.Humanoid );
 
       // Adiciona armas de equipamentos à propriedade, desde que já não existam
       for( let weapon in equipmentWeapons ) this.weapons[ weapon ] ??= equipmentWeapons[ weapon ];
     },
-    writable: true, enumerable: true
-  },
-  // Adiciona armas de entes astrais à propriedade 'weapons'
-  addAstralBeingWeapons: {
-    value: function () {
+    // Adiciona armas de entes astrais à propriedade 'weapons'
+    addAstralBeingWeapons: function () {
       // Identificadores
       var astralBeingWeapons = {
             rapture: {
@@ -73,45 +65,39 @@ Object.defineProperties( fighting, {
           ];
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.source instanceof m.AstralBeing );
+      if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.AstralBeing );
 
       // Adiciona armas de entes astrais à propriedade, desde que já não existam
       for( let weapon in astralBeingWeapons ) this.weapons[ weapon ] ??= astralBeingWeapons[ weapon ];
 
       // Define valor inicial da habilidade de reprimir
-      updateRepressSkill( { eventTarget: this.source } );
+      updateRepressSkill( { eventTarget: sourceCard } );
 
       // Evento para atualizar habilidade de reprimir conforme variação da energia de seu lutador
-      m.events.cardContentEnd.energy.add( this.source, updateRepressSkill );
+      m.events.cardContentEnd.energy.add( sourceCard, updateRepressSkill );
 
       // Adição de ataques das habilidades às manobras do lutador alvo
       for( let attack of astralAttacks ) {
         // Identificadores
-        let sourceManeuvers = this.source.content.stats.effectivity.maneuvers;
+        let sourceManeuvers = sourceCard.content.stats.effectivity.maneuvers;
 
         // Filtra ataques de mesmo nome que já existam
         if( sourceManeuvers.natural.current.attacks.find( sourceAttack => sourceAttack.name == attack.name ) ) continue;
 
         // Define dano do ataque
-        attack.damage.ether = this.source.content.stats.attributes.current.power;
+        attack.damage.ether = sourceCard.content.stats.attributes.current.power;
 
         // Adiciona ataque ao arranjo de ataques do lutador alvo
         for( let origin of [ 'base', 'current' ] ) sourceManeuvers.natural[ origin ].attacks.push( attack );
       }
     },
-    writable: true, enumerable: true
-  },
-  // Define valores originais das habilidades de luta
-  setBaseSkill: {
-    value: function () {
+    // Define valores originais das habilidades de luta
+    setBaseSkill: function () {
       // Definição dos valores originais
       for( let weapon in this.weapons ) this.weapons[ weapon ].baseSkill = this.weapons[ weapon ].skill;
     },
-    writable: true, enumerable: true
-  },
-  // Aumenta habilidade em arma segundo íntegro passado, até valor máximo de 10
-  increase: {
-    value: function ( amount, weapon ) {
+    // Aumenta habilidade em arma segundo íntegro passado, até valor máximo de 10
+    increase: function ( amount, weapon ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( weapon in this.weapons );
@@ -122,11 +108,8 @@ Object.defineProperties( fighting, {
       // Aumento da habilidade
       return this.weapons[ weapon ].skill = Math.min( this.weapons[ weapon ].skill + amount, 10 );
     },
-    writable: true, enumerable: true
-  },
-  // Diminui habilidade em arma segundo íntegro passado, até valor mínimo de 1
-  decrease: {
-    value: function ( amount, weapon ) {
+    // Diminui habilidade em arma segundo íntegro passado, até valor mínimo de 1
+    decrease: function ( amount, weapon ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( weapon in this.weapons );
@@ -136,10 +119,9 @@ Object.defineProperties( fighting, {
 
       // Diminuição da habilidade
       return this.weapons[ weapon ].skill = Math.max( this.weapons[ weapon ].skill - amount, 1 );
-    },
-    writable: true, enumerable: true
+    }
   }
-} );
+};
 
 // Funções
 

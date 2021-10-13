@@ -33,7 +33,7 @@ export const Being = function ( config ) {
     let effectivity = stats.effectivity;
 
     // Comando
-    if( stats.command ) Object.oAssign( stats.command, m.command );
+    if( stats.command ) Object.oAssign( stats.command, m.command.call( this ) );
 
     // Efetividade
 
@@ -194,10 +194,7 @@ Object.defineProperties( Being, {
       stats.effectivity = {};
 
       // Atribuição de propriedades de 'content.stats.attributes'
-      Object.oAssign( stats.attributes, m.attributes );
-
-      /// Carta detentora dos atributos
-      stats.attributes.source = being;
+      Object.oAssign( stats.attributes, m.attributes.call( being ) );
 
       // Atribuição de propriedades de 'content.stats.combativeness'
       let combativeness = being.content.stats.combativeness;
@@ -218,10 +215,7 @@ Object.defineProperties( Being, {
       effectivity.resistances = {};
 
       // Atribuição de propriedades de 'content.stats.combativeness.fighting'
-      Object.oAssign( combativeness.fighting, m.fighting );
-
-      /// Carta detentora da habilidade de luta
-      combativeness.fighting.source = being;
+      Object.oAssign( combativeness.fighting, m.fighting.call( being ) );
 
       // Atribuição de propriedades de 'content.stats.effectivity.maneuvers'
       let maneuvers = effectivity.maneuvers;
@@ -236,16 +230,10 @@ Object.defineProperties( Being, {
       maneuvers.natural = {};
 
       // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
-      Object.oAssign( effectivity.conductivity, m.conductivity );
-
-      /// Carta detentora da condutividade
-      effectivity.conductivity.source = being;
+      Object.oAssign( effectivity.conductivity, m.conductivity.call( being ) );
 
       // Atribuição de propriedades de 'content.stats.effectivity.resistances'
-      Object.oAssign( effectivity.resistances, m.resistances );
-
-      /// Carta detentora das resistências
-      effectivity.resistances.source = being;
+      Object.oAssign( effectivity.resistances, m.resistances.call( being ) );
 
       // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural'
       let naturalManeuvers = maneuvers.natural;

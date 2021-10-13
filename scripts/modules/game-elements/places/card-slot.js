@@ -45,7 +45,7 @@ export const CardSlot = function ( config ) {
   style ? this.toStyle( style ) : this.hide();
 
   /// Vinculatividade
-  if( environment == m.Field ) Object.oAssign( this, m.attachable );
+  if( environment == m.Field ) Object.oAssign( this, m.attachable.call( this ) );
 }
 
 /// Propriedades do construtor

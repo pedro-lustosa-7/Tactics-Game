@@ -194,10 +194,7 @@ Object.defineProperties( Equipment, {
 
       // Atribuição de propriedades de 'content.stats.attributes'
       if( stats.attributes ) {
-        Object.oAssign( stats.attributes, m.attributes );
-
-        // Carta detentora dos atributos
-        stats.attributes.source = equipment;
+        Object.oAssign( stats.attributes, m.attributes.call( equipment ) );
       }
 
       // Atribuição de propriedades de 'content.stats.effectivity'

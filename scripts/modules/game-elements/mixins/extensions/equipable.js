@@ -4,13 +4,14 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const equipable = {};
+export const equipable = function () {
+  // Captura carta alvo
+  var sourceCard = this;
 
-/// Propriedades iniciais
-Object.defineProperties( equipable, {
-  // Equipa alvo
-  equip: {
-    value: function ( equipment, attachmentType = 'embedded' ) {
+  // Objeto da mistura
+  return {
+    // Equipa alvo
+    equip: function ( equipment, attachmentType = 'embedded' ) {
       // Identificadores
       var [ equipmentSize, equipmentWeight ] = [ equipment.content.typeset.size, equipment.content.typeset.weight ],
           weightModifier = m.Equipment.getWeightScoreModifier( equipment ),
@@ -113,11 +114,8 @@ Object.defineProperties( equipable, {
       // Retorna equipamento vinculado
       return equipment;
     },
-    writable: true, enumerable: true
-  },
-  // Desequipa alvo
-  unequip: {
-    value: function ( equipment ) {
+    // Desequipa alvo
+    unequip: function ( equipment ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( equipment instanceof m.Equipment );
@@ -147,7 +145,6 @@ Object.defineProperties( equipable, {
 
       // Retorna equipamento desvinculado
       return equipment;
-    },
-    writable: true, enumerable: true
+    }
   }
-} );
+};
