@@ -93,7 +93,7 @@ Object.defineProperties( Garment, {
         attacherEffectivity.conductivity.add( this );
 
         // Atualiza resistências atuais de seu vinculante
-        attacherEffectivity.resistances.modify( garmentEffectivity.resistances );
+        attacherEffectivity.resistances.add( this );
 
         // Identifica que equipamento está sendo usado
         this.isInUse = true;
@@ -135,7 +135,7 @@ Object.defineProperties( Garment, {
         attacherEffectivity.conductivity.remove( this );
 
         // Atualiza resistências atuais de seu vinculante
-        attacherEffectivity.resistances.modify( garmentEffectivity.resistances, true );
+        attacherEffectivity.resistances.remove( this );
 
         // Identifica que equipamento não está mais sendo usado
         this.isInUse = false;

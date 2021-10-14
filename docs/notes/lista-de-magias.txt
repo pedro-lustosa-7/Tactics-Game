@@ -42,8 +42,8 @@ Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Ne
     Dor Dirigida        ( Pain Twist )
 
     Pele Cascosa        ( Barkskin )
-    Pele Rochosa        ( Stoneskin )
     Pele Ferrosa        ( Ironskin )
+    Pele Rochosa        ( Stoneskin )
 
     Sopro de Vida       ( Blow of Life )
     Parada Cardíaca     ( Heartstop )

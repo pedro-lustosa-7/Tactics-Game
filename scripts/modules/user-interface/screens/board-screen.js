@@ -76,7 +76,10 @@ Object.defineProperties( boardScreen, {
         new m.MagicWeakness(),
         new m.MagicRegeneration(),
         new m.MagicDecay(),
-        new m.MagicPainTwist()
+        new m.MagicPainTwist(),
+        new m.MagicBarkskin(),
+        new m.MagicIronskin(),
+        new m.MagicStoneskin()
       );
 
       //// Coadjuvante
@@ -102,8 +105,8 @@ Object.defineProperties( boardScreen, {
         new m.CommanderDollo(),
         new m.MagicFireRing(),
         new m.MagicVoltaicOutburst(),
-        new m.MagicChargedAura(),
         new m.DwarfAxeman(),
+        new m.MagicChargedAura(),
         new m.MundanePlateArmor(),
         new m.GnomeWizard(),
         new m.Horn( { size: 'small' } ),

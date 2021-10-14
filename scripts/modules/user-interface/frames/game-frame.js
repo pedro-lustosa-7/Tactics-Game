@@ -1964,8 +1964,8 @@ Object.defineProperties( GameFrame, {
 
             //// Do texto
             conductivityText.hoverText = cardConductivity.current == cardConductivity.base ? '' : (
-              `Fonte: ${ cardConductivity.source.content.title }` +
-              `\nCondutividade base: ${ cardConductivity.base }`
+              `Fonte: ${ cardConductivity.source.content.title }\n` +
+              `Condutividade base: ${ cardConductivity.base }`
             );
           }
 
@@ -2019,7 +2019,8 @@ Object.defineProperties( GameFrame, {
         function buildResistancesSection() {
           // Identificadores
           var resistancesSection,
-              cardResistances = sourceCard.content.stats.effectivity.resistances;
+              cardResistances = sourceCard.content.stats.effectivity.resistances,
+              resistancesArray = cardResistances.sources.concat( [ { source: null, value: cardResistances.base } ] );
 
           // Encerra função caso o valor de todas as resistências para renderização seja 0
           if( [ 'base', 'current' ].every( origin => Object.values( cardResistances[ origin ] ).every( resistance => !resistance ) ) )
@@ -2056,25 +2057,23 @@ Object.defineProperties( GameFrame, {
               // Não exibe texto suspenso caso valor atual e base sejam iguais
               if( currentValue == baseValue ) return '';
 
-              // Captura em um arranjo fontes de resistências externas da carta
-              let externalResistances = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Garment );
-
-              // Captura em um arranjo todas as fontes de resistência da carta alvo, mapeando seu valor com sua origem
-              let resistancesArray = [ [ 'Base', cardResistances.base[ name ] ] ].concat( externalResistances.map( function ( attachment ) {
-                    return [ attachment.content.title, attachment.content.stats.effectivity.current.resistances[ name ] ];
-                  } ) );
-
               // Cria texto suspenso a partir das fontes de resistência
               return resistancesArray.reduce( function ( accumulator, current ) {
                 // Filtra valores nulos
-                if( !current[1] ) return accumulator += '';
+                if( !current.value[ name ] ) return accumulator += '';
 
                 // Trata valores infinitos
-                if( current[1] == Infinity ) current[1] = '∞';
+                if( current.value[ name ] == Infinity ) current.value[ name ] = '∞';
 
-                // Monta texto para valor alvo
-                return accumulator += `${ current[1] } de ${ current[0] }\n`;
-              }, '' ).trimEnd();
+                // Monta texto inicial para valor alvo
+                accumulator += `\n${ current.value[ name ] } de ${ current.source?.content.title ?? 'Base' }`;
+
+                // Caso fonte da resistência seja um traje, inclui valor de sua cobertura
+                if( current.source instanceof m.Garment ) accumulator += ` (Cobertura: ${ current.source.content.stats.effectivity.current.coverage })`;
+
+                // Retorna texto atual
+                return accumulator;
+              }, '' ).trimStart();
             } )();
           }
 

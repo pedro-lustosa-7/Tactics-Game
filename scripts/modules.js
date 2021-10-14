@@ -341,6 +341,9 @@ export { MagicWeakness } from './modules/game-elements/cards/magics/enoth/spells
 export { MagicRegeneration } from './modules/game-elements/cards/magics/enoth/spells/magic-regeneration.js';
 export { MagicDecay } from './modules/game-elements/cards/magics/enoth/spells/magic-decay.js';
 export { MagicPainTwist } from './modules/game-elements/cards/magics/enoth/spells/magic-pain-twist.js';
+export { MagicBarkskin } from './modules/game-elements/cards/magics/enoth/spells/magic-barkskin.js';
+export { MagicIronskin } from './modules/game-elements/cards/magics/enoth/spells/magic-ironskin.js';
+export { MagicStoneskin } from './modules/game-elements/cards/magics/enoth/spells/magic-stoneskin.js';
 
 ////// Powth
 export { Powth } from './modules/game-elements/cards/magics/powth/powth.js';

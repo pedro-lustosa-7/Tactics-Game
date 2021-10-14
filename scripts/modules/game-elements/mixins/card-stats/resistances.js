@@ -21,46 +21,86 @@ export const resistances = function () {
       // Astrais
       ether: 0
     },
-    // Modifica valor atual de resistências passadas
-    modify: function ( resistances, isReduction = false ) {
+    // Fontes de resistência vinculadas
+    sources: [],
+    // Adiciona fonte de resistências
+    add: function ( source, value = source?.content?.stats?.effectivity?.current?.resistances ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( typeof resistances == 'object' );
-
-      // Sinaliza início da mudança de todas as resistências passadas
-      if( sourceCard._events ) m.events.cardContentStart.resistance.emit( sourceCard, { resistance: 'any' } );
-
-      // Itera por resistências passadas
-      for( let resistance in resistances ) {
-        // Captura quantidade alvo
-        let amount = resistances[ resistance ];
-
-        // Validação
-        if( m.app.isInDevelopment ) {
-          m.oAssert( resistance in this.current );
-          m.oAssert( Number.isInteger( amount ) || amount == Infinity );
-        }
-
-        // Filtra quantidades nulas
-        if( !amount ) continue;
-
-        // Caso seja uma redução de valor, inverte operador da quantidade alvo
-        if( isReduction ) amount *= -1;
-
-        // Sinaliza início da mudança da resistência alvo
-        if( sourceCard._events ) m.events.cardContentStart.resistance.emit( sourceCard, { resistance: resistance, amount: amount } );
-
-        // Modifica resistência alvo
-        this.current[ resistance ] += amount;
-
-        // Sinaliza fim da mudança da resistência alvo
-        if( sourceCard._events ) m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: resistance, amount: amount } );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ m.Garment, m.Implement, m.Magic ].some( constructor => source instanceof constructor ) );
+        m.oAssert( Object.keys( value ).every( resistanceType => resistanceType in sourceCard.content.stats.effectivity.resistances.current ) );
+        m.oAssert( Object.values( value ).some( resistanceValue => resistanceValue ) );
       }
 
-      // Sinaliza fim da mudança de todas as resistências passadas
-      if( sourceCard._events ) m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: 'any' } );
+      // Não executa função caso fonte passada já esteja no arranjo de fontes
+      if( this.sources.map( object => object.source ).includes( source ) ) return false;
 
-      // Retorna resistências atuais
-      return this.current;
+      // Adiciona fonte de resistências ao arranjo
+      this.sources.push( { source: source, value: value } );
+
+      // Atualiza resistências atuais de alvo
+      return updateResistances( sourceCard, value );
+    },
+    // Remove fonte de resistências
+    remove: function ( source ) {
+      // Identificadores
+      var sourceIndex = this.sources.map( object => object.source ).indexOf( source );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ m.Garment, m.Implement, m.Magic ].some( constructor => source instanceof constructor ) );
+
+      // Não executa função caso fonte passada não esteja no arranjo de fontes
+      if( sourceIndex == -1 ) return false;
+
+      // Captura valor da fonte de resistências alvo
+      let value = this.sources[ sourceIndex ].value;
+
+      // Remove fonte de resistências do arranjo
+      this.sources.splice( sourceIndex, 1 );
+
+      // Atualiza resistências atuais de alvo
+      return updateResistances( sourceCard, value, true );
     }
   }
 };
+
+// Funções
+
+/// Atualiza resistências de alvo
+function updateResistances( sourceCard, targetResistances, isReduction = false ) {
+  // Identificadores
+  var cardResistances = sourceCard.content.stats.effectivity.resistances;
+
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.Being );
+
+  // Sinaliza início da mudança de resistências
+  if( sourceCard._events ) m.events.cardContentStart.resistance.emit( sourceCard, { resistance: 'any' } );
+
+  // Itera por resistências passadas
+  for( let resistance in targetResistances ) {
+    // Captura valor da resistência alvo
+    let amount = targetResistances[ resistance ];
+
+    // Filtra resistências nulas
+    if( !amount ) continue;
+
+    // Caso operação seja de subtração, inverte operador da quantidade alvo
+    if( isReduction ) amount *= -1;
+
+    // Sinaliza início da mudança da resistência alvo
+    if( sourceCard._events ) m.events.cardContentStart.resistance.emit( sourceCard, { resistance: resistance, amount: amount } );
+
+    // Atualiza resistência alvo
+    cardResistances.current[ resistance ] += amount;
+
+    // Sinaliza fim da mudança da resistência alvo
+    if( sourceCard._events ) m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: resistance, amount: amount } );
+  }
+
+  // Sinaliza fim da mudança de resistências
+  if( sourceCard._events ) m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: 'any' } );
+
+  // Retorna resistências atuais
+  return cardResistances.current;
+}

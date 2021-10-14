@@ -14,11 +14,11 @@ export const conductivity = function () {
     base: 0,
     // Condutividade atual
     current: 0,
-    // Fonte de condutividade atualmente usada
+    // Fonte de condutividade atualmente vigente
     source: null,
-    // Total de fontes de condutividade
+    // Fontes de condutividade vinculadas
     sources: [],
-    // Adiciona nova fonte de condutividade
+    // Adiciona fonte de condutividade
     add: function ( source, value = source?.content?.stats?.effectivity?.current?.conductivity ) {
       // Validação
       if( m.app.isInDevelopment ) {
@@ -36,7 +36,7 @@ export const conductivity = function () {
       // Atualiza condutividade atual de alvo
       return updateConductivity( sourceCard );
     },
-    // Remove nova fonte de condutividade
+    // Remove fonte de condutividade
     remove: function ( source ) {
       // Identificadores
       var sourceIndex = this.sources.map( object => object.source ).indexOf( source );
@@ -82,19 +82,19 @@ function updateConductivity( sourceCard ) {
       // Para caso traje seja primário e cubra todo o vinculante
       if( garmentRank == 'primary' && garmentEffectivity.coverage == 10 ) {
         // Altera nova fonte e valor da condutividade
-        [ newSource, newValue ] = [ source, garmentEffectivity.conductivity ];
+        [ newSource, newValue ] = [ source, value ];
 
         // Encerra iteração
         break;
       }
 
-      // Se valor da condutividade alvo for maior que o novo, atualiza-o para esse valor
-      if( garmentEffectivity.conductivity > newValue ) [ newSource, newValue ] = [ source, garmentEffectivity.conductivity ];
+      // Atualiza condutividade atual para a alvo caso valor desta seja maior, ou igual e com seu traje sendo o primário
+      if( value > newValue || ( value == newValue && garmentRank == 'primary' ) ) [ newSource, newValue ] = [ source, value ];
     }
     // Para caso fonte seja uma magia
     else if( source instanceof m.Magic ) {
-      // Filtra casos em que condutividade de um traje seja maior do que a da magia
-      if( Object.values( sourceCard.garments ).some( rank => rank.source?.content.stats.effectivity.current.conductivity > value ) ) continue;
+      // Filtra casos em que condutividade de um traje é maior ou igual do que a da magia
+      if( Object.values( sourceCard.garments ).some( rank => rank.source?.content.stats.effectivity.current.conductivity >= value ) ) continue;
 
       // Altera nova fonte e valor da condutividade
       [ newSource, newValue ] = [ source, value ];
