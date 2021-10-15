@@ -155,6 +155,9 @@ Object.defineProperties( GameFrame, {
           for( let scopeName of [ 'cardContentEnd', 'cardAttachabilityEnd', 'cardUseEnd' ] )
             m.events[ scopeName ].any.remove( this.card.source, frame.content.update, { context: frame.content } );
 
+          // Destrói carta
+          this.card.destroy( { children: true } );
+
           // Remove relação entre carta e conteúdo da moldura
           this.card = null;
         }
@@ -1935,7 +1938,7 @@ Object.defineProperties( GameFrame, {
             let cardConductivity = cardEffectivity.conductivity;
 
             // Encerra bloco caso carta tenha condutividade nula
-            if( !cardConductivity.current && !cardConductivity.base ) break conductivityComponent;
+            if( !cardConductivity.current && !cardConductivity.natural.base ) break conductivityComponent;
 
             // Monta componente
             buildMultiComponentSection( {
@@ -1953,9 +1956,9 @@ Object.defineProperties( GameFrame, {
                 conductivityText = effectivitySection.texts[ conductivityIndex ];
 
             /// Ajuste de cor do texto
-            if( cardConductivity.current > cardConductivity.base ) conductivityText.tint = m.data.colors.green
+            if( cardConductivity.current > cardConductivity.natural.base ) conductivityText.tint = m.data.colors.green
 
-            else if( cardConductivity.current < cardConductivity.base ) conductivityText.tint = m.data.colors.red;
+            else if( cardConductivity.current < cardConductivity.natural.base ) conductivityText.tint = m.data.colors.red;
 
             /// Textos suspensos
 
@@ -1963,9 +1966,9 @@ Object.defineProperties( GameFrame, {
             conductivityIcon.hoverText = m.displayTexts.getStat( 'conductivity' );
 
             //// Do texto
-            conductivityText.hoverText = cardConductivity.current == cardConductivity.base ? '' : (
+            conductivityText.hoverText = cardConductivity.current == cardConductivity.natural.base ? '' : (
               `Fonte: ${ cardConductivity.source.content.title }\n` +
-              `Condutividade base: ${ cardConductivity.base }`
+              `Condutividade base: ${ cardConductivity.natural.base }`
             );
           }
 
@@ -2020,17 +2023,17 @@ Object.defineProperties( GameFrame, {
           // Identificadores
           var resistancesSection,
               cardResistances = sourceCard.content.stats.effectivity.resistances,
-              resistancesArray = cardResistances.sources.concat( [ { source: null, value: cardResistances.base } ] );
+              resistancesArray = cardResistances.sources.concat( [ { source: null, value: cardResistances.natural.base } ] );
 
           // Encerra função caso o valor de todas as resistências para renderização seja 0
-          if( [ 'base', 'current' ].every( origin => Object.values( cardResistances[ origin ] ).every( resistance => !resistance ) ) )
+          if( [ cardResistances.current, cardResistances.natural.base ].every( origin => Object.values( origin ).every( resistance => !resistance ) ) )
             return new PIXI.Container();
 
           // Montagem da seção renderizável
           resistancesSection = buildMultiComponentSection( {
             caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
             components: cardResistances.current,
-            componentsFilter: ( name ) => cardResistances.current[ name ] || cardResistances.base[ name ],
+            componentsFilter: ( name ) => cardResistances.current[ name ] || cardResistances.natural.base[ name ],
             iconsKey: 'damages',
             textsCallback: ( name ) => cardResistances.current[ name ] != Infinity ? cardResistances.current[ name ].toString() : '∞'
           } );
@@ -2040,7 +2043,7 @@ Object.defineProperties( GameFrame, {
             let name = resistancesSection.names[i],
                 icon = resistancesSection.icons[i],
                 text = resistancesSection.texts[i],
-                [ currentValue, baseValue ] = [ cardResistances.current[ name ], cardResistances.base[ name ] ];
+                [ currentValue, baseValue ] = [ cardResistances.current[ name ], cardResistances.natural.base[ name ] ];
 
             // Ajuste de cor do texto
             if( currentValue > baseValue ) text.tint = m.data.colors.green

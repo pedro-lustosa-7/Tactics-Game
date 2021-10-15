@@ -79,7 +79,9 @@ Object.defineProperties( boardScreen, {
         new m.MagicPainTwist(),
         new m.MagicBarkskin(),
         new m.MagicIronskin(),
-        new m.MagicStoneskin()
+        new m.MagicStoneskin(),
+        new m.MagicGrowth(),
+        new m.MagicShrinkage()
       );
 
       //// Coadjuvante
@@ -223,7 +225,7 @@ Object.defineProperties( boardScreen, {
   leave: {
     value: function () {
       // Remove menu de contexto
-      this.contextMenu.destroy( true );
+      this.contextMenu.destroy( { children: true } );
 
       // Remove eventos 'keydown'
       for( let eventHandler of [

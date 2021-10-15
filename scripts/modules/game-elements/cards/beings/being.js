@@ -44,10 +44,10 @@ export const Being = function ( config ) {
     Object.oAssign( effectivity.maneuvers.natural.base, effectivity.maneuvers.natural.current );
 
     /// Condutividade natural
-    effectivity.conductivity.base = effectivity.conductivity.current;
+    for( let origin of [ 'base', 'current' ] ) effectivity.conductivity.natural[ origin ] = effectivity.conductivity.current;
 
-    /// Resistências originais
-    Object.oAssign( effectivity.resistances.base, effectivity.resistances.current );
+    /// Resistências naturais
+    for( let origin of [ 'base', 'current' ] ) Object.oAssign( effectivity.resistances.natural[origin], effectivity.resistances.current );
   }
 
   /// Para comandantes, ordem da carta em grades

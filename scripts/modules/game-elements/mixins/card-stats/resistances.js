@@ -10,8 +10,10 @@ export const resistances = function () {
 
   // Objeto da mistura
   return {
-    // Resistências originais
-    base: {},
+    // Resistências naturais
+    natural: {
+      base: {}, current: {}
+    },
     // Resistências atuais
     current: {
       // Físicas
@@ -27,7 +29,7 @@ export const resistances = function () {
     add: function ( source, value = source?.content?.stats?.effectivity?.current?.resistances ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( [ m.Garment, m.Implement, m.Magic ].some( constructor => source instanceof constructor ) );
+        m.oAssert( [ m.Garment, m.Magic ].some( constructor => source instanceof constructor ) );
         m.oAssert( Object.keys( value ).every( resistanceType => resistanceType in sourceCard.content.stats.effectivity.resistances.current ) );
         m.oAssert( Object.values( value ).some( resistanceValue => resistanceValue ) );
       }
@@ -39,7 +41,7 @@ export const resistances = function () {
       this.sources.push( { source: source, value: value } );
 
       // Atualiza resistências atuais de alvo
-      return updateResistances( sourceCard, value );
+      return updateResistances( sourceCard, source, value );
     },
     // Remove fonte de resistências
     remove: function ( source ) {
@@ -47,7 +49,7 @@ export const resistances = function () {
       var sourceIndex = this.sources.map( object => object.source ).indexOf( source );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( [ m.Garment, m.Implement, m.Magic ].some( constructor => source instanceof constructor ) );
+      if( m.app.isInDevelopment ) m.oAssert( [ m.Garment, m.Magic ].some( constructor => source instanceof constructor ) );
 
       // Não executa função caso fonte passada não esteja no arranjo de fontes
       if( sourceIndex == -1 ) return false;
@@ -59,7 +61,7 @@ export const resistances = function () {
       this.sources.splice( sourceIndex, 1 );
 
       // Atualiza resistências atuais de alvo
-      return updateResistances( sourceCard, value, true );
+      return updateResistances( sourceCard, source, value, true );
     }
   }
 };
@@ -67,9 +69,10 @@ export const resistances = function () {
 // Funções
 
 /// Atualiza resistências de alvo
-function updateResistances( sourceCard, targetResistances, isReduction = false ) {
+function updateResistances( sourceCard, targetSource, targetResistances, isReduction = false ) {
   // Identificadores
-  var cardResistances = sourceCard.content.stats.effectivity.resistances;
+  var cardResistances = sourceCard.content.stats.effectivity.resistances,
+      isGarment = targetSource instanceof m.Garment;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.Being );
@@ -93,6 +96,9 @@ function updateResistances( sourceCard, targetResistances, isReduction = false )
 
     // Atualiza resistência alvo
     cardResistances.current[ resistance ] += amount;
+
+    // Se fonte alvo não for um traje, atualiza resistência natural alvo
+    if( !isGarment ) cardResistances.natural.current[ resistance ] += amount;
 
     // Sinaliza fim da mudança da resistência alvo
     if( sourceCard._events ) m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: resistance, amount: amount } );

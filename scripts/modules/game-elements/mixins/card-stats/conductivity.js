@@ -10,8 +10,10 @@ export const conductivity = function () {
 
   // Objeto da mistura
   return {
-    // Condutividade original
-    base: 0,
+    // Condutividade natural
+    natural: {
+      base: 0, current: 0
+    },
     // Condutividade atual
     current: 0,
     // Fonte de condutividade atualmente vigente
@@ -63,10 +65,13 @@ function updateConductivity( sourceCard ) {
   // Identificadores
   var conductivity = sourceCard.content.stats.effectivity.conductivity,
       newSource = null,
-      [ formerValue, newValue ] = [ conductivity.current, conductivity.base ];
+      [ formerValue, newValue ] = [ conductivity.current, conductivity.natural.base ];
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.Being );
+
+  // Redefine condutividade natural atual
+  conductivity.natural.current = conductivity.natural.base;
 
   // Itera por fontes de condutividade do alvo
   for( let sourceObject of conductivity.sources ) {
@@ -93,6 +98,9 @@ function updateConductivity( sourceCard ) {
     }
     // Para caso fonte seja uma magia
     else if( source instanceof m.Magic ) {
+      // Atualiza condutividade natural atual
+      conductivity.natural.current = value;
+
       // Filtra casos em que condutividade de um traje é maior ou igual do que a da magia
       if( Object.values( sourceCard.garments ).some( rank => rank.source?.content.stats.effectivity.current.conductivity >= value ) ) continue;
 

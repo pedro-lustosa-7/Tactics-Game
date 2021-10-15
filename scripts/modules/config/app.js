@@ -115,6 +115,13 @@ Object.defineProperties( app, {
 
       // Monta texto suspenso de elemento alvo
       function buildHoverText( element ) {
+        // Apenas executa função se elemento alvo não foi destruído
+        if( element._destroyed ) return false;
+
+        // Apenas executa função se elemento alvo ainda estiver visível
+        for( let target = element; target; target = target.parent )
+          if( !target.visible ) return false;
+
         // Identificadores
         var textContainer = new PIXI.Graphics(),
             textStyle = {
@@ -171,7 +178,7 @@ Object.defineProperties( app, {
       m.GameScreen.current.removeChild( hoverTextContainer );
 
       // Destruição do texto suspenso
-      hoverTextContainer.destroy( true );
+      hoverTextContainer.destroy( { children: true } );
     },
     enumerable: true
   }
