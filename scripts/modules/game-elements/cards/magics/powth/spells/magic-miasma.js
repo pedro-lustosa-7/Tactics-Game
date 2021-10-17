@@ -78,8 +78,7 @@ Object.defineProperties( MagicMiasma, {
 
       /// Descrição
       effects.description =
-        'Em combates, ao fim de cada 5 segmentos durante os que entes com vigor estiverem em alvo, estes ganham 1 marcador de enfermo.\n\n' +
-        'A potência desta magia se reduz em 2 por turno.';
+        'Em combates, ao fim de cada 5 segmentos durante os que entes com vigor estiverem em alvo, estes ganham 1 marcador de enfermo.';
     }
   },
   // Ordem inicial das variações desta carta na grade

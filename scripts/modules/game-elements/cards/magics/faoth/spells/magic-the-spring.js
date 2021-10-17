@@ -81,8 +81,8 @@ Object.defineProperties( MagicTheSpring, {
 
       /// Descrição
       effects.description =
-        'Em pré-combates, ganhas 1 ponto de destino intransitivo.\n\n' +
-        'Ao ser usada, afasta cartas "O Inverno" em uso do oponente, e desabilita o uso destas por ele enquanto estiver em uso.\n\n' +
+        'Em pré-combates, ganhas 2 pontos de destino intransitivos.\n\n' +
+        'Esta magia disputa com "O Inverno", enquanto em uso pelo oponente.\n\n' +
         'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que uses no combate atual, até ser igual a 3.';
     }
   },

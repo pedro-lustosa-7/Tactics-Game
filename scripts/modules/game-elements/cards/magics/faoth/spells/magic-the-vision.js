@@ -55,21 +55,6 @@ Object.defineProperties( MagicTheVision, {
       /// Alcance
       currentStats.range = 'G0';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
-
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 0;
-
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
-
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 0;
-
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 0;
-
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 

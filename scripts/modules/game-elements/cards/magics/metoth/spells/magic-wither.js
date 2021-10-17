@@ -78,9 +78,8 @@ Object.defineProperties( MagicWither, {
 
       /// Descrição
       effects.description =
-        'Em alvo: ações “canalizar” e "sustentar” são desabilitadas; todo mana vinculado a si é removido.\n\n' +
-        'Em adição, o alvo e seus vinculados – diretos ou não – não podem ser mirados por magias que não sejam disparadas.\n\n' +
-        'A potência desta magia se reduz em 2 por turno.';
+        'Em alvo: ações “canalizar” e "sustentar” são desabilitadas e, se em andamento, interrompidas; todo mana vinculado a si é removido.\n\n' +
+        'Em adição, esta magia desabilita o efeito de magias que atendam todas estas condições: não tenham uma potência atual maior que o dobro da sua; não sejam disparos; mirem alvo ou seus vinculados, diretos ou não.';
     }
   },
   // Ordem inicial das variações desta carta na grade

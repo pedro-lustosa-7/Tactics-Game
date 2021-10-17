@@ -80,7 +80,7 @@ Object.defineProperties( MagicIronskin, {
       effects.description =
         'Quando menores, alvo muda as resistências naturais para: 2 contra concussão; 5 contra perfuração; 8 contra corte.\n\n' +
         'Em adição: sua condutividade natural se torna 3; suas resistências contra fogo são reduzidas pela metade, arredondada para baixo.\n\n' +
-        'Esta magia disputa com as cartas "Pele Cascosa" e "Pele Rochosa", e sua potência se reduz em 1 por turno.';
+        'Esta magia disputa com "Pele Cascosa" e "Pele Rochosa".';
     }
   },
   // Ordem inicial das variações desta carta na grade

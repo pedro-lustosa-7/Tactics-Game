@@ -85,8 +85,7 @@ Object.defineProperties( MagicRegeneration, {
       /// Descrição
       effects.description =
         'Alvo deve ter vigor.\n\n' +
-        'Em pós-combates, alvo restaura uma quantidade de vida igual a 20% de sua base vezes a potência atual desta magia, até 100% por período.\n\n' +
-        'A potência desta magia se reduz em 1 por turno.';
+        'Em pós-combates, alvo restaura uma quantidade de vida igual a 20% de sua base vezes a potência atual desta magia, até 100% por período.';
     }
   },
   // Ordem inicial das variações desta carta na grade

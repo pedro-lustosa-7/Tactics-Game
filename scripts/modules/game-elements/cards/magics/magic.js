@@ -6,10 +6,11 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const Magic = function ( config ) {
   // Identificadores
-  var [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
+    m.oAssert( !this.isDynamicPersistence || !stats.current.manaCost.toPersist );
     m.oAssert( [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ].includes( typeset.path ) );
     m.oAssert( [ 'positive', 'apolar', 'negative' ].includes( typeset.polarity ) );
     m.oAssert( [ 'immediate', 'sustained', 'persistent', 'permanent' ].includes( typeset.duration ) );
@@ -25,6 +26,10 @@ export const Magic = function ( config ) {
     // Para magias sustentadas
     typeset.duration == 'sustained' ?
       m.oAssert( stats.current.flowCost.toSustain > 0 ) : m.oAssert( [ 'flowCost', 'manaCost' ].every( value => !stats.current[ value ].toSustain ) );
+
+    // Para magias persistentes
+    typeset.duration == 'persistent' ?
+      m.oAssert( stats.current.manaCost.toPersist >= 0 ) : m.oAssert( !this.isDynamicPersistence && !stats.current.manaCost.toPersist );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -38,8 +43,8 @@ export const Magic = function ( config ) {
   stats: {
     let currentManaCost = stats.current.manaCost;
 
-    // Custo de mana padrão para persistência
-    if( typeset.duration == 'persistent' ) currentManaCost.toPersist ||= currentManaCost.toChannel.min;
+    // Custo padrão de mana para persistência
+    if( typeset.duration == 'persistent' && !this.isDynamicPersistence ) currentManaCost.toPersist ||= currentManaCost.toChannel.min;
 
     // Definição das estatísticas originais
     Object.oAssign( stats.base, stats.current );
@@ -73,6 +78,9 @@ Object.defineProperties( Magic, {
 
       /// Indica magia que se opõe a atual
       magic.oppositeMagic = null;
+
+      /// Indica se magia tem custo de persistência dinâmico
+      magic.isDynamicPersistence = false;
 
       /// Indica se magia é disparada
       magic.isShot = false;
@@ -268,10 +276,10 @@ Object.defineProperties( Magic, {
       let currentManaCostToChannel = currentManaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 1;
+      currentManaCostToChannel.min = 0;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 20;
+      currentManaCostToChannel.max = 0;
     }
   }
 } );

@@ -36,7 +36,7 @@ Jogadas do Período da Remobilização:
   Conjurar
 
 Ações:
-  Grau de Dedicação:
+  Grau de Cometimento:
     Ação Proativa:
       Ação Plena:
         Atacar

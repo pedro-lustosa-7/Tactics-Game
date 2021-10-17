@@ -1068,22 +1068,28 @@ Object.defineProperties( GameFrame, {
                   value: cardStats.current.potency.toString(),
                   hoverText: ( function () {
                     // Identificadores
-                    var [ text, currentPotency, basePotency ] = [ '', cardStats.current.potency, cardStats.base.potency ];
+                    var [ hoverText, potencyText ] = [ '', '' ],
+                        [ currentPotency, basePotency ] = [ cardStats.current.potency, cardStats.base.potency ];
 
-                    // Não exibe texto suspenso caso não haja potência atual
-                    if( !currentPotency ) return '';
+                    // Exibição do custo para persistência, se aplicável
+                    if( cardTypeset.duration == 'persistent' ) hoverText += 'Custo para persistência: ' + (
+                      sourceCard.isDynamicPersistence && !cardStats.current.manaCost.toPersist ? 'Indefinido' : cardStats.current.manaCost.toPersist.toString()
+                    );
+
+                    // Encerra função caso não haja potência atual
+                    if( !currentPotency ) return hoverText;
 
                     // Exibição da potência atual
-                    text += `Potência atual: ${ currentPotency }`;
+                    potencyText += `Potência atual: ${ currentPotency }`;
 
                     // Acrescenta potência base, se diferente
-                    if( currentPotency != basePotency ) text += ` (Base: ${ basePotency })`;
+                    if( currentPotency != basePotency ) potencyText += ` (Base: ${ basePotency })`;
 
-                    // Exibição do custo para persistência
-                    if( cardTypeset.duration == 'persistent' ) text += `\nCusto para persistência: ${ cardStats.current.manaCost.toPersist }`;
+                    // Une texto sobre potência com texto suspenso
+                    hoverText = potencyText + '\n' + hoverText;
 
-                    // Retorna texto
-                    return text;
+                    // Retorna texto suspenso
+                    return hoverText;
                   } )()
                 }
               } ) :

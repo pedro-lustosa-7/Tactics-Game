@@ -78,9 +78,8 @@ Object.defineProperties( MagicAttract, {
 
       /// Descrição
       effects.description =
-        'Havendo alcance, todo disparo mágico contra um alvo adjacente ao desta magia o altera para este ou, não sendo casa, é negado.\n\n' +
-        'Em adição, todo mana em casas adjacentes ao alvo é transferido para ele, e lá permanece após o fim desta magia.\n\n' +
-        'A potência desta magia se reduz em 2 por turno.';
+        'Havendo alcance, todo disparo mágico cuja potência atual não seja maior que o dobro da desta magia e contra um alvo que [seja/esteja em] uma casa adjacente à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
+        'Em adição, todo mana em casas adjacentes a alvo é transferido para ele, e permanece lá após esta magia ser desusada.';
     }
   },
   // Ordem inicial das variações desta carta na grade

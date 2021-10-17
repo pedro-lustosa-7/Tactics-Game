@@ -86,7 +86,7 @@ Object.defineProperties( MagicFear, {
       effects.description =
         'Alvo não deve ter o máximo de marcadores de temível.\n\n' +
         'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por potência atual desta magia, ajustados com ela.\n\n' +
-        'A potência desta magia se reduz em 1 por turno. Em adição, se dono estiver projetado, ela é uma ação parcial, com alcance G1.';
+        'Esta magia disputa com "Admiração". Em adição, se dono estiver projetado, ela é uma ação parcial, com alcance G1.';
     }
   },
   // Ordem inicial das variações desta carta na grade

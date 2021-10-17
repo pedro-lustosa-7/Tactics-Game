@@ -16,7 +16,7 @@ Ação vs Inação
 
 ----------------------------------------------------------------------------------
 
-Ocupação de Ações:
+Cometimento de Ações:
 
   Ação Proativa:
     Ação Plena:
@@ -99,4 +99,3 @@ Disponibilidade de um Ente Ativo:
     Despreparado: Se o fluxo ainda não alcançou sua jogada local.
     Ocupado: Se estiver realizando uma ação.
     Esgotado: Se tiver realizado todas suas ações do período.
-

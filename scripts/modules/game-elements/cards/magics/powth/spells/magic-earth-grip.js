@@ -79,8 +79,7 @@ Object.defineProperties( MagicEarthGrip, {
       /// Descrição
       effects.description =
         'Esta magia não surte efeito caso alvo levite.\n\n' +
-        'Alvo não pode: acionar "engajar", "desengajar", "mover", "recuar" e – para ataques próximos – "atacar"; usar pontos de agilidade; levitar.\n\n' +
-        'A potência desta magia se reduz em 1 por turno.';
+        'Alvo não pode: acionar "engajar", "desengajar", "mover", "recuar" e – para ataques próximos – "atacar"; usar sua agilidade; levitar.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -82,7 +82,7 @@ Object.defineProperties( MagicTheWinter, {
       /// Descrição
       effects.description =
         'O oponente não ganha mais pontos de destino.\n\n' +
-        'Esta magia não pode ser usada enquanto a carta "A Primavera" estiver em uso pelo oponente, e é afastada caso ele a use enquanto estiver em uso.\n\n' +
+        'Esta magia disputa com "A Primavera", enquanto em uso pelo oponente.\n\n' +
         'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o oponente use no combate atual, até ser igual a 3.';
     }
   },

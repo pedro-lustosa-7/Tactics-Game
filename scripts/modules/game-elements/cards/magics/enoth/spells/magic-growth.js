@@ -31,6 +31,9 @@ Object.defineProperties( MagicGrowth, {
       /// Magia Oposta
       magic.oppositeMagic = m.MagicShrinkage;
 
+      /// Indica se magia tem custo de persistência dinâmico
+      magic.isDynamicPersistence = true;
+
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 

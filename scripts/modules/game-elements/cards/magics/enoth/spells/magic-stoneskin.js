@@ -79,8 +79,8 @@ Object.defineProperties( MagicStoneskin, {
       /// Descrição
       effects.description =
         'Quando menores, alvo muda as resistências naturais para: 4 contra concussão; 8 contra perfuração; 5 contra corte; 3 contra fogo.\n\n' +
-        'Em adição: sua agilidade se reduz pela metade; ao invés de se incendiar, danos de fogo que sofrer são aplicados de imediato.\n\n' +
-        'Esta magia disputa com as cartas "Pele Cascosa" e "Pele Ferrosa", e sua potência se reduz em 1 por turno.';
+        'Em adição: sua condutividade natural se torna 1; sua agilidade se reduz pela metade, arredondada para cima; ao invés de se incendiar, danos de fogo que sofrer são aplicados de imediato.\n\n' +
+        'Esta magia disputa com "Pele Cascosa" e "Pele Ferrosa".';
     }
   },
   // Ordem inicial das variações desta carta na grade

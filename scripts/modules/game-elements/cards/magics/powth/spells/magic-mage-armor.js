@@ -78,8 +78,7 @@ Object.defineProperties( MagicMageArmor, {
 
       /// Descrição
       effects.description =
-        'Concede a alvo 4 pontos de resistência contra mana.\n\n' +
-        'A potência desta magia se reduz em 1 por turno.';
+        'Concede a alvo 4 pontos de resistência contra mana.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -61,9 +61,6 @@ Object.defineProperties( MagicExpel, {
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 0;
-
       /// Custo de fluxo para sustentação
       currentFlowCost.toSustain = 1;
 
@@ -90,8 +87,7 @@ Object.defineProperties( MagicExpel, {
 
       /// Descrição
       effects.description =
-        'Dono transfere para alvo todo mana que tributar, que permanece lá após o fim desta magia.\n\n' +
-        'Em remobilizações, metothes em alvo podem acionar “absorver”, que restaura o mana de Metoth do acionante transferindo para ele até todo mana lá.\n\n' +
+        'Dono transfere para alvo todo mana que tributar, que permanece lá após esta magia ser desusada.\n\n' +
         'Esta magia é uma ação parcial.';
     }
   },

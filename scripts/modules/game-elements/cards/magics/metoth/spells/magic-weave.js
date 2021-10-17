@@ -80,7 +80,7 @@ Object.defineProperties( MagicWeave, {
       effects.description =
         'Ao definir [ganhos/custos] de mana de dono ou de alvo, se ao outro for aplicável até metade do processo, o máximo dessa parcela – arredondada para baixo – lhe será transferido.\n\n' +
         'Para magias a que o efeito é aplicado, seu mana total é o usado por outras mecânicas, como potência ou custo máximo de uso.\n\n' +
-        'A potência desta magia se reduz em 2 por turno.';
+        'Esta magia é desusada caso dono seja suspenso.';
     }
   },
   // Ordem inicial das variações desta carta na grade

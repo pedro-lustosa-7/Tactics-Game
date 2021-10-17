@@ -79,8 +79,7 @@ Object.defineProperties( MagicEarthDen, {
       /// Descrição
       effects.description =
         'Alvo deve ser o dono e estar na retaguarda. Esta magia é desusada caso ele se desloque da casa em que a usou.\n\n' +
-        'Em combates, alvo: inicia o período esgotado; não pode ser o alvo direto de ações; não é afetado por ataques e disparos mágicos.\n\n' +
-        'A potência desta magia se reduz em 2 por turno.';
+        'Em combates, alvo: inicia o período esgotado; não pode ser o alvo direto de ações; não é afetado por ataques e disparos mágicos.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -31,6 +31,9 @@ Object.defineProperties( MagicPhysicalTakeover, {
       /// Magia Oposta
       magic.oppositeMagic = m.MagicCosmoenergy;
 
+      /// Indica se magia tem custo de persistência dinâmico
+      magic.isDynamicPersistence = true;
+
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 
@@ -69,6 +72,15 @@ Object.defineProperties( MagicPhysicalTakeover, {
 
       /// Custo de fluxo para canalização
       currentFlowCost.toChannel = 3;
+
+      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+
+      /// Custo de mana mínimo para canalização
+      currentManaCostToChannel.min = 1;
+
+      /// Custo de mana máximo para canalização
+      currentManaCostToChannel.max = 20;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
