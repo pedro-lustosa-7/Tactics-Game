@@ -35,29 +35,29 @@ Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Ne
   Aprimora ou enfraquece entes.
 
   Magias:
-    Fortalecimento      ( Strengthness )
-    Regeneração         ( Regeneration )
-    Enfraquecimento     ( Weakness )
-    Deterioração        ( Decay )
-    Dor Dirigida        ( Pain Twist )
+    Fortalecimento       ( Strengthness )
+    Regeneração          ( Regeneration )
+    Enfraquecimento      ( Weakness )
+    Deterioração         ( Decay )
+    Dor Dirigida         ( Pain Twist )
 
-    Pele Cascosa        ( Barkskin )
-    Pele Ferrosa        ( Ironskin )
-    Pele Rochosa        ( Stoneskin )
+    Purgação Corporal    (  )
+    Crescimento          ( Growth )
+    Parada Cardíaca      ( Heartstop )
+    Encolhimento         ( Shrinkage )
 
-    Sopro de Vida       ( Blow of Life )
-    Parada Cardíaca     ( Heartstop )
+    Pele Cascosa         ( Barkskin )
+    Pele Ferrosa         ( Ironskin )
+    Pele Rochosa         ( Stoneskin )
 
-    Consagração
-    Lâmina Sanguinolenta
-    Destruição
-
-    Crescimento
-    Encolhimento
+    Restauração          ( Restoration )
+    Golpe Devastador     ( Devastating Strike )
+    Destruição           ( Destruction )
+    Disparo Violento     ( Fierce Shot )
 
     Hipogravidade
-    Desolação
     Hipergravidade
+    Desolação
 
 ---------------------------------------------------------------------------------------------------
 

@@ -81,7 +81,9 @@ Object.defineProperties( boardScreen, {
         new m.MagicIronskin(),
         new m.MagicStoneskin(),
         new m.MagicGrowth(),
-        new m.MagicShrinkage()
+        new m.MagicShrinkage(),
+        new m.MagicRestoration(),
+        new m.MagicDestruction()
       );
 
       //// Coadjuvante

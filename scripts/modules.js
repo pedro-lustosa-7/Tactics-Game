@@ -344,6 +344,8 @@ export { MagicPainTwist } from './modules/game-elements/cards/magics/enoth/spell
 export { MagicBarkskin } from './modules/game-elements/cards/magics/enoth/spells/magic-barkskin.js';
 export { MagicIronskin } from './modules/game-elements/cards/magics/enoth/spells/magic-ironskin.js';
 export { MagicStoneskin } from './modules/game-elements/cards/magics/enoth/spells/magic-stoneskin.js';
+export { MagicRestoration } from './modules/game-elements/cards/magics/enoth/spells/magic-restoration.js';
+export { MagicDestruction } from './modules/game-elements/cards/magics/enoth/spells/magic-destruction.js';
 export { MagicGrowth } from './modules/game-elements/cards/magics/enoth/spells/magic-growth.js';
 export { MagicShrinkage } from './modules/game-elements/cards/magics/enoth/spells/magic-shrinkage.js';
 

@@ -79,7 +79,7 @@ Object.defineProperties( MagicIronskin, {
       /// Descrição
       effects.description =
         'Quando menores, alvo muda as resistências naturais para: 2 contra concussão; 5 contra perfuração; 8 contra corte.\n\n' +
-        'Em adição: sua condutividade natural se torna 3; suas resistências contra fogo são reduzidas pela metade, arredondada para baixo.\n\n' +
+        'Em adição: sua condutividade natural se torna 3; as resistências contra fogo de seus trajes são reduzidas pela metade, arredondada para baixo.\n\n' +
         'Esta magia disputa com "Pele Cascosa" e "Pele Rochosa".';
     }
   },

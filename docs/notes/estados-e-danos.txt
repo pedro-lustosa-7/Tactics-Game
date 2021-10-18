@@ -15,11 +15,11 @@ Tipos de Estados:
 
   Fortalecido ( Até 5 marcadores ):
     1. Ganha 1 de vigor a cada marcador.
-    2. Ganha 5% de vida base a cada marcador.
+    2. A cada 2 marcadores, aumenta em 1 danos de concussão e de corte de cada ponto de ataques próximos.
 
   Enfraquecido ( Até 5 marcadores ):
     1. Perde 1 de vigor a cada marcador.
-    2. Perde 5% de vida base a cada marcador, até mínimo de 1 de vida.
+    2. A cada 2 marcadores, diminui em 1 danos de concussão e de corte de cada ponto de ataques próximos.
 
   Alentado ( Até 5 marcadores ):
     1. Ganha 1 de vontade a cada marcador.

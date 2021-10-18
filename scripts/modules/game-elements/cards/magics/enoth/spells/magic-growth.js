@@ -88,7 +88,7 @@ Object.defineProperties( MagicGrowth, {
       /// Descrição
       effects.description =
         'O tamanho de alvo deve ser menor do que grande.\n\n' +
-        'Alvo e seus vinculados com tamanho mudam seu tamanho para o imediatamente maior ao atual.\n\n' +
+        'Alvo e seus vinculados mudam o tamanho para o imediatamente maior ao atual. Em adição, a vida de alvo pode ser até 50% – arredondado para cima – maior que a base, e aumenta nesse valor.\n\n' +
         'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.';
     }
   },

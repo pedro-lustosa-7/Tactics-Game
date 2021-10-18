@@ -77,7 +77,7 @@ Object.defineProperties( MagicRegeneration, {
       currentManaCostToChannel.min = 1;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 5;
+      currentManaCostToChannel.max = 4;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
@@ -85,7 +85,7 @@ Object.defineProperties( MagicRegeneration, {
       /// Descrição
       effects.description =
         'Alvo deve ter vigor.\n\n' +
-        'Em pós-combates, alvo restaura uma quantidade de vida igual a 20% de sua base vezes a potência atual desta magia, até 100% por período.';
+        'Em pós-combates, alvo restaura um percentual – arredondado para cima – de sua vida base, que é igual ao menor valor entre 100% e 15% mais seus pontos de vigor base vezes, então, a potência atual desta magia.';
     }
   },
   // Ordem inicial das variações desta carta na grade
