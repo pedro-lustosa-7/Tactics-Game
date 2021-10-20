@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheHost, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'O sacrifício de meus servos é um catalisador para bênçãos sombrias.';
+      content.epigraph = 'O sacrifício de nossos servos é um catalisador para bênçãos sombrias.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -71,10 +71,10 @@ Object.defineProperties( MagicTheHost, {
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 18;
+      currentManaCostToChannel.min = 16;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 18;
+      currentManaCostToChannel.max = 16;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
@@ -82,7 +82,7 @@ Object.defineProperties( MagicTheHost, {
       /// Descrição
       effects.description =
         'Ganhas 1 ponto de destino transitivo assim que um ente de baralho teu for afastado, de modo também retroativo.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 3 por ente de baralho teu que tenha sido afastado, até ser igual a 3.';
+        'O custo de mana mínimo desta magia diminui em 2 por ente de baralho teu que tenha sido afastado, até ser igual a 4.';
     }
   },
   // Ordem inicial das variações desta carta na grade

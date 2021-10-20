@@ -75,7 +75,7 @@ Object.defineProperties( MagicEnergyWall, {
 
       /// Descrição
       effects.description =
-        'Esta magia afeta todas as casas: na fileira de dono, se ela for B; na grade de dono, do contrário.\n\n' +
+        'Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
         'Entre entes nas casas afetadas e não afetadas, são desabilitados: disparos mágicos; as ações "atacar", "engajar", "desengajar" e "mover".';
     }
   },

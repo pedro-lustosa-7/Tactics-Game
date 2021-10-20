@@ -74,10 +74,10 @@ Object.defineProperties( MagicTheIdol, {
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 9;
+      currentManaCostToChannel.min = 8;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 9;
+      currentManaCostToChannel.max = 8;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
@@ -86,7 +86,7 @@ Object.defineProperties( MagicTheIdol, {
       effects.description =
         'Alvo deve ser uma relíquia tua.\n\n' +
         'Em pré-combates, ganhas 1 ponto de destino intransitivo se alvo estiver suspenso.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 3 por combate durante o que alvo esteve sempre suspenso, até ser igual a 3.';
+        'O custo de mana mínimo desta magia diminui em 4 por combate durante o que alvo esteve sempre suspenso, até ser igual a 4.';
     }
   },
   // Ordem inicial das variações desta carta na grade

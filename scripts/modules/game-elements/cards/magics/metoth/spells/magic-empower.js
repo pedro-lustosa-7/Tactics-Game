@@ -73,8 +73,8 @@ Object.defineProperties( MagicEmpower, {
       /// Descrição
       effects.description =
         'Alvo deve ser uma magia tua livre ou de dono, e com custo de mana.\n\n' +
-        'Dobra a potência de alvo, após ela ser aferida.\n\n' +
-        'O custo de mana para canalização desta magia é igual à metade do para canalização de alvo, arredondado para cima, e tributado ao mesmo tempo que o de alvo.';
+        'Dobra a potência de alvo, após aferida.\n\n' +
+        'O custo de mana para canalização desta magia é igual à metade do para canalização de alvo, arredondado para cima e tributado ao mesmo tempo que o de alvo.';
     }
   },
   // Ordem inicial das variações desta carta na grade

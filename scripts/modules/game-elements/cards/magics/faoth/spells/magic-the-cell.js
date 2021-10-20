@@ -85,7 +85,7 @@ Object.defineProperties( MagicTheCell, {
       /// Descrição
       effects.description =
         'Alvo deve ser uma casa da grade do oponente.\n\n' +
-        'O oponente deve usar 1 ponto de destino contestável como custo adicional para que ocupantes de alvo acionem "recuar" e "mover". Posicionamentos de ajuste ainda os deslocam de lá sem restrições.\n\n' +
+        'O oponente deve usar 1 ponto de destino contestável como custo adicional para que quem ocupe alvo acione "recuar" ou "mover". Posicionamentos de ajuste continuam a ocorrer sem restrições.\n\n' +
         'O custo de mana mínimo desta magia diminui em 2 por combate em que alvo esteve sempre ocupado, até ser igual a 4.';
     }
   },

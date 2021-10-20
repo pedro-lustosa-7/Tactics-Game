@@ -73,7 +73,7 @@ Object.defineProperties( MagicSuppress, {
       /// Descrição
       effects.description =
         'Alvo deve ter lançado uma intermissão de canalização ainda aberta, cuja magia deve ter potência.\n\n' +
-        'Afasta a magia de alvo. Podes usar 1 ponto de destino contestável para, ao invés disso, findá-la.\n\n' +
+        'Afasta a magia da intermissão de alvo. Podes usar 1 ponto de destino contestável para, ao invés disso, findá-la.\n\n' +
         'O custo de mana desta magia é igual à potência da magia mirada vezes 1.5, arredondado para cima.';
     }
   },

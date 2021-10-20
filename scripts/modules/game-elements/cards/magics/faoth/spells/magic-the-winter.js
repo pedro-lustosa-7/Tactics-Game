@@ -71,10 +71,10 @@ Object.defineProperties( MagicTheWinter, {
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 15;
+      currentManaCostToChannel.min = 18;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 15;
+      currentManaCostToChannel.max = 18;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;

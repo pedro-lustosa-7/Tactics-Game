@@ -76,7 +76,7 @@ Object.defineProperties( MagicTheGate, {
       /// Descrição
       effects.description =
         'Em remobilizações, o oponente pode acionar apenas 1 vez "mobilizar" e "recuar", de modo excludente.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por ação "mobilizar" e "recuar" que o oponente fizer em remobilizações, até ser igual a 4.';
+        'O custo de mana mínimo desta magia diminui em 2 por ente do oponente que em remobilizações mude a atividade para ativa ou suspensa, até ser igual a 4.';
     }
   },
   // Ordem inicial das variações desta carta na grade

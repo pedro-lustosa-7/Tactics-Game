@@ -81,9 +81,9 @@ Object.defineProperties( MagicTheTruce, {
 
       /// Descrição
       effects.description =
-        'No pós-combate posterior ao uso, encerra seu turno e: suspende entes e equipamentos ativos; remove fichas; desusa magias não permanentes; restaura estatísticas de cartas não removidas. ' +
-        'Então, em ordem lança: uma mobilização; uma alocação; o próximo turno da batalha. Após ser usada, esta magia é findada.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por ente de baralho ativo que tenhas a mais que o oponente, até ser igual a 2.';
+        'No pós-combate posterior ao uso, encerra seu turno e: suspende entes e equipamentos ativos; remove fichas; restaura para o valor base estatísticas de cartas não removidas. ' +
+        'Então, em ordem lança: uma mobilização; uma alocação; o próximo turno da batalha. Após usada, esta magia é findada.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 2 por ente ativo de baralho que tenhas a mais que o oponente, até ser igual a 2.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -79,7 +79,7 @@ Object.defineProperties( MagicPainTwist, {
       /// Descrição
       effects.description =
         'Dono escolhe 2 alvos distintos, que devem ter vigor.\n\n' +
-        'O primeiro alvo transfere para o segundo todo o dano de vida que até então sofreu no combate atual. Caso esse dano seja maior do que a vida atual do destinatário, ele é afastado.';
+        'O primeiro alvo transfere para o segundo todo o dano de vida que até então sofreu no combate atual. Caso esse dano seja maior do que a vida atual do destinatário, este é afastado.';
     }
   },
   // Ordem inicial das variações desta carta na grade

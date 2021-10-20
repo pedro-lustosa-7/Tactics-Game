@@ -265,7 +265,7 @@ Object.defineProperties( Card, {
               heading = this.front.heading = new PIXI.Graphics(),
               footer = this.front.footer = new PIXI.Graphics(),
               textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -11, tint: m.data.colors.black
+                fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -11, tint: m.data.colors.black
               };
 
           // Plano de fundo

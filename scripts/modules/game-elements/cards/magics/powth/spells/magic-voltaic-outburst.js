@@ -92,7 +92,7 @@ Object.defineProperties( MagicVoltaicOutburst, {
       effects.description =
         'Alvo deve compartilhar sua casa com ao menos 1 ocupante, e ambos devem ter condutividade.\n\n' +
         'Ao ser usada, gera 1 ataque de 10 pontos e 1 ponto de dano de choque. Cada sustentação adiciona ao ataque 1 ponto de dano.\n\n' +
-        'Ao ser desusada, se esta magia foi completada o ataque mira todos na casa de alvo com condutividade.';
+        'Ao ser desusada, se esta magia foi completada seu ataque mira alvo e todos em sua casa com a maior condutividade.';
     }
   },
   // Ordem inicial das variações desta carta na grade

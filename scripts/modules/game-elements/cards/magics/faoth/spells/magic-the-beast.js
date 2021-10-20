@@ -71,18 +71,19 @@ Object.defineProperties( MagicTheBeast, {
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 16;
+      currentManaCostToChannel.min = 14;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 16;
+      currentManaCostToChannel.max = 14;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Em pré-combates, escolhes 1 ente suspenso do oponente, que é então afastado caso ele não use 1 ponto de destino contestável.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 3 por ente de baralho do oponente que tenha sido afastado, até ser igual a 4.';
+        'Em pós-combates, escolhes 1 ente suspenso do oponente, que é então afastado caso ele não use 1 ponto de destino contestável.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 2 por ente do oponente que esteja atualmente suspenso, até ser igual a 2.\n\n' +
+        'A canalização desta magia é impedida caso em seu decorrer seu custo de mana mínimo ultrapasse o mana a ser tributado.';
     }
   },
   // Ordem inicial das variações desta carta na grade

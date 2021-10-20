@@ -93,7 +93,7 @@ Object.defineProperties( MagicManaDisruption, {
 
       /// Descrição
       effects.description =
-        'Ao início de cada custo de fluxo desta magia, dono deve escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
+        'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
         'Ao ser usada, gera 1 ataque de 1 ponto e 4 pontos de dano de mana. Cada sustentação adiciona ao ataque 1 ponto.\n\n' +
         'Ao ser desusada, o ataque é disparado contra os ocupantes: de alvo, se esta magia foi completada; da casa de dono, do contrário.';
     }

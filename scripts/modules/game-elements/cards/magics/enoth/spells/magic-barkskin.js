@@ -78,7 +78,7 @@ Object.defineProperties( MagicBarkskin, {
 
       /// Descrição
       effects.description =
-        'Quando menores, alvo muda as resistências naturais para: 3 contra concussão; 3 contra perfuração; 3 contra corte.\n\n' +
+        'Sendo menores, alvo muda as resistências naturais para: 3 contra concussão; 3 contra perfuração; 3 contra corte.\n\n' +
         'Em adição: sua condutividade natural se torna 0; o valor total de danos de fogo que sofrer é dobrado antes de ser aplicado.\n\n' +
         'Esta magia disputa com "Pele Ferrosa" e "Pele Rochosa".';
     }

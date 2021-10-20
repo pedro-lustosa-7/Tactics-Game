@@ -38,7 +38,7 @@ Object.defineProperties( MagicChargedAura, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Os companheiros do feiticeiro sabiam que não era uma boa ideia se aproximar demais dele enquanto combatia na vanguarda. Os inimigos que ele matou também descobriram isso, de forma um tanto chocante.';
+      content.epigraph = 'Os companheiros do feiticeiro sabiam que não era uma boa ideia se aproximar demais dele enquanto combatia na vanguarda. Os inimigos que ele matou também descobriram isso, de uma forma mais chocante.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

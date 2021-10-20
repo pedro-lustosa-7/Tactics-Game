@@ -77,7 +77,7 @@ Object.defineProperties( MagicPyroticAnimation, {
       effects.description =
         'Dono deve ter ao menos 1 nível em Powth.\n\n' +
         'Em remobilizações, teus canalizadores powthes ganham na ação "conjurar" as opções "salamandra dourada" e "salamandra anilada", se com ao menos 2 níveis em Voth e, para a última, polaridade negativa nessa senda. ' +
-        'Essas opções são desabilitadas a um canalizador enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.';
+        'Essas opções são desabilitadas a um enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -125,7 +125,7 @@ Object.defineProperties( app, {
         // Identificadores
         var textContainer = new PIXI.Graphics(),
             textStyle = {
-              fontName: m.assets.fonts.sourceSansPro.name, fontSize: -11, tint: m.data.colors.black
+              fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -11, tint: m.data.colors.black
             },
             hoverText = new PIXI.BitmapText( element.hoverText, textStyle );
 
@@ -157,6 +157,9 @@ Object.defineProperties( app, {
 
           // Posiciona contedor do texto suspenso
           textContainer.position.set( globalPosition.x - textContainer.width * .5, globalPosition.y - ( textContainer.height + 4 ) );
+
+          // Caso o texto suspenso seja truncado pela janela, ajusta sua posição horizontal
+          if( textContainer.getGlobalPosition().x + textContainer.width > screen.width ) textContainer.x = screen.width - textContainer.width;
         }
 
         // Evento para retirada do texto suspenso

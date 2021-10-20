@@ -441,7 +441,7 @@ Object.defineProperties( GameFrame, {
           // Identificadores
           var titleContainer = new PIXI.Container(),
               textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -22
+                fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22
               },
               titleText = new PIXI.BitmapText( sourceCard.content.title, textStyle ),
               titleIcon = ( function () {
@@ -1622,7 +1622,8 @@ Object.defineProperties( GameFrame, {
           // Identificadores
           var artistContainer = new PIXI.Container(),
               textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
+                fontName: m.assets.fonts.sourceSansPro.default.name,
+                fontSize: isFieldFrame ? -15 : -16
               },
               artistText = new PIXI.BitmapText( `Imagem feita por ${ m.data.getImageArtist( sourceCard.content.image ) }`, textStyle );
 
@@ -1638,7 +1639,8 @@ Object.defineProperties( GameFrame, {
           // Identificadores
           var sectionContainer = new PIXI.Container(),
               textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
+                fontName: m.assets.fonts.sourceSansPro.default.name,
+                fontSize: isFieldFrame ? -15 : -16
               },
               textsArray = Array.isArray( config.text.value ) ? config.text.value : null,
               sectionCaption = new PIXI.BitmapText( config.caption, textStyle ),
@@ -1715,7 +1717,8 @@ Object.defineProperties( GameFrame, {
           // Identificadores
           var sectionContainer = new PIXI.Container(),
               textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16
+                fontName: m.assets.fonts.sourceSansPro.default.name,
+                fontSize: isFieldFrame ? -15 : -16
               },
               sectionCaption = !config.insertInto ? new PIXI.BitmapText( config.caption, textStyle ) : config.insertInto.section.caption,
               componentNames = !config.componentsFilter ? Object.keys( config.components ) : Object.keys( config.components ).filter( config.componentsFilter ),
@@ -2154,7 +2157,7 @@ Object.defineProperties( GameFrame, {
 
               // Encerra adendo e linha atual
               return accumulator += ')\n';
-            }, '' );
+            }, '' ).trimEnd();
           }
 
           // Adição das magias
@@ -2212,7 +2215,9 @@ Object.defineProperties( GameFrame, {
           // Identificadores
           var textContainer = new PIXI.Container(),
               textStyle = {
-                fontName: m.assets.fonts.sourceSansPro.name, fontSize: -16, maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
+                fontName: m.assets.fonts.sourceSansPro.default.name,
+                fontSize: isFieldFrame ? -15 : -16,
+                maxWidth: frame.width - ( displayCard.body.front.getBounds().width + 30 )
               },
               bitmapText = new PIXI.BitmapText( textSource, textStyle );
 
@@ -2226,7 +2231,7 @@ Object.defineProperties( GameFrame, {
         // Define posicionamento das seções posteriores em componentes com mais de uma seção por fileira
         function setLatterSectionsPosition( rows ) {
           // Define margem horizontal
-          var marginX = isFieldFrame ? 20 : 0;
+          var marginX = isFieldFrame ? 20 : -60;
 
           // Define posicionamento das seções posteriores
           rows.map( row => row.children[1] ).forEach( ( section ) => section.x = frame.width - displayCard.info.x - displayCard.x - section.width - marginX );

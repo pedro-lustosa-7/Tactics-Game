@@ -61,7 +61,7 @@ Object.defineProperties( MagicTheVision, {
       /// Descrição
       effects.description =
         'Retrocede o combate atual em 5 segmentos, ou, na falta dessa quantidade, até seu início.\n\n' +
-        'Após ser usada, esta magia é findada, e seu uso é desabilitado para ambos os jogadores durante a nova resolução dos segmentos retrocedidos.';
+        'Após usada, esta magia é findada, e seu uso é desabilitado para ambos os jogadores durante a nova resolução dos segmentos retrocedidos.';
     }
   },
   // Ordem inicial das variações desta carta na grade

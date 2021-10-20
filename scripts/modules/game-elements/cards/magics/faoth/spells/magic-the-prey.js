@@ -74,10 +74,10 @@ Object.defineProperties( MagicThePrey, {
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 8;
+      currentManaCostToChannel.min = 9;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 8;
+      currentManaCostToChannel.max = 9;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
@@ -85,7 +85,7 @@ Object.defineProperties( MagicThePrey, {
       /// Descrição
       effects.description =
         'Para atos contra alvo, seu jogador não pode usar pontos de destino.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por ponto de destino que o jogador de alvo use via ele, até ser igual a 2.';
+        'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo use via ele, até ser igual a 3.';
     }
   },
   // Ordem inicial das variações desta carta na grade

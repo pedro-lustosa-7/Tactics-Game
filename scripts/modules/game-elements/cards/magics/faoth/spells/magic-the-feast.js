@@ -71,10 +71,10 @@ Object.defineProperties( MagicTheFeast, {
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 16;
+      currentManaCostToChannel.min = 14;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 16;
+      currentManaCostToChannel.max = 14;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
@@ -82,8 +82,8 @@ Object.defineProperties( MagicTheFeast, {
       /// Descrição
       effects.description =
         'Em paradas de destino, podes usar 1 ponto de destino adicional para negar uma contestação, em resposta a ela.\n\n' +
-        'Porém, se o oponente – em resposta e possibilitado por um efeito próprio – também usar outro ponto, essa contestação procede.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 3 por parada de destino resolvida em teu favor, até ser igual a 4.';
+        'Porém, caso o oponente esteja com uma magia igual em uso, ele pode, então, recontestar a parada, via outro ponto de destino.\n\n' +
+        'O custo de mana mínimo desta magia diminui em 2 por parada de destino contestável resolvida em teu favor, até ser igual a 2.';
     }
   },
   // Ordem inicial das variações desta carta na grade

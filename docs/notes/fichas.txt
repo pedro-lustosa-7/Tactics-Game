@@ -132,7 +132,7 @@ Convocações
         No combate, mortos-vivos têm apenas 1 opção:
           1. Atacar: Através da forma de ataque "Desarmado", que é igual ao ataque de seu ente modelo.
 
-      Mortos-vivos sempre espelham seu tamanho, vida, e ataques em um ente modelo, enquanto sendo um ente de baralho com vigor afastado.
+      Mortos-vivos sempre espelham seu tamanho, vida, e ataques em um ente modelo, enquanto sendo um ente afastado, de baralho e com vigor.
 
       Salamandras:
         No combate, salamandras têm 3 ações:

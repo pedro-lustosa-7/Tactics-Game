@@ -79,7 +79,7 @@ Object.defineProperties( MagicTelepathy, {
       /// Descrição
       effects.description =
         'Alvo deve estar disponível ou despreparado, e se sua vontade for maior que o dobro da potência desta magia, ela não surte efeito.\n\n' +
-        'Alvo mostra 1 curso de ações – com seus alvos – lhe exequível, que então se torna o único acionável por ele enquanto o puder ser.\n\n' +
+        'Alvo simula 1 curso de ações – com seus alvos – lhe exequível, que se torna o único acionável por ele enquanto o puder ser.\n\n' +
         'Se dono estiver projetado, esta magia é uma ação livre, com alcance G1.';
     }
   },
