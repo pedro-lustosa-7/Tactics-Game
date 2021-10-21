@@ -44,10 +44,10 @@ Object.defineProperties( MagicStoneskin, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+      typeset.attachability = m.Humanoid;
 
       /// Raridade
-      typeset.rarity = 'common';
+      typeset.rarity = 'uncommon';
 
       /// Duração
       typeset.duration = 'persistent';

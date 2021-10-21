@@ -32,7 +32,7 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
 
 Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Necromancia | CoD - Vida, Matéria, Morte )
 
-  Aprimora ou enfraquece entes.
+  Aprimora ou enfraquece entes e equipamentos.
 
   Magias:
     Fortalecimento       ( Strengthness )
@@ -41,19 +41,20 @@ Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Ne
     Deterioração         ( Decay )
     Dor Dirigida         ( Pain Twist )
 
-    Purgação Corporal    (  )
-    Crescimento          ( Growth )
+    Purificação Corporal ( Body Cleaning )
     Parada Cardíaca      ( Heartstop )
-    Encolhimento         ( Shrinkage )
 
     Pele Cascosa         ( Barkskin )
     Pele Ferrosa         ( Ironskin )
     Pele Rochosa         ( Stoneskin )
 
+    Crescimento          ( Growth )
+    Encolhimento         ( Shrinkage )
+
     Restauração          ( Restoration )
-    Golpe Devastador     ( Devastating Strike )
+    Corte Devastador     ( Devastating Slash )
     Destruição           ( Destruction )
-    Disparo Violento     ( Fierce Shot )
+    Disparo Certeiro     ( Accurate Shot )
 
     Hipogravidade
     Hipergravidade

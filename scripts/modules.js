@@ -341,13 +341,17 @@ export { MagicWeakness } from './modules/game-elements/cards/magics/enoth/spells
 export { MagicRegeneration } from './modules/game-elements/cards/magics/enoth/spells/magic-regeneration.js';
 export { MagicDecay } from './modules/game-elements/cards/magics/enoth/spells/magic-decay.js';
 export { MagicPainTwist } from './modules/game-elements/cards/magics/enoth/spells/magic-pain-twist.js';
+export { MagicBodyCleansing } from './modules/game-elements/cards/magics/enoth/spells/magic-body-cleansing.js';
+export { MagicHeartstop } from './modules/game-elements/cards/magics/enoth/spells/magic-heartstop.js';
 export { MagicBarkskin } from './modules/game-elements/cards/magics/enoth/spells/magic-barkskin.js';
 export { MagicIronskin } from './modules/game-elements/cards/magics/enoth/spells/magic-ironskin.js';
 export { MagicStoneskin } from './modules/game-elements/cards/magics/enoth/spells/magic-stoneskin.js';
-export { MagicRestoration } from './modules/game-elements/cards/magics/enoth/spells/magic-restoration.js';
-export { MagicDestruction } from './modules/game-elements/cards/magics/enoth/spells/magic-destruction.js';
 export { MagicGrowth } from './modules/game-elements/cards/magics/enoth/spells/magic-growth.js';
 export { MagicShrinkage } from './modules/game-elements/cards/magics/enoth/spells/magic-shrinkage.js';
+export { MagicRestoration } from './modules/game-elements/cards/magics/enoth/spells/magic-restoration.js';
+export { MagicDevastatingSlash } from './modules/game-elements/cards/magics/enoth/spells/magic-devastating-slash.js';
+export { MagicDestruction } from './modules/game-elements/cards/magics/enoth/spells/magic-destruction.js';
+export { MagicAccurateShot } from './modules/game-elements/cards/magics/enoth/spells/magic-accurate-shot.js';
 
 ////// Powth
 export { Powth } from './modules/game-elements/cards/magics/powth/powth.js';
@@ -387,7 +391,7 @@ export { MagicSubmission } from './modules/game-elements/cards/magics/voth/spell
 export { MagicAstralProjection } from './modules/game-elements/cards/magics/voth/spells/magic-astral-projection.js';
 export { MagicAkashicBorrowing } from './modules/game-elements/cards/magics/voth/spells/magic-akashic-borrowing.js';
 export { MagicCosmoenergy } from './modules/game-elements/cards/magics/voth/spells/magic-cosmoenergy.js';
-export { MagicPhysicalTakeover } from './modules/game-elements/cards/magics/voth/spells/magic-physical-takeover.js';
+export { MagicBodyTakeover } from './modules/game-elements/cards/magics/voth/spells/magic-body-takeover.js';
 export { MagicNatureCall } from './modules/game-elements/cards/magics/voth/spells/magic-nature-call.js';
 export { MagicCelestialAppeal } from './modules/game-elements/cards/magics/voth/spells/magic-celestial-appeal.js';
 export { MagicAbyssalEvocation } from './modules/game-elements/cards/magics/voth/spells/magic-abyssal-evocation.js';

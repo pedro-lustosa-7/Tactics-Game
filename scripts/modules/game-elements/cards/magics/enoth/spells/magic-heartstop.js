@@ -4,47 +4,44 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicPhysicalTakeover = function ( config ) {
+export const MagicHeartstop = function ( config ) {
   // Iniciação de propriedades
-  MagicPhysicalTakeover.init( this );
+  MagicHeartstop.init( this );
 
   // Superconstrutor
-  m.Voth.call( this, config );
+  m.Enoth.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicPhysicalTakeover, {
+Object.defineProperties( MagicHeartstop, {
   // Iniciação de propriedades
   init: {
     value: function ( magic ) {
       // Chama 'init' ascendente
-      m.Voth.init( magic );
+      m.Enoth.init( magic );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicPhysicalTakeover );
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicHeartstop );
 
       // Atribuição de propriedades iniciais
 
       /// Nome
-      magic.name = 'magic-physical-takeover';
+      magic.name = 'magic-heartstop';
 
       /// Magia Oposta
-      magic.oppositeMagic = m.MagicCosmoenergy;
-
-      /// Indica se magia tem custo de persistência dinâmico
-      magic.isDynamicPersistence = true;
+      magic.oppositeMagic = m.MagicBodyCleansing;
 
       // Atribuição de propriedades de 'content'
       let content = magic.content;
 
       /// Título
-      content.title = 'Usurpação Corporal';
+      content.title = 'Parada Cardíaca';
 
       /// Imagem
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'O corpo físico é um veículo para interação com a densidade de seu plano, e os sem escrúpulos para alijarem motoristas desestimulados a lutar pelo seu dispõem de muitos para conduzir.';
+      content.epigraph = '?';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -53,43 +50,43 @@ Object.defineProperties( MagicPhysicalTakeover, {
       typeset.attachability = m.PhysicalBeing;
 
       /// Raridade
-      typeset.rarity = 'rare';
+      typeset.rarity = 'common';
 
       /// Polaridade
       typeset.polarity = 'negative';
 
       /// Duração
-      typeset.duration = 'persistent';
+      typeset.duration = 'immediate';
 
       // Atribuição de propriedades de 'content.stats.current'
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'G1';
+      currentStats.range = 'R1';
 
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;
 
       /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 3;
+      currentFlowCost.toChannel = 2;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
       let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
       /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 1;
+      currentManaCostToChannel.min = 2;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 20;
+      currentManaCostToChannel.max = 10;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Dono deve estar projetado; alvo deve ser do baralho adversário. Se a vontade atual deste for a maior, esta magia não surte efeito.\n\n' +
-        'Suspende dono – não ativável – e move alvo – agora controlado por ti – para sua casa. Ele apenas pode ativar cartas do oponente.\n\n' +
-        'O custo de mana desta magia é igual ao dobro do vigor atual de alvo. Por turno, sua potência se reduz pela vontade base de alvo.';
+        'Alvo deve ter vigor.\n\n' +
+        'Afasta alvo.\n\n' +
+        'O custo de mana desta magia é igual ao dobro do vigor atual de alvo.';
     }
   },
   // Ordem inicial das variações desta carta na grade
@@ -100,7 +97,7 @@ Object.defineProperties( MagicPhysicalTakeover, {
 } );
 
 /// Propriedades do protótipo
-MagicPhysicalTakeover.prototype = Object.create( m.Voth.prototype, {
+MagicHeartstop.prototype = Object.create( m.Enoth.prototype, {
   // Construtor
-  constructor: { value: MagicPhysicalTakeover }
+  constructor: { value: MagicHeartstop }
 } );

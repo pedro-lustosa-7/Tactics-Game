@@ -29,7 +29,7 @@ Object.defineProperties( MagicCosmoenergy, {
       magic.name = 'magic-cosmoenergy';
 
       /// Magia Oposta
-      magic.oppositeMagic = m.MagicPhysicalTakeover;
+      magic.oppositeMagic = m.MagicBodyTakeover;
 
       // Atribuição de propriedades de 'content'
       let content = magic.content;

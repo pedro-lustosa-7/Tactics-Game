@@ -83,7 +83,11 @@ Object.defineProperties( boardScreen, {
         new m.MagicGrowth(),
         new m.MagicShrinkage(),
         new m.MagicRestoration(),
-        new m.MagicDestruction()
+        new m.MagicDestruction(),
+        new m.MagicBodyCleansing(),
+        new m.MagicHeartstop(),
+        new m.MagicAccurateShot(),
+        new m.MagicDevastatingSlash()
       );
 
       //// Coadjuvante

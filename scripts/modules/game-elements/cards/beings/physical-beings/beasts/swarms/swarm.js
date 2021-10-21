@@ -28,6 +28,9 @@ Object.defineProperties( Swarm, {
       /// Nome
       swarm.name = 'swarm';
 
+      /// Indica se ente pode levitar
+      swarm.isLevitable = true;
+
       // Atribuição de propriedades de 'content'
       let content = swarm.content;
 
