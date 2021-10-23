@@ -18,6 +18,14 @@ Object.defineProperties( events, {
     },
     writable: true, enumerable: true
   },
+  // Para início de mudanças de telas
+  screenChangeStart: {
+    value: {}, enumerable: true
+  },
+  // Para fim de mudanças de telas
+  screenChangeEnd: {
+    value: {}, enumerable: true
+  },
   // Para início de mudanças no conteúdo de cartas
   cardContentStart: {
     value: {}, enumerable: true
@@ -49,6 +57,90 @@ Object.defineProperties( events, {
   // Para fim de mudanças no uso de cartas
   cardUseEnd: {
     value: {}, enumerable: true
+  }
+} );
+
+/// Propriedades de 'screenChangeStart'
+Object.defineProperties( events.screenChangeStart, {
+  // Qualquer mudança de tela
+  any: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'screen-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'screen-change-start-any', target, handler, config )
+    },
+    enumerable: true
+  },
+  // Entrada da tela
+  enter: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'screen-change-start-enter', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'screen-change-start-enter', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'screen-change-start-enter', 'screen-change-start-any' );
+      }
+    },
+    enumerable: true
+  },
+  // Saída da tela
+  leave: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'screen-change-start-leave', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'screen-change-start-leave', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'screen-change-start-leave', 'screen-change-start-any' );
+      }
+    },
+    enumerable: true
+  }
+} );
+
+/// Propriedades de 'screenChangeEnd'
+Object.defineProperties( events.screenChangeEnd, {
+  // Qualquer mudança de tela
+  any: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'screen-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'screen-change-end-any', target, handler, config )
+    },
+    enumerable: true
+  },
+  // Entrada da tela
+  enter: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'screen-change-end-enter', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'screen-change-end-enter', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'screen-change-end-enter', 'screen-change-end-any' );
+      }
+    },
+    enumerable: true
+  },
+  // Saída da tela
+  leave: {
+    value: {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'screen-change-end-leave', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'screen-change-end-leave', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'screen-change-end-leave', 'screen-change-end-any' );
+      }
+    },
+    enumerable: true
   }
 } );
 

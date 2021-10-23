@@ -126,7 +126,7 @@ Object.defineProperties( Undead, {
       /// Resistências
       Object.assign( currentResistances, {
         // Físicas
-        pierce: 3
+        pierce: 2
       } );
     }
   },

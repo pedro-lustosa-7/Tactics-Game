@@ -47,7 +47,7 @@ Object.defineProperties( MagicBodyCleansing, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+      typeset.attachability = m.BioticBeing;
 
       /// Raridade
       typeset.rarity = 'common';
@@ -77,14 +77,13 @@ Object.defineProperties( MagicBodyCleansing, {
       currentManaCostToChannel.min = 1;
 
       /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 5;
+      currentManaCostToChannel.max = 4;
 
       // Atribuição de propriedades de 'content.effects'
       let effects = content.effects;
 
       /// Descrição
       effects.description =
-        'Alvo deve ter vigor.\n\n' +
         'Remove de alvo os estados "enfraquecido", "desalentado", "enfermo" e "apossado", e previne que ele os ganhe.';
     }
   },

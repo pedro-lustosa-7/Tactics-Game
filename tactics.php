@@ -31,25 +31,36 @@
     <!-- Trilha sonora -->
     <?
       # Identificadores
+
+      ## Caminho para arquivos de áudios
       $audio_path = [ 'tracks' => 'assets/audio/sound-tracks/', 'effects' => 'assets/audio/sound-effects/' ];
+
+      ## Sons de efeito
       $audio_effects = [
-        [ 'name' => $audio_path['effects'] . 'click-1.mp3' ],
-        [ 'name' => $audio_path['effects'] . 'click-2.mp3' ],
+        [ 'name' => $audio_path['effects'] . 'click-next.mp3' ],
+        [ 'name' => $audio_path['effects'] . 'click-previous.mp3' ]
       ];
+
+      ## Músicas
       $audio_tracks = [
-        [ 'name' => $audio_path['tracks'] . 'opening/the-sea-captain-and-the-mermaid.mp3', 'order' => -1 ]
+        [ 'name' => $audio_path['tracks'] . 'the-sea-captain-and-the-mermaid.mp3', 'order' => -1 ]
       ];
 
-
-      # Define ordem dos áudios, e os prepara para inserção
+      # Mescla tipos de áudios
       $audio_array = array_merge( $audio_tracks, $audio_effects );
+
+      # Define ordem dos áudios
       usort( $audio_array, fn( $a, $b ) => ( $a['order'] ?? 0 ) > ( $b['order'] ?? 0 ) );
 
-      # Inserção do áudio
+      # Inseri áudios
       foreach( $audio_array as $audio_info ):
+        # Captura caminho do áudio
         $audio = $audio_info['name'];
+
+        # Define tipo do áudio
         $type = in_array( $audio_info, $audio_tracks ) ? 'track' : 'effect';
 
+        # Inseri áudio
         echo "<audio data-name='". pathinfo( $audio, PATHINFO_FILENAME ) . "' data-type='$type' src='$audio' preload='none'></audio>";
       endforeach;
     ?>

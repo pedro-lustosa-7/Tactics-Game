@@ -18,9 +18,9 @@ export { events } from './modules/config/events.js';
 
 //// Telas
 export { GameScreen } from './modules/user-interface/screens/game-screen.js';
-export { loadingScreen } from './modules/user-interface/screens/loading-screen.js';
-export { openingScreen } from './modules/user-interface/screens/opening-screen.js';
-export { boardScreen } from './modules/user-interface/screens/board-screen.js';
+export { GameLoadingScreen } from './modules/user-interface/screens/loading-screens/game-loading-screen.js';
+export { GameOpeningScreen } from './modules/user-interface/screens/opening-screens/game-opening-screen.js';
+export { GameBoardScreen } from './modules/user-interface/screens/board-screens/game-board-screen.js';
 
 //// Molduras
 export { GameFrame } from './modules/user-interface/frames/game-frame.js';
@@ -45,124 +45,127 @@ export { Being } from './modules/game-elements/cards/beings/being.js';
 ////// Entes Físicos
 export { PhysicalBeing } from './modules/game-elements/cards/beings/physical-beings/physical-being.js';
 
-/////// Humanoides
-export { Humanoid } from './modules/game-elements/cards/beings/physical-beings/humanoids/humanoid.js';
+/////// Entes Bióticos
+export { BioticBeing } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/biotic-being.js';
 
-//////// Humanos
-export { Human } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/human.js';
+//////// Humanoides
+export { Humanoid } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humanoid.js';
 
-///////// Lutadores
-export { HumanMaceman } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/fighters/human-maceman.js';
-export { HumanSwordman } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/fighters/human-swordman.js';
-export { HumanAxeman } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/fighters/human-axeman.js';
-export { HumanSpearman } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/fighters/human-spearman.js';
-export { HumanSlinger } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/fighters/human-slinger.js';
-export { HumanBowman } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/fighters/human-bowman.js';
-export { HumanCrossbowman } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/fighters/human-crossbowman.js';
+///////// Humanos
+export { Human } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/human.js';
 
-///////// Canalizadores
-export { HumanTheurgist } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/channelers/human-theurgist.js';
-export { HumanWarlock } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/channelers/human-warlock.js';
-export { HumanWizard } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/channelers/human-wizard.js';
-export { HumanSorcerer } from './modules/game-elements/cards/beings/physical-beings/humanoids/humans/channelers/human-sorcerer.js';
+////////// Lutadores
+export { HumanMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-maceman.js';
+export { HumanSwordman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-swordman.js';
+export { HumanAxeman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-axeman.js';
+export { HumanSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-spearman.js';
+export { HumanSlinger } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-slinger.js';
+export { HumanBowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-bowman.js';
+export { HumanCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-crossbowman.js';
 
-//////// Orques
-export { Orc } from './modules/game-elements/cards/beings/physical-beings/humanoids/orcs/orc.js';
+////////// Canalizadores
+export { HumanTheurgist } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/channelers/human-theurgist.js';
+export { HumanWarlock } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/channelers/human-warlock.js';
+export { HumanWizard } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/channelers/human-wizard.js';
+export { HumanSorcerer } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/channelers/human-sorcerer.js';
 
-///////// Lutadores
-export { OrcMaceman } from './modules/game-elements/cards/beings/physical-beings/humanoids/orcs/fighters/orc-maceman.js';
-export { OrcAxeman } from './modules/game-elements/cards/beings/physical-beings/humanoids/orcs/fighters/orc-axeman.js';
-export { OrcSpearman } from './modules/game-elements/cards/beings/physical-beings/humanoids/orcs/fighters/orc-spearman.js';
-export { OrcBowman } from './modules/game-elements/cards/beings/physical-beings/humanoids/orcs/fighters/orc-bowman.js';
+///////// Orques
+export { Orc } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/orc.js';
 
-///////// Canalizadores
-export { OrcWarlock } from './modules/game-elements/cards/beings/physical-beings/humanoids/orcs/channelers/orc-warlock.js';
-export { OrcSorcerer } from './modules/game-elements/cards/beings/physical-beings/humanoids/orcs/channelers/orc-sorcerer.js';
+////////// Lutadores
+export { OrcMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/fighters/orc-maceman.js';
+export { OrcAxeman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/fighters/orc-axeman.js';
+export { OrcSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/fighters/orc-spearman.js';
+export { OrcBowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/fighters/orc-bowman.js';
 
-//////// Elfos
-export { Elf } from './modules/game-elements/cards/beings/physical-beings/humanoids/elfs/elf.js';
+////////// Canalizadores
+export { OrcWarlock } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/channelers/orc-warlock.js';
+export { OrcSorcerer } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/channelers/orc-sorcerer.js';
 
-///////// Lutadores
-export { ElfSwordman } from './modules/game-elements/cards/beings/physical-beings/humanoids/elfs/fighters/elf-swordman.js';
-export { ElfSpearman } from './modules/game-elements/cards/beings/physical-beings/humanoids/elfs/fighters/elf-spearman.js';
-export { ElfSlinger } from './modules/game-elements/cards/beings/physical-beings/humanoids/elfs/fighters/elf-slinger.js';
-export { ElfBowman } from './modules/game-elements/cards/beings/physical-beings/humanoids/elfs/fighters/elf-bowman.js';
+///////// Elfos
+export { Elf } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elfs/elf.js';
 
-///////// Canalizadores
-export { ElfTheurgist } from './modules/game-elements/cards/beings/physical-beings/humanoids/elfs/channelers/elf-theurgist.js';
-export { ElfWarlock } from './modules/game-elements/cards/beings/physical-beings/humanoids/elfs/channelers/elf-warlock.js';
-export { ElfWizard } from './modules/game-elements/cards/beings/physical-beings/humanoids/elfs/channelers/elf-wizard.js';
+////////// Lutadores
+export { ElfSwordman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elfs/fighters/elf-swordman.js';
+export { ElfSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elfs/fighters/elf-spearman.js';
+export { ElfSlinger } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elfs/fighters/elf-slinger.js';
+export { ElfBowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elfs/fighters/elf-bowman.js';
 
-//////// Anões
-export { Dwarf } from './modules/game-elements/cards/beings/physical-beings/humanoids/dwarfs/dwarf.js';
+////////// Canalizadores
+export { ElfTheurgist } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elfs/channelers/elf-theurgist.js';
+export { ElfWarlock } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elfs/channelers/elf-warlock.js';
+export { ElfWizard } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elfs/channelers/elf-wizard.js';
 
-///////// Comandantes
-export { CommanderTheMagnate } from './modules/game-elements/cards/beings/physical-beings/humanoids/dwarfs/commanders/commander-the-magnate.js';
+///////// Anões
+export { Dwarf } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/dwarfs/dwarf.js';
 
-///////// Lutadores
-export { DwarfMaceman } from './modules/game-elements/cards/beings/physical-beings/humanoids/dwarfs/fighters/dwarf-maceman.js';
-export { DwarfSwordman } from './modules/game-elements/cards/beings/physical-beings/humanoids/dwarfs/fighters/dwarf-swordman.js';
-export { DwarfAxeman } from './modules/game-elements/cards/beings/physical-beings/humanoids/dwarfs/fighters/dwarf-axeman.js';
-export { DwarfSpearman } from './modules/game-elements/cards/beings/physical-beings/humanoids/dwarfs/fighters/dwarf-spearman.js';
-export { DwarfCrossbowman } from './modules/game-elements/cards/beings/physical-beings/humanoids/dwarfs/fighters/dwarf-crossbowman.js';
+////////// Comandantes
+export { CommanderTheMagnate } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/dwarfs/commanders/commander-the-magnate.js';
 
-//////// Halfings
-export { Halfing } from './modules/game-elements/cards/beings/physical-beings/humanoids/halfings/halfing.js';
+////////// Lutadores
+export { DwarfMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/dwarfs/fighters/dwarf-maceman.js';
+export { DwarfSwordman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/dwarfs/fighters/dwarf-swordman.js';
+export { DwarfAxeman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/dwarfs/fighters/dwarf-axeman.js';
+export { DwarfSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/dwarfs/fighters/dwarf-spearman.js';
+export { DwarfCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/dwarfs/fighters/dwarf-crossbowman.js';
 
-///////// Comandantes
-export { CommanderDollo } from './modules/game-elements/cards/beings/physical-beings/humanoids/halfings/commanders/commander-dollo.js';
+///////// Halfings
+export { Halfing } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/halfing.js';
 
-///////// Lutadores
-export { HalfingSwordman } from './modules/game-elements/cards/beings/physical-beings/humanoids/halfings/fighters/halfing-swordman.js';
-export { HalfingSpearman } from './modules/game-elements/cards/beings/physical-beings/humanoids/halfings/fighters/halfing-spearman.js';
-export { HalfingSlinger } from './modules/game-elements/cards/beings/physical-beings/humanoids/halfings/fighters/halfing-slinger.js';
-export { HalfingBowman } from './modules/game-elements/cards/beings/physical-beings/humanoids/halfings/fighters/halfing-bowman.js';
-export { HalfingCrossbowman } from './modules/game-elements/cards/beings/physical-beings/humanoids/halfings/fighters/halfing-crossbowman.js';
+////////// Comandantes
+export { CommanderDollo } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/commanders/commander-dollo.js';
 
-///////// Canalizadores
-export { HalfingTheurgist } from './modules/game-elements/cards/beings/physical-beings/humanoids/halfings/channelers/halfing-theurgist.js';
-export { HalfingSorcerer } from './modules/game-elements/cards/beings/physical-beings/humanoids/halfings/channelers/halfing-sorcerer.js';
+////////// Lutadores
+export { HalfingSwordman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-swordman.js';
+export { HalfingSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-spearman.js';
+export { HalfingSlinger } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-slinger.js';
+export { HalfingBowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-bowman.js';
+export { HalfingCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-crossbowman.js';
 
-//////// Gnomos
-export { Gnome } from './modules/game-elements/cards/beings/physical-beings/humanoids/gnomes/gnome.js';
+////////// Canalizadores
+export { HalfingTheurgist } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/channelers/halfing-theurgist.js';
+export { HalfingSorcerer } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/channelers/halfing-sorcerer.js';
 
-///////// Lutadores
-export { GnomeSpearman } from './modules/game-elements/cards/beings/physical-beings/humanoids/gnomes/fighters/gnome-spearman.js';
-export { GnomeSlinger } from './modules/game-elements/cards/beings/physical-beings/humanoids/gnomes/fighters/gnome-slinger.js';
-export { GnomeCrossbowman } from './modules/game-elements/cards/beings/physical-beings/humanoids/gnomes/fighters/gnome-crossbowman.js';
+///////// Gnomos
+export { Gnome } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/gnome.js';
 
-///////// Canalizadores
-export { GnomeTheurgist } from './modules/game-elements/cards/beings/physical-beings/humanoids/gnomes/channelers/gnome-theurgist.js';
-export { GnomeWarlock } from './modules/game-elements/cards/beings/physical-beings/humanoids/gnomes/channelers/gnome-warlock.js';
-export { GnomeWizard } from './modules/game-elements/cards/beings/physical-beings/humanoids/gnomes/channelers/gnome-wizard.js';
+////////// Lutadores
+export { GnomeSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/fighters/gnome-spearman.js';
+export { GnomeSlinger } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/fighters/gnome-slinger.js';
+export { GnomeCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/fighters/gnome-crossbowman.js';
 
-//////// Goblines
-export { Goblin } from './modules/game-elements/cards/beings/physical-beings/humanoids/goblins/goblin.js';
+////////// Canalizadores
+export { GnomeTheurgist } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/channelers/gnome-theurgist.js';
+export { GnomeWarlock } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/channelers/gnome-warlock.js';
+export { GnomeWizard } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/channelers/gnome-wizard.js';
 
-///////// Lutadores
-export { GoblinMaceman } from './modules/game-elements/cards/beings/physical-beings/humanoids/goblins/fighters/goblin-maceman.js';
-export { GoblinAxeman } from './modules/game-elements/cards/beings/physical-beings/humanoids/goblins/fighters/goblin-axeman.js';
-export { GoblinCrossbowman } from './modules/game-elements/cards/beings/physical-beings/humanoids/goblins/fighters/goblin-crossbowman.js';
+///////// Goblines
+export { Goblin } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/goblins/goblin.js';
 
-///////// Canalizadores
-export { GoblinSorcerer } from './modules/game-elements/cards/beings/physical-beings/humanoids/goblins/channelers/goblin-sorcerer.js';
+////////// Lutadores
+export { GoblinMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/goblins/fighters/goblin-maceman.js';
+export { GoblinAxeman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/goblins/fighters/goblin-axeman.js';
+export { GoblinCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/goblins/fighters/goblin-crossbowman.js';
 
-//////// Ogros
-export { Ogre } from './modules/game-elements/cards/beings/physical-beings/humanoids/ogres/ogre.js';
+////////// Canalizadores
+export { GoblinSorcerer } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/goblins/channelers/goblin-sorcerer.js';
 
-///////// Lutadores
-export { OgreMaceman } from './modules/game-elements/cards/beings/physical-beings/humanoids/ogres/fighters/ogre-maceman.js';
-export { OgreAxeman } from './modules/game-elements/cards/beings/physical-beings/humanoids/ogres/fighters/ogre-axeman.js';
-export { OgreSlinger } from './modules/game-elements/cards/beings/physical-beings/humanoids/ogres/fighters/ogre-slinger.js';
+///////// Ogros
+export { Ogre } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/ogres/ogre.js';
 
-///////// Canalizadores
-export { OgreWizard } from './modules/game-elements/cards/beings/physical-beings/humanoids/ogres/channelers/ogre-wizard.js';
+////////// Lutadores
+export { OgreMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/ogres/fighters/ogre-maceman.js';
+export { OgreAxeman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/ogres/fighters/ogre-axeman.js';
+export { OgreSlinger } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/ogres/fighters/ogre-slinger.js';
 
-////// Bestas
-export { Beast } from './modules/game-elements/cards/beings/physical-beings/beasts/beast.js';
-export { Bear } from './modules/game-elements/cards/beings/physical-beings/beasts/bears/bear.js';
-export { Wolf } from './modules/game-elements/cards/beings/physical-beings/beasts/wolves/wolf.js';
-export { Swarm } from './modules/game-elements/cards/beings/physical-beings/beasts/swarms/swarm.js';
+////////// Canalizadores
+export { OgreWizard } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/ogres/channelers/ogre-wizard.js';
+
+/////// Bestas
+export { Beast } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/beasts/beast.js';
+export { Bear } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/beasts/bears/bear.js';
+export { Wolf } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/beasts/wolves/wolf.js';
+export { Swarm } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/beasts/swarms/swarm.js';
 
 ////// Constructos
 export { Construct } from './modules/game-elements/cards/beings/physical-beings/constructs/construct.js';
@@ -337,8 +340,8 @@ export { MagicReflect } from './modules/game-elements/cards/magics/metoth/spells
 ////// Enoth
 export { Enoth } from './modules/game-elements/cards/magics/enoth/enoth.js';
 export { MagicStrengthness } from './modules/game-elements/cards/magics/enoth/spells/magic-strengthness.js';
-export { MagicWeakness } from './modules/game-elements/cards/magics/enoth/spells/magic-weakness.js';
 export { MagicRegeneration } from './modules/game-elements/cards/magics/enoth/spells/magic-regeneration.js';
+export { MagicWeakness } from './modules/game-elements/cards/magics/enoth/spells/magic-weakness.js';
 export { MagicDecay } from './modules/game-elements/cards/magics/enoth/spells/magic-decay.js';
 export { MagicPainTwist } from './modules/game-elements/cards/magics/enoth/spells/magic-pain-twist.js';
 export { MagicBodyCleansing } from './modules/game-elements/cards/magics/enoth/spells/magic-body-cleansing.js';
@@ -381,12 +384,12 @@ export { MagicEarthquake } from './modules/game-elements/cards/magics/powth/spel
 export { Voth } from './modules/game-elements/cards/magics/voth/voth.js';
 export { MagicTelepathy } from './modules/game-elements/cards/magics/voth/spells/magic-telepathy.js';
 export { MagicLiveliness } from './modules/game-elements/cards/magics/voth/spells/magic-liveliness.js';
-export { MagicUnliveliness } from './modules/game-elements/cards/magics/voth/spells/magic-unliveliness.js';
 export { MagicBravery } from './modules/game-elements/cards/magics/voth/spells/magic-bravery.js';
-export { MagicRage } from './modules/game-elements/cards/magics/voth/spells/magic-rage.js';
 export { MagicAwe } from './modules/game-elements/cards/magics/voth/spells/magic-awe.js';
-export { MagicFear } from './modules/game-elements/cards/magics/voth/spells/magic-fear.js';
 export { MagicInspiration } from './modules/game-elements/cards/magics/voth/spells/magic-inspiration.js';
+export { MagicUnliveliness } from './modules/game-elements/cards/magics/voth/spells/magic-unliveliness.js';
+export { MagicRage } from './modules/game-elements/cards/magics/voth/spells/magic-rage.js';
+export { MagicFear } from './modules/game-elements/cards/magics/voth/spells/magic-fear.js';
 export { MagicSubmission } from './modules/game-elements/cards/magics/voth/spells/magic-submission.js';
 export { MagicAstralProjection } from './modules/game-elements/cards/magics/voth/spells/magic-astral-projection.js';
 export { MagicAkashicBorrowing } from './modules/game-elements/cards/magics/voth/spells/magic-akashic-borrowing.js';

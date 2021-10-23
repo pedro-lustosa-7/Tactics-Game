@@ -83,7 +83,7 @@ Object.defineProperties( MagicCelestialAppeal, {
       effects.description =
         'Dono deve ter polaridade positiva em Voth.\n\n' +
         'Em remobilizações, teus canalizadores com ao menos 3 níveis positivos em Voth ganham a opção "anjo" na ação "conjurar", que é desabilitada a um enquanto ele tiver 1 anjo ativo.\n\n' +
-        'Esta magia não é usável enquanto tiveres [fichas/magias] negativas ativas, e é afastada se ativares uma enquanto em uso.';
+        'Esta magia não é mais usável após usares uma magia negativa, e é, com suas fichas, afastada se usares alguma enquanto em uso.';
     }
   },
   // Ordem inicial das variações desta carta na grade

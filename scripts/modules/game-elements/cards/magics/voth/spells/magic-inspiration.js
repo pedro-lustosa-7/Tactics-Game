@@ -47,7 +47,7 @@ Object.defineProperties( MagicInspiration, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+      typeset.attachability = m.BioticBeing;
 
       /// Raridade
       typeset.rarity = 'common';

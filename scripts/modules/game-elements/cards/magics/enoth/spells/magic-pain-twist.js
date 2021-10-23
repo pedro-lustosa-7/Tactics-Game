@@ -44,7 +44,7 @@ Object.defineProperties( MagicPainTwist, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+      typeset.attachability = m.BioticBeing;
 
       /// Raridade
       typeset.rarity = 'uncommon';
@@ -78,7 +78,7 @@ Object.defineProperties( MagicPainTwist, {
 
       /// Descrição
       effects.description =
-        'Dono escolhe 2 alvos distintos, que devem ter vigor.\n\n' +
+        'Dono escolhe 2 alvos distintos.\n\n' +
         'O primeiro alvo transfere metade – arredondada para baixo – do dano de vida que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
         'Podes usar 1 ponto de destino contestável para que, ao invés de pela metade, esse dano seja transferido integralmente.';
     }

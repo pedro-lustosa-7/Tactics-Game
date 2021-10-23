@@ -47,7 +47,7 @@ Object.defineProperties( MagicRegeneration, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+      typeset.attachability = m.BioticBeing;
 
       /// Raridade
       typeset.rarity = 'common';
@@ -84,7 +84,6 @@ Object.defineProperties( MagicRegeneration, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ter vigor.\n\n' +
         'Em pós-combates, alvo restaura um percentual – arredondado para cima – de sua vida base, que é igual ao menor valor entre 100% e 15% mais seus pontos de vigor base vezes, então, a potência atual desta magia.';
     }
   },

@@ -41,7 +41,7 @@ Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Ne
     Deterioração         ( Decay )
     Dor Dirigida         ( Pain Twist )
 
-    Purificação Corporal ( Body Cleaning )
+    Purificação Corporal ( Body Cleansing )
     Parada Cardíaca      ( Heartstop )
 
     Pele Cascosa         ( Barkskin )
@@ -58,6 +58,7 @@ Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Ne
 
     Hipogravidade
     Hipergravidade
+    Santuário
     Desolação
 
 ---------------------------------------------------------------------------------------------------
@@ -119,7 +120,7 @@ Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Enca
     Projeção Astral     ( Astral Projection )
     Empréstimo Akáshico ( Akashic Borrowing )
     Cosmoenergia        ( Cosmoenergy )
-    Usurpação Corporal  ( Physical Takeover )
+    Usurpação Corporal  ( Body Takeover )
 
     Chamado Silvestre   ( Nature Call )
     Apelo Celestial     ( Celestial Appeal )

@@ -50,7 +50,7 @@ Object.defineProperties( MagicGrowth, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Humanoid;
+      typeset.attachability = m.BioticBeing;
 
       /// Raridade
       typeset.rarity = 'uncommon';

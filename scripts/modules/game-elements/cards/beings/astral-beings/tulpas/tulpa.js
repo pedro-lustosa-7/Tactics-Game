@@ -76,6 +76,13 @@ Object.defineProperties( Tulpa, {
 
       /// Energia
       currentAttributes.energy = 2;
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Restaura 2 pontos de energia em pós-combates.';
     }
   },
   // Ordem inicial das variações desta carta na grade

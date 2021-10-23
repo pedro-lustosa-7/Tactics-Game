@@ -623,7 +623,8 @@ Object.defineProperties( GameFrame, {
           setLatterSectionsPosition( cardDataRows.filter( row => row.children.length == 2 ) );
 
           // Monta seção de vinculados
-          cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+          if( Object.values( sourceCard.maxAttachments ).some( amount => amount ) )
+            cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
         }
 
         // Monta seções de dados para fichas de criaturas
@@ -711,8 +712,9 @@ Object.defineProperties( GameFrame, {
           /// Adição da seção em seu componente
           if( cardDataSections.resistances.children.length ) displayCard.info.cardData.addChild( cardDataSections.resistances );
 
-          // Monta seção de vinculados
-          cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+          // Vinculados
+          if( Object.values( sourceCard.maxAttachments ).some( amount => amount ) )
+            cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
         }
 
         // Monta seções de dados para equipamentos
@@ -1060,7 +1062,7 @@ Object.defineProperties( GameFrame, {
               text: { value: m.displayTexts.getDuration( cardTypeset.duration ) }
             } ),
             // Varia seção em função da tela
-            m.GameScreen.current == m.boardScreen ?
+            m.GameScreen.current instanceof m.GameBoardScreen ?
               // Potência
               cardDataSections.potency = buildSingleComponentSection( {
                 caption: m.displayTexts.getStat( 'potency' ) + ':',
@@ -2204,7 +2206,7 @@ Object.defineProperties( GameFrame, {
               // Encerra adendo e linha atual
               return accumulator += ')\n';
             },
-          '' );
+          '' ).trimEnd();
 
           // Retorna seção de vinculados
           return attachmentsSection;
@@ -2525,18 +2527,18 @@ Object.defineProperties( GameFrame, {
   showCard: {
     value: function () {
       // Captura moldura em foco, se existente
-      var focusedFrame = m.GameScreen.current.frames?.find( frame => frame.isInFocus );
+      var focusedFrame = m.GameScreen.current.frames.find( frame => frame.isInFocus );
 
       // Se aplicável, delega exibição da carta para moldura em foco
       if( focusedFrame ) return focusedFrame.content.init( this );
 
       // Identifica tela em que jogo está
-      switch( m.GameScreen.current ) {
+      switch( m.GameScreen.current.name ) {
         // Tela de partidas
-        case m.boardScreen: {
+        case 'board-screen': {
           // Identificadores
           let deck = this.deck ?? this.caller.deck,
-              frames = m.boardScreen.frames;
+              frames = m.GameScreen.current.frames;
 
           // Identifica paridade do jogador, e delega exibição da carta em função dela e da etapa atual do fluxo
           switch( deck.owner.parity ) {

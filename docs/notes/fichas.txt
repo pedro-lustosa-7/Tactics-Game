@@ -115,6 +115,8 @@ Convocações
       4. Durante o ataque, o defensor torna-se ocupado.
       5. Caso o defensor sofra mais de cinco pontos de dano advindos do ataque, ele é atordoado.
 
+    Em adição, enxames são afastados após o fim de seu ataque, e não podem ser o alvo direto de ataques e magias.
+
   Constructos:
     Todos os constructos são imunes a danos de éter e de choque.
 
@@ -169,7 +171,7 @@ Convocações
           2.1 Vida igual à de seu ente modelo.
           2.2 Iniciativa em 1.
           2.3 Agilidade em 1.
-          2.4 Resistência contra perfuração igual a 3.
+          2.4 Resistência contra perfuração igual a 2.
 
       Salamandras Douradas:
         1. Para sua opção de conjuração estar habilitada, o vothe precisa que:

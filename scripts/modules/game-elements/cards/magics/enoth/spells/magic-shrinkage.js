@@ -50,7 +50,7 @@ Object.defineProperties( MagicShrinkage, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Humanoid;
+      typeset.attachability = m.BioticBeing;
 
       /// Raridade
       typeset.rarity = 'uncommon';
@@ -88,7 +88,7 @@ Object.defineProperties( MagicShrinkage, {
       /// Descrição
       effects.description =
         'O tamanho de alvo deve ser maior do que pequeno.\n\n' +
-        'Alvo e seus vinculados mudam o tamanho para o imediatamente menor ao atual. Em adição, a vida de alvo, quando maior que isto, é ajustada para 50% – arredondado para cima – de sua base.\n\n' +
+        'Alvo e seus vinculados mudam o tamanho para o imediatamente menor ao atual. Em adição, a vida de alvo, quando maior que esta, é ajustada para 50% – arredondado para cima – de sua base.\n\n' +
         'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.';
     }
   },

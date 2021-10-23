@@ -44,7 +44,7 @@ Object.defineProperties( MagicTheChampion, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Being;
+      typeset.attachability = m.Humanoid;
 
       /// Raridade
       typeset.rarity = 'unique';

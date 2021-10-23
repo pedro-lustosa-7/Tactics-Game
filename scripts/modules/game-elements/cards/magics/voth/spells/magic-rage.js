@@ -47,7 +47,7 @@ Object.defineProperties( MagicRage, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+      typeset.attachability = m.BioticBeing;
 
       /// Raridade
       typeset.rarity = 'common';
@@ -93,7 +93,7 @@ Object.defineProperties( MagicRage, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ter vontade e não ter o máximo de marcadores de enfurecido. Esta magia é desusada tão logo o último ocorra.\n\n' +
+        'Alvo não deve ter o máximo de marcadores de enfurecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
         'Ao ser [usada/sustentada], alvo ganha 1 marcador de enfurecido.\n\n' +
         'Se dono estiver projetado, esta magia é uma ação livre, com alcance G1.';
     }

@@ -148,14 +148,16 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Entes' : 'Ente';
         case 'PhysicalBeing':
           return config?.plural ? 'Entes Físicos' : 'Ente Físico';
-        case 'AstralBeing':
-          return config?.plural ? 'Entes Astrais' : 'Ente Astral';
+        case 'BioticBeing':
+          return config?.plural ? 'Entes Bióticos' : 'Ente Biótico';
         case 'Humanoid':
           return config?.plural ? 'Humanoides' : 'Humanoide';
         case 'Beast':
           return config?.plural ? 'Bestas' : 'Besta';
         case 'Construct':
           return config?.plural ? 'Constructos' : 'Constructo';
+        case 'AstralBeing':
+          return config?.plural ? 'Entes Astrais' : 'Ente Astral';
         case 'Equipment':
           return config?.plural ? 'Equipamentos' : 'Equipamento';
         case 'Weapon':

@@ -3,18 +3,6 @@ import * as m from '../../modules.js';
 
 // Identificadores
 
-/// Verifica se áudio deve ser carregado
-const loadAudio = ( function() {
-  // Captura um elemento de áudio, a servir de teste
-  var audioSample = document.querySelector( 'audio[data-type]' );
-
-  // Caso navegador não suporte mp3, desabilita carregamento de áudio
-  if( !audioSample.canPlayType( 'audio/mpeg' ) ) return alert( 'Para escutar o áudio deste jogo, é preciso o jogar em um navegador que suporte mp3.' );
-
-  // Permite carregamento de áudio
-  return true;
-} )();
-
 /// Base do módulo
 export const assets = {};
 
@@ -230,36 +218,31 @@ Object.defineProperties( assets.images, {
 Object.defineProperties( assets.audios, {
   // Músicas
   soundTracks: {
-    value: ( function () {
-      // Caso áudio esteja desabilitado, não captura nenhum áudio
-      if( !loadAudio ) return [];
-
-      // Captura elementos <audio> de músicas
-      var soundTracks = Array.from( document.querySelectorAll( 'audio[data-type="track"]' ) );
-
-      // Atribui a tipo de áudio seu volume padrão
-      for( let soundTrack of soundTracks ) soundTrack.volume = .25;
-
-      // Retorna áudios capturados
-      return soundTracks;
-    } )(),
-    enumerable: true
+    value: getAudiosByType( 'track', .25 ), enumerable: true
   },
   // Efeitos sonoros
   soundEffects: {
-    value: ( function () {
-      // Caso áudio esteja desabilitado, não captura nenhum áudio
-      if( !loadAudio ) return [];
-
-      // Captura elementos <audio> de efeitos sonoros
-      var soundEffects = Array.from( document.querySelectorAll( 'audio[data-type="effect"]' ) );
-
-      // Atribui a tipo de áudio seu volume padrão
-      for( let soundEffect of soundEffects ) soundEffect.volume = .1;
-
-      // Retorna áudios capturados
-      return soundEffects;
-    } )(),
-    enumerable: true
+    value: getAudiosByType( 'effect', .1 ), enumerable: true
   }
 } );
+
+// Funções
+
+/// Retorna objeto com áudios de dado tipo
+function getAudiosByType( audioType = '', defaultVolume = 1 ) {
+  // Identificadores
+  var audiosObject = {},
+      audiosList = document.querySelectorAll( `audio[ data-type="${ audioType }" ]` );
+
+  // Itera por áudios
+  for( let audio of audiosList ) {
+    // Atribui a áudio seu volume padrão
+    audio.volume = defaultVolume;
+
+    // Popula objeto de áudios
+    audiosObject[ audio.dataset.name ] = audio;
+  }
+
+  // Retorna objeto de áudios
+  return audiosObject;
+}

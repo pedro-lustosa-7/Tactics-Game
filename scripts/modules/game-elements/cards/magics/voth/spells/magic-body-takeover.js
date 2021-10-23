@@ -50,7 +50,7 @@ Object.defineProperties( MagicBodyTakeover, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+      typeset.attachability = m.Humanoid;
 
       /// Raridade
       typeset.rarity = 'rare';

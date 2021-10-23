@@ -47,7 +47,7 @@ Object.defineProperties( MagicHeartstop, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+      typeset.attachability = m.BioticBeing;;
 
       /// Raridade
       typeset.rarity = 'common';
@@ -84,7 +84,6 @@ Object.defineProperties( MagicHeartstop, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ter vigor.\n\n' +
         'Afasta alvo.\n\n' +
         'O custo de mana desta magia é igual ao dobro do vigor atual de alvo.';
     }

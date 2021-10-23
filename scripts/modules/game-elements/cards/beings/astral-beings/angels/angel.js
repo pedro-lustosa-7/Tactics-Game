@@ -52,6 +52,12 @@ Object.defineProperties( Angel, {
       /// Indica se ente precisa de seu convocante para permanecer ativo
       astralBeing.isBounded = false;
 
+      // Atribuição de propriedades de 'maxAttachments'
+      let maxAttachments = astralBeing.maxAttachments;
+
+      /// Magias
+      maxAttachments.magic = 0;
+
       // Atribuição de propriedades de 'content'
       let content = astralBeing.content;
 
@@ -92,6 +98,13 @@ Object.defineProperties( Angel, {
         // Astrais
         ether: Infinity
       } );
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Não pode ser o alvo direto de ataques e magias.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -88,7 +88,7 @@ Object.defineProperties( app, {
       if( app.isInDevelopment ) window.pixi = app.pixi;
 
       // Renderiza primeira tela do jogo
-      return m.GameScreen.init();
+      return m.GameScreen.begin();
     },
     enumerable: true
   },

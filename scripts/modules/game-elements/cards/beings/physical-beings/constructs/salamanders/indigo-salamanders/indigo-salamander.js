@@ -93,6 +93,15 @@ Object.defineProperties( IndigoSalamander, {
         // Elementais
         mana: 1
       } );
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Perde 8 pontos de vida em pós-combates, mas imediatamente restaura 1 ponto de vida para cada 2 pontos de dano que infligir.\n\n' +
+        'Torna-se permanentemente incontrolável tão logo o convocante seja inativado, ou no pós-combate de um turno em cujo combate não acionou "atacar".\n\n' +
+        'Finda alvos que remover.';
     }
   },
   // Ordem inicial das variações desta carta na grade

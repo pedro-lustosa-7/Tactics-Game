@@ -5,107 +5,142 @@ import * as m from '../../../modules.js';
 
 /// Base do módulo
 export const GameScreen = function () {
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( this.name );
+
   // Superconstrutor
   PIXI.Container.call( this );
 
   // Configurações da tela
 
+  /// Plano de fundo
+  if( this.background ) {
+    // Medidas
+    for( let size of [ 'width', 'height' ] ) this.background[ size ] = m.app.pixi.screen[ size ];
+
+    // Inserção do elemento
+    this.addChildAt( this.background, 0 );
+  }
+
   /// Interatividade
   this.interactive = true;
+
+  /// Eventos
+
+  //// Para início do áudio
+  this.soundTrack?.addEventListener( 'canplaythrough', this.playSoundtrack );
+
+  //// Para repetição do áudio
+  this.soundTrack?.addEventListener( 'ended', () => setTimeout( this.playSoundtrack, 60000 ) );
 }
 
 /// Propriedades do construtor
 Object.defineProperties( GameScreen, {
-  // Retorna tela atual
+  // Tela atual
   current: {
     value: null, writable: true, enumerable: true
   },
-  // Inicia objeto
+  // Iniciação de propriedades
   init: {
-    value: function() {
-      // Tela inicial
-      var firstScreen = m.loadingScreen;
+    value: function( gameScreen ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( gameScreen instanceof GameScreen );
 
-      // Transita para tela inicial
-      firstScreen.init();
-      m.app.pixi.stage.addChild( firstScreen );
+      // Atribuição de propriedades iniciais
 
-      // Captura tela inicial
-      this.current = firstScreen;
-    },
-    enumerable: true
+      /// Nome
+      gameScreen.name = '';
+
+      /// Plano de fundo
+      gameScreen.background = null;
+
+      /// Música
+      gameScreen.soundTrack = null;
+
+      /// Molduras
+      gameScreen.frames = [];
+
+      /// Transita para dentro da tela
+      gameScreen.enter = function () {
+        // Não executa função se já se estiver em alguma tela
+        if( GameScreen.current ) return false;
+
+        // Sinaliza início da entrada da tela
+        m.events.screenChangeStart.enter.emit( gameScreen );
+
+        // Exibe tela
+        m.app.pixi.stage.addChild( gameScreen );
+
+        // Define tela como a atual
+        GameScreen.current = gameScreen;
+
+        // Executa música da tela
+        gameScreen.playSoundtrack();
+
+        // Sinaliza fim da entrada da tela
+        m.events.screenChangeEnd.enter.emit( gameScreen );
+      }
+
+      /// Transita para fora da tela
+      gameScreen.leave = function () {
+        // Não executa função se tela não for a atual
+        if( GameScreen.current != gameScreen ) return false;
+
+        // Sinaliza início da saída da tela
+        m.events.screenChangeStart.leave.emit( gameScreen );
+
+        // Encerra música da tela, se aplicável
+        if( gameScreen.soundTrack ) gameScreen.soundTrack.currentTime = gameScreen.soundTrack.duration - .01;
+
+        // Remove tela
+        m.app.pixi.stage.removeChild( gameScreen );
+
+        // Remove condição de tela atual
+        GameScreen.current = null;
+
+        // Sinaliza fim da saída da tela
+        m.events.screenChangeEnd.leave.emit( gameScreen );
+
+        // Destrói tela
+        gameScreen.destroy( { children: true } );
+      }
+
+      /// Inicia música da tela
+      gameScreen.playSoundtrack = function () {
+        if( gameScreen.soundTrack?.readyState >= 4 && GameScreen.current == gameScreen ) gameScreen.soundTrack.play();
+      }
+    }
   },
-  // Muda tela para uma nova
-  change: {
-    value: function( newScreen ) {
-      // Verifica se nova tela já é tela atual
-      if( this.current == newScreen ) return console.warn( `Current screen already is ${ newScreen.name }.` );
+  // Transita para a tela inicial
+  begin: {
+    value: function () {
+      // Define tela inicial
+      var firstScreen = new m.GameLoadingScreen();
 
-      // Verifica se já executou iniciação da nova tela
-      if( !newScreen.initialized ) newScreen.init();
+      // Entra em tela inicial
+      return firstScreen.enter();
+    }
+  },
+  // Transita para uma nova tela
+  change: {
+    value: function ( newScreen ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( newScreen instanceof GameScreen );
+
+      // Não executa função se nova tela já for a atual
+      if( this.current == newScreen ) return false;
 
       // Sai da tela atual
       this.current.leave();
-      m.app.pixi.stage.removeChild( this.current );
-
-      // Atualiza tela atual
-      this.current = newScreen;
 
       // Entra na nova tela
-      newScreen.enter();
-      m.app.pixi.stage.addChild( newScreen );
-    },
-    enumerable: true
+      return newScreen.enter();
+    }
   }
 } );
 
 /// Propriedades do protótipo
 GameScreen.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
-  constructor: {
-    value: GameScreen
-  },
-  // Nome da tela
-  name: {
-    value: '', writable: true, enumerable: true
-  },
-  // Sinaliza se deve ou não chamar método init
-  initialized: {
-    value: false, writable: true, enumerable: true
-  },
-  // A ser chamado quando for usado pela primeira vez
-  init: {
-    value: function () {
-      // Eventos do aúdio
-      this.soundTrack?.addEventListener( 'canplaythrough', this.playSoundtrack.bind( this ) );
-      this.soundTrack?.addEventListener( 'ended', () => setTimeout( this.playSoundtrack.bind( this ), 60000 ) );
-
-      // Objeto agora iniciado
-      return this.initialized = true;
-    },
-    writable: true, enumerable: true
-  },
-  // A ser chamado quando se transitar para dentro da tela
-  enter: {
-    value: function () {
-      // Executa música da tela
-      this.playSoundtrack();
-    },
-    writable: true, enumerable: true
-  },
-  // A ser chamado quando se transitar para fora da tela
-  leave: {
-    value: function () {
-      // Encerra música da tela
-      if( this.soundTrack ) this.soundTrack.currentTime = this.soundTrack.duration - .01;
-    },
-    writable: true, enumerable: true
-  },
-  // Controla execução da música da tela
-  playSoundtrack: {
-    value: function () {
-      if( this.soundTrack?.readyState >= 4 && GameScreen.current == this ) this.soundTrack.play();
-    },
-    writable: true, enumerable: true
-  }
+  constructor: { value: GameScreen }
 } );

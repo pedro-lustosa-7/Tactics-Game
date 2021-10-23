@@ -69,6 +69,13 @@ Object.defineProperties( GoldenSalamander, {
         recovery: 4,
         range: 'M0'
       } );
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Perde 8 pontos de vida em pós-combates.';
     }
   },
   // Ordem inicial das variações desta carta na grade

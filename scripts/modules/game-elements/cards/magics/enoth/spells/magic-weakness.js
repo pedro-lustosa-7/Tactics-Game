@@ -47,7 +47,7 @@ Object.defineProperties( MagicWeakness, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+      typeset.attachability = m.BioticBeing;
 
       /// Raridade
       typeset.rarity = 'common';
@@ -96,7 +96,7 @@ Object.defineProperties( MagicWeakness, {
 
       /// Descrição
       effects.description =
-        'Alvo deve ter vigor e não ter o máximo de marcadores de enfraquecido. Esta magia é desusada tão logo o último ocorra.\n\n' +
+        'Alvo não deve ter o máximo de marcadores de enfraquecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
         'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de fortalecido; do contrário, ganha 1 marcador de enfraquecido.';
     }
   },
