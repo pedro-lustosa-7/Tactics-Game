@@ -28,9 +28,6 @@ Object.defineProperties( Swarm, {
       /// Nome
       swarm.name = 'swarm';
 
-      /// Indica se ente pode levitar
-      swarm.isLevitable = true;
-
       // Atribuição de propriedades de 'maxAttachments'
       let maxAttachments = swarm.maxAttachments;
 
@@ -121,8 +118,8 @@ Object.defineProperties( Swarm, {
       /// Descrição
       effects.description =
         'Não pode ser o alvo direto de ataques e magias.\n\n' +
-        'Seu ataque: não pode ser defendido; é desferido ao longo de segmentos contíguos, 1 ponto por segmento; ocupa alvos disponíveis, enquanto em andamento; atordoa o alvo quando lhe infligir ao menos 5 pontos de dano.\n\n' +
-        'Ao fim de seu ataque, esta criatura é afastada.';
+        'Seu ataque: ignora defesas e levitação; ocorre ao longo de segmentos contíguos, 1 ponto por segmento; ocupa alvos disponíveis, enquanto em andamento; atordoa os a quem infligir ao menos 5 pontos de dano; afasta esta criatura, ao terminar.\n\n' +
+        'Esta criatura é tratada como levitada para efeitos mágicos.';
     }
   },
   // Ordem inicial das variações desta carta na grade

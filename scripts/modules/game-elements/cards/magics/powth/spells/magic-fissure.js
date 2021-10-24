@@ -78,7 +78,7 @@ Object.defineProperties( MagicFissure, {
 
       /// Descrição
       effects.description =
-        'Esta magia não surte efeito caso alvo levite.\n\n' +
+        'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
         'Alvo usa 2 pontos de agilidade. Se não puder o fazer, é afastado.\n\n' +
         'Podes usar 1 ponto de destino contestável para, ao invés disso, afastar alvo caso ele esteja esgotado.';
     }

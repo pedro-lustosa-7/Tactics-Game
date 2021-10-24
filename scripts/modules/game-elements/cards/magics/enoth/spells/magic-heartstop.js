@@ -68,7 +68,7 @@ Object.defineProperties( MagicHeartstop, {
       let currentFlowCost = currentStats.flowCost;
 
       /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 2;
+      currentFlowCost.toChannel = 1;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
       let currentManaCostToChannel = currentStats.manaCost.toChannel;

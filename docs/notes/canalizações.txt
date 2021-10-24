@@ -10,7 +10,7 @@ Processo de canalizações e uso de magias:
 
   5. Ao completar o custo de fluxo de canalização da magia, o mana reservado para sua canalização é tributado, e se transforma na potência dessa magia.
 
-  6. Uma intermissão de canalização é então lançada. Nessa intermissão, é possível realizar ações em resposta à canalização que dono estará prestes a fazer, como, por exemplo, iniciar a canalização de outras magias.
+  6. Uma intermissão de canalização é então lançada. Nessa intermissão, é possível cometer ações em resposta à canalização que dono estará prestes a fazer, como, por exemplo, iniciar a canalização de outras magias.
 
   7. Ao fim da intermissão de canalização lançada pela magia, ela é canalizada, tornando-se, por extensão, uma magia em uso.
 

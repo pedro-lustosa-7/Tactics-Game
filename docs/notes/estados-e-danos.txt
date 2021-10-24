@@ -63,6 +63,11 @@ Tipos de Estados:
     2. Inicia estado com: Energia igual ao dobro do vigor atual de sua raça original; poder igual a seu nível de experiência; iniciativa e vontade iguais aos valores atuais de sua raça original.
     3. Para magias, custo de mana é substituído por custo de energia, mas alvo ainda não pode canalizar magias: de sendas sem níveis; com custo de mana acima de seu base para a senda alvo.
 
+  Levitado:
+    1. Apenas pode desferir ataques próximos contra outros entes levitados.
+    2. Apenas pode sofrer ataques próximos de outros entes levitados.
+    3. Quando maior do que este valor, agilidade atual é ajustada para 3.
+
 -------------------------------------------------------------------------
 
 Tipos de Dano:

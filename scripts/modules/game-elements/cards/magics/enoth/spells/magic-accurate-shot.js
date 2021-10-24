@@ -56,7 +56,7 @@ Object.defineProperties( MagicAccurateShot, {
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R2';
+      currentStats.range = 'R1';
 
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;
@@ -79,7 +79,7 @@ Object.defineProperties( MagicAccurateShot, {
       /// Descrição
       effects.description =
         'Alvo deve ser capaz de atacar com "disparar".\n\n' +
-        'O próximo ataque "disparar" que alvo realizar no combate atual ignora penalidades de distância. Em adição, se o alcance efetivo desse ataque for 2 ou menos, ele é automaticamente um crítico.';
+        'O próximo ataque "disparar" que alvo desferir no combate atual ignora penalidades de distância. Em adição, se o alcance efetivo desse ataque for 2 ou menos, ele é automaticamente um crítico.';
     }
   },
   // Ordem inicial das variações desta carta na grade

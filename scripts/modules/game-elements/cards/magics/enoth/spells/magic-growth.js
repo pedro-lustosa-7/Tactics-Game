@@ -71,7 +71,7 @@ Object.defineProperties( MagicGrowth, {
       let currentFlowCost = currentStats.flowCost;
 
       /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 4;
+      currentFlowCost.toChannel = 3;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
       let currentManaCostToChannel = currentStats.manaCost.toChannel;

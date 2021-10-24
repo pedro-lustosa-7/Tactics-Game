@@ -28,8 +28,8 @@ Object.defineProperties( PhysicalBeing, {
 
       // Atribuição de propriedades iniciais
 
-      /// Indica se ente pode levitar
-      physicalBeing.isLevitable = false;
+      /// Indica se ente está levitado
+      physicalBeing.isLevitated = false;
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = physicalBeing.content.typeset;

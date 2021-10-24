@@ -88,7 +88,10 @@ export const GameBoardScreen = function () {
     new m.MagicHeartstop(),
     new m.MagicAccurateShot(),
     new m.MagicDevastatingSlash(),
-    new m.MagicCelestialAppeal()
+    new m.MagicSanctuary(),
+    new m.MagicAbiosphere(),
+    new m.MagicHypergravity(),
+    new m.MagicHypogravity()
   );
 
   ///// Coadjuvante
@@ -177,6 +180,8 @@ export const GameBoardScreen = function () {
   m.events.screenChangeStart.leave.add( this, setupScreenLeaving );
 
   /// Depuração
+  window.swarm = new m.Swarm( { caller: new m.HumanTheurgist( { deck: oddDeck } ) } );
+
   window.gameMatch = gameMatch;
 
   window.oddPlayer = oddPlayer;

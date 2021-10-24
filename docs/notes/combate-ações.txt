@@ -6,8 +6,8 @@ Tropas:
       Ocioso: Se aguardando por mais de 1 turno; podem ser acionados durante uma intermissão.
     Indisponível:
       Despreparado: Se o fluxo ainda não alcançou sua jogada local.
-      Ocupado: Se estiver realizando uma ação.
-      Esgotado: Se tiver realizado todas suas ações do período.
+      Ocupado: Se estiver cometendo uma ação.
+      Esgotado: Se tiver cometido todas suas ações do período.
 
 Jogadas do Período do Combate:
   Opção:
@@ -50,23 +50,23 @@ Ações:
     Ação Reativa:
       Reagir
 
-Grau de Completude:
-  Ação Incompleta:
-    Ação em Progresso: Ação que está em andamento.
-    Ação Interrompida: Ação que foi interrompida.
-      Ação Abortada: Ação que foi voluntariamente interrompida.
-      Ação Impedida: Ação que foi involuntariamente interrompida.
-  Ação Completa: Ação que se completou.
+  Grau de Completude:
+    Ação Incompleta:
+      Ação em Progresso: Ação que está em andamento.
+      Ação Interrompida: Ação que foi interrompida.
+        Ação Abortada: Ação que foi voluntariamente interrompida.
+        Ação Impedida: Ação que foi involuntariamente interrompida.
+    Ação Completa: Ação que se completou.
 
-Estado de Ocorrência:
-  Ação Pontual: Em um turno, ação realizada dentro de seu bloco padrão.
-  Ação Deslocada:
-    Ação Adiantada: Em um turno, ação realizada antes de seu bloco padrão.
-    Ação Adiada: Em um turno, ação realizada após seu bloco padrão.
+  Estado de Ocorrência:
+    Ação Pontual: Em um turno, ação cometida dentro de seu bloco padrão.
+    Ação Deslocada:
+      Ação Adiantada: Em um turno, ação cometida antes de seu bloco padrão.
+      Ação Adiada: Em um turno, ação cometida após seu bloco padrão.
 
-Estado de Agência:
-  Ação Individual
-  Ação Mútua
+  Estado de Agência:
+    Ação Individual
+    Ação Mútua
 
 Grau de Duração:
   Ação Imediata:      Terminada antes de seu espaço de intercessão.

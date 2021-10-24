@@ -56,10 +56,10 @@ Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Ne
     Destruição           ( Destruction )
     Disparo Certeiro     ( Accurate Shot )
 
-    Hipogravidade
-    Hipergravidade
-    Santuário
-    Desolação
+    Santuário            ( Sanctuary )
+    Abiosfera            ( Abiosphere )
+    Hipergravidade       ( Hypergravity )
+    Hipogravidade        ( Hypogravity )
 
 ---------------------------------------------------------------------------------------------------
 

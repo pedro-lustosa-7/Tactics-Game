@@ -87,7 +87,7 @@ Object.defineProperties( MagicEarthquake, {
 
       /// Descrição
       effects.description =
-        'Durante o uso desta magia, todos os entes físicos no campo que não levitam se tornam indefesos.\n\n' +
+        'Durante o uso desta magia, todos os entes físicos no campo que não estejam levitados se tornam indefesos.\n\n' +
         'Esta magia disputa com qualquer magia igual.';
     }
   },

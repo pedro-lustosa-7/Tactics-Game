@@ -62,7 +62,7 @@ Object.defineProperties( MagicIronskin, {
       let currentFlowCost = currentStats.flowCost;
 
       /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 3;
+      currentFlowCost.toChannel = 4;
 
       // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
       let currentManaCostToChannel = currentStats.manaCost.toChannel;

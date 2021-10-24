@@ -355,6 +355,10 @@ export { MagicRestoration } from './modules/game-elements/cards/magics/enoth/spe
 export { MagicDevastatingSlash } from './modules/game-elements/cards/magics/enoth/spells/magic-devastating-slash.js';
 export { MagicDestruction } from './modules/game-elements/cards/magics/enoth/spells/magic-destruction.js';
 export { MagicAccurateShot } from './modules/game-elements/cards/magics/enoth/spells/magic-accurate-shot.js';
+export { MagicSanctuary } from './modules/game-elements/cards/magics/enoth/spells/magic-sanctuary.js';
+export { MagicAbiosphere } from './modules/game-elements/cards/magics/enoth/spells/magic-abiosphere.js';
+export { MagicHypergravity } from './modules/game-elements/cards/magics/enoth/spells/magic-hypergravity.js';
+export { MagicHypogravity } from './modules/game-elements/cards/magics/enoth/spells/magic-hypogravity.js';
 
 ////// Powth
 export { Powth } from './modules/game-elements/cards/magics/powth/powth.js';

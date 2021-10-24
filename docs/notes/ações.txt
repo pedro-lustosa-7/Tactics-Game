@@ -97,5 +97,5 @@ Disponibilidade de um Ente Ativo:
     Ocioso: Se aguardando por mais de 1 turno; podem ser acionados durante uma intermissão.
   Indisponível:
     Despreparado: Se o fluxo ainda não alcançou sua jogada local.
-    Ocupado: Se estiver realizando uma ação.
-    Esgotado: Se tiver realizado todas suas ações do período.
+    Ocupado: Se estiver cometendo uma ação.
+    Esgotado: Se tiver cometido todas suas ações do período.

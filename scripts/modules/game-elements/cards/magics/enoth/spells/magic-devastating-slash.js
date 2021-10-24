@@ -56,7 +56,7 @@ Object.defineProperties( MagicDevastatingSlash, {
       let currentStats = content.stats.current;
 
       /// Alcance
-      currentStats.range = 'R2';
+      currentStats.range = 'R1';
 
       // Atribuição de propriedades de 'content.stats.current.flowCost'
       let currentFlowCost = currentStats.flowCost;
@@ -79,7 +79,7 @@ Object.defineProperties( MagicDevastatingSlash, {
       /// Descrição
       effects.description =
         'Alvo deve ser capaz de atacar com "cortar".\n\n' +
-        'O próximo ataque "cortar" que alvo realizar no combate atual ganha, por ponto de ataque, 1 ponto de dano de corte a cada 2 segmentos em que ele ainda não foi desferido desde o uso desta magia, até o máximo de 5 pontos de dano adicionais.';
+        'O próximo ataque "cortar" que alvo desferir no combate atual ganha, por ponto de ataque, 1 ponto de dano de corte a cada 2 segmentos em que ele ainda não foi desferido desde o uso desta magia, até o máximo de 5 pontos de dano adicionais.';
     }
   },
   // Ordem inicial das variações desta carta na grade

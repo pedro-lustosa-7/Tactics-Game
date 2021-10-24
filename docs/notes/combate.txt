@@ -82,7 +82,7 @@ Disparar é uma ação plena rápida que provoca ataques distantes.
 
 ---------------------------------------------------------------------------------------------------
 
-Realizando Ataques Próximos:
+Desferindo Ataques Próximos:
 
 1. Se ainda não estiver em uma zona de engajamento, o acionante precisará criar ou entrar em uma.
   1. Para criar uma zona de engajamento:
@@ -91,7 +91,7 @@ Realizando Ataques Próximos:
     3. É criada uma ponte de engajamento na coluna do acionante.
     4. É lançado o espaço de intermissão, e habilitada ao oponente a jogada "Interceptar".
     5. O oponente pode usar Interceptar para, aproveitando-se da ponte de engajamento, usar uma das cartas adjacentes à que será engajada para negar esse engajamento e, ao invés disso, definir a zona de engajamento entre a carta escolhida e o engajador original.
-    6. Se o engajador não for interceptado, seu alvo, antes de ser arrastado para a zona de engajamento, poderá realizar um ataque de oportunidade contra ele caso sua arma seja de alcance com escopo distante ou global.
+    6. Se o engajador não for interceptado, seu alvo, antes de ser arrastado para a zona de engajamento, poderá desferir um ataque de oportunidade contra ele caso sua arma seja de alcance com escopo distante ou global.
     7. Após o eventual ataque de oportunidade, o alvo será arrastado para a zona de engajamento.
   2. Para entrar em uma zona de engajamento:
     1. Usa-se a ação parcial rápida "Engajar".
@@ -100,7 +100,7 @@ Realizando Ataques Próximos:
   1. Atacar é uma ação plena imediata, em que:
     1. É escolhida a arma do ataque.
     2. É escolhido o alvo do ataque.
-    3. Se o alvo tiver uma arma de maior alcance que a do acionante, ele poderá realizar um ataque de oportunidade.
+    3. Se o alvo tiver uma arma de maior alcance que a do acionante, ele poderá desferir um ataque de oportunidade.
     4. Após o eventual ataque de oportunidade, é iniciada uma parada de combate entre o acionante e o alvo.
 3. Para sair de uma zona de engajamento, usa-se a ação parcial rápida "Desengajar", em que:
   1. Para que a ação seja habilitada, é necessário que haja ao menos uma casa inocupada a que o acionante poderá ser deslocado.
