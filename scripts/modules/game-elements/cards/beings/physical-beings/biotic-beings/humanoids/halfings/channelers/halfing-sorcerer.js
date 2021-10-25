@@ -89,7 +89,7 @@ export const HalfingSorcerer = function ( config ) {
         this.equip( new m.Pavise( { size: 'small' } ) );
 
         // Canalização
-        paths.powth.skill = 3;
+        paths.powth.skill = 4;
         break;
       case 4:
         // Armas
@@ -99,7 +99,7 @@ export const HalfingSorcerer = function ( config ) {
         this.equip( new m.Pavise( { size: 'small' } ) );
 
         // Canalização
-        paths.powth.skill = 4;
+        paths.powth.skill = 5;
     }
 
     // Definição de configurações finais de canalização

@@ -79,8 +79,8 @@ export const OrcSorcerer = function ( config ) {
         [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 3 ];
         break;
       case 4:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 5 ];
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 1 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 2 ];
         [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 3 ];
     }
 

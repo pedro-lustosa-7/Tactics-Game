@@ -64,22 +64,21 @@ export const HumanWizard = function ( config ) {
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        paths.metoth.skill = 3;
+        paths.metoth.skill = 2;
         break;
       case 2:
         paths.metoth.skill = 3;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 1 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
         break;
       case 3:
-        paths.metoth.skill = 4;
+        paths.metoth.skill = 3;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 2 ];
         break;
       case 4:
         paths.metoth.skill = 4;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
     }
 
     // Definição de configurações finais de canalização
@@ -105,7 +104,7 @@ Object.defineProperties( HumanWizard, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Poucos são os que atendem aos requisitos para ingressar em academias arcanas, geralmente regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem seu mana.';
+      content.epigraph = 'Poucos são suficientemente inteligentes e benquistos para ingressarem em academias arcanas humanas, por padrão regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem seu mana.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

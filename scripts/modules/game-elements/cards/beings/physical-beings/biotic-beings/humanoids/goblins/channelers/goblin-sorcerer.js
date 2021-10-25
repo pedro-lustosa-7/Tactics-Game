@@ -82,9 +82,8 @@ export const GoblinSorcerer = function ( config ) {
         this.equip( new m.MundaneGladius( { size: 'small' } ) );
 
         // Canalização
-        paths.metoth.skill = 1;
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
-        paths.powth.skill = 2;
+        paths.powth.skill = 3;
         break;
       case 3:
         // Habilidades
@@ -95,7 +94,7 @@ export const GoblinSorcerer = function ( config ) {
 
         // Canalização
         paths.metoth.skill = 1;
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
         paths.powth.skill = 3;
         break;
       case 4:
@@ -107,7 +106,7 @@ export const GoblinSorcerer = function ( config ) {
 
         // Canalização
         paths.metoth.skill = 2;
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 3 ];
         paths.powth.skill = 3;
     }
 
@@ -134,7 +133,7 @@ Object.defineProperties( GoblinSorcerer, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Goblines canalizadores costumam ocupar cargos de comando em sua malta. A mortalidade entre eles, porém, é elevada, pois apenas um punhado abosca alguma posição cobiçada.';
+      content.epigraph = 'Goblines canalizadores costumam liderar sua malta. A mortalidade entre eles, porém, é elevada, visto que apenas um punhado abosca uma posição de comando.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

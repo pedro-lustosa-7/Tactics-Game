@@ -64,18 +64,18 @@ export const OrcWarlock = function ( config ) {
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
         break;
       case 2:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 3 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 1 ];
         break;
       case 3:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 3 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 4 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 2 ];
         break;
       case 4:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 4 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 5 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
     }
 

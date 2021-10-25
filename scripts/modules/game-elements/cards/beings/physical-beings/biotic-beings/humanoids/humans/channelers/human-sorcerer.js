@@ -64,20 +64,23 @@ export const HumanSorcerer = function ( config ) {
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
         paths.powth.skill = 2;
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 1 ];
         break;
       case 2:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 2 ];
-        paths.powth.skill = 3;
+        paths.metoth.skill = 1;
+        paths.powth.skill = 2;
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 2 ];
         break;
       case 3:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 3 ];
-        paths.powth.skill = 4;
+        paths.metoth.skill = 1;
+        paths.powth.skill = 3;
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];
         break;
       case 4:
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 4 ];
-        paths.powth.skill = 5;
+        paths.metoth.skill = 2;
+        paths.powth.skill = 3;
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 4 ];
     }
 
     // Definição de configurações finais de canalização
@@ -103,7 +106,7 @@ Object.defineProperties( HumanSorcerer, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Quando sem lugar no clero ou em academias arcanas, humanos que ainda assim conseguem desenvolver sua canalização são considerados feiticeiros.';
+      content.epigraph = 'Quando sem lugar no clero ou em academias arcanas, humanos a desenvolverem sua canalização geralmente precisam o fazer de modo oculto, mas muitos são tolerados enquanto adivinhos ou mercenários.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

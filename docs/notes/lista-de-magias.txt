@@ -32,7 +32,7 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
 
 Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Necromancia | CoD - Vida, Matéria, Morte )
 
-  Aprimora ou enfraquece entes e equipamentos.
+  Aprimora ou enfraquece entes e equipamentos, geralmente de modo a interagir com dados como vida, vigor ou tamanho.
 
   Magias:
     Fortalecimento       ( Strengthness )
@@ -133,7 +133,7 @@ Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Enca
 
 ---------------------------------------------------------------------------------------------------
 
-Faoth – Destino ( Similaridades: D&D - Escola de Advinhação | CoD - Tempo, Destino )
+Faoth – Destino ( Similaridades: D&D - Escola de Adivinhação | CoD - Tempo, Destino )
 
   Fornece pontos de destino; expande modos de usar pontos de destino; modifica regras da partida; manipula fluxo da partida.
 

@@ -118,7 +118,7 @@ Object.defineProperties( HumanSpearman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Em tempos de guerra, humanos tendem a angariar levas de lanceiros, muitos dos quais inexperientes em embates. Para se profissionalizarem, os recrutas costumam aprender a lutar com alabardas.';
+      content.epigraph = 'Em tempos de guerra, humanos tendem a angariar levas de lanceiros, muitos dos quais sem experiência de luta. Recrutas a se profissionalizarem costumam o fazer manejando alabardas.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

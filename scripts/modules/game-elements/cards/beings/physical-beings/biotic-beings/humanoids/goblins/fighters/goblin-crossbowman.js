@@ -112,7 +112,7 @@ Object.defineProperties( GoblinCrossbowman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Goblines têm uma visão ruim, pelo que se sentem desconfortáveis usando armas de disparo. Mas, para terem maior utilidade em batalhas, quando oportuno maltas costumam armar suas fêmeas com bestas.';
+      content.epigraph = 'Goblines têm uma visão ruim, pelo que evitam usar armas de disparo. Contudo, para contingências, maltas comumente estocam um punhado das bestas que encontram em seus saques.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

@@ -129,7 +129,7 @@ Object.defineProperties( HumanMaceman, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Claveiros humanos enfrentam preferencialmente oponentes que estejam de armadura pesada, ante os que sua maça é usada de modo mais eficaz.';
+      content.epigraph = 'Claveiros humanos enfrentam preferencialmente oponentes que estejam trajando armaduras pesadas, ante as que maças são usadas de forma mais eficaz.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

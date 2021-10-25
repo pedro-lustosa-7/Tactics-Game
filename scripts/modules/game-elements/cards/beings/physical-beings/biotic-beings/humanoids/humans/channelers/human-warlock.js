@@ -64,20 +64,19 @@ export const HumanWarlock = function ( config ) {
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 2 ];
+        paths.powth.skill = 1;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 1 ];
         break;
       case 2:
-        paths.powth.skill = 1;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
+        paths.powth.skill = 2;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 2 ];
         break;
       case 3:
-        paths.metoth.skill = 1;
-        paths.powth.skill = 2;
+        paths.powth.skill = 3;
         [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 3 ];
         break;
       case 4:
-        paths.metoth.skill = 2;
-        paths.powth.skill = 2;
+        paths.powth.skill = 4;
         [ paths.voth.polarity, paths.voth.skill ] = [ 'negative', 4 ];
     }
 
@@ -104,7 +103,7 @@ Object.defineProperties( HumanWarlock, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'A riqueza e o poder seduzem muitos humanos a pactos com entidades abissais, ainda que sua sociedade costume executar quem encontra praticando bruxaria.';
+      content.epigraph = 'Expectativas de poder e prosperidade seduzem muitos humanos a pactos com entidades abissais, ainda que sua sociedade costume executar quem encontra praticando bruxaria.';
 
       // Atribuição de propriedades de 'content.typeset.role'
       let role = content.typeset.role;

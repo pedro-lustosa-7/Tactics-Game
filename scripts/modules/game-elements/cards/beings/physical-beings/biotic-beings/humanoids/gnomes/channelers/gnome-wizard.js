@@ -64,12 +64,14 @@ export const GnomeWizard = function ( config ) {
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        paths.metoth.skill = 2;
+        paths.metoth.skill = 1;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 1 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 1 ];
         break;
       case 2:
         paths.metoth.skill = 2;
-        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 1 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
         [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 1 ];
         break;

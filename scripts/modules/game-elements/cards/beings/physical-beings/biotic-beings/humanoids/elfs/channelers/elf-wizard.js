@@ -69,8 +69,8 @@ export const ElfWizard = function ( config ) {
         break;
       case 2:
         paths.metoth.skill = 3;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
         paths.powth.skill = 1;
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 1 ];
         break;
       case 3:
         paths.metoth.skill = 4;
