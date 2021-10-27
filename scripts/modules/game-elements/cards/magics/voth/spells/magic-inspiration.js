@@ -98,7 +98,7 @@ Object.defineProperties( MagicInspiration, {
       effects.description =
         'Alvo deve estar esgotado.\n\n' +
         'Alvo se torna preparado. Esse efeito se aplica apenas a alvos cuja vontade seja 10 menos o número de sustentações desta magia em seu uso atual, e, quando isso ocorrer, esta magia é desusada.\n\n' +
-        'Se dono estiver projetado, esta magia é uma ação parcial, com alcance G1.';
+        'Se dono estiver projetado, usar esta magia é uma ação parcial, com alcance G1.';
     }
   },
   // Ordem inicial das variações desta carta na grade

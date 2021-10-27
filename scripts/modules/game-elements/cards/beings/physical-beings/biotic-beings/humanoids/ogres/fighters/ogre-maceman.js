@@ -77,7 +77,10 @@ export const OgreMaceman = function ( config ) {
 
         // Armas
         this.equip( new m.MundaneClub( { size: 'large', status: 'masterpiece' } ) );
-        this.equip( new m.MundaneRondache( { size: 'large' } ) );
+        this.equip( new m.MundaneBuckler( { size: 'large' } ) );
+
+        // Trajes
+        this.equip( new m.MundaneGambeson( { size: 'large' } ) );
         break;
       case 3:
         // Habilidades
@@ -86,7 +89,7 @@ export const OgreMaceman = function ( config ) {
 
         // Armas
         this.equip( new m.MundaneSpikedClub( { size: 'large' } ) );
-        this.equip( new m.MundaneRondache( { size: 'large' } ) );
+        this.equip( new m.MundaneBuckler( { size: 'large' } ) );
 
         // Trajes
         this.equip( new m.MundaneGambeson( { size: 'large' } ) );
@@ -98,7 +101,7 @@ export const OgreMaceman = function ( config ) {
 
         // Armas
         this.equip( new m.MundaneSpikedClub( { size: 'large', status: 'masterpiece' } ) );
-        this.equip( new m.MundaneRondache( { size: 'large' } ) );
+        this.equip( new m.MundaneBuckler( { size: 'large', status: 'masterpiece' } ) );
 
         // Trajes
         this.equip( new m.MundaneGambeson( { size: 'large' } ) );

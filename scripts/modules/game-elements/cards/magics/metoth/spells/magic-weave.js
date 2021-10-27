@@ -44,7 +44,7 @@ Object.defineProperties( MagicWeave, {
       let typeset = content.typeset;
 
       /// Vinculamento
-      typeset.attachability = m.Being;
+      typeset.attachability = m.PhysicalBeing;
 
       /// Raridade
       typeset.rarity = 'uncommon';
@@ -80,7 +80,7 @@ Object.defineProperties( MagicWeave, {
       effects.description =
         'Ao definir [ganhos/custos] de mana de dono ou de alvo, se ao outro for aplicável até metade do processo, o máximo dessa parcela – arredondada para baixo – lhe será transferido.\n\n' +
         'Para magias a que o efeito é aplicado, seu mana total é o usado por outras mecânicas, como potência ou custo máximo de uso.\n\n' +
-        'Esta magia é desusada caso dono seja suspenso.';
+        'Esta magia é desusada com [dono/alvo] suspenso ou projetado.';
     }
   },
   // Ordem inicial das variações desta carta na grade

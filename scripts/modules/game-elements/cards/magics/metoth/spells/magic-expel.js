@@ -88,7 +88,7 @@ Object.defineProperties( MagicExpel, {
       /// Descrição
       effects.description =
         'Dono transfere para alvo todo mana que tributar, que permanece lá após esta magia ser desusada.\n\n' +
-        'Esta magia é uma ação parcial.';
+        'Usar esta magia é uma ação parcial.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -41,7 +41,7 @@ Object.defineProperties( MagicSanctuary, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Enquanto estivermos neste forte, nossas feridas serão curadas pela energia mágica que nosso canalizador projetou.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

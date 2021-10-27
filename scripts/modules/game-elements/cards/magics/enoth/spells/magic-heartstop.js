@@ -41,7 +41,7 @@ Object.defineProperties( MagicHeartstop, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Após minha infiltração no acampamento, o capitão, pouco tempo depois que o avistei, foi acometido por uma parada cardíaca fatal. Seus subalternos acharam que foi uma morte de causas naturais.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

@@ -4,16 +4,16 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicDestruction = function ( config ) {
+export const MagicRuination = function ( config ) {
   // Iniciação de propriedades
-  MagicDestruction.init( this );
+  MagicRuination.init( this );
 
   // Superconstrutor
   m.Enoth.call( this, config );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicDestruction, {
+Object.defineProperties( MagicRuination, {
   // Iniciação de propriedades
   init: {
     value: function ( magic ) {
@@ -21,12 +21,12 @@ Object.defineProperties( MagicDestruction, {
       m.Enoth.init( magic );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicDestruction );
+      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicRuination );
 
       // Atribuição de propriedades iniciais
 
       /// Nome
-      magic.name = 'magic-destruction';
+      magic.name = 'magic-ruination';
 
       /// Magia Oposta
       magic.oppositeMagic = m.MagicRestoration;
@@ -35,13 +35,13 @@ Object.defineProperties( MagicDestruction, {
       let content = magic.content;
 
       /// Título
-      content.title = 'Destruição';
+      content.title = 'Arruinamento';
 
       /// Imagem
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Ao modificar a estrutura molecular de objetos – deixando-os, por exemplo, mais quebradiços ou maleáveis –, enothes conseguem facilmente os arruinar.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -97,7 +97,7 @@ Object.defineProperties( MagicDestruction, {
 } );
 
 /// Propriedades do protótipo
-MagicDestruction.prototype = Object.create( m.Enoth.prototype, {
+MagicRuination.prototype = Object.create( m.Enoth.prototype, {
   // Construtor
-  constructor: { value: MagicDestruction }
+  constructor: { value: MagicRuination }
 } );

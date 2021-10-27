@@ -41,7 +41,7 @@ Object.defineProperties( MagicBodyCleansing, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Curandeiros mágicos costumam acompanhar exércitos em longas operações, garantindo a saúde de seus oficiais ante doenças e outras mazelas, de origem mágica ou não.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

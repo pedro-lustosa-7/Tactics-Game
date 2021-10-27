@@ -83,7 +83,7 @@ export const GameBoardScreen = function () {
     new m.MagicGrowth(),
     new m.MagicShrinkage(),
     new m.MagicRestoration(),
-    new m.MagicDestruction(),
+    new m.MagicRuination(),
     new m.MagicBodyCleansing(),
     new m.MagicHeartstop(),
     new m.MagicAccurateShot(),

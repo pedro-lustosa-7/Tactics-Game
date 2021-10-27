@@ -38,7 +38,7 @@ Object.defineProperties( Poison, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Uma dose de qualquer dos venenos mais potentes é suficiente para tombar até as maiores criaturas.';
+      content.epigraph = 'Uma boa dose de qualquer dos venenos mais potentes é suficiente para tombar até as maiores criaturas.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -57,6 +57,15 @@ Object.defineProperties( Poison, {
 
       /// Empunhadura
       typeset.wielding = 'no-handed';
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Vinculante deve ter um ataque com dano de corte ou de perfuração.\n\n' +
+        'Ataques de vinculante com dano de corte ou de perfuração adicionam a seu alvo 1 marcador de enfermo para cada ponto de ataque efetivado.\n\n' +
+        'Usar este apetrecho é uma ação parcial.';
     }
   },
   // Ordem inicial das variações desta carta na grade

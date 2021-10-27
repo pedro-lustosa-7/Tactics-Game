@@ -29,7 +29,7 @@ Object.defineProperties( MagicRestoration, {
       magic.name = 'magic-restoration';
 
       /// Magia Oposta
-      magic.oppositeMagic = m.MagicDestruction;
+      magic.oppositeMagic = m.MagicRuination;
 
       // Atribuição de propriedades de 'content'
       let content = magic.content;
@@ -41,7 +41,7 @@ Object.defineProperties( MagicRestoration, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Se com mana suficiente, um enothe é a panaceia para tudo que foi danificado.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

@@ -41,7 +41,7 @@ Object.defineProperties( MagicAbiosphere, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Aos poucos, a energia de todos naquele acantonamento foi sendo sugada. Os que não saíram a tempo encontraram lá seu leito de morte, já adoecidos demais para se importarem.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

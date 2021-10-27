@@ -49,7 +49,7 @@ Object.defineProperties( Horn, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Em batalhas, berrantes são usados para orientar tropas quanto ao cumprimento de certa ação ou evento.';
+      content.epigraph = 'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -68,6 +68,13 @@ Object.defineProperties( Horn, {
 
       /// Empunhadura
       typeset.wielding = 'one-handed';
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Prepara humanoides que de outro modo seriam preparados dentro dos 2 segmentos sucedentes ao do uso deste apetrecho.';
     }
   },
   // Ordem inicial das variações desta carta na grade

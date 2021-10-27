@@ -72,9 +72,6 @@ export const OgreWizard = function ( config ) {
         paths.metoth.skill = 1;
         break;
       case 2:
-        // Armas
-        this.equip( new m.MundaneClub( { size: 'large' } ) );
-
         // Apetrechos
         this.equip( new m.Horn( { size: 'large' } ) );
 
@@ -82,23 +79,15 @@ export const OgreWizard = function ( config ) {
         paths.metoth.skill = 2;
         break;
       case 3:
-        // Habilidades
-        fighting.increase( 1, 'shield' );
-
-        // Armas
-        this.equip( new m.MundaneClub( { size: 'large' } ) );
-        this.equip( new m.MundaneBuckler( { size: 'large' } ) );
+        // Apetrechos
+        this.equip( new m.Horn( { size: 'large' } ) );
 
         // Canalização
         paths.metoth.skill = 3;
         break;
       case 4:
-        // Habilidades
-        fighting.increase( 1, 'shield' );
-
-        // Armas
-        this.equip( new m.MundaneClub( { size: 'large' } ) );
-        this.equip( new m.MundaneBuckler( { size: 'large', status: 'masterpiece' } ) );
+        // Apetrechos
+        this.equip( new m.Horn( { size: 'large' } ) );
 
         // Canalização
         paths.metoth.skill = 4;

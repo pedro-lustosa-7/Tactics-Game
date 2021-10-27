@@ -68,6 +68,13 @@ Object.defineProperties( Pavise, {
 
       /// Empunhadura
       typeset.wielding = 'no-handed';
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Enquanto seu vinculante estiver em tua grade e inocupado, impede que ele seja alvo de ataques distantes.';
     }
   },
   // Ordem inicial das variações desta carta na grade

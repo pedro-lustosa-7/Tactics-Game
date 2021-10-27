@@ -38,7 +38,7 @@ Object.defineProperties( MagicHypergravity, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Senti uma forte pressão contra meu corpo, e cada novo passo passou a demandar mais esforço. Ao meu redor, muitos colegas de armaduras, com dificuldade para se manterem de pé, achoavam-se.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

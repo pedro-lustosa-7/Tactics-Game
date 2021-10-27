@@ -41,7 +41,7 @@ Object.defineProperties( MagicTheSpring, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Um tempo é bom quando o passamos com sorrisos e satisfação.';
+      content.epigraph = 'Um tempo é bom quando o passamos com sorrisos e alento.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

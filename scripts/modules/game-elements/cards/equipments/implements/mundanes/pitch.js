@@ -57,6 +57,15 @@ Object.defineProperties( Pitch, {
 
       /// Empunhadura
       typeset.wielding = 'no-handed';
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = content.effects;
+
+      /// Descrição
+      effects.description =
+        'Vinculante deve ser capaz de atacar com "disparar", cujo dano principal deve ser de perfuração.\n\n' +
+        'Ataques "disparar" de vinculante diminuem em 1 o alcance e dobram a penalidade de distância, mas ganham 2 pontos de dano de fogo por ponto de ataque efetivado.\n\n' +
+        'Usar este apetrecho é uma ação parcial.';
     }
   },
   // Ordem inicial das variações desta carta na grade

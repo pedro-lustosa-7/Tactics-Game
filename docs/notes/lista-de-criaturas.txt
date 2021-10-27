@@ -55,9 +55,9 @@ Orques
     4. Lança Obra-Prima + Lança + Arco Curto
   Arqueiros
     1. Arco Longo
-    2. Arco Longo + Porrete
-    3. Arco Longo + Porrete
-    4. Arco Longo Obra-Prima + Porrete
+    2. Arco Longo + Porrete Liso
+    3. Arco Longo + Porrete Liso
+    4. Arco Longo Obra-Prima + Porrete Liso
 
 Elfos
   Espadeiros
@@ -144,7 +144,7 @@ Halfings
     2. Besta + Pavês
     3. Besta + Pavês
     4. Besta + Pavês
-    
+
 Gnomos
   Lanceiros
     1. Alabarda + Jaquetão
@@ -186,12 +186,12 @@ Goblines
 
 Ogros
   Claveiros
-    1. Porrete
-    2. Porrete Obra-Prima + Rodela
-    3. Porrete Cravado + Rodela + Jaquetão
-    4. Porrete Cravado Obra-Prima + Rodela + Jaquetão
+    1. Porrete Liso
+    2. Porrete Liso Obra-Prima + Broquel + Jaquetão
+    3. Porrete Cravado + Broquel + Jaquetão
+    4. Porrete Cravado Obra-Prima + Broquel Obra-Prima + Jaquetão
   Machadeiros
-    1. Machado de Guerra 
+    1. Machado de Guerra
     2. Machado de Guerra + Jaquetão
     3. Bardiche + Jaquetão
     4. Bardiche Obra-Prima + Jaquetão
@@ -202,9 +202,9 @@ Ogros
     4. Funda Obra-Prima
   Magos
     1. Berrante
-    2. Porrete Liso + Berrante
-    3. Porrete Liso + Broquel
-    4. Porrete Liso + Broquel Obra-Prima
+    2. Berrante
+    3. Berrante
+    4. Berrante
 
 -------------------------------------------------------------------------------------
 
@@ -232,10 +232,10 @@ Claveiros
     3. Mangual + Brigantina + Veneno
     4. Mangual Obra-Prima + Brigantina + Veneno
   Ogros
-    1. Porrete
-    2. Porrete Obra-Prima + Rodela
-    3. Porrete Cravado + Rodela + Jaquetão
-    4. Porrete Cravado Obra-Prima + Rodela + Jaquetão
+    1. Porrete Liso
+    2. Porrete Liso Obra-Prima + Broquel + Jaquetão
+    3. Porrete Cravado + Broquel + Jaquetão
+    4. Porrete Cravado Obra-Prima + Broquel Obra-Prima + Jaquetão
 
 Espadeiros
   Humanos
@@ -353,9 +353,9 @@ Arqueiros
     4. Arco Longo + Alfange + Jaquetão
   Orques
     1. Arco Longo
-    2. Arco Longo + Porrete
-    3. Arco Longo + Porrete
-    4. Arco Longo Obra-Prima + Porrete
+    2. Arco Longo + Porrete Liso
+    3. Arco Longo + Porrete Liso
+    4. Arco Longo Obra-Prima + Porrete Liso
   Arqueiros
     1. Arco Curto
     2. Arco Curto + Alfange + Jaquetão
@@ -404,9 +404,9 @@ Teurgos
 Magos
   Ogros
     1. Berrante
-    2. Porrete Liso + Berrante
-    3. Porrete Liso + Broquel
-    4. Porrete Liso + Broquel Obra-Prima
+    2. Berrante
+    3. Berrante
+    4. Berrante
 
 Feiticeiros
   Halfings

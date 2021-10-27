@@ -20,22 +20,24 @@ Ogr     56        3         5         3         5
 
 ------------------
 
-Capacidade de Canalização por Raça:
+Total de Níveis em Senda por Raça:
 
         Met       Eno       Pow       Vot       Fao
 
-Hum     S         S         S         S         S
+Hum     16        8         20        22        18
 
-Orq     N         S         N         S         S
+Orq     0         24        0         11        9
 
-Elf     S         S         S         S         S
+Elf     22        16        14        12        12
 
-Ana     N         N         N         N         N
+Ana     0         0         0         0         0
 
-Hal     S         N         S         N         S
+Hal     10        0         12        0         14
 
-Gno     S         S         N         S         S
+Gno     15        11        0         31        12
 
-Gob     S         S         S         N         N
+Gob     3         6         11        0         0
 
-Ogr     S         N         N         N         N
+Ogr     10        0         0         0         0
+
+        76        65        57        76        65

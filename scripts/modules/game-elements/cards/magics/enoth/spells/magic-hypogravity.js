@@ -38,7 +38,7 @@ Object.defineProperties( MagicHypogravity, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Ao correr, percebi quão fácil era saltar; ao saltar, percebi quão fácil era volitar. Logo parte da luta estava sendo travada acima do solo, sobre os menos afortunados em peso.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
@@ -75,7 +75,7 @@ Object.defineProperties( MagicHypogravity, {
 
       /// Descrição
       effects.description =
-        'No campo, os humanoides cuja contagem de peso atual subtraída por seu tamanho – enquanto convertido em 2 para pequeno, 1 para médio e 0 para grande – resulte em 0 ou menos se tornam levitados, assim como todos os morto-vivos e bestas.\n\n' +
+        'No campo, os humanoides cuja contagem de peso atual subtraída por seu tamanho – enquanto convertido em 2 para pequeno, 1 para médio e 0 para grande – resulte em 0 ou menos se tornam levitados, assim como todos os mortos-vivos e bestas.\n\n' +
         'Esta magia disputa com "Hipergravidade".';
     }
   },
