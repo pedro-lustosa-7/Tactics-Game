@@ -65,7 +65,7 @@ export const CommanderDollo = function ( config ) {
     fighting.increase( 1, 'crossbow' );
 
     /// Armas
-    this.equip( new m.MundaneLongsword( { size: 'small', status: 'masterpiece' } ) );
+    this.equip( new m.MundaneLongsword( { size: 'small', grade: 'masterpiece' } ) );
     this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
 
     /// Trajes
@@ -114,8 +114,8 @@ Object.defineProperties( CommanderDollo, {
       // Atribuição de propriedades de 'content.typeset.experience'
       let experience = content.typeset.experience;
 
-      /// Posição
-      experience.status = 'commander';
+      /// Categoria
+      experience.grade = 'commander';
 
       /// Nível
       experience.level = 4;

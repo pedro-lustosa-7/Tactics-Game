@@ -11,7 +11,7 @@ export const DwarfSpearman = function ( config ) {
   // Identificadores
   var level = config?.level ?? 2,
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      status = ( function() {
+      grade = ( function() {
         switch( level ) {
           case 1:
             return 'rookie';
@@ -30,12 +30,12 @@ export const DwarfSpearman = function ( config ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${typeset.race}-${status}-${typeset.role.name}`;
+  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
 
   /// Conteúdo
 
   //// Título
-  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceStatus( status ) }`;
+  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceGrade( grade ) }`;
 
   //// Tipagem
 
@@ -43,8 +43,8 @@ export const DwarfSpearman = function ( config ) {
   experience: {
     let experience = typeset.experience;
 
-    // Posição
-    experience.status = status;
+    // Categoria
+    experience.grade = grade;
 
     // Nível
     experience.level = level;
@@ -85,7 +85,7 @@ export const DwarfSpearman = function ( config ) {
         fighting.increase( 4, 'spear' );
 
         // Armas
-        this.equip( new m.MundanePike( { status: 'masterpiece' } ) );
+        this.equip( new m.MundanePike( { grade: 'masterpiece' } ) );
 
         // Trajes
         this.equip( new m.MundaneScaleArmor() );
@@ -95,7 +95,7 @@ export const DwarfSpearman = function ( config ) {
         fighting.increase( 5, 'spear' );
 
         // Armas
-        this.equip( new m.MundanePike( { status: 'masterpiece' } ) );
+        this.equip( new m.MundanePike( { grade: 'masterpiece' } ) );
 
         // Trajes
         this.equip( new m.MundaneScaleArmor() );

@@ -49,13 +49,13 @@ Object.defineProperties( MundaneScaleArmor, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Armaduras escamadas são melhores do que cotas de malhas na proteção contra concussões e perfurações, mas à custa de menor cobertura.';
+      content.epigraph = 'Armaduras escamadas consistem em pequenas placas metálicas sobrepostas, em um suporte de tecido ou couro. Oferecem tanto uma proteção quanto uma cobertura razoáveis.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Posição
-      typeset.status = 'normal';
+      /// Categoria
+      typeset.grade = 'normal';
     }
   },
   // Ordem inicial das variações desta carta na grade

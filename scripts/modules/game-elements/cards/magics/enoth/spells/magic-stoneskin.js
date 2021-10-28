@@ -38,7 +38,7 @@ Object.defineProperties( MagicStoneskin, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Aos poucos, sua pele adquiriu uma coloração cinza abaresco, e uma textura granulada. Ao fim da transformação, seu corpo mais parecia uma escultura de granito.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

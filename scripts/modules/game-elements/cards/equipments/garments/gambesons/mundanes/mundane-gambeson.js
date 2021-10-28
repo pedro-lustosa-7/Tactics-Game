@@ -49,13 +49,13 @@ Object.defineProperties( MundaneGambeson, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Jaquetões são vestimentas estofadas com linho, lã ou afins, o que os torna particularmente bons em mitigar a força de impactos concussivos.';
+      content.epigraph = 'Jaquetões são vestimentas estofadas com muitas camadas de linho, lã e afins. Isso os torna particularmente bons em mitigar a força de impactos concussivos.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Posição
-      typeset.status = 'normal';
+      /// Categoria
+      typeset.grade = 'normal';
     }
   },
   // Ordem inicial das variações desta carta na grade

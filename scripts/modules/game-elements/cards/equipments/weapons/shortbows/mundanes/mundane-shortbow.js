@@ -9,16 +9,16 @@ export const MundaneShortbow = function ( config ) {
   MundaneShortbow.init( this );
 
   // Identificadores
-  var [ size = 'medium', status = 'normal' ] = [ config?.size, config?.status ],
+  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( status ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${status}-${size}-shortbow`;
+  this.name = `${grade}-${size}-shortbow`;
 
   /// Conteúdo
 
@@ -27,8 +27,8 @@ export const MundaneShortbow = function ( config ) {
   ///// Tamanho
   typeset.size = size;
 
-  ///// Posição
-  typeset.status = status;
+  ///// Categoria
+  typeset.grade = grade;
 
   // Superconstrutor
   m.Shortbow.call( this, config );

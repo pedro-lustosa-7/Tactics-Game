@@ -73,7 +73,7 @@ Object.defineProperties( Gada, {
 
       /// Descrição
       effects.description =
-        'Sempre atordoa alvo que for atingido por ataque "bater".';
+        'Ataque "bater" sempre atordoa alvos a que aplicar dano.';
     }
   }
 } );

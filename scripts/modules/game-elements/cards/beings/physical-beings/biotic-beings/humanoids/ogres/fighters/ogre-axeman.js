@@ -11,7 +11,7 @@ export const OgreAxeman = function ( config ) {
   // Identificadores
   var level = config?.level ?? 2,
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      status = ( function() {
+      grade = ( function() {
         switch( level ) {
           case 1:
             return 'rookie';
@@ -30,12 +30,12 @@ export const OgreAxeman = function ( config ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${typeset.race}-${status}-${typeset.role.name}`;
+  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
 
   /// Conteúdo
 
   //// Título
-  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceStatus( status ) }`;
+  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceGrade( grade ) }`;
 
   //// Tipagem
 
@@ -43,8 +43,8 @@ export const OgreAxeman = function ( config ) {
   experience: {
     let experience = typeset.experience;
 
-    // Posição
-    experience.status = status;
+    // Categoria
+    experience.grade = grade;
 
     // Nível
     experience.level = level;
@@ -99,7 +99,7 @@ export const OgreAxeman = function ( config ) {
         fighting.increase( 3, 'unarmed' );
 
         // Armas
-        this.equip( new m.MundaneBardiche( { size: 'large', status: 'masterpiece' } ) );
+        this.equip( new m.MundaneBardiche( { size: 'large', grade: 'masterpiece' } ) );
 
         // Trajes
         this.equip( new m.MundaneGambeson( { size: 'large' } ) );

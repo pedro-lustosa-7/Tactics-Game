@@ -41,7 +41,7 @@ Object.defineProperties( MagicStrengthness, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Com minha força ampliada, a armadura do cavaleiro não conseguiu evitar que o golpe de meu gada o nocauteasse.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

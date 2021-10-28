@@ -14,7 +14,7 @@ export const Equipment = function ( config ) {
     m.oAssert( typeset.attachability );
     m.oAssert( [ 'weapon', 'garment', 'implement' ].includes( typeset.equipage ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
-    m.oAssert( [ 'normal', 'masterpiece', 'magical', 'artifact' ].includes( typeset.status ) );
+    m.oAssert( [ 'normal', 'masterpiece', 'magical', 'artifact' ].includes( typeset.grade ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -28,7 +28,7 @@ export const Equipment = function ( config ) {
 
   ///// Raridade
   typeset.rarity = ( function () {
-    switch( typeset.status ) {
+    switch( typeset.grade ) {
       case 'normal':
         return 'common';
       case 'masterpiece':
@@ -180,8 +180,8 @@ Object.defineProperties( Equipment, {
       /// Peso
       typeset.weight = '';
 
-      /// Posição
-      typeset.status = '';
+      /// Categoria
+      typeset.grade = '';
 
       // Atribuição de propriedades de 'content.stats'
       let stats = equipment.content.stats;

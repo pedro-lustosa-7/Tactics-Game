@@ -82,7 +82,7 @@ Object.defineProperties( Crossbow, {
 
       /// Descrição
       effects.description =
-        'Ataque "disparar" incapaz de desferir ataques de oportunidade.';
+        'Ataque "disparar" não desfere ataques de oportunidade.';
     }
   }
 } );

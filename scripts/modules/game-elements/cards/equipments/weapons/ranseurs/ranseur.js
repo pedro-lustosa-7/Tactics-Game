@@ -73,7 +73,7 @@ Object.defineProperties( Ranseur, {
 
       /// Descrição
       effects.description =
-        'Se defesa "repelir" suceder com sobra de 3 ou mais, arma atacante é afastada.';
+        'Se defesa "repelir" for bem-sucedida com sobra de 3 ou mais e contra uma arma, esta é afastada.';
     }
   }
 } );

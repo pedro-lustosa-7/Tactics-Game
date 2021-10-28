@@ -63,8 +63,8 @@ Object.defineProperties( Horn, {
       /// Peso
       typeset.weight = 'light';
 
-      /// Posição
-      typeset.status = 'normal';
+      /// Categoria
+      typeset.grade = 'normal';
 
       /// Empunhadura
       typeset.wielding = 'one-handed';

@@ -52,8 +52,8 @@ Object.defineProperties( Poison, {
       /// Peso
       typeset.weight = 'light';
 
-      /// Posição
-      typeset.status = 'normal';
+      /// Categoria
+      typeset.grade = 'normal';
 
       /// Empunhadura
       typeset.wielding = 'no-handed';

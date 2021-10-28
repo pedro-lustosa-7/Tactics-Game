@@ -74,7 +74,7 @@ Object.defineProperties( Flail, {
 
       /// Descrição
       effects.description =
-        'Ataque "bater" é imbloqueável.';
+        'Ataque "bater" não pode ser defendido com "bloquear".';
     }
   }
 } );

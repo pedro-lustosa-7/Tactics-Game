@@ -38,7 +38,7 @@ Object.defineProperties( MagicIronskin, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Aos poucos, sua pele adquiriu uma coloração cinza prateado, e uma textura lisa. Ao fim da transformação, seu corpo parecia ter sido moldado por uma chapa de ferro.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

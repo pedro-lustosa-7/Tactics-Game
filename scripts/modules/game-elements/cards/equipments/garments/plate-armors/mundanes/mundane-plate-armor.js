@@ -49,13 +49,13 @@ Object.defineProperties( MundanePlateArmor, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Armaduras de placas oferecem ótima cobertura, e a melhor proteção contra perfurações e cortes. Por serem caras, costumam ser usadas apenas por combatentes valiosos.';
+      content.epigraph = 'Entre armaduras mundanas, as de placas oferecem a melhor proteção geral, com ótima cobertura. Porém, seu alto custo de produção restringe seu uso apenas aos combatentes mais valiosos.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Posição
-      typeset.status = 'normal';
+      /// Categoria
+      typeset.grade = 'normal';
     }
   },
   // Ordem inicial das variações desta carta na grade

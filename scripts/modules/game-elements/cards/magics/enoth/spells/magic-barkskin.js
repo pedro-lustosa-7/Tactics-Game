@@ -38,7 +38,7 @@ Object.defineProperties( MagicBarkskin, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Aos poucos, sua pele adquiriu uma coloração amarronzada, e uma textura rugosa. Ao fim da transformação, ela lembrava a casca de uma árvore.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

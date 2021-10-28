@@ -85,8 +85,8 @@ Object.defineProperties( CommanderTheMagnate, {
       // Atribuição de propriedades de 'content.typeset.experience'
       let experience = content.typeset.experience;
 
-      /// Posição
-      experience.status = 'commander';
+      /// Categoria
+      experience.grade = 'commander';
 
       // Atribuição de propriedades de 'content.stats'
       let stats = content.stats;

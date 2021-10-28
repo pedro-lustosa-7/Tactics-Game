@@ -57,8 +57,8 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Experiências' : 'Experiência';
         case 'experienceLevel':
           return config?.plural ? 'Níveis de Experiência' : 'Nível de Experiência';
-        case 'status':
-          return config?.plural ? 'Posições' : 'Posição';
+        case 'grade':
+          return config?.plural ? 'Categorias' : 'Categoria';
         case 'wielding':
           return config?.plural ? 'Empunhaduras' : 'Empunhadura';
         case 'usage':
@@ -352,8 +352,8 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
-  // Para posições de experiência
-  getExperienceStatus: {
+  // Para categorias de experiência
+  getExperienceGrade: {
     value: function ( string, config ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
@@ -402,8 +402,8 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
-  // Para posições
-  getStatus: {
+  // Para categorias de equipamentos
+  getEquipmentGrade: {
     value: function ( string, config ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {

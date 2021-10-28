@@ -82,8 +82,8 @@ Object.defineProperties( WarHammer, {
 
       /// Descrição
       effects.description =
-        'Penetração de ataque "bater" não afeta armaduras leves.\n\n' +
-        'Arma é afastada se ataque "estocar" não eliminar alvo que for atingido.';
+        'Penetração de ataque "bater" não afeta trajes de peso leve.\n\n' +
+        'Esta arma é afastada se ataque "estocar" for bem-sucedido mas não eliminar o alvo.';
     }
   }
 } );

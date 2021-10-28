@@ -73,8 +73,8 @@ Object.defineProperties( Pike, {
 
       /// Descrição
       effects.description =
-        'Seu portador ganha 1 ataque de oportunidade para cada ataque inimigo que for declarado em sua zona de engajamento e que não o tenha como alvo. ' +
-        'Esse ataque de oportunidade deverá ter como alvo aquele que tiver o acionado, e deverá usar esta arma.';
+        'Se exequível, seu vinculante ganha 1 ataque de oportunidade para cada ataque próximo do oponente que mire outro ente teu na mesma zona de engajamento. ' +
+        'Esse ataque de oportunidade mira quem o acionou, e usa o ataque "estocar" desta arma.';
     }
   }
 } );

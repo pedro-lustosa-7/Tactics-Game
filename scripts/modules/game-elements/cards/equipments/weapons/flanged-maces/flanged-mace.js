@@ -73,7 +73,7 @@ Object.defineProperties( FlangedMace, {
 
       /// Descrição
       effects.description =
-        'Penetração de ataque "bater" não afeta armaduras leves.';
+        'Penetração de ataque "bater" não afeta trajes de peso leve.';
     }
   }
 } );

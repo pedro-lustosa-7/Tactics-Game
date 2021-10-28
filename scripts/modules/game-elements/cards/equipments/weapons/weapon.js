@@ -50,7 +50,7 @@ export const Weapon = function ( config ) {
   //// Estatísticas
   stats: {
     let [ attributes, attacks, defenses ] = [ stats.attributes, stats.effectivity.current.attacks, stats.effectivity.current.defenses ],
-        masterpieceModifier = typeset.status == 'masterpiece' ? 1 : 0,
+        masterpieceModifier = typeset.grade == 'masterpiece' ? 1 : 0,
         sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
     // Atributos
@@ -89,11 +89,11 @@ export const Weapon = function ( config ) {
   this.gridOrder = this.constructor.gridOrder + ( function () {
     switch( typeset.size ) {
       case 'small':
-        return typeset.status == 'masterpiece' ? 1 : 0;
+        return typeset.grade == 'masterpiece' ? 1 : 0;
       case 'medium':
-        return typeset.status == 'masterpiece' ? 3 : 2;
+        return typeset.grade == 'masterpiece' ? 3 : 2;
       case 'large':
-        return typeset.status == 'masterpiece' ? 5 : 4;
+        return typeset.grade == 'masterpiece' ? 5 : 4;
     }
   } )();
 

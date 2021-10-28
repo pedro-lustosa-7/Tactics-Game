@@ -41,7 +41,7 @@ Object.defineProperties( MagicWeakness, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Debilitado pelo canalizador, o guerreiro não conseguiu resistir ao veneno da flecha em seu peito, que o asfixiou em pouco tempo.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

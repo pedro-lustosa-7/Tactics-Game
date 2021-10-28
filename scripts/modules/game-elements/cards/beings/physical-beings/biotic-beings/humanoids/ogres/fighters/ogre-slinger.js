@@ -11,7 +11,7 @@ export const OgreSlinger = function ( config ) {
   // Identificadores
   var level = config?.level ?? 2,
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
-      status = ( function() {
+      grade = ( function() {
         switch( level ) {
           case 1:
             return 'rookie';
@@ -30,12 +30,12 @@ export const OgreSlinger = function ( config ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${typeset.race}-${status}-${typeset.role.name}`;
+  this.name = `${typeset.race}-${grade}-${typeset.role.name}`;
 
   /// Conteúdo
 
   //// Título
-  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceStatus( status ) }`;
+  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceGrade( grade ) }`;
 
   //// Tipagem
 
@@ -43,8 +43,8 @@ export const OgreSlinger = function ( config ) {
   experience: {
     let experience = typeset.experience;
 
-    // Posição
-    experience.status = status;
+    // Categoria
+    experience.grade = grade;
 
     // Nível
     experience.level = level;
@@ -82,14 +82,14 @@ export const OgreSlinger = function ( config ) {
         fighting.increase( 5, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'large', status: 'masterpiece' } ) );
+        this.equip( new m.MundaneSling( { size: 'large', grade: 'masterpiece' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 6, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'large', status: 'masterpiece' } ) );
+        this.equip( new m.MundaneSling( { size: 'large', grade: 'masterpiece' } ) );
     }
   }
 };

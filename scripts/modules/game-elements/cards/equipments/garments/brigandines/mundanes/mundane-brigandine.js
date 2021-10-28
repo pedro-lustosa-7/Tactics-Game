@@ -49,13 +49,13 @@ Object.defineProperties( MundaneBrigandine, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Brigantinas, vestimentas têxteis com placas de metal internas, são muito eficazes na proteção contra perfurações e cortes. Sua cobertura, porém, é relativamente pequena.';
+      content.epigraph = 'Brigantinas são vestimentas têxteis com placas de metal internas. Usadas, sobretudo, para proteção contra cortes e perfurações, sua maior desvantagem é a cobertura, relativamente pequena.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
 
-      /// Posição
-      typeset.status = 'normal';
+      /// Categoria
+      typeset.grade = 'normal';
     }
   },
   // Ordem inicial das variações desta carta na grade

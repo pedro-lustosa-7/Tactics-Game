@@ -12,7 +12,7 @@ export const Humanoid = function ( config ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( [ 'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre' ].includes( typeset.race ) );
-    m.oAssert( [ 'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master' ].includes( typeset.experience.status ) );
+    m.oAssert( [ 'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master' ].includes( typeset.experience.grade ) );
     m.oAssert( [
       'civilian', 'maceman', 'swordman', 'axeman', 'spearman', 'slinger', 'bowman', 'crossbowman', 'theurgist', 'warlock', 'wizard', 'sorcerer'
     ].includes( typeset.role.name ) );
@@ -330,8 +330,8 @@ Object.defineProperties( Humanoid, {
       // Atribuição de propriedades de 'content.typeset.experience'
       let experience = typeset.experience;
 
-      /// Posição
-      experience.status = '';
+      /// Categoria
+      experience.grade = '';
 
       /// Nível
       experience.level = 0;

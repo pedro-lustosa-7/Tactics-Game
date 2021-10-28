@@ -601,7 +601,7 @@ Object.defineProperties( GameFrame, {
             // Experiência
             cardDataSections.experience = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'experience' ) + ':',
-              text: { value: m.displayTexts.getExperienceStatus( cardTypeset.experience.status ) },
+              text: { value: m.displayTexts.getExperienceGrade( cardTypeset.experience.grade ) },
               icon: {
                 super: 'experienceLevels',
                 sub: cardTypeset.experience.level,
@@ -760,10 +760,10 @@ Object.defineProperties( GameFrame, {
 
           // Terceira fileira
           cardDataRows[2].addChild(
-            // Posição
-            cardDataSections.status = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'status' ) + ':',
-              text: { value: m.displayTexts.getStatus( cardTypeset.status ) }
+            // Categoria
+            cardDataSections.grade = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'grade' ) + ':',
+              text: { value: m.displayTexts.getEquipmentGrade( cardTypeset.grade ) }
             } ),
             // Raridade
             cardDataSections.rarity = buildSingleComponentSection( {
@@ -2141,7 +2141,7 @@ Object.defineProperties( GameFrame, {
               accumulator += current.content.title;
 
               // Adiciona descritor de obra-prima, se aplicável
-              if( current.content.typeset.status == 'masterpiece' ) accumulator += ` ${ m.displayTexts.getStatus( 'masterpiece' ) }`;
+              if( current.content.typeset.grade == 'masterpiece' ) accumulator += ` ${ m.displayTexts.getEquipmentGrade( 'masterpiece' ) }`;
 
               // Inclui adendo sobre origem de alvo
               accumulator += current.isEmbedded ? ` (Embutido` : ` (Em ${ current.slot.name.slice( current.slot.name.indexOf( '-' ) + 1 ) }`;

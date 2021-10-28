@@ -9,16 +9,16 @@ export const MundaneFlail = function ( config ) {
   MundaneFlail.init( this );
 
   // Identificadores
-  var [ size = 'medium', status = 'normal' ] = [ config?.size, config?.status ],
+  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( status ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${status}-${size}-flail`;
+  this.name = `${grade}-${size}-flail`;
 
   /// Conteúdo
 
@@ -27,8 +27,8 @@ export const MundaneFlail = function ( config ) {
   ///// Tamanho
   typeset.size = size;
 
-  ///// Posição
-  typeset.status = status;
+  ///// Categoria
+  typeset.grade = grade;
 
   // Superconstrutor
   m.Flail.call( this, config );
