@@ -35,12 +35,6 @@ Object.defineProperties( Spear, {
       /// Nome
       role.name = 'spear';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = weapon.content.stats.attributes;
-
-      /// Atributos
-      attributes.current.health = 15;
-
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       weapon.content.stats.effectivity.current = {
         // Ataques
@@ -81,9 +75,7 @@ Object.defineProperties( Spear, {
           name: 'repel',
           modifier: 0,
           recovery: 0
-        } ],
-        // Resistências
-        resistances: {}
+        } ]
       }
 
       // Atribuição de propriedades de 'content.effects'

@@ -9,8 +9,8 @@ export const MundaneShortbow = function ( config ) {
   MundaneShortbow.init( this );
 
   // Identificadores
-  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { size = 'medium', grade = 'normal' } = config ?? {},
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
@@ -55,7 +55,7 @@ Object.defineProperties( MundaneShortbow, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Arcos curtos são um modo econômico de prover um exército com letalidade à distância, assumindo que lá haja arqueiros dedicados.';
+      content.epigraph = 'Arcos curtos são armas de confecção relativamente simples, mas demandam força e muita prática para serem usados com eficácia.';
     }
   },
   // Ordem inicial das variações desta carta na grade

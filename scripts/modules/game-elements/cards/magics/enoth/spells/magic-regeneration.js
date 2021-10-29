@@ -41,7 +41,7 @@ Object.defineProperties( MagicRegeneration, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Provido de capacidade regenerativa por sua xamã, o orque sabia que os ferimentos lhe infligidos na batalha apenas o deixariam mais determinado a lutar.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

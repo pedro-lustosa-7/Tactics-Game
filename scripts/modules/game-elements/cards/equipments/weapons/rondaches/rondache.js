@@ -35,12 +35,6 @@ Object.defineProperties( Rondache, {
       /// Nome
       role.name = 'shield';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = weapon.content.stats.attributes;
-
-      /// Atributos
-      attributes.current.health = 25;
-
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       weapon.content.stats.effectivity.current = {
         // Ataques
@@ -67,9 +61,7 @@ Object.defineProperties( Rondache, {
           name: 'cover',
           modifier: 0,
           recovery: 0
-        } ],
-        // Resistências
-        resistances: {}
+        } ]
       }
     }
   }

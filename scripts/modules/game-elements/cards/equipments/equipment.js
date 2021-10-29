@@ -7,7 +7,7 @@ import * as m from '../../../../modules.js';
 export const Equipment = function ( config ) {
   // Identificadores
   var { content, content: { typeset }, content: { stats } } = this,
-      { attributes, effectivity } = stats;
+      { effectivity } = stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -49,9 +49,6 @@ export const Equipment = function ( config ) {
 
   //// Estatísticas
   stats: {
-    // Definição dos valores originais dos atributos
-    if( attributes ) Object.oAssign( attributes.base, attributes.current );
-
     // Definição da efetividade original da carta
     if( effectivity ) Object.oAssign( effectivity.base, effectivity.current );
   }
@@ -186,16 +183,8 @@ Object.defineProperties( Equipment, {
       // Atribuição de propriedades de 'content.stats'
       let stats = equipment.content.stats;
 
-      /// Atributos
-      if( equipment instanceof m.Weapon ) stats.attributes = {};
-
       /// Efetividade
       if( [ m.Weapon, m.Garment ].some( constructor => equipment instanceof constructor ) ) stats.effectivity = {};
-
-      // Atribuição de propriedades de 'content.stats.attributes'
-      if( stats.attributes ) {
-        Object.oAssign( stats.attributes, m.attributes.call( equipment ) );
-      }
 
       // Atribuição de propriedades de 'content.stats.effectivity'
       if( stats.effectivity ) {

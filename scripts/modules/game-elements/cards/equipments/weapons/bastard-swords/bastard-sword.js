@@ -35,12 +35,6 @@ Object.defineProperties( BastardSword, {
       /// Nome
       role.name = 'sword';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = weapon.content.stats.attributes;
-
-      /// Atributos
-      attributes.current.health = 32;
-
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       weapon.content.stats.effectivity.current = {
         // Ataques
@@ -72,9 +66,7 @@ Object.defineProperties( BastardSword, {
           name: 'repel',
           modifier: 1,
           recovery: 0
-        } ],
-        // Resistências
-        resistances: {}
+        } ]
       }
     }
   }

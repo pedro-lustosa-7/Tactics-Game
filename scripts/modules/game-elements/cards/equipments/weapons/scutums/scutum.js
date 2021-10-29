@@ -35,12 +35,6 @@ Object.defineProperties( Scutum, {
       /// Nome
       role.name = 'shield';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = weapon.content.stats.attributes;
-
-      /// Atributos
-      attributes.current.health = 20;
-
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       weapon.content.stats.effectivity.current = {
         // Ataques
@@ -67,9 +61,7 @@ Object.defineProperties( Scutum, {
           name: 'cover',
           modifier: 3,
           recovery: 0
-        } ],
-        // Resistências
-        resistances: {}
+        } ]
       }
     }
   }

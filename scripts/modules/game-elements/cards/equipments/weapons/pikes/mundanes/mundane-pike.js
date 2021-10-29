@@ -9,8 +9,8 @@ export const MundanePike = function ( config ) {
   MundanePike.init( this );
 
   // Identificadores
-  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { size = 'medium', grade = 'normal' } = config ?? {},
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
@@ -55,7 +55,7 @@ Object.defineProperties( MundanePike, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'A força dos piques está na formação retangular de seu esquadrão, em que um piqueiro resguarda de ataques seu ladeado.';
+      content.epigraph = 'A vantagem dos piques está na formação enfileirada de seus combatentes, em que um piqueiro resguarda de ataques seu ladeado.';
     }
   },
   // Ordem inicial das variações desta carta na grade

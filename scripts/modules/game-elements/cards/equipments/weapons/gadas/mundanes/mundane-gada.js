@@ -9,8 +9,8 @@ export const MundaneGada = function ( config ) {
   MundaneGada.init( this );
 
   // Identificadores
-  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { size = 'medium', grade = 'normal' } = config ?? {},
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
@@ -55,7 +55,7 @@ Object.defineProperties( MundaneGada, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Apenas os mais robustos dos combatentes conseguem manejar gadas com eficácia. Mas, nessas ocasiões, sua contribuição em batalhas não costuma passar despercebida.';
+      content.epigraph = 'Apenas os mais fortes dos combatentes conseguem manejar gadas com eficácia, mas um golpe com essa arma costuma ser suficiente para atordoar qualquer oponente desprotegido.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -9,8 +9,8 @@ export const MundaneClub = function ( config ) {
   MundaneClub.init( this );
 
   // Identificadores
-  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { size = 'medium', grade = 'normal' } = config ?? {},
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );

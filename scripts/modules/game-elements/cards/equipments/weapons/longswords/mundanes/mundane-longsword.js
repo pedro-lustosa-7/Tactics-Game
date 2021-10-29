@@ -9,8 +9,8 @@ export const MundaneLongsword = function ( config ) {
   MundaneLongsword.init( this );
 
   // Identificadores
-  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { size = 'medium', grade = 'normal' } = config ?? {},
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
@@ -55,7 +55,7 @@ Object.defineProperties( MundaneLongsword, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Para um desafortunado sem armadura, poucas armas brancas são mais letais do que um montante habilmente manejado.';
+      content.epigraph = 'Um montante habilmente manejado desmembra facilmente qualquer um sem proteção adequada.';
     }
   },
   // Ordem inicial das variações desta carta na grade

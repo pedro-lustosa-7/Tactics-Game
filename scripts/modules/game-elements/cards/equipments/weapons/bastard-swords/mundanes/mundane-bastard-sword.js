@@ -9,8 +9,8 @@ export const MundaneBastardSword = function ( config ) {
   MundaneBastardSword.init( this );
 
   // Identificadores
-  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { size = 'medium', grade = 'normal' } = config ?? {},
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
@@ -55,7 +55,7 @@ Object.defineProperties( MundaneBastardSword, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Chama-se de bastarda qualquer espada pequena o suficiente para o uso com uma mão, mas grande o suficiente para aumentar seu desempenho quando empunhada com duas mãos.';
+      content.epigraph = 'Chama-se de bastarda qualquer espada pequena o suficiente para o uso com uma mão, mas grande o suficiente para aumentar seu desempenho quando usada com duas mãos.';
     }
   },
   // Ordem inicial das variações desta carta na grade

@@ -35,12 +35,6 @@ Object.defineProperties( Aspis, {
       /// Nome
       role.name = 'shield';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = weapon.content.stats.attributes;
-
-      /// Atributos
-      attributes.current.health = 30;
-
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       weapon.content.stats.effectivity.current = {
         // Ataques
@@ -67,9 +61,7 @@ Object.defineProperties( Aspis, {
           name: 'cover',
           modifier: 2,
           recovery: 0
-        } ],
-        // Resistências
-        resistances: {}
+        } ]
       }
     }
   }

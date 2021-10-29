@@ -9,8 +9,8 @@ export const MundaneLongbow = function ( config ) {
   MundaneLongbow.init( this );
 
   // Identificadores
-  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { size = 'medium', grade = 'normal' } = config ?? {},
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
@@ -55,7 +55,7 @@ Object.defineProperties( MundaneLongbow, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Arcos longos são mais letais do que arcos mais curtos, porém apenas arqueiros com substancial força física conseguem os usar adequadamente.';
+      content.epigraph = 'Ainda que sejam os arcos mundanos mais letais já feitos, o uso de arcos longos demanda substancial força física.';
     }
   },
   // Ordem inicial das variações desta carta na grade

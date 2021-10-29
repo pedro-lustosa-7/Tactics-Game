@@ -9,8 +9,8 @@ export const MundaneGladius = function ( config ) {
   MundaneGladius.init( this );
 
   // Identificadores
-  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { size = 'medium', grade = 'normal' } = config ?? {},
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
@@ -55,7 +55,7 @@ Object.defineProperties( MundaneGladius, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram de uso comum entre espadeiros. Na atualidade, eles ainda encontram certo uso por civis precavidos.';
+      content.epigraph = 'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram a arma padrão de espadeiros. Na atualidade, eles mormente são uma arma de defesa pessoal.';
     }
   },
   // Ordem inicial das variações desta carta na grade

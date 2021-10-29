@@ -49,12 +49,9 @@ export const Weapon = function ( config ) {
 
   //// Estatísticas
   stats: {
-    let [ attributes, attacks, defenses ] = [ stats.attributes, stats.effectivity.current.attacks, stats.effectivity.current.defenses ],
+    let [ attacks, defenses ] = [ stats.effectivity.current.attacks, stats.effectivity.current.defenses ],
         masterpieceModifier = typeset.grade == 'masterpiece' ? 1 : 0,
         sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
-
-    // Atributos
-    attributes.increase( 4 * masterpieceModifier + 10 * ( sizeModifier - 1 ), 'health' );
 
     // Efetividade
 
@@ -199,12 +196,6 @@ Object.defineProperties( Weapon, {
 
       /// Empunhadura
       typeset.wielding = '';
-
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = weapon.content.stats.attributes.current;
-
-      /// Vida
-      currentAttributes.health = 0;
     }
   }
 } );

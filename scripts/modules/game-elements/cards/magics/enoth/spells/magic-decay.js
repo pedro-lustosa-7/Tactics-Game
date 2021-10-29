@@ -41,7 +41,7 @@ Object.defineProperties( MagicDecay, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Gloriosamente equipado, nosso campeão vencia todas suas batalhas, até a em que na plateia estava um vil canalizador. Naquela noite, seu corpo inteiro necrosou, e nos deixou com um moribundo agonizado.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

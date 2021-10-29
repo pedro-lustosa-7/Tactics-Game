@@ -35,12 +35,6 @@ Object.defineProperties( Sling, {
       /// Nome
       role.name = 'sling';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = weapon.content.stats.attributes;
-
-      /// Atributos
-      attributes.current.health = 1;
-
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       weapon.content.stats.effectivity.current = {
         // Ataques
@@ -55,9 +49,7 @@ Object.defineProperties( Sling, {
           range: 'R1'
         } ],
         // Defesas
-        defenses: [],
-        // Resistências
-        resistances: {}
+        defenses: []
       }
     }
   }

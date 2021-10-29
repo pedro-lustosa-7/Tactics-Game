@@ -9,8 +9,8 @@ export const MundaneCrossbow = function ( config ) {
   MundaneCrossbow.init( this );
 
   // Identificadores
-  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { size = 'medium', grade = 'normal' } = config ?? {},
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
@@ -55,7 +55,7 @@ Object.defineProperties( MundaneCrossbow, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Bestas são suficientemente precisas mesmo quando usadas por civis, e costumam ser mais letais do que arcos e fundas. Contudo, não podem ser disparadas rapidamente.';
+      content.epigraph = 'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus tiros costumam ser mais potentes, e elas podem ser facilmente usadas por leigos.';
     }
   },
   // Ordem inicial das variações desta carta na grade

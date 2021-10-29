@@ -9,8 +9,8 @@ export const MundaneFlail = function ( config ) {
   MundaneFlail.init( this );
 
   // Identificadores
-  var [ size = 'medium', grade = 'normal' ] = [ config?.size, config?.grade ],
-      [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
+  var { size = 'medium', grade = 'normal' } = config ?? {},
+      { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
@@ -55,7 +55,7 @@ Object.defineProperties( MundaneFlail, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Manguais não são muito precisos, mas, por conseguirem desferir ataques em rápida sucessão, eventualmente acertam alguma coisa.';
+      content.epigraph = 'Manguais não são muito precisos, mas, por desferirem ataques em rápida sucessão, eventualmente acertam alguém.';
     }
   },
   // Ordem inicial das variações desta carta na grade

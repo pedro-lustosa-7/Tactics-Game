@@ -35,12 +35,6 @@ Object.defineProperties( Bardiche, {
       /// Nome
       role.name = 'axe';
 
-      // Atribuição de propriedades de 'content.stats.attributes'
-      let attributes = weapon.content.stats.attributes;
-
-      /// Atributos
-      attributes.current.health = 18;
-
       // Atribuição de propriedades de 'content.stats.effectivity.current'
       weapon.content.stats.effectivity.current = {
         // Ataques
@@ -63,9 +57,7 @@ Object.defineProperties( Bardiche, {
           name: 'repel',
           modifier: 0,
           recovery: 0
-        } ],
-        // Resistências
-        resistances: {}
+        } ]
       }
     }
   }
