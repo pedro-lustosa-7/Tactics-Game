@@ -143,7 +143,9 @@ Object.defineProperties( GameFrame, {
           if( this.card.source == card ) return false;
 
           // Captura texto suspenso exibido pelo conteúdo atual na moldura
-          let hoverText = m.GameScreen.current.children.find( child => child.name == `${frame.name}-bodyComponent-hover-text` );
+          let hoverText = m.GameScreen.current.children.find(
+            child => [ `${ frame.name }-cardHeading-hover-text`, `${ frame.name }-bodyComponent-hover-text` ].includes( child.name )
+          );
 
           // Remove texto suspenso de moldura, caso exista
           if( hoverText ) m.app.removeHoverText( hoverText );
@@ -466,6 +468,34 @@ Object.defineProperties( GameFrame, {
           // Posicionamento do texto
           titleText.position.set( titleIcon.width + 10, titleContainer.height * .5 - titleText.height * .5 );
 
+          // Definição do texto suspenso sobre características, se aplicável
+          if( sourceCard.content.traits?.length ) {
+            // Montagem do texto suspenso
+
+            /// Cabeçalho
+            titleIcon.hoverText = `Características de ${ m.displayTexts.getRace( sourceCard.content.typeset.race, { plural: true } ) }\n\n`;
+
+            /// Corpo
+            for( let trait of sourceCard.content.traits ) titleIcon.hoverText += `${ trait.title }\n  ${ trait.description }\n\n`;
+
+            /// Remoção da quebra de linha final
+            titleIcon.hoverText = titleIcon.hoverText.trimEnd();
+
+            // Configurações do ícone com texto suspenso
+
+            /// Interatividade
+            titleIcon.interactive = true;
+
+            /// Nome do texto suspenso
+            titleIcon.hoverTextName = `${ frame.name }-cardHeading-hover-text`;
+
+            /// Tamanho da fonte do texto suspenso
+            titleIcon.hoverTextFontSize = -12;
+
+            /// Adição do evento para exibição do texto suspenso
+            titleIcon.addListener( 'mouseover', m.app.showHoverText );
+          }
+
           // Retorna contedor do título
           return titleContainer;
         }
@@ -502,7 +532,7 @@ Object.defineProperties( GameFrame, {
             option.hoverText = m.displayTexts.getCardComponent( component.name.slice( 'card'.length ).toLowerCase() );
 
             // Define nome para o texto suspenso
-            option.hoverTextName = `${frame.name}-cardHeading-hover-text`;
+            option.hoverTextName = `${ frame.name }-cardHeading-hover-text`;
 
             // Adição de eventos
 
@@ -1704,7 +1734,7 @@ Object.defineProperties( GameFrame, {
             sectionContainer[ elementName ].hoverText = config[ elementName ].hoverText;
 
             // Define nome para o texto suspenso
-            sectionContainer[ elementName ].hoverTextName = `${frame.name}-bodyComponent-hover-text`;
+            sectionContainer[ elementName ].hoverTextName = `${ frame.name }-bodyComponent-hover-text`;
 
             // Adiciona evento para exibição do texto suspenso
             sectionContainer[ elementName ].addListener( 'mouseover', m.app.showHoverText );
@@ -1775,7 +1805,7 @@ Object.defineProperties( GameFrame, {
               element.interactive = true;
 
               // Definição do nome de textos suspensos
-              element.hoverTextName = `${frame.name}-bodyComponent-hover-text`;
+              element.hoverTextName = `${ frame.name }-bodyComponent-hover-text`;
 
               // Adição de evento para exibição de texto suspenso
               element.addListener( 'mouseover', m.app.showHoverText );
@@ -2426,7 +2456,7 @@ Object.defineProperties( GameFrame, {
         // Identificadores
         var visibleComponent = this.card.info.bodyComponents.find( component => component.visible ),
             componentsMenuOptions = this.card.info.cardHeading.sections.componentsMenu.options,
-            hoverText = m.GameScreen.current.children.find( child => child.name == `${frame.name}-bodyComponent-hover-text` );
+            hoverText = m.GameScreen.current.children.find( child => child.name == `${ frame.name }-bodyComponent-hover-text` );
 
         // Encerra função caso não haja um componente visível
         if( !visibleComponent ) return false;

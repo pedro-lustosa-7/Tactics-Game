@@ -11,10 +11,11 @@ Equipamento             Raridade
 Defesas por ataque:
 
 Unarmed -> Dodge
-Bash -> Block | Dodge
-Cut -> Block | Dodge
-Thrust -> Repel | Dodge
+Bash -> Block || Dodge
+Cut -> Block || Dodge
+Thrust -> Repel || Dodge
 Shoot -> Cover
+Throw -> Cover || Floor( Dodge / 2 )
 
 Lista de Armas
 

@@ -1,101 +1,143 @@
-Origem da jogada: A jogada é derivada de uma carta ou de uma unidade de fluxo?
+Propriedades de Ações:
 
-Da carta = Jogada local. De uma unidade de fluxo = Jogada global.
+  Cometimento:
+    Em períodos do combate:
+      Ação Proativa: Jogador escolhe a acionar.
+        Ação Plena: Ação não pode ser realizada por acionante esgotado, e sempre o esgota.
+        Ação Parcial: Ação não pode ser realizada por acionante esgotado, e apenas o esgota caso ele já tenha feito outra ação parcial no estágio atual.
+        Ação Livre: Ação pode ser realizada por acionante esgotado, e nunca o esgota se ele ainda não o estiver.
+      Ação Reativa: Ação é uma resposta automática a outra.
+    Em outros estágios:
+      Ação Dedicada: Seu cometimento contribui para o limite de jogadas de seu jogador no estágio atual.
+      Ação Livre: Seu cometimento não contribui para o limite de jogadas de seu jogador no estágio atual.
 
-OK.
+  Completude:
+    Ação Incompleta:
+      Ação em Progresso: Ação que está em andamento.
+      Ação Interrompida: Ação que foi interrompida.
+        Ação Abortada: Ação que foi interrompida por decisão de seu jogador.
+        Ação Impedida: Ação que foi interrompida sem que tenha sido por decisão de seu jogador.
+    Ação Completa: Ação que se completou.
 
-----------------------------------------------------------------------------------
+  Ocorrência:
+    Ação Pontual: Ação cometida no curso natural do turno.
+    Ação Deslocada: Ação cometida no curso provocado do turno.
+      Ação Adiantada: Ação cometida antes de sua previsão no curso natural.
+      Ação Adiada: Ação cometida depois de sua previsão no curso natural.
 
-Ação vs Inação
+  Abertura:
+    Aberta: Lança uma intermissão em algum ponto de seu cometimento.
+    Fechada: Não lança uma intermissão durante seu cometimento.
 
-1. Cada opção que efetive a jogada representa uma ação.
-2. Algumas jogadas, contudo, têm a opção 'Aguardar', que representa uma inação.
-3. 'Aguardar' torna sua jogada pendente, de modo que outra opção possa ser posteriormente escolhida.
+  Agência:
+    Ação Individual: Para que ação seja cometida, ela não acarreta o cometimento de outra.
+    Ação Mútua: Para que ação seja cometida, ela acarreta o cometimento de outra.
 
-~ OK.
+------------------------------------------------------------------------------
 
-----------------------------------------------------------------------------------
+Ações por Estágios:
 
-Cometimento de Ações:
+  Etapa da Mobilização:
+    Mobilizar
+    Conjurar
+    Posicionar
 
-  Ação Proativa:
-    Ação Plena:
+  Etapa da Alocação:
+    Equipar
+    Canalizar
+    Manejar
+
+  Período do Combate:
+    Ações Plenas:
       Atacar
-      Conjurar
       Canalizar
-    Ação Parcial:
+    Ações Parciais:
       Engajar
       Desengajar
-      Entregar
-      Manipular
-      Locomover
-  Ação Reativa:
-    Reagir
+      Manejar
+      Absorver
+    Ações Livres:
+      Sustentar
+    Ações Reativas:
+      Reagir
 
-Ações de um Ente em um Turno:
+  Período da Remobilização:
+    Ativar
+      Mobilizar
+      Equipar
+    Suspender
+      Recuar
+      Desequipar
+    Mover
+      Posicionar
+      Transferir
+    Manejar
+    Absorver
+    Conjurar
 
-∞ Ações Reativas + ( 1 Ação Plena OU 2 Ações Parciais OU 1 Ação Parcial + 1 Ação Plena )
+------------------------------------------------------------------------------
 
-OK.
+Etapa da Mobilização:
 
-----------------------------------------------------------------------------------
+  É realizada até 1 jogada por paridade.
 
-Completude de Ações:
+  Por padrão, cada ente suspenso do jogador da paridade atual gera e se vincula à ação "mobilizar".
 
-  Ação Incompleta:
-    Ação em Progresso: Ação que está em andamento.
-    Ação Interrompida: Ação que foi interrompida.
-      Ação Abortada: Ação que foi voluntariamente interrompida.
-      Ação Impedida: Ação que foi involuntariamente interrompida.
-  Ação Completa: Ação que se completou.
+  No primeiro turno, apenas os comandantes dos jogadores geram essa ação, e sua jogada é obrigatória.
 
+  Nos demais turnos, as jogadas são optativas.
 
+  Em paridades de um jogador:
+    1. Cada vothe ativo seu gera e se vincula à ação "conjurar", desde que com ao menos 1 opção de conjuração habilitada.
+    2. Cada halfing ativo seu gera e se vincula à ação "posicionar", desde que ainda não tenha a acionado na etapa atual.
 
-----------------------------------------------------------------------------------
+  A etapa da mobilização se estende até ambos os jogadores ou passarem a vez ou não poderem mais realizar jogadas.
 
-Pontualidade de Ações:
+------------------------------------------------------------------------------
 
-  Ação Pontual: Em um turno, ação iniciada no curso natural.
-  Ação Deslocada:
-    Ação Adiantada: Em um turno, ação iniciada antes de seu bloco padrão.
-    Ação Adiada: Em um turno, ação iniciada após seu bloco padrão.
+Etapa da Alocação:
 
-OK
+  É realizada até 1 jogada por paridade.
 
-----------------------------------------------------------------------------------
+  Em paridades de um jogador:
+    1. Cada equipamento suspenso seu gera e se vincula à ação "equipar".
+    2. Cada canalizador ativo seu gera e se vincula à ação "canalizar".
+      2.1 A magia dessa ação deve ou ser persistente ou ser "Acelerar", "Estender" ou "Potencializar", enquanto vinculadas a magias persistentes.
+      2.2 Se persistente, a magia dessa ação deve ou ser invinculável ou ser vinculada a um alvo que esteja na grade de seu jogador.
+      2.3 Um canalizador pode cometer essa ação enquanto o custo de fluxo de sua magia somado ao custo de fluxo total das já canalizadas por ele na etapa atual não ultrapassar 5.
+      2.4 No que concernir a seus custos de persistência, magias canalizadas nessa etapa são consideradas como canalizadas no primeiro segmento do pré-combate do turno da batalha após esta etapa.
+    3. Cada ente ativo seu com pelo menos 1 equipamento desusado gera e se vincula à ação "manejar".
+      3.1 Esta ação apenas pode ser cometida 1 vez por ente.
+      3.2 Esta ação é livre, mas pode ser cometida apenas antes da ação dedicada da paridade atual.
 
-Duração de Ações:
+  A etapa da alocação se estende até ambos os jogadores ou passarem a vez ou não poderem mais realizar jogadas.
 
-  Ação Imediata:     Terminada antes da próxima jogada, e sem lançar intermissões.
-    Atacar
-    Reagir
-  Ação Durativa:
-    Ação Rápida:     Terminada antes da próxima jogada do curso corrente, mas lançando 1 intermissão em algum ponto de seu andamento.
-      Engajar
-      Desengajar
-    Ação Demorada:   Terminada ao início da mesma paridade do mesmo segmento do próximo bloco.
-      Entregar
-      Manipular
-      Locomover
-    Ação Lenta:      Terminada ao início da mesma paridade do mesmo segmento do mesmo bloco do próximo turno.
-      Conjurar
+------------------------------------------------------------------------------
 
-----------------------------------------------------------------------------------
+Período do Combate:
 
-Agência de Ações:
+  Disponibilidade de Tropas:
+    Disponível:
+      Preparado: Se o fluxo estiver na paridade de seu jogador em seu segmento de preparo.
+      Aguardando: Se o fluxo passou pela paridade de seu jogador em seu segmento de preparo sem que ele tenha sido acionado.
+        Aposto: Se aguardando por até 1 turno intransitivo; podem ser acionados durante uma intermissão.
+        Ocioso: Se aguardando por mais de 1 turno intransitivo; podem ser acionados durante uma intermissão.
+    Indisponível:
+      Despreparado: Se o fluxo ainda não alcançou a paridade de seu jogador em seu segmento de preparo.
+      Ocupado: Se estiver cometendo uma ação.
+      Esgotado: Se não puder mais cometer ações durante o combate atual.
 
-  Ação Individual
-  Ação Mútua
+------------------------------------------------------------------------------
 
-----------------------------------------------------------------------------------
+Período da Remobilização:
 
-Disponibilidade de um Ente Ativo:
+  É realizada até 3 jogadas por paridade.
 
-  Disponível:
-    Preparado: Se o fluxo estiver em sua jogada local.
-    Aposto: Se aguardando por até 1 turno; podem ser acionados durante uma intermissão.
-    Ocioso: Se aguardando por mais de 1 turno; podem ser acionados durante uma intermissão.
-  Indisponível:
-    Despreparado: Se o fluxo ainda não alcançou sua jogada local.
-    Ocupado: Se estiver cometendo uma ação.
-    Esgotado: Se tiver cometido todas suas ações do período.
+  Em paridades de seu jogador:
+    1. Cada ente suspenso seu gera e se vincula à ação "mobilizar".
+    2. Cada equipamento suspenso seu gera e se vincula à ação "equipar".
+    3. Cada ente ativo seu gera e se vincula às ações "recuar" e "posicionar".
+    4. Cada equipamento ativo seu gera e se vincula às ações "desequipar" e "transferir".
+    5. Cada ente ativo seu com pelo menos 1 equipamento desusado gera e se vincula à ação "manejar".
+    6. Cada canalizador metothe ativo seu gera e se vincula à ação "absorver", desde que em uma casa com mana vinculado.
+    7. Cada canalizador vothe ativo seu gera e se vincula à ação "conjurar", desde que com ao menos 1 opção de conjuração habilitada.

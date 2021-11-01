@@ -13,6 +13,7 @@ export const Being = function ( config ) {
     m.oAssert( ( !this.isSummoned && !this.isBounded ) || this.isToken );
     m.oAssert( typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
+    m.oAssert( this.content.traits.every( trait => trait.name && trait.title && trait.description && trait.effect ) );
     m.oAssert( stats.effectivity.conductivity.current >= 0 && stats.effectivity.conductivity.current <= 3 );
   }
 
@@ -166,8 +167,14 @@ Object.defineProperties( Being, {
       /// Magias
       maxAttachments.magic = 3;
 
+      // Atribuição de propriedades de 'content'
+      let content = being.content;
+
+      /// Indica características do ente
+      content.traits = [];
+
       // Atribuição de propriedades de 'content.typeset'
-      let typeset = being.content.typeset;
+      let typeset = content.typeset;
 
       /// Vinculamento
       typeset.attachability = m.CardSlot;
@@ -182,7 +189,7 @@ Object.defineProperties( Being, {
       typeset.environment = '';
 
       // Atribuição de propriedades de 'content.stats'
-      let stats = being.content.stats;
+      let stats = content.stats;
 
       /// Atributos
       stats.attributes = {};
@@ -197,13 +204,13 @@ Object.defineProperties( Being, {
       Object.oAssign( stats.attributes, m.attributes.call( being ) );
 
       // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = being.content.stats.combativeness;
+      let combativeness = content.stats.combativeness;
 
       /// Habilidade de luta
       combativeness.fighting = {};
 
       // Atribuição de propriedades de 'content.stats.effectivity'
-      let effectivity = being.content.stats.effectivity;
+      let effectivity = content.stats.effectivity;
 
       /// Manobras
       effectivity.maneuvers = {};

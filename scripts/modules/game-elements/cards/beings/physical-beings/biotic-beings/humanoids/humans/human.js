@@ -73,6 +73,35 @@ Object.defineProperties( Human, {
       /// Tamanho
       typeset.size = 'medium';
 
+      // Atribuição de propriedades de 'content.traits'
+      let traits = human.content.traits;
+
+      /// Inserção de características
+      traits.push(
+        // Mistura Social
+        {
+          // Nome
+          name: 'social-mixing',
+          // Título
+          title: 'Mistura Social',
+          // Descrição:
+          description: 'Em escopos de comando, o máximo de humanos comandáveis, quando não [nulo/infinito], aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho esteja acima da mínima por 1, 3 e 5.',
+          // Efeito
+          effect: function () {}
+        },
+        // Adaptabilidade Tática
+        {
+          // Nome
+          name: 'tactical-adaptability',
+          // Título
+          title: 'Adaptabilidade Tática',
+          // Descrição:
+          description: 'Em cada paridade de remobilizações, as 2 primeiras ações cometidas via humanos são livres.',
+          // Efeito
+          effect: function () {}
+        }
+      );
+
       // Atribuição de propriedades de 'content.stats.attributes.current'
       let currentAttributes = human.content.stats.attributes.current;
 

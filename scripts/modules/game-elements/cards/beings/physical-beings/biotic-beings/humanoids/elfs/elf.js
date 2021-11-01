@@ -73,6 +73,35 @@ Object.defineProperties( Elf, {
       /// Tamanho
       typeset.size = 'medium';
 
+      // Atribuição de propriedades de 'content.traits'
+      let traits = elf.content.traits;
+
+      /// Inserção de características
+      traits.push(
+        // Maestria Arcana
+        {
+          // Nome
+          name: 'arcane-mastery',
+          // Título
+          title: 'Maestria Arcana',
+          // Descrição:
+          description: 'Ao montar baralhos, o valor de magias é reduzido em 5 moedas por nível de sua senda detido por elfos atualmente no baralho alvo, até uma redução máxima de 60 moedas por senda ou um custo final mínimo de 5 moedas.',
+          // Efeito
+          effect: function () {}
+        },
+        // Empunhadura Exímia
+        {
+          // Nome
+          name: 'dexterous-wielding',
+          // Título
+          title: 'Empunhadura Exímia',
+          // Descrição:
+          description: 'Elfos não ganham penalidades de empunhadura dupla.',
+          // Efeito
+          effect: function () {}
+        }
+      );
+
       // Atribuição de propriedades de 'content.stats.attributes.current'
       let currentAttributes = elf.content.stats.attributes.current;
 

@@ -63,6 +63,13 @@ Object.defineProperties( Scutum, {
           recovery: 0
         } ]
       }
+
+      // Atribuição de propriedades de 'content.effects'
+      let effects = weapon.content.effects;
+
+      /// Descrição
+      effects.description =
+        'Esta arma é afastada após defesa "bloquear" prevenir, ao longo de um ou mais usos, um total de 50 pontos de dano vezes seu tamanho, enquanto convertido em 1 para pequeno, 2 para médio e 3 para grande.';
     }
   }
 } );

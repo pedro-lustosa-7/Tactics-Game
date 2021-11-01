@@ -125,7 +125,10 @@ Object.defineProperties( app, {
         // Identificadores
         var textContainer = new PIXI.Graphics(),
             textStyle = {
-              fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -11, tint: m.data.colors.black
+              fontName: m.assets.fonts.sourceSansPro.large.name,
+              fontSize: element.hoverTextFontSize ?? -11,
+              tint: m.data.colors.black,
+              maxWidth: 300
             },
             hoverText = new PIXI.BitmapText( element.hoverText, textStyle );
 
@@ -153,13 +156,27 @@ Object.defineProperties( app, {
         /// Do contedor
         textContainerPosition: {
           // Captura coordernadas globais de elemento detentor do texto suspenso
-          let globalPosition = element.getGlobalPosition();
+          let elementPosition = element.getGlobalPosition(),
+              marginY = 4;
 
           // Posiciona contedor do texto suspenso
-          textContainer.position.set( globalPosition.x - textContainer.width * .5, globalPosition.y - ( textContainer.height + 4 ) );
+          textContainer.position.set(
+            ( elementPosition.x + element.width * .5 ) - ( textContainer.width * .5 ), elementPosition.y - ( textContainer.height + marginY )
+          );
 
-          // Caso o texto suspenso seja truncado pela janela, ajusta sua posição horizontal
-          if( textContainer.getGlobalPosition().x + textContainer.width > screen.width ) textContainer.x = screen.width - textContainer.width;
+          // Ajusta posição do contedor do texto suspenso
+          positionAdjustment: {
+            let containerPosition = textContainer.getGlobalPosition();
+
+            // Para caso contedor do texto suspenso seja horizontalmente truncado pelo início janela
+            if( containerPosition.x < m.app.pixi.screen.x ) textContainer.x = m.app.pixi.screen.x
+
+            // Para caso contedor do texto suspenso seja horizontalmente truncado pelo fim janela
+            else if( containerPosition.x + textContainer.width > m.app.pixi.screen.width ) textContainer.x = m.app.pixi.screen.width - textContainer.width;
+
+            // Para caso contedor do texto suspenso seja verticalmente truncado pelo início janela
+            if( containerPosition.y < m.app.pixi.screen.y ) textContainer.y = elementPosition.y + element.height + marginY;
+          }
         }
 
         // Evento para retirada do texto suspenso

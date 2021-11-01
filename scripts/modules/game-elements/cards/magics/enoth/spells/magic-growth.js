@@ -44,7 +44,7 @@ Object.defineProperties( MagicGrowth, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Antigamente, era comum que gladiadores enfrentassem na arena ursos atrozes. Esses eram ursos com tamanho magicamente aumentado; sobre quatro patas, sua altura equivalia a de 2 humanos adultos.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

@@ -44,7 +44,7 @@ Object.defineProperties( MagicShrinkage, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'Encolhido para o tamanho de uma criança, aquele guerreiro não representava mais uma grande ameaça.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

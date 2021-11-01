@@ -72,6 +72,35 @@ Object.defineProperties( Dwarf, {
       /// Tamanho
       typeset.size = 'medium';
 
+      // Atribuição de propriedades de 'content.traits'
+      let traits = dwarf.content.traits;
+
+      /// Inserção de características
+      traits.push(
+        // Produção Engenhosa
+        {
+          // Nome
+          name: 'ingenious-craftsmanship',
+          // Título
+          title: 'Produção Engenhosa',
+          // Descrição:
+          description: 'Ao montar baralhos, o valor de equipamentos é reduzido em 10 moedas por anão atualmente no baralho alvo, até uma redução máxima de 60 moedas ou um custo final mínimo de 5 moedas.',
+          // Efeito
+          effect: function () {}
+        },
+        // Essência Antimágica
+        {
+          // Nome
+          name: 'antimagic-essence',
+          // Título
+          title: 'Essência Antimágica',
+          // Descrição:
+          description: 'Magias de [Enoth/Voth] que mirem entes apenas afetam anões se com potência igual ou maior que 8.',
+          // Efeito
+          effect: function () {}
+        }
+      );
+
       // Atribuição de propriedades de 'content.stats.attributes.current'
       let currentAttributes = dwarf.content.stats.attributes.current;
 

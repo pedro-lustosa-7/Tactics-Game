@@ -74,7 +74,7 @@ Object.defineProperties( Crossbow, {
 
       /// Descrição
       effects.description =
-        'Ataque "disparar" não desfere ataques de oportunidade.';
+        'Ataque "disparar" leva 1 segmento antes de ser cometido, e não desfere ataques de oportunidade.';
     }
   }
 } );

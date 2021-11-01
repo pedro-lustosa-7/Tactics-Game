@@ -38,7 +38,7 @@ Object.defineProperties( MagicPainTwist, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = 'Em combates, é comum que alguns enothes ladeiem escravos e prisioneiros de guerra, que são usados como recipientes para os ferimentos dos combatentes na vanguarda.';
+      content.epigraph = 'Em combates, é comum que alguns enothes ladeiem escravos e prisioneiros de guerra, a fim de os usarem como recipientes para ferimentos dos combatentes na vanguarda.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;

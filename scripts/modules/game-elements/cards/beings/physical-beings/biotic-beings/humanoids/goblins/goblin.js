@@ -76,6 +76,35 @@ Object.defineProperties( Goblin, {
       /// Tamanho
       typeset.size = 'small';
 
+      // Atribuição de propriedades de 'content.traits'
+      let traits = goblin.content.traits;
+
+      /// Inserção de características
+      traits.push(
+        // Emboscada Oportuna
+        {
+          // Nome
+          name: 'timely-ambush',
+          // Título
+          title: 'Emboscada Oportuna',
+          // Descrição:
+          description: 'Em combates, quando o fluxo chega ao segmento de preparo de um goblin suspenso, este gera e se vincula à ação "mobilizar", acionável durante o resto do combate atual e enquanto: com cometimento livre; mirando uma zona de engajamento existente.',
+          // Efeito
+          effect: function () {}
+        },
+        // Movimentação Matreira
+        {
+          // Nome
+          name: 'slippery-retreat',
+          // Título
+          title: 'Recuo Matreiro',
+          // Descrição:
+          description: 'A ação "desengajar" de goblines é livre e pode mirar o rol do acionante, para o suspender.',
+          // Efeito
+          effect: function () {}
+        }
+      );
+
       // Atribuição de propriedades de 'content.stats.attributes.current'
       let currentAttributes = goblin.content.stats.attributes.current;
 

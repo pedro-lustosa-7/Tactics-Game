@@ -91,6 +91,35 @@ Object.defineProperties( Gnome, {
       /// Tamanho
       typeset.size = 'small';
 
+      // Atribuição de propriedades de 'content.traits'
+      let traits = gnome.content.traits;
+
+      /// Inserção de características
+      traits.push(
+        // Mágica Compartilhada
+        {
+          // Nome
+          name: 'shared-magic',
+          // Título
+          title: 'Mágica Compartilhada',
+          // Descrição:
+          description: 'Magias ativadas por gnomos voltam a estar suspensas após [interrompida sua canalização/seu desuso].',
+          // Efeito
+          effect: function () {}
+        },
+        // Primazia Vothista
+        {
+          // Nome
+          name: 'voth-primacy',
+          // Título
+          title: 'Primazia Vothista',
+          // Descrição:
+          description: 'Quando canalizadas por gnomos, magias de Voth ganham gratuitamente o efeito de "Potencializar", magia que, pois, é invinculável a elas.',
+          // Efeito
+          effect: function () {}
+        }
+      );
+
       // Atribuição de propriedades de 'content.stats.attributes.current'
       let currentAttributes = gnome.content.stats.attributes.current;
 

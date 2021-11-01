@@ -38,7 +38,7 @@ Object.defineProperties( MagicDevastatingSlash, {
       content.image = 'card-front-circle';
 
       /// Epígrafe
-      content.epigraph = '?';
+      content.epigraph = 'À medida que os minutos passavam, aquela espada concentrava mais energia potencial, e o portador podia sentir que seu próximo impacto liberaria uma quantidade sobrenatural de poder.';
 
       // Atribuição de propriedades de 'content.typeset'
       let typeset = content.typeset;
