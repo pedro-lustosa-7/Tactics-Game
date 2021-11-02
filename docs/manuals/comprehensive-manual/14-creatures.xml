@@ -9623,12 +9623,12 @@
                 </topic>
               </item>
               <item>
-                <topic name="elfs">
+                <topic name="elves">
                   <title>
                     Elfos
                   </title>
                   <description>
-                    <list name="elfs-cards-list">
+                    <list name="elves-cards-list">
                       <item>
                         <topic name="elf-rookie-swordsman">
                           <title>
@@ -13417,12 +13417,12 @@
                 </topic>
               </item>
               <item>
-                <topic name="dwarfs">
+                <topic name="dwarves">
                   <title>
                     Anões
                   </title>
                   <description>
-                    <list name="dwarfs-cards-list">
+                    <list name="dwarves-cards-list">
                       <item>
                         <topic name="dwarf-rookie-swordsman">
                           <title>

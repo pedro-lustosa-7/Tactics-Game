@@ -74,6 +74,35 @@ Object.defineProperties( Orc, {
       /// Tamanho
       typeset.size = 'medium';
 
+      // Atribuição de propriedades de 'content.traits'
+      let traits = orc.content.traits;
+
+      /// Inserção de características
+      traits.push(
+        // Adrenalina Feroz
+        {
+          // Nome
+          name: 'savage-adrenaline',
+          // Título
+          title: 'Adrenalina Feroz',
+          // Descrição:
+          description: 'Marcadores de enfurecido de orques são removidos ao fim de turnos transitivos. Em adição, eles ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem em um mesmo combate, sejam oriundos de uma ou várias ações.',
+          // Efeito
+          effect: function () {}
+        },
+        // Disparos Poderosos
+        {
+          // Nome
+          name: 'powerful-shots',
+          // Título
+          title: 'Disparos Poderosos',
+          // Descrição:
+          description: 'O alcance dos ataques "disparar" de fundas e arcos usados por orques aumenta em 1, até R5.',
+          // Efeito
+          effect: function () {}
+        }
+      );
+
       // Atribuição de propriedades de 'content.stats.attributes.current'
       let currentAttributes = orc.content.stats.attributes.current;
 

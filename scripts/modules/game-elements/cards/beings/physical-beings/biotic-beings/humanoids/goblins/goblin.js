@@ -92,14 +92,14 @@ Object.defineProperties( Goblin, {
           // Efeito
           effect: function () {}
         },
-        // Movimentação Matreira
+        // Recuo Matreiro
         {
           // Nome
           name: 'slippery-retreat',
           // Título
           title: 'Recuo Matreiro',
           // Descrição:
-          description: 'A ação "desengajar" de goblines é livre e pode mirar o rol do acionante, para o suspender.',
+          description: 'A ação "desengajar" de goblines é livre, e pode suspender o acionante ao mirar seu rol.',
           // Efeito
           effect: function () {}
         }
