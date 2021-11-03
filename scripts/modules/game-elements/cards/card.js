@@ -283,8 +283,14 @@ Object.defineProperties( Card, {
             section.addChild( section.content );
 
             // Plano de fundo
+
+            /// Confere-lhe um plano de fundo
             section.beginFill( m.data.colors.white );
+
+            /// Corporifica-o
             section.drawRect( 0, 0, cardWidth, section.content.height + 2 );
+
+            /// Encerra preenchimento do plano de fundo
             section.endFill();
 
             // Posicionamento do texto

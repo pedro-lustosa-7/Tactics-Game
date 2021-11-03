@@ -21,13 +21,17 @@ Object.defineProperties( data, {
   // Cores usadas pelos objetos gráficos do jogo
   colors: {
     value: {
-      // Preto
+      // Preto puro
       black: 0x000000, // hsl( 0deg, 0%, 0% )
+      // Semipreto 1
+      semiblack1: 0x333333, // hsl( 0deg, 0%, 20% )
+      // Semipreto 2
+      semiblack2: 0x4d4d4d, // hsl( 0deg, 0%, 30% )
       // Cinza
       gray: 0x808080, // hsl( 0deg, 0%, 50% )
-      // Semibranco
-      semiwhite: 0xe6e6e6, // hsl( 0deg, 0%, 90% )
-      // Branco
+      // Semibranco 1
+      semiwhite1: 0xe6e6e6, // hsl( 0deg, 0%, 90% )
+      // Branco puro
       white: 0xe6e6e6, // hsl( 0deg, 0%, 100% )
       // Vermelho
       red: 0xff0000, // hsl( 0deg, 100%, 50% )

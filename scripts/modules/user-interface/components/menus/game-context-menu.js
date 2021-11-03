@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../modules.js';
+import * as m from '../../../../modules.js';
 
 // Identificadores
 
@@ -36,23 +36,23 @@ export const GameContextMenu = function ( config ) {
 Object.defineProperties( GameContextMenu, {
   // Inicia objeto
   init: {
-    value: function( contextMenu ) {
+    value: function( component ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( contextMenu instanceof GameContextMenu );
+      if( m.app.isInDevelopment ) m.oAssert( component instanceof GameContextMenu );
 
       // Atribuição de propriedades iniciais
 
       /// Nome
-      contextMenu.name = m.GameScreen.current.name + '-context-menu';
+      component.name = m.GameScreen.current.name + '-context-menu';
 
       /// Tela geradora do menu de contexto
-      contextMenu.screen = m.GameScreen.current;
+      component.screen = m.GameScreen.current;
 
       // Opções do menu de contexto
-      contextMenu.options = {};
+      component.options = {};
 
       /// Exibe menu de contexto
-      contextMenu.show = function ( position ) {
+      component.show = function ( position ) {
         // Posiciona menu
 
         /// Horizontalmente
@@ -66,7 +66,7 @@ Object.defineProperties( GameContextMenu, {
       }
 
       /// Oculta menu de contexto
-      contextMenu.hide = function () {
+      component.hide = function () {
         // Não executa função caso menu de contexto já esteja oculto
         if( !this.visible ) return;
 

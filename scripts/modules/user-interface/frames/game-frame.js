@@ -9,7 +9,7 @@ export const GameFrame = function ( config ) {
   GameFrame.init( this );
 
   // Identificadores
-  var [ name, parent, substitute ] = [ config.name, config.parent, config.substitute ],
+  var { name, parent, substitute } = config,
       y = config.y ?? substitute.y ?? 0,
       height = config.height ?? substitute.height;
 
@@ -111,7 +111,7 @@ Object.defineProperties( GameFrame, {
         this.clear();
 
         // Renderiza sua borda
-        this.lineStyle( 1, this.isInFocus ? m.data.colors.green : m.data.colors.semiwhite, 1, 0 );
+        this.lineStyle( 1, this.isInFocus ? m.data.colors.green : m.data.colors.semiwhite1, 1, 0 );
 
         // Confere-lhe um plano de fundo
         this.beginFill( m.data.colors.black );

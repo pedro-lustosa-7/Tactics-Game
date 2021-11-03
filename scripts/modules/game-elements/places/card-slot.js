@@ -98,11 +98,11 @@ Object.defineProperties( CardSlot, {
             this.lineStyle( 1, m.data.colors.red, 1, 1 );
             break;
           case 'ended':
-            this.lineStyle( 1, m.data.colors.semiwhite, 1, 1 );
+            this.lineStyle( 1, m.data.colors.semiwhite1, 1, 1 );
             this.card?.addChild( this.card.body.back );
             break;
           case 'empty':
-            this.lineStyle( 1, m.data.colors.semiwhite, 1, 1 );
+            this.lineStyle( 1, m.data.colors.semiwhite1, 1, 1 );
         }
 
         // Renderização das bordas

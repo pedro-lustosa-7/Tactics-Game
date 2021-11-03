@@ -21,12 +21,15 @@ export { GameScreen } from './modules/user-interface/screens/game-screen.js';
 export { GameLoadingScreen } from './modules/user-interface/screens/loading-screens/game-loading-screen.js';
 export { GameOpeningScreen } from './modules/user-interface/screens/opening-screens/game-opening-screen.js';
 export { GameBoardScreen } from './modules/user-interface/screens/board-screens/game-board-screen.js';
+export { GameDeckBuildingScreen } from './modules/user-interface/screens/deck-building-screens/game-deck-building-screen.js';
 
 //// Molduras
 export { GameFrame } from './modules/user-interface/frames/game-frame.js';
 
-//// Menus
-export { GameContextMenu } from './modules/user-interface/menus/game-context-menu.js';
+//// Componentes
+export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
+export { CardsList } from './modules/user-interface/components/lists/cards-list.js';
+export { GameContextMenu } from './modules/user-interface/components/menus/game-context-menu.js';
 
 /// Elementos do jogo
 

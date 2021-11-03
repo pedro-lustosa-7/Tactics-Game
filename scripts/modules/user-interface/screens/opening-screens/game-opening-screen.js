@@ -110,7 +110,7 @@ Object.defineProperties( GameOpeningScreen, {
             // Título
             caption: 'Montar',
             // Ação ao se clicar
-            action: () => false
+            action: () => m.GameScreen.change( new m.GameDeckBuildingScreen() )
           },
           // Editar
           edit: {

@@ -169,13 +169,13 @@ Object.defineProperties( app, {
             let containerPosition = textContainer.getGlobalPosition();
 
             // Para caso contedor do texto suspenso seja horizontalmente truncado pelo início janela
-            if( containerPosition.x < m.app.pixi.screen.x ) textContainer.x = m.app.pixi.screen.x
+            if( containerPosition.x < app.pixi.screen.x ) textContainer.x = app.pixi.screen.x
 
             // Para caso contedor do texto suspenso seja horizontalmente truncado pelo fim janela
-            else if( containerPosition.x + textContainer.width > m.app.pixi.screen.width ) textContainer.x = m.app.pixi.screen.width - textContainer.width;
+            else if( containerPosition.x + textContainer.width > app.pixi.screen.width ) textContainer.x = app.pixi.screen.width - textContainer.width;
 
             // Para caso contedor do texto suspenso seja verticalmente truncado pelo início janela
-            if( containerPosition.y < m.app.pixi.screen.y ) textContainer.y = elementPosition.y + element.height + marginY;
+            if( containerPosition.y < app.pixi.screen.y ) textContainer.y = elementPosition.y + element.height + marginY;
           }
         }
 
