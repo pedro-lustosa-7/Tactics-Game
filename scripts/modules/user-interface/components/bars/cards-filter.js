@@ -10,7 +10,7 @@ export const CardsFilter = function ( config ) {
 
   // Identificadores
   var { type } = config,
-      { sections: { heading: filterHeading }, sections: { body: filterBody } } = this,
+      { heading: filterHeading, body: filterBody } = this.sections,
       [ headingPaddingX, barHeight ] = [ 6, 40 ];
 
   // Validação
@@ -60,33 +60,14 @@ export const CardsFilter = function ( config ) {
 
       // Posicionamento
       sectionsSelector.position.set( headingText.width + sectionsSelector.width * .5 + sectionsSelectorMarginX, barHeight * .5 + 2 );
+
+      // Interatividade
+      filterHeading.buttonMode = filterHeading.interactive = true;
     }
-
-    // Plano de fundo
-
-    /// Confecção
-    filterHeading.beginFill( m.data.colors.semiblack1 );
-
-    /// Corporificação
-    filterHeading.drawRect( 0, 0, filterHeading.width + headingPaddingX * 2, barHeight );
-
-    /// Encerramento
-    filterHeading.endFill();
   }
 
   //// Corpo
   configBody: {
-    // Plano de fundo
-
-    /// Confecção
-    filterBody.beginFill( m.data.colors.semiblack2 );
-
-    /// Corporificação
-    filterBody.drawRect( 0, 0, m.app.pixi.screen.width - filterHeading.width, barHeight );
-
-    /// Encerramento
-    filterBody.endFill();
-
     switch( type ) {
       case 'command':
         break;
@@ -98,11 +79,11 @@ export const CardsFilter = function ( config ) {
     }
   }
 
+  /// Renderização dos elementos
+  this.draw( filterHeading.width + headingPaddingX * 2, barHeight );
+
   /// Inserção de elementos
   this.addChild( filterHeading, filterBody );
-
-  /// Posicionamento horizontal do corpo
-  filterBody.x = filterHeading.width;
 }
 
 /// Propriedades do construtor
@@ -123,6 +104,44 @@ Object.defineProperties( CardsFilter, {
 
       /// Seções
       component.sections = {};
+
+      /// Renderiza barra do filtro
+      component.draw = function( headingWidth, barHeight ) {
+        // Identificadores
+        var { heading: filterHeading, body: filterBody } = component.sections;
+
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( headingWidth && barHeight );
+
+        // Renderização do cabeçalho
+
+        /// Confecção
+        filterHeading.beginFill( m.data.colors.semiblack1 );
+
+        /// Corporificação
+        filterHeading.drawRect( 0, 0, headingWidth, barHeight );
+
+        /// Encerramento
+        filterHeading.endFill();
+
+        /// Ajusta posição horizontal do seletor de menu, se aplicável
+        if( filterHeading.selector )
+          filterHeading.selector.x = filterHeading.x + filterHeading.width - filterHeading.selector.width * .5 - filterHeading.caption.x;
+
+        // Renderização do corpo
+
+        /// Confecção
+        filterBody.beginFill( m.data.colors.semiblack2 );
+
+        /// Corporificação
+        filterBody.drawRect( 0, 0, m.app.pixi.screen.width - filterHeading.width, barHeight );
+
+        /// Encerramento
+        filterBody.endFill();
+
+        // Posicionamento horizontal do corpo
+        filterBody.x = filterHeading.width;
+      }
 
       // Atribuição de propriedades de 'sections'
       let rootSections = component.sections;
