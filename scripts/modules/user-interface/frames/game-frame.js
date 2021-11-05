@@ -1092,7 +1092,7 @@ Object.defineProperties( GameFrame, {
               text: { value: m.displayTexts.getDuration( cardTypeset.duration ) }
             } ),
             // Varia seção em função da tela
-            m.GameScreen.current instanceof m.GameBoardScreen ?
+            m.GameScreen.current instanceof m.BoardScreen ?
               // Potência
               cardDataSections.potency = buildSingleComponentSection( {
                 caption: m.displayTexts.getStat( 'potency' ) + ':',

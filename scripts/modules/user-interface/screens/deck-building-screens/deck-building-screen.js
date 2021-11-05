@@ -4,9 +4,9 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameDeckBuildingScreen = function ( config ) {
+export const DeckBuildingScreen = function ( config ) {
   // Iniciação de propriedades
-  GameDeckBuildingScreen.init( this );
+  DeckBuildingScreen.init( this );
 
   // Identificadores
   var { cardsFilter, cardsList } = this;
@@ -34,7 +34,7 @@ export const GameDeckBuildingScreen = function ( config ) {
     }
 
     // Revela barra de filtro inicial
-    cardsFilter.bars.creatures.visible = true;
+    cardsFilter.bars.command.visible = true;
   }
 
   /// Configurações do menu das barras com filtro
@@ -80,7 +80,7 @@ export const GameDeckBuildingScreen = function ( config ) {
       menuSection.addListener( 'click', () => cardsFilter.changeBar( filterBar ) );
 
       // Reatualiza renderização da barra de filtros, se aplicável
-      if( filterBar.sections.heading.width != largestFilterBarWidth ) filterBar.draw( largestFilterBarWidth, filterBar.height );
+      if( filterBar.sections.heading.width != largestFilterBarWidth ) filterBar.draw( largestFilterBarWidth );
     }
 
     // Renderização do menu
@@ -103,7 +103,7 @@ export const GameDeckBuildingScreen = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( GameDeckBuildingScreen, {
+Object.defineProperties( DeckBuildingScreen, {
   // Inicia objeto
   init: {
     value: function( deckBuildingScreen ) {
@@ -111,7 +111,7 @@ Object.defineProperties( GameDeckBuildingScreen, {
       m.GameScreen.init( deckBuildingScreen );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( deckBuildingScreen instanceof GameDeckBuildingScreen );
+      if( m.app.isInDevelopment ) m.oAssert( deckBuildingScreen instanceof DeckBuildingScreen );
 
       // Atribuição de propriedades iniciais
 
@@ -217,7 +217,7 @@ Object.defineProperties( GameDeckBuildingScreen, {
 } );
 
 /// Propriedades do protótipo
-GameDeckBuildingScreen.prototype = Object.create( m.GameScreen.prototype, {
+DeckBuildingScreen.prototype = Object.create( m.GameScreen.prototype, {
   // Construtor
-  constructor: { value: GameDeckBuildingScreen }
+  constructor: { value: DeckBuildingScreen }
 } );

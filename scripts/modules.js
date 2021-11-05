@@ -18,10 +18,10 @@ export { events } from './modules/config/events.js';
 
 //// Telas
 export { GameScreen } from './modules/user-interface/screens/game-screen.js';
-export { GameLoadingScreen } from './modules/user-interface/screens/loading-screens/game-loading-screen.js';
-export { GameOpeningScreen } from './modules/user-interface/screens/opening-screens/game-opening-screen.js';
-export { GameBoardScreen } from './modules/user-interface/screens/board-screens/game-board-screen.js';
-export { GameDeckBuildingScreen } from './modules/user-interface/screens/deck-building-screens/game-deck-building-screen.js';
+export { LoadingScreen } from './modules/user-interface/screens/loading-screens/loading-screen.js';
+export { OpeningScreen } from './modules/user-interface/screens/opening-screens/opening-screen.js';
+export { BoardScreen } from './modules/user-interface/screens/board-screens/board-screen.js';
+export { DeckBuildingScreen } from './modules/user-interface/screens/deck-building-screens/deck-building-screen.js';
 
 //// Molduras
 export { GameFrame } from './modules/user-interface/frames/game-frame.js';

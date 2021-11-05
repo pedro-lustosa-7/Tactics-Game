@@ -4,9 +4,9 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameBoardScreen = function () {
+export const BoardScreen = function () {
   // Iniciação de propriedades
-  GameBoardScreen.init( this );
+  BoardScreen.init( this );
 
   // Superconstrutor
   m.GameScreen.call( this );
@@ -196,7 +196,7 @@ export const GameBoardScreen = function () {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GameBoardScreen, {
+Object.defineProperties( BoardScreen, {
   // Iniciação de propriedades
   init: {
     value: function ( boardScreen ) {
@@ -204,7 +204,7 @@ Object.defineProperties( GameBoardScreen, {
       m.GameScreen.init( boardScreen );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( boardScreen instanceof GameBoardScreen );
+      if( m.app.isInDevelopment ) m.oAssert( boardScreen instanceof BoardScreen );
 
       // Atribuição de propriedades iniciais
 
@@ -240,9 +240,9 @@ Object.defineProperties( GameBoardScreen, {
 } );
 
 /// Propriedades do protótipo
-GameBoardScreen.prototype = Object.create( m.GameScreen.prototype, {
+BoardScreen.prototype = Object.create( m.GameScreen.prototype, {
   // Construtor
-  constructor: { value: GameBoardScreen }
+  constructor: { value: BoardScreen }
 } );
 
 // Funções
@@ -578,7 +578,7 @@ function changeLayoutMode( event ) {
   // Alterna modo de layout
   if( event.ctrlKey ) {
     // Alternação do modo de layout
-    m.GameBoardScreen.setLayout( m.app.layoutMode == 1 ? 2 : 1 );
+    BoardScreen.setLayout( m.app.layoutMode == 1 ? 2 : 1 );
 
     // Ajuste do ambientes da partida
     m.GameMatch.current.environments.arrange()

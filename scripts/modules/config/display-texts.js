@@ -176,6 +176,40 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
+  // Para usos
+  getUsage: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'static':
+          return 'Estático';
+        case 'dynamic':
+          return 'Dinâmico';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para raridades
+  getRarity: {
+    value: function ( string, config ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'common':
+          return config?.plural ? 'Comuns' : 'Comum';
+        case 'uncommon':
+          return config?.plural ? 'Incomuns' : 'Incomum';
+        case 'rare':
+          return config?.plural ? 'Raros' : 'Raro';
+        case 'unique':
+          return config?.plural ? 'Únicos' : 'Único';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
   // Para raças
   getRace: {
     value: function ( string, config ) {
@@ -217,59 +251,6 @@ Object.defineProperties( displayTexts, {
           return config?.plural ? 'Demônios' : 'Demônio';
         case 'angel':
           return config?.plural ? 'Anjos' : 'Anjo';
-        default:
-          return defaultFallback;
-      }
-    },
-    enumerable: true
-  },
-  // Para equipagens
-  getEquipage: {
-    value: function ( string, config ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'weapon':
-          return config?.plural ? 'Armas' : 'Arma';
-        case 'garment':
-          return config?.plural ? 'Trajes' : 'Traje';
-        case 'implement':
-          return config?.plural ? 'Apetrechos' : 'Apetrecho';
-        default:
-          return defaultFallback;
-      }
-    },
-    enumerable: true
-  },
-  // Para tamanhos
-  getSize: {
-    value: function ( string ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case null:
-          return 'Nulo';
-        case 'small':
-          return 'Pequeno';
-        case 'medium':
-          return 'Médio';
-        case 'large':
-          return 'Grande';
-        default:
-          return defaultFallback;
-      }
-    },
-    enumerable: true
-  },
-  // Para pesos
-  getWeight: {
-    value: function ( string ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'light':
-          return 'Leve';
-        case 'medium':
-          return 'Médio';
-        case 'heavy':
-          return 'Pesado';
         default:
           return defaultFallback;
       }
@@ -402,6 +383,60 @@ Object.defineProperties( displayTexts, {
     },
     enumerable: true
   },
+  // Para equipagens
+  getEquipage: {
+    value: function ( string, config ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'weapon':
+          return config?.plural ? 'Armas' : 'Arma';
+        case 'garment':
+          return config?.plural ? 'Trajes' : 'Traje';
+        case 'implement':
+          return config?.plural ? 'Apetrechos' : 'Apetrecho';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para tamanhos
+  getSize: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case null:
+        case 'null':
+          return 'Nulo';
+        case 'small':
+          return 'Pequeno';
+        case 'medium':
+          return 'Médio';
+        case 'large':
+          return 'Grande';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
+  // Para pesos
+  getWeight: {
+    value: function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'light':
+          return 'Leve';
+        case 'medium':
+          return 'Médio';
+        case 'heavy':
+          return 'Pesado';
+        default:
+          return defaultFallback;
+      }
+    },
+    enumerable: true
+  },
   // Para categorias de equipamentos
   getEquipmentGrade: {
     value: function ( string, config ) {
@@ -434,40 +469,6 @@ Object.defineProperties( displayTexts, {
           return 'Bimanual';
         case 'multi-handed':
           return 'Multimanual';
-        default:
-          return defaultFallback;
-      }
-    },
-    enumerable: true
-  },
-  // Para usos
-  getUsage: {
-    value: function ( string ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'static':
-          return 'Estático';
-        case 'dynamic':
-          return 'Dinâmico';
-        default:
-          return defaultFallback;
-      }
-    },
-    enumerable: true
-  },
-  // Para raridades
-  getRarity: {
-    value: function ( string, config ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'common':
-          return config?.plural ? 'Comuns' : 'Comum';
-        case 'uncommon':
-          return config?.plural ? 'Incomuns' : 'Incomum';
-        case 'rare':
-          return config?.plural ? 'Raros' : 'Raro';
-        case 'unique':
-          return config?.plural ? 'Únicos' : 'Único';
         default:
           return defaultFallback;
       }

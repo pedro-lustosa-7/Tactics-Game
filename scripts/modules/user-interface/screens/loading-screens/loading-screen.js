@@ -4,9 +4,9 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameLoadingScreen = function () {
+export const LoadingScreen = function () {
   // Iniciação de propriedades
-  GameLoadingScreen.init( this );
+  LoadingScreen.init( this );
 
   // Identificadores
   var { loader, loadingTextContainer, loadingText, loadingProgress, startText } = this;
@@ -48,7 +48,7 @@ export const GameLoadingScreen = function () {
     m.assets.audios.soundEffects[ 'click-next' ].play();
 
     // Mudança da tela
-    m.GameScreen.change( new m.GameOpeningScreen() );
+    m.GameScreen.change( new m.OpeningScreen() );
   } );
 
   //// Para atualizar indicador de progressão do carregamento
@@ -79,7 +79,7 @@ export const GameLoadingScreen = function () {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( GameLoadingScreen, {
+Object.defineProperties( LoadingScreen, {
   // Iniciação de propriedades
   init: {
     value: function ( loadingScreen ) {
@@ -87,7 +87,7 @@ Object.defineProperties( GameLoadingScreen, {
       m.GameScreen.init( loadingScreen );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( loadingScreen instanceof GameLoadingScreen );
+      if( m.app.isInDevelopment ) m.oAssert( loadingScreen instanceof LoadingScreen );
 
       // Atribuição de propriedades iniciais
 
@@ -129,7 +129,7 @@ Object.defineProperties( GameLoadingScreen, {
 } );
 
 /// Propriedades do protótipo
-GameLoadingScreen.prototype = Object.create( m.GameScreen.prototype, {
+LoadingScreen.prototype = Object.create( m.GameScreen.prototype, {
   // Construtor
-  constructor: { value: GameLoadingScreen }
+  constructor: { value: LoadingScreen }
 } );

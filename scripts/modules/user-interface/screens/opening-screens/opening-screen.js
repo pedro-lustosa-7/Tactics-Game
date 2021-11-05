@@ -4,9 +4,9 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameOpeningScreen = function () {
+export const OpeningScreen = function () {
   // Iniciação de propriedades
-  GameOpeningScreen.init( this );
+  OpeningScreen.init( this );
 
   // Identificadores
   var { menu } = this;
@@ -24,7 +24,7 @@ export const GameOpeningScreen = function () {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GameOpeningScreen, {
+Object.defineProperties( OpeningScreen, {
   // Iniciação de propriedades
   init: {
     value: function ( openingScreen ) {
@@ -32,7 +32,7 @@ Object.defineProperties( GameOpeningScreen, {
       m.GameScreen.init( openingScreen );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( openingScreen instanceof GameOpeningScreen );
+      if( m.app.isInDevelopment ) m.oAssert( openingScreen instanceof OpeningScreen );
 
       // Atribuição de propriedades iniciais
 
@@ -96,7 +96,7 @@ Object.defineProperties( GameOpeningScreen, {
         // Título
         caption: 'Jogar',
         // Ação ao se clicar
-        action: () => m.GameScreen.change( new m.GameBoardScreen() )
+        action: () => m.GameScreen.change( new m.BoardScreen() )
       };
 
       /// Baralhos
@@ -110,7 +110,7 @@ Object.defineProperties( GameOpeningScreen, {
             // Título
             caption: 'Montar',
             // Ação ao se clicar
-            action: () => m.GameScreen.change( new m.GameDeckBuildingScreen() )
+            action: () => m.GameScreen.change( new m.DeckBuildingScreen() )
           },
           // Editar
           edit: {
@@ -139,9 +139,9 @@ Object.defineProperties( GameOpeningScreen, {
 } );
 
 /// Propriedades do protótipo
-GameOpeningScreen.prototype = Object.create( m.GameScreen.prototype, {
+OpeningScreen.prototype = Object.create( m.GameScreen.prototype, {
   // Construtor
-  constructor: { value: GameOpeningScreen }
+  constructor: { value: OpeningScreen }
 } );
 
 // Funções

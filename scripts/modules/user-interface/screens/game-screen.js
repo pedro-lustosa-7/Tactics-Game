@@ -115,7 +115,7 @@ Object.defineProperties( GameScreen, {
   begin: {
     value: function () {
       // Define tela inicial
-      var firstScreen = new m.GameLoadingScreen();
+      var firstScreen = new m.LoadingScreen();
 
       // Entra em tela inicial
       return firstScreen.enter();

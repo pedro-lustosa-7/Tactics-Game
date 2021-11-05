@@ -132,12 +132,6 @@ Object.defineProperties( assets.images, {
         demon: 'dummy-icon',
         angel: 'dummy-icon'
       },
-      // De equipagens
-      equipages: {
-        weapon: 'dummy-icon',
-        garment: 'dummy-icon',
-        implement: 'dummy-icon'
-      },
       // De tipos de atuação
       roleTypes: {
         melee: 'dummy-icon',
@@ -150,6 +144,26 @@ Object.defineProperties( assets.images, {
         2: 'dummy-icon',
         3: 'dummy-icon',
         4: 'dummy-icon'
+      },
+      // De equipagens
+      equipages: {
+        weapon: 'dummy-icon',
+        garment: 'dummy-icon',
+        implement: 'dummy-icon'
+      },
+      // De tamanhos
+      sizes: {
+        null: 'dummy-icon',
+        small: 'dummy-icon',
+        medium: 'dummy-icon',
+        large: 'dummy-icon'
+      },
+      // De categorias de equipamentos
+      equipmentsGrade: {
+        normal: 'dummy-icon',
+        masterpiece: 'dummy-icon',
+        magical: 'dummy-icon',
+        artifact: 'dummy-icon'
       },
       // De armas
       weapons: {
@@ -199,6 +213,19 @@ Object.defineProperties( assets.images, {
         powth: 'dummy-icon',
         voth: 'dummy-icon',
         faoth: 'dummy-icon'
+      },
+      // De polaridades
+      polarities: {
+        negative: 'dummy-icon',
+        apolar: 'dummy-icon',
+        positive: 'dummy-icon'
+      },
+      // De durações
+      durations: {
+        immediate: 'dummy-icon',
+        sustained: 'dummy-icon',
+        persistent: 'dummy-icon',
+        permanent: 'dummy-icon'
       },
       // De botões
       buttons: {
