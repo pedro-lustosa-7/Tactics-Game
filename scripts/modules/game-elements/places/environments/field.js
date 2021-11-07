@@ -9,7 +9,7 @@ export const Field = function ( config ) {
   Field.init( this );
 
   // Identificadores
-  var [ name, owners ] = [ config.name, config.owners ];
+  var { name, owners } = config;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( Object.keys( owners ).every( parity => owners[ parity ] instanceof m.Player ) );
@@ -83,6 +83,14 @@ Object.defineProperties( Field, {
   },
   // Espaçamento vertical entre casas
   slotMarginY: {
+    value: 19, enumerable: true
+  },
+  // Largura de grades
+  gridWidth: {
+    value: 38, enumerable: true
+  },
+  // Altura de grades
+  gridHeight: {
     value: 19, enumerable: true
   },
   // Iniciação de propriedades

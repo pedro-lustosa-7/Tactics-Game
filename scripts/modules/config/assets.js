@@ -234,7 +234,8 @@ Object.defineProperties( assets.images, {
       },
       // Miscelânia
       misc: {
-        joins: 'dummy-icon'
+        joins: 'dummy-icon',
+        arrow: 'arrow'
       }
     },
     enumerable: true

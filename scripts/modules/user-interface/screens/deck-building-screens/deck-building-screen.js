@@ -16,9 +16,9 @@ export const DeckBuildingScreen = function ( config ) {
 
   // Configurações pós-superconstrutor
 
-  /// Configurações de barras de filtro
+  /// Configurações das barras de filtro
   configFilterBars: {
-    // Inserção de barras de filtro
+    // Itera por barras de filtro
     for( let barName in cardsFilter.bars ) {
       // Captura barra atual
       let filterBar = cardsFilter.bars[ barName ];
@@ -37,7 +37,7 @@ export const DeckBuildingScreen = function ( config ) {
     cardsFilter.bars.command.visible = true;
   }
 
-  /// Configurações do menu das barras com filtro
+  /// Configurações do menu das barras de filtro
   configFilterMenu: {
     // Identificadores
     let { sectionPaddingX, sectionPaddingY } = cardsFilter.menu,
@@ -48,7 +48,7 @@ export const DeckBuildingScreen = function ( config ) {
 
     // Itera por seções do menu
     for( let i = 0; i < sectionNames.length; i++ ) {
-      // Captura seção atual, e a barra de filtro lhe atinente
+      // Identificadores
       let [ menuSection, filterBar ] = [ cardsFilter.menu.sections[ sectionNames[ i ] ], cardsFilter.bars[ sectionNames[ i ] ] ],
           lastSection = cardsFilter.menu.sections[ sectionNames[ i - 1 ] ];
 
@@ -96,6 +96,36 @@ export const DeckBuildingScreen = function ( config ) {
     cardsFilter.menu.position.set( 0, cardsFilter.bars.command.height );
   }
 
+  /// Configurações da lista de cartas
+  configCardsList: {
+    // // Identificadores
+    // let listSections = cardsList.sections,
+    //     { previousArrow, nextArrow } = cardsList.navigation;
+    //
+    // // Adiciona componentes à tela
+    // this.addChild( listSections.command, previousArrow, nextArrow );
+    //
+    // // Configura setas
+    // for( let arrow of [ previousArrow, nextArrow ] ) {
+    //   // Tamanho
+    //   arrow.scale.set( .4 );
+    //
+    //   // Âncoras
+    //   arrow.anchor.set( .5 );
+    //
+    //   // Interatividade
+    //   arrow.buttonMode = arrow.interactive = true;
+    // }
+    //
+    // // Rotaciona seta de navegação posterior
+    // nextArrow.angle = 180;
+    //
+    // // Posicionamentos
+    //
+    // /// Vertical da lista de cartas de comandantes
+    // listSections.command.y = ( m.app.pixi.screen.height - cardsFilter.bars.command.height - listSections.command.height -  ) / 2;
+  }
+
   /// Depuração
   window.deckBuildingScreen = this;
   window.cardsFilter = this.cardsFilter;
@@ -122,7 +152,10 @@ Object.defineProperties( DeckBuildingScreen, {
       deckBuildingScreen.cardsFilter = {};
 
       /// Lista de cartas
-      deckBuildingScreen.cardsList = new m.CardsList();
+      deckBuildingScreen.cardsList = {};
+
+      /// Contedor de informações
+      deckBuildingScreen.infoContainer = new PIXI.Container();
 
       // Propriedades de 'cardsFilter'
       let cardsFilter = deckBuildingScreen.cardsFilter;
@@ -212,6 +245,72 @@ Object.defineProperties( DeckBuildingScreen, {
 
       /// Magias
       filterMenuSections.magics = cardsFilterMenu.addChild( new PIXI.Container() );
+
+      // Propriedades de 'cardsList'
+      let cardsList = deckBuildingScreen.cardsList;
+
+      /// Seções
+      cardsList.sections = {};
+
+      /// Navegação
+      cardsList.navigation = {};
+
+      // Propriedades de 'cardsList.sections'
+      let cardsListSections = cardsList.sections;
+
+      /// Comando
+      cardsListSections.command = new m.CardsList( { type: 'command' } );
+
+      /// Criaturas
+      cardsListSections.creatures = null;
+
+      /// Equipamentos
+      cardsListSections.equipments = null;
+
+      /// Magias
+      cardsListSections.magics = null;
+
+      // Propriedades de 'cardsList.navigation'
+      let listNavigation = cardsList.navigation;
+
+      /// Seta para navegação anterior
+      listNavigation.previousArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] );
+
+      /// Seta para navegação posterior
+      listNavigation.nextArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] );
+
+      // Propriedades de 'infoContainer'
+      let infoContainer = deckBuildingScreen.infoContainer;
+
+      /// Seções
+      infoContainer.sections = {};
+
+      // Propriedades de 'infoContainer.sections'
+      let infoContainerSections = infoContainer.sections;
+
+      /// Moldura esquerda
+      infoContainerSections.leftFrame = new m.GameFrame( {
+        name: 'frame-1',
+        parent: infoContainer,
+        height: 359,
+        y: m.app.pixi.screen.height - 359
+      } );
+
+      /// Moldura central
+      infoContainerSections.middleFrame = new m.GameFrame( {
+        name: 'frame-2',
+        parent: infoContainer,
+        height: 359,
+        y: m.app.pixi.screen.height - 359
+      } );
+
+      /// Moldura direita
+      infoContainerSections.rightFrame = new m.GameFrame( {
+        name: 'frame-3',
+        parent: infoContainer,
+        height: 359,
+        y: m.app.pixi.screen.height - 359
+      } );
     }
   }
 } );

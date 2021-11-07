@@ -9,7 +9,7 @@ export const CardSlot = function ( config ) {
   CardSlot.init( this );
 
   // Identificadores
-  var [ name, owner, environment = m.Field, style ] = [ config.name, config.owner, config.environment, config.style ];
+  var { name, owner, environment = m.Field, style } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {

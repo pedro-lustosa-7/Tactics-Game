@@ -33,7 +33,7 @@ export const CardsFilter = function ( config ) {
         headingText = new PIXI.BitmapText( headingCaption, {
           fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22
         } ),
-        sectionsSelector = type == 'command' ? null : new PIXI.Sprite( PIXI.utils.TextureCache[ 'arrow-1' ] ),
+        sectionsSelector = type == 'command' ? null : new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ),
         sectionsSelectorMarginX = 12;
 
     // Texto
@@ -244,7 +244,7 @@ Object.defineProperties( CardsFilter, {
         // Configura filtro de cor
 
         /// Nomeação do filtro
-        colorFilter.name = 'isActiveFilter';
+        colorFilter.name = 'activeFilter';
 
         /// Aplicação de escala de cinza
         colorFilter.greyscale( .5 );
@@ -259,7 +259,7 @@ Object.defineProperties( CardsFilter, {
       /// Desativa filtro passado
       body.inactivateFilter = function ( targetFilter ) {
         // Identificadores
-        var isActiveFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'isActiveFilter' );
+        var activeFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'activeFilter' );
 
         // Validação
         if( m.app.isInDevelopment ) {
@@ -271,7 +271,7 @@ Object.defineProperties( CardsFilter, {
         m.assets.audios.soundEffects[ 'click-previous' ].play();
 
         // Remove filtro de atividade
-        if( isActiveFilterIndex != -1 ) targetFilter.filters.splice( isActiveFilterIndex, 1 );
+        if( activeFilterIndex != -1 ) targetFilter.filters.splice( activeFilterIndex, 1 );
 
         // Indica que filtro está inativo
         return targetFilter.isActive = false;

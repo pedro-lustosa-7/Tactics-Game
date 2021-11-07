@@ -9,7 +9,7 @@ export const Table = function ( config ) {
   Table.init( this );
 
   // Identificadores
-  var [ name, pool ] = [ config.name, config.pool ];
+  var { name, pool } = config;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( pool instanceof m.Pool );

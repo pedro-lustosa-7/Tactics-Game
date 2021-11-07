@@ -9,7 +9,7 @@ export const CardGrid = function ( config ) {
   CardGrid.init( this );
 
   // Identificadores
-  var [ name, owner, environment ] = [ config.name, config.owner, config.environment ];
+  var { name, owner, environment } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {

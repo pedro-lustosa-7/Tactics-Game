@@ -16,20 +16,20 @@ export { events } from './modules/config/events.js';
 
 /// Interface do usuário
 
+//// Componentes
+export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
+export { CardsList } from './modules/user-interface/components/lists/cards-list.js';
+export { GameContextMenu } from './modules/user-interface/components/menus/game-context-menu.js';
+
+//// Molduras
+export { GameFrame } from './modules/user-interface/frames/game-frame.js';
+
 //// Telas
 export { GameScreen } from './modules/user-interface/screens/game-screen.js';
 export { LoadingScreen } from './modules/user-interface/screens/loading-screens/loading-screen.js';
 export { OpeningScreen } from './modules/user-interface/screens/opening-screens/opening-screen.js';
 export { BoardScreen } from './modules/user-interface/screens/board-screens/board-screen.js';
 export { DeckBuildingScreen } from './modules/user-interface/screens/deck-building-screens/deck-building-screen.js';
-
-//// Molduras
-export { GameFrame } from './modules/user-interface/frames/game-frame.js';
-
-//// Componentes
-export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
-export { CardsList } from './modules/user-interface/components/lists/cards-list.js';
-export { GameContextMenu } from './modules/user-interface/components/menus/game-context-menu.js';
 
 /// Elementos do jogo
 

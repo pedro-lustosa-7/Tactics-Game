@@ -9,7 +9,7 @@ export const Pool = function ( config ) {
   Pool.init( this );
 
   // Identificadores
-  var [ name, owner ] = [ config.name, config.owner ];
+  var { name, owner } = config;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( owner instanceof m.Player );

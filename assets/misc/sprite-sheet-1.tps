@@ -212,7 +212,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/arrows/arrow-1.png</key>
+            <key type="filename">../images/source/icons/misc/arrow.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -231,7 +231,7 @@
         <key>fileList</key>
         <array>
             <filename>../images/source/backgrounds/opening-background.jpg</filename>
-            <filename>../images/source/icons/arrows/arrow-1.png</filename>
+            <filename>../images/source/icons/misc/arrow.png</filename>
             <filename>../images/source/backgrounds/the-field.jpg</filename>
             <filename>../images/source/backgrounds/the-pool.jpg</filename>
         </array>
