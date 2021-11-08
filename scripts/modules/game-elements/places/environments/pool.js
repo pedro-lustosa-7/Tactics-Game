@@ -55,147 +55,140 @@ export const Pool = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Pool, {
-  // Nome
-  name: {
-    value: 'pool', enumerable: true
-  },
+defineProperties: {
   // Preenchimento vertical
-  paddingY: {
-    value: 20, enumerable: true
-  },
+  Pool.paddingY = 20;
+
   // Iniciação de propriedades
-  init: {
-    value: function ( pool ) {
-      // Chama 'init' ascendente
-      m.Environment.init( pool );
+  Pool.init = function ( pool ) {
+    // Chama 'init' ascendente
+    m.Environment.init( pool );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( pool instanceof Pool );
+
+    // Atribuição de propriedades iniciais
+
+    /// Dono
+    pool.owner = undefined;
+
+    /// Paridade
+    pool.parity = '';
+
+    /// Plano de fundo
+    pool.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-pool' ] );
+
+    /// Banca
+    pool.table = undefined;
+
+    /// Reserva
+    pool.reserve = undefined;
+
+    /// Coloca carta em seu ambiente
+    pool.put = function ( card ) {
+      // Identificadores
+      var formerSlot = card.slot,
+          environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( pool instanceof Pool );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( card instanceof m.Card );
+        m.oAssert( card.deck );
+        m.oAssert( this.owner == card.deck.owner );
+      }
 
-      // Atribuição de propriedades iniciais
+      // Colocação da carta
+      for( let slot of environment.grid.slots ) {
+        // Encontra casa vazia, ou uma a que carta pertence
+        if( slot.card && slot.card != card ) continue;
 
-      /// Dono
-      pool.owner = undefined;
+        // Retira carta do ambiente em que estiver, se aplicável
+        if( !m.GameMatch.current.environments.field.remove( card ) ) this.remove( card, true );
 
-      /// Paridade
-      pool.parity = '';
+        // Adapta o tamanho da carta para o da casa
+        card.toSize( 'poolSlot' );
 
-      /// Plano de fundo
-      pool.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-pool' ] );
+        // Captura relação entre carta e sua nova casa
+        [ card.slot, slot.card ] = [ slot, card ];
 
-      /// Banca
-      pool.table = undefined;
+        // Adiciona carta à lista de cartas em sua grade
+        environment.grid.cards.push( card );
 
-      /// Reserva
-      pool.reserve = undefined;
+        // Se ambiente for a reserva, altera estilo de casa para indicar que está ocupada
+        if( environment instanceof m.Reserve ) slot.toStyle( 'withdrawn' );
 
-      /// Coloca carta em seu ambiente
-      pool.put = function ( card ) {
-        // Identificadores
-        var formerSlot = card.slot,
-            environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
+        // Inseri carta na casa
+        slot.addChild( card );
 
-        // Validação
-        if( m.app.isInDevelopment ) {
-          m.oAssert( card instanceof m.Card );
-          m.oAssert( card.deck );
-          m.oAssert( this.owner == card.deck.owner );
-        }
-
-        // Colocação da carta
-        for( let slot of environment.grid.slots ) {
-          // Encontra casa vazia, ou uma a que carta pertence
-          if( slot.card && slot.card != card ) continue;
-
-          // Retira carta do ambiente em que estiver, se aplicável
-          if( !m.GameMatch.current.environments.field.remove( card ) ) this.remove( card, true );
-
-          // Adapta o tamanho da carta para o da casa
-          card.toSize( 'poolSlot' );
-
-          // Captura relação entre carta e sua nova casa
-          [ card.slot, slot.card ] = [ slot, card ];
-
-          // Adiciona carta à lista de cartas em sua grade
-          environment.grid.cards.push( card );
-
-          // Se ambiente for a reserva, altera estilo de casa para indicar que está ocupada
-          if( environment instanceof m.Reserve ) slot.toStyle( 'withdrawn' );
-
-          // Inseri carta na casa
-          slot.addChild( card );
-
-          // Retorna carta
-          return card;
-        }
-
-        // Indica que carta não pôde ser colocada no ambiente
-        return false;
-      };
-
-      /// Remove carta de seu ambiente
-      pool.remove = function ( card, resetSlot = false ) {
-        // Identificadores
-        var cardEnvironment = card.getParentPlace( m.Environment ),
-            poolGridCards = [ m.Table, m.Reserve ].some( environment => cardEnvironment instanceof environment ) ? cardEnvironment.grid.cards : null;
-
-        // Validação
-        if( m.app.isInDevelopment ) {
-          m.oAssert( card instanceof m.Card );
-          m.oAssert( card.deck );
-          m.oAssert( this.owner == card.deck.owner );
-        }
-
-        // Não executa função caso carta não esteja em sua grade
-        if( !poolGridCards ) return false;
-
-        // Retira carta da casa
-        card.slot.removeChild( card );
-
-        // Retira carta da lista de cartas em sua grade
-        poolGridCards.splice( poolGridCards.indexOf( card ), 1 );
-
-        // Altera estilo de casa para indicar que está vazia
-        card.slot.toStyle( 'empty' );
-
-        // Remove relação de casa com carta, se aplicável
-        if( resetSlot ) card.slot.card = null;
-
-        // Remove relação de carta com casa
-        card.slot = null;
-
-        // Retorna carta retirada
+        // Retorna carta
         return card;
-      };
+      }
 
-      /// Remove e alheia todas as cartas em ambientes do rol
-      pool.clear = function ( ...environmentsName ) {
-        // Identificadores
-        var [ environmentsName, removedCards ] = [ environmentsName.length ? environmentsName : [ 'table', 'reserve' ], [] ];
+      // Indica que carta não pôde ser colocada no ambiente
+      return false;
+    };
 
-        // Validação
-        if( m.app.isInDevelopment ) environmentsName.every( name => name in this );
+    /// Remove carta de seu ambiente
+    pool.remove = function ( card, resetSlot = false ) {
+      // Identificadores
+      var cardEnvironment = card.getParentPlace( m.Environment ),
+          poolGridCards = [ m.Table, m.Reserve ].some( environment => cardEnvironment instanceof environment ) ? cardEnvironment.grid.cards : null;
 
-        // Limpeza dos ambientes
-        for( let name of environmentsName ) {
-          let environment = this[ name ];
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( card instanceof m.Card );
+        m.oAssert( card.deck );
+        m.oAssert( this.owner == card.deck.owner );
+      }
 
-          for( let slot of environment.grid.slots ) {
-            // Filtra apenas casas relacionadas a uma carta
-            if( !slot.card ) continue;
+      // Não executa função caso carta não esteja em sua grade
+      if( !poolGridCards ) return false;
 
-            // Alheia carta e a adiciona à lista de cartas removidas
-            removedCards.push( slot.card.activity == 'unlinked' ? this.remove( slot.card, true ) : slot.card.unlink() );
-          }
+      // Retira carta da casa
+      card.slot.removeChild( card );
+
+      // Retira carta da lista de cartas em sua grade
+      poolGridCards.splice( poolGridCards.indexOf( card ), 1 );
+
+      // Altera estilo de casa para indicar que está vazia
+      card.slot.toStyle( 'empty' );
+
+      // Remove relação de casa com carta, se aplicável
+      if( resetSlot ) card.slot.card = null;
+
+      // Remove relação de carta com casa
+      card.slot = null;
+
+      // Retorna carta retirada
+      return card;
+    };
+
+    /// Remove e alheia todas as cartas em ambientes do rol
+    pool.clear = function ( ...environmentsName ) {
+      // Identificadores
+      var [ environmentsName, removedCards ] = [ environmentsName.length ? environmentsName : [ 'table', 'reserve' ], [] ];
+
+      // Validação
+      if( m.app.isInDevelopment ) environmentsName.every( name => name in this );
+
+      // Limpeza dos ambientes
+      for( let name of environmentsName ) {
+        let environment = this[ name ];
+
+        for( let slot of environment.grid.slots ) {
+          // Filtra apenas casas relacionadas a uma carta
+          if( !slot.card ) continue;
+
+          // Alheia carta e a adiciona à lista de cartas removidas
+          removedCards.push( slot.card.activity == 'unlinked' ? this.remove( slot.card, true ) : slot.card.unlink() );
         }
+      }
 
-        // Retorna cartas removidas
-        return removedCards.filter( card => card );
-      };
-    }
+      // Retorna cartas removidas
+      return removedCards.filter( card => card );
+    };
   }
-} );
+}
 
 /// Propriedades do protótipo
 Pool.prototype = Object.create( m.Environment.prototype, {

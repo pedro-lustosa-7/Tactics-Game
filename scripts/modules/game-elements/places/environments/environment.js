@@ -10,20 +10,18 @@ export const Environment = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Environment, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( environment ) {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( environment instanceof Environment );
+  Environment.init = function ( environment ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( environment instanceof Environment );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      environment.name = '';
-    }
+    /// Nome
+    environment.name = '';
   }
-} );
+}
 
 /// Propriedades do protótipo
 Environment.prototype = Object.create( PIXI.Container.prototype, {

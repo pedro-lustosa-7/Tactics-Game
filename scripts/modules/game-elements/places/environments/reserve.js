@@ -28,68 +28,64 @@ export const Reserve = function ( config ) {
   /// Grade
 
   //// Geração
-  var grid = this.grid = new m.CardGrid( { owner: this.owner, environment: Reserve } );
+  var grid = this.grid = new m.CardGrid( { owner: this.owner, environment: this } );
 
   //// Inclusão na reserva
   this.addChild( grid );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Reserve, {
-  // Nome
-  name: {
-    value: 'reserve', enumerable: true
-  },
+defineProperties: {
   // Letra identificadora
-  charId: {
-    value: 'R', enumerable: true
-  },
-  // Quantidade de fileiras
-  rowsAmount: {
-    value: 2, enumerable: true
-  },
-  // Quantidade de colunas
-  columnsAmount: {
-    value: 5, enumerable: true
-  },
+  Reserve.charId = 'R';
+
   // Largura de casas
-  slotWidth: {
-    value: m.Card.sizes.poolSlot.width, enumerable: true
-  },
+  Reserve.slotWidth = m.Card.sizes.poolSlot.width;
+
   // Altura de casas
-  slotHeight: {
-    value: m.Card.sizes.poolSlot.height, enumerable: true
-  },
+  Reserve.slotHeight = m.Card.sizes.poolSlot.height;
+
+  // Espessura de bordas de casas
+  Reserve.slotBorderSize = 1;
+
   // Espaçamento horizontal entre casas
-  slotMarginX: {
-    value: 42.5, enumerable: true
-  },
+  Reserve.slotMarginX = 42.5;
+
   // Espaçamento vertical entre casas
-  slotMarginY: {
-    value: 12.75, enumerable: true
-  },
+  Reserve.slotMarginY = 12.75;
+
+  // Quantidade de fileiras de grades
+  Reserve.gridRowsAmount = 2;
+
+  // Quantidade de colunas de grades
+  Reserve.gridColumnsAmount = 5;
+
+  // Largura de grades
+  Reserve.gridWidth = ( Reserve.slotWidth + Reserve.slotMarginX ) * Reserve.gridColumnsAmount - Reserve.slotMarginX + Reserve.slotBorderSize * 2;
+
+  // Altura de grades
+  Reserve.gridHeight = ( Reserve.slotHeight + Reserve.slotMarginY ) * Reserve.gridRowsAmount - Reserve.slotMarginY + Reserve.slotBorderSize * 2;
+
   // Iniciação de propriedades
-  init: {
-    value: function ( reserve ) {
-      // Chama 'init' ascendente
-      m.Environment.init( reserve );
+  Reserve.init = function ( reserve ) {
+    // Chama 'init' ascendente
+    m.Environment.init( reserve );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( reserve instanceof Reserve );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( reserve instanceof Reserve );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Dono
-      reserve.owner = undefined;
+    /// Dono
+    reserve.owner = undefined;
 
-      /// Paridade
-      reserve.parity = '';
+    /// Paridade
+    reserve.parity = '';
 
-      /// Grade
-      reserve.grid = undefined;
-    }
+    /// Grade
+    reserve.grid = undefined;
   }
-} );
+}
 
 /// Propriedades do protótipo
 Reserve.prototype = Object.create( m.Environment.prototype, {

@@ -79,54 +79,52 @@ export const LoadingScreen = function () {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( LoadingScreen, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( loadingScreen ) {
-      // Chama 'init' ascendente
-      m.GameScreen.init( loadingScreen );
+  LoadingScreen.init = function ( loadingScreen ) {
+    // Chama 'init' ascendente
+    m.GameScreen.init( loadingScreen );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( loadingScreen instanceof LoadingScreen );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( loadingScreen instanceof LoadingScreen );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      loadingScreen.name = 'loading-screen';
+    /// Nome
+    loadingScreen.name = 'loading-screen';
 
-      /// Carregador de ativos
-      loadingScreen.loader = new PIXI.Loader();
+    /// Carregador de ativos
+    loadingScreen.loader = new PIXI.Loader();
 
-      /// Contedor do texto de carregamento
-      loadingScreen.loadingTextContainer = new PIXI.Container();
+    /// Contedor do texto de carregamento
+    loadingScreen.loadingTextContainer = new PIXI.Container();
 
-      /// Texto de carregamento
-      ( function () {
-        // Estilo de texto
-        var loadingTextStyle = new PIXI.TextStyle( {
-              fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 22, padding: m.assets.fonts.padding, fill: 'white'
-            } );
+    /// Texto de carregamento
+    ( function () {
+      // Estilo de texto
+      var loadingTextStyle = new PIXI.TextStyle( {
+            fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 22, padding: m.assets.fonts.padding, fill: 'white'
+          } );
 
-        // Definição do texto de carregamento
-        loadingScreen.loadingText = new PIXI.Text( 'Carregando...', loadingTextStyle );
+      // Definição do texto de carregamento
+      loadingScreen.loadingText = new PIXI.Text( 'Carregando...', loadingTextStyle );
 
-        // Definição do texto de progresso
-        loadingScreen.loadingProgress = new PIXI.Text( '0%', loadingTextStyle );
-      } )();
+      // Definição do texto de progresso
+      loadingScreen.loadingProgress = new PIXI.Text( '0%', loadingTextStyle );
+    } )();
 
-      /// Texto de iniciar
-      loadingScreen.startText = ( function () {
-        // Estilo de texto
-        var startTextStyle = new PIXI.TextStyle( {
-              fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 26, padding: m.assets.fonts.padding, fill: 'white', fontVariant: 'small-caps'
-            } );
+    /// Texto de iniciar
+    loadingScreen.startText = ( function () {
+      // Estilo de texto
+      var startTextStyle = new PIXI.TextStyle( {
+            fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 26, padding: m.assets.fonts.padding, fill: 'white', fontVariant: 'small-caps'
+          } );
 
-        // Retorna texto de iniciar
-        return new PIXI.Text( 'Iniciar', startTextStyle );
-      } )();
-    }
+      // Retorna texto de iniciar
+      return new PIXI.Text( 'Iniciar', startTextStyle );
+    } )();
   }
-} );
+}
 
 /// Propriedades do protótipo
 LoadingScreen.prototype = Object.create( m.GameScreen.prototype, {

@@ -9,11 +9,12 @@ export const CardSlot = function ( config ) {
   CardSlot.init( this );
 
   // Identificadores
-  var { name, owner, environment = m.Field, style } = config;
+  var { name, environment, owner, style } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( name );
+    m.oAssert( [ m.Field, m.Table, m.Reserve ].some( constructor => environment instanceof constructor ) );
     m.oAssert( owner instanceof m.Player );
   }
 
@@ -22,14 +23,14 @@ export const CardSlot = function ( config ) {
 
   // Atribuição de propriedades pós-superconstrutor
 
-  /// Nome, dono
-  for( let configName of [ 'name', 'owner' ] ) this[ configName ] = config[ configName ];
+  /// Nome, ambiente, dono
+  for( let configName of [ 'name', 'environment', 'owner' ] ) this[ configName ] = config[ configName ];
 
   /// Paridade
   this.parity = owner.parity;
 
   /// Medidas
-  [ this.width, this.height ] = [ environment.slotWidth, environment.slotHeight ];
+  [ this.width, this.height ] = [ environment.constructor.slotWidth, environment.constructor.slotHeight ];
 
   // Configurações da casa
 
@@ -45,114 +46,116 @@ export const CardSlot = function ( config ) {
   style ? this.toStyle( style ) : this.hide();
 
   /// Vinculatividade
-  if( environment == m.Field ) Object.oAssign( this, m.attachable.call( this ) );
+  if( environment instanceof m.Field ) Object.oAssign( this, m.attachable.call( this ) );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( CardSlot, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( slot ) {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( slot instanceof CardSlot );
+  CardSlot.init = function ( slot ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( slot instanceof CardSlot );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      slot.name = '';
+    /// Nome
+    slot.name = '';
 
-      /// Dono
-      slot.owner = null;
+    /// Ambiente
+    slot.environment = null;
 
-      /// Paridade
-      slot.parity = '';
+    /// Dono
+    slot.owner = null;
 
-      /// Plano de fundo
-      slot.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] );
+    /// Paridade
+    slot.parity = '';
 
-      /// Muda aparência da casa para que marque a atividade de sua carta
-      slot.toStyle = function ( style ) {
-        // Validação
-        if( m.app.isInDevelopment ) m.oAssert( [ 'inUse', 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style ) );
+    /// Plano de fundo
+    slot.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] );
 
-        // Remoção de elementos
-
-        /// Verso da carta de casa
-        this.card?.removeChild( this.card.body.back );
-
-        /// Bordas da casa
-        this.clear();
-
-        // Redefinição das bordas da casa e da face visível de sua carta
-        switch( style ) {
-          case 'inUse':
-            this.lineStyle( 1, m.data.colors.green, 1, 1 );
-            break;
-          case 'active':
-            this.lineStyle( 1, m.data.colors.blue, 1, 1 );
-            break;
-          case 'suspended':
-            this.lineStyle( 1, m.data.colors.yellow, 1, 1 );
-            break;
-          case 'withdrawn':
-            this.lineStyle( 1, m.data.colors.red, 1, 1 );
-            break;
-          case 'ended':
-            this.lineStyle( 1, m.data.colors.semiwhite1, 1, 1 );
-            this.card?.addChild( this.card.body.back );
-            break;
-          case 'empty':
-            this.lineStyle( 1, m.data.colors.semiwhite1, 1, 1 );
-        }
-
-        // Renderização das bordas
-        this.drawRect( 0, 0, this.width, this.height );
-
-        // Revelação do plano de fundo
-        this.background.visible = true;
-
-        // Retorna casa
-        return this;
-      }
-
-      /// Deixa casa sem aparência
-      slot.hide = function () {
-        // Remoção das bordas
-        this.clear();
-
-        // Ocultamento do plano de fundo
-        this.background.visible = false;
-
-        // Retorna casa
-        return this;
-      }
-    }
-  },
-  // Atualiza aparência de casa da carta
-  updateSlotStyle: {
-    value: function ( eventData ) {
+    /// Muda aparência da casa para que marque a atividade de sua carta
+    slot.toStyle = function ( style ) {
       // Identificadores
-      var { eventTarget, eventCategory, eventType } = eventData;
+      var borderSize = this.environment.constructor.slotBorderSize;
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( eventTarget instanceof m.Card );
-        m.oAssert( eventTarget.activity == 'unlinked' || eventTarget.slot instanceof m.CardSlot );
-        m.oAssert( [ 'card-activity', 'card-use' ].some( category => eventCategory == category ) );
+      if( m.app.isInDevelopment ) m.oAssert( [ 'inUse', 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style ) );
+
+      // Remoção de elementos
+
+      /// Verso da carta de casa
+      this.card?.removeChild( this.card.body.back );
+
+      /// Bordas da casa
+      this.clear();
+
+      // Redefinição das bordas da casa e da face visível de sua carta
+      switch( style ) {
+        case 'inUse':
+          this.lineStyle( borderSize, m.data.colors.green, 1, 1 );
+          break;
+        case 'active':
+          this.lineStyle( borderSize, m.data.colors.blue, 1, 1 );
+          break;
+        case 'suspended':
+          this.lineStyle( borderSize, m.data.colors.yellow, 1, 1 );
+          break;
+        case 'withdrawn':
+          this.lineStyle( borderSize, m.data.colors.red, 1, 1 );
+          break;
+        case 'ended':
+          this.lineStyle( borderSize, m.data.colors.semiwhite1, 1, 1 );
+          this.card?.addChild( this.card.body.back );
+          break;
+        case 'empty':
+          this.lineStyle( borderSize, m.data.colors.semiwhite1, 1, 1 );
       }
 
-      // Filtra cartas alheias
-      if( eventTarget.activity == 'unlinked' ) return;
+      // Renderização das bordas
+      this.drawRect( 0, 0, this.width, this.height );
 
-      // Filtra entes ativos, visto que a aparência de suas casas já é definida na função de ocupação de casas do campo
-      if( eventTarget instanceof m.Being && eventTarget.activity == 'active' ) return;
+      // Revelação do plano de fundo
+      this.background.visible = true;
 
-      // Delega mudança de estilo para casa em que carta está e segundo evento gerado
-      return eventTarget.slot.toStyle( eventType == 'use-in' ? 'inUse' : eventTarget.activity );
-    },
-    enumerable: true
+      // Retorna casa
+      return this;
+    }
+
+    /// Deixa casa sem aparência
+    slot.hide = function () {
+      // Remoção das bordas
+      this.clear();
+
+      // Ocultamento do plano de fundo
+      this.background.visible = false;
+
+      // Retorna casa
+      return this;
+    }
   }
-} );
+
+  // Atualiza aparência de casa da carta
+  CardSlot.updateSlotStyle = function ( eventData ) {
+    // Identificadores
+    var { eventTarget, eventCategory, eventType } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( eventTarget instanceof m.Card );
+      m.oAssert( eventTarget.activity == 'unlinked' || eventTarget.slot instanceof m.CardSlot );
+      m.oAssert( [ 'card-activity', 'card-use' ].some( category => eventCategory == category ) );
+    }
+
+    // Filtra cartas alheias
+    if( eventTarget.activity == 'unlinked' ) return;
+
+    // Filtra entes ativos, visto que a aparência de suas casas já é definida na função de ocupação de casas do campo
+    if( eventTarget instanceof m.Being && eventTarget.activity == 'active' ) return;
+
+    // Delega mudança de estilo para casa em que carta está e segundo evento gerado
+    return eventTarget.slot.toStyle( eventType == 'use-in' ? 'inUse' : eventTarget.activity );
+  }
+}
 
 /// Propriedades do protótipo
 CardSlot.prototype = Object.create( PIXI.Graphics.prototype, {

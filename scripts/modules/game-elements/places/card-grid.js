@@ -9,12 +9,15 @@ export const CardGrid = function ( config ) {
   CardGrid.init( this );
 
   // Identificadores
-  var { name, owner, environment } = config;
+  var { name, owner, environment } = config,
+      [ rowsAmount, columnsAmount ] = [ environment.constructor.gridRowsAmount, environment.constructor.gridColumnsAmount ],
+      [ gridRows, gridColumns ] = [ {}, {} ];
+
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( owner instanceof m.Player );
-    m.oAssert( [ m.Field, m.Table, m.Reserve ].includes( environment ) );
+    m.oAssert( [ m.Field, m.Table, m.Reserve ].some( constructor => environment instanceof constructor ) );
   }
 
   // Superconstrutor
@@ -23,9 +26,7 @@ export const CardGrid = function ( config ) {
   // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
-  if( name ) this.name = name
-  else if( environment == m.Field ) this.name = `${ environment.name }-${ owner.parity }-grid`
-  else this.name = `${ owner.parity }-${ environment.name }-grid`;
+  this.name = name ?? ( environment instanceof m.Field ? `${ environment.name }-${ owner.parity }-grid` : `${ environment.name }-grid` );
 
   /// Dono
   this.owner = owner;
@@ -35,23 +36,18 @@ export const CardGrid = function ( config ) {
 
   /// Fileiras
 
-  //// Definição do nome de fileiras
-  var [ rowsAmount, gridRows ] = [ environment.rowsAmount, {} ];
-  if( environment == m.Field ) rowsAmount /= 2;
-
+  //// Definição do nome
   for( let row = 65; row <= 64 + rowsAmount; row++ ) gridRows[ String.fromCharCode( row ) ] = [];
 
-  //// Atribuição do nome de fileiras
+  //// Atribuição do nome
   this.rows = gridRows;
 
   /// Colunas
 
-  //// Definição do nome de colunas
-  var [ columnsAmount, gridColumns ] = [ environment.columnsAmount, {} ];
-
+  //// Definição do nome
   for( let column = 1; column <= columnsAmount; column++ ) gridColumns[ column ] = [];
 
-  //// Atribuição do nome de colunas
+  //// Atribuição do nome
   this.columns = gridColumns;
 
   /// Casas
@@ -59,11 +55,11 @@ export const CardGrid = function ( config ) {
     ( function() {
       // Configurações padrão
       var slotsArray = [],
-          namePrefix = environment.charId + ( this.parity == 'odd' ? '1' : '2' ),
+          namePrefix = environment.constructor.charId + ( this.parity == 'odd' ? '1' : '2' ),
           [ fromCharCode, toNextCharCode ] = [ 65, (char) => ++char ];
 
       // Ajusta configurações para que casas da grade continuem sendo distribuídas de cima para baixo caso condicional seja atendida
-      if( environment == m.Field && this.parity == 'odd' ) [ fromCharCode, toNextCharCode ] = [ 64 + rowsAmount, (char) => --char ];
+      if( environment instanceof m.Field && this.parity == 'odd' ) [ fromCharCode, toNextCharCode ] = [ 64 + rowsAmount, (char) => --char ];
 
       // Criação e inserção das casas
       for( let row = 1, charCode = fromCharCode; row <= rowsAmount; row++, charCode = toNextCharCode( charCode ) ) {
@@ -76,13 +72,19 @@ export const CardGrid = function ( config ) {
 
           // Posiciona casa
           slot.position.set(
-            slot.width * ( column - 1 ) + environment.slotMarginX * ( column - 1 ),
-            slot.height * ( row - 1 ) + environment.slotMarginY * ( row - 1 )
+            slot.width * ( column - 1 ) + environment.constructor.slotMarginX * ( column - 1 ),
+            slot.height * ( row - 1 ) + environment.constructor.slotMarginY * ( row - 1 )
           );
 
           // Captura casa
+
+          /// Nas fileiras de sua grade
           this.rows[ rowChar ].push( slot );
+
+          /// Nas colunas de sua grade
           this.columns[ column ].push( slot );
+
+          /// No arranjo de casas de sua grade
           slotsArray.push( slot );
 
           // Inseri casa na grade
@@ -96,38 +98,36 @@ export const CardGrid = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( CardGrid, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( cardGrid ) {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( cardGrid instanceof CardGrid );
+  CardGrid.init = function ( cardGrid ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( cardGrid instanceof CardGrid );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      cardGrid.name = '';
+    /// Nome
+    cardGrid.name = '';
 
-      /// Dono
-      cardGrid.owner = null;
+    /// Dono
+    cardGrid.owner = null;
 
-      /// Paridade
-      cardGrid.parity = '';
+    /// Paridade
+    cardGrid.parity = '';
 
-      /// Fileiras
-      cardGrid.rows = {};
+    /// Fileiras
+    cardGrid.rows = {};
 
-      /// Colunas
-      cardGrid.columns = {};
+    /// Colunas
+    cardGrid.columns = {};
 
-      /// Casas
-      cardGrid.slots = [];
+    /// Casas
+    cardGrid.slots = [];
 
-      /// Cartas
-      cardGrid.cards = [];
-    }
+    /// Cartas
+    cardGrid.cards = [];
   }
-} );
+}
 
 /// Propriedades do protótipo
 CardGrid.prototype = Object.create( PIXI.Container.prototype, {

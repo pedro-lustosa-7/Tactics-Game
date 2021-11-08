@@ -28,68 +28,64 @@ export const Table = function ( config ) {
   /// Grade
 
   //// Geração
-  var grid = this.grid = new m.CardGrid( { owner: this.owner, environment: Table } );
+  var grid = this.grid = new m.CardGrid( { owner: this.owner, environment: this } );
 
   //// Inclusão na banca
   this.addChild( grid );
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Table, {
-  // Nome
-  name: {
-    value: 'table', enumerable: true
-  },
+defineProperties: {
   // Letra identificadora
-  charId: {
-    value: 'T', enumerable: true
-  },
-  // Quantidade de fileiras
-  rowsAmount: {
-    value: 5, enumerable: true
-  },
-  // Quantidade de colunas
-  columnsAmount: {
-    value: 6, enumerable: true
-  },
+  Table.charId = 'T';
+
   // Largura de casas
-  slotWidth: {
-    value: m.Card.sizes.poolSlot.width, enumerable: true
-  },
+  Table.slotWidth = m.Card.sizes.poolSlot.width;
+
   // Altura de casas
-  slotHeight: {
-    value: m.Card.sizes.poolSlot.height, enumerable: true
-  },
+  Table.slotHeight = m.Card.sizes.poolSlot.height;
+
+  // Espessura de bordas de casas
+  Table.slotBorderSize = 1;
+
   // Espaçamento horizontal entre casas
-  slotMarginX: {
-    value: 25.5, enumerable: true
-  },
+  Table.slotMarginX = 25.5;
+
   // Espaçamento vertical entre casas
-  slotMarginY: {
-    value: 12.75, enumerable: true
-  },
+  Table.slotMarginY = 12.75;
+
+  // Quantidade de fileiras de grades
+  Table.gridRowsAmount = 5;
+
+  // Quantidade de colunas de grades
+  Table.gridColumnsAmount = 6;
+
+  // Largura de grades
+  Table.gridWidth = ( Table.slotWidth + Table.slotMarginX ) * Table.gridColumnsAmount - Table.slotMarginX + Table.slotBorderSize * 2;
+
+  // Altura de grades
+  Table.gridHeight = ( Table.slotHeight + Table.slotMarginY ) * Table.gridRowsAmount - Table.slotMarginY + Table.slotBorderSize * 2;
+
   // Iniciação de propriedades
-  init: {
-    value: function ( table ) {
-      // Chama 'init' ascendente
-      m.Environment.init( table );
+  Table.init = function ( table ) {
+    // Chama 'init' ascendente
+    m.Environment.init( table );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( table instanceof Table );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( table instanceof Table );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Dono
-      table.owner = undefined;
+    /// Dono
+    table.owner = undefined;
 
-      /// Paridade
-      table.parity = '';
+    /// Paridade
+    table.parity = '';
 
-      /// Grade
-      table.grid = undefined;
-    }
+    /// Grade
+    table.grid = undefined;
   }
-} );
+}
 
 /// Propriedades do protótipo
 Table.prototype = Object.create( m.Environment.prototype, {

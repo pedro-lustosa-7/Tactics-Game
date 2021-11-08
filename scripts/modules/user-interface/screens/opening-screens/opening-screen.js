@@ -24,119 +24,117 @@ export const OpeningScreen = function () {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( OpeningScreen, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( openingScreen ) {
-      // Chama 'init' ascendente
-      m.GameScreen.init( openingScreen );
+  OpeningScreen.init = function ( openingScreen ) {
+    // Chama 'init' ascendente
+    m.GameScreen.init( openingScreen );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( openingScreen instanceof OpeningScreen );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( openingScreen instanceof OpeningScreen );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      openingScreen.name = 'opening-screen';
+    /// Nome
+    openingScreen.name = 'opening-screen';
 
-      /// Plano de fundo
-      openingScreen.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'opening-background' ] );
+    /// Plano de fundo
+    openingScreen.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'opening-background' ] );
 
-      /// Música
-      openingScreen.soundTrack = m.assets.audios.soundTracks[ 'the-sea-captain-and-the-mermaid' ];
+    /// Música
+    openingScreen.soundTrack = m.assets.audios.soundTracks[ 'the-sea-captain-and-the-mermaid' ];
 
-      /// Menu
-      openingScreen.menu = {};
+    /// Menu
+    openingScreen.menu = {};
 
-      // Atribuição de propriedades de 'menu'
-      let menu = openingScreen.menu;
+    // Atribuição de propriedades de 'menu'
+    let menu = openingScreen.menu;
 
-      /// Seções
-      menu.sections = {};
+    /// Seções
+    menu.sections = {};
 
-      /// Estilo dos textos do menu
-      menu.textStyle = new PIXI.TextStyle( {
-        fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 38, padding: m.assets.fonts.padding, fill: 'white', dropShadow: true,
-        dropShadowBlur: 3, dropShadowDistance: 4
-      } );
+    /// Estilo dos textos do menu
+    menu.textStyle = new PIXI.TextStyle( {
+      fontFamily: m.assets.fonts.sourceSansPro.default.name, fontSize: 38, padding: m.assets.fonts.padding, fill: 'white', dropShadow: true,
+      dropShadowBlur: 3, dropShadowDistance: 4
+    } );
 
-      // Atribuição de propriedades de 'menu.sections'
-      let menuSections = menu.sections;
+    // Atribuição de propriedades de 'menu.sections'
+    let menuSections = menu.sections;
 
-      /// Aprender
-      menuSections.learn = {
-        // Título
-        caption: 'Aprender',
-        // Submenus
-        sections: {
-          // Vídeos
-          videos: {
-            // Título
-            caption: 'Vídeos',
-            // Ação ao se clicar
-            action: () => false
-          },
-          // Manual
-          manual: {
-            // Título
-            caption: 'Manual',
-            // Ação ao se clicar
-            action: () => false
-          },
-          // Voltar
-          previous: {
-            // Título
-            caption: 'Voltar'
-          }
+    /// Aprender
+    menuSections.learn = {
+      // Título
+      caption: 'Aprender',
+      // Submenus
+      sections: {
+        // Vídeos
+        videos: {
+          // Título
+          caption: 'Vídeos',
+          // Ação ao se clicar
+          action: () => false
+        },
+        // Manual
+        manual: {
+          // Título
+          caption: 'Manual',
+          // Ação ao se clicar
+          action: () => false
+        },
+        // Voltar
+        previous: {
+          // Título
+          caption: 'Voltar'
         }
-      };
+      }
+    };
 
-      /// Jogar
-      menuSections.play = {
-        // Título
-        caption: 'Jogar',
-        // Ação ao se clicar
-        action: () => m.GameScreen.change( new m.BoardScreen() )
-      };
+    /// Jogar
+    menuSections.play = {
+      // Título
+      caption: 'Jogar',
+      // Ação ao se clicar
+      action: () => m.GameScreen.change( new m.BoardScreen() )
+    };
 
-      /// Baralhos
-      menuSections.decks = {
-        // Título
-        caption: 'Baralhos',
-        // Submenus
-        sections: {
-          // Montar
-          build: {
-            // Título
-            caption: 'Montar',
-            // Ação ao se clicar
-            action: () => m.GameScreen.change( new m.DeckBuildingScreen() )
-          },
-          // Editar
-          edit: {
-            // Título
-            caption: 'Editar',
-            // Ação ao se clicar
-            action: () => false
-          },
-          // Voltar
-          previous: {
-            // Título
-            caption: 'Voltar'
-          }
+    /// Baralhos
+    menuSections.decks = {
+      // Título
+      caption: 'Baralhos',
+      // Submenus
+      sections: {
+        // Montar
+        build: {
+          // Título
+          caption: 'Montar',
+          // Ação ao se clicar
+          action: () => m.GameScreen.change( new m.DeckBuildingScreen() )
+        },
+        // Editar
+        edit: {
+          // Título
+          caption: 'Editar',
+          // Ação ao se clicar
+          action: () => false
+        },
+        // Voltar
+        previous: {
+          // Título
+          caption: 'Voltar'
         }
-      };
+      }
+    };
 
-      /// Configurações
-      menuSections.config = {
-        // Título
-        caption: 'Configurações',
-        // Ação ao se clicar
-        action: () => false
-      };
-    }
+    /// Configurações
+    menuSections.config = {
+      // Título
+      caption: 'Configurações',
+      // Ação ao se clicar
+      action: () => false
+    };
   }
-} );
+}
 
 /// Propriedades do protótipo
 OpeningScreen.prototype = Object.create( m.GameScreen.prototype, {

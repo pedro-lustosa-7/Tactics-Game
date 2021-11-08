@@ -33,70 +33,65 @@ export const GameContextMenu = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( GameContextMenu, {
-  // Inicia objeto
-  init: {
-    value: function( component ) {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( component instanceof GameContextMenu );
+defineProperties: {
+  // Iniciação de propriedades
+  GameContextMenu.init = function ( component ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( component instanceof GameContextMenu );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      component.name = m.GameScreen.current.name + '-context-menu';
+    /// Nome
+    component.name = m.GameScreen.current.name + '-context-menu';
 
-      /// Tela geradora do menu de contexto
-      component.screen = m.GameScreen.current;
+    /// Tela geradora do menu de contexto
+    component.screen = m.GameScreen.current;
 
-      // Opções do menu de contexto
-      component.options = {};
+    // Opções do menu de contexto
+    component.options = {};
 
-      /// Exibe menu de contexto
-      component.show = function ( position ) {
-        // Posiciona menu
+    /// Exibe menu de contexto
+    component.show = function ( position ) {
+      // Posiciona menu
 
-        /// Horizontalmente
-        this.position.x = ( this.width < this.screen.width - position.x ) ? position.x : this.screen.width - this.width;
+      /// Horizontalmente
+      this.position.x = ( this.width < this.screen.width - position.x ) ? position.x : this.screen.width - this.width;
 
-        /// Verticalmente
-        this.position.y = ( this.height < this.screen.height - position.y ) ? position.y : this.screen.height - ( this.height + ( this.screen.height - position.y ) );
+      /// Verticalmente
+      this.position.y = ( this.height < this.screen.height - position.y ) ? position.y : this.screen.height - ( this.height + ( this.screen.height - position.y ) );
 
-        // Exibe menu
-        this.visible = true;
-      }
+      // Exibe menu
+      this.visible = true;
+    }
 
-      /// Oculta menu de contexto
-      component.hide = function () {
-        // Não executa função caso menu de contexto já esteja oculto
-        if( !this.visible ) return;
+    /// Oculta menu de contexto
+    component.hide = function () {
+      // Não executa função caso menu de contexto já esteja oculto
+      if( !this.visible ) return;
 
-        // Reoculta menu de contexto
-        this.visible = false;
-      }
-    },
-    enumerable: true
-  },
-  // Exibe menu de contexto da tela atual
-  showContextMenu: {
-    value: function ( eventData ) {
-      // Não executa função caso tela atual não tenha um menu de contexto
-      if( !m.GameScreen.current.contextMenu ) return false;
-
-      // Para caso função tenha sido chamada por evento de clique direito
-      if( eventData.type == 'rightclick' ) {
-        // Impede exibição do menu de contexto do navegador
-        window.addEventListener( 'contextmenu', ( event ) => event.preventDefault(), { once: true } );
-
-        // Impede propagação do evento
-        eventData.stopPropagation();
-      }
-
-      // Delega exibição do menu de contexto para o da tela atual
-      return m.GameScreen.current.contextMenu.show( eventData.data.global );
-    },
-    enumerable: true
+      // Reoculta menu de contexto
+      this.visible = false;
+    }
   }
-} );
+
+  // Exibe menu de contexto da tela atual
+  GameContextMenu.showContextMenu = function ( eventData ) {
+    // Não executa função caso tela atual não tenha um menu de contexto
+    if( !m.GameScreen.current.contextMenu ) return false;
+
+    // Para caso função tenha sido chamada por evento de clique direito
+    if( eventData.type == 'rightclick' ) {
+      // Impede exibição do menu de contexto do navegador
+      window.addEventListener( 'contextmenu', ( event ) => event.preventDefault(), { once: true } );
+
+      // Impede propagação do evento
+      eventData.stopPropagation();
+    }
+
+    // Delega exibição do menu de contexto para o da tela atual
+    return m.GameScreen.current.contextMenu.show( eventData.data.global );
+  }
+}
 
 /// Propriedades do protótipo
 GameContextMenu.prototype = Object.create( PIXI.Graphics.prototype, {

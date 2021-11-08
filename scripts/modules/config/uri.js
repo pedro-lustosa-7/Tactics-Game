@@ -7,25 +7,22 @@ import * as m from '../../modules.js';
 export const uri = {};
 
 /// Propriedades iniciais
-Object.defineProperties( uri, {
+defineProperties: {
   // Diretórios do jogo
-  game: {
-    value: {
-      // Diretório raiz
-      root: `${location.protocol}//${location.hostname}/game/`
-    },
-    enumerable: true
-  }
-} );
+  uri.game = {}
 
-/// Propriedades de 'game'
-Object.defineProperties( uri.game, {
-  // Diretório de atlas de texturas
-  textureAtlases: {
-    value: uri.game.root + 'assets/images/sprite-sheets/', enumerable: true
-  },
-  // Diretório de fontes
-  fonts: {
-    value: uri.game.root + 'assets/fonts/bitmap/', enumerable: true
+  // Propriedades de 'uri.game'
+  gameURIs: {
+    // Identificadores
+    let gameURIs = uri.game;
+
+    // Diretório raiz
+    gameURIs.root = `${location.protocol}//${location.hostname}/game/`;
+
+    // Diretório de fontes
+    gameURIs.fonts = gameURIs.root + 'assets/fonts/bitmap/';
+
+    // Diretório de atlas de texturas
+    gameURIs.textureAtlases = gameURIs.root + 'assets/images/sprite-sheets/';
   }
-} );
+}

@@ -7,59 +7,19 @@ import * as m from '../../modules.js';
 export const assets = {};
 
 /// Propriedades iniciais
-Object.defineProperties( assets, {
-  // Atlas de texturas
-  textureAtlases: {
-    value: ( function () {
-      // Identificadores
-      var textureAtlases = [];
-
-      // Define atlas de texturas existentes
-      for( let i = 1; i <= 2; i++ ) {
-        let textureAtlas = {};
-
-        // Configurações do atlas de textura alvo
-
-        /// Nome
-        textureAtlas.name = `sprite-sheet-${i}`;
-
-        /// Endereço
-        textureAtlas.url = m.uri.game.textureAtlases + textureAtlas.name + '.json';
-
-        // Inseri atlas alvo no conjunto de atlas de texturas
-        textureAtlases.push( textureAtlas );
-      }
-
-      // Retorna conjunto de atlas de texturas
-      return textureAtlases;
-    } )(),
-    enumerable: true
-  },
+defineProperties: {
   // Fontes
-  fonts: {
-    value: {}, enumerable: true
-  },
-  // Imagens
-  images: {
-    value: {}, enumerable: true
-  },
-  // Áudios
-  audios: {
-    value: {}, enumerable: true
-  }
-} );
-
-/// Propriedades de 'fonts'
-Object.defineProperties( assets.fonts, {
-  // Source Sans Pro
-  sourceSansPro: {
-    value: {
+  assets.fonts = {
+    // Source Sans Pro
+    sourceSansPro: {
+      // Tamanho padrão
       default: {
         // Nome da fonte
         name: 'Source Sans Pro',
         // Arquivo da fonte
         file: m.uri.game.fonts + 'source-sans-pro/source-sans-pro-16.fnt'
       },
+      // Tamanho grande
       large: {
         // Nome da fonte
         name: 'Source Sans Pro Large',
@@ -67,26 +27,43 @@ Object.defineProperties( assets.fonts, {
         file: m.uri.game.fonts + 'source-sans-pro/source-sans-pro-22.fnt'
       }
     },
-    enumerable: true
-  },
-  // Preenchimento extra padrão nas extremidades de fontes
-  padding: {
-    value: 2, enumerable: true
-  }
-} );
+    // Preenchimento extra padrão nas extremidades de fontes
+    padding: 2
+  };
 
-/// Propriedades de 'images'
-Object.defineProperties( assets.images, {
-  // Ilustrações
-  illustrations: {
-    value: {
+  // Atlas de texturas
+  assets.textureAtlases = ( function () {
+    // Identificadores
+    var textureAtlases = [];
+
+    // Define atlas de texturas existentes
+    for( let i = 1; i <= 2; i++ ) {
+      let textureAtlas = {};
+
+      // Configurações do atlas de textura alvo
+
+      /// Nome
+      textureAtlas.name = `sprite-sheet-${i}`;
+
+      /// Endereço
+      textureAtlas.url = m.uri.game.textureAtlases + textureAtlas.name + '.json';
+
+      // Inseri atlas alvo no conjunto de atlas de texturas
+      textureAtlases.push( textureAtlas );
+    }
+
+    // Retorna conjunto de atlas de texturas
+    return textureAtlases;
+  } )();
+
+  // Imagens
+  assets.images = {
+    // Ilustrações
+    illustrations: {
 
     },
-    enumerable: true
-  },
-  // Ícones
-  icons: {
-    value: {
+    // Ícones
+    icons: {
       // De tipos primitivos
       primitiveTypes: {
         creature: 'dummy-icon',
@@ -237,22 +214,17 @@ Object.defineProperties( assets.images, {
         joins: 'dummy-icon',
         arrow: 'arrow'
       }
-    },
-    enumerable: true
-  }
-} );
+    }
+  };
 
-/// Propriedades de 'audios'
-Object.defineProperties( assets.audios, {
-  // Músicas
-  soundTracks: {
-    value: getAudiosByType( 'track', .25 ), enumerable: true
-  },
-  // Efeitos sonoros
-  soundEffects: {
-    value: getAudiosByType( 'effect', .1 ), enumerable: true
-  }
-} );
+  // Áudios
+  assets.audios = {
+    // Músicas
+    soundTracks: getAudiosByType( 'track', .25 ),
+    // Efeitos sonoros
+    soundEffects: getAudiosByType( 'effect', .1 )
+  };
+}
 
 // Funções
 

@@ -13,20 +13,18 @@ export const CardsList = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( CardsList, {
-  // Inicia objeto
-  init: {
-    value: function( component ) {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( component instanceof CardsList );
+defineProperties: {
+  // Iniciação de propriedades
+  CardsList.init = function ( component ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( component instanceof CardsList );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      component.name = m.GameScreen.current.name + '-list';
-    }
+    /// Nome
+    component.name = m.GameScreen.current.name + '-list';
   }
-} );
+}
 
 /// Propriedades do protótipo
 CardsList.prototype = Object.create( PIXI.Container.prototype, {

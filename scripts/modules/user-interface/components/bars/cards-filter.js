@@ -144,146 +144,144 @@ export const CardsFilter = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( CardsFilter, {
-  // Inicia objeto
-  init: {
-    value: function( component ) {
+defineProperties: {
+  // Iniciação de propriedades
+  CardsFilter.init = function ( component ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( component instanceof CardsFilter );
+
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    component.name = 'cards-filter';
+
+    /// Tipo
+    component.type = '';
+
+    /// Altura padrão
+    component.defaultHeight = 40;
+
+    /// Seções
+    component.sections = {};
+
+    /// Renderiza barra do filtro
+    component.draw = function( headingWidth ) {
+      // Identificadores
+      var { heading: filterHeading, body: filterBody } = component.sections;
+
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( component instanceof CardsFilter );
+      if( m.app.isInDevelopment ) m.oAssert( headingWidth );
 
-      // Atribuição de propriedades iniciais
+      // Renderização do cabeçalho
 
-      /// Nome
-      component.name = 'cards-filter';
+      /// Confecção
+      filterHeading.beginFill( m.data.colors.semiblack1 );
 
-      /// Tipo
-      component.type = '';
+      /// Corporificação
+      filterHeading.drawRect( 0, 0, headingWidth, this.defaultHeight );
 
-      /// Altura padrão
-      component.defaultHeight = 40;
+      /// Encerramento
+      filterHeading.endFill();
 
-      /// Seções
-      component.sections = {};
+      /// Ajusta posição horizontal do seletor de menu, se aplicável
+      if( filterHeading.selector )
+        filterHeading.selector.x = filterHeading.x + filterHeading.width - filterHeading.selector.width * .5 - filterHeading.caption.x;
 
-      /// Renderiza barra do filtro
-      component.draw = function( headingWidth ) {
-        // Identificadores
-        var { heading: filterHeading, body: filterBody } = component.sections;
+      // Renderização do corpo
 
-        // Validação
-        if( m.app.isInDevelopment ) m.oAssert( headingWidth );
+      /// Confecção
+      filterBody.beginFill( m.data.colors.semiblack2 );
 
-        // Renderização do cabeçalho
+      /// Corporificação
+      filterBody.drawRect( 0, 0, m.app.pixi.screen.width - filterHeading.width, this.defaultHeight );
 
-        /// Confecção
-        filterHeading.beginFill( m.data.colors.semiblack1 );
+      /// Encerramento
+      filterBody.endFill();
 
-        /// Corporificação
-        filterHeading.drawRect( 0, 0, headingWidth, this.defaultHeight );
+      // Posicionamento horizontal do corpo
+      filterBody.x = filterHeading.width;
+    }
 
-        /// Encerramento
-        filterHeading.endFill();
+    // Atribuição de propriedades de 'sections'
+    let rootSections = component.sections;
 
-        /// Ajusta posição horizontal do seletor de menu, se aplicável
-        if( filterHeading.selector )
-          filterHeading.selector.x = filterHeading.x + filterHeading.width - filterHeading.selector.width * .5 - filterHeading.caption.x;
+    /// Cabeçalho
+    rootSections.heading = new PIXI.Graphics();
 
-        // Renderização do corpo
+    /// Corpo
+    rootSections.body = new PIXI.Graphics();
 
-        /// Confecção
-        filterBody.beginFill( m.data.colors.semiblack2 );
+    // Atribuição de propriedades de 'sections.heading'
+    let heading = rootSections.heading;
 
-        /// Corporificação
-        filterBody.drawRect( 0, 0, m.app.pixi.screen.width - filterHeading.width, this.defaultHeight );
+    /// Legenda
+    heading.caption = undefined;
 
-        /// Encerramento
-        filterBody.endFill();
+    /// Seletor de seções
+    heading.selector = null;
 
-        // Posicionamento horizontal do corpo
-        filterBody.x = filterHeading.width;
+    // Atribuição de propriedades de 'sections.body'
+    let body = rootSections.body;
+
+    /// Seções
+    body.sections = {};
+
+    /// Ativa filtro passado
+    body.activateFilter = function ( targetFilter ) {
+      // Identificadores
+      var colorFilter = new PIXI.filters.ColorMatrixFilter();
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( targetFilter instanceof PIXI.Sprite );
+        m.oAssert( !targetFilter.isActive );
       }
 
-      // Atribuição de propriedades de 'sections'
-      let rootSections = component.sections;
+      // Emite som de ativação do filtro
+      m.assets.audios.soundEffects[ 'click-next' ].play();
 
-      /// Cabeçalho
-      rootSections.heading = new PIXI.Graphics();
+      // Configura filtro de cor
 
-      /// Corpo
-      rootSections.body = new PIXI.Graphics();
+      /// Nomeação do filtro
+      colorFilter.name = 'activeFilter';
 
-      // Atribuição de propriedades de 'sections.heading'
-      let heading = rootSections.heading;
+      /// Aplicação de escala de cinza
+      colorFilter.greyscale( .5 );
 
-      /// Legenda
-      heading.caption = undefined;
+      // Adiciona filtro de cor ao filtro
+      targetFilter.filters.push( colorFilter );
 
-      /// Seletor de seções
-      heading.selector = null;
+      // Indica que filtro está ativo
+      return targetFilter.isActive = true;
+    }
 
-      // Atribuição de propriedades de 'sections.body'
-      let body = rootSections.body;
+    /// Desativa filtro passado
+    body.inactivateFilter = function ( targetFilter ) {
+      // Identificadores
+      var activeFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'activeFilter' );
 
-      /// Seções
-      body.sections = {};
-
-      /// Ativa filtro passado
-      body.activateFilter = function ( targetFilter ) {
-        // Identificadores
-        var colorFilter = new PIXI.filters.ColorMatrixFilter();
-
-        // Validação
-        if( m.app.isInDevelopment ) {
-          m.oAssert( targetFilter instanceof PIXI.Sprite );
-          m.oAssert( !targetFilter.isActive );
-        }
-
-        // Emite som de ativação do filtro
-        m.assets.audios.soundEffects[ 'click-next' ].play();
-
-        // Configura filtro de cor
-
-        /// Nomeação do filtro
-        colorFilter.name = 'activeFilter';
-
-        /// Aplicação de escala de cinza
-        colorFilter.greyscale( .5 );
-
-        // Adiciona filtro de cor ao filtro
-        targetFilter.filters.push( colorFilter );
-
-        // Indica que filtro está ativo
-        return targetFilter.isActive = true;
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( targetFilter instanceof PIXI.Sprite );
+        m.oAssert( targetFilter.isActive );
       }
 
-      /// Desativa filtro passado
-      body.inactivateFilter = function ( targetFilter ) {
-        // Identificadores
-        var activeFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'activeFilter' );
+      // Emite som de desativação do filtro
+      m.assets.audios.soundEffects[ 'click-previous' ].play();
 
-        // Validação
-        if( m.app.isInDevelopment ) {
-          m.oAssert( targetFilter instanceof PIXI.Sprite );
-          m.oAssert( targetFilter.isActive );
-        }
+      // Remove filtro de atividade
+      if( activeFilterIndex != -1 ) targetFilter.filters.splice( activeFilterIndex, 1 );
 
-        // Emite som de desativação do filtro
-        m.assets.audios.soundEffects[ 'click-previous' ].play();
+      // Indica que filtro está inativo
+      return targetFilter.isActive = false;
+    }
 
-        // Remove filtro de atividade
-        if( activeFilterIndex != -1 ) targetFilter.filters.splice( activeFilterIndex, 1 );
-
-        // Indica que filtro está inativo
-        return targetFilter.isActive = false;
-      }
-
-      /// Alterna atividade de filtro passado
-      body.toggleFilter = function ( targetFilter ) {
-        return targetFilter.isActive ? this.inactivateFilter( targetFilter ) : this.activateFilter( targetFilter );
-      }
+    /// Alterna atividade de filtro passado
+    body.toggleFilter = function ( targetFilter ) {
+      return targetFilter.isActive ? this.inactivateFilter( targetFilter ) : this.activateFilter( targetFilter );
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 CardsFilter.prototype = Object.create( PIXI.Container.prototype, {

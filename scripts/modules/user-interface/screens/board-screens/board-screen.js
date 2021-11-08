@@ -196,48 +196,45 @@ export const BoardScreen = function () {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( BoardScreen, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( boardScreen ) {
-      // Chama 'init' ascendente
-      m.GameScreen.init( boardScreen );
+  BoardScreen.init = function ( boardScreen ) {
+    // Chama 'init' ascendente
+    m.GameScreen.init( boardScreen );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( boardScreen instanceof BoardScreen );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( boardScreen instanceof BoardScreen );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      boardScreen.name = 'board-screen';
-    }
-  },
-  // Atribui layout a ser usado pela tela
-  setLayout: {
-    value: function ( layoutMode = 1 ) {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( [ 1, 2 ].includes( layoutMode ) );
-
-      // Atribuição do modo de layout
-      m.app.layoutMode = layoutMode;
-
-      // Atualiza tamanho do canvas segundo seu modo de layout
-      switch( layoutMode ) {
-        case 1:
-          [ m.app.view.width, m.app.view.height ] = [ m.app.defaultViewSize.width, m.app.defaultViewSize.height ];
-          break;
-        case 2:
-          [ m.app.view.width, m.app.view.height ] = [ 1800, 900 ];
-      }
-
-      // Redimensiona tela do jogo
-      for( let size of [ 'width', 'height' ] ) m.app.pixi.screen[ size ] = m.app.view[ size ];
-
-      // Ajusta tamanho do canvas
-      m.app.adjustViewSize();
-    }
+    /// Nome
+    boardScreen.name = 'board-screen';
   }
-} );
+
+  // Atribui layout a ser usado pela tela
+  BoardScreen.setLayout = function ( layoutMode = 1 ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( [ 1, 2 ].includes( layoutMode ) );
+
+    // Atribuição do modo de layout
+    m.app.layoutMode = layoutMode;
+
+    // Atualiza tamanho do canvas segundo seu modo de layout
+    switch( layoutMode ) {
+      case 1:
+        [ m.app.view.width, m.app.view.height ] = [ m.app.defaultViewSize.width, m.app.defaultViewSize.height ];
+        break;
+      case 2:
+        [ m.app.view.width, m.app.view.height ] = [ 1800, 900 ];
+    }
+
+    // Redimensiona tela do jogo
+    for( let size of [ 'width', 'height' ] ) m.app.pixi.screen[ size ] = m.app.view[ size ];
+
+    // Ajusta tamanho do canvas
+    m.app.adjustViewSize();
+  }
+}
 
 /// Propriedades do protótipo
 BoardScreen.prototype = Object.create( m.GameScreen.prototype, {
