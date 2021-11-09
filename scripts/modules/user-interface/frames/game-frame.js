@@ -9,13 +9,16 @@ export const GameFrame = function ( config ) {
   GameFrame.init( this );
 
   // Identificadores
-  var { name, type, borders, substitute = null, x = 0, y = 0 } = config;
+  var { name, type, borders, substitute, x = 0, y = 0 } = config,
+      { width = GameFrame.sizes[ type ]?.width, height = GameFrame.sizes[ type ]?.height } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( name );
     m.oAssert( Object.keys( GameFrame.sizes ).includes( type ) );
-    m.oAssert( !borders || [ 'all', 'horizontal', 'vertical', 'none' ].includes( borders ) );
+    m.oAssert(
+      !borders || [ 'all', 'none' ].includes( borders ) || borders.split( '-' ).every( value => [ 'left', 'right', 'top', 'bottom' ].includes( value ) )
+    );
   }
 
   // Superconstrutor
@@ -24,7 +27,7 @@ export const GameFrame = function ( config ) {
   // Atribuição de propriedades pós-superconstrutor
 
   /// Nome, tipo, bordas, substituto
-  for( let configName of [ 'name', 'type', 'borders', 'substitute' ] ) this[ configName ] = config[ configName ] || this[ configName ];
+  for( let configName of [ 'name', 'type', 'borders', 'substitute' ] ) this[ configName ] = config[ configName ] ?? this[ configName ];
 
   /// Posicionamento
   this.position.set( x, y );
@@ -32,7 +35,7 @@ export const GameFrame = function ( config ) {
   // Configurações da moldura
 
   /// Geração
-  this.draw( GameFrame.sizes[ type ].width, GameFrame.sizes[ type ].height );
+  this.draw( width, height );
 
   /// Oculta moldura caso seu substituto esteja visível
   if( this.substitute?.visible ) this.visible = false;
@@ -119,44 +122,49 @@ defineProperties: {
       this.clear();
 
       // Renderiza ou define aparência de suas bordas, se existentes
-      switch( this.borders ) {
-        case 'all':
+      borderConfig: {
+        // Para todas
+        if( this.borders == 'all' ) {
           // Define bordas, a serem renderizadas junto com o corpo da moldura
           this.lineStyle( borderWidth, borderColor, 1, 0 );
-          break;
-        case 'horizontal':
-          // Define cor das bordas
-          this.beginFill( borderColor );
+          break borderConfig;
+        }
 
-          // Renderiza bordas
-          this.drawRect( 0, 0, borderWidth, frameHeight ).drawRect( frameWidth - borderWidth, 0, borderWidth, frameHeight );
+        // Define cor das bordas
+        this.beginFill( borderColor );
 
-          // Encerra renderização
-          this.endFill();
-          break;
-        case 'vertical':
-          // Define cor da bordas
-          this.beginFill( borderColor );
+        // Para esquerda
+        if( this.borders.includes( 'left' ) ) this.drawRect( 0, 0, borderWidth, frameHeight );
 
-          // Renderiza bordas
-          this.drawRect( 0, 0, frameWidth, borderWidth ).drawRect( 0, frameHeight - borderWidth, frameWidth, borderWidth );
+        // Para direita
+        if( this.borders.includes( 'right' ) ) this.drawRect( frameWidth - borderWidth, 0, borderWidth, frameHeight );
 
-          // Encerra renderização
-          this.endFill();
+        // Para superior
+        if( this.borders.includes( 'top' ) ) this.drawRect( 0, 0, frameWidth, borderWidth );
+
+        // Para inferior
+        if( this.borders.includes( 'bottom' ) ) this.drawRect( 0, frameHeight - borderWidth, frameWidth, borderWidth );
+
+        // Encerra renderização
+        this.endFill();
       }
 
       // Renderiza corpo da moldura
+      drawBody: {
+        // Identificadores
+        let [ xStart, yStart ] = [ this.borders.includes( 'left' ) ? borderWidth : 0, this.borders.includes( 'top' ) ? borderWidth : 0 ],
+            bodyWidth = this.borders.includes( 'right' ) ? frameWidth - borderWidth * 2 : frameWidth,
+            bodyHeight = this.borders.includes( 'bottom' ) ? frameHeight - borderWidth * 2 : frameHeight;
 
-      /// Cor de preenchimento
-      this.beginFill( m.data.colors.black );
+        // Cor de preenchimento
+        this.beginFill( m.data.colors.black );
 
-      /// Renderização
-      this.borders == 'horizontal' ?  this.drawRect( borderWidth, 0, frameWidth - borderWidth * 2, frameHeight ) :
-      this.borders == 'vertical'   ?  this.drawRect( 0, borderWidth, frameWidth, frameHeight - borderWidth * 2 ) :
-                                      this.drawRect( 0, 0, frameWidth, frameHeight );
+        // Renderização
+        this.drawRect( xStart, yStart, bodyWidth, bodyHeight );
 
-      /// Encerramento
-      this.endFill();
+        // Encerramento
+        this.endFill();
+      }
 
       // Retorna moldura
       return this;

@@ -38,7 +38,8 @@
       ## Sons de efeito
       $audio_effects = [
         [ 'name' => $audio_path['effects'] . 'click-next.mp3' ],
-        [ 'name' => $audio_path['effects'] . 'click-previous.mp3' ]
+        [ 'name' => $audio_path['effects'] . 'click-previous.mp3' ],
+        [ 'name' => $audio_path['effects'] . 'click-deny.mp3' ]
       ];
 
       ## Músicas

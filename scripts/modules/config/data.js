@@ -31,9 +31,11 @@ defineProperties: {
     // Semibranco 1
     semiwhite1: 0xe6e6e6, // hsl( 0deg, 0%, 90% )
     // Branco puro
-    white: 0xe6e6e6, // hsl( 0deg, 0%, 100% )
+    white: 0xffffff, // hsl( 0deg, 0%, 100% )
     // Vermelho
     red: 0xff0000, // hsl( 0deg, 100%, 50% )
+    // Vermelho escuro
+    darkRed: 0xb30000, // hsl( 0deg, 100%, 35% )
     // Bege
     beige: 0xd9bf8c, // hsl( 40deg, 50%, 70% )
     // Amarelo

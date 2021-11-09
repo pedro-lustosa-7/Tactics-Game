@@ -47,14 +47,14 @@ defineProperties: {
     // Validação para execução do jogo
 
     /// Verifica se tamanho de tela do dispositivo atende requisitos mínimos
-    if( screen.availWidth < 1200 || screen.availHeight < 675 ) {
-      alert( 'Para jogar este jogo, é preciso o acessar em um dispositivo com pelo menos 1200 píxeis de largura e 675 píxeis de altura disponíveis.' );
+    if( screen.availWidth < 1280 || screen.availHeight < 640 ) {
+      alert( 'Este jogo requer um dispositivo com ao menos 1280 píxeis de largura e 640 píxeis de altura disponíveis.' );
       throw new Error( 'User device does not have enough screen size.' );
     }
 
     /// Verifica se navegador suporta WebGL
     if( !PIXI.utils.isWebGLSupported() ) {
-      alert( 'Para jogar este jogo, é preciso o acessar em um navegador que suporte WebGL.' );
+      alert( 'Este jogo requer um navegador que suporte WebGL.' );
       throw new Error( 'User-agent lacks support for WebGL.' );
     }
 

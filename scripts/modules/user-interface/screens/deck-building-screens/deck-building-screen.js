@@ -53,27 +53,33 @@ defineProperties: {
     cardsFilter.bars = {};
 
     /// Menu de escolha da barra ativa do filtro de cartas
-    cardsFilter.menu = new PIXI.Graphics();
+    cardsFilter.menu = new PIXI.Container();
 
     /// Altera barra visível do filtro de cartas
-    cardsFilter.changeBar = function( newBar ) {
+    cardsFilter.changeBar = function( newBar, menuSection ) {
       // Identificadores
       var currentBar = Object.values( cardsFilter.bars ).find( bar => bar.visible );
 
-      // Apenas executa função caso a barra alvo não seja a visível
-      if( currentBar == newBar ) return false;
+      // Para caso barra atual seja igual à nova
+      if( currentBar == newBar ) {
+        // Emite som de ação negada
+        m.assets.audios.soundEffects[ 'click-deny' ].play();
 
-      // Emite som para indicar mudança do menu
+        // Encerra função
+        return false;
+      }
+
+      // Emite som para indicar mudança de barra
       m.assets.audios.soundEffects[ 'click-next' ].play();
 
       // Oculta menu de escolha de barras
       cardsFilter.menu.visible = false;
 
-      // Revela nova barra
-      newBar.visible = true;
+      // Limpa formatação da seção do menu atinente à nova barra
+      this.menu.drawSection( menuSection );
 
-      // Oculta barra antiga
-      currentBar.visible = false;
+      // Revela nova barra, e oculta a antiga
+      [ newBar.visible, currentBar.visible ] = [ true, false ];
     }
 
     // Propriedades de 'cardsFilter.bars'
@@ -97,24 +103,34 @@ defineProperties: {
     /// Seções
     cardsFilterMenu.sections = {};
 
-    /// Preenchimento horizontal das seções do menu
-    cardsFilterMenu.sectionPaddingX = 6;
+    /// Renderiza todo o menu
+    cardsFilterMenu.draw = function () {
+      // Identificadores
+      let sections = Object.values( this.sections );
 
-    /// Preenchimento vertical das seções do menu
-    cardsFilterMenu.sectionPaddingY = 4;
+      // Renderiza cada seção do menu
+      for( let section of sections ) this.drawSection( section );
+    }
 
-    /// Renderiza menu
-    cardsFilterMenu.draw = function ( menuWidth = cardsFilterMenu.width ) {
-      // Renderização
+    /// Renderiza uma seção do menu
+    cardsFilterMenu.drawSection = function ( targetSection, isHighlighted = false ) {
+      // Identificadores
+      var backgroundColor = isHighlighted ? m.data.colors.semiwhite1 : m.data.colors.semiblack1,
+          textTint = isHighlighted ? m.data.colors.black : m.data.colors.white;
+
+      // Renderização da seção
 
       /// Confecção
-      cardsFilterMenu.beginFill( m.data.colors.semiblack1 );
+      targetSection.beginFill( backgroundColor );
 
       /// Corporificação
-      cardsFilterMenu.drawRect( 0, 0, menuWidth, cardsFilterMenu.height + cardsFilterMenu.sectionPaddingY * 2 );
+      targetSection.drawRect( 0, 0, targetSection.width, targetSection.height );
 
       /// Encerramento
-      cardsFilterMenu.endFill();
+      targetSection.endFill();
+
+      // Ajuste de cor de seu texto
+      targetSection.caption.tint = textTint;
     }
 
     /// Alterna exibição do menu
@@ -127,13 +143,13 @@ defineProperties: {
     let filterMenuSections = cardsFilterMenu.sections;
 
     /// Criaturas
-    filterMenuSections.creatures = cardsFilterMenu.addChild( new PIXI.Container() );
+    filterMenuSections.creatures = cardsFilterMenu.addChild( new PIXI.Graphics() );
 
     /// Equipamentos
-    filterMenuSections.equipments = cardsFilterMenu.addChild( new PIXI.Container() );
+    filterMenuSections.equipments = cardsFilterMenu.addChild( new PIXI.Graphics() );
 
     /// Magias
-    filterMenuSections.magics = cardsFilterMenu.addChild( new PIXI.Container() );
+    filterMenuSections.magics = cardsFilterMenu.addChild( new PIXI.Graphics() );
 
     // Propriedades de 'cardsList'
     let cardsList = deckBuildingScreen.cardsList;
@@ -225,7 +241,8 @@ function setupScreenEntering() {
   // Configurações do menu das barras de filtro
   configFilterMenu: {
     // Identificadores
-    let { sectionPaddingX, sectionPaddingY } = cardsFilter.menu,
+    let [ sectionPaddingX, sectionPaddingY ] = [ 6, 4 ],
+        textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
         sectionNames = Object.keys( cardsFilter.menu.sections ),
         largestFilterBarWidth = Object.values( cardsFilter.bars ).reduce(
           ( accumulator, current ) => accumulator.sections.heading.width < current.sections.heading.width ? current : accumulator
@@ -235,41 +252,56 @@ function setupScreenEntering() {
     for( let i = 0; i < sectionNames.length; i++ ) {
       // Identificadores
       let [ menuSection, filterBar ] = [ cardsFilter.menu.sections[ sectionNames[ i ] ], cardsFilter.bars[ sectionNames[ i ] ] ],
-          lastSection = cardsFilter.menu.sections[ sectionNames[ i - 1 ] ];
+          previousSection = cardsFilter.menu.sections[ sectionNames[ i - 1 ] ];
+
+      // Reatualiza renderização da barra de filtros, se aplicável
+      if( filterBar.sections.heading.width != largestFilterBarWidth ) filterBar.draw( largestFilterBarWidth );
+
+      // Anula formatações de medidas da seção do menu
+      Object.defineProperties( menuSection, {
+        // Largura
+        width: { value: 0, writable: true, enumerable: true },
+        // Altura
+        height: { value: 0, writable: true, enumerable: true }
+      } );
+
+      // Define medidas do menu
+      [ menuSection.width, menuSection.height ] = [ largestFilterBarWidth, Math.abs( textStyle.fontSize ) + sectionPaddingY * 2 ];
 
       // Gera texto da seção
-      menuSection.caption = menuSection.addChild( new PIXI.BitmapText(
-        filterBar.sections.heading.caption.text, { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -16 }
-      ) );
-
-      // Adiciona preenchimento à seção
-      [ menuSection.width, menuSection.height ] = [ menuSection.width + sectionPaddingX * 2, menuSection.height + sectionPaddingY * 2 ];
+      menuSection.caption = menuSection.addChild( new PIXI.BitmapText( filterBar.sections.heading.caption.text, textStyle ) );
 
       // Posicionamentos
 
       /// Texto da seção
-      menuSection.caption.position.set( menuSection.width * .5 - menuSection.caption.width * .5, menuSection.height * .5 - menuSection.caption.height * .5 );
+      menuSection.caption.position.set( sectionPaddingX, menuSection.height * .5 - menuSection.caption.height * .5 );
 
       /// Seção
-      menuSection.y = lastSection ? lastSection.y + lastSection.height : 0;
+      menuSection.y = previousSection ? previousSection.y + previousSection.height : 0;
 
       // Interatividade
       menuSection.buttonMode = menuSection.interactive = true;
 
       // Eventos
 
-      /// Para revelação do menu
+      /// Para alternar exibição do menu, ao se clicar no cabeçalho de uma de suas barras de filtros
       filterBar.sections.heading.addListener( 'click', cardsFilter.menu.toggle );
 
-      /// Para mudança da barra de filtro
-      menuSection.addListener( 'click', () => cardsFilter.changeBar( filterBar ) );
+      /// Para mudar barra de filtros para a clicada
+      menuSection.addListener( 'click', () => cardsFilter.changeBar( filterBar, menuSection ) );
 
-      // Reatualiza renderização da barra de filtros, se aplicável
-      if( filterBar.sections.heading.width != largestFilterBarWidth ) filterBar.draw( largestFilterBarWidth );
+      /// Para destacar seção do menu, ao pairar mouse sobre ela
+      menuSection.addListener( 'mouseover', () => cardsFilter.menu.drawSection( menuSection, true ) );
+
+      /// Para retirar destaque da seção do menu
+      menuSection.addListener( 'mouseout', () => cardsFilter.menu.drawSection( menuSection ) );
     }
 
+    // Evento para ocultar menu de seções, caso se tenha clicado em um objeto fora de si
+    this.addListener( 'click', hideFilterMenuOnBlur, this.cardsFilter );
+
     // Renderização do menu
-    cardsFilter.menu.draw( largestFilterBarWidth );
+    cardsFilter.menu.draw();
 
     // Ocultamento do menu
     cardsFilter.menu.visible = false;
@@ -284,26 +316,43 @@ function setupScreenEntering() {
   // Configurações do contedor de informações
   configInfoContainer: {
     // Identificadores
-    let sections = infoContainer.sections;
+    let sections = infoContainer.sections,
+        { leftFrame, middleFrame, rightFrame } = sections,
+        isWideScreen = screen.availWidth >= m.GameFrame.sizes.fieldFrame.width * 3,
+        middleFrameBorders = 'top-bottom' + ( isWideScreen ? '' : '-right' );
 
     // Geração das molduras
 
     /// Esquerda
-    infoContainer.addChild( sections.leftFrame = new m.GameFrame( {
+    leftFrame = infoContainer.addChild( sections.leftFrame = new m.GameFrame( {
       name: 'frame-1', type: 'fieldFrame', x: 0
     } ) );
 
     /// Central
-    infoContainer.addChild( sections.middleFrame = new m.GameFrame( {
-      name: 'frame-2', type: 'fieldFrame', x: sections.leftFrame.x + sections.leftFrame.width, borders: 'vertical'
+    middleFrame = infoContainer.addChild( sections.middleFrame = new m.GameFrame( {
+      name: 'frame-2', type: 'fieldFrame', x: sections.leftFrame.x + sections.leftFrame.width, borders: middleFrameBorders
     } ) );
 
-    // /// Direita
-    infoContainer.addChild( sections.rightFrame = new m.GameFrame( {
+    /// Direita
+    if( isWideScreen ) rightFrame = infoContainer.addChild( sections.rightFrame = new m.GameFrame( {
       name: 'frame-3', type: 'fieldFrame', x: sections.middleFrame.x + sections.middleFrame.width
     } ) );
 
-    // Inserção do contedor de informações na tela
+    // Redefine largura da moldura central com base no tamanho da tela
+    middleFrame.draw( Math.max( middleFrame.width, m.app.pixi.screen.width - ( infoContainer.width - middleFrame.width ) ) );
+
+    // Reposiciona moldura direita, se aplicável
+    if( rightFrame ) rightFrame.x = sections.middleFrame.x + sections.middleFrame.width;
+
+    // Inserções
+
+    /// De título sobre escolha do comandante na moldura central
+    buildCommanderCaption( middleFrame );
+
+    /// De botão de voltar na moldura central
+    buildBackButton( middleFrame, () => m.GameScreen.change( new m.OpeningScreen() ) );
+
+    /// Do contedor de informações na tela
     this.addChild( infoContainer );
 
     // Posicionamento do contedor de informações
@@ -346,7 +395,99 @@ function setupScreenEntering() {
   window.cardsList = this.cardsList;
 }
 
-
+/// Configura saída da tela
 function setupScreenLeaving() {
 
+}
+
+/// Oculta menu de filtros caso tenha se clicado fora de si
+function hideFilterMenuOnBlur() {
+  // Apenas executa função se menu estiver visível
+  if( !this.menu.visible ) return;
+
+  // Identificadores
+  var target = m.app.pixi.renderer.plugins.interaction.eventData.target,
+      filterHeadings = Object.values( this.bars ).map( bar => bar.sections.heading );
+
+  // Itera por alvos clicados
+  while( target ) {
+    // Caso objeto clicado esteja no menu ou seja um cabeçalho da barra de filtros, encerra função
+    if( target == this.menu || filterHeadings.includes( target ) ) return;
+
+    // Atualiza alvo atual
+    target = target.parent;
+  }
+
+  // Oculta menu
+  this.menu.visible = false;
+}
+
+/// Monta título sobre escolha de comandante
+function buildCommanderCaption( targetFrame ) {
+  // Identificadores
+  var caption = targetFrame.caption = targetFrame.addChild( new PIXI.Container() );
+
+  // Geração do título
+  caption.heading = caption.addChild( new PIXI.BitmapText(
+    'Escolhe o Comandante', { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
+  ) );
+
+  // Geração do subtítulo
+  caption.subheading = caption.addChild( new PIXI.BitmapText(
+    'com um duplo clique', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+  ) );
+
+  // Posicionamento horizontal dos componentes do título
+  for( let headingType of [ 'heading', 'subheading' ] ) caption[ headingType ].x = caption.width * .5 - caption[ headingType ].width * .5;
+
+  /// Posicionamento vertical do subtítulo
+  caption.subheading.y = caption.heading.y + caption.heading.height;
+
+  // Posicionamento do título
+  caption.position.set( targetFrame.width * .5 - caption.width * .5, 24 );
+
+  // Retorna título
+  return caption;
+}
+
+/// Monta botão de voltar
+function buildBackButton( targetFrame, action ) {
+  // Identificadores
+  var button = targetFrame.button = targetFrame.addChild( new PIXI.Graphics() );
+
+  // Geração do texto
+  button.bitmap = button.addChild( new PIXI.BitmapText(
+    'Voltar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 }
+  ) );
+
+  // Renderização do botão
+
+  /// Preenchimento
+  button.beginFill( m.data.colors.darkRed );
+
+  /// Confecção
+  button.drawRoundedRect( 0, 0, button.width + 60, button.height + 4, 25 );
+
+  /// Finalização
+  button.endFill();
+
+  // Posicionamento do texto
+  button.bitmap.position.set( button.width * .5 - button.bitmap.width * .5, button.height * .5 - button.bitmap.height * .5 );
+
+  // Posicionamento do botão
+  button.position.set( targetFrame.width * .5 - button.width * .5, targetFrame.height - button.height - 18 );
+
+  // Interatividade
+  button.buttonMode = button.interactive = true;
+
+  // Eventos
+
+  /// Emissão do som de retroceder
+  button.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+
+  /// Execução da ação passada
+  button.addListener( 'click', action );
+
+  // Retorna botão
+  return button;
 }
