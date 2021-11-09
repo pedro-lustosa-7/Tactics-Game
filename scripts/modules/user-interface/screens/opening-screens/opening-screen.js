@@ -8,19 +8,15 @@ export const OpeningScreen = function () {
   // Iniciação de propriedades
   OpeningScreen.init( this );
 
-  // Identificadores
-  var { menu } = this;
-
   // Superconstrutor
   m.GameScreen.call( this );
 
   // Configurações pós-superconstrutor
 
-  /// Monta seções do menu
-  setMenuSections.call( this, menu );
+  /// Eventos
 
-  /// Torna contedor do menu principal visível
-  menu.container.visible = true;
+  //// Para configurar entrada da tela
+  m.events.screenChangeEnd.enter.add( this, setupScreenEntering );
 };
 
 /// Propriedades do construtor
@@ -143,6 +139,18 @@ OpeningScreen.prototype = Object.create( m.GameScreen.prototype, {
 } );
 
 // Funções
+
+/// Configura entrada da tela
+function setupScreenEntering() {
+  // Identificadores
+  var { menu } = this;
+
+  // Monta seções do menu
+  setMenuSections.call( this, menu );
+
+  // Torna contedor do menu principal visível
+  menu.container.visible = true;
+}
 
 /// Monta seção do menu
 function setMenuSections( sectionsMenu, superMenu ) {

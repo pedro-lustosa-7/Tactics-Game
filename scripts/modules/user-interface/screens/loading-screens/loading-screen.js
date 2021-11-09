@@ -8,74 +8,15 @@ export const LoadingScreen = function () {
   // Iniciação de propriedades
   LoadingScreen.init( this );
 
-  // Identificadores
-  var { loader, loadingTextContainer, loadingText, loadingProgress, startText } = this;
-
   // Superconstrutor
   m.GameScreen.call( this );
 
   // Configurações pós-superconstrutor
 
-  /// Inserção de elementos
-
-  //// Contedor do texto de carregamento
-  loadingTextContainer.addChild( loadingText, loadingProgress, startText );
-
-  //// Tela de carregamento
-  this.addChild( loadingTextContainer );
-
-  /// Transparência do texto de iniciar
-  startText.alpha = .25;
-
-  /// Posicionamento dos componentes
-
-  //// Indicador de progressão
-  loadingProgress.x = loadingText.width + 15;
-
-  //// Texto de iniciar
-  startText.position.set( loadingTextContainer.width * .5 - startText.width * .5, loadingProgress.height + 15 );
-
-  //// Contedor dos textos
-  loadingTextContainer.position.set(
-    m.app.pixi.screen.width * .5 - loadingTextContainer.width * .5, m.app.pixi.screen.height * .5 - loadingTextContainer.height * .5
-  );
-
   /// Eventos
 
-  //// Para mudança de tela
-  startText.addListener( 'click', function() {
-    // Emissão do som de avançar
-    m.assets.audios.soundEffects[ 'click-next' ].play();
-
-    // Mudança da tela
-    m.GameScreen.change( new m.OpeningScreen() );
-  } );
-
-  //// Para atualizar indicador de progressão do carregamento
-  loader.onProgress.add( ( loader ) => loadingProgress.text = loader.progress + '%' );
-
-  /// Definição de ativos a serem carregados
-
-  //// Áudio
-  for( let audioType of [ 'soundTracks', 'soundEffects' ] ) {
-    // Define pré-carregamento dos áudios
-    for( let audio in m.assets.audios[ audioType ] ) m.assets.audios[ audioType ][ audio ].preload = 'auto';
-  }
-
-  //// Texturas
-  loader.add( [ ...m.assets.textureAtlases ] );
-
-  //// Fontes
-  for( let size in m.assets.fonts.sourceSansPro ) loader.add( m.assets.fonts.sourceSansPro[ size ].file );
-
-  /// Realização do carregamento de ativos
-  loader.load( function () {
-    // Atualiza transparência do texto de iniciar
-    startText.alpha = 1;
-
-    // Permite que texto de iniciar execute evento de mudança de tela
-    startText.buttonMode = startText.interactive = true;
-  } );
+  //// Para configurar entrada da tela
+  m.events.screenChangeEnd.enter.add( this, setupScreenEntering );
 }
 
 /// Propriedades do construtor
@@ -131,3 +72,72 @@ LoadingScreen.prototype = Object.create( m.GameScreen.prototype, {
   // Construtor
   constructor: { value: LoadingScreen }
 } );
+
+// Funções
+
+/// Configura entrada da tela
+function setupScreenEntering() {
+  // Identificadores
+  var { loader, loadingTextContainer, loadingText, loadingProgress, startText } = this;
+
+  // Inserção de elementos
+
+  /// Contedor do texto de carregamento
+  loadingTextContainer.addChild( loadingText, loadingProgress, startText );
+
+  /// Tela de carregamento
+  this.addChild( loadingTextContainer );
+
+  // Transparência do texto de iniciar
+  startText.alpha = .25;
+
+  // Posicionamento dos componentes
+
+  /// Indicador de progressão
+  loadingProgress.x = loadingText.width + 15;
+
+  /// Texto de iniciar
+  startText.position.set( loadingTextContainer.width * .5 - startText.width * .5, loadingProgress.height + 15 );
+
+  /// Contedor dos textos
+  loadingTextContainer.position.set(
+    m.app.pixi.screen.width * .5 - loadingTextContainer.width * .5, m.app.pixi.screen.height * .5 - loadingTextContainer.height * .5
+  );
+
+  // Eventos
+
+  /// Para mudança de tela
+  startText.addListener( 'click', function() {
+    // Emissão do som de avançar
+    m.assets.audios.soundEffects[ 'click-next' ].play();
+
+    // Mudança da tela
+    m.GameScreen.change( new m.OpeningScreen() );
+  } );
+
+  /// Para atualizar indicador de progressão do carregamento
+  loader.onProgress.add( ( loader ) => loadingProgress.text = loader.progress + '%' );
+
+  // Definição de ativos a serem carregados
+
+  /// Áudio
+  for( let audioType of [ 'soundTracks', 'soundEffects' ] ) {
+    // Define pré-carregamento dos áudios
+    for( let audio in m.assets.audios[ audioType ] ) m.assets.audios[ audioType ][ audio ].preload = 'auto';
+  }
+
+  /// Texturas
+  loader.add( [ ...m.assets.textureAtlases ] );
+
+  /// Fontes
+  for( let size in m.assets.fonts.sourceSansPro ) loader.add( m.assets.fonts.sourceSansPro[ size ].file );
+
+  // Realização do carregamento de ativos
+  loader.load( function () {
+    // Atualiza transparência do texto de iniciar
+    startText.alpha = 1;
+
+    // Permite que texto de iniciar execute evento de mudança de tela
+    startText.buttonMode = startText.interactive = true;
+  } );
+}

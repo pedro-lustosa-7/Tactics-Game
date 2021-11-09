@@ -9,46 +9,50 @@ export const GameFrame = function ( config ) {
   GameFrame.init( this );
 
   // Identificadores
-  var { name, parent, substitute } = config,
-      y = config.y ?? substitute.y ?? 0,
-      height = config.height ?? substitute.height;
+  var { name, type, borders, substitute = null, x = 0, y = 0 } = config;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( name && parent && height );
+  if( m.app.isInDevelopment ) {
+    m.oAssert( name );
+    m.oAssert( Object.keys( GameFrame.sizes ).includes( type ) );
+    m.oAssert( !borders || [ 'all', 'horizontal', 'vertical', 'none' ].includes( borders ) );
+  }
 
   // Superconstrutor
   PIXI.Graphics.call( this );
 
   // Atribuição de propriedades pós-superconstrutor
 
-  /// Nome, substituto
-  for( let configName of [ 'name', 'substitute' ] ) this[ configName ] = config[ configName ] || this[ configName ];
+  /// Nome, tipo, bordas, substituto
+  for( let configName of [ 'name', 'type', 'borders', 'substitute' ] ) this[ configName ] = config[ configName ] || this[ configName ];
 
-  /// Tipo
-
-  //// Para molduras em róis
-  if( parent instanceof m.Pool ) this.type = 'poolFrame'
-
-  //// Para molduras em campos
-  else if( parent instanceof m.Field ) this.type = 'fieldFrame';
-
-  /// Posição vertical
-  this.y = y;
+  /// Posicionamento
+  this.position.set( x, y );
 
   // Configurações da moldura
 
   /// Geração
-  this.draw( parent.width, height );
+  this.draw( GameFrame.sizes[ type ].width, GameFrame.sizes[ type ].height );
 
   /// Oculta moldura caso seu substituto esteja visível
   if( this.substitute?.visible ) this.visible = false;
 
-  /// Inseri moldura na tela
-  parent.addChild( this );
+  /// Inseri moldura no arranjo de molduras de sua tela
+  m.GameScreen.current.frames.push( this );
 }
 
 /// Propriedades do construtor
 defineProperties: {
+  // Tamanhos de molduras
+  GameFrame.sizes = {
+    poolFrame: {
+      width: 630, height: 244.75
+    },
+    fieldFrame: {
+      width: 630, height: 359
+    }
+  }
+
   // Iniciação de propriedades
   GameFrame.init = function ( frame ) {
     // Validação
@@ -60,7 +64,10 @@ defineProperties: {
     frame.name = '';
 
     /// Tipo
-    frame.type = 'fieldFrame';
+    frame.type = '';
+
+    /// Indica existência de bordas
+    frame.borders = 'all';
 
     /// Elemento a aparacer no lugar da moldura, caso ela esteja oculta
     frame.substitute = null;
@@ -104,21 +111,51 @@ defineProperties: {
     /// Renderiza moldura
     frame.draw = function ( targetWidth, targetHeight ) {
       // Identificadores
-      var [ frameWidth, frameHeight ] = [ targetWidth ?? this.width, targetHeight ?? this.height ];
+      var [ frameWidth, frameHeight ] = [ targetWidth ?? this.width, targetHeight ?? this.height ],
+          borderWidth = 1,
+          borderColor = this.isInFocus ? m.data.colors.green : m.data.colors.semiwhite1;
 
       // Limpa renderização atual
       this.clear();
 
-      // Renderiza sua borda
-      this.lineStyle( 1, this.isInFocus ? m.data.colors.green : m.data.colors.semiwhite1, 1, 0 );
+      // Renderiza ou define aparência de suas bordas, se existentes
+      switch( this.borders ) {
+        case 'all':
+          // Define bordas, a serem renderizadas junto com o corpo da moldura
+          this.lineStyle( borderWidth, borderColor, 1, 0 );
+          break;
+        case 'horizontal':
+          // Define cor das bordas
+          this.beginFill( borderColor );
 
-      // Confere-lhe um plano de fundo
+          // Renderiza bordas
+          this.drawRect( 0, 0, borderWidth, frameHeight ).drawRect( frameWidth - borderWidth, 0, borderWidth, frameHeight );
+
+          // Encerra renderização
+          this.endFill();
+          break;
+        case 'vertical':
+          // Define cor da bordas
+          this.beginFill( borderColor );
+
+          // Renderiza bordas
+          this.drawRect( 0, 0, frameWidth, borderWidth ).drawRect( 0, frameHeight - borderWidth, frameWidth, borderWidth );
+
+          // Encerra renderização
+          this.endFill();
+      }
+
+      // Renderiza corpo da moldura
+
+      /// Cor de preenchimento
       this.beginFill( m.data.colors.black );
 
-      // Corporifica-o
-      this.drawRect( 0, 0, frameWidth, frameHeight );
+      /// Renderização
+      this.borders == 'horizontal' ?  this.drawRect( borderWidth, 0, frameWidth - borderWidth * 2, frameHeight ) :
+      this.borders == 'vertical'   ?  this.drawRect( 0, borderWidth, frameWidth, frameHeight - borderWidth * 2 ) :
+                                      this.drawRect( 0, 0, frameWidth, frameHeight );
 
-      // Encerra preenchimento do plano de fundo
+      /// Encerramento
       this.endFill();
 
       // Retorna moldura
