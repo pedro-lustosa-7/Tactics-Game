@@ -57,95 +57,93 @@ export const Goblin = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Goblin, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( goblin ) {
-      // Chama 'init' ascendente
-      m.Humanoid.init( goblin );
+  Goblin.init = function ( goblin ) {
+    // Chama 'init' ascendente
+    m.Humanoid.init( goblin );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( goblin instanceof Goblin );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( goblin instanceof Goblin );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = goblin.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = goblin.content.typeset;
 
-      /// Raça
-      typeset.race = 'goblin';
+    /// Raça
+    typeset.race = 'goblin';
 
-      /// Tamanho
-      typeset.size = 'small';
+    /// Tamanho
+    typeset.size = 'small';
 
-      // Atribuição de propriedades de 'content.traits'
-      let traits = goblin.content.traits;
+    // Atribuição de propriedades de 'content.traits'
+    let traits = goblin.content.traits;
 
-      /// Inserção de características
-      traits.push(
-        // Emboscada Oportuna
-        {
-          // Nome
-          name: 'timely-ambush',
-          // Título
-          title: 'Emboscada Oportuna',
-          // Descrição:
-          description: 'Em combates, quando o fluxo chega ao segmento de preparo de um goblin suspenso, este gera e se vincula à ação "mobilizar", acionável durante o resto do combate atual e enquanto: com cometimento livre; mirando uma zona de engajamento existente.',
-          // Efeito
-          effect: function () {}
-        },
-        // Recuo Matreiro
-        {
-          // Nome
-          name: 'slippery-retreat',
-          // Título
-          title: 'Recuo Matreiro',
-          // Descrição:
-          description: 'A ação "desengajar" de goblines é livre, e pode suspender o acionante ao mirar seu rol.',
-          // Efeito
-          effect: function () {}
-        }
-      );
+    /// Inserção de características
+    traits.push(
+      // Emboscada Oportuna
+      {
+        // Nome
+        name: 'timely-ambush',
+        // Título
+        title: 'Emboscada Oportuna',
+        // Descrição:
+        description: 'Em combates, quando o fluxo chega ao segmento de preparo de um goblin suspenso, este gera e se vincula à ação "mobilizar", acionável durante o resto do combate atual e enquanto: com cometimento livre; mirando uma zona de engajamento existente.',
+        // Efeito
+        effect: function () {}
+      },
+      // Recuo Matreiro
+      {
+        // Nome
+        name: 'slippery-retreat',
+        // Título
+        title: 'Recuo Matreiro',
+        // Descrição:
+        description: 'A ação "desengajar" de goblines é livre, e pode suspender o acionante ao mirar seu rol.',
+        // Efeito
+        effect: function () {}
+      }
+    );
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = goblin.content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = goblin.content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 16;
+    /// Vida
+    currentAttributes.health = 16;
 
-      /// Iniciativa
-      currentAttributes.initiative = 8;
+    /// Iniciativa
+    currentAttributes.initiative = 8;
 
-      /// Vigor
-      currentAttributes.stamina = 4;
+    /// Vigor
+    currentAttributes.stamina = 4;
 
-      /// Agilidade
-      currentAttributes.agility = 6;
+    /// Agilidade
+    currentAttributes.agility = 6;
 
-      /// Vontade
-      currentAttributes.will = 3;
+    /// Vontade
+    currentAttributes.will = 3;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-      let currentNaturalManeuvers = goblin.content.stats.effectivity.maneuvers.natural.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+    let currentNaturalManeuvers = goblin.content.stats.effectivity.maneuvers.natural.current;
 
-      /// Ataques
-      currentNaturalManeuvers.attacks.push( {
-        name: 'unarmed',
-        modifier: 0,
-        damage: {
-          concussion: 1
-        },
-        recovery: 3,
-        range: 'M1'
-      } );
+    /// Ataques
+    currentNaturalManeuvers.attacks.push( {
+      name: 'unarmed',
+      modifier: 0,
+      damage: {
+        concussion: 1
+      },
+      recovery: 3,
+      range: 'M1'
+    } );
 
-      /// Defesas
-      currentNaturalManeuvers.defenses.push( {
-        name: 'dodge',
-        modifier: 0,
-        recovery: 3
-      } );
-    }
+    /// Defesas
+    currentNaturalManeuvers.defenses.push( {
+      name: 'dodge',
+      modifier: 0,
+      recovery: 3
+    } );
   }
-} );
+}
 
 /// Propriedades do protótipo
 Goblin.prototype = Object.create( m.Humanoid.prototype, {

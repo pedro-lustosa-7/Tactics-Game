@@ -35,35 +35,31 @@ export const MundanePollaxe = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundanePollaxe, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Pollaxe.init( weapon );
+  MundanePollaxe.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Pollaxe.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundanePollaxe );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundanePollaxe );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Acha';
+    /// Título
+    content.title = 'Acha';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Achas costumam ser as armas de haste mais estimadas pela nobreza. Abundam manuais que ensinam seu uso em duelos, e é comum que os campeões destes desde pequenos pratiquem o manejo de uma.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Achas costumam ser as armas de haste mais estimadas pela nobreza. Abundam manuais que ensinam seu uso em duelos, e é comum que os campeões destes desde pequenos pratiquem o manejo de uma.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundanePollaxe.gridOrder = m.data.cards.equipments.push( MundanePollaxe ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundanePollaxe.prototype = Object.create( m.Pollaxe.prototype, {

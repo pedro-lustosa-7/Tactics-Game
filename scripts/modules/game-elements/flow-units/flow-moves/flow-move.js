@@ -24,53 +24,51 @@ export const FlowMove = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( FlowMove, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( move ) {
-      // Chama 'init' ascendente
-      m.FlowUnit.init( move );
+  FlowMove.init = function ( move ) {
+    // Chama 'init' ascendente
+    m.FlowUnit.init( move );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( move instanceof FlowMove );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( move instanceof FlowMove );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      move.name = 'move';
+    /// Nome
+    move.name = 'move';
 
-      /// Nome para renderização
-      move.displayName = 'Jogada';
+    /// Nome para renderização
+    move.displayName = 'Jogada';
 
-      /// Tipo de fluxo
-      move.flowType = 'move';
+    /// Tipo de fluxo
+    move.flowType = 'move';
 
-      /// Dono
-      move.owner = null;
+    /// Dono
+    move.owner = null;
 
-      /// Opções
-      move.options = [];
+    /// Opções
+    move.options = [];
 
-      /// Indica se jogada pode ser feita
-      move.isDoable = false;
+    /// Indica se jogada pode ser feita
+    move.isDoable = false;
 
-      /// Indica se jogada foi feita
-      move.isDone = false;
+    /// Indica se jogada foi feita
+    move.isDone = false;
 
-      /// Indica se jogada está adiantada
-      move.isPreponed = false;
+    /// Indica se jogada está adiantada
+    move.isPreponed = false;
 
-      /// Indica se jogada pode ser adiada
-      move.isPostponable = false;
+    /// Indica se jogada pode ser adiada
+    move.isPostponable = false;
 
-      /// Indica se jogada está adiada
-      move.isPostponed = false;
+    /// Indica se jogada está adiada
+    move.isPostponed = false;
 
-      /// Vinculatividade
-      Object.oAssign( move, m.attachable.call( move ) );
-    }
+    /// Vinculatividade
+    Object.oAssign( move, m.attachable.call( move ) );
   }
-} );
+}
 
 /// Propriedades do protótipo
 FlowMove.prototype = Object.create( m.FlowUnit.prototype, {

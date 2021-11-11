@@ -35,35 +35,31 @@ export const MundaneRanseur = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneRanseur, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Ranseur.init( weapon );
+  MundaneRanseur.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Ranseur.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneRanseur );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneRanseur );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Rawcon';
+    /// Título
+    content.title = 'Rawcon';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Rawcones são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de possivelmente desarmar o adversário.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Rawcones são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de possivelmente desarmar o adversário.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneRanseur.gridOrder = m.data.cards.equipments.push( MundaneRanseur ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneRanseur.prototype = Object.create( m.Ranseur.prototype, {

@@ -118,38 +118,34 @@ export const DwarfCrossbowman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( DwarfCrossbowman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Dwarf.init( creature );
+  DwarfCrossbowman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Dwarf.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof DwarfCrossbowman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof DwarfCrossbowman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Bestas, armas da superfície recentemente incorporadas ao subterrâneo, são lá malquistas por a maioria dos anões, em função de abalarem os modos de guerra vigentes.';
+    /// Epígrafe
+    content.epigraph = 'Bestas, armas da superfície recentemente incorporadas ao subterrâneo, são lá malquistas por a maioria dos anões, em função de abalarem os modos de guerra vigentes.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'crossbowman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'crossbowman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  DwarfCrossbowman.gridOrder = m.data.cards.creatures.push( DwarfCrossbowman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 DwarfCrossbowman.prototype = Object.create( m.Dwarf.prototype, {

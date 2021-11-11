@@ -13,79 +13,75 @@ export const MagicCosmoenergy = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicCosmoenergy, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Voth.init( magic );
+  MagicCosmoenergy.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Voth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicCosmoenergy );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicCosmoenergy );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-cosmoenergy';
+    /// Nome
+    magic.name = 'magic-cosmoenergy';
 
-      /// Magia Oposta
-      magic.oppositeMagic = m.MagicBodyTakeover;
+    /// Magia Oposta
+    magic.oppositeMagic = m.MagicBodyTakeover;
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Cosmoenergia';
+    /// Título
+    content.title = 'Cosmoenergia';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Os que se alinham com as vibrações do universo são sempre saciados por sua energia.';
+    /// Epígrafe
+    content.epigraph = 'Os que se alinham com as vibrações do universo são sempre saciados por sua energia.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.AstralBeing;
+    /// Vinculamento
+    typeset.attachability = m.AstralBeing;
 
-      /// Raridade
-      typeset.rarity = 'rare';
+    /// Raridade
+    typeset.rarity = 'rare';
 
-      /// Polaridade
-      typeset.polarity = 'positive';
+    /// Polaridade
+    typeset.polarity = 'positive';
 
-      /// Duração
-      typeset.duration = 'sustained';
+    /// Duração
+    typeset.duration = 'sustained';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'R0';
+    /// Alcance
+    currentStats.range = 'R0';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para sustentação
-      currentFlowCost.toSustain = 1;
+    /// Custo de fluxo para sustentação
+    currentFlowCost.toSustain = 1;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Alvo deve: ser o dono; estar projetado; ter polaridade positiva em Voth.\n\n' +
-        'Ao ser [usada/sustentada], alvo ganha 4 pontos de energia.\n\n' +
-        'Esta magia é uma ação parcial. Em adição, ela é desusada ao prover uma energia total igual ao mana base de Voth de dono.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Alvo deve: ser o dono; estar projetado; ter polaridade positiva em Voth.\n\n' +
+      'Ao ser [usada/sustentada], alvo ganha 4 pontos de energia.\n\n' +
+      'Esta magia é uma ação parcial. Em adição, ela é desusada ao prover uma energia total igual ao mana base de Voth de dono.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicCosmoenergy.gridOrder = m.data.cards.magics.push( MagicCosmoenergy );
+}
 
 /// Propriedades do protótipo
 MagicCosmoenergy.prototype = Object.create( m.Voth.prototype, {

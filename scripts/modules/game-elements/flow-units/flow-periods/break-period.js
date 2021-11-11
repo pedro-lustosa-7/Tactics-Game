@@ -27,35 +27,33 @@ export const BreakPeriod = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( BreakPeriod, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( period ) {
-      // Chama 'init' ascendente
-      m.FlowPeriod.init( period );
+  BreakPeriod.init = function ( period ) {
+    // Chama 'init' ascendente
+    m.FlowPeriod.init( period );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( period instanceof BreakPeriod );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( period instanceof BreakPeriod );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      period.name = 'break-period';
+    /// Nome
+    period.name = 'break-period';
 
-      /// Estágios descendentes
-      period.children.push(
-        new m.FlowBlock( { name: 'traits-block', displayName: 'Bloco das Características', parent: period, segments: 3 } ),
-        new m.FlowBlock( { name: 'magics-block', displayName: 'Bloco das Magias', parent: period, segments: 20 } )
-      )
+    /// Estágios descendentes
+    period.children.push(
+      new m.FlowBlock( { name: 'traits-block', displayName: 'Bloco das Características', parent: period, segments: 3 } ),
+      new m.FlowBlock( { name: 'magics-block', displayName: 'Bloco das Magias', parent: period, segments: 20 } )
+    )
 
-      /// Gera as jogadas do palco
-      period.setMoves = function () {};
+    /// Gera as jogadas do palco
+    period.setMoves = function () {};
 
-      /// Remove as jogadas do palco, quando concluído
-      period.unsetMoves = function () {};
-    }
+    /// Remove as jogadas do palco, quando concluído
+    period.unsetMoves = function () {};
   }
-} );
+}
 
 /// Propriedades do protótipo
 BreakPeriod.prototype = Object.create( m.FlowPeriod.prototype, {

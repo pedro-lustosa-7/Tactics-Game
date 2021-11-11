@@ -46,61 +46,57 @@ export const CommanderTheMagnate = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( CommanderTheMagnate, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( commander ) {
-      // Chama 'init' ascendente
-      m.Dwarf.init( commander );
+  CommanderTheMagnate.init = function ( commander ) {
+    // Chama 'init' ascendente
+    m.Dwarf.init( commander );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( commander instanceof CommanderTheMagnate );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( commander instanceof CommanderTheMagnate );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      commander.name = 'commander-the-magnate';
+    /// Nome
+    commander.name = 'commander-the-magnate';
 
-      // Atribuição de propriedades de 'content'
-      let content = commander.content;
+    // Atribuição de propriedades de 'content'
+    let content = commander.content;
 
-      //// Título
-      content.title = 'O Magnata';
+    //// Título
+    content.title = 'O Magnata';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph =
-        'O ditado é que o Magnata foi um dos primeiros a impulsionar relações comerciais entre a superfície e o subterrâneo, e disso fez sua fortuna. ' +
-        'Poucos conhecem seu nome, mas ainda menos conhecem outro referido como magnata.\n\n' +
-        'Afamado como o anão mais rico que já existiu, o Magnata financia guerras por capricho, e pode contratar levas de mercenários ao estalar dos dedos.';
+    /// Epígrafe
+    content.epigraph =
+      'O ditado é que o Magnata foi um dos primeiros a impulsionar relações comerciais entre a superfície e o subterrâneo, e disso fez sua fortuna. ' +
+      'Poucos conhecem seu nome, mas ainda menos conhecem outro referido como magnata.\n\n' +
+      'Afamado como o anão mais rico que já existiu, o Magnata financia guerras por capricho, e pode contratar levas de mercenários ao estalar dos dedos.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'civilian';
+    /// Nome
+    role.name = 'civilian';
 
-      // Atribuição de propriedades de 'content.typeset.experience'
-      let experience = content.typeset.experience;
+    // Atribuição de propriedades de 'content.typeset.experience'
+    let experience = content.typeset.experience;
 
-      /// Categoria
-      experience.grade = 'commander';
+    /// Categoria
+    experience.grade = 'commander';
 
-      // Atribuição de propriedades de 'content.stats'
-      let stats = content.stats;
+    // Atribuição de propriedades de 'content.stats'
+    let stats = content.stats;
 
-      /// Comando
-      stats.command = {};
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.commanders,
-    enumerable: true, writable: true
+    /// Comando
+    stats.command = {};
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  CommanderTheMagnate.gridOrder = m.data.cards.commanders.push( CommanderTheMagnate );
+}
 
 /// Propriedades do protótipo
 CommanderTheMagnate.prototype = Object.create( m.Dwarf.prototype, {

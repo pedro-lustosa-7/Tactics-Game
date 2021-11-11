@@ -13,84 +13,80 @@ export const MagicFireball = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicFireball, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Powth.init( magic );
+  MagicFireball.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Powth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicFireball );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicFireball );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-fireball';
+    /// Nome
+    magic.name = 'magic-fireball';
 
-      /// Indica se magia é disparada
-      magic.isShot = true;
+    /// Indica se magia é disparada
+    magic.isShot = true;
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Bola de Fogo';
+    /// Título
+    content.title = 'Bola de Fogo';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'O ar se ignizou em um fogo anatural, que combustava oxigênio, e crescia como uma bola giratória. Difícil de conduzir, ela explodiu antes de acertar o alvo, mas propagou seu calor para todos por perto.';
+    /// Epígrafe
+    content.epigraph = 'O ar se ignizou em um fogo anatural, que combustava oxigênio, e crescia como uma bola giratória. Difícil de conduzir, ela explodiu antes de acertar o alvo, mas propagou seu calor para todos por perto.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.CardSlot;
+    /// Vinculamento
+    typeset.attachability = m.CardSlot;
 
-      /// Raridade
-      typeset.rarity = 'uncommon';
+    /// Raridade
+    typeset.rarity = 'uncommon';
 
-      /// Duração
-      typeset.duration = 'immediate';
+    /// Duração
+    typeset.duration = 'immediate';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'R3';
+    /// Alcance
+    currentStats.range = 'R3';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 4;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 4;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 5;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 5;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 5;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 5;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, ao disparo é adicionado o dígito do alcance efetivo desta magia.\n\n' +
-        'Podes usar 1 ponto de destino contestável para que esta magia altere seu alvo para um ente físico e seus pontos de dano para 8.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, ao disparo é adicionado o dígito do alcance efetivo desta magia.\n\n' +
+      'Podes usar 1 ponto de destino contestável para que esta magia altere seu alvo para um ente físico e seus pontos de dano para 8.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicFireball.gridOrder = m.data.cards.magics.push( MagicFireball );
+}
 
 /// Propriedades do protótipo
 MagicFireball.prototype = Object.create( m.Powth.prototype, {

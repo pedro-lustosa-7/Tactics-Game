@@ -35,41 +35,37 @@ export const MundaneSpikedClub = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneSpikedClub, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Club.init( weapon );
+  MundaneSpikedClub.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Club.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneSpikedClub );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneSpikedClub );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Porrete Cravado';
+    /// Título
+    content.title = 'Porrete Cravado';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Quando em dúvida se um simples porrete resolverá um engajamento, povos rústicos costumam adicionar cravas a ele.';
+    /// Epígrafe
+    content.epigraph = 'Quando em dúvida se um simples porrete resolverá um engajamento, povos rústicos costumam adicionar cravas a ele.';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current.attacks'
-      let attacks = weapon.content.stats.effectivity.current.attacks;
+    // Atribuição de propriedades de 'content.stats.effectivity.current.attacks'
+    let attacks = weapon.content.stats.effectivity.current.attacks;
 
-      /// Ataques
-      attacks.find( attack => attack.name == 'bash' ).damage.pierce = 1;
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Ataques
+    attacks.find( attack => attack.name == 'bash' ).damage.pierce = 1;
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneSpikedClub.gridOrder = m.data.cards.equipments.push( MundaneSpikedClub ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneSpikedClub.prototype = Object.create( m.Club.prototype, {

@@ -36,107 +36,103 @@ export const Golem = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Golem, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( golem ) {
-      // Chama 'init' ascendente
-      m.Construct.init( golem );
+  Golem.init = function ( golem ) {
+    // Chama 'init' ascendente
+    m.Construct.init( golem );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( golem instanceof Golem );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( golem instanceof Golem );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      golem.name = 'golem';
+    /// Nome
+    golem.name = 'golem';
 
-      // Atribuição de propriedades de 'content'
-      let content = golem.content;
+    // Atribuição de propriedades de 'content'
+    let content = golem.content;
 
-      /// Título
-      content.title = m.displayTexts.getRace( 'golem' );
+    /// Título
+    content.title = m.displayTexts.getRace( 'golem' );
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Após esculpidos, golens são animados através da transferência da alma de um humanoide para seu corpo. Essa alma, sem mais memórias e volição, é incapaz de outro intento senão o de servir a seu dono.';
+    /// Epígrafe
+    content.epigraph = 'Após esculpidos, golens são animados através da transferência da alma de um humanoide para seu corpo. Essa alma, sem mais memórias e volição, é incapaz de outro intento senão o de servir a seu dono.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raça
-      typeset.race = 'golem';
+    /// Raça
+    typeset.race = 'golem';
 
-      /// Tamanho
-      typeset.size = 'large';
+    /// Tamanho
+    typeset.size = 'large';
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 60;
+    /// Vida
+    currentAttributes.health = 60;
 
-      /// Iniciativa
-      currentAttributes.initiative = 6;
+    /// Iniciativa
+    currentAttributes.initiative = 6;
 
-      /// Agilidade
-      currentAttributes.agility = 2;
+    /// Agilidade
+    currentAttributes.agility = 2;
 
-      // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
-      let fightingWeapons = content.stats.combativeness.fighting.weapons;
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
+    let fightingWeapons = content.stats.combativeness.fighting.weapons;
 
-      /// Bater
-      fightingWeapons.bash = {
-        name: 'bash', skill: 5, baseSkill: 5, type: 'melee'
-      };
+    /// Bater
+    fightingWeapons.bash = {
+      name: 'bash', skill: 5, baseSkill: 5, type: 'melee'
+    };
 
-      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-      let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+    let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
 
-      /// Ataques
-      currentNaturalManeuvers.attacks.push( {
-        name: 'bash',
-        modifier: 0,
-        damage: {
-          concussion: 10
-        },
-        recovery: 3,
-        range: 'M3'
-      } );
+    /// Ataques
+    currentNaturalManeuvers.attacks.push( {
+      name: 'bash',
+      modifier: 0,
+      damage: {
+        concussion: 10
+      },
+      recovery: 3,
+      range: 'M3'
+    } );
 
-      /// Defesas
-      currentNaturalManeuvers.defenses.push( {
-        name: 'dodge',
-        modifier: 0,
-        recovery: 3
-      } );
+    /// Defesas
+    currentNaturalManeuvers.defenses.push( {
+      name: 'dodge',
+      modifier: 0,
+      recovery: 3
+    } );
 
-      // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
-      let conductivity = content.stats.effectivity.conductivity;
+    // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
+    let conductivity = content.stats.effectivity.conductivity;
 
-      /// Atual
-      conductivity.current = 1;
+    /// Atual
+    conductivity.current = 1;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-      let currentResistances = content.stats.effectivity.resistances.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+    let currentResistances = content.stats.effectivity.resistances.current;
 
-      /// Resistências
-      Object.assign( currentResistances, {
-        // Físicas
-        concussion: 8, pierce: Infinity, slash: 15,
-        // Elementais
-        fire: 5
-      } );
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings,
-    enumerable: true, writable: true
+    /// Resistências
+    Object.assign( currentResistances, {
+      // Físicas
+      concussion: 8, pierce: Infinity, slash: 15,
+      // Elementais
+      fire: 5
+    } );
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  Golem.gridOrder = m.data.cards.creatures.push( Golem ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 Golem.prototype = Object.create( m.Construct.prototype, {

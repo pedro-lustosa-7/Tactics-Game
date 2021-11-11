@@ -10,23 +10,21 @@ export const FlowStep = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( FlowStep, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( step ) {
-      // Chama 'init' ascendente
-      m.FlowUnit.init( step );
+  FlowStep.init = function ( step ) {
+    // Chama 'init' ascendente
+    m.FlowUnit.init( step );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( step instanceof FlowStep );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( step instanceof FlowStep );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Tipo de fluxo
-      step.flowType = 'step';
-    }
+    /// Tipo de fluxo
+    step.flowType = 'step';
   }
-} );
+}
 
 /// Propriedades do protótipo
 FlowStep.prototype = Object.create( m.FlowUnit.prototype, {

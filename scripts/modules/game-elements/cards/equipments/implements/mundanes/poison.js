@@ -18,62 +18,58 @@ export const Poison = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Poison, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( implement ) {
-      // Chama 'init' ascendente
-      m.Implement.init( implement );
+  Poison.init = function ( implement ) {
+    // Chama 'init' ascendente
+    m.Implement.init( implement );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( implement instanceof Poison );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof Poison );
 
-      // Atribuição de propriedades de 'content'
-      let content = implement.content;
+    // Atribuição de propriedades de 'content'
+    let content = implement.content;
 
-      /// Título
-      content.title = 'Veneno';
+    /// Título
+    content.title = 'Veneno';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Uma boa dose de qualquer dos venenos mais potentes é suficiente para tombar até as maiores criaturas.';
+    /// Epígrafe
+    content.epigraph = 'Uma boa dose de qualquer dos venenos mais potentes é suficiente para tombar até as maiores criaturas.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.Weapon;
+    /// Vinculamento
+    typeset.attachability = m.Weapon;
 
-      /// Uso
-      typeset.usage = 'dynamic';
+    /// Uso
+    typeset.usage = 'dynamic';
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Categoria
-      typeset.grade = 'normal';
+    /// Categoria
+    typeset.grade = 'normal';
 
-      /// Empunhadura
-      typeset.wielding = 'no-handed';
+    /// Empunhadura
+    typeset.wielding = 'no-handed';
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Vinculante deve ter um ataque com dano de corte ou de perfuração.\n\n' +
-        'Ataques de vinculante com dano de corte ou de perfuração adicionam a seu alvo 1 marcador de enfermo para cada ponto de ataque efetivado.\n\n' +
-        'Usar este apetrecho é uma ação parcial.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 2,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Vinculante deve ter um ataque com dano de corte ou de perfuração.\n\n' +
+      'Ataques de vinculante com dano de corte ou de perfuração adicionam a seu alvo 1 marcador de enfermo para cada ponto de ataque efetivado.\n\n' +
+      'Usar este apetrecho é uma ação parcial.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  Poison.gridOrder = m.data.cards.equipments.push( Poison ) + ( m.data.cards.equipments.length - 1 ) * 2;
+}
 
 /// Propriedades do protótipo
 Poison.prototype = Object.create( m.Implement.prototype, {

@@ -147,205 +147,203 @@ export const Humanoid = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Humanoid, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( humanoid ) {
-      // Chama 'init' ascendente
-      m.BioticBeing.init( humanoid );
+  Humanoid.init = function ( humanoid ) {
+    // Chama 'init' ascendente
+    m.BioticBeing.init( humanoid );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( humanoid instanceof Humanoid );
+
+    // Atribuição de propriedades iniciais
+
+    /// Mãos
+    humanoid.hands = {};
+
+    /// Contagem de peso
+    humanoid.weightScore = {};
+
+    /// Trajes
+    humanoid.garments = {};
+
+    // Atribuição de propriedades de 'maxAttachments'
+    let maxAttachments = humanoid.maxAttachments;
+
+    /// Armas
+    maxAttachments.weapon = 3;
+
+    /// Trajes
+    maxAttachments.garment = 2;
+
+    /// Apetrechos
+    maxAttachments.implement = 2;
+
+    // Atribuição de propriedades de 'hands'
+    let hands = humanoid.hands;
+
+    /// Totais
+    hands.total = 2;
+
+    /// Disponíveis
+    hands.available = hands.total;
+
+    /// Coloca equipamento em mãos
+    hands.put = function ( equipment, rank ) {
+      // Identificadores
+      var [ humanoidManeuvers, equipmentEffectivity ] = [ humanoid.content.stats.effectivity.maneuvers, equipment.content.stats.effectivity?.current ],
+          wielding = equipment.content.typeset.wielding,
+          wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( humanoid instanceof Humanoid );
-
-      // Atribuição de propriedades iniciais
-
-      /// Mãos
-      humanoid.hands = {};
-
-      /// Contagem de peso
-      humanoid.weightScore = {};
-
-      /// Trajes
-      humanoid.garments = {};
-
-      // Atribuição de propriedades de 'maxAttachments'
-      let maxAttachments = humanoid.maxAttachments;
-
-      /// Armas
-      maxAttachments.weapon = 3;
-
-      /// Trajes
-      maxAttachments.garment = 2;
-
-      /// Apetrechos
-      maxAttachments.implement = 2;
-
-      // Atribuição de propriedades de 'hands'
-      let hands = humanoid.hands;
-
-      /// Totais
-      hands.total = 2;
-
-      /// Disponíveis
-      hands.available = hands.total;
-
-      /// Coloca equipamento em mãos
-      hands.put = function ( equipment, rank ) {
-        // Identificadores
-        var [ humanoidManeuvers, equipmentEffectivity ] = [ humanoid.content.stats.effectivity.maneuvers, equipment.content.stats.effectivity?.current ],
-            wielding = equipment.content.typeset.wielding,
-            wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
-
-        // Validação
-        if( m.app.isInDevelopment ) {
-          m.oAssert( humanoid.activity == 'active' );
-          m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
-          m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
-        }
-
-        // Não coloca equipamento em mãos caso ele já esteja lá
-        if( [ humanoidManeuvers.primary.source, humanoidManeuvers.secondary.source ].includes( equipment ) ) return false;
-
-        // Sinaliza início da mudança de manobra
-        m.events.cardContentStart.maneuver.emit( humanoid, { trigger: 'put', maneuverTarget: equipment } );
-
-        // Libera mão da categoria alvo
-        humanoidManeuvers[ rank ].source?.disuse();
-
-        // Libera mão da categoria primária, caso mãos livres atuais ainda não sejam suficientes para colocar em mãos equipamento alvo
-        if( this.available - wieldingModifier < 0 ) humanoidManeuvers.primary.source.disuse();
-
-        // Ajustes para armas
-        if( equipment instanceof m.Weapon ) {
-          // Reajusta manobras alvo para primária caso não exista nenhum equipamento lá
-          if( !humanoidManeuvers.primary.source ) rank = 'primary';
-
-          // Reajusta posição de arma ainda usada por humanoide para que ela não seja sobrescrita pela nova
-          if( rank == 'primary' && humanoidManeuvers.primary.source ) humanoidManeuvers.secondary = humanoidManeuvers.primary;
-        }
-
-        // Adiciona efetividade do equipamento às manobras de humanoide
-        humanoidManeuvers[ rank ] = Object.assign( {}, equipmentEffectivity ?? {} );
-
-        // Captura equipamento, na categoria alvo
-        humanoidManeuvers[ rank ].source = equipment;
-
-        // Ajuste das manobras naturais de humanoide
-
-        /// Para armas, define-as como manobras secundárias, caso estas não existam
-        if( equipment instanceof m.Weapon && !humanoidManeuvers.secondary.source )
-          humanoidManeuvers.secondary = Object.assign( {}, humanoidManeuvers.natural.current )
-
-        /// Para apetrechos, define-as como manobras primárias, caso estas não existam
-        else if( equipment instanceof m.Implement && !humanoidManeuvers.primary.source )
-          humanoidManeuvers.primary = Object.assign( {}, humanoidManeuvers.natural.current );
-
-        // Atualiza mãos disponíveis de humanoide
-        this.available -= wieldingModifier;
-
-        // Sinaliza fim da mudança de manobra
-        m.events.cardContentEnd.maneuver.emit( humanoid, { trigger: 'put', maneuverTarget: equipment } );
-
-        // Retorna equipamento
-        return equipment;
+      if( m.app.isInDevelopment ) {
+        m.oAssert( humanoid.activity == 'active' );
+        m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
+        m.oAssert( [ 'primary', 'secondary' ].includes( rank ) );
       }
 
-      /// Remove equipamento de mãos
-      hands.release = function ( equipment ) {
-        // Identificadores
-        var maneuvers = humanoid.content.stats.effectivity.maneuvers,
-            wielding = equipment.content.typeset.wielding,
-            wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
-            rank = Object.keys( maneuvers ).find( rank => maneuvers[ rank ].source == equipment );
+      // Não coloca equipamento em mãos caso ele já esteja lá
+      if( [ humanoidManeuvers.primary.source, humanoidManeuvers.secondary.source ].includes( equipment ) ) return false;
 
-        // Validação
-        if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
+      // Sinaliza início da mudança de manobra
+      m.events.cardContentStart.maneuver.emit( humanoid, { trigger: 'put', maneuverTarget: equipment } );
 
-        // Sinaliza início da mudança de manobra
-        m.events.cardContentStart.maneuver.emit( humanoid, { trigger: 'release', maneuverTarget: equipment } );
+      // Libera mão da categoria alvo
+      humanoidManeuvers[ rank ].source?.disuse();
 
-        // Remove equipamento de manobras de humanoide, ou encerra função caso ele não esteja em uso
-        switch( rank ) {
-          case 'primary':
-            if( maneuvers.secondary.source?.content.typeset.equipage == 'implement' ) {
-              maneuvers.primary = Object.assign( {}, maneuvers.natural.current );
-            } else {
-              maneuvers.primary = maneuvers.secondary;
-              maneuvers.secondary = maneuvers.primary.source ? Object.assign( {}, maneuvers.natural.current ) : {};
-            }
-            break;
-          case 'secondary':
-            maneuvers.secondary = maneuvers.primary.source ? Object.assign( {}, maneuvers.natural.current ) : {};
-            break;
-          default:
-            return false;
-        }
+      // Libera mão da categoria primária, caso mãos livres atuais ainda não sejam suficientes para colocar em mãos equipamento alvo
+      if( this.available - wieldingModifier < 0 ) humanoidManeuvers.primary.source.disuse();
 
-        // Atualiza mãos disponíveis de humanoide
-        this.available += wieldingModifier;
+      // Ajustes para armas
+      if( equipment instanceof m.Weapon ) {
+        // Reajusta manobras alvo para primária caso não exista nenhum equipamento lá
+        if( !humanoidManeuvers.primary.source ) rank = 'primary';
 
-        // Sinaliza fim da mudança de manobra
-        m.events.cardContentEnd.maneuver.emit( humanoid, { trigger: 'release', maneuverTarget: equipment } );
-
-        // Retorna equipamento
-        return equipment;
+        // Reajusta posição de arma ainda usada por humanoide para que ela não seja sobrescrita pela nova
+        if( rank == 'primary' && humanoidManeuvers.primary.source ) humanoidManeuvers.secondary = humanoidManeuvers.primary;
       }
 
-      // Atribuição de propriedades de 'weightScore'
-      let weightScore = humanoid.weightScore;
+      // Adiciona efetividade do equipamento às manobras de humanoide
+      humanoidManeuvers[ rank ] = Object.assign( {}, equipmentEffectivity ?? {} );
 
-      /// Contagem atual
-      weightScore.current = 0;
+      // Captura equipamento, na categoria alvo
+      humanoidManeuvers[ rank ].source = equipment;
 
-      /// Contagem máxima
-      weightScore.max = 5;
+      // Ajuste das manobras naturais de humanoide
 
-      // Atribuição de propriedades de 'garments'
-      let garments = humanoid.garments;
+      /// Para armas, define-as como manobras secundárias, caso estas não existam
+      if( equipment instanceof m.Weapon && !humanoidManeuvers.secondary.source )
+        humanoidManeuvers.secondary = Object.assign( {}, humanoidManeuvers.natural.current )
 
-      /// Traje primário
-      garments.primary = {};
+      /// Para apetrechos, define-as como manobras primárias, caso estas não existam
+      else if( equipment instanceof m.Implement && !humanoidManeuvers.primary.source )
+        humanoidManeuvers.primary = Object.assign( {}, humanoidManeuvers.natural.current );
 
-      /// Traje secundário
-      garments.secondary = {};
+      // Atualiza mãos disponíveis de humanoide
+      this.available -= wieldingModifier;
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = humanoid.content.typeset;
+      // Sinaliza fim da mudança de manobra
+      m.events.cardContentEnd.maneuver.emit( humanoid, { trigger: 'put', maneuverTarget: equipment } );
 
-      /// Atuação
-      typeset.role = {};
-
-      /// Experiência
-      typeset.experience = {};
-
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
-
-      /// Nome
-      role.name = '';
-
-      /// Tipo
-      role.type = '';
-
-      // Atribuição de propriedades de 'content.typeset.experience'
-      let experience = typeset.experience;
-
-      /// Categoria
-      experience.grade = '';
-
-      /// Nível
-      experience.level = 0;
-
-      // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
-      let fightingWeapons = humanoid.content.stats.combativeness.fighting.weapons;
-
-      /// Desarmado
-      fightingWeapons.unarmed = {
-        name: 'unarmed', skill: 5, baseSkill: 0, type: 'melee'
-      };
+      // Retorna equipamento
+      return equipment;
     }
+
+    /// Remove equipamento de mãos
+    hands.release = function ( equipment ) {
+      // Identificadores
+      var maneuvers = humanoid.content.stats.effectivity.maneuvers,
+          wielding = equipment.content.typeset.wielding,
+          wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
+          rank = Object.keys( maneuvers ).find( rank => maneuvers[ rank ].source == equipment );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ m.Weapon, m.Implement ].some( constructor => equipment instanceof constructor ) );
+
+      // Sinaliza início da mudança de manobra
+      m.events.cardContentStart.maneuver.emit( humanoid, { trigger: 'release', maneuverTarget: equipment } );
+
+      // Remove equipamento de manobras de humanoide, ou encerra função caso ele não esteja em uso
+      switch( rank ) {
+        case 'primary':
+          if( maneuvers.secondary.source?.content.typeset.equipage == 'implement' ) {
+            maneuvers.primary = Object.assign( {}, maneuvers.natural.current );
+          } else {
+            maneuvers.primary = maneuvers.secondary;
+            maneuvers.secondary = maneuvers.primary.source ? Object.assign( {}, maneuvers.natural.current ) : {};
+          }
+          break;
+        case 'secondary':
+          maneuvers.secondary = maneuvers.primary.source ? Object.assign( {}, maneuvers.natural.current ) : {};
+          break;
+        default:
+          return false;
+      }
+
+      // Atualiza mãos disponíveis de humanoide
+      this.available += wieldingModifier;
+
+      // Sinaliza fim da mudança de manobra
+      m.events.cardContentEnd.maneuver.emit( humanoid, { trigger: 'release', maneuverTarget: equipment } );
+
+      // Retorna equipamento
+      return equipment;
+    }
+
+    // Atribuição de propriedades de 'weightScore'
+    let weightScore = humanoid.weightScore;
+
+    /// Contagem atual
+    weightScore.current = 0;
+
+    /// Contagem máxima
+    weightScore.max = 5;
+
+    // Atribuição de propriedades de 'garments'
+    let garments = humanoid.garments;
+
+    /// Traje primário
+    garments.primary = {};
+
+    /// Traje secundário
+    garments.secondary = {};
+
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = humanoid.content.typeset;
+
+    /// Atuação
+    typeset.role = {};
+
+    /// Experiência
+    typeset.experience = {};
+
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
+
+    /// Nome
+    role.name = '';
+
+    /// Tipo
+    role.type = '';
+
+    // Atribuição de propriedades de 'content.typeset.experience'
+    let experience = typeset.experience;
+
+    /// Categoria
+    experience.grade = '';
+
+    /// Nível
+    experience.level = 0;
+
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
+    let fightingWeapons = humanoid.content.stats.combativeness.fighting.weapons;
+
+    /// Desarmado
+    fightingWeapons.unarmed = {
+      name: 'unarmed', skill: 5, baseSkill: 0, type: 'melee'
+    };
   }
-} );
+}
 
 /// Propriedades do protótipo
 Humanoid.prototype = Object.create( m.BioticBeing.prototype, {

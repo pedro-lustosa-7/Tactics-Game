@@ -38,59 +38,55 @@ export const Tulpa = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Tulpa, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( astralBeing ) {
-      // Chama 'init' ascendente
-      m.AstralBeing.init( astralBeing );
+  Tulpa.init = function ( astralBeing ) {
+    // Chama 'init' ascendente
+    m.AstralBeing.init( astralBeing );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Tulpa );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Tulpa );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      astralBeing.name = 'tulpa';
+    /// Nome
+    astralBeing.name = 'tulpa';
 
-      // Atribuição de propriedades de 'content'
-      let content = astralBeing.content;
+    // Atribuição de propriedades de 'content'
+    let content = astralBeing.content;
 
-      /// Título
-      content.title = m.displayTexts.getRace( 'tulpa' );
+    /// Título
+    content.title = m.displayTexts.getRace( 'tulpa' );
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas ideativamente, costumam servir de alimento mânico a canalizadores.';
+    /// Epígrafe
+    content.epigraph = 'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas ideativamente, costumam servir de alimento mânico a canalizadores.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raça
-      typeset.race = 'tulpa';
+    /// Raça
+    typeset.race = 'tulpa';
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = content.stats.attributes.current;
 
-      /// Energia
-      currentAttributes.energy = 2;
+    /// Energia
+    currentAttributes.energy = 2;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Restaura 2 pontos de energia em pós-combates.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Restaura 2 pontos de energia em pós-combates.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  Tulpa.gridOrder = m.data.cards.creatures.push( Tulpa ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 Tulpa.prototype = Object.create( m.AstralBeing.prototype, {

@@ -99,106 +99,104 @@ export const Weapon = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Weapon, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Equipment.init( weapon );
+  Weapon.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Equipment.init( weapon );
 
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Weapon );
+
+    // Atribuição de propriedades iniciais
+
+    /// Usa arma
+    weapon.use = function( rank = 'primary' ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Weapon );
+      if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
 
-      // Atribuição de propriedades iniciais
+      // Encerra função caso equipamento já esteja sendo usado
+      if( this.isInUse ) return false;
 
-      /// Usa arma
-      weapon.use = function( rank = 'primary' ) {
-        // Validação
-        if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
+      // Sinaliza início da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
 
-        // Encerra função caso equipamento já esteja sendo usado
-        if( this.isInUse ) return false;
+      // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
+      if( !this.attacher.hands.put( this, rank ) ) return false;
 
-        // Sinaliza início da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
+      // Identifica que equipamento está sendo usado
+      this.isInUse = true;
 
-        // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
-        if( !this.attacher.hands.put( this, rank ) ) return false;
-
-        // Identifica que equipamento está sendo usado
-        this.isInUse = true;
-
-        // Usa equipamentos vinculados
-        for( let attachmentType in this.attachments ) {
-          for( let attachment of this.attachments[attachmentType] ) {
-            if( attachment instanceof m.Equipment ) attachment.use();
-          }
+      // Usa equipamentos vinculados
+      for( let attachmentType in this.attachments ) {
+        for( let attachment of this.attachments[attachmentType] ) {
+          if( attachment instanceof m.Equipment ) attachment.use();
         }
-
-        // Sinaliza fim da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
-
-        // Retorna equipamento
-        return this;
       }
 
-      /// Desusa arma
-      weapon.disuse = function() {
-        // Encerra função caso equipamento não esteja sendo usado
-        if( !this.isInUse ) return false;
+      // Sinaliza fim da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
-        // Sinaliza início da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
-
-        // Desusa equipamentos vinculados
-        for( let attachmentType in this.attachments ) {
-          for( let attachment of this.attachments[attachmentType] ) {
-            if( attachment instanceof m.Equipment ) attachment.disuse();
-          }
-        }
-
-        // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
-        if( !this.attacher.hands.release( this ) ) return false;
-
-        // Identifica que equipamento não está mais sendo usado
-        this.isInUse = false;
-
-        // Sinaliza fim da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
-
-        // Retorna equipamento
-        return this;
-      }
-
-      // Atribuição de propriedades de 'maxAttachments'
-      let maxAttachments = weapon.maxAttachments;
-
-      /// Apetrechos
-      maxAttachments.implement = 1;
-
-      /// Magias
-      maxAttachments.magic = 1;
-
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
-
-      /// Vinculamento
-      typeset.attachability = m.Humanoid;
-
-      /// Uso
-      typeset.usage = 'dynamic';
-
-      /// Equipagem
-      typeset.equipage = 'weapon';
-
-      /// Atuação
-      typeset.role = {};
-
-      /// Empunhadura
-      typeset.wielding = '';
+      // Retorna equipamento
+      return this;
     }
+
+    /// Desusa arma
+    weapon.disuse = function() {
+      // Encerra função caso equipamento não esteja sendo usado
+      if( !this.isInUse ) return false;
+
+      // Sinaliza início da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
+
+      // Desusa equipamentos vinculados
+      for( let attachmentType in this.attachments ) {
+        for( let attachment of this.attachments[attachmentType] ) {
+          if( attachment instanceof m.Equipment ) attachment.disuse();
+        }
+      }
+
+      // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
+      if( !this.attacher.hands.release( this ) ) return false;
+
+      // Identifica que equipamento não está mais sendo usado
+      this.isInUse = false;
+
+      // Sinaliza fim da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
+
+      // Retorna equipamento
+      return this;
+    }
+
+    // Atribuição de propriedades de 'maxAttachments'
+    let maxAttachments = weapon.maxAttachments;
+
+    /// Apetrechos
+    maxAttachments.implement = 1;
+
+    /// Magias
+    maxAttachments.magic = 1;
+
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
+
+    /// Vinculamento
+    typeset.attachability = m.Humanoid;
+
+    /// Uso
+    typeset.usage = 'dynamic';
+
+    /// Equipagem
+    typeset.equipage = 'weapon';
+
+    /// Atuação
+    typeset.role = {};
+
+    /// Empunhadura
+    typeset.wielding = '';
   }
-} );
+}
 
 /// Propriedades do protótipo
 Weapon.prototype = Object.create( m.Equipment.prototype, {

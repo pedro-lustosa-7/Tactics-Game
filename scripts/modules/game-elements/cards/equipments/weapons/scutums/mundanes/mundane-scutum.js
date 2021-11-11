@@ -35,35 +35,31 @@ export const MundaneScutum = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneScutum, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Scutum.init( weapon );
+  MundaneScutum.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Scutum.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneScutum );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneScutum );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Escutum';
+    /// Título
+    content.title = 'Escutum';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Oferecem ótima proteção, mas são frágeis, e tendem a quebrar ante constantes colisões.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Oferecem ótima proteção, mas são frágeis, e tendem a quebrar ante constantes colisões.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneScutum.gridOrder = m.data.cards.equipments.push( MundaneScutum ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneScutum.prototype = Object.create( m.Scutum.prototype, {

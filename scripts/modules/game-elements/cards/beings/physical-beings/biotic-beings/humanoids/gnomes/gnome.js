@@ -72,101 +72,99 @@ export const Gnome = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Gnome, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( gnome ) {
-      // Chama 'init' ascendente
-      m.Humanoid.init( gnome );
+  Gnome.init = function ( gnome ) {
+    // Chama 'init' ascendente
+    m.Humanoid.init( gnome );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( gnome instanceof Gnome );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( gnome instanceof Gnome );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = gnome.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = gnome.content.typeset;
 
-      /// Raça
-      typeset.race = 'gnome';
+    /// Raça
+    typeset.race = 'gnome';
 
-      /// Tamanho
-      typeset.size = 'small';
+    /// Tamanho
+    typeset.size = 'small';
 
-      // Atribuição de propriedades de 'content.traits'
-      let traits = gnome.content.traits;
+    // Atribuição de propriedades de 'content.traits'
+    let traits = gnome.content.traits;
 
-      /// Inserção de características
-      traits.push(
-        // Mágica Compartilhada
-        {
-          // Nome
-          name: 'shared-magic',
-          // Título
-          title: 'Mágica Compartilhada',
-          // Descrição:
-          description: 'Magias ativadas por gnomos voltam a estar suspensas após [interrompida sua canalização/seu desuso].',
-          // Efeito
-          effect: function () {}
-        },
-        // Primazia Vothista
-        {
-          // Nome
-          name: 'voth-primacy',
-          // Título
-          title: 'Primazia Vothista',
-          // Descrição:
-          description: 'Quando canalizadas por gnomos, magias de Voth ganham gratuitamente o efeito de "Potencializar", magia que, pois, é invinculável a elas.',
-          // Efeito
-          effect: function () {}
-        }
-      );
+    /// Inserção de características
+    traits.push(
+      // Mágica Compartilhada
+      {
+        // Nome
+        name: 'shared-magic',
+        // Título
+        title: 'Mágica Compartilhada',
+        // Descrição:
+        description: 'Magias ativadas por gnomos voltam a estar suspensas após [interrompida sua canalização/seu desuso].',
+        // Efeito
+        effect: function () {}
+      },
+      // Primazia Vothista
+      {
+        // Nome
+        name: 'voth-primacy',
+        // Título
+        title: 'Primazia Vothista',
+        // Descrição:
+        description: 'Quando canalizadas por gnomos, magias de Voth ganham gratuitamente o efeito de "Potencializar", magia que, pois, é invinculável a elas.',
+        // Efeito
+        effect: function () {}
+      }
+    );
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = gnome.content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = gnome.content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 21;
+    /// Vida
+    currentAttributes.health = 21;
 
-      /// Iniciativa
-      currentAttributes.initiative = 6;
+    /// Iniciativa
+    currentAttributes.initiative = 6;
 
-      /// Vigor
-      currentAttributes.stamina = 7;
+    /// Vigor
+    currentAttributes.stamina = 7;
 
-      /// Agilidade
-      currentAttributes.agility = 5;
+    /// Agilidade
+    currentAttributes.agility = 5;
 
-      /// Vontade
-      currentAttributes.will = 7;
+    /// Vontade
+    currentAttributes.will = 7;
 
-      // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = gnome.content.stats.combativeness;
+    // Atribuição de propriedades de 'content.stats.combativeness'
+    let combativeness = gnome.content.stats.combativeness;
 
-      /// Habilidade de canalização
-      combativeness.channeling = {};
+    /// Habilidade de canalização
+    combativeness.channeling = {};
 
-      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-      let currentNaturalManeuvers = gnome.content.stats.effectivity.maneuvers.natural.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+    let currentNaturalManeuvers = gnome.content.stats.effectivity.maneuvers.natural.current;
 
-      /// Ataques
-      currentNaturalManeuvers.attacks.push( {
-        name: 'unarmed',
-        modifier: 0,
-        damage: {
-          concussion: 1
-        },
-        recovery: 3,
-        range: 'M1'
-      } );
+    /// Ataques
+    currentNaturalManeuvers.attacks.push( {
+      name: 'unarmed',
+      modifier: 0,
+      damage: {
+        concussion: 1
+      },
+      recovery: 3,
+      range: 'M1'
+    } );
 
-      /// Defesas
-      currentNaturalManeuvers.defenses.push( {
-        name: 'dodge',
-        modifier: 0,
-        recovery: 3
-      } );
-    }
+    /// Defesas
+    currentNaturalManeuvers.defenses.push( {
+      name: 'dodge',
+      modifier: 0,
+      recovery: 3
+    } );
   }
-} );
+}
 
 /// Propriedades do protótipo
 Gnome.prototype = Object.create( m.Humanoid.prototype, {

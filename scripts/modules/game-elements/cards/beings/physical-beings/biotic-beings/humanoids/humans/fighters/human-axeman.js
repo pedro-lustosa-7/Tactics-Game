@@ -112,38 +112,34 @@ export const HumanAxeman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HumanAxeman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Human.init( creature );
+  HumanAxeman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Human.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanAxeman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanAxeman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Machadeiros humanos geralmente são nobres versados no manejo da acha. Usam-na comumente em duelos, mas por vezes também a levam para guerras.';
+    /// Epígrafe
+    content.epigraph = 'Machadeiros humanos geralmente são nobres versados no manejo da acha. Usam-na comumente em duelos, mas por vezes também a levam para guerras.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'axeman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'axeman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HumanAxeman.gridOrder = m.data.cards.creatures.push( HumanAxeman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HumanAxeman.prototype = Object.create( m.Human.prototype, {

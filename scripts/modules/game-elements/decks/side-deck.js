@@ -16,27 +16,24 @@ export const SideDeck = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( SideDeck, {
+defineProperties: {
   // Quantidade máxima de cartas permitidas
-  maxCards: {
-    value: 10, enumerable: true
-  },
+  SideDeck.maxCards = 10;
+
   // Iniciação de propriedades
-  init: {
-    value: function ( deck ) {
-      // Chama 'init' ascendente
-      m.Deck.init( deck );
+  SideDeck.init = function ( deck ) {
+    // Chama 'init' ascendente
+    m.Deck.init( deck );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( deck instanceof SideDeck );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( deck instanceof SideDeck );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Baralho principal vinculado a este baralho
-      deck.mainDeck = null;
-    }
+    /// Baralho principal vinculado a este baralho
+    deck.mainDeck = null;
   }
-} );
+}
 
 /// Propriedades do protótipo
 SideDeck.prototype = Object.create( m.Deck.prototype, {

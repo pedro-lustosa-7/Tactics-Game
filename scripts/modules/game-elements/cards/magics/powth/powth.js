@@ -10,24 +10,22 @@ export const Powth = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Powth, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Magic.init( magic );
+  Powth.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Magic.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof Powth );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof Powth );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = magic.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = magic.content.typeset;
 
-      /// Senda
-      typeset.path = 'powth';
-    }
+    /// Senda
+    typeset.path = 'powth';
   }
-} );
+}
 
 /// Propriedades do protótipo
 Powth.prototype = Object.create( m.Magic.prototype, {

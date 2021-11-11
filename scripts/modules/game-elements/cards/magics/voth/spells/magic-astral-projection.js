@@ -13,73 +13,68 @@ export const MagicAstralProjection = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicAstralProjection, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Voth.init( magic );
+  MagicAstralProjection.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Voth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicAstralProjection );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicAstralProjection );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-astral-projection';
+    /// Nome
+    magic.name = 'magic-astral-projection';
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Projeção Astral';
+    /// Título
+    content.title = 'Projeção Astral';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Quando não mais presa à carne, os limites do que a consciência pode fazer são delineados por sua energia e imaginação.';
+    /// Epígrafe
+    content.epigraph = 'Quando não mais presa à carne, os limites do que a consciência pode fazer são delineados por sua energia e imaginação.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+    /// Vinculamento
+    typeset.attachability = m.PhysicalBeing;
 
-      /// Raridade
-      typeset.rarity = 'uncommon';
+    /// Raridade
+    typeset.rarity = 'uncommon';
 
-      /// Duração
-      typeset.duration = 'sustained';
+    /// Duração
+    typeset.duration = 'sustained';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'R0';
+    /// Alcance
+    currentStats.range = 'R0';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para sustentação
-      currentFlowCost.toSustain = 10;
+    /// Custo de fluxo para sustentação
+    currentFlowCost.toSustain = 10;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Alvo deve ser o dono.\n\n' +
-        'Ao ser sustentada, esta magia é desusada, e dono: é repreparado; torna-se projetado até o fim do combate atual.\n\n' +
-        'Enquanto projetado, dono é considerado inativo para o que concernir a suas fichas dependentes.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Alvo deve ser o dono.\n\n' +
+      'Ao ser sustentada, esta magia é desusada, e dono: é repreparado; torna-se projetado até o fim do combate atual.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicAstralProjection.gridOrder = m.data.cards.magics.push( MagicAstralProjection );
+}
 
 /// Propriedades do protótipo
 MagicAstralProjection.prototype = Object.create( m.Voth.prototype, {

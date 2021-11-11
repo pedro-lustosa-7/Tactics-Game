@@ -51,55 +51,51 @@ export const Spirit = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Spirit, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( astralBeing ) {
-      // Chama 'init' ascendente
-      m.AstralBeing.init( astralBeing );
+  Spirit.init = function ( astralBeing ) {
+    // Chama 'init' ascendente
+    m.AstralBeing.init( astralBeing );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Spirit );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Spirit );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      astralBeing.name = 'spirit';
+    /// Nome
+    astralBeing.name = 'spirit';
 
-      // Atribuição de propriedades de 'content'
-      let content = astralBeing.content;
+    // Atribuição de propriedades de 'content'
+    let content = astralBeing.content;
 
-      /// Título
-      content.title = m.displayTexts.getRace( 'spirit' );
+    /// Título
+    content.title = m.displayTexts.getRace( 'spirit' );
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Espíritos são consciências de [desacordados/falecidos], que ambulam o plano etéreo. Ainda que em um corpo de energia não visível à maioria dos entes físicos, interações mentais entre ambos são comuns.';
+    /// Epígrafe
+    content.epigraph = 'Espíritos são consciências de [desacordados/falecidos], que ambulam o plano etéreo. Ainda que em um corpo de energia não visível à maioria dos entes físicos, interações mentais entre ambos são comuns.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raça
-      typeset.race = 'spirit';
+    /// Raça
+    typeset.race = 'spirit';
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = content.stats.attributes.current;
 
-      /// Energia
-      currentAttributes.energy = 10;
+    /// Energia
+    currentAttributes.energy = 10;
 
-      /// Iniciativa
-      currentAttributes.initiative = 4;
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings,
-    enumerable: true, writable: true
+    /// Iniciativa
+    currentAttributes.initiative = 4;
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  Spirit.gridOrder = m.data.cards.creatures.push( Spirit ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 Spirit.prototype = Object.create( m.AstralBeing.prototype, {

@@ -13,91 +13,87 @@ export const MagicBodyTakeover = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicBodyTakeover, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Voth.init( magic );
+  MagicBodyTakeover.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Voth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicBodyTakeover );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicBodyTakeover );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-body-takeover';
+    /// Nome
+    magic.name = 'magic-body-takeover';
 
-      /// Magia Oposta
-      magic.oppositeMagic = m.MagicCosmoenergy;
+    /// Magia Oposta
+    magic.oppositeMagic = m.MagicCosmoenergy;
 
-      /// Indica se magia tem custo de persistência dinâmico
-      magic.isDynamicPersistence = true;
+    /// Indica se magia tem custo de persistência dinâmico
+    magic.isDynamicPersistence = true;
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Usurpação Corporal';
+    /// Título
+    content.title = 'Usurpação Corporal';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'O corpo físico é um veículo para interação com a densidade de seu plano, e os sem escrúpulos para alijarem motoristas desestimulados a lutar pelo seu dispõem de muitos para conduzir.';
+    /// Epígrafe
+    content.epigraph = 'O corpo físico é um veículo para interação com a densidade de seu plano, e os sem escrúpulos para alijarem motoristas desestimulados a lutar pelo seu dispõem de muitos para conduzir.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.Humanoid;
+    /// Vinculamento
+    typeset.attachability = m.Humanoid;
 
-      /// Raridade
-      typeset.rarity = 'rare';
+    /// Raridade
+    typeset.rarity = 'rare';
 
-      /// Polaridade
-      typeset.polarity = 'negative';
+    /// Polaridade
+    typeset.polarity = 'negative';
 
-      /// Duração
-      typeset.duration = 'persistent';
+    /// Duração
+    typeset.duration = 'persistent';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'G1';
+    /// Alcance
+    currentStats.range = 'G1';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 3;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 3;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 1;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 1;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 20;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 20;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Dono deve estar projetado; alvo deve ser do baralho adversário. Se a vontade atual deste for a maior, esta magia não surte efeito.\n\n' +
-        'Suspende dono – não ativável – e move alvo – agora controlado por ti – para sua casa. Ele apenas pode ativar cartas do oponente.\n\n' +
-        'O custo de mana desta magia é igual ao dobro do vigor atual de alvo. Por turno, sua potência se reduz pela vontade base de alvo.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Dono deve estar projetado; alvo deve ser do baralho adversário. Se a vontade atual deste for a maior, esta magia não surte efeito.\n\n' +
+      'Suspende dono – não ativável – e move alvo – agora controlado por ti – para sua casa. Ele apenas pode ativar cartas do oponente.\n\n' +
+      'O custo de mana desta magia é igual ao dobro do vigor atual de alvo. Por turno, sua potência se reduz pela vontade base de alvo.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicBodyTakeover.gridOrder = m.data.cards.magics.push( MagicBodyTakeover );
+}
 
 /// Propriedades do protótipo
 MagicBodyTakeover.prototype = Object.create( m.Voth.prototype, {

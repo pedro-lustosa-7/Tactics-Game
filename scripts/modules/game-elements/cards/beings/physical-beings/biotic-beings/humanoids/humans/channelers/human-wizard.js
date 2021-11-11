@@ -87,44 +87,40 @@ export const HumanWizard = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HumanWizard, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Human.init( creature );
+  HumanWizard.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Human.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanWizard );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanWizard );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Poucos são suficientemente inteligentes e benquistos para ingressarem em academias arcanas humanas, por padrão regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem seu mana.';
+    /// Epígrafe
+    content.epigraph = 'Poucos são suficientemente inteligentes e benquistos para ingressarem em academias arcanas humanas, por padrão regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem seu mana.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'wizard';
+    /// Nome
+    role.name = 'wizard';
 
-      // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = content.stats.combativeness;
+    // Atribuição de propriedades de 'content.stats.combativeness'
+    let combativeness = content.stats.combativeness;
 
-      /// Habilidade de canalização
-      combativeness.channeling = {};
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Habilidade de canalização
+    combativeness.channeling = {};
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HumanWizard.gridOrder = m.data.cards.creatures.push( HumanWizard ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HumanWizard.prototype = Object.create( m.Human.prototype, {

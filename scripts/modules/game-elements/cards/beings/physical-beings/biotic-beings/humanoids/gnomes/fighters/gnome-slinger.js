@@ -104,38 +104,34 @@ export const GnomeSlinger = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GnomeSlinger, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Gnome.init( creature );
+  GnomeSlinger.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Gnome.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeSlinger );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeSlinger );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'É comum que em suas sociedades muitos gnomos manejem fundas, embora isso seja derivado de motivações antes culturais do que bélicas.';
+    /// Epígrafe
+    content.epigraph = 'É comum que em suas sociedades muitos gnomos manejem fundas, embora isso seja derivado de motivações antes culturais do que bélicas.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'slinger';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'slinger';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  GnomeSlinger.gridOrder = m.data.cards.creatures.push( GnomeSlinger ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 GnomeSlinger.prototype = Object.create( m.Gnome.prototype, {

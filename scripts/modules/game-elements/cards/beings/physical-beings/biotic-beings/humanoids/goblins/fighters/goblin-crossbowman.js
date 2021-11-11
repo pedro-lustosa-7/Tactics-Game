@@ -95,38 +95,34 @@ export const GoblinCrossbowman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GoblinCrossbowman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Goblin.init( creature );
+  GoblinCrossbowman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Goblin.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GoblinCrossbowman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GoblinCrossbowman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Goblines têm uma visão ruim, pelo que evitam usar armas de disparo. Contudo, para contingências, maltas comumente estocam um punhado das bestas que encontram em seus saques.';
+    /// Epígrafe
+    content.epigraph = 'Goblines têm uma visão ruim, pelo que evitam usar armas de disparo. Contudo, para contingências, maltas comumente estocam um punhado das bestas que encontram em seus saques.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'crossbowman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'crossbowman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  GoblinCrossbowman.gridOrder = m.data.cards.creatures.push( GoblinCrossbowman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 GoblinCrossbowman.prototype = Object.create( m.Goblin.prototype, {

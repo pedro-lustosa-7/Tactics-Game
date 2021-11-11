@@ -35,35 +35,31 @@ export const MundanePike = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundanePike, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Pike.init( weapon );
+  MundanePike.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Pike.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundanePike );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundanePike );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Pique';
+    /// Título
+    content.title = 'Pique';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'A vantagem dos piques está na formação enfileirada de seus combatentes, em que um piqueiro resguarda de ataques seu ladeado.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'A vantagem dos piques está na formação enfileirada de seus combatentes, em que um piqueiro resguarda de ataques seu ladeado.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundanePike.gridOrder = m.data.cards.equipments.push( MundanePike ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundanePike.prototype = Object.create( m.Pike.prototype, {

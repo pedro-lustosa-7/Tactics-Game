@@ -10,42 +10,40 @@ export const BioticBeing = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( BioticBeing, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( bioticBeing ) {
-      // Chama 'init' ascendente
-      m.PhysicalBeing.init( bioticBeing );
+  BioticBeing.init = function ( bioticBeing ) {
+    // Chama 'init' ascendente
+    m.PhysicalBeing.init( bioticBeing );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( bioticBeing instanceof BioticBeing );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( bioticBeing instanceof BioticBeing );
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = bioticBeing.content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = bioticBeing.content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 0;
+    /// Vida
+    currentAttributes.health = 0;
 
-      /// Iniciativa
-      currentAttributes.initiative = 0;
+    /// Iniciativa
+    currentAttributes.initiative = 0;
 
-      /// Vigor
-      currentAttributes.stamina = 0;
+    /// Vigor
+    currentAttributes.stamina = 0;
 
-      /// Agilidade
-      currentAttributes.agility = 0;
+    /// Agilidade
+    currentAttributes.agility = 0;
 
-      /// Vontade
-      currentAttributes.will = 0;
+    /// Vontade
+    currentAttributes.will = 0;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
-      let conductivity = bioticBeing.content.stats.effectivity.conductivity;
+    // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
+    let conductivity = bioticBeing.content.stats.effectivity.conductivity;
 
-      /// Atual
-      conductivity.current = 1;
-    }
+    /// Atual
+    conductivity.current = 1;
   }
-} );
+}
 
 /// Propriedades do protótipo
 BioticBeing.prototype = Object.create( m.PhysicalBeing.prototype, {

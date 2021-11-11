@@ -55,95 +55,93 @@ export const Orc = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Orc, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( orc ) {
-      // Chama 'init' ascendente
-      m.Humanoid.init( orc );
+  Orc.init = function ( orc ) {
+    // Chama 'init' ascendente
+    m.Humanoid.init( orc );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( orc instanceof Orc );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( orc instanceof Orc );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = orc.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = orc.content.typeset;
 
-      /// Raça
-      typeset.race = 'orc';
+    /// Raça
+    typeset.race = 'orc';
 
-      /// Tamanho
-      typeset.size = 'medium';
+    /// Tamanho
+    typeset.size = 'medium';
 
-      // Atribuição de propriedades de 'content.traits'
-      let traits = orc.content.traits;
+    // Atribuição de propriedades de 'content.traits'
+    let traits = orc.content.traits;
 
-      /// Inserção de características
-      traits.push(
-        // Adrenalina Feroz
-        {
-          // Nome
-          name: 'savage-adrenaline',
-          // Título
-          title: 'Adrenalina Feroz',
-          // Descrição:
-          description: 'Marcadores de enfurecido de orques são removidos ao fim de turnos transitivos. Em adição, eles ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem em um mesmo combate, sejam oriundos de uma ou várias ações.',
-          // Efeito
-          effect: function () {}
-        },
-        // Disparos Poderosos
-        {
-          // Nome
-          name: 'powerful-shots',
-          // Título
-          title: 'Disparos Poderosos',
-          // Descrição:
-          description: 'O alcance dos ataques "disparar" de fundas e arcos usados por orques aumenta em 1, até R5.',
-          // Efeito
-          effect: function () {}
-        }
-      );
+    /// Inserção de características
+    traits.push(
+      // Adrenalina Feroz
+      {
+        // Nome
+        name: 'savage-adrenaline',
+        // Título
+        title: 'Adrenalina Feroz',
+        // Descrição:
+        description: 'Marcadores de enfurecido de orques são removidos ao fim de turnos transitivos. Em adição, eles ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem em um mesmo combate, sejam oriundos de uma ou várias ações.',
+        // Efeito
+        effect: function () {}
+      },
+      // Disparos Poderosos
+      {
+        // Nome
+        name: 'powerful-shots',
+        // Título
+        title: 'Disparos Poderosos',
+        // Descrição:
+        description: 'O alcance dos ataques "disparar" de fundas e arcos usados por orques aumenta em 1, até R5.',
+        // Efeito
+        effect: function () {}
+      }
+    );
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = orc.content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = orc.content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 42;
+    /// Vida
+    currentAttributes.health = 42;
 
-      /// Iniciativa
-      currentAttributes.initiative = 7;
+    /// Iniciativa
+    currentAttributes.initiative = 7;
 
-      /// Vigor
-      currentAttributes.stamina = 6;
+    /// Vigor
+    currentAttributes.stamina = 6;
 
-      /// Agilidade
-      currentAttributes.agility = 4;
+    /// Agilidade
+    currentAttributes.agility = 4;
 
-      /// Vontade
-      currentAttributes.will = 4;
+    /// Vontade
+    currentAttributes.will = 4;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-      let currentNaturalManeuvers = orc.content.stats.effectivity.maneuvers.natural.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+    let currentNaturalManeuvers = orc.content.stats.effectivity.maneuvers.natural.current;
 
-      /// Ataques
-      currentNaturalManeuvers.attacks.push( {
-        name: 'unarmed',
-        modifier: 0,
-        damage: {
-          concussion: 3
-        },
-        recovery: 3,
-        range: 'M2'
-      } );
+    /// Ataques
+    currentNaturalManeuvers.attacks.push( {
+      name: 'unarmed',
+      modifier: 0,
+      damage: {
+        concussion: 3
+      },
+      recovery: 3,
+      range: 'M2'
+    } );
 
-      /// Defesas
-      currentNaturalManeuvers.defenses.push( {
-        name: 'dodge',
-        modifier: 0,
-        recovery: 3
-      } );
-    }
+    /// Defesas
+    currentNaturalManeuvers.defenses.push( {
+      name: 'dodge',
+      modifier: 0,
+      recovery: 3
+    } );
   }
-} );
+}
 
 /// Propriedades do protótipo
 Orc.prototype = Object.create( m.Humanoid.prototype, {

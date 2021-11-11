@@ -35,35 +35,31 @@ export const MundaneLongbow = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneLongbow, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Longbow.init( weapon );
+  MundaneLongbow.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Longbow.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneLongbow );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneLongbow );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Arco Longo';
+    /// Título
+    content.title = 'Arco Longo';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Ainda que sejam os arcos mundanos mais letais já feitos, o uso de arcos longos demanda substancial força física.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Ainda que sejam os arcos mundanos mais letais já feitos, o uso de arcos longos demanda substancial força física.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneLongbow.gridOrder = m.data.cards.equipments.push( MundaneLongbow ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneLongbow.prototype = Object.create( m.Longbow.prototype, {

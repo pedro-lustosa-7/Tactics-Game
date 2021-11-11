@@ -35,35 +35,31 @@ export const MundaneRondache = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneRondache, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Rondache.init( weapon );
+  MundaneRondache.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Rondache.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneRondache );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneRondache );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Rodela';
+    /// Título
+    content.title = 'Rodela';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Rodelas são escudos metálicos redondos e de médio porte, que balanceam proteção e mobilidade.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Rodelas são escudos metálicos redondos e de médio porte, que balanceam proteção e mobilidade.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneRondache.gridOrder = m.data.cards.equipments.push( MundaneRondache ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneRondache.prototype = Object.create( m.Rondache.prototype, {

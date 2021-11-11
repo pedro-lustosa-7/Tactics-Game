@@ -10,65 +10,63 @@ export const FlangedMace = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( FlangedMace, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  FlangedMace.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof FlangedMace );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof FlangedMace );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Empunhadura
-      typeset.wielding = 'one-handed';
+    /// Empunhadura
+    typeset.wielding = 'one-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'club';
+    /// Nome
+    role.name = 'club';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'bash',
-          modifier: 2,
-          damage: {
-            concussion: 3
-          },
-          penetration: 2,
-          recovery: 2,
-          range: 'M1'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: 0,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: 1,
-          recovery: 0
-        } ]
-      }
-
-      // Atribuição de propriedades de 'content.effects'
-      let effects = weapon.content.effects;
-
-      /// Descrição
-      effects.description =
-        'Penetração de ataque "bater" não afeta trajes de peso leve.';
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'bash',
+        modifier: 2,
+        damage: {
+          concussion: 3
+        },
+        penetration: 2,
+        recovery: 2,
+        range: 'M1'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: 0,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: 1,
+        recovery: 0
+      } ]
     }
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = weapon.content.effects;
+
+    /// Descrição
+    effects.description =
+      'Penetração de ataque "bater" não afeta trajes de peso leve.';
   }
-} );
+}
 
 /// Propriedades do protótipo
 FlangedMace.prototype = Object.create( m.Weapon.prototype, {

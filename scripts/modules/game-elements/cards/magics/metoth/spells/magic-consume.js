@@ -13,73 +13,69 @@ export const MagicConsume = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicConsume, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Metoth.init( magic );
+  MagicConsume.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Metoth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicConsume );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicConsume );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-consume';
+    /// Nome
+    magic.name = 'magic-consume';
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Consumir';
+    /// Título
+    content.title = 'Consumir';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'A energia espiritual é convertível em mana, à custa da absorção de seu ente pelo canalizador. Este, porém, pode sofrer dissociação da personalidade até que o ser astral seja completamente dissolvido.';
+    /// Epígrafe
+    content.epigraph = 'A energia espiritual é convertível em mana, à custa da absorção de seu ente pelo canalizador. Este, porém, pode sofrer dissociação da personalidade até que o ser astral seja completamente dissolvido.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.AstralBeing;
+    /// Vinculamento
+    typeset.attachability = m.AstralBeing;
 
-      /// Raridade
-      typeset.rarity = 'uncommon';
+    /// Raridade
+    typeset.rarity = 'uncommon';
 
-      /// Duração
-      typeset.duration = 'immediate';
+    /// Duração
+    typeset.duration = 'immediate';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'R1';
+    /// Alcance
+    currentStats.range = 'R1';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 1;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 1;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Alvo deve ser um espírito ou tulpa, e sua energia atual deve ser menor ou igual ao mana base de Metoth de dono.\n\n' +
-        'Alvo é findado, e dono restaura 1 ponto de mana de Metoth para cada ponto da energia atual de alvo.\n\n' +
-        'Se alvo for um espírito, o oponente pode, então, usar 1 ponto de destino contestável para repreparar dono e o deixar apossado.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Alvo deve ser um espírito ou tulpa, e sua energia atual deve ser menor ou igual ao mana base de Metoth de dono.\n\n' +
+      'Alvo é findado, e dono restaura 1 ponto de mana de Metoth para cada ponto da energia atual de alvo.\n\n' +
+      'Se alvo for um espírito, o oponente pode, então, usar 1 ponto de destino contestável para repreparar dono e o deixar apossado.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicConsume.gridOrder = m.data.cards.magics.push( MagicConsume );
+}
 
 /// Propriedades do protótipo
 MagicConsume.prototype = Object.create( m.Metoth.prototype, {

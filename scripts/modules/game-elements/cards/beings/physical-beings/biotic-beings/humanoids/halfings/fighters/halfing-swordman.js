@@ -118,38 +118,34 @@ export const HalfingSwordman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HalfingSwordman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Halfing.init( creature );
+  HalfingSwordman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Halfing.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSwordman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSwordman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Halfings costumam praticar o uso de espadas somente com intento esportivo. Nas vilas em que são treinados para combates reais, em geral atuam apenas como guardas.';
+    /// Epígrafe
+    content.epigraph = 'Halfings costumam praticar o uso de espadas somente com intento esportivo. Nas vilas em que são treinados para combates reais, em geral atuam apenas como guardas.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'swordman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'swordman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HalfingSwordman.gridOrder = m.data.cards.creatures.push( HalfingSwordman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HalfingSwordman.prototype = Object.create( m.Halfing.prototype, {

@@ -37,32 +37,30 @@ export const Beast = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Beast, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( beast ) {
-      // Chama 'init' ascendente
-      m.BioticBeing.init( beast );
+  Beast.init = function ( beast ) {
+    // Chama 'init' ascendente
+    m.BioticBeing.init( beast );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( beast instanceof Beast );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( beast instanceof Beast );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Indica se carta é uma ficha
-      beast.isToken = true;
+    /// Indica se carta é uma ficha
+    beast.isToken = true;
 
-      /// Indica se ente não é controlável por seu jogador
-      beast.isUncontrollable = true;
+    /// Indica se ente não é controlável por seu jogador
+    beast.isUncontrollable = true;
 
-      // Atribuição de propriedades de 'content'
-      let content = beast.content;
+    // Atribuição de propriedades de 'content'
+    let content = beast.content;
 
-      /// Subtítulo
-      content.subtitle = m.displayTexts.getAttachability( 'Beast' );
-    }
+    /// Subtítulo
+    content.subtitle = m.displayTexts.getAttachability( 'Beast' );
   }
-} );
+}
 
 /// Propriedades do protótipo
 Beast.prototype = Object.create( m.BioticBeing.prototype, {

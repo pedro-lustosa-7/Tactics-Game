@@ -53,95 +53,93 @@ export const Halfing = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Halfing, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( halfing ) {
-      // Chama 'init' ascendente
-      m.Humanoid.init( halfing );
+  Halfing.init = function ( halfing ) {
+    // Chama 'init' ascendente
+    m.Humanoid.init( halfing );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( halfing instanceof Halfing );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( halfing instanceof Halfing );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = halfing.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = halfing.content.typeset;
 
-      /// Raça
-      typeset.race = 'halfing';
+    /// Raça
+    typeset.race = 'halfing';
 
-      /// Tamanho
-      typeset.size = 'small';
+    /// Tamanho
+    typeset.size = 'small';
 
-      // Atribuição de propriedades de 'content.traits'
-      let traits = halfing.content.traits;
+    // Atribuição de propriedades de 'content.traits'
+    let traits = halfing.content.traits;
 
-      /// Inserção de características
-      traits.push(
-        // Batedores Irrequietos
-        {
-          // Nome
-          name: 'restless-scouting',
-          // Título
-          title: 'Batedores Irrequietos',
-          // Descrição:
-          description: 'Em mobilizações, cada halfing ativo do jogador da paridade atual gera e se vincula à ação "posicionar", desde que ainda não tenha a acionado na etapa atual.',
-          // Efeito
-          effect: function () {}
-        },
-        // Destino Favorecido
-        {
-          // Nome
-          name: 'fortunate-fate',
-          // Título
-          title: 'Destino Afortunado',
-          // Descrição:
-          description: 'Em pré-combates, cada halfing ativo ou suspenso gera e se vincula a 1 ponto de destino intransitivo, usável: apenas via o vinculante; antes dos pontos de destino de jogadores.',
-          // Efeito
-          effect: function () {}
-        }
-      );
+    /// Inserção de características
+    traits.push(
+      // Batedores Irrequietos
+      {
+        // Nome
+        name: 'restless-scouting',
+        // Título
+        title: 'Batedores Irrequietos',
+        // Descrição:
+        description: 'Em mobilizações, cada halfing ativo do jogador da paridade atual gera e se vincula à ação "posicionar", desde que ainda não tenha a acionado na etapa atual.',
+        // Efeito
+        effect: function () {}
+      },
+      // Destino Favorecido
+      {
+        // Nome
+        name: 'fortunate-fate',
+        // Título
+        title: 'Destino Afortunado',
+        // Descrição:
+        description: 'Em pré-combates, cada halfing ativo ou suspenso gera e se vincula a 1 ponto de destino intransitivo, usável: apenas via o vinculante; antes dos pontos de destino de jogadores.',
+        // Efeito
+        effect: function () {}
+      }
+    );
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = halfing.content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = halfing.content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 18;
+    /// Vida
+    currentAttributes.health = 18;
 
-      /// Iniciativa
-      currentAttributes.initiative = 6;
+    /// Iniciativa
+    currentAttributes.initiative = 6;
 
-      /// Vigor
-      currentAttributes.stamina = 3;
+    /// Vigor
+    currentAttributes.stamina = 3;
 
-      /// Agilidade
-      currentAttributes.agility = 8;
+    /// Agilidade
+    currentAttributes.agility = 8;
 
-      /// Vontade
-      currentAttributes.will = 4;
+    /// Vontade
+    currentAttributes.will = 4;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-      let currentNaturalManeuvers = halfing.content.stats.effectivity.maneuvers.natural.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+    let currentNaturalManeuvers = halfing.content.stats.effectivity.maneuvers.natural.current;
 
-      /// Ataques
-      currentNaturalManeuvers.attacks.push( {
-        name: 'unarmed',
-        modifier: 0,
-        damage: {
-          concussion: 1
-        },
-        recovery: 3,
-        range: 'M1'
-      } );
+    /// Ataques
+    currentNaturalManeuvers.attacks.push( {
+      name: 'unarmed',
+      modifier: 0,
+      damage: {
+        concussion: 1
+      },
+      recovery: 3,
+      range: 'M1'
+    } );
 
-      /// Defesas
-      currentNaturalManeuvers.defenses.push( {
-        name: 'dodge',
-        modifier: 0,
-        recovery: 3
-      } );
-    }
+    /// Defesas
+    currentNaturalManeuvers.defenses.push( {
+      name: 'dodge',
+      modifier: 0,
+      recovery: 3
+    } );
   }
-} );
+}
 
 /// Propriedades do protótipo
 Halfing.prototype = Object.create( m.Humanoid.prototype, {

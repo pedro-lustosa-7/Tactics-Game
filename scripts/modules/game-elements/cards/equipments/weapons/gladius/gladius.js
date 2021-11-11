@@ -10,67 +10,65 @@ export const Gladius = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Gladius, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  Gladius.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Gladius );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Gladius );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Empunhadura
-      typeset.wielding = 'one-handed';
+    /// Empunhadura
+    typeset.wielding = 'one-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'sword';
+    /// Nome
+    role.name = 'sword';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'cut',
-          modifier: 2,
-          damage: {
-            slash: 3
-          },
-          penetration: 0,
-          recovery: 4,
-          range: 'M1'
-        }, {
-          name: 'thrust',
-          modifier: 1,
-          damage: {
-            pierce: 2
-          },
-          penetration: 0,
-          recovery: 5,
-          range: 'M1'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: 2,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: 1,
-          recovery: 0
-        } ]
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'cut',
+        modifier: 2,
+        damage: {
+          slash: 3
+        },
+        penetration: 0,
+        recovery: 4,
+        range: 'M1'
+      }, {
+        name: 'thrust',
+        modifier: 1,
+        damage: {
+          pierce: 2
+        },
+        penetration: 0,
+        recovery: 5,
+        range: 'M1'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: 2,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: 1,
+        recovery: 0
+      } ]
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 Gladius.prototype = Object.create( m.Weapon.prototype, {

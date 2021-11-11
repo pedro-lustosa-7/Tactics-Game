@@ -98,38 +98,34 @@ export const OrcMaceman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( OrcMaceman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Orc.init( creature );
+  OrcMaceman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Orc.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof OrcMaceman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof OrcMaceman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Orques claveiros são reconhecidos pela facilidade com que manuseiam gadas de, geralmente, peso superior a 15 quilos. Os ainda sem musculatura suficiente, porém, costumam ser batedores e sinaleiros.'
+    /// Epígrafe
+    content.epigraph = 'Orques claveiros são reconhecidos pela facilidade com que manuseiam gadas de, geralmente, peso superior a 15 quilos. Os ainda sem musculatura suficiente, porém, costumam ser batedores e sinaleiros.'
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'maceman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'maceman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  OrcMaceman.gridOrder = m.data.cards.creatures.push( OrcMaceman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 OrcMaceman.prototype = Object.create( m.Orc.prototype, {

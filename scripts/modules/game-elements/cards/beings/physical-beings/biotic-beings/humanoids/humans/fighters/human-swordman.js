@@ -110,38 +110,34 @@ export const HumanSwordman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HumanSwordman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Human.init( creature );
+  HumanSwordman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Human.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanSwordman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanSwordman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Espadeiros humanos costumam se dedicar, sobretudo, a duelos. Manuais de duelo, ancorados por uma tradição milenar, ensinam-nos a manejar espadas com apuro.';
+    /// Epígrafe
+    content.epigraph = 'Espadeiros humanos costumam se dedicar, sobretudo, a duelos. Manuais de duelo, ancorados por uma tradição milenar, ensinam-nos a manejar espadas com apuro.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'swordman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'swordman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HumanSwordman.gridOrder = m.data.cards.creatures.push( HumanSwordman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HumanSwordman.prototype = Object.create( m.Human.prototype, {

@@ -10,67 +10,65 @@ export const Longbow = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Longbow, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  Longbow.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Longbow );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Longbow );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Empunhadura
-      typeset.wielding = 'two-handed';
+    /// Empunhadura
+    typeset.wielding = 'two-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'bow';
+    /// Nome
+    role.name = 'bow';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'shoot',
-          modifier: 0,
-          damage: {
-            pierce: 2
-          },
-          penetration: 1,
-          recovery: 4,
-          range: 'R1'
-        }, {
-          name: 'bash',
-          modifier: 0,
-          damage: {
-            concussion: 1
-          },
-          penetration: 0,
-          recovery: 0,
-          range: 'M0'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: 0,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: -1,
-          recovery: 0
-        } ]
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'shoot',
+        modifier: 0,
+        damage: {
+          pierce: 2
+        },
+        penetration: 1,
+        recovery: 4,
+        range: 'R1'
+      }, {
+        name: 'bash',
+        modifier: 0,
+        damage: {
+          concussion: 1
+        },
+        penetration: 0,
+        recovery: 0,
+        range: 'M0'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: 0,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: -1,
+        recovery: 0
+      } ]
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 Longbow.prototype = Object.create( m.Weapon.prototype, {

@@ -29,41 +29,37 @@ export const MundaneChainMail = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneChainMail, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( garment ) {
-      // Chama 'init' ascendente
-      m.ChainMail.init( garment );
+  MundaneChainMail.init = function ( garment ) {
+    // Chama 'init' ascendente
+    m.ChainMail.init( garment );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundaneChainMail );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundaneChainMail );
 
-      // Atribuição de propriedades de 'content'
-      let content = garment.content;
+    // Atribuição de propriedades de 'content'
+    let content = garment.content;
 
-      /// Título
-      content.title = 'Cota de Malhas';
+    /// Título
+    content.title = 'Cota de Malhas';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Cotas de malhas são formadas por argolas metálicas entrelaçadas. Eficazes mormente contra cortes, também protegem contra pequenas correntes elétricas quando com elos em um circuito até o chão.';
+    /// Epígrafe
+    content.epigraph = 'Cotas de malhas são formadas por argolas metálicas entrelaçadas. Eficazes mormente contra cortes, também protegem contra pequenas correntes elétricas quando com elos em um circuito até o chão.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Categoria
-      typeset.grade = 'normal';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 2,
-    enumerable: true, writable: true
+    /// Categoria
+    typeset.grade = 'normal';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneChainMail.gridOrder = m.data.cards.equipments.push( MundaneChainMail ) + ( m.data.cards.equipments.length - 1 ) * 2;
+}
 
 /// Propriedades do protótipo
 MundaneChainMail.prototype = Object.create( m.ChainMail.prototype, {

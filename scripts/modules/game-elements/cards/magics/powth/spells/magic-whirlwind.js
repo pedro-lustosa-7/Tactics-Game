@@ -13,82 +13,78 @@ export const MagicWhirlwind = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicWhirlwind, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Powth.init( magic );
+  MagicWhirlwind.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Powth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicWhirlwind );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicWhirlwind );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-whirlwind';
+    /// Nome
+    magic.name = 'magic-whirlwind';
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Redemoinho';
+    /// Título
+    content.title = 'Redemoinho';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Bem, fiz um redemoinho próximo ao local da batalha, e o conduzi para seu centro. E ele encerrou a luta, conforme me pediram; não tenho culpa de para onde seus ventos também levaram alguns dos nossos.';
+    /// Epígrafe
+    content.epigraph = 'Bem, fiz um redemoinho próximo ao local da batalha, e o conduzi para seu centro. E ele encerrou a luta, conforme me pediram; não tenho culpa de para onde seus ventos também levaram alguns dos nossos.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.CardSlot;
+    /// Vinculamento
+    typeset.attachability = m.CardSlot;
 
-      /// Raridade
-      typeset.rarity = 'common';
+    /// Raridade
+    typeset.rarity = 'common';
 
-      /// Duração
-      typeset.duration = 'immediate';
+    /// Duração
+    typeset.duration = 'immediate';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'R3';
+    /// Alcance
+    currentStats.range = 'R3';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 2;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 2;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 1;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 1;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 4;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 4;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Alvo deve ser uma zona de engajamento.\n\n' +
-        'Os ocupantes de alvo esgotam-se, e podes mover cada um para zonas de engajamento – novas ou não – ou casas vazias de seu jogador, sob alcance máximo igual ao mana tributado menos 1.\n\n' +
-        'Para cada um que moveres, o oponente pode usar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Alvo deve ser uma zona de engajamento.\n\n' +
+      'Os ocupantes de alvo esgotam-se, e podes mover cada um para zonas de engajamento – novas ou não – ou casas vazias de seu jogador, sob alcance máximo igual ao mana tributado menos 1.\n\n' +
+      'Para cada um que moveres, o oponente pode usar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicWhirlwind.gridOrder = m.data.cards.magics.push( MagicWhirlwind );
+}
 
 /// Propriedades do protótipo
 MagicWhirlwind.prototype = Object.create( m.Powth.prototype, {

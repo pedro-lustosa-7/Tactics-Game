@@ -95,38 +95,34 @@ export const OgreSlinger = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( OgreSlinger, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Ogre.init( creature );
+  OgreSlinger.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Ogre.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof OgreSlinger );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof OgreSlinger );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Ogros varões franzinos costumam ocupar posições desprestigiadas em sua aldeia. Os que, porém, desejam participar de embates geralmente são aceitos enquanto fundeiros.';
+    /// Epígrafe
+    content.epigraph = 'Ogros varões franzinos costumam ocupar posições desprestigiadas em sua aldeia. Os que, porém, desejam participar de embates geralmente são aceitos enquanto fundeiros.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'slinger';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'slinger';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  OgreSlinger.gridOrder = m.data.cards.creatures.push( OgreSlinger ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 OgreSlinger.prototype = Object.create( m.Ogre.prototype, {

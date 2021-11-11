@@ -107,38 +107,34 @@ export const HumanBowman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HumanBowman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Human.init( creature );
+  HumanBowman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Human.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanBowman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanBowman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Desde tempos remotos, arqueiros encabeçam muitos dos exércitos humanos. Os capazes de usar arcos longos costumam desfrutar de uma posição social particularmente prestigiosa.';
+    /// Epígrafe
+    content.epigraph = 'Desde tempos remotos, arqueiros encabeçam muitos dos exércitos humanos. Os capazes de usar arcos longos costumam desfrutar de uma posição social particularmente prestigiosa.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'bowman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'bowman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HumanBowman.gridOrder = m.data.cards.creatures.push( HumanBowman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HumanBowman.prototype = Object.create( m.Human.prototype, {

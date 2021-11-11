@@ -35,35 +35,31 @@ export const MundaneGladius = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneGladius, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Gladius.init( weapon );
+  MundaneGladius.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Gladius.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneGladius );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneGladius );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Gládio';
+    /// Título
+    content.title = 'Gládio';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram a arma padrão de espadeiros. Na atualidade, eles mormente são uma arma de defesa pessoal.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram a arma padrão de espadeiros. Na atualidade, eles mormente são uma arma de defesa pessoal.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneGladius.gridOrder = m.data.cards.equipments.push( MundaneGladius ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneGladius.prototype = Object.create( m.Gladius.prototype, {

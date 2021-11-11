@@ -118,38 +118,34 @@ export const HalfingSpearman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HalfingSpearman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Halfing.init( creature );
+  HalfingSpearman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Halfing.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSpearman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSpearman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Lanceiros halfings previnem conflitos em suas vilas, e as guardam contra ameaças externas amenas. Os mais experientes são treinados para enfrentar e desarmar raças maiores, se em condições favoráveis.';
+    /// Epígrafe
+    content.epigraph = 'Lanceiros halfings previnem conflitos em suas vilas, e as guardam contra ameaças externas amenas. Os mais experientes são treinados para enfrentar e desarmar raças maiores, se em condições favoráveis.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'spearman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'spearman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HalfingSpearman.gridOrder = m.data.cards.creatures.push( HalfingSpearman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HalfingSpearman.prototype = Object.create( m.Halfing.prototype, {

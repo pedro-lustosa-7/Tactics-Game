@@ -32,23 +32,21 @@ export const FlowBlock = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( FlowBlock, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( block ) {
-      // Chama 'init' ascendente
-      m.FlowUnit.init( block );
+  FlowBlock.init = function ( block ) {
+    // Chama 'init' ascendente
+    m.FlowUnit.init( block );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( block instanceof FlowBlock );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( block instanceof FlowBlock );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Tipo de fluxo
-      block.flowType = 'block';
-    }
+    /// Tipo de fluxo
+    block.flowType = 'block';
   }
-} );
+}
 
 /// Propriedades do protótipo
 FlowBlock.prototype = Object.create( m.FlowUnit.prototype, {

@@ -16,31 +16,29 @@ export const ArrangementStep = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( ArrangementStep, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( step ) {
-      // Chama 'init' ascendente
-      m.FlowStep.init( step );
+  ArrangementStep.init = function ( step ) {
+    // Chama 'init' ascendente
+    m.FlowStep.init( step );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( step instanceof ArrangementStep );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( step instanceof ArrangementStep );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      step.name = 'arrangement-step';
+    /// Nome
+    step.name = 'arrangement-step';
 
-      /// Nome para renderização
-      step.displayName = 'Etapa da Montagem';
+    /// Nome para renderização
+    step.displayName = 'Etapa da Montagem';
 
-      /// Estágios descendentes
-      step.children.push(
-        new m.SetupTurn( { parent: step } )
-      )
-    }
+    /// Estágios descendentes
+    step.children.push(
+      new m.SetupTurn( { parent: step } )
+    )
   }
-} );
+}
 
 /// Propriedades do protótipo
 ArrangementStep.prototype = Object.create( m.FlowStep.prototype, {

@@ -110,38 +110,34 @@ export const GnomeSpearman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GnomeSpearman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Gnome.init( creature );
+  GnomeSpearman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Gnome.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeSpearman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeSpearman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Lanceiros costumam ser os únicos lutadores próximos da linha de defesa de sociedades gnomas. Como lá, porém, guerras são raras, normalmente apenas uma ínfima parcela desses combatentes é experiente.';
+    /// Epígrafe
+    content.epigraph = 'Lanceiros costumam ser os únicos lutadores próximos da linha de defesa de sociedades gnomas. Como lá, porém, guerras são raras, normalmente apenas uma ínfima parcela desses combatentes é experiente.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'spearman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'spearman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  GnomeSpearman.gridOrder = m.data.cards.creatures.push( GnomeSpearman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 GnomeSpearman.prototype = Object.create( m.Gnome.prototype, {

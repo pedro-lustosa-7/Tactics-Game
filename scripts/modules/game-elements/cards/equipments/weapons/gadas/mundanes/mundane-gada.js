@@ -35,35 +35,31 @@ export const MundaneGada = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneGada, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Gada.init( weapon );
+  MundaneGada.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Gada.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneGada );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneGada );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Gada';
+    /// Título
+    content.title = 'Gada';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Apenas os mais fortes dos combatentes conseguem manejar gadas com eficácia, mas um golpe com essa arma costuma ser suficiente para atordoar qualquer oponente desprotegido.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Apenas os mais fortes dos combatentes conseguem manejar gadas com eficácia, mas um golpe com essa arma costuma ser suficiente para atordoar qualquer oponente desprotegido.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneGada.gridOrder = m.data.cards.equipments.push( MundaneGada ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneGada.prototype = Object.create( m.Gada.prototype, {

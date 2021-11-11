@@ -13,88 +13,84 @@ export const MagicAwe = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicAwe, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Voth.init( magic );
+  MagicAwe.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Voth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicAwe );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicAwe );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-awe';
+    /// Nome
+    magic.name = 'magic-awe';
 
-      /// Magia Oposta
-      magic.oppositeMagic = m.MagicFear;
+    /// Magia Oposta
+    magic.oppositeMagic = m.MagicFear;
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Admiração';
+    /// Título
+    content.title = 'Admiração';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Vothes podem imbuir até o mais torpe dos goblines com uma forte aura de sublimidade, de modo a torná-lo tão admirável que o machucar é concebível apenas à mais obstinada das mentes.';
+    /// Epígrafe
+    content.epigraph = 'Vothes podem imbuir até o mais torpe dos goblines com uma forte aura de sublimidade, de modo a torná-lo tão admirável que o machucar é concebível apenas à mais obstinada das mentes.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.PhysicalBeing;
+    /// Vinculamento
+    typeset.attachability = m.PhysicalBeing;
 
-      /// Raridade
-      typeset.rarity = 'common';
+    /// Raridade
+    typeset.rarity = 'common';
 
-      /// Polaridade
-      typeset.polarity = 'positive';
+    /// Polaridade
+    typeset.polarity = 'positive';
 
-      /// Duração
-      typeset.duration = 'persistent';
+    /// Duração
+    typeset.duration = 'persistent';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'R2';
+    /// Alcance
+    currentStats.range = 'R2';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 2;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 2;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 1;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 1;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 5;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 5;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Alvo não deve ter o máximo de marcadores de admirável.\n\n' +
-        'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por potência atual desta magia, ajustados com ela.\n\n' +
-        'Esta magia disputa com "Temor". Em adição, se dono estiver projetado, usá-la é uma ação parcial, com alcance G1.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Alvo não deve ter o máximo de marcadores de admirável.\n\n' +
+      'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por potência atual desta magia, ajustados com ela.\n\n' +
+      'Esta magia disputa com "Temor". Em adição, se dono estiver projetado, usá-la é uma ação parcial, com alcance G1.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicAwe.gridOrder = m.data.cards.magics.push( MagicAwe );
+}
 
 /// Propriedades do protótipo
 MagicAwe.prototype = Object.create( m.Voth.prototype, {

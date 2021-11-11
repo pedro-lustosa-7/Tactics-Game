@@ -94,38 +94,34 @@ export const GnomeWizard = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GnomeWizard, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Gnome.init( creature );
+  GnomeWizard.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Gnome.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeWizard );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeWizard );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Gnomos magos costumam ser polímatas. Muitos atuam como educadores, ensinando novas gerações a controlar e a usar responsavelmente sua capacidade mágica.';
+    /// Epígrafe
+    content.epigraph = 'Gnomos magos costumam ser polímatas. Muitos atuam como educadores, ensinando novas gerações a controlar e a usar responsavelmente sua capacidade mágica.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'wizard';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'wizard';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  GnomeWizard.gridOrder = m.data.cards.creatures.push( GnomeWizard ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 GnomeWizard.prototype = Object.create( m.Gnome.prototype, {

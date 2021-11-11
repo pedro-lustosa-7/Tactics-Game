@@ -110,38 +110,34 @@ export const GoblinAxeman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GoblinAxeman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Goblin.init( creature );
+  GoblinAxeman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Goblin.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GoblinAxeman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GoblinAxeman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Quando um alvo é capturado vivo, ele costuma entreter uma malta até seu sucumbimento. Muitas das brincadeiras envolvem decepamentos, via os que os filhotes também aprendem a manusear armas de corte.';
+    /// Epígrafe
+    content.epigraph = 'Quando um alvo é capturado vivo, ele costuma entreter uma malta até seu sucumbimento. Muitas das brincadeiras envolvem decepamentos, via os que os filhotes também aprendem a manusear armas de corte.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'axeman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'axeman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  GoblinAxeman.gridOrder = m.data.cards.creatures.push( GoblinAxeman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 GoblinAxeman.prototype = Object.create( m.Goblin.prototype, {

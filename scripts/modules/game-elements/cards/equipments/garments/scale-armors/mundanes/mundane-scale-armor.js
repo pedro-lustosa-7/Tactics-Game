@@ -29,41 +29,37 @@ export const MundaneScaleArmor = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneScaleArmor, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( garment ) {
-      // Chama 'init' ascendente
-      m.ScaleArmor.init( garment );
+  MundaneScaleArmor.init = function ( garment ) {
+    // Chama 'init' ascendente
+    m.ScaleArmor.init( garment );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundaneScaleArmor );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundaneScaleArmor );
 
-      // Atribuição de propriedades de 'content'
-      let content = garment.content;
+    // Atribuição de propriedades de 'content'
+    let content = garment.content;
 
-      /// Título
-      content.title = 'Armadura Escamada';
+    /// Título
+    content.title = 'Armadura Escamada';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Armaduras escamadas consistem em pequenas placas metálicas sobrepostas, em um suporte de tecido ou couro. Oferecem tanto uma proteção quanto uma cobertura razoáveis.';
+    /// Epígrafe
+    content.epigraph = 'Armaduras escamadas consistem em pequenas placas metálicas sobrepostas, em um suporte de tecido ou couro. Oferecem tanto uma proteção quanto uma cobertura razoáveis.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Categoria
-      typeset.grade = 'normal';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 2,
-    enumerable: true, writable: true
+    /// Categoria
+    typeset.grade = 'normal';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneScaleArmor.gridOrder = m.data.cards.equipments.push( MundaneScaleArmor ) + ( m.data.cards.equipments.length - 1 ) * 2;
+}
 
 /// Propriedades do protótipo
 MundaneScaleArmor.prototype = Object.create( m.ScaleArmor.prototype, {

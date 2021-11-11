@@ -29,60 +29,56 @@ export const Horn = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Horn, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( implement ) {
-      // Chama 'init' ascendente
-      m.Implement.init( implement );
+  Horn.init = function ( implement ) {
+    // Chama 'init' ascendente
+    m.Implement.init( implement );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( implement instanceof Horn );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof Horn );
 
-      // Atribuição de propriedades de 'content'
-      let content = implement.content;
+    // Atribuição de propriedades de 'content'
+    let content = implement.content;
 
-      /// Título
-      content.title = 'Berrante';
+    /// Título
+    content.title = 'Berrante';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.';
+    /// Epígrafe
+    content.epigraph = 'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.Humanoid;
+    /// Vinculamento
+    typeset.attachability = m.Humanoid;
 
-      /// Uso
-      typeset.usage = 'dynamic';
+    /// Uso
+    typeset.usage = 'dynamic';
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Categoria
-      typeset.grade = 'normal';
+    /// Categoria
+    typeset.grade = 'normal';
 
-      /// Empunhadura
-      typeset.wielding = 'one-handed';
+    /// Empunhadura
+    typeset.wielding = 'one-handed';
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Prepara humanoides que de outro modo seriam preparados dentro dos 2 segmentos sucedentes ao do uso deste apetrecho.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 2,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Prepara humanoides que de outro modo seriam preparados dentro dos 2 segmentos sucedentes ao do uso deste apetrecho.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  Horn.gridOrder = m.data.cards.equipments.push( Horn ) + ( m.data.cards.equipments.length - 1 ) * 2;
+}
 
 /// Propriedades do protótipo
 Horn.prototype = Object.create( m.Implement.prototype, {

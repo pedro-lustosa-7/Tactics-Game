@@ -10,50 +10,48 @@ export const Sling = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Sling, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  Sling.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Sling );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Sling );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Empunhadura
-      typeset.wielding = 'two-handed';
+    /// Empunhadura
+    typeset.wielding = 'two-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'sling';
+    /// Nome
+    role.name = 'sling';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'shoot',
-          modifier: 0,
-          damage: {
-            concussion: 2
-          },
-          penetration: 1,
-          recovery: 4,
-          range: 'R1'
-        } ],
-        // Defesas
-        defenses: []
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'shoot',
+        modifier: 0,
+        damage: {
+          concussion: 2
+        },
+        penetration: 1,
+        recovery: 4,
+        range: 'R1'
+      } ],
+      // Defesas
+      defenses: []
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 Sling.prototype = Object.create( m.Weapon.prototype, {

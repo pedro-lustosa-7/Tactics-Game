@@ -110,38 +110,34 @@ export const HumanCrossbowman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HumanCrossbowman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Human.init( creature );
+  HumanCrossbowman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Human.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanCrossbowman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanCrossbowman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Pela facilidade de treinamento, besteiros costumam representar a maior parte dos disparadores de exércitos humanos contemporâneos.';
+    /// Epígrafe
+    content.epigraph = 'Pela facilidade de treinamento, besteiros costumam representar a maior parte dos disparadores de exércitos humanos contemporâneos.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'crossbowman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'crossbowman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HumanCrossbowman.gridOrder = m.data.cards.creatures.push( HumanCrossbowman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HumanCrossbowman.prototype = Object.create( m.Human.prototype, {

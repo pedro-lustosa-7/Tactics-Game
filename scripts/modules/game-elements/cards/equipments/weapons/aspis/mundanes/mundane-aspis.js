@@ -35,35 +35,31 @@ export const MundaneAspis = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneAspis, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Aspis.init( weapon );
+  MundaneAspis.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Aspis.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneAspis );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneAspis );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Áspide';
+    /// Título
+    content.title = 'Áspide';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Áspides são escudos redondos de madeira revestida em bronze. Oferecem boa proteção, mas à custa de uma mobilidade muito reduzida.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Áspides são escudos redondos de madeira revestida em bronze. Oferecem boa proteção, mas à custa de uma mobilidade muito reduzida.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneAspis.gridOrder = m.data.cards.equipments.push( MundaneAspis ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneAspis.prototype = Object.create( m.Aspis.prototype, {

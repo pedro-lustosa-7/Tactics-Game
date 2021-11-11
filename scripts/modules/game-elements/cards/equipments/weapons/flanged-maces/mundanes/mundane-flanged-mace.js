@@ -35,35 +35,31 @@ export const MundaneFlangedMace = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneFlangedMace, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.FlangedMace.init( weapon );
+  MundaneFlangedMace.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.FlangedMace.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneFlangedMace );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneFlangedMace );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Maça Flangeada';
+    /// Título
+    content.title = 'Maça Flangeada';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Maças flangeadas contrapõem, sobretudo, armaduras pesadas, pois suas flanges minimizam o risco de colisões contra elas serem defletidas.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Maças flangeadas contrapõem, sobretudo, armaduras pesadas, pois suas flanges minimizam o risco de colisões contra elas serem defletidas.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneFlangedMace.gridOrder = m.data.cards.equipments.push( MundaneFlangedMace ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneFlangedMace.prototype = Object.create( m.FlangedMace.prototype, {

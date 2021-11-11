@@ -53,104 +53,102 @@ export const Dwarf = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Dwarf, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( dwarf ) {
-      // Chama 'init' ascendente
-      m.Humanoid.init( dwarf );
+  Dwarf.init = function ( dwarf ) {
+    // Chama 'init' ascendente
+    m.Humanoid.init( dwarf );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( dwarf instanceof Dwarf );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( dwarf instanceof Dwarf );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = dwarf.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = dwarf.content.typeset;
 
-      /// Raça
-      typeset.race = 'dwarf';
+    /// Raça
+    typeset.race = 'dwarf';
 
-      /// Tamanho
-      typeset.size = 'medium';
+    /// Tamanho
+    typeset.size = 'medium';
 
-      // Atribuição de propriedades de 'content.traits'
-      let traits = dwarf.content.traits;
+    // Atribuição de propriedades de 'content.traits'
+    let traits = dwarf.content.traits;
 
-      /// Inserção de características
-      traits.push(
-        // Produção Engenhosa
-        {
-          // Nome
-          name: 'ingenious-craftsmanship',
-          // Título
-          title: 'Produção Engenhosa',
-          // Descrição:
-          description: 'Ao montar baralhos, o valor de equipamentos é reduzido em 10 moedas por anão atualmente no baralho alvo, até uma redução máxima de 60 moedas ou um custo final mínimo de 5 moedas.',
-          // Efeito
-          effect: function () {}
-        },
-        // Essência Antimágica
-        {
-          // Nome
-          name: 'antimagic-essence',
-          // Título
-          title: 'Essência Antimágica',
-          // Descrição:
-          description: 'Magias de [Enoth/Voth] que mirem entes apenas afetam anões se com potência igual ou maior que 8.',
-          // Efeito
-          effect: function () {}
-        }
-      );
+    /// Inserção de características
+    traits.push(
+      // Produção Engenhosa
+      {
+        // Nome
+        name: 'ingenious-craftsmanship',
+        // Título
+        title: 'Produção Engenhosa',
+        // Descrição:
+        description: 'Ao montar baralhos, o valor de equipamentos é reduzido em 10 moedas por anão atualmente no baralho alvo, até uma redução máxima de 60 moedas ou um custo final mínimo de 5 moedas.',
+        // Efeito
+        effect: function () {}
+      },
+      // Essência Antimágica
+      {
+        // Nome
+        name: 'antimagic-essence',
+        // Título
+        title: 'Essência Antimágica',
+        // Descrição:
+        description: 'Magias de [Enoth/Voth] que mirem entes apenas afetam anões se com potência igual ou maior que 8.',
+        // Efeito
+        effect: function () {}
+      }
+    );
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = dwarf.content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = dwarf.content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 40;
+    /// Vida
+    currentAttributes.health = 40;
 
-      /// Iniciativa
-      currentAttributes.initiative = 4;
+    /// Iniciativa
+    currentAttributes.initiative = 4;
 
-      /// Vigor
-      currentAttributes.stamina = 8;
+    /// Vigor
+    currentAttributes.stamina = 8;
 
-      /// Agilidade
-      currentAttributes.agility = 4;
+    /// Agilidade
+    currentAttributes.agility = 4;
 
-      /// Vontade
-      currentAttributes.will = 6;
+    /// Vontade
+    currentAttributes.will = 6;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-      let currentNaturalManeuvers = dwarf.content.stats.effectivity.maneuvers.natural.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+    let currentNaturalManeuvers = dwarf.content.stats.effectivity.maneuvers.natural.current;
 
-      /// Ataques
-      currentNaturalManeuvers.attacks.push( {
-        name: 'unarmed',
-        modifier: 0,
-        damage: {
-          concussion: 2
-        },
-        recovery: 3,
-        range: 'M2'
-      } );
+    /// Ataques
+    currentNaturalManeuvers.attacks.push( {
+      name: 'unarmed',
+      modifier: 0,
+      damage: {
+        concussion: 2
+      },
+      recovery: 3,
+      range: 'M2'
+    } );
 
-      /// Defesas
-      currentNaturalManeuvers.defenses.push( {
-        name: 'dodge',
-        modifier: 0,
-        recovery: 3
-      } );
+    /// Defesas
+    currentNaturalManeuvers.defenses.push( {
+      name: 'dodge',
+      modifier: 0,
+      recovery: 3
+    } );
 
-      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-      let currentResistances = dwarf.content.stats.effectivity.resistances.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+    let currentResistances = dwarf.content.stats.effectivity.resistances.current;
 
-      /// Resistências
-      Object.assign( currentResistances, {
-        // Elementais
-        mana: 3
-      } );
-    }
+    /// Resistências
+    Object.assign( currentResistances, {
+      // Elementais
+      mana: 3
+    } );
   }
-} );
+}
 
 /// Propriedades do protótipo
 Dwarf.prototype = Object.create( m.Humanoid.prototype, {

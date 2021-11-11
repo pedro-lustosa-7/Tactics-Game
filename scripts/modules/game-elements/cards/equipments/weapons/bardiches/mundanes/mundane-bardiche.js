@@ -35,35 +35,31 @@ export const MundaneBardiche = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneBardiche, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Bardiche.init( weapon );
+  MundaneBardiche.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Bardiche.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneBardiche );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneBardiche );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Bardiche';
+    /// Título
+    content.title = 'Bardiche';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Poucos são os que desprovidos de proteção enfrentariam bardicheiros. Ainda menos vivem para arriscar uma segunda vez.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Poucos são os que desprovidos de proteção enfrentariam bardicheiros. Ainda menos vivem para arriscar uma segunda vez.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneBardiche.gridOrder = m.data.cards.equipments.push( MundaneBardiche ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneBardiche.prototype = Object.create( m.Bardiche.prototype, {

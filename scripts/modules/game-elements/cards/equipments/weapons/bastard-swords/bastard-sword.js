@@ -10,67 +10,65 @@ export const BastardSword = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( BastardSword, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  BastardSword.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof BastardSword );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof BastardSword );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Empunhadura
-      typeset.wielding = 'multi-handed';
+    /// Empunhadura
+    typeset.wielding = 'multi-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'sword';
+    /// Nome
+    role.name = 'sword';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'cut',
-          modifier: 1,
-          damage: {
-            slash: 5
-          },
-          penetration: 0,
-          recovery: 3,
-          range: 'M2'
-        }, {
-          name: 'thrust',
-          modifier: 0,
-          damage: {
-            pierce: 3
-          },
-          penetration: 0,
-          recovery: 4,
-          range: 'M2'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: 2,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: 1,
-          recovery: 0
-        } ]
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'cut',
+        modifier: 1,
+        damage: {
+          slash: 5
+        },
+        penetration: 0,
+        recovery: 3,
+        range: 'M2'
+      }, {
+        name: 'thrust',
+        modifier: 0,
+        damage: {
+          pierce: 3
+        },
+        penetration: 0,
+        recovery: 4,
+        range: 'M2'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: 2,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: 1,
+        recovery: 0
+      } ]
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 BastardSword.prototype = Object.create( m.Weapon.prototype, {

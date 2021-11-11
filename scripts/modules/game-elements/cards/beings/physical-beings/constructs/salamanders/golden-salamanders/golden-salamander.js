@@ -23,67 +23,63 @@ export const GoldenSalamander = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( GoldenSalamander, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( salamander ) {
-      // Chama 'init' ascendente
-      m.Salamander.init( salamander );
+  GoldenSalamander.init = function ( salamander ) {
+    // Chama 'init' ascendente
+    m.Salamander.init( salamander );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( salamander instanceof GoldenSalamander );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( salamander instanceof GoldenSalamander );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      salamander.name = 'golden-salamander';
+    /// Nome
+    salamander.name = 'golden-salamander';
 
-      // Atribuição de propriedades de 'content'
-      let content = salamander.content;
+    // Atribuição de propriedades de 'content'
+    let content = salamander.content;
 
-      /// Título
-      content.title = 'Salamandra Dourada';
+    /// Título
+    content.title = 'Salamandra Dourada';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'O fogo mágico, quando imbuído com intento, comumente se afigura como uma salamandra agigantada. Suas chamas são domadas de modo a sempre se direcionarem rumo aos inimigos de seu mestre.';
+    /// Epígrafe
+    content.epigraph = 'O fogo mágico, quando imbuído com intento, comumente se afigura como uma salamandra agigantada. Suas chamas são domadas de modo a sempre se direcionarem rumo aos inimigos de seu mestre.';
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 24;
+    /// Vida
+    currentAttributes.health = 24;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-      let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+    let currentNaturalManeuvers = content.stats.effectivity.maneuvers.natural.current;
 
-      /// Ataques
-      currentNaturalManeuvers.attacks.push( {
-        name: 'burn',
-        modifier: 0,
-        damage: {
-          fire: 6
-        },
-        recovery: 4,
-        range: 'M0'
-      } );
+    /// Ataques
+    currentNaturalManeuvers.attacks.push( {
+      name: 'burn',
+      modifier: 0,
+      damage: {
+        fire: 6
+      },
+      recovery: 4,
+      range: 'M0'
+    } );
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Perde 8 pontos de vida em pós-combates.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Perde 8 pontos de vida em pós-combates.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  GoldenSalamander.gridOrder = m.data.cards.creatures.push( GoldenSalamander ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 GoldenSalamander.prototype = Object.create( m.Salamander.prototype, {

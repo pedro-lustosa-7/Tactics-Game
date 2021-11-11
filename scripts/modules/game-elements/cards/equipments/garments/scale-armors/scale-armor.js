@@ -10,41 +10,39 @@ export const ScaleArmor = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( ScaleArmor, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( garment ) {
-      // Chama 'init' ascendente
-      m.Garment.init( garment );
+  ScaleArmor.init = function ( garment ) {
+    // Chama 'init' ascendente
+    m.Garment.init( garment );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( garment instanceof ScaleArmor );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( garment instanceof ScaleArmor );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = garment.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = garment.content.typeset;
 
-      /// Peso
-      typeset.weight = 'medium';
+    /// Peso
+    typeset.weight = 'medium';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      garment.content.stats.effectivity.current = {
-        // Cobertura
-        coverage: 5,
-        // Condutividade
-        conductivity: 2,
-        // Resistências
-        resistances: {
-          // Físicas
-          concussion: 1, pierce: 3, slash: 4,
-          // Elementais
-          fire: 1, shock: 0, mana: 0,
-          // Astrais
-          ether: 0
-        }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    garment.content.stats.effectivity.current = {
+      // Cobertura
+      coverage: 5,
+      // Condutividade
+      conductivity: 2,
+      // Resistências
+      resistances: {
+        // Físicas
+        concussion: 1, pierce: 3, slash: 4,
+        // Elementais
+        fire: 1, shock: 0, mana: 0,
+        // Astrais
+        ether: 0
       }
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 ScaleArmor.prototype = Object.create( m.Garment.prototype, {

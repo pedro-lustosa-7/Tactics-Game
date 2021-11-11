@@ -35,35 +35,31 @@ export const MundaneWarHammer = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneWarHammer, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.WarHammer.init( weapon );
+  MundaneWarHammer.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.WarHammer.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneWarHammer );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneWarHammer );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Martelo de Guerra';
+    /// Título
+    content.title = 'Martelo de Guerra';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Martelos de guerra foram projetados para destruir armaduras pesadas – e quem quer que as esteja trajando.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Martelos de guerra foram projetados para destruir armaduras pesadas – e quem quer que as esteja trajando.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneWarHammer.gridOrder = m.data.cards.equipments.push( MundaneWarHammer ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneWarHammer.prototype = Object.create( m.WarHammer.prototype, {

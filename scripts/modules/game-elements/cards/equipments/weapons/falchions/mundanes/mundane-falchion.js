@@ -35,35 +35,31 @@ export const MundaneFalchion = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneFalchion, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Falchion.init( weapon );
+  MundaneFalchion.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Falchion.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneFalchion );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneFalchion );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Alfange';
+    /// Título
+    content.title = 'Alfange';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Em batalhas, alfanges costumam ser usadas como armas de contingência, geralmente por os que preferem não estar em engajamentos próximos se puderem evitar.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Em batalhas, alfanges costumam ser usadas como armas de contingência, geralmente por os que preferem não estar em engajamentos próximos se puderem evitar.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneFalchion.gridOrder = m.data.cards.equipments.push( MundaneFalchion ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneFalchion.prototype = Object.create( m.Falchion.prototype, {

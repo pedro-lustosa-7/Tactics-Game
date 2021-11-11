@@ -108,44 +108,40 @@ export const HalfingSorcerer = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HalfingSorcerer, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Halfing.init( creature );
+  HalfingSorcerer.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Halfing.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSorcerer );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSorcerer );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'A fragilidade de halfings leva muitas de suas vilas a integrarem seus canalizadores a um pelotão de powthes, prontos para protegê-la em embates arriscados demais para lanças e fundas.';
+    /// Epígrafe
+    content.epigraph = 'A fragilidade de halfings leva muitas de suas vilas a integrarem seus canalizadores a um pelotão de powthes, prontos para protegê-la em embates arriscados demais para lanças e fundas.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'sorcerer';
+    /// Nome
+    role.name = 'sorcerer';
 
-      // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = content.stats.combativeness;
+    // Atribuição de propriedades de 'content.stats.combativeness'
+    let combativeness = content.stats.combativeness;
 
-      /// Habilidade de canalização
-      combativeness.channeling = {};
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Habilidade de canalização
+    combativeness.channeling = {};
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HalfingSorcerer.gridOrder = m.data.cards.creatures.push( HalfingSorcerer ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HalfingSorcerer.prototype = Object.create( m.Halfing.prototype, {

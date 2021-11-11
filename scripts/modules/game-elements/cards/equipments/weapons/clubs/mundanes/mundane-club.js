@@ -35,35 +35,31 @@ export const MundaneClub = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneClub, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Club.init( weapon );
+  MundaneClub.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Club.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneClub );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneClub );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Porrete Liso';
+    /// Título
+    content.title = 'Porrete Liso';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Ainda que haja armas mais sofisticadas para cada situação de luta, em muitas um simples porrete basta.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Ainda que haja armas mais sofisticadas para cada situação de luta, em muitas um simples porrete basta.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneClub.gridOrder = m.data.cards.equipments.push( MundaneClub ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneClub.prototype = Object.create( m.Club.prototype, {

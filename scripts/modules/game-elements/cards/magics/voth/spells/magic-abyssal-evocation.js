@@ -13,84 +13,80 @@ export const MagicAbyssalEvocation = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicAbyssalEvocation, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Voth.init( magic );
+  MagicAbyssalEvocation.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Voth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicAbyssalEvocation );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicAbyssalEvocation );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-abyssal-evocation';
+    /// Nome
+    magic.name = 'magic-abyssal-evocation';
 
-      /// Magia Oposta
-      magic.oppositeMagic = m.MagicCelestialAppeal;
+    /// Magia Oposta
+    magic.oppositeMagic = m.MagicCelestialAppeal;
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Evocação Abissal';
+    /// Título
+    content.title = 'Evocação Abissal';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Após atraídos via rituais sombrios, demônios costumam atender a seus vivos com solicitude, pois uma subordinação de interesse mútuo se mantém no pós-vida, embora tenham então poder para invertê-la.';
+    /// Epígrafe
+    content.epigraph = 'Após atraídos via rituais sombrios, demônios costumam atender a seus vivos com solicitude, pois uma subordinação de interesse mútuo se mantém no pós-vida, embora tenham então poder para invertê-la.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raridade
-      typeset.rarity = 'uncommon';
+    /// Raridade
+    typeset.rarity = 'uncommon';
 
-      /// Polaridade
-      typeset.polarity = 'negative';
+    /// Polaridade
+    typeset.polarity = 'negative';
 
-      /// Duração
-      typeset.duration = 'permanent';
+    /// Duração
+    typeset.duration = 'permanent';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'G0';
+    /// Alcance
+    currentStats.range = 'G0';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 5;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 5;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 8;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 8;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 8;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 8;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Dono deve ter polaridade negativa em Voth.\n\n' +
-        'Em remobilizações, teus canalizadores com ao menos 2 níveis negativos em Voth ganham a opção "demônio" na ação "conjurar", que é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Dono deve ter polaridade negativa em Voth.\n\n' +
+      'Em remobilizações, teus canalizadores com ao menos 2 níveis negativos em Voth ganham a opção "demônio" na ação "conjurar", que é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicAbyssalEvocation.gridOrder = m.data.cards.magics.push( MagicAbyssalEvocation );
+}
 
 /// Propriedades do protótipo
 MagicAbyssalEvocation.prototype = Object.create( m.Voth.prototype, {

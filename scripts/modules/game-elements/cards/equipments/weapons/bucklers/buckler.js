@@ -10,62 +10,60 @@ export const Buckler = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Buckler, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  Buckler.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Buckler );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Buckler );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Empunhadura
-      typeset.wielding = 'one-handed';
+    /// Empunhadura
+    typeset.wielding = 'one-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'shield';
+    /// Nome
+    role.name = 'shield';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'bash',
-          modifier: -1,
-          damage: {
-            concussion: 1
-          },
-          penetration: 0,
-          recovery: 4,
-          range: 'M0'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: 1,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: 1,
-          recovery: 0
-        }, {
-          name: 'cover',
-          modifier: -3,
-          recovery: 0
-        } ]
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'bash',
+        modifier: -1,
+        damage: {
+          concussion: 1
+        },
+        penetration: 0,
+        recovery: 4,
+        range: 'M0'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: 1,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: 1,
+        recovery: 0
+      }, {
+        name: 'cover',
+        modifier: -3,
+        recovery: 0
+      } ]
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 Buckler.prototype = Object.create( m.Weapon.prototype, {

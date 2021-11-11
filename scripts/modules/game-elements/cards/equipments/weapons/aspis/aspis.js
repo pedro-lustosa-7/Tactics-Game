@@ -10,62 +10,60 @@ export const Aspis = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Aspis, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  Aspis.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Aspis );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Aspis );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'heavy';
+    /// Peso
+    typeset.weight = 'heavy';
 
-      /// Empunhadura
-      typeset.wielding = 'one-handed';
+    /// Empunhadura
+    typeset.wielding = 'one-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'shield';
+    /// Nome
+    role.name = 'shield';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'bash',
-          modifier: 0,
-          damage: {
-            concussion: 2
-          },
-          penetration: 0,
-          recovery: 1,
-          range: 'M0'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: 2,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: 2,
-          recovery: 0
-        }, {
-          name: 'cover',
-          modifier: 2,
-          recovery: 0
-        } ]
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'bash',
+        modifier: 0,
+        damage: {
+          concussion: 2
+        },
+        penetration: 0,
+        recovery: 1,
+        range: 'M0'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: 2,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: 2,
+        recovery: 0
+      }, {
+        name: 'cover',
+        modifier: 2,
+        recovery: 0
+      } ]
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 Aspis.prototype = Object.create( m.Weapon.prototype, {

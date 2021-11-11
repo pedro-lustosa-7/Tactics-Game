@@ -10,24 +10,22 @@ export const Enoth = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Enoth, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Magic.init( magic );
+  Enoth.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Magic.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof Enoth );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof Enoth );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = magic.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = magic.content.typeset;
 
-      /// Senda
-      typeset.path = 'enoth';
-    }
+    /// Senda
+    typeset.path = 'enoth';
   }
-} );
+}
 
 /// Propriedades do protótipo
 Enoth.prototype = Object.create( m.Magic.prototype, {

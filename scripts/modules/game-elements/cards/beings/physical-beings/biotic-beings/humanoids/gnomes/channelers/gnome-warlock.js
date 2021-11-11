@@ -84,38 +84,34 @@ export const GnomeWarlock = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GnomeWarlock, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Gnome.init( creature );
+  GnomeWarlock.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Gnome.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeWarlock );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeWarlock );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Nenhum gnomo precisa de pactos para canalizar. Seus bruxos, pois, são os com aval para submissão de entes abissais, a fim de usá-los para o bem comum de sua sociedade.';
+    /// Epígrafe
+    content.epigraph = 'Nenhum gnomo precisa de pactos para canalizar. Seus bruxos, pois, são os com aval para submissão de entes abissais, a fim de usá-los para o bem comum de sua sociedade.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'warlock';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'warlock';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  GnomeWarlock.gridOrder = m.data.cards.creatures.push( GnomeWarlock ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 GnomeWarlock.prototype = Object.create( m.Gnome.prototype, {

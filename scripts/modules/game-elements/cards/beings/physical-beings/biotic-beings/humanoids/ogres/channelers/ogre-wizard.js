@@ -99,44 +99,40 @@ export const OgreWizard = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( OgreWizard, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Ogre.init( creature );
+  OgreWizard.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Ogre.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof OgreWizard );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof OgreWizard );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Por superstição, ogros costumam proibir a prática de magia em suas aldeias. Todavia, eles permitem que alguns desenvolvam sua energia mágica para que atuem como um antídoto desse veneno.';
+    /// Epígrafe
+    content.epigraph = 'Por superstição, ogros costumam proibir a prática de magia em suas aldeias. Todavia, eles permitem que alguns desenvolvam sua energia mágica para que atuem como um antídoto desse veneno.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'wizard';
+    /// Nome
+    role.name = 'wizard';
 
-      // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = content.stats.combativeness;
+    // Atribuição de propriedades de 'content.stats.combativeness'
+    let combativeness = content.stats.combativeness;
 
-      /// Habilidade de canalização
-      combativeness.channeling = {};
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Habilidade de canalização
+    combativeness.channeling = {};
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  OgreWizard.gridOrder = m.data.cards.creatures.push( OgreWizard ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 OgreWizard.prototype = Object.create( m.Ogre.prototype, {

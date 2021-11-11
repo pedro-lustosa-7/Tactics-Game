@@ -10,41 +10,39 @@ export const Brigandine = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Brigandine, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( garment ) {
-      // Chama 'init' ascendente
-      m.Garment.init( garment );
+  Brigandine.init = function ( garment ) {
+    // Chama 'init' ascendente
+    m.Garment.init( garment );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( garment instanceof Brigandine );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( garment instanceof Brigandine );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = garment.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = garment.content.typeset;
 
-      /// Peso
-      typeset.weight = 'medium';
+    /// Peso
+    typeset.weight = 'medium';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      garment.content.stats.effectivity.current = {
-        // Cobertura
-        coverage: 4,
-        // Condutividade
-        conductivity: 2,
-        // Resistências
-        resistances: {
-          // Físicas
-          concussion: 2, pierce: 4, slash: 5,
-          // Elementais
-          fire: 1, shock: 0, mana: 0,
-          // Astrais
-          ether: 0
-        }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    garment.content.stats.effectivity.current = {
+      // Cobertura
+      coverage: 4,
+      // Condutividade
+      conductivity: 2,
+      // Resistências
+      resistances: {
+        // Físicas
+        concussion: 2, pierce: 4, slash: 5,
+        // Elementais
+        fire: 1, shock: 0, mana: 0,
+        // Astrais
+        ether: 0
       }
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 Brigandine.prototype = Object.create( m.Garment.prototype, {

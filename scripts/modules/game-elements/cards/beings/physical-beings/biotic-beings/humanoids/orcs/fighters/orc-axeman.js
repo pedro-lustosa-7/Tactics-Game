@@ -102,38 +102,34 @@ export const OrcAxeman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( OrcAxeman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Orc.init( creature );
+  OrcAxeman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Orc.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof OrcAxeman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof OrcAxeman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Orques machadeiros balançam seus machados de guerra com energia descomedida. Muitos também usam escudos, ainda que não sejam avessos a colecionarem cicatrizes de luta.';
+    /// Epígrafe
+    content.epigraph = 'Orques machadeiros balançam seus machados de guerra com energia descomedida. Muitos também usam escudos, ainda que não sejam avessos a colecionarem cicatrizes de luta.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'axeman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'axeman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  OrcAxeman.gridOrder = m.data.cards.creatures.push( OrcAxeman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 OrcAxeman.prototype = Object.create( m.Orc.prototype, {

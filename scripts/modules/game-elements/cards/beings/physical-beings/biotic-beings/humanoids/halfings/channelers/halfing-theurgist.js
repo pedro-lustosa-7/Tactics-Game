@@ -86,44 +86,40 @@ export const HalfingTheurgist = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HalfingTheurgist, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Halfing.init( creature );
+  HalfingTheurgist.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Halfing.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingTheurgist );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingTheurgist );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Em vilas halfings, teurgos atuam como sábios e oráculos. Encarregam-se de lançar votos de prosperidade, e de aconselhar seu povo ante a presença de maus augúrios.';
+    /// Epígrafe
+    content.epigraph = 'Em vilas halfings, teurgos atuam como sábios e oráculos. Encarregam-se de lançar votos de prosperidade, e de aconselhar seu povo ante a presença de maus augúrios.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'theurgist';
+    /// Nome
+    role.name = 'theurgist';
 
-      // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = content.stats.combativeness;
+    // Atribuição de propriedades de 'content.stats.combativeness'
+    let combativeness = content.stats.combativeness;
 
-      /// Habilidade de canalização
-      combativeness.channeling = {};
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Habilidade de canalização
+    combativeness.channeling = {};
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HalfingTheurgist.gridOrder = m.data.cards.creatures.push( HalfingTheurgist ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HalfingTheurgist.prototype = Object.create( m.Halfing.prototype, {

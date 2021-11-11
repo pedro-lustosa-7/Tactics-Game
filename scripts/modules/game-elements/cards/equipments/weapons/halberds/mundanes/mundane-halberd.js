@@ -35,35 +35,31 @@ export const MundaneHalberd = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneHalberd, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Halberd.init( weapon );
+  MundaneHalberd.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Halberd.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneHalberd );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneHalberd );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Alabarda';
+    /// Título
+    content.title = 'Alabarda';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Alabardas costumam ser portadas por lanceiros experientes, e são temidas tanto por sua capacidade de corte quanto por sua capacidade de perfuração.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Alabardas costumam ser portadas por lanceiros experientes, e são temidas tanto por sua capacidade de corte quanto por sua capacidade de perfuração.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneHalberd.gridOrder = m.data.cards.equipments.push( MundaneHalberd ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneHalberd.prototype = Object.create( m.Halberd.prototype, {

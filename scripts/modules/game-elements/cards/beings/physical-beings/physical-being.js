@@ -16,32 +16,30 @@ export const PhysicalBeing = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( PhysicalBeing, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( physicalBeing ) {
-      // Chama 'init' ascendente
-      m.Being.init( physicalBeing );
+  PhysicalBeing.init = function ( physicalBeing ) {
+    // Chama 'init' ascendente
+    m.Being.init( physicalBeing );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( physicalBeing instanceof PhysicalBeing );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( physicalBeing instanceof PhysicalBeing );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Indica se ente está levitado
-      physicalBeing.isLevitated = false;
+    /// Indica se ente está levitado
+    physicalBeing.isLevitated = false;
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = physicalBeing.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = physicalBeing.content.typeset;
 
-      /// Ambiente
-      typeset.environment = 'physical';
+    /// Ambiente
+    typeset.environment = 'physical';
 
-      /// Tamanho
-      typeset.size = '';
-    }
+    /// Tamanho
+    typeset.size = '';
   }
-} );
+}
 
 /// Propriedades do protótipo
 PhysicalBeing.prototype = Object.create( m.Being.prototype, {

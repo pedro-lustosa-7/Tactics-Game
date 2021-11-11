@@ -104,38 +104,34 @@ export const GnomeCrossbowman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GnomeCrossbowman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Gnome.init( creature );
+  GnomeCrossbowman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Gnome.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeCrossbowman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeCrossbowman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Em geral, gnomos preferem lidar com combates subjugando mentalmente seus confrontantes, mas, para casos em que a neutralização destes demande rapidez, besteiros costumam ser a melhor resposta.';
+    /// Epígrafe
+    content.epigraph = 'Em geral, gnomos preferem lidar com combates subjugando mentalmente seus confrontantes, mas, para casos em que a neutralização destes demande rapidez, besteiros costumam ser a melhor resposta.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'crossbowman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'crossbowman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  GnomeCrossbowman.gridOrder = m.data.cards.creatures.push( GnomeCrossbowman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 GnomeCrossbowman.prototype = Object.create( m.Gnome.prototype, {

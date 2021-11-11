@@ -106,38 +106,34 @@ export const ElfSpearman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( ElfSpearman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Elf.init( creature );
+  ElfSpearman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Elf.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof ElfSpearman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof ElfSpearman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Elfos usam lanceiros apenas para guerras. Ainda que, com isso, lanceiros dedicados sejam raros, a destreza dos elfos lhes permite dominar o manejo de lanças em pouco tempo.';
+    /// Epígrafe
+    content.epigraph = 'Elfos usam lanceiros apenas para guerras. Ainda que, com isso, lanceiros dedicados sejam raros, a destreza dos elfos lhes permite dominar o manejo de lanças em pouco tempo.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'spearman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'spearman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  ElfSpearman.gridOrder = m.data.cards.creatures.push( ElfSpearman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 ElfSpearman.prototype = Object.create( m.Elf.prototype, {

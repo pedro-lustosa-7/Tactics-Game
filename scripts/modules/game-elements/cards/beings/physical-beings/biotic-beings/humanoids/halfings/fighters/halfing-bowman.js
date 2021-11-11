@@ -118,38 +118,34 @@ export const HalfingBowman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HalfingBowman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Halfing.init( creature );
+  HalfingBowman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Halfing.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingBowman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingBowman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Embora seja incomun vilas halfings treinarem arqueiros dedicados, muitas incentivam a prática da arquearia organizando competições de tiro com arco.';
+    /// Epígrafe
+    content.epigraph = 'Embora seja incomun vilas halfings treinarem arqueiros dedicados, muitas incentivam a prática da arquearia organizando competições de tiro com arco.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'bowman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'bowman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HalfingBowman.gridOrder = m.data.cards.creatures.push( HalfingBowman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HalfingBowman.prototype = Object.create( m.Halfing.prototype, {

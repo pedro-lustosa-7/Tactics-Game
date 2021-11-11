@@ -111,38 +111,34 @@ export const DwarfSwordman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( DwarfSwordman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Dwarf.init( creature );
+  DwarfSwordman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Dwarf.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof DwarfSwordman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof DwarfSwordman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Outrora, no subterrâneo legionários eram o núcleo de exércitos anões. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas de suas Casas e da Lei.';
+    /// Epígrafe
+    content.epigraph = 'Outrora, no subterrâneo legionários eram o núcleo de exércitos anões. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas de suas Casas e da Lei.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'swordman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'swordman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  DwarfSwordman.gridOrder = m.data.cards.creatures.push( DwarfSwordman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 DwarfSwordman.prototype = Object.create( m.Dwarf.prototype, {

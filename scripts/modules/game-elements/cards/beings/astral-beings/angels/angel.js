@@ -34,85 +34,81 @@ export const Angel = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Angel, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( astralBeing ) {
-      // Chama 'init' ascendente
-      m.AstralBeing.init( astralBeing );
+  Angel.init = function ( astralBeing ) {
+    // Chama 'init' ascendente
+    m.AstralBeing.init( astralBeing );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Angel );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Angel );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      astralBeing.name = 'angel';
+    /// Nome
+    astralBeing.name = 'angel';
 
-      /// Indica se ente precisa de seu convocante para permanecer ativo
-      astralBeing.isBounded = false;
+    /// Indica se ente precisa de seu convocante para permanecer ativo
+    astralBeing.isBounded = false;
 
-      // Atribuição de propriedades de 'maxAttachments'
-      let maxAttachments = astralBeing.maxAttachments;
+    // Atribuição de propriedades de 'maxAttachments'
+    let maxAttachments = astralBeing.maxAttachments;
 
-      /// Magias
-      maxAttachments.magic = 0;
+    /// Magias
+    maxAttachments.magic = 0;
 
-      // Atribuição de propriedades de 'content'
-      let content = astralBeing.content;
+    // Atribuição de propriedades de 'content'
+    let content = astralBeing.content;
 
-      /// Título
-      content.title = m.displayTexts.getRace( 'angel' );
+    /// Título
+    content.title = m.displayTexts.getRace( 'angel' );
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Anjos habitam Celéstia, um plano tão sutil que não se sabe de espíritos para lá atraídos que tenham voltado. Detêm extremo poder e positividade, mas, sempre impassíveis e distantes, são inescrutáveis.';
+    /// Epígrafe
+    content.epigraph = 'Anjos habitam Celéstia, um plano tão sutil que não se sabe de espíritos para lá atraídos que tenham voltado. Detêm extremo poder e positividade, mas, sempre impassíveis e distantes, são inescrutáveis.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raça
-      typeset.race = 'angel';
+    /// Raça
+    typeset.race = 'angel';
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = content.stats.attributes.current;
 
-      /// Energia
-      currentAttributes.energy = Infinity;
+    /// Energia
+    currentAttributes.energy = Infinity;
 
-      /// Iniciativa
-      currentAttributes.initiative = 10;
+    /// Iniciativa
+    currentAttributes.initiative = 10;
 
-      /// Poder
-      currentAttributes.power = Infinity;
+    /// Poder
+    currentAttributes.power = Infinity;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-      let currentResistances = content.stats.effectivity.resistances.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+    let currentResistances = content.stats.effectivity.resistances.current;
 
-      /// Resistências
-      Object.assign( currentResistances, {
-        // Elementais
-        mana: Infinity,
-        // Astrais
-        ether: Infinity
-      } );
+    /// Resistências
+    Object.assign( currentResistances, {
+      // Elementais
+      mana: Infinity,
+      // Astrais
+      ether: Infinity
+    } );
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Não pode ser o alvo direto de ataques e magias.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Não pode ser o alvo direto de ataques e magias.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  Angel.gridOrder = m.data.cards.creatures.push( Angel ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 Angel.prototype = Object.create( m.AstralBeing.prototype, {

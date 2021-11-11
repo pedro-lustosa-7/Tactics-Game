@@ -10,24 +10,22 @@ export const Voth = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Voth, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Magic.init( magic );
+  Voth.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Magic.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof Voth );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof Voth );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = magic.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = magic.content.typeset;
 
-      /// Senda
-      typeset.path = 'voth';
-    }
+    /// Senda
+    typeset.path = 'voth';
   }
-} );
+}
 
 /// Propriedades do protótipo
 Voth.prototype = Object.create( m.Magic.prototype, {

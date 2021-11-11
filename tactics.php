@@ -33,7 +33,7 @@
       # Identificadores
 
       ## Caminho para arquivos de áudios
-      $audio_path = [ 'tracks' => 'assets/audio/sound-tracks/', 'effects' => 'assets/audio/sound-effects/' ];
+      $audio_path = [ 'tracks' => 'assets/audios/sound-tracks/', 'effects' => 'assets/audios/sound-effects/' ];
 
       ## Sons de efeito
       $audio_effects = [

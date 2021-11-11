@@ -40,60 +40,58 @@ export const Salamander = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Salamander, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( salamander ) {
-      // Chama 'init' ascendente
-      m.Construct.init( salamander );
+  Salamander.init = function ( salamander ) {
+    // Chama 'init' ascendente
+    m.Construct.init( salamander );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( salamander instanceof Salamander );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( salamander instanceof Salamander );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Indica se ente é uma conjuração
-      salamander.isSummoned = true;
+    /// Indica se ente é uma conjuração
+    salamander.isSummoned = true;
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = salamander.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = salamander.content.typeset;
 
-      /// Raça
-      typeset.race = 'salamander';
+    /// Raça
+    typeset.race = 'salamander';
 
-      /// Tamanho
-      typeset.size = 'medium';
+    /// Tamanho
+    typeset.size = 'medium';
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = salamander.content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = salamander.content.stats.attributes.current;
 
-      /// Iniciativa
-      currentAttributes.initiative = 5;
+    /// Iniciativa
+    currentAttributes.initiative = 5;
 
-      /// Agilidade
-      currentAttributes.agility = 7;
+    /// Agilidade
+    currentAttributes.agility = 7;
 
-      // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
-      let fightingWeapons = salamander.content.stats.combativeness.fighting.weapons;
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
+    let fightingWeapons = salamander.content.stats.combativeness.fighting.weapons;
 
-      /// Incendiar
-      fightingWeapons.burn = {
-        name: 'burn', skill: 3, baseSkill: 3, type: 'melee'
-      };
+    /// Incendiar
+    fightingWeapons.burn = {
+      name: 'burn', skill: 3, baseSkill: 3, type: 'melee'
+    };
 
-      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-      let currentResistances = salamander.content.stats.effectivity.resistances.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+    let currentResistances = salamander.content.stats.effectivity.resistances.current;
 
-      /// Resistências
-      Object.assign( currentResistances, {
-        // Físicas
-        concussion: Infinity, pierce: Infinity, slash: Infinity,
-        // Elementais
-        fire: Infinity
-      } );
-    }
+    /// Resistências
+    Object.assign( currentResistances, {
+      // Físicas
+      concussion: Infinity, pierce: Infinity, slash: Infinity,
+      // Elementais
+      fire: Infinity
+    } );
   }
-} );
+}
 
 /// Propriedades do protótipo
 Salamander.prototype = Object.create( m.Construct.prototype, {

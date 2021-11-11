@@ -21,6 +21,9 @@ export const CardsFilter = function ( config ) {
 
   // Configurações pós-superconstrutor
 
+  /// Adição do tipo ao nome
+  this.name = type + '-' + this.name;
+
   /// Atribuição do tipo
   this.type = type;
 

@@ -116,44 +116,40 @@ export const GoblinSorcerer = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GoblinSorcerer, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Goblin.init( creature );
+  GoblinSorcerer.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Goblin.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GoblinSorcerer );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GoblinSorcerer );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Goblines canalizadores costumam liderar sua malta. A mortalidade entre eles, porém, é elevada, visto que apenas um punhado abosca uma posição de comando.';
+    /// Epígrafe
+    content.epigraph = 'Goblines canalizadores costumam liderar sua malta. A mortalidade entre eles, porém, é elevada, visto que apenas um punhado abosca uma posição de comando.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'sorcerer';
+    /// Nome
+    role.name = 'sorcerer';
 
-      // Atribuição de propriedades de 'content.stats.combativeness'
-      let combativeness = content.stats.combativeness;
+    // Atribuição de propriedades de 'content.stats.combativeness'
+    let combativeness = content.stats.combativeness;
 
-      /// Habilidade de canalização
-      combativeness.channeling = {};
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Habilidade de canalização
+    combativeness.channeling = {};
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  GoblinSorcerer.gridOrder = m.data.cards.creatures.push( GoblinSorcerer ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 GoblinSorcerer.prototype = Object.create( m.Goblin.prototype, {

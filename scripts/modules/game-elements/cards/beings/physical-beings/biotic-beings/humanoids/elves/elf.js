@@ -54,95 +54,93 @@ export const Elf = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Elf, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( elf ) {
-      // Chama 'init' ascendente
-      m.Humanoid.init( elf );
+  Elf.init = function ( elf ) {
+    // Chama 'init' ascendente
+    m.Humanoid.init( elf );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( elf instanceof Elf );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( elf instanceof Elf );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = elf.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = elf.content.typeset;
 
-      /// Raça
-      typeset.race = 'elf';
+    /// Raça
+    typeset.race = 'elf';
 
-      /// Tamanho
-      typeset.size = 'medium';
+    /// Tamanho
+    typeset.size = 'medium';
 
-      // Atribuição de propriedades de 'content.traits'
-      let traits = elf.content.traits;
+    // Atribuição de propriedades de 'content.traits'
+    let traits = elf.content.traits;
 
-      /// Inserção de características
-      traits.push(
-        // Maestria Arcana
-        {
-          // Nome
-          name: 'arcane-mastery',
-          // Título
-          title: 'Maestria Arcana',
-          // Descrição:
-          description: 'Ao montar baralhos, o valor de magias é reduzido em 5 moedas por nível de sua senda detido por elfos atualmente no baralho alvo, até uma redução máxima de 60 moedas por senda ou um custo final mínimo de 5 moedas.',
-          // Efeito
-          effect: function () {}
-        },
-        // Empunhadura Exímia
-        {
-          // Nome
-          name: 'dexterous-wielding',
-          // Título
-          title: 'Empunhadura Exímia',
-          // Descrição:
-          description: 'Elfos não ganham penalidades de empunhadura dupla.',
-          // Efeito
-          effect: function () {}
-        }
-      );
+    /// Inserção de características
+    traits.push(
+      // Maestria Arcana
+      {
+        // Nome
+        name: 'arcane-mastery',
+        // Título
+        title: 'Maestria Arcana',
+        // Descrição:
+        description: 'Ao montar baralhos, o valor de magias é reduzido em 5 moedas por nível de sua senda detido por elfos atualmente no baralho alvo, até uma redução máxima de 60 moedas por senda ou um custo final mínimo de 5 moedas.',
+        // Efeito
+        effect: function () {}
+      },
+      // Empunhadura Exímia
+      {
+        // Nome
+        name: 'dexterous-wielding',
+        // Título
+        title: 'Empunhadura Exímia',
+        // Descrição:
+        description: 'Elfos não ganham penalidades de empunhadura dupla.',
+        // Efeito
+        effect: function () {}
+      }
+    );
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = elf.content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = elf.content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 32;
+    /// Vida
+    currentAttributes.health = 32;
 
-      /// Iniciativa
-      currentAttributes.initiative = 5;
+    /// Iniciativa
+    currentAttributes.initiative = 5;
 
-      /// Vigor
-      currentAttributes.stamina = 4;
+    /// Vigor
+    currentAttributes.stamina = 4;
 
-      /// Agilidade
-      currentAttributes.agility = 7;
+    /// Agilidade
+    currentAttributes.agility = 7;
 
-      /// Vontade
-      currentAttributes.will = 8;
+    /// Vontade
+    currentAttributes.will = 8;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-      let currentNaturalManeuvers = elf.content.stats.effectivity.maneuvers.natural.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+    let currentNaturalManeuvers = elf.content.stats.effectivity.maneuvers.natural.current;
 
-      /// Ataques
-      currentNaturalManeuvers.attacks.push( {
-        name: 'unarmed',
-        modifier: 0,
-        damage: {
-          concussion: 2
-        },
-        recovery: 3,
-        range: 'M2'
-      } );
+    /// Ataques
+    currentNaturalManeuvers.attacks.push( {
+      name: 'unarmed',
+      modifier: 0,
+      damage: {
+        concussion: 2
+      },
+      recovery: 3,
+      range: 'M2'
+    } );
 
-      /// Defesas
-      currentNaturalManeuvers.defenses.push( {
-        name: 'dodge',
-        modifier: 0,
-        recovery: 3
-      } );
-    }
+    /// Defesas
+    currentNaturalManeuvers.defenses.push( {
+      name: 'dodge',
+      modifier: 0,
+      recovery: 3
+    } );
   }
-} );
+}
 
 /// Propriedades do protótipo
 Elf.prototype = Object.create( m.Humanoid.prototype, {

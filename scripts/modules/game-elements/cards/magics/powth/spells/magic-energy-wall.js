@@ -13,78 +13,74 @@ export const MagicEnergyWall = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicEnergyWall, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Powth.init( magic );
+  MagicEnergyWall.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Powth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicEnergyWall );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicEnergyWall );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-energy-wall';
+    /// Nome
+    magic.name = 'magic-energy-wall';
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Muralha de Energia';
+    /// Título
+    content.title = 'Muralha de Energia';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Vi-o circundar nosso acampamento, e converter sua energia mágica em uma barreira de mana sólido. Ela levou uma tarde para ser feita, mas garantiu nossa proteção durante a noite.';
+    /// Epígrafe
+    content.epigraph = 'Vi-o circundar nosso acampamento, e converter sua energia mágica em uma barreira de mana sólido. Ela levou uma tarde para ser feita, mas garantiu nossa proteção durante a noite.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raridade
-      typeset.rarity = 'rare';
+    /// Raridade
+    typeset.rarity = 'rare';
 
-      /// Duração
-      typeset.duration = 'persistent';
+    /// Duração
+    typeset.duration = 'persistent';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'G0';
+    /// Alcance
+    currentStats.range = 'G0';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 4;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 4;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 5;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 5;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 20;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 20;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
-        'Entre entes nas casas afetadas e não afetadas, são desabilitados: disparos mágicos; as ações "atacar", "engajar", "desengajar" e "mover".';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
+      'Entre entes nas casas afetadas e não afetadas, são desabilitados: disparos mágicos; as ações "atacar", "engajar", "desengajar" e "mover".';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicEnergyWall.gridOrder = m.data.cards.magics.push( MagicEnergyWall );
+}
 
 /// Propriedades do protótipo
 MagicEnergyWall.prototype = Object.create( m.Powth.prototype, {

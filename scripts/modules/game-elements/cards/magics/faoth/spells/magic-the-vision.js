@@ -13,63 +13,59 @@ export const MagicTheVision = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicTheVision, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Faoth.init( magic );
+  MagicTheVision.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Faoth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicTheVision );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicTheVision );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-the-vision';
+    /// Nome
+    magic.name = 'magic-the-vision';
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'A Visão';
+    /// Título
+    content.title = 'A Visão';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o captor foi o tempo.';
+    /// Epígrafe
+    content.epigraph = 'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o captor foi o tempo.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raridade
-      typeset.rarity = 'rare';
+    /// Raridade
+    typeset.rarity = 'rare';
 
-      /// Duração
-      typeset.duration = 'immediate';
+    /// Duração
+    typeset.duration = 'immediate';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'G0';
+    /// Alcance
+    currentStats.range = 'G0';
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Retrocede o combate atual em 5 segmentos, ou, na falta dessa quantidade, até seu início.\n\n' +
-        'Após usada, esta magia é findada, e seu uso é desabilitado para ambos os jogadores durante a nova resolução dos segmentos retrocedidos.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Retrocede o combate atual em 5 segmentos, ou, na falta dessa quantidade, até seu início.\n\n' +
+      'Após usada, esta magia é findada, e seu uso é desabilitado para ambos os jogadores durante a nova resolução dos segmentos retrocedidos.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicTheVision.gridOrder = m.data.cards.magics.push( MagicTheVision );
+}
 
 /// Propriedades do protótipo
 MagicTheVision.prototype = Object.create( m.Faoth.prototype, {

@@ -16,31 +16,29 @@ export const AllocationStep = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( AllocationStep, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( step ) {
-      // Chama 'init' ascendente
-      m.FlowStep.init( step );
+  AllocationStep.init = function ( step ) {
+    // Chama 'init' ascendente
+    m.FlowStep.init( step );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( step instanceof AllocationStep );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( step instanceof AllocationStep );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      step.name = 'allocation-step';
+    /// Nome
+    step.name = 'allocation-step';
 
-      /// Nome para renderização
-      step.displayName = 'Etapa da Alocação';
+    /// Nome para renderização
+    step.displayName = 'Etapa da Alocação';
 
-      /// Estágios descendentes
-      step.children.push(
-        new m.SetupTurn( { parent: step } )
-      )
-    }
+    /// Estágios descendentes
+    step.children.push(
+      new m.SetupTurn( { parent: step } )
+    )
   }
-} );
+}
 
 /// Propriedades do protótipo
 AllocationStep.prototype = Object.create( m.FlowStep.prototype, {

@@ -16,114 +16,112 @@ export const CombatPeriod = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( CombatPeriod, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( period ) {
-      // Chama 'init' ascendente
-      m.FlowPeriod.init( period );
+  CombatPeriod.init = function ( period ) {
+    // Chama 'init' ascendente
+    m.FlowPeriod.init( period );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( period instanceof CombatPeriod );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( period instanceof CombatPeriod );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      period.name = 'combat-period';
+    /// Nome
+    period.name = 'combat-period';
 
-      /// Nome para renderização
-      period.displayName = 'Período do Combate';
+    /// Nome para renderização
+    period.displayName = 'Período do Combate';
 
-      /// Estágios descendentes
-      period.children.push(
-        new m.FlowBlock( { name: 'block-3', displayName: 'Bloco 3', parent: period, segments: 10 } ),
-        new m.FlowBlock( { name: 'block-2', displayName: 'Bloco 2', parent: period, segments: 10 } ),
-        new m.FlowBlock( { name: 'block-1', displayName: 'Bloco 1', parent: period, segments: 10 } )
-      )
+    /// Estágios descendentes
+    period.children.push(
+      new m.FlowBlock( { name: 'block-3', displayName: 'Bloco 3', parent: period, segments: 10 } ),
+      new m.FlowBlock( { name: 'block-2', displayName: 'Bloco 2', parent: period, segments: 10 } ),
+      new m.FlowBlock( { name: 'block-1', displayName: 'Bloco 1', parent: period, segments: 10 } )
+    )
 
-      /// Gera as jogadas do palco
-      period.setMoves = function () {
-        // Identificadores
-        var gameFlow = m.GameMatch.current.flow;
+    /// Gera as jogadas do palco
+    period.setMoves = function () {
+      // Identificadores
+      var gameFlow = m.GameMatch.current.flow;
 
-        // Geração e captura das jogadas
-        for( let block of this.children ) {
-          // Encerra iteração ao chegar ao bloco 1
-          if( block.name == 'block-1' ) break;
+      // Geração e captura das jogadas
+      for( let block of this.children ) {
+        // Encerra iteração ao chegar ao bloco 1
+        if( block.name == 'block-1' ) break;
 
-          for( let segment of block.children ) {
-            // Captura número do segmento alvo
-            let segmentNumber = segment.name.replace( /\D/g, '' );
+        for( let segment of block.children ) {
+          // Captura número do segmento alvo
+          let segmentNumber = segment.name.replace( /\D/g, '' );
 
-            for( let parity of segment.children ) {
-              // Captura entes da grade alvo cuja iniciativa corresponda ao número do segmento
-              let fieldBeings = m.GameMatch.current.environments.field.grids[ parity.parity ].cards.filter(
-                being => being.content.stats.attributes.current.initiative == segmentNumber
-              );
+          for( let parity of segment.children ) {
+            // Captura entes da grade alvo cuja iniciativa corresponda ao número do segmento
+            let fieldBeings = m.GameMatch.current.environments.field.grids[ parity.parity ].cards.filter(
+              being => being.content.stats.attributes.current.initiative == segmentNumber
+            );
 
-              // Apenas avança caso haja entes para a paridade alvo
-              if( !fieldBeings.length ) continue;
+            // Apenas avança caso haja entes para a paridade alvo
+            if( !fieldBeings.length ) continue;
 
-              // Trata entes segundo bloco atual
-              switch( block.name ) {
-                case 'block-3':
-                  fieldBeings = fieldBeings.filter( being => being.content.stats?.command );
-                  break;
-                case 'block-2':
-                  fieldBeings = fieldBeings.filter( being => !being.content.stats?.command );
-              }
+            // Trata entes segundo bloco atual
+            switch( block.name ) {
+              case 'block-3':
+                fieldBeings = fieldBeings.filter( being => being.content.stats?.command );
+                break;
+              case 'block-2':
+                fieldBeings = fieldBeings.filter( being => !being.content.stats?.command );
+            }
 
-              // Gera jogada por ente válido
-              for( let being of fieldBeings ) {
-                // Gera jogada
-                let move = new m.FlowMove( { parent: parity, owner: m.GameMatch.current.players[ parity.parity ], isPostponable: true } );
+            // Gera jogada por ente válido
+            for( let being of fieldBeings ) {
+              // Gera jogada
+              let move = new m.FlowMove( { parent: parity, owner: m.GameMatch.current.players[ parity.parity ], isPostponable: true } );
 
-                // Vincula jogada a ente
-                being.attach( move );
+              // Vincula jogada a ente
+              being.attach( move );
 
-                // Inseri jogada em arranjos pertinentes
-                for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( move );
-              }
+              // Inseri jogada em arranjos pertinentes
+              for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( move );
             }
           }
         }
-
-        // Retorna período
-        return this;
       }
 
-      /// Remove as jogadas do palco, quando concluído
-      period.unsetMoves = function () {
-        // Identificadores
-        var gameFlow = m.GameMatch.current.flow;
+      // Retorna período
+      return this;
+    }
 
-        // Remoção das jogadas capturadas pela partida e, quando aplicável, vinculadas a entes
-        while( gameFlow.moves.length ) {
-          // Remove jogada da lista de jogadas do palco, e a captura
-          let move = gameFlow.moves.shift();
+    /// Remove as jogadas do palco, quando concluído
+    period.unsetMoves = function () {
+      // Identificadores
+      var gameFlow = m.GameMatch.current.flow;
 
-          // Remove jogada da lista de jogadas de seu jogador
-          gameFlow.moves[ move.owner.parity ].splice( gameFlow.moves[ move.owner.parity ].indexOf( move ), 1 );
+      // Remoção das jogadas capturadas pela partida e, quando aplicável, vinculadas a entes
+      while( gameFlow.moves.length ) {
+        // Remove jogada da lista de jogadas do palco, e a captura
+        let move = gameFlow.moves.shift();
 
-          // Desvincula jogada de seu vinculante, se aplicável
-          move.attacher?.detach( move );
-        }
+        // Remove jogada da lista de jogadas de seu jogador
+        gameFlow.moves[ move.owner.parity ].splice( gameFlow.moves[ move.owner.parity ].indexOf( move ), 1 );
 
-        // Remoção das jogadas inseridas no fluxo
-        for( let block of this.children ) {
-          for( let segment of block.children ) {
-            for( let parity of segment.children ) {
-              while( parity.children.length ) parity.children.shift();
-            }
+        // Desvincula jogada de seu vinculante, se aplicável
+        move.attacher?.detach( move );
+      }
+
+      // Remoção das jogadas inseridas no fluxo
+      for( let block of this.children ) {
+        for( let segment of block.children ) {
+          for( let parity of segment.children ) {
+            while( parity.children.length ) parity.children.shift();
           }
         }
-
-        // Retorna período
-        return this;
       }
+
+      // Retorna período
+      return this;
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 CombatPeriod.prototype = Object.create( m.FlowPeriod.prototype, {

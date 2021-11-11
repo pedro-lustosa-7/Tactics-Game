@@ -114,38 +114,34 @@ export const DwarfAxeman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( DwarfAxeman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Dwarf.init( creature );
+  DwarfAxeman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Dwarf.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof DwarfAxeman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof DwarfAxeman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Em clãs do subterrâneo, machados são as armas de gladiadores. Anões de baixa casta lutam entre si com machados de guerra, ao passo que achas são usadas em lutas entre campeões de Casas.';
+    /// Epígrafe
+    content.epigraph = 'Em clãs do subterrâneo, machados são as armas de gladiadores. Anões de baixa casta lutam entre si com machados de guerra, ao passo que achas são usadas em lutas entre campeões de Casas.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'axeman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'axeman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  DwarfAxeman.gridOrder = m.data.cards.creatures.push( DwarfAxeman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 DwarfAxeman.prototype = Object.create( m.Dwarf.prototype, {

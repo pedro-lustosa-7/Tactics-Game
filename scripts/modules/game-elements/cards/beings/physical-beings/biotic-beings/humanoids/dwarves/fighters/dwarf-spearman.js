@@ -104,38 +104,34 @@ export const DwarfSpearman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( DwarfSpearman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Dwarf.init( creature );
+  DwarfSpearman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Dwarf.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof DwarfSpearman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof DwarfSpearman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Anões guerreiam entre si comumente via batalhas programadas de fileiras de piqueiros. Quem abandona sua formação é punido com rigor, mas, após certo número de baixas, rendições são permitidas.';
+    /// Epígrafe
+    content.epigraph = 'Anões guerreiam entre si comumente via batalhas programadas de fileiras de piqueiros. Quem abandona sua formação é punido com rigor, mas, após certo número de baixas, rendições são permitidas.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'spearman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'spearman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  DwarfSpearman.gridOrder = m.data.cards.creatures.push( DwarfSpearman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 DwarfSpearman.prototype = Object.create( m.Dwarf.prototype, {

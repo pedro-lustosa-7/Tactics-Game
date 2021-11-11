@@ -29,41 +29,37 @@ export const MundanePlateArmor = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundanePlateArmor, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( garment ) {
-      // Chama 'init' ascendente
-      m.PlateArmor.init( garment );
+  MundanePlateArmor.init = function ( garment ) {
+    // Chama 'init' ascendente
+    m.PlateArmor.init( garment );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundanePlateArmor );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundanePlateArmor );
 
-      // Atribuição de propriedades de 'content'
-      let content = garment.content;
+    // Atribuição de propriedades de 'content'
+    let content = garment.content;
 
-      /// Título
-      content.title = 'Armadura de Placas';
+    /// Título
+    content.title = 'Armadura de Placas';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Entre armaduras mundanas, as de placas oferecem a melhor proteção geral, com ótima cobertura. Porém, seu alto custo de produção restringe seu uso apenas aos combatentes mais valiosos.';
+    /// Epígrafe
+    content.epigraph = 'Entre armaduras mundanas, as de placas oferecem a melhor proteção geral, com ótima cobertura. Porém, seu alto custo de produção restringe seu uso apenas aos combatentes mais valiosos.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Categoria
-      typeset.grade = 'normal';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 2,
-    enumerable: true, writable: true
+    /// Categoria
+    typeset.grade = 'normal';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundanePlateArmor.gridOrder = m.data.cards.equipments.push( MundanePlateArmor ) + ( m.data.cards.equipments.length - 1 ) * 2;
+}
 
 /// Propriedades do protótipo
 MundanePlateArmor.prototype = Object.create( m.PlateArmor.prototype, {

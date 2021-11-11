@@ -10,24 +10,22 @@ export const Faoth = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Faoth, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Magic.init( magic );
+  Faoth.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Magic.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof Faoth );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof Faoth );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = magic.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = magic.content.typeset;
 
-      /// Senda
-      typeset.path = 'faoth';
-    }
+    /// Senda
+    typeset.path = 'faoth';
   }
-} );
+}
 
 /// Propriedades do protótipo
 Faoth.prototype = Object.create( m.Magic.prototype, {

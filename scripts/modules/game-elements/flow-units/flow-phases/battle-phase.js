@@ -16,31 +16,29 @@ export const BattlePhase = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( BattlePhase, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( phase ) {
-      // Chama 'init' ascendente
-      m.FlowPhase.init( phase );
+  BattlePhase.init = function ( phase ) {
+    // Chama 'init' ascendente
+    m.FlowPhase.init( phase );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( phase instanceof BattlePhase );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( phase instanceof BattlePhase );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      phase.name = 'battle-phase';
+    /// Nome
+    phase.name = 'battle-phase';
 
-      /// Nome para renderização
-      phase.displayName = 'Fase da Batalha';
+    /// Nome para renderização
+    phase.displayName = 'Fase da Batalha';
 
-      /// Estágios descendentes
-      phase.children.push(
-        new m.BattleStep( { parent: phase } )
-      );
-    }
+    /// Estágios descendentes
+    phase.children.push(
+      new m.BattleStep( { parent: phase } )
+    );
   }
-} );
+}
 
 /// Propriedades do protótipo
 BattlePhase.prototype = Object.create( m.FlowPhase.prototype, {

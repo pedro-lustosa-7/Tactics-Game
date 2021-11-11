@@ -30,29 +30,27 @@ export const FlowParity = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( FlowParity, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( parity ) {
-      // Chama 'init' ascendente
-      m.FlowUnit.init( parity );
+  FlowParity.init = function ( parity ) {
+    // Chama 'init' ascendente
+    m.FlowUnit.init( parity );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( parity instanceof FlowParity );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( parity instanceof FlowParity );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      parity.name = 'parity';
+    /// Nome
+    parity.name = 'parity';
 
-      /// Tipo de fluxo
-      parity.flowType = 'parity';
+    /// Tipo de fluxo
+    parity.flowType = 'parity';
 
-      /// Paridade
-      parity.parity = '';
-    }
+    /// Paridade
+    parity.parity = '';
   }
-} );
+}
 
 /// Propriedades do protótipo
 FlowParity.prototype = Object.create( m.FlowUnit.prototype, {

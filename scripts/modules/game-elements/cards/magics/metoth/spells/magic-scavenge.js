@@ -13,72 +13,68 @@ export const MagicScavenge = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicScavenge, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Metoth.init( magic );
+  MagicScavenge.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Metoth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicScavenge );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicScavenge );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-scavenge';
+    /// Nome
+    magic.name = 'magic-scavenge';
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Reciclar';
+    /// Título
+    content.title = 'Reciclar';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Magias interrompidas imperfeitamente deixam resíduos mânicos, que podem ser absorvidos por os que souberem como os procurar.';
+    /// Epígrafe
+    content.epigraph = 'Magias interrompidas imperfeitamente deixam resíduos mânicos, que podem ser absorvidos por os que souberem como os procurar.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.Magic;
+    /// Vinculamento
+    typeset.attachability = m.Magic;
 
-      /// Raridade
-      typeset.rarity = 'uncommon';
+    /// Raridade
+    typeset.rarity = 'uncommon';
 
-      /// Duração
-      typeset.duration = 'immediate';
+    /// Duração
+    typeset.duration = 'immediate';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'G2';
+    /// Alcance
+    currentStats.range = 'G2';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 2;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 2;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Alvo deve ser uma magia tua afastada.\n\n' +
-        'Finda alvo, e restaura 4 pontos do mana de Metoth de dono.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Alvo deve ser uma magia tua afastada.\n\n' +
+      'Finda alvo, e restaura 4 pontos do mana de Metoth de dono.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicScavenge.gridOrder = m.data.cards.magics.push( MagicScavenge );
+}
 
 /// Propriedades do protótipo
 MagicScavenge.prototype = Object.create( m.Metoth.prototype, {

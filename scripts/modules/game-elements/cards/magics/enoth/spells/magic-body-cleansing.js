@@ -13,86 +13,82 @@ export const MagicBodyCleansing = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicBodyCleansing, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Enoth.init( magic );
+  MagicBodyCleansing.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Enoth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicBodyCleansing );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicBodyCleansing );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-body-cleansing';
+    /// Nome
+    magic.name = 'magic-body-cleansing';
 
-      /// Magia Oposta
-      magic.oppositeMagic = m.MagicHeartstop;
+    /// Magia Oposta
+    magic.oppositeMagic = m.MagicHeartstop;
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Purificação Corporal';
+    /// Título
+    content.title = 'Purificação Corporal';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Curandeiros mágicos costumam acompanhar exércitos em longas operações, garantindo a saúde de seus oficiais ante doenças e outras mazelas, de origem mágica ou não.';
+    /// Epígrafe
+    content.epigraph = 'Curandeiros mágicos costumam acompanhar exércitos em longas operações, garantindo a saúde de seus oficiais ante doenças e outras mazelas, de origem mágica ou não.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.BioticBeing;
+    /// Vinculamento
+    typeset.attachability = m.BioticBeing;
 
-      /// Raridade
-      typeset.rarity = 'common';
+    /// Raridade
+    typeset.rarity = 'common';
 
-      /// Polaridade
-      typeset.polarity = 'positive';
+    /// Polaridade
+    typeset.polarity = 'positive';
 
-      /// Duração
-      typeset.duration = 'persistent';
+    /// Duração
+    typeset.duration = 'persistent';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'R1';
+    /// Alcance
+    currentStats.range = 'R1';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 1;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 1;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 1;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 1;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 4;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 4;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Remove de alvo os estados "enfraquecido", "desalentado", "enfermo" e "apossado", e previne que ele os ganhe.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Remove de alvo os estados "enfraquecido", "desalentado", "enfermo" e "apossado", e previne que ele os ganhe.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicBodyCleansing.gridOrder = m.data.cards.magics.push( MagicBodyCleansing );
+}
 
 /// Propriedades do protótipo
 MagicBodyCleansing.prototype = Object.create( m.Enoth.prototype, {

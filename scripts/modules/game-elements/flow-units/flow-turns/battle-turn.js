@@ -16,52 +16,50 @@ export const BattleTurn = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( BattleTurn, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( turn ) {
-      // Chama 'init' ascendente
-      m.FlowTurn.init( turn );
+  BattleTurn.init = function ( turn ) {
+    // Chama 'init' ascendente
+    m.FlowTurn.init( turn );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( turn instanceof BattleTurn );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( turn instanceof BattleTurn );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      turn.name = 'battle-turn';
+    /// Nome
+    turn.name = 'battle-turn';
 
-      /// Estágios descendentes
-      turn.children.push(
-        new m.BreakPeriod( { name: 'precombat', displayName: 'Período Intersticial do Pré-combate', parent: turn } ),
-        new m.CombatPeriod( { parent: turn } ),
-        new m.BreakPeriod( { name: 'postcombat', displayName: 'Período Intersticial do Pós-combate', parent: turn } ),
-        new m.RedeploymentPeriod( { parent: turn } )
-      );
+    /// Estágios descendentes
+    turn.children.push(
+      new m.BreakPeriod( { name: 'precombat', displayName: 'Período Intersticial do Pré-combate', parent: turn } ),
+      new m.CombatPeriod( { parent: turn } ),
+      new m.BreakPeriod( { name: 'postcombat', displayName: 'Período Intersticial do Pós-combate', parent: turn } ),
+      new m.RedeploymentPeriod( { parent: turn } )
+    );
 
-      // Retorna paridades do turno
-      turn.getParities = function () {
-        // Identificadores
-        var paritiesArray = [],
-            combatPeriod = this.children.find( period => period instanceof m.CombatPeriod ),
-            redeploymentPeriod = this.children.find( period => period instanceof m.RedeploymentPeriod );
+    // Retorna paridades do turno
+    turn.getParities = function () {
+      // Identificadores
+      var paritiesArray = [],
+          combatPeriod = this.children.find( period => period instanceof m.CombatPeriod ),
+          redeploymentPeriod = this.children.find( period => period instanceof m.RedeploymentPeriod );
 
-        // Captura das paridades do período do combate
-        for( let block of combatPeriod.children ) {
-          for( let segment of block.children ) {
-            paritiesArray.push( segment.children );
-          }
+      // Captura das paridades do período do combate
+      for( let block of combatPeriod.children ) {
+        for( let segment of block.children ) {
+          paritiesArray.push( segment.children );
         }
-
-        // Captura das paridades do período da mobilização
-        paritiesArray.push( redeploymentPeriod.children );
-
-        // Retorna arranjo com as paridades
-        return paritiesArray;
       }
+
+      // Captura das paridades do período da mobilização
+      paritiesArray.push( redeploymentPeriod.children );
+
+      // Retorna arranjo com as paridades
+      return paritiesArray;
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 BattleTurn.prototype = Object.create( m.FlowTurn.prototype, {

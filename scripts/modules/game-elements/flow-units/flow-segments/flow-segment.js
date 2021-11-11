@@ -41,23 +41,21 @@ export const FlowSegment = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( FlowSegment, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( segment ) {
-      // Chama 'init' ascendente
-      m.FlowUnit.init( segment );
+  FlowSegment.init = function ( segment ) {
+    // Chama 'init' ascendente
+    m.FlowUnit.init( segment );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( segment instanceof FlowSegment );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( segment instanceof FlowSegment );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Tipo de fluxo
-      segment.flowType = 'segment';
-    }
+    /// Tipo de fluxo
+    segment.flowType = 'segment';
   }
-} );
+}
 
 /// Propriedades do protótipo
 FlowSegment.prototype = Object.create( m.FlowUnit.prototype, {

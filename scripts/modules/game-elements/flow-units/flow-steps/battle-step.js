@@ -16,31 +16,29 @@ export const BattleStep = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( BattleStep, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( step ) {
-      // Chama 'init' ascendente
-      m.FlowStep.init( step );
+  BattleStep.init = function ( step ) {
+    // Chama 'init' ascendente
+    m.FlowStep.init( step );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( step instanceof BattleStep );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( step instanceof BattleStep );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      step.name = 'battle-step';
+    /// Nome
+    step.name = 'battle-step';
 
-      /// Nome para renderização
-      step.displayName = 'Etapa da Batalha';
+    /// Nome para renderização
+    step.displayName = 'Etapa da Batalha';
 
-      /// Estágios descendentes
-      step.children.push(
-        new m.BattleTurn( { parent: step } )
-      )
-    }
+    /// Estágios descendentes
+    step.children.push(
+      new m.BattleTurn( { parent: step } )
+    )
   }
-} );
+}
 
 /// Propriedades do protótipo
 BattleStep.prototype = Object.create( m.FlowStep.prototype, {

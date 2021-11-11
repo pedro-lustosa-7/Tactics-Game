@@ -26,92 +26,90 @@ export const Implement = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Implement, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( implement ) {
-      // Chama 'init' ascendente
-      m.Equipment.init( implement );
+  Implement.init = function ( implement ) {
+    // Chama 'init' ascendente
+    m.Equipment.init( implement );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof Implement );
+
+    // Atribuição de propriedades iniciais
+
+    /// Usa apetrecho
+    implement.use = function() {
+      // Identificadores
+      var attacher = this.attacher,
+          wielding = this.content.typeset.wielding;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( implement instanceof Implement );
+      if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
 
-      // Atribuição de propriedades iniciais
+      // Encerra função caso equipamento já esteja sendo usado
+      if( this.isInUse ) return false;
 
-      /// Usa apetrecho
-      implement.use = function() {
+      // Sinaliza início da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
+
+      // Colocação do equipamento em mãos do vinculante, se aplicável
+      if( wielding != 'no-handed' ) {
         // Identificadores
-        var attacher = this.attacher,
-            wielding = this.content.typeset.wielding;
+        let attacherManeuvers = this.attacher.content.stats.effectivity.maneuvers,
+            rank = !attacherManeuvers.primary.source && attacherManeuvers.secondary.source ? 'primary' : 'secondary';
 
-        // Validação
-        if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
-
-        // Encerra função caso equipamento já esteja sendo usado
-        if( this.isInUse ) return false;
-
-        // Sinaliza início da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
-
-        // Colocação do equipamento em mãos do vinculante, se aplicável
-        if( wielding != 'no-handed' ) {
-          // Identificadores
-          let attacherManeuvers = this.attacher.content.stats.effectivity.maneuvers,
-              rank = !attacherManeuvers.primary.source && attacherManeuvers.secondary.source ? 'primary' : 'secondary';
-
-          // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
-          if( !attacher.hands.put( this, rank ) ) return false;
-        }
-
-        // Identifica que equipamento está sendo usado
-        this.isInUse = true;
-
-        // Sinaliza fim da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
-
-        // Retorna equipamento
-        return this;
+        // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
+        if( !attacher.hands.put( this, rank ) ) return false;
       }
 
-      /// Desusa apetrecho
-      implement.disuse = function() {
-        // Identificadores
-        var attacher = this.attacher,
-            wielding = this.content.typeset.wielding;
+      // Identifica que equipamento está sendo usado
+      this.isInUse = true;
 
-        // Encerra função caso equipamento não esteja sendo usado
-        if( !this.isInUse ) return false;
+      // Sinaliza fim da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
-        // Sinaliza início da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
-
-        // Remoção do equipamento de mãos do vinculante, se aplicável
-        if( wielding != 'no-handed' ) {
-          // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
-          if( !attacher.hands.release( this ) ) return false;
-        }
-
-        // Identifica que equipamento não está mais sendo usado
-        this.isInUse = false;
-
-        // Sinaliza fim da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
-
-        // Retorna equipamento
-        return this;
-      }
-
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = implement.content.typeset;
-
-      /// Equipagem
-      typeset.equipage = 'implement';
-
-      /// Empunhadura
-      typeset.wielding = '';
+      // Retorna equipamento
+      return this;
     }
+
+    /// Desusa apetrecho
+    implement.disuse = function() {
+      // Identificadores
+      var attacher = this.attacher,
+          wielding = this.content.typeset.wielding;
+
+      // Encerra função caso equipamento não esteja sendo usado
+      if( !this.isInUse ) return false;
+
+      // Sinaliza início da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
+
+      // Remoção do equipamento de mãos do vinculante, se aplicável
+      if( wielding != 'no-handed' ) {
+        // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
+        if( !attacher.hands.release( this ) ) return false;
+      }
+
+      // Identifica que equipamento não está mais sendo usado
+      this.isInUse = false;
+
+      // Sinaliza fim da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
+
+      // Retorna equipamento
+      return this;
+    }
+
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = implement.content.typeset;
+
+    /// Equipagem
+    typeset.equipage = 'implement';
+
+    /// Empunhadura
+    typeset.wielding = '';
   }
-} );
+}
 
 /// Propriedades do protótipo
 Implement.prototype = Object.create( m.Equipment.prototype, {

@@ -103,38 +103,34 @@ export const OrcSpearman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( OrcSpearman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Orc.init( creature );
+  OrcSpearman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Orc.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof OrcSpearman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof OrcSpearman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte a habitarem as redondezas de seu lar, mas também rastreiam e apresam humanoides inconvenientemente por perto.';
+    /// Epígrafe
+    content.epigraph = 'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte a habitarem as redondezas de seu lar, mas também rastreiam e apresam humanoides inconvenientemente por perto.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'spearman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'spearman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  OrcSpearman.gridOrder = m.data.cards.creatures.push( OrcSpearman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 OrcSpearman.prototype = Object.create( m.Orc.prototype, {

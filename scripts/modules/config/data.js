@@ -46,13 +46,12 @@ defineProperties: {
     blue: 0x0000ff // hsl( 240deg, 100%, 50% )
   };
 
-  // Quantidade de cartas do jogo
-  data.cardsAmount = {
-    commanders: 0,
-    beings: 0,
-    equipments: 0,
-    magics: 0,
-    total: 0
+  // Cartas do jogo
+  data.cards = {
+    commanders: [],
+    creatures: [],
+    equipments: [],
+    magics: []
   };
 
   // Retorna nome do artista de uma imagem

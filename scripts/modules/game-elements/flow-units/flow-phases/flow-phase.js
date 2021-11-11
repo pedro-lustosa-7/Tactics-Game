@@ -10,23 +10,21 @@ export const FlowPhase = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( FlowPhase, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( phase ) {
-      // Chama 'init' ascendente
-      m.FlowUnit.init( phase );
+  FlowPhase.init = function ( phase ) {
+    // Chama 'init' ascendente
+    m.FlowUnit.init( phase );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( phase instanceof FlowPhase );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( phase instanceof FlowPhase );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Tipo de fluxo
-      phase.flowType = 'phase';
-    }
+    /// Tipo de fluxo
+    phase.flowType = 'phase';
   }
-} );
+}
 
 /// Propriedades do protótipo
 FlowPhase.prototype = Object.create( m.FlowUnit.prototype, {

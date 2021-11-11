@@ -58,231 +58,229 @@ export const Magic = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Magic, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Card.init( magic );
+  Magic.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Card.init( magic );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof Magic );
+
+    // Atribuição de propriedades iniciais
+
+    /// Indica se magia está sendo usada
+    magic.isInUse = false;
+
+    /// Indica canalizador dono da magia
+    magic.channeler = null;
+
+    /// Indica magia que se opõe a atual
+    magic.oppositeMagic = null;
+
+    /// Indica se magia tem custo de persistência dinâmico
+    magic.isDynamicPersistence = false;
+
+    /// Indica se magia é disparada
+    magic.isShot = false;
+
+    /// Ativa magia
+    magic.activate = function ( channeler ) {
+      // Identificadores
+      var match = m.GameMatch.current,
+          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ],
+          channelerMagics = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof Magic );
-
-      // Atribuição de propriedades iniciais
-
-      /// Indica se magia está sendo usada
-      magic.isInUse = false;
-
-      /// Indica canalizador dono da magia
-      magic.channeler = null;
-
-      /// Indica magia que se opõe a atual
-      magic.oppositeMagic = null;
-
-      /// Indica se magia tem custo de persistência dinâmico
-      magic.isDynamicPersistence = false;
-
-      /// Indica se magia é disparada
-      magic.isShot = false;
-
-      /// Ativa magia
-      magic.activate = function ( channeler ) {
-        // Identificadores
-        var match = m.GameMatch.current,
-            [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ],
-            channelerMagics = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
-
-        // Validação
-        if( m.app.isInDevelopment ) {
-          m.oAssert( deck instanceof m.MainDeck );
-          m.oAssert( [ 'suspended', 'withdrawn' ].includes( this.activity ) );
-          m.oAssert( !this.channeler );
-          m.oAssert( !channelerMagics.includes( this ) );
-        }
-
-        // Sinaliza início da mudança de atividade
-        m.events.cardActivityStart.active.emit( this );
-
-        // Identifica que canalizador passado é o dono da magia
-        this.channeler = channeler;
-
-        // Adiciona magia alvo à lista de magias de seu canalizador
-        channelerMagics.push( this );
-
-        // Altera atividade
-        this.activity = 'active';
-
-        // Sinaliza fim da mudança de atividade
-        m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
-
-        // Retorna carta
-        return this;
+      if( m.app.isInDevelopment ) {
+        m.oAssert( deck instanceof m.MainDeck );
+        m.oAssert( [ 'suspended', 'withdrawn' ].includes( this.activity ) );
+        m.oAssert( !this.channeler );
+        m.oAssert( !channelerMagics.includes( this ) );
       }
 
-      /// Inativa magia
-      magic.inactivate = function ( newActivity ) {
-        // Identificadores
-        var match = m.GameMatch.current,
-            [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ],
-            channelerMagics = this.channeler?.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
+      // Sinaliza início da mudança de atividade
+      m.events.cardActivityStart.active.emit( this );
 
-        // Validação
-        if( m.app.isInDevelopment ) {
-          m.oAssert( deck instanceof m.MainDeck );
-          m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
-          m.oAssert( !channelerMagics || channelerMagics.includes( this ) );
-        }
+      // Identifica que canalizador passado é o dono da magia
+      this.channeler = channeler;
 
-        // Encerra função caso carta já esteja com atividade alvo
-        if( formerActivity == newActivity ) return false;
+      // Adiciona magia alvo à lista de magias de seu canalizador
+      channelerMagics.push( this );
 
-        // Sinaliza início da mudança de atividade
-        m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
+      // Altera atividade
+      this.activity = 'active';
 
-        // Procedimentos para magias com um dono
-        if( this.channeler ) {
-          // Desrelaciona canalizador de magia
-          this.channeler = null;
+      // Sinaliza fim da mudança de atividade
+      m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
 
-          // Remove magia alvo da lista de magias do canalizador
-          channelerMagics.splice( channelerMagics.indexOf( this ), 1 );
-        }
-
-        // Altera atividade
-        this.activity = newActivity;
-
-        // Inativa vinculados de carta
-        for( let attachment of this.attachments.external ) attachment.inactivate( newActivity );
-
-        // Sinaliza fim da mudança de atividade
-        m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
-
-        // Retorna carta
-        return this;
-      }
-
-      /// Usa magia
-      magic.use = function () {
-        // Validação
-        if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
-
-        // Encerra função caso magia já esteja sendo usada
-        if( this.isInUse ) return false;
-
-        // Sinaliza início da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
-
-        // Identifica que magia está sendo usada
-        this.isInUse = true;
-
-        // Sinaliza fim da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
-
-        // Retorna magia
-        return this;
-      }
-
-      /// Desusa magia
-      magic.disuse = function () {
-        // Encerra função caso magia não esteja sendo usada
-        if( !this.isInUse ) return false;
-
-        // Sinaliza início da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
-
-        // Identifica que magia não está mais sendo usada
-        this.isInUse = false;
-
-        // Sinaliza fim da mudança de uso
-        for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
-
-        // Retorna magia
-        return this;
-      }
-
-      // Atribuição de propriedades de 'maxAttachments'
-      let maxAttachments = magic.maxAttachments;
-
-      /// Magias
-      maxAttachments.magic = 1;
-
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = magic.content.typeset;
-
-      /// Uso
-      typeset.usage = 'dynamic';
-
-      /// Senda
-      typeset.path = '';
-
-      /// Polaridade
-      typeset.polarity = 'apolar';
-
-      /// Duração
-      typeset.duration = '';
-
-      // Atribuição de propriedades de 'content.stats'
-      let stats = magic.content.stats;
-
-      /// Original
-      stats.base = {};
-
-      /// Atual
-      stats.current = {};
-
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = stats.current;
-
-      /// Alcance
-      currentStats.range = '';
-
-      /// Custo de fluxo
-      currentStats.flowCost = {};
-
-      /// Custo de mana
-      currentStats.manaCost = {};
-
-      /// Potência
-      currentStats.potency = 0;
-
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
-
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 0;
-
-      /// Custo de fluxo para sustentação
-      currentFlowCost.toSustain = 0;
-
-      /// Custo de fluxo máximo para canalização
-      currentFlowCost.maxChanneling = 5;
-
-      // Atribuição de propriedades de 'content.stats.current.manaCost'
-      let currentManaCost = currentStats.manaCost;
-
-      /// Custo de mana para canalização
-      currentManaCost.toChannel = {};
-
-      /// Custo de mana para sustentação
-      currentManaCost.toSustain = 0;
-
-      /// Custo de mana para persistência
-      currentManaCost.toPersist = 0;
-
-      /// Custo de mana máximo para uso da magia
-      currentManaCost.maxUsage = 20;
-
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentManaCost.toChannel;
-
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 0;
-
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 0;
+      // Retorna carta
+      return this;
     }
+
+    /// Inativa magia
+    magic.inactivate = function ( newActivity ) {
+      // Identificadores
+      var match = m.GameMatch.current,
+          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ],
+          channelerMagics = this.channeler?.content.stats.combativeness.channeling.paths[ this.content.typeset.path ].magics;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( deck instanceof m.MainDeck );
+        m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
+        m.oAssert( !channelerMagics || channelerMagics.includes( this ) );
+      }
+
+      // Encerra função caso carta já esteja com atividade alvo
+      if( formerActivity == newActivity ) return false;
+
+      // Sinaliza início da mudança de atividade
+      m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
+
+      // Procedimentos para magias com um dono
+      if( this.channeler ) {
+        // Desrelaciona canalizador de magia
+        this.channeler = null;
+
+        // Remove magia alvo da lista de magias do canalizador
+        channelerMagics.splice( channelerMagics.indexOf( this ), 1 );
+      }
+
+      // Altera atividade
+      this.activity = newActivity;
+
+      // Inativa vinculados de carta
+      for( let attachment of this.attachments.external ) attachment.inactivate( newActivity );
+
+      // Sinaliza fim da mudança de atividade
+      m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
+
+      // Retorna carta
+      return this;
+    }
+
+    /// Usa magia
+    magic.use = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
+
+      // Encerra função caso magia já esteja sendo usada
+      if( this.isInUse ) return false;
+
+      // Sinaliza início da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
+
+      // Identifica que magia está sendo usada
+      this.isInUse = true;
+
+      // Sinaliza fim da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
+
+      // Retorna magia
+      return this;
+    }
+
+    /// Desusa magia
+    magic.disuse = function () {
+      // Encerra função caso magia não esteja sendo usada
+      if( !this.isInUse ) return false;
+
+      // Sinaliza início da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
+
+      // Identifica que magia não está mais sendo usada
+      this.isInUse = false;
+
+      // Sinaliza fim da mudança de uso
+      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
+
+      // Retorna magia
+      return this;
+    }
+
+    // Atribuição de propriedades de 'maxAttachments'
+    let maxAttachments = magic.maxAttachments;
+
+    /// Magias
+    maxAttachments.magic = 1;
+
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = magic.content.typeset;
+
+    /// Uso
+    typeset.usage = 'dynamic';
+
+    /// Senda
+    typeset.path = '';
+
+    /// Polaridade
+    typeset.polarity = 'apolar';
+
+    /// Duração
+    typeset.duration = '';
+
+    // Atribuição de propriedades de 'content.stats'
+    let stats = magic.content.stats;
+
+    /// Original
+    stats.base = {};
+
+    /// Atual
+    stats.current = {};
+
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = stats.current;
+
+    /// Alcance
+    currentStats.range = '';
+
+    /// Custo de fluxo
+    currentStats.flowCost = {};
+
+    /// Custo de mana
+    currentStats.manaCost = {};
+
+    /// Potência
+    currentStats.potency = 0;
+
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
+
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 0;
+
+    /// Custo de fluxo para sustentação
+    currentFlowCost.toSustain = 0;
+
+    /// Custo de fluxo máximo para canalização
+    currentFlowCost.maxChanneling = 5;
+
+    // Atribuição de propriedades de 'content.stats.current.manaCost'
+    let currentManaCost = currentStats.manaCost;
+
+    /// Custo de mana para canalização
+    currentManaCost.toChannel = {};
+
+    /// Custo de mana para sustentação
+    currentManaCost.toSustain = 0;
+
+    /// Custo de mana para persistência
+    currentManaCost.toPersist = 0;
+
+    /// Custo de mana máximo para uso da magia
+    currentManaCost.maxUsage = 20;
+
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentManaCost.toChannel;
+
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 0;
+
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 0;
   }
-} );
+}
 
 /// Propriedades do protótipo
 Magic.prototype = Object.create( m.Card.prototype, {

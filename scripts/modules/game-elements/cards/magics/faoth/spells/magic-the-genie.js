@@ -13,84 +13,80 @@ export const MagicTheGenie = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicTheGenie, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Faoth.init( magic );
+  MagicTheGenie.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Faoth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicTheGenie );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicTheGenie );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-the-genie';
+    /// Nome
+    magic.name = 'magic-the-genie';
 
-      /// Magia Oposta
-      magic.oppositeMagic = m.MagicTheVoid;
+    /// Magia Oposta
+    magic.oppositeMagic = m.MagicTheVoid;
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'O Gênio';
+    /// Título
+    content.title = 'O Gênio';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Para que limitar teus desejos quando podes desejar mais desejos.';
+    /// Epígrafe
+    content.epigraph = 'Para que limitar teus desejos quando podes desejar mais desejos.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raridade
-      typeset.rarity = 'uncommon';
+    /// Raridade
+    typeset.rarity = 'uncommon';
 
-      /// Polaridade
-      typeset.polarity = 'positive';
+    /// Polaridade
+    typeset.polarity = 'positive';
 
-      /// Duração
-      typeset.duration = 'permanent';
+    /// Duração
+    typeset.duration = 'permanent';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'G0';
+    /// Alcance
+    currentStats.range = 'G0';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 4;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 4;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 25;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 25;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 25;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 25;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Em pré-combates, podes ilimitadamente usar 1 ponto de destino incontestável para suspender 1 magia tua afastada.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por magia que uses – repetidamente ou não –, até ser igual a 5.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Em pré-combates, podes ilimitadamente usar 1 ponto de destino incontestável para suspender 1 magia tua afastada.\n\n' +
+      'O custo de mana mínimo desta magia diminui em 2 por magia que uses – repetidamente ou não –, até ser igual a 5.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicTheGenie.gridOrder = m.data.cards.magics.push( MagicTheGenie );
+}
 
 /// Propriedades do protótipo
 MagicTheGenie.prototype = Object.create( m.Faoth.prototype, {

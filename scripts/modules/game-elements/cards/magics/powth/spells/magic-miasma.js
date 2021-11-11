@@ -13,80 +13,76 @@ export const MagicMiasma = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicMiasma, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Powth.init( magic );
+  MagicMiasma.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Powth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicMiasma );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicMiasma );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-miasma';
+    /// Nome
+    magic.name = 'magic-miasma';
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Miasma';
+    /// Título
+    content.title = 'Miasma';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas nota que há algo de errado com o ar que respira quando é tarde demais.';
+    /// Epígrafe
+    content.epigraph = 'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas nota que há algo de errado com o ar que respira quando é tarde demais.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.CardSlot;
+    /// Vinculamento
+    typeset.attachability = m.CardSlot;
 
-      /// Raridade
-      typeset.rarity = 'uncommon';
+    /// Raridade
+    typeset.rarity = 'uncommon';
 
-      /// Duração
-      typeset.duration = 'persistent';
+    /// Duração
+    typeset.duration = 'persistent';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'R4';
+    /// Alcance
+    currentStats.range = 'R4';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 2;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 2;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 2;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 2;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 8;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 8;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Em combates, ao fim de cada 5 segmentos durante os que entes bióticos estiverem em alvo, estes ganham 1 marcador de enfermo.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Em combates, ao fim de cada 5 segmentos durante os que entes bióticos estiverem em alvo, estes ganham 1 marcador de enfermo.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicMiasma.gridOrder = m.data.cards.magics.push( MagicMiasma );
+}
 
 /// Propriedades do protótipo
 MagicMiasma.prototype = Object.create( m.Powth.prototype, {

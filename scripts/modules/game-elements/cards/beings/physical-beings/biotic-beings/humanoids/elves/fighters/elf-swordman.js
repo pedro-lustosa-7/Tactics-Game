@@ -108,38 +108,34 @@ export const ElfSwordman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( ElfSwordman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Elf.init( creature );
+  ElfSwordman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Elf.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof ElfSwordman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof ElfSwordman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Elfos espadeiros costumam ser os patrulheiros e vigias da floresta de sua comunidade. Quando preciso, também são enviados em tarefas locais de escolta, emboscada e afins.';
+    /// Epígrafe
+    content.epigraph = 'Elfos espadeiros costumam ser os patrulheiros e vigias da floresta de sua comunidade. Quando preciso, também são enviados em tarefas locais de escolta, emboscada e afins.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'swordman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'swordman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  ElfSwordman.gridOrder = m.data.cards.creatures.push( ElfSwordman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 ElfSwordman.prototype = Object.create( m.Elf.prototype, {

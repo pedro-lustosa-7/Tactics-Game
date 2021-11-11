@@ -16,52 +16,50 @@ export const Construct = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Construct, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( construct ) {
-      // Chama 'init' ascendente
-      m.PhysicalBeing.init( construct );
+  Construct.init = function ( construct ) {
+    // Chama 'init' ascendente
+    m.PhysicalBeing.init( construct );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( construct instanceof Construct );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( construct instanceof Construct );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Indica se carta é uma ficha
-      construct.isToken = true;
+    /// Indica se carta é uma ficha
+    construct.isToken = true;
 
-      // Atribuição de propriedades de 'content'
-      let content = construct.content;
+    // Atribuição de propriedades de 'content'
+    let content = construct.content;
 
-      /// Subtítulo
-      content.subtitle = m.displayTexts.getAttachability( 'Construct' );
+    /// Subtítulo
+    content.subtitle = m.displayTexts.getAttachability( 'Construct' );
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 0;
+    /// Vida
+    currentAttributes.health = 0;
 
-      /// Iniciativa
-      currentAttributes.initiative = 0;
+    /// Iniciativa
+    currentAttributes.initiative = 0;
 
-      /// Agilidade
-      currentAttributes.agility = 0;
+    /// Agilidade
+    currentAttributes.agility = 0;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-      let currentResistances = content.stats.effectivity.resistances.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+    let currentResistances = content.stats.effectivity.resistances.current;
 
-      /// Resistências
-      Object.assign( currentResistances, {
-        // Elementais
-        shock: Infinity,
-        // Astrais
-        ether: Infinity
-      } );
-    }
+    /// Resistências
+    Object.assign( currentResistances, {
+      // Elementais
+      shock: Infinity,
+      // Astrais
+      ether: Infinity
+    } );
   }
-} );
+}
 
 /// Propriedades do protótipo
 Construct.prototype = Object.create( m.PhysicalBeing.prototype, {

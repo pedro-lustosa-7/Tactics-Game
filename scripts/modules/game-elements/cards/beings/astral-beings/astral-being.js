@@ -26,67 +26,65 @@ export const AstralBeing = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( AstralBeing, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( astralBeing ) {
-      // Chama 'init' ascendente
-      m.Being.init( astralBeing );
+  AstralBeing.init = function ( astralBeing ) {
+    // Chama 'init' ascendente
+    m.Being.init( astralBeing );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof AstralBeing );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof AstralBeing );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Indica se carta é uma ficha
-      astralBeing.isToken = true;
+    /// Indica se carta é uma ficha
+    astralBeing.isToken = true;
 
-      /// Indica se ente é uma conjuração
-      astralBeing.isSummoned = true;
+    /// Indica se ente é uma conjuração
+    astralBeing.isSummoned = true;
 
-      /// Indica se ente precisa de seu convocante para permanecer ativo
-      astralBeing.isBounded = true;
+    /// Indica se ente precisa de seu convocante para permanecer ativo
+    astralBeing.isBounded = true;
 
-      // Atribuição de propriedades de 'content'
-      let content = astralBeing.content;
+    // Atribuição de propriedades de 'content'
+    let content = astralBeing.content;
 
-      /// Subtítulo
-      content.subtitle = m.displayTexts.getAttachability( 'AstralBeing' );
+    /// Subtítulo
+    content.subtitle = m.displayTexts.getAttachability( 'AstralBeing' );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Ambiente
-      typeset.environment = 'astral';
+    /// Ambiente
+    typeset.environment = 'astral';
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = content.stats.attributes.current;
 
-      /// Energia
-      currentAttributes.energy = 0;
+    /// Energia
+    currentAttributes.energy = 0;
 
-      /// Iniciativa
-      currentAttributes.initiative = 0;
+    /// Iniciativa
+    currentAttributes.initiative = 0;
 
-      /// Poder
-      currentAttributes.power = 0;
+    /// Poder
+    currentAttributes.power = 0;
 
-      /// Vontade
-      currentAttributes.will = 0;
+    /// Vontade
+    currentAttributes.will = 0;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-      let currentResistances = content.stats.effectivity.resistances.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+    let currentResistances = content.stats.effectivity.resistances.current;
 
-      /// Resistências
-      Object.assign( currentResistances, {
-        // Físicas
-        concussion: Infinity, pierce: Infinity, slash: Infinity,
-        // Elementais
-        fire: Infinity, shock: Infinity
-      } );
-    }
+    /// Resistências
+    Object.assign( currentResistances, {
+      // Físicas
+      concussion: Infinity, pierce: Infinity, slash: Infinity,
+      // Elementais
+      fire: Infinity, shock: Infinity
+    } );
   }
-} );
+}
 
 /// Propriedades do protótipo
 AstralBeing.prototype = Object.create( m.Being.prototype, {

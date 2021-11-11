@@ -10,67 +10,65 @@ export const Halberd = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Halberd, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  Halberd.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Halberd );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Halberd );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'medium';
+    /// Peso
+    typeset.weight = 'medium';
 
-      /// Empunhadura
-      typeset.wielding = 'two-handed';
+    /// Empunhadura
+    typeset.wielding = 'two-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'spear';
+    /// Nome
+    role.name = 'spear';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'thrust',
-          modifier: 0,
-          damage: {
-            pierce: 4
-          },
-          penetration: 0,
-          recovery: 3,
-          range: 'M4'
-        }, {
-          name: 'cut',
-          modifier: 1,
-          damage: {
-            slash: 4
-          },
-          penetration: 2,
-          recovery: 3,
-          range: 'M4'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: 0,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: 0,
-          recovery: 0
-        } ]
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'thrust',
+        modifier: 0,
+        damage: {
+          pierce: 4
+        },
+        penetration: 0,
+        recovery: 3,
+        range: 'M4'
+      }, {
+        name: 'cut',
+        modifier: 1,
+        damage: {
+          slash: 4
+        },
+        penetration: 2,
+        recovery: 3,
+        range: 'M4'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: 0,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: 0,
+        recovery: 0
+      } ]
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 Halberd.prototype = Object.create( m.Weapon.prototype, {

@@ -16,31 +16,29 @@ export const DeploymentStep = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( DeploymentStep, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( step ) {
-      // Chama 'init' ascendente
-      m.FlowStep.init( step );
+  DeploymentStep.init = function ( step ) {
+    // Chama 'init' ascendente
+    m.FlowStep.init( step );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( step instanceof DeploymentStep );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( step instanceof DeploymentStep );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      step.name = 'deployment-step';
+    /// Nome
+    step.name = 'deployment-step';
 
-      /// Nome para renderização
-      step.displayName = 'Etapa da Mobilização';
+    /// Nome para renderização
+    step.displayName = 'Etapa da Mobilização';
 
-      /// Estágios descendentes
-      step.children.push(
-        new m.SetupTurn( { parent: step } )
-      )
-    }
+    /// Estágios descendentes
+    step.children.push(
+      new m.SetupTurn( { parent: step } )
+    )
   }
-} );
+}
 
 /// Propriedades do protótipo
 DeploymentStep.prototype = Object.create( m.FlowStep.prototype, {

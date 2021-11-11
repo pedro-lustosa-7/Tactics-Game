@@ -10,58 +10,56 @@ export const Longsword = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Longsword, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  Longsword.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Longsword );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Longsword );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Empunhadura
-      typeset.wielding = 'two-handed';
+    /// Empunhadura
+    typeset.wielding = 'two-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'sword';
+    /// Nome
+    role.name = 'sword';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'cut',
-          modifier: 1,
-          damage: {
-            slash: 6
-          },
-          penetration: 0,
-          recovery: 3,
-          range: 'M3'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: 2,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: 1,
-          recovery: 0
-        } ]
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'cut',
+        modifier: 1,
+        damage: {
+          slash: 6
+        },
+        penetration: 0,
+        recovery: 3,
+        range: 'M3'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: 2,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: 1,
+        recovery: 0
+      } ]
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 Longsword.prototype = Object.create( m.Weapon.prototype, {

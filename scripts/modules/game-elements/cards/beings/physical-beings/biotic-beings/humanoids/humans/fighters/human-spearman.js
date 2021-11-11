@@ -101,38 +101,34 @@ export const HumanSpearman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( HumanSpearman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Human.init( creature );
+  HumanSpearman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Human.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanSpearman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanSpearman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Em tempos de guerra, humanos tendem a angariar levas de lanceiros, muitos dos quais sem experiência de luta. Recrutas a se profissionalizarem costumam o fazer manejando alabardas.';
+    /// Epígrafe
+    content.epigraph = 'Em tempos de guerra, humanos tendem a angariar levas de lanceiros, muitos dos quais sem experiência de luta. Recrutas a se profissionalizarem costumam o fazer manejando alabardas.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'spearman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'spearman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  HumanSpearman.gridOrder = m.data.cards.creatures.push( HumanSpearman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 HumanSpearman.prototype = Object.create( m.Human.prototype, {

@@ -29,41 +29,37 @@ export const MundaneBrigandine = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneBrigandine, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( garment ) {
-      // Chama 'init' ascendente
-      m.Brigandine.init( garment );
+  MundaneBrigandine.init = function ( garment ) {
+    // Chama 'init' ascendente
+    m.Brigandine.init( garment );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundaneBrigandine );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( garment instanceof MundaneBrigandine );
 
-      // Atribuição de propriedades de 'content'
-      let content = garment.content;
+    // Atribuição de propriedades de 'content'
+    let content = garment.content;
 
-      /// Título
-      content.title = 'Brigantina';
+    /// Título
+    content.title = 'Brigantina';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Brigantinas são vestimentas têxteis com placas de metal internas. Usadas, sobretudo, para proteção contra cortes e perfurações, sua maior desvantagem é a cobertura, relativamente pequena.';
+    /// Epígrafe
+    content.epigraph = 'Brigantinas são vestimentas têxteis com placas de metal internas. Usadas, sobretudo, para proteção contra cortes e perfurações, sua maior desvantagem é a cobertura, relativamente pequena.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Categoria
-      typeset.grade = 'normal';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 2,
-    enumerable: true, writable: true
+    /// Categoria
+    typeset.grade = 'normal';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneBrigandine.gridOrder = m.data.cards.equipments.push( MundaneBrigandine ) + ( m.data.cards.equipments.length - 1 ) * 2;
+}
 
 /// Propriedades do protótipo
 MundaneBrigandine.prototype = Object.create( m.Brigandine.prototype, {

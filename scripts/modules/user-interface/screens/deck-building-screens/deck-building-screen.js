@@ -363,7 +363,8 @@ function setupScreenEntering() {
   configCardsList: {
     // // Identificadores
     // let listSections = cardsList.sections,
-    //     { previousArrow, nextArrow } = cardsList.navigation;
+    //     { previousArrow, nextArrow } = cardsList.navigation,
+    //     commandBar = cardsFilter.bars.command;
     //
     // // Adiciona componentes à tela
     // this.addChild( listSections.command, previousArrow, nextArrow );
@@ -386,7 +387,8 @@ function setupScreenEntering() {
     // // Posicionamentos
     //
     // /// Vertical da lista de cartas de comandantes
-    // listSections.command.y = ( m.app.pixi.screen.height - cardsFilter.bars.command.height - listSections.command.height -  ) / 2;
+    // listSections.command.y =
+    //   commandBar.height + ( m.app.pixi.screen.height - commandBar.height - infoContainer.height ) * .5 - listSections.command.height * .5;
   }
 
   // Depuração

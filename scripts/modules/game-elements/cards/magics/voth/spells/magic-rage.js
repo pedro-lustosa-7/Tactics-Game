@@ -13,97 +13,93 @@ export const MagicRage = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicRage, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Voth.init( magic );
+  MagicRage.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Voth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicRage );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicRage );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-rage';
+    /// Nome
+    magic.name = 'magic-rage';
 
-      /// Magia Oposta
-      magic.oppositeMagic = m.MagicBravery;
+    /// Magia Oposta
+    magic.oppositeMagic = m.MagicBravery;
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Fúria';
+    /// Título
+    content.title = 'Fúria';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Amor e piedade não fazem nenhum bem quando teu objetivo é eliminar o inimigo. Se teu corpo não estiver borbulhando de vontade de o trucidar, estás trabalhando de modo aquém ao ideal.';
+    /// Epígrafe
+    content.epigraph = 'Amor e piedade não fazem nenhum bem quando teu objetivo é eliminar o inimigo. Se teu corpo não estiver borbulhando de vontade de o trucidar, estás trabalhando de modo aquém ao ideal.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Vinculamento
-      typeset.attachability = m.BioticBeing;
+    /// Vinculamento
+    typeset.attachability = m.BioticBeing;
 
-      /// Raridade
-      typeset.rarity = 'common';
+    /// Raridade
+    typeset.rarity = 'common';
 
-      /// Polaridade
-      typeset.polarity = 'negative';
+    /// Polaridade
+    typeset.polarity = 'negative';
 
-      /// Duração
-      typeset.duration = 'sustained';
+    /// Duração
+    typeset.duration = 'sustained';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'R3';
+    /// Alcance
+    currentStats.range = 'R3';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para sustentação
-      currentFlowCost.toSustain = 1;
+    /// Custo de fluxo para sustentação
+    currentFlowCost.toSustain = 1;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost'
-      let currentManaCost = currentStats.manaCost;
+    // Atribuição de propriedades de 'content.stats.current.manaCost'
+    let currentManaCost = currentStats.manaCost;
 
-      /// Custo de mana para sustentação
-      currentManaCost.toSustain = 1;
+    /// Custo de mana para sustentação
+    currentManaCost.toSustain = 1;
 
-      /// Custo de mana máximo para uso da magia
-      currentManaCost.maxUsage = 5;
+    /// Custo de mana máximo para uso da magia
+    currentManaCost.maxUsage = 5;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentManaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentManaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 1;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 1;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 1;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 1;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Alvo não deve ter o máximo de marcadores de enfurecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
-        'Ao ser [usada/sustentada], alvo ganha 1 marcador de enfurecido.\n\n' +
-        'Se dono estiver projetado, usar esta magia é uma ação livre, com alcance G1.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Alvo não deve ter o máximo de marcadores de enfurecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
+      'Ao ser [usada/sustentada], alvo ganha 1 marcador de enfurecido.\n\n' +
+      'Se dono estiver projetado, usar esta magia é uma ação livre, com alcance G1.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicRage.gridOrder = m.data.cards.magics.push( MagicRage );
+}
 
 /// Propriedades do protótipo
 MagicRage.prototype = Object.create( m.Voth.prototype, {

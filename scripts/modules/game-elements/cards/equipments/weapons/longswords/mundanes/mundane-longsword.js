@@ -35,35 +35,31 @@ export const MundaneLongsword = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneLongsword, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Longsword.init( weapon );
+  MundaneLongsword.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Longsword.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneLongsword );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneLongsword );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Montante';
+    /// Título
+    content.title = 'Montante';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Um montante habilmente manejado desmembra facilmente qualquer um sem proteção adequada.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Um montante habilmente manejado desmembra facilmente qualquer um sem proteção adequada.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneLongsword.gridOrder = m.data.cards.equipments.push( MundaneLongsword ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneLongsword.prototype = Object.create( m.Longsword.prototype, {

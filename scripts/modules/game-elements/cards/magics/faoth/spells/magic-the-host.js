@@ -13,84 +13,80 @@ export const MagicTheHost = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicTheHost, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Faoth.init( magic );
+  MagicTheHost.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Faoth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicTheHost );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicTheHost );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-the-host';
+    /// Nome
+    magic.name = 'magic-the-host';
 
-      /// Magia Oposta
-      magic.oppositeMagic = m.MagicTheIdol;
+    /// Magia Oposta
+    magic.oppositeMagic = m.MagicTheIdol;
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'A Hóstia';
+    /// Título
+    content.title = 'A Hóstia';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'O sacrifício de nossos servos é um catalisador para bênçãos sombrias.';
+    /// Epígrafe
+    content.epigraph = 'O sacrifício de nossos servos é um catalisador para bênçãos sombrias.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raridade
-      typeset.rarity = 'common';
+    /// Raridade
+    typeset.rarity = 'common';
 
-      /// Polaridade
-      typeset.polarity = 'negative';
+    /// Polaridade
+    typeset.polarity = 'negative';
 
-      /// Duração
-      typeset.duration = 'permanent';
+    /// Duração
+    typeset.duration = 'permanent';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'G0';
+    /// Alcance
+    currentStats.range = 'G0';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 4;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 4;
 
-      // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-      let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
+    let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
-      /// Custo de mana mínimo para canalização
-      currentManaCostToChannel.min = 16;
+    /// Custo de mana mínimo para canalização
+    currentManaCostToChannel.min = 16;
 
-      /// Custo de mana máximo para canalização
-      currentManaCostToChannel.max = 16;
+    /// Custo de mana máximo para canalização
+    currentManaCostToChannel.max = 16;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Ganhas 1 ponto de destino transitivo assim que um ente de baralho teu for afastado, de modo também retroativo.\n\n' +
-        'O custo de mana mínimo desta magia diminui em 2 por ente de baralho teu que tenha sido afastado, até ser igual a 4.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Ganhas 1 ponto de destino transitivo assim que um ente de baralho teu for afastado, de modo também retroativo.\n\n' +
+      'O custo de mana mínimo desta magia diminui em 2 por ente de baralho teu que tenha sido afastado, até ser igual a 4.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicTheHost.gridOrder = m.data.cards.magics.push( MagicTheHost );
+}
 
 /// Propriedades do protótipo
 MagicTheHost.prototype = Object.create( m.Faoth.prototype, {

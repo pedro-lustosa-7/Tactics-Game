@@ -35,35 +35,31 @@ export const MundaneBastardSword = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MundaneBastardSword, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.BastardSword.init( weapon );
+  MundaneBastardSword.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.BastardSword.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneBastardSword );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof MundaneBastardSword );
 
-      // Atribuição de propriedades de 'content'
-      let content = weapon.content;
+    // Atribuição de propriedades de 'content'
+    let content = weapon.content;
 
-      /// Título
-      content.title = 'Espada Bastarda';
+    /// Título
+    content.title = 'Espada Bastarda';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Chama-se de bastarda qualquer espada pequena o suficiente para o uso com uma mão, mas grande o suficiente para aumentar seu desempenho quando usada com duas mãos.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.equipments + ( m.data.cardsAmount.equipments - 1 ) * 5,
-    enumerable: true, writable: true
+    /// Epígrafe
+    content.epigraph = 'Chama-se de bastarda qualquer espada pequena o suficiente para o uso com uma mão, mas grande o suficiente para aumentar seu desempenho quando usada com duas mãos.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MundaneBastardSword.gridOrder = m.data.cards.equipments.push( MundaneBastardSword ) + ( m.data.cards.equipments.length - 1 ) * 5;
+}
 
 /// Propriedades do protótipo
 MundaneBastardSword.prototype = Object.create( m.BastardSword.prototype, {

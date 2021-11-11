@@ -108,38 +108,34 @@ export const OgreAxeman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( OgreAxeman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Ogre.init( creature );
+  OgreAxeman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Ogre.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof OgreAxeman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof OgreAxeman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Os ogros mais robustos de uma aldeia costumam ser escolhidos para – geralmente, enquanto machadeiros – serem seus guerreiros de primeira classe, a lidarem com guerras e com a administração da aldeia.';
+    /// Epígrafe
+    content.epigraph = 'Os ogros mais robustos de uma aldeia costumam ser escolhidos para – geralmente, enquanto machadeiros – serem seus guerreiros de primeira classe, a lidarem com guerras e com a administração da aldeia.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'axeman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'axeman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  OgreAxeman.gridOrder = m.data.cards.creatures.push( OgreAxeman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 OgreAxeman.prototype = Object.create( m.Ogre.prototype, {

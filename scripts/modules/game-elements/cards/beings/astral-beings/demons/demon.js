@@ -49,69 +49,65 @@ export const Demon = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Demon, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( astralBeing ) {
-      // Chama 'init' ascendente
-      m.AstralBeing.init( astralBeing );
+  Demon.init = function ( astralBeing ) {
+    // Chama 'init' ascendente
+    m.AstralBeing.init( astralBeing );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Demon );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( astralBeing instanceof Demon );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      astralBeing.name = 'demon';
+    /// Nome
+    astralBeing.name = 'demon';
 
-      // Atribuição de propriedades de 'content'
-      let content = astralBeing.content;
+    // Atribuição de propriedades de 'content'
+    let content = astralBeing.content;
 
-      /// Título
-      content.title = m.displayTexts.getRace( 'demon' );
+    /// Título
+    content.title = m.displayTexts.getRace( 'demon' );
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Demônios são nativos do Abismo, um plano onde escravizam espíritos para mormente desfrutarem de sua energia e os usarem em operações no plano etéreo ou em conflitos hierárquicos.';
+    /// Epígrafe
+    content.epigraph = 'Demônios são nativos do Abismo, um plano onde escravizam espíritos para mormente desfrutarem de sua energia e os usarem em operações no plano etéreo ou em conflitos hierárquicos.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raça
-      typeset.race = 'demon';
+    /// Raça
+    typeset.race = 'demon';
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = content.stats.attributes.current;
 
-      /// Energia
-      currentAttributes.energy = 10;
+    /// Energia
+    currentAttributes.energy = 10;
 
-      /// Iniciativa
-      currentAttributes.initiative = 6;
+    /// Iniciativa
+    currentAttributes.initiative = 6;
 
-      /// Poder
-      currentAttributes.power = 5;
+    /// Poder
+    currentAttributes.power = 5;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-      let currentResistances = content.stats.effectivity.resistances.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+    let currentResistances = content.stats.effectivity.resistances.current;
 
-      /// Resistências
-      Object.assign( currentResistances, {
-        // Elementais
-        mana: 1,
-        // Astrais
-        ether: 2
-      } );
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings,
-    enumerable: true, writable: true
+    /// Resistências
+    Object.assign( currentResistances, {
+      // Elementais
+      mana: 1,
+      // Astrais
+      ether: 2
+    } );
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  Demon.gridOrder = m.data.cards.creatures.push( Demon ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 Demon.prototype = Object.create( m.AstralBeing.prototype, {

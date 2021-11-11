@@ -54,95 +54,93 @@ export const Human = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Human, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( human ) {
-      // Chama 'init' ascendente
-      m.Humanoid.init( human );
+  Human.init = function ( human ) {
+    // Chama 'init' ascendente
+    m.Humanoid.init( human );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( human instanceof Human );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( human instanceof Human );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = human.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = human.content.typeset;
 
-      /// Raça
-      typeset.race = 'human';
+    /// Raça
+    typeset.race = 'human';
 
-      /// Tamanho
-      typeset.size = 'medium';
+    /// Tamanho
+    typeset.size = 'medium';
 
-      // Atribuição de propriedades de 'content.traits'
-      let traits = human.content.traits;
+    // Atribuição de propriedades de 'content.traits'
+    let traits = human.content.traits;
 
-      /// Inserção de características
-      traits.push(
-        // Mistura Social
-        {
-          // Nome
-          name: 'social-mixing',
-          // Título
-          title: 'Mistura Social',
-          // Descrição:
-          description: 'Em escopos de comando, o máximo de humanos comandáveis, quando não [nulo/infinito], aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho esteja acima da mínima por 1, 3 e 5.',
-          // Efeito
-          effect: function () {}
-        },
-        // Adaptabilidade Tática
-        {
-          // Nome
-          name: 'tactical-adaptability',
-          // Título
-          title: 'Adaptabilidade Tática',
-          // Descrição:
-          description: 'Em cada paridade de remobilizações, as 2 primeiras ações cometidas via humanos são livres.',
-          // Efeito
-          effect: function () {}
-        }
-      );
+    /// Inserção de características
+    traits.push(
+      // Mistura Social
+      {
+        // Nome
+        name: 'social-mixing',
+        // Título
+        title: 'Mistura Social',
+        // Descrição:
+        description: 'Em escopos de comando, o máximo de humanos comandáveis, quando não [nulo/infinito], aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho esteja acima da mínima por 1, 3 e 5.',
+        // Efeito
+        effect: function () {}
+      },
+      // Adaptabilidade Tática
+      {
+        // Nome
+        name: 'tactical-adaptability',
+        // Título
+        title: 'Adaptabilidade Tática',
+        // Descrição:
+        description: 'Em cada paridade de remobilizações, as 2 primeiras ações cometidas via humanos são livres.',
+        // Efeito
+        effect: function () {}
+      }
+    );
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = human.content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = human.content.stats.attributes.current;
 
-      /// Vida
-      currentAttributes.health = 36;
+    /// Vida
+    currentAttributes.health = 36;
 
-      /// Iniciativa
-      currentAttributes.initiative = 5;
+    /// Iniciativa
+    currentAttributes.initiative = 5;
 
-      /// Vigor
-      currentAttributes.stamina = 5;
+    /// Vigor
+    currentAttributes.stamina = 5;
 
-      /// Agilidade
-      currentAttributes.agility = 5;
+    /// Agilidade
+    currentAttributes.agility = 5;
 
-      /// Vontade
-      currentAttributes.will = 5;
+    /// Vontade
+    currentAttributes.will = 5;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-      let currentNaturalManeuvers = human.content.stats.effectivity.maneuvers.natural.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
+    let currentNaturalManeuvers = human.content.stats.effectivity.maneuvers.natural.current;
 
-      /// Ataques
-      currentNaturalManeuvers.attacks.push( {
-        name: 'unarmed',
-        modifier: 0,
-        damage: {
-          concussion: 2
-        },
-        recovery: 3,
-        range: 'M2'
-      } );
+    /// Ataques
+    currentNaturalManeuvers.attacks.push( {
+      name: 'unarmed',
+      modifier: 0,
+      damage: {
+        concussion: 2
+      },
+      recovery: 3,
+      range: 'M2'
+    } );
 
-      /// Defesas
-      currentNaturalManeuvers.defenses.push( {
-        name: 'dodge',
-        modifier: 0,
-        recovery: 3
-      } );
-    }
+    /// Defesas
+    currentNaturalManeuvers.defenses.push( {
+      name: 'dodge',
+      modifier: 0,
+      recovery: 3
+    } );
   }
-} );
+}
 
 /// Propriedades do protótipo
 Human.prototype = Object.create( m.Humanoid.prototype, {

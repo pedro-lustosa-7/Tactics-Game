@@ -110,38 +110,34 @@ export const GoblinMaceman = function ( config ) {
 };
 
 /// Propriedades do construtor
-Object.defineProperties( GoblinMaceman, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( creature ) {
-      // Chama 'init' ascendente
-      m.Goblin.init( creature );
+  GoblinMaceman.init = function ( creature ) {
+    // Chama 'init' ascendente
+    m.Goblin.init( creature );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( creature instanceof GoblinMaceman );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GoblinMaceman );
 
-      // Atribuição de propriedades de 'content'
-      let content = creature.content;
+    // Atribuição de propriedades de 'content'
+    let content = creature.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Goblines buscam lutas em que possam desabilitar rapidamente seus alvos, geralmente muito maiores. Maltas com acesso a venenos paralisantes costumam os untar a armas como manguais.';
+    /// Epígrafe
+    content.epigraph = 'Goblines buscam lutas em que possam desabilitar rapidamente seus alvos, geralmente muito maiores. Maltas com acesso a venenos paralisantes costumam os untar a armas como manguais.';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = content.typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = content.typeset.role;
 
-      /// Nome
-      role.name = 'maceman';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings + ( m.data.cardsAmount.beings - 1 ) * 3,
-    enumerable: true, writable: true
+    /// Nome
+    role.name = 'maceman';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  GoblinMaceman.gridOrder = m.data.cards.creatures.push( GoblinMaceman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 GoblinMaceman.prototype = Object.create( m.Goblin.prototype, {

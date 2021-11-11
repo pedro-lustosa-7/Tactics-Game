@@ -10,26 +10,24 @@ export const FlowPeriod = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( FlowPeriod, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( period ) {
-      // Chama 'init' ascendente
-      m.FlowUnit.init( period );
+  FlowPeriod.init = function ( period ) {
+    // Chama 'init' ascendente
+    m.FlowUnit.init( period );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( period instanceof FlowPeriod );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( period instanceof FlowPeriod );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Tipo de fluxo
-      period.flowType = 'period';
+    /// Tipo de fluxo
+    period.flowType = 'period';
 
-      /// Indica que períodos são palcos do fluxo
-      period.isFlowStaging = true;
-    }
+    /// Indica que períodos são palcos do fluxo
+    period.isFlowStaging = true;
   }
-} );
+}
 
 /// Propriedades do protótipo
 FlowPeriod.prototype = Object.create( m.FlowUnit.prototype, {

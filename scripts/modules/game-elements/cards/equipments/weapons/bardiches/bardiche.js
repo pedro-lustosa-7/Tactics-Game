@@ -10,58 +10,56 @@ export const Bardiche = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Bardiche, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  Bardiche.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Bardiche );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Bardiche );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'medium';
+    /// Peso
+    typeset.weight = 'medium';
 
-      /// Empunhadura
-      typeset.wielding = 'two-handed';
+    /// Empunhadura
+    typeset.wielding = 'two-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'axe';
+    /// Nome
+    role.name = 'axe';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'cut',
-          modifier: 1,
-          damage: {
-            slash: 7
-          },
-          penetration: 2,
-          recovery: 2,
-          range: 'M3'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: 1,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: 0,
-          recovery: 0
-        } ]
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'cut',
+        modifier: 1,
+        damage: {
+          slash: 7
+        },
+        penetration: 2,
+        recovery: 2,
+        range: 'M3'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: 1,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: 0,
+        recovery: 0
+      } ]
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 Bardiche.prototype = Object.create( m.Weapon.prototype, {

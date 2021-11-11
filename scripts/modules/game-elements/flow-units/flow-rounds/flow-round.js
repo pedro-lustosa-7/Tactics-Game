@@ -21,35 +21,33 @@ export const FlowRound = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( FlowRound, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( round ) {
-      // Chama 'init' ascendente
-      m.FlowUnit.init( round );
+  FlowRound.init = function ( round ) {
+    // Chama 'init' ascendente
+    m.FlowUnit.init( round );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( round instanceof FlowRound );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( round instanceof FlowRound );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      round.name = 'round';
+    /// Nome
+    round.name = 'round';
 
-      /// Nome para renderização
-      round.displayName = 'Rodada';
+    /// Nome para renderização
+    round.displayName = 'Rodada';
 
-      /// Tipo de fluxo
-      round.flowType = 'round';
+    /// Tipo de fluxo
+    round.flowType = 'round';
 
-      /// Estágios descendentes
-      round.children.push(
-        new m.SetupPhase( { parent: round } ),
-        new m.BattlePhase( { parent: round } )
-      );
-    }
+    /// Estágios descendentes
+    round.children.push(
+      new m.SetupPhase( { parent: round } ),
+      new m.BattlePhase( { parent: round } )
+    );
   }
-} );
+}
 
 /// Propriedades do protótipo
 FlowRound.prototype = Object.create( m.FlowUnit.prototype, {

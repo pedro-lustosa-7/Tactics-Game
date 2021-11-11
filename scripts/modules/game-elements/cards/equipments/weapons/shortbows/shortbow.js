@@ -10,67 +10,65 @@ export const Shortbow = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Shortbow, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  Shortbow.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Shortbow );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof Shortbow );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Empunhadura
-      typeset.wielding = 'two-handed';
+    /// Empunhadura
+    typeset.wielding = 'two-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'bow';
+    /// Nome
+    role.name = 'bow';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'shoot',
-          modifier: 0,
-          damage: {
-            pierce: 1
-          },
-          penetration: 0,
-          recovery: 5,
-          range: 'R0'
-        }, {
-          name: 'bash',
-          modifier: 0,
-          damage: {
-            concussion: 1
-          },
-          penetration: 0,
-          recovery: 0,
-          range: 'M0'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: -1,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: -1,
-          recovery: 0
-        } ]
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'shoot',
+        modifier: 0,
+        damage: {
+          pierce: 1
+        },
+        penetration: 0,
+        recovery: 5,
+        range: 'R0'
+      }, {
+        name: 'bash',
+        modifier: 0,
+        damage: {
+          concussion: 1
+        },
+        penetration: 0,
+        recovery: 0,
+        range: 'M0'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: -1,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: -1,
+        recovery: 0
+      } ]
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 Shortbow.prototype = Object.create( m.Weapon.prototype, {

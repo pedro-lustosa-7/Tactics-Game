@@ -10,58 +10,56 @@ export const BattleAxe = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( BattleAxe, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( weapon ) {
-      // Chama 'init' ascendente
-      m.Weapon.init( weapon );
+  BattleAxe.init = function ( weapon ) {
+    // Chama 'init' ascendente
+    m.Weapon.init( weapon );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( weapon instanceof BattleAxe );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof BattleAxe );
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = weapon.content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = weapon.content.typeset;
 
-      /// Peso
-      typeset.weight = 'light';
+    /// Peso
+    typeset.weight = 'light';
 
-      /// Empunhadura
-      typeset.wielding = 'one-handed';
+    /// Empunhadura
+    typeset.wielding = 'one-handed';
 
-      // Atribuição de propriedades de 'content.typeset.role'
-      let role = typeset.role;
+    // Atribuição de propriedades de 'content.typeset.role'
+    let role = typeset.role;
 
-      /// Nome
-      role.name = 'axe';
+    /// Nome
+    role.name = 'axe';
 
-      // Atribuição de propriedades de 'content.stats.effectivity.current'
-      weapon.content.stats.effectivity.current = {
-        // Ataques
-        attacks: [ {
-          name: 'cut',
-          modifier: 2,
-          damage: {
-            slash: 5
-          },
-          penetration: 1,
-          recovery: 1,
-          range: 'M1'
-        } ],
-        // Defesas
-        defenses: [ {
-          name: 'block',
-          modifier: 0,
-          recovery: 0
-        }, {
-          name: 'repel',
-          modifier: 0,
-          recovery: 0
-        } ]
-      }
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    weapon.content.stats.effectivity.current = {
+      // Ataques
+      attacks: [ {
+        name: 'cut',
+        modifier: 2,
+        damage: {
+          slash: 5
+        },
+        penetration: 1,
+        recovery: 1,
+        range: 'M1'
+      } ],
+      // Defesas
+      defenses: [ {
+        name: 'block',
+        modifier: 0,
+        recovery: 0
+      }, {
+        name: 'repel',
+        modifier: 0,
+        recovery: 0
+      } ]
     }
   }
-} );
+}
 
 /// Propriedades do protótipo
 BattleAxe.prototype = Object.create( m.Weapon.prototype, {

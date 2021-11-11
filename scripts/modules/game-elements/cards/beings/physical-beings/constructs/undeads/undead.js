@@ -67,75 +67,71 @@ export const Undead = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( Undead, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( undead ) {
-      // Chama 'init' ascendente
-      m.Construct.init( undead );
+  Undead.init = function ( undead ) {
+    // Chama 'init' ascendente
+    m.Construct.init( undead );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( undead instanceof Undead );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( undead instanceof Undead );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Indica se ente não é controlável por seu jogador
-      undead.isUncontrollable = true;
+    /// Indica se ente não é controlável por seu jogador
+    undead.isUncontrollable = true;
 
-      // Atribuição de propriedades de 'content'
-      let content = undead.content;
+    // Atribuição de propriedades de 'content'
+    let content = undead.content;
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'Corpos de mortos são animados via o mesmo princípio que rege outras animações. A facilidade para, em batalhas, massificá-los e os empregar em combate os torna uma escolha comum lá.';
+    /// Epígrafe
+    content.epigraph = 'Corpos de mortos são animados via o mesmo princípio que rege outras animações. A facilidade para, em batalhas, massificá-los e os empregar em combate os torna uma escolha comum lá.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raça
-      typeset.race = 'undead';
+    /// Raça
+    typeset.race = 'undead';
 
-      // Atribuição de propriedades de 'content.stats.attributes.current'
-      let currentAttributes = content.stats.attributes.current;
+    // Atribuição de propriedades de 'content.stats.attributes.current'
+    let currentAttributes = content.stats.attributes.current;
 
-      /// Iniciativa
-      currentAttributes.initiative = 1;
+    /// Iniciativa
+    currentAttributes.initiative = 1;
 
-      /// Agilidade
-      currentAttributes.agility = 1;
+    /// Agilidade
+    currentAttributes.agility = 1;
 
-      // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
-      let fightingWeapons = content.stats.combativeness.fighting.weapons;
+    // Atribuição de propriedades de 'content.stats.combativeness.fighting.weapons'
+    let fightingWeapons = content.stats.combativeness.fighting.weapons;
 
-      /// Desarmado
-      fightingWeapons.unarmed = {
-        name: 'unarmed', skill: 2, baseSkill: 2, type: 'melee'
-      };
+    /// Desarmado
+    fightingWeapons.unarmed = {
+      name: 'unarmed', skill: 2, baseSkill: 2, type: 'melee'
+    };
 
-      // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
-      let conductivity = content.stats.effectivity.conductivity;
+    // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
+    let conductivity = content.stats.effectivity.conductivity;
 
-      /// Atual
-      conductivity.current = 1;
+    /// Atual
+    conductivity.current = 1;
 
-      // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-      let currentResistances = content.stats.effectivity.resistances.current;
+    // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
+    let currentResistances = content.stats.effectivity.resistances.current;
 
-      /// Resistências
-      Object.assign( currentResistances, {
-        // Físicas
-        pierce: 2
-      } );
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.beings,
-    enumerable: true, writable: true
+    /// Resistências
+    Object.assign( currentResistances, {
+      // Físicas
+      pierce: 2
+    } );
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  Undead.gridOrder = m.data.cards.creatures.push( Undead ) + ( m.data.cards.creatures.length - 1 ) * 3;
+}
 
 /// Propriedades do protótipo
 Undead.prototype = Object.create( m.Construct.prototype, {

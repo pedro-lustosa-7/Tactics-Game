@@ -13,69 +13,65 @@ export const MagicAkashicBorrowing = function ( config ) {
 }
 
 /// Propriedades do construtor
-Object.defineProperties( MagicAkashicBorrowing, {
+defineProperties: {
   // Iniciação de propriedades
-  init: {
-    value: function ( magic ) {
-      // Chama 'init' ascendente
-      m.Voth.init( magic );
+  MagicAkashicBorrowing.init = function ( magic ) {
+    // Chama 'init' ascendente
+    m.Voth.init( magic );
 
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicAkashicBorrowing );
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicAkashicBorrowing );
 
-      // Atribuição de propriedades iniciais
+    // Atribuição de propriedades iniciais
 
-      /// Nome
-      magic.name = 'magic-akashic-borrowing';
+    /// Nome
+    magic.name = 'magic-akashic-borrowing';
 
-      // Atribuição de propriedades de 'content'
-      let content = magic.content;
+    // Atribuição de propriedades de 'content'
+    let content = magic.content;
 
-      /// Título
-      content.title = 'Empréstimo Akáshico';
+    /// Título
+    content.title = 'Empréstimo Akáshico';
 
-      /// Imagem
-      content.image = 'card-front-circle';
+    /// Imagem
+    content.image = 'card-front-circle';
 
-      /// Epígrafe
-      content.epigraph = 'É dito que, nos ermos do astral, uma biblioteca armazena a história de cada partícula do universo. A cada visita, é possível vivenciar um pouco do passado e futuro, e alugar parte das experiências.';
+    /// Epígrafe
+    content.epigraph = 'É dito que, nos ermos do astral, uma biblioteca armazena a história de cada partícula do universo. A cada visita, é possível vivenciar um pouco do passado e futuro, e alugar parte das experiências.';
 
-      // Atribuição de propriedades de 'content.typeset'
-      let typeset = content.typeset;
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
 
-      /// Raridade
-      typeset.rarity = 'rare';
+    /// Raridade
+    typeset.rarity = 'rare';
 
-      /// Duração
-      typeset.duration = 'immediate';
+    /// Duração
+    typeset.duration = 'immediate';
 
-      // Atribuição de propriedades de 'content.stats.current'
-      let currentStats = content.stats.current;
+    // Atribuição de propriedades de 'content.stats.current'
+    let currentStats = content.stats.current;
 
-      /// Alcance
-      currentStats.range = 'G0';
+    /// Alcance
+    currentStats.range = 'G0';
 
-      // Atribuição de propriedades de 'content.stats.current.flowCost'
-      let currentFlowCost = currentStats.flowCost;
+    // Atribuição de propriedades de 'content.stats.current.flowCost'
+    let currentFlowCost = currentStats.flowCost;
 
-      /// Custo de fluxo para canalização
-      currentFlowCost.toChannel = 5;
+    /// Custo de fluxo para canalização
+    currentFlowCost.toChannel = 5;
 
-      // Atribuição de propriedades de 'content.effects'
-      let effects = content.effects;
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
 
-      /// Descrição
-      effects.description =
-        'Dono deve estar projetado.\n\n' +
-        'Dono escolhe e canaliza qualquer magia alheia da qual atualmente atenda aos requisitos de canalização.';
-    }
-  },
-  // Ordem inicial das variações desta carta na grade
-  gridOrder: {
-    value: ++m.data.cardsAmount.magics,
-    enumerable: true, writable: true
+    /// Descrição
+    effects.description =
+      'Dono deve estar projetado.\n\n' +
+      'Dono escolhe e canaliza qualquer magia alheia da qual atualmente atenda aos requisitos de canalização.';
   }
-} );
+
+  // Ordem inicial das variações desta carta na grade
+  MagicAkashicBorrowing.gridOrder = m.data.cards.magics.push( MagicAkashicBorrowing );
+}
 
 /// Propriedades do protótipo
 MagicAkashicBorrowing.prototype = Object.create( m.Voth.prototype, {
