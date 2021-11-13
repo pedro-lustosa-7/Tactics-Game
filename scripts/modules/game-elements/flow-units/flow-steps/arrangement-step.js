@@ -31,7 +31,7 @@ defineProperties: {
     step.name = 'arrangement-step';
 
     /// Nome para renderização
-    step.displayName = 'Etapa da Montagem';
+    step.displayName = 'Etapa do Arranjo';
 
     /// Estágios descendentes
     step.children.push(

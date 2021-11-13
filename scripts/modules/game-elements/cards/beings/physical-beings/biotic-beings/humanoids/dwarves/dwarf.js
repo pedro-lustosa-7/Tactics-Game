@@ -94,7 +94,7 @@ defineProperties: {
         // Título
         title: 'Essência Antimágica',
         // Descrição:
-        description: 'Magias de [Enoth/Voth] que mirem entes apenas afetam anões se com potência igual ou maior que 8.',
+        description: 'Magias de [Enoth/Voth] que mirem entes apenas afetam anões se com potência igual ou maior que 6.',
         // Efeito
         effect: function () {}
       }

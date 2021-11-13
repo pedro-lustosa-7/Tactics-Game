@@ -4,8 +4,8 @@ Estágios
     Fase do Preparo = Etapa da Montagem + Etapa da Mobilização + Etapa da Alocação
     Fase da Batalha = Etapa da Batalha
 
-    Etapa da Montagem
-    -- Turno da Montagem
+    Etapa do Arranjo
+    -- Turno do Arranjo
     ---- Paridade
     ------ Jogadas
 

@@ -141,7 +141,9 @@ function setupScreenEntering() {
       new m.MagicSanctuary(),
       new m.MagicAbiosphere(),
       new m.MagicHypergravity(),
-      new m.MagicHypogravity()
+      new m.MagicHypogravity(),
+      new m.MagicTheSeeker(),
+      new m.MagicTheIdol()
     );
 
     // Coadjuvante
@@ -165,7 +167,7 @@ function setupScreenEntering() {
   evenDeck: {
     // Principal
     evenDeck.add(
-      new m.CommanderDollo(),
+      new m.CommanderDofro(),
       new m.MagicFireRing(),
       new m.MagicVoltaicOutburst(),
       new m.DwarfAxeman(),

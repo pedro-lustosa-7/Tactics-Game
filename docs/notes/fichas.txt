@@ -199,7 +199,7 @@ Convocações
       Cada vothe pode manter no campo 1 salamandra – quer dourada, quer anilada – a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de conjuração é desabilitada.
 
       Golens:
-        1. Golens são convocáveis por qualquer ente, através do efeito da relíquia "Bigorna da Criação". Para serem convocados, é preciso que o dono dessa relíquia a use, de modo a na remobilização ele:
+        1. Golens são convocáveis por qualquer ente, através do efeito do artefato "Bigorna da Criação". Para serem convocados, é preciso que o dono desse artefato o use, de modo a na remobilização ele:
           1.1 Findar 1 ente ativo em sua grade.
           1.2 Colocar na casa do ente findado uma ficha de golem.
         2. Todo golem inicia seus atributos com:

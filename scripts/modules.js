@@ -7,6 +7,7 @@ import './libs/the-wheel/modules/oObject.js';
 export { oAssert } from './libs/the-wheel/modules/oAssert.js';
 
 /// Configurações
+import { app } from './modules/config/app.js';
 export { app } from './modules/config/app.js';
 export { data } from './modules/config/data.js';
 export { uri } from './modules/config/uri.js';
@@ -56,6 +57,10 @@ export { Humanoid } from './modules/game-elements/cards/beings/physical-beings/b
 
 ///////// Humanos
 export { Human } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/human.js';
+
+////////// Comandantes
+if( app.isInDevelopment )
+  import( './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/commanders/commander-dummy-commander.js' );
 
 ////////// Lutadores
 export { HumanMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-maceman.js';
@@ -116,7 +121,7 @@ export { DwarfCrossbowman } from './modules/game-elements/cards/beings/physical-
 export { Halfing } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/halfing.js';
 
 ////////// Comandantes
-export { CommanderDollo } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/commanders/commander-dollo.js';
+export { CommanderDofro } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/commanders/commander-dofro.js';
 
 ////////// Lutadores
 export { HalfingSwordman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-swordman.js';

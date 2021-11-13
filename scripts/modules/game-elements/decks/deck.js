@@ -197,7 +197,7 @@ defineProperties: {
                   card instanceof m.Voth     ? '4' :
                   card instanceof m.Faoth    ? '5' : '0';
                 break;
-              // Para comandantes e caso imprevistos
+              // Para comandantes e casos imprevistos
               default:
                 cardValue += '0';
             }

@@ -1,0 +1,3 @@
+'Oriundo de uma vila pouco percebida pelas imediações, Dofro desde pequeno ansiava por explorar o mundo. ' +
+      'Na juventude, partiu, pois, para uma vida de desbravamentos, e, com o tempo, conquistou a confiança de outros aventureiros, os quais lidera sob o grupo Irmandade Livre.\n\n' +
+      'A Irmandade Livre escolhe suas causas, motivada por tesouros, justiça, ou simplesmente uma boa história.';

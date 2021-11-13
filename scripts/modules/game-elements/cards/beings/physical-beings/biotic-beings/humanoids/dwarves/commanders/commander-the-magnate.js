@@ -23,13 +23,13 @@ export const CommanderTheMagnate = function ( config ) {
 
     /// Criaturas
     command.setScope( 'creature', {
-      min: 4, max: 12
+      min: 6, max: 12
     } );
 
     /// Raças
     command.setScope( 'race', {
-      human: { max: Infinity },
-      dwarf: { max: Infinity },
+      dwarf: { max: 5 },
+      human: { max: 4 },
       halfing: { max: 2 },
       gnome: { max: 2 },
       goblin: { max: 2 },
@@ -40,7 +40,9 @@ export const CommanderTheMagnate = function ( config ) {
 
     /// Tipos de atuação
     command.setScope( 'role.type', {
-      magical: { max: 3 }
+      melee: { min: 2, max: 6 },
+      ranged: { max: 4 },
+      magical: { max: 4 }
     } );
   }
 };
@@ -92,6 +94,14 @@ defineProperties: {
 
     /// Comando
     stats.command = {};
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Descrição
+    effects.description =
+      'Ganhas 1.500 moedas adicionais para a montagem do baralho principal, mas não podes usar um baralho coadjuvante.\n\n' +
+      'Ao início de arranjos, este comandante é colocado em tua reserva, irreversivelmente alheio. Em batalhas, és derrotado assim que estiveres sem entes ativos.';
   }
 
   // Ordem inicial das variações desta carta na grade

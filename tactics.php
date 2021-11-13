@@ -30,40 +30,54 @@
 
     <!-- Trilha sonora -->
     <?
-      # Identificadores
+      # Arranjo de áudios
+      $audios_array = [];
 
-      ## Caminho para arquivos de áudios
-      $audio_path = [ 'tracks' => 'assets/audios/sound-tracks/', 'effects' => 'assets/audios/sound-effects/' ];
+      # Caminhos para arquivos de áudios
+      $audio_paths = [ 'track' => 'assets/audios/sound-tracks/', 'effect' => 'assets/audios/sound-effects/' ];
 
-      ## Sons de efeito
-      $audio_effects = [
-        [ 'name' => $audio_path['effects'] . 'click-next.mp3' ],
-        [ 'name' => $audio_path['effects'] . 'click-previous.mp3' ],
-        [ 'name' => $audio_path['effects'] . 'click-deny.mp3' ]
-      ];
+      # Itera por caminhos para arquivos de áudios
+      foreach( $audio_paths as $type => $path ):
+        # Captura arquivos de áudio
+        $audio_files = array_filter( scandir( $path ), fn( $file ) => strpos( $file, '.' ) !== 0 );
 
-      ## Músicas
-      $audio_tracks = [
-        [ 'name' => $audio_path['tracks'] . 'the-sea-captain-and-the-mermaid.mp3', 'order' => -1 ]
-      ];
+        # Itera por arquivos de áudio
+        foreach( $audio_files as $file ):
+          # Define nome do arquivo
+          $file_name = pathinfo( $file, PATHINFO_FILENAME );
 
-      # Mescla tipos de áudios
-      $audio_array = array_merge( $audio_tracks, $audio_effects );
+          # Define endereço do arquivo
+          $file_address = $path . $file;
 
-      # Define ordem dos áudios
-      usort( $audio_array, fn( $a, $b ) => ( $a['order'] ?? 0 ) > ( $b['order'] ?? 0 ) );
+          # Define tipo do arquivo
+          $file_type = $type;
+
+          # Define valor comparativo de ordem do arquivo
+          $file_order = INF;
+
+          # Para caso nome do arquivo tenha um prefixo numérico
+          if( preg_match( '/^\d+-/', $file_name ) ):
+            # Redefine ordem do arquivo para a indicada por seu prefixo numérico
+            $file_order = ( int ) strstr( $file_name, '-', true );
+
+            # Remove do nome do arquivo seu prefixo numérico
+            $file_name = strstr( $file_name, '-' );
+          endif;
+
+          # Remove espaços e hífens ao início e fim do nome do arquivo
+          $file_name = trim( $file_name, " \n\r\t\v\0-" );
+
+          # Inseri arquivo no arranjo de áudios
+          array_push( $audios_array, [ 'name' => $file_name, 'address' => $file_address, 'type' => $file_type, 'order' => $file_order ] );
+        endforeach;
+      endforeach;
+
+      # Ordena áudios
+      usort( $audios_array, fn( $a, $b ) => $a[ 'order' ] > $b[ 'order' ] );
 
       # Inseri áudios
-      foreach( $audio_array as $audio_info ):
-        # Captura caminho do áudio
-        $audio = $audio_info['name'];
-
-        # Define tipo do áudio
-        $type = in_array( $audio_info, $audio_tracks ) ? 'track' : 'effect';
-
-        # Inseri áudio
-        echo "<audio data-name='". pathinfo( $audio, PATHINFO_FILENAME ) . "' data-type='$type' src='$audio' preload='none'></audio>";
-      endforeach;
+      foreach( $audios_array as $audio )
+        echo "<audio data-name='{$audio[ 'name' ]}' data-type='{$audio[ 'type' ]}' src='{$audio[ 'address' ]}' preload='none'></audio>";
     ?>
   </body>
 </html>

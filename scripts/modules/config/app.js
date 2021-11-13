@@ -75,8 +75,8 @@ defineProperties: {
     // Adiciona evento para ajuste do tamanho do canvas
     window.addEventListener( 'resize', app.adjustViewSize );
 
-    // Concede acesso ao Pixi do jogo em ambiente de desenvolvimento
-    if( app.isInDevelopment ) window.pixi = app.pixi;
+    // Caso ambiente do jogo seja o de desenvolvimento, concede acesso global a dados de configurações
+    if( app.isInDevelopment ) [ window.gameApp, window.gameData, window.gameAssets, window.gameEvents ] = [ app, m.data, m.assets, m.events ];
 
     // Renderiza primeira tela do jogo
     return m.GameScreen.begin();

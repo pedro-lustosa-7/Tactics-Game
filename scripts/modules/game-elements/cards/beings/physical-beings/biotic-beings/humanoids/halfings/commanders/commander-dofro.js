@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const CommanderDollo = function ( config ) {
+export const CommanderDofro = function ( config ) {
   // Iniciação de propriedades
-  CommanderDollo.init( this );
+  CommanderDofro.init( this );
 
   // Superconstrutor
   m.Halfing.call( this, config );
@@ -24,33 +24,39 @@ export const CommanderDollo = function ( config ) {
 
     /// Criaturas
     command.setScope( 'creature', {
-      min: 5, max: 8
+      min: 8, max: 8
+    } );
+
+    /// Equipamentos
+    command.setScope( 'equipment', {
+      min: 1
     } );
 
     /// Raças
     command.setScope( 'race', {
-      human: { max: 3 },
-      orc: { max: 3 },
-      elf: { max: 3 },
-      dwarf: { max: 3 },
-      halfing: { max: 3 },
-      gnome: { max: 3 },
-      goblin: { max: 3 },
-      ogre: { max: 3 }
+      human: { max: 1 },
+      orc: { max: 1 },
+      elf: { max: 1 },
+      dwarf: { max: 1 },
+      halfing: { min: 3, max: 3 },
+      gnome: { max: 1 },
+      goblin: { max: 1 },
+      ogre: { max: 1 }
     } );
 
     /// Tipos de atuação
     command.setScope( 'role.type', {
-      melee: { min: 3 },
-      ranged: { min: 1 },
-      magical: { min: 1 }
+      melee: { min: 2, max: 4 },
+      ranged: { min: 1, max: 3 },
+      magical: { min: 1, max: 3 }
     } );
 
     /// Níveis de experiência
     command.setScope( 'experience.level', {
-      1: { max: 0 },
-      2: { max: 0 },
-      3: { max: 0 }
+      1: { max: 3 },
+      2: { max: 3 },
+      3: { max: 3 },
+      4: { max: 3 }
     } );
 
     /// Junções
@@ -61,11 +67,11 @@ export const CommanderDollo = function ( config ) {
     // De lutador
 
     /// Habilidades
-    fighting.increase( 4, 'sword' );
+    fighting.increase( 2, 'sword' );
     fighting.increase( 1, 'crossbow' );
 
     /// Armas
-    this.equip( new m.MundaneLongsword( { size: 'small', grade: 'masterpiece' } ) );
+    this.equip( new m.MundaneLongsword( { size: 'small' } ) );
     this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
 
     /// Trajes
@@ -77,32 +83,32 @@ export const CommanderDollo = function ( config ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  CommanderDollo.init = function ( commander ) {
+  CommanderDofro.init = function ( commander ) {
     // Chama 'init' ascendente
     m.Halfing.init( commander );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( commander instanceof CommanderDollo );
+    if( m.app.isInDevelopment ) m.oAssert( commander instanceof CommanderDofro );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    commander.name = 'commander-dollo';
+    commander.name = 'commander-dofro';
 
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
     //// Título
-    content.title = 'Dollo';
+    content.title = 'Dofro';
 
     /// Imagem
     content.image = 'card-front-circle';
 
     /// Epígrafe
     content.epigraph =
-      'Oriundo de uma vila pouco percebida pelas imediações, Dollo desde pequeno ansiava por explorar o mundo. ' +
-      'Na juventude, partiu, pois, para uma vida de desbravamentos, e, com o tempo, conquistou a confiança de outros aventureiros, os quais lidera sob o grupo Irmandade Livre.\n\n' +
-      'A Irmandade Livre escolhe suas causas, motivada por tesouros, justiça, ou simplesmente uma boa história.';
+      'Originalmente um pastor, Dofro foi impelido às armas por um canalizador que, passando-se por um viajante, raptara-o ao visitar sua vila. ' +
+      'Segundo ele, os anais cósmicos predestinam Dofro a destruir um artefato que obterá via um combate, ou, do contrário, uma força maligna o usará para conquistar o mundo.\n\n' +
+      'Desde então, Dofro conseguiu recrutar alguns combatentes para sua causa, e, alerta, treina para o dia do encontro com o artefato.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;
@@ -117,21 +123,30 @@ defineProperties: {
     experience.grade = 'commander';
 
     /// Nível
-    experience.level = 4;
+    experience.level = 1;
 
     // Atribuição de propriedades de 'content.stats'
     let stats = content.stats;
 
     /// Comando
     stats.command = {};
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Descrição
+    effects.description =
+      'Na montagem de teu baralho principal, deves obrigatória e gratuitamente incluir um artefato, alcunhado de "precioso".\n\n' +
+      'Ao fim de arranjos, deves permutar o precioso com uma carta do oponente que não [seu comandante/um artefato].\n\n' +
+      'Em batalhas, derrotas o oponente assim que o precioso não estiver ativo.';
   }
 
   // Ordem inicial das variações desta carta na grade
-  CommanderDollo.gridOrder = m.data.cards.commanders.push( CommanderDollo );
+  CommanderDofro.gridOrder = m.data.cards.commanders.push( CommanderDofro );
 }
 
 /// Propriedades do protótipo
-CommanderDollo.prototype = Object.create( m.Halfing.prototype, {
+CommanderDofro.prototype = Object.create( m.Halfing.prototype, {
   // Construtor
-  constructor: { value: CommanderDollo }
+  constructor: { value: CommanderDofro }
 } );
