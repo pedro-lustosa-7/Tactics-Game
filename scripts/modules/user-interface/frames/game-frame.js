@@ -1494,7 +1494,7 @@ defineProperties: {
       function buildCommandSections( commander ) {
         // Identificadores
         var scopes = commander.content.stats.command.scopes,
-            creatures = commander.deck.cards.creatures,
+            creatures = commander.deck?.cards.creatures ?? [],
             commandSections = displayCard.info.cardCommand.sections;
 
         // Seção dos tipos primitivos
@@ -1503,7 +1503,7 @@ defineProperties: {
           components: { creature: null, equipment: null, magic: null },
           componentsFilter: ( name ) => scopes[ name ].max > 0,
           iconsKey: 'primitiveTypes',
-          textsCallback: ( name ) => commander.deck.cards[ name + 's' ].length.toString()
+          textsCallback: commander.deck ? ( name ) => commander.deck.cards[ name + 's' ].length.toString() : () => '0'
         } ) );
 
         /// Configurações pós-montagem
@@ -2599,7 +2599,8 @@ defineProperties: {
   // Exibe o conteúdo da carta alvo em dada moldura
   GameFrame.showCard = function () {
     // Captura moldura em foco, se existente
-    var focusedFrame = m.GameScreen.current.frames.find( frame => frame.isInFocus );
+    var screenFrames = m.GameScreen.current.frames,
+        focusedFrame = screenFrames.find( frame => frame.isInFocus );
 
     // Se aplicável, delega exibição da carta para moldura em foco
     if( focusedFrame ) return focusedFrame.content.init( this );
@@ -2609,16 +2610,30 @@ defineProperties: {
       // Tela de partidas
       case 'board-screen': {
         // Identificadores
-        let deck = this.deck ?? this.caller.deck,
-            frames = m.GameScreen.current.frames;
+        let deck = this.deck ?? this.caller.deck;
 
         // Identifica paridade do jogador, e delega exibição da carta em função dela e da etapa atual do fluxo
         switch( deck.owner.parity ) {
           case 'odd':
-            return m.GameMatch.current.flow.step.name == 'arrangement-step' ? frames[2].content.init( this ) : frames[0].content.init( this );
+            return m.GameMatch.current.flow.step.name == 'arrangement-step' ? screenFrames[2].content.init( this ) : screenFrames[0].content.init( this );
           case 'even':
-            return m.GameMatch.current.flow.step.name == 'arrangement-step' ? frames[3].content.init( this ) : frames[1].content.init( this );
+            return m.GameMatch.current.flow.step.name == 'arrangement-step' ? screenFrames[3].content.init( this ) : screenFrames[1].content.init( this );
         }
+      }
+      // Tela de montagem de baralhos
+      case 'deck-building-screen': {
+        // Identificadores
+        let infoContainer = m.GameScreen.current.infoContainer,
+            { sections, nextDisplayFrame: currentDisplayFrame } = infoContainer;
+
+        // Encerra função caso moldura alvo já esteja exibindo a carta alvo
+        if( currentDisplayFrame.content.card?.source == this ) return false;
+
+        // Define próxima moldura a exibir o conteúdo de cartas
+        infoContainer.nextDisplayFrame = !sections.rightFrame || currentDisplayFrame == sections.rightFrame ? sections.leftFrame : sections.rightFrame;
+
+        // Delega exibição de carta para a moldura alvo
+        return currentDisplayFrame.content.init( this );
       }
       default:
         return false;

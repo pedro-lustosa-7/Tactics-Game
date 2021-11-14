@@ -16,30 +16,9 @@ defineProperties: {
     width: 1920, height: 960
   };
 
-  // Modo de layout padrão do jogo
-  app.layoutMode = 1;
-
   // Identifica se jogo está em ambiente de desenvolvimento
   app.isInDevelopment = ( function () {
     return true;
-  } )();
-
-  // Controla exibição das seções de cartas
-  app.showCardSections = ( function () {
-    // Identificadores
-    var showCardSections = {};
-
-    // Define se por padrão mostra seções de cartas no campo
-    showCardSections.field = screen.availWidth >= 1400 && screen.availHeight >= 700 ? true : false;
-
-    // Define se por padrão mostra seções de cartas em róis
-    showCardSections.pool = screen.availWidth >= 1900 && screen.availHeight >= 950 ? true : false;
-
-    // Define se por padrão mostra seções de cartas em molduras
-    showCardSections.frame = false;
-
-    // Retorna objeto de controle da exibição de seção de cartas
-    return showCardSections;
   } )();
 
   // Inicia Pixi do jogo

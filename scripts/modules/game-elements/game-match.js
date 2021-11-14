@@ -183,7 +183,7 @@ defineProperties: {
       // Inclusão dos ambientes
       m.GameScreen.current.addChild( field, pools.odd, pools.even );
 
-      switch( m.app.layoutMode ) {
+      switch( m.BoardScreen.layoutMode ) {
         // Layout a ladear campo com róis
         case 1:
           // Posicionamento do campo

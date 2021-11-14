@@ -72,6 +72,27 @@ defineProperties: {
     }
   };
 
+  // Controla exibição das seções de cartas
+  Card.sectionsVisibility = ( function () {
+    // Identificadores
+    var sectionsVisibility = {};
+
+    // Define se por padrão seções de cartas são visíveis no campo
+    sectionsVisibility.field = screen.availWidth >= 1400 && screen.availHeight >= 700 ? true : false;
+
+    // Define se por padrão seções de cartas são visíveis nos róis
+    sectionsVisibility.pool = screen.availWidth >= 1900 && screen.availHeight >= 950 ? true : false;
+
+    // Define se por padrão seções de cartas são visíveis nas molduras
+    sectionsVisibility.frame = false;
+
+    // Define se por padrão seções de cartas são visíveis em listas
+    sectionsVisibility.list = true;
+
+    // Retorna objeto de controle da exibição de seção de cartas
+    return sectionsVisibility;
+  } )();
+
   // Iniciação de propriedades
   Card.init = function ( card ) {
     // Validação
@@ -184,7 +205,7 @@ defineProperties: {
         case 'poolSlot':
           for( let section of [ 'heading', 'footer' ] ) {
             // Exibição da seção
-            cardFront[ section ].visible = m.app.showCardSections.pool;
+            cardFront[ section ].visible = Card.sectionsVisibility.pool;
 
             // Ajuste da seção
             adjustFrontSection( section, 2.1 );
@@ -193,7 +214,7 @@ defineProperties: {
         case 'fieldSlot':
           for( let section of [ 'heading', 'footer' ] ) {
             // Exibição da seção
-            cardFront[ section ].visible = m.app.showCardSections.field;
+            cardFront[ section ].visible = Card.sectionsVisibility.field;
 
             // Ajuste da seção
             adjustFrontSection( section, 1.8 );
@@ -202,7 +223,7 @@ defineProperties: {
         case 'poolFrame':
           for( let section of [ 'heading', 'footer' ] ) {
             // Exibição da seção
-            cardFront[ section ].visible = m.app.showCardSections.frame;
+            cardFront[ section ].visible = Card.sectionsVisibility.frame;
 
             // Ajuste da seção
             adjustFrontSection( section, 1.3 );
@@ -211,7 +232,7 @@ defineProperties: {
         case 'fieldFrame': {
           for( let section of [ 'heading', 'footer' ] ) {
             // Exibição da seção
-            cardFront[ section ].visible = m.app.showCardSections.frame;
+            cardFront[ section ].visible = Card.sectionsVisibility.frame;
 
             // Ajuste da seção
             adjustFrontSection( section, 1 );
@@ -294,7 +315,7 @@ defineProperties: {
           section.content.position.set( section.width * .5 - section.content.width * .5, section.height * .5 - section.content.height * .5 );
 
           // Exibição da seção
-          section.visible = m.app.showCardSections.frame;
+          section.visible = Card.sectionsVisibility.frame;
         }
 
         // Posicionamento do rodapé
@@ -320,10 +341,10 @@ defineProperties: {
     /// Atualiza exibição das seções de carta
     body.updateSectionsVisibility = function( scope ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( scope in m.app.showCardSections );
+      if( m.app.isInDevelopment ) m.oAssert( scope in Card.sectionsVisibility );
 
       // Atualização da exibição das seções
-      for( let section of [ 'heading', 'footer' ] ) this.front[ section ].visible = m.app.showCardSections[ scope ];
+      for( let section of [ 'heading', 'footer' ] ) this.front[ section ].visible = Card.sectionsVisibility[ scope ];
     }
 
     // Atribuição de propriedades de 'content'

@@ -24,6 +24,9 @@ export const BoardScreen = function () {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Modo de layout padrão da tela
+  BoardScreen.layoutMode = 1;
+
   // Iniciação de propriedades
   BoardScreen.init = function ( boardScreen ) {
     // Chama 'init' ascendente
@@ -40,13 +43,13 @@ defineProperties: {
 
   // Atribui layout a ser usado pela tela
   BoardScreen.setLayout = function ( layoutMode = 1 ) {
+    // Não executa função caso novo modo de layout já seja o atual
+    if( BoardScreen.layoutMode == layoutMode ) return false;
+
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( [ 1, 2 ].includes( layoutMode ) );
 
-    // Atribuição do modo de layout
-    m.app.layoutMode = layoutMode;
-
-    // Atualiza tamanho do canvas segundo seu modo de layout
+    // Atualiza tamanho do canvas segundo seu novo modo de layout
     switch( layoutMode ) {
       case 1:
         [ m.app.view.width, m.app.view.height ] = [ m.app.defaultViewSize.width, m.app.defaultViewSize.height ];
@@ -60,6 +63,9 @@ defineProperties: {
 
     // Ajusta tamanho do canvas
     m.app.adjustViewSize();
+
+    // Salva novo modo de layout
+    return BoardScreen.layoutMode = layoutMode;
   }
 }
 
@@ -284,9 +290,6 @@ function setupScreenLeaving() {
 
   // Remove eventos 'keyup'
   for( let eventHandler of [ showAllCards ] ) window.removeEventListener( 'keyup', eventHandler );
-
-  // Redefine modo de layout
-  m.app.setLayout();
 }
 
 /// Define moldura em foco
@@ -525,12 +528,12 @@ function toggleCardSections( event ) {
     event.ctrlKey                   ? [ 'field' ] : [ 'pool' ];
 
   // Define se seções dos escopos devem ser exibidas ou não
-  var scopesBoolean = !m.app.showCardSections[ scopes[0] ];
+  var scopesBoolean = !m.Card.sectionsVisibility[ scopes[0] ];
 
   // Itera por escopos alvos
   for( let scope of scopes ) {
     // Atualiza exibição das seções em escopo atual
-    m.app.showCardSections[ scope ] = scopesBoolean;
+    m.Card.sectionsVisibility[ scope ] = scopesBoolean;
 
     // Atualiza exibição das seções em cartas do escopo atual
     switch( scope ) {
@@ -566,15 +569,15 @@ function changeLayoutMode( event ) {
   // Alterna modo de layout
   if( event.ctrlKey ) {
     // Alternação do modo de layout
-    BoardScreen.setLayout( m.app.layoutMode == 1 ? 2 : 1 );
+    BoardScreen.setLayout( BoardScreen.layoutMode == 1 ? 2 : 1 );
 
-    // Ajuste do ambientes da partida
-    m.GameMatch.current.environments.arrange()
+    // Ajuste de ambientes da partida
+    m.GameMatch.current.environments.arrange();
   }
   // Modifica layout de modo atual
   else {
     // Comando apenas aplicável ao modo de layout 2
-    if( m.app.layoutMode != 2 ) return;
+    if( BoardScreen.layoutMode != 2 ) return;
 
     // Alterna visibilidade dos róis
     for( let pool of [ 'odd', 'even' ] ) m.GameMatch.current.environments.pools[ pool ].visible = !m.GameMatch.current.environments.pools[ pool ].visible;
