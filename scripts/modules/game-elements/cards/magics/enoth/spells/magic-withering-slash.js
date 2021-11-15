@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicDevastatingSlash = function ( config ) {
+export const MagicWitheringSlash = function ( config ) {
   // Iniciação de propriedades
-  MagicDevastatingSlash.init( this );
+  MagicWitheringSlash.init( this );
 
   // Superconstrutor
   m.Enoth.call( this, config );
@@ -15,29 +15,29 @@ export const MagicDevastatingSlash = function ( config ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  MagicDevastatingSlash.init = function ( magic ) {
+  MagicWitheringSlash.init = function ( magic ) {
     // Chama 'init' ascendente
     m.Enoth.init( magic );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicDevastatingSlash );
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicWitheringSlash );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    magic.name = 'magic-devastating-slash';
+    magic.name = 'magic-withering-slash';
 
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
     /// Título
-    content.title = 'Corte Devastador';
+    content.title = 'Corte Fulminante';
 
     /// Imagem
     content.image = 'card-front-circle';
 
     /// Epígrafe
-    content.epigraph = 'À medida que os minutos passavam, aquela espada concentrava mais energia potencial, e o portador podia sentir que seu próximo impacto liberaria uma quantidade sobrenatural de poder.';
+    content.epigraph = 'Após o enothe me devolver a espada, senti que emanava uma energia sinistra. Ao encostar seu gume em uma tora, a região tocada se corroeu até, em poucos segundos, formar um profundo sulco.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -78,15 +78,16 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser capaz de atacar com "cortar".\n\n' +
-      'O próximo ataque "cortar" que alvo desferir no combate atual ganha, por ponto de ataque, 1 ponto de dano de corte a cada 2 segmentos em que ele ainda não foi desferido desde o uso desta magia, até o máximo de 5 pontos de dano adicionais.';
+      'No combate atual, caso o próximo ataque "cortar" de alvo inflija dano, o ente mirado é afastado ou, se já seria removido, findado.\n\n' +
+      'O oponente pode usar 1 ponto de destino incontestável para que, ao invés disso, esse ataque seja automaticamente um crítico.';
   }
 
   // Ordem inicial das variações desta carta na grade
-  MagicDevastatingSlash.gridOrder = m.data.cards.magics.push( MagicDevastatingSlash );
+  MagicWitheringSlash.gridOrder = m.data.cards.magics.push( MagicWitheringSlash );
 }
 
 /// Propriedades do protótipo
-MagicDevastatingSlash.prototype = Object.create( m.Enoth.prototype, {
+MagicWitheringSlash.prototype = Object.create( m.Enoth.prototype, {
   // Construtor
-  constructor: { value: MagicDevastatingSlash }
+  constructor: { value: MagicWitheringSlash }
 } );

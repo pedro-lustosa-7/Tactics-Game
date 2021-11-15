@@ -360,9 +360,9 @@ export { MagicStoneskin } from './modules/game-elements/cards/magics/enoth/spell
 export { MagicGrowth } from './modules/game-elements/cards/magics/enoth/spells/magic-growth.js';
 export { MagicShrinkage } from './modules/game-elements/cards/magics/enoth/spells/magic-shrinkage.js';
 export { MagicRestoration } from './modules/game-elements/cards/magics/enoth/spells/magic-restoration.js';
-export { MagicDevastatingSlash } from './modules/game-elements/cards/magics/enoth/spells/magic-devastating-slash.js';
+export { MagicWitheringSlash } from './modules/game-elements/cards/magics/enoth/spells/magic-withering-slash.js';
 export { MagicRuination } from './modules/game-elements/cards/magics/enoth/spells/magic-ruination.js';
-export { MagicAccurateShot } from './modules/game-elements/cards/magics/enoth/spells/magic-accurate-shot.js';
+export { MagicFierceShot } from './modules/game-elements/cards/magics/enoth/spells/magic-fierce-shot.js';
 export { MagicSanctuary } from './modules/game-elements/cards/magics/enoth/spells/magic-sanctuary.js';
 export { MagicAbiosphere } from './modules/game-elements/cards/magics/enoth/spells/magic-abiosphere.js';
 export { MagicHypergravity } from './modules/game-elements/cards/magics/enoth/spells/magic-hypergravity.js';

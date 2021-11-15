@@ -52,9 +52,9 @@ Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Ne
     Encolhimento         ( Shrinkage )
 
     Restauração          ( Restoration )
-    Corte Devastador     ( Devastating Slash )
+    Corte Fulminante     ( Withering Slash )
     Arruinamento         ( Ruination )
-    Disparo Certeiro     ( Accurate Shot )
+    Disparo Poderoso     ( Fierce Shot )
 
     Santuário            ( Sanctuary )
     Abiosfera            ( Abiosphere )

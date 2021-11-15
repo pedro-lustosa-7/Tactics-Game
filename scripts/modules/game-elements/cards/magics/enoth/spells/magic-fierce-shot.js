@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicAccurateShot = function ( config ) {
+export const MagicFierceShot = function ( config ) {
   // Iniciação de propriedades
-  MagicAccurateShot.init( this );
+  MagicFierceShot.init( this );
 
   // Superconstrutor
   m.Enoth.call( this, config );
@@ -15,29 +15,29 @@ export const MagicAccurateShot = function ( config ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  MagicAccurateShot.init = function ( magic ) {
+  MagicFierceShot.init = function ( magic ) {
     // Chama 'init' ascendente
     m.Enoth.init( magic );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicAccurateShot );
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicFierceShot );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    magic.name = 'magic-accurate-shot';
+    magic.name = 'magic-fierce-shot';
 
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
     /// Título
-    content.title = 'Disparo Certeiro';
+    content.title = 'Disparo Poderoso';
 
     /// Imagem
     content.image = 'card-front-circle';
 
     /// Epígrafe
-    content.epigraph = 'Após inspecionar minha flecha, o enothe garantiu que meu disparo com ela seria particularmente preciso.';
+    content.epigraph = 'À medida que percorria o ar, a flecha ganhava velocidade, ao invés de perder. Quando atingiu o soldado, atravessou sua armadura, seu corpo, e apenas perdeu força centenas de metros depois.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -78,15 +78,16 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser capaz de atacar com "disparar".\n\n' +
-      'O próximo ataque "disparar" que alvo desferir no combate atual ignora penalidades de distância. Em adição, se o alcance efetivo desse ataque for 2 ou menos, ele é automaticamente um crítico.';
+      'No combate atual, o próximo ataque "disparar" de alvo adiciona o dígito de seu alcance efetivo a seus pontos de penetração.\n\n' +
+      'Em adição, esse ataque é automaticamente um crítico se seu alcance efetivo for maior que 2.';
   }
 
   // Ordem inicial das variações desta carta na grade
-  MagicAccurateShot.gridOrder = m.data.cards.magics.push( MagicAccurateShot );
+  MagicFierceShot.gridOrder = m.data.cards.magics.push( MagicFierceShot );
 }
 
 /// Propriedades do protótipo
-MagicAccurateShot.prototype = Object.create( m.Enoth.prototype, {
+MagicFierceShot.prototype = Object.create( m.Enoth.prototype, {
   // Construtor
-  constructor: { value: MagicAccurateShot }
+  constructor: { value: MagicFierceShot }
 } );
