@@ -50,7 +50,7 @@ export const Equipment = function ( config ) {
   //// Estatísticas
   stats: {
     // Definição da efetividade original da carta
-    if( effectivity ) Object.oAssign( effectivity.base, effectivity.current );
+    if( effectivity ) Object.oAssignByCopy( effectivity.base, effectivity.current );
   }
 }
 

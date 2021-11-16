@@ -231,6 +231,9 @@ defineProperties: {
 
     /// Ativa filtro passado
     body.activateFilter = function ( targetFilter ) {
+      // Não executa função caso filtro não seja ativável
+      if( targetFilter.isUnactivable ) return false;
+
       // Identificadores
       var colorFilter = new PIXI.filters.ColorMatrixFilter();
 
@@ -322,6 +325,9 @@ function buildFiltersSet( config ) {
 
     // Nomeia filtro
     filter.name = component;
+
+    // Indica se filtro não é ativável
+    filter.isUnactivable = false;
 
     // Indica se filtro está ativo
     filter.isActive = false;

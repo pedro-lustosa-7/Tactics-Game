@@ -1,12 +1,15 @@
 // Módulos
 
-/// Bibliotecas
-
-//// The Wheel
-import './libs/the-wheel/modules/oObject.js';
-export { oAssert } from './libs/the-wheel/modules/oAssert.js';
-
 /// Configurações
+
+//// Utilitários
+export { oAssert } from './modules/config/vendors/utils/assert.js';
+import './modules/config/vendors/utils/object-assign-by-copy.js';
+
+//// Do Pixi
+import './modules/config/vendors/pixi/double-click-event.js';
+
+//// Do jogo
 import { app } from './modules/config/app.js';
 export { app } from './modules/config/app.js';
 export { data } from './modules/config/data.js';

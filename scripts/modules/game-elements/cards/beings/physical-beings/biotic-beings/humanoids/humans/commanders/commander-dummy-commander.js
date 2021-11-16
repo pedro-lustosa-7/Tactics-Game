@@ -10,6 +10,33 @@ export const CommanderDummyCommander = function ( config ) {
 
   // Superconstrutor
   m.Human.call( this, config );
+
+  // Testes de estatísticas
+  stats: {
+    let command = this.content.stats.command;
+
+    // De comandante
+
+    /// Raças
+    command.setScope( 'creature', {
+      max: 0
+    } );
+
+    /// Tipos de raça
+    command.setScope( 'race', {
+      orc: { max: 0 },
+      elf: { max: 0 },
+      gnome: { max: 0 },
+      ogre: { max: 0 }
+    } );
+
+    /// Níveis de experiência
+    command.setScope( 'experience.level', {
+      2: { max: 0 },
+      3: { max: 0 },
+      4: { max: 0 }
+    } );
+  }
 };
 
 /// Propriedades do construtor

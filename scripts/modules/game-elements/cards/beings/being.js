@@ -34,7 +34,7 @@ export const Being = function ( config ) {
     let effectivity = stats.effectivity;
 
     // Comando
-    if( stats.command ) Object.oAssign( stats.command, m.command.call( this ) );
+    if( stats.command ) Object.oAssignByCopy( stats.command, m.command.call( this ) );
 
     // Efetividade
 
@@ -42,13 +42,13 @@ export const Being = function ( config ) {
     Object.assign( effectivity.maneuvers.primary, effectivity.maneuvers.natural.current );
 
     /// Manobras originais
-    Object.oAssign( effectivity.maneuvers.natural.base, effectivity.maneuvers.natural.current );
+    Object.oAssignByCopy( effectivity.maneuvers.natural.base, effectivity.maneuvers.natural.current );
 
     /// Condutividade natural
     for( let origin of [ 'base', 'current' ] ) effectivity.conductivity.natural[ origin ] = effectivity.conductivity.current;
 
     /// Resistências naturais
-    for( let origin of [ 'base', 'current' ] ) Object.oAssign( effectivity.resistances.natural[origin], effectivity.resistances.current );
+    for( let origin of [ 'base', 'current' ] ) Object.oAssignByCopy( effectivity.resistances.natural[origin], effectivity.resistances.current );
   }
 
   /// Para comandantes, ordem da carta em grades
@@ -200,7 +200,7 @@ defineProperties: {
     stats.effectivity = {};
 
     // Atribuição de propriedades de 'content.stats.attributes'
-    Object.oAssign( stats.attributes, m.attributes.call( being ) );
+    Object.oAssignByCopy( stats.attributes, m.attributes.call( being ) );
 
     // Atribuição de propriedades de 'content.stats.combativeness'
     let combativeness = content.stats.combativeness;
@@ -221,7 +221,7 @@ defineProperties: {
     effectivity.resistances = {};
 
     // Atribuição de propriedades de 'content.stats.combativeness.fighting'
-    Object.oAssign( combativeness.fighting, m.fighting.call( being ) );
+    Object.oAssignByCopy( combativeness.fighting, m.fighting.call( being ) );
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers'
     let maneuvers = effectivity.maneuvers;
@@ -236,10 +236,10 @@ defineProperties: {
     maneuvers.natural = {};
 
     // Atribuição de propriedades de 'content.stats.effectivity.conductivity'
-    Object.oAssign( effectivity.conductivity, m.conductivity.call( being ) );
+    Object.oAssignByCopy( effectivity.conductivity, m.conductivity.call( being ) );
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances'
-    Object.oAssign( effectivity.resistances, m.resistances.call( being ) );
+    Object.oAssignByCopy( effectivity.resistances, m.resistances.call( being ) );
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural'
     let naturalManeuvers = maneuvers.natural;

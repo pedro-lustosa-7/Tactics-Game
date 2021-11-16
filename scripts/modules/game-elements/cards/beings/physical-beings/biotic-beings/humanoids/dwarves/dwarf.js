@@ -38,7 +38,7 @@ export const Dwarf = function ( config ) {
     }
 
     /// Definição dos valores originais dos atributos
-    Object.oAssign( attributes.base, attributes.current );
+    Object.oAssignByCopy( attributes.base, attributes.current );
 
     // Combatividade
 

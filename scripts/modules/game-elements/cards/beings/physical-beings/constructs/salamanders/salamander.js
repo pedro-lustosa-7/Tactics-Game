@@ -32,7 +32,7 @@ export const Salamander = function ( config ) {
   //// Estatísticas
   stats: {
     // Definição dos valores originais dos atributos
-    Object.oAssign( attributes.base, attributes.current );
+    Object.oAssignByCopy( attributes.base, attributes.current );
 
     // Ajuste na habilidade de luta
     combativeness.fighting.increase( summoner.content.stats.combativeness.channeling.paths.powth.skill, 'burn' );

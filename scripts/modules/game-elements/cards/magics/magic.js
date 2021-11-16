@@ -47,7 +47,7 @@ export const Magic = function ( config ) {
     if( typeset.duration == 'persistent' && !this.isDynamicPersistence ) currentManaCost.toPersist ||= currentManaCost.toChannel.min;
 
     // Definição das estatísticas originais
-    Object.oAssign( stats.base, stats.current );
+    Object.oAssignByCopy( stats.base, stats.current );
   }
 
   /// Ordem da carta em grades

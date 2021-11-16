@@ -66,7 +66,7 @@ defineProperties: {
     move.isPostponed = false;
 
     /// Vinculatividade
-    Object.oAssign( move, m.attachable.call( move ) );
+    Object.oAssignByCopy( move, m.attachable.call( move ) );
   }
 }
 

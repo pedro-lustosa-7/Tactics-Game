@@ -132,10 +132,10 @@ export const Humanoid = function ( config ) {
     /// De canalizador
     if( combativeness.channeling ) {
       // Habilidades de canalização
-      Object.oAssign( combativeness.channeling, m.channeling.call( this ) );
+      Object.oAssignByCopy( combativeness.channeling, m.channeling.call( this ) );
 
       // Capacidade de canalizar
-      Object.oAssign( this, m.channable.call( this ) );
+      Object.oAssignByCopy( this, m.channable.call( this ) );
     }
   }
 

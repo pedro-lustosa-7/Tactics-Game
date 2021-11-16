@@ -43,7 +43,7 @@ export const Spirit = function ( config ) {
   //// Estatísticas
   stats: {
     // Definição dos valores originais dos atributos
-    Object.oAssign( attributes.base, attributes.current );
+    Object.oAssignByCopy( attributes.base, attributes.current );
 
     // Definição das habilidades de luta
     combativeness.fighting.addAstralBeingWeapons();
