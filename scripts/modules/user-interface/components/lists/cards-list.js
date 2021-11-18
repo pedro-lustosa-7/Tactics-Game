@@ -32,10 +32,10 @@ export const CardsList = function ( config = {} ) {
   buildCards: {
     // Identificadores
     let scopes = commander?.content.stats.command.scopes,
-        scopeRaces = scopes ?
-          Object.keys( scopes.race ).filter( race => scopes.race[ race ].max ) : null,
-        scopeExperienceLevels = scopes ?
-          Object.keys( scopes.experience.level ).filter( level => scopes.experience.level[ level ].max ).map( level => Number( level ) ) : null;
+        scopeRaces = scopes?.creature.max ?
+          Object.keys( scopes.race ).filter( race => scopes.race[ race ].max ) : [],
+        scopeExperienceLevels = scopes?.creature.max ?
+          Object.keys( scopes.experience.level ).filter( level => scopes.experience.level[ level ].max ).map( level => Number( level ) ) : [];
 
     // Identificação do tipo de lista
     switch( type ) {
@@ -237,30 +237,42 @@ defineProperties: {
     // Posiciona as cartas da lista
     cards.arrange = function ( startIndex = 0 ) {
       // Identificadores
-      var marginX = 32;
+      var [ marginX, previousCard ] = [ 32 ];
 
       // Posiciona cartas a partir da do índice inicial
-      for( let i = startIndex, previousCard; i < this.length; i++, previousCard = this[ i - 1 ] ) {
+      for( let i = startIndex; i < this.length; i++ ) {
         // Captura carta atual
         let currentCard = this[ i ];
+
+        // Filtra cartas que não estejam inseridas na lista
+        if( currentCard.parent != component ) continue;
 
         // Posiciona carta atual
         currentCard.x = previousCard ? previousCard.x + previousCard.width + marginX : 0;
 
         // Define visibilidade da carta
         currentCard.visible = currentCard.x + currentCard.width <= component.displayOffset ? true : false;
+
+        // Atualiza carta anterior
+        previousCard = currentCard;
       }
 
       // Posiciona cartas até a do índice inicial
-      for( let i = 0, previousCard = this[ this.length - 1 ]; i < startIndex; i++, previousCard = this[ i - 1 ] || this[ 0 ] ) {
+      for( let i = 0; i < startIndex; i++ ) {
         // Captura carta atual
         let currentCard = this[ i ];
 
+        // Filtra cartas que não estejam inseridas na lista
+        if( currentCard.parent != component ) continue;
+
         // Posiciona carta atual
-        currentCard.x = previousCard.x + previousCard.width + marginX;
+        currentCard.x = previousCard ? previousCard.x + previousCard.width + marginX : 0;
 
         // Define visibilidade da carta
         currentCard.visible = currentCard.x + currentCard.width <= component.displayOffset ? true : false;
+
+        // Atualiza carta anterior
+        previousCard = currentCard;
       }
     }
   }

@@ -229,22 +229,19 @@ defineProperties: {
     /// Seções
     body.sections = {};
 
+    /// Arranjo com filtros ativos
+    body.activeFilters = [];
+
     /// Ativa filtro passado
     body.activateFilter = function ( targetFilter ) {
-      // Não executa função caso filtro não seja ativável
-      if( targetFilter.isUnactivable ) return false;
-
-      // Identificadores
-      var colorFilter = new PIXI.filters.ColorMatrixFilter();
+      // Não executa função caso filtro já esteja ativo ou esteja bloqueado
+      if( targetFilter.isActive || targetFilter.isBlocked ) return false;
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( targetFilter instanceof PIXI.Sprite );
-        m.oAssert( !targetFilter.isActive );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( targetFilter instanceof PIXI.Sprite && 'isActive' in targetFilter );
 
-      // Emite som de ativação do filtro
-      m.assets.audios.soundEffects[ 'click-next' ].play();
+      // Gera filtro de cor de ativação
+      var colorFilter = new PIXI.filters.ColorMatrixFilter();
 
       // Configura filtro de cor
 
@@ -257,33 +254,82 @@ defineProperties: {
       // Adiciona filtro de cor ao filtro
       targetFilter.filters.push( colorFilter );
 
+      // Adiciona filtro ao arranjo de filtros ativos
+      this.activeFilters.push( targetFilter );
+
       // Indica que filtro está ativo
       return targetFilter.isActive = true;
     }
 
     /// Desativa filtro passado
     body.inactivateFilter = function ( targetFilter ) {
-      // Identificadores
-      var activeFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'activeFilter' );
+      // Não executa função caso filtro já esteja inativo ou esteja bloqueado
+      if( !targetFilter.isActive || targetFilter.isBlocked ) return false;
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( targetFilter instanceof PIXI.Sprite );
-        m.oAssert( targetFilter.isActive );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( targetFilter instanceof PIXI.Sprite && 'isActive' in targetFilter );
 
-      // Emite som de desativação do filtro
-      m.assets.audios.soundEffects[ 'click-previous' ].play();
+      // Captura índice do filtro de cor de atividade
+      var activeFilterIndex = this.activeFilters.indexOf( targetFilter ),
+          activeColorFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'activeFilter' );
 
-      // Remove filtro de atividade
-      if( activeFilterIndex != -1 ) targetFilter.filters.splice( activeFilterIndex, 1 );
+      // Remove filtro do arranjo de filtros ativos
+      if( activeFilterIndex != -1 ) this.activeFilters.splice( activeFilterIndex, 1 );
+
+      // Remove filtro de cor de atividade
+      if( activeColorFilterIndex != -1 ) targetFilter.filters.splice( activeColorFilterIndex, 1 ).pop().destroy( { children: true } );
 
       // Indica que filtro está inativo
       return targetFilter.isActive = false;
     }
 
+    /// Bloqueia uso do filtro
+    body.blockFilter = function ( targetFilter ) {
+      // Não executa função caso filtro esteja ativo ou já esteja bloqueado
+      if( targetFilter.isActive || targetFilter.isBlocked ) return false;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetFilter instanceof PIXI.Sprite && 'isActive' in targetFilter );
+
+      // Gera filtro de cor de bloqueio
+      var colorFilter = new PIXI.filters.ColorMatrixFilter();
+
+      // Configura filtro de cor
+
+      /// Nomeação do filtro
+      colorFilter.name = 'blockedFilter';
+
+      /// Aplicação de escala de cinza
+      colorFilter.greyscale( .25 );
+
+      // Adiciona filtro de cor ao filtro
+      targetFilter.filters.push( colorFilter );
+
+      // Indica que filtro está bloqueado
+      return targetFilter.isBlocked = true;
+    }
+
+    /// Desbloqueia uso do filtro
+    body.unblockFilter = function ( targetFilter ) {
+      // Não executa função caso filtro já esteja desbloqueado
+      if( !targetFilter.isBlocked ) return false;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetFilter instanceof PIXI.Sprite && 'isActive' in targetFilter );
+
+      // Captura índice do filtro de cor de bloqueio
+      var blockedColorFilterIndex = targetFilter.filters.findIndex( filter => filter.name == 'blockedFilter' );
+
+      // Remove filtro de cor de bloqueio
+      if( blockedColorFilterIndex != -1 ) targetFilter.filters.splice( blockedColorFilterIndex, 1 ).pop().destroy( { children: true } );
+
+      // Indica que filtro está desbloqueado
+      return targetFilter.isBlocked = false;
+    }
+
     /// Alterna atividade de filtro passado
     body.toggleFilter = function ( targetFilter ) {
+      // Alternação da atividade do filtro
       return targetFilter.isActive ? this.inactivateFilter( targetFilter ) : this.activateFilter( targetFilter );
     }
   }
@@ -326,11 +372,14 @@ function buildFiltersSet( config ) {
     // Nomeia filtro
     filter.name = component;
 
-    // Indica se filtro não é ativável
-    filter.isUnactivable = false;
+    // Indica se filtro está bloqueado
+    filter.isBlocked = false;
 
     // Indica se filtro está ativo
     filter.isActive = false;
+
+    // Cartas afetadas pelo filtro
+    filter.targetCards = [];
 
     // Adiciona texto suspenso ao filtro
     filter.hoverText = m.displayTexts[ hoverTextMethod ]( component, hoverTextConfig ?? { plural: true } );
@@ -348,6 +397,9 @@ function buildFiltersSet( config ) {
 
     /// Para alternar atividade do filtro
     filter.addListener( 'click', this.sections.body.toggleFilter.bind( this.sections.body, filter ) );
+
+    /// Para emissão de som ao clicar em filtro
+    filter.addListener( 'click', () => playFilterClickSound( filter ) );
 
     /// Para exibição de texto suspenso
     filter.addListener( 'mouseover', m.app.showHoverText );
@@ -395,4 +447,19 @@ function buildSeparator( filtersContainer ) {
 
   // Retorna contedor do filtro
   return filtersContainer;
+}
+
+/// Emite som ao clicar em filtro
+function playFilterClickSound( targetFilter ) {
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( targetFilter instanceof PIXI.Sprite && 'isActive' in targetFilter );
+
+  // Caso filtro esteja bloqueado, emite som de bloqueio
+  if( targetFilter.isBlocked ) return m.assets.audios.soundEffects[ 'click-deny' ].play();
+
+  // Caso filtro esteja ativo, emite som de ativação
+  if( targetFilter.isActive ) return m.assets.audios.soundEffects[ 'click-next' ].play();
+
+  // Do contrário, emite som de inativação
+  return m.assets.audios.soundEffects[ 'click-previous' ].play();
 }

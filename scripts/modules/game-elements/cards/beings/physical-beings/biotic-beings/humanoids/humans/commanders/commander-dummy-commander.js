@@ -17,8 +17,8 @@ export const CommanderDummyCommander = function ( config ) {
 
     // De comandante
 
-    /// Raças
-    command.setScope( 'creature', {
+    /// Equipamentos
+    command.setScope( 'equipment', {
       max: 0
     } );
 
@@ -33,8 +33,7 @@ export const CommanderDummyCommander = function ( config ) {
     /// Níveis de experiência
     command.setScope( 'experience.level', {
       2: { max: 0 },
-      3: { max: 0 },
-      4: { max: 0 }
+      3: { max: 0 }
     } );
   }
 };

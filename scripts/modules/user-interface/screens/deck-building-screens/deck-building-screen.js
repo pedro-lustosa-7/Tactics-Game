@@ -112,6 +112,51 @@ defineProperties: {
     /// Menu de escolha da barra ativa dos filtros de cartas
     cardFilters.menu = new PIXI.Container();
 
+    /// Alterna aplicação de um filtro de cartas a sua lista
+    cardFilters.toggle = function ( targetSection, targetFilter ) {
+      // Não executa função caso filtro esteja bloqueado
+      if( targetFilter.isBlocked ) return false;
+
+      // Alternação da aplicação do filtro
+      return targetFilter.isActive ? cardFilters.apply( targetSection, targetFilter ) : cardFilters.remove( targetSection, targetFilter );
+    }
+
+    /// Aplica um filtro de cartas a sua lista
+    cardFilters.apply = function ( targetSection, targetFilter ) {
+      // Identificadores
+      var targetList = deckBuildingScreen.cardLists.sections[ targetSection ],
+          targetCards = targetFilter.targetCards;
+
+      // Remove da lista alvo cartas afetadas
+      for( let card of targetCards ) targetList.removeChild( card );
+
+      // Reposiciona cartas
+      return targetList.cards.arrange();
+    }
+
+    /// Remove um filtro de cartas de sua lista
+    cardFilters.remove = function ( targetSection, targetFilter ) {
+      // Identificadores
+      var targetList = deckBuildingScreen.cardLists.sections[ targetSection ],
+          targetCards = targetFilter.targetCards,
+          activeFilters = deckBuildingScreen.cardFilters.bars[ targetSection ].sections.body.activeFilters;
+
+      // Itera por filtros ainda ativos
+      for( let filter of activeFilters ) {
+        // Caso a seção alvo não seja a de comando, filtra filtros do mesmo conjunto de filtros
+        if( targetSection != 'command' && filter.parent == targetFilter.parent ) continue;
+
+        // Filtra cartas afetadas pela inativação do filtro alvo mas ainda filtradas por filtros ativos
+        targetCards = targetCards.filter( card => !filter.targetCards.includes( card ) );
+      }
+
+      // Adiciona à lista alvo cartas afetadas
+      for( let card of targetCards ) targetList.addChild( card );
+
+      // Reposiciona cartas
+      return targetList.cards.arrange();
+    }
+
     // Propriedades de 'cardFilters.bars'
     let cardFiltersBars = cardFilters.bars;
 
@@ -218,26 +263,42 @@ defineProperties: {
     listsNavigation.toPrevious = function () {
       // Identificadores
       var targetList = Object.values( cardLists.sections ).find( list => list?.visible ),
-          targetIndex = targetList.cards.findIndex( card => !card.x ) - 1;
+          currentCardIndex = targetList.cards.findIndex( card => !card.x && card.parent == targetList ),
+          targetCardIndex = currentCardIndex;
 
-      // Ajusta índice, para caso a primeira carta da lista seja a atualmente na primeira posição
-      if( targetIndex == -1 ) targetIndex = targetList.cards.length - 1;
+      // Encerra função caso não tenha sido encontrada uma carta inserida em sua lista
+      if( currentCardIndex == -1 ) return false;
+
+      // Identifica primeira carta antes da atual e que está na lista
+      do {
+        // Atualiza índice alvo, e o ajusta caso esteja fora do escopo do arranjo
+        if( --targetCardIndex == -1 ) targetCardIndex = targetList.cards.length - 1;
+      }
+      while( targetList.cards[ targetCardIndex ].parent != targetList );
 
       // Reposiciona cartas da lista alvo
-      return targetList.cards.arrange( targetIndex );
+      return targetList.cards.arrange( targetCardIndex );
     }
 
     /// Navega para cartas posteriores da lista visível
     listsNavigation.toNext = function () {
       // Identificadores
       var targetList = Object.values( cardLists.sections ).find( list => list?.visible ),
-          targetIndex = targetList.cards.findIndex( card => !card.x ) + 1;
+          currentCardIndex = targetList.cards.findIndex( card => !card.x && card.parent == targetList ),
+          targetCardIndex = currentCardIndex;
 
-      // Ajusta índice, para caso a última carta da lista seja a atualmente na primeira posição
-      if( targetIndex == targetList.cards.length ) targetIndex = 0;
+      // Encerra função caso não tenha sido encontrada uma carta inserida em sua lista
+      if( currentCardIndex == -1 ) return false;
+
+      // Identifica primeira carta depois da atual e que está na lista
+      do {
+        // Atualiza índice alvo, e o ajusta caso esteja fora do escopo do arranjo
+        if( ++targetCardIndex == targetList.cards.length ) targetCardIndex = 0;
+      }
+      while( targetList.cards[ targetCardIndex ].parent != targetList );
 
       // Reposiciona cartas da lista alvo
-      return targetList.cards.arrange( targetIndex );
+      return targetList.cards.arrange( targetCardIndex );
     }
 
     // Propriedades de 'infoContainer'
@@ -363,7 +424,25 @@ function setupScreenEntering() {
 
       // Posiciona barra na tela
       filterBar.position.set( 0, 0 );
+
+      // Itera por seções de filtros da barra alvo
+      for( let section in filterBar.sections.body.sections ) {
+        // Identificadores
+        let filtersSection = filterBar.sections.body.sections[ section ];
+
+        // Itera por filtros da barra alvo
+        for( let filter of filtersSection.children ) {
+          // Filtra objetos que não sejam filtros
+          if( !( 'isActive' in filter ) ) continue;
+
+          // Adiciona evento para alternação da aplicação do filtro a sua lista
+          filter.addListener( 'click', cardFilters.toggle.bind( cardFilters, barName, filter ) );
+        }
+      }
     }
+
+    // Configura barra de filtros inicial
+    configCardFilters.call( this, 'command' );
 
     // Revela barra de filtros inicial
     cardFilters.bars.command.visible = true;
@@ -487,7 +566,7 @@ function setupScreenEntering() {
   }
 
   // Configurações da lista de cartas
-  configcardLists: {
+  configCardLists: {
     // Identificadores
     let listSections = cardLists.sections,
         { previousArrow, nextArrow } = cardLists.navigation;
@@ -702,69 +781,44 @@ function buildCardLists( targetCommander ) {
     // Posicionamento
     setListPosition.call( this, listType );
 
-    // Define atividade dos filtros
-    setFiltersActivity.call( this, listType );
+    // Configura filtros de cartas
+    configCardFilters.call( this, listType );
   }
 }
 
-/// Define atividade dos filtros
-function setFiltersActivity( sectionType ) {
+/// Configura filtros de cartas
+function configCardFilters( sectionType ) {
   // Identificadores
-  var [ filtersBody, listCards ] = [ this.cardFilters.bars[ sectionType ].sections.body, this.cardLists.sections[ sectionType ].cards ];
-
-  // Não executa função caso não haja cartas na lista alvo
-  if( !listCards.length ) return false;
+  var [ filtersBody, listCards ] = [ this.cardFilters.bars[ sectionType ].sections.body, this.cardLists.sections[ sectionType ].cards ],
+      propertyPathStart = sectionType == 'command' ? [ 'content', 'stats', 'command', 'scopes' ] : [ 'content', 'typeset' ],
+      getTargetCards = sectionType == 'command' ?
+        ( path, name ) => listCards.filter( card => path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card )[ name ].max ) :
+        ( path, name ) => listCards.filter( card => path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card ) == name )
 
   // Itera por seções no corpo da barra de filtros alvo
   for( let section in filtersBody.sections ) {
     // Identificadores
     let filtersSection = filtersBody.sections[ section ],
-        propertyPath = [ 'content', 'typeset' ].concat( section in listCards[ 0 ].content.typeset ?
+        propertyPath = propertyPathStart.concat( section.search( /[A-Z]/ ) == -1 ?
           Array.of( section ) : section.replace( /[A-Z].*/g, '.' ).concat( section.slice( section.search( /[A-Z]/ ) ).toLowerCase() ).split( '.' )
-        ),
-        cardProperties = listCards.map( card => propertyPath.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card ) );
+        );
 
     // Itera por filtros da seção de filtros
     for( let filter of filtersSection.children ) {
-      // Filtra objetos que não sejam ativáveis
+      // Filtra objetos que não sejam filtros
       if( !( 'isActive' in filter ) ) continue;
 
       // Trata nome do filtro
       let filterName = filter.name == 'null' ? null : filter.name;
 
-      // Redefine filtro alvo
+      // Desativa filtro
+      filtersBody.inactivateFilter( filter );
 
-      /// Atividade
-      filter.isActive = false;
+      // Salva cartas afetadas pelo filtro
+      filter.targetCards = getTargetCards( propertyPath, filterName );
 
-      /// Filtros gráficos
-      while( filter.filters.length ) filter.filters.pop().destroy( { children: true } );
-
-      // Para caso filtro seja ativável
-      if( cardProperties.some( property => property == filterName ) ) {
-        // Ativa modo de botão do cursor do mouse
-        filter.buttonMode = true;
-
-        // Indica que filtro é ativável
-        filter.isUnactivable = false;
-      }
-      // Para caso filtro não seja ativável
-      else {
-        // Desativa modo de botão do cursor do mouse
-        filter.buttonMode = false;
-
-        // Indica que filtro não é ativável
-        filter.isUnactivable = true;
-
-        // Gera filtro de cor de inatividade
-        let colorFilter = new PIXI.filters.ColorMatrixFilter();
-
-        // Aplica escala de cinza ao filtro de cor
-        colorFilter.greyscale( .25 );
-
-        // Adiciona filtro de cor ao filtro
-        filter.filters.push( colorFilter );
-      }
+      // Controla bloqueio do filtro
+      filter.targetCards.length ? filtersBody.unblockFilter( filter ) : filtersBody.blockFilter( filter );
     }
   }
 }

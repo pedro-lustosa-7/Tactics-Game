@@ -59,11 +59,6 @@ export const CommanderDofro = function ( config ) {
       4: { max: 3 }
     } );
 
-    /// Junções
-    command.setScope( 'joins', {
-      'race': { min: 2 }
-    } );
-
     // De lutador
 
     /// Habilidades
