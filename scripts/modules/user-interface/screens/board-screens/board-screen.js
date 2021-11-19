@@ -336,12 +336,12 @@ function changeFrameInfoComponent( event ) {
   // Identificadores
   var targetFrameContent = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ].content,
       targetComponent =
-        event.shiftKey && event.ctrlKey ? targetFrameContent.card?.info.cardCommand :
-        event.shiftKey                  ? targetFrameContent.card?.info.cardStats :
-        event.ctrlKey                   ? targetFrameContent.card?.info.cardEffects : null;
+        event.shiftKey && event.ctrlKey ? targetFrameContent.body?.info.cardCommand :
+        event.shiftKey                  ? targetFrameContent.body?.info.cardStats :
+        event.ctrlKey                   ? targetFrameContent.body?.info.cardEffects : null;
 
   // Alteração do componente visível na área de informações
-  if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
+  if( targetComponent ) targetFrameContent.toggleVisibleCardComponent( targetComponent );
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
@@ -550,7 +550,7 @@ function toggleCardSections( event ) {
         }
         break;
       case 'frame':
-        for( let frame of m.GameScreen.current.frames ) frame.content.card?.body.updateSectionsVisibility( scope );
+        for( let frame of m.GameScreen.current.frames ) frame.content.body?.body.updateSectionsVisibility( scope );
     }
   }
 

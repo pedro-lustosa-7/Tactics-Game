@@ -17,11 +17,6 @@ export const CommanderDummyCommander = function ( config ) {
 
     // De comandante
 
-    /// Criaturas
-    command.setScope( 'creature', {
-      max: 0
-    } );
-
     /// Tipos de raça
     command.setScope( 'race', {
       orc: { max: 0 },

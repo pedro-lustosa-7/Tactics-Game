@@ -4,7 +4,7 @@ import * as m from '../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameFrame = function ( config ) {
+export const GameFrame = function ( config = {} ) {
   // Iniciação de propriedades
   GameFrame.init( this );
 
@@ -173,51 +173,58 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = frame.content;
 
-    /// Carta exibida pela moldura
-    content.card = null;
+    /// Corpo do conteúdo exibido pela moldura
+    content.body = null;
 
-    /// Prepara moldura para exibir o conteúdo de uma nova carta
-    content.init = function ( card ) {
+    /// Identifica tipo do conteúdo na moldura
+    content.type = '';
+
+    /// Prepara moldura para exibir um conteúdo
+    content.init = function ( targetContent ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
+      if( m.app.isInDevelopment ) m.oAssert( targetContent instanceof PIXI.Container );
 
-      // Remoção da carta atualmente exibida, se aplicável
-      if( this.card ) {
-        // Encerra função caso carta alvo já seja a exibida na moldura
-        if( this.card.source == card ) return false;
+      // Para caso já exista um conteúdo sendo exibido pela moldura
+      if( this.body ) {
+        // Encerra função caso conteúdo alvo já seja o exibido na moldura
+        if( this.body.source == targetContent ) return false;
 
-        // Captura texto suspenso exibido pelo conteúdo atual na moldura
-        let hoverText = m.GameScreen.current.children.find(
-          child => [ `${ frame.name }-cardHeading-hover-text`, `${ frame.name }-bodyComponent-hover-text` ].includes( child.name )
-        );
-
-        // Remove texto suspenso de moldura, caso exista
-        if( hoverText ) m.app.removeHoverText( hoverText );
-
-        // Remove carta da moldura
-        frame.removeChild( this.card );
-
-        // Remove eventos de atualização de dados da carta
-        for( let scopeName of [ 'cardContentEnd', 'cardAttachabilityEnd', 'cardUseEnd' ] )
-          m.events[ scopeName ].any.remove( this.card.source, frame.content.update, { context: frame.content } );
-
-        // Destrói carta
-        this.card.destroy( { children: true } );
-
-        // Remove relação entre carta e conteúdo da moldura
-        this.card = null;
+        // Remove conteúdo atualmente exibido
+        this.clear();
       }
 
-      // Configurações da carta a ser exibida
+      // Configurações do conteúdo a ser exibido
 
-      /// Declaração
-      var displayCard = this.card = new PIXI.Container();
+      /// Para caso seja uma carta
+      if( targetContent instanceof m.Card ) return this.initCard( targetContent );
+
+      /// Para caso seja um conteúdo genérico
+
+      //// Inseri conteúdo na moldura, e o captura
+      this.body = frame.addChild( targetContent );
+
+      //// Define tipo do conteúdo
+      this.type = 'misc';
+    }
+
+    /// Prepara moldura para exibir o conteúdo de uma carta
+    content.initCard = function ( targetCard ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetCard instanceof m.Card );
+
+      // Geração do contedor da carta
+      var displayCard = this.body = new PIXI.Container();
+
+      // Definição do tipo de conteúdo
+      this.type = 'card';
+
+      // Configurações do contedor da carta
 
       /// Atributos de componentes
-      [ displayCard.source, displayCard.body, displayCard.info ] = [ card, card.body.build.call( {}, true ), new PIXI.Container() ];
+      [ displayCard.source, displayCard.body, displayCard.info ] = [ targetCard, targetCard.body.build.call( {}, true ), new PIXI.Container() ];
 
-      /// Controle da visibilidade das seções da carta
-      displayCard.body.updateSectionsVisibility = card.body.updateSectionsVisibility;
+      /// Controle de visibilidade das seções da carta
+      displayCard.body.updateSectionsVisibility = targetCard.body.updateSectionsVisibility;
 
       /// Arranjo a conter componentes no corpo da área de informações
       displayCard.info.bodyComponents = [];
@@ -253,7 +260,7 @@ defineProperties: {
 
       //// Adiciona eventos de atualização de dados da carta
       for( let scopeName of [ 'cardContentEnd', 'cardAttachabilityEnd', 'cardUseEnd' ] )
-        m.events[ scopeName ].any.add( displayCard.source, frame.content.update, { context: frame.content } );
+        m.events[ scopeName ].any.add( displayCard.source, this.updateCard, { context: this } );
 
       /// Inserção de elementos
 
@@ -270,14 +277,17 @@ defineProperties: {
       [ displayCard.x, displayCard.info.x ] = [ frame.width * .015, displayCard.body.front.width + 10 ];
 
       // Monta conteúdo da carta a ser exibida
-      return this.build();
+      return this.buildCard();
     }
 
-    /// Monta conteúdo da moldura
-    content.build = function ( isUpdate = false, updateTarget = null ) {
+    /// Monta conteúdo da carta a ser exibida
+    content.buildCard = function ( isUpdate = false, updateTarget = null ) {
       // Identificadores
-      var [ displayCard, sourceCard ] = [ this.card, this.card.source ],
+      var [ displayCard, sourceCard ] = [ this.body, this.body?.source ],
           isFieldFrame = frame.type == 'fieldFrame';
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.type == 'card' );
 
       // Para montagens após primeira
       if( isUpdate ) {
@@ -531,7 +541,7 @@ defineProperties: {
           titleIcon.interactive = true;
 
           /// Nome do texto suspenso
-          titleIcon.hoverTextName = `${ frame.name }-cardHeading-hover-text`;
+          titleIcon.hoverTextName = `${ frame.name }-contentHeading-hover-text`;
 
           /// Tamanho da fonte do texto suspenso
           titleIcon.hoverTextFontSize = -12;
@@ -576,12 +586,12 @@ defineProperties: {
           option.hoverText = m.displayTexts.getCardComponent( component.name.slice( 'card'.length ).toLowerCase() );
 
           // Define nome para o texto suspenso
-          option.hoverTextName = `${ frame.name }-cardHeading-hover-text`;
+          option.hoverTextName = `${ frame.name }-contentHeading-hover-text`;
 
           // Adição de eventos
 
           /// Para exibição do componente da opção
-          option.addListener( 'click', frame.content.changeVisibleComponent.bind( frame.content, component ) );
+          option.addListener( 'click', frame.content.changeVisibleCardComponent.bind( frame.content, component ) );
 
           /// Para exibição de texto suspenso do ícone
           option.addListener( 'mouseover', m.app.showHoverText );
@@ -2339,12 +2349,12 @@ defineProperties: {
       }
     }
 
-    /// Atualiza conteúdo da moldura
-    content.update = function ( eventData ) {
+    /// Atualiza conteúdo de carta na moldura
+    content.updateCard = function ( eventData ) {
       // Identificadores
-      var sourceCard = this.card.source,
+      var sourceCard = this.body.source,
           [ sourceTypeset, sourceStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
-          cardInfo = this.card.info,
+          cardInfo = this.body.info,
           [ cardData, cardStats ] = [ cardInfo.cardData, cardInfo.cardStats ],
           { eventTarget, eventCategory, eventType } = eventData;
 
@@ -2403,7 +2413,7 @@ defineProperties: {
       // Para manobras
       else if( eventType == 'maneuver' ) {
         // Remonta seção de efetividade
-        this.build( true, sourceCard.isToken ? cardData.sections.effectivity : cardStats.sections.effectivity );
+        this.buildCard( true, sourceCard.isToken ? cardData.sections.effectivity : cardStats.sections.effectivity );
 
         // Atualiza mãos disponíveis, se aplicável
         if( sourceCard.hands ) cardData.sections.hands.text.text = sourceCard.hands.available.toString();
@@ -2412,7 +2422,7 @@ defineProperties: {
       // Para resistências
       else if( eventType == 'resistance' && eventData.resistance == 'any' ) {
         // Remonta seção de resistências
-        this.build( true, sourceCard.isToken ? cardData.sections.resistances : cardStats.sections.resistances );
+        this.buildCard( true, sourceCard.isToken ? cardData.sections.resistances : cardStats.sections.resistances );
       }
 
       // Para equipamentos vinculados
@@ -2455,32 +2465,65 @@ defineProperties: {
       // Para vinculados
       else if( eventType.startsWith( 'attachment-' ) ) {
         // Remonta seção de vinculados
-        this.build( true, cardData.sections.attachments );
+        this.buildCard( true, cardData.sections.attachments );
       }
 
       // Para eventos de uso de trajes ou apetrechos
       else if( eventCategory == 'card-use' && [ m.Garment, m.Implement ].some( constructor => eventData.useTarget instanceof constructor ) ) {
         // Remonta seção de efetividade, se aplicável
-        if( sourceCard instanceof m.Being ) this.build( true, sourceCard.isToken ? cardData.sections.effectivity : cardStats.sections.effectivity );
+        if( sourceCard instanceof m.Being ) this.buildCard( true, sourceCard.isToken ? cardData.sections.effectivity : cardStats.sections.effectivity );
       }
 
       // Retorna conteúdo da moldura
       return this;
     }
 
-    /// Muda componente visível na área de informações da moldura para o passado no argumento
-    content.changeVisibleComponent = function ( newComponent ) {
+    /// Limpa conteúdo da moldura
+    content.clear = function () {
+      // Não executa função caso moldura não esteja exibindo um conteúdo
+      if( !this.body ) return false;
+
+      // Captura texto suspenso exibido pelo conteúdo atual na moldura
+      let hoverText = m.GameScreen.current.children.find(
+        child => [ `${ frame.name }-contentHeading-hover-text`, `${ frame.name }-bodyComponent-hover-text` ].includes( child.name )
+      );
+
+      // Remove texto suspenso de moldura, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
+
+      // Remove conteúdo da moldura
+      frame.removeChild( this.body );
+
+      // Para caso tipo de conteúdo seja uma carta
+      if( this.type == 'card' ) {
+        // Remove eventos de atualização de dados da carta
+        for( let scopeName of [ 'cardContentEnd', 'cardAttachabilityEnd', 'cardUseEnd' ] )
+          m.events[ scopeName ].any.remove( this.body.source, this.updateCard, { context: this } );
+      }
+
+      // Destrói conteúdo
+      this.body.destroy( { children: true } );
+
+      // Encerra relação entre conteúdo removido e moldura
+      this.body = null;
+
+      // Remove informação sobre tipo de conteúdo da moldura
+      this.type = '';
+    }
+
+    /// Muda componente visível na área de informações de cartas para o passado no argumento
+    content.changeVisibleCardComponent = function ( newComponent ) {
       // Apenas executa função se em moldura existir uma carta
-      if( !this.card ) return false;
+      if( this.type != 'card' ) return false;
 
       // Identificadores
-      var componentsMenuOptions = this.card.info.cardHeading.sections.componentsMenu.options;
+      var componentsMenuOptions = this.body.info.cardHeading.sections.componentsMenu.options;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.card.info.bodyComponents.includes( newComponent ) );
+      if( m.app.isInDevelopment ) m.oAssert( this.body.info.bodyComponents.includes( newComponent ) );
 
       // Oculta componente atualmente visível na área de informações
-      this.hideVisibleComponent();
+      this.hideVisibleCardComponent();
 
       // Troca ícone de botão do componente no cabeçalho da área de informações
       componentsMenuOptions[ newComponent.name ].texture = PIXI.utils.TextureCache[ m.assets.images.icons.buttons.roundRed ];
@@ -2492,14 +2535,14 @@ defineProperties: {
       return newComponent;
     }
 
-    /// Oculta componente atualmente visível na área de informações
-    content.hideVisibleComponent = function () {
+    /// Oculta componente atualmente visível na área de informações de cartas
+    content.hideVisibleCardComponent = function () {
       // Apenas executa função se em moldura existir uma carta
-      if( !this.card ) return false;
+      if( this.type != 'card' ) return false;
 
       // Identificadores
-      var visibleComponent = this.card.info.bodyComponents.find( component => component.visible ),
-          componentsMenuOptions = this.card.info.cardHeading.sections.componentsMenu.options,
+      var visibleComponent = this.body.info.bodyComponents.find( component => component.visible ),
+          componentsMenuOptions = this.body.info.cardHeading.sections.componentsMenu.options,
           hoverText = m.GameScreen.current.children.find( child => child.name == `${ frame.name }-bodyComponent-hover-text` );
 
       // Encerra função caso não haja um componente visível
@@ -2518,42 +2561,45 @@ defineProperties: {
       return visibleComponent;
     }
 
-    /// Alterna conteúdo visível na área de informações entre componente passado e o primeiro do corpo da área de informações
-    content.toggleVisibleComponent = function ( component ) {
+    /// Alterna conteúdo visível na área de informações de cartas entre componente passado e o primeiro do corpo da área de informações
+    content.toggleVisibleCardComponent = function ( component ) {
       // Apenas executa função se em moldura existir uma carta
-      if( !this.card ) return false;
+      if( this.type != 'card' ) return false;
 
       // Identificadores
-      var visibleComponent = this.card.info.bodyComponents.find( component => component.visible ),
-          firstComponent = this.card.info.bodyComponents[0];
+      var visibleComponent = this.body.info.bodyComponents.find( component => component.visible ),
+          firstComponent = this.body.info.bodyComponents[0];
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( component != firstComponent );
-        m.oAssert( this.card.info.bodyComponents.includes( component ) );
+        m.oAssert( this.body.info.bodyComponents.includes( component ) );
       }
 
       // Encerra função caso componente alvo não contenha nenhuma seção
       if( !Object.keys( component.sections ).length ) return false;
 
       // Determina qual componente será o novo a estar visível, e o revela
-      return this.changeVisibleComponent( component == visibleComponent ? firstComponent : component );
+      return this.changeVisibleCardComponent( component == visibleComponent ? firstComponent : component );
     }
 
-    /// Altera conteúdo visível na área de informações para o da temática da carta durante tempo em que ponteiro do mouse pairar na imagem da carta
+    /// Altera conteúdo visível na área de informações de cartas para o de sua temática durante tempo em que ponteiro do mouse pairar em sua imagem
     content.toggleCardFlavor = function() {
+      // Apenas executa função se em moldura existir uma carta
+      if( this.type != 'card' ) return false;
+
       // Identificadores
-      var visibleComponent = this.card.info.bodyComponents.find( component => component.visible ),
-          cardFlavor = this.card.info.cardFlavor;
+      var visibleComponent = this.body.info.bodyComponents.find( component => component.visible ),
+          cardFlavor = this.body.info.cardFlavor;
 
       // Não executa função caso temática da carta já esteja visível
       if( cardFlavor == visibleComponent ) return;
 
       // Adiciona evento para restaurar visibilidade de componente atualmente visível na área de informações
-      this.card.body.front.once( 'mouseout', resetVisibleComponent );
+      this.body.body.front.once( 'mouseout', resetVisibleComponent );
 
       // Troca visibilidade entre a temática da carta e o componente atualmente visível
-      return this.changeVisibleComponent( cardFlavor );
+      return this.changeVisibleCardComponent( cardFlavor );
 
       // Restaura visibilidade do componente originalmente visível no corpo da área de informações
       function resetVisibleComponent() {
@@ -2561,7 +2607,7 @@ defineProperties: {
         if( !cardFlavor.visible ) return;
 
         // Restauração da visibilidade
-        return frame.content.changeVisibleComponent( visibleComponent );
+        return frame.content.changeVisibleCardComponent( visibleComponent );
       }
     }
   }
@@ -2602,6 +2648,9 @@ defineProperties: {
     var screenFrames = m.GameScreen.current.frames,
         focusedFrame = screenFrames.find( frame => frame.isInFocus );
 
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( this instanceof m.Card );
+
     // Se aplicável, delega exibição da carta para moldura em foco
     if( focusedFrame ) return focusedFrame.content.init( this );
 
@@ -2624,19 +2673,20 @@ defineProperties: {
       case 'deck-building-screen': {
         // Identificadores
         let infoContainer = m.GameScreen.current.infoContainer,
-            { sections, nextDisplayFrame: currentDisplayFrame } = infoContainer;
+            { sections, nextDisplayFrame: targetDisplayFrame } = infoContainer;
 
-        // Encerra função caso moldura alvo já esteja exibindo a carta alvo
-        if( currentDisplayFrame.content.card?.source == this ) return false;
+        // Encerra função caso carta alvo já esteja sendo exibida por alguma moldura
+        for( let frame of [ 'leftFrame', 'rightFrame' ] )
+          if( sections[ frame ]?.content.body?.source == this ) return false;
 
-        // Define próxima moldura a exibir o conteúdo de cartas
-        infoContainer.nextDisplayFrame = !sections.rightFrame || currentDisplayFrame == sections.rightFrame ? sections.leftFrame : sections.rightFrame;
+        // Define próxima moldura a exibir o conteúdo de uma carta
+        infoContainer.nextDisplayFrame = !sections.rightFrame || targetDisplayFrame == sections.rightFrame ? sections.leftFrame : sections.rightFrame;
 
         // Delega exibição de carta para a moldura alvo
-        return currentDisplayFrame.content.init( this );
+        return targetDisplayFrame.content.init( this );
       }
       default:
-        return false;
+        return;
     }
   }
 }

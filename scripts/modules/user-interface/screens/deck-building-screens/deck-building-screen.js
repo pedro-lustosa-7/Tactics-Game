@@ -34,7 +34,7 @@ export const DeckBuildingScreen = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Modo de layout padrão da tela
-  DeckBuildingScreen.layoutMode = screen.availWidth >= m.GameFrame.sizes.fieldFrame.width * 3 ? 1 : 2;
+  DeckBuildingScreen.layoutMode = 1;
 
   // Iniciação de propriedades
   DeckBuildingScreen.init = function ( deckBuildingScreen ) {
@@ -363,22 +363,7 @@ defineProperties: {
 
     // Identifica novo modo de layout
     switch( layoutMode ) {
-      case 1:
-        // Cria moldura direita
-        infoContainer.addChild( infoSections.rightFrame = new m.GameFrame( {
-          name: 'frame-3', type: 'fieldFrame', x: infoSections.middleFrame.x + infoSections.middleFrame.width
-        } ) );
-
-        // Caso moldura esquerda já esteja com conteúdo, define próxima moldura a exibir conteúdo de cartas como a direita
-        if( infoSections.leftFrame.content.card ) infoContainer.nextDisplayFrame = infoSections.rightFrame;
-
-        // Atualiza bordas da moldura do meio
-        infoSections.middleFrame.borders = 'top-bottom';
-
-        // Ajusta componentes do contedor de informações
-        infoContainer.fitComponents();
-        break;
-      case 2: {
+      case 1: {
         // Identificadores
         let focusedFrame = m.GameScreen.current.frames.find( frame => frame.isInFocus );
 
@@ -400,8 +385,38 @@ defineProperties: {
         // Atualiza bordas da moldura do meio
         infoSections.middleFrame.borders = 'top-bottom-right';
 
+        // Limpa conteúdo da moldura do meio
+        infoSections.middleFrame.content.clear();
+
         // Ajusta componentes do contedor de informações
         infoContainer.fitComponents();
+
+        // Remonta conteúdo atual da moldura do meio
+        buildCommandContent.call( m.GameScreen.current );
+
+        // Encerra operação
+        break;
+      }
+      case 2: {
+        // Cria moldura direita
+        infoContainer.addChild( infoSections.rightFrame = new m.GameFrame( {
+          name: 'frame-3', type: 'fieldFrame', x: infoSections.middleFrame.x + infoSections.middleFrame.width
+        } ) );
+
+        // Caso moldura esquerda já esteja com conteúdo, define próxima moldura a exibir conteúdo de cartas como a direita
+        if( infoSections.leftFrame.content.body ) infoContainer.nextDisplayFrame = infoSections.rightFrame;
+
+        // Atualiza bordas da moldura do meio
+        infoSections.middleFrame.borders = 'top-bottom';
+
+        // Limpa conteúdo da moldura do meio
+        infoSections.middleFrame.content.clear();
+
+        // Ajusta componentes do contedor de informações
+        infoContainer.fitComponents();
+
+        // Remonta conteúdo atual da moldura do meio
+        buildCommandContent.call( m.GameScreen.current );
       }
     }
 
@@ -542,7 +557,7 @@ function setupScreenEntering() {
     // Identificadores
     let sections = infoContainer.sections,
         { leftFrame, middleFrame, rightFrame } = sections,
-        middleFrameBorders = 'top-bottom' + ( DeckBuildingScreen.layoutMode == 1 ? '' : '-right' );
+        middleFrameBorders = 'top-bottom' + ( DeckBuildingScreen.layoutMode == 1 ? '-right' : '' );
 
     // Geração das molduras
 
@@ -557,22 +572,17 @@ function setupScreenEntering() {
     } ) );
 
     /// Direita
-    if( DeckBuildingScreen.layoutMode == 1 ) rightFrame = infoContainer.addChild( sections.rightFrame = new m.GameFrame( {
+    if( DeckBuildingScreen.layoutMode == 2 ) rightFrame = infoContainer.addChild( sections.rightFrame = new m.GameFrame( {
       name: 'frame-3', type: 'fieldFrame', x: sections.middleFrame.x + sections.middleFrame.width
     } ) );
 
     // Ajusta componentes do contedor de informações
     infoContainer.fitComponents();
 
-    // Inserções
+    // Na moldura central, monta conteúdo sobre seção de comando
+    buildCommandContent.call( this );
 
-    /// De título sobre escolha do comandante na moldura central
-    buildCommanderCaption( middleFrame );
-
-    /// De botão de voltar na moldura central
-    buildBackButton( middleFrame, () => m.GameScreen.change( new m.OpeningScreen() ) );
-
-    /// Do contedor de informações na tela
+    // Inseri contedor de informações na tela
     this.addChild( infoContainer );
 
     // Posicionamento do contedor de informações
@@ -670,10 +680,9 @@ function setupScreenEntering() {
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
 
-  // Depuração
-  window.deckBuildingScreen = this;
-  window.cardFilters = this.cardFilters;
-  window.cardLists = this.cardLists;
+  // Variáveis globais, para depuração
+  if( m.app.isInDevelopment )
+    [ window.deckBuildingScreen, window.cardFilters, window.cardLists, window.infoContainer ] = [ this, this.cardFilters, this.cardLists, this.infoContainer ];
 }
 
 /// Configura saída da tela
@@ -706,76 +715,6 @@ function hideFilterMenuOnBlur() {
 
   // Oculta menu
   this.menu.visible = false;
-}
-
-/// Monta título sobre escolha de comandante
-function buildCommanderCaption( targetFrame ) {
-  // Identificadores
-  var caption = targetFrame.caption = targetFrame.addChild( new PIXI.Container() );
-
-  // Geração do título
-  caption.heading = caption.addChild( new PIXI.BitmapText(
-    'Escolhe o Comandante', { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
-  ) );
-
-  // Geração do subtítulo
-  caption.subheading = caption.addChild( new PIXI.BitmapText(
-    'com um duplo clique', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
-  ) );
-
-  // Posicionamento horizontal dos componentes do título
-  for( let headingType of [ 'heading', 'subheading' ] ) caption[ headingType ].x = caption.width * .5 - caption[ headingType ].width * .5;
-
-  /// Posicionamento vertical do subtítulo
-  caption.subheading.y = caption.heading.y + caption.heading.height;
-
-  // Posicionamento do título
-  caption.position.set( targetFrame.width * .5 - caption.width * .5, 24 );
-
-  // Retorna título
-  return caption;
-}
-
-/// Monta botão de voltar
-function buildBackButton( targetFrame, action ) {
-  // Identificadores
-  var button = targetFrame.button = targetFrame.addChild( new PIXI.Graphics() );
-
-  // Geração do texto
-  button.bitmap = button.addChild( new PIXI.BitmapText(
-    'Voltar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 }
-  ) );
-
-  // Renderização do botão
-
-  /// Preenchimento
-  button.beginFill( m.data.colors.darkRed );
-
-  /// Confecção
-  button.drawRoundedRect( 0, 0, button.width + 60, button.height + 4, 25 );
-
-  /// Finalização
-  button.endFill();
-
-  // Posicionamento do texto
-  button.bitmap.position.set( button.width * .5 - button.bitmap.width * .5, button.height * .5 - button.bitmap.height * .5 );
-
-  // Posicionamento do botão
-  button.position.set( targetFrame.width * .5 - button.width * .5, targetFrame.height - button.height - 18 );
-
-  // Interatividade
-  button.buttonMode = button.interactive = true;
-
-  // Eventos
-
-  /// Emissão do som de retroceder
-  button.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
-
-  /// Execução da ação passada
-  button.addListener( 'click', action );
-
-  // Retorna botão
-  return button;
 }
 
 /// Monta listas de cartas
@@ -869,6 +808,96 @@ function setListPosition( listType ) {
   );
 }
 
+/// Na moldura central, monta conteúdo sobre seção de comando
+function buildCommandContent() {
+  // Identificadores
+  var targetFrame = this.infoContainer.sections.middleFrame,
+      frameBody = new PIXI.Container();
+
+  // Inicia conteúdo na moldura alvo
+  targetFrame.content.init( frameBody );
+
+  // Montagens
+
+  /// Do título sobre escolha do comandante
+  buildCommanderCaption( targetFrame );
+
+  /// Do botão de voltar para a tela de abertura
+  buildBackButton( targetFrame, () => m.GameScreen.change( new m.OpeningScreen() ) );
+}
+
+/// Monta título sobre escolha de comandante
+function buildCommanderCaption( targetFrame ) {
+  // Identificadores
+  var frameBody = targetFrame.content.body,
+      caption = frameBody.caption = frameBody.addChild( new PIXI.Container() );
+
+  // Geração do título
+  caption.heading = caption.addChild( new PIXI.BitmapText(
+    'Escolhe o Comandante', { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
+  ) );
+
+  // Geração do subtítulo
+  caption.subheading = caption.addChild( new PIXI.BitmapText(
+    'com um duplo clique', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+  ) );
+
+  // Posicionamento horizontal dos componentes do título
+  for( let headingType of [ 'heading', 'subheading' ] ) caption[ headingType ].x = caption.width * .5 - caption[ headingType ].width * .5;
+
+  /// Posicionamento vertical do subtítulo
+  caption.subheading.y = caption.heading.y + caption.heading.height;
+
+  // Posicionamento do título
+  caption.position.set( targetFrame.width * .5 - caption.width * .5, 24 );
+
+  // Retorna título
+  return caption;
+}
+
+/// Monta botão de voltar
+function buildBackButton( targetFrame, action ) {
+  // Identificadores
+  var frameBody = targetFrame.content.body,
+      button = frameBody.button = frameBody.addChild( new PIXI.Graphics() );
+
+  // Geração do texto
+  button.bitmap = button.addChild( new PIXI.BitmapText(
+    'Voltar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 }
+  ) );
+
+  // Renderização do botão
+
+  /// Preenchimento
+  button.beginFill( m.data.colors.darkRed );
+
+  /// Confecção
+  button.drawRoundedRect( 0, 0, button.width + 60, button.height + 4, 25 );
+
+  /// Finalização
+  button.endFill();
+
+  // Posicionamento do texto
+  button.bitmap.position.set( button.width * .5 - button.bitmap.width * .5, button.height * .5 - button.bitmap.height * .5 );
+
+  // Posicionamento do botão
+  button.position.set( targetFrame.width * .5 - button.width * .5, targetFrame.height - button.height - 18 );
+
+  // Interatividade
+  button.buttonMode = button.interactive = true;
+
+  // Eventos
+
+  /// Emissão do som de retroceder
+  button.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+
+  /// Execução da ação passada
+  button.addListener( 'click', action );
+
+  // Retorna botão
+  return button;
+}
+
 /// Define moldura em foco
 function setFocusedFrame( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
@@ -912,12 +941,12 @@ function changeFrameInfoComponent( event ) {
 
   // Identifica conteúdo alvo
   var targetComponent =
-    event.shiftKey && event.ctrlKey ? targetFrameContent?.card?.info.cardCommand :
-    event.shiftKey                  ? targetFrameContent?.card?.info.cardStats :
-    event.ctrlKey                   ? targetFrameContent?.card?.info.cardEffects : null;
+    event.shiftKey && event.ctrlKey ? targetFrameContent?.body?.info.cardCommand :
+    event.shiftKey                  ? targetFrameContent?.body?.info.cardStats :
+    event.ctrlKey                   ? targetFrameContent?.body?.info.cardEffects : null;
 
   // Alteração do componente visível na área de informações
-  if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
+  if( targetComponent ) targetFrameContent.toggleVisibleCardComponent( targetComponent );
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
@@ -959,7 +988,7 @@ function toggleCardSections( event ) {
         }
         break;
       case 'frame':
-        for( let frame of m.GameScreen.current.frames ) frame.content.card?.body.updateSectionsVisibility( scope );
+        for( let frame of m.GameScreen.current.frames ) frame.content.body?.body.updateSectionsVisibility( scope );
     }
   }
 
