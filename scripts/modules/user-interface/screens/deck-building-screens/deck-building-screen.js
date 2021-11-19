@@ -260,42 +260,56 @@ defineProperties: {
     listsNavigation.nextArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] );
 
     /// Navega para cartas anteriores da lista visível
-    listsNavigation.toPrevious = function () {
+    listsNavigation.toPrevious = function ( event ) {
+      // Valida execução da função se via eventos de teclado
+      if( event?.type == 'keydown' && event.key != 'ArrowLeft' ) return;
+
       // Identificadores
-      var targetList = Object.values( cardLists.sections ).find( list => list?.visible ),
+      var cardsAmount = m.app.keysPressed.ctrl ? 6 : 1,
+          targetList = Object.values( cardLists.sections ).find( list => list?.visible ),
           currentCardIndex = targetList.cards.findIndex( card => !card.x && card.parent == targetList ),
           targetCardIndex = currentCardIndex;
 
       // Encerra função caso não tenha sido encontrada uma carta inserida em sua lista
       if( currentCardIndex == -1 ) return false;
 
-      // Identifica primeira carta antes da atual e que está na lista
-      do {
-        // Atualiza índice alvo, e o ajusta caso esteja fora do escopo do arranjo
-        if( --targetCardIndex == -1 ) targetCardIndex = targetList.cards.length - 1;
+      // Realiza atualização de navegação uma quantidade de vezes igual a 'cardsAmount'
+      for( let i = 0; i < cardsAmount; i++ ) {
+        // Identifica primeira carta antes da atual e que está na lista
+        do {
+          // Atualiza índice alvo, e o ajusta caso esteja fora do escopo do arranjo
+          if( --targetCardIndex == -1 ) targetCardIndex = targetList.cards.length - 1;
+        }
+        while( targetList.cards[ targetCardIndex ].parent != targetList );
       }
-      while( targetList.cards[ targetCardIndex ].parent != targetList );
 
       // Reposiciona cartas da lista alvo
       return targetList.cards.arrange( targetCardIndex );
     }
 
     /// Navega para cartas posteriores da lista visível
-    listsNavigation.toNext = function () {
+    listsNavigation.toNext = function ( event ) {
+      // Valida execução da função se via eventos de teclado
+      if( event?.type == 'keydown' && event.key != 'ArrowRight' ) return;
+
       // Identificadores
-      var targetList = Object.values( cardLists.sections ).find( list => list?.visible ),
+      var cardsAmount = m.app.keysPressed.ctrl ? 6 : 1,
+          targetList = Object.values( cardLists.sections ).find( list => list?.visible ),
           currentCardIndex = targetList.cards.findIndex( card => !card.x && card.parent == targetList ),
           targetCardIndex = currentCardIndex;
 
       // Encerra função caso não tenha sido encontrada uma carta inserida em sua lista
       if( currentCardIndex == -1 ) return false;
 
-      // Identifica primeira carta depois da atual e que está na lista
-      do {
-        // Atualiza índice alvo, e o ajusta caso esteja fora do escopo do arranjo
-        if( ++targetCardIndex == targetList.cards.length ) targetCardIndex = 0;
+      // Realiza atualização de navegação uma quantidade de vezes igual a 'cardsAmount'
+      for( let i = 0; i < cardsAmount; i++ ) {
+        // Identifica primeira carta depois da atual e que está na lista
+        do {
+          // Atualiza índice alvo, e o ajusta caso esteja fora do escopo do arranjo
+          if( ++targetCardIndex == targetList.cards.length ) targetCardIndex = 0;
+        }
+        while( targetList.cards[ targetCardIndex ].parent != targetList );
       }
-      while( targetList.cards[ targetCardIndex ].parent != targetList );
 
       // Reposiciona cartas da lista alvo
       return targetList.cards.arrange( targetCardIndex );
@@ -608,14 +622,24 @@ function setupScreenEntering() {
     /// Para emissão do som de retroceder
     previousArrow.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
 
-    /// Para navegação para carta anterior da lista visível
-    previousArrow.addListener( 'click', cardLists.navigation.toPrevious, cardLists.navigation );
-
     /// Para emissão do som de avançar
     nextArrow.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
+    /// Para navegação para carta anterior da lista visível
+
+    //// Por clique
+    previousArrow.addListener( 'click', cardLists.navigation.toPrevious, cardLists.navigation );
+
+    //// Por tecla
+    window.addEventListener( 'keydown', cardLists.navigation.toPrevious );
+
     /// Para navegação para carta posterior da lista visível
+
+    //// Por clique
     nextArrow.addListener( 'click', cardLists.navigation.toNext, cardLists.navigation );
+
+    //// Por tecla
+    window.addEventListener( 'keydown', cardLists.navigation.toNext );
 
     /// Itera por cartas de comandantes
     for( let card of listSections.command.cards ) {
@@ -654,8 +678,11 @@ function setupScreenEntering() {
 
 /// Configura saída da tela
 function setupScreenLeaving() {
+  // Identificadores
+  var navigation = this.cardLists.navigation;
+
   // Remove eventos 'keydown'
-  for( let eventHandler of [ setFocusedFrame, changeFrameInfoComponent, toggleCardSections, changeLayoutMode ] )
+  for( let eventHandler of [ setFocusedFrame, changeFrameInfoComponent, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext ] )
     window.removeEventListener( 'keydown', eventHandler );
 }
 
@@ -792,8 +819,12 @@ function configCardFilters( sectionType ) {
   var [ filtersBody, listCards ] = [ this.cardFilters.bars[ sectionType ].sections.body, this.cardLists.sections[ sectionType ].cards ],
       propertyPathStart = sectionType == 'command' ? [ 'content', 'stats', 'command', 'scopes' ] : [ 'content', 'typeset' ],
       getTargetCards = sectionType == 'command' ?
-        ( path, name ) => listCards.filter( card => path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card )[ name ].max ) :
-        ( path, name ) => listCards.filter( card => path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card ) == name )
+        ( path, name ) => listCards.filter( card =>
+          card.content.stats.command.scopes.creature.max && path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card )[ name ].max
+        ) :
+        ( path, name ) => listCards.filter(
+          card => path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card ) == name
+        );
 
   // Itera por seções no corpo da barra de filtros alvo
   for( let section in filtersBody.sections ) {

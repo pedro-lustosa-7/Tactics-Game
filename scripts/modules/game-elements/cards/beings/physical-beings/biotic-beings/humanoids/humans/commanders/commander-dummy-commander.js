@@ -17,8 +17,8 @@ export const CommanderDummyCommander = function ( config ) {
 
     // De comandante
 
-    /// Equipamentos
-    command.setScope( 'equipment', {
+    /// Criaturas
+    command.setScope( 'creature', {
       max: 0
     } );
 

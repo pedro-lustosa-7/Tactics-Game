@@ -19,7 +19,7 @@
 
     <!-- Scripts -->
     <script src='scripts/libs/pixi/pixi.js'></script>
-    <script src='scripts/tactics.js' type='module'></script>
+    <script id='game-script' src='scripts/tactics.js' type='module'></script>
   </head>
   <body id="tactics">
 

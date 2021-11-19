@@ -21,6 +21,11 @@ defineProperties: {
     return true;
   } )();
 
+  // Identifica teclas de controle pressionadas
+  app.keysPressed = {
+    ctrl: false, shift: false, alt: false
+  };
+
   // Inicia Pixi do jogo
   app.init = function () {
     // Validação para execução do jogo
@@ -53,6 +58,9 @@ defineProperties: {
 
     // Adiciona evento para ajuste do tamanho do canvas
     window.addEventListener( 'resize', app.adjustViewSize );
+
+    // Adiciona eventos para atualizar estado do uso de teclas de controle
+    for( let eventName of [ 'keydown', 'keyup' ] ) window.addEventListener( eventName, updateKeysPressed );
 
     // Caso ambiente do jogo seja o de desenvolvimento, concede acesso global a dados de configurações
     if( app.isInDevelopment ) [ window.gameApp, window.gameData, window.gameAssets, window.gameEvents ] = [ app, m.data, m.assets, m.events ];
@@ -165,5 +173,23 @@ defineProperties: {
 
     // Destruição do texto suspenso
     hoverTextContainer.destroy( { children: true } );
+  }
+}
+
+// Funções
+
+/// Atualiza estado do uso de teclas de controle
+function updateKeysPressed( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Identifica tecla de controle alvo – se alguma –, e retorna seu estado de uso
+  switch( event.key ) {
+    case 'Control':
+      return app.keysPressed.ctrl = event.type == 'keydown' ? true : false;
+    case 'Shift':
+      return app.keysPressed.shift = event.type == 'keydown' ? true : false;
+    case 'Alt':
+      return app.keysPressed.alt = event.type == 'keydown' ? true : false;
   }
 }
