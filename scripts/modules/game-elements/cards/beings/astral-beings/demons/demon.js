@@ -9,8 +9,8 @@ export const Demon = function ( config ) {
   Demon.init( this );
 
   // Identificadores
-  var summoner = config.summoner,
-      [ attributes, combativeness ] = [ this.content.stats.attributes, this.content.stats.combativeness ];
+  var { summoner } = config,
+      { attributes, combativeness } = this.content.stats;
 
   // Validação
   if( m.app.isInDevelopment ) {

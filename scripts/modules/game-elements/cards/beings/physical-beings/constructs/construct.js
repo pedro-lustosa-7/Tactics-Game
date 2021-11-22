@@ -9,7 +9,7 @@ export const Construct = function ( config ) {
   var { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ 'undead', 'salamander', 'golem' ].includes( typeset.race ) );
+  if( m.app.isInDevelopment ) m.oAssert( Construct.raceNames.includes( typeset.race ) );
 
   // Superconstrutor
   m.PhysicalBeing.call( this, config );
@@ -17,6 +17,9 @@ export const Construct = function ( config ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Nomes das raças
+  Construct.raceNames = [ 'undead', 'salamander', 'golem' ];
+
   // Iniciação de propriedades
   Construct.init = function ( construct ) {
     // Chama 'init' ascendente

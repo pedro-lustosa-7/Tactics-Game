@@ -10,7 +10,7 @@ export const Spirit = function ( config ) {
 
   // Identificadores
   var { summoner, power } = config,
-      [ attributes, combativeness ] = [ this.content.stats.attributes, this.content.stats.combativeness ];
+      { attributes, combativeness } = this.content.stats;
 
   // Validação
   if( m.app.isInDevelopment ) {

@@ -14,7 +14,7 @@ export const Beast = function ( config ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( caller.deck instanceof m.MainDeck );
     m.oAssert( caller.content.stats.combativeness.channeling.paths.voth.skill );
-    m.oAssert( [ 'bear', 'wolf', 'swarm' ].includes( typeset.race ) );
+    m.oAssert( Beast.raceNames.includes( typeset.race ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -38,6 +38,9 @@ export const Beast = function ( config ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Nomes das raças
+  Beast.raceNames = [ 'bear', 'wolf', 'swarm' ];
+
   // Iniciação de propriedades
   Beast.init = function ( beast ) {
     // Chama 'init' ascendente

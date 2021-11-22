@@ -85,7 +85,7 @@ function setupScreenEntering() {
       odd: new m.Player( { name: 'odd-player' } ), even: new m.Player( { name: 'even-player' } )
     },
     gameDecks: {
-      odd: new m.MainDeck( { name: 'odd-game-deck' } ), even: new m.MainDeck( { name: 'even-game-deck' } )
+      odd: new m.MainDeck( { name: 'odd-main-deck' } ), even: new m.MainDeck( { name: 'even-main-deck' } )
     }
   } );
 
@@ -263,21 +263,23 @@ function setupScreenEntering() {
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
 
-  // Depuração
-  window.gameMatch = gameMatch;
+  // Variáveis globais, para depuração
+  if( m.app.isInDevelopment ) {
+    window.gameMatch = gameMatch;
 
-  window.oddPlayer = oddPlayer;
-  window.evenPlayer = evenPlayer;
+    window.oddPlayer = oddPlayer;
+    window.evenPlayer = evenPlayer;
 
-  window.oddDeck = oddDeck;
-  window.evenDeck = evenDeck;
+    window.oddDeck = oddDeck;
+    window.evenDeck = evenDeck;
 
-  window.field = field;
-  window.oddPool = oddPool;
-  window.evenPool = evenPool;
+    window.field = field;
+    window.oddPool = oddPool;
+    window.evenPool = evenPool;
 
-  window.boardScreen = m.GameScreen.current;
-  window.boardFrames = m.GameScreen.current.frames;
+    window.boardScreen = m.GameScreen.current;
+    window.boardFrames = m.GameScreen.current.frames;
+  }
 }
 
 /// Configura saída da tela
@@ -336,9 +338,9 @@ function changeFrameInfoComponent( event ) {
   // Identificadores
   var targetFrameContent = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ].content,
       targetComponent =
-        event.shiftKey && event.ctrlKey ? targetFrameContent.body?.info.cardCommand :
-        event.shiftKey                  ? targetFrameContent.body?.info.cardStats :
-        event.ctrlKey                   ? targetFrameContent.body?.info.cardEffects : null;
+        event.shiftKey && event.ctrlKey ? targetFrameContent.container?.info.cardCommand :
+        event.shiftKey                  ? targetFrameContent.container?.info.cardStats :
+        event.ctrlKey                   ? targetFrameContent.container?.info.cardEffects : null;
 
   // Alteração do componente visível na área de informações
   if( targetComponent ) targetFrameContent.toggleVisibleCardComponent( targetComponent );
@@ -550,7 +552,7 @@ function toggleCardSections( event ) {
         }
         break;
       case 'frame':
-        for( let frame of m.GameScreen.current.frames ) frame.content.body?.body.updateSectionsVisibility( scope );
+        for( let frame of m.GameScreen.current.frames ) frame.content.container?.body.updateSectionsVisibility( scope );
     }
   }
 

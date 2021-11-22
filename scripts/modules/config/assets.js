@@ -212,6 +212,7 @@ defineProperties: {
       // Miscelânia
       misc: {
         joins: 'dummy-icon',
+        coin: 'dummy-icon',
         arrow: 'arrow'
       }
     }

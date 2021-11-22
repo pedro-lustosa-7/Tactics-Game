@@ -112,8 +112,8 @@ defineProperties: {
     /// Conteúdo
     card.content = {};
 
-    /// Valor
-    card.value = 0;
+    /// Moedas
+    card.coins = 100;
 
     /// Ordem da carta em grades
     card.gridOrder = 0;

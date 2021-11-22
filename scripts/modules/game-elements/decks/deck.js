@@ -4,7 +4,7 @@ import * as m from '../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Deck = function ( config ) {
+export const Deck = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( config.name );
@@ -15,6 +15,9 @@ export const Deck = function ( config ) {
 
   /// Nome, dono
   for( let configName of [ 'name', 'owner' ] ) this[ configName ] = config[ configName ] || this[ configName ];
+
+  /// Quantidade máxima de moedas
+  this.coins.max = this.coins.base;
 }
 
 /// Propriedades do construtor
@@ -28,6 +31,12 @@ defineProperties: {
 
     /// Nome
     deck.name = '';
+
+    /// Tipo
+    deck.type = '';
+
+    /// Moedas
+    deck.coins = {};
 
     /// Dono
     deck.owner = null;
@@ -51,12 +60,18 @@ defineProperties: {
       }
 
       // Encerra função caso cartas a serem adicionadas façam com que baralho ultrapasse seu tamanho máximo
-      if( deck.cards.length + cards.length > deckType.maxCards ) return false;
+      if( this.cards.length + cards.length > deckType.maxCards ) return false;
+
+      // Encerra função caso o total de moedas de cartas a serem adicionadas ultrapasse o máximo de moedas do baralho
+      if( this.coins.spent + cards.reduce( ( accumulator, current ) => accumulator += current.coins, 0 ) > this.coins.max ) return false;
 
       // Adição das cartas ao baralho
       for( let card of cards ) {
         // Adiciona carta ao baralho
         this.cards.push( card );
+
+        // Atualiza quantidade de moedas gastas do baralho
+        this.coins.spent += card.coins;
 
         // Vincula baralho à carta
         card.deck = this;
@@ -81,6 +96,9 @@ defineProperties: {
 
         // Remove carta do baralho
         this.cards.splice( this.cards.indexOf( card ), 1 );
+
+        // Atualiza quantidade de moedas gastas do baralho
+        this.coins.spent -= card.coins;
 
         // Remove baralho de carta
         card.deck = null;
@@ -137,6 +155,12 @@ defineProperties: {
 
       // Retorna baralho
       return this;
+    }
+
+    /// Limpa baralho
+    deck.clear = function () {
+      // Remove todas as cartas do baralho
+      return this.remove( ...this.cards );
     }
 
     /// Formata baralho
@@ -389,6 +413,18 @@ defineProperties: {
       // Retorna baralho alvo
       return this;
     }
+
+    // Atribuição de propriedades de 'coins'
+    let coins = deck.coins;
+
+    /// Quantidade original de moedas
+    coins.base = 0;
+
+    /// Quantidade máxima de moedas
+    coins.max = 0;
+
+    /// Quantidade gasta de moedas
+    coins.spent = 0;
 
     // Atribuição de propriedades de 'cards'
     let cards = deck.cards;

@@ -11,7 +11,7 @@ export const Humanoid = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( [ 'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre' ].includes( typeset.race ) );
+    m.oAssert( Humanoid.raceNames.includes( typeset.race ) );
     m.oAssert( [ 'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master' ].includes( typeset.experience.grade ) );
     m.oAssert( [
       'civilian', 'maceman', 'swordman', 'axeman', 'spearman', 'slinger', 'bowman', 'crossbowman', 'theurgist', 'warlock', 'wizard', 'sorcerer'
@@ -148,6 +148,9 @@ export const Humanoid = function ( config ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Nomes das raças
+  Humanoid.raceNames = [ 'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre' ];
+
   // Iniciação de propriedades
   Humanoid.init = function ( humanoid ) {
     // Chama 'init' ascendente

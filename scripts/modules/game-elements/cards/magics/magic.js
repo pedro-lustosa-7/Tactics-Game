@@ -199,6 +199,12 @@ defineProperties: {
       return this;
     }
 
+    /// Retorna cópia da carta de magia
+    magic.copy = function () {
+      // Retorna cópia da carta
+      return new this.constructor();
+    }
+
     // Atribuição de propriedades de 'maxAttachments'
     let maxAttachments = magic.maxAttachments;
 

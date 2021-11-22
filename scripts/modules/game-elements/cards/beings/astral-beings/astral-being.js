@@ -13,7 +13,7 @@ export const AstralBeing = function ( config ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( summoner.deck instanceof m.MainDeck );
     m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
-    m.oAssert( [ 'tulpa', 'spirit', 'demon', 'angel' ].includes( typeset.race ) );
+    m.oAssert( AstralBeing.raceNames.includes( typeset.race ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -27,6 +27,9 @@ export const AstralBeing = function ( config ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Nomes das raças
+  AstralBeing.raceNames = [ 'tulpa', 'spirit', 'demon', 'angel' ];
+
   // Iniciação de propriedades
   AstralBeing.init = function ( astralBeing ) {
     // Chama 'init' ascendente

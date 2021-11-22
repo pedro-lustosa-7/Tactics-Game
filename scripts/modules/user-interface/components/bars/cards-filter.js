@@ -21,8 +21,8 @@ export const CardsFilter = function ( config ) {
 
   // Configurações pós-superconstrutor
 
-  /// Adição do tipo ao nome
-  this.name = type + '-' + this.name;
+  /// Adição do tipo ao nome, se necessário
+  if( !this.name.startsWith( type + '-' ) ) this.name = type + '-' + this.name;
 
   /// Atribuição do tipo
   this.type = type;
@@ -76,7 +76,7 @@ export const CardsFilter = function ( config ) {
       case 'creature':
         // Filtros de raça
         filterBody.sections.race = filterBody.addChild( buildFiltersSet.call( this, {
-          components: [ 'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre' ],
+          components: m.Humanoid.raceNames,
           iconsKey: 'races',
           hoverTextMethod: 'getRace'
         } ) );

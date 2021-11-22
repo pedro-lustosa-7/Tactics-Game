@@ -22,8 +22,8 @@ export const CardsList = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Adição do tipo ao nome
-  this.name = type + '-' + this.name;
+  /// Adição do tipo ao nome, se necessário
+  if( !this.name.startsWith( type + '-' ) ) this.name = type + '-' + this.name;
 
   /// Atribuição do tipo
   this.type = type;
@@ -114,7 +114,7 @@ export const CardsList = function ( config = {} ) {
           // Para equipamentos com tamanho
           else {
             // Para armas mundanas
-            if( sampleCard.content.typeset.equipage == 'weapon' && sampleCard.content.typeset.grade == 'normal' ) {
+            if( sampleCard.content.typeset.equipage == 'weapon' && [ 'normal', 'masterpiece' ].includes( sampleCard.content.typeset.grade ) ) {
               // Itera por tamanhos do escopo
               for( let size of scopeSizes ) {
                 // Filtra armas largas não existentes

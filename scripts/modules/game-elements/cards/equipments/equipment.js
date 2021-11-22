@@ -164,6 +164,19 @@ defineProperties: {
       return this;
     }
 
+    /// Retorna cópia da carta de equipamento
+    equipment.copy = function () {
+      // Para armas mundanas
+      if( this.content.typeset.equipage == 'weapon' && [ 'normal', 'masterpiece' ].includes( this.content.typeset.grade ) )
+        return new this.constructor( { size: this.content.typeset.size, grade: this.content.typeset.grade } );
+
+      // Para equipamentos com tamanho
+      if( this.content.typeset.size ) return new this.constructor( { size: this.content.typeset.size } );
+
+      // Para outros casos
+      return new this.constructor();
+    }
+
     // Atribuição de propriedades de 'content.typeset'
     let typeset = equipment.content.typeset;
 

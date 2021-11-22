@@ -32,6 +32,9 @@ export const Undead = function ( config ) {
   /// Indica convocante de ente
   this.caller = caller;
 
+  /// Indica ente moldador do morto-vivo
+  this.sourceBeing = being;
+
   /// Conteúdo
 
   //// Título
@@ -80,6 +83,9 @@ defineProperties: {
 
     /// Indica se ente não é controlável por seu jogador
     undead.isUncontrollable = true;
+
+    /// Indica ente moldador do morto-vivo
+    undead.sourceBeing = null;
 
     // Atribuição de propriedades de 'content'
     let content = undead.content;

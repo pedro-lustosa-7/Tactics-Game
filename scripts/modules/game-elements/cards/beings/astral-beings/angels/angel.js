@@ -9,8 +9,8 @@ export const Angel = function ( config ) {
   Angel.init( this );
 
   // Identificadores
-  var summoner = config.summoner,
-      attributes = this.content.stats.attributes;
+  var { summoner } = config,
+      { attributes } = this.content.stats;
 
   // Validação
   if( m.app.isInDevelopment ) {

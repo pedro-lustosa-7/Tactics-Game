@@ -160,6 +160,30 @@ defineProperties: {
       return this;
     }
 
+    /// Retorna cópia da carta de ente
+    being.copy = function () {
+      // Para comandantes
+      if( this.content.stats.command ) return new this.constructor();
+
+      // Para humanoides
+      if( this instanceof m.Humanoid ) return new this.constructor( { level: this.content.typeset.experience.level } );
+
+      // Para espíritos
+      if( this instanceof m.Spirit ) return new this.constructor( { summoner: this.caller, power: this.content.stats.attributes.base.power } );
+
+      // Para outros entes conjuráveis
+      if( this.isSummoned ) return new this.constructor( { summoner: this.caller } );
+
+      // Para mortos-vivos
+      if( this instanceof m.Undead ) return new this.constructor( { caller: this.caller, being: this.sourceBeing } );
+
+      // Para outros entes convocáveis
+      if( this.isToken ) return new this.constructor( { caller: this.caller } );
+
+      // Lança erro, para casos não previstos
+      throw new Error( 'Unpredicted being to copy.' );
+    }
+
     // Atribuição de propriedades de 'maxAttachments'
     let maxAttachments = being.maxAttachments;
 
