@@ -9,7 +9,7 @@ export const CardsFilter = function ( config ) {
   CardsFilter.init( this );
 
   // Identificadores
-  var { type } = config,
+  var { name, type } = config,
       { heading: filterHeading, body: filterBody } = this.sections,
       headingPaddingX = 6;
 
@@ -21,8 +21,8 @@ export const CardsFilter = function ( config ) {
 
   // Configurações pós-superconstrutor
 
-  /// Adição do tipo ao nome, se necessário
-  if( !this.name.startsWith( type + '-' ) ) this.name = type + '-' + this.name;
+  /// Atribuição do nome
+  this.name = ( name ?? '' ) + `${ type }-cards-filter`;
 
   /// Atribuição do tipo
   this.type = type;
@@ -156,7 +156,7 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Nome
-    component.name = 'cards-filter';
+    component.name = '';
 
     /// Tipo
     component.type = '';

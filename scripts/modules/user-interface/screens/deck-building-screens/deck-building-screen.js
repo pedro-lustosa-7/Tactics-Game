@@ -9,18 +9,24 @@ export const DeckBuildingScreen = function ( config = {} ) {
   DeckBuildingScreen.init( this );
 
   // Identificadores
-  var { deck } = config;
+  var { mainDeck } = config;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( !deck || deck instanceof m.MainDeck );
+  if( m.app.isInDevelopment ) m.oAssert( !mainDeck || mainDeck instanceof m.MainDeck );
 
   // Superconstrutor
   m.GameScreen.call( this );
 
   // Configurações pós-superconstrutor
 
-  /// Atribuição do baralho da tela
-  this.deck = deck || new m.MainDeck( { name: 'new-main-deck' } );
+  /// Atribuição dos baralhos da tela
+  [ this.decks.main, this.decks.side ] = [ mainDeck ?? new m.MainDeck( { name: this.name } ), mainDeck?.sideDeck ?? new m.SideDeck( { name: this.name } ) ];
+
+  /// Atribuição do baralho ativo
+  this.decks.active = this.decks.main;
+
+  /// Vinculamento entre os baralhos principal e coadjuvante
+  [ this.decks.main.sideDeck, this.decks.side.mainDeck ] = [ this.decks.side, this.decks.main ];
 
   /// Eventos
 
@@ -49,8 +55,8 @@ defineProperties: {
     /// Nome
     deckBuildingScreen.name = 'deck-building-screen';
 
-    /// Baralho da tela
-    deckBuildingScreen.deck = null;
+    /// Baralhos da tela
+    deckBuildingScreen.decks = {};
 
     /// Filtros de cartas
     deckBuildingScreen.cardFilters = {};
@@ -60,54 +66,6 @@ defineProperties: {
 
     /// Contedor de informações
     deckBuildingScreen.infoContainer = new PIXI.Container();
-
-    /// Adiciona carta ao baralho ativo
-    deckBuildingScreen.addToDeck = function ( targetCard ) {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( targetCard instanceof m.Card );
-
-      // Adiciona carta ao baralho, ou encerra função se isso não for possível
-      if( !this.deck.add( targetCard.copy() ) ) {
-        // Emissão do som de ação negada
-        m.assets.audios.soundEffects[ 'click-deny' ].play();
-
-        // Encerramento da função
-        return false;
-      }
-
-      // Atualiza baralho na moldura
-      return this.infoContainer.sections.middleFrame.content.updateDeck();
-    }
-
-    /// Redefine baralho principal
-    deckBuildingScreen.resetMainDeck = function () {
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.deck instanceof m.MainDeck );
-
-      // Muda seção da tela para a do comando
-      this.changeSection( 'command' );
-
-      // Limpa baralho principal
-      this.deck.clear();
-
-      // Itera por listas outras que a de comando
-      for( let section of [ 'creatures', 'equipments', 'magics' ] ) {
-        // Identificadores
-        let targetList = this.cardLists.sections[ section ];
-
-        // Remove lista alvo da tela
-        this.removeChild( targetList );
-
-        // Destrói lista alvo
-        targetList.destroy( { children: true } );
-
-        // Desvincula lista alvo de seção de listas
-        this.cardLists.sections[ section ] = null;
-      }
-
-      // Redefine conteúdo da moldura do meio para o sobre comandantes
-      return buildCommanderContent.call( this );
-    }
 
     /// Altera seção visível da tela
     deckBuildingScreen.changeSection = function( newSection ) {
@@ -120,17 +78,8 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( currentBar && currentList && newBar && newList );
 
-      // Para caso seção atual seja igual à nova, ou seção nova não tenha cartas na lista
-      if( currentList == newList || !newList.cards.length ) {
-        // Emite som de ação negada
-        m.assets.audios.soundEffects[ 'click-deny' ].play();
-
-        // Encerra função
-        return false;
-      }
-
-      // Emite som para indicar mudança de seção
-      m.assets.audios.soundEffects[ 'click-next' ].play();
+      // Encerra função caso seção atual seja igual à nova ou seção nova não tenha entradas na lista
+      if( currentList == newList || !newList.entries.length ) return false;
 
       // Oculta menu de escolha de seções
       cardFilters.menu.visible = false;
@@ -143,6 +92,76 @@ defineProperties: {
 
       // Revela lista da nova seção, e oculta a da antiga
       [ newList.visible, currentList.visible ] = [ true, false ];
+    }
+
+    // Propriedades de 'decks'
+    let decks = deckBuildingScreen.decks;
+
+    /// Baralho principal
+    decks.main = null;
+
+    /// Baralho coadjuvante
+    decks.side = null;
+
+    /// Baralho ativo
+    decks.active = null;
+
+    /// Adiciona carta ao baralho ativo
+    decks.addToActive = function ( targetCard ) {
+      // Identificadores
+      var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global,
+          targetList = Object.values( deckBuildingScreen.cardLists.sections ).find( list => list?.cards.includes( targetCard ) );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetList );
+
+      // Para impedir execuções ao se clicar nas setas de navegação, não executa função caso posição do mouse esteja fora da lista de cartas alvo
+      if( mousePositions.x < targetList.x || mousePositions.x > targetList.x + targetList.displayOffset ) return false;
+
+      // Adiciona carta ao baralho, ou encerra função se isso não for possível
+      if( !this.active.add( targetCard.copy() ) ) {
+        // Emissão do som de ação negada
+        m.assets.audios.soundEffects[ 'click-deny' ].play();
+
+        // Encerramento da função
+        return false;
+      }
+
+      // Emissão do som de carta adicionada
+      m.assets.audios.soundEffects[ 'click-next' ].play();
+
+      // Atualiza baralho na moldura
+      return deckBuildingScreen.infoContainer.sections.middleFrame.content.updateDeck();
+    }
+
+    /// Redefine baralhos
+    decks.reset = function () {
+      // Muda seção da tela para a do comando
+      deckBuildingScreen.changeSection( 'command' );
+
+      // Redefine baralho ativo
+      this.active = this.main;
+
+      // Limpa baralhos
+      for( let deckType of [ 'main', 'side' ] ) this[ deckType ].clear();
+
+      // Itera por listas outras que a de comando
+      for( let section of [ 'creatures', 'equipments', 'magics' ] ) {
+        // Identificadores
+        let targetList = deckBuildingScreen.cardLists.sections[ section ];
+
+        // Remove lista alvo da tela
+        deckBuildingScreen.removeChild( targetList );
+
+        // Destrói lista alvo
+        targetList.destroy( { children: true } );
+
+        // Desvincula lista alvo de seção de listas
+        deckBuildingScreen.cardLists.sections[ section ] = null;
+      }
+
+      // Redefine conteúdo da moldura do meio para o sobre comandantes
+      return buildCommanderContent.call( deckBuildingScreen );
     }
 
     // Propriedades de 'cardFilters'
@@ -167,20 +186,20 @@ defineProperties: {
     cardFilters.apply = function ( targetSection, targetFilter ) {
       // Identificadores
       var targetList = deckBuildingScreen.cardLists.sections[ targetSection ],
-          targetCards = targetFilter.targetCards;
+          targetEntries = targetFilter.targetCards.map( card => card.parent );
 
-      // Remove da lista alvo cartas afetadas
-      for( let card of targetCards ) targetList.removeChild( card );
+      // Remove da lista alvo entradas afetadas
+      for( let entry of targetEntries ) targetList.removeChild( entry );
 
-      // Reposiciona cartas
-      return targetList.cards.arrange();
+      // Reposiciona entradas
+      return targetList.entries.arrange();
     }
 
     /// Remove um filtro de cartas de sua lista
     cardFilters.remove = function ( targetSection, targetFilter ) {
       // Identificadores
       var targetList = deckBuildingScreen.cardLists.sections[ targetSection ],
-          targetCards = targetFilter.targetCards,
+          targetEntries = targetFilter.targetCards.map( card => card.parent ),
           activeFilters = deckBuildingScreen.cardFilters.bars[ targetSection ].sections.body.activeFilters;
 
       // Itera por filtros ainda ativos
@@ -189,14 +208,14 @@ defineProperties: {
         if( targetSection != 'command' && filter.parent == targetFilter.parent ) continue;
 
         // Filtra cartas afetadas pela inativação do filtro alvo mas ainda filtradas por filtros ativos
-        targetCards = targetCards.filter( card => !filter.targetCards.includes( card ) );
+        targetEntries = targetEntries.filter( entry => !filter.targetCards.includes( entry.card ) );
       }
 
-      // Adiciona à lista alvo cartas afetadas
-      for( let card of targetCards ) targetList.addChild( card );
+      // Adiciona à lista alvo entradas afetadas
+      for( let entry of targetEntries ) targetList.addChild( entry );
 
-      // Reposiciona cartas
-      return targetList.cards.arrange();
+      // Reposiciona entradas
+      return targetList.entries.arrange();
     }
 
     // Propriedades de 'cardFilters.bars'
@@ -301,60 +320,68 @@ defineProperties: {
     /// Seta para navegação posterior
     listsNavigation.nextArrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] );
 
-    /// Navega para cartas anteriores da lista visível
+    /// Navega para entradas anteriores da lista visível
     listsNavigation.toPrevious = function ( event ) {
       // Valida execução da função se via eventos de teclado
       if( event?.type == 'keydown' && event.key != 'ArrowLeft' ) return;
 
       // Identificadores
-      var cardsAmount = m.app.keysPressed.ctrl ? 6 : 1,
+      var entriesAmount = m.app.keysPressed.ctrl ? 6 : 1,
           targetList = Object.values( cardLists.sections ).find( list => list?.visible ),
-          currentCardIndex = targetList.cards.findIndex( card => !card.x && card.parent == targetList ),
-          targetCardIndex = currentCardIndex;
+          currentEntryIndex = targetList.entries.findIndex( entry => !entry.x && entry.parent == targetList ),
+          targetEntryIndex = currentEntryIndex,
+          hoverText = deckBuildingScreen.children.find( child => child.name == `${ targetList.name }-hover-text` );
 
-      // Encerra função caso não tenha sido encontrada uma carta inserida em sua lista
-      if( currentCardIndex == -1 ) return false;
+      // Encerra função caso não tenha sido encontrada uma entrada inserida em sua lista
+      if( currentEntryIndex == -1 ) return false;
 
-      // Realiza atualização de navegação uma quantidade de vezes igual a 'cardsAmount'
-      for( let i = 0; i < cardsAmount; i++ ) {
-        // Identifica primeira carta antes da atual e que está na lista
+      // Remove texto suspenso da lista, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
+
+      // Realiza atualização de navegação uma quantidade de vezes igual a 'entriesAmount'
+      for( let i = 0; i < entriesAmount; i++ ) {
+        // Identifica primeira entrada antes da atual e que está na lista
         do {
           // Atualiza índice alvo, e o ajusta caso esteja fora do escopo do arranjo
-          if( --targetCardIndex == -1 ) targetCardIndex = targetList.cards.length - 1;
+          if( --targetEntryIndex == -1 ) targetEntryIndex = targetList.entries.length - 1;
         }
-        while( targetList.cards[ targetCardIndex ].parent != targetList );
+        while( targetList.entries[ targetEntryIndex ].parent != targetList );
       }
 
-      // Reposiciona cartas da lista alvo
-      return targetList.cards.arrange( targetCardIndex );
+      // Reposiciona entradas da lista alvo
+      return targetList.entries.arrange( targetEntryIndex );
     }
 
-    /// Navega para cartas posteriores da lista visível
+    /// Navega para entradas posteriores da lista visível
     listsNavigation.toNext = function ( event ) {
       // Valida execução da função se via eventos de teclado
       if( event?.type == 'keydown' && event.key != 'ArrowRight' ) return;
 
       // Identificadores
-      var cardsAmount = m.app.keysPressed.ctrl ? 6 : 1,
+      var entriesAmount = m.app.keysPressed.ctrl ? 6 : 1,
           targetList = Object.values( cardLists.sections ).find( list => list?.visible ),
-          currentCardIndex = targetList.cards.findIndex( card => !card.x && card.parent == targetList ),
-          targetCardIndex = currentCardIndex;
+          currentEntryIndex = targetList.entries.findIndex( entry => !entry.x && entry.parent == targetList ),
+          targetEntryIndex = currentEntryIndex,
+          hoverText = deckBuildingScreen.children.find( child => child.name == `${ targetList.name }-hover-text` );
 
-      // Encerra função caso não tenha sido encontrada uma carta inserida em sua lista
-      if( currentCardIndex == -1 ) return false;
+      // Encerra função caso não tenha sido encontrada uma entrada inserida em sua lista
+      if( currentEntryIndex == -1 ) return false;
 
-      // Realiza atualização de navegação uma quantidade de vezes igual a 'cardsAmount'
-      for( let i = 0; i < cardsAmount; i++ ) {
-        // Identifica primeira carta depois da atual e que está na lista
+      // Remove texto suspenso da lista, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
+
+      // Realiza atualização de navegação uma quantidade de vezes igual a 'entriesAmount'
+      for( let i = 0; i < entriesAmount; i++ ) {
+        // Identifica primeira entrada depois da atual e que está na lista
         do {
           // Atualiza índice alvo, e o ajusta caso esteja fora do escopo do arranjo
-          if( ++targetCardIndex == targetList.cards.length ) targetCardIndex = 0;
+          if( ++targetEntryIndex == targetList.entries.length ) targetEntryIndex = 0;
         }
-        while( targetList.cards[ targetCardIndex ].parent != targetList );
+        while( targetList.entries[ targetEntryIndex ].parent != targetList );
       }
 
-      // Reposiciona cartas da lista alvo
-      return targetList.cards.arrange( targetCardIndex );
+      // Reposiciona entradas da lista alvo
+      return targetList.entries.arrange( targetEntryIndex );
     }
 
     // Propriedades de 'infoContainer'
@@ -404,7 +431,7 @@ defineProperties: {
             case 'misc':
               return buildCommanderContent.bind( m.GameScreen.current );
             case 'deck':
-              return buildMainDeckContent.bind( m.GameScreen.current );
+              return buildDecksContent.bind( m.GameScreen.current );
           }
         } )();
 
@@ -579,6 +606,9 @@ function setupScreenEntering() {
       /// Para mudar seção da tela para a clicada
       menuSection.addListener( 'click', this.changeSection.bind( this, sectionNames[ i ] ) );
 
+      /// Para emissão de som ao clicar em uma seção do menu
+      menuSection.addListener( 'click', playMenuClickSound, this );
+
       /// Para destacar seção do menu, ao pairar mouse sobre ela
       menuSection.addListener( 'mouseover', () => cardFilters.menu.drawSection( menuSection, true ) );
 
@@ -711,11 +741,11 @@ function setupScreenEntering() {
         this, [ 'creature', 'equipment', 'magic' ].find( type => card.content.stats.command.scopes[ type ].max ) + 's'
       ) );
 
-      // Na moldura central, monta conteúdo sobre seção do baralho principal
-      card.addListener( 'dblclick', buildMainDeckContent, this );
+      // Na moldura central, monta conteúdo sobre seção dos baralhos
+      card.addListener( 'dblclick', buildDecksContent, this );
 
       // Adiciona carta alvo ao baralho ativo
-      card.addListener( 'dblclick', this.addToDeck.bind( this, card ) );
+      card.addListener( 'dblclick', this.decks.addToActive.bind( this.decks, card ) );
     }
   }
 
@@ -806,7 +836,7 @@ function buildCardLists( targetCommander ) {
     // Itera por cartas da lista alvo
     for( let card of listSections[ listType ].cards ) {
       // Evento para adicionar carta alvo ao baralho ativo
-      card.addListener( 'dblclick', this.addToDeck.bind( this, card ) );
+      card.addListener( 'dblclick', this.decks.addToActive.bind( this.decks, card ) );
     }
   }
 }
@@ -885,18 +915,18 @@ function buildCommanderContent() {
   buildBackButton( targetFrame, () => m.GameScreen.change( new m.OpeningScreen() ) );
 }
 
-// Na moldura central, monta conteúdo sobre seção do baralho principal
-function buildMainDeckContent() {
+// Na moldura central, monta conteúdo sobre seção dos baralhos
+function buildDecksContent() {
   // Identificadores
   var targetFrame = this.infoContainer.sections.middleFrame;
 
-  // Inicia montagem do conteúdo do baralho
-  targetFrame.content.init( this.deck );
+  // Inicia montagem do conteúdo dos baralhos
+  targetFrame.content.init( this.decks.main );
 
   // Adiciona à moldura botões de ação
 
   /// Botão de voltar
-  buildBackButton( targetFrame, this.resetMainDeck.bind( this ), 'edge' );
+  buildBackButton( targetFrame, this.decks.reset.bind( this.decks ), 'edge' );
 }
 
 /// Monta título sobre escolha de comandante
@@ -975,6 +1005,15 @@ function buildBackButton( targetFrame, action, positionX = 'middle' ) {
 
   // Retorna botão
   return button;
+}
+
+/// Emite som ao clicar em uma seção do menu
+function playMenuClickSound() {
+  // Identificadores
+  var filtersMenu = this.cardFilters.menu;
+
+  // Emite som em função da visibilidade do menu
+  return filtersMenu.visible ? m.assets.audios.soundEffects[ 'click-deny' ].play() : m.assets.audios.soundEffects[ 'click-next' ].play();
 }
 
 /// Define moldura em foco

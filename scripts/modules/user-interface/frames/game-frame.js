@@ -2484,7 +2484,7 @@ defineProperties: {
     /// Monta conteúdo do baralho a ser exibido
     content.buildDeck = function ( targetDeck ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( targetDeck instanceof m.Deck );
+      if( m.app.isInDevelopment ) m.oAssert( targetDeck instanceof m.MainDeck );
 
       // Geração do contedor do baralho, e sua inserção na moldura
       var displayDeck = this.container = frame.addChild( new PIXI.Container() );
@@ -2505,21 +2505,40 @@ defineProperties: {
 
         // Montagem do título
         buildCaption: {
-          // Geração e inserção
-          let textStyle = { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 },
-              caption = displayDeck.heading.caption = displayDeck.heading.addChild( new PIXI.BitmapText( m.displayTexts.getDeck( targetDeck.type ), textStyle ) );
+          // Geração do contedor do título
+          let captionContainer = displayDeck.heading.container = displayDeck.heading.addChild( new PIXI.Container() );
 
-          // Posicionamento
-          caption.position.set( frame.width * .5 - caption.width * .5, marginY );
+          // Geração do título
+          captionContainer.caption = captionContainer.addChild( new PIXI.BitmapText(
+            m.displayTexts.getDeck( targetDeck.type ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
+          ) );
+
+          // Para caso se esteja na tela de montagem de baralhos
+          if( m.GameScreen.current instanceof m.DeckBuildingScreen ) {
+            // Geração do subtítulo
+            captionContainer.subcaption = captionContainer.addChild( new PIXI.BitmapText(
+              `escolhe entre ${ m.MainDeck.minCards } e ${ m.MainDeck.maxCards } cartas`, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+            ) );
+
+            // Posicionamento horizontal dos títulos
+            for( let captionType of [ 'caption', 'subcaption' ] )
+              captionContainer[ captionType ].x = captionContainer.width * .5 - captionContainer[ captionType ].width * .5;
+
+            // Posicionamento vertical do subtítulo
+            captionContainer.subcaption.y = captionContainer.caption.y + captionContainer.caption.height;
+          }
+
+          // Posicionamento do contedor título
+          captionContainer.position.set( frame.width * .5 - captionContainer.width * .5, marginY );
         }
 
         // Montagem do indicador de moedas
         buildCoinsDisplayer: {
           // Geração e inserção
           let deckCoins = targetDeck.coins,
-              textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
               coinsContainer = displayDeck.heading.coins = displayDeck.heading.addChild( new PIXI.Container() ),
               coinsIcon = coinsContainer.icon = coinsContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.coin ] ) ),
+              textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
               coinsText = coinsContainer.bitmap = coinsContainer.addChild( new PIXI.BitmapText( String( deckCoins.max - deckCoins.spent ), textStyle ) );
 
           // Redimensionamento do ícone
@@ -2527,8 +2546,8 @@ defineProperties: {
 
           // Posicionamentos
 
-          /// Do texto
-          coinsText.position.set( coinsIcon.x + coinsIcon.width + 6, coinsIcon.height * .5 - coinsText.height * .5 );
+          /// Do ícone
+          coinsIcon.position.set( coinsText.x + coinsText.width + 2, coinsText.height * .5 - coinsIcon.height * .5 );
 
           /// Do contedor
           coinsContainer.position.set( frame.width * .015, marginY );

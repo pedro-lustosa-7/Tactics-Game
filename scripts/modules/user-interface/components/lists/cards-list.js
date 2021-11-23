@@ -9,7 +9,7 @@ export const CardsList = function ( config = {} ) {
   CardsList.init( this );
 
   // Identificadores
-  var { type, commander } = config;
+  var { name, type, commander } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -22,8 +22,8 @@ export const CardsList = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Adição do tipo ao nome, se necessário
-  if( !this.name.startsWith( type + '-' ) ) this.name = type + '-' + this.name;
+  /// Atribuição do nome
+  this.name = ( name ?? '' ) + `${ type }-cards-list`;
 
   /// Atribuição do tipo
   this.type = type;
@@ -41,7 +41,7 @@ export const CardsList = function ( config = {} ) {
     switch( type ) {
       case 'command': {
         // Adiciona à lista cartas de comandantes
-        for( let cardConstructor of m.data.cards.commanders ) this.cards.push( this.addChild( new cardConstructor() ) );
+        for( let cardConstructor of m.data.cards.commanders ) this.cards.push( new cardConstructor() );
         break;
       }
       case 'creature': {
@@ -67,7 +67,7 @@ export const CardsList = function ( config = {} ) {
           if( !scopes.role.type[ cardRoleType ].max ) continue;
 
           // Adiciona à lista cartas de criaturas, por nível de experiência
-          for( let level of scopeExperienceLevels ) this.cards.push( this.addChild( new cardConstructor( { level: level } ) ) );
+          for( let level of scopeExperienceLevels ) this.cards.push( new cardConstructor( { level: level } ) );
         }
         break;
       }
@@ -109,7 +109,7 @@ export const CardsList = function ( config = {} ) {
           // Para equipamentos sem tamanho
           if( !sampleCard.content.typeset.size ) {
             // Adiciona carta à lista
-            this.cards.push( this.addChild( sampleCard ) );
+            this.cards.push( sampleCard );
           }
           // Para equipamentos com tamanho
           else {
@@ -121,7 +121,7 @@ export const CardsList = function ( config = {} ) {
                 if( size == 'large' && [ 'sword', 'bow', 'crossbow' ].includes( sampleCard.content.typeset.role.name ) ) continue;
 
                 // Itera por categorias mundanas, e adiciona à lista as variações da carta
-                for( let grade of [ 'normal', 'masterpiece' ] ) this.cards.push( this.addChild( new cardConstructor( { size: size, grade: grade } ) ) );
+                for( let grade of [ 'normal', 'masterpiece' ] ) this.cards.push( new cardConstructor( { size: size, grade: grade } ) );
               }
             }
             // Para equipamentos que não sejam armas mundanas
@@ -132,7 +132,7 @@ export const CardsList = function ( config = {} ) {
                 if( size == 'large' && [ 'sword', 'bow', 'crossbow' ].includes( sampleCard.content.typeset.role?.name ) ) continue;
 
                 // Adiciona à lista variações da carta
-                this.cards.push( this.addChild( new cardConstructor( { size: size } ) ) );
+                this.cards.push( new cardConstructor( { size: size } ) );
               }
             }
           }
@@ -188,14 +188,66 @@ export const CardsList = function ( config = {} ) {
           if( !scopePaths.includes( sampleCard.content.typeset.path ) ) continue;
 
           // Adiciona à lista carta de magia alvo
-          this.cards.push( this.addChild( sampleCard ) );
+          this.cards.push( sampleCard );
         }
       }
     }
   }
 
-  /// Configura cartas
-  this.cards.config();
+  /// Geração das entradas de cartas
+  buildEntries: {
+    // Itera por cartas da lista
+    for( let card of this.cards ) {
+      // Gera entrada, e a inseri na tela
+      let entry = this.addChild( new PIXI.Container() );
+
+      // Inserção da carta na entrada, e sua captura
+      entry.card = entry.addChild( card );
+
+      // Identificadores do contedor de moedas
+      let coinsContainer = entry.coins = entry.addChild( new PIXI.Container() ),
+          coinsIcon = coinsContainer.icon = coinsContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.coin ] ) ),
+          textStyle = { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 },
+          coinsText = coinsContainer.bitmap = coinsContainer.addChild( new PIXI.BitmapText( card.coins.current.toString(), textStyle ) );
+
+      // Redimensionamento do ícone de moedas
+      coinsIcon.scale.set( .26 );
+
+      // Posicionamentos
+
+      /// Do ícone de moedas
+      coinsIcon.position.set( coinsText.x + coinsText.width + 6, coinsText.height * .5 - coinsIcon.height * .5 );
+
+      /// Do contedor de moedas
+      coinsContainer.position.set( card.width * .5 - coinsContainer.width * .5, card.height + 12 );
+
+      // Textos suspensos
+
+      /// Do ícone de moedas
+      coinsIcon.hoverText = m.displayTexts.getMisc( 'coin', { plural: true } );
+
+      /// Do texto de moedas
+      coinsText.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
+
+      // Itera por componentes do contedor de moedas
+      for( let component of [ 'bitmap', 'icon' ] ) {
+        // Torna componente interativo
+        coinsContainer[ component ].interactive = true;
+
+        // Nomeia texto suspenso do componente
+        coinsContainer[ component ].hoverTextName = `${ this.name }-hover-text`;
+
+        // Adiciona evento para exibição do texto suspenso
+        coinsContainer[ component ].addListener( 'mouseover', m.app.showHoverText );
+      }
+
+      // Salva entrada em seu arranjo
+      this.entries.push( entry );
+    }
+  }
+
+  /// Configura entradas
+  this.entries.config();
 }
 
 /// Propriedades do construtor
@@ -208,10 +260,13 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Nome
-    component.name = 'cards-list';
+    component.name = '';
 
     /// Tipo
     component.type = '';
+
+    /// Entradas
+    component.entries = [];
 
     /// Cartas
     component.cards = [];
@@ -219,60 +274,60 @@ defineProperties: {
     /// Fim da área visível da lista de cartas
     component.displayOffset = 1600;
 
-    // Atribuição de propriedades de 'cards'
-    let cards = component.cards;
+    // Atribuição de propriedades de 'entries'
+    let entries = component.entries;
 
-    // Configurações iniciais para as cartas da lista
-    cards.config = function () {
-      // Posiciona as cartas da lista
+    // Configurações iniciais para as entradas da lista
+    entries.config = function () {
+      // Posiciona as entradas da lista
       this.arrange();
 
-      // Itera por cartas
-      for( let card of this ) {
+      // Itera por cartas das entradas
+      for( let card of component.cards ) {
         // Define visibilidade padrão das seções da carta
         for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = m.Card.sectionsVisibility.list;
       }
     }
 
-    // Posiciona as cartas da lista
-    cards.arrange = function ( startIndex = 0 ) {
+    // Posiciona as entradas da lista
+    entries.arrange = function ( startIndex = 0 ) {
       // Identificadores
-      var [ marginX, previousCard ] = [ 32 ];
+      var [ marginX, previousEntry ] = [ 32 ];
 
-      // Posiciona cartas a partir da do índice inicial
+      // Posiciona entradas a partir da do índice inicial
       for( let i = startIndex; i < this.length; i++ ) {
-        // Captura carta atual
-        let currentCard = this[ i ];
+        // Captura entrada atual
+        let currentEntry = this[ i ];
 
-        // Filtra cartas que não estejam inseridas na lista
-        if( currentCard.parent != component ) continue;
+        // Filtra entradas que não estejam inseridas na lista
+        if( currentEntry.parent != component ) continue;
 
-        // Posiciona carta atual
-        currentCard.x = previousCard ? previousCard.x + previousCard.width + marginX : 0;
+        // Posiciona entrada atual
+        currentEntry.x = previousEntry ? previousEntry.x + previousEntry.width + marginX : 0;
 
-        // Define visibilidade da carta
-        currentCard.visible = currentCard.x + currentCard.width <= component.displayOffset ? true : false;
+        // Define visibilidade da entrada
+        currentEntry.visible = currentEntry.x + currentEntry.width <= component.displayOffset ? true : false;
 
-        // Atualiza carta anterior
-        previousCard = currentCard;
+        // Atualiza entrada anterior
+        previousEntry = currentEntry;
       }
 
-      // Posiciona cartas até a do índice inicial
+      // Posiciona entradas até a do índice inicial
       for( let i = 0; i < startIndex; i++ ) {
-        // Captura carta atual
-        let currentCard = this[ i ];
+        // Captura entrada atual
+        let currentEntry = this[ i ];
 
-        // Filtra cartas que não estejam inseridas na lista
-        if( currentCard.parent != component ) continue;
+        // Filtra entradas que não estejam inseridas na lista
+        if( currentEntry.parent != component ) continue;
 
-        // Posiciona carta atual
-        currentCard.x = previousCard ? previousCard.x + previousCard.width + marginX : 0;
+        // Posiciona entrada atual
+        currentEntry.x = previousEntry ? previousEntry.x + previousEntry.width + marginX : 0;
 
-        // Define visibilidade da carta
-        currentCard.visible = currentCard.x + currentCard.width <= component.displayOffset ? true : false;
+        // Define visibilidade da entrada
+        currentEntry.visible = currentEntry.x + currentEntry.width <= component.displayOffset ? true : false;
 
-        // Atualiza carta anterior
-        previousCard = currentCard;
+        // Atualiza entrada anterior
+        previousEntry = currentEntry;
       }
     }
   }

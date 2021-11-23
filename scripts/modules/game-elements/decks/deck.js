@@ -63,7 +63,7 @@ defineProperties: {
       if( this.cards.length + cards.length > deckType.maxCards ) return false;
 
       // Encerra função caso o total de moedas de cartas a serem adicionadas ultrapasse o máximo de moedas do baralho
-      if( this.coins.spent + cards.reduce( ( accumulator, current ) => accumulator += current.coins, 0 ) > this.coins.max ) return false;
+      if( this.coins.spent + cards.reduce( ( accumulator, current ) => accumulator += current.coins.current, 0 ) > this.coins.max ) return false;
 
       // Adição das cartas ao baralho
       for( let card of cards ) {
@@ -71,7 +71,7 @@ defineProperties: {
         this.cards.push( card );
 
         // Atualiza quantidade de moedas gastas do baralho
-        this.coins.spent += card.coins;
+        this.coins.spent += card.coins.current;
 
         // Vincula baralho à carta
         card.deck = this;
@@ -98,7 +98,7 @@ defineProperties: {
         this.cards.splice( this.cards.indexOf( card ), 1 );
 
         // Atualiza quantidade de moedas gastas do baralho
-        this.coins.spent -= card.coins;
+        this.coins.spent -= card.coins.current;
 
         // Remove baralho de carta
         card.deck = null;

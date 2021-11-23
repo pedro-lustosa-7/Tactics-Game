@@ -4,9 +4,9 @@ import * as m from '../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Card = function ( config ) {
+export const Card = function ( config = {} ) {
   // Identificadores
-  var deck = config?.deck,
+  var deck = config.deck,
       { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
@@ -26,6 +26,9 @@ export const Card = function ( config ) {
 
   /// Nome
   if( this.isToken ) this.name += '-token';
+
+  /// Moedas originais
+  this.coins.base = this.coins.current;
 
   /// Corpo
   this.body.build();
@@ -113,7 +116,7 @@ defineProperties: {
     card.content = {};
 
     /// Moedas
-    card.coins = 100;
+    card.coins = {};
 
     /// Ordem da carta em grades
     card.gridOrder = 0;
@@ -391,6 +394,15 @@ defineProperties: {
 
     /// Descrição
     effects.description = '';
+
+    // Atribuição de propriedades de 'coins'
+    let coins = card.coins;
+
+    /// Original
+    coins.base = 0;
+
+    /// Atual
+    coins.current = 100;
   }
 
   // Retorna limite de cartas iguais permitidas no conjunto de baralhos de um jogador

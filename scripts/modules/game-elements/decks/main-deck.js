@@ -30,6 +30,9 @@ export const MainDeck = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Quantidade mínima de cartas permitidas
+  MainDeck.minCards = 15;
+
   // Quantidade máxima de cartas permitidas
   MainDeck.maxCards = 30;
 

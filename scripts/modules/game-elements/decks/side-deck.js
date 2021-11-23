@@ -30,6 +30,9 @@ export const SideDeck = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Quantidade mínima de cartas permitidas
+  SideDeck.minCards = 0;
+
   // Quantidade máxima de cartas permitidas
   SideDeck.maxCards = 10;
 
