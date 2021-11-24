@@ -53,8 +53,11 @@ defineProperties: {
     },
     fieldFrame: {
       width: 630, height: 359
+    },
+    deckFrame: {
+      width: 1290, height: 359
     }
-  }
+  };
 
   // Iniciação de propriedades
   GameFrame.init = function ( frame ) {
@@ -220,7 +223,7 @@ defineProperties: {
 
       // Configurações do contedor da carta
 
-      /// Atribuição de componentes
+      /// Atribuição de propriedades
       [ displayCard.source, displayCard.body, displayCard.info ] = [ targetCard, targetCard.body.build.call( {}, true ), new PIXI.Container() ];
 
       /// Controle de visibilidade das seções da carta
@@ -232,23 +235,26 @@ defineProperties: {
       /// Componentes da área de informações
       for( let componentName of [ 'cardHeading', 'cardData', 'cardStats', 'cardCommand', 'cardEffects', 'cardFlavor' ] ) {
         // Cria e inseri componente
-        displayCard.info[ componentName ] = displayCard.info.addChild( new PIXI.Container() );
+        let targetComponent = displayCard.info[ componentName ] = displayCard.info.addChild( new PIXI.Container() );
 
         // Nomeia componente
-        displayCard.info[ componentName ].name = componentName;
+        targetComponent.name = componentName;
 
         // Cria objeto de seções do componente
-        displayCard.info[ componentName ].sections = {};
+        targetComponent.sections = {};
 
         // Filtra 'cardHeading'
         if( componentName == 'cardHeading' ) continue;
 
         // Inseri componente na lista de componentes do corpo da área de informações
-        displayCard.info.bodyComponents.push( displayCard.info[ componentName ] );
+        displayCard.info.bodyComponents.push( targetComponent );
 
-        // Oculta componentes no corpo da área de informações outros que o primeiro
-        if( displayCard.info.bodyComponents[0].name != componentName ) displayCard.info[ componentName ].visible = false;
+        // Define visibilidade padrão do componente
+        targetComponent.visible = false;
       }
+
+      /// Torna visível primeiro componente da área de informações
+      displayCard.info.bodyComponents[0].visible = true;
 
       /// Interatividade de componentes
       displayCard.body.front.interactive = true;
@@ -492,7 +498,9 @@ defineProperties: {
       // Retorna conteúdo da moldura
       return this;
 
-      // Monta título da carta a ser exibida
+      // Funções
+
+      /// Monta título da carta a ser exibida
       function buildTitle() {
         // Identificadores
         var titleContainer = new PIXI.Container(),
@@ -554,7 +562,7 @@ defineProperties: {
         return titleContainer;
       }
 
-      // Monta menu de componentes da área de informações da moldura
+      /// Monta menu de componentes da área de informações da moldura
       function buildComponentsMenu() {
         // Identificadores
         var componentsMenu = new PIXI.Container(),
@@ -604,7 +612,7 @@ defineProperties: {
         return componentsMenu;
       }
 
-      // Monta seções de dados para humanoides
+      /// Monta seções de dados para humanoides
       function buildHumanoidData() {
         // Identificadores
         var cardTypeset = sourceCard.content.typeset,
@@ -711,7 +719,7 @@ defineProperties: {
           cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
       }
 
-      // Monta seções de dados para fichas de criaturas
+      /// Monta seções de dados para fichas de criaturas
       function buildTokenData() {
         // Identificadores
         var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
@@ -801,7 +809,7 @@ defineProperties: {
           cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
       }
 
-      // Monta seções de dados para equipamentos
+      /// Monta seções de dados para equipamentos
       function buildEquipmentData() {
         // Identificadores
         var cardTypeset = sourceCard.content.typeset,
@@ -903,7 +911,7 @@ defineProperties: {
           cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
       }
 
-      // Monta seções de dados para magias
+      /// Monta seções de dados para magias
       function buildMagicData() {
         // Identificadores
         var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
@@ -1201,7 +1209,7 @@ defineProperties: {
         cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
       }
 
-      // Monta seções de estatísticas para humanoides
+      /// Monta seções de estatísticas para humanoides
       function buildHumanoidStats() {
         // Identificadores
         var cardStats = sourceCard.content.stats,
@@ -1341,7 +1349,7 @@ defineProperties: {
         if( cardStatsSections.resistances.children.length ) displayCard.info.cardStats.addChild( cardStatsSections.resistances );
       }
 
-      // Monta seções de estatísticas para armas
+      /// Monta seções de estatísticas para armas
       function buildWeaponStats() {
         // Identificadores
         var cardEffectivity = sourceCard.content.stats.effectivity,
@@ -1431,7 +1439,7 @@ defineProperties: {
         } );
       }
 
-      // Monta seções de estatísticas para trajes
+      /// Monta seções de estatísticas para trajes
       function buildGarmentStats() {
         // Identificadores
         var cardEffectivity = sourceCard.content.stats.effectivity,
@@ -1500,7 +1508,7 @@ defineProperties: {
         }
       }
 
-      // Monta seções do comando
+      /// Monta seções do comando
       function buildCommandSections( commander ) {
         // Identificadores
         var scopes = commander.content.stats.command.scopes,
@@ -1703,7 +1711,7 @@ defineProperties: {
         }
       }
 
-      // Monta seção sobre ilustrador da carta a ser exibida
+      /// Monta seção sobre ilustrador da carta a ser exibida
       function buildArtistInfo() {
         // Identificadores
         var artistContainer = new PIXI.Container(),
@@ -1720,7 +1728,7 @@ defineProperties: {
         return artistContainer;
       }
 
-      // Monta seção de uma legenda e um componente
+      /// Monta seção de uma legenda e um componente
       function buildSingleComponentSection( config ) {
         // Identificadores
         var sectionContainer = new PIXI.Container(),
@@ -1798,7 +1806,7 @@ defineProperties: {
         return sectionContainer;
       }
 
-      // Monta seção de uma legenda e múltiplos componentes
+      /// Monta seção de uma legenda e múltiplos componentes
       function buildMultiComponentSection( config ) {
         // Identificadores
         var sectionContainer = new PIXI.Container(),
@@ -1908,7 +1916,7 @@ defineProperties: {
         return sectionContainer;
       }
 
-      // Monta seção de efetividade da carta
+      /// Monta seção de efetividade da carta
       function buildEffectivitySection() {
         // Identificadores
         var effectivitySection = buildMultiComponentSection( {
@@ -2113,7 +2121,7 @@ defineProperties: {
         }
       }
 
-      // Monta seção de resistências da carta
+      /// Monta seção de resistências da carta
       function buildResistancesSection() {
         // Identificadores
         var resistancesSection,
@@ -2179,7 +2187,7 @@ defineProperties: {
         return resistancesSection;
       }
 
-      // Monta seção de vinculados da carta
+      /// Monta seção de vinculados da carta
       function buildAttachmentsSection() {
         // Identificadores
         var attachmentsSection,
@@ -2296,7 +2304,7 @@ defineProperties: {
         return attachmentsSection;
       }
 
-      // Monta seção de um bloco de texto
+      /// Monta seção de um bloco de texto
       function buildTextBlock( textSource ) {
         // Identificadores
         var textContainer = new PIXI.Container(),
@@ -2314,7 +2322,7 @@ defineProperties: {
         return textContainer;
       }
 
-      // Define posicionamento das seções posteriores em componentes com mais de uma seção por fileira
+      /// Define posicionamento das seções posteriores em componentes com mais de uma seção por fileira
       function setLatterSectionsPosition( rows ) {
         // Define margem horizontal
         var marginX = isFieldFrame ? 20 : -60;
@@ -2323,7 +2331,7 @@ defineProperties: {
         rows.map( row => row.children[1] ).forEach( ( section ) => section.x = frame.width - displayCard.info.x - displayCard.x - section.width - marginX );
       }
 
-      // Posiciona componentes do corpo da área de informações
+      /// Posiciona componentes do corpo da área de informações
       function positionBodyComponents( bodyComponents = displayCard.info.bodyComponents ) {
         // Validação
         if( m.app.isInDevelopment ) m.oAssert( bodyComponents.every( component => displayCard.info.bodyComponents.includes( component ) ) );
@@ -2482,61 +2490,125 @@ defineProperties: {
     }
 
     /// Monta conteúdo do baralho a ser exibido
-    content.buildDeck = function ( targetDeck ) {
+    content.buildDeck = function ( sourceDeck, isUpdate = false ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( targetDeck instanceof m.MainDeck );
+      if( m.app.isInDevelopment ) m.oAssert( sourceDeck instanceof m.MainDeck );
 
-      // Geração do contedor do baralho, e sua inserção na moldura
-      var displayDeck = this.container = frame.addChild( new PIXI.Container() );
+      // Identificadores
+      var displayDeck = this.container ??= frame.addChild( new PIXI.Container() ),
+          deckComponents = displayDeck.components ??= {},
+          deckMenu = displayDeck.menu ??= new PIXI.Container(),
+          componentsArray = [ 'mainDeck' ],
+          currentScreen = m.GameScreen.current,
+          isFieldFrame = frame.type == 'fieldFrame';
+
+      // Para caso seja uma atualização
+      if( isUpdate ) {
+        // Identificadores
+        let targetComponent = sourceDeck.type == 'main-deck' ? deckComponents.mainDeck : deckComponents.sideDeck;
+
+        // Atualização da lista de cartas
+
+        /// Remoção da antiga
+        targetComponent.removeChild( targetComponent.sections.body ).destroy( { children: true } );
+
+        /// Inclusão da nova
+        targetComponent.sections.body = targetComponent.addChild( buildDecksCardList( sourceDeck ) );
+
+        // Retorna conteúdo da moldura
+        return this;
+      }
+
+      // Captura baralho de referência
+      displayDeck.source = sourceDeck;
 
       // Definição do tipo de conteúdo
       this.type = 'deck';
 
-      // Atribuição de componentes do contedor do baralho
-      [ displayDeck.source, displayDeck.heading, displayDeck.body ] = [ targetDeck, new PIXI.Container(), new PIXI.Container() ];
+      // Se baralho principal tiver um coadjuvante, adiciona componente de baralho coadjuvante ao arranjo de componentes
+      if( sourceDeck.sideDeck ) componentsArray.push( 'sideDeck' );
 
-      // Inserção dos componentes do baralho em seu contedor
-      displayDeck.addChild( displayDeck.heading, displayDeck.body );
+      // Se na tela de montagem de baralhos, adiciona componente de validação ao arranjo de componentes
+      if( currentScreen instanceof m.DeckBuildingScreen ) componentsArray.push( 'validation' );
 
-      // Montagem do cabeçalho
-      buildHeading: {
+      // Configuração dos componentes de 'displayDeck.components'
+      for( let componentName of componentsArray ) {
+        // Cria e inseri componente alvo
+        let targetComponent = displayDeck.components[ componentName ] = displayDeck.addChild( new PIXI.Container() );
+
+        // Nomeia componente alvo
+        targetComponent.name = componentName;
+
+        // Define visibilidade padrão do componente alvo
+        targetComponent.visible = false;
+
+        // Cria objeto de seções do componente
+        targetComponent.sections = {};
+      }
+
+      // Elaboração do conteúdo da moldura
+
+      /// Do baralho principal
+      buildMainDeck: {
         // Identificadores
-        let marginY = 12;
+        let [ mainDeck, deckSections ] = [ deckComponents.mainDeck, deckComponents.mainDeck.sections ];
+
+        // Cabeçalho
+        deckSections.heading = mainDeck.addChild( buildDecksHeading( sourceDeck ) );
+
+        // Corpo
+        deckSections.body = mainDeck.addChild( buildDecksCardList( sourceDeck ) );
+      }
+
+      // Define como visível componente sobre baralho principal
+      deckComponents.mainDeck.visible = true;
+
+      // Retorna conteúdo da moldura
+      return this;
+
+      // Funções
+
+      /// Monta cabeçalho de baralhos
+      function buildDecksHeading( targetDeck ) {
+        // Identificadores
+        var headingContainer = new PIXI.Container(),
+            marginY = 6,
+            [ deckMinCards, deckMaxCards ] = [ targetDeck.constructor.minCards, targetDeck.constructor.maxCards ];
 
         // Montagem do título
         buildCaption: {
-          // Geração do contedor do título
-          let captionContainer = displayDeck.heading.container = displayDeck.heading.addChild( new PIXI.Container() );
+          // Geração da seção do título
+          let sectionCaption = headingContainer.caption = headingContainer.addChild( new PIXI.Container() );
 
           // Geração do título
-          captionContainer.caption = captionContainer.addChild( new PIXI.BitmapText(
+          sectionCaption.main = sectionCaption.addChild( new PIXI.BitmapText(
             m.displayTexts.getDeck( targetDeck.type ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
           ) );
 
           // Para caso se esteja na tela de montagem de baralhos
-          if( m.GameScreen.current instanceof m.DeckBuildingScreen ) {
+          if( currentScreen instanceof m.DeckBuildingScreen ) {
             // Geração do subtítulo
-            captionContainer.subcaption = captionContainer.addChild( new PIXI.BitmapText(
-              `escolhe entre ${ m.MainDeck.minCards } e ${ m.MainDeck.maxCards } cartas`, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+            sectionCaption.sub = sectionCaption.addChild( new PIXI.BitmapText(
+              deckMinCards ? `escolhe entre ${ deckMinCards } e ${ deckMaxCards } cartas` : `escolhe até ${ deckMaxCards } cartas`,
+              { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
             ) );
 
             // Posicionamento horizontal dos títulos
-            for( let captionType of [ 'caption', 'subcaption' ] )
-              captionContainer[ captionType ].x = captionContainer.width * .5 - captionContainer[ captionType ].width * .5;
+            for( let type of [ 'main', 'sub' ] ) sectionCaption[ type ].x = sectionCaption.width * .5 - sectionCaption[ type ].width * .5;
 
             // Posicionamento vertical do subtítulo
-            captionContainer.subcaption.y = captionContainer.caption.y + captionContainer.caption.height;
+            sectionCaption.sub.y = sectionCaption.main.y + sectionCaption.main.height;
           }
 
           // Posicionamento do contedor título
-          captionContainer.position.set( frame.width * .5 - captionContainer.width * .5, marginY );
+          sectionCaption.position.set( frame.width * .5 - sectionCaption.width * .5, marginY );
         }
 
         // Montagem do indicador de moedas
         buildCoinsDisplayer: {
           // Geração e inserção
           let deckCoins = targetDeck.coins,
-              coinsContainer = displayDeck.heading.coins = displayDeck.heading.addChild( new PIXI.Container() ),
+              coinsContainer = headingContainer.coins = headingContainer.addChild( new PIXI.Container() ),
               coinsIcon = coinsContainer.icon = coinsContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.coin ] ) ),
               textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
               coinsText = coinsContainer.bitmap = coinsContainer.addChild( new PIXI.BitmapText( String( deckCoins.max - deckCoins.spent ), textStyle ) );
@@ -2558,7 +2630,7 @@ defineProperties: {
           coinsIcon.hoverText = m.displayTexts.getMisc( 'coin', { plural: true } );
 
           /// Do texto
-          coinsText.hoverText = `Valor máximo: ${ targetDeck.coins.max }\n` + `Valor usado: ${ targetDeck.coins.spent }`;
+          coinsText.hoverText = `Valor máximo: ${ deckCoins.max }\n` + `Valor usado: ${ deckCoins.spent }`;
 
           // Itera por componentes do indicador de moedas
           for( let component of [ 'bitmap', 'icon' ] ) {
@@ -2572,26 +2644,79 @@ defineProperties: {
             coinsContainer[ component ].addListener( 'mouseover', m.app.showHoverText );
           }
         }
+
+        // Retorna componente do cabeçalho
+        return headingContainer;
+      };
+
+      /// Monta lista de cartas de baralhos
+      function buildDecksCardList( targetDeck ) {
+        // Identificadores
+        var cardsList = new PIXI.Container(),
+            targetComponent = targetDeck.type == 'main-deck' ? deckComponents.mainDeck : deckComponents.sideDeck,
+            componentHeading = targetComponent.sections.heading,
+            deckMaxCards = targetDeck.constructor.maxCards,
+            columnsAmount = isFieldFrame ? 3 : 6,
+            [ entryWidth, entryHeight, entryMarginX, entryMarginY ] = [ 170, 22, 25, 4 ],
+            cardListWidth = ( entryWidth + entryMarginX ) * columnsAmount - entryMarginX;
+
+        // Monta lista de cartas
+        for( let i = 1, row = 0; i <= deckMaxCards; i++ ) {
+          // Identificadores
+          let targetCard = targetDeck.cards[ i - 1 ],
+              listEntry = cardsList.addChild( new PIXI.Container() ),
+              textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 },
+              entryNumber = listEntry.addChild( new PIXI.BitmapText( i + '. ', textStyle ) ),
+              entryTitle = targetCard ? listEntry.addChild( new PIXI.BitmapText( targetCard.content.title, textStyle ) ) : null;
+
+          // Posicionamento da entrada
+
+          /// Do título, se aplicável
+          if( entryTitle ) entryTitle.x = entryNumber.x + entryNumber.width;
+
+          /// Da entrada
+          listEntry.position.set(
+            ( ( i - 1 ) % columnsAmount ) * ( entryWidth + entryMarginX ), row * ( entryHeight + entryMarginY )
+          );
+
+          // Atualiza fileira da lista
+          if( i % columnsAmount == 0 ) row++;
+        }
+
+        // Posiciona lista de cartas
+        cardsList.position.set(
+          frame.width * .5 - cardListWidth * .5,
+          isFieldFrame ? componentHeading.y + componentHeading.height + 9 : frame.height * .5 - cardsList.height * .5
+        );
+
+        // Retorna lista de cartas
+        return cardsList;
       }
     }
 
-    /// Atualiza conteúdo do baralho na moldura
-    content.updateDeck = function () {
+    /// Atualiza conteúdo do baralho passado na moldura
+    content.updateDeck = function ( targetDeck ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.type == 'deck' );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.type == 'deck' );
+        m.oAssert( [ this.container.source, this.container.source.sideDeck ].includes( targetDeck ) );
+      }
 
       // Identificadores
-      var sourceDeck = this.container.source,
-          [ sourceCards, sourceCoins ] = [ sourceDeck.cards, sourceDeck.coins ],
-          coinsContainer = this.container.heading.coins;
+      var [ targetCards, targetCoins ] = [ targetDeck.cards, targetDeck.coins ],
+          targetComponent = targetDeck.type == 'main-deck' ? this.container.components.mainDeck : this.container.components.sideDeck,
+          coinsContainer = targetComponent.sections.heading.coins;
 
       // Atualiza quantidade de moedas ainda disponível
 
       /// Texto
-      coinsContainer.bitmap.text = sourceCoins.max - sourceCoins.spent;
+      coinsContainer.bitmap.text = targetCoins.max - targetCoins.spent;
 
       /// Texto suspenso
-      coinsContainer.bitmap.hoverText = `Valor máximo: ${ sourceCoins.max }\n` + `Valor usado: ${ sourceCoins.spent }`;
+      coinsContainer.bitmap.hoverText = `Valor máximo: ${ targetCoins.max }\n` + `Valor usado: ${ targetCoins.spent }`;
+
+      // Atualiza cartas na lista alvo
+      this.buildDeck( targetDeck, true );
     }
 
     /// Limpa conteúdo da moldura

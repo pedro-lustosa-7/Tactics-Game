@@ -131,7 +131,7 @@ defineProperties: {
       m.assets.audios.soundEffects[ 'click-next' ].play();
 
       // Atualiza baralho na moldura
-      return deckBuildingScreen.infoContainer.sections.middleFrame.content.updateDeck();
+      return deckBuildingScreen.infoContainer.sections.middleFrame.content.updateDeck( this.active );
     }
 
     /// Redefine baralhos
@@ -468,6 +468,9 @@ defineProperties: {
         // Ajusta componentes do contedor de informações
         infoContainer.fitComponents();
 
+        // Atualiza tipo da moldura do meio
+        infoSections.middleFrame.type = 'deckFrame';
+
         // Remonta conteúdo atual da moldura do meio
         rebuildMiddleFrameContent();
 
@@ -491,6 +494,9 @@ defineProperties: {
 
         // Ajusta componentes do contedor de informações
         infoContainer.fitComponents();
+
+        // Atualiza tipo da moldura do meio
+        infoSections.middleFrame.type = 'fieldFrame';
 
         // Remonta conteúdo atual da moldura do meio
         rebuildMiddleFrameContent();
@@ -637,6 +643,7 @@ function setupScreenEntering() {
     // Identificadores
     let sections = infoContainer.sections,
         { leftFrame, middleFrame, rightFrame } = sections,
+        middleFrameType = DeckBuildingScreen.layoutMode == 1 ? 'deckFrame' : 'fieldFrame',
         middleFrameBorders = 'top-bottom' + ( DeckBuildingScreen.layoutMode == 1 ? '-right' : '' );
 
     // Geração das molduras
@@ -648,16 +655,13 @@ function setupScreenEntering() {
 
     /// Central
     middleFrame = infoContainer.addChild( sections.middleFrame = new m.GameFrame( {
-      name: 'frame-2', type: 'fieldFrame', x: sections.leftFrame.x + sections.leftFrame.width, borders: middleFrameBorders
+      name: 'frame-2', type: middleFrameType, x: sections.leftFrame.x + sections.leftFrame.width, borders: middleFrameBorders
     } ) );
 
     /// Direita
     if( DeckBuildingScreen.layoutMode == 2 ) rightFrame = infoContainer.addChild( sections.rightFrame = new m.GameFrame( {
       name: 'frame-3', type: 'fieldFrame', x: sections.middleFrame.x + sections.middleFrame.width
     } ) );
-
-    // Ajusta componentes do contedor de informações
-    infoContainer.fitComponents();
 
     // Na moldura central, monta conteúdo sobre seção de comandante
     buildCommanderContent.call( this );
@@ -952,7 +956,7 @@ function buildCommanderCaption( targetFrame ) {
   caption.subheading.y = caption.heading.y + caption.heading.height;
 
   // Posicionamento do título
-  caption.position.set( targetFrame.width * .5 - caption.width * .5, 12 );
+  caption.position.set( targetFrame.width * .5 - caption.width * .5, 6 );
 
   // Retorna título
   return caption;
@@ -989,7 +993,7 @@ function buildBackButton( targetFrame, action, positionX = 'middle' ) {
   // Posicionamento do botão
   button.position.set(
     positionX == 'middle' ? targetFrame.width * .5 - button.width * .5 : targetFrame.width - button.width - targetFrame.width * .015,
-    targetFrame.height - button.height - 12
+    targetFrame.height - button.height - 9
   );
 
   // Interatividade
