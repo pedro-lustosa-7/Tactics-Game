@@ -11,7 +11,7 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
     Atrair        ( Attract )
     Murchar       ( Wither )
 
-    Espetar       ( Prick )
+    Cutucar       ( Poke )
     Rasgar        ( Tear )
     Congelar      ( Freeze )
     Suprimir      ( Suppress )
@@ -37,23 +37,23 @@ Enoth – Entropia ( Similaridades: D&D - Escola de Transmutação, Escola de Ne
   Magias:
     Fortalecimento       ( Strengthness )
     Regeneração          ( Regeneration )
-    Enfraquecimento      ( Weakness )
-    Deterioração         ( Decay )
+    Purificação Corporal ( Body Cleansing )
+    Crescimento          ( Growth )
+
     Dor Dirigida         ( Pain Twist )
 
-    Purificação Corporal ( Body Cleansing )
+    Enfraquecimento      ( Weakness )
+    Deterioração         ( Decay )
     Parada Cardíaca      ( Heartstop )
+    Encolhimento         ( Shrinkage )
 
     Pele Cascosa         ( Barkskin )
     Pele Ferrosa         ( Ironskin )
     Pele Rochosa         ( Stoneskin )
 
-    Crescimento          ( Growth )
-    Encolhimento         ( Shrinkage )
-
     Restauração          ( Restoration )
-    Corte Fulminante     ( Withering Slash )
     Arruinamento         ( Ruination )
+    Corte Fulminante     ( Withering Slash )
     Disparo Poderoso     ( Fierce Shot )
 
     Santuário            ( Sanctuary )

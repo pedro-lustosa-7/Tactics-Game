@@ -108,30 +108,47 @@ defineProperties: {
 
     /// Adiciona carta ao baralho ativo
     decks.addToActive = function ( targetCard ) {
-      // Identificadores
-      var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global,
-          targetList = Object.values( deckBuildingScreen.cardLists.sections ).find( list => list?.cards.includes( targetCard ) );
-
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( targetList );
-
-      // Para impedir execuções ao se clicar nas setas de navegação, não executa função caso posição do mouse esteja fora da lista de cartas alvo
-      if( mousePositions.x < targetList.x || mousePositions.x > targetList.x + targetList.displayOffset ) return false;
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( deckBuildingScreen.cardLists.sections ).some( list => list?.cards.includes( targetCard ) ) );
 
       // Adiciona carta ao baralho, ou encerra função se isso não for possível
       if( !this.active.add( targetCard.copy() ) ) {
-        // Emissão do som de ação negada
+        // Emite som de ação negada
         m.assets.audios.soundEffects[ 'click-deny' ].play();
 
-        // Encerramento da função
+        // Encerra função
         return false;
       }
 
-      // Emissão do som de carta adicionada
+      // Emite som de carta adicionada
       m.assets.audios.soundEffects[ 'click-next' ].play();
 
-      // Atualiza baralho na moldura
-      return deckBuildingScreen.infoContainer.sections.middleFrame.content.updateDeck( this.active );
+      // Configura lista de cartas na moldura central
+      return configFrameCardsList.call( deckBuildingScreen, this.active );
+    }
+
+    /// Remove carta do baralho ativo
+    decks.removeFromActive = function ( targetCard ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.active.cards.includes( targetCard ) );
+
+      // Para caso carta alvo seja a de comandante
+      if( targetCard.content.stats.command ) {
+        // Emite som de ação negada
+        m.assets.audios.soundEffects[ 'click-deny' ].play();
+
+        // Encerra função
+        return false;
+      }
+
+      // Remove do baralho carta passada
+      this.active.remove( targetCard );
+
+      // Emite som de carta removida
+      m.assets.audios.soundEffects[ 'click-previous' ].play();
+
+      // Configura lista de cartas na moldura central
+      return configFrameCardsList.call( deckBuildingScreen, this.active );
     }
 
     /// Redefine baralhos
@@ -143,7 +160,7 @@ defineProperties: {
       this.active = this.main;
 
       // Limpa baralhos
-      for( let deckType of [ 'main', 'side' ] ) this[ deckType ].clear();
+      for( let deckType of [ 'main', 'side' ] ) this[ deckType ].clear().forEach( card => card.destroy( { children: true } ) );
 
       // Itera por listas outras que a de comando
       for( let section of [ 'creatures', 'equipments', 'magics' ] ) {
@@ -160,7 +177,7 @@ defineProperties: {
         deckBuildingScreen.cardLists.sections[ section ] = null;
       }
 
-      // Redefine conteúdo da moldura do meio para o sobre comandantes
+      // Redefine conteúdo da moldura central para o sobre comandantes
       return buildCommanderContent.call( deckBuildingScreen );
     }
 
@@ -459,19 +476,19 @@ defineProperties: {
         // Desvincula moldura direita do contedor de informações
         infoSections.rightFrame = null;
 
-        // Atualiza bordas da moldura do meio
+        // Atualiza bordas da moldura central
         infoSections.middleFrame.borders = 'top-bottom-right';
 
-        // Limpa conteúdo da moldura do meio
+        // Limpa conteúdo da moldura central
         infoSections.middleFrame.content.clear();
 
         // Ajusta componentes do contedor de informações
         infoContainer.fitComponents();
 
-        // Atualiza tipo da moldura do meio
+        // Atualiza tipo da moldura central
         infoSections.middleFrame.type = 'deckFrame';
 
-        // Remonta conteúdo atual da moldura do meio
+        // Remonta conteúdo atual da moldura central
         rebuildMiddleFrameContent();
 
         // Encerra operação
@@ -486,19 +503,19 @@ defineProperties: {
         // Caso moldura esquerda já esteja com conteúdo, define próxima moldura a exibir conteúdo de cartas como a direita
         if( infoSections.leftFrame.content.container ) infoContainer.nextDisplayFrame = infoSections.rightFrame;
 
-        // Atualiza bordas da moldura do meio
+        // Atualiza bordas da moldura central
         infoSections.middleFrame.borders = 'top-bottom';
 
-        // Limpa conteúdo da moldura do meio
+        // Limpa conteúdo da moldura central
         infoSections.middleFrame.content.clear();
 
         // Ajusta componentes do contedor de informações
         infoContainer.fitComponents();
 
-        // Atualiza tipo da moldura do meio
+        // Atualiza tipo da moldura central
         infoSections.middleFrame.type = 'fieldFrame';
 
-        // Remonta conteúdo atual da moldura do meio
+        // Remonta conteúdo atual da moldura central
         rebuildMiddleFrameContent();
       }
     }
@@ -695,7 +712,7 @@ function setupScreenEntering() {
     nextArrow.angle = 180;
 
     // Adiciona componentes à tela
-    this.addChild( previousArrow, nextArrow, listSections.command );
+    this.addChild( listSections.command, previousArrow, nextArrow );
 
     // Posicionamentos
 
@@ -829,7 +846,7 @@ function buildCardLists( targetCommander ) {
     listSections[ listType ].visible = false;
 
     // Inserção na tela
-    this.addChild( listSections[ listType ] );
+    this.addChildAt( listSections[ listType ], 0 );
 
     // Posicionamento
     setListPosition.call( this, listType );
@@ -886,6 +903,25 @@ function configCardFilters( sectionType ) {
   }
 }
 
+/// Configura lista de cartas na moldura central
+function configFrameCardsList( targetDeck ) {
+  // Identificadores
+  var middleFrame = this.infoContainer.sections.middleFrame,
+      targetComponent = targetDeck.type == 'main-deck' ? middleFrame.content.container.components.mainDeck : middleFrame.content.container.components.sideDeck;
+
+  // Atualiza baralho na moldura
+  middleFrame.content.updateDeck( targetDeck );
+
+  // Itera por entradas da lista de cartas do baralho
+  for( let entry of targetComponent.sections.body.children ) {
+    // Encerra iteração caso entrada alvo não tenha uma carta lhe vinculada
+    if( !entry.title ) break;
+
+    // Adiciona evento para remoção da carta vinculada à entrada alvo
+    entry.title.addListener( 'dblclick', this.decks.removeFromActive.bind( this.decks, entry.title.source ) );
+  }
+}
+
 /// Posiciona lista
 function setListPosition( listType ) {
   // Identificadores
@@ -926,6 +962,9 @@ function buildDecksContent() {
 
   // Inicia montagem do conteúdo dos baralhos
   targetFrame.content.init( this.decks.main );
+
+  // Configura baralhos na moldura
+  for( let deckType of [ 'main', 'side' ] ) configFrameCardsList.call( this, this.decks[ deckType ] );
 
   // Adiciona à moldura botões de ação
 

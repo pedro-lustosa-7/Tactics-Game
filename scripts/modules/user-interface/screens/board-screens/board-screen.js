@@ -147,9 +147,7 @@ function setupScreenEntering() {
       new m.MagicSanctuary(),
       new m.MagicAbiosphere(),
       new m.MagicHypergravity(),
-      new m.MagicHypogravity(),
-      new m.MagicTheSeeker(),
-      new m.MagicTheIdol()
+      new m.MagicHypogravity()
     );
 
     // Coadjuvante

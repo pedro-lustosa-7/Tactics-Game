@@ -55,7 +55,7 @@ defineProperties: {
     let currentStats = content.stats.current;
 
     /// Alcance
-    currentStats.range = 'R3';
+    currentStats.range = 'R4';
 
     // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
     let currentManaCostToChannel = currentStats.manaCost.toChannel;

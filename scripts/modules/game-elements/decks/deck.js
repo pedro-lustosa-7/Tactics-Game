@@ -78,7 +78,10 @@ defineProperties: {
       }
 
       // Formata baralho
-      return this.format();
+      this.format();
+
+      // Retorna cartas adicionadas
+      return cards;
     }
 
     /// Remove cartas do baralho
@@ -105,7 +108,10 @@ defineProperties: {
       }
 
       // Formata baralho
-      return this.format();
+      this.format();
+
+      // Retorna cartas removidas
+      return cards;
     }
 
     /// Substitui cartas em baralho por outras
@@ -122,7 +128,12 @@ defineProperties: {
       }
 
       // Realiza substituição
-      this.remove( ...oldCards ).add( ...newCards );
+
+      /// Remoção das cartas atuais
+      this.remove( ...oldCards );
+
+      /// Adição das novas cartas
+      this.add( ...newCards );
 
       // Retorna baralho
       return this;
@@ -241,7 +252,7 @@ defineProperties: {
       /// Define arranjos de cartas do baralho segundo seu tipo primitivo
       function segment() {
         // Identificadores
-        let cards = deck.cards;
+        var cards = deck.cards;
 
         // Definição dos entes
         cards.beings = cards.filter( card => card instanceof m.Being );

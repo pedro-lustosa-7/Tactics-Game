@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicPrick = function ( config ) {
+export const MagicPoke = function ( config ) {
   // Iniciação de propriedades
-  MagicPrick.init( this );
+  MagicPoke.init( this );
 
   // Superconstrutor
   m.Metoth.call( this, config );
@@ -15,29 +15,29 @@ export const MagicPrick = function ( config ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  MagicPrick.init = function ( magic ) {
+  MagicPoke.init = function ( magic ) {
     // Chama 'init' ascendente
     m.Metoth.init( magic );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicPrick );
+    if( m.app.isInDevelopment ) m.oAssert( magic instanceof MagicPoke );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    magic.name = 'magic-prick';
+    magic.name = 'magic-poke';
 
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
     /// Título
-    content.title = 'Espetar';
+    content.title = 'Cutucar';
 
     /// Imagem
     content.image = 'card-front-circle';
 
     /// Epígrafe
-    content.epigraph = 'Embora normalmente isto seja apenas uma forma impertinente de chamar a atenção, uma agulhada mental costuma bastar para quebrar a concentração requerida para canalizações.';
+    content.epigraph = 'Embora normalmente isto seja apenas uma forma incômoda de chamar a atenção, uma cutucada mental costuma bastar para quebrar a concentração para canalizações.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -55,7 +55,7 @@ defineProperties: {
     let currentStats = content.stats.current;
 
     /// Alcance
-    currentStats.range = 'R4';
+    currentStats.range = 'R5';
 
     // Atribuição de propriedades de 'content.stats.current.flowCost'
     let currentFlowCost = currentStats.flowCost;
@@ -78,15 +78,16 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve estar ocupado com "canalizar" ou "sustentar".\n\n' +
-      'Interrompe a ação de alvo.';
+      'Interrompe a ação de alvo.\n\n' +
+      'Ao ser canalizada, o oponente pode usar 1 ponto de destino incontestável para negar o efeito desta magia em seu uso atual.';
   }
 
   // Ordem inicial das variações desta carta na grade
-  MagicPrick.gridOrder = m.data.cards.magics.push( MagicPrick );
+  MagicPoke.gridOrder = m.data.cards.magics.push( MagicPoke );
 }
 
 /// Propriedades do protótipo
-MagicPrick.prototype = Object.create( m.Metoth.prototype, {
+MagicPoke.prototype = Object.create( m.Metoth.prototype, {
   // Construtor
-  constructor: { value: MagicPrick }
+  constructor: { value: MagicPoke }
 } );

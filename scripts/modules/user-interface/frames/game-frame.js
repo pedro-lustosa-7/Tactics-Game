@@ -2492,7 +2492,7 @@ defineProperties: {
     /// Monta conteúdo do baralho a ser exibido
     content.buildDeck = function ( sourceDeck, isUpdate = false ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( sourceDeck instanceof m.MainDeck );
+      if( m.app.isInDevelopment ) m.oAssert( sourceDeck instanceof m.MainDeck || ( isUpdate && sourceDeck instanceof m.Deck ) );
 
       // Identificadores
       var displayDeck = this.container ??= frame.addChild( new PIXI.Container() ),
@@ -2558,6 +2558,18 @@ defineProperties: {
 
         // Corpo
         deckSections.body = mainDeck.addChild( buildDecksCardList( sourceDeck ) );
+      }
+
+      /// Do baralho coadjuvante
+      if( deckComponents.sideDeck ) {
+        // Identificadores
+        let [ sideDeck, deckSections ] = [ deckComponents.sideDeck, deckComponents.sideDeck.sections ];
+
+        // Cabeçalho
+        deckSections.heading = sideDeck.addChild( buildDecksHeading( sourceDeck.sideDeck ) );
+
+        // Corpo
+        deckSections.body = sideDeck.addChild( buildDecksCardList( sourceDeck.sideDeck ) );
       }
 
       // Define como visível componente sobre baralho principal
@@ -2647,18 +2659,27 @@ defineProperties: {
 
         // Retorna componente do cabeçalho
         return headingContainer;
-      };
+      }
 
       /// Monta lista de cartas de baralhos
       function buildDecksCardList( targetDeck ) {
         // Identificadores
         var cardsList = new PIXI.Container(),
-            targetComponent = targetDeck.type == 'main-deck' ? deckComponents.mainDeck : deckComponents.sideDeck,
+            isMainDeck = targetDeck.type == 'main-deck',
+            targetComponent = isMainDeck ? deckComponents.mainDeck : deckComponents.sideDeck,
             componentHeading = targetComponent.sections.heading,
             deckMaxCards = targetDeck.constructor.maxCards,
-            columnsAmount = isFieldFrame ? 3 : 6,
-            [ entryWidth, entryHeight, entryMarginX, entryMarginY ] = [ 170, 22, 25, 4 ],
-            cardListWidth = ( entryWidth + entryMarginX ) * columnsAmount - entryMarginX;
+            columnsAmount = ( function () {
+              switch( isMainDeck ) {
+                case true:
+                  return isFieldFrame ? 3 : 6;
+                case false:
+                  return isFieldFrame ? 2 : 5;
+              }
+            } )(),
+            [ entryWidth, entryHeight ] = [ 170, 22 ],
+            [ entryMarginX, entryMarginY ] = [ columnsAmount == 2 ? 100 : 25, isFieldFrame ? 4 : 8 ],
+            cardsListWidth = ( entryWidth + entryMarginX ) * columnsAmount - entryMarginX;
 
         // Monta lista de cartas
         for( let i = 1, row = 0; i <= deckMaxCards; i++ ) {
@@ -2666,13 +2687,13 @@ defineProperties: {
           let targetCard = targetDeck.cards[ i - 1 ],
               listEntry = cardsList.addChild( new PIXI.Container() ),
               textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 },
-              entryNumber = listEntry.addChild( new PIXI.BitmapText( i + '. ', textStyle ) ),
-              entryTitle = targetCard ? listEntry.addChild( new PIXI.BitmapText( targetCard.content.title, textStyle ) ) : null;
+              entryIndex = listEntry.index = listEntry.addChild( new PIXI.BitmapText( i + '. ', textStyle ) ),
+              entryTitle = listEntry.title = targetCard ? listEntry.addChild( new PIXI.BitmapText( targetCard.content.title, textStyle ) ) : null;
 
-          // Posicionamento da entrada
+          // Posicionamentos
 
-          /// Do título, se aplicável
-          if( entryTitle ) entryTitle.x = entryNumber.x + entryNumber.width;
+          /// Do nome da carta, se aplicável
+          if( entryTitle ) entryTitle.x = entryIndex.x + entryIndex.width;
 
           /// Da entrada
           listEntry.position.set(
@@ -2681,12 +2702,32 @@ defineProperties: {
 
           // Atualiza fileira da lista
           if( i % columnsAmount == 0 ) row++;
+
+          // Caso não haja uma carta na entrada alvo, avança para próxima iteração
+          if( !entryTitle ) continue;
+
+          // Configurações do nome da carta
+
+          /// Captura da referência
+          entryTitle.source = targetCard;
+
+          /// Interatividade
+          entryTitle.buttonMode = entryTitle.interactive = true;
+
+          /// Mudança de cor, ao pairar mouse sobre si
+          entryTitle.addListener( 'mouseover', () => entryTitle.tint = m.data.colors.fadedRed );
+
+          /// Retorno a cor original, à saída do mouse de si
+          entryTitle.addListener( 'mouseout', () => entryTitle.tint = m.data.colors.white );
+
+          /// Mostra em uma moldura carta vinculada ao nome
+          entryTitle.addListener( 'click', GameFrame.showCard, targetCard );
         }
 
         // Posiciona lista de cartas
         cardsList.position.set(
-          frame.width * .5 - cardListWidth * .5,
-          isFieldFrame ? componentHeading.y + componentHeading.height + 9 : frame.height * .5 - cardsList.height * .5
+          frame.width * .5 - cardsListWidth * .5,
+          isMainDeck && isFieldFrame ? componentHeading.y + componentHeading.height + 9 : frame.height * .5 - cardsList.height * .5
         );
 
         // Retorna lista de cartas
@@ -2916,9 +2957,9 @@ defineProperties: {
         let infoContainer = m.GameScreen.current.infoContainer,
             { sections, nextDisplayFrame: targetDisplayFrame } = infoContainer;
 
-        // Encerra função caso carta alvo já esteja sendo exibida por alguma moldura
+        // Encerra função caso carta alvo tenha o mesmo nome de uma que já esteja sendo exibida por alguma moldura
         for( let frame of [ 'leftFrame', 'rightFrame' ] )
-          if( sections[ frame ]?.content.container?.source == this ) return false;
+          if( sections[ frame ]?.content.container?.source.name == this.name ) return false;
 
         // Define próxima moldura a exibir o conteúdo de uma carta
         infoContainer.nextDisplayFrame = !sections.rightFrame || targetDisplayFrame == sections.rightFrame ? sections.leftFrame : sections.rightFrame;

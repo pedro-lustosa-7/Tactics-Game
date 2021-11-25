@@ -34,6 +34,8 @@ defineProperties: {
     white: 0xffffff, // hsl( 0deg, 0%, 100% )
     // Vermelho
     red: 0xff0000, // hsl( 0deg, 100%, 50% )
+    // Vermelho Desbotado
+    fadedRed: 0xe06c6c, // hsl(0, 65%, 65%)
     // Vermelho escuro
     darkRed: 0xb30000, // hsl( 0deg, 100%, 35% )
     // Bege
