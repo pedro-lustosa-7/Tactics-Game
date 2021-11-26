@@ -22,6 +22,12 @@ defineProperties: {
   // Para fim de mudanças de telas
   events.screenChangeEnd = {};
 
+  // Para início de mudanças em molduras
+  events.frameChangeStart = {};
+
+  // Para fim de mudanças em molduras
+  events.frameChangeEnd = {};
+
   // Para início de mudanças no conteúdo de cartas
   events.cardContentStart = {};
 
@@ -118,6 +124,122 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return emitEvents( target, eventData, 'screen-change-end-leave', 'screen-change-end-any' );
+      }
+    };
+  }
+
+  // Propriedades de 'frameChangeStart'
+  frameChangeStart: {
+    // Identificadores
+    let frameChangeStart = events.frameChangeStart;
+
+    // Qualquer mudança da moldura
+    frameChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'frame-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'frame-change-start-any', target, handler, config )
+    };
+
+    // Mudança de contedor na moldura
+    frameChangeStart.container = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'frame-change-start-container', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'frame-change-start-container', target, handler, config )
+    };
+
+    // Entrada de contedor na moldura
+    frameChangeStart.containerIn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'frame-change-start-container-in', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'frame-change-start-container-in', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'frame-change-start-container-in', 'frame-change-start-container', 'frame-change-start-any' );
+      }
+    };
+
+    // Saída de contedor da moldura
+    frameChangeStart.containerOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'frame-change-start-container-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'frame-change-start-container-out', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'frame-change-start-container-out', 'frame-change-start-container', 'frame-change-start-any' );
+      }
+    };
+
+    // Mudança de componente na moldura
+    frameChangeStart.component = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'frame-change-start-component', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'frame-change-start-component', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'frame-change-start-component', 'frame-change-start-any' );
+      }
+    };
+  }
+
+  // Propriedades de 'frameChangeEnd'
+  frameChangeEnd: {
+    // Identificadores
+    let frameChangeEnd = events.frameChangeEnd;
+
+    // Qualquer mudança da moldura
+    frameChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'frame-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'frame-change-end-any', target, handler, config )
+    };
+
+    // Mudança de contedor na moldura
+    frameChangeEnd.container = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'frame-change-end-container', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'frame-change-end-container', target, handler, config )
+    };
+
+    // Entrada de contedor na moldura
+    frameChangeEnd.containerIn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'frame-change-end-container-in', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'frame-change-end-container-in', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'frame-change-end-container-in', 'frame-change-end-container', 'frame-change-end-any' );
+      }
+    };
+
+    // Saída de contedor da moldura
+    frameChangeEnd.containerOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'frame-change-end-container-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'frame-change-end-container-out', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'frame-change-end-container-out', 'frame-change-end-container', 'frame-change-end-any' );
+      }
+    };
+
+    // Mudança de componente na moldura
+    frameChangeEnd.component = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'frame-change-end-component', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'frame-change-end-component', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'frame-change-end-component', 'frame-change-end-any' );
       }
     };
   }
@@ -1079,7 +1201,7 @@ function emitEvents( target, eventData, ...eventNames ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( typeof eventData == 'object' );
+    m.oAssert( eventData.constructor == Object );
     m.oAssert( offset );
   }
 

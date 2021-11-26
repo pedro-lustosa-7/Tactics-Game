@@ -168,11 +168,8 @@ defineProperties: {
     // Retorna função caso texto suspenso alvo já tenha sido removido
     if( !hoverTextContainer.parent ) return false;
 
-    // Remoção do texto suspenso da tela
-    m.GameScreen.current.removeChild( hoverTextContainer );
-
-    // Destruição do texto suspenso
-    hoverTextContainer.destroy( { children: true } );
+    // Remoção do texto suspenso da tela, e sua destruição
+    m.GameScreen.current.removeChild( hoverTextContainer ).destroy( { children: true } );
   }
 }
 

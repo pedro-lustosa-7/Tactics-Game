@@ -581,20 +581,26 @@ defineProperties: {
     }
   }
 
-  // Para componentes de cartas
-  displayTexts.getCardComponent = function ( string ) {
+  // Para componentes de molduras
+  displayTexts.getFrameComponent = function ( string ) {
     // Retorna texto equivalente a 'string'
     switch( string ) {
-      case 'data':
+      case 'cardData':
         return 'Dados';
-      case 'stats':
+      case 'cardStats':
         return 'Estatísticas';
-      case 'command':
+      case 'cardCommand':
         return 'Comando';
-      case 'effects':
+      case 'cardEffects':
         return 'Efeitos';
-      case 'flavor':
+      case 'cardFlavor':
         return 'Temática';
+      case 'mainDeck':
+        return 'Baralho Principal';
+      case 'sideDeck':
+        return 'Baralho Coadjuvante';
+      case 'validation':
+        return 'Validação';
       default:
         return defaultFallback;
     }

@@ -112,7 +112,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( Object.values( deckBuildingScreen.cardLists.sections ).some( list => list?.cards.includes( targetCard ) ) );
 
       // Adiciona carta ao baralho, ou encerra função se isso não for possível
-      if( !this.active.add( targetCard.copy() ) ) {
+      if( !this.active?.add( targetCard.copy() ) ) {
         // Emite som de ação negada
         m.assets.audios.soundEffects[ 'click-deny' ].play();
 
@@ -130,7 +130,10 @@ defineProperties: {
     /// Remove carta do baralho ativo
     decks.removeFromActive = function ( targetCard ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.active.cards.includes( targetCard ) );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.active );
+        m.oAssert( this.active.cards.includes( targetCard ) );
+      }
 
       // Para caso carta alvo seja a de comandante
       if( targetCard.content.stats.command ) {
@@ -151,6 +154,24 @@ defineProperties: {
       return configFrameCardsList.call( deckBuildingScreen, this.active );
     }
 
+    /// Atualiza baralho ativo
+    decks.updateActiveDeck = function ( eventData ) {
+      // Identificadores
+      var { currentComponent } = eventData;
+
+      // Atualização e retorno do baralho ativo
+      return this.active = ( function () {
+        switch( currentComponent.name ) {
+          case 'mainDeck':
+            return this.main;
+          case 'sideDeck':
+            return this.side;
+          default:
+            return null;
+        }
+      } ).call( this );
+    }
+
     /// Redefine baralhos
     decks.reset = function () {
       // Muda seção da tela para a do comando
@@ -167,11 +188,8 @@ defineProperties: {
         // Identificadores
         let targetList = deckBuildingScreen.cardLists.sections[ section ];
 
-        // Remove lista alvo da tela
-        deckBuildingScreen.removeChild( targetList );
-
-        // Destrói lista alvo
-        targetList.destroy( { children: true } );
+        // Remove lista alvo da tela, e a destrói
+        deckBuildingScreen.removeChild( targetList ).destroy( { children: true } );
 
         // Desvincula lista alvo de seção de listas
         deckBuildingScreen.cardLists.sections[ section ] = null;
@@ -442,9 +460,10 @@ defineProperties: {
 
     // Identificadores
     var infoContainer = m.GameScreen.current.infoContainer,
-        infoSections = m.GameScreen.current.infoContainer.sections,
+        { leftFrame, middleFrame, rightFrame } = infoContainer.sections,
+        middleFrameComponent = Object.values( middleFrame.content.container.componentsMenu?.options ?? {} ).find( option => option.source.visible )?.source,
         rebuildMiddleFrameContent = ( function () {
-          switch( infoSections.middleFrame.content.type ) {
+          switch( middleFrame.content.type ) {
             case 'misc':
               return buildCommanderContent.bind( m.GameScreen.current );
             case 'deck':
@@ -465,60 +484,54 @@ defineProperties: {
         if( focusedFrame ) m.GameFrame.setFocusedFrame( focusedFrame );
 
         // Define próxima moldura a exibir conteúdo de cartas como a esquerda
-        infoContainer.nextDisplayFrame = infoSections.leftFrame;
+        infoContainer.nextDisplayFrame = leftFrame;
 
-        // Remove moldura direita da tela
-        infoContainer.removeChild( infoSections.rightFrame );
-
-        // Destrói moldura direita
-        infoSections.rightFrame.destroy( { children: true } );
+        // Remove moldura direita da tela, e a destrói
+        infoContainer.removeChild( rightFrame ).destroy( { children: true } );
 
         // Desvincula moldura direita do contedor de informações
-        infoSections.rightFrame = null;
-
-        // Atualiza bordas da moldura central
-        infoSections.middleFrame.borders = 'top-bottom-right';
-
-        // Limpa conteúdo da moldura central
-        infoSections.middleFrame.content.clear();
-
-        // Ajusta componentes do contedor de informações
-        infoContainer.fitComponents();
+        infoContainer.sections.rightFrame = null;
 
         // Atualiza tipo da moldura central
-        infoSections.middleFrame.type = 'deckFrame';
+        middleFrame.type = 'deckFrame';
 
-        // Remonta conteúdo atual da moldura central
-        rebuildMiddleFrameContent();
+        // Atualiza bordas da moldura central
+        middleFrame.borders = 'top-bottom-right';
 
         // Encerra operação
         break;
       }
       case 2: {
         // Cria moldura direita
-        infoContainer.addChild( infoSections.rightFrame = new m.GameFrame( {
-          name: 'frame-3', type: 'fieldFrame', x: infoSections.middleFrame.x + infoSections.middleFrame.width
+        infoContainer.addChild( infoContainer.sections.rightFrame = new m.GameFrame( {
+          name: 'frame-3', type: 'fieldFrame', x: middleFrame.x + middleFrame.width
         } ) );
 
         // Caso moldura esquerda já esteja com conteúdo, define próxima moldura a exibir conteúdo de cartas como a direita
-        if( infoSections.leftFrame.content.container ) infoContainer.nextDisplayFrame = infoSections.rightFrame;
-
-        // Atualiza bordas da moldura central
-        infoSections.middleFrame.borders = 'top-bottom';
-
-        // Limpa conteúdo da moldura central
-        infoSections.middleFrame.content.clear();
-
-        // Ajusta componentes do contedor de informações
-        infoContainer.fitComponents();
+        if( leftFrame.content.container ) infoContainer.nextDisplayFrame = infoContainer.sections.rightFrame;
 
         // Atualiza tipo da moldura central
-        infoSections.middleFrame.type = 'fieldFrame';
+        middleFrame.type = 'fieldFrame';
 
-        // Remonta conteúdo atual da moldura central
-        rebuildMiddleFrameContent();
+        // Atualiza bordas da moldura central
+        middleFrame.borders = 'top-bottom';
       }
     }
+
+    // Limpa conteúdo da moldura central
+    middleFrame.content.clear();
+
+    // Ajusta componentes do contedor de informações
+    infoContainer.fitComponents();
+
+    // Remonta conteúdo atual da moldura central
+    rebuildMiddleFrameContent();
+
+    // Altera componente visível na moldura central para o originalmente visível, se aplicável
+    if( middleFrameComponent )
+      middleFrame.content.changeVisibleComponent( Object.values( middleFrame.content.container.componentsMenu.options ).find(
+        option => option.source.name == middleFrameComponent.name
+      ).source );
 
     // Salva novo modo de layout
     return DeckBuildingScreen.layoutMode = layoutMode;
@@ -682,6 +695,9 @@ function setupScreenEntering() {
 
     // Na moldura central, monta conteúdo sobre seção de comandante
     buildCommanderContent.call( this );
+
+    // Adiciona à moldura central evento para atualização do baralho ativo
+    m.events.frameChangeEnd.component.add( middleFrame, this.decks.updateActiveDeck, { context: this.decks } );
 
     // Inseri contedor de informações na tela
     this.addChild( infoContainer );
@@ -903,14 +919,14 @@ function configCardFilters( sectionType ) {
   }
 }
 
-/// Configura lista de cartas na moldura central
+/// Configura lista de cartas do baralho alvo na moldura central
 function configFrameCardsList( targetDeck ) {
   // Identificadores
-  var middleFrame = this.infoContainer.sections.middleFrame,
-      targetComponent = targetDeck.type == 'main-deck' ? middleFrame.content.container.components.mainDeck : middleFrame.content.container.components.sideDeck;
+  var targetFrame = this.infoContainer.sections.middleFrame,
+      targetComponent = targetDeck.type == 'main-deck' ? targetFrame.content.container.components.mainDeck : targetFrame.content.container.components.sideDeck;
 
   // Atualiza baralho na moldura
-  middleFrame.content.updateDeck( targetDeck );
+  targetFrame.content.updateDeck( targetDeck );
 
   // Itera por entradas da lista de cartas do baralho
   for( let entry of targetComponent.sections.body.children ) {
@@ -1082,7 +1098,7 @@ function setFocusedFrame( event ) {
   }
 }
 
-/// Altera componente visível na área de informações de molduras
+/// Altera componente visível em molduras
 function changeFrameInfoComponent( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
   if( event.repeat ) return;
@@ -1106,8 +1122,8 @@ function changeFrameInfoComponent( event ) {
     event.shiftKey                  ? targetFrameContent?.container?.info.cardStats :
     event.ctrlKey                   ? targetFrameContent?.container?.info.cardEffects : null;
 
-  // Alteração do componente visível na área de informações
-  if( targetComponent ) targetFrameContent.toggleVisibleCardComponent( targetComponent );
+  // Alteração do componente visível na moldura
+  if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();

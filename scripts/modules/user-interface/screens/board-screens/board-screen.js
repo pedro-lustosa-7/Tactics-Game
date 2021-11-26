@@ -325,7 +325,7 @@ function toggleFrame( event ) {
   return event.preventDefault();
 }
 
-/// Altera componente visível na área de informações de molduras
+/// Altera componente visível em molduras
 function changeFrameInfoComponent( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
   if( event.repeat ) return;
@@ -340,8 +340,8 @@ function changeFrameInfoComponent( event ) {
         event.shiftKey                  ? targetFrameContent.container?.info.cardStats :
         event.ctrlKey                   ? targetFrameContent.container?.info.cardEffects : null;
 
-  // Alteração do componente visível na área de informações
-  if( targetComponent ) targetFrameContent.toggleVisibleCardComponent( targetComponent );
+  // Alteração do componente visível na moldura
+  if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
