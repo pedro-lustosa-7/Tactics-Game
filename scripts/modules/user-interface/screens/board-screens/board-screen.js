@@ -126,7 +126,7 @@ function setupScreenEntering() {
   oddDeck: {
     // Principal
     oddDeck.add(
-      new m.CommanderTheMagnate(),
+      new m.CommanderIxohch(),
       new m.HumanTheurgist( { level: 1 } ),
       new m.MagicStrengthness(),
       new m.MagicWeakness(),

@@ -34,11 +34,11 @@ export const CommanderDofro = function ( config ) {
 
     /// Raças
     command.setScope( 'race', {
+      halfing: { min: 3, max: 3 },
       human: { max: 1 },
       orc: { max: 1 },
       elf: { max: 1 },
       dwarf: { max: 1 },
-      halfing: { min: 3, max: 3 },
       gnome: { max: 1 },
       goblin: { max: 1 },
       ogre: { max: 1 }

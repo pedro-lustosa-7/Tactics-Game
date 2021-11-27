@@ -83,6 +83,9 @@ export { HumanSorcerer } from './modules/game-elements/cards/beings/physical-bei
 ///////// Orques
 export { Orc } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/orc.js';
 
+////////// Comandantes
+export { CommanderIxohch } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/commanders/commander-ixohch.js';
+
 ////////// Lutadores
 export { OrcMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/fighters/orc-maceman.js';
 export { OrcAxeman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/orcs/fighters/orc-axeman.js';
