@@ -34,7 +34,13 @@ export const Card = function ( config = {} ) {
   this.body.build();
 
   /// Baralho
-  deck?.add( this );
+  if( deck ) {
+    // Adiciona carta ao baralho, e captura seu objeto de validação
+    let deckValidation = deck.add( [ this ] );
+
+    // Caso carta não tenha validado baralho, lança um erro
+    if( !deckValidation.isValid ) throw new Error( `Card "${ this.name }" didn't validate in "${ deck.name }".` );
+  }
 
   /// Interatividade
   this.buttonMode = this.interactive = true;
@@ -421,7 +427,7 @@ defineProperties: {
       case 'unique':
         return 1;
       default:
-        return null;
+        return 0;
     }
   }
 }

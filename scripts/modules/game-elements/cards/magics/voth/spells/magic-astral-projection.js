@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front-circle';
 
     /// Epígrafe
-    content.epigraph = 'Quando não mais presa à carne, os limites do que a consciência pode fazer são delineados por sua energia e imaginação.';
+    content.epigraph = 'Quando não mais presa à carne, os limites do que a consciência pode fazer são delineados apenas por sua energia e imaginação.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

@@ -134,6 +134,12 @@ function setupScreenEntering() {
 
   // Realização do carregamento de ativos
   loader.load( function () {
+    // Inicia usuário do jogo
+    m.GameUser.current = new m.GameUser();
+
+    // Caso ambiente seja o de desenvolvimento, salvo usuário do jogo em um identificador global
+    if( m.app.isInDevelopment ) window.gameUser = m.GameUser.current;
+
     // Atualiza transparência do texto de iniciar
     startText.alpha = 1;
 

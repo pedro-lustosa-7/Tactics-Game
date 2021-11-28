@@ -652,11 +652,7 @@ defineProperties: {
           // Raridade
           cardDataSections.rarity = buildSingleComponentSection( {
             caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-            text: {
-              value: m.displayTexts.getRarity( cardTypeset.rarity ),
-              hoverText: m.Card.getRarityModifier( sourceCard ) == 1 ?
-                'Somente 1 carta no conjunto de baralhos.' : `Até ${ m.Card.getRarityModifier( sourceCard ) } cartas no conjunto de baralhos.`
-            }
+            text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
           } )
         );
 
@@ -809,11 +805,7 @@ defineProperties: {
           // Raridade
           cardDataSections.rarity = buildSingleComponentSection( {
             caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-            text: {
-              value: m.displayTexts.getRarity( cardTypeset.rarity ),
-              hoverText: m.Card.getRarityModifier( sourceCard ) == 1 ?
-                'Somente 1 carta no conjunto de baralhos.' : `Até ${ m.Card.getRarityModifier( sourceCard ) } cartas no conjunto de baralhos.`
-            }
+            text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
           } )
         );
 
@@ -1139,11 +1131,7 @@ defineProperties: {
             // Raridade
             cardDataSections.rarity = buildSingleComponentSection( {
               caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-              text: {
-                value: m.displayTexts.getRarity( cardTypeset.rarity ),
-                hoverText: m.Card.getRarityModifier( sourceCard ) == 1 ?
-                  'Somente 1 carta no conjunto de baralhos.' : `Até ${ m.Card.getRarityModifier( sourceCard ) } cartas no conjunto de baralhos.`
-              }
+              text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
             } )
         );
 
@@ -1518,33 +1506,6 @@ defineProperties: {
           text.hoverText = getTextsHoverText( scopes.race[ name ] );
         }
 
-        /// Adição das junções
-        if( scopes.joins.race.max > 0 ) {
-          // Montagem da seção renderizável
-          buildMultiComponentSection( {
-            insertInto: { section: commandSections.race, position: commandSections.race.containers.length },
-            components: { joins: null },
-            iconsKey: 'misc',
-            textsCallback: () => Math.max( ( commandSections.race.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
-          } );
-
-          // Captura de dados das junções
-          let joinsIndex = commandSections.race.names.indexOf( 'joins' ),
-              icon = commandSections.race.icons[ joinsIndex ],
-              text = commandSections.race.texts[ joinsIndex ];
-
-          // Ajuste de cor do texto
-          if( text.text < scopes.joins[ 'race' ].min || text.text > scopes.joins[ 'race' ].max ) text.tint = m.data.colors.red;
-
-          // Textos suspensos
-
-          /// Do ícone
-          icon.hoverText = m.displayTexts.getMisc( 'joins', { plural: true } );
-
-          /// Do texto
-          text.hoverText = getTextsHoverText( scopes.joins[ 'race' ] );
-        }
-
         // Seção do tipo de atuação
         commandSections.roleType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.displayTexts.getTypeset( 'roleType' ) + ':',
@@ -1572,33 +1533,6 @@ defineProperties: {
           text.hoverText = getTextsHoverText( scopes.role.type[ name ] );
         }
 
-        /// Adição das junções
-        if( scopes.joins[ 'role.type' ].max > 0 ) {
-          // Montagem da seção renderizável
-          buildMultiComponentSection( {
-            insertInto: { section: commandSections.roleType, position: commandSections.roleType.containers.length },
-            components: { joins: null },
-            iconsKey: 'misc',
-            textsCallback: () => Math.max( ( commandSections.roleType.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
-          } );
-
-          // Captura de dados das junções
-          let joinsIndex = commandSections.roleType.names.indexOf( 'joins' ),
-              icon = commandSections.roleType.icons[ joinsIndex ],
-              text = commandSections.roleType.texts[ joinsIndex ];
-
-          // Ajuste de cor do texto
-          if( text.text < scopes.joins[ 'role.type' ].min || text.text > scopes.joins[ 'role.type' ].max ) text.tint = m.data.colors.red;
-
-          // Textos suspensos
-
-          /// Do ícone
-          commandSections.roleType.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins', { plural: true } );
-
-          /// Do texto
-          commandSections.roleType.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins[ 'role.type' ] );
-        }
-
         // Seção do nível de experiência
         commandSections.experienceLevel = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.displayTexts.getTypeset( 'experienceLevel' ) + ':',
@@ -1624,33 +1558,6 @@ defineProperties: {
 
           /// Do texto alvo
           text.hoverText = getTextsHoverText( scopes.experience.level[ name ] );
-        }
-
-        /// Adição das junções
-        if( scopes.joins[ 'experience.level' ].max > 0 ) {
-          // Montagem da seção renderizável
-          buildMultiComponentSection( {
-            insertInto: { section: commandSections.experienceLevel, position: commandSections.experienceLevel.containers.length },
-            components: { joins: null },
-            iconsKey: 'misc',
-            textsCallback: () => Math.max( ( commandSections.experienceLevel.texts.filter( bitmap => bitmap.text > 0 ).length - 1 ), 0 ).toString()
-          } );
-
-          // Captura de dados das junções
-          let joinsIndex = commandSections.experienceLevel.names.indexOf( 'joins' ),
-              icon = commandSections.experienceLevel.icons[ joinsIndex ],
-              text = commandSections.experienceLevel.texts[ joinsIndex ];
-
-          // Ajuste de cor do texto
-          if( text.text < scopes.joins[ 'experience.level' ].min || text.text > scopes.joins[ 'experience.level' ].max ) text.tint = m.data.colors.red;
-
-          // Textos suspensos
-
-          /// Do ícone
-          commandSections.experienceLevel.icons[ joinsIndex ].hoverText = m.displayTexts.getMisc( 'joins', { plural: true } );
-
-          /// Do texto
-          commandSections.experienceLevel.texts[ joinsIndex ].hoverText = getTextsHoverText( scopes.joins[ 'experience.level' ] );
         }
 
         // Retorna texto suspenso de texto do escopo passado

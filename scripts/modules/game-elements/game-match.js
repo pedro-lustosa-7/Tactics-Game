@@ -4,19 +4,18 @@ import * as m from '../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameMatch = function ( config ) {
+export const GameMatch = function ( config = {} ) {
   // Iniciação de propriedades
   GameMatch.init( this );
 
   // Identificadores
-  var [ name, players ] = [ config.name, config.players ],
-      gameDecks = config.gameDecks || { odd: players.odd.decks.gameDeck, even: players.even.decks.gameDeck },
-      environments = this.environments;
+  var { name, decks } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( [ players.odd, players.even ].every( player => player instanceof m.Player ) );
-    m.oAssert( [ gameDecks.odd, gameDecks.even ].every( deck => deck instanceof m.MainDeck ) );
+    m.oAssert( decks?.odd && decks?.even );
+    m.oAssert( [ decks.odd, decks.even ].every( deck => deck instanceof m.MainDeck ) );
+    m.oAssert( [ decks.odd, decks.even ].every( deck => deck.owner instanceof m.GameUser ) );
   }
 
   // Atribuição de propriedades
@@ -25,35 +24,43 @@ export const GameMatch = function ( config ) {
   this.name = name || this.name;
 
   /// Jogadores
-  for( let parity in players ) {
-    // Definição da paridade do jogador
-    players[ parity ].parity = parity;
-
-    // Atribuição do jogador à partida
-    this.players[ parity ] = players[ parity ];
-  }
+  Object.assign( this.players, {
+    odd: new m.Player( { parity: 'odd', user: decks.odd.owner } ),
+    even: new m.Player( { parity: 'even', user: decks.even.owner } )
+  } );
 
   /// Baralhos
-  for( let parity in players ) {
-    // Atribuição do jogador ao baralho
-    gameDecks[ parity ].owner = this.players[ parity ];
 
-    // Atribuição do baralho ao jogador
-    this.players[ parity ].decks.gameDeck = gameDecks[ parity ];
+  //// Geração
+  Object.assign( this.decks, {
+    odd: new m.MainDeck( { name: this.players.odd.name, owner: this.players.odd } ),
+    even: new m.MainDeck( { name: this.players.even.name, owner: this.players.even } )
+  } );
 
-    // Atribuição do baralho à partida
-    this.decks[ parity ] = gameDecks[ parity ];
+  //// Iteração por paridades
+  for( let parity of [ 'odd', 'even' ] ) {
+    // Adição de cartas ao baralho do jogo
+    this.decks[ parity ].add( decks[ parity ].cards.map( card => card.copy() ), { skipValidation: true } );
+
+    // Para caso baralho alvo tenha um coadjuvante
+    if( decks[ parity ].sideDeck ) {
+      // Geração do baralho coadjuvante
+      let sideDeck = new m.SideDeck( { name: this.players[ parity ].name, mainDeck: this.decks[ parity ] } );
+
+      // Adição das cartas do baralho coadjuvante
+      sideDeck.add( decks[ parity ].sideDeck.cards.map( card => card.copy() ), { skipValidation: true } );
+    }
   }
 
   /// Ambientes
 
   //// Campo
-  environments.field = new m.Field( {
+  this.environments.field = new m.Field( {
     owners: { odd: this.players.odd, even: this.players.even }
   } );
 
   //// Róis
-  for( let parity in players ) environments.pools[ parity ] = new m.Pool( { owner: this.players[ parity ] } );
+  for( let parity of [ 'odd', 'even' ] ) this.environments.pools[ parity ] = new m.Pool( { owner: this.players[ parity ] } );
 }
 
 /// Propriedades do construtor
@@ -69,7 +76,7 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Nome
-    match.name = '';
+    match.name = 'game-match';
 
     /// Jogadores
     match.players = {};
@@ -153,7 +160,7 @@ defineProperties: {
         match.environments.pools[ parity ].clear();
 
         // Remoção de eventos das cartas
-        this[ parity ].cards.concat( this[ parity ].sideDeck?.cards || [] ).forEach( function ( card ) {
+        this[ parity ].cards.concat( this[ parity ].sideDeck?.cards ?? [] ).forEach( function ( card ) {
           // Remove evento para atualizar listas de atividade do baralho do jogo em função de mudança de atividade da carta
           m.events.cardActivityEnd.any.remove( card, decks[ parity ].updateActivityList, { context: decks[ parity ] } );
 
@@ -178,7 +185,7 @@ defineProperties: {
     /// Dispõe na tela atual ambientes da partida
     environments.arrange = function () {
       // Identificadores
-      var [ field, pools ] = [ environments.field, environments.pools ];
+      var { field, pools } = environments;
 
       // Inclusão dos ambientes
       m.GameScreen.current.addChild( field, pools.odd, pools.even );
@@ -194,19 +201,19 @@ defineProperties: {
           pools.even.position.set( m.app.pixi.screen.width - pools.even.width, m.app.pixi.screen.height * .5 - pools.even.height * .5 );
 
           // Controla visibilidade dos róis
-          [ pools.odd.visible, pools.even.visible ] = [ true, true ];
+          pools.odd.visible = pools.even.visible = true;
           break;
         // Layout a exibir róis de um lado e campo de outro
         case 2:
-        // Posicionamento dos róis
-        pools.odd.position.set( 0, m.app.pixi.screen.height * .5 - pools.odd.height * .5 );
-        pools.even.position.set( 0, m.app.pixi.screen.height * .5 - pools.even.height * .5 );
+          // Posicionamento dos róis
+          pools.odd.position.set( 0, m.app.pixi.screen.height * .5 - pools.odd.height * .5 );
+          pools.even.position.set( 0, m.app.pixi.screen.height * .5 - pools.even.height * .5 );
 
-        // Posicionamento do campo
-        field.position.set( pools.odd.width + 25, m.app.pixi.screen.height * .5 - field.height * .5 );
+          // Posicionamento do campo
+          field.position.set( pools.odd.width + 25, m.app.pixi.screen.height * .5 - field.height * .5 );
 
-        // Controla visibilidade dos róis
-        [ pools.odd.visible, pools.even.visible ] = [ true, false ];
+          // Controla visibilidade dos róis
+          [ pools.odd.visible, pools.even.visible ] = [ true, false ];
       }
     }
 

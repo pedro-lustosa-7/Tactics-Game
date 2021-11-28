@@ -96,7 +96,7 @@ defineProperties: {
         // Título
         title: 'Disparos Poderosos',
         // Descrição:
-        description: 'O alcance dos ataques "disparar" de fundas e arcos usados por orques aumenta em 1, até R5.',
+        description: 'O alcance máximo dos ataques "disparar" de fundas e arcos usados por orques aumenta em 1, até R5.',
         // Efeito
         effect: function () {}
       }

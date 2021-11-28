@@ -40,7 +40,7 @@ defineProperties: {
     content.image = 'card-front-circle';
 
     /// Epígrafe
-    content.epigraph = 'O capitão nos motivava do palanque, sob um céu sem nuvens. E eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, encontramos lá apenas seu corpo, torrado.';
+    content.epigraph = 'O capitão nos motivava do palanque, sob um céu sem nuvens. E eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, encontramos lá seu corpo, torrado.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

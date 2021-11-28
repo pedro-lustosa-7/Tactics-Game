@@ -4,20 +4,23 @@ import * as m from '../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Player = function ( config ) {
+export const Player = function ( config = {} ) {
   // Iniciação de propriedades
   Player.init( this );
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( config.name );
-    m.oAssert( !config.parity || [ 'odd', 'even' ].includes( config.parity ) );
+    m.oAssert( [ 'odd', 'even' ].includes( config.parity ) );
+    m.oAssert( config.user instanceof m.GameUser );
   }
 
   // Atribuição de propriedades
 
-  /// Nome, paridade
-  for( let configName of [ 'name', 'parity' ] ) this[ configName ] = config[ configName ] || this[ configName ];
+  /// Nome
+  this.name = config.parity + '-player';
+
+  /// Paridade, usuário
+  for( let property of [ 'parity', 'user' ] ) this[ property ] = config[ property ];
 }
 
 /// Propriedades do construtor
@@ -35,8 +38,11 @@ defineProperties: {
     /// Paridade
     player.parity = '';
 
-    /// Baralhos
-    player.decks = {};
+    /// Usuário
+    player.user = null;
+
+    /// Baralho do jogo
+    player.gameDeck = null;
 
     /// Grade do campo
     player.fieldGrid = null;
@@ -45,19 +51,7 @@ defineProperties: {
     player.pool = null;
 
     /// Pontos de destino
-    player.fatePoints = {}
-
-    // Atribuição de propriedades de 'decks'
-    let decks = player.decks;
-
-    /// Baralhos principais
-    decks.main = [];
-
-    /// Baralhos coadjuvantes
-    decks.side = [];
-
-    /// Baralho do jogo
-    decks.gameDeck = null;
+    player.fatePoints = {};
 
     // Atribuição de propriedades de 'fatePoints'
     let fatePoints = player.fatePoints;

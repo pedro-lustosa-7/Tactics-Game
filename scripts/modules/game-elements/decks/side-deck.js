@@ -9,23 +9,24 @@ export const SideDeck = function ( config = {} ) {
   SideDeck.init( this );
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( !config.coinRating || config.coinRating in SideDeck.coinRating );
-
-  // Configurações pré-superconstrutor
-
-  /// Quantidade original de moedas
-  if( config.coinRating ) this.coins.base = SideDeck.coinRating[ config.coinRating ];
+  if( m.app.isInDevelopment ) {
+    m.oAssert( config.mainDeck instanceof m.MainDeck );
+    m.oAssert( !config.mainDeck.sideDeck );
+  }
 
   // Superconstrutor
   m.Deck.call( this, config );
 
   // Configurações pós-superconstrutor
 
-  /// Acrescenta ao nome do baralho seu tipo, se necessário
-  if( !this.name.endsWith( '-' + this.type ) ) this.name += '-' + this.type;
+  /// Atribuição do dono
+  this.owner = config.mainDeck.owner;
 
-  /// Inclui baralho na lista de baralhos coadjuvantes do dono
-  if( this.owner ) this.owner.decks.side.push( this );
+  /// Atribuição do baralho principal
+  this.mainDeck = config.mainDeck;
+
+  /// Atribuição do baralho coadjuvante de seu baralho principal
+  this.mainDeck.sideDeck = this;
 }
 
 /// Propriedades do construtor

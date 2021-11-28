@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Reserve = function ( config ) {
+export const Reserve = function ( config = {} ) {
   // Iniciação de propriedades
   Reserve.init( this );
 

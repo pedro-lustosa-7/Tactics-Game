@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Field = function ( config ) {
+export const Field = function ( config = {} ) {
   // Iniciação de propriedades
   Field.init( this );
 

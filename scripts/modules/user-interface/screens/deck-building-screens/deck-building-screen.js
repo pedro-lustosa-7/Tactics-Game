@@ -19,14 +19,14 @@ export const DeckBuildingScreen = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Atribuição dos baralhos da tela
-  [ this.decks.main, this.decks.side ] = [ mainDeck ?? new m.MainDeck( { name: this.name } ), mainDeck?.sideDeck ?? new m.SideDeck( { name: this.name } ) ];
+  /// Atribuição do baralho principal
+  this.decks.main = mainDeck ?? new m.MainDeck( { name: this.name, owner: m.GameUser.current } );
+
+  /// Atribuição do baralho coadjuvante
+  this.decks.side = mainDeck?.sideDeck ?? new m.SideDeck( { name: this.name, mainDeck: this.decks.main } );
 
   /// Atribuição do baralho ativo
   this.decks.active = this.decks.main;
-
-  /// Vinculamento entre os baralhos principal e coadjuvante
-  [ this.decks.main.sideDeck, this.decks.side.mainDeck ] = [ this.decks.side, this.decks.main ];
 
   /// Eventos
 
@@ -112,7 +112,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( Object.values( deckBuildingScreen.cardLists.sections ).some( list => list?.cards.includes( targetCard ) ) );
 
       // Adiciona carta ao baralho, ou encerra função se isso não for possível
-      if( !this.active?.add( targetCard.copy() ) ) {
+      if( !this.active?.add( [ targetCard.copy() ] ).isValid ) {
         // Emite som de ação negada
         m.assets.audios.soundEffects[ 'click-deny' ].play();
 
@@ -145,7 +145,7 @@ defineProperties: {
       }
 
       // Remove do baralho carta passada
-      this.active.remove( targetCard );
+      this.active.remove( [ targetCard ] );
 
       // Emite som de carta removida
       m.assets.audios.soundEffects[ 'click-previous' ].play();

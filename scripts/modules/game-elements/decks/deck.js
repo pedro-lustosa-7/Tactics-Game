@@ -8,13 +8,16 @@ export const Deck = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( config.name );
-    m.oAssert( !config.owner || config.owner instanceof m.Player );
+    m.oAssert( !config.coinRating || config.coinRating in this.constructor.coinRating );
   }
 
   // Atribuição de propriedades
 
-  /// Nome, dono
-  for( let configName of [ 'name', 'owner' ] ) this[ configName ] = config[ configName ] || this[ configName ];
+  /// Nome
+  this.name = config.name.endsWith( '-' + this.type ) ? config.name : config.name + '-' + this.type;
+
+  /// Quantidade original de moedas
+  if( config.coinRating ) this.coins.base = this.constructor.coinRating[ config.coinRating ];
 
   /// Quantidade máxima de moedas
   this.coins.max = this.coins.base;
@@ -45,9 +48,9 @@ defineProperties: {
     deck.cards = [];
 
     /// Adiciona cartas ao baralho
-    deck.add = function ( ...cards ) {
+    deck.add = function ( cards, config = { shortCircuit: true, skipMinDeckCards: true, skipMinCommandCards: true } ) {
       // Identificadores
-      var deckType = this.constructor;
+      var isMainDeck = this instanceof m.MainDeck;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -58,12 +61,6 @@ defineProperties: {
         m.oAssert( cards.every( card => !card.isEmbedded ) );
         m.oAssert( cards.every( card => !card.attachments.external.length ) );
       }
-
-      // Encerra função caso cartas a serem adicionadas façam com que baralho ultrapasse seu tamanho máximo
-      if( this.cards.length + cards.length > deckType.maxCards ) return false;
-
-      // Encerra função caso o total de moedas de cartas a serem adicionadas ultrapasse o máximo de moedas do baralho
-      if( this.coins.spent + cards.reduce( ( accumulator, current ) => accumulator += current.coins.current, 0 ) > this.coins.max ) return false;
 
       // Adição das cartas ao baralho
       for( let card of cards ) {
@@ -80,12 +77,21 @@ defineProperties: {
       // Formata baralho
       this.format();
 
-      // Retorna cartas adicionadas
-      return cards;
+      // Caso não se tenha requerido validação, retorna cartas adicionadas
+      if( config.skipValidation ) return cards;
+
+      // Valida cartas
+      let validation = isMainDeck ? this.validate( config ) : this.mainDeck.validate( config );
+
+      // Caso baralho não esteja válido, remove cartas adicionadas
+      if( !validation.isValid ) this.remove( cards );
+
+      // Retorna objeto de validação
+      return validation;
     }
 
     /// Remove cartas do baralho
-    deck.remove = function ( ...cards ) {
+    deck.remove = function ( cards ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( cards.every( card => card instanceof m.Card ) );
@@ -115,10 +121,9 @@ defineProperties: {
     }
 
     /// Substitui cartas em baralho por outras
-    deck.replace = function ( ...cardsSet ) {
+    deck.replace = function ( cardsSet ) {
       // Identificadores
-      var oldCards = cardsSet.map( set => set.old ),
-          newCards = cardsSet.map( set => set.new );
+      var [ oldCards, newCards ] = [ cardsSet.map( set => set.old ), cardsSet.map( set => set.new ) ];
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -130,20 +135,22 @@ defineProperties: {
       // Realiza substituição
 
       /// Remoção das cartas atuais
-      this.remove( ...oldCards );
+      this.remove( oldCards );
 
-      /// Adição das novas cartas
-      this.add( ...newCards );
+      /// Adição das novas cartas, e captura do objeto de validação
+      let validation = this.add( newCards );
 
-      // Retorna baralho
-      return this;
+      // Caso novas cartas não tenham validado o baralho, readiciona cartas antigas
+      if( !validation.isValid ) this.add( oldCards, { skipValidation: true } );
+
+      // Retorna objeto de validação
+      return validation;
     }
 
     /// Permuta cartas entre dois baralhos do dono
-    deck.swap = function ( ...cardsSet ) {
+    deck.swap = function ( cardsSet ) {
       // Identificadores
-      var oldCards = cardsSet.map( set => set.old ),
-          newCards = cardsSet.map( set => set.new ),
+      var [ oldCards, newCards ] = [ cardsSet.map( set => set.old ), cardsSet.map( set => set.new ) ],
           newCardsDeck = newCards[0].deck;
 
       // Validação
@@ -154,36 +161,53 @@ defineProperties: {
         newCards.every( card => card.deck.owner == this.owner );
       }
 
-      // Realiza permutação
+      // Remove cartas de seus respectivos baralhos
 
-      /// Remove cartas de seus respectivos baralhos
-      newCardsDeck.remove( ...newCards );
-      this.remove( ...oldCards );
+      /// Baralho de referência
+      newCardsDeck.remove( newCards );
 
-      /// Adiciona cartas em seus novos baralhos
-      newCardsDeck.add( ...oldCards );
-      this.add( ...newCards );
+      /// Baralho atual
+      this.remove( oldCards );
 
-      // Retorna baralho
-      return this;
+      // Adiciona cartas em seus novos baralhos, e captura objeto de validação
+
+      /// Baralho de referência
+      newCardsDeck.add( oldCards, { skipValidation: true } );
+
+      /// Baralho atual
+      let validation = this.add( newCards );
+
+      // Caso permutação não tenha sido valida, readiciona cartas em seus baralhos originais
+      if( !validation.isValid ) {
+        // Baralho de referência
+        newCardsDeck.add( newCards, { skipValidation: true } );
+
+        // Baralho atual
+        this.add( oldCards, { skipValidation: true } );
+      }
+
+      // Retorna objeto de validação
+      return validation;
     }
 
     /// Limpa baralho
     deck.clear = function () {
       // Remove todas as cartas do baralho
-      return this.remove( ...this.cards );
+      return this.remove( this.cards );
     }
 
     /// Formata baralho
     deck.format = function () {
-      /// Ordena cartas
+      // Ordena cartas
       arrange();
 
-      /// Segmenta cartas
+      // Segmenta cartas
       segment();
 
-      /// Retorna baralho
+      // Retorna baralho
       return this;
+
+      // Funções
 
       /// Ordena posição de cartas no baralho
       function arrange() {
@@ -276,155 +300,6 @@ defineProperties: {
       }
     }
 
-    /// Valida baralho ou conjunto de baralhos
-    deck.validate = function ( sideDeck ) {
-      // Identificadores
-      var cards = this.cards,
-          [ commander, creatures ] = [ cards.commander, cards.creatures ],
-          isMainDeck = this instanceof m.MainDeck;
-
-      // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( !sideDeck || ( isMainDeck && sideDeck instanceof m.SideDeck && this.owner == sideDeck.owner ) );
-        m.oAssert( isMainDeck ? commander : !commander );
-      }
-
-      // Valida quantidade máxima de cartas iguais no(s) baralho(s)
-      if( !validateRepeatedCards() ) return false;
-
-      // Para caso baralho seja o principal
-      if( isMainDeck ) {
-        // Invalida baralho caso seja encontrado mais de um comandante
-        if( creatures.find( creature => creature.content.stats.command ) ) return false;
-
-        // Valida comando de seu comandante
-        if( !validateCommand() ) return false;
-      }
-
-      // Retorna baralho
-      return this;
-
-      // Valida quantidade máxima de cartas iguais no(s) baralho(s)
-      function validateRepeatedCards() {
-        // Identificadores
-        var cardsAmount = {},
-            cardsToValidate = sideDeck ? cards.concat( sideDeck.cards ) : cards;
-
-        // Itera pelas cartas do(s) baralho(s)
-        for( let card of cardsToValidate ) {
-          // Define dados de carta atual, caso isso ainda não tenha sido feito
-          cardsAmount[ card.name ] ??= {
-            amount: 0, max: m.Card.getRarityModifier( card )
-          };
-
-          // Incrementa quantidade da carta alvo no baralho, e, caso ela tenha ultrapassado seu máximo permitido, invalida baralho
-          if( ++cardsAmount[ card.name ].amount > cardsAmount[ card.name ].max ) return false;
-        }
-
-        // Sinaliza que validação foi concluída com sucesso
-        return true;
-      }
-
-      // Valida comando de comandantes
-      function validateCommand() {
-        // Identificadores
-        var commandScopes = commander.content.stats.command.scopes;
-
-        // Iteração de propriedades de 'commandScopes'
-        for( let key in commandScopes ) {
-          switch( key ) {
-            // Criatura, equipamento e magia
-            case 'creature':
-            case 'equipment':
-            case 'magic': {
-              // Identificadores
-              let primitiveType = cards[ key + 's' ];
-
-              // Validação da quantidade mínima e máxima do valor alvo no baralho
-              if( primitiveType.length < commandScopes[ key ].min || primitiveType.length > commandScopes[ key ].max ) return false;
-              break;
-            }
-            // Raça
-            case 'race':
-              if( !validateScope( key ) ) return false;
-              break;
-            // Atuação e experiência
-            case 'role':
-            case 'experience':
-              for( let subKey in commandScopes[ key ] ) if( !validateScope( key, subKey ) ) return false;
-          }
-        }
-
-        // Sinaliza que validação foi concluída com sucesso
-        return true;
-
-        // Valida escopo de comando
-        function validateScope( ...keys ) {
-          // Identificadores
-          var scopeKey = keys.reduce( ( accumulator, current ) => accumulator[ current ], commandScopes ),
-              creatureValues = creatures.map(
-                creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
-              ),
-              sideDeckCreatureValues = sideDeck?.cards.creatures.map(
-                creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
-              ),
-              joinsScopeKey = commandScopes.joins[ keys.join( '.' ) ],
-              joinsCounter = -1;
-
-          // Validação por valor
-          for( let value in scopeKey ) {
-            // Identificadores
-            let scopeValue = scopeKey[ value ],
-                creaturesFromValue = creatureValues.filter( creatureValue => creatureValue == value ),
-                sideDeckCreaturesFromValue = sideDeckCreatureValues?.filter( creatureValue => creatureValue == value );
-
-            // Incrementa contador de junções caso o baralho contenha criaturas com o valor alvo
-            if( creaturesFromValue.length ) joinsCounter++;
-
-            // Validação da quantidade mínima e máxima do valor alvo no baralho
-            if( creaturesFromValue.length < scopeValue.min || creaturesFromValue.length > scopeValue.max ) return false;
-
-            // Se aplicável, validação de valores permitidos no baralho coadjuvante
-            if( scopeValue.max == 0 && sideDeckCreaturesFromValue?.length ) return false;
-          }
-
-          // Validação da quantidade mínima e máxima de junções do valor a existir no baralho
-          if( ( joinsScopeKey.min && joinsCounter < joinsScopeKey.min ) || joinsCounter > joinsScopeKey.max ) return false;
-
-          // Sinaliza que validação foi concluída com sucesso
-          return true;
-        }
-      }
-    }
-
-    /// Vincula baralho principal com coadjuvante
-    deck.attach = function ( attachmentDeck ) {
-      // Identificadores
-      var mainDeck = this instanceof m.MainDeck ? this : attachmentDeck,
-          sideDeck = this instanceof m.SideDeck ? this : attachmentDeck;
-
-      // Se conjunto de baralhos for inválido, encerra função
-      if( !mainDeck.validate( sideDeck ) ) return false;
-
-      // Vinculamento entre os baralhos
-      [ mainDeck.sideDeck, sideDeck.mainDeck ] = [ sideDeck, mainDeck ];
-
-      // Retorna baralho alvo
-      return this;
-    }
-
-    /// Desvincula baralho principal de coadjuvante
-    deck.detach = function () {
-      // Desvinculamento para caso alvo seja o baralho principal
-      if( this instanceof m.MainDeck && this.sideDeck ) this.sideDeck = this.sideDeck.mainDeck = null
-
-      // Desvinculamento para caso alvo seja o baralho coadjuvante
-      else if( this instanceof m.SideDeck && this.mainDeck ) this.mainDeck = this.mainDeck.sideDeck = null;
-
-      // Retorna baralho alvo
-      return this;
-    }
-
     // Atribuição de propriedades de 'coins'
     let coins = deck.coins;
 
@@ -441,7 +316,7 @@ defineProperties: {
     let cards = deck.cards;
 
     /// Comandante
-    cards.commander = undefined;
+    cards.commander = null;
 
     /// Entes
     cards.beings = [];

@@ -81,12 +81,7 @@ BoardScreen.prototype = Object.create( m.GameScreen.prototype, {
 function setupScreenEntering() {
   // Criação da partida
   var gameMatch = m.GameMatch.current = new m.GameMatch( {
-    players: {
-      odd: new m.Player( { name: 'odd-player' } ), even: new m.Player( { name: 'even-player' } )
-    },
-    gameDecks: {
-      odd: new m.MainDeck( { name: 'odd-main-deck' } ), even: new m.MainDeck( { name: 'even-main-deck' } )
-    }
+    decks: { odd: m.GameUser.current.decks[ 0 ], even: m.GameUser.current.decks[ 1 ] }
   } );
 
   // Abreviações da partida
@@ -115,119 +110,10 @@ function setupScreenEntering() {
     name: 'frame-3', type: 'fieldFrame', substitute: field.grids.odd, y: field.grids.odd.y - m.Field.paddingY / 2
   } ) );
 
-  /// Moldura da grade par do campo
+  /// Da grade par do campo
   field.addChild( new m.GameFrame( {
     name: 'frame-4', type: 'fieldFrame', substitute: field.grids.even, y: field.grids.even.y - m.Field.paddingY / 2
   } ) );
-
-  // Montagem dos baralhos
-
-  /// Ímpar
-  oddDeck: {
-    // Principal
-    oddDeck.add(
-      new m.CommanderIxohch(),
-      new m.HumanTheurgist( { level: 1 } ),
-      new m.MagicStrengthness(),
-      new m.MagicWeakness(),
-      new m.MagicRegeneration(),
-      new m.MagicDecay(),
-      new m.MagicPainTwist(),
-      new m.MagicBarkskin(),
-      new m.MagicIronskin(),
-      new m.MagicStoneskin(),
-      new m.MagicGrowth(),
-      new m.MagicShrinkage(),
-      new m.MagicRestoration(),
-      new m.MagicRuination(),
-      new m.MagicBodyCleansing(),
-      new m.MagicHeartstop(),
-      new m.MagicFierceShot(),
-      new m.MagicWitheringSlash(),
-      new m.MagicSanctuary(),
-      new m.MagicAbiosphere(),
-      new m.MagicHypergravity(),
-      new m.MagicHypogravity()
-    );
-
-    // Coadjuvante
-    oddDeck.sideDeck = new m.SideDeck( { name: 'odd-side-deck', owner: oddPlayer } );
-
-    oddDeck.sideDeck.add(
-      new m.HumanSlinger(),
-      new m.OrcAxeman(),
-      new m.ElfBowman(),
-      new m.HumanWizard(),
-      new m.OrcWarlock(),
-      new m.HalfingTheurgist(),
-      new m.MundaneBardiche(),
-      new m.MundaneClub(),
-      new m.MundaneFlail(),
-      new m.MundaneHalberd()
-    );
-  }
-
-  /// Par
-  evenDeck: {
-    // Principal
-    evenDeck.add(
-      new m.CommanderDofro(),
-      new m.MagicFireRing(),
-      new m.MagicVoltaicOutburst(),
-      new m.DwarfAxeman(),
-      new m.MagicChargedAura(),
-      new m.MundanePlateArmor(),
-      new m.GnomeWizard(),
-      new m.Horn( { size: 'small' } ),
-      new m.OgreWizard(),
-      new m.HalfingBowman(),
-      new m.MundaneSpikedClub(),
-      new m.MundaneFlangedMace( { grade: 'masterpiece', size: 'large' } ),
-      new m.MundaneLongbow(),
-      new m.MundaneRanseur( { grade: 'normal', size: 'small' } ),
-      new m.MundaneRanseur( { grade: 'masterpiece', size: 'large' } ),
-      new m.MundaneScutum(),
-      new m.MundaneSling(),
-      new m.MundaneWarHammer(),
-      new m.MundaneChainMail( { size: 'large' } ),
-      new m.MundaneBrigandine(),
-      new m.Pitch(),
-      new m.MundaneBastardSword(),
-      //new m.ElfTheurgist(),
-      new m.ElfBowman( { level: 4 } ),
-      new m.MagicMageArmor(),
-      new m.MagicManaDisruption(),
-      new m.HalfingCrossbowman(),
-      new m.GnomeSpearman(),
-      new m.HumanAxeman(),
-      new m.GoblinMaceman(),
-      new m.OrcSpearman()
-      // new m.DwarfSpearman(),
-      // new m.ElfWarlock(),
-      // new m.MundaneGambeson(),
-      // new m.ElfSwordman(),
-      //new m.OgreSlinger(),
-      //new m.HumanWarlock(),
-      //new m.OgreAxeman(),
-      //new m.HumanBowman()
-    );
-
-    // Coadjuvante
-    evenDeck.sideDeck = new m.SideDeck( { name: 'even-side-deck', owner: evenPlayer } );
-
-    evenDeck.sideDeck.add(
-      new m.HumanMaceman(),
-      new m.OrcMaceman(),
-      new m.DwarfCrossbowman(),
-      new m.HumanTheurgist(),
-      new m.OrcSorcerer(),
-      new m.HalfingSorcerer(),
-      new m.MundaneBattleAxe(),
-      new m.MundaneCrossbow(),
-      new m.MundaneGada(),
-      new m.MundanePike()
-    );
-  }
 
   // Inicia partida
   m.GameMatch.current.begin();
@@ -275,8 +161,8 @@ function setupScreenEntering() {
     window.oddPool = oddPool;
     window.evenPool = evenPool;
 
-    window.boardScreen = m.GameScreen.current;
-    window.boardFrames = m.GameScreen.current.frames;
+    window.boardScreen = this;
+    window.boardFrames = this.frames;
   }
 }
 

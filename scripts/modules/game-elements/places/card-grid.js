@@ -4,7 +4,7 @@ import * as m from '../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const CardGrid = function ( config ) {
+export const CardGrid = function ( config = {} ) {
   // Iniciação de propriedades
   CardGrid.init( this );
 
@@ -51,50 +51,49 @@ export const CardGrid = function ( config ) {
   this.columns = gridColumns;
 
   /// Casas
-  this.slots =
-    ( function() {
-      // Configurações padrão
-      var slotsArray = [],
-          namePrefix = environment.constructor.charId + ( this.parity == 'odd' ? '1' : '2' ),
-          [ fromCharCode, toNextCharCode ] = [ 65, (char) => ++char ];
+  this.slots = ( function() {
+    // Configurações padrão
+    var slotsArray = [],
+        namePrefix = environment.constructor.charId + ( this.parity == 'odd' ? '1' : '2' ),
+        [ fromCharCode, toNextCharCode ] = [ 65, (char) => ++char ];
 
-      // Ajusta configurações para que casas da grade continuem sendo distribuídas de cima para baixo caso condicional seja atendida
-      if( environment instanceof m.Field && this.parity == 'odd' ) [ fromCharCode, toNextCharCode ] = [ 64 + rowsAmount, (char) => --char ];
+    // Ajusta configurações para que casas da grade continuem sendo distribuídas de cima para baixo caso condicional seja atendida
+    if( environment instanceof m.Field && this.parity == 'odd' ) [ fromCharCode, toNextCharCode ] = [ 64 + rowsAmount, (char) => --char ];
 
-      // Criação e inserção das casas
-      for( let row = 1, charCode = fromCharCode; row <= rowsAmount; row++, charCode = toNextCharCode( charCode ) ) {
-        for( let column = 1; column <= columnsAmount; column++ ) {
-          // Gera casa
-          let rowChar = String.fromCharCode( charCode ),
-              slot = new m.CardSlot( {
-                name: namePrefix + '-' + rowChar + column, owner: this.owner, environment: environment, style: 'empty'
-              } );
+    // Criação e inserção das casas
+    for( let row = 1, charCode = fromCharCode; row <= rowsAmount; row++, charCode = toNextCharCode( charCode ) ) {
+      for( let column = 1; column <= columnsAmount; column++ ) {
+        // Gera casa
+        let rowChar = String.fromCharCode( charCode ),
+            slot = new m.CardSlot( {
+              name: namePrefix + '-' + rowChar + column, owner: this.owner, environment: environment, style: 'empty'
+            } );
 
-          // Posiciona casa
-          slot.position.set(
-            slot.width * ( column - 1 ) + environment.constructor.slotMarginX * ( column - 1 ),
-            slot.height * ( row - 1 ) + environment.constructor.slotMarginY * ( row - 1 )
-          );
+        // Posiciona casa
+        slot.position.set(
+          slot.width * ( column - 1 ) + environment.constructor.slotMarginX * ( column - 1 ),
+          slot.height * ( row - 1 ) + environment.constructor.slotMarginY * ( row - 1 )
+        );
 
-          // Captura casa
+        // Captura casa
 
-          /// Nas fileiras de sua grade
-          this.rows[ rowChar ].push( slot );
+        /// Nas fileiras de sua grade
+        this.rows[ rowChar ].push( slot );
 
-          /// Nas colunas de sua grade
-          this.columns[ column ].push( slot );
+        /// Nas colunas de sua grade
+        this.columns[ column ].push( slot );
 
-          /// No arranjo de casas de sua grade
-          slotsArray.push( slot );
+        /// No arranjo de casas de sua grade
+        slotsArray.push( slot );
 
-          // Inseri casa na grade
-          this.addChild( slot );
-        }
+        // Inseri casa na grade
+        this.addChild( slot );
       }
+    }
 
-      // Captura das casas
-      return slotsArray;
-    } ).call( this );
+    // Captura das casas
+    return slotsArray;
+  } ).call( this );
 }
 
 /// Propriedades do construtor

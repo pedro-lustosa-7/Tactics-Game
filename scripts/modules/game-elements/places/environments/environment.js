@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Environment = function ( config ) {
+export const Environment = function ( config = {} ) {
   // Superconstrutor
   PIXI.Container.call( this );
 }

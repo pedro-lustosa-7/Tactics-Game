@@ -4,7 +4,7 @@ import * as m from '../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const CardSlot = function ( config ) {
+export const CardSlot = function ( config = {} ) {
   // Iniciação de propriedades
   CardSlot.init( this );
 
@@ -25,9 +25,6 @@ export const CardSlot = function ( config ) {
 
   /// Nome, ambiente, dono
   for( let configName of [ 'name', 'environment', 'owner' ] ) this[ configName ] = config[ configName ];
-
-  /// Paridade
-  this.parity = owner.parity;
 
   /// Medidas
   [ this.width, this.height ] = [ environment.constructor.slotWidth, environment.constructor.slotHeight ];
@@ -66,9 +63,6 @@ defineProperties: {
 
     /// Dono
     slot.owner = null;
-
-    /// Paridade
-    slot.parity = '';
 
     /// Plano de fundo
     slot.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] );

@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Pool = function ( config ) {
+export const Pool = function ( config = {} ) {
   // Iniciação de propriedades
   Pool.init( this );
 

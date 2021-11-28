@@ -37,7 +37,10 @@ export { DeckBuildingScreen } from './modules/user-interface/screens/deck-buildi
 
 /// Elementos do jogo
 
-//// Partida
+//// Usuários
+export { GameUser } from './modules/game-elements/game-user.js';
+
+//// Partidas
 export { GameMatch } from './modules/game-elements/game-match.js';
 
 //// Jogadores

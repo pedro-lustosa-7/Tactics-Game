@@ -1,0 +1,164 @@
+// Módulos
+import * as m from '../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const GameUser = function ( config = {} ) {
+  // Iniciação de propriedades
+  GameUser.init( this );
+
+  // Atribuição de propriedades
+
+  /// Nome
+  this.name = 'user-1';
+
+  /// Nome para renderização
+  this.displayName = 'Usuário de Testes';
+
+  /// Baralhos
+  sampleDecks: {
+    // Primeiro
+    firstDeck: {
+      // Baralho de amostra 1
+      let firstMainDeck = new m.MainDeck( { name: 'first-sample', owner: this } );
+
+      /// Adição das cartas
+      firstMainDeck.add( [
+        new m.CommanderIxohch(),
+        new m.OrcMaceman( { level: 1 } ),
+        new m.OrcAxeman( { level: 3 } ),
+        new m.OrcAxeman( { level: 2 } ),
+        new m.GoblinMaceman( { level: 2 } ),
+        new m.GoblinAxeman( { level: 4 } ),
+        new m.OgreMaceman( { level: 3 } ),
+        new m.OgreWizard( { level: 1 } ),
+        new m.GoblinSorcerer( { level: 3 } ),
+        new m.OrcWarlock( { level: 2 } ),
+        new m.OrcBowman( { level: 4 } ),
+        new m.MundaneGada( { size: 'large' } ),
+        new m.MundaneBardiche( { grade: 'masterpiece' } ),
+        new m.MundanePlateArmor(),
+        new m.MundanePlateArmor( { size: 'large' } ),
+        new m.MagicDecay(),
+        new m.MagicShrinkage(),
+        new m.MagicRuination(),
+        new m.MagicHeartstop(),
+        new m.MagicAbiosphere(),
+        new m.MagicHypergravity(),
+        new m.MagicPoke(),
+        new m.MagicTear(),
+        new m.MagicAstralProjection(),
+        new m.MagicRage(),
+        new m.MagicThunderStrike(),
+        new m.MagicAirCocoon(),
+        new m.MagicTheBeast(),
+        new m.MagicThePlot(),
+        new m.MagicTheHoard()
+      ], { skipValidation: true } );
+
+      // Baralho coadjuvante
+      let firstSideDeck = new m.SideDeck( { name: 'first-sample', mainDeck: firstMainDeck } );
+
+      /// Adição das cartas
+      firstSideDeck.add( [
+        new m.OgreAxeman( { level: 4 } ),
+        new m.GoblinCrossbowman( { level: 2 } ),
+        new m.MundaneScutum(),
+        new m.MundaneBattleAxe(),
+        new m.MagicFieryRain(),
+        new m.MagicIronskin(),
+        new m.MagicTheSpring(),
+        new m.MagicTheLure(),
+        new m.MagicAbyssalEvocation(),
+        new m.MagicFissure()
+      ], { skipValidation: true } );
+
+      // Inclusão do baralho no arranjo de baralhos do usuário
+      this.decks.push( firstMainDeck );
+    }
+
+    // Segundo
+    secondDeck: {
+      // Baralho de amostra 2
+      let secondMainDeck = new m.MainDeck( { name: 'second-sample', owner: this } );
+
+      /// Adição das cartas
+      secondMainDeck.add( [
+        new m.CommanderDofro(),
+        new m.HumanBowman( { level: 1 } ),
+        new m.ElfTheurgist( { level: 3 } ),
+        new m.DwarfAxeman( { level: 4 } ),
+        new m.HalfingTheurgist( { level: 3 } ),
+        new m.HalfingSorcerer( { level: 2 } ),
+        new m.HalfingCrossbowman( { level: 1 } ),
+        new m.GnomeSpearman( { level: 3 } ),
+        new m.OrcSpearman( { level: 1 } ),
+        new m.Horn( { size: 'small' } ),
+        new m.MundaneSpikedClub(),
+        new m.MundaneWarHammer(),
+        new m.MundaneChainMail( { size: 'small' } ),
+        new m.MundaneBrigandine(),
+        new m.MagicMageArmor(),
+        new m.MagicTheEnd(),
+        new m.MagicMagicMissile(),
+        new m.MagicAkashicBorrowing(),
+        new m.MagicTheFeast(),
+        new m.MagicTheSeeker(),
+        new m.MagicPainTwist(),
+        new m.MagicWitheringSlash(),
+        new m.MagicSubmission(),
+        new m.MagicEarthDen(),
+        new m.MagicAuspiciousWinds(),
+        new m.MagicTheChampion(),
+        new m.MagicSuppress(),
+        new m.MagicFreeze(),
+        new m.MagicExpel(),
+        new m.MagicWeave()
+      ], { skipValidation: true } );
+
+      // Baralho coadjuvante
+      let secondSideDeck = new m.SideDeck( { name: 'second-sample', mainDeck: secondMainDeck } );
+
+      /// Adição das cartas
+      secondSideDeck.add( [
+        new m.HumanMaceman( { level: 3 } ),
+        new m.HumanAxeman( { level: 2 } ),
+        new m.DwarfCrossbowman( { level: 1 } ),
+        new m.GnomeWarlock( { level: 3 } ),
+        new m.MundaneFlail(),
+        new m.MundaneGambeson(),
+        new m.Poison(),
+        new m.MundaneLongbow(),
+        new m.MagicBarkskin(),
+        new m.MagicConsume()
+      ], { skipValidation: true } );
+
+      // Inclusão do baralho no arranjo de baralhos do usuário
+      this.decks.push( secondMainDeck );
+    }
+  }
+}
+
+/// Propriedades do construtor
+defineProperties: {
+  // Usuário atual
+  GameUser.current = null;
+
+  // Iniciação de propriedades
+  GameUser.init = function ( user ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( user instanceof GameUser );
+
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    user.name = '';
+
+    /// Nome para renderização
+    user.displayName = '';
+
+    /// Baralhos
+    user.decks = [];
+  }
+}

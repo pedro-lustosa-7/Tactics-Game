@@ -631,8 +631,6 @@ defineProperties: {
         return 'Contagem de Peso';
       case 'hands':
         return 'Mãos';
-      case 'joins':
-        return config.plural ? 'Junções' : 'Junção';
       case 'target':
         return config.plural ? 'Alvos' : 'Alvo';
       case 'coin':

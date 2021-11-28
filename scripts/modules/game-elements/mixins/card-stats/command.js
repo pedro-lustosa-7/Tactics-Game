@@ -49,12 +49,6 @@ export const command = function () {
             3: {},
             4: {}
           }
-        },
-        // Junções
-        joins: {
-          'race': {},
-          'role.type': {},
-          'experience.level': {}
         }
       };
 
@@ -64,7 +58,9 @@ export const command = function () {
       // Retorna escopos
       return scopes;
 
-      // Trata propriedades dos escopos
+      // Funções
+
+      /// Trata propriedades dos escopos
       function adjustProperties( targetObject, propertiesArray ) {
         // Itera por propriedades
         for( let property of propertiesArray ) {

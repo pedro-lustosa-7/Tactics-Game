@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Table = function ( config ) {
+export const Table = function ( config = {} ) {
   // Iniciação de propriedades
   Table.init( this );
 
