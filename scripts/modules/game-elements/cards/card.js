@@ -24,31 +24,25 @@ export const Card = function ( config = {} ) {
 
   // Configurações da carta
 
-  /// Nome
+  /// Ajusta nome
   if( this.isToken ) this.name += '-token';
 
-  /// Moedas originais
+  /// Define moedas originais
   this.coins.base = this.coins.current;
 
-  /// Corpo
+  /// Define corpo
   this.body.build();
 
-  /// Baralho
-  if( deck ) {
-    // Adiciona carta ao baralho, e captura seu objeto de validação
-    let deckValidation = deck.add( [ this ] );
+  /// Se existente, adiciona carta ao baralho passado, e lança um erro caso ela não o tenha validado
+  if( deck && !deck.add( [ this ] ).isValid ) throw new Error( `Card "${ this.name }" didn't validate in "${ deck.name }".` );
 
-    // Caso carta não tenha validado baralho, lança um erro
-    if( !deckValidation.isValid ) throw new Error( `Card "${ this.name }" didn't validate in "${ deck.name }".` );
-  }
-
-  /// Interatividade
+  /// Torna carta interativa
   this.buttonMode = this.interactive = true;
 
-  /// Equipabilidade
+  /// Define se carta pode se vincular a equipamentos
   if( [ 'weapon', 'garment', 'implement' ].some( equipage => this.maxAttachments[ equipage ] ) ) Object.oAssignByCopy( this, m.equipable.call( this ) );
 
-  /// Inserção de elementos
+  /// Inseri no contedor da carta sua frente
   this.addChild( this.body.front );
 
   // Eventos

@@ -241,7 +241,7 @@ defineProperties: {
           // Remontagem do componente de dados
           case displayCard.info.cardData: {
             // Remoção de seções existentes
-            displayCard.info.cardData.removeChildren();
+            displayCard.info.cardData.removeChildren().forEach( child => child.destroy( { children: true } ) );
 
             // Limpeza do conteúdo de seções e fileiras
             [ displayCard.info.cardData.sections, displayCard.info.cardData.rows ] = [ {}, [] ];
@@ -261,7 +261,7 @@ defineProperties: {
           // Remontagem do componente de estatísticas
           case displayCard.info.cardStats: {
             // Remoção de seções existentes
-            displayCard.info.cardStats.removeChildren();
+            displayCard.info.cardStats.removeChildren().forEach( child => child.destroy( { children: true } ) );
 
             // Limpeza do objeto de seções
             displayCard.info.cardStats.sections = {};
@@ -277,6 +277,26 @@ defineProperties: {
             // Retorna conteúdo da moldura
             return this;
           }
+          // Remontagem do componente de comando
+          case displayCard.info.cardCommand: {
+            // Caso carta alvo não seja um comandante, apenas retorna conteúdo da moldura
+            if( !sourceCard.content.stats.command ) return this;
+
+            // Remoção de seções existentes
+            displayCard.info.cardCommand.removeChildren().forEach( child => child.destroy( { children: true } ) );
+
+            // Limpeza do objeto de seções
+            displayCard.info.cardCommand.sections = {};
+
+            // Remontagem das seções
+            buildCommandSections( sourceCard );
+
+            // Reposicionamento das seções do componente alvo
+            positionBodyComponents( [ displayCard.info.cardCommand ] );
+
+            // Retorna conteúdo da moldura
+            return this;
+          }
           // Remontagem da seção de efetividade
           case cardDataSections.effectivity:
           case cardStatsSections?.effectivity: {
@@ -285,7 +305,7 @@ defineProperties: {
                 effectivitySection = buildEffectivitySection();
 
             // Remoção da seção existente
-            targetComponent.removeChild( updateTarget );
+            targetComponent.removeChild( updateTarget ).destroy( { children: true } );
 
             // Remoção da seção em seu arranjo de fileiras, se aplicável
             if( sectionRowIndex != -1 ) cardDataRows.splice( sectionRowIndex, 1 );
@@ -310,7 +330,7 @@ defineProperties: {
                 resistancesSection = buildResistancesSection();
 
             // Remoção da seção em seu componente, se aplicável
-            if( updateTarget.children.length ) targetComponent.removeChild( updateTarget );
+            if( updateTarget.children.length ) targetComponent.removeChild( updateTarget ).destroy( { children: true } );
 
             // Remoção da seção em seu arranjo de fileiras, se aplicável
             if( sectionRowIndex != -1 ) cardDataRows.splice( sectionRowIndex, 1 );
@@ -333,7 +353,7 @@ defineProperties: {
           // Remontagem da seção de vinculados
           case cardDataSections.attachments: {
             // Remoção da seção existente
-            displayCard.info.cardData.removeChild( cardDataRows.splice( sectionRowIndex, 1 ).pop() );
+            displayCard.info.cardData.removeChild( cardDataRows.splice( sectionRowIndex, 1 ).pop() ).destroy( { children: true } );
 
             // Remontagem da seção
             cardDataRows.splice( sectionRowIndex, 0, cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );

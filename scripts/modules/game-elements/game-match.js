@@ -40,7 +40,7 @@ export const GameMatch = function ( config = {} ) {
   //// Iteração por paridades
   for( let parity of [ 'odd', 'even' ] ) {
     // Adição de cartas ao baralho do jogo
-    this.decks[ parity ].add( decks[ parity ].cards.map( card => card.copy() ), { skipValidation: true } );
+    this.decks[ parity ].add( decks[ parity ].cards.map( card => card.copy() ), true );
 
     // Para caso baralho alvo tenha um coadjuvante
     if( decks[ parity ].sideDeck ) {
@@ -48,7 +48,7 @@ export const GameMatch = function ( config = {} ) {
       let sideDeck = new m.SideDeck( { name: this.players[ parity ].name, mainDeck: this.decks[ parity ] } );
 
       // Adição das cartas do baralho coadjuvante
-      sideDeck.add( decks[ parity ].sideDeck.cards.map( card => card.copy() ), { skipValidation: true } );
+      sideDeck.add( decks[ parity ].sideDeck.cards.map( card => card.copy() ), true );
     }
   }
 

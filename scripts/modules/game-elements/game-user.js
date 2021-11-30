@@ -55,7 +55,7 @@ export const GameUser = function ( config = {} ) {
         new m.MagicTheBeast(),
         new m.MagicThePlot(),
         new m.MagicTheHoard()
-      ], { skipValidation: true } );
+      ], true );
 
       // Baralho coadjuvante
       let firstSideDeck = new m.SideDeck( { name: 'first-sample', mainDeck: firstMainDeck } );
@@ -72,7 +72,7 @@ export const GameUser = function ( config = {} ) {
         new m.MagicTheLure(),
         new m.MagicAbyssalEvocation(),
         new m.MagicFissure()
-      ], { skipValidation: true } );
+      ], true );
 
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( firstMainDeck );
@@ -115,7 +115,7 @@ export const GameUser = function ( config = {} ) {
         new m.MagicFreeze(),
         new m.MagicExpel(),
         new m.MagicWeave()
-      ], { skipValidation: true } );
+      ], true );
 
       // Baralho coadjuvante
       let secondSideDeck = new m.SideDeck( { name: 'second-sample', mainDeck: secondMainDeck } );
@@ -132,7 +132,7 @@ export const GameUser = function ( config = {} ) {
         new m.MundaneLongbow(),
         new m.MagicBarkskin(),
         new m.MagicConsume()
-      ], { skipValidation: true } );
+      ], true );
 
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( secondMainDeck );

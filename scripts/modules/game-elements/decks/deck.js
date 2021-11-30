@@ -48,9 +48,9 @@ defineProperties: {
     deck.cards = [];
 
     /// Adiciona cartas ao baralho
-    deck.add = function ( cards, config = { shortCircuit: true, skipMinDeckCards: true, skipMinCommandCards: true } ) {
+    deck.add = function ( cards, skipValidation = false ) {
       // Identificadores
-      var isMainDeck = this instanceof m.MainDeck;
+      var validationConfig = { shortCircuit: true, skipMinDeckCards: true, skipMinCommandCards: true };
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -78,12 +78,12 @@ defineProperties: {
       this.format();
 
       // Caso não se tenha requerido validação, retorna cartas adicionadas
-      if( config.skipValidation ) return cards;
+      if( skipValidation ) return cards;
 
       // Valida cartas
-      let validation = isMainDeck ? this.validate( config ) : this.mainDeck.validate( config );
+      let validation = this.validate( validationConfig );
 
-      // Caso baralho não esteja válido, remove cartas adicionadas
+      // Caso baralho esteja inválido, remove cartas adicionadas
       if( !validation.isValid ) this.remove( cards );
 
       // Retorna objeto de validação
@@ -92,6 +92,9 @@ defineProperties: {
 
     /// Remove cartas do baralho
     deck.remove = function ( cards ) {
+      // Identificadores
+      var cardsToRemove = cards.filter( card => card.deck == this );
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( cards.every( card => card instanceof m.Card ) );
@@ -99,95 +102,100 @@ defineProperties: {
       }
 
       // Remoção de cartas do baralho
-      for( let card of cards ) {
-        // Filtra cartas para remover apenas as de fato no baralho
-        if( card.deck != this ) continue;
+      while( cardsToRemove.length ) {
+        // Identificadores
+        let targetCard = cardsToRemove.shift();
 
         // Remove carta do baralho
-        this.cards.splice( this.cards.indexOf( card ), 1 );
+        this.cards.splice( this.cards.indexOf( targetCard ), 1 );
 
         // Atualiza quantidade de moedas gastas do baralho
-        this.coins.spent -= card.coins.current;
+        this.coins.spent -= targetCard.coins.current;
 
         // Remove baralho de carta
-        card.deck = null;
+        targetCard.deck = null;
       }
 
       // Formata baralho
       this.format();
 
-      // Retorna cartas removidas
+      // Retorna cartas passadas
       return cards;
     }
 
     /// Substitui cartas em baralho por outras
-    deck.replace = function ( cardsSet ) {
+    deck.replace = function ( cardsSet, skipValidation = false ) {
       // Identificadores
-      var [ oldCards, newCards ] = [ cardsSet.map( set => set.old ), cardsSet.map( set => set.new ) ];
+      var { old: oldCards, new: newCards } = cardsSet;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        [ oldCards, newCards ].every( card => card instanceof m.Card );
-        oldCards.every( card => card.deck == this );
-        newCards.every( card => !card.deck );
+        m.oAssert( [ oldCards, newCards ].flat().every( card => card instanceof m.Card ) );
+        m.oAssert( oldCards.every( card => card.deck == this ) );
+        m.oAssert( newCards.every( card => !card.deck ) );
       }
 
-      // Realiza substituição
-
-      /// Remoção das cartas atuais
+      // Remove cartas atuais
       this.remove( oldCards );
 
-      /// Adição das novas cartas, e captura do objeto de validação
-      let validation = this.add( newCards );
+      // Adiciona novas cartas
+      this.add( newCards, true );
 
-      // Caso novas cartas não tenham validado o baralho, readiciona cartas antigas
-      if( !validation.isValid ) this.add( oldCards, { skipValidation: true } );
+      // Caso não se tenha requerido validação, retorna conjunto de cartas
+      if( skipValidation ) return cardsSet;
+
+      // Valida baralho, e captura seu objeto de validação
+      let validation = this.validate( { shortCircuit: true, skipMinDeckCards: true } );
+
+      // Caso baralho esteja inválido, desfaz a substituição
+      if( !validation.isValid ) this.replace( { old: newCards, new: oldCards }, true );
 
       // Retorna objeto de validação
       return validation;
     }
 
-    /// Permuta cartas entre dois baralhos do dono
-    deck.swap = function ( cardsSet ) {
+    /// Permuta cartas entre dois baralhos
+    deck.swap = function ( cardsSet, skipValidation = false ) {
       // Identificadores
-      var [ oldCards, newCards ] = [ cardsSet.map( set => set.old ), cardsSet.map( set => set.new ) ],
-          newCardsDeck = newCards[0].deck;
+      var { old: oldCards, new: newCards } = cardsSet,
+          newCardsDeck = newCards[0].deck,
+          validationArray = [];
 
       // Validação
       if( m.app.isInDevelopment ) {
-        [ oldCards, newCards ].every( card => card instanceof m.Card );
-        oldCards.every( card => card.deck == this );
-        newCards.every( card => card.deck == newCardsDeck );
-        newCards.every( card => card.deck.owner == this.owner );
+        m.oAssert( [ oldCards, newCards ].flat().every( card => card instanceof m.Card ) );
+        m.oAssert( oldCards.every( card => card.deck == this ) );
+        m.oAssert( newCards.every( card => card.deck == newCardsDeck ) );
+        m.oAssert( this != newCardsDeck );
       }
 
       // Remove cartas de seus respectivos baralhos
 
-      /// Baralho de referência
-      newCardsDeck.remove( newCards );
-
       /// Baralho atual
       this.remove( oldCards );
 
-      // Adiciona cartas em seus novos baralhos, e captura objeto de validação
-
       /// Baralho de referência
-      newCardsDeck.add( oldCards, { skipValidation: true } );
+      newCardsDeck.remove( newCards );
+
+      // Adiciona cartas em seus novos baralhos
 
       /// Baralho atual
-      let validation = this.add( newCards );
+      this.add( newCards, true );
 
-      // Caso permutação não tenha sido valida, readiciona cartas em seus baralhos originais
-      if( !validation.isValid ) {
-        // Baralho de referência
-        newCardsDeck.add( newCards, { skipValidation: true } );
+      /// Baralho de referência
+      newCardsDeck.add( oldCards, true );
 
-        // Baralho atual
-        this.add( oldCards, { skipValidation: true } );
-      }
+      // Caso não se tenha requerido validação, retorna conjunto de cartas
+      if( skipValidation ) return cardsSet;
 
-      // Retorna objeto de validação
-      return validation;
+      // Valida baralhos, e captura seu objeto de validação
+      for( let deck of [ this, newCardsDeck ] ) validationArray.push( deck.validate( { shortCircuit: true, skipMinDeckCards: true } ) );
+
+      // Caso ao menos um dos baralhos esteja inválido, desfaz a permutação
+      if( validationArray.some( validation => !validation.isValid ) ) this.swap( { old: newCards, new: oldCards }, true );
+
+      // Retorna arranjo de validação
+      return validationArray;
     }
 
     /// Limpa baralho
@@ -297,6 +305,185 @@ defineProperties: {
 
         // Definição das magias
         cards.magics = cards.assets.filter( card => card instanceof m.Magic );
+      }
+    }
+
+    /// Valida conjunto de baralhos
+    deck.validate = function ( config = {} ) {
+      // Identificadores
+      var mainDeck = this.type == 'main-deck' ? this : this.mainDeck,
+          { cards, sideDeck } = mainDeck,
+          { commander, creatures, equipments, magics } = cards,
+          { shortCircuit = false } = config,
+          validation = {
+            isValid: false, minDeckCards: undefined, maxDeckCards: undefined, maxSameCards: undefined, minCommandCards: undefined, maxCommandCards: undefined,
+            maxCoinsSpent: undefined
+          };
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !sideDeck || ( sideDeck instanceof m.SideDeck && mainDeck.owner == sideDeck.owner ) );
+        m.oAssert( commander && !sideDeck?.commander );
+        m.oAssert( !creatures.find( creature => creature.content.stats.command ) );
+      }
+
+      // Validação de quantidade mínima de cartas no baralho, se desejada
+      if( !config.skipMinDeckCards ) {
+        // Valida quantidade mínima de cartas no baralho
+        validation.minDeckCards = validateMinDeckCards.call( mainDeck );
+
+        // Para uma validação de curto-circuito, retorna objeto de validação se baralho estiver inválido
+        if( shortCircuit && !validation.minDeckCards ) return validation;
+      }
+
+      // Validação de quantidade máxima de cartas no baralho, se desejada
+      if( !config.skipMaxDeckCards ) {
+        // Valida quantidade máxima de cartas no baralho
+        validation.maxDeckCards = validateMaxDeckCards.call( mainDeck );
+
+        // Para uma validação de curto-circuito, retorna objeto de validação se baralho estiver inválido
+        if( shortCircuit && !validation.maxDeckCards ) return validation;
+      }
+
+      // Validação de quantidade máxima de moedas gastas, se desejada
+      if( !config.skipMaxCoinsSpent ) {
+        // Valida quantidade máxima de moedas gastas
+        validation.maxCoinsSpent = validateMaxCoinsSpent.call( mainDeck );
+
+        // Para uma validação de curto-circuito, retorna objeto de validação se baralho estiver inválido
+        if( shortCircuit && !validation.maxCoinsSpent ) return validation;
+      }
+
+      // Validação de quantidade máxima de cartas iguais, se desejada
+      if( !config.skipMaxSameCards ) {
+        // Valida quantidade máxima de cartas iguais
+        validation.maxSameCards = validateMaxSameCards.call( mainDeck );
+
+        // Para uma validação de curto-circuito, retorna objeto de validação se baralho estiver inválido
+        if( shortCircuit && !validation.maxSameCards ) return validation;
+      }
+
+      // Validação de quantidade mínima e máxima de cartas comandadas, se desejada
+      if( !config.skipMinCommandCards || !config.skipMaxCommandCards ) {
+        // Valida comando de comandantes
+        let commandValidation = validateCommand.call( mainDeck );
+
+        // Captura validação sobre quantidade mínima de cartas comandadas, se desejada
+        if( !config.skipMinCommandCards ) validation.minCommandCards = commandValidation.minCards;
+
+        // Captura validação sobre quantidade máxima de cartas comandadas, se desejada
+        if( !config.skipMaxCommandCards ) validation.maxCommandCards = commandValidation.maxCards;
+
+        // Para uma validação de curto-circuito, retorna objeto de validação se baralho estiver inválido
+        if( shortCircuit && ( !config.skipMinCommandCards && !validation.minCommandCards || !config.skipMaxCommandCards && !validation.maxCommandCards ) )
+          return validation;
+      }
+
+      // Caso nenhuma invalidação seja encontrada, indica que baralho está validado
+      if( !Object.keys( validation ).some( key => validation[ key ] === false && key != 'isValid' ) ) validation.isValid = true;
+
+      // Retorna objeto de validação
+      return validation;
+
+      // Funções
+
+      /// Valida quantidade mínima de cartas
+      function validateMinDeckCards() {
+        return cards.length >= m.MainDeck.minCards && ( !sideDeck || sideDeck.cards.length >= m.SideDeck.minCards );
+      }
+
+      /// Valida quantidade máxima de cartas
+      function validateMaxDeckCards() {
+        return cards.length <= m.MainDeck.maxCards && ( !sideDeck || sideDeck.cards.length <= m.SideDeck.maxCards );
+      }
+
+      /// Valida quantidade máxima de moedas gastas
+      function validateMaxCoinsSpent() {
+        return this.coins.spent <= this.coins.max && ( !sideDeck || sideDeck.coins.spent <= sideDeck.coins.max );
+      }
+
+      /// Valida quantidade máxima de cartas iguais
+      function validateMaxSameCards() {
+        // Identificadores
+        var cardsAmount = {},
+            cardsToValidate = sideDeck ? cards.concat( sideDeck.cards ) : cards;
+
+        // Itera pelas cartas a serem validadas
+        for( let card of cardsToValidate ) {
+          // Define dados de carta atual, caso isso ainda não tenha sido feito
+          cardsAmount[ card.name ] ??= {
+            amount: 0, max: m.Card.getRarityModifier( card )
+          };
+
+          // Incrementa quantidade da carta alvo no baralho, e, caso ela tenha ultrapassado seu máximo permitido, invalida baralho
+          if( ++cardsAmount[ card.name ].amount > cardsAmount[ card.name ].max ) return false;
+        }
+
+        // Sinaliza que validação foi concluída com sucesso
+        return true;
+      }
+
+      /// Valida comando de comandantes
+      function validateCommand() {
+        // Identificadores
+        var commandScopes = commander.content.stats.command.scopes,
+            validation = {
+              minCards: undefined, maxCards: undefined
+            };
+
+        // Validação de tipos primitivos
+        for( let key of [ 'creature', 'equipment', 'magic' ] ) {
+          // Identificadores
+          let primitiveType = cards[ key + 's' ];
+
+          // Validação da quantidade mínima do valor alvo no baralho
+          if( primitiveType.length < commandScopes[ key ].min ) validation.minCards = false;
+
+          // Validação da quantidade máxima do valor alvo no baralho
+          if( primitiveType.length > commandScopes[ key ].max ) validation.maxCards = false;
+        }
+
+        // Validação de raça
+        validateScope( 'race' );
+
+        // Validação de atuação e experiência
+        for( let superKey of [ 'role', 'experience' ] )
+          for( let subKey in commandScopes[ superKey ] ) validateScope( superKey, subKey );
+
+        // Define como válidos parâmetros que até então não foram invalidados
+        for( let key in validation ) validation[ key ] ??= true;
+
+        // Retorna objeto de validação
+        return validation;
+
+        // Valida escopo de comando
+        function validateScope( ...keys ) {
+          // Identificadores
+          var targetScope = keys.reduce( ( accumulator, current ) => accumulator[ current ], commandScopes ),
+              creatureValues = creatures.map(
+                creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
+              ),
+              sideDeckCreatureValues = sideDeck?.cards.creatures.map(
+                creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
+              );
+
+          // Itera por chaves do escopo alvo
+          for( let value in targetScope ) {
+            // Identificadores
+            let scopeAmount = targetScope[ value ],
+                creaturesFromValue = creatureValues.filter( creatureValue => creatureValue == value ),
+                sideDeckCreaturesFromValue = sideDeckCreatureValues?.filter( creatureValue => creatureValue == value );
+
+            // Validação da quantidade mínima do valor alvo no baralho
+            if( creaturesFromValue.length < scopeAmount.min ) validation.minCards = false;
+
+            // Validação da quantidade máxima do valor alvo no baralho
+            if( creaturesFromValue.length > scopeAmount.max ) validation.maxCards = false;
+
+            // Se aplicável, validação de valores permitidos no baralho coadjuvante
+            if( scopeAmount.max == 0 && sideDeckCreaturesFromValue?.length ) validation.maxCards = false;
+          }
+        }
       }
     }
 

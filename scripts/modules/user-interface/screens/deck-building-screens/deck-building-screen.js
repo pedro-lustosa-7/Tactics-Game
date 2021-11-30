@@ -94,6 +94,46 @@ defineProperties: {
       [ newList.visible, currentList.visible ] = [ true, false ];
     }
 
+    /// Redefine layout das molduras de cartas para o inicial
+    deckBuildingScreen.resetCardFramesLayout = function () {
+      // Identificadores
+      var { leftFrame } = this.infoContainer.sections;
+
+      // Altera modo de layout para o 1
+      DeckBuildingScreen.setLayout( 1 );
+
+      // Limpa conteúdo da moldura esquerda
+      leftFrame.content.clear();
+    }
+
+    /// Altera o modo de layout da tela de modo a fixar em uma moldura comando do comandante do baralho
+    deckBuildingScreen.fixCommandComponent = function () {
+      // Identificadores
+      var infoSections = this.infoContainer.sections,
+          targetCommander = this.decks.main.cards.commander;
+
+      // Não executa função se baralho não estiver com um comandante
+      if( !targetCommander ) return false;
+
+      // Não executa função se modo de layout atual for o 2
+      if( DeckBuildingScreen.layoutMode == 2 ) return false;
+
+      // Muda layout da tela
+      DeckBuildingScreen.setLayout( 2 );
+
+      // Foca moldura esquerda
+      m.GameFrame.setFocusedFrame( infoSections.leftFrame );
+
+      // Limpa conteúdo da moldura esquerda
+      infoSections.leftFrame.content.clear();
+
+      // Define conteúdo de moldura direita como o do comandante
+      infoSections.rightFrame.content.init( targetCommander );
+
+      // Muda componente do conteúdo de moldura direita para o de comando
+      infoSections.rightFrame.content.changeVisibleComponent( infoSections.rightFrame.content.container.info.cardCommand );
+    }
+
     // Propriedades de 'decks'
     let decks = deckBuildingScreen.decks;
 
@@ -123,6 +163,9 @@ defineProperties: {
       // Emite som de carta adicionada
       m.assets.audios.soundEffects[ 'click-next' ].play();
 
+      // Caso baralho principal seja o ativo, atualiza componente de comando do seu comandante
+      if( this.active.type == 'main-deck' ) updateCommandComponent.call( deckBuildingScreen );
+
       // Configura lista de cartas na moldura central
       return configFrameCardsList.call( deckBuildingScreen, this.active );
     }
@@ -149,6 +192,9 @@ defineProperties: {
 
       // Emite som de carta removida
       m.assets.audios.soundEffects[ 'click-previous' ].play();
+
+      // Caso baralho principal seja o ativo, atualiza componente de comando do seu comandante
+      if( this.active.type == 'main-deck' ) updateCommandComponent.call( deckBuildingScreen );
 
       // Configura lista de cartas na moldura central
       return configFrameCardsList.call( deckBuildingScreen, this.active );
@@ -196,7 +242,10 @@ defineProperties: {
       }
 
       // Redefine conteúdo da moldura central para o sobre comandantes
-      return buildCommanderContent.call( deckBuildingScreen );
+      buildCommanderContent.call( deckBuildingScreen );
+
+      // Redefine layout das molduras de cartas para o inicial
+      return deckBuildingScreen.resetCardFramesLayout();
     }
 
     // Propriedades de 'cardFilters'
@@ -428,18 +477,6 @@ defineProperties: {
     /// Indica qual será a próxima moldura a exibir uma carta
     infoContainer.nextDisplayFrame = null;
 
-    /// Ajusta seus componentes
-    infoContainer.fitComponents = function () {
-      // Identificadores
-      var { middleFrame, rightFrame } = this.sections;
-
-      // Redefine largura da moldura central com base no tamanho da tela
-      middleFrame.draw( m.app.pixi.screen.width - ( this.width - middleFrame.width ) );
-
-      // Reposiciona moldura direita, se aplicável
-      if( rightFrame ) rightFrame.x = middleFrame.x + middleFrame.width;
-    }
-
     // Propriedades de 'infoContainer.sections'
     let infoContainerSections = infoContainer.sections;
 
@@ -455,6 +492,12 @@ defineProperties: {
 
   // Atribui layout a ser usado pela tela
   DeckBuildingScreen.setLayout = function ( layoutMode = 1 ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( m.GameScreen.current instanceof DeckBuildingScreen );
+      m.oAssert( [ 1, 2 ].includes( layoutMode ) );
+    }
+
     // Não executa função caso novo modo de layout já seja o atual
     if( DeckBuildingScreen.layoutMode == layoutMode ) return false;
 
@@ -470,9 +513,6 @@ defineProperties: {
               return buildDecksContent.bind( m.GameScreen.current );
           }
         } )();
-
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( [ 1, 2 ].includes( layoutMode ) );
 
     // Identifica novo modo de layout
     switch( layoutMode ) {
@@ -521,8 +561,8 @@ defineProperties: {
     // Limpa conteúdo da moldura central
     middleFrame.content.clear();
 
-    // Ajusta componentes do contedor de informações
-    infoContainer.fitComponents();
+    // Ajusta molduras da tela
+    fitScreenFrames.call( m.GameScreen.current );
 
     // Remonta conteúdo atual da moldura central
     rebuildMiddleFrameContent();
@@ -783,6 +823,9 @@ function setupScreenEntering() {
 
       // Adiciona carta alvo ao baralho ativo
       card.addListener( 'dblclick', this.decks.addToActive.bind( this.decks, card ) );
+
+      // Altera o modo de layout da tela de modo a fixar em uma moldura comando do comandante do baralho
+      card.addListener( 'dblclick', this.fixCommandComponent, this );
     }
   }
 
@@ -792,7 +835,7 @@ function setupScreenEntering() {
   window.addEventListener( 'keydown', setFocusedFrame );
 
   /// Adiciona evento de mudança do componente visível na área de informações de molduras
-  window.addEventListener( 'keydown', changeFrameInfoComponent );
+  window.addEventListener( 'keydown', changeFrameContentComponent );
 
   /// Adiciona evento de alternamento da exibição das seções de cartas
   window.addEventListener( 'keydown', toggleCardSections );
@@ -811,8 +854,11 @@ function setupScreenLeaving() {
   var navigation = this.cardLists.navigation;
 
   // Remove eventos 'keydown'
-  for( let eventHandler of [ setFocusedFrame, changeFrameInfoComponent, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext ] )
+  for( let eventHandler of [ setFocusedFrame, changeFrameContentComponent, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext ] )
     window.removeEventListener( 'keydown', eventHandler );
+
+  // Redefine modo de layout da tela para o 1
+  DeckBuildingScreen.layoutMode = 1;
 }
 
 /// Oculta menu de filtros caso tenha se clicado fora de si
@@ -835,6 +881,19 @@ function hideFilterMenuOnBlur() {
 
   // Oculta menu
   this.menu.visible = false;
+}
+
+/// Ajusta molduras da tela
+function fitScreenFrames() {
+  // Identificadores
+  var infoContainer = this.infoContainer,
+      { middleFrame, rightFrame } = infoContainer.sections;
+
+  // Redefine largura da moldura central com base no tamanho da tela
+  middleFrame.draw( m.app.pixi.screen.width - ( infoContainer.width - middleFrame.width ) );
+
+  // Reposiciona moldura direita, se aplicável
+  if( rightFrame ) rightFrame.x = middleFrame.x + middleFrame.width;
 }
 
 /// Monta listas de cartas
@@ -971,7 +1030,7 @@ function buildCommanderContent() {
   buildBackButton( targetFrame, () => m.GameScreen.change( new m.OpeningScreen() ) );
 }
 
-// Na moldura central, monta conteúdo sobre seção dos baralhos
+/// Na moldura central, monta conteúdo sobre seção dos baralhos
 function buildDecksContent() {
   // Identificadores
   var targetFrame = this.infoContainer.sections.middleFrame;
@@ -986,6 +1045,16 @@ function buildDecksContent() {
 
   /// Botão de voltar
   buildBackButton( targetFrame, this.decks.reset.bind( this.decks ), 'edge' );
+}
+
+/// Atualiza componentes de comando de comandantes
+function updateCommandComponent() {
+  // Identificadores
+  var infoSections = this.infoContainer.sections,
+      targetFrames = Object.values( infoSections ).filter( frame => frame?.content.container?.source?.content?.stats?.command );
+
+  // Atualiza componentes de comandantes
+  for( let frame of targetFrames ) frame.content.buildCard( frame.content.container.source, true, frame.content.container.info.cardCommand );
 }
 
 /// Monta título sobre escolha de comandante
@@ -1081,7 +1150,7 @@ function setFocusedFrame( event ) {
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( ![ 'Digit1', 'Digit2' ].includes( event.code ) || event.ctrlKey || !event.shiftKey || !event.altKey ) return;
+  if( ![ 'Digit1', 'Digit3' ].includes( event.code ) || event.ctrlKey || !event.shiftKey || !event.altKey ) return;
 
   // Apenas executa função caso a moldura direita exista
   if( !m.GameScreen.current.infoContainer.sections.rightFrame ) return;
@@ -1093,18 +1162,18 @@ function setFocusedFrame( event ) {
   switch( event.code ) {
     case 'Digit1':
       return m.GameFrame.setFocusedFrame( m.GameScreen.current.infoContainer.sections.leftFrame );
-    case 'Digit2':
+    case 'Digit3':
       return m.GameFrame.setFocusedFrame( m.GameScreen.current.infoContainer.sections.rightFrame );
   }
 }
 
-/// Altera componente visível em molduras
-function changeFrameInfoComponent( event ) {
+/// Altera componente visível do conteúdo em molduras
+function changeFrameContentComponent( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( ![ 'Digit1', 'Digit2' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
+  if( ![ 'Digit1', 'Digit2', 'Digit3' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
 
   // Captura conteúdo da moldura alvo
   var targetFrameContent = ( function () {
@@ -1112,15 +1181,26 @@ function changeFrameInfoComponent( event ) {
       case 'Digit1':
         return m.GameScreen.current.infoContainer.sections.leftFrame.content;
       case 'Digit2':
+        return m.GameScreen.current.infoContainer.sections.middleFrame.content;
+      case 'Digit3':
         return m.GameScreen.current.infoContainer.sections.rightFrame?.content;
     }
   } )();
 
   // Identifica conteúdo alvo
-  var targetComponent =
-    event.shiftKey && event.ctrlKey ? targetFrameContent?.container?.info.cardCommand :
-    event.shiftKey                  ? targetFrameContent?.container?.info.cardStats :
-    event.ctrlKey                   ? targetFrameContent?.container?.info.cardEffects : null;
+  var targetComponent = ( function () {
+    switch( targetFrameContent?.type ) {
+      case 'card':
+        return event.shiftKey && event.ctrlKey ? targetFrameContent.container.info.cardCommand :
+               event.shiftKey                  ? targetFrameContent.container.info.cardStats :
+               event.ctrlKey                   ? targetFrameContent.container.info.cardEffects : null;
+      case 'deck':
+        return event.ctrlKey  ? targetFrameContent.container.components.validation :
+               event.shiftKey ? targetFrameContent.container.components.sideDeck : null;
+      default:
+        return null;
+    }
+  } )();
 
   // Alteração do componente visível na moldura
   if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );

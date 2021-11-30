@@ -43,11 +43,14 @@ defineProperties: {
 
   // Atribui layout a ser usado pela tela
   BoardScreen.setLayout = function ( layoutMode = 1 ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( m.GameScreen.current instanceof BoardScreen );
+      m.oAssert( [ 1, 2 ].includes( layoutMode ) );
+    }
+
     // Não executa função caso novo modo de layout já seja o atual
     if( BoardScreen.layoutMode == layoutMode ) return false;
-
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( [ 1, 2 ].includes( layoutMode ) );
 
     // Atualiza tamanho do canvas segundo seu novo modo de layout
     switch( layoutMode ) {
@@ -130,7 +133,7 @@ function setupScreenEntering() {
   window.addEventListener( 'keydown', toggleFrame );
 
   /// Adiciona evento de mudança do componente visível na área de informações de molduras
-  window.addEventListener( 'keydown', changeFrameInfoComponent );
+  window.addEventListener( 'keydown', changeFrameContentComponent );
 
   /// Adiciona evento para filtrar exibição de cartas segundo sua atividade
   window.addEventListener( 'keydown', showCardsByActivity );
@@ -170,7 +173,7 @@ function setupScreenEntering() {
 function setupScreenLeaving() {
   // Remove eventos 'keydown'
   for( let eventHandler of [
-    setFocusedFrame, toggleFrame, changeFrameInfoComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections
+    setFocusedFrame, toggleFrame, changeFrameContentComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections
   ] )
     window.removeEventListener( 'keydown', eventHandler );
 
@@ -211,8 +214,8 @@ function toggleFrame( event ) {
   return event.preventDefault();
 }
 
-/// Altera componente visível em molduras
-function changeFrameInfoComponent( event ) {
+/// Altera componente visível do conteúdo em molduras
+function changeFrameContentComponent( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
   if( event.repeat ) return;
 
