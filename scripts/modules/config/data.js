@@ -20,7 +20,7 @@ defineProperties: {
 
   // Cores usadas pelos objetos gráficos do jogo
   data.colors = {
-    // Preto puro
+    // Preto
     black: 0x000000, // hsl( 0deg, 0%, 0% )
     // Semipreto 1
     semiblack1: 0x333333, // hsl( 0deg, 0%, 20% )
@@ -28,14 +28,16 @@ defineProperties: {
     semiblack2: 0x4d4d4d, // hsl( 0deg, 0%, 30% )
     // Cinza
     gray: 0x808080, // hsl( 0deg, 0%, 50% )
+    // Branco
+    white: 0xffffff, // hsl( 0deg, 0%, 100% )
     // Semibranco 1
     semiwhite1: 0xe6e6e6, // hsl( 0deg, 0%, 90% )
-    // Branco puro
-    white: 0xffffff, // hsl( 0deg, 0%, 100% )
     // Vermelho
     red: 0xff0000, // hsl( 0deg, 100%, 50% )
+    // Vermelho claro
+    lightRed: 0xff6666, // hsl( 0deg, 100%, 70% )
     // Vermelho Desbotado
-    fadedRed: 0xe06c6c, // hsl(0, 65%, 65%)
+    fadedRed: 0xe06c6c, // hsl( 0deg, 65%, 65% )
     // Vermelho escuro
     darkRed: 0xb30000, // hsl( 0deg, 100%, 35% )
     // Bege
@@ -44,6 +46,8 @@ defineProperties: {
     yellow: 0xffff00, // hsl( 60deg, 100%, 50% )
     // Verde
     green: 0x00ff00, // hsl( 120deg, 100%, 50% )
+    // Verde claro
+    lightGreen: 0x66ff66, // hsl( 120deg, 100%, 70% )
     // Azul
     blue: 0x0000ff // hsl( 240deg, 100%, 50% )
   };

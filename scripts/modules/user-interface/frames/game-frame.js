@@ -1488,7 +1488,9 @@ defineProperties: {
               text = commandSections.primitiveType.texts[i];
 
           // Ajuste de cor do texto
-          if( text.text < scopes[ name ].min || text.text > scopes[ name ].max ) text.tint = m.data.colors.red;
+          if( text.text < scopes[ name ].min || text.text > scopes[ name ].max ) text.tint = m.data.colors.red
+
+          else if( text.text == scopes[ name ].max ) text.tint = m.data.colors.green;
 
           // Textos suspensos
 
@@ -1515,7 +1517,9 @@ defineProperties: {
               text = commandSections.race.texts[i];
 
           // Ajuste de cor do texto
-          if( text.text < scopes.race[ name ].min || text.text > scopes.race[ name ].max ) text.tint = m.data.colors.red;
+          if( text.text < scopes.race[ name ].min || text.text > scopes.race[ name ].max ) text.tint = m.data.colors.red
+
+          else if( text.text == scopes.race[ name ].max ) text.tint = m.data.colors.green;
 
           // Textos suspensos
 
@@ -1542,7 +1546,9 @@ defineProperties: {
               text = commandSections.roleType.texts[i];
 
           // Ajuste de cor do texto
-          if( text.text < scopes.role.type[ name ].min || text.text > scopes.role.type[ name ].max ) text.tint = m.data.colors.red;
+          if( text.text < scopes.role.type[ name ].min || text.text > scopes.role.type[ name ].max ) text.tint = m.data.colors.red
+
+          else if( text.text == scopes.role.type[ name ].max ) text.tint = m.data.colors.green;
 
           // Textos suspensos
 
@@ -1569,7 +1575,9 @@ defineProperties: {
               text = commandSections.experienceLevel.texts[i];
 
           // Ajuste de cor do texto
-          if( text.text < scopes.experience.level[ name ].min || text.text > scopes.experience.level[ name ].max ) text.tint = m.data.colors.red;
+          if( text.text < scopes.experience.level[ name ].min || text.text > scopes.experience.level[ name ].max ) text.tint = m.data.colors.red
+
+          else if( text.text == scopes.experience.level[ name ].max ) text.tint = m.data.colors.green;
 
           // Textos suspensos
 
@@ -2382,15 +2390,25 @@ defineProperties: {
       // Para caso seja uma atualização
       if( isUpdate ) {
         // Identificadores
-        let targetComponent = sourceDeck.type == 'main-deck' ? deckComponents.mainDeck : deckComponents.sideDeck;
+        let deckComponent = sourceDeck.type == 'main-deck' ? deckComponents.mainDeck : deckComponents.sideDeck,
+            validationComponent = deckComponents.validation;
 
-        // Atualização da lista de cartas
+        // Atualização de lista de cartas do baralho alvo
 
         /// Remoção da antiga
-        targetComponent.removeChild( targetComponent.sections.body ).destroy( { children: true } );
+        deckComponent.removeChild( deckComponent.sections.body ).destroy( { children: true } );
 
         /// Inclusão da nova
-        targetComponent.sections.body = targetComponent.addChild( buildDecksCardList( sourceDeck ) );
+        deckComponent.sections.body = deckComponent.addChild( buildDecksCardList( sourceDeck ) );
+
+        // Atualização do componente de validação, se existente
+        if( validationComponent ) {
+          // Remoção da antiga
+          validationComponent.removeChild( validationComponent.sections.body ).destroy( { children: true } );
+
+          // Inclusão da nova
+          validationComponent.sections.body = validationComponent.addChild( buildValidationBody() );
+        }
 
         // Retorna conteúdo da moldura
         return this;
@@ -2450,6 +2468,30 @@ defineProperties: {
 
         // Corpo
         sideDeck.sections.body = sideDeck.addChild( buildDecksCardList( sourceDeck.sideDeck ) );
+      }
+
+      /// Da validação
+      if( deckComponents.validation ) {
+        // Identificadores
+        let validation = deckComponents.validation;
+
+        // Cabeçalho
+        validation.sections.heading = validation.addChild( ( function() {
+          // Identificadores
+          var headingContainer = new PIXI.Container(),
+              sectionCaption = headingContainer.caption = headingContainer.addChild( new PIXI.BitmapText(
+                m.displayTexts.getFrameComponent( 'validation' ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
+              ) );
+
+          // Posicionamento do contedor do título
+          sectionCaption.position.set( frame.width * .5 - sectionCaption.width * .5, 6 );
+
+          // Retorna cabeçalho
+          return headingContainer;
+        } )() );
+
+        // Corpo
+        validation.sections.body = validation.addChild( buildValidationBody() );
       }
 
       /// Do menu de componentes
@@ -2615,6 +2657,177 @@ defineProperties: {
 
         // Retorna lista de cartas
         return cardsList;
+      }
+
+      /// Monta corpo da validação
+      function buildValidationBody() {
+        // Identificadores
+        var componentHeading = deckComponents.validation.sections.heading,
+            mainDeck = sourceDeck.type == 'main-deck' ? sourceDeck : sourceDeck.mainDeck,
+            decksSet = [ mainDeck ].concat( mainDeck.sideDeck ?? [] ),
+            validation = mainDeck.validate(),
+            { invalidData } = validation,
+            bodyContainer = new PIXI.Container(),
+            textStyle = {
+              fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, maxWidth: frame.width - frame.width * .015 * 2,
+              tint: validation.isValid ? m.data.colors.lightGreen : m.data.colors.lightRed
+            };
+
+        // Geração dos textos de validação
+
+        /// Para conjunto de baralhos válido
+        if( validation.isValid ) bodyContainer.addChild( new PIXI.BitmapText( 'Conjunto de baralhos válido.', textStyle ) )
+
+        /// Para conjunto de baralhos inválido
+        else {
+          // Para invalidação na quantidade mínima de cartas
+          if( !validation.minDeckCards ) {
+            // Identificadores
+            let validationText = 'Falta incluir ao menos ',
+                invalidEntries = Object.entries( invalidData.minDeckCards );
+
+            // Itera por entradas inválidas
+            for( let entry of invalidEntries ) {
+              // Identificadores
+              let [ deckType, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ amount == 1 ? 'carta' : 'cartas' } no ${ m.displayTexts.getDeck( deckType ).toLowerCase() } e `;
+            }
+
+            // Remoção da conjunção final
+            validationText = validationText.replace( /e $/, '.' );
+
+            // Geração do texto de validação
+            bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
+          }
+
+          // Para invalidação na quantidade máxima de cartas
+          if( !validation.maxDeckCards ) {
+            // Identificadores
+            let validationText = 'Há ',
+                invalidEntries = Object.entries( invalidData.maxDeckCards );
+
+            // Itera por entradas inválidas
+            for( let entry of invalidEntries ) {
+              // Identificadores
+              let [ deckType, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText +=
+                `${ amount } ${ amount == 1 ? 'carta excedente' : 'cartas excedentes' } no ${ m.displayTexts.getDeck( deckType ).toLowerCase() } e `;
+            }
+
+            // Remoção da conjunção final
+            validationText = validationText.replace( /e $/, '.' );
+
+            // Geração do texto de validação
+            bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
+          }
+
+          // Para invalidação na quantidade máxima de moedas gastas
+          if( !validation.maxCoinsSpent ) {
+            // Identificadores
+            let validationText = 'A quantidade de moedas gastas ',
+                invalidKeys = Object.keys( invalidData.maxCoinsSpent );
+
+            // Itera por entradas inválidas
+            for( let key of invalidKeys ) {
+              // Identificadores
+              let deckType = key;
+
+              // Ajusta texto de validação
+              validationText += `no ${ m.displayTexts.getDeck( deckType ).toLowerCase() } e `;
+            }
+
+            // Remoção da conjunção final
+            validationText = validationText.replace( /e $/, ' é maior que a máxima permitida.' );
+
+            // Geração do texto de validação
+            bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
+          }
+
+          // Para invalidação na quantidade máxima de cartas iguais
+          if( !validation.maxSameCards ) {
+            // Geração do texto de validação
+            bodyContainer.addChild( new PIXI.BitmapText(
+              'No conjunto de baralhos, a quantidade de uma ou mais cartas iguais ultrapassa a máxima permitida.', textStyle
+            ) );
+          }
+
+          // Para invalidação na quantidade [mínima/máxima] de cartas comandadas
+          for( let validationType of [ 'minCommandCards', 'maxCommandCards' ] ) {
+            // Filtra tipos de validação válidos
+            if( validation[ validationType ] ) continue;
+
+            // Identificadores
+            let validationText = validationType == 'minCommandCards' ? 'Falta incluir no baralho principal ao menos: ' : 'Falta remover: ',
+                { race = {}, roleType = {}, experienceLevel = {} } = invalidData[ validationType ],
+                [ raceEntries, roleEntries, experienceEntries ] = [ Object.entries( race ), Object.entries( roleType ), Object.entries( experienceLevel ) ];
+
+            // Itera por tipos primitivos inválidos
+            for( let primitiveType of [ 'creature', 'equipment', 'magic' ] ) {
+              // Identificadores
+              let amount = invalidData[ validationType ][ primitiveType ];
+
+              // Filtra tipos primitivos válidos
+              if( !amount ) continue;
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ m.displayTexts.getPrimitiveType( primitiveType, { plural: amount != 1 } ).toLowerCase() }; `;
+            }
+
+            // Itera por entradas de raças inválidas
+            for( let entry of raceEntries ) {
+              // Identificadores
+              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ m.displayTexts.getRace( target, { plural: amount != 1 } ).toLowerCase() }; `;
+            }
+
+            // Itera por entradas de tipos de cargos inválidos
+            for( let entry of roleEntries ) {
+              // Identificadores
+              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ m.displayTexts.getRoleType( target, { person: true, plural: amount != 1 } ).toLowerCase() }; `;
+            }
+
+            // Itera por entradas de níveis de experiência inválidos
+            for( let entry of experienceEntries ) {
+              // Identificadores
+              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ amount == 1 ? 'carta' : 'cartas' } de ${ m.displayTexts.getExperienceLevel( target ).toLowerCase() }; `;
+            }
+
+            // Remoção da pontuação final
+            validationText = validationText.replace( /; $/, '.' );
+
+            // Geração do texto de validação
+            bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
+          }
+        }
+
+        // Posicionamentos
+
+        /// Dos textos de validação
+        for( let i = 0, validationTexts = bodyContainer.children; i < validationTexts.length; i++ ) {
+          // Identificadores
+          let [ previousText, currentText ] = [ validationTexts[ i - 1 ], validationTexts[ i ] ];
+
+          // Posicionamento vertical do texto alvo
+          currentText.y = previousText ? previousText.y + previousText.height + 6 : 0;
+        }
+
+        /// Do contedor do corpo
+        bodyContainer.position.set( frame.width * .015, componentHeading.y + componentHeading.height + 12 );
+
+        // Retorna corpo da validação
+        return bodyContainer;
       }
     }
 

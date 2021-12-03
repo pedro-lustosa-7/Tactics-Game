@@ -348,6 +348,7 @@ function buildFiltersSet( config ) {
   // Identificadores
   var { components, iconsKey, hoverTextMethod, hoverTextConfig } = config,
       filtersContainer = new PIXI.Container(),
+      filtersArray = filtersContainer.filtersArray = [],
       filters = components.map( component => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconsKey ][ component ] ] ) ),
       [ filterMarginX, separatorMarginX ] = [ 12, 24 ],
       previousFiltersSet = this.sections.body.children[ this.sections.body.children.length - 1 ];
@@ -392,6 +393,9 @@ function buildFiltersSet( config ) {
 
     // Inicia arranjo de filtros do filtro
     filter.filters = [];
+
+    // Adiciona filtro ao arranjo de filtros de sua seção
+    filtersArray.push( filter );
 
     // Eventos
 

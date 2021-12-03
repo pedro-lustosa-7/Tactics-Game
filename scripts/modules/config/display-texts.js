@@ -16,10 +16,13 @@ defineProperties: {
     // Retorna texto equivalente a 'string'
     switch( string ) {
       case 'creature':
+      case 'creatures':
         return config.plural ? 'Criaturas' : 'Criatura';
       case 'equipment':
+      case 'equipments':
         return config.plural ? 'Equipamentos' : 'Equipamento';
       case 'magic':
+      case 'magics':
         return config.plural ? 'Magias' : 'Magia';
       default:
         return defaultFallback;
@@ -342,14 +345,19 @@ defineProperties: {
   displayTexts.getExperienceLevel = function ( string ) {
     // Retorna texto equivalente a 'string'
     switch( string ) {
+      case 0:
       case '0':
         return 'Nível 0';
+      case 1:
       case '1':
         return 'Nível 1';
+      case 2:
       case '2':
         return 'Nível 2';
+      case 3:
       case '3':
         return 'Nível 3';
+      case 4:
       case '4':
         return 'Nível 4';
       default:
@@ -610,8 +618,10 @@ defineProperties: {
   displayTexts.getDeck = function ( string ) {
     // Retorna texto equivalente a 'string'
     switch( string ) {
+      case 'mainDeck':
       case 'main-deck':
         return 'Baralho Principal';
+      case 'sideDeck':
       case 'side-deck':
         return 'Baralho Coadjuvante';
       default:

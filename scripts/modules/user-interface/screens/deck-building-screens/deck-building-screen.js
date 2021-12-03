@@ -148,6 +148,9 @@ defineProperties: {
 
     /// Adiciona carta ao baralho ativo
     decks.addToActive = function ( targetCard ) {
+      // Identificadores
+      var middleFrame = deckBuildingScreen.infoContainer.sections.middleFrame;
+
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( Object.values( deckBuildingScreen.cardLists.sections ).some( list => list?.cards.includes( targetCard ) ) );
 
@@ -166,12 +169,15 @@ defineProperties: {
       // Caso baralho principal seja o ativo, atualiza componente de comando do seu comandante
       if( this.active.type == 'main-deck' ) updateCommandComponent.call( deckBuildingScreen );
 
-      // Configura lista de cartas na moldura central
-      return configFrameCardsList.call( deckBuildingScreen, this.active );
+      // Se existente, configura conteúdo sobre baralhos na moldura central
+      if( middleFrame.content.type == 'deck' ) configDecksContent.call( deckBuildingScreen, this.active );
     }
 
     /// Remove carta do baralho ativo
     decks.removeFromActive = function ( targetCard ) {
+      // Identificadores
+      var middleFrame = deckBuildingScreen.infoContainer.sections.middleFrame;
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.active );
@@ -196,8 +202,8 @@ defineProperties: {
       // Caso baralho principal seja o ativo, atualiza componente de comando do seu comandante
       if( this.active.type == 'main-deck' ) updateCommandComponent.call( deckBuildingScreen );
 
-      // Configura lista de cartas na moldura central
-      return configFrameCardsList.call( deckBuildingScreen, this.active );
+      // Se existente, configura conteúdo sobre baralhos na moldura central
+      if( middleFrame.content.type == 'deck' ) configDecksContent.call( deckBuildingScreen, this.active );
     }
 
     /// Atualiza baralho ativo
@@ -268,6 +274,9 @@ defineProperties: {
 
     /// Aplica um filtro de cartas a sua lista
     cardFilters.apply = function ( targetSection, targetFilter ) {
+      // Não executa função caso filtro esteja bloqueado ou inativo
+      if( targetFilter.isBlocked ) return false;
+
       // Identificadores
       var targetList = deckBuildingScreen.cardLists.sections[ targetSection ],
           targetEntries = targetFilter.targetCards.map( card => card.parent );
@@ -281,6 +290,9 @@ defineProperties: {
 
     /// Remove um filtro de cartas de sua lista
     cardFilters.remove = function ( targetSection, targetFilter ) {
+      // Não executa função caso filtro esteja bloqueado
+      if( targetFilter.isBlocked ) return false;
+
       // Identificadores
       var targetList = deckBuildingScreen.cardLists.sections[ targetSection ],
           targetEntries = targetFilter.targetCards.map( card => card.parent ),
@@ -613,10 +625,7 @@ function setupScreenEntering() {
         let filtersSection = filterBar.sections.body.sections[ section ];
 
         // Itera por filtros da barra alvo
-        for( let filter of filtersSection.children ) {
-          // Filtra objetos que não sejam filtros
-          if( !( 'isActive' in filter ) ) continue;
-
+        for( let filter of filtersSection.filtersArray ) {
           // Adiciona evento para alternação da aplicação do filtro a sua lista
           filter.addListener( 'click', cardFilters.toggle.bind( cardFilters, barName, filter ) );
         }
@@ -818,11 +827,11 @@ function setupScreenEntering() {
         this, [ 'creature', 'equipment', 'magic' ].find( type => card.content.stats.command.scopes[ type ].max ) + 's'
       ) );
 
-      // Na moldura central, monta conteúdo sobre seção dos baralhos
-      card.addListener( 'dblclick', buildDecksContent, this );
-
       // Adiciona carta alvo ao baralho ativo
       card.addListener( 'dblclick', this.decks.addToActive.bind( this.decks, card ) );
+
+      // Na moldura central, monta conteúdo sobre seção dos baralhos
+      card.addListener( 'dblclick', buildDecksContent, this );
 
       // Altera o modo de layout da tela de modo a fixar em uma moldura comando do comandante do baralho
       card.addListener( 'dblclick', this.fixCommandComponent, this );
@@ -843,6 +852,9 @@ function setupScreenEntering() {
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
 
+  /// Adiciona evento para operar ativação ou desativação do conjunto de filtros de dada seção
+  window.addEventListener( 'keydown', controlSectionFilters );
+
   // Variáveis globais, para depuração
   if( m.app.isInDevelopment )
     [ window.deckBuildingScreen, window.cardFilters, window.cardLists, window.infoContainer ] = [ this, this.cardFilters, this.cardLists, this.infoContainer ];
@@ -854,7 +866,9 @@ function setupScreenLeaving() {
   var navigation = this.cardLists.navigation;
 
   // Remove eventos 'keydown'
-  for( let eventHandler of [ setFocusedFrame, changeFrameContentComponent, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext ] )
+  for( let eventHandler of [
+    setFocusedFrame, changeFrameContentComponent, controlSectionFilters, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext
+  ] )
     window.removeEventListener( 'keydown', eventHandler );
 
   // Redefine modo de layout da tela para o 1
@@ -959,10 +973,7 @@ function configCardFilters( sectionType ) {
         );
 
     // Itera por filtros da seção de filtros
-    for( let filter of filtersSection.children ) {
-      // Filtra objetos que não sejam filtros
-      if( !( 'isActive' in filter ) ) continue;
-
+    for( let filter of filtersSection.filtersArray ) {
       // Trata nome do filtro
       let filterName = filter.name == 'null' ? null : filter.name;
 
@@ -975,25 +986,6 @@ function configCardFilters( sectionType ) {
       // Controla bloqueio do filtro
       filter.targetCards.length ? filtersBody.unblockFilter( filter ) : filtersBody.blockFilter( filter );
     }
-  }
-}
-
-/// Configura lista de cartas do baralho alvo na moldura central
-function configFrameCardsList( targetDeck ) {
-  // Identificadores
-  var targetFrame = this.infoContainer.sections.middleFrame,
-      targetComponent = targetDeck.type == 'main-deck' ? targetFrame.content.container.components.mainDeck : targetFrame.content.container.components.sideDeck;
-
-  // Atualiza baralho na moldura
-  targetFrame.content.updateDeck( targetDeck );
-
-  // Itera por entradas da lista de cartas do baralho
-  for( let entry of targetComponent.sections.body.children ) {
-    // Encerra iteração caso entrada alvo não tenha uma carta lhe vinculada
-    if( !entry.title ) break;
-
-    // Adiciona evento para remoção da carta vinculada à entrada alvo
-    entry.title.addListener( 'dblclick', this.decks.removeFromActive.bind( this.decks, entry.title.source ) );
   }
 }
 
@@ -1038,13 +1030,32 @@ function buildDecksContent() {
   // Inicia montagem do conteúdo dos baralhos
   targetFrame.content.init( this.decks.main );
 
-  // Configura baralhos na moldura
-  for( let deckType of [ 'main', 'side' ] ) configFrameCardsList.call( this, this.decks[ deckType ] );
+  // Configura moldura montada
+  for( let deckType of [ 'main', 'side' ] ) configDecksContent.call( this, this.decks[ deckType ] );
 
   // Adiciona à moldura botões de ação
 
   /// Botão de voltar
   buildBackButton( targetFrame, this.decks.reset.bind( this.decks ), 'edge' );
+}
+
+/// Na moldura central, configura conteúdo sobre seção dos baralhos
+function configDecksContent( targetDeck ) {
+  // Identificadores
+  var targetFrame = this.infoContainer.sections.middleFrame,
+      deckComponent = targetDeck.type == 'main-deck' ? targetFrame.content.container.components.mainDeck : targetFrame.content.container.components.sideDeck;
+
+  // Atualiza moldura, tomando como referência baralho passado
+  targetFrame.content.updateDeck( targetDeck );
+
+  // Itera por entradas da lista de cartas do baralho passado
+  for( let entry of deckComponent.sections.body.children ) {
+    // Encerra iteração caso entrada alvo não tenha uma carta lhe vinculada
+    if( !entry.title ) break;
+
+    // Adiciona evento para remoção da carta vinculada à entrada alvo
+    entry.title.addListener( 'dblclick', this.decks.removeFromActive.bind( this.decks, entry.title.source ) );
+  }
 }
 
 /// Atualiza componentes de comando de comandantes
@@ -1207,6 +1218,89 @@ function changeFrameContentComponent( event ) {
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
+}
+
+/// Operações de ativação ou desativação do conjunto de filtros de dada seção
+function controlSectionFilters( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( event.code != 'Digit4' || event.shiftKey || event.altKey ) return;
+
+  // Identificadores
+  var cardFilters = m.GameScreen.current.cardFilters,
+      targetBar = Object.values( cardFilters.bars ).find( bar => bar.visible ),
+      targetSection = targetBar.type == 'command' ? 'command' : targetBar.type + 's',
+      targetBarBody = targetBar.sections.body,
+      targetFilter = ( function () {
+        // Captura posição atual do mouse
+        var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global;
+
+        // Itera por seções da barra de filtros visível
+        for( let section in targetBarBody.sections ) {
+          // Se aplicável, encontra filtro em que mouse está pairado
+          let targetFilter = targetBarBody.sections[ section ].filtersArray.find( function ( filter ) {
+            // Captura medidas do filtro
+            var filterBounds = filter.getBounds();
+
+            // Identifica se mouse está sobre filtro
+            return ( mousePositions.x >= filterBounds.x && mousePositions.x <= filterBounds.x + filterBounds.width ) &&
+                   ( mousePositions.y >= filterBounds.y && mousePositions.y <= filterBounds.y + filterBounds.height );
+          } );
+
+          // Caso um filtro alvo tenha sido encontrado, retorna-o
+          if( targetFilter ) return targetFilter;
+        }
+      } )(),
+      otherFilters = targetFilter?.parent.filtersArray.filter( filter => filter != targetFilter );
+
+  // Encerra função caso não haja um filtro alvo
+  if( !targetFilter ) return;
+
+  // Executa operação alvo
+  !event.ctrlKey ? applyAllButTarget() : removeAllButTarget();
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+
+  // Funções
+
+  /// Remove o filtro alvo, e aplica todos os outros de sua seção
+  function applyAllButTarget() {
+    // Inativa filtro alvo
+    targetBarBody.inactivateFilter( targetFilter );
+
+    // Remove filtro alvo
+    cardFilters.remove( targetSection, targetFilter );
+
+    // Ativa e aplica demais filtros
+    for( let filter of otherFilters ) {
+      // Ativação
+      targetBarBody.activateFilter( filter );
+
+      // Aplicação
+      cardFilters.apply( targetSection, filter );
+    }
+  }
+
+  /// Aplica o filtro alvo, e remove todos os outros de sua seção
+  function removeAllButTarget() {
+    // Ativa filtro alvo
+    targetBarBody.activateFilter( targetFilter );
+
+    // Aplica filtro alvo
+    cardFilters.apply( targetSection, targetFilter );
+
+    // Inativa e remove demais filtros
+    for( let filter of otherFilters ) {
+      // Inativação
+      targetBarBody.inactivateFilter( filter );
+
+      // Remoção
+      cardFilters.remove( targetSection, filter );
+    }
+  }
 }
 
 /// Alterna exibição das seções de cartas

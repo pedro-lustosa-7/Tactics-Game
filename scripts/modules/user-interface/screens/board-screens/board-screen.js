@@ -264,7 +264,7 @@ function showCardsByActivity( event ) {
 }
 
 /// Filtra exibição de cartas segundo propriedades da carta alvo
-function showCardsByTargetCardProperties() {
+function showCardsByTargetCardProperties( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
   if( event.repeat ) return;
 
@@ -278,7 +278,7 @@ function showCardsByTargetCardProperties() {
 
     // Itera por baralhos principais
     for( let deck of [ 'odd', 'even' ] ) {
-      // Se aplicável, encontra carta em que mouse está pairando
+      // Se aplicável, encontra carta em que mouse está pairado
       let targetCard = m.GameMatch.current.decks[ deck ].cards.find( function ( card ) {
         // Captura medidas da carta
         var cardBounds = card.getBounds();
@@ -368,7 +368,9 @@ function showCardsByTargetCardProperties() {
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
 
-  // Aplica filtro de visibilidade das cartas
+  // Funções
+
+  /// Aplica filtro de visibilidade das cartas
   function applyFilter( filterCallback ) {
     // Itera por baralhos da partida
     for( let deck of [ 'odd', 'even' ] ) {

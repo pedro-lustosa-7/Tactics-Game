@@ -312,12 +312,12 @@ defineProperties: {
     deck.validate = function ( config = {} ) {
       // Identificadores
       var mainDeck = this.type == 'main-deck' ? this : this.mainDeck,
-          { cards, sideDeck } = mainDeck,
+          { cards, coins, sideDeck } = mainDeck,
           { commander, creatures, equipments, magics } = cards,
           { shortCircuit = false } = config,
           validation = {
-            isValid: false, minDeckCards: undefined, maxDeckCards: undefined, maxSameCards: undefined, minCommandCards: undefined, maxCommandCards: undefined,
-            maxCoinsSpent: undefined
+            isValid: false, invalidData: {}, minDeckCards: undefined, maxDeckCards: undefined, maxCoinsSpent: undefined, maxSameCards: undefined,
+            minCommandCards: undefined, maxCommandCards: undefined
           };
 
       // Validação
@@ -368,11 +368,23 @@ defineProperties: {
         // Valida comando de comandantes
         let commandValidation = validateCommand.call( mainDeck );
 
-        // Captura validação sobre quantidade mínima de cartas comandadas, se desejada
-        if( !config.skipMinCommandCards ) validation.minCommandCards = commandValidation.minCards;
+        // Para validação de quantidade mínima de cartas comandadas, se desejada
+        if( !config.skipMinCommandCards ) {
+          // Define como válida ou não quantidade mínima de cartas comandadas
+          validation.minCommandCards = Object.keys( commandValidation.minCommandCards ).length ? false: true;
 
-        // Captura validação sobre quantidade máxima de cartas comandadas, se desejada
-        if( !config.skipMaxCommandCards ) validation.maxCommandCards = commandValidation.maxCards;
+          // Se inválida, captura invalidações
+          if( !validation.minCommandCards ) Object.assign( validation.invalidData, { minCommandCards: commandValidation.minCommandCards } );
+        }
+
+        // Para validação de quantidade máxima de cartas comandadas, se desejada
+        if( !config.skipMaxCommandCards ) {
+          // Define como válida ou não quantidade máxima de cartas comandadas
+          validation.maxCommandCards = Object.keys( commandValidation.maxCommandCards ).length ? false: true;
+
+          // Se inválida, captura invalidações
+          if( !validation.maxCommandCards ) Object.assign( validation.invalidData, { maxCommandCards: commandValidation.maxCommandCards } );
+        }
 
         // Para uma validação de curto-circuito, retorna objeto de validação se baralho estiver inválido
         if( shortCircuit && ( !config.skipMinCommandCards && !validation.minCommandCards || !config.skipMaxCommandCards && !validation.maxCommandCards ) )
@@ -389,24 +401,63 @@ defineProperties: {
 
       /// Valida quantidade mínima de cartas
       function validateMinDeckCards() {
-        return cards.length >= m.MainDeck.minCards && ( !sideDeck || sideDeck.cards.length >= m.SideDeck.minCards );
+        // Identificadores
+        var invalidData = {};
+
+        // Valida quantidade de cartas no baralho principal, e, se inválida, salva diferença entre ela e quantidade mínima
+        if( cards.length < m.MainDeck.minCards ) invalidData.mainDeck = m.MainDeck.minCards - cards.length;
+
+        // Valida quantidade de cartas no baralho coadjuvante, e, se inválida, salva diferença entre ela e quantidade mínima
+        if( sideDeck && sideDeck.cards.length < m.SideDeck.minCards ) invalidData.sideDeck = m.SideDeck.minCards - sideDeck.cards.length;
+
+        // Caso haja invalidações, transfere-as ao objeto de validação
+        if( Object.keys( invalidData ).length ) Object.assign( validation.invalidData, { minDeckCards: invalidData } );
+
+        // Indica se validação foi bem-sucedida ou não
+        return !validation.invalidData.minDeckCards;
       }
 
       /// Valida quantidade máxima de cartas
       function validateMaxDeckCards() {
-        return cards.length <= m.MainDeck.maxCards && ( !sideDeck || sideDeck.cards.length <= m.SideDeck.maxCards );
+        // Identificadores
+        var invalidData = {};
+
+        // Valida quantidade de cartas no baralho principal, e, se inválida, salva diferença entre ela e quantidade máxima
+        if( cards.length > m.MainDeck.maxCards ) invalidData.mainDeck = cards.length - m.MainDeck.maxCards;
+
+        // Valida quantidade de cartas no baralho coadjuvante, e, se inválida, salva diferença entre ela e quantidade máxima
+        if( sideDeck && sideDeck.cards.length > m.SideDeck.maxCards ) invalidData.sideDeck = sideDeck.cards.length - m.SideDeck.maxCards;
+
+        // Caso haja invalidações, transfere-as ao objeto de validação
+        if( Object.keys( invalidData ).length ) Object.assign( validation.invalidData, { maxDeckCards: invalidData } );
+
+        // Indica se validação foi bem-sucedida ou não
+        return !validation.invalidData.maxDeckCards;
       }
 
       /// Valida quantidade máxima de moedas gastas
       function validateMaxCoinsSpent() {
-        return this.coins.spent <= this.coins.max && ( !sideDeck || sideDeck.coins.spent <= sideDeck.coins.max );
+        // Identificadores
+        var invalidData = {};
+
+        // Valida quantidade de moedas gastas no baralho principal, e, se inválida, salva diferença entre ela e quantidade máxima
+        if( coins.spent > coins.max ) invalidData.mainDeck = coins.spent - coins.max;
+
+        // Valida quantidade de moedas gastas no baralho coadjuvante, e, se inválida, salva diferença entre ela e quantidade máxima
+        if( sideDeck && sideDeck.coins.spent > sideDeck.coins.max ) invalidData.sideDeck = sideDeck.coins.spent - sideDeck.coins.max;
+
+        // Caso haja invalidações, transfere-as ao objeto de validação
+        if( Object.keys( invalidData ).length ) Object.assign( validation.invalidData, { maxCoinsSpent: invalidData } );
+
+        // Indica se validação foi bem-sucedida ou não
+        return !validation.invalidData.maxCoinsSpent;
       }
 
       /// Valida quantidade máxima de cartas iguais
       function validateMaxSameCards() {
         // Identificadores
-        var cardsAmount = {},
-            cardsToValidate = sideDeck ? cards.concat( sideDeck.cards ) : cards;
+        var [ invalidData, cardsAmount ] = [ {}, {} ],
+            cardsToValidate = cards.concat( sideDeck?.cards ?? [] );
 
         // Itera pelas cartas a serem validadas
         for( let card of cardsToValidate ) {
@@ -415,21 +466,23 @@ defineProperties: {
             amount: 0, max: m.Card.getRarityModifier( card )
           };
 
-          // Incrementa quantidade da carta alvo no baralho, e, caso ela tenha ultrapassado seu máximo permitido, invalida baralho
-          if( ++cardsAmount[ card.name ].amount > cardsAmount[ card.name ].max ) return false;
+          // Incrementa quantidade da carta alvo no baralho, e, caso ela tenha ultrapassado seu máximo permitido, salva quantidade excedente
+          if( ++cardsAmount[ card.name ].amount > cardsAmount[ card.name ].max )
+            invalidData[ card.name ] = cardsAmount[ card.name ].amount - cardsAmount[ card.name ].max;
         }
 
-        // Sinaliza que validação foi concluída com sucesso
-        return true;
+        // Caso haja invalidações, transfere-as ao objeto de validação
+        if( Object.keys( invalidData ).length ) Object.assign( validation.invalidData, { maxSameCards: invalidData } );
+
+        // Indica se validação foi bem-sucedida ou não
+        return !validation.invalidData.maxSameCards;
       }
 
       /// Valida comando de comandantes
       function validateCommand() {
         // Identificadores
-        var commandScopes = commander.content.stats.command.scopes,
-            validation = {
-              minCards: undefined, maxCards: undefined
-            };
+        var invalidData = { minCommandCards: {}, maxCommandCards: {} },
+            commandScopes = commander.content.stats.command.scopes;
 
         // Validação de tipos primitivos
         for( let key of [ 'creature', 'equipment', 'magic' ] ) {
@@ -437,10 +490,12 @@ defineProperties: {
           let primitiveType = cards[ key + 's' ];
 
           // Validação da quantidade mínima do valor alvo no baralho
-          if( primitiveType.length < commandScopes[ key ].min ) validation.minCards = false;
+          if( primitiveType.length < commandScopes[ key ].min )
+            invalidData.minCommandCards[ key ] = commandScopes[ key ].min - primitiveType.length;
 
           // Validação da quantidade máxima do valor alvo no baralho
-          if( primitiveType.length > commandScopes[ key ].max ) validation.maxCards = false;
+          if( primitiveType.length > commandScopes[ key ].max )
+            invalidData.maxCommandCards[ key ] = primitiveType.length - commandScopes[ key ].max;
         }
 
         // Validação de raça
@@ -450,11 +505,8 @@ defineProperties: {
         for( let superKey of [ 'role', 'experience' ] )
           for( let subKey in commandScopes[ superKey ] ) validateScope( superKey, subKey );
 
-        // Define como válidos parâmetros que até então não foram invalidados
-        for( let key in validation ) validation[ key ] ??= true;
-
         // Retorna objeto de validação
-        return validation;
+        return invalidData;
 
         // Valida escopo de comando
         function validateScope( ...keys ) {
@@ -465,7 +517,8 @@ defineProperties: {
               ),
               sideDeckCreatureValues = sideDeck?.cards.creatures.map(
                 creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
-              );
+              ),
+              linkedKeys = keys[0] + keys.slice( 1 ).map( key => key[ 0 ].toUpperCase() + key.slice( 1 ) ).join( '' );
 
           // Itera por chaves do escopo alvo
           for( let value in targetScope ) {
@@ -475,13 +528,32 @@ defineProperties: {
                 sideDeckCreaturesFromValue = sideDeckCreatureValues?.filter( creatureValue => creatureValue == value );
 
             // Validação da quantidade mínima do valor alvo no baralho
-            if( creaturesFromValue.length < scopeAmount.min ) validation.minCards = false;
+            if( creaturesFromValue.length < scopeAmount.min ) {
+              // Inicia objeto de invalidação alvo, se aplicável
+              invalidData.minCommandCards[ linkedKeys ] ??= {};
+
+              // Salva no objeto de invalidação diferença entre a quantidade mínima do valor alvo e a no baralho
+              invalidData.minCommandCards[ linkedKeys ][ value ] = scopeAmount.min - creaturesFromValue.length;
+            }
 
             // Validação da quantidade máxima do valor alvo no baralho
-            if( creaturesFromValue.length > scopeAmount.max ) validation.maxCards = false;
+            if( creaturesFromValue.length > scopeAmount.max ) {
+              // Inicia objeto de invalidação alvo, se aplicável
+              invalidData.maxCommandCards[ linkedKeys ] ??= {};
+
+              // Salva no objeto de invalidação diferença entre a quantidade máxima do valor alvo e a no baralho
+              invalidData.maxCommandCards[ linkedKeys ][ value ] = creaturesFromValue.length - scopeAmount.max;
+            }
 
             // Se aplicável, validação de valores permitidos no baralho coadjuvante
-            if( scopeAmount.max == 0 && sideDeckCreaturesFromValue?.length ) validation.maxCards = false;
+            if( scopeAmount.max == 0 && sideDeckCreaturesFromValue?.length ) {
+              // Inicia objeto de invalidação alvo, se aplicável
+              invalidData.maxCommandCards[ linkedKeys ] ??= {};
+
+              // Salva no objeto de invalidação diferença entre a quantidade máxima do valor alvo e a no conjunto de baralhos
+              invalidData.maxCommandCards[ linkedKeys ][ value ] =
+                ( invalidData.maxCommandCards[ linkedKeys ][ value ] ?? 0 ) + sideDeckCreaturesFromValue.length
+            }
           }
         }
       }
