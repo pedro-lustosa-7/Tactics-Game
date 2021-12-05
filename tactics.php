@@ -17,9 +17,25 @@
     <link href="styles/tactics.css" rel="stylesheet">
     <link href="styles/fonts.css" rel="stylesheet">
 
-    <!-- Scripts -->
+    <!-- Scripts Internos -->
     <script src='scripts/libs/pixi/pixi.js'></script>
     <script src='scripts/tactics.js' type='module'></script>
+
+    <? if( $_SERVER[ 'SERVER_NAME' ] == 'tactics-card-game.com' ): ?>
+
+    <!-- Google Analytics - Global Site Tag -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLLDJK2T1X"></script>
+
+    <script>
+      window.dataLayer = window.dataLayer || [];
+
+      function gtag() { dataLayer.push( arguments ) }
+
+      gtag( 'js', new Date() );
+      gtag( 'config', 'G-KLLDJK2T1X' );
+    </script>
+
+    <? endif ?>
   </head>
   <body id="tactics">
 
