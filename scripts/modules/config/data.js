@@ -36,7 +36,7 @@ defineProperties: {
     red: 0xff0000, // hsl( 0deg, 100%, 50% )
     // Vermelho claro
     lightRed: 0xff6666, // hsl( 0deg, 100%, 70% )
-    // Vermelho Desbotado
+    // Vermelho desbotado
     fadedRed: 0xe06c6c, // hsl( 0deg, 65%, 65% )
     // Vermelho escuro
     darkRed: 0xb30000, // hsl( 0deg, 100%, 35% )
@@ -48,6 +48,10 @@ defineProperties: {
     green: 0x00ff00, // hsl( 120deg, 100%, 50% )
     // Verde claro
     lightGreen: 0x66ff66, // hsl( 120deg, 100%, 70% )
+    // Verde escuro
+    darkGreen: 0x008000, // hsl( 120deg, 100%, 25% )
+    // Verde escuro desbotado
+    darkFadedGreen: 0x364936, // hsl( 120deg, 15%, 25% )
     // Azul
     blue: 0x0000ff // hsl( 240deg, 100%, 50% )
   };

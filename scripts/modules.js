@@ -35,6 +35,11 @@ export { OpeningScreen } from './modules/user-interface/screens/opening-screens/
 export { BoardScreen } from './modules/user-interface/screens/board-screens/board-screen.js';
 export { DeckBuildingScreen } from './modules/user-interface/screens/deck-building-screens/deck-building-screen.js';
 
+//// Modais
+export { GameModal } from './modules/user-interface/modals/game-modal.js';
+export { AlertModal } from './modules/user-interface/modals/alert-modals/alert-modal.js';
+export { ConfirmationModal } from './modules/user-interface/modals/confirmation-modals/confirmation-modal.js';
+
 /// Elementos do jogo
 
 //// Usuários
@@ -449,8 +454,8 @@ export { MagicTheEnd } from './modules/game-elements/cards/magics/faoth/spells/m
 
 //// Baralhos
 export { Deck } from './modules/game-elements/decks/deck.js';
-export { MainDeck } from './modules/game-elements/decks/main-deck.js';
-export { SideDeck } from './modules/game-elements/decks/side-deck.js';
+export { MainDeck } from './modules/game-elements/decks/main-decks/main-deck.js';
+export { SideDeck } from './modules/game-elements/decks/side-decks/side-deck.js';
 
 //// Lugares
 export { CardGrid } from './modules/game-elements/places/card-grid.js';

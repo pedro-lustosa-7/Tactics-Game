@@ -25,6 +25,9 @@ export const GameScreen = function () {
   /// Interatividade
   this.interactive = true;
 
+  /// Filtros
+  this.filters = [];
+
   /// Eventos
 
   //// Para início do áudio

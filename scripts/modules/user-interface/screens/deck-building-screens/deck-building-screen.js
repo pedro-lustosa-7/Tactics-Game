@@ -169,8 +169,14 @@ defineProperties: {
       // Caso baralho principal seja o ativo, atualiza componente de comando do seu comandante
       if( this.active.type == 'main-deck' ) updateCommandComponent.call( deckBuildingScreen );
 
-      // Se existente, configura conteúdo sobre baralhos na moldura central
-      if( middleFrame.content.type == 'deck' ) configDecksContent.call( deckBuildingScreen, this.active );
+      // Para caso tipo de conteúdo da moldura central seja sobre baralhos
+      if( middleFrame.content.type == 'deck' ) {
+        // Configura baralho ativo na moldura
+        configDecksContent.call( deckBuildingScreen, this.active );
+
+        // Configura botão de salvar da moldura
+        middleFrame.content.container.saveButton.config();
+      }
     }
 
     /// Remove carta do baralho ativo
@@ -202,8 +208,14 @@ defineProperties: {
       // Caso baralho principal seja o ativo, atualiza componente de comando do seu comandante
       if( this.active.type == 'main-deck' ) updateCommandComponent.call( deckBuildingScreen );
 
-      // Se existente, configura conteúdo sobre baralhos na moldura central
-      if( middleFrame.content.type == 'deck' ) configDecksContent.call( deckBuildingScreen, this.active );
+      // Para caso tipo de conteúdo da moldura central seja sobre baralhos
+      if( middleFrame.content.type == 'deck' ) {
+        // Configura baralho ativo na moldura
+        configDecksContent.call( deckBuildingScreen, this.active );
+
+        // Configura botão de salvar da moldura
+        middleFrame.content.container.saveButton.config();
+      }
     }
 
     /// Atualiza baralho ativo
@@ -222,6 +234,52 @@ defineProperties: {
             return null;
         }
       } ).call( this );
+    }
+
+    /// Salva conjunto de baralhos
+    decks.saveDecksSet = function ( skipConfirmation, eventData ) {
+      // Identificadores
+      var decksSet = [ this.main ].concat( this.side ?? [] );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ true, false ].includes( skipConfirmation ) );
+
+      // Apenas executa função caso conjunto de baralhos esteja válido
+      if( !deckBuildingScreen.infoContainer.sections.middleFrame.content.container?.components?.validation.sections.body.isValidDeck ) return false;
+
+      // Se aplicável, caso conjunto de baralhos ainda possa receber cartas retorna uma modal de confirmação da operação de salvar
+      if( !skipConfirmation && decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) )
+        return new m.ConfirmationModal( {
+          text: buildConfirmationText(), acceptAction: decks.saveDecksSet.bind( decks, true )
+        } ).insert();
+
+      // Funções
+
+      /// Monta texto de confirmação da operação de salvar
+      function buildConfirmationText() {
+        // Identificadores
+        var confirmationText = 'Ainda tens ';
+
+        // Itera por conjunto de baralhos da tela
+        for( let deck of decksSet ) {
+          // Identificadores
+          let [ cardsAmount, coinsAmount ] = [ deck.constructor.maxCards - deck.cards.length, deck.coins.max - deck.coins.spent ];
+
+          // Filtra baralhos que não atendem aos critérios de confirmação
+          if( deck.cards.length >= deck.constructor.maxCards || coinsAmount < 50 ) continue;
+
+          // Ajusta texto de confirmação
+          confirmationText +=
+            `${ coinsAmount } moedas para gastar com ${ ( cardsAmount == 1 ? '' : 'até ' ) + cardsAmount + ( cardsAmount == 1 ? ' carta' : ' cartas' ) } no ` +
+            `${ m.displayTexts.getDeck( deck.type ).toLowerCase() } e `;
+        }
+
+        // Ajusta final do texto de confirmação
+        confirmationText = confirmationText.replace( / e $/, '. Realmente desejas concluir a montagem?' );
+
+        // Retorna texto de confirmação
+        return confirmationText;
+      }
     }
 
     /// Redefine baralhos
@@ -1030,10 +1088,13 @@ function buildDecksContent() {
   // Inicia montagem do conteúdo dos baralhos
   targetFrame.content.init( this.decks.main );
 
-  // Configura moldura montada
+  // Configura conteúdo de baralhos da moldura montada
   for( let deckType of [ 'main', 'side' ] ) configDecksContent.call( this, this.decks[ deckType ] );
 
   // Adiciona à moldura botões de ação
+
+  /// Botão de salvar
+  buildSaveButton.call( this, targetFrame );
 
   /// Botão de voltar
   buildBackButton( targetFrame, this.decks.reset.bind( this.decks ), 'edge' );
@@ -1117,7 +1178,7 @@ function buildBackButton( targetFrame, action, positionX = 'middle' ) {
   button.beginFill( m.data.colors.darkRed );
 
   /// Confecção
-  button.drawRoundedRect( 0, 0, button.width + 60, button.height + 4, 25 );
+  button.drawRoundedRect( 0, 0, button.width + 60, button.height + 4, 10 );
 
   /// Finalização
   button.endFill();
@@ -1141,6 +1202,72 @@ function buildBackButton( targetFrame, action, positionX = 'middle' ) {
 
   /// Execução da ação passada
   button.addListener( 'click', action );
+
+  // Retorna botão
+  return button;
+}
+
+/// Monta botão de salvar
+function buildSaveButton( targetFrame ) {
+  // Identificadores
+  var frameContainer = targetFrame.content.container,
+      validationSection = frameContainer.components.validation.sections,
+      button = frameContainer.saveButton = frameContainer.addChild( new PIXI.Graphics() );
+
+  // Método para configuração do botão
+  button.config = function () {
+    // Renderização
+
+    /// Limpa renderização atual
+    this.clear();
+
+    /// Cor de preenchimento
+    this.beginFill( validationSection.body.isValidDeck ? m.data.colors.darkGreen : m.data.colors.darkFadedGreen );
+
+    /// Confecção
+    this.drawRoundedRect( 0, 0, this.width + 60, this.height + 4, 10 );
+
+    /// Finalização
+    this.endFill();
+
+    // Texto suspenso
+
+    /// Definição
+    this.hoverText = validationSection.body.isValidDeck ? '' : 'Baralho ainda inválido.';
+
+    /// Nomeação
+    this.hoverTextName = `${ targetFrame.name }-fixedContent-hover-text`;
+  }
+
+  // Geração do texto
+  button.bitmap = button.addChild( new PIXI.BitmapText(
+    'Salvar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 }
+  ) );
+
+  // Configuração do botão
+  button.config();
+
+  // Posicionamento do texto do botão
+  button.bitmap.position.set( button.width * .5 - button.bitmap.width * .5, button.height * .5 - button.bitmap.height * .5 );
+
+  // Posicionamento do botão
+  button.position.set( targetFrame.width * .015, targetFrame.height - button.height - 9 );
+
+  // Interatividade
+  button.buttonMode = button.interactive = true;
+
+  // Eventos
+
+  /// Para exibição de texto suspenso do ícone
+  button.addListener( 'mouseover', m.app.showHoverText );
+
+  /// Emite som de interação, a depender de se baralho está válido ou não
+  button.addListener( 'click', () =>
+    validationSection.body.isValidDeck ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play()
+  );
+
+  /// Para adição do conjunto de baralhos da tela aos do usuário atual
+  button.addListener( 'click', this.decks.saveDecksSet.bind( this.decks, false ) );
 
   // Retorna botão
   return button;

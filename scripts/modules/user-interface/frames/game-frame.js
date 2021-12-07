@@ -2663,9 +2663,7 @@ defineProperties: {
       function buildValidationBody() {
         // Identificadores
         var componentHeading = deckComponents.validation.sections.heading,
-            mainDeck = sourceDeck.type == 'main-deck' ? sourceDeck : sourceDeck.mainDeck,
-            decksSet = [ mainDeck ].concat( mainDeck.sideDeck ?? [] ),
-            validation = mainDeck.validate(),
+            validation = sourceDeck.validate(),
             { invalidData } = validation,
             bodyContainer = new PIXI.Container(),
             textStyle = {
@@ -2696,7 +2694,7 @@ defineProperties: {
             }
 
             // Remoção da conjunção final
-            validationText = validationText.replace( /e $/, '.' );
+            validationText = validationText.replace( / e $/, '.' );
 
             // Geração do texto de validação
             bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
@@ -2719,7 +2717,7 @@ defineProperties: {
             }
 
             // Remoção da conjunção final
-            validationText = validationText.replace( /e $/, '.' );
+            validationText = validationText.replace( / e $/, '.' );
 
             // Geração do texto de validação
             bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
@@ -2741,7 +2739,7 @@ defineProperties: {
             }
 
             // Remoção da conjunção final
-            validationText = validationText.replace( /e $/, ' é maior que a máxima permitida.' );
+            validationText = validationText.replace( / e $/, ' é maior que a máxima permitida.' );
 
             // Geração do texto de validação
             bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
@@ -2812,6 +2810,9 @@ defineProperties: {
           }
         }
 
+        // Captura do resultado da validação
+        bodyContainer.isValidDeck = validation.isValid;
+
         // Posicionamentos
 
         /// Dos textos de validação
@@ -2825,6 +2826,7 @@ defineProperties: {
 
         /// Do contedor do corpo
         bodyContainer.position.set( frame.width * .015, componentHeading.y + componentHeading.height + 12 );
+
 
         // Retorna corpo da validação
         return bodyContainer;
