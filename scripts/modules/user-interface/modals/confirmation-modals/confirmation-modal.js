@@ -33,8 +33,8 @@ export const ConfirmationModal = function ( config = {} ) {
     /// Emissão do som de confirmação
     acceptButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
-    /// Ação do botão, se aplicável
-    if( acceptAction ) acceptButton.addListener( 'click', acceptAction );
+    /// Ação do botão
+    acceptButton.addListener( 'click', acceptAction ?? this.remove.bind( this ) );
   }
 
   /// Botão de recusa
@@ -47,8 +47,8 @@ export const ConfirmationModal = function ( config = {} ) {
     /// Emissão do som de recusa
     declineButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
 
-    /// Ação do botão, se aplicável
-    if( declineAction ) declineButton.addListener( 'click', declineAction );
+    /// Ação do botão
+    declineButton.addListener( 'click', declineAction ?? this.remove.bind( this ) );
   }
 }
 

@@ -13,7 +13,7 @@ export const GameUser = function ( config = {} ) {
   /// Nome
   this.name = 'user-1';
 
-  /// Nome para renderização
+  /// Nome de exibição
   this.displayName = 'Usuário de Testes';
 
   /// Baralhos
@@ -155,7 +155,7 @@ defineProperties: {
     /// Nome
     user.name = '';
 
-    /// Nome para renderização
+    /// Nome de exibição
     user.displayName = '';
 
     /// Baralhos

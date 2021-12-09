@@ -30,11 +30,11 @@ export const GameScreen = function () {
 
   /// Eventos
 
-  //// Para início do áudio
+  //// Para início da música
   this.soundTrack?.addEventListener( 'canplaythrough', this.playSoundtrack );
 
-  //// Para repetição do áudio
-  this.soundTrack?.addEventListener( 'ended', () => setTimeout( this.playSoundtrack, 60000 ) );
+  //// Para repetição da música
+  this.soundTrack?.addEventListener( 'ended', this.replaySoundtrack );
 }
 
 /// Propriedades do construtor
@@ -90,6 +90,14 @@ defineProperties: {
       // Sinaliza início da saída da tela
       m.events.screenChangeStart.leave.emit( gameScreen );
 
+      // Remove eventos da música da tela
+
+      /// Início da música
+      this.soundTrack?.removeEventListener( 'canplaythrough', this.playSoundtrack );
+
+      /// Repetição da música
+      this.soundTrack?.removeEventListener( 'ended', this.replaySoundtrack );
+
       // Encerra música da tela, se aplicável
       if( gameScreen.soundTrack ) gameScreen.soundTrack.currentTime = gameScreen.soundTrack.duration - .01;
 
@@ -104,11 +112,21 @@ defineProperties: {
 
       // Destrói tela
       gameScreen.destroy( { children: true } );
+
+      // Nulifica tela
+      gameScreen = null;
     }
 
     /// Inicia música da tela
     gameScreen.playSoundtrack = function () {
+      // Apenas inicia música caso navegador estime que ela possa ser executada sem interrupções
       if( gameScreen.soundTrack?.readyState >= 4 && GameScreen.current == gameScreen ) gameScreen.soundTrack.play();
+    }
+
+    /// Após certo período, repete música da tela
+    gameScreen.replaySoundtrack = function () {
+      // Programa repetição da música
+      setTimeout( this.playSoundtrack, 60000 );
     }
   }
 
@@ -133,7 +151,13 @@ defineProperties: {
     this.current.leave();
 
     // Entra na nova tela
-    return newScreen.enter();
+    newScreen.enter();
+
+    // Caso ambiente seja o de desenvolvimento, salva tela atual em um identificador global
+    if( m.app.isInDevelopment ) window.gameScreen = m.GameScreen.current;
+
+    // Retorna nova tela
+    return newScreen;
   }
 }
 

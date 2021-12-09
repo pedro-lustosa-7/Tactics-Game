@@ -106,7 +106,7 @@ defineProperties: {
       leftFrame.content.clear();
     }
 
-    /// Altera o modo de layout da tela de modo a fixar em uma moldura comando do comandante do baralho
+    /// Altera o modo de layout da tela de modo a fixar em uma moldura o componente de comando do comandante do baralho
     deckBuildingScreen.fixCommandComponent = function () {
       // Identificadores
       var infoSections = this.infoContainer.sections,
@@ -237,21 +237,47 @@ defineProperties: {
     }
 
     /// Salva conjunto de baralhos
-    decks.saveDecksSet = function ( skipConfirmation, eventData ) {
+    decks.saveDecksSet = function () {
       // Identificadores
-      var decksSet = [ this.main ].concat( this.side ?? [] );
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( [ true, false ].includes( skipConfirmation ) );
+      var decksSet = [ this.main ].concat( this.main.sideDeck ?? [] ),
+          gameModal = m.app.pixi.stage.children.find( child => child instanceof m.GameModal );
 
       // Apenas executa função caso conjunto de baralhos esteja válido
       if( !deckBuildingScreen.infoContainer.sections.middleFrame.content.container?.components?.validation.sections.body.isValidDeck ) return false;
 
-      // Se aplicável, caso conjunto de baralhos ainda possa receber cartas retorna uma modal de confirmação da operação de salvar
-      if( !skipConfirmation && decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) )
+      // Se ainda não feito, caso conjunto de baralhos ainda possa receber cartas retorna uma modal de confirmação da operação de salvar
+      if( !gameModal && decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) )
         return new m.ConfirmationModal( {
-          text: buildConfirmationText(), acceptAction: decks.saveDecksSet.bind( decks, true )
+          text: buildConfirmationText(), acceptAction: decks.saveDecksSet.bind( decks )
         } ).insert();
+
+      // Remove modal de confirmação ou de inserção do canvas, caso exista
+      if( gameModal ) m.app.pixi.stage.removeChild( gameModal ).destroy( { children: true } );
+
+      // Para caso baralho coadjuvante exista, mas não tenha cartas
+      if( this.main.sideDeck && !this.main.sideDeck.cards.length ) {
+        // Desrelaciona baralhos principal e coadjuvante
+        [ this.main.sideDeck, this.side.mainDeck ] = [ null, null ];
+
+        // Remove baralho coadjuvante do arranjo de conjunto de baralhos
+        decksSet.pop();
+      }
+
+      // Caso conjunto de baralhos ainda não tenha um nome de exibição, gera modal a o capturar
+      if( !this.main.displayName )
+        return new m.PromptModal( {
+          name: 'decks-name-modal', action: setDecksName.bind( decks ), inputConfig: configDecksNameInput.bind( decks ),
+          text: `Define o nome deste ${ this.main.sideDeck ? 'conjunto de baralhos' : 'baralho' }.`
+        } ).insert();
+
+      // Salva conjunto de baralhos no arranjo de baralhos do usuário atual
+      m.GameUser.current.decks.unshift( this.main );
+
+      // Emite aviso informando que conjunto de baralhos foi salvo
+      return new m.AlertModal( {
+        text: `${ this.main.sideDeck ? 'Conjunto de baralhos' : 'Baralho' } salvo. Doravante podes o encontrar na tela de definição de partidas e na tela de edição de baralhos.`,
+        action: () => m.GameScreen.change( new m.OpeningScreen() )
+      } ).insert();
 
       // Funções
 
@@ -260,7 +286,7 @@ defineProperties: {
         // Identificadores
         var confirmationText = 'Ainda tens ';
 
-        // Itera por conjunto de baralhos da tela
+        // Itera por conjunto de baralhos
         for( let deck of decksSet ) {
           // Identificadores
           let [ cardsAmount, coinsAmount ] = [ deck.constructor.maxCards - deck.cards.length, deck.coins.max - deck.coins.spent ];
@@ -279,6 +305,64 @@ defineProperties: {
 
         // Retorna texto de confirmação
         return confirmationText;
+      }
+
+      /// Atribui nomes aos baralhos
+      function setDecksName() {
+        // Identificadores
+        var promptModal = m.app.pixi.stage.children.find( child => child.name == 'decks-name-modal' ),
+            decksNameInput = promptModal?.content.inputsSet.textInput,
+            { htmlInput } = decksNameInput ?? {};
+
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( htmlInput );
+
+        // Encerra função caso campo de inserção esteja inválido
+        if( !decksNameInput.isValid ) return false;
+
+        // Define nome dos baralhos principal e coadjuvante
+        for( let deckType of [ 'main', 'side' ] ) this[ deckType ].name = htmlInput.value.trim().toLowerCase().replace( /\s/g, '-' ) + `-${ deckType }-deck`;
+
+        // Define nome de exibição do baralho principal
+        this.main.displayName = htmlInput.value.trim();
+
+        // Para caso nome do novo baralho principal seja igual ao de outro do mesmo usuário
+        for( let i = 2, mainName = this.main.name, sideName = this.side.name; m.GameUser.current.decks.some( deck => deck.name == this.main.name ); i++ ) {
+          // Ajusta nome dos baralhos principal e coadjuvante
+          [ this.main.name, this.side.name ] = [ mainName + '-' + i, sideName + '-' + i ];
+        }
+
+        // Torna a executar operação de salvar conjunto de baralhos
+        return this.saveDecksSet();
+      }
+
+      /// Configura campo de inserção do nome dos baralhos
+      function configDecksNameInput( targetModal, targetInput ) {
+        // Identificadores
+        var { htmlInput } = targetInput;
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( targetModal instanceof m.PromptModal );
+          m.oAssert( targetInput instanceof PIXI.TextInput );
+          m.oAssert( targetInput.name == 'decks-name-modal-input' );
+        }
+
+        // Configura propriedades do campo de inserção
+
+        /// Texto de aviso
+        targetInput.placeholder = 'Apenas são aceitas letras latinas';
+
+        /// Quantidade máxima de caracteres
+        targetInput.maxLength = 30;
+
+        // Evento para limitar caracteres usáveis para espaços e letras do alfabeto latino básico, suplementar e estendido-A
+        targetInput.addListener( 'input', () =>
+          htmlInput.value = htmlInput.value.trimStart().replace( /[^ A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u017E]/g, '' ).replace( /\s+/g, ' ' )
+        );
+
+        // Evento para definir validade do campo de inserção
+        targetInput.addListener( 'input', () => targetInput.isValid = Boolean( htmlInput.value.length ) );
       }
     }
 
@@ -914,14 +998,17 @@ function setupScreenEntering() {
   window.addEventListener( 'keydown', controlSectionFilters );
 
   // Variáveis globais, para depuração
-  if( m.app.isInDevelopment )
-    [ window.deckBuildingScreen, window.cardFilters, window.cardLists, window.infoContainer ] = [ this, this.cardFilters, this.cardLists, this.infoContainer ];
+  if( m.app.isInDevelopment ) [ window.cardFilters, window.cardLists, window.infoContainer ] = [ this.cardFilters, this.cardLists, this.infoContainer ];
 }
 
 /// Configura saída da tela
 function setupScreenLeaving() {
   // Identificadores
-  var navigation = this.cardLists.navigation;
+  var navigation = this.cardLists.navigation,
+      canvasModal = m.app.pixi.stage.children.find( child => child instanceof m.GameModal );
+
+  // Remove modal do canvas, se existente
+  canvasModal?.remove();
 
   // Remove eventos 'keydown'
   for( let eventHandler of [
@@ -1267,7 +1354,7 @@ function buildSaveButton( targetFrame ) {
   );
 
   /// Para adição do conjunto de baralhos da tela aos do usuário atual
-  button.addListener( 'click', this.decks.saveDecksSet.bind( this.decks, false ) );
+  button.addListener( 'click', this.decks.saveDecksSet.bind( this.decks ) );
 
   // Retorna botão
   return button;

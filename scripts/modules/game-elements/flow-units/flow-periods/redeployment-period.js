@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const RedeploymentPeriod = function ( config ) {
+export const RedeploymentPeriod = function ( config = {} ) {
   // Iniciação de propriedades
   RedeploymentPeriod.init( this );
 
@@ -30,7 +30,7 @@ defineProperties: {
     /// Nome
     period.name = 'redeployment-period';
 
-    /// Nome para renderização
+    /// Nome de exibição
     period.displayName = 'Período da Remobilização';
 
     /// Estágios descendentes

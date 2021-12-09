@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const FlowTurn = function ( config ) {
+export const FlowTurn = function ( config = {} ) {
   // Superconstrutor
   m.FlowUnit.call( this, config );
 }
@@ -21,7 +21,7 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
-    /// Nome para renderização
+    /// Nome de exibição
     turn.displayName = 'Turno 1';
 
     /// Tipo de fluxo
@@ -35,7 +35,7 @@ defineProperties: {
       // Apenas executa função se turno estiver ativo
       if( !this.isActive ) return false;
 
-      // Incrementa contador do turno e atualiza seu nome para renderização
+      // Incrementa contador do turno e atualiza seu nome de exibição
       this.displayName = `Turno ${ ++this.counter }`;
 
       // Captura paridades do turno
@@ -71,7 +71,7 @@ defineProperties: {
       // Redefine contador para 1
       this.counter = 1;
 
-      // Ajusta nome para renderização
+      // Ajusta nome de exibição
       this.displayName = `Turno ${ this.counter }`;
 
       // Retorna turno

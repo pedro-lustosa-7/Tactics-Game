@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const BattlePhase = function ( config ) {
+export const BattlePhase = function ( config = {} ) {
   // Iniciação de propriedades
   BattlePhase.init( this );
 
@@ -30,7 +30,7 @@ defineProperties: {
     /// Nome
     phase.name = 'battle-phase';
 
-    /// Nome para renderização
+    /// Nome de exibição
     phase.displayName = 'Fase da Batalha';
 
     /// Estágios descendentes

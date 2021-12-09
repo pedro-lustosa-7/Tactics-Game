@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const FlowBlock = function ( config ) {
+export const FlowBlock = function ( config = {} ) {
   // Iniciação de propriedades
   FlowBlock.init( this );
 
@@ -19,7 +19,7 @@ export const FlowBlock = function ( config ) {
   /// Nome
   this.name = config.name;
 
-  /// Nome para renderização
+  /// Nome de exibição
   this.displayName = config.displayName;
 
   // Superconstrutor

@@ -53,7 +53,11 @@ defineProperties: {
     // Verde escuro desbotado
     darkFadedGreen: 0x364936, // hsl( 120deg, 15%, 25% )
     // Azul
-    blue: 0x0000ff // hsl( 240deg, 100%, 50% )
+    blue: 0x0000ff, // hsl( 240deg, 100%, 50% )
+    // Azul escuro
+    darkBlue: 0x000099, // hsl( 240deg, 100%, 30% )
+    // Azul escuro desbotado
+    darkFadedBlue: 0x363663 // hsl( 240deg, 30%, 30% )
   };
 
   // Cartas do jogo

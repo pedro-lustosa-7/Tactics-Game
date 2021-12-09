@@ -49,6 +49,9 @@ defineProperties: {
     /// Tipo
     deck.type = 'main-deck';
 
+    /// Nome de exibição
+    deck.displayName = '';
+
     /// Baralho coadjuvante vinculado a este baralho
     deck.sideDeck = null;
 

@@ -8,6 +8,7 @@ import './modules/config/vendors/utils/object-assign-by-copy.js';
 
 //// Do Pixi
 import './modules/config/vendors/pixi/double-click-event.js';
+import './modules/config/vendors/pixi/text-input.js';
 
 //// Do jogo
 import { app } from './modules/config/app.js';
@@ -39,6 +40,7 @@ export { DeckBuildingScreen } from './modules/user-interface/screens/deck-buildi
 export { GameModal } from './modules/user-interface/modals/game-modal.js';
 export { AlertModal } from './modules/user-interface/modals/alert-modals/alert-modal.js';
 export { ConfirmationModal } from './modules/user-interface/modals/confirmation-modals/confirmation-modal.js';
+export { PromptModal } from './modules/user-interface/modals/prompt-modals/prompt-modal.js';
 
 /// Elementos do jogo
 

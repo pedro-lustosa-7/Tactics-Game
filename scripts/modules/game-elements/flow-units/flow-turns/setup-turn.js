@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const SetupTurn = function ( config ) {
+export const SetupTurn = function ( config = {} ) {
   // Iniciação de propriedades
   SetupTurn.init( this );
 

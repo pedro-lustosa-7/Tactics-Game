@@ -6,12 +6,12 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const GameModal = function ( config = {} ) {
   // Identificadores
-  var { width: modalWidth = 540, margin: modalMargin = 12, text: modalText } = config,
+  var { name, width: modalWidth = 540, margin: modalMargin = 12, text: modalText } = config,
       textMarginBottom = 20;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( this.name );
+    m.oAssert( name || this.name );
     m.oAssert( typeof modalText == 'string' );
   }
 
@@ -19,6 +19,9 @@ export const GameModal = function ( config = {} ) {
   PIXI.Graphics.call( this );
 
   // Configurações pós-superconstrutor
+
+  /// Atribuição do nome da modal
+  this.name = name || this.name;
 
   /// Atribuição do texto de bitmap
   this.content.bitmap = new PIXI.BitmapText(
@@ -77,36 +80,45 @@ defineProperties: {
 
     /// Inseri modal no canvas
     gameModal.insert = function () {
-      // Não executa função caso modal já esteja no canvas
-      if( m.app.pixi.stage.children.includes( this ) ) return false;
+      // Não executa função caso uma modal já esteja no canvas
+      if( m.app.pixi.stage.children.some( child => child instanceof GameModal ) ) return false;
 
-      // Identificadores
-      var blurFilter = new PIXI.filters.BlurFilter(),
-          extractor = m.app.pixi.renderer.plugins.extract,
-          screenSprite = null;
+      // Tratamento da tela
+      adjustScreen: {
+        // Apenas executa bloco caso a tela ainda não esteja tratada
+        if( m.app.pixi.stage.children.some( child => child.name == 'insert-modal-sprite' ) ) break adjustScreen;
 
-      // Adição do filtro de desfoque à tela atual
-      m.GameScreen.current.filters.push( blurFilter );
+        // Identificadores
+        let blurFilter = new PIXI.filters.BlurFilter(),
+            extractor = m.app.pixi.renderer.plugins.extract,
+            screenSprite = null;
 
-      // Gera sprite a partir da imagem atual da tela
-      screenSprite = PIXI.Sprite.from( extractor.image( m.GameScreen.current, 'image/jpeg' ).src );
+        // Adiciona filtro de desfoque à tela atual
+        m.GameScreen.current.filters.push( blurFilter );
 
-      // Nomeia sprite da tela
-      screenSprite.name = 'insert-modal-sprite';
+        // Gera sprite a partir da imagem atual da tela
+        screenSprite = PIXI.Sprite.from( extractor.image( m.GameScreen.current, 'image/jpeg' ).src );
 
-      // Adiciona ao canvas sprite e modal
-      m.app.pixi.stage.addChild( screenSprite, this );
+        // Nomeia sprite da tela
+        screenSprite.name = 'insert-modal-sprite';
 
-      // Oculta tela
-      m.GameScreen.current.visible = false;
+        // Adiciona ao canvas sprite
+        m.app.pixi.stage.addChild( screenSprite );
 
-      // Remove filtro de desfoque da tela
-      m.GameScreen.current.filters.splice( m.GameScreen.current.filters.indexOf( blurFilter ), 1 ).pop().destroy( { children: true } );
+        // Oculta tela
+        m.GameScreen.current.visible = false;
+
+        // Remove filtro de desfoque da tela
+        m.GameScreen.current.filters.splice( m.GameScreen.current.filters.indexOf( blurFilter ), 1 ).pop().destroy( { children: true } );
+      }
+
+      // Adiciona ao canvas modal
+      m.app.pixi.stage.addChild( this );
     }
 
     /// Remove modal do canvas
     gameModal.remove = function () {
-      // Não executa função caso modal não esteja no canvas
+      // Não executa função caso modal alvo não esteja no canvas
       if( !m.app.pixi.stage.children.includes( this ) ) return false;
 
       // Identificadores
@@ -141,25 +153,31 @@ defineProperties: {
           textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
           buttonBitmap = button.bitmap = button.addChild( new PIXI.BitmapText( buttonText, textStyle ) );
 
+      // Método para renderização o botão
+      button.draw = function ( color = buttonColor ) {
+        // Renderiza o botão
+
+        /// Limpa renderização atual
+        button.clear();
+
+        /// Preenchimento
+        button.beginFill( color );
+
+        /// Confecção
+        button.drawRoundedRect( 0, 0, button.width + 30, button.height + 4, 10 );
+
+        /// Finalização
+        button.endFill();
+      }
+
       // Renderização do botão
-
-      /// Preenchimento
-      button.beginFill( buttonColor );
-
-      /// Confecção
-      button.drawRoundedRect( 0, 0, button.width + 30, button.height + 4, 10 );
-
-      /// Finalização
-      button.endFill();
+      button.draw();
 
       // Posicionamento do texto
       buttonBitmap.position.set( button.width * .5 - buttonBitmap.width * .5, button.height * .5 - buttonBitmap.height * .5 );
 
       // Interatividade
       button.buttonMode = button.interactive = true;
-
-      // Adição de evento para remoção da modal
-      button.addListener( 'click', gameModal.remove, gameModal );
 
       // Inseri botão no conjunto de operadores de sua modal
       this.addChild( button );

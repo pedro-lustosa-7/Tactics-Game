@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const BreakPeriod = function ( config ) {
+export const BreakPeriod = function ( config = {} ) {
   // Iniciação de propriedades
   BreakPeriod.init( this );
 
@@ -19,7 +19,7 @@ export const BreakPeriod = function ( config ) {
   /// Nome
   this.name = `${ config.name }-${ this.name }`;
 
-  /// Nome para renderização
+  /// Nome de exibição
   this.displayName = config.displayName;
 
   // Superconstrutor

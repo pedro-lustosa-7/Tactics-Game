@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const FlowMove = function ( config ) {
+export const FlowMove = function ( config = {} ) {
   // Iniciação de propriedades
   FlowMove.init( this );
 
@@ -38,7 +38,7 @@ defineProperties: {
     /// Nome
     move.name = 'move';
 
-    /// Nome para renderização
+    /// Nome de exibição
     move.displayName = 'Jogada';
 
     /// Tipo de fluxo

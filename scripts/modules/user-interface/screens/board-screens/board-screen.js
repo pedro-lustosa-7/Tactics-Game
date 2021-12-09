@@ -150,7 +150,7 @@ function setupScreenEntering() {
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
 
-  // Variáveis globais, para depuração
+  // Variáveis globais, para
   if( m.app.isInDevelopment ) {
     window.gameMatch = gameMatch;
 
@@ -164,8 +164,7 @@ function setupScreenEntering() {
     window.oddPool = oddPool;
     window.evenPool = evenPool;
 
-    window.boardScreen = this;
-    window.boardFrames = this.frames;
+    window.screenFrames = this.frames;
   }
 }
 

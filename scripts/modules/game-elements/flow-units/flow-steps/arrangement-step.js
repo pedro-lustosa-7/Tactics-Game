@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ArrangementStep = function ( config ) {
+export const ArrangementStep = function ( config = {} ) {
   // Iniciação de propriedades
   ArrangementStep.init( this );
 
@@ -30,7 +30,7 @@ defineProperties: {
     /// Nome
     step.name = 'arrangement-step';
 
-    /// Nome para renderização
+    /// Nome de exibição
     step.displayName = 'Etapa do Arranjo';
 
     /// Estágios descendentes

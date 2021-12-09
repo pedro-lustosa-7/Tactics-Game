@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const AllocationStep = function ( config ) {
+export const AllocationStep = function ( config = {} ) {
   // Iniciação de propriedades
   AllocationStep.init( this );
 
@@ -30,7 +30,7 @@ defineProperties: {
     /// Nome
     step.name = 'allocation-step';
 
-    /// Nome para renderização
+    /// Nome de exibição
     step.displayName = 'Etapa da Alocação';
 
     /// Estágios descendentes

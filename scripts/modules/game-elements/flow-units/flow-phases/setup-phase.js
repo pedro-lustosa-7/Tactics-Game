@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const SetupPhase = function ( config ) {
+export const SetupPhase = function ( config = {} ) {
   // Iniciação de propriedades
   SetupPhase.init( this );
 
@@ -30,7 +30,7 @@ defineProperties: {
     /// Nome
     phase.name = 'setup-phase';
 
-    /// Nome para renderização
+    /// Nome de exibição
     phase.displayName = 'Fase do Preparo';
 
     /// Estágios descendentes

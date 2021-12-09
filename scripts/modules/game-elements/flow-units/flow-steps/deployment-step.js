@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const DeploymentStep = function ( config ) {
+export const DeploymentStep = function ( config = {} ) {
   // Iniciação de propriedades
   DeploymentStep.init( this );
 
@@ -30,7 +30,7 @@ defineProperties: {
     /// Nome
     step.name = 'deployment-step';
 
-    /// Nome para renderização
+    /// Nome de exibição
     step.displayName = 'Etapa da Mobilização';
 
     /// Estágios descendentes

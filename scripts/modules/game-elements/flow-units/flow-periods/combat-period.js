@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const CombatPeriod = function ( config ) {
+export const CombatPeriod = function ( config = {} ) {
   // Iniciação de propriedades
   CombatPeriod.init( this );
 
@@ -30,7 +30,7 @@ defineProperties: {
     /// Nome
     period.name = 'combat-period';
 
-    /// Nome para renderização
+    /// Nome de exibição
     period.displayName = 'Período do Combate';
 
     /// Estágios descendentes

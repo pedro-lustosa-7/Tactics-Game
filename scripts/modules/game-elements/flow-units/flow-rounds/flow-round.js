@@ -4,17 +4,17 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const FlowRound = function ( config ) {
+export const FlowRound = function ( config = {} ) {
   // Iniciação de propriedades
   FlowRound.init( this );
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( !config?.parent );
+  if( m.app.isInDevelopment ) m.oAssert( !config.parent );
 
   // Definição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = config?.name || this.name;
+  this.name = config.name || this.name;
 
   // Superconstrutor
   m.FlowUnit.call( this, config );
@@ -35,7 +35,7 @@ defineProperties: {
     /// Nome
     round.name = 'round';
 
-    /// Nome para renderização
+    /// Nome de exibição
     round.displayName = 'Rodada';
 
     /// Tipo de fluxo

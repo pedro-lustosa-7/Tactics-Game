@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const BattleTurn = function ( config ) {
+export const BattleTurn = function ( config = {} ) {
   // Iniciação de propriedades
   BattleTurn.init( this );
 

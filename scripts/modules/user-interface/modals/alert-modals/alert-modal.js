@@ -8,8 +8,31 @@ export const AlertModal = function ( config = {} ) {
   // Iniciação de propriedades
   AlertModal.init( this );
 
+  // Identificadores
+  var { action, margin: modalMargin = 12 } = config,
+      { modalButton } = this.content.inputsSet;
+
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( !action || typeof action == 'function' );
+
   // Superconstrutor
   m.GameModal.call( this, config );
+
+  // Configurações pós-superconstrutor
+
+  /// Botão da modal
+  configModalButton: {
+    // Posicionamento horizontal
+    modalButton.x = this.width * .5 - modalButton.width * .5;
+
+    // Eventos
+
+    /// Emissão do som do botão
+    modalButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+    /// Ação do botão
+    modalButton.addListener( 'click', action ?? this.remove.bind( this ) );
+  }
 }
 
 /// Propriedades do construtor
@@ -26,6 +49,12 @@ defineProperties: {
 
     /// Nome
     alertModal.name = 'alert-modal';
+
+    // Atribuição de propriedades de 'content.inputsSet'
+    let inputsSet = alertModal.content.inputsSet;
+
+    /// Botão da modal
+    inputsSet.modalButton = inputsSet.buildButton( 'Ok', m.data.colors.darkBlue );
   }
 }
 

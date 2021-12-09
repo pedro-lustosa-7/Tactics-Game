@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const BattleStep = function ( config ) {
+export const BattleStep = function ( config = {} ) {
   // Iniciação de propriedades
   BattleStep.init( this );
 
@@ -30,7 +30,7 @@ defineProperties: {
     /// Nome
     step.name = 'battle-step';
 
-    /// Nome para renderização
+    /// Nome de exibição
     step.displayName = 'Etapa da Batalha';
 
     /// Estágios descendentes

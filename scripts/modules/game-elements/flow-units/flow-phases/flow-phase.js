@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const FlowPhase = function ( config ) {
+export const FlowPhase = function ( config = {} ) {
   // Superconstrutor
   m.FlowUnit.call( this, config );
 }

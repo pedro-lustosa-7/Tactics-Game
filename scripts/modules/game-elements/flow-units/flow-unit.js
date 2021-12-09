@@ -4,14 +4,14 @@ import * as m from '../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const FlowUnit = function ( config ) {
+export const FlowUnit = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( this.name && this.displayName && this.flowType );
 
   // Atribuição de propriedades
 
   /// Estágio ascendente
-  this.parent = config?.parent || this.parent;
+  this.parent = config.parent || this.parent;
 }
 
 /// Propriedades do construtor
@@ -26,7 +26,7 @@ defineProperties: {
     /// Nome
     flowUnit.name = '';
 
-    /// Nome para renderização
+    /// Nome de exibição
     flowUnit.displayName = '';
 
     /// Tipo de fluxo

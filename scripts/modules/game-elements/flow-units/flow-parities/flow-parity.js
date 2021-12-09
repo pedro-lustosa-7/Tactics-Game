@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const FlowParity = function ( config ) {
+export const FlowParity = function ( config = {} ) {
   // Iniciação de propriedades
   FlowParity.init( this );
 
@@ -19,7 +19,7 @@ export const FlowParity = function ( config ) {
   /// Nome
   this.name = `${config.parity}-${this.name}`;
 
-  /// Nome para renderização
+  /// Nome de exibição
   this.displayName = config.parity == 'odd' ? 'Paridade Ímpar' : 'Paridade Par';
 
   /// Paridade
