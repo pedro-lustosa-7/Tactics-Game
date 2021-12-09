@@ -11,7 +11,7 @@ export const GameScreen = function () {
   // Superconstrutor
   PIXI.Container.call( this );
 
-  // Configurações da tela
+  // Configurações pós-superconstrutor
 
   /// Plano de fundo
   if( this.background ) {
@@ -28,13 +28,14 @@ export const GameScreen = function () {
   /// Filtros
   this.filters = [];
 
-  /// Eventos
+  /// Para caso tela tenha uma música
+  if( this.soundTrack ) {
+    // Se necessário, recarrega música, de modo a evitar gargalo em seu 'readyState', observado no Firefox
+    if( this.soundTrack.readyState < 3 ) this.soundTrack.load();
 
-  //// Para início da música
-  this.soundTrack?.addEventListener( 'canplaythrough', this.playSoundtrack );
-
-  //// Para repetição da música
-  this.soundTrack?.addEventListener( 'ended', this.replaySoundtrack );
+    // Evento para repetição programada da música
+    this.soundTrack.addEventListener( 'ended', this.scheduleSoundtrackPlaying );
+  }
 }
 
 /// Propriedades do construtor
@@ -90,13 +91,8 @@ defineProperties: {
       // Sinaliza início da saída da tela
       m.events.screenChangeStart.leave.emit( gameScreen );
 
-      // Remove eventos da música da tela
-
-      /// Início da música
-      this.soundTrack?.removeEventListener( 'canplaythrough', this.playSoundtrack );
-
-      /// Repetição da música
-      this.soundTrack?.removeEventListener( 'ended', this.replaySoundtrack );
+      // Remove evento para repetição programada da música da tela
+      this.soundTrack?.removeEventListener( 'ended', this.scheduleSoundtrackPlaying );
 
       // Encerra música da tela, se aplicável
       if( gameScreen.soundTrack ) gameScreen.soundTrack.currentTime = gameScreen.soundTrack.duration - .01;
@@ -117,16 +113,22 @@ defineProperties: {
       gameScreen = null;
     }
 
-    /// Inicia música da tela
+    /// Toca música da tela
     gameScreen.playSoundtrack = function () {
-      // Apenas inicia música caso navegador estime que ela possa ser executada sem interrupções
-      if( gameScreen.soundTrack?.readyState >= 4 && GameScreen.current == gameScreen ) gameScreen.soundTrack.play();
+      // Não executa função se tela alvo não for a atual ou não tiver uma música lhe vinculada
+      if( GameScreen.current != gameScreen || !gameScreen.soundTrack ) return false;
+
+      // Caso navegador estime que música possa ser tocada sem interrupções, inicia-a
+      if( gameScreen.soundTrack.readyState >= 4 ) gameScreen.soundTrack.play()
+
+      // Do contrário, torna a executar esta função em um momento posterior
+      else gameScreen.scheduleSoundtrackPlaying( 1000 );
     }
 
-    /// Após certo período, repete música da tela
-    gameScreen.replaySoundtrack = function () {
+    /// Após certo período, toca música da tela
+    gameScreen.scheduleSoundtrackPlaying = function ( time = 60000 ) {
       // Programa repetição da música
-      setTimeout( this.playSoundtrack, 60000 );
+      setTimeout( gameScreen.playSoundtrack, time );
     }
   }
 

@@ -1016,6 +1016,10 @@ function setupScreenLeaving() {
   ] )
     window.removeEventListener( 'keydown', eventHandler );
 
+  // Remove variáveis globais, se em ambiente de desenvolvimento
+  if( m.app.isInDevelopment )
+    for( let key of [ 'cardFilters', 'cardLists', 'infoContainer' ] ) window[ key ] = null;
+
   // Redefine modo de layout da tela para o 1
   DeckBuildingScreen.layoutMode = 1;
 }

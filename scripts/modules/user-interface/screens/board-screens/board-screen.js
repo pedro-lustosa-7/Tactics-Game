@@ -150,7 +150,7 @@ function setupScreenEntering() {
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
 
-  // Variáveis globais, para
+  // Variáveis globais, para depuração
   if( m.app.isInDevelopment ) {
     window.gameMatch = gameMatch;
 
@@ -171,13 +171,15 @@ function setupScreenEntering() {
 /// Configura saída da tela
 function setupScreenLeaving() {
   // Remove eventos 'keydown'
-  for( let eventHandler of [
-    setFocusedFrame, toggleFrame, changeFrameContentComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections
-  ] )
-    window.removeEventListener( 'keydown', eventHandler );
+  for( let handler of [ setFocusedFrame, toggleFrame, changeFrameContentComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections ] )
+    window.removeEventListener( 'keydown', handler );
 
   // Remove eventos 'keyup'
-  for( let eventHandler of [ showAllCards ] ) window.removeEventListener( 'keyup', eventHandler );
+  for( let handler of [ showAllCards ] ) window.removeEventListener( 'keyup', handler );
+
+  // Remove variáveis globais, se em ambiente de desenvolvimento
+  if( m.app.isInDevelopment )
+    for( let key of [ 'gameMatch', 'oddPlayer', 'evenPlayer', 'oddDeck', 'evenDeck', 'field', 'oddPool', 'evenPool', 'screenFrames' ] ) window[ key ] = null;
 }
 
 /// Define moldura em foco

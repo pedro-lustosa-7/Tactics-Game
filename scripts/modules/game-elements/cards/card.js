@@ -22,7 +22,7 @@ export const Card = function ( config = {} ) {
   // Superconstrutor
   PIXI.Container.call( this );
 
-  // Configurações da carta
+  // Configurações pós-superconstrutor
 
   /// Ajusta nome
   if( this.isToken ) this.name += '-token';
