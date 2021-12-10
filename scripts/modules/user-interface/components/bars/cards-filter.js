@@ -232,6 +232,15 @@ defineProperties: {
     /// Arranjo com filtros ativos
     body.activeFilters = [];
 
+    /// Alterna atividade de filtro passado
+    body.toggleFilter = function ( targetFilter, eventData ) {
+      // Não executa função caso ela tenha sido acionada por um evento de clique e a tecla 'ctrl' esteja pressionada
+      if( eventData?.type == 'click' && m.app.keysPressed.ctrl ) return false;
+
+      // Alternação da atividade do filtro
+      return targetFilter.isActive ? this.inactivateFilter( targetFilter ) : this.activateFilter( targetFilter );
+    }
+
     /// Ativa filtro passado
     body.activateFilter = function ( targetFilter ) {
       // Não executa função caso filtro já esteja ativo ou esteja bloqueado
@@ -261,7 +270,7 @@ defineProperties: {
       return targetFilter.isActive = true;
     }
 
-    /// Desativa filtro passado
+    /// Inativa filtro passado
     body.inactivateFilter = function ( targetFilter ) {
       // Não executa função caso filtro já esteja inativo ou esteja bloqueado
       if( !targetFilter.isActive || targetFilter.isBlocked ) return false;
@@ -281,6 +290,27 @@ defineProperties: {
 
       // Indica que filtro está inativo
       return targetFilter.isActive = false;
+    }
+
+    /// Inativa filtro alvo, e ativa todos os outros de sua seção
+    body.activateUntargetedFilters = function ( targetFilter, eventData ) {
+      // Não executa função caso filtro alvo esteja bloqueado
+      if( targetFilter.isBlocked ) return false;
+
+      // Não executa função caso ela tenha sido acionada por um evento de clique e a tecla 'ctrl' não esteja pressionada
+      if( eventData?.type == 'click' && !m.app.keysPressed.ctrl ) return false;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetFilter instanceof PIXI.Sprite && 'isActive' in targetFilter );
+
+      // Identificadores
+      var siblingFilters = targetFilter.parent.filtersArray.filter( filter => filter != targetFilter );
+
+      // Inativa filtro alvo
+      this.inactivateFilter( targetFilter );
+
+      // Ativa demais filtros
+      for( let filter of siblingFilters ) this.activateFilter( filter );
     }
 
     /// Bloqueia uso do filtro
@@ -325,12 +355,6 @@ defineProperties: {
 
       // Indica que filtro está desbloqueado
       return targetFilter.isBlocked = false;
-    }
-
-    /// Alterna atividade de filtro passado
-    body.toggleFilter = function ( targetFilter ) {
-      // Alternação da atividade do filtro
-      return targetFilter.isActive ? this.inactivateFilter( targetFilter ) : this.activateFilter( targetFilter );
     }
   }
 }
@@ -401,6 +425,9 @@ function buildFiltersSet( config ) {
 
     /// Para alternar atividade do filtro
     filter.addListener( 'click', this.sections.body.toggleFilter.bind( this.sections.body, filter ) );
+
+    /// Para inativar filtro alvo, e ativar todos os outros de sua seção
+    filter.addListener( 'click', this.sections.body.activateUntargetedFilters.bind( this.sections.body, filter ) );
 
     /// Para emissão de som ao clicar em filtro
     filter.addListener( 'click', () => playFilterClickSound( filter ) );

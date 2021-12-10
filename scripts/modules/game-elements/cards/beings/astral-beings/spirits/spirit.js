@@ -91,6 +91,14 @@ defineProperties: {
 
     /// Iniciativa
     currentAttributes.initiative = 4;
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Descrição
+    effects.description =
+      'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que metade – arredondada para cima – da base. Em adição, em sua delonga o oponente pode usar 1 ponto de destino contestável para negá-lo.\n\n' +
+      'É afastado tão logo o convocante seja inativado.';
   }
 
   // Ordem inicial das variações desta carta na grade

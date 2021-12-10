@@ -81,7 +81,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Restaura 2 pontos de energia em pós-combates.';
+      'Restaura 2 pontos de energia em pós-combates.\n\n' +
+      'É afastada tão logo o convocante seja inativado.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front-circle';
 
     /// Epígrafe
-    content.epigraph = 'Um único lobo não costuma ser uma ameaça grande para combatentes armados, mas, em números, matam com facilidade os que estiverem sem proteção.';
+    content.epigraph = 'Um único lobo não costuma ser uma ameaça grande para combatentes armados, mas, em números, matam com facilidade os que estiverem desprotegidos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

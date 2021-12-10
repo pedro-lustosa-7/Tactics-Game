@@ -1,7 +1,7 @@
 Convocações
   Toda ficha é convocada por um ente de baralho, de modo, pois, a se criar uma relação entre ela e o ente via que se ativou, alcunhado de convocante.
 
-  A ação "conjurar" é um meio de se convocar fichas. Ela é, em mobilizações e remobilizações, disponível a vothes com vontade base de no mínimo 3.
+  A ação "conjurar" é um meio de se convocar fichas. Ela é, em mobilizações e remobilizações, disponível a vothes com vontade base de no mínimo 2.
 
   Entes Astrais:
     Todos os entes astrais: são conjurações; têm o tipo de ambiente como astral; são imunes a danos físicos, de fogo e de choque.
@@ -26,13 +26,14 @@ Convocações
         No combate, as ações de espíritos e demônios são:
           1. Atacar: Através das formas de ataque 'arrebatar' e 'reprimir'.
             1.1 Arrebatar:
-              1.1.1 Apenas pode ser usada contra entes físicos.
-              1.1.2 Usa 2 pontos de energia para gerar cada ponto de ataque, até 10.
-              1.1.3 Seu dano é etéreo, e igual ao poder do ente.
-              1.1.4 Na delonga da parada de ataque, pode ser negado com 1 ponto de destino: incontestável, para espíritos; contestável, para demônios.
-              1.1.5 Caso ataque seja negado, o ente astral ainda perde sua energia.
+              1.1.1 Apenas pode ser usado contra entes físicos.
+              1.1.2 Apenas mira entes cuja vida atual seja, arredondado para cima, [igual a/menor que]: metade da base, para espíritos; 3/4 da base, para demônios.
+              1.1.3 Usa 2 pontos de energia para gerar cada ponto de ataque, até 10.
+              1.1.4 Seu dano é etéreo, e igual ao poder do atacante.
+              1.1.5 Na delonga da parada de ataque, o ataque de espíritos pode ser negado com 1 ponto de destino contestável.
+              1.1.6 Caso ataque seja negado, o ente astral ainda perde sua energia.
             1.2 Reprimir:
-              1.1.1 Apenas pode ser usada contra entes astrais.
+              1.1.1 Apenas pode ser usado contra entes astrais.
               1.1.2 Seus pontos de ataque equivalem a 1/4 da energia atual do ente, arredondado para cima.
               1.1.3 Seu dano é etéreo, e igual ao poder do ente.
           2. Vampirizar:
@@ -50,7 +51,7 @@ Convocações
       Anjos:
         No combate, as ações de anjos são:
           1. Expulsar:
-            1.1 Remove 1 demônio ou 1 salamandra anilada.
+            1.1 Afasta 1 demônio ou 1 salamandra anilada.
           2. Dissipar:
             2.1 Afasta 1 magia negativa.
           3. Amparar:

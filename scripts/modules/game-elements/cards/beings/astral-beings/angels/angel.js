@@ -103,7 +103,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Não pode ser o alvo direto de ataques e magias.';
+      'Não pode ser o alvo direto de ataques e magias.\n\n' +
+      'É afastado tão logo uses uma magia negativa.';
   }
 
   // Ordem inicial das variações desta carta na grade

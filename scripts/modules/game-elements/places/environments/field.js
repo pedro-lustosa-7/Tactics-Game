@@ -62,7 +62,7 @@ defineProperties: {
   Field.slotHeight = m.Card.sizes.fieldSlot.height;
 
   // Espessura de bordas de casas
-  Field.slotBorderSize = 1;
+  Field.slotBorderSize = 2;
 
   // Espaçamento horizontal entre casas
   Field.slotMarginX = 38;

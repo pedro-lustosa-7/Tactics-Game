@@ -406,9 +406,9 @@ defineProperties: {
     cardFilters.menu = new PIXI.Container();
 
     /// Alterna aplicação de um filtro de cartas a sua lista
-    cardFilters.toggle = function ( targetSection, targetFilter ) {
-      // Não executa função caso filtro esteja bloqueado
-      if( targetFilter.isBlocked ) return false;
+    cardFilters.toggle = function ( targetSection, targetFilter, eventData ) {
+      // Não executa função caso ela tenha sido acionada por um evento de clique e a tecla 'ctrl' esteja pressionada
+      if( eventData?.type == 'click' && m.app.keysPressed.ctrl ) return false;
 
       // Alternação da aplicação do filtro
       return targetFilter.isActive ? cardFilters.apply( targetSection, targetFilter ) : cardFilters.remove( targetSection, targetFilter );
@@ -416,7 +416,7 @@ defineProperties: {
 
     /// Aplica um filtro de cartas a sua lista
     cardFilters.apply = function ( targetSection, targetFilter ) {
-      // Não executa função caso filtro esteja bloqueado ou inativo
+      // Não executa função caso filtro esteja bloqueado
       if( targetFilter.isBlocked ) return false;
 
       // Identificadores
@@ -454,6 +454,24 @@ defineProperties: {
 
       // Reposiciona entradas
       return targetList.entries.arrange();
+    }
+
+    /// Alterna aplicação de um filtro de cartas a sua lista
+    cardFilters.applyUntargetedFilters = function ( targetSection, targetFilter, eventData ) {
+      // Não executa função caso filtro alvo esteja bloqueado
+      if( targetFilter.isBlocked ) return false;
+
+      // Não executa função caso ela tenha sido acionada por um evento de clique e a tecla 'ctrl' não esteja pressionada
+      if( eventData?.type == 'click' && !m.app.keysPressed.ctrl ) return false;
+
+      // Identificadores
+      var siblingFilters = targetFilter.parent.filtersArray.filter( filter => filter != targetFilter );
+
+      // Remove filtro alvo
+      this.remove( targetSection, targetFilter );
+
+      // Aplica demais filtros
+      for( let filter of siblingFilters ) this.apply( targetSection, filter );
     }
 
     // Propriedades de 'cardFilters.bars'
@@ -770,6 +788,9 @@ function setupScreenEntering() {
         for( let filter of filtersSection.filtersArray ) {
           // Adiciona evento para alternação da aplicação do filtro a sua lista
           filter.addListener( 'click', cardFilters.toggle.bind( cardFilters, barName, filter ) );
+
+          // Adiciona evento para remover filtro alvo, e aplicar todos os outros de sua seção
+          filter.addListener( 'click', cardFilters.applyUntargetedFilters.bind( cardFilters, barName, filter ) );
         }
       }
     }
@@ -994,8 +1015,8 @@ function setupScreenEntering() {
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
 
-  /// Adiciona evento para operar ativação ou desativação do conjunto de filtros de dada seção
-  window.addEventListener( 'keydown', controlSectionFilters );
+  /// Adiciona evento de inativação de todos os filtros de dadas seções
+  window.addEventListener( 'keydown', inactivateSectionFilters );
 
   // Variáveis globais, para depuração
   if( m.app.isInDevelopment ) [ window.cardFilters, window.cardLists, window.infoContainer ] = [ this.cardFilters, this.cardLists, this.infoContainer ];
@@ -1012,7 +1033,7 @@ function setupScreenLeaving() {
 
   // Remove eventos 'keydown'
   for( let eventHandler of [
-    setFocusedFrame, changeFrameContentComponent, controlSectionFilters, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext
+    setFocusedFrame, changeFrameContentComponent, inactivateSectionFilters, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext
   ] )
     window.removeEventListener( 'keydown', eventHandler );
 
@@ -1126,7 +1147,7 @@ function configCardFilters( sectionType ) {
       // Trata nome do filtro
       let filterName = filter.name == 'null' ? null : filter.name;
 
-      // Desativa filtro
+      // Inativa filtro
       filtersBody.inactivateFilter( filter );
 
       // Salva cartas afetadas pelo filtro
@@ -1438,87 +1459,43 @@ function changeFrameContentComponent( event ) {
   return event.preventDefault();
 }
 
-/// Operações de ativação ou desativação do conjunto de filtros de dada seção
-function controlSectionFilters( event ) {
+/// Inativa todos os filtros de dadas seções
+function inactivateSectionFilters( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit4' || event.shiftKey || event.altKey ) return;
+  if( event.code != 'Digit4' ) return;
 
   // Identificadores
   var cardFilters = m.GameScreen.current.cardFilters,
       targetBar = Object.values( cardFilters.bars ).find( bar => bar.visible ),
       targetSection = targetBar.type == 'command' ? 'command' : targetBar.type + 's',
       targetBarBody = targetBar.sections.body,
-      targetFilter = ( function () {
-        // Captura posição atual do mouse
-        var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global;
+      sectionsByKey = { ctrlKey: 0, shiftKey: 1, altKey: 2 },
+      filterSections = [];
 
-        // Itera por seções da barra de filtros visível
-        for( let section in targetBarBody.sections ) {
-          // Se aplicável, encontra filtro em que mouse está pairado
-          let targetFilter = targetBarBody.sections[ section ].filtersArray.find( function ( filter ) {
-            // Captura medidas do filtro
-            var filterBounds = filter.getBounds();
+  // Identifica seções afetadas em função de teclas de controle pressionadas
+  for( let key of Object.keys( sectionsByKey ) )
+    if( event[ key ] ) filterSections.push( targetBarBody.children[ sectionsByKey[ key ] ] );
 
-            // Identifica se mouse está sobre filtro
-            return ( mousePositions.x >= filterBounds.x && mousePositions.x <= filterBounds.x + filterBounds.width ) &&
-                   ( mousePositions.y >= filterBounds.y && mousePositions.y <= filterBounds.y + filterBounds.height );
-          } );
+  // Caso nenhuma tecla de controle tenha sido pressionada, mira todas as seções da barra alvo
+  if( !filterSections.length ) filterSections = targetBarBody.children;
 
-          // Caso um filtro alvo tenha sido encontrado, retorna-o
-          if( targetFilter ) return targetFilter;
-        }
-      } )(),
-      otherFilters = targetFilter?.parent.filtersArray.filter( filter => filter != targetFilter );
-
-  // Encerra função caso não haja um filtro alvo
-  if( !targetFilter ) return;
-
-  // Executa operação alvo
-  !event.ctrlKey ? applyAllButTarget() : removeAllButTarget();
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-
-  // Funções
-
-  /// Remove o filtro alvo, e aplica todos os outros de sua seção
-  function applyAllButTarget() {
-    // Inativa filtro alvo
-    targetBarBody.inactivateFilter( targetFilter );
-
-    // Remove filtro alvo
-    cardFilters.remove( targetSection, targetFilter );
-
-    // Ativa e aplica demais filtros
-    for( let filter of otherFilters ) {
-      // Ativação
-      targetBarBody.activateFilter( filter );
-
-      // Aplicação
-      cardFilters.apply( targetSection, filter );
-    }
-  }
-
-  /// Aplica o filtro alvo, e remove todos os outros de sua seção
-  function removeAllButTarget() {
-    // Ativa filtro alvo
-    targetBarBody.activateFilter( targetFilter );
-
-    // Aplica filtro alvo
-    cardFilters.apply( targetSection, targetFilter );
-
-    // Inativa e remove demais filtros
-    for( let filter of otherFilters ) {
-      // Inativação
+  // Itera por seções afetadas
+  for( let section of filterSections ) {
+    // Itera por filtros das seções afetadas
+    for( let filter of section.filtersArray ) {
+      // Inativa filtro
       targetBarBody.inactivateFilter( filter );
 
-      // Remoção
+      // Remove filtro
       cardFilters.remove( targetSection, filter );
     }
   }
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
 }
 
 /// Alterna exibição das seções de cartas

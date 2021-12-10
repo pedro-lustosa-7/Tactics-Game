@@ -46,7 +46,7 @@ defineProperties: {
   Table.slotHeight = m.Card.sizes.poolSlot.height;
 
   // Espessura de bordas de casas
-  Table.slotBorderSize = 1;
+  Table.slotBorderSize = 2;
 
   // Espaçamento horizontal entre casas
   Table.slotMarginX = 25.5;

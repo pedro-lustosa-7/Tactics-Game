@@ -102,7 +102,7 @@ defineProperties: {
           this.card?.addChild( this.card.body.back );
           break;
         case 'empty':
-          this.lineStyle( borderSize, m.data.colors.semiwhite1, 1, 1 );
+          this.lineStyle( 1, m.data.colors.semiwhite1, 1, 1 );
       }
 
       // Renderização das bordas

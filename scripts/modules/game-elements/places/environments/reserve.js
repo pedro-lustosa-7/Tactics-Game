@@ -46,7 +46,7 @@ defineProperties: {
   Reserve.slotHeight = m.Card.sizes.poolSlot.height;
 
   // Espessura de bordas de casas
-  Reserve.slotBorderSize = 1;
+  Reserve.slotBorderSize = 2;
 
   // Espaçamento horizontal entre casas
   Reserve.slotMarginX = 42.5;

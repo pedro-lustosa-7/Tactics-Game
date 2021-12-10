@@ -150,6 +150,87 @@ function setupScreenEntering() {
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
 
+  // Disposição de cartas no campo para amostra, se baralhos do jogo forem os de amostra
+  setupField: {
+    // Identificadores
+    let matchDecks = Object.values( gameMatch.decks ),
+        sampleDeck1 = matchDecks.find( deck => deck.name == 'first-sample-main-deck' ),
+        sampleDeck2 = matchDecks.find( deck => deck.name == 'second-sample-main-deck' );
+
+    // Para caso baralho de amostra 1 exista
+    if( sampleDeck1 ) {
+      // Identificadores
+      let orcWarlock = sampleDeck1.cards.find( card => card instanceof m.OrcWarlock ),
+          orcAxeman = sampleDeck1.cards.find( card => card instanceof m.OrcAxeman );
+
+      // Ativa orque bruxo
+      orcWarlock.activate( 'A1' );
+
+      // Afasta orque machadeiro
+      orcAxeman.inactivate( 'withdrawn' );
+
+      // Conjura espírito
+      orcWarlock.summon( new m.Spirit( { summoner: orcWarlock } ) , 'B1' );
+
+      // Conjura demônio
+      orcWarlock.summon( new m.Demon( { summoner: orcWarlock } ) , 'B2' );
+
+      // Ativa morto-vivo
+      new m.Undead( { caller: orcWarlock, being: orcAxeman } ).activate( 'B3' );
+
+      // Ativa golem
+      new m.Golem( { caller: orcWarlock } ).activate( 'B4' );
+
+      // Ativa urso
+      new m.Bear( { caller: orcWarlock } ).activate( 'A2' );
+
+      // Ativa lobo
+      new m.Wolf( { caller: orcWarlock } ).activate( 'A3' );
+
+      // Ativa enxame
+      new m.Swarm( { caller: orcWarlock } ).activate( 'A4' );
+    }
+
+    // Para caso baralho de amostra 2 exista
+    if( sampleDeck2 ) {
+      // Identificadores
+      let humanWarlock = sampleDeck2.cards.find( card => card instanceof m.HumanWarlock ),
+          gnomeTheurgist = sampleDeck2.cards.find( card => card instanceof m.GnomeTheurgist ),
+          commanderDofro = sampleDeck2.cards.commander,
+          mediumWeapon = sampleDeck2.cards.find( card => card instanceof m.Weapon && card.content.typeset.size == 'medium' ),
+          mediumGarment = sampleDeck2.cards.find( card => card instanceof m.Garment && card.content.typeset.size == 'medium' );
+
+      // Ativa humano bruxo
+      humanWarlock.activate( 'A1' );
+
+      // Vicula equipamentos a humano
+
+      /// Arma
+      mediumWeapon.activate( humanWarlock );
+
+      /// Traje
+      mediumGarment.activate( humanWarlock );
+
+      // Conjura salamandra dourada
+      humanWarlock.summon( new m.GoldenSalamander( { summoner: humanWarlock } ) , 'B1' );
+
+      // Conjura salamandra anilada
+      humanWarlock.summon( new m.IndigoSalamander( { summoner: humanWarlock } ) , 'B2' );
+
+      // Ativa gnomo teurgo
+      gnomeTheurgist.activate( 'A4' );
+
+      // Conjura tulpa
+      gnomeTheurgist.summon( new m.Tulpa( { summoner: gnomeTheurgist } ) , 'B3' );
+
+      // Conjura anjo
+      gnomeTheurgist.summon( new m.Angel( { summoner: gnomeTheurgist } ) , 'B4' );
+
+      // Ativa comandante
+      commanderDofro.activate( 'A3' );
+    }
+  }
+
   // Variáveis globais, para depuração
   if( m.app.isInDevelopment ) {
     window.gameMatch = gameMatch;

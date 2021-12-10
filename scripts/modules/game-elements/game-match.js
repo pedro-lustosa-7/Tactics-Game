@@ -33,8 +33,8 @@ export const GameMatch = function ( config = {} ) {
 
   //// Geração
   Object.assign( this.decks, {
-    odd: new m.MainDeck( { name: this.players.odd.name, owner: this.players.odd } ),
-    even: new m.MainDeck( { name: this.players.even.name, owner: this.players.even } )
+    odd: new m.MainDeck( { name: decks.odd.name, owner: this.players.odd } ),
+    even: new m.MainDeck( { name: decks.even.name, owner: this.players.even } )
   } );
 
   //// Iteração por paridades
@@ -45,7 +45,7 @@ export const GameMatch = function ( config = {} ) {
     // Para caso baralho alvo tenha um coadjuvante
     if( decks[ parity ].sideDeck ) {
       // Geração do baralho coadjuvante
-      let sideDeck = new m.SideDeck( { name: this.players[ parity ].name, mainDeck: this.decks[ parity ] } );
+      let sideDeck = new m.SideDeck( { name: decks[ parity ].sideDeck.name, mainDeck: this.decks[ parity ] } );
 
       // Adição das cartas do baralho coadjuvante
       sideDeck.add( decks[ parity ].sideDeck.cards.map( card => card.copy() ), true );

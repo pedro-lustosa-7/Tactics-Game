@@ -103,6 +103,14 @@ defineProperties: {
       // Astrais
       ether: 2
     } );
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Descrição
+    effects.description =
+      'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que 3/4 – arredondado para cima – da base.\n\n' +
+      'É afastado tão logo o convocante seja inativado.';
   }
 
   // Ordem inicial das variações desta carta na grade
