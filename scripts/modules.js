@@ -22,6 +22,7 @@ export { events } from './modules/config/events.js';
 /// Interface do usuário
 
 //// Componentes
+export { noticeBar } from './modules/user-interface/components/bars/notice-bar.js';
 export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
 export { CardsList } from './modules/user-interface/components/lists/cards-list.js';
 export { GameContextMenu } from './modules/user-interface/components/menus/game-context-menu.js';

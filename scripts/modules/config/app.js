@@ -62,6 +62,9 @@ defineProperties: {
     // Adiciona eventos para atualizar estado do uso de teclas de controle
     for( let eventName of [ 'keydown', 'keyup' ] ) window.addEventListener( eventName, updateKeysPressed );
 
+    // Executa configurações da barra de notificações
+    m.noticeBar.init();
+
     // Caso ambiente do jogo seja o de desenvolvimento, concede acesso global a dados de configurações
     if( app.isInDevelopment ) [ window.gameApp, window.gameData, window.gameAssets, window.gameEvents ] = [ app, m.data, m.assets, m.events ];
 

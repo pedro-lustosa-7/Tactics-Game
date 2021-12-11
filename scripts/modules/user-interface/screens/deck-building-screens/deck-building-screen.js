@@ -149,15 +149,39 @@ defineProperties: {
     /// Adiciona carta ao baralho ativo
     decks.addToActive = function ( targetCard ) {
       // Identificadores
-      var middleFrame = deckBuildingScreen.infoContainer.sections.middleFrame;
+      var middleFrame = deckBuildingScreen.infoContainer.sections.middleFrame,
+          validation;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( Object.values( deckBuildingScreen.cardLists.sections ).some( list => list?.cards.includes( targetCard ) ) );
 
-      // Adiciona carta ao baralho, ou encerra função se isso não for possível
-      if( !this.active?.add( [ targetCard.copy() ] ).isValid ) {
+      // Tenta adicionar ao baralho cópia da carta alvo, e captura validação da operação
+      validation = this.active?.add( [ targetCard.copy() ] );
+
+      // Para caso carta não tenha sido adicionada ao baralho
+      if( !validation?.isValid ) {
         // Emite som de ação negada
         m.assets.audios.soundEffects[ 'click-deny' ].play();
+
+        // Notifica usuário sobre necessidade de definir o baralho ativo
+        if( !validation )
+          m.noticeBar.show( 'Muda o componente visível na moldura de baralhos para o do baralho em que desejas adicionar essa carta.', 'warning' );
+
+        // Notifica usuário sobre quantidade máxima de cartas alcançada
+        else if( validation.maxDeckCards === false )
+          m.noticeBar.show( 'O baralho alvo já alcançou sua quantidade máxima de cartas.', 'warning' );
+
+        // Notifica usuário sobre quantidade insuficiente de moedas
+        else if( validation.maxCoinsSpent === false )
+          m.noticeBar.show( 'O custo dessa carta está acima da quantidade de moedas ainda disponível para uso no baralho alvo.', 'warning' );
+
+        // Notifica usuário sobre quantidade máxima de cartas iguais alcançada
+        else if( validation.maxSameCards === false )
+          m.noticeBar.show( 'Essa carta já alcançou a quantidade máxima de cópias neste conjunto de baralhos.', 'warning' );
+
+        // Notifica usuário sobre quantidade máxima de cartas comandadas alcançada
+        else if( validation.maxCommandCards === false )
+          m.noticeBar.show( 'O comando deste baralho principal já alcançou a quantidade máxima de cartas afins a essa.', 'warning' );
 
         // Encerra função
         return false;
@@ -194,6 +218,9 @@ defineProperties: {
       if( targetCard.content.stats.command ) {
         // Emite som de ação negada
         m.assets.audios.soundEffects[ 'click-deny' ].play();
+
+        // Notifica usuário sobre como remover comandante
+        m.noticeBar.show( 'Para removeres o comandante, deves clicar no botão "Voltar".', 'warning' );
 
         // Encerra função
         return false;

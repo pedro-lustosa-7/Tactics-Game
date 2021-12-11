@@ -40,6 +40,8 @@ defineProperties: {
     fadedRed: 0xe06c6c, // hsl( 0deg, 65%, 65% )
     // Vermelho escuro
     darkRed: 0xb30000, // hsl( 0deg, 100%, 35% )
+    // Vermelho escuro vinho
+    darkWineRed: 0x790606, // hsl( 0deg, 90%, 25% )
     // Bege
     beige: 0xd9bf8c, // hsl( 40deg, 50%, 70% )
     // Amarelo

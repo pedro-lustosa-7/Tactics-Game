@@ -95,5 +95,10 @@
       foreach( $audios_array as $audio )
         echo "<audio data-name='{$audio[ 'name' ]}' data-type='{$audio[ 'type' ]}' src='{$audio[ 'address' ]}' preload='none'></audio>";
     ?>
+    <div id="notice-bar">
+      <span class="text">
+        Testando janela de mensagem.
+      </span>
+    </div>
   </body>
 </html>
