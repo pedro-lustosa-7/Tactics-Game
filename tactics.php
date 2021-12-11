@@ -25,7 +25,6 @@
 
     <!-- Google Analytics - Global Site Tag -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLLDJK2T1X"></script>
-
     <script>
       window.dataLayer = window.dataLayer || [];
 
@@ -34,11 +33,9 @@
       gtag( 'js', new Date() );
       gtag( 'config', 'G-KLLDJK2T1X' );
     </script>
-
     <? endif ?>
   </head>
   <body id="tactics">
-
     <!-- Jogo -->
     <div class="game-container">
       <canvas id="game-canvas" class="screen"></canvas>
@@ -95,10 +92,33 @@
       foreach( $audios_array as $audio )
         echo "<audio data-name='{$audio[ 'name' ]}' data-type='{$audio[ 'type' ]}' src='{$audio[ 'address' ]}' preload='none'></audio>";
     ?>
+
+    <!-- Barra de notificações -->
     <div id="notice-bar">
       <span class="text">
         Testando janela de mensagem.
       </span>
     </div>
+
+    <? if( $_SERVER[ 'SERVER_NAME' ] == 'tactics-card-game.com' ): ?>
+
+    <!-- Web Stat -->
+    <span id="wts2085046"></span>
+    <script>
+      var wts = document.createElement( 'script' );
+
+      [ wts.async, wts.src ] = [ true, 'https://app.ardalio.com/log7.js' ];
+
+      document.head.appendChild( wts );
+
+      wts.onload = function () {
+        wtslog7( 2085046, 5 )
+      };
+    </script>
+    <noscript>
+      <a href="https://www.web-stat.com"><img src="https://app.ardalio.com/7/5/2085046.png" alt="Web-Stat traffic analysis"></a>
+    </noscript>
+
+    <? endif ?>
   </body>
 </html>
