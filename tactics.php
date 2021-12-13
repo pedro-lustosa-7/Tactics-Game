@@ -99,26 +99,5 @@
         Testando janela de mensagem.
       </span>
     </div>
-
-    <? if( $_SERVER[ 'SERVER_NAME' ] == 'tactics-card-game.com' ): ?>
-
-    <!-- Web Stat -->
-    <span id="wts2085046"></span>
-    <script>
-      var wts = document.createElement( 'script' );
-
-      [ wts.async, wts.src ] = [ true, 'https://app.ardalio.com/log7.js' ];
-
-      document.head.appendChild( wts );
-
-      wts.onload = function () {
-        wtslog7( 2085046, 5 )
-      };
-    </script>
-    <noscript>
-      <a href="https://www.web-stat.com"><img src="https://app.ardalio.com/7/5/2085046.png" alt="Web-Stat traffic analysis"></a>
-    </noscript>
-
-    <? endif ?>
   </body>
 </html>
