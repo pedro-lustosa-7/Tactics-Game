@@ -15,7 +15,7 @@ export const DeckBuildingScreen = function ( config = {} ) {
   if( m.app.isInDevelopment ) m.oAssert( !mainDeck || mainDeck instanceof m.MainDeck );
 
   // Superconstrutor
-  m.GameScreen.call( this );
+  m.GameScreen.call( this, config );
 
   // Configurações pós-superconstrutor
 
@@ -134,7 +134,7 @@ defineProperties: {
       infoSections.rightFrame.content.changeVisibleComponent( infoSections.rightFrame.content.container.info.cardCommand );
     }
 
-    // Propriedades de 'decks'
+    // Atribuição de propriedades de 'decks'
     let decks = deckBuildingScreen.decks;
 
     /// Baralho principal
@@ -220,7 +220,7 @@ defineProperties: {
         m.assets.audios.soundEffects[ 'click-deny' ].play();
 
         // Notifica usuário sobre como remover comandante
-        m.noticeBar.show( 'Para removeres o comandante, deves clicar no botão "Voltar".', 'warning' );
+        m.noticeBar.show( 'Para removeres o comandante, deves reiniciar a montagem do baralho, clicando no botão "Voltar".', 'warning' );
 
         // Encerra função
         return false;
@@ -423,7 +423,7 @@ defineProperties: {
       return deckBuildingScreen.resetCardFramesLayout();
     }
 
-    // Propriedades de 'cardFilters'
+    // Atribuição de propriedades de 'cardFilters'
     let cardFilters = deckBuildingScreen.cardFilters;
 
     /// Barras dos filtros de cartas
@@ -501,7 +501,16 @@ defineProperties: {
       for( let filter of siblingFilters ) this.apply( targetSection, filter );
     }
 
-    // Propriedades de 'cardFilters.bars'
+    /// Notifica usuário sobre falta de cartas para o filtro alvo, se aplicável
+    cardFilters.notifyCardsLackage = function ( targetFilter ) {
+      // Não executa função se filtro não estiver bloqueado ou tiver cartas filtráveis
+      if( !targetFilter.isBlocked || targetFilter.targetCards.length ) return false;
+
+      // Notificação para usuário
+      m.noticeBar.show( 'Não há cartas abarcadas pelo filtro alvo que sejam usáveis com o comandante escolhido.', 'warning' );
+    }
+
+    // Atribuição de propriedades de 'cardFilters.bars'
     let cardFiltersBars = cardFilters.bars;
 
     /// Comando
@@ -516,7 +525,7 @@ defineProperties: {
     /// Magias
     cardFiltersBars.magics = new m.CardsFilter( { type: 'magic' } );
 
-    // Propriedades de 'cardFilters.menu'
+    // Atribuição de propriedades de 'cardFilters.menu'
     let cardFiltersMenu = cardFilters.menu;
 
     /// Seções
@@ -558,7 +567,7 @@ defineProperties: {
       return cardFiltersMenu.visible = !cardFiltersMenu.visible;
     }
 
-    // Propriedades de 'cardFilters.menu.sections'
+    // Atribuição de propriedades de 'cardFilters.menu.sections'
     let filterMenuSections = cardFiltersMenu.sections;
 
     /// Criaturas
@@ -570,7 +579,7 @@ defineProperties: {
     /// Magias
     filterMenuSections.magics = cardFiltersMenu.addChild( new PIXI.Graphics() );
 
-    // Propriedades de 'cardLists'
+    // Atribuição de propriedades de 'cardLists'
     let cardLists = deckBuildingScreen.cardLists;
 
     /// Seções
@@ -579,7 +588,7 @@ defineProperties: {
     /// Navegação
     cardLists.navigation = {};
 
-    // Propriedades de 'cardLists.sections'
+    // Atribuição de propriedades de 'cardLists.sections'
     let cardListsSections = cardLists.sections;
 
     /// Comando
@@ -594,7 +603,7 @@ defineProperties: {
     /// Magias
     cardListsSections.magics = null;
 
-    // Propriedades de 'cardLists.navigation'
+    // Atribuição de propriedades de 'cardLists.navigation'
     let listsNavigation = cardLists.navigation;
 
     /// Seta para navegação anterior
@@ -667,7 +676,7 @@ defineProperties: {
       return targetList.entries.arrange( targetEntryIndex );
     }
 
-    // Propriedades de 'infoContainer'
+    // Atribuição de propriedades de 'infoContainer'
     let infoContainer = deckBuildingScreen.infoContainer;
 
     /// Seções
@@ -676,7 +685,7 @@ defineProperties: {
     /// Indica qual será a próxima moldura a exibir uma carta
     infoContainer.nextDisplayFrame = null;
 
-    // Propriedades de 'infoContainer.sections'
+    // Atribuição de propriedades de 'infoContainer.sections'
     let infoContainerSections = infoContainer.sections;
 
     /// Moldura esquerda
@@ -818,6 +827,9 @@ function setupScreenEntering() {
 
           // Adiciona evento para remover filtro alvo, e aplicar todos os outros de sua seção
           filter.addListener( 'click', cardFilters.applyUntargetedFilters.bind( cardFilters, barName, filter ) );
+
+          // Adiciona evento para notificar usuário sobre falta de cartas para o filtro alvo, quando aplicável
+          filter.addListener( 'click', cardFilters.notifyCardsLackage.bind( cardFilters, filter ) );
         }
       }
     }

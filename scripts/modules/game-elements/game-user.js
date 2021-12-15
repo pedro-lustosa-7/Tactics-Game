@@ -74,6 +74,9 @@ export const GameUser = function ( config = {} ) {
         new m.MagicFissure()
       ], true );
 
+      // Nome de exibição
+      firstMainDeck.displayName = 'Primeiro Baralho de Amostra';
+
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( firstMainDeck );
     }
@@ -133,6 +136,9 @@ export const GameUser = function ( config = {} ) {
         new m.MagicBarkskin(),
         new m.MagicConsume()
       ], true );
+
+      // Nome de exibição
+      secondMainDeck.displayName = 'Segundo Baralho de Amostra';
 
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( secondMainDeck );

@@ -4,12 +4,12 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const LoadingScreen = function () {
+export const LoadingScreen = function ( config = {} ) {
   // Iniciação de propriedades
   LoadingScreen.init( this );
 
   // Superconstrutor
-  m.GameScreen.call( this );
+  m.GameScreen.call( this, config );
 
   // Configurações pós-superconstrutor
 

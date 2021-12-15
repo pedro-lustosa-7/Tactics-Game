@@ -16,6 +16,9 @@ export const Deck = function ( config = {} ) {
   /// Nome
   this.name = config.name.endsWith( '-' + this.type ) ? config.name : config.name + '-' + this.type;
 
+  /// Datas de criação e modificação
+  this.modifiedDate = this.createdDate = new Date().toISOString();
+
   /// Quantidade original de moedas
   if( config.coinRating ) this.coins.base = this.constructor.coinRating[ config.coinRating ];
 
@@ -34,6 +37,12 @@ defineProperties: {
 
     /// Nome
     deck.name = '';
+
+    /// Data de criação
+    deck.createdDate = '';
+
+    /// Data de modificação
+    deck.modifiedDate = '';
 
     /// Tipo
     deck.type = '';
@@ -77,6 +86,9 @@ defineProperties: {
       // Formata baralho
       this.format();
 
+      // Atualiza data de modificação
+      this.modifiedDate = new Date().toISOString();
+
       // Caso não se tenha requerido validação, retorna cartas adicionadas
       if( skipValidation ) return cards;
 
@@ -118,6 +130,9 @@ defineProperties: {
 
       // Formata baralho
       this.format();
+
+      // Atualiza data de modificação
+      this.modifiedDate = new Date().toISOString();
 
       // Retorna cartas passadas
       return cards;

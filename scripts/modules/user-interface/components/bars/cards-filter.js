@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const CardsFilter = function ( config ) {
+export const CardsFilter = function ( config = {} ) {
   // Iniciação de propriedades
   CardsFilter.init( this );
 

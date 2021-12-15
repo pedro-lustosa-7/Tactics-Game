@@ -95,9 +95,7 @@
 
     <!-- Barra de notificações -->
     <div id="notice-bar">
-      <span class="text">
-        Testando janela de mensagem.
-      </span>
+      <span class="text"></span>
     </div>
   </body>
 </html>

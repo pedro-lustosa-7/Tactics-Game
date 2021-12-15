@@ -4,12 +4,12 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const OpeningScreen = function () {
+export const OpeningScreen = function ( config = {} ) {
   // Iniciação de propriedades
   OpeningScreen.init( this );
 
   // Superconstrutor
-  m.GameScreen.call( this );
+  m.GameScreen.call( this, config );
 
   // Configurações pós-superconstrutor
 
@@ -112,7 +112,7 @@ defineProperties: {
           // Título
           caption: 'Editar',
           // Ação ao se clicar
-          action: () => false
+          action: () => m.GameScreen.change( new m.DeckViewingScreen() )
         },
         // Voltar
         previous: {
@@ -126,8 +126,21 @@ defineProperties: {
     menuSections.config = {
       // Título
       caption: 'Configurações',
-      // Ação ao se clicar
-      action: () => false
+      // Submenus
+      sections: {
+        // Teclas de atalho
+        keyboardShortcuts: {
+          // Título
+          caption: 'Teclas de Atalho',
+          // Ação ao se clicar
+          action: () => false
+        },
+        // Voltar
+        previous: {
+          // Título
+          caption: 'Voltar'
+        }
+      }
     };
   }
 }

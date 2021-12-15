@@ -26,6 +26,7 @@ export { noticeBar } from './modules/user-interface/components/bars/notice-bar.j
 export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
 export { CardsList } from './modules/user-interface/components/lists/cards-list.js';
 export { GameContextMenu } from './modules/user-interface/components/menus/game-context-menu.js';
+export { GameTable } from './modules/user-interface/components/tables/game-table.js';
 
 //// Molduras
 export { GameFrame } from './modules/user-interface/frames/game-frame.js';
@@ -36,6 +37,7 @@ export { LoadingScreen } from './modules/user-interface/screens/loading-screens/
 export { OpeningScreen } from './modules/user-interface/screens/opening-screens/opening-screen.js';
 export { BoardScreen } from './modules/user-interface/screens/board-screens/board-screen.js';
 export { DeckBuildingScreen } from './modules/user-interface/screens/deck-building-screens/deck-building-screen.js';
+export { DeckViewingScreen } from './modules/user-interface/screens/deck-viewing-screens/deck-viewing-screen.js';
 
 //// Modais
 export { GameModal } from './modules/user-interface/modals/game-modal.js';

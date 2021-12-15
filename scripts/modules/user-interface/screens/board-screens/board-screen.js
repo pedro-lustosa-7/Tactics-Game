@@ -4,12 +4,12 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const BoardScreen = function () {
+export const BoardScreen = function ( config = {} ) {
   // Iniciação de propriedades
   BoardScreen.init( this );
 
   // Superconstrutor
-  m.GameScreen.call( this );
+  m.GameScreen.call( this, config );
 
   // Configurações pós-superconstrutor
 

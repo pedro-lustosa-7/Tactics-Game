@@ -4,7 +4,7 @@ import * as m from '../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameScreen = function () {
+export const GameScreen = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( this.name );
 

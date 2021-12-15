@@ -83,6 +83,9 @@ defineProperties: {
       // Não executa função caso uma modal já esteja no canvas
       if( m.app.pixi.stage.children.some( child => child instanceof GameModal ) ) return false;
 
+      // Para caso esteja visível, oculta barra de notificações
+      m.noticeBar.hide();
+
       // Tratamento da tela
       adjustScreen: {
         // Apenas executa bloco caso a tela ainda não esteja tratada

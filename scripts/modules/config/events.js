@@ -52,7 +52,7 @@ defineProperties: {
   // Para fim de mudanças no uso de cartas
   events.cardUseEnd = {};
 
-  // Propriedades de 'screenChangeStart'
+  // Atribuição de propriedades de 'screenChangeStart'
   screenChangeStart: {
     // Identificadores
     let screenChangeStart = events.screenChangeStart;
@@ -90,7 +90,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'screenChangeEnd'
+  // Atribuição de propriedades de 'screenChangeEnd'
   screenChangeEnd: {
     // Identificadores
     let screenChangeEnd = events.screenChangeEnd;
@@ -128,7 +128,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'frameChangeStart'
+  // Atribuição de propriedades de 'frameChangeStart'
   frameChangeStart: {
     // Identificadores
     let frameChangeStart = events.frameChangeStart;
@@ -186,7 +186,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'frameChangeEnd'
+  // Atribuição de propriedades de 'frameChangeEnd'
   frameChangeEnd: {
     // Identificadores
     let frameChangeEnd = events.frameChangeEnd;
@@ -244,7 +244,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'cardContentStart'
+  // Atribuição de propriedades de 'cardContentStart'
   cardContentStart: {
     // Identificadores
     let cardContentStart = events.cardContentStart;
@@ -494,7 +494,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'cardContentEnd'
+  // Atribuição de propriedades de 'cardContentEnd'
   cardContentEnd: {
     // Identificadores
     let cardContentEnd = events.cardContentEnd;
@@ -744,7 +744,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'cardActivityStart'
+  // Atribuição de propriedades de 'cardActivityStart'
   cardActivityStart: {
     // Identificadores
     let cardActivityStart = events.cardActivityStart;
@@ -838,7 +838,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'cardActivityEnd'
+  // Atribuição de propriedades de 'cardActivityEnd'
   cardActivityEnd: {
     // Identificadores
     let cardActivityEnd = events.cardActivityEnd;
@@ -932,7 +932,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'cardAttachabilityStart'
+  // Atribuição de propriedades de 'cardAttachabilityStart'
   cardAttachabilityStart: {
     // Identificadores
     let cardAttachabilityStart = events.cardAttachabilityStart;
@@ -1014,7 +1014,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'cardAttachabilityEnd'
+  // Atribuição de propriedades de 'cardAttachabilityEnd'
   cardAttachabilityEnd: {
     // Identificadores
     let cardAttachabilityEnd = events.cardAttachabilityEnd;
@@ -1096,7 +1096,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'cardUseStart'
+  // Atribuição de propriedades de 'cardUseStart'
   cardUseStart: {
     // Identificadores
     let cardUseStart = events.cardUseStart;
@@ -1134,7 +1134,7 @@ defineProperties: {
     };
   }
 
-  // Propriedades de 'cardUseEnd'
+  // Atribuição de propriedades de 'cardUseEnd'
   cardUseEnd: {
     // Identificadores
     let cardUseEnd = events.cardUseEnd;

@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GameContextMenu = function ( config ) {
+export const GameContextMenu = function ( config = {} ) {
   // Iniciação de propriedades
   GameContextMenu.init( this );
 
@@ -14,7 +14,7 @@ export const GameContextMenu = function ( config ) {
   // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
-  this.name = config?.name || this.name;
+  this.name = config.name || this.name;
 
   /// Opções
 

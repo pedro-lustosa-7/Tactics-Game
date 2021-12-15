@@ -119,7 +119,9 @@ defineProperties: {
       // Identificadores
       var [ frameWidth, frameHeight ] = [ targetWidth ?? this.width, targetHeight ?? this.height ],
           borderWidth = 1,
-          borderColor = this.isInFocus ? m.data.colors.green : m.data.colors.semiwhite1;
+          borderColor = this.isInFocus ? m.data.colors.green : m.data.colors.semiwhite1,
+          bordersX = [ 'left', 'right' ].filter( value => this.borders.includes( value ) ),
+          bordersY = [ 'top', 'bottom' ].filter( value => this.borders.includes( value ) );
 
       // Limpa renderização atual
       this.clear();
@@ -137,16 +139,16 @@ defineProperties: {
         this.beginFill( borderColor );
 
         // Para esquerda
-        if( this.borders.includes( 'left' ) ) this.drawRect( 0, 0, borderWidth, frameHeight );
+        if( bordersX.includes( 'left' ) ) this.drawRect( 0, 0, borderWidth, frameHeight );
 
         // Para direita
-        if( this.borders.includes( 'right' ) ) this.drawRect( frameWidth - borderWidth, 0, borderWidth, frameHeight );
+        if( bordersX.includes( 'right' ) ) this.drawRect( frameWidth - borderWidth, 0, borderWidth, frameHeight );
 
         // Para superior
-        if( this.borders.includes( 'top' ) ) this.drawRect( 0, 0, frameWidth, borderWidth );
+        if( bordersY.includes( 'top' ) ) this.drawRect( 0, 0, frameWidth, borderWidth );
 
         // Para inferior
-        if( this.borders.includes( 'bottom' ) ) this.drawRect( 0, frameHeight - borderWidth, frameWidth, borderWidth );
+        if( bordersY.includes( 'bottom' ) ) this.drawRect( 0, frameHeight - borderWidth, frameWidth, borderWidth );
 
         // Encerra renderização
         this.endFill();
@@ -155,9 +157,8 @@ defineProperties: {
       // Renderiza corpo da moldura
       drawBody: {
         // Identificadores
-        let [ xStart, yStart ] = [ this.borders.includes( 'left' ) ? borderWidth : 0, this.borders.includes( 'top' ) ? borderWidth : 0 ],
-            bodyWidth = this.borders.includes( 'right' ) ? frameWidth - borderWidth * 2 : frameWidth,
-            bodyHeight = this.borders.includes( 'bottom' ) ? frameHeight - borderWidth * 2 : frameHeight;
+        let [ xStart, yStart ] = [ bordersX.includes( 'left' ) ? borderWidth : 0, bordersY.includes( 'top' ) ? borderWidth : 0 ],
+            [ bodyWidth, bodyHeight ] = [ frameWidth - borderWidth * bordersX.length, frameHeight - borderWidth * bordersY.length ];
 
         // Cor de preenchimento
         this.beginFill( m.data.colors.black );
