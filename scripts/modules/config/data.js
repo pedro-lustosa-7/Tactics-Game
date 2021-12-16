@@ -23,15 +23,23 @@ defineProperties: {
     // Preto
     black: 0x000000, // hsl( 0deg, 0%, 0% )
     // Semipreto 1
-    semiblack1: 0x333333, // hsl( 0deg, 0%, 20% )
+    semiblack1: 0x0f0f0f, // hsl( 0deg, 0%, 6% )
     // Semipreto 2
-    semiblack2: 0x4d4d4d, // hsl( 0deg, 0%, 30% )
+    semiblack2: 0x1f1f1f, // hsl( 0deg, 0%, 12% )
+    // Semipreto 3
+    semiblack3: 0x2e2e2e, // hsl( 0deg, 0%, 18% )
+    // Semipreto 4
+    semiblack4: 0x3d3d3d, // hsl( 0deg, 0%, 24% )
+    // Semipreto 5
+    semiblack5: 0x4d4d4d, // hsl( 0deg, 0%, 30% )
     // Cinza
     gray: 0x808080, // hsl( 0deg, 0%, 50% )
     // Branco
     white: 0xffffff, // hsl( 0deg, 0%, 100% )
     // Semibranco 1
     semiwhite1: 0xe6e6e6, // hsl( 0deg, 0%, 90% )
+    // Semibranco 2
+    semiwhite2: 0xcccccc, // hsl( 0deg, 0%, 80% )
     // Vermelho
     red: 0xff0000, // hsl( 0deg, 100%, 50% )
     // Vermelho claro
@@ -56,11 +64,36 @@ defineProperties: {
     darkFadedGreen: 0x364936, // hsl( 120deg, 15%, 25% )
     // Azul
     blue: 0x0000ff, // hsl( 240deg, 100%, 50% )
+    // Azul claro
+    lightBlue: 0x4da6ff, // hsl( 210deg, 100%, 65% )
     // Azul escuro
     darkBlue: 0x000099, // hsl( 240deg, 100%, 30% )
     // Azul escuro desbotado
     darkFadedBlue: 0x363663 // hsl( 240deg, 30%, 30% )
   };
+
+  // Métodos de 'data.colors'
+  Object.defineProperties( data.colors, {
+    // Retorna uma cor que contrasta com a passada
+    contrastWith: {
+      value: function( targetColor, lightColor = data.colors.white, darkColor = data.colors.black ) {
+        // Identificadores
+        var colors = Object.values( data.colors );
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( Array.from( arguments ).every( color => colors.includes( color ) ) );
+          m.oAssert( PIXI.utils.hex2rgb( lightColor ).some( value => value >= .5 ) );
+          m.oAssert( PIXI.utils.hex2rgb( darkColor ).every( value => value < .5 ) );
+        }
+
+        // Identifica e retorna qual cor contrasta com a passada
+        return PIXI.utils.hex2rgb( targetColor ).some( value => value >= .5 ) ? darkColor : lightColor;
+      }
+    }
+  } );
+
+
 
   // Cartas do jogo
   data.cards = {

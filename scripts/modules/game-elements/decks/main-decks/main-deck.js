@@ -16,6 +16,9 @@ export const MainDeck = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
+  /// Datas de criação e modificação
+  this.modifiedDate = this.createdDate = new Date().toISOString();
+
   /// Atribuição do dono do baralho
   this.owner = config.owner;
 
@@ -51,6 +54,15 @@ defineProperties: {
 
     /// Nome de exibição
     deck.displayName = '';
+
+    /// Data de criação
+    deck.createdDate = '';
+
+    /// Data de modificação
+    deck.modifiedDate = '';
+
+    /// Registro de partidas
+    deck.matches = {};
 
     /// Baralho coadjuvante vinculado a este baralho
     deck.sideDeck = null;
@@ -93,6 +105,24 @@ defineProperties: {
 
     /// Cartas findadas
     cards.ended = [];
+
+    // Atribuição de propriedades de 'matches'
+    let matches = deck.matches;
+
+    // Total
+    matches.total = 0;
+
+    // Vitórias
+    matches.wins = 0;
+
+    // Empates
+    matches.draws = 0;
+
+    // Derrotas
+    matches.losses = 0;
+
+    // Incompletudes
+    matches.unfinished = 0;
   }
 }
 

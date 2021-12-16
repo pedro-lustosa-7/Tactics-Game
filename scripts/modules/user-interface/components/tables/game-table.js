@@ -67,6 +67,9 @@ export const GameTable = function ( config = {} ) {
       // Geração e inserção de nova fileira
       bodyRows.push( tableBody.addChild( new PIXI.Graphics() ) );
 
+      // Captura objeto de dados a popular fileira alvo
+      bodyRows[ i ].source = dataFeed[ i ];
+
       // Atribuição de colunas à nova fileira
       bodyRows[ i ].columns = {};
 
@@ -139,6 +142,9 @@ export const GameTable = function ( config = {} ) {
     //// Fileiras
     for( let i = 0, previousRow; i < bodyRows.length; i++, previousRow = bodyRows[ i - 1 ] )
       bodyRows[ i ].y = previousRow ? previousRow.y + previousRow.height : 0;
+
+    // Renderiza fileiras da tabela
+    for( let row of bodyRows ) this.drawBodyRow( row );
   }
 }
 
@@ -186,6 +192,48 @@ defineProperties: {
 
       // Posiciona texto do título
       captionText.position.set( tableCaption.width * .5 - captionText.width * .5, tableCaption.height * .5 - captionText.height * .5 );
+
+      // Atribui cor contrastiva ao texto do título
+      captionText.tint = m.data.colors.contrastWith( captionBackgroundColor );
+    }
+
+    /// Renderiza uma fileira do corpo
+    component.drawBodyRow = function ( targetRow, targetColor ) {
+      // Identificadores
+      var { heading: tableHeading, body: tableBody } = this.sections,
+          { rows: bodyRows } = tableBody,
+          targetCells = Object.values( targetRow.columns ?? {} );
+
+      // Se não definida, atribui valor padrão para cor da fileira
+      targetColor ??= bodyRows.indexOf( targetRow ) % 2 ? this.styleData.bodyEvenRowsColor : this.styleData.bodyOddRowsColor;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Object.values( tableBody.rows ).some( row => row == targetRow ) );
+        m.oAssert( Object.values( m.data.colors ).includes( targetColor ) );
+      }
+
+      // Limpa renderização atual
+      targetRow.clear();
+
+      // Renderiza fileira
+
+      /// Cor de preenchimento
+      targetRow.beginFill( targetColor );
+
+      /// Renderização
+      targetRow.drawRect( 0, 0, targetRow.width, targetRow.height );
+
+      /// Encerramento
+      targetRow.endFill();
+
+      // Atribui cor a textos da fileira
+
+      /// Definição da cor
+      let textColor = m.data.colors.contrastWith( targetColor );
+
+      /// Atribuição da cor
+      for( let cell of targetCells ) cell.bitmap.tint = textColor;
     }
 
     /// Renderiza uma célula
@@ -230,14 +278,19 @@ defineProperties: {
         let [ xStart, yStart ] = [ isFirst ? borderWidth : 0, 0 ],
             [ bodyWidth, bodyHeight ] = [ cellWidth - borderWidth * ( isFirst ? 2 : 1 ), cellHeight - borderWidth ];
 
-        // Cor de preenchimento
+        // Confecção do plano de fundo
+
+        /// Cor de preenchimento
         targetCell.beginFill( headingBackgroundColor );
 
-        // Renderização
+        /// Renderização
         targetCell.drawRect( xStart, yStart, bodyWidth, bodyHeight );
 
-        // Encerramento
+        /// Encerramento
         targetCell.endFill();
+
+        // Atribui cor contrastiva ao texto da célula
+        cellText.tint = m.data.colors.contrastWith( headingBackgroundColor );
       }
 
       // Posiciona texto da célula
@@ -294,6 +347,12 @@ defineProperties: {
 
     /// Cor do plano de fundo de células do cabeçalho
     styleData.headingBackgroundColor = m.data.colors.semiblack2;
+
+    /// Cor do plano de fundo de fileiras ímpares do corpo
+    styleData.bodyOddRowsColor = m.data.colors.semiblack3;
+
+    /// Cor do plano de fundo de fileiras pares do corpo
+    styleData.bodyEvenRowsColor = m.data.colors.semiblack4;
   }
 }
 

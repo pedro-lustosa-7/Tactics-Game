@@ -178,7 +178,7 @@ defineProperties: {
       // Renderização do cabeçalho
 
       /// Confecção
-      filterHeading.beginFill( m.data.colors.semiblack1 );
+      filterHeading.beginFill( m.data.colors.semiblack3 );
 
       /// Corporificação
       filterHeading.drawRect( 0, 0, headingWidth, this.defaultHeight );
@@ -193,7 +193,7 @@ defineProperties: {
       // Renderização do corpo
 
       /// Confecção
-      filterBody.beginFill( m.data.colors.semiblack2 );
+      filterBody.beginFill( m.data.colors.semiblack4 );
 
       /// Corporificação
       filterBody.drawRect( 0, 0, m.app.pixi.screen.width - filterHeading.width, this.defaultHeight );
@@ -330,7 +330,7 @@ defineProperties: {
       colorFilter.name = 'blockedFilter';
 
       /// Aplicação de escala de cinza
-      colorFilter.greyscale( .25 );
+      colorFilter.greyscale( .30 );
 
       // Adiciona filtro de cor ao filtro
       targetFilter.filters.push( colorFilter );

@@ -3087,7 +3087,7 @@ defineProperties: {
 
   // Exibe o conteúdo da carta alvo em dada moldura
   GameFrame.showCard = function () {
-    // Captura moldura em foco, se existente
+    // Identificadores
     var screenFrames = m.GameScreen.current.frames,
         focusedFrame = screenFrames.find( frame => frame.isInFocus );
 
@@ -3127,6 +3127,11 @@ defineProperties: {
 
         // Delega exibição de carta para a moldura alvo
         return targetDisplayFrame.content.init( this );
+      }
+      // Tela de visualização de baralhos
+      case 'deck-viewing-screen': {
+        // Delega exibição de carta para a moldura de cartas
+        return m.GameScreen.current.infoContainer.sections.cardsFrame.content.init( this );
       }
       default:
         return;

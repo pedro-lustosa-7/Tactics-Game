@@ -543,7 +543,7 @@ defineProperties: {
     /// Renderiza uma seção do menu
     cardFiltersMenu.drawSection = function ( targetSection, isHighlighted = false ) {
       // Identificadores
-      var backgroundColor = isHighlighted ? m.data.colors.semiwhite1 : m.data.colors.semiblack1,
+      var backgroundColor = isHighlighted ? m.data.colors.semiwhite1 : m.data.colors.semiblack3,
           textTint = isHighlighted ? m.data.colors.black : m.data.colors.white;
 
       // Renderização da seção
@@ -936,12 +936,12 @@ function setupScreenEntering() {
 
     /// Central
     middleFrame = infoContainer.addChild( sections.middleFrame = new m.GameFrame( {
-      name: 'frame-2', type: middleFrameType, x: sections.leftFrame.x + sections.leftFrame.width, borders: middleFrameBorders
+      name: 'frame-2', type: middleFrameType, x: leftFrame.x + leftFrame.width, borders: middleFrameBorders
     } ) );
 
     /// Direita
     if( DeckBuildingScreen.layoutMode == 2 ) rightFrame = infoContainer.addChild( sections.rightFrame = new m.GameFrame( {
-      name: 'frame-3', type: 'fieldFrame', x: sections.middleFrame.x + sections.middleFrame.width
+      name: 'frame-3', type: 'fieldFrame', x: middleFrame.x + middleFrame.width
     } ) );
 
     // Na moldura central, monta conteúdo sobre seção de comandante
@@ -953,7 +953,7 @@ function setupScreenEntering() {
     // Inseri contedor de informações na tela
     this.addChild( infoContainer );
 
-    // Posicionamento do contedor de informações
+    // Posiciona contedor de informações
     infoContainer.position.set( m.app.pixi.screen.width * .5 - infoContainer.width * .5, m.app.pixi.screen.height - infoContainer.height );
   }
 

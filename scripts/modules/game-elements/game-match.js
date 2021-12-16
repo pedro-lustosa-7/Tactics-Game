@@ -42,6 +42,12 @@ export const GameMatch = function ( config = {} ) {
     // Adição de cartas ao baralho do jogo
     this.decks[ parity ].add( decks[ parity ].cards.map( card => card.copy() ), true );
 
+    // Atualização dos dados sobre partidas
+    decks[ parity ].matches.total++, decks[ parity ].matches.unfinished++;
+
+    // Captura dos dados sobre baralho
+    for( let key of [ 'createdDate', 'modifiedDate', 'matches' ] ) this.decks[ parity ][ key ] = decks[ parity ][ key ];
+
     // Para caso baralho alvo tenha um coadjuvante
     if( decks[ parity ].sideDeck ) {
       // Geração do baralho coadjuvante

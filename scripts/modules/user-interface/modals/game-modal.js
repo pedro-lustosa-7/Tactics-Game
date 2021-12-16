@@ -69,7 +69,7 @@ defineProperties: {
       this.clear();
 
       /// Cor de preenchimento
-      this.beginFill( m.data.colors.semiblack1 );
+      this.beginFill( m.data.colors.semiblack3 );
 
       /// Confecção
       this.drawRoundedRect( 0, 0, width, height, 10 );

@@ -16,9 +16,6 @@ export const Deck = function ( config = {} ) {
   /// Nome
   this.name = config.name.endsWith( '-' + this.type ) ? config.name : config.name + '-' + this.type;
 
-  /// Datas de criação e modificação
-  this.modifiedDate = this.createdDate = new Date().toISOString();
-
   /// Quantidade original de moedas
   if( config.coinRating ) this.coins.base = this.constructor.coinRating[ config.coinRating ];
 
@@ -38,12 +35,6 @@ defineProperties: {
     /// Nome
     deck.name = '';
 
-    /// Data de criação
-    deck.createdDate = '';
-
-    /// Data de modificação
-    deck.modifiedDate = '';
-
     /// Tipo
     deck.type = '';
 
@@ -59,10 +50,12 @@ defineProperties: {
     /// Adiciona cartas ao baralho
     deck.add = function ( cards, skipValidation = false ) {
       // Identificadores
-      var validationConfig = { shortCircuit: true, skipMinDeckCards: true, skipMinCommandCards: true };
+      var validationConfig = { shortCircuit: true, skipMinDeckCards: true, skipMinCommandCards: true },
+          mainDeck = this.type == 'main-deck' ? this : this.mainDeck;
 
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( mainDeck );
         m.oAssert( cards.every( card => card instanceof m.Card ) );
         m.oAssert( cards.every( card => card.activity == 'unlinked' ) );
         m.oAssert( cards.every( card => !card.deck ) );
@@ -87,7 +80,7 @@ defineProperties: {
       this.format();
 
       // Atualiza data de modificação
-      this.modifiedDate = new Date().toISOString();
+      mainDeck.modifiedDate = new Date().toISOString();
 
       // Caso não se tenha requerido validação, retorna cartas adicionadas
       if( skipValidation ) return cards;
@@ -105,10 +98,12 @@ defineProperties: {
     /// Remove cartas do baralho
     deck.remove = function ( cards ) {
       // Identificadores
-      var cardsToRemove = cards.filter( card => card.deck == this );
+      var cardsToRemove = cards.filter( card => card.deck == this ),
+          mainDeck = this.type == 'main-deck' ? this : this.mainDeck;
 
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( mainDeck );
         m.oAssert( cards.every( card => card instanceof m.Card ) );
         m.oAssert( cards.every( card => !card.attachments.external.length ) );
       }
@@ -132,7 +127,7 @@ defineProperties: {
       this.format();
 
       // Atualiza data de modificação
-      this.modifiedDate = new Date().toISOString();
+      mainDeck.modifiedDate = new Date().toISOString();
 
       // Retorna cartas passadas
       return cards;
