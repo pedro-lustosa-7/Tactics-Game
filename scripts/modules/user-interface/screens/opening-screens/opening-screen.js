@@ -64,17 +64,17 @@ defineProperties: {
       caption: 'Aprender',
       // Submenus
       sections: {
-        // Vídeos
-        videos: {
-          // Título
-          caption: 'Vídeos',
-          // Ação ao se clicar
-          action: () => false
-        },
         // Manual
         manual: {
           // Título
           caption: 'Manual',
+          // Ação ao se clicar
+          action: () => false
+        },
+        // Vídeos
+        videos: {
+          // Título
+          caption: 'Vídeos',
           // Ação ao se clicar
           action: () => false
         },
@@ -100,19 +100,23 @@ defineProperties: {
       caption: 'Baralhos',
       // Submenus
       sections: {
+        // Visualizar
+        view: {
+          // Título
+          caption: 'Visualizar',
+          // Ação ao se clicar
+          action: () => m.GameScreen.change( new m.DeckViewingScreen() )
+        },
         // Montar
         build: {
           // Título
           caption: 'Montar',
           // Ação ao se clicar
-          action: () => m.GameScreen.change( new m.DeckBuildingScreen() )
-        },
-        // Editar
-        edit: {
-          // Título
-          caption: 'Editar',
-          // Ação ao se clicar
-          action: () => m.GameScreen.change( new m.DeckViewingScreen() )
+          action: () => m.GameUser.current.decks.length < 16 ?
+            m.GameScreen.change( new m.DeckBuildingScreen() ) :
+            new m.AlertModal( {
+              text: `Alcançaste o limite de baralhos montados. Para montares um novo, antes deves remover um antigo, através da tela de visualização de baralhos.`
+            } ).insert()
         },
         // Voltar
         previous: {

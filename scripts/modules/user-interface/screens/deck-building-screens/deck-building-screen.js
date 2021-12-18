@@ -9,24 +9,46 @@ export const DeckBuildingScreen = function ( config = {} ) {
   DeckBuildingScreen.init( this );
 
   // Identificadores
-  var { mainDeck } = config;
+  var { mainDeck = {} } = config,
+      sideDeck = mainDeck.sideDeck ?? {};
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( !mainDeck || mainDeck instanceof m.MainDeck );
+  if( m.app.isInDevelopment ) m.oAssert( mainDeck instanceof m.MainDeck || !Object.keys( mainDeck ).length );
 
   // Superconstrutor
   m.GameScreen.call( this, config );
 
   // Configurações pós-superconstrutor
 
-  /// Atribuição do baralho principal
-  this.decks.main = mainDeck ?? new m.MainDeck( { name: this.name, owner: m.GameUser.current } );
+  /// Atribuição de baralhos
 
-  /// Atribuição do baralho coadjuvante
-  this.decks.side = mainDeck?.sideDeck ?? new m.SideDeck( { name: this.name, mainDeck: this.decks.main } );
+  //// Principal
+  this.decks.main = Object.oAssignByCopy(
+    new m.MainDeck( { name: this.name, owner: m.GameUser.current } ), mainDeck, ...Object.keys( mainDeck ).filter( key => key != 'sideDeck' )
+  );
 
-  /// Atribuição do baralho ativo
+  //// Coadjuvante
+  this.decks.side = Object.oAssignByCopy(
+    new m.SideDeck( { name: this.name, mainDeck: this.decks.main } ), sideDeck, ...Object.keys( sideDeck ).filter( key => key != 'mainDeck' )
+  );
+
+  //// Ativo
   this.decks.active = this.decks.main;
+
+  //// Original
+  if( mainDeck instanceof m.MainDeck ) this.decks.base = mainDeck;
+
+  //// Coadjuvante do principal
+  this.decks.main.sideDeck = this.decks.side;
+
+  /// Definição de se tela é uma para edição de um baralho já existente
+  this.isToEdit = m.GameUser.current.decks.includes( mainDeck );
+
+  /// Para caso exista um baralho original
+  if( this.decks.base ) {
+    // Redefine baralho das cartas do conjunto de baralhos
+    for( let deckType of [ 'main', 'side' ] ) this.decks[ deckType ].cards.forEach( card => card.deck = this.decks[ deckType ] );
+  }
 
   /// Eventos
 
@@ -54,6 +76,9 @@ defineProperties: {
 
     /// Nome
     deckBuildingScreen.name = 'deck-building-screen';
+
+    /// Indica se tela é uma para edição de um baralho já existente
+    deckBuildingScreen.isToEdit = false;
 
     /// Baralhos da tela
     deckBuildingScreen.decks = {};
@@ -145,6 +170,9 @@ defineProperties: {
 
     /// Baralho ativo
     decks.active = null;
+
+    /// Baralho original
+    decks.base = null;
 
     /// Adiciona carta ao baralho ativo
     decks.addToActive = function ( targetCard ) {
@@ -278,8 +306,14 @@ defineProperties: {
           text: buildConfirmationText(), acceptAction: decks.saveDecksSet.bind( decks )
         } ).insert();
 
-      // Remove modal de confirmação ou de inserção do canvas, caso exista
-      if( gameModal ) m.app.pixi.stage.removeChild( gameModal ).destroy( { children: true } );
+      // Remove do canvas modal de confirmação, caso exista
+      if( gameModal instanceof m.ConfirmationModal ) {
+        // Remoção
+        m.app.pixi.stage.removeChild( gameModal ).destroy( { children: true } );
+
+        // Nulificação
+        gameModal = null;
+      }
 
       // Para caso baralho coadjuvante exista, mas não tenha cartas
       if( this.main.sideDeck && !this.main.sideDeck.cards.length ) {
@@ -290,19 +324,33 @@ defineProperties: {
         decksSet.pop();
       }
 
-      // Caso conjunto de baralhos ainda não tenha um nome de exibição, gera modal a o capturar
-      if( !this.main.displayName )
+      // Caso modal de submissão do nome do conjunto de baralhos ainda não tenha sido mostrada, mostra-a
+      if( !gameModal )
         return new m.PromptModal( {
           name: 'decks-name-modal', action: setDecksName.bind( decks ), inputConfig: configDecksNameInput.bind( decks ),
           text: `Define o nome deste ${ this.main.sideDeck ? 'conjunto de baralhos' : 'baralho' }.`
         } ).insert();
 
-      // Salva conjunto de baralhos no arranjo de baralhos do usuário atual
-      m.GameUser.current.decks.unshift( this.main );
+      // Remove do canvas modal de inserção do nome do baralho, caso exista
+      if( gameModal instanceof m.PromptModal ) {
+        // Remoção
+        m.app.pixi.stage.removeChild( gameModal ).destroy( { children: true } );
+
+        // Nulificação
+        gameModal = null;
+      }
+
+      // Caso novo conjunto de baralhos seja um editado, remove o orginal, e adiciona o novo em seu lugar
+      if( deckBuildingScreen.isToEdit ) m.GameUser.current.decks.splice( m.GameUser.current.decks.indexOf( this.base ), 1, this.main )
+
+      // Do contrário, salva conjunto de baralhos no arranjo de baralhos do usuário atual
+      else m.GameUser.current.decks.unshift( this.main );
 
       // Emite aviso informando que conjunto de baralhos foi salvo
       return new m.AlertModal( {
-        text: `${ this.main.sideDeck ? 'Conjunto de baralhos' : 'Baralho' } salvo. Doravante podes o encontrar na tela de definição de partidas e na tela de edição de baralhos.`,
+        text: deckBuildingScreen.isToEdit ?
+          `${ this.main.sideDeck ? 'Conjunto de baralhos' : 'Baralho' } editado.` :
+          `${ this.main.sideDeck ? 'Conjunto de baralhos' : 'Baralho' } salvo. Doravante podes o encontrar na tela de definição de partidas e na tela de visualização de baralhos.`,
         action: () => m.GameScreen.change( new m.OpeningScreen() )
       } ).insert();
 
@@ -337,7 +385,8 @@ defineProperties: {
       /// Atribui nomes aos baralhos
       function setDecksName() {
         // Identificadores
-        var promptModal = m.app.pixi.stage.children.find( child => child.name == 'decks-name-modal' ),
+        var userDecks = m.GameUser.current.decks,
+            promptModal = m.app.pixi.stage.children.find( child => child.name == 'decks-name-modal' ),
             decksNameInput = promptModal?.content.inputsSet.textInput,
             { htmlInput } = decksNameInput ?? {};
 
@@ -353,11 +402,9 @@ defineProperties: {
         // Define nome de exibição do baralho principal
         this.main.displayName = htmlInput.value.trim();
 
-        // Para caso nome do novo baralho principal seja igual ao de outro do mesmo usuário
-        for( let i = 2, mainName = this.main.name, sideName = this.side.name; m.GameUser.current.decks.some( deck => deck.name == this.main.name ); i++ ) {
-          // Ajusta nome dos baralhos principal e coadjuvante
+        // Caso nome do baralho principal alvo seja igual ao de outro do mesmo usuário, ajusta seu nome e o de seu baralho coadjuvante
+        for( let i = 2, mainName = this.main.name, sideName = this.side.name; userDecks.some( deck => deck.name == this.main.name && deck != this.base ); i++ )
           [ this.main.name, this.side.name ] = [ mainName + '-' + i, sideName + '-' + i ];
-        }
 
         // Torna a executar operação de salvar conjunto de baralhos
         return this.saveDecksSet();
@@ -377,11 +424,17 @@ defineProperties: {
 
         // Configura propriedades do campo de inserção
 
+        /// Valor inicial
+        htmlInput.value = this.main.displayName;
+
         /// Texto de aviso
         targetInput.placeholder = 'Apenas são aceitas letras latinas';
 
         /// Quantidade máxima de caracteres
         targetInput.maxLength = 30;
+
+        /// Validade inicial
+        if( htmlInput.value.length > 0 && htmlInput.value.length <= targetInput.maxLength ) targetInput.isValid = true;
 
         // Evento para limitar caracteres usáveis para espaços e letras do alfabeto latino básico, suplementar e estendido-A
         targetInput.addListener( 'input', () =>
@@ -389,7 +442,7 @@ defineProperties: {
         );
 
         // Evento para definir validade do campo de inserção
-        targetInput.addListener( 'input', () => targetInput.isValid = Boolean( htmlInput.value.length ) );
+        targetInput.addListener( 'input', () => targetInput.isValid = htmlInput.value.length > 0 && htmlInput.value.length <= targetInput.maxLength );
       }
     }
 
@@ -1024,7 +1077,7 @@ function setupScreenEntering() {
       // Cria lista de criaturas, equipamentos e magias selecionáveis pelo comandante do baralho
       card.addListener( 'dblclick', buildCardLists.bind( this, card ) );
 
-      // Alterna visibilidade entre lista de comandantes e de criaturas
+      // Alterna visibilidade entre lista de comandantes e outra
       card.addListener( 'dblclick', this.changeSection.bind(
         this, [ 'creature', 'equipment', 'magic' ].find( type => card.content.stats.command.scopes[ type ].max ) + 's'
       ) );
@@ -1038,6 +1091,24 @@ function setupScreenEntering() {
       // Altera o modo de layout da tela de modo a fixar em uma moldura comando do comandante do baralho
       card.addListener( 'dblclick', this.fixCommandComponent, this );
     }
+  }
+
+  // Para caso baralho principal já esteja com cartas
+  if( this.decks.main.cards.length ) {
+    // Identificadores
+    let deckCards = this.decks.main.cards;
+
+    // Cria lista de criaturas, equipamentos e magias selecionáveis pelo comandante do baralho
+    buildCardLists.call( this, deckCards.commander );
+
+    // Alterna visibilidade entre lista de comandantes e outra
+    this.changeSection( [ 'creature', 'equipment', 'magic' ].find( type => deckCards.commander.content.stats.command.scopes[ type ].max ) + 's' );
+
+    // Na moldura central, monta conteúdo sobre seção dos baralhos
+    buildDecksContent.call( this );
+
+    // Altera o modo de layout da tela de modo a fixar em uma moldura comando do comandante do baralho
+    this.fixCommandComponent();
   }
 
   // Eventos
@@ -1234,7 +1305,8 @@ function buildCommanderContent() {
 /// Na moldura central, monta conteúdo sobre seção dos baralhos
 function buildDecksContent() {
   // Identificadores
-  var targetFrame = this.infoContainer.sections.middleFrame;
+  var targetFrame = this.infoContainer.sections.middleFrame,
+      backAction = this.isToEdit ? m.GameScreen.change.bind( m.GameScreen, new m.DeckViewingScreen() ) : this.decks.reset.bind( this.decks );
 
   // Inicia montagem do conteúdo dos baralhos
   targetFrame.content.init( this.decks.main );
@@ -1248,7 +1320,7 @@ function buildDecksContent() {
   buildSaveButton.call( this, targetFrame );
 
   /// Botão de voltar
-  buildBackButton( targetFrame, this.decks.reset.bind( this.decks ), 'edge' );
+  buildBackButton( targetFrame, backAction, 'edge' );
 }
 
 /// Na moldura central, configura conteúdo sobre seção dos baralhos

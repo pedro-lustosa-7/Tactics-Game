@@ -2847,13 +2847,16 @@ defineProperties: {
           targetComponent = targetDeck.type == 'main-deck' ? this.container.components.mainDeck : this.container.components.sideDeck,
           coinsContainer = targetComponent.sections.heading.coins;
 
-      // Atualiza quantidade de moedas ainda disponível
+      // Atualiza contedor de moedas
 
       /// Texto
       coinsContainer.bitmap.text = targetCoins.max - targetCoins.spent;
 
       /// Texto suspenso
       coinsContainer.bitmap.hoverText = `Valor máximo: ${ targetCoins.max }\n` + `Valor usado: ${ targetCoins.spent }`;
+
+      /// Posicionamento horizontal do ícone
+      coinsContainer.icon.x = coinsContainer.bitmap.x + coinsContainer.bitmap.width + 2;
 
       // Atualiza cartas na lista alvo
       this.buildDeck( targetDeck, true );

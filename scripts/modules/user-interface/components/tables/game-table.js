@@ -9,7 +9,7 @@ export const GameTable = function ( config = {} ) {
   GameTable.init( this );
 
   // Identificadores
-  var { name, tableWidth, captionText, dataFeed, columns, styleData = {} } = config,
+  var { name, captionText, dataFeed, columns, styleData = {}, selectableRows } = config,
       { heading: tableHeading, body: tableBody } = this.sections,
       [ tableCaption, headingColumns ] = [ tableHeading.caption, tableHeading.columns ],
       [ bodyRows, bodyColumns ] = [ tableBody.rows, tableBody.columns ];
@@ -21,10 +21,11 @@ export const GameTable = function ( config = {} ) {
     m.oAssert( columns.constructor instanceof Object );
     m.oAssert( Object.keys( columns ).length >= 2 );
     m.oAssert( Object.values( columns ).every( column => typeof column?.displayName == 'string' && typeof column.content == 'function' ) );
+    m.oAssert( !styleData.borderCoverage || [ 'cell', 'table', 'none' ].includes( styleData.borderCoverage ) );
   }
 
   // Superconstrutor
-  PIXI.Container.call( this );
+  PIXI.Graphics.call( this );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -42,8 +43,8 @@ export const GameTable = function ( config = {} ) {
   /// Inserção de elementos
   this.addChild( tableHeading, tableBody );
 
-  /// Inserção do conteúdo da tabela
-  insertContent: {
+  /// Conteúdo da tabela
+  tableContent: {
     // Identificadores
     let columnNames = Object.keys( columns ).sort( ( a, b ) => columns[ a ].order ?? 0 - columns[ b ].order ?? 0 ),
         captionTextStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
@@ -99,7 +100,7 @@ export const GameTable = function ( config = {} ) {
   }
 
   /// Formatação da tabela
-  formatTable: {
+  tableStyle: {
     // Identificadores
     let headingColumnCells = Object.values( headingColumns ),
         tableColumns = Object.values( bodyColumns ).map( ( columnCells, index ) => [ headingColumnCells[ index ], ...columnCells ] ),
@@ -145,6 +146,29 @@ export const GameTable = function ( config = {} ) {
 
     // Renderiza fileiras da tabela
     for( let row of bodyRows ) this.drawBodyRow( row );
+
+    // Se aplicável, renderiza bordas da tabela
+    if( this.styleData.borderCoverage == 'table' ) this.drawTableBorders();
+  }
+
+  /// Interatividade da tabela
+  tableInteraction: {
+    // Não executa bloco caso fileiras do corpo da tabela não sejam selecionáveis
+    if( !selectableRows ) break tableInteraction;
+
+    // Itera por fileiras do corpo da tabela
+    for( let row of bodyRows ) {
+      // Torna fileira interativa
+      row.buttonMode = row.interactive = true;
+
+      // Eventos
+
+      /// Para emitir som ao clicar em fileira alvo
+      row.addListener( 'click', playRowClickSound.bind( this, row ) );
+
+      /// Para alterar fileira selecionada para a alvo
+      row.addListener( 'click', this.changeSelectedRow.bind( this, row ) );
+    }
   }
 }
 
@@ -166,26 +190,49 @@ defineProperties: {
     /// Dados de estilo
     component.styleData = {};
 
+    /// Fileira selecionada
+    component.selectedRow = null;
+
+    /// Renderiza bordas da tabela
+    component.drawTableBorders = function () {
+      // Identificadores
+      var { borderCoverage, borderWidth, borderColor } = this.styleData;
+
+      // Limpa renderização atual
+      this.clear();
+
+      // Apenas renderiza novas bordas caso elas sejam aplicáveis à tabela
+      if( borderCoverage != 'table' ) return false;
+
+      // Renderização das bordas
+
+      /// Definição
+      this.lineStyle( borderWidth, borderColor, 1, 1 );
+
+      /// Renderização
+      this.drawRect( 0, 0, this.width, this.height );
+    }
+
     /// Renderiza a célula de título
     component.drawCaption = function () {
       // Identificadores
       var tableCaption = this.sections.heading.caption,
           captionText = tableCaption.bitmap,
-          { captionBackgroundColor, borderWidth, borderColor, cellPaddingX, cellPaddingY } = this.styleData;
+          { captionBackgroundColor, borderCoverage, borderWidth, borderColor, cellPaddingX, cellPaddingY } = this.styleData;
 
       // Limpa renderização atual
       tableCaption.clear();
 
       // Renderiza célula
 
-      /// Definição das bordas
-      tableCaption.lineStyle( borderWidth, borderColor, 1, 0 );
+      /// Definição das bordas, se aplicável
+      if( borderCoverage == 'cell' ) tableCaption.lineStyle( borderWidth, borderColor, 1, 0 );
 
       /// Cor de preenchimento
       tableCaption.beginFill( captionBackgroundColor );
 
-      /// Renderização
-      tableCaption.drawRect( 0, 0, Math.max( tableCaption.width + cellPaddingX, this.width ) - borderWidth, tableCaption.height + cellPaddingY );
+      /// Renderização do plano de fundo
+      tableCaption.drawRect( 0, 0, Math.max( tableCaption.width + cellPaddingX, this.sections.body.width ), tableCaption.height + cellPaddingY );
 
       /// Encerramento
       tableCaption.endFill();
@@ -198,25 +245,27 @@ defineProperties: {
     }
 
     /// Renderiza uma fileira do corpo
-    component.drawBodyRow = function ( targetRow, targetColor ) {
+    component.drawBodyRow = function ( targetRow ) {
       // Identificadores
       var { heading: tableHeading, body: tableBody } = this.sections,
           { rows: bodyRows } = tableBody,
-          targetCells = Object.values( targetRow.columns ?? {} );
-
-      // Se não definida, atribui valor padrão para cor da fileira
-      targetColor ??= bodyRows.indexOf( targetRow ) % 2 ? this.styleData.bodyEvenRowsColor : this.styleData.bodyOddRowsColor;
+          targetCells = Object.values( targetRow.columns ?? {} ),
+          targetColor = ( function () {
+            switch( bodyRows.indexOf( targetRow ) % 2 ) {
+              case 0:
+                return this.selectedRow == targetRow ? this.styleData.bodySelectedOddRowsColor : this.styleData.bodyOddRowsColor;
+              default:
+                return this.selectedRow == targetRow ? this.styleData.bodySelectedEvenRowsColor : this.styleData.bodyEvenRowsColor;
+            }
+          } ).call( this );
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( Object.values( tableBody.rows ).some( row => row == targetRow ) );
-        m.oAssert( Object.values( m.data.colors ).includes( targetColor ) );
-      }
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( tableBody.rows ).some( row => row == targetRow ) );
 
       // Limpa renderização atual
       targetRow.clear();
 
-      // Renderiza fileira
+      // Renderiza plano de fundo da fileira
 
       /// Cor de preenchimento
       targetRow.beginFill( targetColor );
@@ -242,38 +291,37 @@ defineProperties: {
       var { heading: tableHeading, body: tableBody } = this.sections,
           [ cellWidth, cellHeight ] = [ contentWidth + this.styleData.cellPaddingX, targetCell.height + this.styleData.cellPaddingY ],
           cellText = targetCell.bitmap,
-          { headingBackgroundColor, borderWidth, borderColor } = this.styleData;
+          { headingBackgroundColor, borderCoverage, borderWidth, borderColor } = this.styleData;
 
       // Validação
       if( m.app.isInDevelopment )
         m.oAssert( Object.values( tableHeading.columns ).concat( Object.values( tableBody.columns ).flat() ).some( cell => cell == targetCell ) );
 
+      // Zera espessura da borda, para caso célula não a renderize
+      if( borderCoverage != 'cell' ) borderWidth = 0;
+
       // Limpa renderização atual
       targetCell.clear();
 
-      // Define bordas da célula
-      borderConfig: {
-        // Cor das bordas
-        targetCell.beginFill( borderColor );
+      // Define medidas das células, e, se aplicável, suas bordas
 
-        // Borda esquerda
-        if( isFirst ) targetCell.drawRect( 0, 0, borderWidth, cellHeight );
+      /// Cor das bordas
+      if( borderCoverage == 'cell' ) targetCell.beginFill( borderColor );
 
-        // Borda direita
-        targetCell.drawRect( cellWidth - borderWidth, 0, borderWidth, cellHeight );
+      /// Delimitação esquerda
+      if( isFirst ) targetCell.drawRect( 0, 0, borderWidth, cellHeight );
 
-        // Borda inferior
-        targetCell.drawRect( 0, cellHeight - borderWidth, cellWidth, borderWidth );
+      /// Delimitação direita
+      targetCell.drawRect( cellWidth - borderWidth, 0, borderWidth, cellHeight );
 
-        // Encerra renderização
-        targetCell.endFill();
-      }
+      /// Delimitação inferior
+      targetCell.drawRect( 0, cellHeight - borderWidth, cellWidth, borderWidth );
 
-      // Renderiza corpo da célula
-      drawBody: {
-        // Caso célula alvo não seja uma de cabeçalho, não executa bloco
-        if( !Object.values( tableHeading.columns ).includes( targetCell ) ) break drawBody;
+      /// Encerramento da renderização das bordas
+      if( borderCoverage == 'cell' ) targetCell.endFill();
 
+      // Renderiza plano de fundo da célula, se ela for uma do cabeçalho
+      if( Object.values( tableHeading.columns ).includes( targetCell ) ) {
         // Identificadores
         let [ xStart, yStart ] = [ isFirst ? borderWidth : 0, 0 ],
             [ bodyWidth, bodyHeight ] = [ cellWidth - borderWidth * ( isFirst ? 2 : 1 ), cellHeight - borderWidth ];
@@ -298,6 +346,28 @@ defineProperties: {
 
       // Retorna célula
       return targetCell;
+    }
+
+    /// Altera fileira selecionada para a passada
+    component.changeSelectedRow = function ( targetRow ) {
+      // Identificadores
+      var currentSelectedRow = this.selectedRow,
+          rowsSet = [ targetRow ].concat( currentSelectedRow ?? [] );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.sections.body.rows.includes( targetRow ) );
+
+      // Não executa função se fileira alvo já for a selecionada
+      if( currentSelectedRow == targetRow ) return targetRow;
+
+      // Alteração da fileira selecionada
+      this.selectedRow = targetRow;
+
+      // Redefinição das cores das fileiras afetadas
+      for( let row of rowsSet ) this.drawBodyRow( row );
+
+      // Retorna fileira selecionada
+      return targetRow;
     }
 
     // Atribuição de propriedades de 'sections'
@@ -330,16 +400,19 @@ defineProperties: {
     // Atribuição de propriedades de 'styleData'
     let styleData = component.styleData;
 
+    /// Cobertura das bordas
+    styleData.borderCoverage = 'table';
+
     /// Espessura da borda
     styleData.borderWidth = 1;
 
     /// Cor da borda
-    styleData.borderColor = m.data.colors.semiwhite1;
+    styleData.borderColor = m.data.colors.white;
 
     /// Preenchimento horizontal de células
     styleData.cellPaddingX = 12;
 
-    /// Preenchimento horizontal de células
+    /// Preenchimento vertical de células
     styleData.cellPaddingY = 8;
 
     /// Cor do plano de fundo de células de título
@@ -349,15 +422,32 @@ defineProperties: {
     styleData.headingBackgroundColor = m.data.colors.semiblack2;
 
     /// Cor do plano de fundo de fileiras ímpares do corpo
-    styleData.bodyOddRowsColor = m.data.colors.semiblack3;
+    styleData.bodyOddRowsColor = m.data.colors.semiwhite3;
 
     /// Cor do plano de fundo de fileiras pares do corpo
-    styleData.bodyEvenRowsColor = m.data.colors.semiblack4;
+    styleData.bodyEvenRowsColor = m.data.colors.gray;
+
+    /// Cor do plano de fundo de fileiras ímpares selecionadas
+    styleData.bodySelectedOddRowsColor = m.data.colors.semiwhite1;
+
+    /// Cor do plano de fundo de fileiras pares selecionadas
+    styleData.bodySelectedEvenRowsColor = m.data.colors.semiwhite1;
   }
 }
 
 /// Propriedades do protótipo
-GameTable.prototype = Object.create( PIXI.Container.prototype, {
+GameTable.prototype = Object.create( PIXI.Graphics.prototype, {
   // Construtor
   constructor: { value: GameTable }
 } );
+
+// Funções
+
+/// Emite som ao clicar em fileira
+function playRowClickSound( targetRow ) {
+  // Validação
+  if( m.app.isInDevelopment ) m.oAssert( this.sections.body.rows.includes( targetRow ) );
+
+  // Emite som em função de se fileira alvo já está selecionada ou não
+  return m.assets.audios.soundEffects[ this.selectedRow == targetRow ? 'click-deny' : 'click-next' ].play();
+}

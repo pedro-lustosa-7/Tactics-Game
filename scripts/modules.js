@@ -36,8 +36,8 @@ export { GameScreen } from './modules/user-interface/screens/game-screen.js';
 export { LoadingScreen } from './modules/user-interface/screens/loading-screens/loading-screen.js';
 export { OpeningScreen } from './modules/user-interface/screens/opening-screens/opening-screen.js';
 export { BoardScreen } from './modules/user-interface/screens/board-screens/board-screen.js';
-export { DeckBuildingScreen } from './modules/user-interface/screens/deck-building-screens/deck-building-screen.js';
 export { DeckViewingScreen } from './modules/user-interface/screens/deck-viewing-screens/deck-viewing-screen.js';
+export { DeckBuildingScreen } from './modules/user-interface/screens/deck-building-screens/deck-building-screen.js';
 
 //// Modais
 export { GameModal } from './modules/user-interface/modals/game-modal.js';

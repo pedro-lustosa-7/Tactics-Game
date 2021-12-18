@@ -216,20 +216,9 @@ defineProperties: {
 
     /// Formata baralho
     deck.format = function () {
-      // Ordena cartas
-      arrange();
-
-      // Segmenta cartas
-      segment();
-
-      // Retorna baralho
-      return this;
-
-      // Funções
-
-      /// Ordena posição de cartas no baralho
-      function arrange() {
-        deck.cards.sort( function ( a, b ) {
+      // Ordena posição de cartas no baralho
+      arrangeCards: {
+        this.cards.sort( function ( a, b ) {
           // Identificadores
           var cardValues = [];
 
@@ -291,10 +280,10 @@ defineProperties: {
         } );
       }
 
-      /// Define arranjos de cartas do baralho segundo seu tipo primitivo
-      function segment() {
+      // Define arranjos de cartas do baralho segundo seu tipo primitivo
+      segmentCards: {
         // Identificadores
-        var cards = deck.cards;
+        var cards = this.cards;
 
         // Definição dos entes
         cards.beings = cards.filter( card => card instanceof m.Being );
@@ -316,6 +305,9 @@ defineProperties: {
         // Definição das magias
         cards.magics = cards.assets.filter( card => card instanceof m.Magic );
       }
+
+      // Retorna baralho
+      return this;
     }
 
     /// Valida conjunto de baralhos

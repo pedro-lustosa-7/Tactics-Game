@@ -19,6 +19,7 @@ Object.defineProperties( Object, {
           // Realiza recursão por propriedades do remetente
           Object.oAssignByCopy( child[ property ], parent[ property ] );
         }
+
         // Para caso propriedade alvo seja um arranjo
         else if( Array.isArray( parent[ property ] ) ) {
           // Atribui ao objeto destinatário uma cópia do arranjo
@@ -27,12 +28,16 @@ Object.defineProperties( Object, {
           // Realiza recursão por propriedades do remetente
           Object.oAssignByCopy( child[ property ], parent[ property ] );
         }
+
         // Para os demais casos
         else {
           // Atribuição normal de propriedades entre destinatário e remetente
           child[ property ] = parent[ property ];
         }
       }
+
+      // Retorna objeto alvo
+      return child;
     }
   }
 } );

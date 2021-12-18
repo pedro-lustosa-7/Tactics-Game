@@ -25,7 +25,7 @@ export const GameModal = function ( config = {} ) {
 
   /// Atribuição do texto de bitmap
   this.content.bitmap = new PIXI.BitmapText(
-    modalText, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, maxWidth: modalWidth - modalMargin * 2 }
+    modalText, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, align: 'center', maxWidth: modalWidth - modalMargin * 2 }
   );
 
   /// Inserção na modal de seu conteúdo

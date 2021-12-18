@@ -57,25 +57,26 @@ defineProperties: {
         },
         matches: {
           displayName: 'Partidas',
-          content: ( deck ) => deck.matches.total.toString()
+          content: ( deck ) => deck.matches.total > 9999 ? '> 9999' : deck.matches.total.toString()
         },
         wins: {
           displayName: 'Vitórias',
-          content: ( deck ) => deck.matches.wins.toString()
+          content: ( deck ) => deck.matches.wins > 9999 ? '> 9999' : deck.matches.wins.toString()
         },
         draws: {
           displayName: 'Empates',
-          content: ( deck ) => deck.matches.draws.toString()
+          content: ( deck ) => deck.matches.draws > 9999 ? '> 9999' : deck.matches.draws.toString()
         },
         losses: {
           displayName: 'Derrotas',
-          content: ( deck ) => deck.matches.losses.toString()
+          content: ( deck ) => deck.matches.losses > 9999 ? '> 9999' : deck.matches.losses.toString()
         },
         unfinished: {
           displayName: 'Desconexões',
-          content: ( deck ) => deck.matches.unfinished.toString()
+          content: ( deck ) => deck.matches.unfinished > 9999 ? '> 9999' : deck.matches.unfinished.toString()
         }
       },
+      selectableRows: true,
       orderColumn: true
     } );
 
@@ -85,33 +86,7 @@ defineProperties: {
     // Atribuição de propriedades de 'decksTable'
     let decksTable = deckViewingScreen.decksTable;
 
-    /// Fileira selecionada
-    decksTable.selectedRow = null;
-
-    /// Altera fileira selecionada para a passada
-    decksTable.changeSelectedRow = function ( targetRow ) {
-      // Identificadores
-      var currentSelectedRow = this.selectedRow;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.sections.body.rows.includes( targetRow ) );
-
-      // Não executa função se fileira alvo já for a selecionada
-      if( currentSelectedRow == targetRow ) return targetRow;
-
-      // Redefinição da cor da fileira atualmente selecionada para a original, se aplicável
-      if( currentSelectedRow ) this.drawBodyRow( currentSelectedRow );
-
-      // Alteração da fileira selecionada
-      this.selectedRow = targetRow;
-
-      // Ajuste da cor da nova fileira selecionada
-      this.drawBodyRow( targetRow, m.data.colors.lightBlue );
-
-      // Retorna fileira selecionada
-      return targetRow;
-    }
-
+    /// Exibe nas molduras conteúdo inicial atinente ao baralho da fileira alvo
     decksTable.showRowDeckContent = function ( targetRow ) {
       // Identificadores
       var targetDeck = targetRow.source,
@@ -194,19 +169,13 @@ function setupScreenEntering() {
 
     // Itera por fileiras do corpo da tabela
     for( let row of bodyRows ) {
-      // Torna fileira interativa
-      row.buttonMode = row.interactive = true;
-
       // Eventos
-
-      /// Para emitir som ao clicar em fileira alvo
-      row.addListener( 'click', playRowClickSound.bind( this, row ) );
-
-      /// Para alterar fileira selecionada para a alvo
-      row.addListener( 'click', decksTable.changeSelectedRow.bind( decksTable, row ) );
 
       /// Para exibir nas molduras conteúdo inicial atinente ao baralho da fileira alvo
       row.addListener( 'click', decksTable.showRowDeckContent.bind( decksTable, row ) );
+
+      /// Para editar o baralho da fileira alvo
+      row.addListener( 'dblclick', () => m.GameScreen.change( new m.DeckBuildingScreen( { mainDeck: row.source } ) ) );
     }
 
     // Inseri tabela de baralhos na tela
@@ -227,16 +196,4 @@ function setupScreenLeaving() {
   // Remove variáveis globais, se em ambiente de desenvolvimento
   if( m.app.isInDevelopment )
     for( let key of [ 'decksTable', 'infoContainer' ] ) window[ key ] = null;
-}
-
-/// Emite som ao clicar em fileira
-function playRowClickSound( targetRow ) {
-  // Identificadores
-  var { decksTable } = this;
-
-  // Validação
-  if( m.app.isInDevelopment ) m.oAssert( decksTable.sections.body.rows.includes( targetRow ) );
-
-  // Emite som em função de se fileira alvo já está selecionada ou não
-  return m.assets.audios.soundEffects[ decksTable.selectedRow == targetRow ? 'click-deny' : 'click-next' ].play();
 }

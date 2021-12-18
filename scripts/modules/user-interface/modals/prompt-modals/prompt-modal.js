@@ -43,6 +43,9 @@ export const PromptModal = function ( config = {} ) {
     // Executa configurações passadas para o campo de texto, se aplicável
     if( inputConfig ) inputConfig( this, textInput );
 
+    // Caso campo de texto esteja válido, altera cor do botão de submissão
+    if( textInput.isValid ) submitButton.draw( m.data.colors.darkBlue );
+
     // Evento para alternar cor do botão de submissão segundo validade do campo de texto
     textInput.addListener( 'input', () => submitButton.draw( textInput.isValid ? m.data.colors.darkBlue : m.data.colors.darkFadedBlue ) );
   }

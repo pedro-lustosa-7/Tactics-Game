@@ -156,7 +156,7 @@ defineProperties: {
     newScreen.enter();
 
     // Caso ambiente seja o de desenvolvimento, salva tela atual em um identificador global
-    if( m.app.isInDevelopment ) window.gameScreen = m.GameScreen.current;
+    if( m.app.isInDevelopment ) window.gameScreen = this.current;
 
     // Retorna nova tela
     return newScreen;

@@ -40,6 +40,8 @@ defineProperties: {
     semiwhite1: 0xe6e6e6, // hsl( 0deg, 0%, 90% )
     // Semibranco 2
     semiwhite2: 0xcccccc, // hsl( 0deg, 0%, 80% )
+    // Semibranco 3
+    semiwhite3: 0xb2b2b2, // hsl( 0deg, 0%, 70% )
     // Vermelho
     red: 0xff0000, // hsl( 0deg, 100%, 50% )
     // Vermelho claro
@@ -64,8 +66,6 @@ defineProperties: {
     darkFadedGreen: 0x364936, // hsl( 120deg, 15%, 25% )
     // Azul
     blue: 0x0000ff, // hsl( 240deg, 100%, 50% )
-    // Azul claro
-    lightBlue: 0x4da6ff, // hsl( 210deg, 100%, 65% )
     // Azul escuro
     darkBlue: 0x000099, // hsl( 240deg, 100%, 30% )
     // Azul escuro desbotado
@@ -92,8 +92,6 @@ defineProperties: {
       }
     }
   } );
-
-
 
   // Cartas do jogo
   data.cards = {
