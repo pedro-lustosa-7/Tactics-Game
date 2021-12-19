@@ -340,11 +340,23 @@ defineProperties: {
         gameModal = null;
       }
 
-      // Caso novo conjunto de baralhos seja um editado, remove o orginal, e adiciona o novo em seu lugar
-      if( deckBuildingScreen.isToEdit ) m.GameUser.current.decks.splice( m.GameUser.current.decks.indexOf( this.base ), 1, this.main )
+      // Para caso conjunto de baralhos seja um novo
+      if( !deckBuildingScreen.isToEdit ) {
+        // Salva conjunto de baralhos no arranjo de baralhos do usuário atual
+        m.GameUser.current.decks.unshift( this.main );
 
-      // Do contrário, salva conjunto de baralhos no arranjo de baralhos do usuário atual
-      else m.GameUser.current.decks.unshift( this.main );
+        // Atualiza datas de criação e modificação do baralho
+        this.main.modifiedDate = this.main.createdDate = new Date().toISOString();
+      }
+
+      // Do contrário
+      else {
+        // Remove conjunto orginal, e adiciona a versão editada em seu lugar
+        m.GameUser.current.decks.splice( m.GameUser.current.decks.indexOf( this.base ), 1, this.main );
+
+        // Atualiza data de modificação do baralho
+        this.main.modifiedDate = new Date().toISOString();
+      }
 
       // Emite aviso informando que conjunto de baralhos foi salvo
       return new m.AlertModal( {
@@ -1135,11 +1147,7 @@ function setupScreenEntering() {
 /// Configura saída da tela
 function setupScreenLeaving() {
   // Identificadores
-  var navigation = this.cardLists.navigation,
-      canvasModal = m.app.pixi.stage.children.find( child => child instanceof m.GameModal );
-
-  // Remove modal do canvas, se existente
-  canvasModal?.remove();
+  var navigation = this.cardLists.navigation;
 
   // Remove eventos 'keydown'
   for( let eventHandler of [
@@ -1385,49 +1393,50 @@ function buildCommanderCaption( targetFrame ) {
 function buildBackButton( targetFrame, action, positionX = 'middle' ) {
   // Identificadores
   var frameContainer = targetFrame.content.container,
-      button = frameContainer.backButton = frameContainer.addChild( new PIXI.Graphics() );
+      backButton = frameContainer.backButton = frameContainer.addChild( new PIXI.Graphics() ),
+      buttonsData = m.data.sizes.buttons;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ 'middle', 'edge' ].includes( positionX ) );
 
   // Geração do texto
-  button.bitmap = button.addChild( new PIXI.BitmapText(
-    'Voltar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 }
+  backButton.bitmap = backButton.addChild( new PIXI.BitmapText(
+    'Voltar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
   ) );
 
   // Renderização do botão
 
   /// Preenchimento
-  button.beginFill( m.data.colors.darkRed );
+  backButton.beginFill( m.data.colors.darkRed );
 
   /// Confecção
-  button.drawRoundedRect( 0, 0, button.width + 60, button.height + 4, 10 );
+  backButton.drawRoundedRect( 0, 0, backButton.width + buttonsData.paddingX, backButton.height + buttonsData.paddingY, buttonsData.roundedCorners );
 
   /// Finalização
-  button.endFill();
+  backButton.endFill();
 
   // Posicionamento do texto
-  button.bitmap.position.set( button.width * .5 - button.bitmap.width * .5, button.height * .5 - button.bitmap.height * .5 );
+  backButton.bitmap.position.set( backButton.width * .5 - backButton.bitmap.width * .5, backButton.height * .5 - backButton.bitmap.height * .5 );
 
   // Posicionamento do botão
-  button.position.set(
-    positionX == 'middle' ? targetFrame.width * .5 - button.width * .5 : targetFrame.width - button.width - targetFrame.width * .015,
-    targetFrame.height - button.height - 9
+  backButton.position.set(
+    positionX == 'middle' ? targetFrame.width * .5 - backButton.width * .5 : targetFrame.width - backButton.width - targetFrame.width * .015,
+    targetFrame.height - backButton.height - 9
   );
 
   // Interatividade
-  button.buttonMode = button.interactive = true;
+  backButton.buttonMode = backButton.interactive = true;
 
   // Eventos
 
   /// Emissão do som de retroceder
-  button.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+  backButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
 
   /// Execução da ação passada
-  button.addListener( 'click', action );
+  backButton.addListener( 'click', action );
 
   // Retorna botão
-  return button;
+  return backButton;
 }
 
 /// Monta botão de salvar
@@ -1435,10 +1444,11 @@ function buildSaveButton( targetFrame ) {
   // Identificadores
   var frameContainer = targetFrame.content.container,
       validationSection = frameContainer.components.validation.sections,
-      button = frameContainer.saveButton = frameContainer.addChild( new PIXI.Graphics() );
+      saveButton = frameContainer.saveButton = frameContainer.addChild( new PIXI.Graphics() ),
+      buttonsData = m.data.sizes.buttons;
 
   // Método para configuração do botão
-  button.config = function () {
+  saveButton.config = function () {
     // Renderização
 
     /// Limpa renderização atual
@@ -1448,7 +1458,7 @@ function buildSaveButton( targetFrame ) {
     this.beginFill( validationSection.body.isValidDeck ? m.data.colors.darkGreen : m.data.colors.darkFadedGreen );
 
     /// Confecção
-    this.drawRoundedRect( 0, 0, this.width + 60, this.height + 4, 10 );
+    this.drawRoundedRect( 0, 0, this.width + buttonsData.paddingX, this.height + buttonsData.paddingY, buttonsData.roundedCorners );
 
     /// Finalização
     this.endFill();
@@ -1463,37 +1473,37 @@ function buildSaveButton( targetFrame ) {
   }
 
   // Geração do texto
-  button.bitmap = button.addChild( new PIXI.BitmapText(
-    'Salvar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 }
+  saveButton.bitmap = saveButton.addChild( new PIXI.BitmapText(
+    'Salvar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
   ) );
 
   // Configuração do botão
-  button.config();
+  saveButton.config();
 
   // Posicionamento do texto do botão
-  button.bitmap.position.set( button.width * .5 - button.bitmap.width * .5, button.height * .5 - button.bitmap.height * .5 );
+  saveButton.bitmap.position.set( saveButton.width * .5 - saveButton.bitmap.width * .5, saveButton.height * .5 - saveButton.bitmap.height * .5 );
 
   // Posicionamento do botão
-  button.position.set( targetFrame.width * .015, targetFrame.height - button.height - 9 );
+  saveButton.position.set( targetFrame.width * .015, targetFrame.height - saveButton.height - 9 );
 
   // Interatividade
-  button.buttonMode = button.interactive = true;
+  saveButton.buttonMode = saveButton.interactive = true;
 
   // Eventos
 
   /// Para exibição de texto suspenso do ícone
-  button.addListener( 'mouseover', m.app.showHoverText );
+  saveButton.addListener( 'mouseover', m.app.showHoverText );
 
   /// Emite som de interação, a depender de se baralho está válido ou não
-  button.addListener( 'click', () =>
+  saveButton.addListener( 'click', () =>
     validationSection.body.isValidDeck ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play()
   );
 
   /// Para adição do conjunto de baralhos da tela aos do usuário atual
-  button.addListener( 'click', this.decks.saveDecksSet.bind( this.decks ) );
+  saveButton.addListener( 'click', this.decks.saveDecksSet.bind( this.decks ) );
 
   // Retorna botão
-  return button;
+  return saveButton;
 }
 
 /// Emite som ao clicar em uma seção do menu

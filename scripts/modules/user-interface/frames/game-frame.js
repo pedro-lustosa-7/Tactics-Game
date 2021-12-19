@@ -1604,7 +1604,7 @@ defineProperties: {
               fontName: m.assets.fonts.sourceSansPro.default.name,
               fontSize: isFieldFrame ? -15 : -16
             },
-            artistText = new PIXI.BitmapText( `Imagem feita por ${ m.data.getImageArtist( sourceCard.content.image ) }`, textStyle );
+            artistText = new PIXI.BitmapText( `Imagem feita por ${ m.data.creators.getImageArtist( sourceCard.content.image ) }`, textStyle );
 
         // Inserção do texto sobre artista da imagem
         artistContainer.addChild( artistText );

@@ -28,14 +28,8 @@ export const GameScreen = function ( config = {} ) {
   /// Filtros
   this.filters = [];
 
-  /// Para caso tela tenha uma música
-  if( this.soundTrack ) {
-    // Se necessário, recarrega música, de modo a evitar gargalo em seu 'readyState', observado no Firefox
-    if( this.soundTrack.readyState < 3 ) this.soundTrack.load();
-
-    // Evento para repetição programada da música
-    this.soundTrack.addEventListener( 'ended', this.scheduleSoundtrackPlaying );
-  }
+  /// Se necessário, recarrega eventual música da tela, de modo a evitar gargalo em seu 'readyState', observado no Firefox
+  if( this.soundTrack?.readyState < 3 ) this.soundTrack.load();
 }
 
 /// Propriedades do construtor
@@ -68,77 +62,65 @@ defineProperties: {
       if( GameScreen.current ) return false;
 
       // Sinaliza início da entrada da tela
-      m.events.screenChangeStart.enter.emit( gameScreen );
+      m.events.screenChangeStart.enter.emit( this );
 
       // Exibe tela
-      m.app.pixi.stage.addChild( gameScreen );
+      m.app.pixi.stage.addChild( this );
 
       // Define tela como a atual
-      GameScreen.current = gameScreen;
+      GameScreen.current = this;
 
       // Executa música da tela
-      gameScreen.playSoundtrack();
+      this.playSoundtrack();
 
       // Sinaliza fim da entrada da tela
-      m.events.screenChangeEnd.enter.emit( gameScreen );
+      m.events.screenChangeEnd.enter.emit( this );
     }
 
     /// Transita para fora da tela
     gameScreen.leave = function () {
       // Não executa função se tela não for a atual
-      if( GameScreen.current != gameScreen ) return false;
+      if( GameScreen.current != this ) return false;
 
       // Sinaliza início da saída da tela
-      m.events.screenChangeStart.leave.emit( gameScreen );
+      m.events.screenChangeStart.leave.emit( this );
 
-      // Remove evento para repetição programada da música da tela
-      this.soundTrack?.removeEventListener( 'ended', this.scheduleSoundtrackPlaying );
+      // Remove modal no canvas, se existente
+      m.app.pixi.stage.children.find( child => child instanceof m.GameModal )?.remove();
 
       // Encerra música da tela, se aplicável
-      if( gameScreen.soundTrack ) gameScreen.soundTrack.currentTime = gameScreen.soundTrack.duration - .01;
+      if( this.soundTrack ) this.soundTrack.currentTime = this.soundTrack.duration - .01;
 
       // Remove tela
-      m.app.pixi.stage.removeChild( gameScreen );
+      m.app.pixi.stage.removeChild( this );
 
       // Remove condição de tela atual
       GameScreen.current = null;
 
       // Sinaliza fim da saída da tela
-      m.events.screenChangeEnd.leave.emit( gameScreen );
+      m.events.screenChangeEnd.leave.emit( this );
 
       // Destrói tela
-      gameScreen.destroy( { children: true } );
-
-      // Nulifica tela
-      gameScreen = null;
+      this.destroy( { children: true } );
     }
 
     /// Toca música da tela
     gameScreen.playSoundtrack = function () {
       // Não executa função se tela alvo não for a atual ou não tiver uma música lhe vinculada
-      if( GameScreen.current != gameScreen || !gameScreen.soundTrack ) return false;
+      if( GameScreen.current != this || !this.soundTrack ) return false;
 
       // Caso navegador estime que música possa ser tocada sem interrupções, inicia-a
-      if( gameScreen.soundTrack.readyState >= 4 ) gameScreen.soundTrack.play()
+      if( this.soundTrack.readyState >= 4 ) this.soundTrack.play()
 
       // Do contrário, torna a executar esta função em um momento posterior
-      else gameScreen.scheduleSoundtrackPlaying( 1000 );
-    }
-
-    /// Após certo período, toca música da tela
-    gameScreen.scheduleSoundtrackPlaying = function ( time = 60000 ) {
-      // Programa repetição da música
-      setTimeout( gameScreen.playSoundtrack, time );
+      else setTimeout( this.playSoundtrack.bind( this ), 1000 );
     }
   }
 
   // Transita para a tela inicial
   GameScreen.begin = function () {
-    // Define tela inicial
-    var firstScreen = new m.LoadingScreen();
-
-    // Entra em tela inicial
-    return firstScreen.enter();
+    // Define e entra em tela inicial
+    return new m.LoadingScreen().enter();
   }
 
   // Transita para uma nova tela

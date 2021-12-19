@@ -8,7 +8,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":64,"h":64},
 	"sourceSize": {"w":64,"h":64}
 },
-"opening-background":
+"dummy-background":
 {
 	"frame": {"x":0,"y":900,"w":1920,"h":1080},
 	"rotated": false,

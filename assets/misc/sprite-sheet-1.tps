@@ -181,7 +181,7 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
-            <key type="filename">../images/source/backgrounds/opening-background.jpg</key>
+            <key type="filename">../images/source/backgrounds/dummy-background.jpg</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -230,7 +230,7 @@
         </map>
         <key>fileList</key>
         <array>
-            <filename>../images/source/backgrounds/opening-background.jpg</filename>
+            <filename>../images/source/backgrounds/dummy-background.jpg</filename>
             <filename>../images/source/icons/misc/arrow.png</filename>
             <filename>../images/source/backgrounds/the-field.jpg</filename>
             <filename>../images/source/backgrounds/the-pool.jpg</filename>

@@ -9,7 +9,7 @@ export const PromptModal = function ( config = {} ) {
   PromptModal.init( this );
 
   // Identificadores
-  var { action, inputConfig, margin: modalMargin = 12 } = config,
+  var { action, removeAfterAction, inputConfig, margin: modalMargin = 12 } = config,
       { textInput, submitButton } = this.content.inputsSet;
 
   // Validação
@@ -55,11 +55,16 @@ export const PromptModal = function ( config = {} ) {
     // Posicionamento horizontal
     submitButton.x = this.width - submitButton.width - modalMargin;
 
-    // Evento para emitir som de clique segundo validade do campo de texto
+    // Eventos
+
+    /// Emissão do som do botão, segundo validade do campo de texto
     submitButton.addListener( 'click', () => m.assets.audios.soundEffects[ textInput.isValid ? 'click-next' : 'click-deny' ].play() );
 
-    // Ação do botão
+    /// Ação do botão
     submitButton.addListener( 'click', action );
+
+    /// Para caso modal deva ser removida após a ação passada
+    if( removeAfterAction ) submitButton.addListener( 'click', this.remove.bind( this ) );
   }
 }
 

@@ -18,6 +18,21 @@ defineProperties: {
     artists: []
   };
 
+  // Métodos de 'data.creators'
+  Object.defineProperties( data.creators, {
+    // Retorna nome do artista de uma imagem
+    getImageArtist: {
+      value: function( imageName, imageType = 'illustrations' ) {
+        // Caso artista alvo tenha feito imagem passada, retorna seu nome
+        for( let artist of this.artists )
+          if( artist[ imageType ].includes( imageName ) ) return artist.name;
+
+        // Retorna ausência de um nome de artista
+        return '';
+      }
+    }
+  } );
+
   // Cores usadas pelos objetos gráficos do jogo
   data.colors = {
     // Preto
@@ -54,6 +69,8 @@ defineProperties: {
     darkWineRed: 0x790606, // hsl( 0deg, 90%, 25% )
     // Bege
     beige: 0xd9bf8c, // hsl( 40deg, 50%, 70% )
+    // Bege desbotado
+    fadedBeige: 0xcdbb98, // hsl( 40deg, 35%, 70% )
     // Amarelo
     yellow: 0xffff00, // hsl( 60deg, 100%, 50% )
     // Verde
@@ -93,6 +110,21 @@ defineProperties: {
     }
   } );
 
+  // Medidas usadas por componentes do jogo
+  data.sizes = {
+    // Botões
+    buttons: {
+      // Preenchimento horizontal
+      paddingX: 60,
+      // Preenchimento vertical
+      paddingY: 4,
+      // Arredondamento dos cantos
+      roundedCorners: 10,
+      // Tamanho da fonte
+      fontSize: -19
+    }
+  };
+
   // Cartas do jogo
   data.cards = {
     commanders: [],
@@ -100,22 +132,4 @@ defineProperties: {
     equipments: [],
     magics: []
   };
-
-  // Retorna nome do artista de uma imagem
-  data.getImageArtist = function ( imageName, imageType = 'illustrations' ) {
-    // Identificadores
-    var [ imageArtist, artistNames ] = [ '', Object.keys( this.creators.artists ) ];
-
-    // Itera por nome de artistas
-    for( let name of artistNames ) {
-      // Captura artista de 'imageName'
-      if( this.creators.artists[ name ][ imageType ].includes( imageName ) ) {
-        imageArtist = name;
-        break;
-      }
-    }
-
-    // Retorna nome do artista
-    return imageArtist;
-  }
 }

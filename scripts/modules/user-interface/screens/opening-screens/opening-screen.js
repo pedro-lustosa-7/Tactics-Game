@@ -35,7 +35,7 @@ defineProperties: {
     openingScreen.name = 'opening-screen';
 
     /// Plano de fundo
-    openingScreen.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'opening-background' ] );
+    openingScreen.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'dummy-background' ] );
 
     /// Música
     openingScreen.soundTrack = m.assets.audios.soundTracks[ 'the-sea-captain-and-the-mermaid' ];

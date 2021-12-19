@@ -128,7 +128,7 @@ export const GameTable = function ( config = {} ) {
     }
 
     // Renderiza título da tabela
-    this.drawCaption();
+    tableHeading.drawCaption();
 
     // Posiciona verticalmente células
 
@@ -141,14 +141,7 @@ export const GameTable = function ( config = {} ) {
     tableBody.y = tableHeading.y + tableHeading.height;
 
     //// Fileiras
-    for( let i = 0, previousRow; i < bodyRows.length; i++, previousRow = bodyRows[ i - 1 ] )
-      bodyRows[ i ].y = previousRow ? previousRow.y + previousRow.height : 0;
-
-    // Renderiza fileiras da tabela
-    for( let row of bodyRows ) this.drawBodyRow( row );
-
-    // Se aplicável, renderiza bordas da tabela
-    if( this.styleData.borderCoverage == 'table' ) this.drawTableBorders();
+    tableBody.fitRows();
   }
 
   /// Interatividade da tabela
@@ -164,10 +157,10 @@ export const GameTable = function ( config = {} ) {
       // Eventos
 
       /// Para emitir som ao clicar em fileira alvo
-      row.addListener( 'click', playRowClickSound.bind( this, row ) );
+      row.addListener( 'click', playRowClickSound.bind( tableBody, row ) );
 
       /// Para alterar fileira selecionada para a alvo
-      row.addListener( 'click', this.changeSelectedRow.bind( this, row ) );
+      row.addListener( 'click', tableBody.changeSelectedRow.bind( tableBody, row ) );
     }
   }
 }
@@ -190,11 +183,8 @@ defineProperties: {
     /// Dados de estilo
     component.styleData = {};
 
-    /// Fileira selecionada
-    component.selectedRow = null;
-
     /// Renderiza bordas da tabela
-    component.drawTableBorders = function () {
+    component.drawBorders = function () {
       // Identificadores
       var { borderCoverage, borderWidth, borderColor } = this.styleData;
 
@@ -211,78 +201,6 @@ defineProperties: {
 
       /// Renderização
       this.drawRect( 0, 0, this.width, this.height );
-    }
-
-    /// Renderiza a célula de título
-    component.drawCaption = function () {
-      // Identificadores
-      var tableCaption = this.sections.heading.caption,
-          captionText = tableCaption.bitmap,
-          { captionBackgroundColor, borderCoverage, borderWidth, borderColor, cellPaddingX, cellPaddingY } = this.styleData;
-
-      // Limpa renderização atual
-      tableCaption.clear();
-
-      // Renderiza célula
-
-      /// Definição das bordas, se aplicável
-      if( borderCoverage == 'cell' ) tableCaption.lineStyle( borderWidth, borderColor, 1, 0 );
-
-      /// Cor de preenchimento
-      tableCaption.beginFill( captionBackgroundColor );
-
-      /// Renderização do plano de fundo
-      tableCaption.drawRect( 0, 0, Math.max( tableCaption.width + cellPaddingX, this.sections.body.width ), tableCaption.height + cellPaddingY );
-
-      /// Encerramento
-      tableCaption.endFill();
-
-      // Posiciona texto do título
-      captionText.position.set( tableCaption.width * .5 - captionText.width * .5, tableCaption.height * .5 - captionText.height * .5 );
-
-      // Atribui cor contrastiva ao texto do título
-      captionText.tint = m.data.colors.contrastWith( captionBackgroundColor );
-    }
-
-    /// Renderiza uma fileira do corpo
-    component.drawBodyRow = function ( targetRow ) {
-      // Identificadores
-      var { heading: tableHeading, body: tableBody } = this.sections,
-          { rows: bodyRows } = tableBody,
-          targetCells = Object.values( targetRow.columns ?? {} ),
-          targetColor = ( function () {
-            switch( bodyRows.indexOf( targetRow ) % 2 ) {
-              case 0:
-                return this.selectedRow == targetRow ? this.styleData.bodySelectedOddRowsColor : this.styleData.bodyOddRowsColor;
-              default:
-                return this.selectedRow == targetRow ? this.styleData.bodySelectedEvenRowsColor : this.styleData.bodyEvenRowsColor;
-            }
-          } ).call( this );
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( Object.values( tableBody.rows ).some( row => row == targetRow ) );
-
-      // Limpa renderização atual
-      targetRow.clear();
-
-      // Renderiza plano de fundo da fileira
-
-      /// Cor de preenchimento
-      targetRow.beginFill( targetColor );
-
-      /// Renderização
-      targetRow.drawRect( 0, 0, targetRow.width, targetRow.height );
-
-      /// Encerramento
-      targetRow.endFill();
-
-      // Atribui cor a textos da fileira
-
-      /// Definição da cor
-      let textColor = m.data.colors.contrastWith( targetColor );
-
-      /// Atribuição da cor
-      for( let cell of targetCells ) cell.bitmap.tint = textColor;
     }
 
     /// Renderiza uma célula
@@ -348,28 +266,6 @@ defineProperties: {
       return targetCell;
     }
 
-    /// Altera fileira selecionada para a passada
-    component.changeSelectedRow = function ( targetRow ) {
-      // Identificadores
-      var currentSelectedRow = this.selectedRow,
-          rowsSet = [ targetRow ].concat( currentSelectedRow ?? [] );
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.sections.body.rows.includes( targetRow ) );
-
-      // Não executa função se fileira alvo já for a selecionada
-      if( currentSelectedRow == targetRow ) return targetRow;
-
-      // Alteração da fileira selecionada
-      this.selectedRow = targetRow;
-
-      // Redefinição das cores das fileiras afetadas
-      for( let row of rowsSet ) this.drawBodyRow( row );
-
-      // Retorna fileira selecionada
-      return targetRow;
-    }
-
     // Atribuição de propriedades de 'sections'
     let rootSections = component.sections;
 
@@ -388,6 +284,37 @@ defineProperties: {
     /// Colunas
     heading.columns = {};
 
+    /// Renderiza a célula do título
+    heading.drawCaption = function () {
+      // Identificadores
+      var tableCaption = this.caption,
+          captionText = tableCaption.bitmap,
+          { captionBackgroundColor, borderCoverage, borderWidth, borderColor, cellPaddingX, cellPaddingY } = component.styleData;
+
+      // Limpa renderização atual
+      tableCaption.clear();
+
+      // Renderiza célula
+
+      /// Definição das bordas, se aplicável
+      if( borderCoverage == 'cell' ) tableCaption.lineStyle( borderWidth, borderColor, 1, 0 );
+
+      /// Cor de preenchimento
+      tableCaption.beginFill( captionBackgroundColor );
+
+      /// Renderização do plano de fundo
+      tableCaption.drawRect( 0, 0, Math.max( tableCaption.width + cellPaddingX, component.sections.body.width ), tableCaption.height + cellPaddingY );
+
+      /// Encerramento
+      tableCaption.endFill();
+
+      // Posiciona texto do título
+      captionText.position.set( tableCaption.width * .5 - captionText.width * .5, tableCaption.height * .5 - captionText.height * .5 );
+
+      // Atribui cor contrastiva ao texto do título
+      captionText.tint = m.data.colors.contrastWith( captionBackgroundColor );
+    }
+
     // Atribuição de propriedades de 'sections.heading'
     let body = rootSections.body;
 
@@ -396,6 +323,112 @@ defineProperties: {
 
     /// Fileiras
     body.rows = [];
+
+    /// Fileira selecionada
+    body.selectedRow = null;
+
+    /// Remove uma fileira
+    body.removeRow = function ( targetRow ) {
+      // Identificadores
+      var targetRowIndex = this.rows.indexOf( targetRow );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetRowIndex != -1 );
+
+      // Caso fileira alvo seja a selecionada, desfaz essa relação
+      if( this.selectedRow == targetRow ) this.selectedRow = null;
+
+      // Remove fileira do objeto de colunas
+      Object.values( this.columns ).forEach( rows => rows.splice( targetRowIndex, 1 ) );
+
+      // Remove fileira do arranjo de fileiras
+      this.rows.splice( targetRowIndex, 1 );
+
+      // Remove fileira da tabela
+      this.removeChild( targetRow ).destroy( { children: true } );
+
+      // Adequa fileiras remanescentes
+      return this.fitRows();
+    }
+
+    /// Altera fileira selecionada para a passada
+    body.changeSelectedRow = function ( targetRow ) {
+      // Identificadores
+      var currentSelectedRow = this.selectedRow,
+          rowsSet = [ targetRow ].concat( currentSelectedRow ?? [] );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.rows.includes( targetRow ) );
+
+      // Não executa função se fileira alvo já for a selecionada
+      if( currentSelectedRow == targetRow ) return targetRow;
+
+      // Alteração da fileira selecionada
+      this.selectedRow = targetRow;
+
+      // Redefinição das cores das fileiras afetadas
+      for( let row of rowsSet ) this.drawRow( row );
+
+      // Retorna fileira selecionada
+      return targetRow;
+    }
+
+    /// Renderiza uma fileira
+    body.drawRow = function ( targetRow ) {
+      // Identificadores
+      var targetCells = Object.values( targetRow.columns ?? {} ),
+          targetColor = ( function () {
+            switch( this.rows.indexOf( targetRow ) % 2 ) {
+              case 0:
+                return this.selectedRow == targetRow ? component.styleData.bodySelectedOddRowsColor : component.styleData.bodyOddRowsColor;
+              default:
+                return this.selectedRow == targetRow ? component.styleData.bodySelectedEvenRowsColor : component.styleData.bodyEvenRowsColor;
+            }
+          } ).call( this );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( Object.values( this.rows ).some( row => row == targetRow ) );
+
+      // Limpa renderização atual
+      targetRow.clear();
+
+      // Renderiza plano de fundo da fileira
+
+      /// Cor de preenchimento
+      targetRow.beginFill( targetColor );
+
+      /// Renderização
+      targetRow.drawRect( 0, 0, targetRow.width, targetRow.height );
+
+      /// Encerramento
+      targetRow.endFill();
+
+      // Atribui cor a textos da fileira
+
+      /// Definição da cor
+      let textColor = m.data.colors.contrastWith( targetColor );
+
+      /// Atribuição da cor
+      for( let cell of targetCells ) cell.bitmap.tint = textColor;
+    }
+
+    /// Adequa o posicionamento das fileiras
+    body.fitRows = function () {
+      // Itera por fileiras do corpo
+      for( let i = 0, previousRow; i < this.rows.length; i++, previousRow = this.rows[ i - 1 ] ) {
+        // Atualiza posição vertical da fileira alvo
+        this.rows[ i ].y = previousRow ? previousRow.y + previousRow.height : 0;
+
+        // Renderiza plano de fundo da fileira
+        this.drawRow( this.rows[ i ] );
+
+        // Se aplicável, atualiza coluna de ordem
+        if( this.rows[ i ].columns.order ) this.rows[ i ].columns.order.bitmap.text = ( i + 1 ).toString();
+      }
+
+      // Se aplicável, atualiza bordas da tabela
+      if( component.styleData.borderCoverage == 'table' ) component.drawBorders();
+    }
 
     // Atribuição de propriedades de 'styleData'
     let styleData = component.styleData;
@@ -428,10 +461,10 @@ defineProperties: {
     styleData.bodyEvenRowsColor = m.data.colors.gray;
 
     /// Cor do plano de fundo de fileiras ímpares selecionadas
-    styleData.bodySelectedOddRowsColor = m.data.colors.semiwhite1;
+    styleData.bodySelectedOddRowsColor = m.data.colors.fadedBeige;
 
     /// Cor do plano de fundo de fileiras pares selecionadas
-    styleData.bodySelectedEvenRowsColor = m.data.colors.semiwhite1;
+    styleData.bodySelectedEvenRowsColor = m.data.colors.fadedBeige;
   }
 }
 
@@ -446,7 +479,7 @@ GameTable.prototype = Object.create( PIXI.Graphics.prototype, {
 /// Emite som ao clicar em fileira
 function playRowClickSound( targetRow ) {
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( this.sections.body.rows.includes( targetRow ) );
+  if( m.app.isInDevelopment ) m.oAssert( this.rows.includes( targetRow ) );
 
   // Emite som em função de se fileira alvo já está selecionada ou não
   return m.assets.audios.soundEffects[ this.selectedRow == targetRow ? 'click-deny' : 'click-next' ].play();

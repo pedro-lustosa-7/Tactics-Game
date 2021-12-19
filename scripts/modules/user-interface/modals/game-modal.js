@@ -153,7 +153,8 @@ defineProperties: {
     inputsSet.buildButton = function ( buttonText, buttonColor ) {
       // Identificadores
       var button = new PIXI.Graphics(),
-          textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
+          buttonsData = m.data.sizes.buttons,
+          textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize },
           buttonBitmap = button.bitmap = button.addChild( new PIXI.BitmapText( buttonText, textStyle ) );
 
       // Método para renderização o botão
@@ -167,7 +168,7 @@ defineProperties: {
         button.beginFill( color );
 
         /// Confecção
-        button.drawRoundedRect( 0, 0, button.width + 30, button.height + 4, 10 );
+        button.drawRoundedRect( 0, 0, button.width + 30, button.height + buttonsData.paddingY, buttonsData.roundedCorners );
 
         /// Finalização
         button.endFill();
