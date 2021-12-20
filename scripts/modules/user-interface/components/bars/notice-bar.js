@@ -27,9 +27,6 @@ defineProperties: {
 
     // Adiciona evento para programar ocultamento da barra de notificações
     noticeBar.addEventListener( 'animationend', noticeBar.scheduleHidingAnimation );
-
-    // Adiciona evento para limpar classes aplicáveis ao mostrar a barra de notificações
-    noticeBar.addEventListener( 'animationend', noticeBar.clearAllowedClasses );
   }
 
   // Mostra barra de notificações
@@ -40,14 +37,8 @@ defineProperties: {
       m.oAssert( classNames.every( className => noticeBar.allowedClasses.includes( className ) ) );
     }
 
-    // Encerra animação que possa estar em curso
-    noticeBar.classList.remove( 'fade-in' );
-
-    // Redefine opacidade da barra
-    noticeBar.style.opacity = '0';
-
-    // Redefine direção da próxima animação
-    noticeBar.style.animationDirection = 'normal';
+    // Redefine barra de notificações
+    noticeBar.reset();
 
     // Atribui à barra texto passado
     noticeBar.textTag.textContent = text;
@@ -63,21 +54,33 @@ defineProperties: {
   }
 
   // Oculta barra de notificações
-  noticeBar.hide = function () {
+  noticeBar.hide = function ( isToAnimate = false ) {
     // Não executa função caso barra já esteja oculta
     if( window.getComputedStyle( noticeBar ).opacity == 0 ) return false;
 
-    // Define direção da próxima animação
-    noticeBar.style.animationDirection = 'reverse';
+    // Para caso ocultamento deva ocorrer imediatamente, redefine barra de notificações
+    if( !isToAnimate ) noticeBar.reset()
 
-    // Executa animação
-    noticeBar.classList.add( 'fade-in' );
+    // Do contrário
+    else {
+      // Define direção da próxima animação
+      noticeBar.style.animationDirection = 'reverse';
+
+      // Executa animação
+      noticeBar.classList.add( 'fade-in' );
+    }
   }
 
-  // Limpa classes aplicáveis para adição à barra de notificações
-  noticeBar.clearAllowedClasses = function () {
-    // Apenas executa função caso barra esteja oculta
-    if( window.getComputedStyle( noticeBar ).opacity > 0 ) return false;
+  // Redefine barra de notificações
+  noticeBar.reset = function () {
+    // Encerra animação que possa estar em curso
+    noticeBar.classList.remove( 'fade-in' );
+
+    // Redefine opacidade da barra
+    noticeBar.style.opacity = '';
+
+    // Redefine direção da próxima animação
+    noticeBar.style.animationDirection = '';
 
     // Remove classes aplicáveis à barra
     noticeBar.classList.remove( ...noticeBar.allowedClasses );
@@ -89,7 +92,7 @@ defineProperties: {
     if( window.getComputedStyle( noticeBar ).opacity == 0 ) return false;
 
     // Programa ocultamento da barra
-    return noticeBar.hidingTimeout = setTimeout( noticeBar.hide, 3000 );
+    return noticeBar.hidingTimeout = setTimeout( noticeBar.hide, 3000, true );
   }
 
   // Cancela operação programada para ocultar barra de notificações

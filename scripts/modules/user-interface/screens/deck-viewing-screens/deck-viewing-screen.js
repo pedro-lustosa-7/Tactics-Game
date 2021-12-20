@@ -89,6 +89,9 @@ defineProperties: {
     /// Contedor de informações
     deckViewingScreen.infoContainer = new PIXI.Container();
 
+    /// Utilitários
+    deckViewingScreen.utils = {};
+
     // Atribuição de propriedades de 'decksTable.sections.body'
     let tableBody = deckViewingScreen.decksTable.sections.body;
 
@@ -138,7 +141,7 @@ defineProperties: {
     /// Remove baralho da fileira alvo
     tableBody.removeRowDeck = function ( targetRow = tableBody.selectedRow ) {
       // Identificadores
-      var { decksTable } = deckViewingScreen,
+      var { decksTable, utils } = deckViewingScreen,
           { cardsFrame, decksFrame } = deckViewingScreen.infoContainer.sections,
           targetDeck = targetRow.source,
           decksSetCards = targetDeck.cards.concat( targetDeck.sideDeck?.cards ?? [] ),
@@ -156,8 +159,13 @@ defineProperties: {
       // Remove fileira alvo da tabela
       this.removeRow( targetRow );
 
-      // Ajusta posição vertical da tabela na tela
+      // Ajusta posição vertical de componentes da tela
+
+      /// Tabela de baralhos
       decksTable.y = ( m.app.pixi.screen.height - deckViewingScreen.infoContainer.height ) * .5 - decksTable.height * .5;
+
+      /// Contedores de utilitários
+      for( let container of [ utils.backContainer, utils.orderContainer ] ) container.y = decksTable.y + decksTable.height * .5 - container.height * .5;
 
       // Caso tenham relação com o baralho removido, limpa conteúdos das molduras
 
@@ -166,6 +174,41 @@ defineProperties: {
 
       /// Moldura de baralhos
       if( decksFrame.content.container?.source == targetDeck ) decksFrame.content.clear();
+    }
+
+    /// Altera ordem da fileira alvo
+    tableBody.changeRowOrder = function ( amount, targetRow = tableBody.selectedRow ) {
+      // Identificadores
+      var currentIndex = this.rows.indexOf( targetRow ),
+          targetIndex = currentIndex + amount,
+          isSelected = targetRow == this.selectedRow;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( typeof amount == 'number' );
+        m.oAssert( !targetRow || this.rows.includes( targetRow ) );
+      }
+
+      // Para caso não haja uma fileira alvo
+      if( !targetRow ) {
+        // Notifica sobre necessidade de escolher uma fileira
+        m.noticeBar.show( 'Não há uma fileira selecionada para sofrer essa operação.', 'warning' );
+
+        // Encerra função
+        return false;
+      }
+
+      // Não executa função caso índice alvo seja igual ao atual
+      if( currentIndex == targetIndex ) return false;
+
+      // Não executa função caso índice alvo não seja suportado pelo arranjo de fileiras
+      if( targetIndex < 0 || targetIndex >= this.rows.length ) return false;
+
+      // Reposiciona fileira alvo
+      this.removeRow( targetRow, true ).addRow( targetRow, targetIndex );
+
+      // Preserva seleção da fileira alvo, se aplicável
+      if( isSelected ) this.changeSelectedRow( targetRow );
     }
 
     // Atribuição de propriedades de 'infoContainer'
@@ -182,6 +225,83 @@ defineProperties: {
 
     /// Moldura de baralhos
     infoContainerSections.decksFrame = null;
+
+    // Atribuição de propriedades de 'utils'
+    let utils = deckViewingScreen.utils;
+
+    /// Contedor da operação de voltar
+    utils.backContainer = new PIXI.Graphics();
+
+    /// Contedor das operações de mudança de ordem dos baralhos
+    utils.orderContainer = new PIXI.Graphics();
+
+    // Atribuição de propriedades de 'utils.backContainer'
+    let backContainer = utils.backContainer;
+
+    /// Seta de voltar
+    backContainer.backArrow = backContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) );
+
+    /// Renderiza contedor
+    backContainer.draw = function () {
+      // Identificadores
+      var { backArrow } = this,
+          [ paddingX, paddingY ] = [ 12, 16 ];
+
+      // Limpeza da renderização atual
+      this.clear();
+
+      // Renderização do contedor
+
+      /// Preenchimento
+      this.beginFill( m.data.colors.semiblack1 );
+
+      /// Confecção
+      this.drawRoundedRect( 0, 0, this.width + paddingX, this.height + paddingY, m.data.sizes.buttons.roundedCorners );
+
+      /// Finalização
+      this.endFill();
+
+      // Posicionamento da seta de voltar
+      backArrow.position.set( this.width * .5 - backArrow.width * .5, this.height * .5 - backArrow.height * .5 );
+    }
+
+    // Atribuição de propriedades de 'utils.orderContainer'
+    let orderContainer = utils.orderContainer;
+
+    /// Seta de decremento da ordem
+    orderContainer.decrementArrow = orderContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) );
+
+    /// Seta de incremento da ordem
+    orderContainer.incrementArrow = orderContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) );
+
+    /// Renderiza contedor
+    orderContainer.draw = function () {
+      // Identificadores
+      var { decrementArrow, incrementArrow } = this,
+          [ paddingX, paddingY, arrowsMargin ] = [ 12, 8, 12 ];
+
+      // Limpeza da renderização atual
+      this.clear();
+
+      // Renderização do contedor
+
+      /// Preenchimento
+      this.beginFill( m.data.colors.semiblack1 );
+
+      /// Confecção
+      this.drawRoundedRect( 0, 0, this.width + paddingX, this.height * 2 + paddingY + arrowsMargin, m.data.sizes.buttons.roundedCorners );
+
+      /// Finalização
+      this.endFill();
+
+      // Posicionamento das setas
+
+      /// De decremento
+      decrementArrow.position.set( this.width - decrementArrow.width - paddingX * .5, this.y + decrementArrow.height * .5 + paddingY * .5 );
+
+      /// De Incremento
+      incrementArrow.position.set( decrementArrow.x, decrementArrow.y + incrementArrow.height + arrowsMargin );
+    }
   }
 }
 
@@ -196,7 +316,7 @@ DeckViewingScreen.prototype = Object.create( m.GameScreen.prototype, {
 /// Configura entrada da tela
 function setupScreenEntering() {
   // Identificadores
-  var { decksTable, infoContainer } = this;
+  var { decksTable, infoContainer, utils } = this;
 
   // Configurações do contedor de informações
   configInfoContainer: {
@@ -243,14 +363,94 @@ function setupScreenEntering() {
       m.app.pixi.screen.width * .5 - decksTable.width * .5, ( m.app.pixi.screen.height - this.infoContainer.height ) * .5 - decksTable.height * .5
     );
 
-    // Eventos
-
-    /// Adiciona evento de delegação de operações com fileiras do corpo da tabela
+    // Adiciona evento de delegação de operações com fileiras do corpo da tabela
     window.addEventListener( 'keydown', controlTableBodyRows );
   }
 
+  // Configurações dos utilitários
+  configUtils: {
+    // Identificadores
+    let { backContainer, orderContainer } = utils,
+        [ backArrow, decrementArrow, incrementArrow ] = [ backContainer.backArrow, orderContainer.decrementArrow, orderContainer.incrementArrow ],
+        marginX = 16;
+
+    // Definição dos textos suspensos
+
+    /// Seta de voltar
+    backArrow.hoverText = 'Voltar à tela de abertura.';
+
+    /// Seta de decremento
+    decrementArrow.hoverText = 'Subir fileira.';
+
+    /// Seta de incremento
+    incrementArrow.hoverText = 'Descer fileira.';
+
+    // Configurações das setas
+    for( let arrow of [ backArrow, decrementArrow, incrementArrow ] ) {
+      // Tamanho
+      arrow.scale.set( .35 );
+
+      // Interatividade
+      arrow.buttonMode = arrow.interactive = true;
+
+      // Evento para exibição dos textos suspensos
+      arrow.addListener( 'mouseover', m.app.showHoverText );
+    }
+
+    // Ajuste da âncora das setas de ordem
+    for( let arrow of [ decrementArrow, incrementArrow ] ) arrow.anchor.set( .5 );
+
+    // Rotação das setas
+
+    /// De decremento
+    decrementArrow.angle = 90;
+
+    /// De incremento
+    incrementArrow.angle = 270;
+
+    // Renderização dos contedores das setas
+    for( let container of [ backContainer, orderContainer ] ) container.draw();
+
+    // Inseri utilitários na tela
+    this.addChild( backContainer, orderContainer );
+
+    // Posicionamentos
+
+    /// Do contedor de voltar
+    backContainer.position.set( decksTable.x - backContainer.width - marginX, decksTable.y + decksTable.height * .5 - backContainer.height * .5 );
+
+    /// Do contedor de ordem
+    orderContainer.position.set( decksTable.x + decksTable.width + marginX, decksTable.y + decksTable.height * .5 - orderContainer.height * .5 );
+
+    // Eventos
+
+    /// Da seta de voltar
+
+    //// Emissão do som de voltar
+    backArrow.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+
+    //// Retorno à tela de abertura
+    backArrow.addListener( 'click', () => m.GameScreen.change( new m.OpeningScreen() ) );
+
+    /// Da seta de decremento
+
+    //// Emissão do som de clique, em função da existência de uma fileira selecionada
+    decrementArrow.addListener( 'click', () => m.assets.audios.soundEffects[ decksTable.sections.body.selectedRow ? 'click-next' : 'click-deny' ].play() );
+
+    //// Decrementa ordem da fileira
+    decrementArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( -1 ) );
+
+    /// Da seta de incremento
+
+    //// Emissão do som de clique, em função da existência de uma fileira selecionada
+    incrementArrow.addListener( 'click', () => m.assets.audios.soundEffects[ decksTable.sections.body.selectedRow ? 'click-previous' : 'click-deny' ].play() );
+
+    //// Incrementa ordem da fileira
+    incrementArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( 1 ) );
+  }
+
   // Variáveis globais, para depuração
-  if( m.app.isInDevelopment ) [ window.decksTable, window.infoContainer ] = [ this.decksTable, this.infoContainer ];
+  if( m.app.isInDevelopment ) [ window.decksTable, window.infoContainer, window.utils ] = [ decksTable, infoContainer, utils ];
 }
 
 /// Configura saída da tela
@@ -260,7 +460,7 @@ function setupScreenLeaving() {
 
   // Remove variáveis globais, se em ambiente de desenvolvimento
   if( m.app.isInDevelopment )
-    for( let key of [ 'decksTable', 'infoContainer' ] ) window[ key ] = null;
+    for( let key of [ 'decksTable', 'infoContainer', 'utils' ] ) window[ key ] = null;
 }
 
 /// Monta botão de edição do baralho selecionado
@@ -371,14 +571,38 @@ function controlTableBodyRows( event ) {
       { selectedRow } = tableBody,
       selectedRowIndex = tableBody.rows.indexOf( selectedRow );
 
-  // Apenas executa operações caso haja uma fileira selecionada
-  if( !selectedRow ) return;
+  // Apenas executa operações caso haja fileiras na tabela
+  if( !tableBody.rows.length ) return;
+
+  // Para teclas outras que 'Home' e 'End', apenas executa operações caso haja uma fileira selecionada
+  if( ![ 'Home', 'End' ].includes( event.code ) && !selectedRow ) return;
 
   // Delega operação em função de tecla pressionada
   switch( event.code ) {
+    case 'Home':
+      // Caso tecla 'ctrl' esteja pressionada e haja uma fileira selecionada, move-a para a primeira posição
+      if( event.ctrlKey && selectedRow ) return tableBody.changeRowOrder( -selectedRowIndex );
+
+      // Altera fileira selecionada para a primeira da tabela
+      tableBody.changeSelectedRow( tableBody.rows[ 0 ] );
+
+      // Mostra conteúdo do baralho de fileira selecionada
+      return tableBody.showRowDeckContent();
+    case 'End':
+      // Caso tecla 'ctrl' esteja pressionada e haja uma fileira selecionada, move-a para a última posição
+      if( event.ctrlKey && selectedRow ) return tableBody.changeRowOrder( tableBody.rows.length - 1 - selectedRowIndex );
+
+      // Altera fileira selecionada para a última da tabela
+      tableBody.changeSelectedRow( tableBody.rows[ tableBody.rows.length - 1 ] );
+
+      // Mostra conteúdo do baralho de fileira selecionada
+      return tableBody.showRowDeckContent();
     case 'ArrowUp':
       // Caso fileira selecionada seja a primeira, não executa operação
       if( selectedRowIndex == 0 ) return;
+
+      // Caso tecla 'ctrl' esteja pressionada, move para cima fileira selecionada
+      if( event.ctrlKey ) return tableBody.changeRowOrder( -1 );
 
       // Altera fileira selecionada para a anterior à atual
       tableBody.changeSelectedRow( tableBody.rows[ selectedRowIndex - 1 ] );
@@ -388,6 +612,9 @@ function controlTableBodyRows( event ) {
     case 'ArrowDown':
       // Caso fileira selecionada seja a última, não executa operação
       if( selectedRowIndex == tableBody.rows.length - 1 ) return;
+
+      // Caso tecla 'ctrl' esteja pressionada, move para baixo fileira selecionada
+      if( event.ctrlKey ) return tableBody.changeRowOrder( 1 );
 
       // Altera fileira selecionada para a posterior à atual
       tableBody.changeSelectedRow( tableBody.rows[ selectedRowIndex + 1 ] );

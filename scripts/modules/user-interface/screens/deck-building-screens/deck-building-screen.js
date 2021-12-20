@@ -1141,7 +1141,7 @@ function setupScreenEntering() {
   window.addEventListener( 'keydown', inactivateSectionFilters );
 
   // Variáveis globais, para depuração
-  if( m.app.isInDevelopment ) [ window.cardFilters, window.cardLists, window.infoContainer ] = [ this.cardFilters, this.cardLists, this.infoContainer ];
+  if( m.app.isInDevelopment ) [ window.cardFilters, window.cardLists, window.infoContainer ] = [ cardFilters, cardLists, infoContainer ];
 }
 
 /// Configura saída da tela

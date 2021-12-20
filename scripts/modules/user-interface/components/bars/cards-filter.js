@@ -58,7 +58,7 @@ export const CardsFilter = function ( config = {} ) {
       // Âncoras
       sectionsSelector.anchor.set( .5 );
 
-      // Rotacionamento
+      // Rotação
       sectionsSelector.angle = 270;
 
       // Posicionamento

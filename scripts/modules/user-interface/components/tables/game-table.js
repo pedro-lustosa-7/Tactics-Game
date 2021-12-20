@@ -102,8 +102,9 @@ export const GameTable = function ( config = {} ) {
   /// Formatação da tabela
   tableStyle: {
     // Identificadores
-    let headingColumnCells = Object.values( headingColumns ),
-        tableColumns = Object.values( bodyColumns ).map( ( columnCells, index ) => [ headingColumnCells[ index ], ...columnCells ] ),
+    let [ headingColumnCells, bodyColumnCells ] = [ Object.values( headingColumns ), Object.values( bodyColumns ) ],
+        tableColumns = bodyColumnCells.length ?
+          bodyColumnCells.map( ( columnCells, index ) => [ headingColumnCells[ index ], ...columnCells ] ) : headingColumnCells.map( cell => [ cell ] ),
         largestWidths = tableColumns.map(
           cells => cells.reduce( ( accumulator, current ) => accumulator.width < current.width ? current : accumulator )
         ).map( cell => cell.width );
@@ -201,6 +202,9 @@ defineProperties: {
 
       /// Renderização
       this.drawRect( 0, 0, this.width, this.height );
+
+      // Retorna tabela
+      return this;
     }
 
     /// Renderiza uma célula
@@ -303,7 +307,7 @@ defineProperties: {
       tableCaption.beginFill( captionBackgroundColor );
 
       /// Renderização do plano de fundo
-      tableCaption.drawRect( 0, 0, Math.max( tableCaption.width + cellPaddingX, component.sections.body.width ), tableCaption.height + cellPaddingY );
+      tableCaption.drawRect( 0, 0, Math.max( tableCaption.width + cellPaddingX, component.width ), tableCaption.height + cellPaddingY );
 
       /// Encerramento
       tableCaption.endFill();
@@ -313,6 +317,9 @@ defineProperties: {
 
       // Atribui cor contrastiva ao texto do título
       captionText.tint = m.data.colors.contrastWith( captionBackgroundColor );
+
+      // Retorna célula do título
+      return tableCaption;
     }
 
     // Atribuição de propriedades de 'sections.heading'
@@ -326,52 +333,6 @@ defineProperties: {
 
     /// Fileira selecionada
     body.selectedRow = null;
-
-    /// Remove uma fileira
-    body.removeRow = function ( targetRow ) {
-      // Identificadores
-      var targetRowIndex = this.rows.indexOf( targetRow );
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( targetRowIndex != -1 );
-
-      // Caso fileira alvo seja a selecionada, desfaz essa relação
-      if( this.selectedRow == targetRow ) this.selectedRow = null;
-
-      // Remove fileira do objeto de colunas
-      Object.values( this.columns ).forEach( rows => rows.splice( targetRowIndex, 1 ) );
-
-      // Remove fileira do arranjo de fileiras
-      this.rows.splice( targetRowIndex, 1 );
-
-      // Remove fileira da tabela
-      this.removeChild( targetRow ).destroy( { children: true } );
-
-      // Adequa fileiras remanescentes
-      return this.fitRows();
-    }
-
-    /// Altera fileira selecionada para a passada
-    body.changeSelectedRow = function ( targetRow ) {
-      // Identificadores
-      var currentSelectedRow = this.selectedRow,
-          rowsSet = [ targetRow ].concat( currentSelectedRow ?? [] );
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.rows.includes( targetRow ) );
-
-      // Não executa função se fileira alvo já for a selecionada
-      if( currentSelectedRow == targetRow ) return targetRow;
-
-      // Alteração da fileira selecionada
-      this.selectedRow = targetRow;
-
-      // Redefinição das cores das fileiras afetadas
-      for( let row of rowsSet ) this.drawRow( row );
-
-      // Retorna fileira selecionada
-      return targetRow;
-    }
 
     /// Renderiza uma fileira
     body.drawRow = function ( targetRow ) {
@@ -410,6 +371,9 @@ defineProperties: {
 
       /// Atribuição da cor
       for( let cell of targetCells ) cell.bitmap.tint = textColor;
+
+      // Retorna fileira alvo
+      return targetRow;
     }
 
     /// Adequa o posicionamento das fileiras
@@ -428,6 +392,85 @@ defineProperties: {
 
       // Se aplicável, atualiza bordas da tabela
       if( component.styleData.borderCoverage == 'table' ) component.drawBorders();
+
+      // Retorna corpo da tabela
+      return this;
+    }
+
+    /// Adiciona uma fileira
+    body.addRow = function ( targetRow, targetIndex ) {
+      // Identificadores
+      var columnNames = Object.keys( this.columns );
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( Object.keys( targetRow.columns ).every( column => columnNames.includes( column ) ) );
+        m.oAssert( targetIndex >= 0 && targetIndex <= body.rows.length );
+      }
+
+      // Não executa função caso fileira alvo já exista na tabela
+      if( this.rows.includes( targetRow ) ) return false;
+
+      // Adiciona fileira ao objeto de colunas
+      Object.values( this.columns ).forEach( rows => rows.splice( targetIndex, 0, targetRow ) );
+
+      // Adiciona fileira ao arranjo de fileiras
+      this.rows.splice( targetIndex, 0, targetRow );
+
+      // Adiciona fileira ao corpo da tabela
+      this.addChildAt( targetRow, targetIndex );
+
+      // Readequa fileiras da tabela
+      return this.fitRows();
+    }
+
+    /// Remove uma fileira
+    body.removeRow = function ( targetRow, isToKeep = false ) {
+      // Identificadores
+      var targetRowIndex = this.rows.indexOf( targetRow );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetRowIndex != -1 );
+
+      // Caso fileira alvo seja a selecionada, desfaz essa relação
+      if( this.selectedRow == targetRow ) this.selectedRow = null;
+
+      // Remove fileira do objeto de colunas
+      Object.values( this.columns ).forEach( rows => rows.splice( targetRowIndex, 1 ) );
+
+      // Remove fileira do arranjo de fileiras
+      this.rows.splice( targetRowIndex, 1 );
+
+      // Remove fileira da tabela
+      this.removeChild( targetRow );
+
+      // Destrói fileira, caso ela não deva ser mantida
+      if( !isToKeep ) targetRow.destroy( { children: true } );
+
+      // Adequa fileiras remanescentes
+      return this.fitRows();
+    }
+
+    /// Altera fileira selecionada para a passada
+    body.changeSelectedRow = function ( targetRow ) {
+      // Identificadores
+      var currentSelectedRow = this.selectedRow,
+          rowsSet = [ targetRow ].concat( currentSelectedRow ?? [] );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.rows.includes( targetRow ) );
+
+      // Não executa função se fileira alvo já for a selecionada
+      if( currentSelectedRow == targetRow ) return targetRow;
+
+      // Alteração da fileira selecionada
+      this.selectedRow = targetRow;
+
+      // Redefinição das cores das fileiras afetadas
+      for( let row of rowsSet ) this.drawRow( row );
+
+      // Retorna fileira selecionada
+      return targetRow;
     }
 
     // Atribuição de propriedades de 'styleData'

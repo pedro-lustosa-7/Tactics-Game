@@ -85,6 +85,9 @@ defineProperties: {
       // Sinaliza início da saída da tela
       m.events.screenChangeStart.leave.emit( this );
 
+      // Para caso esteja visível, oculta barra de notificações
+      m.noticeBar.hide();
+
       // Remove modal no canvas, se existente
       m.app.pixi.stage.children.find( child => child instanceof m.GameModal )?.remove();
 
