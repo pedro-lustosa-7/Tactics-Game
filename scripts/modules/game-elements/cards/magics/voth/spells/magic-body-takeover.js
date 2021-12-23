@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicBodyTakeover = function ( config ) {
+export const MagicBodyTakeover = function ( config = {} ) {
   // Iniciação de propriedades
   MagicBodyTakeover.init( this );
 

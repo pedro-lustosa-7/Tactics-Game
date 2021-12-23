@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Gambeson = function ( config ) {
+export const Gambeson = function ( config = {} ) {
   // Superconstrutor
   m.Garment.call( this, config );
 }

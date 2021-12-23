@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicTheHost = function ( config ) {
+export const MagicTheHost = function ( config = {} ) {
   // Iniciação de propriedades
   MagicTheHost.init( this );
 

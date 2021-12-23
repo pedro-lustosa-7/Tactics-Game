@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ChainMail = function ( config ) {
+export const ChainMail = function ( config = {} ) {
   // Superconstrutor
   m.Garment.call( this, config );
 }

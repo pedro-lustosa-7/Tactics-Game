@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicWeakness = function ( config ) {
+export const MagicWeakness = function ( config = {} ) {
   // Iniciação de propriedades
   MagicWeakness.init( this );
 

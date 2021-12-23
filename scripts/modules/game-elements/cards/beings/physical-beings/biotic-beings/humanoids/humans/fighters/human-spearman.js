@@ -4,12 +4,12 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const HumanSpearman = function ( config ) {
+export const HumanSpearman = function ( config = {} ) {
   // Iniciação de propriedades
   HumanSpearman.init( this );
 
   // Identificadores
-  var level = config?.level ?? 2,
+  var level = config.level ?? 2,
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
       grade = ( function() {
         switch( level ) {

@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicHypergravity = function ( config ) {
+export const MagicHypergravity = function ( config = {} ) {
   // Iniciação de propriedades
   MagicHypergravity.init( this );
 

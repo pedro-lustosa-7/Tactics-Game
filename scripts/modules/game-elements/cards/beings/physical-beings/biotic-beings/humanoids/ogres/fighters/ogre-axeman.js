@@ -4,12 +4,12 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const OgreAxeman = function ( config ) {
+export const OgreAxeman = function ( config = {} ) {
   // Iniciação de propriedades
   OgreAxeman.init( this );
 
   // Identificadores
-  var level = config?.level ?? 2,
+  var level = config.level ?? 2,
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
       grade = ( function() {
         switch( level ) {

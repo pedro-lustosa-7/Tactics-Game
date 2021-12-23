@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicManaBolt = function ( config ) {
+export const MagicManaBolt = function ( config = {} ) {
   // Iniciação de propriedades
   MagicManaBolt.init( this );
 

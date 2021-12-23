@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicSuppress = function ( config ) {
+export const MagicSuppress = function ( config = {} ) {
   // Iniciação de propriedades
   MagicSuppress.init( this );
 

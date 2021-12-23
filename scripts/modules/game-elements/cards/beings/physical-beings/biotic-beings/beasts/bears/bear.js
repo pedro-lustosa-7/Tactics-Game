@@ -4,7 +4,7 @@ import * as m from '../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Bear = function ( config ) {
+export const Bear = function ( config = {} ) {
   // Iniciação de propriedades
   Bear.init( this );
 

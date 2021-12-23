@@ -4,7 +4,7 @@ import * as m from '../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Faoth = function ( config ) {
+export const Faoth = function ( config = {} ) {
   // Superconstrutor
   m.Magic.call( this, config );
 }

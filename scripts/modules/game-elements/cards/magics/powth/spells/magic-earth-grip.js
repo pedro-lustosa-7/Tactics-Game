@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicEarthGrip = function ( config ) {
+export const MagicEarthGrip = function ( config = {} ) {
   // Iniciação de propriedades
   MagicEarthGrip.init( this );
 

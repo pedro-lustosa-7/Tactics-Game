@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicPainTwist = function ( config ) {
+export const MagicPainTwist = function ( config = {} ) {
   // Iniciação de propriedades
   MagicPainTwist.init( this );
 

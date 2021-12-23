@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicReflect = function ( config ) {
+export const MagicReflect = function ( config = {} ) {
   // Iniciação de propriedades
   MagicReflect.init( this );
 

@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Angel = function ( config ) {
+export const Angel = function ( config = {} ) {
   // Iniciação de propriedades
   Angel.init( this );
 
@@ -14,7 +14,7 @@ export const Angel = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner.summonings );
+    m.oAssert( summoner?.summonings );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'positive' );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 3 );
   }

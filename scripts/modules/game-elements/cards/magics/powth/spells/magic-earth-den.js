@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicEarthDen = function ( config ) {
+export const MagicEarthDen = function ( config = {} ) {
   // Iniciação de propriedades
   MagicEarthDen.init( this );
 

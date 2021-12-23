@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicIronskin = function ( config ) {
+export const MagicIronskin = function ( config = {} ) {
   // Iniciação de propriedades
   MagicIronskin.init( this );
 

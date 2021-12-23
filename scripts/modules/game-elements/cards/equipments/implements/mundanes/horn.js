@@ -4,12 +4,12 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Horn = function ( config ) {
+export const Horn = function ( config = {} ) {
   // Iniciação de propriedades
   Horn.init( this );
 
   // Identificadores
-  var size = config?.size ?? 'medium',
+  var size = config.size ?? 'medium',
       [ content, typeset ] = [ this.content, this.content.typeset ];
 
   // Atribuição de propriedades pré-superconstrutor

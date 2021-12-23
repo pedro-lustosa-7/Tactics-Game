@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicTear = function ( config ) {
+export const MagicTear = function ( config = {} ) {
   // Iniciação de propriedades
   MagicTear.init( this );
 

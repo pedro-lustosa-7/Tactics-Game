@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicAirCocoon = function ( config ) {
+export const MagicAirCocoon = function ( config = {} ) {
   // Iniciação de propriedades
   MagicAirCocoon.init( this );
 

@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const PlateArmor = function ( config ) {
+export const PlateArmor = function ( config = {} ) {
   // Superconstrutor
   m.Garment.call( this, config );
 }

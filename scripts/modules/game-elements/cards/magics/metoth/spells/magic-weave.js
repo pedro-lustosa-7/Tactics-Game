@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicWeave = function ( config ) {
+export const MagicWeave = function ( config = {} ) {
   // Iniciação de propriedades
   MagicWeave.init( this );
 

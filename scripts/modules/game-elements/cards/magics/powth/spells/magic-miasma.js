@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicMiasma = function ( config ) {
+export const MagicMiasma = function ( config = {} ) {
   // Iniciação de propriedades
   MagicMiasma.init( this );
 

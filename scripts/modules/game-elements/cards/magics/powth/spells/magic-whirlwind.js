@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicWhirlwind = function ( config ) {
+export const MagicWhirlwind = function ( config = {} ) {
   // Iniciação de propriedades
   MagicWhirlwind.init( this );
 

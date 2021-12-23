@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicGrowth = function ( config ) {
+export const MagicGrowth = function ( config = {} ) {
   // Iniciação de propriedades
   MagicGrowth.init( this );
 

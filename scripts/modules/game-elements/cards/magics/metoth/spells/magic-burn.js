@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicBurn = function ( config ) {
+export const MagicBurn = function ( config = {} ) {
   // Iniciação de propriedades
   MagicBurn.init( this );
 

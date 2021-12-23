@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Pollaxe = function ( config ) {
+export const Pollaxe = function ( config = {} ) {
   // Superconstrutor
   m.Weapon.call( this, config );
 }

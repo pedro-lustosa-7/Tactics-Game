@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Spirit = function ( config ) {
+export const Spirit = function ( config = {} ) {
   // Iniciação de propriedades
   Spirit.init( this );
 
@@ -14,7 +14,7 @@ export const Spirit = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner.summonings );
+    m.oAssert( summoner?.summonings );
     m.oAssert( !power || ( power >= 1 && power <= 5 ) );
   }
 

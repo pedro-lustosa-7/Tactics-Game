@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicNatureCall = function ( config ) {
+export const MagicNatureCall = function ( config = {} ) {
   // Iniciação de propriedades
   MagicNatureCall.init( this );
 

@@ -4,7 +4,7 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Salamander = function ( config ) {
+export const Salamander = function ( config = {} ) {
   // Identificadores
   var { summoner } = config,
       { content, content: { typeset }, content: { stats } } = this,
@@ -12,7 +12,7 @@ export const Salamander = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner.deck instanceof m.MainDeck );
+    m.oAssert( summoner?.deck instanceof m.MainDeck );
     m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
     m.oAssert( summoner.content.stats.combativeness.channeling.paths.powth.skill );
   }

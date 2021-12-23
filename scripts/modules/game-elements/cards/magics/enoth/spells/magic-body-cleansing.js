@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicBodyCleansing = function ( config ) {
+export const MagicBodyCleansing = function ( config = {} ) {
   // Iniciação de propriedades
   MagicBodyCleansing.init( this );
 

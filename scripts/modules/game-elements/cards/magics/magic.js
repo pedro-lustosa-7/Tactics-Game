@@ -4,7 +4,7 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Magic = function ( config ) {
+export const Magic = function ( config = {} ) {
   // Identificadores
   var { content, content: { typeset }, content: { stats } } = this;
 

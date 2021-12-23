@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicCelestialAppeal = function ( config ) {
+export const MagicCelestialAppeal = function ( config = {} ) {
   // Iniciação de propriedades
   MagicCelestialAppeal.init( this );
 

@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Poison = function ( config ) {
+export const Poison = function ( config = {} ) {
   // Iniciação de propriedades
   Poison.init( this );
 

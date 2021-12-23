@@ -4,14 +4,14 @@ import * as m from '../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const AstralBeing = function ( config ) {
+export const AstralBeing = function ( config = {} ) {
   // Identificadores
   var { summoner } = config,
       { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner.deck instanceof m.MainDeck );
+    m.oAssert( summoner?.deck instanceof m.MainDeck );
     m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
     m.oAssert( AstralBeing.raceNames.includes( typeset.race ) );
   }

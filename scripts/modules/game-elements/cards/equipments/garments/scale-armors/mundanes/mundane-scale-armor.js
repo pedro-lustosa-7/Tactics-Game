@@ -4,12 +4,12 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MundaneScaleArmor = function ( config ) {
+export const MundaneScaleArmor = function ( config = {} ) {
   // Iniciação de propriedades
   MundaneScaleArmor.init( this );
 
   // Identificadores
-  var size = config?.size ?? 'medium',
+  var size = config.size ?? 'medium',
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Atribuição de propriedades pré-superconstrutor

@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicTelepathy = function ( config ) {
+export const MagicTelepathy = function ( config = {} ) {
   // Iniciação de propriedades
   MagicTelepathy.init( this );
 

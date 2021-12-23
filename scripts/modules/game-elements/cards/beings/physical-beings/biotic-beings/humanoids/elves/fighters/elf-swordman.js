@@ -4,12 +4,12 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ElfSwordman = function ( config ) {
+export const ElfSwordman = function ( config = {} ) {
   // Iniciação de propriedades
   ElfSwordman.init( this );
 
   // Identificadores
-  var level = config?.level ?? 2,
+  var level = config.level ?? 2,
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
       grade = ( function() {
         switch( level ) {

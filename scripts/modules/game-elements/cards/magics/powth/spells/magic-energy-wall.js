@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicEnergyWall = function ( config ) {
+export const MagicEnergyWall = function ( config = {} ) {
   // Iniciação de propriedades
   MagicEnergyWall.init( this );
 

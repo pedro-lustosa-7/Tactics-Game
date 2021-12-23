@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicThunderstorm = function ( config ) {
+export const MagicThunderstorm = function ( config = {} ) {
   // Iniciação de propriedades
   MagicThunderstorm.init( this );
 

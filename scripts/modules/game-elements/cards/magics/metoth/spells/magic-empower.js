@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicEmpower = function ( config ) {
+export const MagicEmpower = function ( config = {} ) {
   // Iniciação de propriedades
   MagicEmpower.init( this );
 

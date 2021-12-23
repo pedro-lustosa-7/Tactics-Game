@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ScaleArmor = function ( config ) {
+export const ScaleArmor = function ( config = {} ) {
   // Superconstrutor
   m.Garment.call( this, config );
 }

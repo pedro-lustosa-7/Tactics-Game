@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicAbiosphere = function ( config ) {
+export const MagicAbiosphere = function ( config = {} ) {
   // Iniciação de propriedades
   MagicAbiosphere.init( this );
 

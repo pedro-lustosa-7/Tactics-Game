@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicPyroticAnimation = function ( config ) {
+export const MagicPyroticAnimation = function ( config = {} ) {
   // Iniciação de propriedades
   MagicPyroticAnimation.init( this );
 

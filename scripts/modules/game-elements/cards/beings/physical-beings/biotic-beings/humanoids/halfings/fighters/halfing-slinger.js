@@ -4,12 +4,12 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const HalfingSlinger = function ( config ) {
+export const HalfingSlinger = function ( config = {} ) {
   // Iniciação de propriedades
   HalfingSlinger.init( this );
 
   // Identificadores
-  var level = config?.level ?? 2,
+  var level = config.level ?? 2,
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
       grade = ( function() {
         switch( level ) {

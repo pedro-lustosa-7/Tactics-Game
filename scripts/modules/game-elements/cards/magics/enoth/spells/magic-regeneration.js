@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicRegeneration = function ( config ) {
+export const MagicRegeneration = function ( config = {} ) {
   // Iniciação de propriedades
   MagicRegeneration.init( this );
 

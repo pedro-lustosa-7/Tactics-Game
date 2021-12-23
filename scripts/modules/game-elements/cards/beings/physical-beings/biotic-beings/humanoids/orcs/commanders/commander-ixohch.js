@@ -4,7 +4,7 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const CommanderIxohch = function ( config ) {
+export const CommanderIxohch = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderIxohch.init( this );
 

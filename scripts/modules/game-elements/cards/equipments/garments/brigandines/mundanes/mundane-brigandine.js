@@ -4,12 +4,12 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MundaneBrigandine = function ( config ) {
+export const MundaneBrigandine = function ( config = {} ) {
   // Iniciação de propriedades
   MundaneBrigandine.init( this );
 
   // Identificadores
-  var size = config?.size ?? 'medium',
+  var size = config.size ?? 'medium',
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Atribuição de propriedades pré-superconstrutor

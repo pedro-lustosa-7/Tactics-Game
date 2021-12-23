@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicCosmoenergy = function ( config ) {
+export const MagicCosmoenergy = function ( config = {} ) {
   // Iniciação de propriedades
   MagicCosmoenergy.init( this );
 

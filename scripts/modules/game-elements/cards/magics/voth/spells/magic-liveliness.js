@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicLiveliness = function ( config ) {
+export const MagicLiveliness = function ( config = {} ) {
   // Iniciação de propriedades
   MagicLiveliness.init( this );
 

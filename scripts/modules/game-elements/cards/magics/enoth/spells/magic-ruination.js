@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicRuination = function ( config ) {
+export const MagicRuination = function ( config = {} ) {
   // Iniciação de propriedades
   MagicRuination.init( this );
 

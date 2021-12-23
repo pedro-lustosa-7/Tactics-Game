@@ -4,12 +4,12 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Pavise = function ( config ) {
+export const Pavise = function ( config = {} ) {
   // Iniciação de propriedades
   Pavise.init( this );
 
   // Identificadores
-  var size = config?.size ?? 'medium',
+  var size = config.size ?? 'medium',
       [ content, typeset ] = [ this.content, this.content.typeset ];
 
   // Atribuição de propriedades pré-superconstrutor

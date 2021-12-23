@@ -4,7 +4,7 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const CommanderDummyCommander = function ( config ) {
+export const CommanderDummyCommander = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderDummyCommander.init( this );
 

@@ -4,12 +4,12 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MundaneRondache = function ( config ) {
+export const MundaneRondache = function ( config = {} ) {
   // Iniciação de propriedades
   MundaneRondache.init( this );
 
   // Identificadores
-  var { size = 'medium', grade = 'normal' } = config ?? {},
+  var { size = 'medium', grade = 'normal' } = config,
       { content, content: { typeset }, content: { stats } } = this;
 
   // Validação

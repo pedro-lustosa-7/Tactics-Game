@@ -4,12 +4,12 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MundaneGambeson = function ( config ) {
+export const MundaneGambeson = function ( config = {} ) {
   // Iniciação de propriedades
   MundaneGambeson.init( this );
 
   // Identificadores
-  var size = config?.size ?? 'medium',
+  var size = config.size ?? 'medium',
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ];
 
   // Atribuição de propriedades pré-superconstrutor

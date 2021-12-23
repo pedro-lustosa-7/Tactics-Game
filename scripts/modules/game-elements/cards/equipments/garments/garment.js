@@ -4,7 +4,7 @@ import * as m from '../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Garment = function ( config ) {
+export const Garment = function ( config = {} ) {
   // Identificadores
   var { content, content: { typeset }, content: { stats } } = this,
       sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;

@@ -4,7 +4,7 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Undead = function ( config ) {
+export const Undead = function ( config = {} ) {
   // Iniciação de propriedades
   Undead.init( this );
 
@@ -15,7 +15,7 @@ export const Undead = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller.deck instanceof m.MainDeck );
+    m.oAssert( caller?.deck instanceof m.MainDeck );
     m.oAssert( caller.content.stats.combativeness.channeling.paths.voth.skill );
     m.oAssert( caller.content.stats.combativeness.channeling.paths.enoth.skill );
     m.oAssert( being instanceof m.Being );

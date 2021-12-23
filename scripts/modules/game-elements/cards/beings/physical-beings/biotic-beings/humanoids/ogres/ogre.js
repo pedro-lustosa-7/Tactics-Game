@@ -4,7 +4,7 @@ import * as m from '../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Ogre = function ( config ) {
+export const Ogre = function ( config = {} ) {
   // Identificadores
   var { content, content: { typeset }, content: { stats } } = this,
       { attributes } = stats;

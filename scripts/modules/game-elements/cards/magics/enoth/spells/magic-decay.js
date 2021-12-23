@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicDecay = function ( config ) {
+export const MagicDecay = function ( config = {} ) {
   // Iniciação de propriedades
   MagicDecay.init( this );
 

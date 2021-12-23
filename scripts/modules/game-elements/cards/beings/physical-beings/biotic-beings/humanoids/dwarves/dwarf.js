@@ -4,7 +4,7 @@ import * as m from '../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Dwarf = function ( config ) {
+export const Dwarf = function ( config = {} ) {
   // Identificadores
   var { content, content: { typeset }, content: { stats } } = this,
       { attributes } = stats;

@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicFissure = function ( config ) {
+export const MagicFissure = function ( config = {} ) {
   // Iniciação de propriedades
   MagicFissure.init( this );
 

@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicVoltaicOutburst = function ( config ) {
+export const MagicVoltaicOutburst = function ( config = {} ) {
   // Iniciação de propriedades
   MagicVoltaicOutburst.init( this );
 

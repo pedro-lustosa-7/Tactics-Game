@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicScavenge = function ( config ) {
+export const MagicScavenge = function ( config = {} ) {
   // Iniciação de propriedades
   MagicScavenge.init( this );
 

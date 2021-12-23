@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicFreeze = function ( config ) {
+export const MagicFreeze = function ( config = {} ) {
   // Iniciação de propriedades
   MagicFreeze.init( this );
 

@@ -4,7 +4,7 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Beast = function ( config ) {
+export const Beast = function ( config = {} ) {
   // Identificadores
   var { caller } = config,
       { content, content: { typeset }, content: { stats } } = this,
@@ -12,7 +12,7 @@ export const Beast = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller.deck instanceof m.MainDeck );
+    m.oAssert( caller?.deck instanceof m.MainDeck );
     m.oAssert( caller.content.stats.combativeness.channeling.paths.voth.skill );
     m.oAssert( Beast.raceNames.includes( typeset.race ) );
   }

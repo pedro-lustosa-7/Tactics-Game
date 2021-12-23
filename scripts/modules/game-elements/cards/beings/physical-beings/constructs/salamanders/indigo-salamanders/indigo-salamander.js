@@ -4,7 +4,7 @@ import * as m from '../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const IndigoSalamander = function ( config ) {
+export const IndigoSalamander = function ( config = {} ) {
   // Iniciação de propriedades
   IndigoSalamander.init( this );
 
@@ -14,7 +14,7 @@ export const IndigoSalamander = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner.summonings );
+    m.oAssert( summoner?.summonings );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
   }

@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicWither = function ( config ) {
+export const MagicWither = function ( config = {} ) {
   // Iniciação de propriedades
   MagicWither.init( this );
 

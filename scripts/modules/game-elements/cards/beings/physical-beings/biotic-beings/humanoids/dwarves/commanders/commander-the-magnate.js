@@ -4,7 +4,7 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const CommanderTheMagnate = function ( config ) {
+export const CommanderTheMagnate = function ( config = {} ) {
   // Iniciação de propriedades
   CommanderTheMagnate.init( this );
 

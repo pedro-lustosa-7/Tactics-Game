@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicChargedAura = function ( config ) {
+export const MagicChargedAura = function ( config = {} ) {
   // Iniciação de propriedades
   MagicChargedAura.init( this );
 

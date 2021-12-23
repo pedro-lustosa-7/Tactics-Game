@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Tulpa = function ( config ) {
+export const Tulpa = function ( config = {} ) {
   // Iniciação de propriedades
   Tulpa.init( this );
 
@@ -14,7 +14,7 @@ export const Tulpa = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner.summonings );
+    m.oAssert( summoner?.summonings );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.metoth.skill );
   }
 

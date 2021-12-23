@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicAstralProjection = function ( config ) {
+export const MagicAstralProjection = function ( config = {} ) {
   // Iniciação de propriedades
   MagicAstralProjection.init( this );
 

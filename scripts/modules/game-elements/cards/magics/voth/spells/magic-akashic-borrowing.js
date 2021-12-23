@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const MagicAkashicBorrowing = function ( config ) {
+export const MagicAkashicBorrowing = function ( config = {} ) {
   // Iniciação de propriedades
   MagicAkashicBorrowing.init( this );
 

@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Brigandine = function ( config ) {
+export const Brigandine = function ( config = {} ) {
   // Superconstrutor
   m.Garment.call( this, config );
 }

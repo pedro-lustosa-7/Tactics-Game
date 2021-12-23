@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Construct = function ( config ) {
+export const Construct = function ( config = {} ) {
   // Identificadores
   var { content, content: { typeset }, content: { stats } } = this;
 

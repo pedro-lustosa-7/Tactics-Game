@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Demon = function ( config ) {
+export const Demon = function ( config = {} ) {
   // Iniciação de propriedades
   Demon.init( this );
 
@@ -14,7 +14,7 @@ export const Demon = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner.summonings );
+    m.oAssert( summoner?.summonings );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
   }

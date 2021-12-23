@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const BioticBeing = function ( config ) {
+export const BioticBeing = function ( config = {} ) {
   // Superconstrutor
   m.PhysicalBeing.call( this, config );
 }

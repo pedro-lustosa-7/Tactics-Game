@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Flail = function ( config ) {
+export const Flail = function ( config = {} ) {
   // Superconstrutor
   m.Weapon.call( this, config );
 }

@@ -4,12 +4,12 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GoblinAxeman = function ( config ) {
+export const GoblinAxeman = function ( config = {} ) {
   // Iniciação de propriedades
   GoblinAxeman.init( this );
 
   // Identificadores
-  var level = config?.level ?? 2,
+  var level = config.level ?? 2,
       [ content, typeset, stats ] = [ this.content, this.content.typeset, this.content.stats ],
       grade = ( function() {
         switch( level ) {
@@ -126,7 +126,7 @@ defineProperties: {
     content.image = 'card-front-circle';
 
     /// Epígrafe
-    content.epigraph = 'Quando um alvo é capturado vivo, ele costuma entreter uma malta até seu sucumbimento. Muitas das brincadeiras envolvem decepamentos, via os que os filhotes também aprendem a manusear armas de corte.';
+    content.epigraph = 'Quando um alvo é capturado vivo, ele costuma entreter uma malta até seu sucumbimento. Muitas das brincadeiras envolvem decepamentos, via os que os filhotes ganham prática com o uso de armas de corte.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

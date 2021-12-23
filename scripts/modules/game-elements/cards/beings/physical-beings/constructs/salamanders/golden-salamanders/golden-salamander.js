@@ -4,7 +4,7 @@ import * as m from '../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GoldenSalamander = function ( config ) {
+export const GoldenSalamander = function ( config = {} ) {
   // Iniciação de propriedades
   GoldenSalamander.init( this );
 
@@ -14,7 +14,7 @@ export const GoldenSalamander = function ( config ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner.summonings );
+    m.oAssert( summoner?.summonings );
     m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
   }
 

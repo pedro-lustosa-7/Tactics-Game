@@ -4,7 +4,7 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Golem = function ( config ) {
+export const Golem = function ( config = {} ) {
   // Iniciação de propriedades
   Golem.init( this );
 
@@ -14,7 +14,7 @@ export const Golem = function ( config ) {
       { attributes } = stats;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( caller.deck instanceof m.MainDeck );
+  if( m.app.isInDevelopment ) m.oAssert( caller?.deck instanceof m.MainDeck );
 
   // Atribuição de propriedades pré-superconstrutor
 

@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Longbow = function ( config ) {
+export const Longbow = function ( config = {} ) {
   // Superconstrutor
   m.Weapon.call( this, config );
 }
