@@ -64,6 +64,13 @@ defineProperties: {
     },
     // Ícones
     icons: {
+      // De atividades
+      activities: {
+        active: 'dummy-icon',
+        suspended: 'dummy-icon',
+        withdrawn: 'dummy-icon',
+        ended: 'dummy-icon'
+      },
       // De tipos primitivos
       primitiveTypes: {
         creature: 'dummy-icon',
@@ -212,7 +219,8 @@ defineProperties: {
       // Miscelânia
       misc: {
         coin: 'dummy-icon',
-        arrow: 'arrow'
+        arrow: 'arrow',
+        fatePoints: 'dummy-icon'
       }
     }
   };

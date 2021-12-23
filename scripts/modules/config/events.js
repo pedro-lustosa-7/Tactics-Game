@@ -28,6 +28,12 @@ defineProperties: {
   // Para fim de mudanças em molduras
   events.frameChangeEnd = {};
 
+  // Para início de mudanças em pontos de destino
+  events.fatePointsChangeStart = {};
+
+  // Para fim de mudanças em pontos de destino
+  events.fatePointsChangeEnd = {};
+
   // Para início de mudanças no conteúdo de cartas
   events.cardContentStart = {};
 
@@ -240,6 +246,82 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return emitEvents( target, eventData, 'frame-change-end-component', 'frame-change-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'fatePointsChangeStart'
+  fatePointsChangeStart: {
+    // Identificadores
+    let fatePointsChangeStart = events.fatePointsChangeStart;
+
+    // Qualquer mudança de pontos de destino
+    fatePointsChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'fate-points-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-start-any', target, handler, config )
+    };
+
+    // Aumento de pontos de destino
+    fatePointsChangeStart.increase = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'fate-points-change-start-add', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-start-add', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'fate-points-change-start-add', 'fate-points-change-start-any' );
+      }
+    };
+
+    // Redução de pontos de destino
+    fatePointsChangeStart.reduce = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'fate-points-change-start-reduce', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-start-reduce', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'fate-points-change-start-reduce', 'fate-points-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'fatePointsChangeEnd'
+  fatePointsChangeEnd: {
+    // Identificadores
+    let fatePointsChangeEnd = events.fatePointsChangeEnd;
+
+    // Qualquer mudança de pontos de destino
+    fatePointsChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'fate-points-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-end-any', target, handler, config )
+    };
+
+    // Aumento de pontos de destino
+    fatePointsChangeEnd.increase = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'fate-points-change-end-add', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-end-add', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'fate-points-change-end-add', 'fate-points-change-end-any' );
+      }
+    };
+
+    // Redução de pontos de destino
+    fatePointsChangeEnd.reduce = {
+      // Adiciona evento
+      add: ( target, handler, config ) => addEvent( 'fate-points-change-end-reduce', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-end-reduce', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return emitEvents( target, eventData, 'fate-points-change-end-reduce', 'fate-points-change-end-any' );
       }
     };
   }

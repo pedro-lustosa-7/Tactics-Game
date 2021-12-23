@@ -109,6 +109,15 @@ defineProperties: {
 
       // Exibe molduras do campo
       for( let frame of [ 2, 3 ] ) m.GameScreen.current.frames[ frame ].show();
+
+      // Itera por paridades
+      for( let parity of [ 'odd', 'even' ] ) {
+        // Adiciona evento para, na barra de informações, atualização de pontos de destino do jogador
+        m.events.fatePointsChangeEnd.any.add( this.players[ parity ], m.GameScreen.current.infoBar.updateFateData, { context: m.GameScreen.current.infoBar } );
+
+        // Confere a jogador alvo pontos de destino
+        this.players[ parity ].fatePoints.increase( 2 );
+      }
     }
 
     // Atribuição de propriedades de 'players'
@@ -139,8 +148,11 @@ defineProperties: {
 
         for( let deck of playerDecks ) {
           for( let card of deck.cards ) {
-            // Adiciona evento para atualizar listas de atividade do baralho do jogo em função de mudança de atividade da carta
+            // Adiciona evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
             m.events.cardActivityEnd.any.add( card, playerGameDeck.updateActivityList, { context: playerGameDeck } );
+
+            // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho
+            m.events.cardActivityEnd.any.add( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
 
             // Adiciona evento para atualizar estilo de casa de uma carta conforme atividade desta
             m.events.cardActivityEnd.any.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
@@ -167,8 +179,11 @@ defineProperties: {
 
         // Remoção de eventos das cartas
         this[ parity ].cards.concat( this[ parity ].sideDeck?.cards ?? [] ).forEach( function ( card ) {
-          // Remove evento para atualizar listas de atividade do baralho do jogo em função de mudança de atividade da carta
+          // Remove evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
           m.events.cardActivityEnd.any.remove( card, decks[ parity ].updateActivityList, { context: decks[ parity ] } );
+
+          // Remove evento para, na barra de informações, atualizar seção de dados do baralho
+          m.events.cardActivityEnd.any.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
 
           // Remove evento para atualizar estilo de casa de uma carta conforme atividade desta
           m.events.cardActivityEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
@@ -191,28 +206,46 @@ defineProperties: {
     /// Dispõe na tela atual ambientes da partida
     environments.arrange = function () {
       // Identificadores
-      var { field, pools } = environments;
+      var { infoBar } = m.GameScreen.current,
+          { field, pools } = environments;
 
       // Inclusão dos ambientes
       m.GameScreen.current.addChild( field, pools.odd, pools.even );
 
+      // Define posicionamento dos ambientes a partir do modo de layout da tela
       switch( m.BoardScreen.layoutMode ) {
         // Layout a ladear campo com róis
         case 1:
           // Posicionamento do campo
-          field.position.set( m.app.pixi.screen.width * .5 - field.width * .5, m.app.pixi.screen.height * .5 - field.height * .5 );
+          field.position.set(
+            m.app.pixi.screen.width * .5 - field.width * .5, infoBar.height + ( m.app.pixi.screen.height - infoBar.height ) * .5 - field.height * .5
+          );
 
           // Posicionamento dos róis
-          pools.odd.position.set( 0, m.app.pixi.screen.height * .5 - pools.odd.height * .5 );
-          pools.even.position.set( m.app.pixi.screen.width - pools.even.width, m.app.pixi.screen.height * .5 - pools.even.height * .5 );
+
+          /// Ímpar
+          pools.odd.position.set(
+            0, infoBar.height + ( m.app.pixi.screen.height - infoBar.height ) * .5 - pools.odd.height * .5
+          );
+
+          /// Par
+          pools.even.position.set(
+            m.app.pixi.screen.width - pools.even.width, infoBar.height + ( m.app.pixi.screen.height - infoBar.height ) * .5 - pools.even.height * .5
+          );
 
           // Controla visibilidade dos róis
           pools.odd.visible = pools.even.visible = true;
+
+          // Encerra operação
           break;
         // Layout a exibir róis de um lado e campo de outro
         case 2:
           // Posicionamento dos róis
+
+          /// Ímpar
           pools.odd.position.set( 0, m.app.pixi.screen.height * .5 - pools.odd.height * .5 );
+
+          /// Par
           pools.even.position.set( 0, m.app.pixi.screen.height * .5 - pools.even.height * .5 );
 
           // Posicionamento do campo

@@ -11,6 +11,48 @@ export const displayTexts = {};
 
 /// Propriedades iniciais
 defineProperties: {
+  // Para paridades
+  displayTexts.getParity = function ( string, config = {} ) {
+    // Retorna texto equivalente a 'string'
+    switch( string ) {
+      case 'odd':
+        return config.plural ? 'Ímpares' : 'Ímpar';
+      case 'even':
+        return config.plural ? 'Pares' : 'Par';
+      default:
+        return defaultFallback;
+    }
+  }
+
+  // Para atividades
+  displayTexts.getActivity = function ( string, config = {} ) {
+    // Retorna texto equivalente a 'string'
+    switch( string ) {
+      case 'active':
+        return config.feminine && config.plural ? 'Ativas' :
+               config.feminine                  ? 'Ativa' :
+               config.plural                    ? 'Ativos' :
+                                                  'Ativo';
+      case 'suspended':
+        return config.feminine && config.plural ? 'Suspensas' :
+               config.feminine                  ? 'Suspensa' :
+               config.plural                    ? 'Suspensos' :
+                                                  'Suspenso';
+      case 'withdrawn':
+        return config.feminine && config.plural ? 'Afastadas' :
+               config.feminine                  ? 'Afastada' :
+               config.plural                    ? 'Afastados' :
+                                                  'Afastado';
+      case 'ended':
+        return config.feminine && config.plural ? 'Findadas' :
+               config.feminine                  ? 'Findada' :
+               config.plural                    ? 'Findados' :
+                                                  'Findado';
+      default:
+        return defaultFallback;
+    }
+  }
+
   // Para tipos primitivos
   displayTexts.getPrimitiveType = function ( string, config = {} ) {
     // Retorna texto equivalente a 'string'
@@ -645,6 +687,8 @@ defineProperties: {
         return config.plural ? 'Alvos' : 'Alvo';
       case 'coin':
         return config.plural ? 'Moedas' : 'Moeda';
+      case 'fatePoints':
+        return config.plural ? 'Pontos de destino' : 'Ponto de destino';
       default:
         return defaultFallback;
     }

@@ -14,7 +14,10 @@ export const Player = function ( config = {} ) {
     m.oAssert( config.user instanceof m.GameUser );
   }
 
-  // Atribuição de propriedades
+  // Superconstrutor
+  PIXI.utils.EventEmitter.call( this );
+
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
   this.name = config.parity + '-player';
@@ -63,7 +66,7 @@ defineProperties: {
     fatePoints.max = 9;
 
     /// Confere ao jogador pontos de destino
-    fatePoints.add = function ( amount, type = 'intransitive' ) {
+    fatePoints.increase = function ( amount, type = 'intransitive' ) {
       // Identificadores
       var currentFatePoints = Object.values( this.current ).reduce( ( accumulator, current ) => accumulator + current );
 
@@ -72,6 +75,12 @@ defineProperties: {
         m.oAssert( amount >= 0 );
         m.oAssert( Object.keys( this.current ).includes( type ) );
       }
+
+      // Não executa função caso não haja pontos de destino adicionáveis
+      if( !amount || currentFatePoints >= this.max ) return this.current;
+
+      // Sinaliza início do aumento de pontos de destino
+      m.events.fatePointsChangeStart.increase.emit( player, { amount: amount, type: type } );
 
       // Adição dos pontos de destino
       while( amount ) {
@@ -85,6 +94,9 @@ defineProperties: {
         amount--;
       }
 
+      // Sinaliza fim do aumento de pontos de destino
+      m.events.fatePointsChangeEnd.increase.emit( player );
+
       // Retorna pontos de destino atuais
       return this.current;
     };
@@ -97,8 +109,17 @@ defineProperties: {
         m.oAssert( Object.keys( this.current ).includes( type ) );
       }
 
+      // Não executa função caso não haja pontos de destino removíveis
+      if( !this.current[ type ] ) return this.current;
+
+      // Sinaliza início da redução de pontos de destino
+      m.events.fatePointsChangeStart.reduce.emit( player, { amount: amount, type: type } );
+
       // Redução dos pontos de destino
       this.current[ type ] = Math.max( 0, this.current[ type ] - amount );
+
+      // Sinaliza fim da redução de pontos de destino
+      m.events.fatePointsChangeEnd.reduce.emit( player );
 
       // Retorna pontos de destino atuais
       return this.current;
@@ -114,3 +135,9 @@ defineProperties: {
     currentFatePoints.transitive = 0;
   }
 }
+
+/// Propriedades do protótipo
+Player.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
+  // Construtor
+  constructor: { value: Player }
+} );

@@ -8,13 +8,21 @@ export const GameUser = function ( config = {} ) {
   // Iniciação de propriedades
   GameUser.init( this );
 
+  // Identificadores
+  var { account } = this;
+
   // Atribuição de propriedades
 
   /// Nome
   this.name = 'user-1';
 
-  /// Nome de exibição
-  this.displayName = 'Usuário de Testes';
+  /// Conta
+
+  //// Nome de exibição
+  account.displayName = 'Usuário de Testes';
+
+  //// Imagem
+  account.image = '/assets/images/photos/user-placeholder.jpg';
 
   /// Baralhos
   sampleDecks: {
@@ -161,10 +169,19 @@ defineProperties: {
     /// Nome
     user.name = '';
 
-    /// Nome de exibição
-    user.displayName = '';
+    /// Informações da conta
+    user.account = {};
 
     /// Baralhos
     user.decks = [];
+
+    // Propriedades de 'account'
+    let account = user.account;
+
+    /// Nome de exibição
+    account.displayName = '';
+
+    /// Imagem
+    account.image = '';
   }
 }
