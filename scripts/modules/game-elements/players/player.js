@@ -83,10 +83,7 @@ defineProperties: {
       m.events.fatePointsChangeStart.increase.emit( player, { amount: amount, type: type } );
 
       // Adição dos pontos de destino
-      while( amount ) {
-        // Encerra adição caso novo incremento exceda quantidade máxima de pontos de destino
-        if( this.max < ++currentFatePoints ) break;
-
+      while( amount && this.max >= ++currentFatePoints ) {
         // Incrementa pontos de destino atuais
         this.current[ type ]++;
 
@@ -99,31 +96,43 @@ defineProperties: {
 
       // Retorna pontos de destino atuais
       return this.current;
-    };
+    }
 
     /// Reduz do jogador pontos de destino
-    fatePoints.reduce = function ( amount = Infinity, type = 'intransitive' ) {
+    fatePoints.decrease = function ( amount = Infinity, type = 'any' ) {
+      // Identificadores
+      var targetTypes = type == 'any' ? Object.keys( this.current ) : [ type ];
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( amount >= 0 );
-        m.oAssert( Object.keys( this.current ).includes( type ) );
+        m.oAssert( [ 'any' ].concat( Object.keys( this.current ) ).includes( type ) );
       }
 
-      // Não executa função caso não haja pontos de destino removíveis
-      if( !this.current[ type ] ) return this.current;
+      // Não executa função caso não haja pontos de destino reduzíveis
+      if( !amount || targetTypes.every( type => !this.current[ type ] ) ) return this.current;
 
       // Sinaliza início da redução de pontos de destino
-      m.events.fatePointsChangeStart.reduce.emit( player, { amount: amount, type: type } );
+      m.events.fatePointsChangeStart.decrease.emit( player, { amount: amount, type: type } );
 
-      // Redução dos pontos de destino
-      this.current[ type ] = Math.max( 0, this.current[ type ] - amount );
+      // Itera por tipos de pontos de destino alvos da redução
+      for( let type of targetTypes ) {
+        // Redução dos pontos de destino
+        while( amount && this.current[ type ] ) {
+          // Decrementa pontos de destino atuais
+          this.current[ type ]--;
+
+          // Decrementa pontos de destino a serem reduzidos
+          amount--;
+        }
+      }
 
       // Sinaliza fim da redução de pontos de destino
-      m.events.fatePointsChangeEnd.reduce.emit( player );
+      m.events.fatePointsChangeEnd.decrease.emit( player );
 
       // Retorna pontos de destino atuais
       return this.current;
-    };
+    }
 
     // Atribuição de propriedades de 'fatePoints.current'
     let currentFatePoints = fatePoints.current;

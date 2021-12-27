@@ -112,9 +112,12 @@ defineProperties: {
       // Apenas executa função se estágio estiver ativo
       if( !this.isActive ) return false;
 
-      // Desativa seu estágio descendente ativo, se aplicável
+      // Para caso haja um estágio descendente ativo
       if( this.children.active ) {
+        // Finaliza esse estágio
         this.children.active.end();
+
+        // Nulifica estágio ativo
         this.children.active = null;
       }
 

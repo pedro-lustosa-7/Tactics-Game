@@ -92,6 +92,21 @@ defineProperties: {
     /// Utilitários
     deckViewingScreen.utils = {};
 
+    /// Sai da tela atual
+    deckViewingScreen.exit = function ( event ) {
+      // Valida execução da função se via evento de teclado
+      if( event?.type == 'keydown' ) {
+        // Apenas executa função caso teclas pressionadas sejam válidas
+        if( event.key != 'Escape' ) return;
+
+        // Apenas executa função caso não haja uma modal inserida na tela
+        if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+      }
+
+      // Altera a tela para a de abertura
+      return m.GameScreen.change( new m.OpeningScreen() );
+    }
+
     // Atribuição de propriedades de 'decksTable.sections.body'
     let tableBody = deckViewingScreen.decksTable.sections.body;
 
@@ -430,7 +445,7 @@ function setupScreenEntering() {
     backArrow.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
 
     //// Retorno à tela de abertura
-    backArrow.addListener( 'click', () => m.GameScreen.change( new m.OpeningScreen() ) );
+    backArrow.addListener( 'click', this.exit );
 
     /// Da seta de decremento
 
@@ -449,6 +464,14 @@ function setupScreenEntering() {
     incrementArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( 1 ) );
   }
 
+  // Eventos
+
+  /// Adiciona evento de alternamento da exibição das seções de cartas
+  window.addEventListener( 'keydown', toggleCardSections );
+
+  /// Adiciona evento para sair da tela
+  window.addEventListener( 'keydown', this.exit );
+
   // Variáveis globais, para depuração
   if( m.app.isInDevelopment ) [ window.decksTable, window.infoContainer, window.utils ] = [ decksTable, infoContainer, utils ];
 }
@@ -456,7 +479,7 @@ function setupScreenEntering() {
 /// Configura saída da tela
 function setupScreenLeaving() {
   // Remove eventos 'keydown'
-  for( let eventHandler of [ controlTableBodyRows ] ) window.removeEventListener( 'keydown', eventHandler );
+  for( let eventHandler of [ controlTableBodyRows, toggleCardSections, this.exit ] ) window.removeEventListener( 'keydown', eventHandler );
 
   // Remove variáveis globais, se em ambiente de desenvolvimento
   if( m.app.isInDevelopment )
@@ -566,6 +589,9 @@ function controlTableBodyRows( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
   if( event.repeat ) return;
 
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+
   // Identificadores
   var { body: tableBody } = m.GameScreen.current.decksTable.sections,
       { selectedRow } = tableBody,
@@ -575,7 +601,7 @@ function controlTableBodyRows( event ) {
   if( !tableBody.rows.length ) return;
 
   // Para teclas outras que 'Home' e 'End', apenas executa operações caso haja uma fileira selecionada
-  if( ![ 'Home', 'End' ].includes( event.code ) && !selectedRow ) return;
+  if( !selectedRow && ![ 'Home', 'End' ].includes( event.code ) ) return;
 
   // Delega operação em função de tecla pressionada
   switch( event.code ) {
@@ -632,4 +658,25 @@ function controlTableBodyRows( event ) {
         removeAfterAction: true
       } ).insert();
   }
+}
+
+/// Alterna exibição das seções de cartas
+function toggleCardSections( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( event.code != 'Digit9' || !event.shiftKey ) return;
+
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+
+  // Atualiza exibição das seções de cartas no escopo de molduras
+  m.Card.sectionsVisibility.frame = !m.Card.sectionsVisibility.frame;
+
+  // Reflete atualização para carta na moldura de cartas
+  m.GameScreen.current.infoContainer.sections.cardsFrame.content.container?.body.updateSectionsVisibility( 'frame' );
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
 }

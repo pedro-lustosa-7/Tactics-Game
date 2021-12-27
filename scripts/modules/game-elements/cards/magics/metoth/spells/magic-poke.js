@@ -79,7 +79,7 @@ defineProperties: {
     effects.description =
       'Alvo deve estar ocupado com "canalizar" ou "sustentar".\n\n' +
       'Interrompe a ação de alvo.\n\n' +
-      'Ao ser canalizada, o oponente pode usar 1 ponto de destino incontestável para negar o efeito desta magia em seu uso atual.';
+      'Ao ser canalizada, o oponente pode usar 1 ponto de destino incontestável para negar o efeito desta magia.';
   }
 
   // Ordem inicial das variações desta carta na grade

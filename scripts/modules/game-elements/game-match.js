@@ -107,17 +107,17 @@ defineProperties: {
       // Inicia rodada
       this.flow.round.start();
 
-      // Exibe molduras do campo
-      for( let frame of [ 2, 3 ] ) m.GameScreen.current.frames[ frame ].show();
-
       // Itera por paridades
       for( let parity of [ 'odd', 'even' ] ) {
-        // Adiciona evento para, na barra de informações, atualização de pontos de destino do jogador
+        // Adiciona evento para, na barra de informações, atualização de pontos de destino do jogador alvo
         m.events.fatePointsChangeEnd.any.add( this.players[ parity ], m.GameScreen.current.infoBar.updateFateData, { context: m.GameScreen.current.infoBar } );
 
-        // Confere a jogador alvo pontos de destino
+        // Confere a jogador alvo pontos de destino intransitivos
         this.players[ parity ].fatePoints.increase( 2 );
       }
+
+      // Exibe molduras do campo
+      for( let frame of [ 2, 3 ] ) m.GameScreen.current.frames[ frame ].show();
     }
 
     // Atribuição de propriedades de 'players'

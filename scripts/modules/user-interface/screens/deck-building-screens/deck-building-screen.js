@@ -159,6 +159,21 @@ defineProperties: {
       infoSections.rightFrame.content.changeVisibleComponent( infoSections.rightFrame.content.container.info.cardCommand );
     }
 
+    /// Sai da tela atual
+    deckBuildingScreen.exit = function ( event ) {
+      // Valida execução da função se via evento de teclado
+      if( event?.type == 'keydown' ) {
+        // Apenas executa função caso teclas pressionadas sejam válidas
+        if( event.key != 'Escape' ) return;
+
+        // Apenas executa função caso não haja uma modal inserida na tela
+        if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+      }
+
+      // Altera a tela em função de se a atual é uma de edição ou não
+      return m.GameScreen.change( deckBuildingScreen.isToEdit ? new m.DeckViewingScreen() : new m.OpeningScreen() );
+    }
+
     // Atribuição de propriedades de 'decks'
     let decks = deckBuildingScreen.decks;
 
@@ -679,8 +694,14 @@ defineProperties: {
 
     /// Navega para entradas anteriores da lista visível
     listsNavigation.toPrevious = function ( event ) {
-      // Valida execução da função se via eventos de teclado
-      if( event?.type == 'keydown' && event.key != 'ArrowLeft' ) return;
+      // Valida execução da função se via evento de teclado
+      if( event?.type == 'keydown' ) {
+        // Apenas executa função caso teclas pressionadas sejam válidas
+        if( event.key != 'ArrowLeft' ) return;
+
+        // Apenas executa função caso não haja uma modal inserida na tela
+        if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+      }
 
       // Identificadores
       var entriesAmount = m.app.keysPressed.ctrl ? 6 : 1,
@@ -711,8 +732,14 @@ defineProperties: {
 
     /// Navega para entradas posteriores da lista visível
     listsNavigation.toNext = function ( event ) {
-      // Valida execução da função se via eventos de teclado
-      if( event?.type == 'keydown' && event.key != 'ArrowRight' ) return;
+      // Valida execução da função se via evento de teclado
+      if( event?.type == 'keydown' ) {
+        // Apenas executa função caso teclas pressionadas sejam válidas
+        if( event.key != 'ArrowRight' ) return;
+
+        // Apenas executa função caso não haja uma modal inserida na tela
+        if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+      }
 
       // Identificadores
       var entriesAmount = m.app.keysPressed.ctrl ? 6 : 1,
@@ -1131,14 +1158,17 @@ function setupScreenEntering() {
   /// Adiciona evento de mudança do componente visível na área de informações de molduras
   window.addEventListener( 'keydown', changeFrameContentComponent );
 
+  /// Adiciona evento de inativação de todos os filtros de dadas seções
+  window.addEventListener( 'keydown', inactivateSectionFilters );
+
   /// Adiciona evento de alternamento da exibição das seções de cartas
   window.addEventListener( 'keydown', toggleCardSections );
 
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
 
-  /// Adiciona evento de inativação de todos os filtros de dadas seções
-  window.addEventListener( 'keydown', inactivateSectionFilters );
+  /// Adiciona evento para sair da tela
+  window.addEventListener( 'keydown', this.exit );
 
   // Variáveis globais, para depuração
   if( m.app.isInDevelopment ) [ window.cardFilters, window.cardLists, window.infoContainer ] = [ cardFilters, cardLists, infoContainer ];
@@ -1147,11 +1177,12 @@ function setupScreenEntering() {
 /// Configura saída da tela
 function setupScreenLeaving() {
   // Identificadores
-  var navigation = this.cardLists.navigation;
+  var { navigation } = this.cardLists;
 
   // Remove eventos 'keydown'
   for( let eventHandler of [
-    setFocusedFrame, changeFrameContentComponent, inactivateSectionFilters, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext
+    setFocusedFrame, changeFrameContentComponent, inactivateSectionFilters, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext,
+    this.exit
   ] )
     window.removeEventListener( 'keydown', eventHandler );
 
@@ -1307,14 +1338,14 @@ function buildCommanderContent() {
   buildCommanderCaption( targetFrame );
 
   /// Do botão de voltar para a tela de abertura
-  buildBackButton( targetFrame, () => m.GameScreen.change( new m.OpeningScreen() ) );
+  buildBackButton( targetFrame, this.exit );
 }
 
 /// Na moldura central, monta conteúdo sobre seção dos baralhos
 function buildDecksContent() {
   // Identificadores
   var targetFrame = this.infoContainer.sections.middleFrame,
-      backAction = this.isToEdit ? m.GameScreen.change.bind( m.GameScreen, new m.DeckViewingScreen() ) : this.decks.reset.bind( this.decks );
+      backAction = this.isToEdit ? this.exit : this.decks.reset.bind( this.decks );
 
   // Inicia montagem do conteúdo dos baralhos
   targetFrame.content.init( this.decks.main );
@@ -1526,6 +1557,9 @@ function setFocusedFrame( event ) {
   // Apenas executa função caso a moldura direita exista
   if( !m.GameScreen.current.infoContainer.sections.rightFrame ) return;
 
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   event.preventDefault();
 
@@ -1545,6 +1579,9 @@ function changeFrameContentComponent( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( ![ 'Digit1', 'Digit2', 'Digit3' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
+
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Captura conteúdo da moldura alvo
   var targetFrameContent = ( function () {
@@ -1588,6 +1625,9 @@ function inactivateSectionFilters( event ) {
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit4' ) return;
 
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+
   // Identificadores
   var cardFilters = m.GameScreen.current.cardFilters,
       targetBar = Object.values( cardFilters.bars ).find( bar => bar.visible ),
@@ -1626,6 +1666,9 @@ function toggleCardSections( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit9' ) return;
+
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Captura escopos alvos
   var scopes =
@@ -1671,6 +1714,9 @@ function changeLayoutMode( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit0' ) return;
+
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Alterna modo de layout
   if( event.ctrlKey ) {

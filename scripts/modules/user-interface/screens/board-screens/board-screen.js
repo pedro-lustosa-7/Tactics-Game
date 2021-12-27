@@ -49,6 +49,24 @@ defineProperties: {
     /// Menu de contexto
     boardScreen.contextMenu = null;
 
+    /// Sai da tela atual
+    boardScreen.exit = function ( event ) {
+      // Valida execução da função se via evento de teclado
+      if( event?.type == 'keydown' ) {
+        // Apenas executa função caso teclas pressionadas sejam válidas
+        if( event.key != 'Escape' ) return;
+
+        // Apenas executa função caso não haja uma modal inserida na tela
+        if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+      }
+
+      // Retorna modal confirmando sobre saída da partida
+      return new m.ConfirmationModal( {
+        text: `Realmente desejas abandonar a partida atual?`,
+        acceptAction: () => m.GameScreen.change( new m.OpeningScreen() )
+      } ).insert();
+    }
+
     // Atribuição de propriedades de 'infoBar'
     let infoBar = boardScreen.infoBar;
 
@@ -94,8 +112,10 @@ defineProperties: {
     infoBar.updateDeckData = function ( eventData ) {
       // Identificadores
       var { eventTarget: card, formerActivity } = eventData,
-          activitySections = this.sections[ card.deck.owner.parity ].sections.deckData.sections,
-          [ formerSection, newSection ] = [ activitySections[ formerActivity ], activitySections[ card.activity ] ];
+          { deckData } = this.sections[ card.deck.owner.parity ].sections,
+          activitySections = deckData.sections,
+          [ formerSection, newSection ] = [ activitySections[ formerActivity ], activitySections[ card.activity ] ],
+          componentsArray = card.deck.owner.parity == 'odd' ? deckData.children.slice().reverse() : deckData.children;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -104,24 +124,34 @@ defineProperties: {
         m.oAssert( card.activity == 'unlinked' || newSection );
       }
 
-      // Decrementa em um quantidade de cartas da atividade original da carta alvo, se aplicável
-      if( formerSection ) formerSection.bitmap.text = ( Number( formerSection.bitmap.text ) - 1 ).toString();
+      // Atualiza quantidade de cartas da atividade original da carta alvo, se aplicável
+      if( formerSection ) formerSection.bitmap.text = card.deck.cards[ formerActivity ].length.toString();
 
-      // Incrementa em um quantidade de cartas da atividade nova da carta alvo, se aplicável
-      if( newSection ) newSection.bitmap.text = ( Number( newSection.bitmap.text ) + 1 ).toString();
+      // Atualiza quantidade de cartas da atividade nova da carta alvo, se aplicável
+      if( newSection ) newSection.bitmap.text = card.deck.cards[ card.activity ].length.toString();
+
+      // Atualiza posicionamento horizontal dos contedores na seção de atividade
+      for( let i = 0, previousComponent; i < componentsArray.length; i++, previousComponent = componentsArray[ i - 1 ] )
+        componentsArray[ i ].x = previousComponent ? previousComponent.x + previousComponent.width + 8 : 0;
     }
 
     /// Atualiza seção de pontos de destino
     infoBar.updateFateData = function ( eventData ) {
       // Identificadores
       var { eventTarget: player } = eventData,
+          currentFate = player.fatePoints.current,
           { fateData } = this.sections[ player.parity ].sections;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( player instanceof m.Player );
 
       // Atualiza texto sobre pontos de destino do jogador alvo
-      fateData.bitmap.text = Object.values( player.fatePoints.current ).reduce( ( accumulator, current ) => accumulator + current ).toString();
+      fateData.bitmap.text = `${ currentFate.intransitive + currentFate.transitive }`;
+
+      // Atualiza texto suspenso do texto sobre pontos de destino do jogador alvo
+      fateData.bitmap.hoverText =
+        `Pontos intransitivos: ${ currentFate.intransitive }\n` +
+        `Pontos transitivos: ${ currentFate.transitive }`;
     }
 
     // Atribuição de propriedades de 'infoBar.sections'
@@ -179,7 +209,8 @@ BoardScreen.prototype = Object.create( m.GameScreen.prototype, {
 /// Configura entrada da tela
 function setupScreenEntering() {
   // Identificadores
-  var gameMatch = this.match = m.GameMatch.current = new m.GameMatch( {
+  var { infoBar } = this,
+      gameMatch = this.match = m.GameMatch.current = new m.GameMatch( {
         decks: { odd: m.GameUser.current.decks[ 0 ], even: m.GameUser.current.decks[ 1 ] }
       } ),
       { decks: gameDecks, players: gamePlayers } = gameMatch,
@@ -210,17 +241,37 @@ function setupScreenEntering() {
   // Monta barra de informações
   buildInfoBar: {
     // Identificadores
-    let { infoBar } = this,
-        { general: generalSection, odd: oddSection, even: evenSection } = infoBar.sections,
+    let { general: generalSection, odd: oddSection, even: evenSection } = infoBar.sections,
         { displayName: userName, image: userImage } = m.GameUser.current.account,
         textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
-        [ barHeight, outerMarginX ] = [ 40, 36 ];
+        [ barHeight, outerMarginX ] = [ 40, 40 ];
 
     // Montagem dos contedores
 
     /// Geral
     generalSection: {
-      generalSection.addChild( new PIXI.BitmapText( 'Etapa do Arranjo', textStyle ) );
+      // Identificadores
+      let flowContainer = generalSection.flow = generalSection.addChild( new PIXI.Container() ),
+          flowText = flowContainer.bitmap = flowContainer.addChild( new PIXI.BitmapText( 'Etapa do Arranjo', textStyle ) ),
+          flowArrow = flowContainer.arrow = flowContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
+          marginX = 4;
+
+      // Posicionamento do contedor do fluxo
+      flowContainer.position.set( generalSection.width * .5 - flowContainer.width * .5, generalSection.height * .5 - flowContainer.height * .5 );
+
+      // Configurações da seta de escolha da exibição do estágio atual
+
+      /// Redimensionamento
+      flowArrow.scale.set( .15 );
+
+      /// Âncoras
+      flowArrow.anchor.set( .5 );
+
+      /// Rotação
+      flowArrow.angle = 270;
+
+      /// Posicionamento
+      flowArrow.position.set( flowText.x + flowText.width + flowArrow.width * .5 + marginX, flowContainer.height * .5 );
     }
 
     /// De paridades
@@ -258,7 +309,9 @@ function setupScreenEntering() {
                 activityIcon = activityContainer.icon = activityContainer.addChild(
                   new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.activities[ activity ] ] )
                 ),
-                activityText = activityContainer.bitmap = activityContainer.addChild( new PIXI.BitmapText( '0', textStyle ) );
+                activityText = activityContainer.bitmap = activityContainer.addChild(
+                  new PIXI.BitmapText( gameDecks[ parity ].cards[ activity ].length.toString(), textStyle )
+                );
 
             // Redimensiona ícone
             activityIcon.scale.set( .28 );
@@ -291,37 +344,44 @@ function setupScreenEntering() {
 
         // Conteúdo da subseção de pontos de destino
         fateDataContent: {
-          // Geração do ícone
-          fateData.icon = fateData.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.fatePoints ] ) );
-
-          // Geração do texto
-          fateData.bitmap = fateData.addChild( new PIXI.BitmapText( '0', textStyle ) );
+          // Identificadores
+          let currentFate = gamePlayers[ parity ].fatePoints.current,
+              fateIcon = fateData.icon = fateData.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.fatePoints ] ) ),
+              fateText = fateData.bitmap = fateData.addChild( new PIXI.BitmapText( `${ currentFate.intransitive + currentFate.transitive }`, textStyle ) );
 
           // Redimensionamento do ícone
-          fateData.icon.scale.set( .28 );
+          fateIcon.scale.set( .28 );
 
           // Posicionamento dos componentes
 
           /// Ícone
-          fateData.icon.position.set( 0, fateData.height * .5 - fateData.icon.height * .5 );
+          fateIcon.position.set( 0, barHeight * .5 - fateIcon.height * .5 );
 
           /// Texto
-          fateData.bitmap.position.set( fateData.icon.width + marginX, fateData.height * .5 - fateData.bitmap.height * .5 );
+          fateText.position.set( fateIcon.width + marginX, barHeight * .5 - fateText.height * .5 );
 
-          // Interatividade
-          fateData.icon.interactive = true;
+          // Definição do texto suspenso
 
-          // Texto suspenso
-
-          /// Definição
-          fateData.icon.hoverText =
+          /// Do ícone
+          fateIcon.hoverText =
             m.displayTexts.getMisc( 'fatePoints', { plural: true } ) + ' ' + m.displayTexts.getParity( parity, { plural: true } ).toLowerCase();
 
-          /// Nomeação
-          fateData.icon.hoverTextName = `info-bar-hover-text`;
+          /// Do texto
+          fateText.hoverText =
+            `Pontos intransitivos: ${ currentFate.intransitive }\n` +
+            `Pontos transitivos: ${ currentFate.transitive }`;
 
-          /// Adição de evento para exibição de texto suspenso
-          fateData.icon.addListener( 'mouseover', m.app.showHoverText );
+          // Configurações em comum entre componentes
+          for( let component of [ fateIcon, fateText ] ) {
+            // Interatividade
+            component.interactive = true;
+
+            // Nomeação do texto suspenso
+            component.hoverTextName = `info-bar-hover-text`;
+
+            // Adição de evento para exibição de texto suspenso
+            component.addListener( 'mouseover', m.app.showHoverText );
+          }
         }
 
         // Iteração por subseções
@@ -329,11 +389,14 @@ function setupScreenEntering() {
           // Identificadores
           let subSection = componentSectionsArray[ x ],
               previousSection = componentSectionsArray[ x - 1 ],
-              componentsArray = parity == 'odd' && subSection != fateData ? subSection.children.slice().reverse() : subSection.children,
+              componentsArray = parity == 'odd' ? subSection.children.slice().reverse() : subSection.children,
               innerMarginX = subSection == deckData ? 16 : 8;
 
           // Posicionamento da subseção
           if( previousSection ) subSection.x = previousSection.x + previousSection.width + outerMarginX;
+
+          // Avança para próximo componente caso o atual seja o sobre pontos de destino
+          if( subSection == fateData ) continue;
 
           // Iteração por componentes
           for( let y = 0; y < componentsArray.length; y++ ) {
@@ -393,6 +456,9 @@ function setupScreenEntering() {
 
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
+
+  /// Adiciona evento para sair da tela
+  window.addEventListener( 'keydown', this.exit );
 
   // Disposição de cartas no campo para amostra, se baralhos do jogo forem os de amostra
   setupField: {
@@ -488,7 +554,10 @@ function setupScreenEntering() {
 /// Configura saída da tela
 function setupScreenLeaving() {
   // Remove eventos 'keydown'
-  for( let handler of [ setFocusedFrame, toggleFrame, changeFrameContentComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections ] )
+  for( let handler of [
+    setFocusedFrame, toggleFrame, changeFrameContentComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections, changeLayoutMode,
+    this.exit
+  ] )
     window.removeEventListener( 'keydown', handler );
 
   // Remove eventos 'keyup'
@@ -507,6 +576,9 @@ function setFocusedFrame( event ) {
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.ctrlKey || !event.shiftKey || !event.altKey ) return;
 
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+
   // Alteração da moldura em foco
   m.GameFrame.setFocusedFrame( m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ] );
 
@@ -521,6 +593,9 @@ function toggleFrame( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) ) return;
+
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Identifica moldura alvo
   var targetFrame = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ];
@@ -539,6 +614,9 @@ function changeFrameContentComponent( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
+
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Identificadores
   var targetFrameContent = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ].content,
@@ -561,6 +639,9 @@ function showCardsByActivity( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit5' ) return;
+
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Identifica atividade alvo
   var targetActivity =
@@ -588,6 +669,9 @@ function showCardsByTargetCardProperties( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit6' ) return;
+
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Captura carta alvo
   var targetCard = ( function () {
@@ -730,6 +814,9 @@ function toggleCardSections( event ) {
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit9' ) return;
 
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+
   // Captura escopos alvos
   var scopes =
     event.shiftKey && event.ctrlKey ? [ 'field', 'frame', 'pool' ] :
@@ -775,6 +862,9 @@ function changeLayoutMode( event ) {
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit0' ) return;
 
+  // Apenas executa função caso não haja uma modal inserida na tela
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+
   // Alterna modo de layout
   if( event.ctrlKey ) {
     // Alternação do modo de layout
@@ -795,5 +885,3 @@ function changeLayoutMode( event ) {
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();
 }
-
-/// Or

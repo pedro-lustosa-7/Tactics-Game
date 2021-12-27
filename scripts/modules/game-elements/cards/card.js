@@ -80,13 +80,13 @@ defineProperties: {
     // Identificadores
     var sectionsVisibility = {};
 
-    // Define se por padrão seções de cartas são visíveis no campo
+    // Define se por padrão seções de cartas são visíveis em campos
     sectionsVisibility.field = screen.availWidth >= 1400 && screen.availHeight >= 700 ? true : false;
 
-    // Define se por padrão seções de cartas são visíveis nos róis
+    // Define se por padrão seções de cartas são visíveis em róis
     sectionsVisibility.pool = screen.availWidth >= 1900 && screen.availHeight >= 950 ? true : false;
 
-    // Define se por padrão seções de cartas são visíveis nas molduras
+    // Define se por padrão seções de cartas são visíveis em molduras
     sectionsVisibility.frame = false;
 
     // Define se por padrão seções de cartas são visíveis em listas

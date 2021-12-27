@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser uma criatura tua.\n\n' +
-      'Se alvo estiver ativo, teu comandante: pode ser suspenso; não te derrota se removido. Porém, a remoção de alvo te derrota se teu comandante estiver inativo.\n\n' +
+      'Enquanto alvo estiver ativo, teu comandante: pode ser suspenso; não te derrota se inativo. Enquanto teu comandante estiver inativo, alvo não pode ser suspenso.\n\n' +
       'O custo de mana mínimo desta magia diminui em 2 por combate durante o que alvo esteve sempre ativo, até ser igual a 2.';
   }
 

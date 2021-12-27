@@ -40,7 +40,7 @@ defineProperties: {
     content.image = 'card-front-circle';
 
     /// Epígrafe
-    content.epigraph = 'Após atraídos via rituais sombrios, demônios costumam atender a seus vivos com solicitude, pois uma subordinação de interesse mútuo se mantém no pós-vida, embora tenham então poder para invertê-la.';
+    content.epigraph = 'Após atraídos via rituais sombrios, demônios costumam atender aos vivos com solicitude, pois tal subordinação por interesse mútuo se mantém no pós-vida, embora então tenham poder para invertê-la.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
