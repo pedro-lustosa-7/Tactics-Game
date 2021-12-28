@@ -34,7 +34,7 @@ defineProperties: {
     content.title = m.displayTexts.getRace( 'bear' );
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Ursos-pardos têm um porte formidável, e, quando em confrontos, lutam com suas garras e presas.';

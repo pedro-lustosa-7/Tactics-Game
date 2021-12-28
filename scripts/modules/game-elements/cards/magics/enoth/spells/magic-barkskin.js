@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Pele Cascosa';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Aos poucos, sua pele adquiriu uma coloração amarronzada, e uma textura rugosa. Ao fim da transformação, ela lembrava a casca de uma árvore.';

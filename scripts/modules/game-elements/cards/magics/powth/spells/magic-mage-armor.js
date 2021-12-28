@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Armadura Arcana';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Fui envolvido por uma aura de energia azul e cintilante. Embora muito sutil para afetar a arremetida de uma espada, sabia que ela interromperia bem qualquer energia mânica que tentasse a atravessar.';

@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Bardiche';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Poucos são os que desprovidos de proteção enfrentariam bardicheiros. Ainda menos vivem para arriscar uma segunda vez.';

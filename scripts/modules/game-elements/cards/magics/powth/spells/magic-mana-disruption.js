@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Disrupção Mânica';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'É possível limpar o resíduo mânico de locais o ajuntando em uma esfera de energia. Dificilmente se encontra mana suficiente para um disparo letal, mas isso impede seu uso para outros propósitos.';

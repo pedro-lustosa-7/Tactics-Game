@@ -117,7 +117,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Anões guerreiam entre si comumente via batalhas programadas de fileiras de piqueiros. Quem abandona sua formação é punido com rigor, mas, após certo número de baixas, rendições são permitidas.';

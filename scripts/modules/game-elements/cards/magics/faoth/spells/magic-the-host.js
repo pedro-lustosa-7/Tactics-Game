@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'A Hóstia';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O sacrifício de nossos servos é um catalisador para bênçãos sombrias.';

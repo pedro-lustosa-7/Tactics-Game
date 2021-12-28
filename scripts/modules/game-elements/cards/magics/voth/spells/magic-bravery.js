@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Bravura';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O melhor recurso motivacional a fazer soldados ficarem afoitos para lutarem até a morte costuma ser o mana de vothes.';

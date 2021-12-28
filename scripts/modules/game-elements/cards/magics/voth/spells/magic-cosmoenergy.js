@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Cosmoenergia';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Os que se alinham com as vibrações do universo são sempre saciados por sua energia.';

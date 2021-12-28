@@ -121,7 +121,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Os ogros mais robustos de uma aldeia costumam ser escolhidos para – geralmente, enquanto machadeiros – serem seus guerreiros de primeira classe, a lidarem com guerras e com a administração da aldeia.';

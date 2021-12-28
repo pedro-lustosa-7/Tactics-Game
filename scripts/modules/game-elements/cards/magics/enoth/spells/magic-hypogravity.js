@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Hipogravidade';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Ao correr, percebi quão fácil era saltar; ao saltar, percebi quão fácil era volitar. Logo parte da luta estava sendo travada acima do solo, sobre os menos afortunados em peso.';

@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Consumir';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'A energia espiritual é convertível em mana, à custa da absorção de seu ente pelo canalizador. Este, porém, pode sofrer dissociação da personalidade até que o ser astral seja completamente dissolvido.';

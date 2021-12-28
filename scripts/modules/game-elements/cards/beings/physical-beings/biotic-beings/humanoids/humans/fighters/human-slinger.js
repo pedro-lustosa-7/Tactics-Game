@@ -114,7 +114,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Ante a difusão de armas de disparo mais fáceis de usar, as sociedades humanas que treinam fundeiros vêm diminuindo. Alguns, porém, ainda encontram lugar nos campos de batalha.';

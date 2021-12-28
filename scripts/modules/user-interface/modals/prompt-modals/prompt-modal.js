@@ -9,7 +9,7 @@ export const PromptModal = function ( config = {} ) {
   PromptModal.init( this );
 
   // Identificadores
-  var { action, removeAfterAction, inputConfig, margin: modalMargin = 12 } = config,
+  var { action, removeAfterAction, inputConfig, padding: modalPadding = 12 } = config,
       { textInput, submitButton } = this.content.inputsSet;
 
   // Validação
@@ -26,7 +26,7 @@ export const PromptModal = function ( config = {} ) {
   /// Campo de texto
   configTextInput: {
     // Posicionamento
-    textInput.position.set( modalMargin, this.content.inputsSet.height - textInput.height );
+    textInput.position.set( modalPadding, this.content.inputsSet.height - textInput.height );
 
     // Nomeação
     textInput.name = `${ this.name }-input`;
@@ -53,7 +53,7 @@ export const PromptModal = function ( config = {} ) {
   /// Botão de submissão
   configSubmitButton: {
     // Posicionamento horizontal
-    submitButton.x = this.width - submitButton.width - modalMargin;
+    submitButton.x = this.width - submitButton.width - modalPadding;
 
     // Eventos
 

@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'A Trégua';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Na paz encontramos tempo para planejar novas operações de guerra.';

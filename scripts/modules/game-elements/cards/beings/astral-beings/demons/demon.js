@@ -70,7 +70,7 @@ defineProperties: {
     content.title = m.displayTexts.getRace( 'demon' );
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Demônios são nativos do Abismo, um plano onde escravizam espíritos para mormente desfrutarem de sua energia e os usarem em operações no plano etéreo ou em conflitos hierárquicos.';

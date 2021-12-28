@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Cutucar';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Embora normalmente isto seja apenas uma forma incômoda de chamar a atenção, uma cutucada mental costuma bastar para quebrar a concentração para canalizações.';

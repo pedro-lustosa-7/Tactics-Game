@@ -111,7 +111,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Orques claveiros são reconhecidos pela facilidade com que manuseiam gadas de, geralmente, peso superior a 15 quilos. Os ainda sem musculatura suficiente, porém, costumam ser batedores e sinaleiros.'

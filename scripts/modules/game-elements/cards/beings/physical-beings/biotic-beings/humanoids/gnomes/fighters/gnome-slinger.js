@@ -117,7 +117,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'É comum que em suas sociedades muitos gnomos manejem fundas, embora isso seja derivado de motivações antes culturais do que bélicas.';

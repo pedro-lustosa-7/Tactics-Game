@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Anel Ígneo';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. Recebi as chamas com hospitalidade, pois elas dissuadiram aquela corja de me atacar.';

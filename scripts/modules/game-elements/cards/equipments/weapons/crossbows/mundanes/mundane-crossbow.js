@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Besta';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus tiros costumam ser mais potentes, e elas podem ser facilmente usadas por leigos.';

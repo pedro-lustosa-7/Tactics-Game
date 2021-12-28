@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Arruinamento';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Ao modificar a estrutura molecular de objetos – deixando-os, por exemplo, mais quebradiços ou maleáveis –, enothes conseguem facilmente os arruinar.';

@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Chuva Incandescente';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Nuvens do inferno se assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, o qual nenhum dos gritos pôde abafar. E então, não sobrou ninguém.';

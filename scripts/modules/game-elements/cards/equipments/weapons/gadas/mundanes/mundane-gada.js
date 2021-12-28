@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Gada';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Apenas os mais fortes dos combatentes conseguem manejar gadas com eficácia, mas um golpe com essa arma costuma ser suficiente para atordoar qualquer oponente desprotegido.';

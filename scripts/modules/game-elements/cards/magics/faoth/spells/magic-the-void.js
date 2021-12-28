@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'O Vazio';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'No vazio há apenas o que nunca existiu. Lá o pensamento não chega; nenhuma resposta vem.';

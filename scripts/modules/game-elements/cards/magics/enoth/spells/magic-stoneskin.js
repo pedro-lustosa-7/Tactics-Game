@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Pele Rochosa';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Aos poucos, sua pele adquiriu uma coloração cinza crômio, e uma textura granulada. Ao fim da transformação, seu corpo mais parecia uma escultura de granito.';

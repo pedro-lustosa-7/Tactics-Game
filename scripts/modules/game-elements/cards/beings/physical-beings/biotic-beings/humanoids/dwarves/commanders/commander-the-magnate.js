@@ -69,7 +69,7 @@ defineProperties: {
     content.title = 'O Magnata';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph =

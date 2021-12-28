@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Murchar';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     content.epigraph = 'Lugares podem ser magicamente esterelizados a ponto de canalizadores lá não conseguirem sentir seu próprio mana.';
     /// Epígrafe

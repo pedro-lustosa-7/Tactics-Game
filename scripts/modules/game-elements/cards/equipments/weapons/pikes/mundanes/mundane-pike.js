@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Pique';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'A vantagem dos piques está na formação enfileirada de seus combatentes, em que um piqueiro resguarda de ataques seu ladeado.';

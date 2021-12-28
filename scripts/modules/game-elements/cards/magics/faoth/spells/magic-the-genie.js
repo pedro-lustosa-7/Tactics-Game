@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'O Gênio';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Para que limitares teus desejos quando podes desejar mais desejos.';

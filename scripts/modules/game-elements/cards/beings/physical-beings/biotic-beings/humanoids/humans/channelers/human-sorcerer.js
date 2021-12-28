@@ -102,7 +102,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Quando sem lugar no clero ou em academias arcanas, humanos a desenvolverem sua canalização geralmente precisam o fazer de modo oculto, mas muitos são tolerados enquanto adivinhos ou mercenários.';

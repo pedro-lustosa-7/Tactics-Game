@@ -72,7 +72,7 @@ defineProperties: {
     content.title = 'Comandante de Testes';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph =

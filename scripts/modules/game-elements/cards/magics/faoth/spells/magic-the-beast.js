@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'A Fera';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Há uma fera à espreita, no escuro. Ninguém nunca quer a encontrar, mas otimismo é inútil: ela está sempre faminta.';

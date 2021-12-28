@@ -119,7 +119,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Elfos usam lanceiros apenas para guerras. Ainda que, com isso, lanceiros dedicados sejam raros, a destreza dos elfos lhes permite dominar o manejo de lanças em pouco tempo.';

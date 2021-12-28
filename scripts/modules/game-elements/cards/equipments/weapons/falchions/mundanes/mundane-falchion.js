@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Alfange';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Em batalhas, alfanges costumam ser usadas como armas de contingência, geralmente por os que preferem não estar em engajamentos próximos se puderem evitar.';

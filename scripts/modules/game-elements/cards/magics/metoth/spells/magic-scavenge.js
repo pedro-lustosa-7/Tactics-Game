@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Reciclar';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Magias interrompidas imperfeitamente deixam resíduos mânicos, que podem ser absorvidos por os que souberem como os procurar.';

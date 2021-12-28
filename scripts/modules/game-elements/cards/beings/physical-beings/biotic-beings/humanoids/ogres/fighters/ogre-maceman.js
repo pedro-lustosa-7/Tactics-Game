@@ -123,7 +123,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Em aldeias ogras, claveiros são por padrão guerreiros de segunda classe: homens de porte físico mediano, que constituem a maior parte [dos lutadores/da população masculina] de sua aldeia.';

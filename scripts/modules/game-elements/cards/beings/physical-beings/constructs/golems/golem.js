@@ -57,7 +57,7 @@ defineProperties: {
     content.title = m.displayTexts.getRace( 'golem' );
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Após esculpidos, golens são animados através da transferência da alma de um humanoide para seu corpo. Essa alma, sem mais memórias e volição, é incapaz de outro intento senão o de servir a seu dono.';

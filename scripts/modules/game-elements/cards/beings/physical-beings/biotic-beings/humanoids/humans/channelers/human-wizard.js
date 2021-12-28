@@ -100,7 +100,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Poucos são suficientemente inteligentes e benquistos para ingressarem em academias arcanas humanas, por padrão regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem seu mana.';

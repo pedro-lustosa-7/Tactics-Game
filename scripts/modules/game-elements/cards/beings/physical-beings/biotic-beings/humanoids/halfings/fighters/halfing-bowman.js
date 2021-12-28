@@ -131,7 +131,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Embora seja incomun vilas halfings treinarem arqueiros dedicados, muitas incentivam a prática da arquearia organizando competições de tiro com arco.';

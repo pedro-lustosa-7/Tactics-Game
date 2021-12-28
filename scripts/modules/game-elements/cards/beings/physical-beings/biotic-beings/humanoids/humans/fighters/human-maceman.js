@@ -125,7 +125,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Claveiros humanos enfrentam preferencialmente oponentes que estejam trajando armaduras pesadas, ante as que maças são usadas de forma mais eficaz.';

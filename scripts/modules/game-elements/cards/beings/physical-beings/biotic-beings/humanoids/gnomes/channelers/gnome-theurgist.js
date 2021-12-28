@@ -102,7 +102,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Reza a lenda que a energia mágica de gnomos é uma dádiva de Celéstia. Assim, a seus teurgos cabe intermediar relações com entes celestiais, na expectativa de que ela nunca deixe de verter.';

@@ -631,6 +631,25 @@ defineProperties: {
     }
   }
 
+  // Para telas
+  displayTexts.getScreen = function ( string ) {
+    // Retorna texto equivalente a 'string'
+    switch( string ) {
+      case 'LoadingScreen':
+        return 'Tela de Carregamento';
+      case 'OpeningScreen':
+        return 'Tela de Abertura';
+      case 'BoardScreen':
+        return 'Tela de Partidas';
+      case 'DeckViewingScreen':
+        return 'Tela de Visualização de Baralhos';
+      case 'DeckBuildingScreen':
+        return 'Tela de Montagem de Baralhos';
+      default:
+        return defaultFallback;
+    }
+  }
+
   // Para componentes de molduras
   displayTexts.getFrameComponent = function ( string ) {
     // Retorna texto equivalente a 'string'

@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Arco Curto';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Arcos curtos são armas de confecção relativamente simples, mas demandam força e muita prática para serem usados com eficácia.';

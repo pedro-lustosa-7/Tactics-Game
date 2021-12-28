@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Rawcon';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Rawcones são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de possivelmente desarmar o adversário.';

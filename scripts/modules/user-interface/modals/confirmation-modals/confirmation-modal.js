@@ -9,7 +9,7 @@ export const ConfirmationModal = function ( config = {} ) {
   ConfirmationModal.init( this );
 
   // Identificadores
-  var { acceptAction, declineAction, removeAfterAction, margin: modalMargin = 12 } = config,
+  var { acceptAction, declineAction, removeAfterAction, padding: modalPadding = 12 } = config,
       { acceptButton, declineButton } = this.content.inputsSet;
 
   // Validação
@@ -26,7 +26,7 @@ export const ConfirmationModal = function ( config = {} ) {
   /// Botão de aceitação
   configAcceptButton: {
     // Posicionamento horizontal
-    acceptButton.x = modalMargin;
+    acceptButton.x = modalPadding;
 
     // Eventos
 
@@ -43,7 +43,7 @@ export const ConfirmationModal = function ( config = {} ) {
   /// Botão de recusa
   configDeclineButton: {
     // Posicionamento horizontal
-    declineButton.x = this.width - declineButton.width - modalMargin;
+    declineButton.x = this.width - declineButton.width - modalPadding;
 
     // Eventos
 

@@ -131,7 +131,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Halfings costumam praticar o uso de espadas somente com intento esportivo. Nas vilas em que são treinados para combates reais, em geral atuam apenas como guardas.';

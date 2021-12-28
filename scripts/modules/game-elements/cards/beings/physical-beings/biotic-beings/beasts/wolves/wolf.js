@@ -34,7 +34,7 @@ defineProperties: {
     content.title = m.displayTexts.getRace( 'wolf' );
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Um único lobo não costuma ser uma ameaça grande para combatentes armados, mas, em números, matam com facilidade os que estiverem desprotegidos.';

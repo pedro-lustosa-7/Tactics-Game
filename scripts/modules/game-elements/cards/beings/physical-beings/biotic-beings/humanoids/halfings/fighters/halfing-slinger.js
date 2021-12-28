@@ -122,7 +122,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Geralmente, conflitos ofensivos empregados por halfings enfocam táticas de guerrilha, que evitam engajamentos próximos. Nessas ocasiões, fundeiros costumam ser seus principais lutadores.';

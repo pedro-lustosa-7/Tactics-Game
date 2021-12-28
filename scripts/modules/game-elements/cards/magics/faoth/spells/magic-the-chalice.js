@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'O Cálice';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Deste cálice transborda mana divino; quem o beber será abençoado em suas mais primorosas magias.';

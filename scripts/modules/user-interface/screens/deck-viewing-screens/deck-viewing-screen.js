@@ -95,13 +95,7 @@ defineProperties: {
     /// Sai da tela atual
     deckViewingScreen.exit = function ( event ) {
       // Valida execução da função se via evento de teclado
-      if( event?.type == 'keydown' ) {
-        // Apenas executa função caso teclas pressionadas sejam válidas
-        if( event.key != 'Escape' ) return;
-
-        // Apenas executa função caso não haja uma modal inserida na tela
-        if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
-      }
+      if( event?.type == 'keydown' && event.key != 'Escape' ) return;
 
       // Altera a tela para a de abertura
       return m.GameScreen.change( new m.OpeningScreen() );
@@ -586,12 +580,6 @@ function buildRemoveButton( targetFrame, targetTableBody ) {
 
 /// Delega operações com fileiras do corpo da tabela
 function controlTableBodyRows( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso não haja uma modal inserida na tela
-  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
-
   // Identificadores
   var { body: tableBody } = m.GameScreen.current.decksTable.sections,
       { selectedRow } = tableBody,
@@ -667,9 +655,6 @@ function toggleCardSections( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit9' || !event.shiftKey ) return;
-
-  // Apenas executa função caso não haja uma modal inserida na tela
-  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Atualiza exibição das seções de cartas no escopo de molduras
   m.Card.sectionsVisibility.frame = !m.Card.sectionsVisibility.frame;

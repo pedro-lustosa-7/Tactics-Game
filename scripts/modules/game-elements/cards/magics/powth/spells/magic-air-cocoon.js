@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Casulo Eólico';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Correntes de ar fortes o cercaram, envolvendo-o em uma bolha quase palpável. Esse vento acompanhava seus passos – como se orbitando seu corpo –, e defletia com facilidade as flechas que o miravam.';

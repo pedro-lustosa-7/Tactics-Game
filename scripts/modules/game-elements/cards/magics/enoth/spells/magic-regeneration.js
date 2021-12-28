@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Regeneração';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Provido de capacidade regenerativa por sua xamã, o orque sabia que os ferimentos lhe infligidos na batalha apenas o deixariam mais determinado a lutar.';

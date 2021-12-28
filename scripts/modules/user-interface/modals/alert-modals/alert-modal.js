@@ -9,7 +9,7 @@ export const AlertModal = function ( config = {} ) {
   AlertModal.init( this );
 
   // Identificadores
-  var { action, removeAfterAction, margin: modalMargin = 12 } = config,
+  var { action, removeAfterAction } = config,
       { modalButton } = this.content.inputsSet;
 
   // Validação

@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'A Cela';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Todo beligerante é um prisioneiro de sua guerra. Os mais prudentes reconhecem isso, e não abandonam sua cela.';

@@ -131,7 +131,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Lanceiros halfings previnem conflitos em suas vilas, e as guardam contra ameaças externas amenas. Os mais experientes são treinados para enfrentar e desarmar raças maiores, se em condições favoráveis.';

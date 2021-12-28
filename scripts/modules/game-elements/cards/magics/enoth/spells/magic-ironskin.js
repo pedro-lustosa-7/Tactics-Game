@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Pele Ferrosa';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Aos poucos, sua pele adquiriu uma coloração cinza prateado, e uma textura lisa. Ao fim da transformação, seu corpo parecia ter sido moldado por uma chapa de ferro.';

@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Submissão';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'A maioria, pouco capaz de pensar por si mesma, busca uma vida de subserviência a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.';

@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Acha';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Achas costumam ser as armas de haste mais estimadas pela nobreza. Abundam manuais que ensinam seu uso em duelos, e é comum que os campeões destes desde pequenos pratiquem o manejo de uma.';

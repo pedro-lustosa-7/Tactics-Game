@@ -120,7 +120,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Ante ataques a uma vila halfing, espera-se que todos seus moradores contribuam para defendê-la. Eles, pois, costumam aprender a usar bestas quando jovens, progredindo segundo sua vontade e aptidão.';

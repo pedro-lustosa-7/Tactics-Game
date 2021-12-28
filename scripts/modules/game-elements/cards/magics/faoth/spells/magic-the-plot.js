@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'O Enredo';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Personagens fictícios são movidos pelos eventos de um narrador; personagens reais, pelos de um canalizador.';

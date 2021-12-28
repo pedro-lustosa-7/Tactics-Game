@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Chamado Silvestre';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O santuário fora encantado para ser reverenciado pela fauna de sua floresta. Os animais regularmente o visitavam, e lá enxergavam os demais como iguais, apenas agredindo quem ameaçasse a estrutura.';

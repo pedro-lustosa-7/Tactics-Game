@@ -115,7 +115,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Orques machadeiros balançam seus machados de guerra com energia descomedida. Muitos também usam escudos, ainda que não sejam avessos a colecionarem cicatrizes de luta.';

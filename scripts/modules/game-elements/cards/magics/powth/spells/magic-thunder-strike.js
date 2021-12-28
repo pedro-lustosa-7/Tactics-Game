@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Relâmpago';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O capitão nos motivava do palanque, sob um céu sem nuvens. E eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, encontramos lá seu corpo, torrado.';

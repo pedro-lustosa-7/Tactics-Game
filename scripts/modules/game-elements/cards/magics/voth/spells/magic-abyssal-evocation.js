@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Evocação Abissal';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Após atraídos via rituais sombrios, demônios costumam atender aos vivos com solicitude, pois tal subordinação por interesse mútuo se mantém no pós-vida, embora então tenham poder para invertê-la.';

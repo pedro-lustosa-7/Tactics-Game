@@ -6,13 +6,15 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const GameModal = function ( config = {} ) {
   // Identificadores
-  var { name, width: modalWidth = 540, margin: modalMargin = 12, text: modalText } = config,
-      textMarginBottom = 20;
+  var { name, width: modalWidth = 516, padding: modalPadding = 12, text: modalText, component: modalComponent } = config,
+      bodyMarginBottom = 20;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( name || this.name );
-    m.oAssert( typeof modalText == 'string' );
+    m.oAssert( ( modalText || modalComponent ) && !( modalText && modalComponent ) );
+    m.oAssert( !modalText || typeof modalText == 'string' );
+    m.oAssert( !modalComponent || modalComponent instanceof PIXI.DisplayObject );
   }
 
   // Superconstrutor
@@ -23,24 +25,28 @@ export const GameModal = function ( config = {} ) {
   /// Atribuição do nome da modal
   this.name = name || this.name;
 
-  /// Atribuição do texto de bitmap
-  this.content.bitmap = new PIXI.BitmapText(
-    modalText, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, align: 'center', maxWidth: modalWidth - modalMargin * 2 }
-  );
+  /// Atribuição do texto de bitmap, se existente
+  if( modalText )
+    this.content.body = new PIXI.BitmapText(
+      modalText, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, align: 'center', maxWidth: modalWidth }
+    );
 
-  /// Inserção na modal de seu conteúdo
-  this.addChild( this.content.bitmap, this.content.inputsSet );
+  /// Atribuição do componente, se existente
+  if( modalComponent ) this.content.body = modalComponent;
+
+  /// Inserção dos elementos da modal
+  this.addChild( this.content.body, this.content.inputsSet );
 
   /// Renderização da modal
-  this.draw( modalWidth, this.content.bitmap.height + this.content.inputsSet.height + textMarginBottom + modalMargin * 2 );
+  this.draw( modalWidth + modalPadding * 2, this.content.body.height + this.content.inputsSet.height + bodyMarginBottom + modalPadding * 2 );
 
   /// Posicionamentos
 
-  //// Do texto da modal
-  this.content.bitmap.position.set( this.width * .5 - this.content.bitmap.width * .5, modalMargin );
+  //// Do corpo do conteúdo da modal
+  this.content.body.position.set( this.width * .5 - this.content.body.width * .5, modalPadding );
 
   //// Do conjunto de operadores
-  this.content.inputsSet.y = this.height - this.content.inputsSet.height - modalMargin;
+  this.content.inputsSet.y = this.height - this.content.inputsSet.height - modalPadding;
 
   //// Da modal
   this.position.set( m.app.pixi.screen.width * .5 - this.width * .5, m.app.pixi.screen.height * .5 - this.height * .5 );
@@ -140,8 +146,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = gameModal.content;
 
-    /// Texto de bitmap
-    content.bitmap = null;
+    /// Corpo do conteúdo
+    content.body = null;
 
     /// Conjunto de operadores
     content.inputsSet = new PIXI.Container();

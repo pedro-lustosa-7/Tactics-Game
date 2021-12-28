@@ -117,7 +117,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Em geral, gnomos preferem lidar com combates subjugando mentalmente seus confrontantes, mas, para casos em que a neutralização destes demande rapidez, besteiros costumam ser a melhor resposta.';

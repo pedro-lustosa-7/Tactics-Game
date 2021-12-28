@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Áspide';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Áspides são escudos redondos de madeira revestida em bronze. Oferecem boa proteção, mas à custa de uma mobilidade muito reduzida.';

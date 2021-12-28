@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'A Visão';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o captor foi o tempo.';

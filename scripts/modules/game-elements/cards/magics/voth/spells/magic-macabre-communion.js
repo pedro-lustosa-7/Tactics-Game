@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Comunhão Macabra';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Quem controla a matéria e a mente tem pouca dificuldade em expressar seus pensamentos aos mortos. Quando estes pavimentam campos de batalha, tal habilidade costuma ser apreciada.';

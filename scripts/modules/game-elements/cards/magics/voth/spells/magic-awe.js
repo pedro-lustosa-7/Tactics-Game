@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Admiração';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Vothes podem imbuir até o mais torpe dos goblines com uma forte aura de sublimidade, de modo a torná-lo tão admirável que o machucar é concebível apenas à mais obstinada das mentes.';

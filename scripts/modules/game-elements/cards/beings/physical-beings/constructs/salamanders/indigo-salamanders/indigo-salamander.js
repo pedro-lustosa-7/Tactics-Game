@@ -59,7 +59,7 @@ defineProperties: {
     content.title = 'Salamandra Anilada';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Um fogo imbuído com perversidade emite mais calor, mas se torna mais bravio. Alcunhado de fogo maldito, fortalece-se ante a agonia de quem consome, e é embevecido pela vontade de extinguir.';

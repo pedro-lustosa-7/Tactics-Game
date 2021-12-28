@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Aura Eletrificante';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Os companheiros do feiticeiro sabiam que não era uma boa ideia se aproximar demais dele enquanto combatia na vanguarda. Os inimigos que ele matou também descobriram isso, de uma forma mais chocante.';

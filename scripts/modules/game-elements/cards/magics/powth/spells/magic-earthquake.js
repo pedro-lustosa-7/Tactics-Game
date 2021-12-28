@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Terremoto';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'E eis que um terremoto irrompeu no campo de batalha. Por um longo momento, todos precisaram parar de se gladiar para lhe dar a devida atenção, de boa vontade ou não.';

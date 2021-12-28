@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Desalento';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Percebeste quão fútil a vida é, e sentes em teus ombros seu fardo? Não continues, então, a inutilmente arrastar a tua; é tempo de ires atrás de teu descanso, e eu posso te ajudar a encontrá-lo.';

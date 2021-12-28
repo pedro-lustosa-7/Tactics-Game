@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Purificação Corporal';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Curandeiros mágicos costumam acompanhar exércitos em longas operações, garantindo a saúde de seus oficiais ante doenças e outras mazelas, de origem mágica ou não.';

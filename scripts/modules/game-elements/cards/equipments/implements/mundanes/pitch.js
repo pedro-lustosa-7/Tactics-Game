@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Piche';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Projéteis banhados em piche tornam-se incendiários, trocando precisão por poder de fogo.';

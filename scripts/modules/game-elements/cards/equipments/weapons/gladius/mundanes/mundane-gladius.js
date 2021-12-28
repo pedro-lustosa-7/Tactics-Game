@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Gládio';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram a arma padrão de espadeiros. Na atualidade, eles mormente são uma arma de defesa pessoal.';

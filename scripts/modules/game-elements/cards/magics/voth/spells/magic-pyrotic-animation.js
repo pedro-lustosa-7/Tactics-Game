@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Animação Pirótica';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O fogo é uma energia destrutiva desnorteada. Vothes, entretanto, podem conferir um pouco de sua vontade a ele, no intuito de que seja orientado quanto ao que destruir.';

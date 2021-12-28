@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Espada Bastarda';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Chama-se de bastarda qualquer espada pequena o suficiente para o uso com uma mão, mas grande o suficiente para aumentar seu desempenho quando usada com duas mãos.';

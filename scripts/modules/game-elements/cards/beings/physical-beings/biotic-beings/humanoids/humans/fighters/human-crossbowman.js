@@ -123,7 +123,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Pela facilidade de treinamento, besteiros costumam representar a maior parte dos disparadores de exércitos humanos contemporâneos.';

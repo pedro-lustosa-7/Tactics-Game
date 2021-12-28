@@ -129,7 +129,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Goblines canalizadores costumam liderar sua malta. A mortalidade entre eles, porém, é elevada, visto que apenas um punhado abosca uma posição de comando.';

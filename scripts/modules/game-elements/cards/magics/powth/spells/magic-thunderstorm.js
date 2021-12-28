@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Trovoada';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Investiram contra o canalizador, que sozinho contemplava o céu, em transe. Então, um raio atingiu o grupo. E outro, e outro, e outro. Antes de chegarem perto dele, os que restaram bateram em retirada.';

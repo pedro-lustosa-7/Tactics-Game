@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'O Castelo';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Em minha fortaleza os justos encontram abrigo, e os vis, a muralha.';

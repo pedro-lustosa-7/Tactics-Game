@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Ventos Auspiciosos';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O vento em si marcha conosco em direção à batalha, e impulsiona nossas tropas e flechas para a vitória.';

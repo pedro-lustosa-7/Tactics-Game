@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Redemoinho';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Bem, fiz um redemoinho próximo ao local da batalha, e o conduzi para seu centro. E ele encerrou a luta, conforme me pediram; não tenho culpa de para onde seus ventos também levaram alguns dos nossos.';

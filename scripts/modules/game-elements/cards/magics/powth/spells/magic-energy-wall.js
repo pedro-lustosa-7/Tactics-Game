@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Muralha de Energia';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Vi-o circundar nosso acampamento, e converter sua energia mágica em uma barreira de mana sólido. Ela levou uma tarde para ser feita, mas garantiu nossa proteção durante a noite.';

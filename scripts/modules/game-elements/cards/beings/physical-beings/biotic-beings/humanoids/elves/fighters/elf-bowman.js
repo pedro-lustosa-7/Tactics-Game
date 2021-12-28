@@ -129,7 +129,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Elfos têm facilidade para disparar flechas em rápida sucessão, e sem que isso afete sua pontaria. Contudo, por em geral terem pouca força física, o uso de arcos longos é raro entre eles.';

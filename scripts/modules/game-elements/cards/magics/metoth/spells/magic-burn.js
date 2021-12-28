@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Queimar';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Embora alguns canalizadores consigam usar o mana bruto como complemento direto do lapidado, esse é um processo que os desgastaria fatalmente se repetido com frequência.';

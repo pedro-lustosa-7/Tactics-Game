@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Arco Longo';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Ainda que sejam os arcos mundanos mais letais já feitos, o uso de arcos longos demanda substancial força física.';

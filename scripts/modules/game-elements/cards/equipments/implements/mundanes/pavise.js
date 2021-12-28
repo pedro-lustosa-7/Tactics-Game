@@ -45,7 +45,7 @@ defineProperties: {
     content.title = 'Pavês';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O pavês é um escudo retangular que, comumente de tamanho similar ao de seu carregador, é firmado ao terreno em frente a este para lhe fornecer cobertura contra projéteis.';

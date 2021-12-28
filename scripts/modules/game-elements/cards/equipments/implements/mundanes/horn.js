@@ -45,7 +45,7 @@ defineProperties: {
     content.title = 'Berrante';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.';

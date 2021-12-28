@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Bola de Fogo';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O ar se ignizou em um fogo anatural, que combustava oxigênio, e crescia como uma bola giratória. Difícil de conduzir, ela explodiu antes de acertar o alvo, mas propagou seu calor para todos por perto.';

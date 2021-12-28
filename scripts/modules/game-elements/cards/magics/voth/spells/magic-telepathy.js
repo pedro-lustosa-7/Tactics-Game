@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Telepatia';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O pensamento de outrem chega até mim como uma forte intuição, para qual imagino um significado.';

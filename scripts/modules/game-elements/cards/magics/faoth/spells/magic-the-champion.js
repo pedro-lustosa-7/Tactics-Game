@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'O Campeão';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Foi-lhe dada uma coroa, e ele saiu vencendo, e para vencer.';

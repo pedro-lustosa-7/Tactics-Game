@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'A Caça';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Ah, esse teu cheiro de medo...';

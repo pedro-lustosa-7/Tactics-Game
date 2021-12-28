@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Restauração';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Se com mana suficiente, um enothe é a panaceia para avarias.';

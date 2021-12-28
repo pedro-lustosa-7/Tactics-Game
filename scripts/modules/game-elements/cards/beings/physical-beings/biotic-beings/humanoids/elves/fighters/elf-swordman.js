@@ -121,7 +121,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Elfos espadeiros costumam ser os patrulheiros e vigias da floresta de sua comunidade. Quando preciso, também são enviados em tarefas locais de escolta, emboscada e afins.';

@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Enfraquecimento';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Debilitado pelo canalizador, o guerreiro não conseguiu resistir ao veneno da flecha em seu peito, que o asfixiou em pouco tempo.';

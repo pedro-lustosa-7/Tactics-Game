@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Mísseis Mágicos';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Projéteis compridos, estalantes com o mana, tomaram forma em torno do canalizador, e, impulsionados por sua vontade, dispararam acima do campo de batalha até colidirem contra seus alvos.';

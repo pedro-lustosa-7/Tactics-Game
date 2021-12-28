@@ -40,7 +40,7 @@ defineProperties: {
     content.title = 'Encolhimento';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Encolhido para o tamanho de uma criança, aquele guerreiro não representava mais uma grande ameaça.';

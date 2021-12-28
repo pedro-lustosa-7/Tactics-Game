@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Fortalecimento';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Com sua força ampliada, o golpe de seu gada produziu um impacto forte o suficiente para nocautear aquele cavaleiro, mesmo em sua armadura.';

@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Miasma';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas nota que há algo de errado com o ar que respira quando é tarde demais.';

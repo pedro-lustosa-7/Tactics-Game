@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Rasgar';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que junta os fios.';

@@ -334,7 +334,7 @@ defineProperties: {
         var back = this.back = new PIXI.Container();
 
         // Plano de fundo
-        back.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'card-back-circle' ] );
+        back.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'card-back' ] );
 
         // Inserção dos componentes
         back.addChild( back.background );

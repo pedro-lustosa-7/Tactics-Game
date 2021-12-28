@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Aperto da Terra';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O ogro pensou que o encurralara, mas, ao avançar contra o canalizador, seus pés afundaram na terra. Enquanto ele tentava os libertar, o powthe, sorrindo, desejou-lhe boa sorte antes de ir embora.';

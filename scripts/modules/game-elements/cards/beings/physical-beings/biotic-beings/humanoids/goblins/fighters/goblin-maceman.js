@@ -123,7 +123,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Goblines buscam lutas em que possam desabilitar rapidamente seus alvos, geralmente muito maiores. Maltas com acesso a venenos paralisantes costumam os untar a armas como manguais.';

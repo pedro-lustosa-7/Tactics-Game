@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'O Inverno';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Os que não tomam providências para a chegada do inverno morrem de frio e fome.';

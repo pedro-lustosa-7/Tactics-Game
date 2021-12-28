@@ -44,7 +44,7 @@ defineProperties: {
     content.title = 'Salamandra Dourada';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O fogo mágico, quando imbuído com intento, comumente se afigura como uma salamandra agigantada. Suas chamas são domadas de modo a sempre se direcionarem rumo aos inimigos de seu mestre.';

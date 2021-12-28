@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Alento';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'A vivacidade de espírito se reflete em um forte aterramento mental, e em uma disposição para realizar cada ação com presteza.';

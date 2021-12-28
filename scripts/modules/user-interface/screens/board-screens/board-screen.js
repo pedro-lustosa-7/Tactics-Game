@@ -27,6 +27,17 @@ defineProperties: {
   // Modo de layout padrão da tela
   BoardScreen.layoutMode = 1;
 
+  // Atalhos da tela
+  BoardScreen.shortcuts = [
+    { displayName: 'Alternar seções de cartas em róis', trigger: 'Digit9', ctrlKey: false, shiftKey: false, altKey: false },
+    { displayName: 'Alternar seções de cartas em róis', trigger: 'Digit9', ctrlKey: false, shiftKey: false, altKey: false },
+    { displayName: 'Alternar seções de cartas no campo', trigger: 'Digit9', ctrlKey: true, shiftKey: false, altKey: false },
+    { displayName: 'Alternar seções de cartas em molduras', trigger: 'Digit9', ctrlKey: false, shiftKey: true, altKey: false },
+    { displayName: 'Alternar seções de cartas em todos os ambientes', trigger: 'Digit9', ctrlKey: true, shiftKey: true, altKey: true },
+    { displayName: 'Mostrar teclas de atalho', trigger: 'Digit0', ctrlKey: false, shiftKey: false, altKey: false },
+    { displayName: 'Sair da tela', trigger: 'Escape', ctrlKey: false, shiftKey: false, altKey: false }
+  ];
+
   // Iniciação de propriedades
   BoardScreen.init = function ( boardScreen ) {
     // Chama 'init' ascendente
@@ -52,13 +63,7 @@ defineProperties: {
     /// Sai da tela atual
     boardScreen.exit = function ( event ) {
       // Valida execução da função se via evento de teclado
-      if( event?.type == 'keydown' ) {
-        // Apenas executa função caso teclas pressionadas sejam válidas
-        if( event.key != 'Escape' ) return;
-
-        // Apenas executa função caso não haja uma modal inserida na tela
-        if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
-      }
+      if( event?.type == 'keydown' && event.key != 'Escape' ) return;
 
       // Retorna modal confirmando sobre saída da partida
       return new m.ConfirmationModal( {
@@ -454,6 +459,9 @@ function setupScreenEntering() {
   /// Adiciona evento de alternamento da exibição das seções de cartas
   window.addEventListener( 'keydown', toggleCardSections );
 
+  /// Adiciona evento para mostrar teclas de atalho da tela
+  window.addEventListener( 'keydown', showKeyboardShortcuts );
+
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
 
@@ -555,8 +563,8 @@ function setupScreenEntering() {
 function setupScreenLeaving() {
   // Remove eventos 'keydown'
   for( let handler of [
-    setFocusedFrame, toggleFrame, changeFrameContentComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections, changeLayoutMode,
-    this.exit
+    setFocusedFrame, toggleFrame, changeFrameContentComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections, showKeyboardShortcuts,
+    changeLayoutMode, this.exit
   ] )
     window.removeEventListener( 'keydown', handler );
 
@@ -576,9 +584,6 @@ function setFocusedFrame( event ) {
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.ctrlKey || !event.shiftKey || !event.altKey ) return;
 
-  // Apenas executa função caso não haja uma modal inserida na tela
-  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
-
   // Alteração da moldura em foco
   m.GameFrame.setFocusedFrame( m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ] );
 
@@ -593,9 +598,6 @@ function toggleFrame( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) ) return;
-
-  // Apenas executa função caso não haja uma modal inserida na tela
-  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Identifica moldura alvo
   var targetFrame = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ];
@@ -614,9 +616,6 @@ function changeFrameContentComponent( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
-
-  // Apenas executa função caso não haja uma modal inserida na tela
-  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Identificadores
   var targetFrameContent = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ].content,
@@ -639,9 +638,6 @@ function showCardsByActivity( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit5' ) return;
-
-  // Apenas executa função caso não haja uma modal inserida na tela
-  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Identifica atividade alvo
   var targetActivity =
@@ -669,9 +665,6 @@ function showCardsByTargetCardProperties( event ) {
 
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit6' ) return;
-
-  // Apenas executa função caso não haja uma modal inserida na tela
-  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
 
   // Captura carta alvo
   var targetCard = ( function () {
@@ -814,9 +807,6 @@ function toggleCardSections( event ) {
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit9' ) return;
 
-  // Apenas executa função caso não haja uma modal inserida na tela
-  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
-
   // Captura escopos alvos
   var scopes =
     event.shiftKey && event.ctrlKey ? [ 'field', 'frame', 'pool' ] :
@@ -854,16 +844,61 @@ function toggleCardSections( event ) {
   return event.preventDefault();
 }
 
+/// Mostra teclas de atalho da tela
+function showKeyboardShortcuts( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( event.code != 'Digit0' || [ event.ctrlKey, event.shiftKey, event.altKey ].some( key => key ) ) return;
+
+  // Geração da tabela de atalhos
+  var shortcutsTable = new m.GameTable( {
+    name: 'keyboard-shortcuts',
+    captionText: `Teclas de Atalho da ${ m.displayTexts.getScreen( BoardScreen.name ) }`,
+    dataFeed: BoardScreen.shortcuts,
+    columns: {
+      operation: {
+        displayName: 'Operação',
+        content: ( shortcut ) => shortcut.displayName
+      },
+      shortcut: {
+        displayName: 'Atalho',
+        content: function ( shortcut ) {
+          // Identificadores
+          var shortcutText = '';
+
+          // Adiciona gatilho ao texto sobre atalho
+          shortcutText += shortcut.trigger;
+
+          // Adiciona teclas de controle usadas ao texto sobre atalho
+          for( let key of [ 'ctrl', 'shift', 'alt' ] )
+            if( shortcut[ key + 'Key' ] ) shortcutText += ` + ${ key[ 0 ].toUpperCase() + key.slice( 1 ) }`;
+
+          // Retorna texto sobre atalho
+          return shortcutText;
+        }
+      }
+    }
+  } );
+
+  // Inseri modal com tabela de teclas de atalho da tela
+  return new m.AlertModal( {
+    width: shortcutsTable.width,
+    component: shortcutsTable
+  } ).insert();
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
+}
+
 /// Alterna modo de layout
 function changeLayoutMode( event ) {
   // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit0' ) return;
-
-  // Apenas executa função caso não haja uma modal inserida na tela
-  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return;
+  if( event.code != 'Digit0' || [ event.ctrlKey, event.shiftKey ].every( key => !key ) ) return;
 
   // Alterna modo de layout
   if( event.ctrlKey ) {
@@ -874,7 +909,7 @@ function changeLayoutMode( event ) {
     m.GameMatch.current.environments.arrange();
   }
   // Modifica layout de modo atual
-  else {
+  else if( event.shiftKey ) {
     // Comando apenas aplicável ao modo de layout 2
     if( BoardScreen.layoutMode != 2 ) return;
 

@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Reduto Telúrico';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Abaixo de nossos pés, o inimigo se esconde. O covarde moldou a terra para lhe tunelar um abrigo, mas sua magia não pode sustentar essa estrutura indefinidamente. Em algum momento, ele terá de subir.';

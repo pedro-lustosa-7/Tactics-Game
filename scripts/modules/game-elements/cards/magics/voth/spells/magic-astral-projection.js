@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Projeção Astral';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Quando não mais presa à carne, os limites do que a consciência pode fazer são delineados apenas por sua energia e imaginação.';

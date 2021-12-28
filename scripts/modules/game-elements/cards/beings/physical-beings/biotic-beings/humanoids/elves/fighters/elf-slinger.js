@@ -117,7 +117,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'É comum que, desde pequenos, elfos usem a funda como passatempo. Embora arqueiros sejam preferidos para embates, os com pontaria particularmente boa com a funda às vezes também são recrutados.';

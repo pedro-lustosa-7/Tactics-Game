@@ -101,7 +101,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Humanos costumam se agrupar em templos para escutarem sermões de seus teurgos, que os educam acerca de sua responsabilidade social e espiritual.';

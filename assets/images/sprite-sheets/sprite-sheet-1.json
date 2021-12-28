@@ -1,16 +1,8 @@
 {"frames": {
 
-"arrow":
-{
-	"frame": {"x":0,"y":0,"w":64,"h":64},
-	"rotated": false,
-	"trimmed": false,
-	"spriteSourceSize": {"x":0,"y":0,"w":64,"h":64},
-	"sourceSize": {"w":64,"h":64}
-},
 "dummy-background":
 {
-	"frame": {"x":0,"y":900,"w":1920,"h":1080},
+	"frame": {"x":4,"y":4,"w":1920,"h":1080},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":1920,"h":1080},
@@ -18,7 +10,7 @@
 },
 "the-field":
 {
-	"frame": {"x":64,"y":0,"w":630,"h":900},
+	"frame": {"x":4,"y":1088,"w":630,"h":900},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":630,"h":900},
@@ -26,14 +18,12 @@
 },
 "the-pool":
 {
-	"frame": {"x":694,"y":0,"w":630,"h":900},
+	"frame": {"x":638,"y":1088,"w":630,"h":900},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":630,"h":900},
 	"sourceSize": {"w":630,"h":900}
 }},
-"animations": {
-},
 "meta": {
 	"app": "https://www.codeandweb.com/texturepacker",
 	"version": "1.0",
@@ -41,6 +31,6 @@
 	"format": "RGBA8888",
 	"size": {"w":2048,"h":2048},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:fdf4d529b500ddaa3b05d40539f32354:248e7cacea484c5e29c5d8b8280d1f25:67115edbc7072cade9f01c626228bbac$"
+	"smartupdate": "$TexturePacker:SmartUpdate:7c9cd7764d214a2569a985ac97304832:b9ecef9281f10e6d4dc68037272f012a:67115edbc7072cade9f01c626228bbac$"
 }
 }

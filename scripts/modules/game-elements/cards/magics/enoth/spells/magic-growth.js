@@ -40,7 +40,7 @@ defineProperties: {
     content.title = 'Crescimento';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Antigamente, era comum que gladiadores enfrentassem na arena ursos atrozes. Esses eram ursos com tamanho magicamente aumentado; sobre quatro patas, sua altura equivalia a de 2 humanos adultos.';

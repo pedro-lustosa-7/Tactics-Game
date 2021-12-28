@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Abiosfera';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Aos poucos, a energia de todos naquele acantonamento foi sendo sugada. Os que não saíram a tempo encontraram lá seu leito de morte, já adoecidos demais para se importarem.';

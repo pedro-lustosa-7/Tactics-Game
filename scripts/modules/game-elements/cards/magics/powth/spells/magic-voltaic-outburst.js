@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Erupção Voltaica';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Uma corrente elétrica ganhou força circulando por minha armadura, até subitamente se projetar para meus agressores, através de raios distintos.';

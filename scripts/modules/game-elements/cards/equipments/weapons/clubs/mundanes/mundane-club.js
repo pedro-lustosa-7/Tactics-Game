@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Porrete Liso';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Ainda que haja armas mais sofisticadas para cada situação de luta, em muitas um simples porrete basta.';

@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Fúria';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Amor e piedade não fazem nenhum bem quando teu objetivo é eliminar o inimigo. Se teu corpo não estiver borbulhando de vontade de o trucidar, estás trabalhando de modo aquém ao ideal.';

@@ -40,7 +40,7 @@ defineProperties: {
     content.title = m.displayTexts.getRace( 'swarm' );
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Um enxame de abelhas não pode ser disperso através de armas tradicionais, e ataca incessantemente seu alvo.';

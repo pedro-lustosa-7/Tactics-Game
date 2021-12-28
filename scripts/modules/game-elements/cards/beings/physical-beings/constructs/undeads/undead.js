@@ -91,7 +91,7 @@ defineProperties: {
     let content = undead.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Corpos de mortos são animados via o mesmo princípio que rege outras animações. A facilidade para, em batalhas, massificá-los e os empregar em combate os torna uma escolha comum lá.';

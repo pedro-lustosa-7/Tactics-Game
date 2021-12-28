@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Hipergravidade';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Senti uma forte pressão contra meu corpo, e cada novo passo passou a demandar mais esforço. Ao meu redor, muitos colegas de armaduras, com dificuldade para se manterem de pé, achoavam-se.';

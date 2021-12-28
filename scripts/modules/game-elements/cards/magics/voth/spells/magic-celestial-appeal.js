@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Apelo Celestial';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja alma é pura, e o poder mágico, notável.';

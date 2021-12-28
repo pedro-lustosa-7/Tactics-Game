@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Esculpir';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O mana empregado por outras sendas não é mais que uma derivação do usado por metothes, que está em seu estado bruto.';

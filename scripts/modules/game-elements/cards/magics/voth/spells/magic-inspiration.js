@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Inspiração';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Alguém suficientemente devotado a uma atividade encontra em si mesma toda motivação necessária para continuar a fazê-la.';

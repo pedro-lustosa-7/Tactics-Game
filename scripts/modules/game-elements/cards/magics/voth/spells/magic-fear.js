@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Temor';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Por onde o velho andarilho passava, um senso de perdição e desespero o seguiam. Em sua jornada, ele raramente precisava de outra companhia para convencer arruaceiros a saírem de seu caminho.';

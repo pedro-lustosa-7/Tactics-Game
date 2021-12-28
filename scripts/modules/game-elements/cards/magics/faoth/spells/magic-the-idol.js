@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'O Ídolo';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Quem não pode adorar um criador diretamente encontra uma mediação em suas obras.';

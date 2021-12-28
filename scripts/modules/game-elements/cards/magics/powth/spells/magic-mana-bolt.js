@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'Raio de Mana';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'O canalizador concentrou uma grande quantidade do seu mana no braço, até o disparar pela palma da mão contra o agressor em investida.';

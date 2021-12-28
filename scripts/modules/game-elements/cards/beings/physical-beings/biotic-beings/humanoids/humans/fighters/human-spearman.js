@@ -114,7 +114,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Em tempos de guerra, humanos tendem a angariar levas de lanceiros, muitos dos quais sem experiência de luta. Recrutas a se profissionalizarem costumam o fazer manejando alabardas.';

@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Suprimir';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'A magia do inimigo mais inócua é aquela que nunca é usada.';

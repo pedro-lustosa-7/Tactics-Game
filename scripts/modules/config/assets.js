@@ -37,7 +37,7 @@ defineProperties: {
     var textureAtlases = [];
 
     // Define atlas de texturas existentes
-    for( let i = 1; i <= 2; i++ ) {
+    for( let i = 1; i <= 3; i++ ) {
       let textureAtlas = {};
 
       // Configurações do atlas de textura alvo
@@ -218,7 +218,7 @@ defineProperties: {
       },
       // Miscelânia
       misc: {
-        coin: 'dummy-icon',
+        coin: 'coin',
         arrow: 'arrow',
         fatePoints: 'dummy-icon'
       }

@@ -103,7 +103,7 @@ defineProperties: {
     let content = creature.content;
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Orcas são tradicionalmente servis aos orques. As com mana, porém, são promovidas para xamãs de sua tribo, atuando, por extensão, como seu alicerce moral e espiritual.';

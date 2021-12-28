@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'O Aspirante';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Nossas aspirações nos movem, e o destino eventualmente favorece os que continuam em seu encalço.';

@@ -211,7 +211,6 @@ defineProperties: {
     component.drawCell = function ( targetCell, contentWidth, isFirst = false ) {
       // Identificadores
       var { heading: tableHeading, body: tableBody } = this.sections,
-          [ cellWidth, cellHeight ] = [ contentWidth + this.styleData.cellPaddingX, targetCell.height + this.styleData.cellPaddingY ],
           cellText = targetCell.bitmap,
           { headingBackgroundColor, borderCoverage, borderWidth, borderColor } = this.styleData;
 
@@ -224,6 +223,9 @@ defineProperties: {
 
       // Limpa renderização atual
       targetCell.clear();
+
+      // Define novas medidas da célula
+      let [ cellWidth, cellHeight ] = [ contentWidth + this.styleData.cellPaddingX, targetCell.height + this.styleData.cellPaddingY ];
 
       // Define medidas das células, e, se aplicável, suas bordas
 
@@ -268,6 +270,36 @@ defineProperties: {
 
       // Retorna célula
       return targetCell;
+    }
+
+    /// Adequa o tamanho e posicionamento das células da tabela
+    component.fitCells = function() {
+      // Identificadores
+      var { heading: tableHeading, body: tableBody } = this.sections,
+          tableCaption = tableHeading.caption,
+          [ headingColumns, bodyColumns ] = [ tableHeading.columns, tableBody.columns ],
+          [ headingColumnCells, bodyColumnCells ] = [ Object.values( headingColumns ), Object.values( bodyColumns ) ],
+          headingCellsWidth = headingColumnCells.reduce( ( accumulator, current ) => accumulator += current.width, 0 );
+
+      // Não executa função caso título e células do cabeçalho tenham a mesma largura
+      if( tableCaption.width == headingCellsWidth ) return this;
+
+      // Para caso título do cabeçalho seja maior que suas células
+      if( tableCaption.width > headingCellsWidth ) {
+        // Identificadores
+        let lastIndex = headingColumnCells.length - 1,
+            lastCells = [ headingColumnCells[ lastIndex ] ].concat( bodyColumnCells[ lastIndex ] ?? [] ),
+            lackingWidth = tableCaption.width - headingCellsWidth;
+
+        // Redimensiona últimas células para que sejam de largura igual à da célula do título
+        for( let cell of lastCells ) this.drawCell( cell, cell.width - this.styleData.cellPaddingX + lackingWidth, lastIndex == 0 );
+      }
+
+      // Para caso células do cabeçalho sejam maiores que seu título
+      else tableHeading.drawCaption();
+
+      // Retorna tabela
+      return this;
     }
 
     // Atribuição de propriedades de 'sections'
@@ -317,6 +349,9 @@ defineProperties: {
 
       // Atribui cor contrastiva ao texto do título
       captionText.tint = m.data.colors.contrastWith( captionBackgroundColor );
+
+      // Readequa células da tabela
+      component.fitCells();
 
       // Retorna célula do título
       return tableCaption;

@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Expelir';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'As primeiras habilidades aprendidas por metothes comumente abarcam sentir e absorver o mana livre, assim como expelir o seu próprio.';

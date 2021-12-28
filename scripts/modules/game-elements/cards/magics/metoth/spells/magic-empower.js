@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Potencializar';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias potentes usando menos mana do que o usual.';

@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'O Regente';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'É mais fácil ser reputado como líder ao, primeiro, portar-se como um.';

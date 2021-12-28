@@ -62,6 +62,9 @@ defineProperties: {
     // Adiciona eventos para atualizar estado do uso de teclas de controle
     for( let eventName of [ 'keydown', 'keyup' ] ) window.addEventListener( eventName, updateKeysPressed );
 
+    // Adiciona evento para impedir propagação imediata de eventos 'keydown' quando houver modais na tela
+    window.addEventListener( 'keydown', blockEventsOnModal );
+
     // Executa configurações da barra de notificações
     m.noticeBar.init();
 
@@ -192,4 +195,10 @@ function updateKeysPressed( event ) {
     case 'Alt':
       return app.keysPressed.alt = event.type == 'keydown' ? true : false;
   }
+}
+
+// Impedi propagação imediata de eventos 'keydown' quando houver modais na tela
+function blockEventsOnModal( event ) {
+  // Bloqueio de eventos
+  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return event.stopImmediatePropagation();
 }

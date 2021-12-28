@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'A Riqueza';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Não existe excesso de riqueza para quem pode enriquecer.';

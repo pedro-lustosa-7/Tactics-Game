@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'A Primavera';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Um tempo é bom quando o passamos com sorrisos e alento.';

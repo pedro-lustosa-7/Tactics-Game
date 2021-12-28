@@ -51,7 +51,7 @@ defineProperties: {
     content.title = 'Montante';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Um montante habilmente manejado desmembra facilmente qualquer um sem proteção adequada.';

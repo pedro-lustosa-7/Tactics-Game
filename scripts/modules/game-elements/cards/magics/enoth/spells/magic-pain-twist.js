@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'Dor Dirigida';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Em combates, é comum que alguns enothes ladeiem escravos e prisioneiros de guerra, a fim de os usarem como recipientes para ferimentos dos combatentes na vanguarda.';

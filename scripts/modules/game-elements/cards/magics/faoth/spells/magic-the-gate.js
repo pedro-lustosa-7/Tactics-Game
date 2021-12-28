@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'O Portão';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Só encontra aberto o portão quem lá chega primeiro.';

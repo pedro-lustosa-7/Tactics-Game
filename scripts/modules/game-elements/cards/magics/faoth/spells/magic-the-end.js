@@ -34,7 +34,7 @@ defineProperties: {
     content.title = 'O Fim';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Quando as preces são feitas por um faothe, a vitória chega por meios que o destino foi coagido a trazer.';

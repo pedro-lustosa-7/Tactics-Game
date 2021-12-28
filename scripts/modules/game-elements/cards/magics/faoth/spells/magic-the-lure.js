@@ -37,7 +37,7 @@ defineProperties: {
     content.title = 'O Engodo';
 
     /// Imagem
-    content.image = 'card-front-circle';
+    content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph = 'Os que se apressam em sua investida são os mais suscetíveis a tropeçarem de encontro ao inimigo.';
