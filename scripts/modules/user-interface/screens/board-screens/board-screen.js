@@ -24,18 +24,83 @@ export const BoardScreen = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
-  // Modo de layout padrão da tela
-  BoardScreen.layoutMode = 1;
-
   // Atalhos da tela
   BoardScreen.shortcuts = [
-    { displayName: 'Alternar seções de cartas em róis', trigger: 'Digit9', ctrlKey: false, shiftKey: false, altKey: false },
-    { displayName: 'Alternar seções de cartas em róis', trigger: 'Digit9', ctrlKey: false, shiftKey: false, altKey: false },
-    { displayName: 'Alternar seções de cartas no campo', trigger: 'Digit9', ctrlKey: true, shiftKey: false, altKey: false },
-    { displayName: 'Alternar seções de cartas em molduras', trigger: 'Digit9', ctrlKey: false, shiftKey: true, altKey: false },
-    { displayName: 'Alternar seções de cartas em todos os ambientes', trigger: 'Digit9', ctrlKey: true, shiftKey: true, altKey: true },
-    { displayName: 'Mostrar teclas de atalho', trigger: 'Digit0', ctrlKey: false, shiftKey: false, altKey: false },
-    { displayName: 'Sair da tela', trigger: 'Escape', ctrlKey: false, shiftKey: false, altKey: false }
+    {
+      description: 'Manipular moldura na reserva ímpar',
+      trigger: 'Tecla "1"',
+      combinations: [
+        { description: 'Alternar visibilidade' },
+        { description: 'Alternar foco', shiftKey: true, altKey: true },
+        { description: 'Alternar componente de efeitos', ctrlKey: true },
+        { description: 'Alternar componente de estatísticas', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true },
+      ]
+    }, {
+      description: 'Manipular moldura na reserva par',
+      trigger: 'Tecla "2"',
+      combinations: [
+        { description: 'Alternar visibilidade' },
+        { description: 'Alternar foco', shiftKey: true, altKey: true },
+        { description: 'Alternar componente de efeitos', ctrlKey: true },
+        { description: 'Alternar componente de estatísticas', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true },
+      ]
+    }, {
+      description: 'Manipular moldura na grade ímpar do campo',
+      trigger: 'Tecla "3"',
+      combinations: [
+        { description: 'Alternar visibilidade' },
+        { description: 'Alternar foco', shiftKey: true, altKey: true },
+        { description: 'Alternar componente de efeitos', ctrlKey: true },
+        { description: 'Alternar componente de estatísticas', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true },
+      ]
+    }, {
+      description: 'Manipular moldura na grade par do campo',
+      trigger: 'Tecla "4"',
+      combinations: [
+        { description: 'Alternar visibilidade' },
+        { description: 'Alternar foco', shiftKey: true, altKey: true },
+        { description: 'Alternar componente de efeitos', ctrlKey: true },
+        { description: 'Alternar componente de estatísticas', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true },
+      ]
+    }, {
+      description: 'Mostrar apenas cartas na atividade alvo',
+      trigger: 'Tecla "5" (Somente enquanto pressionada)',
+      combinations: [
+        { description: 'Suspensas' },
+        { description: 'Ativas', ctrlKey: true },
+        { description: 'Afastadas', shiftKey: true },
+        { description: 'Findadas', ctrlKey: true, shiftKey: true }
+      ]
+    }, {
+      description: 'Mostrar apenas cartas relacionadas a em que cursor pairar',
+      trigger: 'Tecla "6" (Somente enquanto pressionada)',
+      combinations: [
+        { description: 'Vinculadas' },
+        { description: 'Possuídas', ctrlKey: true },
+        { description: 'Em uso', shiftKey: true }
+      ]
+    }, {
+      description: 'Alternar visibilidade de seções de cartas',
+      trigger: 'Tecla "9"',
+      combinations: [
+        { description: 'Nos róis' },
+        { description: 'No campo', ctrlKey: true },
+        { description: 'Nas molduras', shiftKey: true },
+        { description: 'Em todos os ambientes', ctrlKey: true, shiftKey: true },
+      ]
+    }, {
+      description: 'Exibir atalhos da tela',
+      trigger: 'Tecla "0"',
+      combinations: []
+    }, {
+      description: 'Sair da tela',
+      trigger: 'Tecla "Escape"',
+      combinations: []
+    }
   ];
 
   // Iniciação de propriedades
@@ -170,36 +235,6 @@ defineProperties: {
 
     /// Seção par
     infoBarSections.even = infoBar.addChild( new PIXI.Container() );
-  }
-
-  // Atribui layout a ser usado pela tela
-  BoardScreen.setLayout = function ( layoutMode = 1 ) {
-    // Validação
-    if( m.app.isInDevelopment ) {
-      m.oAssert( m.GameScreen.current instanceof BoardScreen );
-      m.oAssert( [ 1, 2 ].includes( layoutMode ) );
-    }
-
-    // Não executa função caso novo modo de layout já seja o atual
-    if( BoardScreen.layoutMode == layoutMode ) return false;
-
-    // Atualiza tamanho do canvas segundo seu novo modo de layout
-    switch( layoutMode ) {
-      case 1:
-        [ m.app.view.width, m.app.view.height ] = [ m.app.defaultViewSize.width, m.app.defaultViewSize.height ];
-        break;
-      case 2:
-        [ m.app.view.width, m.app.view.height ] = [ 1800, 900 ];
-    }
-
-    // Redimensiona tela do jogo
-    for( let size of [ 'width', 'height' ] ) m.app.pixi.screen[ size ] = m.app.view[ size ];
-
-    // Ajusta tamanho do canvas
-    m.app.adjustViewSize();
-
-    // Salva novo modo de layout
-    return BoardScreen.layoutMode = layoutMode;
   }
 }
 
@@ -459,11 +494,8 @@ function setupScreenEntering() {
   /// Adiciona evento de alternamento da exibição das seções de cartas
   window.addEventListener( 'keydown', toggleCardSections );
 
-  /// Adiciona evento para mostrar teclas de atalho da tela
-  window.addEventListener( 'keydown', showKeyboardShortcuts );
-
-  /// Adiciona evento de alternamento do modo de layout
-  window.addEventListener( 'keydown', changeLayoutMode );
+  /// Adiciona evento para mostrar atalhos da tela
+  window.addEventListener( 'keydown', this.showScreenShortcuts );
 
   /// Adiciona evento para sair da tela
   window.addEventListener( 'keydown', this.exit );
@@ -507,6 +539,9 @@ function setupScreenEntering() {
 
       // Ativa enxame
       new m.Swarm( { caller: orcWarlock } ).activate( 'A4' );
+
+      // Finda carta aleatória
+      sampleDeck1.cards[ 22 ].inactivate( 'ended' );
     }
 
     // Para caso baralho de amostra 2 exista
@@ -563,8 +598,8 @@ function setupScreenEntering() {
 function setupScreenLeaving() {
   // Remove eventos 'keydown'
   for( let handler of [
-    setFocusedFrame, toggleFrame, changeFrameContentComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections, showKeyboardShortcuts,
-    changeLayoutMode, this.exit
+    setFocusedFrame, toggleFrame, changeFrameContentComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections,
+    this.showScreenShortcuts, this.exit
   ] )
     window.removeEventListener( 'keydown', handler );
 
@@ -645,13 +680,18 @@ function showCardsByActivity( event ) {
     event.shiftKey                  ? [ 'withdrawn' ] :
     event.ctrlKey                   ? [ 'active' ] : [ 'suspended' ];
 
-  // Itera por baralhos da partida
-  for( let deck of [ 'odd', 'even' ] ) {
-    // No baralho do jogo, apenas deixa visível cartas da atividade alvo
-    m.GameMatch.current.decks[ deck ].cards.forEach( card => card.visible = card.activity == targetActivity ? true : false );
+  // Itera por paridades
+  for( let parity of [ 'odd', 'even' ] ) {
+    // Aplica operação para apenas deixar visíveis cartas da atividade alvo
 
-    // Se aplicável, oculta todas as cartas do baralho coadjuvante
-    m.GameMatch.current.decks[ deck ].sideDeck?.cards.forEach( card => card.visible = false );
+    /// Nas grades do campo
+    m.GameMatch.current.environments.field.grids[ parity ].cards.forEach( card => card.visible = card.activity == targetActivity );
+
+    /// Nas bancas
+    m.GameMatch.current.environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
+
+    /// Nas reservas
+    m.GameMatch.current.environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
   }
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
@@ -666,30 +706,42 @@ function showCardsByTargetCardProperties( event ) {
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( event.code != 'Digit6' ) return;
 
-  // Captura carta alvo
-  var targetCard = ( function () {
-    // Captura posição atual do mouse
-    var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global;
+  // Identificadores
+  var matchCards = ( function () {
+        // Identificadores
+        var matchCards = [],
+            { environments } = m.GameMatch.current;
 
-    // Itera por baralhos principais
-    for( let deck of [ 'odd', 'even' ] ) {
-      // Se aplicável, encontra carta em que mouse está pairado
-      let targetCard = m.GameMatch.current.decks[ deck ].cards.find( function ( card ) {
-        // Captura medidas da carta
-        var cardBounds = card.getBounds();
+        // Captura de cartas por ambiente em que estão
+        for( let parity of [ 'odd', 'even' ] )
+          matchCards = matchCards.concat(
+            environments.field.grids[ parity ].cards, environments.pools[ parity ].table.grid.cards, environments.pools[ parity ].reserve.grid.cards
+          );
 
-        // Identifica se mouse está sobre carta
-        return ( mousePositions.x >= cardBounds.x && mousePositions.x <= cardBounds.x + cardBounds.width ) &&
-               ( mousePositions.y >= cardBounds.y && mousePositions.y <= cardBounds.y + cardBounds.height );
-      } );
+        // Retorna cartas na partida
+        return matchCards;
+      } )(),
+      targetCard = ( function () {
+        // Identificadores
+        var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global,
+            targetCard = matchCards.find( function ( card ) {
+              // Captura medidas da carta
+              var cardBounds = card.getBounds();
 
-      // Caso uma carta alvo tenha sido encontrada, retorna-a
-      if( targetCard ) return targetCard;
-    }
-  } )();
+              // Identifica se mouse está sobre carta
+              return ( mousePositions.x >= cardBounds.x && mousePositions.x <= cardBounds.x + cardBounds.width ) &&
+                     ( mousePositions.y >= cardBounds.y && mousePositions.y <= cardBounds.y + cardBounds.height );
+            } );
+
+        // Retorna carta alvo, se existente
+        return targetCard;
+      } )();
 
   // Encerra função caso não haja uma carta alvo
   if( !targetCard ) return;
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  event.preventDefault();
 
   // Captura escopo alvo
   var scope =
@@ -698,83 +750,81 @@ function showCardsByTargetCardProperties( event ) {
 
   // Executa filtro segundo escopo
   switch( scope ) {
-    // Para cartas vinculadas à ativa
+    // Para cartas vinculadas a 'targetCard'
     case 'attachments':
-      applyFilter( function ( card ) {
-        // Para entes
-        if( card instanceof m.Being ) return false;
+      return matchCards.forEach( function ( card ) {
+        // Define visibilidade de cartas outras que 'targetCard'
+        if( card != targetCard ) card.visible = ( function () {
+          // Itera por vinculados externos de 'targetCard'
+          for( let attachment of targetCard.attachments.external ) {
+            // Mostra 'card' caso seja um vinculado direto de 'targetCard'
+            if( attachment == card ) return true;
 
-        // Para demais casos
-        for( let attachment of targetCard.attachments.external ) {
-          // Verifica se vinculado direto é igual carta alvo
-          if( attachment == card ) return true;
+            // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
+            if( attachment.attachments.external.includes( card ) ) return true;
+          }
 
-          // Verifica se um dos vinculados de vinculado é igual carta alvo
-          if( attachment.attachments.external.includes( card ) ) return true;
-        }
-        return false;
+          // Sinaliza que 'card' pode ser omitido
+          return false;
+        } )();
       } );
-      break;
-    // Para cartas pertencentes à ativa
+    // Para cartas pertencentes a 'targetCard'
     case 'owned':
-      applyFilter( function ( card ) {
-        // Para entes
-        if( card instanceof m.Being ) return false;
+      return matchCards.forEach( function ( card ) {
+        // Define visibilidade de cartas outras que 'targetCard'
+        if( card != targetCard ) card.visible = ( function () {
+          // Para entes, oculta 'card' caso não seja dependente de outras ou não tenha como convocante 'targetCard'
+          if( card instanceof m.Being ) return card.isBounded && card.caller == targetCard;
 
-        // Para equipamentos
-        if( card instanceof m.Equipment ) {
-          for( let attachment of targetCard.attachments.external ) {
-            // Verifica se vinculado direto é igual carta alvo
-            if( attachment == card ) return true;
+          // Para equipamentos
+          if( card instanceof m.Equipment ) {
+            // Itera por vinculados externos de 'targetCard'
+            for( let attachment of targetCard.attachments.external ) {
+              // Mostra 'card' caso seja um vinculado direto de 'targetCard'
+              if( attachment == card ) return true;
 
-            // Verifica se um dos vinculados de vinculado é igual carta alvo
-            if( attachment.attachments.external.includes( card ) ) return true;
+              // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
+              if( attachment.attachments.external.includes( card ) ) return true;
+            }
+
+            // Sinaliza que 'card' pode ser omitido
+            return false;
           }
-          return false;
-        }
 
-        // Para magias
-        if( card instanceof m.Magic ) return card.channeler == targetCard;
+          // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
+          if( card instanceof m.Magic ) return card.channeler == targetCard;
+        } )();
       } );
-      break;
-    // Para cartas em uso pela ativa
+    // Para cartas em uso por 'targetCard'
     case 'inUse':
-      applyFilter( function ( card ) {
-        // Para cartas que não estão em uso e entes
-        if( !card.isInUse || card instanceof m.Being ) return false;
+      return matchCards.forEach( function ( card ) {
+        // Define visibilidade de cartas outras que 'targetCard'
+        if( card != targetCard ) card.visible = ( function () {
+          // Para entes, oculta 'card' caso não tenha como convocante 'targetCard'
+          if( card instanceof m.Being ) return card.caller == targetCard;
 
-        // Para equipamentos
-        if( card instanceof m.Equipment ) {
-          for( let attachment of targetCard.attachments.external ) {
-            // Verifica se vinculado direto é igual carta alvo
-            if( attachment == card ) return true;
+          // Para outros tipos primitivos, sempre oculta cartas em desuso
+          if( !card.isInUse ) return false;
 
-            // Verifica se um dos vinculados de vinculado é igual carta alvo
-            if( attachment.attachments.external.includes( card ) ) return true;
+          // Para equipamentos
+          if( card instanceof m.Equipment ) {
+            // Itera por vinculados externos de 'targetCard'
+            for( let attachment of targetCard.attachments.external ) {
+              // Mostra 'card' caso seja um vinculado direto de 'targetCard'
+              if( attachment == card ) return true;
+
+              // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
+              if( attachment.attachments.external.includes( card ) ) return true;
+            }
+
+            // Sinaliza que 'card' pode ser omitido
+            return false;
           }
-          return false;
-        }
 
-        // Para magias
-        if( card instanceof m.Magic ) return card.channeler == targetCard;
+          // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
+          if( card instanceof m.Magic ) return card.channeler == targetCard;
+        } )();
       } );
-  }
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-
-  // Funções
-
-  /// Aplica filtro de visibilidade das cartas
-  function applyFilter( filterCallback ) {
-    // Itera por baralhos da partida
-    for( let deck of [ 'odd', 'even' ] ) {
-      // No baralho do jogo, apenas deixa visível cartas que atenderem ao filtro
-      m.GameMatch.current.decks[ deck ].cards.forEach( ( card ) => card.visible = card == targetCard || filterCallback( card ) ? true : false );
-
-      // Se aplicável, oculta todas as cartas do baralho coadjuvante
-      m.GameMatch.current.decks[ deck ].sideDeck?.cards.forEach( card => card.visible = false );
-    }
   }
 }
 
@@ -786,13 +836,18 @@ function showAllCards( event ) {
   // Apenas executa função caso teclas pressionadas sejam válidas
   if( ![ 'Digit5', 'Digit6' ].includes( event.code ) ) return;
 
-  // Itera por baralhos da partida
-  for( let deck of [ 'odd', 'even' ] ) {
-    // Revela todas as cartas do baralho do jogo
-    m.GameMatch.current.decks[ deck ].cards.forEach( card => card.visible = true );
+  // Itera por paridades
+  for( let parity of [ 'odd', 'even' ] ) {
+    // Aplica operação para deixar visíveis todas as cartas
 
-    // Se aplicável, revela todas as cartas do baralho coadjuvante
-    m.GameMatch.current.decks[ deck ].sideDeck?.cards.forEach( card => card.visible = true );
+    /// Nas grades do campo
+    m.GameMatch.current.environments.field.grids[ parity ].cards.forEach( card => card.visible = true );
+
+    /// Nas bancas
+    m.GameMatch.current.environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = true );
+
+    /// Nas reservas
+    m.GameMatch.current.environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = true );
   }
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
@@ -838,83 +893,6 @@ function toggleCardSections( event ) {
       case 'frame':
         for( let frame of m.GameScreen.current.frames ) frame.content.container?.body.updateSectionsVisibility( scope );
     }
-  }
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Mostra teclas de atalho da tela
-function showKeyboardShortcuts( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit0' || [ event.ctrlKey, event.shiftKey, event.altKey ].some( key => key ) ) return;
-
-  // Geração da tabela de atalhos
-  var shortcutsTable = new m.GameTable( {
-    name: 'keyboard-shortcuts',
-    captionText: `Teclas de Atalho da ${ m.displayTexts.getScreen( BoardScreen.name ) }`,
-    dataFeed: BoardScreen.shortcuts,
-    columns: {
-      operation: {
-        displayName: 'Operação',
-        content: ( shortcut ) => shortcut.displayName
-      },
-      shortcut: {
-        displayName: 'Atalho',
-        content: function ( shortcut ) {
-          // Identificadores
-          var shortcutText = '';
-
-          // Adiciona gatilho ao texto sobre atalho
-          shortcutText += shortcut.trigger;
-
-          // Adiciona teclas de controle usadas ao texto sobre atalho
-          for( let key of [ 'ctrl', 'shift', 'alt' ] )
-            if( shortcut[ key + 'Key' ] ) shortcutText += ` + ${ key[ 0 ].toUpperCase() + key.slice( 1 ) }`;
-
-          // Retorna texto sobre atalho
-          return shortcutText;
-        }
-      }
-    }
-  } );
-
-  // Inseri modal com tabela de teclas de atalho da tela
-  return new m.AlertModal( {
-    width: shortcutsTable.width,
-    component: shortcutsTable
-  } ).insert();
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Alterna modo de layout
-function changeLayoutMode( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit0' || [ event.ctrlKey, event.shiftKey ].every( key => !key ) ) return;
-
-  // Alterna modo de layout
-  if( event.ctrlKey ) {
-    // Alternação do modo de layout
-    BoardScreen.setLayout( BoardScreen.layoutMode == 1 ? 2 : 1 );
-
-    // Ajuste de ambientes da partida
-    m.GameMatch.current.environments.arrange();
-  }
-  // Modifica layout de modo atual
-  else if( event.shiftKey ) {
-    // Comando apenas aplicável ao modo de layout 2
-    if( BoardScreen.layoutMode != 2 ) return;
-
-    // Alterna visibilidade dos róis
-    for( let pool of [ 'odd', 'even' ] ) m.GameMatch.current.environments.pools[ pool ].visible = !m.GameMatch.current.environments.pools[ pool ].visible;
   }
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador

@@ -6,7 +6,7 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const GameModal = function ( config = {} ) {
   // Identificadores
-  var { name, width: modalWidth = 516, padding: modalPadding = 12, text: modalText, component: modalComponent } = config,
+  var { name, contentWidth = 516, padding: modalPadding = 12, text: modalText, component: modalComponent } = config,
       bodyMarginBottom = 20;
 
   // Validação
@@ -28,7 +28,7 @@ export const GameModal = function ( config = {} ) {
   /// Atribuição do texto de bitmap, se existente
   if( modalText )
     this.content.body = new PIXI.BitmapText(
-      modalText, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, align: 'center', maxWidth: modalWidth }
+      modalText, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, align: 'center', maxWidth: contentWidth }
     );
 
   /// Atribuição do componente, se existente
@@ -38,7 +38,7 @@ export const GameModal = function ( config = {} ) {
   this.addChild( this.content.body, this.content.inputsSet );
 
   /// Renderização da modal
-  this.draw( modalWidth + modalPadding * 2, this.content.body.height + this.content.inputsSet.height + bodyMarginBottom + modalPadding * 2 );
+  this.draw( contentWidth + modalPadding * 2, this.content.body.height + this.content.inputsSet.height + bodyMarginBottom + modalPadding * 2 );
 
   /// Posicionamentos
 

@@ -132,10 +132,10 @@ defineProperties: {
       caption: 'Configurações',
       // Submenus
       sections: {
-        // Teclas de atalho
+        // Atalho de telas
         keyboardShortcuts: {
           // Título
-          caption: 'Teclas de Atalho',
+          caption: 'Atalhos',
           // Ação ao se clicar
           action: () => false
         },

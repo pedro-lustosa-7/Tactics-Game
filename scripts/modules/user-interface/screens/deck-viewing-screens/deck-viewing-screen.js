@@ -24,6 +24,61 @@ export const DeckViewingScreen = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Atalhos da tela
+  DeckViewingScreen.shortcuts = [
+    {
+      description: 'Na tabela de baralhos, editar baralho selecionado',
+      trigger: 'Tecla "Enter"',
+      combinations: []
+    }, {
+      description: 'Na tabela de baralhos, remover baralho selecionado',
+      trigger: 'Tecla "Delete"',
+      combinations: []
+    }, {
+      description: 'Na tabela de baralhos, manipular fileira acima da selecionada',
+      trigger: 'Tecla "Arrow Up"',
+      combinations: [
+        { description: 'Selecionar fileira' },
+        { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
+      ]
+    }, {
+      description: 'Na tabela de baralhos, manipular fileira abaixo da selecionada',
+      trigger: 'Tecla "Arrow Down"',
+      combinations: [
+        { description: 'Selecionar fileira' },
+        { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
+      ]
+    }, {
+      description: 'Na tabela de baralhos, manipular primeira fileira',
+      trigger: 'Tecla "Home"',
+      combinations: [
+        { description: 'Selecionar fileira' },
+        { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
+      ]
+    }, {
+      description: 'Na tabela de baralhos, manipular última fileira',
+      trigger: 'Tecla "End"',
+      combinations: [
+        { description: 'Selecionar fileira' },
+        { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
+      ]
+    }, {
+      description: 'Alternar visibilidade de seções de cartas',
+      trigger: 'Tecla "9"',
+      combinations: [
+        { description: 'Nas molduras', shiftKey: true }
+      ]
+    }, {
+      description: 'Exibir atalhos da tela',
+      trigger: 'Tecla "0"',
+      combinations: []
+    }, {
+      description: 'Sair da tela',
+      trigger: 'Tecla "Escape"',
+      combinations: []
+    }
+  ];
+
   // Iniciação de propriedades
   DeckViewingScreen.init = function ( deckViewingScreen ) {
     // Chama 'init' ascendente
@@ -43,7 +98,7 @@ defineProperties: {
     /// Tabela de baralhos
     deckViewingScreen.decksTable = new m.GameTable( {
       name: 'decks',
-      captionText: 'Lista de Baralhos Montados',
+      captionText: 'Tabela de Baralhos Montados',
       dataFeed: m.GameUser.current.decks,
       columns: {
         deckName: {
@@ -463,6 +518,9 @@ function setupScreenEntering() {
   /// Adiciona evento de alternamento da exibição das seções de cartas
   window.addEventListener( 'keydown', toggleCardSections );
 
+  /// Adiciona evento para mostrar atalhos da tela
+  window.addEventListener( 'keydown', this.showScreenShortcuts );
+
   /// Adiciona evento para sair da tela
   window.addEventListener( 'keydown', this.exit );
 
@@ -473,7 +531,8 @@ function setupScreenEntering() {
 /// Configura saída da tela
 function setupScreenLeaving() {
   // Remove eventos 'keydown'
-  for( let eventHandler of [ controlTableBodyRows, toggleCardSections, this.exit ] ) window.removeEventListener( 'keydown', eventHandler );
+  for( let eventHandler of [ controlTableBodyRows, toggleCardSections, this.showScreenShortcuts, this.exit ] )
+    window.removeEventListener( 'keydown', eventHandler );
 
   // Remove variáveis globais, se em ambiente de desenvolvimento
   if( m.app.isInDevelopment )
@@ -569,7 +628,7 @@ function buildRemoveButton( targetFrame, targetTableBody ) {
 
   /// Inserção da modal de confirmação sobre operação de remoção do baralho
   removeButton.addListener( 'click', () => new m.ConfirmationModal( {
-    text: `Realmente desejas remover de tua lista de baralhos esse baralho?`,
+    text: `Realmente desejas remover de teus baralhos montados esse baralho?`,
     acceptAction: () => targetTableBody.removeRowDeck(),
     removeAfterAction: true
   } ).insert() );
@@ -641,7 +700,7 @@ function controlTableBodyRows( event ) {
     case 'Delete':
       // Remove baralho de fileira selecionada
       return new m.ConfirmationModal( {
-        text: `Realmente desejas remover de tua lista de baralhos esse baralho?`,
+        text: `Realmente desejas remover de teus baralhos montados esse baralho?`,
         acceptAction: () => tableBody.removeRowDeck(),
         removeAfterAction: true
       } ).insert();

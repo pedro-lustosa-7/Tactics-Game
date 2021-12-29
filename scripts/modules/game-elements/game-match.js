@@ -209,51 +209,25 @@ defineProperties: {
       var { infoBar } = m.GameScreen.current,
           { field, pools } = environments;
 
-      // Inclusão dos ambientes
+      // Inseri ambientes na tela
       m.GameScreen.current.addChild( field, pools.odd, pools.even );
 
-      // Define posicionamento dos ambientes a partir do modo de layout da tela
-      switch( m.BoardScreen.layoutMode ) {
-        // Layout a ladear campo com róis
-        case 1:
-          // Posicionamento do campo
-          field.position.set(
-            m.app.pixi.screen.width * .5 - field.width * .5, infoBar.height + ( m.app.pixi.screen.height - infoBar.height ) * .5 - field.height * .5
-          );
+      // Posiciona ambientes na tela
 
-          // Posicionamento dos róis
+      /// Campo
+      field.position.set(
+        m.app.pixi.screen.width * .5 - field.width * .5, infoBar.height + ( m.app.pixi.screen.height - infoBar.height ) * .5 - field.height * .5
+      );
 
-          /// Ímpar
-          pools.odd.position.set(
-            0, infoBar.height + ( m.app.pixi.screen.height - infoBar.height ) * .5 - pools.odd.height * .5
-          );
+      /// Rol ímpar
+      pools.odd.position.set(
+        0, infoBar.height + ( m.app.pixi.screen.height - infoBar.height ) * .5 - pools.odd.height * .5
+      );
 
-          /// Par
-          pools.even.position.set(
-            m.app.pixi.screen.width - pools.even.width, infoBar.height + ( m.app.pixi.screen.height - infoBar.height ) * .5 - pools.even.height * .5
-          );
-
-          // Controla visibilidade dos róis
-          pools.odd.visible = pools.even.visible = true;
-
-          // Encerra operação
-          break;
-        // Layout a exibir róis de um lado e campo de outro
-        case 2:
-          // Posicionamento dos róis
-
-          /// Ímpar
-          pools.odd.position.set( 0, m.app.pixi.screen.height * .5 - pools.odd.height * .5 );
-
-          /// Par
-          pools.even.position.set( 0, m.app.pixi.screen.height * .5 - pools.even.height * .5 );
-
-          // Posicionamento do campo
-          field.position.set( pools.odd.width + 25, m.app.pixi.screen.height * .5 - field.height * .5 );
-
-          // Controla visibilidade dos róis
-          [ pools.odd.visible, pools.even.visible ] = [ true, false ];
-      }
+      /// Rol par
+      pools.even.position.set(
+        m.app.pixi.screen.width - pools.even.width, infoBar.height + ( m.app.pixi.screen.height - infoBar.height ) * .5 - pools.even.height * .5
+      );
     }
 
     // Atribuição de propriedades de 'environments.pools'

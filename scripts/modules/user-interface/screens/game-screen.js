@@ -118,6 +118,30 @@ defineProperties: {
       // Do contrário, torna a executar esta função em um momento posterior
       else setTimeout( this.playSoundtrack.bind( this ), 1000 );
     }
+
+    /// Mostra atalhos da tela
+    gameScreen.showScreenShortcuts = function ( event ) {
+      // Valida execução da função se via evento de teclado
+      if( event?.type == 'keydown' ) {
+        // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+        if( event.repeat ) return;
+
+        // Apenas executa função caso teclas pressionadas sejam válidas
+        if( event.code != 'Digit0' || [ event.ctrlKey, event.shiftKey, event.altKey ].some( key => key ) ) return;
+
+        // Impede que teclas do evento acionem funcionalidades próprias do navegador
+        event.preventDefault();
+      }
+
+      // Obtém tabela com atalhos da tela atual
+      var shortcutsTable = m.GameScreen.getScreenShortcuts( gameScreen.constructor );
+
+      // Inseri modal mostrando atalhos da tela atual
+      new m.AlertModal( {
+        contentWidth: shortcutsTable.width,
+        component: shortcutsTable
+      } ).insert();
+    }
   }
 
   // Transita para a tela inicial
@@ -145,6 +169,62 @@ defineProperties: {
 
     // Retorna nova tela
     return newScreen;
+  }
+
+  // Retorna tabela com atalhos da tela alvo
+  GameScreen.getScreenShortcuts = function ( screenConstructor = GameScreen.current.constructor ) {
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( screenConstructor.prototype instanceof GameScreen );
+
+    // Geração e retorno da tabela de atalhos
+    return new m.GameTable( {
+      name: `screen-shortcuts`,
+      captionText: `Atalhos da ${ m.displayTexts.getScreen( screenConstructor.name ) }`,
+      dataFeed: screenConstructor.shortcuts ?? [],
+      columns: {
+        operation: {
+          displayName: 'Operação',
+          content: ( shortcut ) => shortcut.description
+        },
+        trigger: {
+          displayName: 'Gatilho',
+          content: ( shortcut ) => shortcut.trigger
+        },
+        combinations: {
+          displayName: 'Combinações',
+          content: function ( shortcut ) {
+            // Identificadores
+            var combinationsText = '',
+                controlKeys = [ 'ctrl', 'shift', 'alt' ];
+
+            // Itera por combinações possíveis
+            for( let combination of shortcut.combinations ) {
+              // Descreve efeito da combinação
+              combinationsText += combination.description + ': ';
+
+              // Caso tecla de controle seja usada na combinação alvo, acrescenta essa informação ao texto de combinações
+              for( let key of controlKeys )
+                if( combination[ key + 'Key' ] ) combinationsText += `${ key[ 0 ].toUpperCase() + key.slice( 1 ) } + `;
+
+              // Caso nenhuma tecla de controle seja usável, sinaliza isso
+              if( combinationsText.endsWith( ': ' ) ) combinationsText += 'Ø'
+
+              // Caso uma ou mais teclas de controle sejam usáveis, remove operador de adição final
+              else combinationsText = combinationsText.replace( / \+ $/, '' );
+
+              // Adiciona separador de combinações
+              combinationsText += ' | ';
+            }
+
+            // Remove separador de combinações final, se aplicável
+            combinationsText = combinationsText.replace( / \| $/, '' );
+
+            // Retorna texto sobre combinações
+            return combinationsText;
+          }
+        }
+      }
+    } );
   }
 }
 

@@ -2255,7 +2255,7 @@ defineProperties: {
           { eventTarget, eventCategory, eventType } = eventData;
 
       // Para atributos
-      if( eventType in sourceStats.attributes.current ) {
+      if( eventType in ( sourceStats?.attributes?.current ?? {} ) ) {
         // Identificadores
         let [ targetAttribute, targetComponent ] = [ eventType, sourceCard.isToken ? cardData : cardStats ],
             attributeText = targetComponent.sections.attributes.texts.find( text => text.name == targetAttribute ),
