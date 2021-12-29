@@ -36,14 +36,14 @@ defineProperties: {
       combinations: []
     }, {
       description: 'Na tabela de baralhos, manipular fileira acima da selecionada',
-      trigger: 'Tecla "Arrow Up"',
+      trigger: 'Tecla "Seta para cima"',
       combinations: [
         { description: 'Selecionar fileira' },
         { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
       ]
     }, {
       description: 'Na tabela de baralhos, manipular fileira abaixo da selecionada',
-      trigger: 'Tecla "Arrow Down"',
+      trigger: 'Tecla "Seta para baixo"',
       combinations: [
         { description: 'Selecionar fileira' },
         { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
@@ -63,18 +63,34 @@ defineProperties: {
         { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
       ]
     }, {
+      description: 'Manipular moldura de cartas',
+      trigger: 'Tecla "1"',
+      combinations: [
+        { description: 'Alternar componente de estatísticas', ctrlKey: true },
+        { description: 'Alternar componente de efeitos', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+      ]
+    }, {
+      description: 'Manipular moldura de baralhos',
+      trigger: 'Tecla "2"',
+      combinations: [
+        { description: 'Alternar componente de baralho coadjuvante', ctrlKey: true }
+      ]
+    }, {
       description: 'Alternar visibilidade de seções de cartas',
       trigger: 'Tecla "9"',
       combinations: [
         { description: 'Nas molduras', shiftKey: true }
       ]
     }, {
-      description: 'Exibir atalhos da tela',
+      description: 'Manipular configurações da tela',
       trigger: 'Tecla "0"',
-      combinations: []
+      combinations: [
+        { description: 'Exibir atalhos' }
+      ]
     }, {
       description: 'Sair da tela',
-      trigger: 'Tecla "Escape"',
+      trigger: 'Tecla "Esc"',
       combinations: []
     }
   ];
@@ -515,6 +531,9 @@ function setupScreenEntering() {
 
   // Eventos
 
+  /// Adiciona evento de mudança do componente visível do conteúdo em molduras
+  window.addEventListener( 'keydown', changeFrameContentComponent );
+
   /// Adiciona evento de alternamento da exibição das seções de cartas
   window.addEventListener( 'keydown', toggleCardSections );
 
@@ -531,7 +550,7 @@ function setupScreenEntering() {
 /// Configura saída da tela
 function setupScreenLeaving() {
   // Remove eventos 'keydown'
-  for( let eventHandler of [ controlTableBodyRows, toggleCardSections, this.showScreenShortcuts, this.exit ] )
+  for( let eventHandler of [ controlTableBodyRows, changeFrameContentComponent, toggleCardSections, this.showScreenShortcuts, this.exit ] )
     window.removeEventListener( 'keydown', eventHandler );
 
   // Remove variáveis globais, se em ambiente de desenvolvimento
@@ -705,6 +724,46 @@ function controlTableBodyRows( event ) {
         removeAfterAction: true
       } ).insert();
   }
+}
+
+/// Altera componente visível do conteúdo em molduras
+function changeFrameContentComponent( event ) {
+  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+  if( event.repeat ) return;
+
+  // Apenas executa função caso teclas pressionadas sejam válidas
+  if( ![ 'Digit1', 'Digit2' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
+
+  // Captura conteúdo da moldura alvo
+  var targetFrameContent = ( function () {
+    switch( event.code ) {
+      case 'Digit1':
+        return m.GameScreen.current.infoContainer.sections.cardsFrame.content;
+      case 'Digit2':
+        return m.GameScreen.current.infoContainer.sections.decksFrame.content;
+    }
+  } )();
+
+  // Identifica conteúdo alvo
+  var targetComponent = ( function () {
+    switch( targetFrameContent?.type ) {
+      case 'card':
+        return event.shiftKey && event.ctrlKey ? targetFrameContent.container.info.cardCommand :
+               event.shiftKey                  ? targetFrameContent.container.info.cardEffects :
+               event.ctrlKey                   ? targetFrameContent.container.info.cardStats : null;
+      case 'deck':
+        return event.shiftKey ? targetFrameContent.container.components.validation :
+               event.ctrlKey  ? targetFrameContent.container.components.sideDeck : null;
+      default:
+        return null;
+    }
+  } )();
+
+  // Alteração do componente visível na moldura
+  if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
+
+  // Impede que teclas do evento acionem funcionalidades próprias do navegador
+  return event.preventDefault();
 }
 
 /// Alterna exibição das seções de cartas

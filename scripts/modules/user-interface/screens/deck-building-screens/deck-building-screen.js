@@ -64,6 +64,85 @@ defineProperties: {
   // Modo de layout padrão da tela
   DeckBuildingScreen.layoutMode = 1;
 
+  // Atalhos da tela
+  DeckBuildingScreen.shortcuts = [
+    {
+      description: 'Manipular filtros de cartas da barra visível',
+      trigger: 'Clique primário',
+      combinations: [
+        { description: 'Alternar filtro clicado' },
+        { description: 'Ativar filtros do conjunto do clicado que não este', ctrlKey: true }
+      ]
+    }, {
+      description: 'Navegar para cartas anteriores da lista visível',
+      trigger: 'Tecla "Seta para esquerda"',
+      combinations: [
+        { description: 'Mover 1 carta' },
+        { description: 'Mover 6 cartas', ctrlKey: true }
+      ]
+    }, {
+      description: 'Navegar para cartas posteriores da lista visível',
+      trigger: 'Tecla "Seta para direita"',
+      combinations: [
+        { description: 'Mover 1 carta' },
+        { description: 'Mover 6 cartas', ctrlKey: true }
+      ]
+    }, {
+      description: 'Manipular moldura esquerda de cartas',
+      trigger: 'Tecla "1"',
+      combinations: [
+        { description: 'Alternar foco', shiftKey: true, altKey: true },
+        { description: 'Alternar componente de estatísticas', ctrlKey: true },
+        { description: 'Alternar componente de efeitos', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+      ]
+    }, {
+      description: 'Manipular moldura de baralhos',
+      trigger: 'Tecla "2"',
+      combinations: [
+        { description: 'Alternar componente de baralho coadjuvante', ctrlKey: true },
+        { description: 'Alternar componente de validação', shiftKey: true }
+      ]
+    }, {
+      description: 'Manipular moldura direita de cartas',
+      trigger: 'Tecla "3"',
+      combinations: [
+        { description: 'Alternar foco', shiftKey: true, altKey: true },
+        { description: 'Alternar componente de estatísticas', ctrlKey: true },
+        { description: 'Alternar componente de efeitos', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+      ]
+    }, {
+      description: 'Limpar filtros de cartas da barra visível',
+      trigger: 'Tecla "4"',
+      combinations: [
+        { description: 'Todos' },
+        { description: 'Primeiro conjunto', ctrlKey: true },
+        { description: 'Segundo conjunto', shiftKey: true },
+        { description: 'Terceiro conjunto', altKey: true }
+      ]
+    }, {
+      description: 'Alternar visibilidade de seções de cartas',
+      trigger: 'Tecla "9"',
+      combinations: [
+        { description: 'Nas listas', ctrlKey: true },
+        { description: 'Nas molduras', shiftKey: true },
+        { description: 'Em todos os ambientes', ctrlKey: true, shiftKey: true }
+      ]
+    }, {
+      description: 'Manipular configurações da tela',
+      trigger: 'Tecla "0"',
+      combinations: [
+        { description: 'Exibir atalhos' },
+        { description: 'Alternar layout', ctrlKey: true }
+      ]
+    }, {
+      description: 'Sair da tela',
+      trigger: 'Tecla "Esc"',
+      combinations: []
+    }
+  ];
+
   // Iniciação de propriedades
   DeckBuildingScreen.init = function ( deckBuildingScreen ) {
     // Chama 'init' ascendente
@@ -1137,7 +1216,7 @@ function setupScreenEntering() {
   /// Adiciona evento de definição da moldura em foco
   window.addEventListener( 'keydown', setFocusedFrame );
 
-  /// Adiciona evento de mudança do componente visível na área de informações de molduras
+  /// Adiciona evento de mudança do componente visível do conteúdo em molduras
   window.addEventListener( 'keydown', changeFrameContentComponent );
 
   /// Adiciona evento de inativação de todos os filtros de dadas seções
@@ -1148,6 +1227,9 @@ function setupScreenEntering() {
 
   /// Adiciona evento de alternamento do modo de layout
   window.addEventListener( 'keydown', changeLayoutMode );
+
+  /// Adiciona evento para mostrar atalhos da tela
+  window.addEventListener( 'keydown', this.showScreenShortcuts );
 
   /// Adiciona evento para sair da tela
   window.addEventListener( 'keydown', this.exit );
@@ -1164,7 +1246,7 @@ function setupScreenLeaving() {
   // Remove eventos 'keydown'
   for( let eventHandler of [
     setFocusedFrame, changeFrameContentComponent, inactivateSectionFilters, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext,
-    this.exit
+    this.showScreenShortcuts, this.exit
   ] )
     window.removeEventListener( 'keydown', eventHandler );
 
@@ -1576,11 +1658,11 @@ function changeFrameContentComponent( event ) {
     switch( targetFrameContent?.type ) {
       case 'card':
         return event.shiftKey && event.ctrlKey ? targetFrameContent.container.info.cardCommand :
-               event.shiftKey                  ? targetFrameContent.container.info.cardStats :
-               event.ctrlKey                   ? targetFrameContent.container.info.cardEffects : null;
+               event.shiftKey                  ? targetFrameContent.container.info.cardEffects :
+               event.ctrlKey                   ? targetFrameContent.container.info.cardStats : null;
       case 'deck':
-        return event.ctrlKey  ? targetFrameContent.container.components.validation :
-               event.shiftKey ? targetFrameContent.container.components.sideDeck : null;
+        return event.shiftKey ? targetFrameContent.container.components.validation :
+               event.ctrlKey  ? targetFrameContent.container.components.sideDeck : null;
       default:
         return null;
     }
@@ -1638,12 +1720,13 @@ function toggleCardSections( event ) {
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit9' ) return;
+  if( event.code != 'Digit9' || [ event.ctrlKey, event.shiftKey ].every( key => !key ) ) return;
 
   // Captura escopos alvos
   var scopes =
-    event.ctrlKey  ? [ 'list', 'frame' ] :
-    event.shiftKey ? [ 'frame' ] :  [ 'list' ];
+    event.shiftKey && event.ctrlKey ? [ 'list', 'frame' ] :
+    event.shiftKey                  ? [ 'frame' ] :
+    event.ctrlKey                   ? [ 'list' ] : null;
 
   // Define se seções dos escopos devem ser exibidas ou não
   var scopesBoolean = !m.Card.sectionsVisibility[ scopes[0] ];
@@ -1683,13 +1766,10 @@ function changeLayoutMode( event ) {
   if( event.repeat ) return;
 
   // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit0' ) return;
+  if( event.code != 'Digit0' || !event.ctrlKey ) return;
 
-  // Alterna modo de layout
-  if( event.ctrlKey ) {
-    // Alternação do modo de layout
-    DeckBuildingScreen.setLayout( DeckBuildingScreen.layoutMode == 1 ? 2 : 1 );
-  }
+  // Alternação do modo de layout
+  DeckBuildingScreen.setLayout( DeckBuildingScreen.layoutMode == 1 ? 2 : 1 );
 
   // Impede que teclas do evento acionem funcionalidades próprias do navegador
   return event.preventDefault();

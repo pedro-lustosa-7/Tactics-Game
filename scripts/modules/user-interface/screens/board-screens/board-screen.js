@@ -32,9 +32,9 @@ defineProperties: {
       combinations: [
         { description: 'Alternar visibilidade' },
         { description: 'Alternar foco', shiftKey: true, altKey: true },
-        { description: 'Alternar componente de efeitos', ctrlKey: true },
-        { description: 'Alternar componente de estatísticas', shiftKey: true },
-        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true },
+        { description: 'Alternar componente de estatísticas', ctrlKey: true },
+        { description: 'Alternar componente de efeitos', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
       ]
     }, {
       description: 'Manipular moldura na reserva par',
@@ -42,9 +42,9 @@ defineProperties: {
       combinations: [
         { description: 'Alternar visibilidade' },
         { description: 'Alternar foco', shiftKey: true, altKey: true },
-        { description: 'Alternar componente de efeitos', ctrlKey: true },
-        { description: 'Alternar componente de estatísticas', shiftKey: true },
-        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true },
+        { description: 'Alternar componente de estatísticas', ctrlKey: true },
+        { description: 'Alternar componente de efeitos', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
       ]
     }, {
       description: 'Manipular moldura na grade ímpar do campo',
@@ -52,9 +52,9 @@ defineProperties: {
       combinations: [
         { description: 'Alternar visibilidade' },
         { description: 'Alternar foco', shiftKey: true, altKey: true },
-        { description: 'Alternar componente de efeitos', ctrlKey: true },
-        { description: 'Alternar componente de estatísticas', shiftKey: true },
-        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true },
+        { description: 'Alternar componente de estatísticas', ctrlKey: true },
+        { description: 'Alternar componente de efeitos', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
       ]
     }, {
       description: 'Manipular moldura na grade par do campo',
@@ -62,9 +62,9 @@ defineProperties: {
       combinations: [
         { description: 'Alternar visibilidade' },
         { description: 'Alternar foco', shiftKey: true, altKey: true },
-        { description: 'Alternar componente de efeitos', ctrlKey: true },
-        { description: 'Alternar componente de estatísticas', shiftKey: true },
-        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true },
+        { description: 'Alternar componente de estatísticas', ctrlKey: true },
+        { description: 'Alternar componente de efeitos', shiftKey: true },
+        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
       ]
     }, {
       description: 'Mostrar apenas cartas na atividade alvo',
@@ -90,15 +90,17 @@ defineProperties: {
         { description: 'Nos róis' },
         { description: 'No campo', ctrlKey: true },
         { description: 'Nas molduras', shiftKey: true },
-        { description: 'Em todos os ambientes', ctrlKey: true, shiftKey: true },
+        { description: 'Em todos os ambientes', ctrlKey: true, shiftKey: true }
       ]
     }, {
-      description: 'Exibir atalhos da tela',
+      description: 'Manipular configurações da tela',
       trigger: 'Tecla "0"',
-      combinations: []
+      combinations: [
+        { description: 'Exibir atalhos' }
+      ]
     }, {
       description: 'Sair da tela',
-      trigger: 'Tecla "Escape"',
+      trigger: 'Tecla "Esc"',
       combinations: []
     }
   ];
@@ -479,7 +481,7 @@ function setupScreenEntering() {
   /// Adiciona evento de exibição das molduras da tela
   window.addEventListener( 'keydown', toggleFrame );
 
-  /// Adiciona evento de mudança do componente visível na área de informações de molduras
+  /// Adiciona evento de mudança do componente visível do conteúdo em molduras
   window.addEventListener( 'keydown', changeFrameContentComponent );
 
   /// Adiciona evento para filtrar exibição de cartas segundo sua atividade
@@ -656,8 +658,8 @@ function changeFrameContentComponent( event ) {
   var targetFrameContent = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ].content,
       targetComponent =
         event.shiftKey && event.ctrlKey ? targetFrameContent.container?.info.cardCommand :
-        event.shiftKey                  ? targetFrameContent.container?.info.cardStats :
-        event.ctrlKey                   ? targetFrameContent.container?.info.cardEffects : null;
+        event.shiftKey                  ? targetFrameContent.container?.info.cardEffects :
+        event.ctrlKey                   ? targetFrameContent.container?.info.cardStats : null;
 
   // Alteração do componente visível na moldura
   if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
@@ -865,7 +867,7 @@ function toggleCardSections( event ) {
   // Captura escopos alvos
   var scopes =
     event.shiftKey && event.ctrlKey ? [ 'field', 'frame', 'pool' ] :
-    event.shiftKey                  ? [ 'frame' ]  :
+    event.shiftKey                  ? [ 'frame' ] :
     event.ctrlKey                   ? [ 'field' ] : [ 'pool' ];
 
   // Define se seções dos escopos devem ser exibidas ou não

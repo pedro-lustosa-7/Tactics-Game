@@ -7,7 +7,7 @@ import * as m from '../../../modules.js';
 export const GameModal = function ( config = {} ) {
   // Identificadores
   var { name, contentWidth = 516, padding: modalPadding = 12, text: modalText, component: modalComponent } = config,
-      bodyMarginBottom = 20;
+      bodyMarginBottom = 12;
 
   // Validação
   if( m.app.isInDevelopment ) {
