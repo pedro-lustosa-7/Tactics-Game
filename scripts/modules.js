@@ -5,6 +5,7 @@
 //// Utilitários
 export { oAssert } from './modules/config/vendors/utils/assert.js';
 import './modules/config/vendors/utils/object-assign-by-copy.js';
+import './modules/config/vendors/utils/array-cycle.js';
 
 //// Do Pixi
 import './modules/config/vendors/pixi/double-click-event.js';

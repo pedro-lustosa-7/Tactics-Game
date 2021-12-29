@@ -137,7 +137,7 @@ defineProperties: {
           // Título
           caption: 'Atalhos',
           // Ação ao se clicar
-          action: () => false
+          action: () => showScreensShortcuts()
         },
         // Voltar
         previous: {
@@ -263,4 +263,117 @@ function toPreviousMenu() {
 
   // Exibe supermenu
   this.superMenu.container.visible = true;
+}
+
+/// Mostra atalhos de telas que os têm
+function showScreensShortcuts() {
+  // Identificadores
+  var screensSet = [ m.BoardScreen, m.DeckViewingScreen, m.DeckBuildingScreen ],
+      modalsSet = [];
+
+  // Itera por construtores de tela aplicáveis
+  for( let constructor of screensSet ) {
+    // Captura tabela de atalhos do construtor alvo
+    let shortcutsTable = m.GameScreen.getScreenShortcuts( constructor ),
+        tableCaption = shortcutsTable.sections.heading.caption,
+        navigationArrows = {
+          previous: new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ),
+          next: new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] )
+        },
+        alertModal = new m.AlertModal( {
+          contentWidth: shortcutsTable.width,
+          component: shortcutsTable,
+          action: removeModalsSet
+        } ),
+        arrowsMarginX = 12;
+
+    // Configurações das setas de navegação
+    for( let type in navigationArrows ) {
+      // Identificadores
+      let arrow = navigationArrows[ type ];
+
+      // Tamanho
+      arrow.scale.set( .2 );
+
+      // Âncoras
+      arrow.anchor.set( .5 );
+
+      // Interatividade
+      arrow.buttonMode = arrow.interactive = true;
+
+      // Inserção na célula de título da tabela de atalhos alvo
+      tableCaption.addChild( arrow );
+
+      // Posicionamento vertical
+      arrow.y = tableCaption.bitmap.y + tableCaption.bitmap.height * .5;
+    }
+
+    // Rotaciona seta de navegação posterior
+    navigationArrows.next.angle = 180;
+
+    // Posiciona horizontalmente setas de navegação
+
+    /// Anterior
+    navigationArrows.previous.x = tableCaption.bitmap.x - navigationArrows.previous.width * .5 - arrowsMarginX;
+
+    /// Posterior
+    navigationArrows.next.x = tableCaption.bitmap.x + tableCaption.bitmap.width + arrowsMarginX;
+
+    // Captura modal com tabela de atalhos
+    modalsSet.push( alertModal );
+
+    // Eventos
+
+    /// Para emissão do som de retroceder
+    navigationArrows.previous.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+
+    /// Para emissão do som de avançar
+    navigationArrows.next.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+    /// Para navegação para modal anterior do conjunto de modais
+    navigationArrows.previous.addListener( 'click', () => changeInsertedModal( -1 ) );
+
+    /// Para navegação para modal posterior do conjunto de modais
+    navigationArrows.next.addListener( 'click', () => changeInsertedModal( 1 ) );
+  }
+
+  // Mostra primeira modal com tabela de atalhos
+  modalsSet[ 0 ].insert();
+
+  // Funções
+
+  /// Altera modal inserida na tela
+  function changeInsertedModal( amount ) {
+    // Identificadores
+    var insertedModal = modalsSet.find( modal => m.app.pixi.stage.children.includes( modal ) ),
+        targetModal = modalsSet.oCycle( modalsSet.indexOf( insertedModal ) + amount );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( insertedModal );
+
+    // Remove da tela modal atualmente inserida
+    m.app.pixi.stage.removeChild( insertedModal );
+
+    // Adiciona à tela modal alvo
+    m.app.pixi.stage.addChild( targetModal );
+  }
+
+  /// Remove conjunto de modais com tabelas de atalhos
+  function removeModalsSet() {
+    // Identificadores
+    var insertedModal = modalsSet.find( modal => m.app.pixi.stage.children.includes( modal ) );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( insertedModal );
+
+    // Destrói modais que não a atualmente na tela
+    for( let modal of modalsSet )
+      if( modal != insertedModal ) modal.destroy( { children: true } );
+
+    // Remove da tela modal lá inserida
+    insertedModal.remove();
+
+    // Limpa arranjo de modais
+    modalsSet = [];
+  }
 }

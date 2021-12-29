@@ -12,42 +12,7 @@ export const CommanderDummyCommander = function ( config = {} ) {
   m.Human.call( this, config );
 
   // Testes de estatísticas
-  stats: {
-    let command = this.content.stats.command;
-
-    // De comandante
-
-    /// Criaturas
-    command.setScope( 'creature', {
-      min: 4, max: 8
-    } );
-
-    /// Equipamentos
-    command.setScope( 'equipment', {
-      min: 2
-    } );
-
-    /// Magias
-    command.setScope( 'magic', {
-      min: 5
-    } );
-
-    /// Tipos de raça
-    command.setScope( 'race', {
-      orc: { max: 0 },
-      elf: { min: 2 },
-      gnome: { max: 0 },
-      ogre: { max: 0 }
-    } );
-
-    /// Níveis de experiência
-    command.setScope( 'experience.level', {
-      1: { min: 2 },
-      2: { max: 0 },
-      3: { max: 0 },
-      3: { min: 3 }
-    } );
-  }
+  stats: {}
 };
 
 /// Propriedades do construtor
