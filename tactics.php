@@ -1,3 +1,8 @@
+<?
+  # Inclusões
+  require_once( '../config/main.php' );
+?>
+
 <!DOCTYPE html>
 <html lang="pt-BR">
   <head>
@@ -21,7 +26,7 @@
     <script src='scripts/libs/pixi/pixi.js'></script>
     <script src='scripts/tactics.js' type='module'></script>
 
-    <? if( $_SERVER[ 'SERVER_NAME' ] == 'tactics-card-game.com' ): ?>
+    <? if( !DEVELOPMENT_ENV ): ?>
 
     <!-- Google Analytics - Global Site Tag -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KLLDJK2T1X"></script>
@@ -33,6 +38,35 @@
       gtag( 'js', new Date() );
       gtag( 'config', 'G-KLLDJK2T1X' );
     </script>
+
+    <?
+      # Registra usuários que acessaram site
+      ( function () {
+        # Não executa função caso não haja um nome de usuário
+        if( empty( $_SERVER[ 'PHP_AUTH_USER' ] ) ) return;
+
+        # Data atual
+        $current_date = date( 'd/m/Y H:i' );
+
+        # Nome do usuário
+        $user_name = $_SERVER[ 'PHP_AUTH_USER' ];
+
+        # IP padrão do usuário
+        $user_ip = $_SERVER[ 'REMOTE_ADDR' ];
+
+        # Eventual IP do usuário via proxy
+        $proxy_ip = $_SERVER[ 'HTTP_CLIENT_IP' ] ?? $_SERVER[ 'HTTP_X_FORWARDED_FOR' ] ?? 'Nenhum';
+
+        # Arquivo de logs
+        $log_file = dirname( __FILE__ ) . '/users-log.txt';
+
+        # Texto a inserir no arquivo
+        $log_text = "Usuário: $user_name\n  IP: $user_ip ( Proxy: $proxy_ip )\n  Data: $current_date\n\n";
+
+        # Inseri texto no arquivo
+        file_put_contents( $log_file, $log_text, FILE_APPEND );
+      } )();
+    ?>
 
     <? endif ?>
   </head>
