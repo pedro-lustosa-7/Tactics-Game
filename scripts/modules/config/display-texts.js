@@ -635,14 +635,19 @@ defineProperties: {
   displayTexts.getScreen = function ( string ) {
     // Retorna texto equivalente a 'string'
     switch( string ) {
+      case 'loading-screen':
       case 'LoadingScreen':
         return 'Tela de Carregamento';
+      case 'opening-screen':
       case 'OpeningScreen':
         return 'Tela de Abertura';
+      case 'board-screen':
       case 'BoardScreen':
         return 'Tela de Partidas';
+      case 'deck-viewing-screen':
       case 'DeckViewingScreen':
         return 'Tela de Visualização de Baralhos';
+      case 'deck-building-screen':
       case 'DeckBuildingScreen':
         return 'Tela de Montagem de Baralhos';
       default:

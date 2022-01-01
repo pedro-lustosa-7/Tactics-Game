@@ -172,9 +172,12 @@ defineProperties: {
 
     /// Remove dos ambientes da partida todas as cartas de baralhos
     decks.clear = function () {
+      // Remoção das cartas do campo
+      match.environments.field.clear();
+
       // Iteração por paridades
       for( let parity of [ 'odd', 'even' ] ) {
-        // Remoção das cartas
+        // Remoção das cartas dos róis
         match.environments.pools[ parity ].clear();
 
         // Remoção de eventos das cartas

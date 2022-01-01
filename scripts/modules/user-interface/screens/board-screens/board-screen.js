@@ -293,13 +293,25 @@ function setupScreenEntering() {
     /// Geral
     generalSection: {
       // Identificadores
-      let flowContainer = generalSection.flow = generalSection.addChild( new PIXI.Container() ),
+      let configIcon = generalSection.config = generalSection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.config ] ) ),
+          flowContainer = generalSection.flow = generalSection.addChild( new PIXI.Container() ),
           flowText = flowContainer.bitmap = flowContainer.addChild( new PIXI.BitmapText( 'Etapa do Arranjo', textStyle ) ),
           flowArrow = flowContainer.arrow = flowContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
-          marginX = 4;
+          [ configMarginX, arrowMarginX ] = [ 8, 4 ];
 
-      // Posicionamento do contedor do fluxo
-      flowContainer.position.set( generalSection.width * .5 - flowContainer.width * .5, generalSection.height * .5 - flowContainer.height * .5 );
+      // Configurações do ícone de configurações
+
+      /// Redimensionamento
+      configIcon.scale.set( .15 );
+
+      /// Definição do texto suspenso
+      configIcon.hoverText = 'Configurações';
+
+      /// Nomeação do texto suspenso
+      configIcon.hoverTextName = 'info-bar-hover-text';
+
+      /// Interatividade
+      configIcon.buttonMode = configIcon.interactive = true;
 
       // Configurações da seta de escolha da exibição do estágio atual
 
@@ -312,8 +324,24 @@ function setupScreenEntering() {
       /// Rotação
       flowArrow.angle = 270;
 
-      /// Posicionamento
-      flowArrow.position.set( flowText.x + flowText.width + flowArrow.width * .5 + marginX, flowContainer.height * .5 );
+      // Posicionamentos
+
+      /// Do ícone de configurações
+      configIcon.position.set( 0, generalSection.height * .5 - configIcon.height * .5 - 1.5 );
+
+      /// Do contedor do fluxo
+      flowContainer.position.set( configIcon.x + configIcon.width + configMarginX, generalSection.height * .5 - flowContainer.height * .5 );
+
+      /// Da seta de escolha da exibição do estágio atual
+      flowArrow.position.set( flowText.x + flowText.width + flowArrow.width * .5 + arrowMarginX, flowContainer.height * .5 );
+
+      // Eventos
+
+      /// Para emissão do som ao clicar em ícone de configurações
+      configIcon.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+      /// Para exibição de texto suspenso do ícone de configurações
+      configIcon.addListener( 'mouseover', m.app.showHoverText );
     }
 
     /// De paridades
@@ -470,8 +498,27 @@ function setupScreenEntering() {
   // Inicia partida
   gameMatch.begin();
 
-  // Gera e inseri menu de contexto da tela
-  this.addChild( this.contextMenu = new m.GameContextMenu() );
+  // Monta menus da tela
+  buildScreenMenus: {
+    // Identificadores
+    let configIcon = infoBar.sections.general.config,
+        configMenu = configIcon.menu = this.addChild( new m.OptionsMenu( {
+          triggers: [ configIcon ],
+          options: {
+            exit: {
+              text: 'Sair',
+              action: this.exit
+            }
+          },
+          styleData: {
+            optionsText: { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+          }
+        } ) ),
+        contextMenu = this.contextMenu = this.addChild( new m.GameContextMenu() );
+
+    // Posicionamento do menu de configurações
+    configMenu.position.set( configIcon.getBounds().x - configMenu.width * .5, infoBar.y + infoBar.height );
+  }
 
   // Eventos
 

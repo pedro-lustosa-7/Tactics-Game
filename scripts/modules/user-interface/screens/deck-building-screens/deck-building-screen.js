@@ -177,7 +177,7 @@ defineProperties: {
       var { cardFilters, cardLists } = this,
           currentBar = Object.values( cardFilters.bars ).find( bar => bar.visible ),
           currentList = Object.values( cardLists.sections ).find( cardList => cardList.visible ),
-          [ newBar, targetMenuSection, newList ] = [ cardFilters.bars[ newSection ], cardFilters.menu.sections[ newSection ], cardLists.sections[ newSection ] ];
+          [ newBar, targetMenuOption, newList ] = [ cardFilters.bars[ newSection ], cardFilters.menu.options[ newSection ], cardLists.sections[ newSection ] ];
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( currentBar && currentList && newBar && newList );
@@ -185,11 +185,11 @@ defineProperties: {
       // Encerra função caso seção atual seja igual à nova ou seção nova não tenha entradas na lista
       if( currentList == newList || !newList.entries.length ) return false;
 
-      // Oculta menu de escolha de seções
+      // Oculta menu de seleção de seções
       cardFilters.menu.visible = false;
 
-      // Se existente, limpa formatação da seção do menu atinente à nova seção da tela
-      if( targetMenuSection ) this.cardFilters.menu.drawSection( targetMenuSection );
+      // Caso esta exista, limpa destaque da opção do menu atinente à nova seção da tela
+      if( targetMenuOption ) this.cardFilters.menu.drawOption( targetMenuOption );
 
       // Revela barra de filtros da nova seção, e oculta a da antiga
       [ newBar.visible, currentBar.visible ] = [ true, false ];
@@ -580,10 +580,10 @@ defineProperties: {
     let cardFilters = deckBuildingScreen.cardFilters;
 
     /// Barras dos filtros de cartas
-    cardFilters.bars = {};
+    cardFilters.bars = {}
 
-    /// Menu de escolha da barra ativa dos filtros de cartas
-    cardFilters.menu = new PIXI.Container();
+    /// Menu de seleção da barra ativa dos filtros de cartas
+    cardFilters.menu = null;
 
     /// Alterna aplicação de um filtro de cartas a sua lista
     cardFilters.toggle = function ( targetSection, targetFilter, eventData ) {
@@ -664,73 +664,19 @@ defineProperties: {
     }
 
     // Atribuição de propriedades de 'cardFilters.bars'
-    let cardFiltersBars = cardFilters.bars;
+    let cardFilterBars = cardFilters.bars;
 
     /// Comando
-    cardFiltersBars.command = new m.CardsFilter( { type: 'command' } );
+    cardFilterBars.command = new m.CardsFilter( { type: 'command' } );
 
     /// Criaturas
-    cardFiltersBars.creatures = new m.CardsFilter( { type: 'creature' } );
+    cardFilterBars.creatures = new m.CardsFilter( { type: 'creature' } );
 
     /// Equipamentos
-    cardFiltersBars.equipments = new m.CardsFilter( { type: 'equipment' } );
+    cardFilterBars.equipments = new m.CardsFilter( { type: 'equipment' } );
 
     /// Magias
-    cardFiltersBars.magics = new m.CardsFilter( { type: 'magic' } );
-
-    // Atribuição de propriedades de 'cardFilters.menu'
-    let cardFiltersMenu = cardFilters.menu;
-
-    /// Seções
-    cardFiltersMenu.sections = {};
-
-    /// Renderiza todo o menu
-    cardFiltersMenu.draw = function () {
-      // Identificadores
-      let sections = Object.values( this.sections );
-
-      // Renderiza cada seção do menu
-      for( let section of sections ) this.drawSection( section );
-    }
-
-    /// Renderiza uma seção do menu
-    cardFiltersMenu.drawSection = function ( targetSection, isHighlighted = false ) {
-      // Identificadores
-      var backgroundColor = isHighlighted ? m.data.colors.semiwhite1 : m.data.colors.semiblack3,
-          textTint = isHighlighted ? m.data.colors.black : m.data.colors.white;
-
-      // Renderização da seção
-
-      /// Confecção
-      targetSection.beginFill( backgroundColor );
-
-      /// Corporificação
-      targetSection.drawRect( 0, 0, targetSection.width, targetSection.height );
-
-      /// Encerramento
-      targetSection.endFill();
-
-      // Ajuste de cor de seu texto
-      targetSection.caption.tint = textTint;
-    }
-
-    /// Alterna exibição do menu
-    cardFiltersMenu.toggle = function () {
-      // Alternação da exibição
-      return cardFiltersMenu.visible = !cardFiltersMenu.visible;
-    }
-
-    // Atribuição de propriedades de 'cardFilters.menu.sections'
-    let filterMenuSections = cardFiltersMenu.sections;
-
-    /// Criaturas
-    filterMenuSections.creatures = cardFiltersMenu.addChild( new PIXI.Graphics() );
-
-    /// Equipamentos
-    filterMenuSections.equipments = cardFiltersMenu.addChild( new PIXI.Graphics() );
-
-    /// Magias
-    filterMenuSections.magics = cardFiltersMenu.addChild( new PIXI.Graphics() );
+    cardFilterBars.magics = new m.CardsFilter( { type: 'magic' } );
 
     // Atribuição de propriedades de 'cardLists'
     let cardLists = deckBuildingScreen.cardLists;
@@ -950,7 +896,9 @@ DeckBuildingScreen.prototype = Object.create( m.GameScreen.prototype, {
 /// Configura entrada da tela
 function setupScreenEntering() {
   // Identificadores
-  var { cardFilters, cardLists, infoContainer } = this;
+  var { cardFilters, cardLists, infoContainer } = this,
+      menuBarHeadings = Object.keys( cardFilters.bars ).filter( key => key != 'command' ).map( key => cardFilters.bars[ key ].sections.heading ),
+      largestBarHeadingWidth = menuBarHeadings.reduce( ( accumulator, current ) => accumulator.width < current.width ? current : accumulator ).width;
 
   // Configurações das barras de filtros
   configFilterBars: {
@@ -961,6 +909,10 @@ function setupScreenEntering() {
 
       // Por padrão, oculta barra
       filterBar.visible = false;
+
+      // Caso barra alvo seja uma vinculada ao menu, ajusta a renderização de seu cabeçalho se menor que o maior dentre os demais
+      if( menuBarHeadings.includes( filterBar.sections.heading ) && filterBar.sections.heading.width != largestBarHeadingWidth )
+        filterBar.draw( largestBarHeadingWidth );
 
       // Inseri barra na tela
       this.addChild( filterBar );
@@ -996,80 +948,34 @@ function setupScreenEntering() {
 
   // Configurações do menu das barras de filtros
   configFilterMenu: {
-    // Identificadores
-    let [ sectionPaddingX, sectionPaddingY ] = [ 6, 4 ],
-        textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
-        sectionNames = Object.keys( cardFilters.menu.sections ),
-        largestFilterBarWidth = Object.values( cardFilters.bars ).reduce(
-          ( accumulator, current ) => accumulator.sections.heading.width < current.sections.heading.width ? current : accumulator
-        ).sections.heading.width;
+    // Gera menu
+    let sectionsMenu = cardFilters.menu = this.addChild( new m.OptionsMenu( {
+          triggers: menuBarHeadings,
+          options: {
+            creatures: {
+              text: m.displayTexts.getPrimitiveType( 'creature', { plural: true } ),
+              action: this.changeSection.bind( this, 'creatures' ),
+              keepAfterAction: true
+            },
+            equipments: {
+              text: m.displayTexts.getPrimitiveType( 'equipment', { plural: true } ),
+              action: this.changeSection.bind( this, 'equipments' ),
+              keepAfterAction: true
+            },
+            magics: {
+              text: m.displayTexts.getPrimitiveType( 'magic', { plural: true } ),
+              action: this.changeSection.bind( this, 'magics' ),
+              keepAfterAction: true
+            }
+          },
+          styleData: {
+            menuContentWidth: largestBarHeadingWidth,
+            optionPaddingX: 0
+          }
+        } ) );
 
-    // Itera por seções do menu
-    for( let i = 0; i < sectionNames.length; i++ ) {
-      // Identificadores
-      let [ menuSection, filterBar ] = [ cardFilters.menu.sections[ sectionNames[ i ] ], cardFilters.bars[ sectionNames[ i ] ] ],
-          previousSection = cardFilters.menu.sections[ sectionNames[ i - 1 ] ];
-
-      // Reatualiza renderização da barra de filtros, se aplicável
-      if( filterBar.sections.heading.width != largestFilterBarWidth ) filterBar.draw( largestFilterBarWidth );
-
-      // Anula formatações de medidas da seção do menu
-      Object.defineProperties( menuSection, {
-        // Largura
-        width: { value: 0, writable: true, enumerable: true },
-        // Altura
-        height: { value: 0, writable: true, enumerable: true }
-      } );
-
-      // Define medidas do menu
-      [ menuSection.width, menuSection.height ] = [ largestFilterBarWidth, Math.abs( textStyle.fontSize ) + sectionPaddingY * 2 ];
-
-      // Gera texto da seção
-      menuSection.caption = menuSection.addChild( new PIXI.BitmapText( filterBar.sections.heading.caption.text, textStyle ) );
-
-      // Posicionamentos
-
-      /// Texto da seção
-      menuSection.caption.position.set( sectionPaddingX, menuSection.height * .5 - menuSection.caption.height * .5 );
-
-      /// Seção
-      menuSection.y = previousSection ? previousSection.y + previousSection.height : 0;
-
-      // Interatividade
-      menuSection.buttonMode = menuSection.interactive = true;
-
-      // Eventos
-
-      /// Para alternar exibição do menu, ao se clicar no cabeçalho de uma de suas barras de filtros
-      filterBar.sections.heading.addListener( 'click', cardFilters.menu.toggle );
-
-      /// Para mudar seção da tela para a clicada
-      menuSection.addListener( 'click', this.changeSection.bind( this, sectionNames[ i ] ) );
-
-      /// Para emissão de som ao clicar em uma seção do menu
-      menuSection.addListener( 'click', playMenuClickSound, this );
-
-      /// Para destacar seção do menu, ao pairar mouse sobre ela
-      menuSection.addListener( 'mouseover', () => cardFilters.menu.drawSection( menuSection, true ) );
-
-      /// Para retirar destaque da seção do menu
-      menuSection.addListener( 'mouseout', () => cardFilters.menu.drawSection( menuSection ) );
-    }
-
-    // Evento para ocultar menu de seções, caso se tenha clicado em um objeto fora de si
-    this.addListener( 'click', hideFilterMenuOnBlur, this.cardFilters );
-
-    // Renderização do menu
-    cardFilters.menu.draw();
-
-    // Ocultamento do menu
-    cardFilters.menu.visible = false;
-
-    // Inserção do menu na tela
-    this.addChild( cardFilters.menu );
-
-    // Posicionamento do menu
-    cardFilters.menu.position.set( 0, cardFilters.bars.command.height );
+    // Posiciona menu
+    sectionsMenu.position.set( 0, cardFilters.bars.command.y + cardFilters.bars.command.height );
   }
 
   // Configurações do contedor de informações
@@ -1256,28 +1162,6 @@ function setupScreenLeaving() {
 
   // Redefine modo de layout da tela para o 1
   DeckBuildingScreen.layoutMode = 1;
-}
-
-/// Oculta menu de filtros caso tenha se clicado fora de si
-function hideFilterMenuOnBlur() {
-  // Apenas executa função se menu estiver visível
-  if( !this.menu.visible ) return;
-
-  // Identificadores
-  var target = m.app.pixi.renderer.plugins.interaction.eventData.target,
-      filterHeadings = Object.values( this.bars ).map( bar => bar.sections.heading );
-
-  // Itera por alvos clicados
-  while( target ) {
-    // Caso objeto clicado esteja no menu ou seja um cabeçalho da barra de filtros, encerra função
-    if( target == this.menu || filterHeadings.includes( target ) ) return;
-
-    // Atualiza alvo atual
-    target = target.parent;
-  }
-
-  // Oculta menu
-  this.menu.visible = false;
 }
 
 /// Ajusta molduras da tela
@@ -1599,15 +1483,6 @@ function buildSaveButton( targetFrame ) {
 
   // Retorna botão
   return saveButton;
-}
-
-/// Emite som ao clicar em uma seção do menu
-function playMenuClickSound() {
-  // Identificadores
-  var filtersMenu = this.cardFilters.menu;
-
-  // Emite som em função da visibilidade do menu
-  return filtersMenu.visible ? m.assets.audios.soundEffects[ 'click-deny' ].play() : m.assets.audios.soundEffects[ 'click-next' ].play();
 }
 
 /// Define moldura em foco

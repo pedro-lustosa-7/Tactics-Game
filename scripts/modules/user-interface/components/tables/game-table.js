@@ -134,15 +134,30 @@ export const GameTable = function ( config = {} ) {
     // Adequa a largura das células da tabela, para caso a célula do título seja maior que as demais
     fitCellsWidth: {
       // Identificadores
-      let lastIndex = headingColumnCells.length - 1,
-          lastCells = [ headingColumnCells[ lastIndex ] ].concat( bodyColumnCells[ lastIndex ] ?? [] ),
-          headingCellsWidth = headingColumnCells.reduce( ( accumulator, current ) => accumulator += current.width, 0 );
+      let headingCellsWidth = headingColumnCells.reduce( ( accumulator, current ) => accumulator += current.width, 0 ),
+          extraWidth = ( tableCaption.width - headingCellsWidth ) / tableColumns.length;
 
       // Não executa bloco caso título não seja mais largo que o conjunto de células do cabeçalho
       if( tableCaption.width <= headingCellsWidth ) break fitCellsWidth;
 
-      // Redimensiona últimas células para que cada fileira seja de largura igual à da célula do título
-      for( let cell of lastCells ) this.drawCell( cell, cell.width - this.styleData.cellPaddingX + ( tableCaption.width - headingCellsWidth ), lastIndex == 0 );
+      // Redimensiona células para que cada fileira seja de largura igual à da célula do título
+      for( let i = 0; i < tableColumns.length; i++ ) tableColumns[ i ].forEach( cell => this.drawCell( cell, largestWidths[ i ] + extraWidth, i == 0 ) );
+
+      // Reposiciona horizontalmente células
+
+      /// Do cabeçalho
+      for( let i = 0, previousCell; i < headingColumnCells.length; i++, previousCell = headingColumnCells[ i - 1 ] )
+        headingColumnCells[ i ].x = previousCell ? previousCell.x + previousCell.width : 0;
+
+      /// Do corpo
+      for( let row of bodyRows ) {
+        // Identificadores
+        let rowColumns = Object.values( row.columns );
+
+        // Reposicionamento da célula
+        for( let i = 0, previousCell; i < rowColumns.length; i++, previousCell = rowColumns[ i - 1 ] )
+          rowColumns[ i ].x = previousCell ? previousCell.x + previousCell.width : 0;
+      }
     }
 
     // Posiciona verticalmente células
@@ -241,7 +256,7 @@ defineProperties: {
       // Define novas medidas da célula
       let [ cellWidth, cellHeight ] = [ contentWidth + this.styleData.cellPaddingX, targetCell.height + this.styleData.cellPaddingY ];
 
-      // Define medidas das células, e, se aplicável, suas bordas
+      // Atribui medidas das células, e, se aplicável, suas bordas
 
       /// Cor das bordas
       if( borderCoverage == 'cell' ) targetCell.beginFill( borderColor );

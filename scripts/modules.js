@@ -26,6 +26,7 @@ export { events } from './modules/config/events.js';
 export { noticeBar } from './modules/user-interface/components/bars/notice-bar.js';
 export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
 export { CardsList } from './modules/user-interface/components/lists/cards-list.js';
+export { OptionsMenu } from './modules/user-interface/components/menus/options-menu.js';
 export { GameContextMenu } from './modules/user-interface/components/menus/game-context-menu.js';
 export { GameTable } from './modules/user-interface/components/tables/game-table.js';
 

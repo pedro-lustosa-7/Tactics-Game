@@ -33,6 +33,7 @@
       gtag( 'js', new Date() );
       gtag( 'config', 'G-KLLDJK2T1X' );
     </script>
+
     <? endif ?>
   </head>
   <body id="tactics">

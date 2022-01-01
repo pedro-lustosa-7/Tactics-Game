@@ -98,10 +98,10 @@ defineProperties: {
     /// Grades
     field.grids = {};
 
-    /// Coloca carta em dada casa do ambiente
+    /// Coloca carta no ambiente
     field.put = function ( card, slotName ) {
       // Identificadores
-      var [ formerSlot, deck ] = [ card.slot, card.deck ?? card.caller.deck ],
+      var deck = card.deck ?? card.caller.deck,
           slot = this.grids[ deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
 
       // Validação
@@ -114,7 +114,7 @@ defineProperties: {
       if( slot.card ) return false;
 
       // Retira carta do ambiente em que estiver, se aplicável
-      if( !this.remove( card ) && card.deck ) deck.owner.pool.remove( card );
+      if( card.slot ) card.slot.environment instanceof Field ? this.remove( card ) : deck.owner.pool.remove( card );
 
       // Adapta o tamanho da carta para o da casa
       card.toSize( 'fieldSlot' );
@@ -136,16 +136,16 @@ defineProperties: {
 
       // Retorna carta
       return card;
-    };
+    }
 
-    /// Remove carta do ambiente
+    /// Remove carta no ambiente
     field.remove = function ( card ) {
       // Identificadores
       var deck = card.deck ?? card.caller.deck,
           fieldGridCards = this.grids[ deck.owner.parity ].cards;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
+      if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Being );
 
       // Não executa função caso carta não esteja em sua grade
       if( !fieldGridCards.includes( card ) ) return false;
@@ -167,30 +167,32 @@ defineProperties: {
 
       // Retorna carta retirada
       return card;
-    };
+    }
 
-    /// Suspende cartas em grades do campo
+    /// Remove cartas no ambiente
     field.clear = function ( ...gridsParity ) {
       // Identificadores
-      var [ gridsParity, removedCards ] = [ gridsParity.length ? gridsParity : [ 'odd', 'even' ], [] ];
+      var gridsParity = gridsParity.length ? gridsParity : [ 'odd', 'even' ],
+          removedCards = [];
 
       // Validação
       if( m.app.isInDevelopment ) gridsParity.every( parity => parity in this.grids );
 
-      // Limpeza das grades
+      // Itera por paridades das grades miradas
       for( let parity of gridsParity ) {
+        // Itera por casas da grade alvo
         for( let slot of this.grids[ parity ].slots ) {
-          // Filtra apenas casas com uma carta
+          // Filtra casas sem uma carta
           if( !slot.card ) continue;
 
-          // Suspende carta e a adiciona à lista de cartas removidas
+          // Inativa carta e a adiciona à lista de cartas removidas
           removedCards.push( slot.card.inactivate( 'suspended' ) );
         }
       }
 
       // Retorna cartas removidas
       return removedCards;
-    };
+    }
   }
 }
 

@@ -122,6 +122,9 @@ defineProperties: {
         m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
       }
 
+      // Caso carta não seja uma de baralho e nova atividade seja suspensa, ajusta-a para afastada
+      if( !this.deck && newActivity == 'suspended' ) newActivity = 'withdrawn';
+
       // Encerra função caso carta já esteja com atividade alvo
       if( formerActivity == newActivity ) return false;
 
@@ -144,7 +147,7 @@ defineProperties: {
 
       // Inativa vinculados da carta
       for( let attachmentType in this.attachments ) {
-        for( let attachment of this.attachments[attachmentType] ) {
+        for( let attachment of this.attachments[ attachmentType ] ) {
           // Inativação de equipamentos
           if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity );
         }

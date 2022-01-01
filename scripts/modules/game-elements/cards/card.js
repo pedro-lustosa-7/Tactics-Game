@@ -163,26 +163,6 @@ defineProperties: {
       return this;
     }
 
-    /// Retorna instância do construtor de lugar em que carta está
-    card.getParentPlace = function ( placeConstructor ) {
-      // Validação
-      if( m.app.isInDevelopment )
-        m.oAssert( [ m.Environment, m.Field, m.Pool, m.Table, m.Reserve, m.CardGrid, m.CardSlot ].includes( placeConstructor ) );
-
-      // Captura ascendente direto de carta
-      var parent = this.parent;
-
-      // Itera por ascendentes de carta até encontrar um que seja o lugar alvo
-      do {
-        if( parent instanceof placeConstructor ) return parent;
-        parent = parent?.parent;
-      }
-      while( parent );
-
-      // Se carta não estiver em lugar passado, retorna falso
-      return false;
-    }
-
     /// Adapta carta para o tipo de tamanho alvo
     card.toSize = function ( sizeType ) {
       // Identificadores

@@ -218,8 +218,9 @@ defineProperties: {
       },
       // Miscelânia
       misc: {
-        coin: 'coin',
         arrow: 'arrow',
+        coin: 'coin',
+        config: 'config',
         fatePoints: 'dummy-icon'
       }
     }

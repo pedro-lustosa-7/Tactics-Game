@@ -87,8 +87,7 @@ defineProperties: {
     /// Coloca carta em seu ambiente
     pool.put = function ( card ) {
       // Identificadores
-      var formerSlot = card.slot,
-          environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
+      var environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -103,7 +102,7 @@ defineProperties: {
         if( slot.card && slot.card != card ) continue;
 
         // Retira carta do ambiente em que estiver, se aplicável
-        if( !m.GameMatch.current.environments.field.remove( card ) ) this.remove( card, true );
+        if( card.slot ) card.slot.environment instanceof m.Field ? m.GameMatch.current.environments.field.remove( card ) : this.remove( card, true );
 
         // Adapta o tamanho da carta para o da casa
         card.toSize( 'poolSlot' );
@@ -126,13 +125,13 @@ defineProperties: {
 
       // Indica que carta não pôde ser colocada no ambiente
       return false;
-    };
+    }
 
     /// Remove carta de seu ambiente
     pool.remove = function ( card, resetSlot = false ) {
       // Identificadores
-      var cardEnvironment = card.getParentPlace( m.Environment ),
-          poolGridCards = [ m.Table, m.Reserve ].some( environment => cardEnvironment instanceof environment ) ? cardEnvironment.grid.cards : null;
+      var cardEnvironment = card.slot?.environment,
+          poolGridCards = [ m.Table, m.Reserve ].some( constructor => cardEnvironment instanceof constructor ) ? cardEnvironment.grid.cards : null;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -161,23 +160,26 @@ defineProperties: {
 
       // Retorna carta retirada
       return card;
-    };
+    }
 
     /// Remove e alheia todas as cartas em ambientes do rol
     pool.clear = function ( ...environmentsName ) {
       // Identificadores
-      var [ environmentsName, removedCards ] = [ environmentsName.length ? environmentsName : [ 'table', 'reserve' ], [] ];
+      var environmentsName = environmentsName.length ? environmentsName : [ 'table', 'reserve' ],
+          removedCards = [];
 
       // Validação
       if( m.app.isInDevelopment ) environmentsName.every( name => name in this );
 
-      // Limpeza dos ambientes
+      // Itera por nome dos ambientes mirados
       for( let name of environmentsName ) {
+        // Identificadores
         let environment = this[ name ];
 
+        // Itera por casas do ambiente alvo
         for( let slot of environment.grid.slots ) {
-          // Filtra apenas casas relacionadas a uma carta
-          if( !slot.card ) continue;
+          // Filtra casas sem uma carta
+          if( slot.card?.slot != slot ) continue;
 
           // Alheia carta e a adiciona à lista de cartas removidas
           removedCards.push( slot.card.activity == 'unlinked' ? this.remove( slot.card, true ) : slot.card.unlink() );
@@ -186,7 +188,7 @@ defineProperties: {
 
       // Retorna cartas removidas
       return removedCards.filter( card => card );
-    };
+    }
   }
 }
 

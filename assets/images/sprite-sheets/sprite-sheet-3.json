@@ -10,7 +10,15 @@
 },
 "coin":
 {
-	"frame": {"x":72,"y":4,"w":100,"h":100},
+	"frame": {"x":4,"y":72,"w":100,"h":100},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":100},
+	"sourceSize": {"w":100,"h":100}
+},
+"config":
+{
+	"frame": {"x":4,"y":176,"w":100,"h":100},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":100},
@@ -18,7 +26,7 @@
 },
 "round-button-gray":
 {
-	"frame": {"x":4,"y":108,"w":100,"h":100},
+	"frame": {"x":4,"y":280,"w":100,"h":100},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":100},
@@ -26,7 +34,7 @@
 },
 "round-button-red":
 {
-	"frame": {"x":108,"y":108,"w":100,"h":100},
+	"frame": {"x":4,"y":384,"w":100,"h":100},
 	"rotated": false,
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":100},
@@ -37,8 +45,8 @@
 	"version": "1.0",
 	"image": "sprite-sheet-3.png",
 	"format": "RGBA8888",
-	"size": {"w":256,"h":256},
+	"size": {"w":128,"h":512},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:da8c796a282d73b3211b2c1ca9cccd8e:4ca6484b272de0a2488bb8691b0781c7:5239cb361db246989096c3e02d6c1599$"
+	"smartupdate": "$TexturePacker:SmartUpdate:7d31ebd9b043e5d1dded07a0c8317453:e815ebaa7905b4b03b502682beafc81b:5239cb361db246989096c3e02d6c1599$"
 }
 }

@@ -188,6 +188,7 @@
             <key type="filename">../images/source/icons/buttons/round-button-gray.png</key>
             <key type="filename">../images/source/icons/buttons/round-button-red.png</key>
             <key type="filename">../images/source/icons/misc/coin.png</key>
+            <key type="filename">../images/source/icons/misc/config.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -224,6 +225,7 @@
             <filename>../images/source/icons/buttons/round-button-red.png</filename>
             <filename>../images/source/icons/misc/arrow.png</filename>
             <filename>../images/source/icons/misc/coin.png</filename>
+            <filename>../images/source/icons/misc/config.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>
