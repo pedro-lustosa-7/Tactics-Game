@@ -16,10 +16,10 @@ export const DeckViewingScreen = function ( config = {} ) {
   /// Eventos
 
   //// Para configurar entrada da tela
-  m.events.screenChangeEnd.enter.add( this, setupScreenEntering );
+  m.events.screenChangeEnd.enter.add( this, DeckViewingScreen.setupScreenEntering );
 
   //// Para configurar saída da tela
-  m.events.screenChangeStart.leave.add( this, setupScreenLeaving );
+  m.events.screenChangeStart.leave.add( this, DeckViewingScreen.setupScreenLeaving );
 }
 
 /// Propriedades do construtor
@@ -197,10 +197,10 @@ defineProperties: {
       // Adiciona à moldura botões de ação
 
       /// Botão de editar
-      if( !decksFrame.content.container.editButton ) buildEditButton( decksFrame, this );
+      if( !decksFrame.content.container.editButton ) DeckViewingScreen.buildEditButton( decksFrame, this );
 
       /// Botão de remover
-      if( !decksFrame.content.container.removeButton ) buildRemoveButton( decksFrame, this );
+      if( !decksFrame.content.container.removeButton ) DeckViewingScreen.buildRemoveButton( decksFrame, this );
     }
 
     /// Edita baralho da fileira alvo
@@ -391,395 +391,411 @@ DeckViewingScreen.prototype = Object.create( m.GameScreen.prototype, {
   constructor: { value: DeckViewingScreen }
 } );
 
-// Funções
+// Métodos não configuráveis de 'DeckViewingScreen'
+Object.defineProperties( DeckViewingScreen, {
+  // Configura entrada da tela
+  setupScreenEntering: {
+    value: function () {
+      // Identificadores
+      var { decksTable, infoContainer, utils } = this;
 
-/// Configura entrada da tela
-function setupScreenEntering() {
-  // Identificadores
-  var { decksTable, infoContainer, utils } = this;
+      // Configurações do contedor de informações
+      configInfoContainer: {
+        // Identificadores
+        let sections = infoContainer.sections,
+            { cardsFrame, decksFrame } = sections;
 
-  // Configurações do contedor de informações
-  configInfoContainer: {
-    // Identificadores
-    let sections = infoContainer.sections,
-        { cardsFrame, decksFrame } = sections;
+        // Geração das molduras
 
-    // Geração das molduras
+        /// De cartas
+        cardsFrame = infoContainer.addChild( sections.cardsFrame = new m.GameFrame( {
+          name: 'frame-1', type: 'fieldFrame', x: 0
+        } ) );
 
-    /// De cartas
-    cardsFrame = infoContainer.addChild( sections.cardsFrame = new m.GameFrame( {
-      name: 'frame-1', type: 'fieldFrame', x: 0
-    } ) );
+        /// De baralhos
+        decksFrame = infoContainer.addChild( sections.decksFrame = new m.GameFrame( {
+          name: 'frame-2', type: 'deckFrame', x: cardsFrame.x + cardsFrame.width, borders: 'top-bottom-right'
+        } ) );
 
-    /// De baralhos
-    decksFrame = infoContainer.addChild( sections.decksFrame = new m.GameFrame( {
-      name: 'frame-2', type: 'deckFrame', x: cardsFrame.x + cardsFrame.width, borders: 'top-bottom-right'
-    } ) );
+        // Inseri contedor de informações na tela
+        this.addChild( infoContainer );
 
-    // Inseri contedor de informações na tela
-    this.addChild( infoContainer );
+        // Posiciona contedor de informações
+        infoContainer.position.set( m.app.pixi.screen.width * .5 - infoContainer.width * .5, m.app.pixi.screen.height - infoContainer.height );
+      }
 
-    // Posiciona contedor de informações
-    infoContainer.position.set( m.app.pixi.screen.width * .5 - infoContainer.width * .5, m.app.pixi.screen.height - infoContainer.height );
-  }
+      // Configurações da tabela de baralhos
+      configDecksTable: {
+        // Identificadores
+        let { body: tableBody } = decksTable.sections,
+            { rows: bodyRows } = tableBody;
 
-  // Configurações da tabela de baralhos
-  configDecksTable: {
-    // Identificadores
-    let { body: tableBody } = decksTable.sections,
-        { rows: bodyRows } = tableBody;
+        // Itera por fileiras do corpo da tabela
+        for( let row of bodyRows ) {
+          // Evento para exibir nas molduras conteúdo inicial atinente ao baralho da fileira alvo
+          row.addListener( 'click', tableBody.showRowDeckContent.bind( tableBody, row ) );
+        }
 
-    // Itera por fileiras do corpo da tabela
-    for( let row of bodyRows ) {
-      // Evento para exibir nas molduras conteúdo inicial atinente ao baralho da fileira alvo
-      row.addListener( 'click', tableBody.showRowDeckContent.bind( tableBody, row ) );
+        // Inseri tabela de baralhos na tela
+        this.addChild( decksTable );
+
+        // Posiciona tabela de baralhos
+        decksTable.position.set(
+          m.app.pixi.screen.width * .5 - decksTable.width * .5, ( m.app.pixi.screen.height - this.infoContainer.height ) * .5 - decksTable.height * .5
+        );
+
+        // Adiciona evento de delegação de operações com fileiras do corpo da tabela
+        window.addEventListener( 'keydown', DeckViewingScreen.controlTableBodyRows );
+      }
+
+      // Configurações dos utilitários
+      configUtils: {
+        // Identificadores
+        let { backContainer, orderContainer } = utils,
+            [ backArrow, decrementArrow, incrementArrow ] = [ backContainer.backArrow, orderContainer.decrementArrow, orderContainer.incrementArrow ],
+            marginX = 16;
+
+        // Definição dos textos suspensos
+
+        /// Seta de voltar
+        backArrow.hoverText = 'Voltar à tela de abertura.';
+
+        /// Seta de decremento
+        decrementArrow.hoverText = 'Subir fileira.';
+
+        /// Seta de incremento
+        incrementArrow.hoverText = 'Descer fileira.';
+
+        // Configurações das setas
+        for( let arrow of [ backArrow, decrementArrow, incrementArrow ] ) {
+          // Tamanho
+          arrow.scale.set( .35 );
+
+          // Interatividade
+          arrow.buttonMode = arrow.interactive = true;
+
+          // Evento para exibição dos textos suspensos
+          arrow.addListener( 'mouseover', m.app.showHoverText );
+        }
+
+        // Ajuste da âncora das setas de ordem
+        for( let arrow of [ decrementArrow, incrementArrow ] ) arrow.anchor.set( .5 );
+
+        // Rotação das setas
+
+        /// De decremento
+        decrementArrow.angle = 90;
+
+        /// De incremento
+        incrementArrow.angle = 270;
+
+        // Renderização dos contedores das setas
+        for( let container of [ backContainer, orderContainer ] ) container.draw();
+
+        // Inseri utilitários na tela
+        this.addChild( backContainer, orderContainer );
+
+        // Posicionamentos
+
+        /// Do contedor de voltar
+        backContainer.position.set( decksTable.x - backContainer.width - marginX, decksTable.y + decksTable.height * .5 - backContainer.height * .5 );
+
+        /// Do contedor de ordem
+        orderContainer.position.set( decksTable.x + decksTable.width + marginX, decksTable.y + decksTable.height * .5 - orderContainer.height * .5 );
+
+        // Eventos
+
+        /// Da seta de voltar
+
+        //// Emissão do som de voltar
+        backArrow.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+
+        //// Retorno à tela de abertura
+        backArrow.addListener( 'click', this.exit );
+
+        /// Da seta de decremento
+
+        //// Emissão do som de clique, em função da existência de uma fileira selecionada
+        decrementArrow.addListener(
+          'click', () => m.assets.audios.soundEffects[ decksTable.sections.body.selectedRow ? 'click-next' : 'click-deny' ].play()
+        );
+
+        //// Decrementa ordem da fileira
+        decrementArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( -1 ) );
+
+        /// Da seta de incremento
+
+        //// Emissão do som de clique, em função da existência de uma fileira selecionada
+        incrementArrow.addListener(
+          'click', () => m.assets.audios.soundEffects[ decksTable.sections.body.selectedRow ? 'click-previous' : 'click-deny' ].play()
+        );
+
+        //// Incrementa ordem da fileira
+        incrementArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( 1 ) );
+      }
+
+      // Eventos
+
+      /// Adiciona evento de mudança do componente visível do conteúdo em molduras
+      window.addEventListener( 'keydown', DeckViewingScreen.changeFrameContentComponent );
+
+      /// Adiciona evento de alternamento da exibição das seções de cartas
+      window.addEventListener( 'keydown', DeckViewingScreen.toggleCardSections );
+
+      /// Adiciona evento para mostrar atalhos da tela
+      window.addEventListener( 'keydown', this.showScreenShortcuts );
+
+      /// Adiciona evento para sair da tela
+      window.addEventListener( 'keydown', this.exit );
+
+      // Variáveis globais, para depuração
+      if( m.app.isInDevelopment ) [ window.decksTable, window.infoContainer, window.utils ] = [ decksTable, infoContainer, utils ];
     }
+  },
+  // Configura saída da tela
+  setupScreenLeaving: {
+    value: function () {
+      // Remove eventos 'keydown'
+      for( let eventHandler of [
+        DeckViewingScreen.controlTableBodyRows, DeckViewingScreen.changeFrameContentComponent, DeckViewingScreen.toggleCardSections,
+        this.showScreenShortcuts, this.exit
+      ] )
+        window.removeEventListener( 'keydown', eventHandler );
 
-    // Inseri tabela de baralhos na tela
-    this.addChild( decksTable );
+      // Remove variáveis globais, se em ambiente de desenvolvimento
+      if( m.app.isInDevelopment )
+        for( let key of [ 'decksTable', 'infoContainer', 'utils' ] ) window[ key ] = null;
+    }
+  },
+  // Monta botão de edição do baralho selecionado
+  buildEditButton: {
+    value: function ( targetFrame, targetTableBody ) {
+      // Identificadores
+      var frameContainer = targetFrame.content.container,
+          editButton = frameContainer.editButton = frameContainer.addChild( new PIXI.Graphics() ),
+          buttonsData = m.data.sizes.buttons;
 
-    // Posiciona tabela de baralhos
-    decksTable.position.set(
-      m.app.pixi.screen.width * .5 - decksTable.width * .5, ( m.app.pixi.screen.height - this.infoContainer.height ) * .5 - decksTable.height * .5
-    );
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetFrame.content.type == 'deck' );
 
-    // Adiciona evento de delegação de operações com fileiras do corpo da tabela
-    window.addEventListener( 'keydown', controlTableBodyRows );
-  }
+      // Geração do texto
+      editButton.bitmap = editButton.addChild( new PIXI.BitmapText(
+        'Editar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+      ) );
 
-  // Configurações dos utilitários
-  configUtils: {
-    // Identificadores
-    let { backContainer, orderContainer } = utils,
-        [ backArrow, decrementArrow, incrementArrow ] = [ backContainer.backArrow, orderContainer.decrementArrow, orderContainer.incrementArrow ],
-        marginX = 16;
+      // Renderização do botão
 
-    // Definição dos textos suspensos
+      /// Preenchimento
+      editButton.beginFill( m.data.colors.darkGreen );
 
-    /// Seta de voltar
-    backArrow.hoverText = 'Voltar à tela de abertura.';
+      /// Confecção
+      editButton.drawRoundedRect( 0, 0, editButton.width + buttonsData.paddingX, editButton.height + buttonsData.paddingY, buttonsData.roundedCorners );
 
-    /// Seta de decremento
-    decrementArrow.hoverText = 'Subir fileira.';
+      /// Finalização
+      editButton.endFill();
 
-    /// Seta de incremento
-    incrementArrow.hoverText = 'Descer fileira.';
+      // Posicionamento do texto
+      editButton.bitmap.position.set( editButton.width * .5 - editButton.bitmap.width * .5, editButton.height * .5 - editButton.bitmap.height * .5 );
 
-    // Configurações das setas
-    for( let arrow of [ backArrow, decrementArrow, incrementArrow ] ) {
-      // Tamanho
-      arrow.scale.set( .35 );
+      // Posicionamento do botão
+      editButton.position.set( targetFrame.width * .015, targetFrame.height - editButton.height - 9 );
 
       // Interatividade
-      arrow.buttonMode = arrow.interactive = true;
+      editButton.buttonMode = editButton.interactive = true;
 
-      // Evento para exibição dos textos suspensos
-      arrow.addListener( 'mouseover', m.app.showHoverText );
+      // Eventos
+
+      /// Emissão do som de edição
+      editButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+      /// Mudança da tela para a de edição do baralho da moldura alvo
+      editButton.addListener( 'click', () => targetTableBody.editRowDeck() );
+
+      // Retorna botão
+      return editButton;
     }
+  },
+  // Monta botão de remoção do baralho selecionado
+  buildRemoveButton: {
+    value: function ( targetFrame, targetTableBody ) {
+      // Identificadores
+      var frameContainer = targetFrame.content.container,
+          removeButton = frameContainer.removeButton = frameContainer.addChild( new PIXI.Graphics() ),
+          buttonsData = m.data.sizes.buttons;
 
-    // Ajuste da âncora das setas de ordem
-    for( let arrow of [ decrementArrow, incrementArrow ] ) arrow.anchor.set( .5 );
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetFrame.content.type == 'deck' );
 
-    // Rotação das setas
+      // Geração do texto
+      removeButton.bitmap = removeButton.addChild( new PIXI.BitmapText(
+        'Remover', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+      ) );
 
-    /// De decremento
-    decrementArrow.angle = 90;
+      // Renderização do botão
 
-    /// De incremento
-    incrementArrow.angle = 270;
+      /// Preenchimento
+      removeButton.beginFill( m.data.colors.darkRed );
 
-    // Renderização dos contedores das setas
-    for( let container of [ backContainer, orderContainer ] ) container.draw();
+      /// Confecção
+      removeButton.drawRoundedRect( 0, 0, removeButton.width + buttonsData.paddingX, removeButton.height + buttonsData.paddingY, buttonsData.roundedCorners );
 
-    // Inseri utilitários na tela
-    this.addChild( backContainer, orderContainer );
+      /// Finalização
+      removeButton.endFill();
 
-    // Posicionamentos
+      // Posicionamento do texto
+      removeButton.bitmap.position.set( removeButton.width * .5 - removeButton.bitmap.width * .5, removeButton.height * .5 - removeButton.bitmap.height * .5 );
 
-    /// Do contedor de voltar
-    backContainer.position.set( decksTable.x - backContainer.width - marginX, decksTable.y + decksTable.height * .5 - backContainer.height * .5 );
+      // Posicionamento do botão
+      removeButton.position.set( targetFrame.width - removeButton.width - targetFrame.width * .015, targetFrame.height - removeButton.height - 9 );
 
-    /// Do contedor de ordem
-    orderContainer.position.set( decksTable.x + decksTable.width + marginX, decksTable.y + decksTable.height * .5 - orderContainer.height * .5 );
+      // Interatividade
+      removeButton.buttonMode = removeButton.interactive = true;
 
-    // Eventos
+      // Eventos
 
-    /// Da seta de voltar
+      /// Emissão do som de remoção
+      removeButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
 
-    //// Emissão do som de voltar
-    backArrow.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
-
-    //// Retorno à tela de abertura
-    backArrow.addListener( 'click', this.exit );
-
-    /// Da seta de decremento
-
-    //// Emissão do som de clique, em função da existência de uma fileira selecionada
-    decrementArrow.addListener( 'click', () => m.assets.audios.soundEffects[ decksTable.sections.body.selectedRow ? 'click-next' : 'click-deny' ].play() );
-
-    //// Decrementa ordem da fileira
-    decrementArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( -1 ) );
-
-    /// Da seta de incremento
-
-    //// Emissão do som de clique, em função da existência de uma fileira selecionada
-    incrementArrow.addListener( 'click', () => m.assets.audios.soundEffects[ decksTable.sections.body.selectedRow ? 'click-previous' : 'click-deny' ].play() );
-
-    //// Incrementa ordem da fileira
-    incrementArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( 1 ) );
-  }
-
-  // Eventos
-
-  /// Adiciona evento de mudança do componente visível do conteúdo em molduras
-  window.addEventListener( 'keydown', changeFrameContentComponent );
-
-  /// Adiciona evento de alternamento da exibição das seções de cartas
-  window.addEventListener( 'keydown', toggleCardSections );
-
-  /// Adiciona evento para mostrar atalhos da tela
-  window.addEventListener( 'keydown', this.showScreenShortcuts );
-
-  /// Adiciona evento para sair da tela
-  window.addEventListener( 'keydown', this.exit );
-
-  // Variáveis globais, para depuração
-  if( m.app.isInDevelopment ) [ window.decksTable, window.infoContainer, window.utils ] = [ decksTable, infoContainer, utils ];
-}
-
-/// Configura saída da tela
-function setupScreenLeaving() {
-  // Remove eventos 'keydown'
-  for( let eventHandler of [ controlTableBodyRows, changeFrameContentComponent, toggleCardSections, this.showScreenShortcuts, this.exit ] )
-    window.removeEventListener( 'keydown', eventHandler );
-
-  // Remove variáveis globais, se em ambiente de desenvolvimento
-  if( m.app.isInDevelopment )
-    for( let key of [ 'decksTable', 'infoContainer', 'utils' ] ) window[ key ] = null;
-}
-
-/// Monta botão de edição do baralho selecionado
-function buildEditButton( targetFrame, targetTableBody ) {
-  // Identificadores
-  var frameContainer = targetFrame.content.container,
-      editButton = frameContainer.editButton = frameContainer.addChild( new PIXI.Graphics() ),
-      buttonsData = m.data.sizes.buttons;
-
-  // Validação
-  if( m.app.isInDevelopment ) m.oAssert( targetFrame.content.type == 'deck' );
-
-  // Geração do texto
-  editButton.bitmap = editButton.addChild( new PIXI.BitmapText(
-    'Editar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
-  ) );
-
-  // Renderização do botão
-
-  /// Preenchimento
-  editButton.beginFill( m.data.colors.darkGreen );
-
-  /// Confecção
-  editButton.drawRoundedRect( 0, 0, editButton.width + buttonsData.paddingX, editButton.height + buttonsData.paddingY, buttonsData.roundedCorners );
-
-  /// Finalização
-  editButton.endFill();
-
-  // Posicionamento do texto
-  editButton.bitmap.position.set( editButton.width * .5 - editButton.bitmap.width * .5, editButton.height * .5 - editButton.bitmap.height * .5 );
-
-  // Posicionamento do botão
-  editButton.position.set( targetFrame.width * .015, targetFrame.height - editButton.height - 9 );
-
-  // Interatividade
-  editButton.buttonMode = editButton.interactive = true;
-
-  // Eventos
-
-  /// Emissão do som de edição
-  editButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
-
-  /// Mudança da tela para a de edição do baralho da moldura alvo
-  editButton.addListener( 'click', () => targetTableBody.editRowDeck() );
-
-  // Retorna botão
-  return editButton;
-}
-
-/// Monta botão de remoção do baralho selecionado
-function buildRemoveButton( targetFrame, targetTableBody ) {
-  // Identificadores
-  var frameContainer = targetFrame.content.container,
-      removeButton = frameContainer.removeButton = frameContainer.addChild( new PIXI.Graphics() ),
-      buttonsData = m.data.sizes.buttons;
-
-  // Validação
-  if( m.app.isInDevelopment ) m.oAssert( targetFrame.content.type == 'deck' );
-
-  // Geração do texto
-  removeButton.bitmap = removeButton.addChild( new PIXI.BitmapText(
-    'Remover', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
-  ) );
-
-  // Renderização do botão
-
-  /// Preenchimento
-  removeButton.beginFill( m.data.colors.darkRed );
-
-  /// Confecção
-  removeButton.drawRoundedRect( 0, 0, removeButton.width + buttonsData.paddingX, removeButton.height + buttonsData.paddingY, buttonsData.roundedCorners );
-
-  /// Finalização
-  removeButton.endFill();
-
-  // Posicionamento do texto
-  removeButton.bitmap.position.set( removeButton.width * .5 - removeButton.bitmap.width * .5, removeButton.height * .5 - removeButton.bitmap.height * .5 );
-
-  // Posicionamento do botão
-  removeButton.position.set( targetFrame.width - removeButton.width - targetFrame.width * .015, targetFrame.height - removeButton.height - 9 );
-
-  // Interatividade
-  removeButton.buttonMode = removeButton.interactive = true;
-
-  // Eventos
-
-  /// Emissão do som de remoção
-  removeButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
-
-  /// Inserção da modal de confirmação sobre operação de remoção do baralho
-  removeButton.addListener( 'click', () => new m.ConfirmationModal( {
-    text: `Realmente desejas remover de teus baralhos montados esse baralho?`,
-    acceptAction: () => targetTableBody.removeRowDeck(),
-    removeAfterAction: true
-  } ).insert() );
-
-  // Retorna botão
-  return removeButton;
-}
-
-/// Delega operações com fileiras do corpo da tabela
-function controlTableBodyRows( event ) {
-  // Identificadores
-  var { body: tableBody } = m.GameScreen.current.decksTable.sections,
-      { selectedRow } = tableBody,
-      selectedRowIndex = tableBody.rows.indexOf( selectedRow );
-
-  // Apenas executa operações caso haja fileiras na tabela
-  if( !tableBody.rows.length ) return;
-
-  // Para teclas outras que 'Home' e 'End', apenas executa operações caso haja uma fileira selecionada
-  if( !selectedRow && ![ 'Home', 'End' ].includes( event.code ) ) return;
-
-  // Delega operação em função de tecla pressionada
-  switch( event.code ) {
-    case 'Home':
-      // Caso tecla 'ctrl' esteja pressionada e haja uma fileira selecionada, move-a para a primeira posição
-      if( event.ctrlKey && selectedRow ) return tableBody.changeRowOrder( -selectedRowIndex );
-
-      // Altera fileira selecionada para a primeira da tabela
-      tableBody.changeSelectedRow( tableBody.rows[ 0 ] );
-
-      // Mostra conteúdo do baralho de fileira selecionada
-      return tableBody.showRowDeckContent();
-    case 'End':
-      // Caso tecla 'ctrl' esteja pressionada e haja uma fileira selecionada, move-a para a última posição
-      if( event.ctrlKey && selectedRow ) return tableBody.changeRowOrder( tableBody.rows.length - 1 - selectedRowIndex );
-
-      // Altera fileira selecionada para a última da tabela
-      tableBody.changeSelectedRow( tableBody.rows[ tableBody.rows.length - 1 ] );
-
-      // Mostra conteúdo do baralho de fileira selecionada
-      return tableBody.showRowDeckContent();
-    case 'ArrowUp':
-      // Caso fileira selecionada seja a primeira, não executa operação
-      if( selectedRowIndex == 0 ) return;
-
-      // Caso tecla 'ctrl' esteja pressionada, move para cima fileira selecionada
-      if( event.ctrlKey ) return tableBody.changeRowOrder( -1 );
-
-      // Altera fileira selecionada para a anterior à atual
-      tableBody.changeSelectedRow( tableBody.rows[ selectedRowIndex - 1 ] );
-
-      // Mostra conteúdo do baralho de fileira selecionada
-      return tableBody.showRowDeckContent();
-    case 'ArrowDown':
-      // Caso fileira selecionada seja a última, não executa operação
-      if( selectedRowIndex == tableBody.rows.length - 1 ) return;
-
-      // Caso tecla 'ctrl' esteja pressionada, move para baixo fileira selecionada
-      if( event.ctrlKey ) return tableBody.changeRowOrder( 1 );
-
-      // Altera fileira selecionada para a posterior à atual
-      tableBody.changeSelectedRow( tableBody.rows[ selectedRowIndex + 1 ] );
-
-      // Mostra conteúdo do baralho de fileira selecionada
-      return tableBody.showRowDeckContent();
-    case 'Enter':
-      // Edita baralho de fileira selecionada
-      return tableBody.editRowDeck();
-    case 'Delete':
-      // Remove baralho de fileira selecionada
-      return new m.ConfirmationModal( {
+      /// Inserção da modal de confirmação sobre operação de remoção do baralho
+      removeButton.addListener( 'click', () => new m.ConfirmationModal( {
         text: `Realmente desejas remover de teus baralhos montados esse baralho?`,
-        acceptAction: () => tableBody.removeRowDeck(),
+        acceptAction: () => targetTableBody.removeRowDeck(),
         removeAfterAction: true
-      } ).insert();
+      } ).insert() );
+
+      // Retorna botão
+      return removeButton;
+    }
+  },
+  // Delega operações com fileiras do corpo da tabela
+  controlTableBodyRows: {
+    value: function ( event ) {
+      // Identificadores
+      var { body: tableBody } = m.GameScreen.current.decksTable.sections,
+          { selectedRow } = tableBody,
+          selectedRowIndex = tableBody.rows.indexOf( selectedRow );
+
+      // Apenas executa operações caso haja fileiras na tabela
+      if( !tableBody.rows.length ) return;
+
+      // Para teclas outras que 'Home' e 'End', apenas executa operações caso haja uma fileira selecionada
+      if( !selectedRow && ![ 'Home', 'End' ].includes( event.code ) ) return;
+
+      // Delega operação em função de tecla pressionada
+      switch( event.code ) {
+        case 'Home':
+          // Caso tecla 'ctrl' esteja pressionada e haja uma fileira selecionada, move-a para a primeira posição
+          if( event.ctrlKey && selectedRow ) return tableBody.changeRowOrder( -selectedRowIndex );
+
+          // Altera fileira selecionada para a primeira da tabela
+          tableBody.changeSelectedRow( tableBody.rows[ 0 ] );
+
+          // Mostra conteúdo do baralho de fileira selecionada
+          return tableBody.showRowDeckContent();
+        case 'End':
+          // Caso tecla 'ctrl' esteja pressionada e haja uma fileira selecionada, move-a para a última posição
+          if( event.ctrlKey && selectedRow ) return tableBody.changeRowOrder( tableBody.rows.length - 1 - selectedRowIndex );
+
+          // Altera fileira selecionada para a última da tabela
+          tableBody.changeSelectedRow( tableBody.rows[ tableBody.rows.length - 1 ] );
+
+          // Mostra conteúdo do baralho de fileira selecionada
+          return tableBody.showRowDeckContent();
+        case 'ArrowUp':
+          // Caso fileira selecionada seja a primeira, não executa operação
+          if( selectedRowIndex == 0 ) return;
+
+          // Caso tecla 'ctrl' esteja pressionada, move para cima fileira selecionada
+          if( event.ctrlKey ) return tableBody.changeRowOrder( -1 );
+
+          // Altera fileira selecionada para a anterior à atual
+          tableBody.changeSelectedRow( tableBody.rows[ selectedRowIndex - 1 ] );
+
+          // Mostra conteúdo do baralho de fileira selecionada
+          return tableBody.showRowDeckContent();
+        case 'ArrowDown':
+          // Caso fileira selecionada seja a última, não executa operação
+          if( selectedRowIndex == tableBody.rows.length - 1 ) return;
+
+          // Caso tecla 'ctrl' esteja pressionada, move para baixo fileira selecionada
+          if( event.ctrlKey ) return tableBody.changeRowOrder( 1 );
+
+          // Altera fileira selecionada para a posterior à atual
+          tableBody.changeSelectedRow( tableBody.rows[ selectedRowIndex + 1 ] );
+
+          // Mostra conteúdo do baralho de fileira selecionada
+          return tableBody.showRowDeckContent();
+        case 'Enter':
+          // Edita baralho de fileira selecionada
+          return tableBody.editRowDeck();
+        case 'Delete':
+          // Remove baralho de fileira selecionada
+          return new m.ConfirmationModal( {
+            text: `Realmente desejas remover de teus baralhos montados esse baralho?`,
+            acceptAction: () => tableBody.removeRowDeck(),
+            removeAfterAction: true
+          } ).insert();
+      }
+    }
+  },
+  // Altera componente visível do conteúdo em molduras
+  changeFrameContentComponent: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( ![ 'Digit1', 'Digit2' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
+
+      // Captura conteúdo da moldura alvo
+      var targetFrameContent = ( function () {
+        switch( event.code ) {
+          case 'Digit1':
+            return m.GameScreen.current.infoContainer.sections.cardsFrame.content;
+          case 'Digit2':
+            return m.GameScreen.current.infoContainer.sections.decksFrame.content;
+        }
+      } )();
+
+      // Identifica conteúdo alvo
+      var targetComponent = ( function () {
+        switch( targetFrameContent?.type ) {
+          case 'card':
+            return event.shiftKey && event.ctrlKey ? targetFrameContent.container.info.cardCommand :
+                   event.shiftKey                  ? targetFrameContent.container.info.cardEffects :
+                   event.ctrlKey                   ? targetFrameContent.container.info.cardStats : null;
+          case 'deck':
+            return event.shiftKey ? targetFrameContent.container.components.validation :
+                   event.ctrlKey  ? targetFrameContent.container.components.sideDeck : null;
+          default:
+            return null;
+        }
+      } )();
+
+      // Alteração do componente visível na moldura
+      if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
+  // Alterna exibição das seções de cartas
+  toggleCardSections: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.code != 'Digit9' || !event.shiftKey ) return;
+
+      // Atualiza exibição das seções de cartas no escopo de molduras
+      m.Card.sectionsVisibility.frame = !m.Card.sectionsVisibility.frame;
+
+      // Reflete atualização para carta na moldura de cartas
+      m.GameScreen.current.infoContainer.sections.cardsFrame.content.container?.body.updateSectionsVisibility( 'frame' );
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
   }
-}
-
-/// Altera componente visível do conteúdo em molduras
-function changeFrameContentComponent( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( ![ 'Digit1', 'Digit2' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
-
-  // Captura conteúdo da moldura alvo
-  var targetFrameContent = ( function () {
-    switch( event.code ) {
-      case 'Digit1':
-        return m.GameScreen.current.infoContainer.sections.cardsFrame.content;
-      case 'Digit2':
-        return m.GameScreen.current.infoContainer.sections.decksFrame.content;
-    }
-  } )();
-
-  // Identifica conteúdo alvo
-  var targetComponent = ( function () {
-    switch( targetFrameContent?.type ) {
-      case 'card':
-        return event.shiftKey && event.ctrlKey ? targetFrameContent.container.info.cardCommand :
-               event.shiftKey                  ? targetFrameContent.container.info.cardEffects :
-               event.ctrlKey                   ? targetFrameContent.container.info.cardStats : null;
-      case 'deck':
-        return event.shiftKey ? targetFrameContent.container.components.validation :
-               event.ctrlKey  ? targetFrameContent.container.components.sideDeck : null;
-      default:
-        return null;
-    }
-  } )();
-
-  // Alteração do componente visível na moldura
-  if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Alterna exibição das seções de cartas
-function toggleCardSections( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit9' || !event.shiftKey ) return;
-
-  // Atualiza exibição das seções de cartas no escopo de molduras
-  m.Card.sectionsVisibility.frame = !m.Card.sectionsVisibility.frame;
-
-  // Reflete atualização para carta na moldura de cartas
-  m.GameScreen.current.infoContainer.sections.cardsFrame.content.container?.body.updateSectionsVisibility( 'frame' );
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
+} );

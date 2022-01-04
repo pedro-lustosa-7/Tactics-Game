@@ -16,7 +16,7 @@ export const LoadingScreen = function ( config = {} ) {
   /// Eventos
 
   //// Para configurar entrada da tela
-  m.events.screenChangeEnd.enter.add( this, setupScreenEntering );
+  m.events.screenChangeEnd.enter.add( this, LoadingScreen.setupScreenEntering );
 }
 
 /// Propriedades do construtor
@@ -73,77 +73,80 @@ LoadingScreen.prototype = Object.create( m.GameScreen.prototype, {
   constructor: { value: LoadingScreen }
 } );
 
-// Funções
+// Métodos não configuráveis de 'LoadingScreen'
+Object.defineProperties( LoadingScreen, {
+  // Configura entrada da tela
+  setupScreenEntering: {
+    value: function () {
+      // Identificadores
+      var { loader, loadingTextContainer, loadingText, loadingProgress, startText } = this;
 
-/// Configura entrada da tela
-function setupScreenEntering() {
-  // Identificadores
-  var { loader, loadingTextContainer, loadingText, loadingProgress, startText } = this;
+      // Inserção de elementos
 
-  // Inserção de elementos
+      /// Contedor do texto de carregamento
+      loadingTextContainer.addChild( loadingText, loadingProgress, startText );
 
-  /// Contedor do texto de carregamento
-  loadingTextContainer.addChild( loadingText, loadingProgress, startText );
+      /// Tela de carregamento
+      this.addChild( loadingTextContainer );
 
-  /// Tela de carregamento
-  this.addChild( loadingTextContainer );
+      // Transparência do texto de iniciar
+      startText.alpha = .25;
 
-  // Transparência do texto de iniciar
-  startText.alpha = .25;
+      // Posicionamento dos componentes
 
-  // Posicionamento dos componentes
+      /// Indicador de progressão
+      loadingProgress.x = loadingText.width + 15;
 
-  /// Indicador de progressão
-  loadingProgress.x = loadingText.width + 15;
+      /// Texto de iniciar
+      startText.position.set( loadingTextContainer.width * .5 - startText.width * .5, loadingProgress.height + 15 );
 
-  /// Texto de iniciar
-  startText.position.set( loadingTextContainer.width * .5 - startText.width * .5, loadingProgress.height + 15 );
+      /// Contedor dos textos
+      loadingTextContainer.position.set(
+        m.app.pixi.screen.width * .5 - loadingTextContainer.width * .5, m.app.pixi.screen.height * .5 - loadingTextContainer.height * .5
+      );
 
-  /// Contedor dos textos
-  loadingTextContainer.position.set(
-    m.app.pixi.screen.width * .5 - loadingTextContainer.width * .5, m.app.pixi.screen.height * .5 - loadingTextContainer.height * .5
-  );
+      // Eventos
 
-  // Eventos
+      /// Para mudança de tela
+      startText.addListener( 'click', function() {
+        // Emissão do som de avançar
+        m.assets.audios.soundEffects[ 'click-next' ].play();
 
-  /// Para mudança de tela
-  startText.addListener( 'click', function() {
-    // Emissão do som de avançar
-    m.assets.audios.soundEffects[ 'click-next' ].play();
+        // Mudança da tela
+        m.GameScreen.change( new m.OpeningScreen() );
+      } );
 
-    // Mudança da tela
-    m.GameScreen.change( new m.OpeningScreen() );
-  } );
+      /// Para atualizar indicador de progressão do carregamento
+      loader.onProgress.add( ( loader ) => loadingProgress.text = loader.progress + '%' );
 
-  /// Para atualizar indicador de progressão do carregamento
-  loader.onProgress.add( ( loader ) => loadingProgress.text = loader.progress + '%' );
+      // Definição de ativos a serem carregados
 
-  // Definição de ativos a serem carregados
+      /// Áudio
+      for( let audioType of [ 'soundTracks', 'soundEffects' ] ) {
+        // Define pré-carregamento dos áudios
+        for( let audio in m.assets.audios[ audioType ] ) m.assets.audios[ audioType ][ audio ].preload = 'auto';
+      }
 
-  /// Áudio
-  for( let audioType of [ 'soundTracks', 'soundEffects' ] ) {
-    // Define pré-carregamento dos áudios
-    for( let audio in m.assets.audios[ audioType ] ) m.assets.audios[ audioType ][ audio ].preload = 'auto';
+      /// Texturas
+      loader.add( [ ...m.assets.textureAtlases ] );
+
+      /// Fontes
+      for( let size in m.assets.fonts.sourceSansPro ) loader.add( m.assets.fonts.sourceSansPro[ size ].file );
+
+      // Realização do carregamento de ativos
+      loader.load( function () {
+        // Inicia usuário do jogo
+        m.GameUser.current = new m.GameUser();
+
+        // Caso ambiente seja o de desenvolvimento, salva usuário do jogo em um identificador global
+        if( m.app.isInDevelopment ) window.gameUser = m.GameUser.current;
+
+        // Atualiza transparência do texto de iniciar
+        startText.alpha = 1;
+
+        // Permite que texto de iniciar execute evento de mudança de tela
+        startText.buttonMode = startText.interactive = true;
+      } );
+    }
   }
-
-  /// Texturas
-  loader.add( [ ...m.assets.textureAtlases ] );
-
-  /// Fontes
-  for( let size in m.assets.fonts.sourceSansPro ) loader.add( m.assets.fonts.sourceSansPro[ size ].file );
-
-  // Realização do carregamento de ativos
-  loader.load( function () {
-    // Inicia usuário do jogo
-    m.GameUser.current = new m.GameUser();
-
-    // Caso ambiente seja o de desenvolvimento, salva usuário do jogo em um identificador global
-    if( m.app.isInDevelopment ) window.gameUser = m.GameUser.current;
-
-    // Atualiza transparência do texto de iniciar
-    startText.alpha = 1;
-
-    // Permite que texto de iniciar execute evento de mudança de tela
-    startText.buttonMode = startText.interactive = true;
-  } );
-}
+} );

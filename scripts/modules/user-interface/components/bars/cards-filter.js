@@ -75,20 +75,20 @@ export const CardsFilter = function ( config = {} ) {
       case 'command':
       case 'creature':
         // Filtros de raça
-        filterBody.sections.race = filterBody.addChild( buildFiltersSet.call( this, {
+        filterBody.sections.race = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: m.Humanoid.raceNames,
           iconsKey: 'races',
           hoverTextMethod: 'getRace'
         } ) );
         // Filtros de atuações
-        filterBody.sections.roleType = filterBody.addChild( buildFiltersSet.call( this, {
+        filterBody.sections.roleType = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'melee', 'ranged', 'magical' ],
           iconsKey: 'roleTypes',
           hoverTextMethod: 'getRoleType',
           hoverTextConfig: { plural: true, person: true }
         } ) );
         // Filtros de experiência
-        filterBody.sections.experienceLevel = filterBody.addChild( buildFiltersSet.call( this, {
+        filterBody.sections.experienceLevel = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ '1', '2', '3', '4' ],
           iconsKey: 'experienceLevels',
           hoverTextMethod: 'getExperienceLevel',
@@ -97,19 +97,19 @@ export const CardsFilter = function ( config = {} ) {
         break;
       case 'equipment':
         // Filtros de equipagem
-        filterBody.sections.equipage = filterBody.addChild( buildFiltersSet.call( this, {
+        filterBody.sections.equipage = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'weapon', 'garment', 'implement' ],
           iconsKey: 'equipages',
           hoverTextMethod: 'getEquipage'
         } ) );
         // Filtros de tamanho
-        filterBody.sections.size = filterBody.addChild( buildFiltersSet.call( this, {
+        filterBody.sections.size = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'null', 'small', 'medium', 'large' ],
           iconsKey: 'sizes',
           hoverTextMethod: 'getSize'
         } ) );
         // Filtros de categoria
-        filterBody.sections.grade = filterBody.addChild( buildFiltersSet.call( this, {
+        filterBody.sections.grade = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'normal', 'masterpiece', 'magical', 'artifact' ],
           iconsKey: 'equipmentsGrade',
           hoverTextMethod: 'getEquipmentGrade',
@@ -118,19 +118,19 @@ export const CardsFilter = function ( config = {} ) {
         break;
       case 'magic':
         // Filtros de senda
-        filterBody.sections.path = filterBody.addChild( buildFiltersSet.call( this, {
+        filterBody.sections.path = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ],
           iconsKey: 'paths',
           hoverTextMethod: 'getPath'
         } ) );
         // Filtros de polaridade
-        filterBody.sections.polarity = filterBody.addChild( buildFiltersSet.call( this, {
+        filterBody.sections.polarity = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'negative', 'apolar', 'positive' ],
           iconsKey: 'polarities',
           hoverTextMethod: 'getPolarity'
         } ) );
         // Filtros de duração
-        filterBody.sections.duration = filterBody.addChild( buildFiltersSet.call( this, {
+        filterBody.sections.duration = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'immediate', 'sustained', 'persistent', 'permanent' ],
           iconsKey: 'durations',
           hoverTextMethod: 'getDuration',
@@ -365,132 +365,137 @@ CardsFilter.prototype = Object.create( PIXI.Container.prototype, {
   constructor: { value: CardsFilter }
 } );
 
-// Funções
+// Métodos não configuráveis de 'CardsFilter'
+Object.defineProperties( CardsFilter, {
+  // Monta conjunto de filtros
+  buildFiltersSet: {
+    value: function ( config ) {
+      // Identificadores
+      var { components, iconsKey, hoverTextMethod, hoverTextConfig } = config,
+          filtersContainer = new PIXI.Container(),
+          filtersArray = filtersContainer.filtersArray = [],
+          filters = components.map( component => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconsKey ][ component ] ] ) ),
+          [ filterMarginX, separatorMarginX ] = [ 12, 24 ],
+          previousFiltersSet = this.sections.body.children[ this.sections.body.children.length - 1 ];
 
-/// Monta conjunto de filtros
-function buildFiltersSet( config ) {
-  // Identificadores
-  var { components, iconsKey, hoverTextMethod, hoverTextConfig } = config,
-      filtersContainer = new PIXI.Container(),
-      filtersArray = filtersContainer.filtersArray = [],
-      filters = components.map( component => new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconsKey ][ component ] ] ) ),
-      [ filterMarginX, separatorMarginX ] = [ 12, 24 ],
-      previousFiltersSet = this.sections.body.children[ this.sections.body.children.length - 1 ];
+      // Itera por componentes
+      for( let i = 0; i < components.length; i++ ) {
+        // Identificadores
+        let [ component, filter, previousFilter ] = [ components[ i ], filters[ i ], filters[ i - 1 ] ];
 
-  // Itera por componentes
-  for( let i = 0; i < components.length; i++ ) {
-    // Identificadores
-    let [ component, filter, previousFilter ] = [ components[ i ], filters[ i ], filters[ i - 1 ] ];
+        // Adiciona filtro a seu contedor
+        filtersContainer.addChild( filter );
 
-    // Adiciona filtro a seu contedor
-    filtersContainer.addChild( filter );
+        // Redimensiona filtro
+        filter.scale.set( .3 );
 
-    // Redimensiona filtro
-    filter.scale.set( .3 );
+        // Posiciona filtro
+        filter.position.set(
+          previousFilter ? previousFilter.x + previousFilter.width + filterMarginX : 0,
+          this.defaultHeight * .5 - filter.height * .5
+        );
 
-    // Posiciona filtro
-    filter.position.set(
-      previousFilter ? previousFilter.x + previousFilter.width + filterMarginX : 0,
-      this.defaultHeight * .5 - filter.height * .5
-    );
+        // Nomeia filtro
+        filter.name = component;
 
-    // Nomeia filtro
-    filter.name = component;
+        // Indica se filtro está bloqueado
+        filter.isBlocked = false;
 
-    // Indica se filtro está bloqueado
-    filter.isBlocked = false;
+        // Indica se filtro está ativo
+        filter.isActive = false;
 
-    // Indica se filtro está ativo
-    filter.isActive = false;
+        // Cartas afetadas pelo filtro
+        filter.targetCards = [];
 
-    // Cartas afetadas pelo filtro
-    filter.targetCards = [];
+        // Adiciona texto suspenso ao filtro
+        filter.hoverText = m.displayTexts[ hoverTextMethod ]( component, hoverTextConfig ?? { plural: true } );
 
-    // Adiciona texto suspenso ao filtro
-    filter.hoverText = m.displayTexts[ hoverTextMethod ]( component, hoverTextConfig ?? { plural: true } );
+        // Nomeia texto suspenso
+        filter.hoverTextName = `cards-filter-hover-text`;
 
-    // Nomeia texto suspenso
-    filter.hoverTextName = `cards-filter-hover-text`;
+        // Confere interatividade ao filtro
+        filter.buttonMode = filter.interactive = true;
 
-    // Confere interatividade ao filtro
-    filter.buttonMode = filter.interactive = true;
+        // Inicia arranjo de filtros do filtro
+        filter.filters = [];
 
-    // Inicia arranjo de filtros do filtro
-    filter.filters = [];
+        // Adiciona filtro ao arranjo de filtros de sua seção
+        filtersArray.push( filter );
 
-    // Adiciona filtro ao arranjo de filtros de sua seção
-    filtersArray.push( filter );
+        // Eventos
 
-    // Eventos
+        /// Para alternar atividade do filtro
+        filter.addListener( 'click', this.sections.body.toggleFilter.bind( this.sections.body, filter ) );
 
-    /// Para alternar atividade do filtro
-    filter.addListener( 'click', this.sections.body.toggleFilter.bind( this.sections.body, filter ) );
+        /// Para inativar filtro alvo, e ativar todos os outros de sua seção
+        filter.addListener( 'click', this.sections.body.activateUntargetedFilters.bind( this.sections.body, filter ) );
 
-    /// Para inativar filtro alvo, e ativar todos os outros de sua seção
-    filter.addListener( 'click', this.sections.body.activateUntargetedFilters.bind( this.sections.body, filter ) );
+        /// Para emissão de som ao clicar em filtro
+        filter.addListener( 'click', () => CardsFilter.playFilterClickSound( filter ) );
 
-    /// Para emissão de som ao clicar em filtro
-    filter.addListener( 'click', () => playFilterClickSound( filter ) );
+        /// Para exibição de texto suspenso
+        filter.addListener( 'mouseover', m.app.showHoverText );
+      }
 
-    /// Para exibição de texto suspenso
-    filter.addListener( 'mouseover', m.app.showHoverText );
+      // Posiciona horizontalmente contedor
+      filtersContainer.x = previousFiltersSet ? previousFiltersSet.x + previousFiltersSet.width + separatorMarginX : separatorMarginX;
+
+      // Retorna contedor do filtro, ou, caso não seja o último, adiciona a ele separador de conjunto de filtros
+      return config.last ? filtersContainer : CardsFilter.buildSeparator.call( this, filtersContainer );
+    }
+  },
+  // Adiciona separador
+  buildSeparator: {
+    value: function ( filtersContainer ) {
+      // Identificadores
+      var separator = new PIXI.Graphics(),
+          lastFilter = filtersContainer.children[ filtersContainer.children.length - 1 ],
+          marginX = 24;
+
+      // Inserção do separador em seu contedor
+      filtersContainer.addChild( separator );
+
+      // Nomeia separador
+      separator.name = 'separator';
+
+      // Renderiza separador
+
+      /// Confecção
+      separator.beginFill( m.data.colors.black );
+
+      /// Corporificação
+      separator.drawRect( 0, 0, 1, this.defaultHeight );
+
+      /// Encerramento
+      separator.endFill();
+
+      // Diminui opacidade do separador
+      separator.alpha = .25;
+
+      // Posicionamento horizontal do separador
+      separator.position.set(
+        lastFilter.x + lastFilter.width + marginX,
+        this.defaultHeight * .5 - separator.height * .5
+      );
+
+      // Retorna contedor do filtro
+      return filtersContainer;
+    }
+  },
+  // Emite som ao clicar em filtro
+  playFilterClickSound: {
+    value: function ( targetFilter ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetFilter instanceof PIXI.Sprite && 'isActive' in targetFilter );
+
+      // Caso filtro esteja bloqueado, emite som de bloqueio
+      if( targetFilter.isBlocked ) return m.assets.audios.soundEffects[ 'click-deny' ].play();
+
+      // Caso filtro esteja ativo, emite som de ativação
+      if( targetFilter.isActive ) return m.assets.audios.soundEffects[ 'click-next' ].play();
+
+      // Do contrário, emite som de inativação
+      return m.assets.audios.soundEffects[ 'click-previous' ].play();
+    }
   }
-
-  // Posiciona horizontalmente contedor
-  filtersContainer.x = previousFiltersSet ? previousFiltersSet.x + previousFiltersSet.width + separatorMarginX : separatorMarginX;
-
-  // Retorna contedor do filtro, ou, caso não seja o último, adiciona a ele separador de conjunto de filtros
-  return config.last ? filtersContainer : buildSeparator.call( this, filtersContainer );
-}
-
-/// Adiciona separador
-function buildSeparator( filtersContainer ) {
-  // Identificadores
-  var separator = new PIXI.Graphics(),
-      lastFilter = filtersContainer.children[ filtersContainer.children.length - 1 ],
-      marginX = 24;
-
-  // Inserção do separador em seu contedor
-  filtersContainer.addChild( separator );
-
-  // Nomeia separador
-  separator.name = 'separator';
-
-  // Renderiza separador
-
-  /// Confecção
-  separator.beginFill( m.data.colors.black );
-
-  /// Corporificação
-  separator.drawRect( 0, 0, 1, this.defaultHeight );
-
-  /// Encerramento
-  separator.endFill();
-
-  // Diminui opacidade do separador
-  separator.alpha = .25;
-
-  // Posicionamento horizontal do separador
-  separator.position.set(
-    lastFilter.x + lastFilter.width + marginX,
-    this.defaultHeight * .5 - separator.height * .5
-  );
-
-  // Retorna contedor do filtro
-  return filtersContainer;
-}
-
-/// Emite som ao clicar em filtro
-function playFilterClickSound( targetFilter ) {
-  // Validação
-  if( m.app.isInDevelopment ) m.oAssert( targetFilter instanceof PIXI.Sprite && 'isActive' in targetFilter );
-
-  // Caso filtro esteja bloqueado, emite som de bloqueio
-  if( targetFilter.isBlocked ) return m.assets.audios.soundEffects[ 'click-deny' ].play();
-
-  // Caso filtro esteja ativo, emite som de ativação
-  if( targetFilter.isActive ) return m.assets.audios.soundEffects[ 'click-next' ].play();
-
-  // Do contrário, emite som de inativação
-  return m.assets.audios.soundEffects[ 'click-previous' ].play();
-}
+} );

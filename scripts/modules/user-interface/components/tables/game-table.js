@@ -187,7 +187,7 @@ export const GameTable = function ( config = {} ) {
       // Eventos
 
       /// Para emitir som ao clicar em fileira alvo
-      row.addListener( 'click', playRowClickSound.bind( tableBody, row ) );
+      row.addListener( 'click', GameTable.playRowClickSound.bind( tableBody, row ) );
 
       /// Para alterar fileira selecionada para a alvo
       row.addListener( 'click', tableBody.changeSelectedRow.bind( tableBody, row ) );
@@ -548,13 +548,16 @@ GameTable.prototype = Object.create( PIXI.Graphics.prototype, {
   constructor: { value: GameTable }
 } );
 
-// Funções
+// Métodos não configuráveis de 'GameTable'
+Object.defineProperties( GameTable, {
+  // Emite som ao clicar em fileira
+  playRowClickSound: {
+    value: function ( targetRow ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.rows.includes( targetRow ) );
 
-/// Emite som ao clicar em fileira
-function playRowClickSound( targetRow ) {
-  // Validação
-  if( m.app.isInDevelopment ) m.oAssert( this.rows.includes( targetRow ) );
-
-  // Emite som em função de se fileira alvo já está selecionada ou não
-  return m.assets.audios.soundEffects[ this.selectedRow == targetRow ? 'click-deny' : 'click-next' ].play();
-}
+      // Emite som em função de se fileira alvo já está selecionada ou não
+      return m.assets.audios.soundEffects[ this.selectedRow == targetRow ? 'click-deny' : 'click-next' ].play();
+    }
+  }
+} );

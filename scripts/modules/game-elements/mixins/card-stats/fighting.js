@@ -71,10 +71,10 @@ export const fighting = function () {
       for( let weapon in astralBeingWeapons ) this.weapons[ weapon ] ??= astralBeingWeapons[ weapon ];
 
       // Define valor inicial da habilidade de reprimir
-      updateRepressSkill( { eventTarget: sourceCard } );
+      fighting.updateRepressSkill( { eventTarget: sourceCard } );
 
       // Evento para atualizar habilidade de reprimir conforme variação da energia de seu lutador
-      m.events.cardContentEnd.energy.add( sourceCard, updateRepressSkill );
+      m.events.cardContentEnd.energy.add( sourceCard, fighting.updateRepressSkill );
 
       // Adição de ataques das habilidades às manobras do lutador alvo
       for( let attack of astralAttacks ) {
@@ -123,20 +123,23 @@ export const fighting = function () {
   }
 };
 
-// Funções
+// Métodos não configuráveis de 'fighting'
+Object.defineProperties( fighting, {
+  // Atualiza habilidade de reprimir conforme variação da energia de seu lutador
+  updateRepressSkill: {
+    value: function ( eventData ) {
+      // Identificadores
+      var { eventTarget: astralBeing } = eventData,
+          weaponRepress = astralBeing.content.stats.combativeness.fighting.weapons.repress;
 
-/// Atualiza habilidade de reprimir conforme variação da energia de seu lutador
-function updateRepressSkill( eventData ) {
-  // Identificadores
-  var { eventTarget: astralBeing } = eventData,
-      weaponRepress = astralBeing.content.stats.combativeness.fighting.weapons.repress;
+      // Sinaliza início da mudança de manobra
+      m.events.cardContentStart.maneuver.emit( astralBeing, { trigger: 'updateRepressSkill', maneuverTarget: weaponRepress } );
 
-  // Sinaliza início da mudança de manobra
-  m.events.cardContentStart.maneuver.emit( astralBeing, { trigger: 'updateRepressSkill', maneuverTarget: weaponRepress } );
+      // Define e retorna novo valor da habilidade de reprimir
+      weaponRepress.skill = Math.ceil( astralBeing.content.stats.attributes.current.energy / 4 );
 
-  // Define e retorna novo valor da habilidade de reprimir
-  weaponRepress.skill = Math.ceil( astralBeing.content.stats.attributes.current.energy / 4 );
-
-  // Sinaliza fim da mudança de manobra
-  m.events.cardContentEnd.maneuver.emit( astralBeing, { trigger: 'updateRepressSkill', maneuverTarget: weaponRepress } );
-}
+      // Sinaliza fim da mudança de manobra
+      m.events.cardContentEnd.maneuver.emit( astralBeing, { trigger: 'updateRepressSkill', maneuverTarget: weaponRepress } );
+    }
+  }
+} );

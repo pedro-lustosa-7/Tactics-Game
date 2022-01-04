@@ -16,7 +16,7 @@ export const OpeningScreen = function ( config = {} ) {
   /// Eventos
 
   //// Para configurar entrada da tela
-  m.events.screenChangeEnd.enter.add( this, setupScreenEntering );
+  m.events.screenChangeEnd.enter.add( this, OpeningScreen.setupScreenEntering );
 };
 
 /// Propriedades do construtor
@@ -137,7 +137,7 @@ defineProperties: {
           // Título
           caption: 'Atalhos',
           // Ação ao se clicar
-          action: () => showScreensShortcuts()
+          action: () => OpeningScreen.showScreensShortcuts()
         },
         // Voltar
         previous: {
@@ -155,225 +155,232 @@ OpeningScreen.prototype = Object.create( m.GameScreen.prototype, {
   constructor: { value: OpeningScreen }
 } );
 
-// Funções
-
-/// Configura entrada da tela
-function setupScreenEntering() {
-  // Identificadores
-  var { menu } = this;
-
-  // Monta seções do menu
-  setMenuSections.call( this, menu );
-
-  // Torna contedor do menu principal visível
-  menu.container.visible = true;
-}
-
-/// Monta seção do menu
-function setMenuSections( sectionsMenu, superMenu ) {
-  // Identificadores
-  var { background, menu: { textStyle } } = this,
-      { sections } = sectionsMenu,
-      menuContainer = sectionsMenu.container = new PIXI.Container(),
-      marginTop = 0;
-
-  // Configurações do contedor do menu
-
-  /// Posicionamento
-  menuContainer.position.set( 40, background.height * .25 );
-
-  /// Visibilidade
-  menuContainer.visible = false;
-
-  /// Inserção na tela
-  background.addChild( menuContainer );
-
-  // Itera por seções do menu
-  for( let sectionName in sections ) {
-    // Identificadores
-    let section = sections[ sectionName ];
-
-    // Se aplicável, captura supermenu da seção
-    if( superMenu ) section.superMenu = superMenu;
-
-    // Criação do objeto de texto
-    section.caption = new PIXI.Text( section.caption, textStyle );
-
-    // Configurações do texto
-
-    /// Inserção no contedor do menu
-    menuContainer.addChild( section.caption );
-
-    /// Posicionamento vertical
-    section.caption.y = marginTop;
-
-    /// Interatividade
-    section.caption.buttonMode = section.caption.interactive = true;
-
-    /// Eventos
-
-    //// Para caso seção tenha uma ação predefinida
-    if( section.action ) {
-      // Evento para emissão do som de avançar
-      section.caption.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
-
-      // Evento para sua ação
-      section.caption.addListener( 'click', section.action );
-    }
-
-    //// Para caso seção tenha subseções
-    else if( section.sections ) {
-      // Evento para emissão do som de avançar
-      section.caption.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
-
-      // Evento para navegar para seu submenu
-      section.caption.addListener( 'click', toNextMenu, section );
-    }
-
-    //// Para caso nenhuma das outras opções seja válida
-    else {
-      // Evento para emissão do som de retroceder
-      section.caption.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
-
-      // Evento para navegar para seu supermenu
-      section.caption.addListener( 'click', toPreviousMenu, section );
-    }
-
-    // Caso seção tenha subseções, monta-as
-    if( section.sections ) setMenuSections.call( this, section, sectionsMenu );
-
-    // Incrementa margem
-    marginTop += section.caption.height + 20;
-  }
-}
-
-/// Avança para um submenu
-function toNextMenu() {
-  // Oculta menu atual
-  this.caption.parent.visible = false;
-
-  // Exibe menu da seção clicada
-  this.container.visible = true;
-}
-
-/// Avança para um supermenu
-function toPreviousMenu() {
-  // Oculta menu atual
-  this.caption.parent.visible = false;
-
-  // Exibe supermenu
-  this.superMenu.container.visible = true;
-}
-
-/// Mostra atalhos de telas que os têm
-function showScreensShortcuts() {
-  // Identificadores
-  var screensSet = [ m.BoardScreen, m.DeckViewingScreen, m.DeckBuildingScreen ],
-      modalsSet = [];
-
-  // Itera por construtores de tela aplicáveis
-  for( let constructor of screensSet ) {
-    // Captura tabela de atalhos do construtor alvo
-    let shortcutsTable = m.GameScreen.getScreenShortcuts( constructor ),
-        tableCaption = shortcutsTable.sections.heading.caption,
-        navigationArrows = {
-          previous: new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ),
-          next: new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] )
-        },
-        alertModal = new m.AlertModal( {
-          contentWidth: shortcutsTable.width,
-          component: shortcutsTable,
-          action: removeModalsSet
-        } ),
-        arrowsMarginX = 12;
-
-    // Configurações das setas de navegação
-    for( let type in navigationArrows ) {
+// Métodos não configuráveis de 'OpeningScreen'
+Object.defineProperties( OpeningScreen, {
+  // Configura entrada da tela
+  setupScreenEntering: {
+    value: function () {
       // Identificadores
-      let arrow = navigationArrows[ type ];
+      var { menu } = this;
 
-      // Tamanho
-      arrow.scale.set( .2 );
+      // Monta seções do menu
+      OpeningScreen.setMenuSections.call( this, menu );
 
-      // Âncoras
-      arrow.anchor.set( .5 );
-
-      // Interatividade
-      arrow.buttonMode = arrow.interactive = true;
-
-      // Inserção na célula de título da tabela de atalhos alvo
-      tableCaption.addChild( arrow );
-
-      // Posicionamento vertical
-      arrow.y = tableCaption.bitmap.y + tableCaption.bitmap.height * .5;
+      // Torna contedor do menu principal visível
+      menu.container.visible = true;
     }
+  },
+  // Monta seção do menu
+  setMenuSections: {
+    value: function ( sectionsMenu, superMenu ) {
+      // Identificadores
+      var { background, menu: { textStyle } } = this,
+          { sections } = sectionsMenu,
+          menuContainer = sectionsMenu.container = new PIXI.Container(),
+          marginTop = 0;
 
-    // Rotaciona seta de navegação posterior
-    navigationArrows.next.angle = 180;
+      // Configurações do contedor do menu
 
-    // Posiciona horizontalmente setas de navegação
+      /// Posicionamento
+      menuContainer.position.set( 40, background.height * .25 );
 
-    /// Anterior
-    navigationArrows.previous.x = tableCaption.bitmap.x - navigationArrows.previous.width * .5 - arrowsMarginX;
+      /// Visibilidade
+      menuContainer.visible = false;
 
-    /// Posterior
-    navigationArrows.next.x = tableCaption.bitmap.x + tableCaption.bitmap.width + arrowsMarginX;
+      /// Inserção na tela
+      background.addChild( menuContainer );
 
-    // Captura modal com tabela de atalhos
-    modalsSet.push( alertModal );
+      // Itera por seções do menu
+      for( let sectionName in sections ) {
+        // Identificadores
+        let section = sections[ sectionName ];
 
-    // Eventos
+        // Se aplicável, captura supermenu da seção
+        if( superMenu ) section.superMenu = superMenu;
 
-    /// Para emissão do som de retroceder
-    navigationArrows.previous.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+        // Criação do objeto de texto
+        section.caption = new PIXI.Text( section.caption, textStyle );
 
-    /// Para emissão do som de avançar
-    navigationArrows.next.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+        // Configurações do texto
 
-    /// Para navegação para modal anterior do conjunto de modais
-    navigationArrows.previous.addListener( 'click', () => changeInsertedModal( -1 ) );
+        /// Inserção no contedor do menu
+        menuContainer.addChild( section.caption );
 
-    /// Para navegação para modal posterior do conjunto de modais
-    navigationArrows.next.addListener( 'click', () => changeInsertedModal( 1 ) );
+        /// Posicionamento vertical
+        section.caption.y = marginTop;
+
+        /// Interatividade
+        section.caption.buttonMode = section.caption.interactive = true;
+
+        /// Eventos
+
+        //// Para caso seção tenha uma ação predefinida
+        if( section.action ) {
+          // Evento para emissão do som de avançar
+          section.caption.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+          // Evento para sua ação
+          section.caption.addListener( 'click', section.action );
+        }
+
+        //// Para caso seção tenha subseções
+        else if( section.sections ) {
+          // Evento para emissão do som de avançar
+          section.caption.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+          // Evento para navegar para seu submenu
+          section.caption.addListener( 'click', OpeningScreen.toNextMenu, section );
+        }
+
+        //// Para caso nenhuma das outras opções seja válida
+        else {
+          // Evento para emissão do som de retroceder
+          section.caption.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+
+          // Evento para navegar para seu supermenu
+          section.caption.addListener( 'click', OpeningScreen.toPreviousMenu, section );
+        }
+
+        // Caso seção tenha subseções, monta-as
+        if( section.sections ) OpeningScreen.setMenuSections.call( this, section, sectionsMenu );
+
+        // Incrementa margem
+        marginTop += section.caption.height + 20;
+      }
+    }
+  },
+  // Avança para um submenu
+  toNextMenu: {
+    value: function () {
+      // Oculta menu atual
+      this.caption.parent.visible = false;
+
+      // Exibe menu da seção clicada
+      this.container.visible = true;
+    }
+  },
+  // Avança para um supermenu
+  toPreviousMenu: {
+    value: function () {
+      // Oculta menu atual
+      this.caption.parent.visible = false;
+
+      // Exibe supermenu
+      this.superMenu.container.visible = true;
+    }
+  },
+  // Mostra atalhos de telas que os têm
+  showScreensShortcuts: {
+    value: function () {
+      // Identificadores
+      var screensSet = [ m.BoardScreen, m.DeckViewingScreen, m.DeckBuildingScreen ],
+          modalsSet = [];
+
+      // Itera por construtores de tela aplicáveis
+      for( let constructor of screensSet ) {
+        // Captura tabela de atalhos do construtor alvo
+        let shortcutsTable = m.GameScreen.getScreenShortcuts( constructor ),
+            tableCaption = shortcutsTable.sections.heading.caption,
+            navigationArrows = {
+              previous: new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ),
+              next: new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] )
+            },
+            alertModal = new m.AlertModal( {
+              contentWidth: shortcutsTable.width,
+              component: shortcutsTable,
+              action: removeModalsSet
+            } ),
+            arrowsMarginX = 12;
+
+        // Configurações das setas de navegação
+        for( let type in navigationArrows ) {
+          // Identificadores
+          let arrow = navigationArrows[ type ];
+
+          // Tamanho
+          arrow.scale.set( .2 );
+
+          // Âncoras
+          arrow.anchor.set( .5 );
+
+          // Interatividade
+          arrow.buttonMode = arrow.interactive = true;
+
+          // Inserção na célula de título da tabela de atalhos alvo
+          tableCaption.addChild( arrow );
+
+          // Posicionamento vertical
+          arrow.y = tableCaption.bitmap.y + tableCaption.bitmap.height * .5;
+        }
+
+        // Rotaciona seta de navegação posterior
+        navigationArrows.next.angle = 180;
+
+        // Posiciona horizontalmente setas de navegação
+
+        /// Anterior
+        navigationArrows.previous.x = tableCaption.bitmap.x - navigationArrows.previous.width * .5 - arrowsMarginX;
+
+        /// Posterior
+        navigationArrows.next.x = tableCaption.bitmap.x + tableCaption.bitmap.width + arrowsMarginX;
+
+        // Captura modal com tabela de atalhos
+        modalsSet.push( alertModal );
+
+        // Eventos
+
+        /// Para emissão do som de retroceder
+        navigationArrows.previous.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+
+        /// Para emissão do som de avançar
+        navigationArrows.next.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+        /// Para navegação para modal anterior do conjunto de modais
+        navigationArrows.previous.addListener( 'click', () => changeInsertedModal( -1 ) );
+
+        /// Para navegação para modal posterior do conjunto de modais
+        navigationArrows.next.addListener( 'click', () => changeInsertedModal( 1 ) );
+      }
+
+      // Mostra primeira modal com tabela de atalhos
+      modalsSet[ 0 ].insert();
+
+      // Funções
+
+      /// Altera modal inserida na tela
+      function changeInsertedModal( amount ) {
+        // Identificadores
+        var insertedModal = modalsSet.find( modal => m.app.pixi.stage.children.includes( modal ) ),
+            targetModal = modalsSet.oCycle( modalsSet.indexOf( insertedModal ) + amount );
+
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( insertedModal );
+
+        // Remove da tela modal atualmente inserida
+        m.app.pixi.stage.removeChild( insertedModal );
+
+        // Adiciona à tela modal alvo
+        m.app.pixi.stage.addChild( targetModal );
+      }
+
+      /// Remove conjunto de modais com tabelas de atalhos
+      function removeModalsSet() {
+        // Identificadores
+        var insertedModal = modalsSet.find( modal => m.app.pixi.stage.children.includes( modal ) );
+
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( insertedModal );
+
+        // Destrói modais que não a atualmente na tela
+        for( let modal of modalsSet )
+          if( modal != insertedModal ) modal.destroy( { children: true } );
+
+        // Remove da tela modal lá inserida
+        insertedModal.remove();
+
+        // Limpa arranjo de modais
+        modalsSet = [];
+      }
+    }
   }
-
-  // Mostra primeira modal com tabela de atalhos
-  modalsSet[ 0 ].insert();
-
-  // Funções
-
-  /// Altera modal inserida na tela
-  function changeInsertedModal( amount ) {
-    // Identificadores
-    var insertedModal = modalsSet.find( modal => m.app.pixi.stage.children.includes( modal ) ),
-        targetModal = modalsSet.oCycle( modalsSet.indexOf( insertedModal ) + amount );
-
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( insertedModal );
-
-    // Remove da tela modal atualmente inserida
-    m.app.pixi.stage.removeChild( insertedModal );
-
-    // Adiciona à tela modal alvo
-    m.app.pixi.stage.addChild( targetModal );
-  }
-
-  /// Remove conjunto de modais com tabelas de atalhos
-  function removeModalsSet() {
-    // Identificadores
-    var insertedModal = modalsSet.find( modal => m.app.pixi.stage.children.includes( modal ) );
-
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( insertedModal );
-
-    // Destrói modais que não a atualmente na tela
-    for( let modal of modalsSet )
-      if( modal != insertedModal ) modal.destroy( { children: true } );
-
-    // Remove da tela modal lá inserida
-    insertedModal.remove();
-
-    // Limpa arranjo de modais
-    modalsSet = [];
-  }
-}
+} );

@@ -58,6 +58,67 @@ defineProperties: {
   // Para fim de mudanças no uso de cartas
   events.cardUseEnd = {};
 
+  // Métodos não configuráveis de 'events'
+  Object.defineProperties( events, {
+    // Adiciona evento
+    addEvent: {
+      value: function ( eventName, target, handler, config = {} ) {
+        // Identificadores
+        var method = config.once ? 'once' : 'addListener';
+
+        // Adição do evento
+        return config.context ?
+          target[ method ]( eventName, handler, config.context ) :
+          target[ method ]( eventName, handler );
+      }
+    },
+    // Remove evento
+    removeEvent: {
+      value: function ( eventName, target, handler, config = {} ) {
+        // Remoção do evento
+        return config.context ?
+          target.removeListener( eventName, handler, config.context ) :
+          target.removeListener( eventName, handler );
+      }
+    },
+    // Emite eventos
+    emitEvents: {
+      value: function ( target, eventData, ...eventNames ) {
+        // Identificadores
+        var offset = [ '-start-', '-end-' ].find( value => eventNames[0].includes( value ) );
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( eventData.constructor == Object );
+          m.oAssert( offset );
+        }
+
+        // Redefine evento atual
+        events.current = {
+          isPrevented: false, isAdjusted: false
+        };
+
+        // Adiciona aos dados de evento aquele que engatilhou ativação da cadeia de eventos
+        eventData.eventName = eventNames[0];
+
+        // Adiciona aos dados de evento sua categoria
+        eventData.eventCategory = eventData.eventName.slice( 0, eventData.eventName.search( offset ) );
+
+        // Adiciona aos dados de evento sua fase
+        eventData.eventPhase = offset.slice( 1, offset.length - 1 );
+
+        // Adiciona aos dados de evento seu tipo
+        eventData.eventType = eventData.eventName.slice( eventData.eventName.search( offset ) + offset.length );
+
+        // Adiciona aos dados de evento seu alvo
+        eventData.eventTarget = target;
+
+        // Emissão dos eventos passados
+        for( let eventName of eventNames ) target.emit( eventName, eventData );
+      }
+    }
+  } );
+
   // Atribuição de propriedades de 'screenChangeStart'
   screenChangeStart: {
     // Identificadores
@@ -66,32 +127,32 @@ defineProperties: {
     // Qualquer mudança de tela
     screenChangeStart.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'screen-change-start-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'screen-change-start-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'screen-change-start-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'screen-change-start-any', target, handler, config )
     };
 
     // Entrada da tela
     screenChangeStart.enter = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'screen-change-start-enter', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'screen-change-start-enter', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'screen-change-start-enter', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'screen-change-start-enter', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'screen-change-start-enter', 'screen-change-start-any' );
+        return events.emitEvents( target, eventData, 'screen-change-start-enter', 'screen-change-start-any' );
       }
     };
 
     // Saída da tela
     screenChangeStart.leave = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'screen-change-start-leave', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'screen-change-start-leave', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'screen-change-start-leave', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'screen-change-start-leave', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'screen-change-start-leave', 'screen-change-start-any' );
+        return events.emitEvents( target, eventData, 'screen-change-start-leave', 'screen-change-start-any' );
       }
     };
   }
@@ -104,32 +165,32 @@ defineProperties: {
     // Qualquer mudança de tela
     screenChangeEnd.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'screen-change-end-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'screen-change-end-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'screen-change-end-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'screen-change-end-any', target, handler, config )
     };
 
     // Entrada da tela
     screenChangeEnd.enter = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'screen-change-end-enter', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'screen-change-end-enter', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'screen-change-end-enter', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'screen-change-end-enter', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'screen-change-end-enter', 'screen-change-end-any' );
+        return events.emitEvents( target, eventData, 'screen-change-end-enter', 'screen-change-end-any' );
       }
     };
 
     // Saída da tela
     screenChangeEnd.leave = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'screen-change-end-leave', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'screen-change-end-leave', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'screen-change-end-leave', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'screen-change-end-leave', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'screen-change-end-leave', 'screen-change-end-any' );
+        return events.emitEvents( target, eventData, 'screen-change-end-leave', 'screen-change-end-any' );
       }
     };
   }
@@ -142,52 +203,52 @@ defineProperties: {
     // Qualquer mudança da moldura
     frameChangeStart.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'frame-change-start-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'frame-change-start-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'frame-change-start-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'frame-change-start-any', target, handler, config )
     };
 
     // Mudança de contedor na moldura
     frameChangeStart.container = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'frame-change-start-container', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'frame-change-start-container', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'frame-change-start-container', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'frame-change-start-container', target, handler, config )
     };
 
     // Entrada de contedor na moldura
     frameChangeStart.containerIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'frame-change-start-container-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'frame-change-start-container-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'frame-change-start-container-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'frame-change-start-container-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'frame-change-start-container-in', 'frame-change-start-container', 'frame-change-start-any' );
+        return events.emitEvents( target, eventData, 'frame-change-start-container-in', 'frame-change-start-container', 'frame-change-start-any' );
       }
     };
 
     // Saída de contedor da moldura
     frameChangeStart.containerOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'frame-change-start-container-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'frame-change-start-container-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'frame-change-start-container-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'frame-change-start-container-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'frame-change-start-container-out', 'frame-change-start-container', 'frame-change-start-any' );
+        return events.emitEvents( target, eventData, 'frame-change-start-container-out', 'frame-change-start-container', 'frame-change-start-any' );
       }
     };
 
     // Mudança de componente na moldura
     frameChangeStart.component = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'frame-change-start-component', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'frame-change-start-component', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'frame-change-start-component', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'frame-change-start-component', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'frame-change-start-component', 'frame-change-start-any' );
+        return events.emitEvents( target, eventData, 'frame-change-start-component', 'frame-change-start-any' );
       }
     };
   }
@@ -200,52 +261,52 @@ defineProperties: {
     // Qualquer mudança da moldura
     frameChangeEnd.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'frame-change-end-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'frame-change-end-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'frame-change-end-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'frame-change-end-any', target, handler, config )
     };
 
     // Mudança de contedor na moldura
     frameChangeEnd.container = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'frame-change-end-container', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'frame-change-end-container', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'frame-change-end-container', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'frame-change-end-container', target, handler, config )
     };
 
     // Entrada de contedor na moldura
     frameChangeEnd.containerIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'frame-change-end-container-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'frame-change-end-container-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'frame-change-end-container-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'frame-change-end-container-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'frame-change-end-container-in', 'frame-change-end-container', 'frame-change-end-any' );
+        return events.emitEvents( target, eventData, 'frame-change-end-container-in', 'frame-change-end-container', 'frame-change-end-any' );
       }
     };
 
     // Saída de contedor da moldura
     frameChangeEnd.containerOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'frame-change-end-container-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'frame-change-end-container-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'frame-change-end-container-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'frame-change-end-container-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'frame-change-end-container-out', 'frame-change-end-container', 'frame-change-end-any' );
+        return events.emitEvents( target, eventData, 'frame-change-end-container-out', 'frame-change-end-container', 'frame-change-end-any' );
       }
     };
 
     // Mudança de componente na moldura
     frameChangeEnd.component = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'frame-change-end-component', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'frame-change-end-component', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'frame-change-end-component', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'frame-change-end-component', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'frame-change-end-component', 'frame-change-end-any' );
+        return events.emitEvents( target, eventData, 'frame-change-end-component', 'frame-change-end-any' );
       }
     };
   }
@@ -258,32 +319,32 @@ defineProperties: {
     // Qualquer mudança de pontos de destino
     fatePointsChangeStart.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'fate-points-change-start-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'fate-points-change-start-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-start-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'fate-points-change-start-any', target, handler, config )
     };
 
     // Aumento de pontos de destino
     fatePointsChangeStart.increase = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'fate-points-change-start-increase', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'fate-points-change-start-increase', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-start-increase', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'fate-points-change-start-increase', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'fate-points-change-start-increase', 'fate-points-change-start-any' );
+        return events.emitEvents( target, eventData, 'fate-points-change-start-increase', 'fate-points-change-start-any' );
       }
     };
 
     // Redução de pontos de destino
     fatePointsChangeStart.decrease = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'fate-points-change-start-decrease', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'fate-points-change-start-decrease', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-start-decrease', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'fate-points-change-start-decrease', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'fate-points-change-start-decrease', 'fate-points-change-start-any' );
+        return events.emitEvents( target, eventData, 'fate-points-change-start-decrease', 'fate-points-change-start-any' );
       }
     };
   }
@@ -296,32 +357,32 @@ defineProperties: {
     // Qualquer mudança de pontos de destino
     fatePointsChangeEnd.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'fate-points-change-end-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'fate-points-change-end-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-end-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'fate-points-change-end-any', target, handler, config )
     };
 
     // Aumento de pontos de destino
     fatePointsChangeEnd.increase = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'fate-points-change-end-increase', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'fate-points-change-end-increase', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-end-increase', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'fate-points-change-end-increase', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'fate-points-change-end-increase', 'fate-points-change-end-any' );
+        return events.emitEvents( target, eventData, 'fate-points-change-end-increase', 'fate-points-change-end-any' );
       }
     };
 
     // Redução de pontos de destino
     fatePointsChangeEnd.decrease = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'fate-points-change-end-decrease', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'fate-points-change-end-decrease', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'fate-points-change-end-decrease', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'fate-points-change-end-decrease', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'fate-points-change-end-decrease', 'fate-points-change-end-any' );
+        return events.emitEvents( target, eventData, 'fate-points-change-end-decrease', 'fate-points-change-end-any' );
       }
     };
   }
@@ -334,244 +395,244 @@ defineProperties: {
     // Qualquer mudança de conteúdo
     cardContentStart.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-any', target, handler, config )
     };
 
     // Mudança de atributo
     cardContentStart.attribute = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-attribute', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-attribute', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-attribute', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-attribute', target, handler, config )
     };
 
     // Mudança de vida
     cardContentStart.health = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-health', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-health', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-health', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-health', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-health', 'card-content-start-attribute', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-health', 'card-content-start-attribute', 'card-content-start-any' );
       }
     };
 
     // Mudança de iniciativa
     cardContentStart.initiative = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-initiative', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-initiative', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-initiative', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-initiative', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-initiative', 'card-content-start-attribute', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-initiative', 'card-content-start-attribute', 'card-content-start-any' );
       }
     };
 
     // Mudança de vigor
     cardContentStart.stamina = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-stamina', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-stamina', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-stamina', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-stamina', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-stamina', 'card-content-start-attribute', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-stamina', 'card-content-start-attribute', 'card-content-start-any' );
       }
     };
 
     // Mudança de agilidade
     cardContentStart.agility = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-agility', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-agility', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-agility', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-agility', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-agility', 'card-content-start-attribute', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-agility', 'card-content-start-attribute', 'card-content-start-any' );
       }
     };
 
     // Mudança de vontade
     cardContentStart.will = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-will', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-will', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-will', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-will', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-will', 'card-content-start-attribute', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-will', 'card-content-start-attribute', 'card-content-start-any' );
       }
     };
 
     // Mudança de energia
     cardContentStart.energy = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-energy', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-energy', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-energy', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-energy', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-energy', 'card-content-start-attribute', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-energy', 'card-content-start-attribute', 'card-content-start-any' );
       }
     };
 
     // Mudança de poder
     cardContentStart.power = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-power', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-power', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-power', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-power', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-power', 'card-content-start-attribute', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-power', 'card-content-start-attribute', 'card-content-start-any' );
       }
     };
 
     // Mudança de mana
     cardContentStart.mana = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-mana', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-mana', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana', target, handler, config )
     };
 
     // Mudança de mana de Metoth
     cardContentStart.manaMetoth = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-mana-metoth', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-metoth', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-mana-metoth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-metoth', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-mana-metoth', 'card-content-start-mana', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-mana-metoth', 'card-content-start-mana', 'card-content-start-any' );
       }
     };
 
     // Mudança de mana de Enoth
     cardContentStart.manaEnoth = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-mana-enoth', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-enoth', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-mana-enoth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-enoth', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-mana-enoth', 'card-content-start-mana', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-mana-enoth', 'card-content-start-mana', 'card-content-start-any' );
       }
     };
 
     // Mudança de mana de Powth
     cardContentStart.manaPowth = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-mana-powth', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-powth', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-mana-powth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-powth', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-mana-powth', 'card-content-start-mana', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-mana-powth', 'card-content-start-mana', 'card-content-start-any' );
       }
     };
 
     // Mudança de mana de Voth
     cardContentStart.manaVoth = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-mana-voth', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-voth', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-mana-voth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-voth', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-mana-voth', 'card-content-start-mana', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-mana-voth', 'card-content-start-mana', 'card-content-start-any' );
       }
     };
 
     // Mudança de mana de Faoth
     cardContentStart.manaFaoth = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-mana-faoth', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-mana-faoth', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-mana-faoth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-mana-faoth', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-mana-faoth', 'card-content-start-mana', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-mana-faoth', 'card-content-start-mana', 'card-content-start-any' );
       }
     };
 
     // Mudança de efetividade
     cardContentStart.effectivity = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-effectivity', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-effectivity', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-effectivity', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-effectivity', target, handler, config )
     };
 
     // Mudança de manobra
     cardContentStart.maneuver = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-maneuver', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-maneuver', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-maneuver', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-maneuver', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-maneuver', 'card-content-start-effectivity', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-maneuver', 'card-content-start-effectivity', 'card-content-start-any' );
       }
     };
 
     // Mudança de condutividade
     cardContentStart.conductivity = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-conductivity', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-conductivity', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-conductivity', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-conductivity', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-conductivity', 'card-content-start-effectivity', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-conductivity', 'card-content-start-effectivity', 'card-content-start-any' );
       }
     };
 
     // Mudança de resistência
     cardContentStart.resistance = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-resistance', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-resistance', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-resistance', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-resistance', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-resistance', 'card-content-start-effectivity', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-resistance', 'card-content-start-effectivity', 'card-content-start-any' );
       }
     };
 
     // Mudança de equipamento
     cardContentStart.equipment = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-equipment', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-equipment', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-equipment', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-equipment', target, handler, config )
     };
 
     // Mudança para entrada de equipamento
     cardContentStart.equipmentIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-equipment-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-equipment-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-equipment-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-equipment-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-equipment-in', 'card-content-start-equipment', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-equipment-in', 'card-content-start-equipment', 'card-content-start-any' );
       }
     };
 
     // Mudança para saída de equipamento
     cardContentStart.equipmentOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-start-equipment-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-equipment-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-start-equipment-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-equipment-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-start-equipment-out', 'card-content-start-equipment', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-equipment-out', 'card-content-start-equipment', 'card-content-start-any' );
       }
     };
   }
@@ -584,244 +645,244 @@ defineProperties: {
     // Qualquer mudança de conteúdo
     cardContentEnd.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-any', target, handler, config )
     };
 
     // Mudança de atributo
     cardContentEnd.attribute = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-attribute', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-attribute', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-attribute', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-attribute', target, handler, config )
     };
 
     // Mudança de vida
     cardContentEnd.health = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-health', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-health', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-health', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-health', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-health', 'card-content-end-attribute', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-health', 'card-content-end-attribute', 'card-content-end-any' );
       }
     };
 
     // Mudança de iniciativa
     cardContentEnd.initiative = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-initiative', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-initiative', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-initiative', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-initiative', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-initiative', 'card-content-end-attribute', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-initiative', 'card-content-end-attribute', 'card-content-end-any' );
       }
     };
 
     // Mudança de vigor
     cardContentEnd.stamina = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-stamina', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-stamina', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-stamina', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-stamina', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-stamina', 'card-content-end-attribute', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-stamina', 'card-content-end-attribute', 'card-content-end-any' );
       }
     };
 
     // Mudança de agilidade
     cardContentEnd.agility = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-agility', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-agility', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-agility', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-agility', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-agility', 'card-content-end-attribute', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-agility', 'card-content-end-attribute', 'card-content-end-any' );
       }
     };
 
     // Mudança de vontade
     cardContentEnd.will = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-will', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-will', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-will', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-will', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-will', 'card-content-end-attribute', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-will', 'card-content-end-attribute', 'card-content-end-any' );
       }
     };
 
     // Mudança de energia
     cardContentEnd.energy = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-energy', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-energy', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-energy', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-energy', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-energy', 'card-content-end-attribute', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-energy', 'card-content-end-attribute', 'card-content-end-any' );
       }
     };
 
     // Mudança de poder
     cardContentEnd.power = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-power', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-power', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-power', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-power', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-power', 'card-content-end-attribute', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-power', 'card-content-end-attribute', 'card-content-end-any' );
       }
     };
 
     // Mudança de mana
     cardContentEnd.mana = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-mana', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-mana', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana', target, handler, config )
     };
 
     // Mudança de mana de Metoth
     cardContentEnd.manaMetoth = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-mana-metoth', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-metoth', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-mana-metoth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-metoth', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-mana-metoth', 'card-content-end-mana', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-mana-metoth', 'card-content-end-mana', 'card-content-end-any' );
       }
     };
 
     // Mudança de mana de Enoth
     cardContentEnd.manaEnoth = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-mana-enoth', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-enoth', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-mana-enoth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-enoth', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-mana-enoth', 'card-content-end-mana', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-mana-enoth', 'card-content-end-mana', 'card-content-end-any' );
       }
     };
 
     // Mudança de mana de Powth
     cardContentEnd.manaPowth = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-mana-powth', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-powth', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-mana-powth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-powth', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-mana-powth', 'card-content-end-mana', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-mana-powth', 'card-content-end-mana', 'card-content-end-any' );
       }
     };
 
     // Mudança de mana de Voth
     cardContentEnd.manaVoth = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-mana-voth', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-voth', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-mana-voth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-voth', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-mana-voth', 'card-content-end-mana', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-mana-voth', 'card-content-end-mana', 'card-content-end-any' );
       }
     };
 
     // Mudança de mana de Faoth
     cardContentEnd.manaFaoth = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-mana-faoth', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-mana-faoth', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-mana-faoth', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-mana-faoth', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-mana-faoth', 'card-content-end-mana', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-mana-faoth', 'card-content-end-mana', 'card-content-end-any' );
       }
     };
 
     // Mudança de efetividade
     cardContentEnd.effectivity = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-effectivity', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-effectivity', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-effectivity', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-effectivity', target, handler, config )
     };
 
     // Mudança de manobra
     cardContentEnd.maneuver = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-maneuver', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-maneuver', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-maneuver', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-maneuver', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-maneuver', 'card-content-end-effectivity', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-maneuver', 'card-content-end-effectivity', 'card-content-end-any' );
       }
     };
 
     // Mudança de condutividade
     cardContentEnd.conductivity = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-conductivity', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-conductivity', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-conductivity', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-conductivity', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-conductivity', 'card-content-end-effectivity', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-conductivity', 'card-content-end-effectivity', 'card-content-end-any' );
       }
     };
 
     // Mudança de resistência
     cardContentEnd.resistance = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-resistance', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-resistance', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-resistance', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-resistance', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-resistance', 'card-content-end-effectivity', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-resistance', 'card-content-end-effectivity', 'card-content-end-any' );
       }
     };
 
     // Mudança de equipamento
     cardContentEnd.equipment = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-equipment', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-equipment', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-equipment', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-equipment', target, handler, config )
     };
 
     // Mudança para entrada de equipamento
     cardContentEnd.equipmentIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-equipment-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-equipment-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-equipment-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-equipment-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-equipment-in', 'card-content-end-equipment', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-equipment-in', 'card-content-end-equipment', 'card-content-end-any' );
       }
     };
 
     // Mudança para saída de equipamento
     cardContentEnd.equipmentOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-content-end-equipment-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-equipment-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-content-end-equipment-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-equipment-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-content-end-equipment-out', 'card-content-end-equipment', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-equipment-out', 'card-content-end-equipment', 'card-content-end-any' );
       }
     };
   }
@@ -834,60 +895,60 @@ defineProperties: {
     // Qualquer mudança de atividade
     cardActivityStart.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-start-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-start-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-start-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-start-any', target, handler, config )
     };
 
     // Mudança para estado ativo
     cardActivityStart.active = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-start-active', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-start-active', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-start-active', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-start-active', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-activity-start-active', 'card-activity-start-any' );
+        return events.emitEvents( target, eventData, 'card-activity-start-active', 'card-activity-start-any' );
       }
     };
 
     // Mudança para estado inativo
     cardActivityStart.inactive = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-start-inactive', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-start-inactive', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-start-inactive', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-start-inactive', target, handler, config )
     };
 
     // Mudança para estado suspenso
     cardActivityStart.suspended = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-start-suspended', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-start-suspended', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-start-suspended', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-start-suspended', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-activity-start-suspended', 'card-activity-start-inactive', 'card-activity-start-any' );
+        return events.emitEvents( target, eventData, 'card-activity-start-suspended', 'card-activity-start-inactive', 'card-activity-start-any' );
       }
     };
 
     // Mudança para estado removido
     cardActivityStart.removed = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-start-removed', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-start-removed', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-start-removed', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-start-removed', target, handler, config )
     };
 
     // Mudança para estado afastado
     cardActivityStart.withdrawn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-start-withdrawn', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-start-withdrawn', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-start-withdrawn', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-start-withdrawn', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents(
+        return events.emitEvents(
           target, eventData, 'card-activity-start-withdrawn', 'card-activity-start-removed', 'card-activity-start-inactive', 'card-activity-start-any'
         );
       }
@@ -896,12 +957,12 @@ defineProperties: {
     // Mudança para estado findado
     cardActivityStart.ended = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-start-ended', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-start-ended', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-start-ended', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-start-ended', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents(
+        return events.emitEvents(
           target, eventData, 'card-activity-start-ended', 'card-activity-start-removed', 'card-activity-start-inactive', 'card-activity-start-any'
         );
       }
@@ -910,12 +971,12 @@ defineProperties: {
     // Mudança para estado alheio
     cardActivityStart.unlinked = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-start-unlinked', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-start-unlinked', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-start-unlinked', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-start-unlinked', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-activity-start-unlinked', 'card-activity-start-any' );
+        return events.emitEvents( target, eventData, 'card-activity-start-unlinked', 'card-activity-start-any' );
       }
     };
   }
@@ -928,60 +989,60 @@ defineProperties: {
     // Qualquer mudança de atividade
     cardActivityEnd.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-end-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-end-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-end-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-end-any', target, handler, config )
     };
 
     // Mudança para estado ativo
     cardActivityEnd.active = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-end-active', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-end-active', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-end-active', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-end-active', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-activity-end-active', 'card-activity-end-any' );
+        return events.emitEvents( target, eventData, 'card-activity-end-active', 'card-activity-end-any' );
       }
     };
 
     // Mudança para estado inativo
     cardActivityEnd.inactive = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-end-inactive', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-end-inactive', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-end-inactive', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-end-inactive', target, handler, config )
     };
 
     // Mudança para estado suspenso
     cardActivityEnd.suspended = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-end-suspended', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-end-suspended', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-end-suspended', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-end-suspended', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-activity-end-suspended', 'card-activity-end-inactive', 'card-activity-end-any' );
+        return events.emitEvents( target, eventData, 'card-activity-end-suspended', 'card-activity-end-inactive', 'card-activity-end-any' );
       }
     };
 
     // Mudança para estado removido
     cardActivityEnd.removed = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-end-removed', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-end-removed', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-end-removed', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-end-removed', target, handler, config )
     };
 
     // Mudança para estado afastado
     cardActivityEnd.withdrawn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-end-withdrawn', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-end-withdrawn', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-end-withdrawn', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-end-withdrawn', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents(
+        return events.emitEvents(
           target, eventData, 'card-activity-end-withdrawn', 'card-activity-end-removed', 'card-activity-end-inactive', 'card-activity-end-any'
         );
       }
@@ -990,12 +1051,12 @@ defineProperties: {
     // Mudança para estado findado
     cardActivityEnd.ended = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-end-ended', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-end-ended', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-end-ended', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-end-ended', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents(
+        return events.emitEvents(
           target, eventData, 'card-activity-end-ended', 'card-activity-end-removed', 'card-activity-end-inactive', 'card-activity-end-any'
         );
       }
@@ -1004,12 +1065,12 @@ defineProperties: {
     // Mudança para estado alheio
     cardActivityEnd.unlinked = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-activity-end-unlinked', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-activity-end-unlinked', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-activity-end-unlinked', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-activity-end-unlinked', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-activity-end-unlinked', 'card-activity-end-any' );
+        return events.emitEvents( target, eventData, 'card-activity-end-unlinked', 'card-activity-end-any' );
       }
     };
   }
@@ -1022,60 +1083,60 @@ defineProperties: {
     // Qualquer mudança de vinculamento
     cardAttachabilityStart.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-start-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-start-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-start-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-start-any', target, handler, config )
     };
 
     // Mudança de vinculante
     cardAttachabilityStart.attacher = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-start-attacher', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-start-attacher', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-start-attacher', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-start-attacher', target, handler, config )
     };
 
     // Mudança para entrada em vinculante
     cardAttachabilityStart.attacherIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-start-attacher-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-start-attacher-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-start-attacher-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-start-attacher-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-attachability-start-attacher-in', 'card-attachability-start-attacher', 'card-attachability-start-any' );
+        return events.emitEvents( target, eventData, 'card-attachability-start-attacher-in', 'card-attachability-start-attacher', 'card-attachability-start-any' );
       }
     };
 
     // Mudança para saída de vinculante
     cardAttachabilityStart.attacherOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-start-attacher-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-start-attacher-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-start-attacher-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-start-attacher-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-attachability-start-attacher-out', 'card-attachability-start-attacher', 'card-attachability-start-any' );
+        return events.emitEvents( target, eventData, 'card-attachability-start-attacher-out', 'card-attachability-start-attacher', 'card-attachability-start-any' );
       }
     };
 
     // Mudança de vinculado
     cardAttachabilityStart.attachment = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-start-attachment', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-start-attachment', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-start-attachment', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-start-attachment', target, handler, config )
     };
 
     // Mudança para entrada de vinculado
     cardAttachabilityStart.attachmentIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-start-attachment-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-start-attachment-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-start-attachment-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-start-attachment-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents(
+        return events.emitEvents(
           target, eventData, 'card-attachability-start-attachment-in', 'card-attachability-start-attachment', 'card-attachability-start-any'
         );
       }
@@ -1084,12 +1145,12 @@ defineProperties: {
     // Mudança para saída de vinculado
     cardAttachabilityStart.attachmentOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-start-attachment-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-start-attachment-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-start-attachment-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-start-attachment-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents(
+        return events.emitEvents(
           target, eventData, 'card-attachability-start-attachment-out', 'card-attachability-start-attachment', 'card-attachability-start-any'
         );
       }
@@ -1104,60 +1165,60 @@ defineProperties: {
     // Qualquer mudança de vinculamento
     cardAttachabilityEnd.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-end-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-end-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-end-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-end-any', target, handler, config )
     };
 
     // Mudança de vinculante
     cardAttachabilityEnd.attacher = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-end-attacher', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-end-attacher', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-end-attacher', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-end-attacher', target, handler, config )
     };
 
     // Mudança para entrada em vinculante
     cardAttachabilityEnd.attacherIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-end-attacher-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-end-attacher-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-end-attacher-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-end-attacher-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-attachability-end-attacher-in', 'card-attachability-end-attacher', 'card-attachability-end-any' );
+        return events.emitEvents( target, eventData, 'card-attachability-end-attacher-in', 'card-attachability-end-attacher', 'card-attachability-end-any' );
       }
     };
 
     // Mudança para saída de vinculante
     cardAttachabilityEnd.attacherOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-end-attacher-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-end-attacher-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-end-attacher-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-end-attacher-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-attachability-end-attacher-out', 'card-attachability-end-attacher', 'card-attachability-end-any' );
+        return events.emitEvents( target, eventData, 'card-attachability-end-attacher-out', 'card-attachability-end-attacher', 'card-attachability-end-any' );
       }
     };
 
     // Mudança de vinculado
     cardAttachabilityEnd.attachment = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-end-attachment', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-end-attachment', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-end-attachment', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-end-attachment', target, handler, config )
     };
 
     // Mudança para entrada de vinculado
     cardAttachabilityEnd.attachmentIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-end-attachment-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-end-attachment-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-end-attachment-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-end-attachment-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents(
+        return events.emitEvents(
           target, eventData, 'card-attachability-end-attachment-in', 'card-attachability-end-attachment', 'card-attachability-end-any'
         );
       }
@@ -1166,12 +1227,12 @@ defineProperties: {
     // Mudança para saída de vinculado
     cardAttachabilityEnd.attachmentOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-attachability-end-attachment-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-attachability-end-attachment-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-attachability-end-attachment-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-attachability-end-attachment-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents(
+        return events.emitEvents(
           target, eventData, 'card-attachability-end-attachment-out', 'card-attachability-end-attachment', 'card-attachability-end-any'
         );
       }
@@ -1186,32 +1247,32 @@ defineProperties: {
     // Qualquer mudança de uso
     cardUseStart.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-use-start-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-use-start-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-use-start-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-use-start-any', target, handler, config )
     };
 
     // Mudança para estado usado
     cardUseStart.useIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-use-start-use-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-use-start-use-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-use-start-use-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-use-start-use-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-use-start-use-in', 'card-use-start-any' );
+        return events.emitEvents( target, eventData, 'card-use-start-use-in', 'card-use-start-any' );
       }
     };
 
     // Mudança para estado desusado
     cardUseStart.useOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-use-start-use-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-use-start-use-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-use-start-use-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-use-start-use-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-use-start-use-out', 'card-use-start-any' );
+        return events.emitEvents( target, eventData, 'card-use-start-use-out', 'card-use-start-any' );
       }
     };
   }
@@ -1224,89 +1285,33 @@ defineProperties: {
     // Qualquer mudança de uso
     cardUseEnd.any = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-use-end-any', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-use-end-any', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-use-end-any', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-use-end-any', target, handler, config )
     };
 
     // Mudança para estado usado
     cardUseEnd.useIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-use-end-use-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-use-end-use-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-use-end-use-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-use-end-use-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-use-end-use-in', 'card-use-end-any' );
+        return events.emitEvents( target, eventData, 'card-use-end-use-in', 'card-use-end-any' );
       }
     };
 
     // Mudança para estado desusado
     cardUseEnd.useOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => addEvent( 'card-use-end-use-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-use-end-use-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => removeEvent( 'card-use-end-use-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-use-end-use-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return emitEvents( target, eventData, 'card-use-end-use-out', 'card-use-end-any' );
+        return events.emitEvents( target, eventData, 'card-use-end-use-out', 'card-use-end-any' );
       }
     };
   }
-}
-
-// Funções
-
-/// Adiciona evento
-function addEvent( eventName, target, handler, config = {} ) {
-  // Identificadores
-  var method = config.once ? 'once' : 'addListener';
-
-  // Adição do evento
-  return config.context ?
-    target[ method ]( eventName, handler, config.context ) :
-    target[ method ]( eventName, handler );
-}
-
-/// Remove evento
-function removeEvent( eventName, target, handler, config = {} ) {
-  // Remoção do evento
-  return config.context ?
-    target.removeListener( eventName, handler, config.context ) :
-    target.removeListener( eventName, handler );
-}
-
-/// Emite eventos
-function emitEvents( target, eventData, ...eventNames ) {
-  // Identificadores
-  var offset = [ '-start-', '-end-' ].find( value => eventNames[0].includes( value ) );
-
-  // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( eventData.constructor == Object );
-    m.oAssert( offset );
-  }
-
-  // Redefine evento atual
-  events.current = {
-    isPrevented: false, isAdjusted: false
-  };
-
-  // Adiciona aos dados de evento aquele que engatilhou ativação da cadeia de eventos
-  eventData.eventName = eventNames[0];
-
-  // Adiciona aos dados de evento sua categoria
-  eventData.eventCategory = eventData.eventName.slice( 0, eventData.eventName.search( offset ) );
-
-  // Adiciona aos dados de evento sua fase
-  eventData.eventPhase = offset.slice( 1, offset.length - 1 );
-
-  // Adiciona aos dados de evento seu tipo
-  eventData.eventType = eventData.eventName.slice( eventData.eventName.search( offset ) + offset.length );
-
-  // Adiciona aos dados de evento seu alvo
-  eventData.eventTarget = target;
-
-  // Emissão dos eventos passados
-  for( let eventName of eventNames ) target.emit( eventName, eventData );
 }

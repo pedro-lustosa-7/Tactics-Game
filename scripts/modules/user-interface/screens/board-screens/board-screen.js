@@ -16,10 +16,10 @@ export const BoardScreen = function ( config = {} ) {
   /// Eventos
 
   //// Para configurar entrada da tela
-  m.events.screenChangeEnd.enter.add( this, setupScreenEntering );
+  m.events.screenChangeEnd.enter.add( this, BoardScreen.setupScreenEntering );
 
   //// Para configurar saída da tela
-  m.events.screenChangeStart.leave.add( this, setupScreenLeaving );
+  m.events.screenChangeStart.leave.add( this, BoardScreen.setupScreenLeaving );
 };
 
 /// Propriedades do construtor
@@ -246,704 +246,715 @@ BoardScreen.prototype = Object.create( m.GameScreen.prototype, {
   constructor: { value: BoardScreen }
 } );
 
-// Funções
-
-/// Configura entrada da tela
-function setupScreenEntering() {
-  // Identificadores
-  var { infoBar } = this,
-      gameMatch = this.match = m.GameMatch.current = new m.GameMatch( {
-        decks: { odd: m.GameUser.current.decks[ 0 ], even: m.GameUser.current.decks[ 1 ] }
-      } ),
-      { decks: gameDecks, players: gamePlayers } = gameMatch,
-      { field, pools } = gameMatch.environments;
-
-  // Molduras da tela
-
-  /// Do rol ímpar
-  pools.odd.addChild( new m.GameFrame( {
-    name: 'frame-1', type: 'poolFrame', substitute: pools.odd.reserve, y: pools.odd.reserve.y - m.Pool.paddingY * .5
-  } ) );
-
-  /// Do rol par
-  pools.even.addChild( new m.GameFrame( {
-    name: 'frame-2', type: 'poolFrame', substitute: pools.even.reserve, y: pools.even.reserve.y - m.Pool.paddingY * .5
-  } ) );
-
-  /// Da grade ímpar do campo
-  field.addChild( new m.GameFrame( {
-    name: 'frame-3', type: 'fieldFrame', substitute: field.grids.odd, y: field.grids.odd.y - m.Field.paddingY * .5
-  } ) );
-
-  /// Da grade par do campo
-  field.addChild( new m.GameFrame( {
-    name: 'frame-4', type: 'fieldFrame', substitute: field.grids.even, y: field.grids.even.y - m.Field.paddingY * .5
-  } ) );
-
-  // Monta barra de informações
-  buildInfoBar: {
-    // Identificadores
-    let { general: generalSection, odd: oddSection, even: evenSection } = infoBar.sections,
-        { displayName: userName, image: userImage } = m.GameUser.current.account,
-        textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
-        [ barHeight, outerMarginX ] = [ 40, 40 ];
-
-    // Montagem dos contedores
-
-    /// Geral
-    generalSection: {
+// Métodos não configuráveis de 'BoardScreen'
+Object.defineProperties( BoardScreen, {
+  // Configura entrada da tela
+  setupScreenEntering: {
+    value: function () {
       // Identificadores
-      let configIcon = generalSection.config = generalSection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.config ] ) ),
-          flowContainer = generalSection.flow = generalSection.addChild( new PIXI.Container() ),
-          flowText = flowContainer.bitmap = flowContainer.addChild( new PIXI.BitmapText( 'Etapa do Arranjo', textStyle ) ),
-          flowArrow = flowContainer.arrow = flowContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
-          [ configMarginX, arrowMarginX ] = [ 8, 4 ];
+      var { infoBar } = this,
+          gameMatch = this.match = m.GameMatch.current = new m.GameMatch( {
+            decks: { odd: m.GameUser.current.decks[ 0 ], even: m.GameUser.current.decks[ 1 ] }
+          } ),
+          { decks: gameDecks, players: gamePlayers } = gameMatch,
+          { field, pools } = gameMatch.environments;
 
-      // Configurações do ícone de configurações
+      // Molduras da tela
 
-      /// Redimensionamento
-      configIcon.scale.set( .15 );
+      /// Do rol ímpar
+      pools.odd.addChild( new m.GameFrame( {
+        name: 'frame-1', type: 'poolFrame', substitute: pools.odd.reserve, y: pools.odd.reserve.y - m.Pool.paddingY * .5
+      } ) );
 
-      /// Definição do texto suspenso
-      configIcon.hoverText = 'Configurações';
+      /// Do rol par
+      pools.even.addChild( new m.GameFrame( {
+        name: 'frame-2', type: 'poolFrame', substitute: pools.even.reserve, y: pools.even.reserve.y - m.Pool.paddingY * .5
+      } ) );
 
-      /// Nomeação do texto suspenso
-      configIcon.hoverTextName = 'info-bar-hover-text';
+      /// Da grade ímpar do campo
+      field.addChild( new m.GameFrame( {
+        name: 'frame-3', type: 'fieldFrame', substitute: field.grids.odd, y: field.grids.odd.y - m.Field.paddingY * .5
+      } ) );
 
-      /// Interatividade
-      configIcon.buttonMode = configIcon.interactive = true;
+      /// Da grade par do campo
+      field.addChild( new m.GameFrame( {
+        name: 'frame-4', type: 'fieldFrame', substitute: field.grids.even, y: field.grids.even.y - m.Field.paddingY * .5
+      } ) );
 
-      // Configurações da seta de escolha da exibição do estágio atual
+      // Monta barra de informações
+      buildInfoBar: {
+        // Identificadores
+        let { general: generalSection, odd: oddSection, even: evenSection } = infoBar.sections,
+            { displayName: userName, image: userImage } = m.GameUser.current.account,
+            textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
+            [ barHeight, outerMarginX ] = [ 40, 40 ];
 
-      /// Redimensionamento
-      flowArrow.scale.set( .15 );
+        // Montagem dos contedores
 
-      /// Âncoras
-      flowArrow.anchor.set( .5 );
+        /// Geral
+        generalSection: {
+          // Identificadores
+          let configIcon = generalSection.config = generalSection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.config ] ) ),
+              flowContainer = generalSection.flow = generalSection.addChild( new PIXI.Container() ),
+              flowText = flowContainer.bitmap = flowContainer.addChild( new PIXI.BitmapText( 'Etapa do Arranjo', textStyle ) ),
+              flowArrow = flowContainer.arrow = flowContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
+              [ configMarginX, arrowMarginX ] = [ 8, 4 ];
 
-      /// Rotação
-      flowArrow.angle = 270;
+          // Configurações do ícone de configurações
 
-      // Posicionamentos
+          /// Redimensionamento
+          configIcon.scale.set( .15 );
 
-      /// Do ícone de configurações
-      configIcon.position.set( 0, generalSection.height * .5 - configIcon.height * .5 - 1.5 );
+          /// Definição do texto suspenso
+          configIcon.hoverText = 'Configurações';
 
-      /// Do contedor do fluxo
-      flowContainer.position.set( configIcon.x + configIcon.width + configMarginX, generalSection.height * .5 - flowContainer.height * .5 );
+          /// Nomeação do texto suspenso
+          configIcon.hoverTextName = 'info-bar-hover-text';
 
-      /// Da seta de escolha da exibição do estágio atual
-      flowArrow.position.set( flowText.x + flowText.width + flowArrow.width * .5 + arrowMarginX, flowContainer.height * .5 );
+          /// Interatividade
+          configIcon.buttonMode = configIcon.interactive = true;
+
+          // Configurações da seta de escolha da exibição do estágio atual
+
+          /// Redimensionamento
+          flowArrow.scale.set( .15 );
+
+          /// Âncoras
+          flowArrow.anchor.set( .5 );
+
+          /// Rotação
+          flowArrow.angle = 270;
+
+          // Posicionamentos
+
+          /// Do ícone de configurações
+          configIcon.position.set( 0, generalSection.height * .5 - configIcon.height * .5 - 1.5 );
+
+          /// Do contedor do fluxo
+          flowContainer.position.set( configIcon.x + configIcon.width + configMarginX, generalSection.height * .5 - flowContainer.height * .5 );
+
+          /// Da seta de escolha da exibição do estágio atual
+          flowArrow.position.set( flowText.x + flowText.width + flowArrow.width * .5 + arrowMarginX, flowContainer.height * .5 );
+
+          // Eventos
+
+          /// Para emissão do som ao clicar em ícone de configurações
+          configIcon.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+          /// Para exibição de texto suspenso do ícone de configurações
+          configIcon.addListener( 'mouseover', m.app.showHoverText );
+        }
+
+        /// De paridades
+        paritiesSection: {
+          // Itera por paridades
+          for( let parity of [ 'odd', 'even' ] ) {
+            // Identificadores
+            let barSection = infoBar.sections[ parity ],
+                componentSections = barSection.sections = {},
+                accountData = componentSections.accountData = barSection.addChild( new PIXI.Container() ),
+                deckData = componentSections.deckData = barSection.addChild( new PIXI.Container() ),
+                deckSections = deckData.sections = {},
+                fateData = componentSections.fateData = barSection.addChild( new PIXI.Container() ),
+                componentSectionsArray = parity == 'odd' ? [ accountData, deckData, fateData ] : [ fateData, deckData, accountData ],
+                marginX = 4;
+
+            // Conteúdo da subseção de dados da conta
+            accountDataContent: {
+              // Geração do nome do jogador
+              accountData.playerName = accountData.addChild( new PIXI.BitmapText( userName, textStyle ) );
+
+              // Geração da imagem do jogador
+              accountData.playerImage = accountData.addChild( new PIXI.Sprite.from( userImage ) );
+
+              // Redimensionamento da imagem
+              [ accountData.playerImage.width, accountData.playerImage.height ] =  [ barHeight, barHeight ];
+            }
+
+            // Conteúdo da subseção de dados do baralho
+            deckDataContent: {
+              // Itera por atividades
+              for( let activity of [ 'active', 'suspended', 'withdrawn', 'ended' ] ) {
+                // Identificadores
+                let activityContainer = deckSections[ activity ] = deckData.addChild( new PIXI.Container() ),
+                    activityIcon = activityContainer.icon = activityContainer.addChild(
+                      new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.activities[ activity ] ] )
+                    ),
+                    activityText = activityContainer.bitmap = activityContainer.addChild(
+                      new PIXI.BitmapText( gameDecks[ parity ].cards[ activity ].length.toString(), textStyle )
+                    );
+
+                // Redimensiona ícone
+                activityIcon.scale.set( .28 );
+
+                // Posiciona componentes
+
+                /// Ícone
+                activityIcon.position.set( 0, activityContainer.height * .5 - activityIcon.height * .5 );
+
+                /// Texto
+                activityText.position.set( activityIcon.width + marginX, activityContainer.height * .5 - activityText.height * .5 );
+
+                // Interatividade
+                activityIcon.interactive = true;
+
+                // Texto suspenso
+
+                /// Definição
+                activityIcon.hoverText =
+                  'Cartas ' + m.displayTexts.getParity( parity, { plural: true } ).toLowerCase() + ' ' +
+                  m.displayTexts.getActivity( activity, { plural: true, feminine: true } ).toLowerCase();
+
+                /// Nomeação
+                activityIcon.hoverTextName = `info-bar-hover-text`;
+
+                /// Adição de evento para exibição de texto suspenso
+                activityIcon.addListener( 'mouseover', m.app.showHoverText );
+              }
+            }
+
+            // Conteúdo da subseção de pontos de destino
+            fateDataContent: {
+              // Identificadores
+              let currentFate = gamePlayers[ parity ].fatePoints.current,
+                  fateIcon = fateData.icon = fateData.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.fatePoints ] ) ),
+                  fateText = fateData.bitmap = fateData.addChild( new PIXI.BitmapText( `${ currentFate.intransitive + currentFate.transitive }`, textStyle ) );
+
+              // Redimensionamento do ícone
+              fateIcon.scale.set( .28 );
+
+              // Posicionamento dos componentes
+
+              /// Ícone
+              fateIcon.position.set( 0, barHeight * .5 - fateIcon.height * .5 );
+
+              /// Texto
+              fateText.position.set( fateIcon.width + marginX, barHeight * .5 - fateText.height * .5 );
+
+              // Definição do texto suspenso
+
+              /// Do ícone
+              fateIcon.hoverText =
+                m.displayTexts.getMisc( 'fatePoints', { plural: true } ) + ' ' + m.displayTexts.getParity( parity, { plural: true } ).toLowerCase();
+
+              /// Do texto
+              fateText.hoverText =
+                `Pontos intransitivos: ${ currentFate.intransitive }\n` +
+                `Pontos transitivos: ${ currentFate.transitive }`;
+
+              // Configurações em comum entre componentes
+              for( let component of [ fateIcon, fateText ] ) {
+                // Interatividade
+                component.interactive = true;
+
+                // Nomeação do texto suspenso
+                component.hoverTextName = `info-bar-hover-text`;
+
+                // Adição de evento para exibição de texto suspenso
+                component.addListener( 'mouseover', m.app.showHoverText );
+              }
+            }
+
+            // Iteração por subseções
+            for( let x = 0; x < componentSectionsArray.length; x++ ) {
+              // Identificadores
+              let subSection = componentSectionsArray[ x ],
+                  previousSection = componentSectionsArray[ x - 1 ],
+                  componentsArray = parity == 'odd' ? subSection.children.slice().reverse() : subSection.children,
+                  innerMarginX = subSection == deckData ? 16 : 8;
+
+              // Posicionamento da subseção
+              if( previousSection ) subSection.x = previousSection.x + previousSection.width + outerMarginX;
+
+              // Avança para próximo componente caso o atual seja o sobre pontos de destino
+              if( subSection == fateData ) continue;
+
+              // Iteração por componentes
+              for( let y = 0; y < componentsArray.length; y++ ) {
+                // Identificadores
+                let [ currentComponent, previousComponent ] = [ componentsArray[ y ], componentsArray[ y - 1 ] ];
+
+                // Posicionamento do componente alvo
+
+                /// Horizontal
+                if( previousComponent ) currentComponent.x = previousComponent.x + previousComponent.width + innerMarginX;
+
+                /// Vertical
+                currentComponent.y = barHeight * .5 - currentComponent.height * .5;
+              }
+            }
+          }
+        }
+
+        // Força altura da barra de informações a ser igual ao valor previsto
+        infoBar.height = barHeight;
+
+        // Renderiza barra de informações
+        infoBar.draw();
+
+        // Inseri barra de informações na tela
+        this.addChild( infoBar );
+      }
+
+      // Inicia partida
+      gameMatch.begin();
+
+      // Monta menus da tela
+      buildScreenMenus: {
+        // Identificadores
+        let configIcon = infoBar.sections.general.config,
+            configMenu = configIcon.menu = this.addChild( new m.OptionsMenu( {
+              triggers: [ configIcon ],
+              options: {
+                exit: {
+                  text: 'Sair',
+                  action: this.exit
+                }
+              },
+              styleData: {
+                optionsText: { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+              }
+            } ) ),
+            contextMenu = this.contextMenu = this.addChild( new m.GameContextMenu() );
+
+        // Posicionamento do menu de configurações
+        configMenu.position.set( configIcon.getBounds().x - configMenu.width * .5, infoBar.y + infoBar.height );
+      }
 
       // Eventos
 
-      /// Para emissão do som ao clicar em ícone de configurações
-      configIcon.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+      /// Adiciona evento de definição da moldura em foco
+      window.addEventListener( 'keydown', BoardScreen.setFocusedFrame );
 
-      /// Para exibição de texto suspenso do ícone de configurações
-      configIcon.addListener( 'mouseover', m.app.showHoverText );
-    }
+      /// Adiciona evento de exibição das molduras da tela
+      window.addEventListener( 'keydown', BoardScreen.toggleFrame );
 
-    /// De paridades
-    paritiesSection: {
-      // Itera por paridades
-      for( let parity of [ 'odd', 'even' ] ) {
+      /// Adiciona evento de mudança do componente visível do conteúdo em molduras
+      window.addEventListener( 'keydown', BoardScreen.changeFrameContentComponent );
+
+      /// Adiciona evento para filtrar exibição de cartas segundo sua atividade
+      window.addEventListener( 'keydown', BoardScreen.showCardsByActivity );
+
+      /// Adiciona evento para filtrar exibição de cartas segundo propriedades da carta alvo
+      window.addEventListener( 'keydown', BoardScreen.showCardsByTargetCardProperties );
+
+      /// Adiciona evento para desfazer filtros de exibição de cartas
+      window.addEventListener( 'keyup', BoardScreen.showAllCards );
+
+      /// Adiciona evento de alternamento da exibição das seções de cartas
+      window.addEventListener( 'keydown', BoardScreen.toggleCardSections );
+
+      /// Adiciona evento para mostrar atalhos da tela
+      window.addEventListener( 'keydown', this.showScreenShortcuts );
+
+      /// Adiciona evento para sair da tela
+      window.addEventListener( 'keydown', this.exit );
+
+      // Disposição de cartas no campo para amostra, se baralhos do jogo forem os de amostra
+      setupField: {
         // Identificadores
-        let barSection = infoBar.sections[ parity ],
-            componentSections = barSection.sections = {},
-            accountData = componentSections.accountData = barSection.addChild( new PIXI.Container() ),
-            deckData = componentSections.deckData = barSection.addChild( new PIXI.Container() ),
-            deckSections = deckData.sections = {},
-            fateData = componentSections.fateData = barSection.addChild( new PIXI.Container() ),
-            componentSectionsArray = parity == 'odd' ? [ accountData, deckData, fateData ] : [ fateData, deckData, accountData ],
-            marginX = 4;
+        let matchDecks = Object.values( gameDecks ),
+            sampleDeck1 = matchDecks.find( deck => deck.name == 'first-sample-main-deck' ),
+            sampleDeck2 = matchDecks.find( deck => deck.name == 'second-sample-main-deck' );
 
-        // Conteúdo da subseção de dados da conta
-        accountDataContent: {
-          // Geração do nome do jogador
-          accountData.playerName = accountData.addChild( new PIXI.BitmapText( userName, textStyle ) );
-
-          // Geração da imagem do jogador
-          accountData.playerImage = accountData.addChild( new PIXI.Sprite.from( userImage ) );
-
-          // Redimensionamento da imagem
-          [ accountData.playerImage.width, accountData.playerImage.height ] =  [ barHeight, barHeight ];
-        }
-
-        // Conteúdo da subseção de dados do baralho
-        deckDataContent: {
-          // Itera por atividades
-          for( let activity of [ 'active', 'suspended', 'withdrawn', 'ended' ] ) {
-            // Identificadores
-            let activityContainer = deckSections[ activity ] = deckData.addChild( new PIXI.Container() ),
-                activityIcon = activityContainer.icon = activityContainer.addChild(
-                  new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.activities[ activity ] ] )
-                ),
-                activityText = activityContainer.bitmap = activityContainer.addChild(
-                  new PIXI.BitmapText( gameDecks[ parity ].cards[ activity ].length.toString(), textStyle )
-                );
-
-            // Redimensiona ícone
-            activityIcon.scale.set( .28 );
-
-            // Posiciona componentes
-
-            /// Ícone
-            activityIcon.position.set( 0, activityContainer.height * .5 - activityIcon.height * .5 );
-
-            /// Texto
-            activityText.position.set( activityIcon.width + marginX, activityContainer.height * .5 - activityText.height * .5 );
-
-            // Interatividade
-            activityIcon.interactive = true;
-
-            // Texto suspenso
-
-            /// Definição
-            activityIcon.hoverText =
-              'Cartas ' + m.displayTexts.getParity( parity, { plural: true } ).toLowerCase() + ' ' +
-              m.displayTexts.getActivity( activity, { plural: true, feminine: true } ).toLowerCase();
-
-            /// Nomeação
-            activityIcon.hoverTextName = `info-bar-hover-text`;
-
-            /// Adição de evento para exibição de texto suspenso
-            activityIcon.addListener( 'mouseover', m.app.showHoverText );
-          }
-        }
-
-        // Conteúdo da subseção de pontos de destino
-        fateDataContent: {
+        // Para caso baralho de amostra 1 exista
+        if( sampleDeck1 ) {
           // Identificadores
-          let currentFate = gamePlayers[ parity ].fatePoints.current,
-              fateIcon = fateData.icon = fateData.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.fatePoints ] ) ),
-              fateText = fateData.bitmap = fateData.addChild( new PIXI.BitmapText( `${ currentFate.intransitive + currentFate.transitive }`, textStyle ) );
+          let orcWarlock = sampleDeck1.cards.find( card => card instanceof m.OrcWarlock ),
+              orcAxeman = sampleDeck1.cards.find( card => card instanceof m.OrcAxeman );
 
-          // Redimensionamento do ícone
-          fateIcon.scale.set( .28 );
+          // Ativa orque bruxo
+          orcWarlock.activate( 'A1' );
 
-          // Posicionamento dos componentes
+          // Afasta orque machadeiro
+          orcAxeman.inactivate( 'withdrawn' );
 
-          /// Ícone
-          fateIcon.position.set( 0, barHeight * .5 - fateIcon.height * .5 );
+          // Conjura espírito
+          orcWarlock.summon( new m.Spirit( { summoner: orcWarlock } ) , 'B1' );
 
-          /// Texto
-          fateText.position.set( fateIcon.width + marginX, barHeight * .5 - fateText.height * .5 );
+          // Conjura demônio
+          orcWarlock.summon( new m.Demon( { summoner: orcWarlock } ) , 'B2' );
 
-          // Definição do texto suspenso
+          // Ativa morto-vivo
+          new m.Undead( { caller: orcWarlock, being: orcAxeman } ).activate( 'B3' );
 
-          /// Do ícone
-          fateIcon.hoverText =
-            m.displayTexts.getMisc( 'fatePoints', { plural: true } ) + ' ' + m.displayTexts.getParity( parity, { plural: true } ).toLowerCase();
+          // Ativa golem
+          new m.Golem( { caller: orcWarlock } ).activate( 'B4' );
 
-          /// Do texto
-          fateText.hoverText =
-            `Pontos intransitivos: ${ currentFate.intransitive }\n` +
-            `Pontos transitivos: ${ currentFate.transitive }`;
+          // Ativa urso
+          new m.Bear( { caller: orcWarlock } ).activate( 'A2' );
 
-          // Configurações em comum entre componentes
-          for( let component of [ fateIcon, fateText ] ) {
-            // Interatividade
-            component.interactive = true;
+          // Ativa lobo
+          new m.Wolf( { caller: orcWarlock } ).activate( 'A3' );
 
-            // Nomeação do texto suspenso
-            component.hoverTextName = `info-bar-hover-text`;
+          // Ativa enxame
+          new m.Swarm( { caller: orcWarlock } ).activate( 'A4' );
 
-            // Adição de evento para exibição de texto suspenso
-            component.addListener( 'mouseover', m.app.showHoverText );
-          }
+          // Finda carta aleatória
+          sampleDeck1.cards[ 22 ].inactivate( 'ended' );
         }
 
-        // Iteração por subseções
-        for( let x = 0; x < componentSectionsArray.length; x++ ) {
+        // Para caso baralho de amostra 2 exista
+        if( sampleDeck2 ) {
           // Identificadores
-          let subSection = componentSectionsArray[ x ],
-              previousSection = componentSectionsArray[ x - 1 ],
-              componentsArray = parity == 'odd' ? subSection.children.slice().reverse() : subSection.children,
-              innerMarginX = subSection == deckData ? 16 : 8;
+          let humanWarlock = sampleDeck2.cards.find( card => card instanceof m.HumanWarlock ),
+              gnomeTheurgist = sampleDeck2.cards.find( card => card instanceof m.GnomeTheurgist ),
+              commanderDofro = sampleDeck2.cards.commander,
+              mediumWeapon = sampleDeck2.cards.find( card => card instanceof m.Weapon && card.content.typeset.size == 'medium' ),
+              mediumGarment = sampleDeck2.cards.find( card => card instanceof m.Garment && card.content.typeset.size == 'medium' );
 
-          // Posicionamento da subseção
-          if( previousSection ) subSection.x = previousSection.x + previousSection.width + outerMarginX;
+          // Ativa humano bruxo
+          humanWarlock.activate( 'A1' );
 
-          // Avança para próximo componente caso o atual seja o sobre pontos de destino
-          if( subSection == fateData ) continue;
+          // Vicula equipamentos a humano
 
-          // Iteração por componentes
-          for( let y = 0; y < componentsArray.length; y++ ) {
-            // Identificadores
-            let [ currentComponent, previousComponent ] = [ componentsArray[ y ], componentsArray[ y - 1 ] ];
+          /// Arma
+          mediumWeapon.activate( humanWarlock );
 
-            // Posicionamento do componente alvo
+          /// Traje
+          mediumGarment.activate( humanWarlock );
 
-            /// Horizontal
-            if( previousComponent ) currentComponent.x = previousComponent.x + previousComponent.width + innerMarginX;
+          // Conjura salamandra dourada
+          humanWarlock.summon( new m.GoldenSalamander( { summoner: humanWarlock } ) , 'B1' );
 
-            /// Vertical
-            currentComponent.y = barHeight * .5 - currentComponent.height * .5;
-          }
+          // Conjura salamandra anilada
+          humanWarlock.summon( new m.IndigoSalamander( { summoner: humanWarlock } ) , 'B2' );
+
+          // Ativa gnomo teurgo
+          gnomeTheurgist.activate( 'A4' );
+
+          // Conjura tulpa
+          gnomeTheurgist.summon( new m.Tulpa( { summoner: gnomeTheurgist } ) , 'B3' );
+
+          // Conjura anjo
+          gnomeTheurgist.summon( new m.Angel( { summoner: gnomeTheurgist } ) , 'B4' );
+
+          // Ativa comandante
+          commanderDofro.activate( 'A3' );
         }
       }
+
+      // Variáveis globais, para depuração
+      if( m.app.isInDevelopment ) {
+        // Variáveis da partida
+        [ window.gameMatch, window.gamePlayers, window.gameDecks, window.field, window.pools ] = [ gameMatch, gamePlayers, gameDecks, field, pools ];
+
+        // Outras variáveis
+        [ window.infoBar, window.contextMenu ] = [ this.infoBar, this.contextMenu ];
+      }
     }
+  },
+  // Configura saída da tela
+  setupScreenLeaving: {
+    value: function () {
+      // Remove eventos 'keydown'
+      for( let handler of [
+        BoardScreen.setFocusedFrame, BoardScreen.toggleFrame, BoardScreen.changeFrameContentComponent, BoardScreen.showCardsByActivity,
+        BoardScreen.showCardsByTargetCardProperties, BoardScreen.toggleCardSections, this.showScreenShortcuts, this.exit
+      ] )
+        window.removeEventListener( 'keydown', handler );
 
-    // Força altura da barra de informações a ser igual ao valor previsto
-    infoBar.height = barHeight;
+      // Remove eventos 'keyup'
+      for( let handler of [ BoardScreen.showAllCards ] ) window.removeEventListener( 'keyup', handler );
 
-    // Renderiza barra de informações
-    infoBar.draw();
+      // Remove variáveis globais, se em ambiente de desenvolvimento
+      if( m.app.isInDevelopment )
+        for( let key of [ 'gameMatch', 'gamePlayers', 'gameDecks', 'field', 'pools', 'infoBar', 'contextMenu' ] ) window[ key ] = null;
+    }
+  },
+  // Define moldura em foco
+  setFocusedFrame: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
 
-    // Inseri barra de informações na tela
-    this.addChild( infoBar );
-  }
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.ctrlKey || !event.shiftKey || !event.altKey ) return;
 
-  // Inicia partida
-  gameMatch.begin();
+      // Alteração da moldura em foco
+      m.GameFrame.setFocusedFrame( m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ] );
 
-  // Monta menus da tela
-  buildScreenMenus: {
-    // Identificadores
-    let configIcon = infoBar.sections.general.config,
-        configMenu = configIcon.menu = this.addChild( new m.OptionsMenu( {
-          triggers: [ configIcon ],
-          options: {
-            exit: {
-              text: 'Sair',
-              action: this.exit
-            }
-          },
-          styleData: {
-            optionsText: { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
-          }
-        } ) ),
-        contextMenu = this.contextMenu = this.addChild( new m.GameContextMenu() );
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
+  // Controla exibição das molduras da tela
+  toggleFrame: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
 
-    // Posicionamento do menu de configurações
-    configMenu.position.set( configIcon.getBounds().x - configMenu.width * .5, infoBar.y + infoBar.height );
-  }
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) ) return;
 
-  // Eventos
+      // Identifica moldura alvo
+      var targetFrame = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ];
 
-  /// Adiciona evento de definição da moldura em foco
-  window.addEventListener( 'keydown', setFocusedFrame );
+      // Se moldura alvo estiver em foco ou uma tecla de controle foi pressionada, sempre mostra moldura; do contrário, alterna sua exibição
+      targetFrame.isInFocus || [ event.shiftKey, event.ctrlKey, event.altKey ].some( key => key ) ? targetFrame.show() : targetFrame.toggle();
 
-  /// Adiciona evento de exibição das molduras da tela
-  window.addEventListener( 'keydown', toggleFrame );
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
+  // Altera componente visível do conteúdo em molduras
+  changeFrameContentComponent: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
 
-  /// Adiciona evento de mudança do componente visível do conteúdo em molduras
-  window.addEventListener( 'keydown', changeFrameContentComponent );
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
 
-  /// Adiciona evento para filtrar exibição de cartas segundo sua atividade
-  window.addEventListener( 'keydown', showCardsByActivity );
-
-  /// Adiciona evento para filtrar exibição de cartas segundo propriedades da carta alvo
-  window.addEventListener( 'keydown', showCardsByTargetCardProperties );
-
-  /// Adiciona evento para desfazer filtros de exibição de cartas
-  window.addEventListener( 'keyup', showAllCards );
-
-  /// Adiciona evento de alternamento da exibição das seções de cartas
-  window.addEventListener( 'keydown', toggleCardSections );
-
-  /// Adiciona evento para mostrar atalhos da tela
-  window.addEventListener( 'keydown', this.showScreenShortcuts );
-
-  /// Adiciona evento para sair da tela
-  window.addEventListener( 'keydown', this.exit );
-
-  // Disposição de cartas no campo para amostra, se baralhos do jogo forem os de amostra
-  setupField: {
-    // Identificadores
-    let matchDecks = Object.values( gameDecks ),
-        sampleDeck1 = matchDecks.find( deck => deck.name == 'first-sample-main-deck' ),
-        sampleDeck2 = matchDecks.find( deck => deck.name == 'second-sample-main-deck' );
-
-    // Para caso baralho de amostra 1 exista
-    if( sampleDeck1 ) {
       // Identificadores
-      let orcWarlock = sampleDeck1.cards.find( card => card instanceof m.OrcWarlock ),
-          orcAxeman = sampleDeck1.cards.find( card => card instanceof m.OrcAxeman );
+      var targetFrameContent = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ].content,
+          targetComponent =
+            event.shiftKey && event.ctrlKey ? targetFrameContent.container?.info.cardCommand :
+            event.shiftKey                  ? targetFrameContent.container?.info.cardEffects :
+            event.ctrlKey                   ? targetFrameContent.container?.info.cardStats : null;
 
-      // Ativa orque bruxo
-      orcWarlock.activate( 'A1' );
+      // Alteração do componente visível na moldura
+      if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
 
-      // Afasta orque machadeiro
-      orcAxeman.inactivate( 'withdrawn' );
-
-      // Conjura espírito
-      orcWarlock.summon( new m.Spirit( { summoner: orcWarlock } ) , 'B1' );
-
-      // Conjura demônio
-      orcWarlock.summon( new m.Demon( { summoner: orcWarlock } ) , 'B2' );
-
-      // Ativa morto-vivo
-      new m.Undead( { caller: orcWarlock, being: orcAxeman } ).activate( 'B3' );
-
-      // Ativa golem
-      new m.Golem( { caller: orcWarlock } ).activate( 'B4' );
-
-      // Ativa urso
-      new m.Bear( { caller: orcWarlock } ).activate( 'A2' );
-
-      // Ativa lobo
-      new m.Wolf( { caller: orcWarlock } ).activate( 'A3' );
-
-      // Ativa enxame
-      new m.Swarm( { caller: orcWarlock } ).activate( 'A4' );
-
-      // Finda carta aleatória
-      sampleDeck1.cards[ 22 ].inactivate( 'ended' );
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
     }
+  },
+  // Filtra exibição de cartas segundo sua atividade
+  showCardsByActivity: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
 
-    // Para caso baralho de amostra 2 exista
-    if( sampleDeck2 ) {
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.code != 'Digit5' ) return;
+
+      // Identifica atividade alvo
+      var targetActivity =
+        event.shiftKey && event.ctrlKey ? [ 'ended' ] :
+        event.shiftKey                  ? [ 'withdrawn' ] :
+        event.ctrlKey                   ? [ 'active' ] : [ 'suspended' ];
+
+      // Itera por paridades
+      for( let parity of [ 'odd', 'even' ] ) {
+        // Aplica operação para apenas deixar visíveis cartas da atividade alvo
+
+        /// Nas grades do campo
+        m.GameMatch.current.environments.field.grids[ parity ].cards.forEach( card => card.visible = card.activity == targetActivity );
+
+        /// Nas bancas
+        m.GameMatch.current.environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
+
+        /// Nas reservas
+        m.GameMatch.current.environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
+      }
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
+  // Filtra exibição de cartas segundo propriedades da carta alvo
+  showCardsByTargetCardProperties: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.code != 'Digit6' ) return;
+
       // Identificadores
-      let humanWarlock = sampleDeck2.cards.find( card => card instanceof m.HumanWarlock ),
-          gnomeTheurgist = sampleDeck2.cards.find( card => card instanceof m.GnomeTheurgist ),
-          commanderDofro = sampleDeck2.cards.commander,
-          mediumWeapon = sampleDeck2.cards.find( card => card instanceof m.Weapon && card.content.typeset.size == 'medium' ),
-          mediumGarment = sampleDeck2.cards.find( card => card instanceof m.Garment && card.content.typeset.size == 'medium' );
+      var matchCards = ( function () {
+            // Identificadores
+            var matchCards = [],
+                { environments } = m.GameMatch.current;
 
-      // Ativa humano bruxo
-      humanWarlock.activate( 'A1' );
+            // Captura de cartas por ambiente em que estão
+            for( let parity of [ 'odd', 'even' ] )
+              matchCards = matchCards.concat(
+                environments.field.grids[ parity ].cards, environments.pools[ parity ].table.grid.cards, environments.pools[ parity ].reserve.grid.cards
+              );
 
-      // Vicula equipamentos a humano
+            // Retorna cartas na partida
+            return matchCards;
+          } )(),
+          targetCard = ( function () {
+            // Identificadores
+            var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global,
+                targetCard = matchCards.find( function ( card ) {
+                  // Captura medidas da carta
+                  var cardBounds = card.getBounds();
 
-      /// Arma
-      mediumWeapon.activate( humanWarlock );
+                  // Identifica se mouse está sobre carta
+                  return ( mousePositions.x >= cardBounds.x && mousePositions.x <= cardBounds.x + cardBounds.width ) &&
+                         ( mousePositions.y >= cardBounds.y && mousePositions.y <= cardBounds.y + cardBounds.height );
+                } );
 
-      /// Traje
-      mediumGarment.activate( humanWarlock );
+            // Retorna carta alvo, se existente
+            return targetCard;
+          } )();
 
-      // Conjura salamandra dourada
-      humanWarlock.summon( new m.GoldenSalamander( { summoner: humanWarlock } ) , 'B1' );
+      // Encerra função caso não haja uma carta alvo
+      if( !targetCard ) return;
 
-      // Conjura salamandra anilada
-      humanWarlock.summon( new m.IndigoSalamander( { summoner: humanWarlock } ) , 'B2' );
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      event.preventDefault();
 
-      // Ativa gnomo teurgo
-      gnomeTheurgist.activate( 'A4' );
+      // Captura escopo alvo
+      var scope =
+        event.shiftKey ? 'inUse' :
+        event.ctrlKey  ? 'owned' : 'attachments';
 
-      // Conjura tulpa
-      gnomeTheurgist.summon( new m.Tulpa( { summoner: gnomeTheurgist } ) , 'B3' );
+      // Executa filtro segundo escopo
+      switch( scope ) {
+        // Para cartas vinculadas a 'targetCard'
+        case 'attachments':
+          return matchCards.forEach( function ( card ) {
+            // Define visibilidade de cartas outras que 'targetCard'
+            if( card != targetCard ) card.visible = ( function () {
+              // Itera por vinculados externos de 'targetCard'
+              for( let attachment of targetCard.attachments.external ) {
+                // Mostra 'card' caso seja um vinculado direto de 'targetCard'
+                if( attachment == card ) return true;
 
-      // Conjura anjo
-      gnomeTheurgist.summon( new m.Angel( { summoner: gnomeTheurgist } ) , 'B4' );
+                // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
+                if( attachment.attachments.external.includes( card ) ) return true;
+              }
 
-      // Ativa comandante
-      commanderDofro.activate( 'A3' );
+              // Sinaliza que 'card' pode ser omitido
+              return false;
+            } )();
+          } );
+        // Para cartas pertencentes a 'targetCard'
+        case 'owned':
+          return matchCards.forEach( function ( card ) {
+            // Define visibilidade de cartas outras que 'targetCard'
+            if( card != targetCard ) card.visible = ( function () {
+              // Para entes, oculta 'card' caso não seja dependente de outras ou não tenha como convocante 'targetCard'
+              if( card instanceof m.Being ) return card.isBounded && card.caller == targetCard;
+
+              // Para equipamentos
+              if( card instanceof m.Equipment ) {
+                // Itera por vinculados externos de 'targetCard'
+                for( let attachment of targetCard.attachments.external ) {
+                  // Mostra 'card' caso seja um vinculado direto de 'targetCard'
+                  if( attachment == card ) return true;
+
+                  // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
+                  if( attachment.attachments.external.includes( card ) ) return true;
+                }
+
+                // Sinaliza que 'card' pode ser omitido
+                return false;
+              }
+
+              // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
+              if( card instanceof m.Magic ) return card.channeler == targetCard;
+            } )();
+          } );
+        // Para cartas em uso por 'targetCard'
+        case 'inUse':
+          return matchCards.forEach( function ( card ) {
+            // Define visibilidade de cartas outras que 'targetCard'
+            if( card != targetCard ) card.visible = ( function () {
+              // Para entes, oculta 'card' caso não tenha como convocante 'targetCard'
+              if( card instanceof m.Being ) return card.caller == targetCard;
+
+              // Para outros tipos primitivos, sempre oculta cartas em desuso
+              if( !card.isInUse ) return false;
+
+              // Para equipamentos
+              if( card instanceof m.Equipment ) {
+                // Itera por vinculados externos de 'targetCard'
+                for( let attachment of targetCard.attachments.external ) {
+                  // Mostra 'card' caso seja um vinculado direto de 'targetCard'
+                  if( attachment == card ) return true;
+
+                  // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
+                  if( attachment.attachments.external.includes( card ) ) return true;
+                }
+
+                // Sinaliza que 'card' pode ser omitido
+                return false;
+              }
+
+              // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
+              if( card instanceof m.Magic ) return card.channeler == targetCard;
+            } )();
+          } );
+      }
     }
-  }
+  },
+  // Desfaz filtros de exibição de cartas, de modo a mostrar todas
+  showAllCards: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
 
-  // Variáveis globais, para depuração
-  if( m.app.isInDevelopment ) {
-    // Variáveis da partida
-    [ window.gameMatch, window.gamePlayers, window.gameDecks, window.field, window.pools ] = [ gameMatch, gamePlayers, gameDecks, field, pools ];
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( ![ 'Digit5', 'Digit6' ].includes( event.code ) ) return;
 
-    // Outras variáveis
-    [ window.infoBar, window.contextMenu ] = [ this.infoBar, this.contextMenu ];
-  }
-}
+      // Itera por paridades
+      for( let parity of [ 'odd', 'even' ] ) {
+        // Aplica operação para deixar visíveis todas as cartas
 
-/// Configura saída da tela
-function setupScreenLeaving() {
-  // Remove eventos 'keydown'
-  for( let handler of [
-    setFocusedFrame, toggleFrame, changeFrameContentComponent, showCardsByActivity, showCardsByTargetCardProperties, toggleCardSections,
-    this.showScreenShortcuts, this.exit
-  ] )
-    window.removeEventListener( 'keydown', handler );
+        /// Nas grades do campo
+        m.GameMatch.current.environments.field.grids[ parity ].cards.forEach( card => card.visible = true );
 
-  // Remove eventos 'keyup'
-  for( let handler of [ showAllCards ] ) window.removeEventListener( 'keyup', handler );
+        /// Nas bancas
+        m.GameMatch.current.environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = true );
 
-  // Remove variáveis globais, se em ambiente de desenvolvimento
-  if( m.app.isInDevelopment )
-    for( let key of [ 'gameMatch', 'gamePlayers', 'gameDecks', 'field', 'pools', 'infoBar', 'contextMenu' ] ) window[ key ] = null;
-}
+        /// Nas reservas
+        m.GameMatch.current.environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = true );
+      }
 
-/// Define moldura em foco
-function setFocusedFrame( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
+  // Alterna exibição das seções de cartas
+  toggleCardSections: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
 
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.ctrlKey || !event.shiftKey || !event.altKey ) return;
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.code != 'Digit9' ) return;
 
-  // Alteração da moldura em foco
-  m.GameFrame.setFocusedFrame( m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ] );
+      // Captura escopos alvos
+      var scopes =
+        event.shiftKey && event.ctrlKey ? [ 'field', 'frame', 'pool' ] :
+        event.shiftKey                  ? [ 'frame' ] :
+        event.ctrlKey                   ? [ 'field' ] : [ 'pool' ];
 
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
+      // Define se seções dos escopos devem ser exibidas ou não
+      var scopesBoolean = !m.Card.sectionsVisibility[ scopes[0] ];
 
-/// Controla exibição das molduras da tela
-function toggleFrame( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
+      // Itera por escopos alvos
+      for( let scope of scopes ) {
+        // Atualiza exibição das seções em escopo atual
+        m.Card.sectionsVisibility[ scope ] = scopesBoolean;
 
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) ) return;
-
-  // Identifica moldura alvo
-  var targetFrame = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ];
-
-  // Se moldura alvo estiver em foco ou uma tecla de controle foi pressionada, sempre mostra moldura; do contrário, alterna sua exibição
-  targetFrame.isInFocus || [ event.shiftKey, event.ctrlKey, event.altKey ].some( key => key ) ? targetFrame.show() : targetFrame.toggle();
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Altera componente visível do conteúdo em molduras
-function changeFrameContentComponent( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( ![ 'Digit1', 'Digit2', 'Digit3', 'Digit4' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
-
-  // Identificadores
-  var targetFrameContent = m.GameScreen.current.frames[ event.code.slice( 'Digit'.length ) - 1 ].content,
-      targetComponent =
-        event.shiftKey && event.ctrlKey ? targetFrameContent.container?.info.cardCommand :
-        event.shiftKey                  ? targetFrameContent.container?.info.cardEffects :
-        event.ctrlKey                   ? targetFrameContent.container?.info.cardStats : null;
-
-  // Alteração do componente visível na moldura
-  if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Filtra exibição de cartas segundo sua atividade
-function showCardsByActivity( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit5' ) return;
-
-  // Identifica atividade alvo
-  var targetActivity =
-    event.shiftKey && event.ctrlKey ? [ 'ended' ] :
-    event.shiftKey                  ? [ 'withdrawn' ] :
-    event.ctrlKey                   ? [ 'active' ] : [ 'suspended' ];
-
-  // Itera por paridades
-  for( let parity of [ 'odd', 'even' ] ) {
-    // Aplica operação para apenas deixar visíveis cartas da atividade alvo
-
-    /// Nas grades do campo
-    m.GameMatch.current.environments.field.grids[ parity ].cards.forEach( card => card.visible = card.activity == targetActivity );
-
-    /// Nas bancas
-    m.GameMatch.current.environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
-
-    /// Nas reservas
-    m.GameMatch.current.environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
-  }
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Filtra exibição de cartas segundo propriedades da carta alvo
-function showCardsByTargetCardProperties( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit6' ) return;
-
-  // Identificadores
-  var matchCards = ( function () {
-        // Identificadores
-        var matchCards = [],
-            { environments } = m.GameMatch.current;
-
-        // Captura de cartas por ambiente em que estão
-        for( let parity of [ 'odd', 'even' ] )
-          matchCards = matchCards.concat(
-            environments.field.grids[ parity ].cards, environments.pools[ parity ].table.grid.cards, environments.pools[ parity ].reserve.grid.cards
-          );
-
-        // Retorna cartas na partida
-        return matchCards;
-      } )(),
-      targetCard = ( function () {
-        // Identificadores
-        var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global,
-            targetCard = matchCards.find( function ( card ) {
-              // Captura medidas da carta
-              var cardBounds = card.getBounds();
-
-              // Identifica se mouse está sobre carta
-              return ( mousePositions.x >= cardBounds.x && mousePositions.x <= cardBounds.x + cardBounds.width ) &&
-                     ( mousePositions.y >= cardBounds.y && mousePositions.y <= cardBounds.y + cardBounds.height );
-            } );
-
-        // Retorna carta alvo, se existente
-        return targetCard;
-      } )();
-
-  // Encerra função caso não haja uma carta alvo
-  if( !targetCard ) return;
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  event.preventDefault();
-
-  // Captura escopo alvo
-  var scope =
-    event.shiftKey ? 'inUse' :
-    event.ctrlKey  ? 'owned' : 'attachments';
-
-  // Executa filtro segundo escopo
-  switch( scope ) {
-    // Para cartas vinculadas a 'targetCard'
-    case 'attachments':
-      return matchCards.forEach( function ( card ) {
-        // Define visibilidade de cartas outras que 'targetCard'
-        if( card != targetCard ) card.visible = ( function () {
-          // Itera por vinculados externos de 'targetCard'
-          for( let attachment of targetCard.attachments.external ) {
-            // Mostra 'card' caso seja um vinculado direto de 'targetCard'
-            if( attachment == card ) return true;
-
-            // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
-            if( attachment.attachments.external.includes( card ) ) return true;
-          }
-
-          // Sinaliza que 'card' pode ser omitido
-          return false;
-        } )();
-      } );
-    // Para cartas pertencentes a 'targetCard'
-    case 'owned':
-      return matchCards.forEach( function ( card ) {
-        // Define visibilidade de cartas outras que 'targetCard'
-        if( card != targetCard ) card.visible = ( function () {
-          // Para entes, oculta 'card' caso não seja dependente de outras ou não tenha como convocante 'targetCard'
-          if( card instanceof m.Being ) return card.isBounded && card.caller == targetCard;
-
-          // Para equipamentos
-          if( card instanceof m.Equipment ) {
-            // Itera por vinculados externos de 'targetCard'
-            for( let attachment of targetCard.attachments.external ) {
-              // Mostra 'card' caso seja um vinculado direto de 'targetCard'
-              if( attachment == card ) return true;
-
-              // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
-              if( attachment.attachments.external.includes( card ) ) return true;
+        // Atualiza exibição das seções em cartas do escopo atual
+        switch( scope ) {
+          case 'field':
+            for( let grid of [ 'odd', 'even' ] ) m.GameMatch.current.environments.field.grids[ grid ].cards.forEach(
+              card => card.body.updateSectionsVisibility( scope )
+            );
+            break;
+          case 'pool':
+            for( let pool of [ 'odd', 'even' ] ) {
+              for( let environment of [ 'table', 'reserve' ] ) m.GameMatch.current.environments.pools[ pool ][ environment ].grid.cards.forEach(
+                card => card.body.updateSectionsVisibility( scope )
+              )
             }
-
-            // Sinaliza que 'card' pode ser omitido
-            return false;
-          }
-
-          // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
-          if( card instanceof m.Magic ) return card.channeler == targetCard;
-        } )();
-      } );
-    // Para cartas em uso por 'targetCard'
-    case 'inUse':
-      return matchCards.forEach( function ( card ) {
-        // Define visibilidade de cartas outras que 'targetCard'
-        if( card != targetCard ) card.visible = ( function () {
-          // Para entes, oculta 'card' caso não tenha como convocante 'targetCard'
-          if( card instanceof m.Being ) return card.caller == targetCard;
-
-          // Para outros tipos primitivos, sempre oculta cartas em desuso
-          if( !card.isInUse ) return false;
-
-          // Para equipamentos
-          if( card instanceof m.Equipment ) {
-            // Itera por vinculados externos de 'targetCard'
-            for( let attachment of targetCard.attachments.external ) {
-              // Mostra 'card' caso seja um vinculado direto de 'targetCard'
-              if( attachment == card ) return true;
-
-              // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
-              if( attachment.attachments.external.includes( card ) ) return true;
-            }
-
-            // Sinaliza que 'card' pode ser omitido
-            return false;
-          }
-
-          // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
-          if( card instanceof m.Magic ) return card.channeler == targetCard;
-        } )();
-      } );
-  }
-}
-
-/// Desfaz filtros de exibição de cartas, de modo a mostrar todas
-function showAllCards( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( ![ 'Digit5', 'Digit6' ].includes( event.code ) ) return;
-
-  // Itera por paridades
-  for( let parity of [ 'odd', 'even' ] ) {
-    // Aplica operação para deixar visíveis todas as cartas
-
-    /// Nas grades do campo
-    m.GameMatch.current.environments.field.grids[ parity ].cards.forEach( card => card.visible = true );
-
-    /// Nas bancas
-    m.GameMatch.current.environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = true );
-
-    /// Nas reservas
-    m.GameMatch.current.environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = true );
-  }
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Alterna exibição das seções de cartas
-function toggleCardSections( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit9' ) return;
-
-  // Captura escopos alvos
-  var scopes =
-    event.shiftKey && event.ctrlKey ? [ 'field', 'frame', 'pool' ] :
-    event.shiftKey                  ? [ 'frame' ] :
-    event.ctrlKey                   ? [ 'field' ] : [ 'pool' ];
-
-  // Define se seções dos escopos devem ser exibidas ou não
-  var scopesBoolean = !m.Card.sectionsVisibility[ scopes[0] ];
-
-  // Itera por escopos alvos
-  for( let scope of scopes ) {
-    // Atualiza exibição das seções em escopo atual
-    m.Card.sectionsVisibility[ scope ] = scopesBoolean;
-
-    // Atualiza exibição das seções em cartas do escopo atual
-    switch( scope ) {
-      case 'field':
-        for( let grid of [ 'odd', 'even' ] ) m.GameMatch.current.environments.field.grids[ grid ].cards.forEach(
-          card => card.body.updateSectionsVisibility( scope )
-        );
-        break;
-      case 'pool':
-        for( let pool of [ 'odd', 'even' ] ) {
-          for( let environment of [ 'table', 'reserve' ] ) m.GameMatch.current.environments.pools[ pool ][ environment ].grid.cards.forEach(
-            card => card.body.updateSectionsVisibility( scope )
-          )
+            break;
+          case 'frame':
+            for( let frame of m.GameScreen.current.frames ) frame.content.container?.body.updateSectionsVisibility( scope );
         }
-        break;
-      case 'frame':
-        for( let frame of m.GameScreen.current.frames ) frame.content.container?.body.updateSectionsVisibility( scope );
+      }
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
     }
   }
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
+} );

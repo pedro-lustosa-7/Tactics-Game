@@ -60,10 +60,10 @@ defineProperties: {
     window.addEventListener( 'resize', app.adjustViewSize );
 
     // Adiciona eventos para atualizar estado do uso de teclas de controle
-    for( let eventName of [ 'keydown', 'keyup' ] ) window.addEventListener( eventName, updateKeysPressed );
+    for( let eventName of [ 'keydown', 'keyup' ] ) window.addEventListener( eventName, app.updateKeysPressed );
 
     // Adiciona evento para impedir propagação imediata de eventos 'keydown' quando houver modais na tela
-    window.addEventListener( 'keydown', blockEventsOnModal );
+    window.addEventListener( 'keydown', app.blockEventsOnModal );
 
     // Executa configurações da barra de notificações
     m.noticeBar.init();
@@ -177,28 +177,32 @@ defineProperties: {
     // Remoção do texto suspenso da tela, e sua destruição
     m.GameScreen.current.removeChild( hoverTextContainer ).destroy( { children: true } );
   }
-}
 
-// Funções
+  // Métodos não configuráveis de 'app'
+  Object.defineProperties( app, {
+    // Atualiza estado do uso de teclas de controle
+    updateKeysPressed: {
+      value: function ( event ) {
+        // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+        if( event.repeat ) return;
 
-/// Atualiza estado do uso de teclas de controle
-function updateKeysPressed( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Identifica tecla de controle alvo – se alguma –, e retorna seu estado de uso
-  switch( event.key ) {
-    case 'Control':
-      return app.keysPressed.ctrl = event.type == 'keydown' ? true : false;
-    case 'Shift':
-      return app.keysPressed.shift = event.type == 'keydown' ? true : false;
-    case 'Alt':
-      return app.keysPressed.alt = event.type == 'keydown' ? true : false;
-  }
-}
-
-// Impedi propagação imediata de eventos 'keydown' quando houver modais na tela
-function blockEventsOnModal( event ) {
-  // Bloqueio de eventos
-  if( m.app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return event.stopImmediatePropagation();
+        // Identifica tecla de controle alvo – se alguma –, e retorna seu estado de uso
+        switch( event.key ) {
+          case 'Control':
+            return app.keysPressed.ctrl = event.type == 'keydown' ? true : false;
+          case 'Shift':
+            return app.keysPressed.shift = event.type == 'keydown' ? true : false;
+          case 'Alt':
+            return app.keysPressed.alt = event.type == 'keydown' ? true : false;
+        }
+      }
+    },
+    // Impedi propagação imediata de eventos 'keydown' quando houver modais na tela
+    blockEventsOnModal: {
+      value: function ( event ) {
+        // Bloqueio de eventos
+        if( app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return event.stopImmediatePropagation();
+      }
+    }
+  } );
 }

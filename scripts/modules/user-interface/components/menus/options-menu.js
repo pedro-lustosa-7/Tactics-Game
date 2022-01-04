@@ -94,7 +94,7 @@ export const OptionsMenu = function ( config = {} ) {
         }, this );
 
       // Para emissão de som ao clicar na opção alvo
-      currentOption.addListener( 'click', playOptionClickSound, this );
+      currentOption.addListener( 'click', OptionsMenu.playOptionClickSound, this );
 
       /// Para destacar opção alvo, ao pairar cursor sobre ela
       currentOption.addListener( 'mouseover', () => this.drawOption( currentOption, true ), this );
@@ -107,7 +107,7 @@ export const OptionsMenu = function ( config = {} ) {
     for( let trigger of this.triggers ) trigger.addListener( 'click', this.toggle, this );
 
     // Adiciona evento para ocultar menu, caso se tenha clicado em um objeto fora de si
-    m.GameScreen.current.addListener( 'click', hideFilterMenuOnBlur, this );
+    m.GameScreen.current.addListener( 'click', OptionsMenu.hideFilterMenuOnBlur, this );
   }
 
   // Por padrão, deixa menu oculto
@@ -216,32 +216,36 @@ OptionsMenu.prototype = Object.create( PIXI.Container.prototype, {
   constructor: { value: OptionsMenu }
 } );
 
-// Funções
+// Métodos não configuráveis de 'OptionsMenu'
+Object.defineProperties( OptionsMenu, {
+  // Oculta menu caso tenha se clicado fora de si e de seus gatilhos
+  hideFilterMenuOnBlur: {
+    value: function () {
+      // Apenas executa função se menu estiver visível
+      if( !this.visible ) return;
 
-/// Oculta menu caso tenha se clicado fora de si e de seus gatilhos
-function hideFilterMenuOnBlur() {
-  // Apenas executa função se menu estiver visível
-  if( !this.visible ) return;
+      // Identificadores
+      var { triggers } = this,
+          currentTarget = m.app.pixi.renderer.plugins.interaction.eventData.target;
 
-  // Identificadores
-  var { triggers } = this,
-      currentTarget = m.app.pixi.renderer.plugins.interaction.eventData.target;
+      // Itera por alvos clicados
+      while( currentTarget ) {
+        // Caso objeto clicado esteja no menu ou seja um de seus gatilhos, encerra função
+        if( currentTarget == this || triggers.includes( currentTarget ) ) return;
 
-  // Itera por alvos clicados
-  while( currentTarget ) {
-    // Caso objeto clicado esteja no menu ou seja um de seus gatilhos, encerra função
-    if( currentTarget == this || triggers.includes( currentTarget ) ) return;
+        // Atualiza alvo atual
+        currentTarget = currentTarget.parent;
+      }
 
-    // Atualiza alvo atual
-    currentTarget = currentTarget.parent;
+      // Oculta menu
+      this.visible = false;
+    }
+  },
+  // Emite som ao clicar em uma opção do menu
+  playOptionClickSound: {
+    value: function () {
+      // Emite som em função da visibilidade do menu
+      return this.visible ? m.assets.audios.soundEffects[ 'click-deny' ].play() : m.assets.audios.soundEffects[ 'click-next' ].play();
+    }
   }
-
-  // Oculta menu
-  this.visible = false;
-}
-
-/// Emite som ao clicar em uma opção do menu
-function playOptionClickSound() {
-  // Emite som em função da visibilidade do menu
-  return this.visible ? m.assets.audios.soundEffects[ 'click-deny' ].play() : m.assets.audios.soundEffects[ 'click-next' ].play();
-}
+} );

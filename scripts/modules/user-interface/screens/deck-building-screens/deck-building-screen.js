@@ -53,10 +53,10 @@ export const DeckBuildingScreen = function ( config = {} ) {
   /// Eventos
 
   //// Para configurar entrada da tela
-  m.events.screenChangeEnd.enter.add( this, setupScreenEntering );
+  m.events.screenChangeEnd.enter.add( this, DeckBuildingScreen.setupScreenEntering );
 
   //// Para configurar saída da tela
-  m.events.screenChangeStart.leave.add( this, setupScreenLeaving );
+  m.events.screenChangeStart.leave.add( this, DeckBuildingScreen.setupScreenLeaving );
 }
 
 /// Propriedades do construtor
@@ -307,12 +307,12 @@ defineProperties: {
       m.assets.audios.soundEffects[ 'click-next' ].play();
 
       // Caso baralho principal seja o ativo, atualiza componente de comando do seu comandante
-      if( this.active.type == 'main-deck' ) updateCommandComponent.call( deckBuildingScreen );
+      if( this.active.type == 'main-deck' ) DeckBuildingScreen.updateCommandComponent.call( deckBuildingScreen );
 
       // Para caso tipo de conteúdo da moldura central seja sobre baralhos
       if( middleFrame.content.type == 'deck' ) {
         // Configura baralho ativo na moldura
-        configDecksContent.call( deckBuildingScreen, this.active );
+        DeckBuildingScreen.configDecksContent.call( deckBuildingScreen, this.active );
 
         // Configura botão de salvar da moldura
         middleFrame.content.container.saveButton.config();
@@ -349,12 +349,12 @@ defineProperties: {
       m.assets.audios.soundEffects[ 'click-previous' ].play();
 
       // Caso baralho principal seja o ativo, atualiza componente de comando do seu comandante
-      if( this.active.type == 'main-deck' ) updateCommandComponent.call( deckBuildingScreen );
+      if( this.active.type == 'main-deck' ) DeckBuildingScreen.updateCommandComponent.call( deckBuildingScreen );
 
       // Para caso tipo de conteúdo da moldura central seja sobre baralhos
       if( middleFrame.content.type == 'deck' ) {
         // Configura baralho ativo na moldura
-        configDecksContent.call( deckBuildingScreen, this.active );
+        DeckBuildingScreen.configDecksContent.call( deckBuildingScreen, this.active );
 
         // Configura botão de salvar da moldura
         middleFrame.content.container.saveButton.config();
@@ -570,7 +570,7 @@ defineProperties: {
       }
 
       // Redefine conteúdo da moldura central para o sobre comandantes
-      buildCommanderContent.call( deckBuildingScreen );
+      DeckBuildingScreen.buildCommanderContent.call( deckBuildingScreen );
 
       // Redefine layout das molduras de cartas para o inicial
       return deckBuildingScreen.resetCardFramesLayout();
@@ -815,9 +815,9 @@ defineProperties: {
         rebuildMiddleFrameContent = ( function () {
           switch( middleFrame.content.type ) {
             case 'misc':
-              return buildCommanderContent.bind( m.GameScreen.current );
+              return DeckBuildingScreen.buildCommanderContent.bind( m.GameScreen.current );
             case 'deck':
-              return buildDecksContent.bind( m.GameScreen.current );
+              return DeckBuildingScreen.buildDecksContent.bind( m.GameScreen.current );
           }
         } )();
 
@@ -869,7 +869,7 @@ defineProperties: {
     middleFrame.content.clear();
 
     // Ajusta molduras da tela
-    fitScreenFrames.call( m.GameScreen.current );
+    DeckBuildingScreen.fitScreenFrames.call( m.GameScreen.current );
 
     // Remonta conteúdo atual da moldura central
     rebuildMiddleFrameContent();
@@ -891,761 +891,782 @@ DeckBuildingScreen.prototype = Object.create( m.GameScreen.prototype, {
   constructor: { value: DeckBuildingScreen }
 } );
 
-// Funções
+// Métodos não configuráveis de 'DeckBuildingScreen'
+Object.defineProperties( DeckBuildingScreen, {
+  // Configura entrada da tela
+  setupScreenEntering: {
+    value: function () {
+      // Identificadores
+      var { cardFilters, cardLists, infoContainer } = this,
+          menuBarHeadings = Object.keys( cardFilters.bars ).filter( key => key != 'command' ).map( key => cardFilters.bars[ key ].sections.heading ),
+          largestBarHeadingWidth = menuBarHeadings.reduce( ( accumulator, current ) => accumulator.width < current.width ? current : accumulator ).width;
 
-/// Configura entrada da tela
-function setupScreenEntering() {
-  // Identificadores
-  var { cardFilters, cardLists, infoContainer } = this,
-      menuBarHeadings = Object.keys( cardFilters.bars ).filter( key => key != 'command' ).map( key => cardFilters.bars[ key ].sections.heading ),
-      largestBarHeadingWidth = menuBarHeadings.reduce( ( accumulator, current ) => accumulator.width < current.width ? current : accumulator ).width;
+      // Configurações das barras de filtros
+      configFilterBars: {
+        // Itera por barras de filtros
+        for( let barName in cardFilters.bars ) {
+          // Captura barra atual
+          let filterBar = cardFilters.bars[ barName ];
 
-  // Configurações das barras de filtros
-  configFilterBars: {
-    // Itera por barras de filtros
-    for( let barName in cardFilters.bars ) {
-      // Captura barra atual
-      let filterBar = cardFilters.bars[ barName ];
+          // Por padrão, oculta barra
+          filterBar.visible = false;
 
-      // Por padrão, oculta barra
-      filterBar.visible = false;
+          // Caso barra alvo seja uma vinculada ao menu, ajusta a renderização de seu cabeçalho se menor que o maior dentre os demais
+          if( menuBarHeadings.includes( filterBar.sections.heading ) && filterBar.sections.heading.width != largestBarHeadingWidth )
+            filterBar.draw( largestBarHeadingWidth );
 
-      // Caso barra alvo seja uma vinculada ao menu, ajusta a renderização de seu cabeçalho se menor que o maior dentre os demais
-      if( menuBarHeadings.includes( filterBar.sections.heading ) && filterBar.sections.heading.width != largestBarHeadingWidth )
-        filterBar.draw( largestBarHeadingWidth );
+          // Inseri barra na tela
+          this.addChild( filterBar );
 
-      // Inseri barra na tela
-      this.addChild( filterBar );
+          // Posiciona barra na tela
+          filterBar.position.set( 0, 0 );
 
-      // Posiciona barra na tela
-      filterBar.position.set( 0, 0 );
+          // Itera por seções de filtros da barra alvo
+          for( let section in filterBar.sections.body.sections ) {
+            // Identificadores
+            let filtersSection = filterBar.sections.body.sections[ section ];
 
-      // Itera por seções de filtros da barra alvo
-      for( let section in filterBar.sections.body.sections ) {
+            // Itera por filtros da barra alvo
+            for( let filter of filtersSection.filtersArray ) {
+              // Adiciona evento para alternação da aplicação do filtro a sua lista
+              filter.addListener( 'click', cardFilters.toggle.bind( cardFilters, barName, filter ) );
+
+              // Adiciona evento para remover filtro alvo, e aplicar todos os outros de sua seção
+              filter.addListener( 'click', cardFilters.applyUntargetedFilters.bind( cardFilters, barName, filter ) );
+
+              // Adiciona evento para notificar usuário sobre falta de cartas para o filtro alvo, quando aplicável
+              filter.addListener( 'click', cardFilters.notifyCardsLackage.bind( cardFilters, filter ) );
+            }
+          }
+        }
+
+        // Configura barra de filtros inicial
+        DeckBuildingScreen.configCardFilters.call( this, 'command' );
+
+        // Revela barra de filtros inicial
+        cardFilters.bars.command.visible = true;
+      }
+
+      // Configurações do menu das barras de filtros
+      configFilterMenu: {
+        // Gera menu
+        let sectionsMenu = cardFilters.menu = this.addChild( new m.OptionsMenu( {
+              triggers: menuBarHeadings,
+              options: {
+                creatures: {
+                  text: m.displayTexts.getPrimitiveType( 'creature', { plural: true } ),
+                  action: this.changeSection.bind( this, 'creatures' ),
+                  keepAfterAction: true
+                },
+                equipments: {
+                  text: m.displayTexts.getPrimitiveType( 'equipment', { plural: true } ),
+                  action: this.changeSection.bind( this, 'equipments' ),
+                  keepAfterAction: true
+                },
+                magics: {
+                  text: m.displayTexts.getPrimitiveType( 'magic', { plural: true } ),
+                  action: this.changeSection.bind( this, 'magics' ),
+                  keepAfterAction: true
+                }
+              },
+              styleData: {
+                menuContentWidth: largestBarHeadingWidth,
+                optionPaddingX: 0
+              }
+            } ) );
+
+        // Posiciona menu
+        sectionsMenu.position.set( 0, cardFilters.bars.command.y + cardFilters.bars.command.height );
+      }
+
+      // Configurações do contedor de informações
+      configInfoContainer: {
         // Identificadores
-        let filtersSection = filterBar.sections.body.sections[ section ];
+        let sections = infoContainer.sections,
+            { leftFrame, middleFrame, rightFrame } = sections,
+            middleFrameType = DeckBuildingScreen.layoutMode == 1 ? 'deckFrame' : 'fieldFrame',
+            middleFrameBorders = 'top-bottom' + ( DeckBuildingScreen.layoutMode == 1 ? '-right' : '' );
 
-        // Itera por filtros da barra alvo
-        for( let filter of filtersSection.filtersArray ) {
-          // Adiciona evento para alternação da aplicação do filtro a sua lista
-          filter.addListener( 'click', cardFilters.toggle.bind( cardFilters, barName, filter ) );
+        // Geração das molduras
 
-          // Adiciona evento para remover filtro alvo, e aplicar todos os outros de sua seção
-          filter.addListener( 'click', cardFilters.applyUntargetedFilters.bind( cardFilters, barName, filter ) );
+        /// Esquerda
+        leftFrame = infoContainer.addChild( infoContainer.nextDisplayFrame = sections.leftFrame = new m.GameFrame( {
+          name: 'frame-1', type: 'fieldFrame', x: 0
+        } ) );
 
-          // Adiciona evento para notificar usuário sobre falta de cartas para o filtro alvo, quando aplicável
-          filter.addListener( 'click', cardFilters.notifyCardsLackage.bind( cardFilters, filter ) );
+        /// Central
+        middleFrame = infoContainer.addChild( sections.middleFrame = new m.GameFrame( {
+          name: 'frame-2', type: middleFrameType, x: leftFrame.x + leftFrame.width, borders: middleFrameBorders
+        } ) );
+
+        /// Direita
+        if( DeckBuildingScreen.layoutMode == 2 ) rightFrame = infoContainer.addChild( sections.rightFrame = new m.GameFrame( {
+          name: 'frame-3', type: 'fieldFrame', x: middleFrame.x + middleFrame.width
+        } ) );
+
+        // Na moldura central, monta conteúdo sobre seção de comandante
+        DeckBuildingScreen.buildCommanderContent.call( this );
+
+        // Adiciona à moldura central evento para atualização do baralho ativo
+        m.events.frameChangeEnd.component.add( middleFrame, this.decks.updateActiveDeck, { context: this.decks } );
+
+        // Inseri contedor de informações na tela
+        this.addChild( infoContainer );
+
+        // Posiciona contedor de informações
+        infoContainer.position.set( m.app.pixi.screen.width * .5 - infoContainer.width * .5, m.app.pixi.screen.height - infoContainer.height );
+      }
+
+      // Configurações da lista de cartas
+      configCardLists: {
+        // Identificadores
+        let listSections = cardLists.sections,
+            { previousArrow, nextArrow } = cardLists.navigation;
+
+        // Configura setas
+        for( let arrow of [ previousArrow, nextArrow ] ) {
+          // Tamanho
+          arrow.scale.set( .4 );
+
+          // Âncoras
+          arrow.anchor.set( .5 );
+
+          // Interatividade
+          arrow.buttonMode = arrow.interactive = true;
+        }
+
+        // Rotaciona seta de navegação posterior
+        nextArrow.angle = 180;
+
+        // Adiciona componentes à tela
+        this.addChild( listSections.command, previousArrow, nextArrow );
+
+        // Posicionamentos
+
+        /// Da lista de cartas de comandantes
+        DeckBuildingScreen.setListPosition.call( this, 'command' );
+
+        /// Horizontal da seta para navegação anterior
+        previousArrow.x = listSections.command.x * .5;
+
+        /// Horizontal da seta para navegação posterior
+        nextArrow.x = m.app.pixi.screen.width - previousArrow.x;
+
+        /// Vertical das setas de navegação
+        for( let arrow of [ previousArrow, nextArrow ] ) arrow.y = listSections.command.y + listSections.command.height * .5;
+
+        // Eventos
+
+        /// Para emissão do som de retroceder
+        previousArrow.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+
+        /// Para emissão do som de avançar
+        nextArrow.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+        /// Para navegação para carta anterior da lista visível
+
+        //// Por clique
+        previousArrow.addListener( 'click', cardLists.navigation.toPrevious, cardLists.navigation );
+
+        //// Por tecla
+        window.addEventListener( 'keydown', cardLists.navigation.toPrevious );
+
+        /// Para navegação para carta posterior da lista visível
+
+        //// Por clique
+        nextArrow.addListener( 'click', cardLists.navigation.toNext, cardLists.navigation );
+
+        //// Por tecla
+        window.addEventListener( 'keydown', cardLists.navigation.toNext );
+
+        /// Itera por cartas de comandantes
+        for( let card of listSections.command.cards ) {
+          // Cria lista de criaturas, equipamentos e magias selecionáveis pelo comandante do baralho
+          card.addListener( 'dblclick', DeckBuildingScreen.buildCardLists.bind( this, card ) );
+
+          // Alterna visibilidade entre lista de comandantes e outra
+          card.addListener( 'dblclick', this.changeSection.bind(
+            this, [ 'creature', 'equipment', 'magic' ].find( type => card.content.stats.command.scopes[ type ].max ) + 's'
+          ) );
+
+          // Adiciona carta alvo ao baralho ativo
+          card.addListener( 'dblclick', this.decks.addToActive.bind( this.decks, card ) );
+
+          // Na moldura central, monta conteúdo sobre seção dos baralhos
+          card.addListener( 'dblclick', DeckBuildingScreen.buildDecksContent, this );
+
+          // Altera o modo de layout da tela de modo a fixar em uma moldura comando do comandante do baralho
+          card.addListener( 'dblclick', this.fixCommandComponent, this );
+        }
+      }
+
+      // Para caso baralho principal já esteja com cartas
+      if( this.decks.main.cards.length ) {
+        // Identificadores
+        let deckCards = this.decks.main.cards;
+
+        // Cria lista de criaturas, equipamentos e magias selecionáveis pelo comandante do baralho
+        DeckBuildingScreen.buildCardLists.call( this, deckCards.commander );
+
+        // Alterna visibilidade entre lista de comandantes e outra
+        this.changeSection( [ 'creature', 'equipment', 'magic' ].find( type => deckCards.commander.content.stats.command.scopes[ type ].max ) + 's' );
+
+        // Na moldura central, monta conteúdo sobre seção dos baralhos
+        DeckBuildingScreen.buildDecksContent.call( this );
+
+        // Altera o modo de layout da tela de modo a fixar em uma moldura comando do comandante do baralho
+        this.fixCommandComponent();
+      }
+
+      // Eventos
+
+      /// Adiciona evento de definição da moldura em foco
+      window.addEventListener( 'keydown', DeckBuildingScreen.setFocusedFrame );
+
+      /// Adiciona evento de mudança do componente visível do conteúdo em molduras
+      window.addEventListener( 'keydown', DeckBuildingScreen.changeFrameContentComponent );
+
+      /// Adiciona evento de inativação de todos os filtros de dadas seções
+      window.addEventListener( 'keydown', DeckBuildingScreen.inactivateSectionFilters );
+
+      /// Adiciona evento de alternamento da exibição das seções de cartas
+      window.addEventListener( 'keydown', DeckBuildingScreen.toggleCardSections );
+
+      /// Adiciona evento de alternamento do modo de layout
+      window.addEventListener( 'keydown', DeckBuildingScreen.changeLayoutMode );
+
+      /// Adiciona evento para mostrar atalhos da tela
+      window.addEventListener( 'keydown', this.showScreenShortcuts );
+
+      /// Adiciona evento para sair da tela
+      window.addEventListener( 'keydown', this.exit );
+
+      // Variáveis globais, para depuração
+      if( m.app.isInDevelopment ) [ window.cardFilters, window.cardLists, window.infoContainer ] = [ cardFilters, cardLists, infoContainer ];
+    }
+  },
+  // Configura saída da tela
+  setupScreenLeaving: {
+    value: function () {
+      // Identificadores
+      var { navigation } = this.cardLists;
+
+      // Remove eventos 'keydown'
+      for( let eventHandler of [
+        DeckBuildingScreen.setFocusedFrame, DeckBuildingScreen.changeFrameContentComponent, DeckBuildingScreen.inactivateSectionFilters,
+        DeckBuildingScreen.toggleCardSections, DeckBuildingScreen.changeLayoutMode, navigation.toPrevious, navigation.toNext, this.showScreenShortcuts,
+        this.exit
+      ] )
+        window.removeEventListener( 'keydown', eventHandler );
+
+      // Remove variáveis globais, se em ambiente de desenvolvimento
+      if( m.app.isInDevelopment )
+        for( let key of [ 'cardFilters', 'cardLists', 'infoContainer' ] ) window[ key ] = null;
+
+      // Redefine modo de layout da tela para o 1
+      DeckBuildingScreen.layoutMode = 1;
+    }
+  },
+  // Ajusta molduras da tela
+  fitScreenFrames: {
+    value: function () {
+      // Identificadores
+      var infoContainer = this.infoContainer,
+          { middleFrame, rightFrame } = infoContainer.sections;
+
+      // Redefine largura da moldura central com base no tamanho da tela
+      middleFrame.draw( m.app.pixi.screen.width - ( infoContainer.width - middleFrame.width ) );
+
+      // Reposiciona moldura direita, se aplicável
+      if( rightFrame ) rightFrame.x = middleFrame.x + middleFrame.width;
+    }
+  },
+  // Monta listas de cartas
+  buildCardLists: {
+    value: function ( targetCommander ) {
+      // Identificadores
+      var listSections = this.cardLists.sections;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetCommander?.content?.stats?.command );
+
+      // Geração de listas
+
+      /// De criaturas
+      listSections.creatures = new m.CardsList( { type: 'creature', commander: targetCommander } );
+
+      /// De equipamentos
+      listSections.equipments = new m.CardsList( { type: 'equipment', commander: targetCommander } );
+
+      /// De magias
+      listSections.magics = new m.CardsList( { type: 'magic', commander: targetCommander } );
+
+      // Configura listas geradas
+      for( let listType of [ 'creatures', 'equipments', 'magics' ] ) {
+        // Visibilidade
+        listSections[ listType ].visible = false;
+
+        // Inserção na tela
+        this.addChildAt( listSections[ listType ], 0 );
+
+        // Posicionamento
+        DeckBuildingScreen.setListPosition.call( this, listType );
+
+        // Configura filtros de cartas
+        DeckBuildingScreen.configCardFilters.call( this, listType );
+
+        // Itera por cartas da lista alvo
+        for( let card of listSections[ listType ].cards ) {
+          // Evento para adicionar carta alvo ao baralho ativo
+          card.addListener( 'dblclick', this.decks.addToActive.bind( this.decks, card ) );
         }
       }
     }
+  },
+  // Configura filtros de cartas
+  configCardFilters: {
+    value: function ( sectionType ) {
+      // Identificadores
+      var [ filtersBody, listCards ] = [ this.cardFilters.bars[ sectionType ].sections.body, this.cardLists.sections[ sectionType ].cards ],
+          propertyPathStart = sectionType == 'command' ? [ 'content', 'stats', 'command', 'scopes' ] : [ 'content', 'typeset' ],
+          getTargetCards = sectionType == 'command' ?
+            ( path, name ) => listCards.filter( card =>
+              card.content.stats.command.scopes.creature.max && path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card )[ name ].max
+            ) :
+            ( path, name ) => listCards.filter(
+              card => path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card ) == name
+            );
 
-    // Configura barra de filtros inicial
-    configCardFilters.call( this, 'command' );
+      // Itera por seções no corpo da barra de filtros alvo
+      for( let section in filtersBody.sections ) {
+        // Identificadores
+        let filtersSection = filtersBody.sections[ section ],
+            propertyPath = propertyPathStart.concat( section.search( /[A-Z]/ ) == -1 ?
+              Array.of( section ) : section.replace( /[A-Z].*/g, '.' ).concat( section.slice( section.search( /[A-Z]/ ) ).toLowerCase() ).split( '.' )
+            );
 
-    // Revela barra de filtros inicial
-    cardFilters.bars.command.visible = true;
-  }
+        // Itera por filtros da seção de filtros
+        for( let filter of filtersSection.filtersArray ) {
+          // Trata nome do filtro
+          let filterName = filter.name == 'null' ? null : filter.name;
 
-  // Configurações do menu das barras de filtros
-  configFilterMenu: {
-    // Gera menu
-    let sectionsMenu = cardFilters.menu = this.addChild( new m.OptionsMenu( {
-          triggers: menuBarHeadings,
-          options: {
-            creatures: {
-              text: m.displayTexts.getPrimitiveType( 'creature', { plural: true } ),
-              action: this.changeSection.bind( this, 'creatures' ),
-              keepAfterAction: true
-            },
-            equipments: {
-              text: m.displayTexts.getPrimitiveType( 'equipment', { plural: true } ),
-              action: this.changeSection.bind( this, 'equipments' ),
-              keepAfterAction: true
-            },
-            magics: {
-              text: m.displayTexts.getPrimitiveType( 'magic', { plural: true } ),
-              action: this.changeSection.bind( this, 'magics' ),
-              keepAfterAction: true
-            }
-          },
-          styleData: {
-            menuContentWidth: largestBarHeadingWidth,
-            optionPaddingX: 0
-          }
-        } ) );
+          // Inativa filtro
+          filtersBody.inactivateFilter( filter );
 
-    // Posiciona menu
-    sectionsMenu.position.set( 0, cardFilters.bars.command.y + cardFilters.bars.command.height );
-  }
+          // Salva cartas afetadas pelo filtro
+          filter.targetCards = getTargetCards( propertyPath, filterName );
 
-  // Configurações do contedor de informações
-  configInfoContainer: {
-    // Identificadores
-    let sections = infoContainer.sections,
-        { leftFrame, middleFrame, rightFrame } = sections,
-        middleFrameType = DeckBuildingScreen.layoutMode == 1 ? 'deckFrame' : 'fieldFrame',
-        middleFrameBorders = 'top-bottom' + ( DeckBuildingScreen.layoutMode == 1 ? '-right' : '' );
-
-    // Geração das molduras
-
-    /// Esquerda
-    leftFrame = infoContainer.addChild( infoContainer.nextDisplayFrame = sections.leftFrame = new m.GameFrame( {
-      name: 'frame-1', type: 'fieldFrame', x: 0
-    } ) );
-
-    /// Central
-    middleFrame = infoContainer.addChild( sections.middleFrame = new m.GameFrame( {
-      name: 'frame-2', type: middleFrameType, x: leftFrame.x + leftFrame.width, borders: middleFrameBorders
-    } ) );
-
-    /// Direita
-    if( DeckBuildingScreen.layoutMode == 2 ) rightFrame = infoContainer.addChild( sections.rightFrame = new m.GameFrame( {
-      name: 'frame-3', type: 'fieldFrame', x: middleFrame.x + middleFrame.width
-    } ) );
-
-    // Na moldura central, monta conteúdo sobre seção de comandante
-    buildCommanderContent.call( this );
-
-    // Adiciona à moldura central evento para atualização do baralho ativo
-    m.events.frameChangeEnd.component.add( middleFrame, this.decks.updateActiveDeck, { context: this.decks } );
-
-    // Inseri contedor de informações na tela
-    this.addChild( infoContainer );
-
-    // Posiciona contedor de informações
-    infoContainer.position.set( m.app.pixi.screen.width * .5 - infoContainer.width * .5, m.app.pixi.screen.height - infoContainer.height );
-  }
-
-  // Configurações da lista de cartas
-  configCardLists: {
-    // Identificadores
-    let listSections = cardLists.sections,
-        { previousArrow, nextArrow } = cardLists.navigation;
-
-    // Configura setas
-    for( let arrow of [ previousArrow, nextArrow ] ) {
-      // Tamanho
-      arrow.scale.set( .4 );
-
-      // Âncoras
-      arrow.anchor.set( .5 );
-
-      // Interatividade
-      arrow.buttonMode = arrow.interactive = true;
+          // Controla bloqueio do filtro
+          filter.targetCards.length ? filtersBody.unblockFilter( filter ) : filtersBody.blockFilter( filter );
+        }
+      }
     }
+  },
+  // Posiciona lista
+  setListPosition: {
+    value: function ( listType ) {
+      // Identificadores
+      var [ filterBar, cardsList, infoContainer ] = [ this.cardFilters.bars[ listType ], this.cardLists.sections[ listType ], this.infoContainer ];
 
-    // Rotaciona seta de navegação posterior
-    nextArrow.angle = 180;
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( filterBar && cardsList );
 
-    // Adiciona componentes à tela
-    this.addChild( listSections.command, previousArrow, nextArrow );
+      // Posiciona lista
+      cardsList.position.set(
+        ( m.app.pixi.screen.width - cardsList.displayOffset ) / 2,
+        filterBar.height + ( m.app.pixi.screen.height - filterBar.height - infoContainer.height ) * .5 - cardsList.height * .5
+      );
+    }
+  },
+  // Na moldura central, monta conteúdo sobre seção de comandante
+  buildCommanderContent: {
+    value: function () {
+      // Identificadores
+      var targetFrame = this.infoContainer.sections.middleFrame,
+          frameContainer = new PIXI.Container();
 
-    // Posicionamentos
+      // Inicia conteúdo na moldura alvo
+      targetFrame.content.init( frameContainer );
 
-    /// Da lista de cartas de comandantes
-    setListPosition.call( this, 'command' );
+      // Montagens
 
-    /// Horizontal da seta para navegação anterior
-    previousArrow.x = listSections.command.x * .5;
+      /// Do título sobre escolha do comandante
+      DeckBuildingScreen.buildCommanderCaption( targetFrame );
 
-    /// Horizontal da seta para navegação posterior
-    nextArrow.x = m.app.pixi.screen.width - previousArrow.x;
+      /// Do botão de voltar para a tela de abertura
+      DeckBuildingScreen.buildBackButton( targetFrame, this.exit );
+    }
+  },
+  // Na moldura central, monta conteúdo sobre seção dos baralhos
+  buildDecksContent: {
+    value: function () {
+      // Identificadores
+      var targetFrame = this.infoContainer.sections.middleFrame,
+          backAction = this.isToEdit ? this.exit : this.decks.reset.bind( this.decks );
 
-    /// Vertical das setas de navegação
-    for( let arrow of [ previousArrow, nextArrow ] ) arrow.y = listSections.command.y + listSections.command.height * .5;
+      // Inicia montagem do conteúdo dos baralhos
+      targetFrame.content.init( this.decks.main );
 
-    // Eventos
+      // Configura conteúdo de baralhos da moldura montada
+      for( let deckType of [ 'main', 'side' ] ) DeckBuildingScreen.configDecksContent.call( this, this.decks[ deckType ] );
 
-    /// Para emissão do som de retroceder
-    previousArrow.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+      // Adiciona à moldura botões de ação
 
-    /// Para emissão do som de avançar
-    nextArrow.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+      /// Botão de salvar
+      DeckBuildingScreen.buildSaveButton.call( this, targetFrame );
 
-    /// Para navegação para carta anterior da lista visível
+      /// Botão de voltar
+      DeckBuildingScreen.buildBackButton( targetFrame, backAction, 'edge' );
+    }
+  },
+  // Na moldura central, configura conteúdo sobre seção dos baralhos
+  configDecksContent: {
+    value: function ( targetDeck ) {
+      // Identificadores
+      var targetFrame = this.infoContainer.sections.middleFrame,
+          deckComponent = targetDeck.type == 'main-deck' ? targetFrame.content.container.components.mainDeck : targetFrame.content.container.components.sideDeck;
 
-    //// Por clique
-    previousArrow.addListener( 'click', cardLists.navigation.toPrevious, cardLists.navigation );
+      // Atualiza moldura, tomando como referência baralho passado
+      targetFrame.content.updateDeck( targetDeck );
 
-    //// Por tecla
-    window.addEventListener( 'keydown', cardLists.navigation.toPrevious );
+      // Itera por entradas da lista de cartas do baralho passado
+      for( let entry of deckComponent.sections.body.children ) {
+        // Encerra iteração caso entrada alvo não tenha uma carta lhe vinculada
+        if( !entry.title ) break;
 
-    /// Para navegação para carta posterior da lista visível
+        // Adiciona evento para remoção da carta vinculada à entrada alvo
+        entry.title.addListener( 'dblclick', this.decks.removeFromActive.bind( this.decks, entry.title.source ) );
+      }
+    }
+  },
+  // Atualiza componentes de comando de comandantes
+  updateCommandComponent: {
+    value: function () {
+      // Identificadores
+      var infoSections = this.infoContainer.sections,
+          targetFrames = Object.values( infoSections ).filter( frame => frame?.content.container?.source?.content?.stats?.command );
 
-    //// Por clique
-    nextArrow.addListener( 'click', cardLists.navigation.toNext, cardLists.navigation );
+      // Atualiza componentes de comandantes
+      for( let frame of targetFrames ) frame.content.buildCard( frame.content.container.source, true, frame.content.container.info.cardCommand );
+    }
+  },
+  // Monta título sobre escolha de comandante
+  buildCommanderCaption: {
+    value: function ( targetFrame ) {
+      // Identificadores
+      var frameContainer = targetFrame.content.container,
+          caption = frameContainer.caption = frameContainer.addChild( new PIXI.Container() );
 
-    //// Por tecla
-    window.addEventListener( 'keydown', cardLists.navigation.toNext );
-
-    /// Itera por cartas de comandantes
-    for( let card of listSections.command.cards ) {
-      // Cria lista de criaturas, equipamentos e magias selecionáveis pelo comandante do baralho
-      card.addListener( 'dblclick', buildCardLists.bind( this, card ) );
-
-      // Alterna visibilidade entre lista de comandantes e outra
-      card.addListener( 'dblclick', this.changeSection.bind(
-        this, [ 'creature', 'equipment', 'magic' ].find( type => card.content.stats.command.scopes[ type ].max ) + 's'
+      // Geração do título
+      caption.heading = caption.addChild( new PIXI.BitmapText(
+        'Escolhe o Comandante', { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
       ) );
 
-      // Adiciona carta alvo ao baralho ativo
-      card.addListener( 'dblclick', this.decks.addToActive.bind( this.decks, card ) );
+      // Geração do subtítulo
+      caption.subheading = caption.addChild( new PIXI.BitmapText(
+        'com um duplo clique', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+      ) );
 
-      // Na moldura central, monta conteúdo sobre seção dos baralhos
-      card.addListener( 'dblclick', buildDecksContent, this );
+      // Posicionamento horizontal dos componentes do título
+      for( let headingType of [ 'heading', 'subheading' ] ) caption[ headingType ].x = caption.width * .5 - caption[ headingType ].width * .5;
 
-      // Altera o modo de layout da tela de modo a fixar em uma moldura comando do comandante do baralho
-      card.addListener( 'dblclick', this.fixCommandComponent, this );
+      /// Posicionamento vertical do subtítulo
+      caption.subheading.y = caption.heading.y + caption.heading.height;
+
+      // Posicionamento do título
+      caption.position.set( targetFrame.width * .5 - caption.width * .5, 6 );
+
+      // Retorna título
+      return caption;
     }
-  }
+  },
+  // Monta botão de voltar
+  buildBackButton: {
+    value: function ( targetFrame, action, positionX = 'middle' ) {
+      // Identificadores
+      var frameContainer = targetFrame.content.container,
+          backButton = frameContainer.backButton = frameContainer.addChild( new PIXI.Graphics() ),
+          buttonsData = m.data.sizes.buttons;
 
-  // Para caso baralho principal já esteja com cartas
-  if( this.decks.main.cards.length ) {
-    // Identificadores
-    let deckCards = this.decks.main.cards;
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 'middle', 'edge' ].includes( positionX ) );
 
-    // Cria lista de criaturas, equipamentos e magias selecionáveis pelo comandante do baralho
-    buildCardLists.call( this, deckCards.commander );
+      // Geração do texto
+      backButton.bitmap = backButton.addChild( new PIXI.BitmapText(
+        'Voltar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+      ) );
 
-    // Alterna visibilidade entre lista de comandantes e outra
-    this.changeSection( [ 'creature', 'equipment', 'magic' ].find( type => deckCards.commander.content.stats.command.scopes[ type ].max ) + 's' );
+      // Renderização do botão
 
-    // Na moldura central, monta conteúdo sobre seção dos baralhos
-    buildDecksContent.call( this );
+      /// Preenchimento
+      backButton.beginFill( m.data.colors.darkRed );
 
-    // Altera o modo de layout da tela de modo a fixar em uma moldura comando do comandante do baralho
-    this.fixCommandComponent();
-  }
+      /// Confecção
+      backButton.drawRoundedRect( 0, 0, backButton.width + buttonsData.paddingX, backButton.height + buttonsData.paddingY, buttonsData.roundedCorners );
 
-  // Eventos
+      /// Finalização
+      backButton.endFill();
 
-  /// Adiciona evento de definição da moldura em foco
-  window.addEventListener( 'keydown', setFocusedFrame );
+      // Posicionamento do texto
+      backButton.bitmap.position.set( backButton.width * .5 - backButton.bitmap.width * .5, backButton.height * .5 - backButton.bitmap.height * .5 );
 
-  /// Adiciona evento de mudança do componente visível do conteúdo em molduras
-  window.addEventListener( 'keydown', changeFrameContentComponent );
+      // Posicionamento do botão
+      backButton.position.set(
+        positionX == 'middle' ? targetFrame.width * .5 - backButton.width * .5 : targetFrame.width - backButton.width - targetFrame.width * .015,
+        targetFrame.height - backButton.height - 9
+      );
 
-  /// Adiciona evento de inativação de todos os filtros de dadas seções
-  window.addEventListener( 'keydown', inactivateSectionFilters );
+      // Interatividade
+      backButton.buttonMode = backButton.interactive = true;
 
-  /// Adiciona evento de alternamento da exibição das seções de cartas
-  window.addEventListener( 'keydown', toggleCardSections );
+      // Eventos
 
-  /// Adiciona evento de alternamento do modo de layout
-  window.addEventListener( 'keydown', changeLayoutMode );
+      /// Emissão do som de retroceder
+      backButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
 
-  /// Adiciona evento para mostrar atalhos da tela
-  window.addEventListener( 'keydown', this.showScreenShortcuts );
+      /// Execução da ação passada
+      backButton.addListener( 'click', action );
 
-  /// Adiciona evento para sair da tela
-  window.addEventListener( 'keydown', this.exit );
-
-  // Variáveis globais, para depuração
-  if( m.app.isInDevelopment ) [ window.cardFilters, window.cardLists, window.infoContainer ] = [ cardFilters, cardLists, infoContainer ];
-}
-
-/// Configura saída da tela
-function setupScreenLeaving() {
-  // Identificadores
-  var { navigation } = this.cardLists;
-
-  // Remove eventos 'keydown'
-  for( let eventHandler of [
-    setFocusedFrame, changeFrameContentComponent, inactivateSectionFilters, toggleCardSections, changeLayoutMode, navigation.toPrevious, navigation.toNext,
-    this.showScreenShortcuts, this.exit
-  ] )
-    window.removeEventListener( 'keydown', eventHandler );
-
-  // Remove variáveis globais, se em ambiente de desenvolvimento
-  if( m.app.isInDevelopment )
-    for( let key of [ 'cardFilters', 'cardLists', 'infoContainer' ] ) window[ key ] = null;
-
-  // Redefine modo de layout da tela para o 1
-  DeckBuildingScreen.layoutMode = 1;
-}
-
-/// Ajusta molduras da tela
-function fitScreenFrames() {
-  // Identificadores
-  var infoContainer = this.infoContainer,
-      { middleFrame, rightFrame } = infoContainer.sections;
-
-  // Redefine largura da moldura central com base no tamanho da tela
-  middleFrame.draw( m.app.pixi.screen.width - ( infoContainer.width - middleFrame.width ) );
-
-  // Reposiciona moldura direita, se aplicável
-  if( rightFrame ) rightFrame.x = middleFrame.x + middleFrame.width;
-}
-
-/// Monta listas de cartas
-function buildCardLists( targetCommander ) {
-  // Identificadores
-  var listSections = this.cardLists.sections;
-
-  // Validação
-  if( m.app.isInDevelopment ) m.oAssert( targetCommander?.content?.stats?.command );
-
-  // Geração de listas
-
-  /// De criaturas
-  listSections.creatures = new m.CardsList( { type: 'creature', commander: targetCommander } );
-
-  /// De equipamentos
-  listSections.equipments = new m.CardsList( { type: 'equipment', commander: targetCommander } );
-
-  /// De magias
-  listSections.magics = new m.CardsList( { type: 'magic', commander: targetCommander } );
-
-  // Configura listas geradas
-  for( let listType of [ 'creatures', 'equipments', 'magics' ] ) {
-    // Visibilidade
-    listSections[ listType ].visible = false;
-
-    // Inserção na tela
-    this.addChildAt( listSections[ listType ], 0 );
-
-    // Posicionamento
-    setListPosition.call( this, listType );
-
-    // Configura filtros de cartas
-    configCardFilters.call( this, listType );
-
-    // Itera por cartas da lista alvo
-    for( let card of listSections[ listType ].cards ) {
-      // Evento para adicionar carta alvo ao baralho ativo
-      card.addListener( 'dblclick', this.decks.addToActive.bind( this.decks, card ) );
+      // Retorna botão
+      return backButton;
     }
-  }
-}
+  },
+  // Monta botão de salvar
+  buildSaveButton: {
+    value: function ( targetFrame ) {
+      // Identificadores
+      var frameContainer = targetFrame.content.container,
+          validationSection = frameContainer.components.validation.sections,
+          saveButton = frameContainer.saveButton = frameContainer.addChild( new PIXI.Graphics() ),
+          buttonsData = m.data.sizes.buttons;
 
-/// Configura filtros de cartas
-function configCardFilters( sectionType ) {
-  // Identificadores
-  var [ filtersBody, listCards ] = [ this.cardFilters.bars[ sectionType ].sections.body, this.cardLists.sections[ sectionType ].cards ],
-      propertyPathStart = sectionType == 'command' ? [ 'content', 'stats', 'command', 'scopes' ] : [ 'content', 'typeset' ],
-      getTargetCards = sectionType == 'command' ?
-        ( path, name ) => listCards.filter( card =>
-          card.content.stats.command.scopes.creature.max && path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card )[ name ].max
-        ) :
-        ( path, name ) => listCards.filter(
-          card => path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card ) == name
-        );
+      // Método para configuração do botão
+      saveButton.config = function () {
+        // Renderização
 
-  // Itera por seções no corpo da barra de filtros alvo
-  for( let section in filtersBody.sections ) {
-    // Identificadores
-    let filtersSection = filtersBody.sections[ section ],
-        propertyPath = propertyPathStart.concat( section.search( /[A-Z]/ ) == -1 ?
-          Array.of( section ) : section.replace( /[A-Z].*/g, '.' ).concat( section.slice( section.search( /[A-Z]/ ) ).toLowerCase() ).split( '.' )
-        );
+        /// Limpa renderização atual
+        this.clear();
 
-    // Itera por filtros da seção de filtros
-    for( let filter of filtersSection.filtersArray ) {
-      // Trata nome do filtro
-      let filterName = filter.name == 'null' ? null : filter.name;
+        /// Cor de preenchimento
+        this.beginFill( validationSection.body.isValidDeck ? m.data.colors.darkGreen : m.data.colors.darkFadedGreen );
 
-      // Inativa filtro
-      filtersBody.inactivateFilter( filter );
+        /// Confecção
+        this.drawRoundedRect( 0, 0, this.width + buttonsData.paddingX, this.height + buttonsData.paddingY, buttonsData.roundedCorners );
 
-      // Salva cartas afetadas pelo filtro
-      filter.targetCards = getTargetCards( propertyPath, filterName );
+        /// Finalização
+        this.endFill();
 
-      // Controla bloqueio do filtro
-      filter.targetCards.length ? filtersBody.unblockFilter( filter ) : filtersBody.blockFilter( filter );
+        // Texto suspenso
+
+        /// Definição
+        this.hoverText = validationSection.body.isValidDeck ? '' : 'Baralho ainda inválido.';
+
+        /// Nomeação
+        this.hoverTextName = `${ targetFrame.name }-fixedContent-hover-text`;
+      }
+
+      // Geração do texto
+      saveButton.bitmap = saveButton.addChild( new PIXI.BitmapText(
+        'Salvar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+      ) );
+
+      // Configuração do botão
+      saveButton.config();
+
+      // Posicionamento do texto do botão
+      saveButton.bitmap.position.set( saveButton.width * .5 - saveButton.bitmap.width * .5, saveButton.height * .5 - saveButton.bitmap.height * .5 );
+
+      // Posicionamento do botão
+      saveButton.position.set( targetFrame.width * .015, targetFrame.height - saveButton.height - 9 );
+
+      // Interatividade
+      saveButton.buttonMode = saveButton.interactive = true;
+
+      // Eventos
+
+      /// Para exibição de texto suspenso do ícone
+      saveButton.addListener( 'mouseover', m.app.showHoverText );
+
+      /// Emite som de interação, a depender de se baralho está válido ou não
+      saveButton.addListener( 'click', () =>
+        validationSection.body.isValidDeck ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play()
+      );
+
+      /// Para adição do conjunto de baralhos da tela aos do usuário atual
+      saveButton.addListener( 'click', this.decks.saveDecksSet.bind( this.decks ) );
+
+      // Retorna botão
+      return saveButton;
     }
-  }
-}
-
-/// Posiciona lista
-function setListPosition( listType ) {
-  // Identificadores
-  var [ filterBar, cardsList, infoContainer ] = [ this.cardFilters.bars[ listType ], this.cardLists.sections[ listType ], this.infoContainer ];
-
-  // Validação
-  if( m.app.isInDevelopment ) m.oAssert( filterBar && cardsList );
-
-  // Posiciona lista
-  cardsList.position.set(
-    ( m.app.pixi.screen.width - cardsList.displayOffset ) / 2,
-    filterBar.height + ( m.app.pixi.screen.height - filterBar.height - infoContainer.height ) * .5 - cardsList.height * .5
-  );
-}
-
-/// Na moldura central, monta conteúdo sobre seção de comandante
-function buildCommanderContent() {
-  // Identificadores
-  var targetFrame = this.infoContainer.sections.middleFrame,
-      frameContainer = new PIXI.Container();
-
-  // Inicia conteúdo na moldura alvo
-  targetFrame.content.init( frameContainer );
-
-  // Montagens
-
-  /// Do título sobre escolha do comandante
-  buildCommanderCaption( targetFrame );
-
-  /// Do botão de voltar para a tela de abertura
-  buildBackButton( targetFrame, this.exit );
-}
-
-/// Na moldura central, monta conteúdo sobre seção dos baralhos
-function buildDecksContent() {
-  // Identificadores
-  var targetFrame = this.infoContainer.sections.middleFrame,
-      backAction = this.isToEdit ? this.exit : this.decks.reset.bind( this.decks );
-
-  // Inicia montagem do conteúdo dos baralhos
-  targetFrame.content.init( this.decks.main );
-
-  // Configura conteúdo de baralhos da moldura montada
-  for( let deckType of [ 'main', 'side' ] ) configDecksContent.call( this, this.decks[ deckType ] );
-
-  // Adiciona à moldura botões de ação
-
-  /// Botão de salvar
-  buildSaveButton.call( this, targetFrame );
-
-  /// Botão de voltar
-  buildBackButton( targetFrame, backAction, 'edge' );
-}
-
-/// Na moldura central, configura conteúdo sobre seção dos baralhos
-function configDecksContent( targetDeck ) {
-  // Identificadores
-  var targetFrame = this.infoContainer.sections.middleFrame,
-      deckComponent = targetDeck.type == 'main-deck' ? targetFrame.content.container.components.mainDeck : targetFrame.content.container.components.sideDeck;
-
-  // Atualiza moldura, tomando como referência baralho passado
-  targetFrame.content.updateDeck( targetDeck );
-
-  // Itera por entradas da lista de cartas do baralho passado
-  for( let entry of deckComponent.sections.body.children ) {
-    // Encerra iteração caso entrada alvo não tenha uma carta lhe vinculada
-    if( !entry.title ) break;
-
-    // Adiciona evento para remoção da carta vinculada à entrada alvo
-    entry.title.addListener( 'dblclick', this.decks.removeFromActive.bind( this.decks, entry.title.source ) );
-  }
-}
-
-/// Atualiza componentes de comando de comandantes
-function updateCommandComponent() {
-  // Identificadores
-  var infoSections = this.infoContainer.sections,
-      targetFrames = Object.values( infoSections ).filter( frame => frame?.content.container?.source?.content?.stats?.command );
-
-  // Atualiza componentes de comandantes
-  for( let frame of targetFrames ) frame.content.buildCard( frame.content.container.source, true, frame.content.container.info.cardCommand );
-}
-
-/// Monta título sobre escolha de comandante
-function buildCommanderCaption( targetFrame ) {
-  // Identificadores
-  var frameContainer = targetFrame.content.container,
-      caption = frameContainer.caption = frameContainer.addChild( new PIXI.Container() );
-
-  // Geração do título
-  caption.heading = caption.addChild( new PIXI.BitmapText(
-    'Escolhe o Comandante', { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
-  ) );
-
-  // Geração do subtítulo
-  caption.subheading = caption.addChild( new PIXI.BitmapText(
-    'com um duplo clique', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
-  ) );
-
-  // Posicionamento horizontal dos componentes do título
-  for( let headingType of [ 'heading', 'subheading' ] ) caption[ headingType ].x = caption.width * .5 - caption[ headingType ].width * .5;
-
-  /// Posicionamento vertical do subtítulo
-  caption.subheading.y = caption.heading.y + caption.heading.height;
-
-  // Posicionamento do título
-  caption.position.set( targetFrame.width * .5 - caption.width * .5, 6 );
-
-  // Retorna título
-  return caption;
-}
-
-/// Monta botão de voltar
-function buildBackButton( targetFrame, action, positionX = 'middle' ) {
-  // Identificadores
-  var frameContainer = targetFrame.content.container,
-      backButton = frameContainer.backButton = frameContainer.addChild( new PIXI.Graphics() ),
-      buttonsData = m.data.sizes.buttons;
-
-  // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ 'middle', 'edge' ].includes( positionX ) );
-
-  // Geração do texto
-  backButton.bitmap = backButton.addChild( new PIXI.BitmapText(
-    'Voltar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
-  ) );
-
-  // Renderização do botão
-
-  /// Preenchimento
-  backButton.beginFill( m.data.colors.darkRed );
-
-  /// Confecção
-  backButton.drawRoundedRect( 0, 0, backButton.width + buttonsData.paddingX, backButton.height + buttonsData.paddingY, buttonsData.roundedCorners );
-
-  /// Finalização
-  backButton.endFill();
-
-  // Posicionamento do texto
-  backButton.bitmap.position.set( backButton.width * .5 - backButton.bitmap.width * .5, backButton.height * .5 - backButton.bitmap.height * .5 );
-
-  // Posicionamento do botão
-  backButton.position.set(
-    positionX == 'middle' ? targetFrame.width * .5 - backButton.width * .5 : targetFrame.width - backButton.width - targetFrame.width * .015,
-    targetFrame.height - backButton.height - 9
-  );
-
-  // Interatividade
-  backButton.buttonMode = backButton.interactive = true;
-
-  // Eventos
-
-  /// Emissão do som de retroceder
-  backButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
-
-  /// Execução da ação passada
-  backButton.addListener( 'click', action );
-
-  // Retorna botão
-  return backButton;
-}
-
-/// Monta botão de salvar
-function buildSaveButton( targetFrame ) {
-  // Identificadores
-  var frameContainer = targetFrame.content.container,
-      validationSection = frameContainer.components.validation.sections,
-      saveButton = frameContainer.saveButton = frameContainer.addChild( new PIXI.Graphics() ),
-      buttonsData = m.data.sizes.buttons;
-
-  // Método para configuração do botão
-  saveButton.config = function () {
-    // Renderização
-
-    /// Limpa renderização atual
-    this.clear();
-
-    /// Cor de preenchimento
-    this.beginFill( validationSection.body.isValidDeck ? m.data.colors.darkGreen : m.data.colors.darkFadedGreen );
-
-    /// Confecção
-    this.drawRoundedRect( 0, 0, this.width + buttonsData.paddingX, this.height + buttonsData.paddingY, buttonsData.roundedCorners );
-
-    /// Finalização
-    this.endFill();
-
-    // Texto suspenso
-
-    /// Definição
-    this.hoverText = validationSection.body.isValidDeck ? '' : 'Baralho ainda inválido.';
-
-    /// Nomeação
-    this.hoverTextName = `${ targetFrame.name }-fixedContent-hover-text`;
-  }
-
-  // Geração do texto
-  saveButton.bitmap = saveButton.addChild( new PIXI.BitmapText(
-    'Salvar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
-  ) );
-
-  // Configuração do botão
-  saveButton.config();
-
-  // Posicionamento do texto do botão
-  saveButton.bitmap.position.set( saveButton.width * .5 - saveButton.bitmap.width * .5, saveButton.height * .5 - saveButton.bitmap.height * .5 );
-
-  // Posicionamento do botão
-  saveButton.position.set( targetFrame.width * .015, targetFrame.height - saveButton.height - 9 );
-
-  // Interatividade
-  saveButton.buttonMode = saveButton.interactive = true;
-
-  // Eventos
-
-  /// Para exibição de texto suspenso do ícone
-  saveButton.addListener( 'mouseover', m.app.showHoverText );
-
-  /// Emite som de interação, a depender de se baralho está válido ou não
-  saveButton.addListener( 'click', () =>
-    validationSection.body.isValidDeck ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play()
-  );
-
-  /// Para adição do conjunto de baralhos da tela aos do usuário atual
-  saveButton.addListener( 'click', this.decks.saveDecksSet.bind( this.decks ) );
-
-  // Retorna botão
-  return saveButton;
-}
-
-/// Define moldura em foco
-function setFocusedFrame( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( ![ 'Digit1', 'Digit3' ].includes( event.code ) || event.ctrlKey || !event.shiftKey || !event.altKey ) return;
-
-  // Apenas executa função caso a moldura direita exista
-  if( !m.GameScreen.current.infoContainer.sections.rightFrame ) return;
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  event.preventDefault();
-
-  // Alteração da moldura em foco
-  switch( event.code ) {
-    case 'Digit1':
-      return m.GameFrame.setFocusedFrame( m.GameScreen.current.infoContainer.sections.leftFrame );
-    case 'Digit3':
-      return m.GameFrame.setFocusedFrame( m.GameScreen.current.infoContainer.sections.rightFrame );
-  }
-}
-
-/// Altera componente visível do conteúdo em molduras
-function changeFrameContentComponent( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( ![ 'Digit1', 'Digit2', 'Digit3' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
-
-  // Captura conteúdo da moldura alvo
-  var targetFrameContent = ( function () {
-    switch( event.code ) {
-      case 'Digit1':
-        return m.GameScreen.current.infoContainer.sections.leftFrame.content;
-      case 'Digit2':
-        return m.GameScreen.current.infoContainer.sections.middleFrame.content;
-      case 'Digit3':
-        return m.GameScreen.current.infoContainer.sections.rightFrame?.content;
+  },
+  // Define moldura em foco
+  setFocusedFrame: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( ![ 'Digit1', 'Digit3' ].includes( event.code ) || event.ctrlKey || !event.shiftKey || !event.altKey ) return;
+
+      // Apenas executa função caso a moldura direita exista
+      if( !m.GameScreen.current.infoContainer.sections.rightFrame ) return;
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      event.preventDefault();
+
+      // Alteração da moldura em foco
+      switch( event.code ) {
+        case 'Digit1':
+          return m.GameFrame.setFocusedFrame( m.GameScreen.current.infoContainer.sections.leftFrame );
+        case 'Digit3':
+          return m.GameFrame.setFocusedFrame( m.GameScreen.current.infoContainer.sections.rightFrame );
+      }
     }
-  } )();
+  },
+  // Altera componente visível do conteúdo em molduras
+  changeFrameContentComponent: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
 
-  // Identifica conteúdo alvo
-  var targetComponent = ( function () {
-    switch( targetFrameContent?.type ) {
-      case 'card':
-        return event.shiftKey && event.ctrlKey ? targetFrameContent.container.info.cardCommand :
-               event.shiftKey                  ? targetFrameContent.container.info.cardEffects :
-               event.ctrlKey                   ? targetFrameContent.container.info.cardStats : null;
-      case 'deck':
-        return event.shiftKey ? targetFrameContent.container.components.validation :
-               event.ctrlKey  ? targetFrameContent.container.components.sideDeck : null;
-      default:
-        return null;
-    }
-  } )();
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( ![ 'Digit1', 'Digit2', 'Digit3' ].includes( event.code ) || event.altKey || [ event.shiftKey, event.ctrlKey ].every( key => !key ) ) return;
 
-  // Alteração do componente visível na moldura
-  if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Inativa todos os filtros de dadas seções
-function inactivateSectionFilters( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit4' ) return;
-
-  // Identificadores
-  var cardFilters = m.GameScreen.current.cardFilters,
-      targetBar = Object.values( cardFilters.bars ).find( bar => bar.visible ),
-      targetSection = targetBar.type == 'command' ? 'command' : targetBar.type + 's',
-      targetBarBody = targetBar.sections.body,
-      sectionsByKey = { ctrlKey: 0, shiftKey: 1, altKey: 2 },
-      filterSections = [];
-
-  // Identifica seções afetadas em função de teclas de controle pressionadas
-  for( let key of Object.keys( sectionsByKey ) )
-    if( event[ key ] ) filterSections.push( targetBarBody.children[ sectionsByKey[ key ] ] );
-
-  // Caso nenhuma tecla de controle tenha sido pressionada, mira todas as seções da barra alvo
-  if( !filterSections.length ) filterSections = targetBarBody.children;
-
-  // Itera por seções afetadas
-  for( let section of filterSections ) {
-    // Itera por filtros das seções afetadas
-    for( let filter of section.filtersArray ) {
-      // Inativa filtro
-      targetBarBody.inactivateFilter( filter );
-
-      // Remove filtro
-      cardFilters.remove( targetSection, filter );
-    }
-  }
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Alterna exibição das seções de cartas
-function toggleCardSections( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit9' || [ event.ctrlKey, event.shiftKey ].every( key => !key ) ) return;
-
-  // Captura escopos alvos
-  var scopes =
-    event.shiftKey && event.ctrlKey ? [ 'list', 'frame' ] :
-    event.shiftKey                  ? [ 'frame' ] :
-    event.ctrlKey                   ? [ 'list' ] : null;
-
-  // Define se seções dos escopos devem ser exibidas ou não
-  var scopesBoolean = !m.Card.sectionsVisibility[ scopes[0] ];
-
-  // Itera por escopos alvos
-  for( let scope of scopes ) {
-    // Atualiza exibição das seções em escopo atual
-    m.Card.sectionsVisibility[ scope ] = scopesBoolean;
-
-    // Atualiza exibição das seções em cartas do escopo atual
-    switch( scope ) {
-      case 'list':
-        for( let listName in m.GameScreen.current.cardLists.sections ) {
-          // Identificadores
-          let listCards = m.GameScreen.current.cardLists.sections[ listName ]?.cards;
-
-          // Filtra listas inexistentes
-          if( !listCards ) continue;
-
-          // Atualiza visibilidade de seções de cartas da lista alvo
-          for( let card of listCards ) card.body.updateSectionsVisibility( scope );
+      // Captura conteúdo da moldura alvo
+      var targetFrameContent = ( function () {
+        switch( event.code ) {
+          case 'Digit1':
+            return m.GameScreen.current.infoContainer.sections.leftFrame.content;
+          case 'Digit2':
+            return m.GameScreen.current.infoContainer.sections.middleFrame.content;
+          case 'Digit3':
+            return m.GameScreen.current.infoContainer.sections.rightFrame?.content;
         }
-        break;
-      case 'frame':
-        for( let frame of m.GameScreen.current.frames )
-          if( frame.content.type == 'card' ) frame.content.container.body.updateSectionsVisibility( scope );
+      } )();
+
+      // Identifica conteúdo alvo
+      var targetComponent = ( function () {
+        switch( targetFrameContent?.type ) {
+          case 'card':
+            return event.shiftKey && event.ctrlKey ? targetFrameContent.container.info.cardCommand :
+                   event.shiftKey                  ? targetFrameContent.container.info.cardEffects :
+                   event.ctrlKey                   ? targetFrameContent.container.info.cardStats : null;
+          case 'deck':
+            return event.shiftKey ? targetFrameContent.container.components.validation :
+                   event.ctrlKey  ? targetFrameContent.container.components.sideDeck : null;
+          default:
+            return null;
+        }
+      } )();
+
+      // Alteração do componente visível na moldura
+      if( targetComponent ) targetFrameContent.toggleVisibleComponent( targetComponent );
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
+  // Inativa todos os filtros de dadas seções
+  inactivateSectionFilters: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.code != 'Digit4' ) return;
+
+      // Identificadores
+      var cardFilters = m.GameScreen.current.cardFilters,
+          targetBar = Object.values( cardFilters.bars ).find( bar => bar.visible ),
+          targetSection = targetBar.type == 'command' ? 'command' : targetBar.type + 's',
+          targetBarBody = targetBar.sections.body,
+          sectionsByKey = { ctrlKey: 0, shiftKey: 1, altKey: 2 },
+          filterSections = [];
+
+      // Identifica seções afetadas em função de teclas de controle pressionadas
+      for( let key of Object.keys( sectionsByKey ) )
+        if( event[ key ] ) filterSections.push( targetBarBody.children[ sectionsByKey[ key ] ] );
+
+      // Caso nenhuma tecla de controle tenha sido pressionada, mira todas as seções da barra alvo
+      if( !filterSections.length ) filterSections = targetBarBody.children;
+
+      // Itera por seções afetadas
+      for( let section of filterSections ) {
+        // Itera por filtros das seções afetadas
+        for( let filter of section.filtersArray ) {
+          // Inativa filtro
+          targetBarBody.inactivateFilter( filter );
+
+          // Remove filtro
+          cardFilters.remove( targetSection, filter );
+        }
+      }
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
+  // Alterna exibição das seções de cartas
+  toggleCardSections: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.code != 'Digit9' || [ event.ctrlKey, event.shiftKey ].every( key => !key ) ) return;
+
+      // Captura escopos alvos
+      var scopes =
+        event.shiftKey && event.ctrlKey ? [ 'list', 'frame' ] :
+        event.shiftKey                  ? [ 'frame' ] :
+        event.ctrlKey                   ? [ 'list' ] : null;
+
+      // Define se seções dos escopos devem ser exibidas ou não
+      var scopesBoolean = !m.Card.sectionsVisibility[ scopes[0] ];
+
+      // Itera por escopos alvos
+      for( let scope of scopes ) {
+        // Atualiza exibição das seções em escopo atual
+        m.Card.sectionsVisibility[ scope ] = scopesBoolean;
+
+        // Atualiza exibição das seções em cartas do escopo atual
+        switch( scope ) {
+          case 'list':
+            for( let listName in m.GameScreen.current.cardLists.sections ) {
+              // Identificadores
+              let listCards = m.GameScreen.current.cardLists.sections[ listName ]?.cards;
+
+              // Filtra listas inexistentes
+              if( !listCards ) continue;
+
+              // Atualiza visibilidade de seções de cartas da lista alvo
+              for( let card of listCards ) card.body.updateSectionsVisibility( scope );
+            }
+            break;
+          case 'frame':
+            for( let frame of m.GameScreen.current.frames )
+              if( frame.content.type == 'card' ) frame.content.container.body.updateSectionsVisibility( scope );
+        }
+      }
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
+  // Alterna modo de layout
+  changeLayoutMode: {
+    value: function ( event ) {
+      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.code != 'Digit0' || !event.ctrlKey ) return;
+
+      // Alternação do modo de layout
+      DeckBuildingScreen.setLayout( DeckBuildingScreen.layoutMode == 1 ? 2 : 1 );
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
     }
   }
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
-
-/// Alterna modo de layout
-function changeLayoutMode( event ) {
-  // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
-  if( event.repeat ) return;
-
-  // Apenas executa função caso teclas pressionadas sejam válidas
-  if( event.code != 'Digit0' || !event.ctrlKey ) return;
-
-  // Alternação do modo de layout
-  DeckBuildingScreen.setLayout( DeckBuildingScreen.layoutMode == 1 ? 2 : 1 );
-
-  // Impede que teclas do evento acionem funcionalidades próprias do navegador
-  return event.preventDefault();
-}
+} );

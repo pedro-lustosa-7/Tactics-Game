@@ -229,44 +229,55 @@ defineProperties: {
   // Áudios
   assets.audios = {
     // Músicas
-    soundTracks: getAudiosByType( 'track', .25 ),
+    soundTracks: {},
     // Efeitos sonoros
-    soundEffects: getAudiosByType( 'effect', .1 )
+    soundEffects: {}
   };
-}
 
-// Funções
+  // Métodos não configuráveis de 'assets.audios'
+  Object.defineProperties( assets.audios, {
+    // Retorna objeto com áudios de dado tipo
+    getByType: {
+      value: function ( audioType = '', defaultVolume = 1 ) {
+        // Identificadores
+        var audiosObject = {},
+            audiosList = document.querySelectorAll( `audio[ data-type="${ audioType }" ]` );
 
-/// Retorna objeto com áudios de dado tipo
-function getAudiosByType( audioType = '', defaultVolume = 1 ) {
-  // Identificadores
-  var audiosObject = {},
-      audiosList = document.querySelectorAll( `audio[ data-type="${ audioType }" ]` );
+        // Itera por áudios
+        for( let audio of audiosList ) {
+          // Atribui a áudio seu volume padrão
+          audio.volume = defaultVolume;
 
-  // Itera por áudios
-  for( let audio of audiosList ) {
-    // Atribui a áudio seu volume padrão
-    audio.volume = defaultVolume;
+          // Popula objeto de áudios
+          audiosObject[ audio.dataset.name ] = audio;
 
-    // Popula objeto de áudios
-    audiosObject[ audio.dataset.name ] = audio;
+          // Para músicas, adiciona evento para programar repetição do áudio
+          if( audioType == 'track' ) audio.addEventListener( 'ended', function ( event ) {
+            // Identificadores
+            var currentScreen = m.GameScreen.current;
 
-    // Para músicas, adiciona evento para programar repetição do áudio
-    if( audioType == 'track' ) audio.addEventListener( 'ended', function ( event ) {
-      // Identificadores
-      var currentScreen = m.GameScreen.current;
+            // Encerra função caso música alvo não seja a da tela atual
+            if( currentScreen.soundTrack != event.target ) return;
 
-      // Encerra função caso música alvo não seja a da tela atual
-      if( currentScreen.soundTrack != event.target ) return;
+            // Programa repetição da música
+            return setTimeout( function ( audioScreen, audio ) {
+              // Se tela atual ainda for a da música, repeti-la
+              if( m.GameScreen.current == audioScreen ) return audio.play();
+            }, 30000, currentScreen, event.target );
+          } );
+        }
 
-      // Programa repetição da música
-      return setTimeout( function ( audioScreen, audio ) {
-        // Se tela atual ainda for a da música, repeti-la
-        if( m.GameScreen.current == audioScreen ) return audio.play();
-      }, 30000, currentScreen, event.target );
-    } );
-  }
+        // Retorna objeto de áudios
+        return audiosObject;
+      }
+    }
+  } );
 
-  // Retorna objeto de áudios
-  return audiosObject;
+  // Captura de áudios
+
+  /// Músicas
+  assets.audios.soundTracks = assets.audios.getByType( 'track', .25 );
+
+  /// Efeitos sonoros
+  assets.audios.soundEffects = assets.audios.getByType( 'effect', .1 )
 }

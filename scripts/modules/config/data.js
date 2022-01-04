@@ -18,7 +18,7 @@ defineProperties: {
     artists: []
   };
 
-  // Métodos de 'data.creators'
+  // Métodos não configuráveis de 'data.creators'
   Object.defineProperties( data.creators, {
     // Retorna nome do artista de uma imagem
     getImageArtist: {
@@ -89,7 +89,7 @@ defineProperties: {
     darkFadedBlue: 0x363663 // hsl( 240deg, 30%, 30% )
   };
 
-  // Métodos de 'data.colors'
+  // Métodos não configuráveis de 'data.colors'
   Object.defineProperties( data.colors, {
     // Retorna uma cor que contrasta com a passada
     contrastWith: {
