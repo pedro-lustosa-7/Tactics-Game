@@ -1,5 +1,8 @@
 // Módulos
 
+/// Usuário do jogo
+export { GameUser } from './modules/game-user.js';
+
 /// Configurações
 
 //// Utilitários
@@ -48,9 +51,6 @@ export { ConfirmationModal } from './modules/user-interface/modals/confirmation-
 export { PromptModal } from './modules/user-interface/modals/prompt-modals/prompt-modal.js';
 
 /// Elementos do jogo
-
-//// Usuários
-export { GameUser } from './modules/game-elements/game-user.js';
 
 //// Partidas
 export { GameMatch } from './modules/game-elements/game-match.js';

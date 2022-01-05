@@ -1,6 +1,6 @@
 <?
   # Inclusões
-  require_once( '../config/main.php' );
+  require_once( dirname( __FILE__, 2 ) . '/config/main.php' );
 ?>
 <!DOCTYPE html>
 <html lang="pt-BR">
@@ -26,14 +26,15 @@
     <script src='scripts/tactics.js' type='module'></script>
 
     <?
+      # Para caso ambiente seja o de produção
       if( !DEVELOPMENT_ENV ):
         # Registra usuários que acessaram site
         ( function () {
           # Não executa função caso não haja um nome de usuário
           if( empty( $_SERVER[ 'PHP_AUTH_USER' ] ) ) return;
 
-          # Data atual
-          $current_date = date( 'd/m/Y H:i' );
+          # Arquivo de logs
+          $log_file = dirname( __FILE__ ) . '/users-log.txt';
 
           # Nome do usuário
           $user_name = $_SERVER[ 'PHP_AUTH_USER' ];
@@ -44,8 +45,8 @@
           # Eventual IP do usuário via proxy
           $proxy_ip = $_SERVER[ 'HTTP_CLIENT_IP' ] ?? $_SERVER[ 'HTTP_X_FORWARDED_FOR' ] ?? 'Nenhum';
 
-          # Arquivo de logs
-          $log_file = dirname( __FILE__ ) . '/users-log.txt';
+          # Data atual
+          $current_date = date( 'd/m/Y H:i:s' );
 
           # Texto a inserir no arquivo
           $log_text = "Usuário: $user_name\n  IP: $user_ip ( Proxy: $proxy_ip )\n  Data: $current_date\n\n";

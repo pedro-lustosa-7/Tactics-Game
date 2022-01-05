@@ -17,9 +17,7 @@ defineProperties: {
   };
 
   // Identifica se jogo está em ambiente de desenvolvimento
-  app.isInDevelopment = ( function () {
-    return true;
-  } )();
+  app.isInDevelopment = ( () => ![ 'tactics-card-game.com', 'www.tactics-card-game.com' ].includes( location.hostname ) )();
 
   // Identifica teclas de controle pressionadas
   app.keysPressed = {
