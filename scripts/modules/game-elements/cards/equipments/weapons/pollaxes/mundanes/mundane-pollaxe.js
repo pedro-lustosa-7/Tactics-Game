@@ -9,11 +9,11 @@ export const MundanePollaxe = function ( config = {} ) {
   MundanePollaxe.init( this );
 
   // Identificadores
-  var { size = 'medium', grade = 'normal' } = config,
+  var { size = 'medium', grade = 'ordinary' } = config,
       { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ 'normal', 'masterpiece' ].includes( grade ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 'ordinary', 'masterpiece' ].includes( grade ) );
 
   // Atribuição de propriedades pré-superconstrutor
 

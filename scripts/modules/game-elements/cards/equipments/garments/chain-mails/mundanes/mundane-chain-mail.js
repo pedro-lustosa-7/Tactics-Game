@@ -54,7 +54,7 @@ defineProperties: {
     let typeset = content.typeset;
 
     /// Categoria
-    typeset.grade = 'normal';
+    typeset.grade = 'ordinary';
   }
 
   // Ordem inicial das variações desta carta na grade

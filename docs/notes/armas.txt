@@ -3,10 +3,10 @@ Site com Exemplos Diversos de Armas e Armaduras: https://www.armorvenue.com
 Raridade por condição:
 
 Equipamento             Raridade
-  Normal                  Comum
+  Ordinário               Comum
   Obra-prima              Incomum
-  Mágico                  Raro
-  Artefato                Único
+  Artefato                Raro
+  Relíquia                Único
 
 Defesas por ataque:
 
@@ -59,9 +59,21 @@ Bestas:
 
 ---------------------------------------------------------------------------------------------------
 
-Trajes:
+Trajes Mundanos:
   1. Jaquetão                   ( Gambeson )
   2. Cota de Malhas             ( Chain Mail )
   3. Armadura Escamada          ( Scale Armor )
   4. Brigantina                 ( Brigandine )
   5. Armadura de Placas         ( Plate Armor )
+
+---------------------------------------------------------------------------------------------------
+
+Apetrechos Mundanos:
+  1. Berrante                    ( Horn )
+  2. Pavês                       ( Pavise )
+  3. Veneno                      ( Poison )
+  4. Piche                       ( Pitch )
+
+---------------------------------------------------------------------------------------------------
+
+Artefatos:

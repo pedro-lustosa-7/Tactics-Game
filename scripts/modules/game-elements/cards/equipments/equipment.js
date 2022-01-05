@@ -14,7 +14,7 @@ export const Equipment = function ( config = {} ) {
     m.oAssert( typeset.attachability );
     m.oAssert( [ 'weapon', 'garment', 'implement' ].includes( typeset.equipage ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
-    m.oAssert( [ 'normal', 'masterpiece', 'magical', 'artifact' ].includes( typeset.grade ) );
+    m.oAssert( [ 'ordinary', 'masterpiece', 'artifact', 'relic' ].includes( typeset.grade ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -29,13 +29,13 @@ export const Equipment = function ( config = {} ) {
   ///// Raridade
   typeset.rarity = ( function () {
     switch( typeset.grade ) {
-      case 'normal':
+      case 'ordinary':
         return 'common';
       case 'masterpiece':
         return 'uncommon';
-      case 'magical':
-        return 'rare';
       case 'artifact':
+        return 'rare';
+      case 'relic':
         return 'unique';
     }
   } )();
@@ -167,7 +167,7 @@ defineProperties: {
     /// Retorna cópia da carta de equipamento
     equipment.copy = function () {
       // Para armas mundanas
-      if( this.content.typeset.equipage == 'weapon' && [ 'normal', 'masterpiece' ].includes( this.content.typeset.grade ) )
+      if( this.content.typeset.equipage == 'weapon' && [ 'ordinary', 'masterpiece' ].includes( this.content.typeset.grade ) )
         return new this.constructor( { size: this.content.typeset.size, grade: this.content.typeset.grade } );
 
       // Para equipamentos com tamanho

@@ -110,7 +110,7 @@ export const CardsFilter = function ( config = {} ) {
         } ) );
         // Filtros de categoria
         filterBody.sections.grade = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
-          components: [ 'normal', 'masterpiece', 'magical', 'artifact' ],
+          components: [ 'ordinary', 'masterpiece', 'artifact', 'relic' ],
           iconsKey: 'equipmentsGrade',
           hoverTextMethod: 'getEquipmentGrade',
           last: true

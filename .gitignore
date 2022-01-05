@@ -1,2 +1,5 @@
 # Arquivos temporários do LibreOffice
 /docs/spreadsheets/.~lock*
+
+# Arquivo com módulos concatenados, para uso em produção
+/scripts/tactics-release.js

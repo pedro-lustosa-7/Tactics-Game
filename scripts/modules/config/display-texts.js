@@ -459,14 +459,14 @@ defineProperties: {
   displayTexts.getEquipmentGrade = function ( string, config = {} ) {
     // Retorna texto equivalente a 'string'
     switch( string ) {
-      case 'normal':
-        return config.plural ? 'Normais' : 'Normal';
+      case 'ordinary':
+        return config.plural ? 'Ordinários' : 'Ordinário';
       case 'masterpiece':
         return config.plural ? 'Obras-Primas' : 'Obra-Prima';
-      case 'magical':
-        return config.plural ? 'Mágicos' : 'Mágico';
       case 'artifact':
         return config.plural ? 'Artefatos' : 'Artefato';
+      case 'relic':
+        return config.plural ? 'Relíquias' : 'Relíquia';
       default:
         return defaultFallback;
     }

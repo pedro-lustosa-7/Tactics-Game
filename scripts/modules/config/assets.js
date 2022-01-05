@@ -144,10 +144,10 @@ defineProperties: {
       },
       // De categorias de equipamentos
       equipmentsGrade: {
-        normal: 'dummy-icon',
+        ordinary: 'dummy-icon',
         masterpiece: 'dummy-icon',
-        magical: 'dummy-icon',
-        artifact: 'dummy-icon'
+        artifact: 'dummy-icon',
+        relic: 'dummy-icon'
       },
       // De armas
       weapons: {

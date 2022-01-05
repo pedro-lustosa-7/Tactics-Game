@@ -114,14 +114,14 @@ export const CardsList = function ( config = {} ) {
           // Para equipamentos com tamanho
           else {
             // Para armas mundanas
-            if( sampleCard.content.typeset.equipage == 'weapon' && [ 'normal', 'masterpiece' ].includes( sampleCard.content.typeset.grade ) ) {
+            if( sampleCard.content.typeset.equipage == 'weapon' && [ 'ordinary', 'masterpiece' ].includes( sampleCard.content.typeset.grade ) ) {
               // Itera por tamanhos do escopo
               for( let size of scopeSizes ) {
                 // Filtra armas largas não existentes
                 if( size == 'large' && [ 'sword', 'bow', 'crossbow' ].includes( sampleCard.content.typeset.role.name ) ) continue;
 
                 // Itera por categorias mundanas, e adiciona à lista as variações da carta
-                for( let grade of [ 'normal', 'masterpiece' ] ) this.cards.push( new cardConstructor( { size: size, grade: grade } ) );
+                for( let grade of [ 'ordinary', 'masterpiece' ] ) this.cards.push( new cardConstructor( { size: size, grade: grade } ) );
               }
             }
             // Para equipamentos que não sejam armas mundanas

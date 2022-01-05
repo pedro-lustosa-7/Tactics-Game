@@ -83,7 +83,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo não deve ser um artefato.\n\n' +
+      'Alvo não deve ser uma relíquia.\n\n' +
       'Afasta alvo.\n\n' +
       'O custo de mana desta magia é igual à equipagem de alvo – enquanto convertida em 1 para apetrecho, 2 para arma e 3 para traje – somada a seu tamanho – enquanto convertido em 0 para nulo, 1 para pequeno, 2 para médio e 3 para grande.';
   }

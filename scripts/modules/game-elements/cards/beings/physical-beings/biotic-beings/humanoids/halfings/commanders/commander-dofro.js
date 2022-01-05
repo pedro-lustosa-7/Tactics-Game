@@ -102,8 +102,8 @@ defineProperties: {
     /// Epígrafe
     content.epigraph =
       'Originalmente um pastor, Dofro foi impelido às armas por um canalizador que, passando-se por um viajante, raptara-o ao visitar sua vila. ' +
-      'Segundo ele, os anais cósmicos predestinam Dofro a destruir um artefato que obterá via um combate, ou, do contrário, uma força maligna o usará para conquistar o mundo.\n\n' +
-      'Desde então, Dofro conseguiu recrutar alguns combatentes para sua causa, e, alerta, treina para o dia do encontro com o artefato.';
+      'Segundo ele, os anais cósmicos predestinam Dofro a destruir uma relíquia que obterá via um combate, ou, do contrário, uma força maligna a usará para conquistar o mundo.\n\n' +
+      'Desde então, Dofro conseguiu recrutar alguns combatentes para sua causa, e, alerta, treina para o dia do encontro com a relíquia.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;
@@ -131,9 +131,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Na montagem de teu baralho principal, deves obrigatória e gratuitamente incluir um artefato, alcunhado de "precioso".\n\n' +
-      'Ao fim de arranjos, deves permutar o precioso com uma carta do oponente que não [seu comandante/um artefato].\n\n' +
-      'Em batalhas, derrotas o oponente assim que o precioso não estiver ativo.';
+      'Na montagem de teu baralho principal, deves obrigatória e gratuitamente incluir uma relíquia, alcunhada de "preciosa".\n\n' +
+      'Ao fim de arranjos, deves permutar a preciosa com uma carta do oponente que não [seu comandante/uma relíquia].\n\n' +
+      'Em batalhas, derrotas o oponente assim que a preciosa não estiver ativa.';
   }
 
   // Ordem inicial das variações desta carta na grade

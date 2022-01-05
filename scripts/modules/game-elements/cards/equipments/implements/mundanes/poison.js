@@ -52,7 +52,7 @@ defineProperties: {
     typeset.weight = 'light';
 
     /// Categoria
-    typeset.grade = 'normal';
+    typeset.grade = 'ordinary';
 
     /// Empunhadura
     typeset.wielding = 'no-handed';
