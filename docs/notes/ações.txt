@@ -58,6 +58,7 @@ Ações por Estágios:
       Engajar
       Desengajar
       Manejar
+      Expelir
     Ações Livres:
       Sustentar
     Ações Reativas:

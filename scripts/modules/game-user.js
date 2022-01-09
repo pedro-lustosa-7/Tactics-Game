@@ -124,7 +124,7 @@ export const GameUser = function ( config = {} ) {
         new m.MagicTheChampion(),
         new m.MagicSuppress(),
         new m.MagicFreeze(),
-        new m.MagicExpel(),
+        new m.MagicOrchestrate(),
         new m.MagicWeave()
       ], true );
 

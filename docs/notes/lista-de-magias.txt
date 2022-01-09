@@ -3,8 +3,8 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
   Facilita canalizações; impede ou dissipa magias; restaura mana; modifica magias, comumente aprimorando suas estatísticas.
 
   Magias:
-    Expelir       ( Expel )
     Esculpir      ( Shape )
+    Orquestrar    ( Orchestrate )
     Entrelaçar    ( Weave )
     Queimar       ( Burn )
 
@@ -26,7 +26,7 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
     Refletir      ( Reflect )
 
   Outros:
-    1. Todo metothe tem acesso à ação "absorver".
+    1. Em combates, todo metothe tem acesso à ação "expelir"; em remobilizações, à ação "absorver".
 
 ---------------------------------------------------------------------------------------------------
 

@@ -339,8 +339,8 @@ export { MundanePlateArmor } from './modules/game-elements/cards/equipments/garm
 
 ////// Apetrechos
 export { Implement } from './modules/game-elements/cards/equipments/implements/implement.js';
-export { Pavise } from './modules/game-elements/cards/equipments/implements/mundanes/pavise.js';
 export { Horn } from './modules/game-elements/cards/equipments/implements/mundanes/horn.js';
+export { Pavise } from './modules/game-elements/cards/equipments/implements/mundanes/pavise.js';
 export { Poison } from './modules/game-elements/cards/equipments/implements/mundanes/poison.js';
 export { Pitch } from './modules/game-elements/cards/equipments/implements/mundanes/pitch.js';
 
@@ -349,8 +349,8 @@ export { Magic } from './modules/game-elements/cards/magics/magic.js';
 
 ////// Metoth
 export { Metoth } from './modules/game-elements/cards/magics/metoth/metoth.js';
-export { MagicExpel } from './modules/game-elements/cards/magics/metoth/spells/magic-expel.js';
 export { MagicShape } from './modules/game-elements/cards/magics/metoth/spells/magic-shape.js';
+export { MagicOrchestrate } from './modules/game-elements/cards/magics/metoth/spells/magic-orchestrate.js';
 export { MagicWeave } from './modules/game-elements/cards/magics/metoth/spells/magic-weave.js';
 export { MagicBurn } from './modules/game-elements/cards/magics/metoth/spells/magic-burn.js';
 export { MagicAttract } from './modules/game-elements/cards/magics/metoth/spells/magic-attract.js';
