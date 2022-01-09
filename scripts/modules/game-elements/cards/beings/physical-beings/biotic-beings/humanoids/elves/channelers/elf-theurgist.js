@@ -69,7 +69,7 @@ export const ElfTheurgist = function ( config = {} ) {
         fighting.increase( 1, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneFalchion() );
+        this.equip( new m.WeaponFalchion() );
 
         // Canalização
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
@@ -80,10 +80,10 @@ export const ElfTheurgist = function ( config = {} ) {
         fighting.increase( 1, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneFalchion() );
+        this.equip( new m.WeaponFalchion() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
 
         // Canalização
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 3 ];
@@ -95,11 +95,11 @@ export const ElfTheurgist = function ( config = {} ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneFalchion() );
-        this.equip( new m.MundaneFalchion() );
+        this.equip( new m.WeaponFalchion() );
+        this.equip( new m.WeaponFalchion() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
 
         // Canalização
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];
@@ -111,11 +111,11 @@ export const ElfTheurgist = function ( config = {} ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneFalchion( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneFalchion( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponFalchion( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponFalchion( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
 
         // Canalização
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 4 ];

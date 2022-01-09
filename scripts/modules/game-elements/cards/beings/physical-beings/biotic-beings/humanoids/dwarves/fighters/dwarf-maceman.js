@@ -65,48 +65,48 @@ export const DwarfMaceman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 1, 'club' );
+        fighting.increase( 1, 'bludgeon' );
         fighting.increase( 1, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneWarHammer() );
-        this.equip( new m.MundaneAspis() );
+        this.equip( new m.WeaponWarHammer() );
+        this.equip( new m.WeaponAspis() );
         break;
       case 2:
         // Habilidades
-        fighting.increase( 1, 'club' );
+        fighting.increase( 1, 'bludgeon' );
         fighting.increase( 2, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneWarHammer() );
-        this.equip( new m.MundaneAspis() );
+        this.equip( new m.WeaponWarHammer() );
+        this.equip( new m.WeaponAspis() );
 
         // Trajes
-        this.equip( new m.MundaneChainMail() );
+        this.equip( new m.GarmentChainMail() );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 2, 'club' );
+        fighting.increase( 2, 'bludgeon' );
         fighting.increase( 4, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneWarHammer( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneAspis() );
+        this.equip( new m.WeaponWarHammer( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponAspis() );
 
         // Trajes
-        this.equip( new m.MundaneChainMail() );
+        this.equip( new m.GarmentChainMail() );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 3, 'club' );
+        fighting.increase( 3, 'bludgeon' );
         fighting.increase( 5, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneWarHammer( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneAspis( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponWarHammer( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponAspis( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneChainMail() );
+        this.equip( new m.GarmentChainMail() );
     }
   }
 };

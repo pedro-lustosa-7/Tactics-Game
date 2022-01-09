@@ -16,8 +16,8 @@ export const fighting = function () {
     addEquipmentWeapons: function () {
       // Identificadores
       var equipmentWeapons = {
-        club: {
-          name: 'club', skill: 4, baseSkill: 0, type: 'melee'
+        bludgeon: {
+          name: 'bludgeon', skill: 4, baseSkill: 0, type: 'melee'
         },
         sword: {
           name: 'sword', skill: 2, baseSkill: 0, type: 'melee'

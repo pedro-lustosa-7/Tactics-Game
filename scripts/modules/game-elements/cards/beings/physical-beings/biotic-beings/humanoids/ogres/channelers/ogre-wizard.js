@@ -66,28 +66,28 @@ export const OgreWizard = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Apetrechos
-        this.equip( new m.Horn( { size: 'large' } ) );
+        this.equip( new m.ImplementHorn( { size: 'large' } ) );
 
         // Canalização
         paths.metoth.skill = 1;
         break;
       case 2:
         // Apetrechos
-        this.equip( new m.Horn( { size: 'large' } ) );
+        this.equip( new m.ImplementHorn( { size: 'large' } ) );
 
         // Canalização
         paths.metoth.skill = 2;
         break;
       case 3:
         // Apetrechos
-        this.equip( new m.Horn( { size: 'large' } ) );
+        this.equip( new m.ImplementHorn( { size: 'large' } ) );
 
         // Canalização
         paths.metoth.skill = 3;
         break;
       case 4:
         // Apetrechos
-        this.equip( new m.Horn( { size: 'large' } ) );
+        this.equip( new m.ImplementHorn( { size: 'large' } ) );
 
         // Canalização
         paths.metoth.skill = 4;

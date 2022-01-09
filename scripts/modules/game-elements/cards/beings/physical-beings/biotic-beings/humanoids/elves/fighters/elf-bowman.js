@@ -68,7 +68,7 @@ export const ElfBowman = function ( config = {} ) {
         fighting.increase( 3, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneShortbow() );
+        this.equip( new m.WeaponShortbow() );
         break;
       case 2:
         // Habilidades
@@ -76,11 +76,11 @@ export const ElfBowman = function ( config = {} ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneShortbow() );
-        this.equip( new m.MundaneFalchion() );
+        this.equip( new m.WeaponShortbow() );
+        this.equip( new m.WeaponFalchion() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 3:
         // Habilidades
@@ -88,14 +88,14 @@ export const ElfBowman = function ( config = {} ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneShortbow() );
-        this.equip( new m.MundaneFalchion() );
+        this.equip( new m.WeaponShortbow() );
+        this.equip( new m.WeaponFalchion() );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Shortbow ).equip( new m.Poison() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPoison() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 4:
         // Habilidades
@@ -103,14 +103,14 @@ export const ElfBowman = function ( config = {} ) {
         fighting.increase( 3, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneShortbow( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneFalchion() );
+        this.equip( new m.WeaponShortbow( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponFalchion() );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Shortbow ).equip( new m.Poison() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPoison() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
     }
   }
 };

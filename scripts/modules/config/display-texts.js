@@ -495,7 +495,7 @@ defineProperties: {
     switch( string ) {
       case 'unarmed':
         return 'Desarmado';
-      case 'club':
+      case 'bludgeon':
         return config.plural ? 'Clavas' : 'Clava';
       case 'sword':
         return config.plural ? 'Espadas' : 'Espada';

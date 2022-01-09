@@ -68,42 +68,42 @@ export const HalfingSlinger = function ( config = {} ) {
         fighting.increase( 3, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 5, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'small', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 6, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'small', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneChainMail( { size: 'small' } ) );
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 8, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'small', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneChainMail( { size: 'small' } ) );
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
     }
   }
 };

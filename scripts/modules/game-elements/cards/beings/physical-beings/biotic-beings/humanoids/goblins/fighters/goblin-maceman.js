@@ -65,46 +65,46 @@ export const GoblinMaceman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 2, 'club' );
+        fighting.increase( 2, 'bludgeon' );
 
         // Armas
-        this.equip( new m.MundaneFlail( { size: 'small' } ) );
+        this.equip( new m.WeaponFlail( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
-        fighting.increase( 3, 'club' );
+        fighting.increase( 3, 'bludgeon' );
 
         // Armas
-        this.equip( new m.MundaneFlail( { size: 'small' } ) );
+        this.equip( new m.WeaponFlail( { size: 'small' } ) );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Flail ).equip( new m.Poison() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponFlail ).equip( new m.ImplementPoison() );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 4, 'club' );
+        fighting.increase( 4, 'bludgeon' );
 
         // Armas
-        this.equip( new m.MundaneFlail( { size: 'small' } ) );
+        this.equip( new m.WeaponFlail( { size: 'small' } ) );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Flail ).equip( new m.Poison() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponFlail ).equip( new m.ImplementPoison() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 5, 'club' );
+        fighting.increase( 5, 'bludgeon' );
 
         // Armas
-        this.equip( new m.MundaneFlail( { size: 'small', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponFlail( { size: 'small', grade: 'masterpiece' } ) );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Flail ).equip( new m.Poison() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponFlail ).equip( new m.ImplementPoison() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
     }
   }
 };

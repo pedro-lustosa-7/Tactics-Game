@@ -68,43 +68,43 @@ export const HumanCrossbowman = function ( config = {} ) {
         fighting.increase( 1, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow() );
+        this.equip( new m.WeaponDefaultCrossbow() );
         break;
       case 2:
         // Habilidades
         fighting.increase( 2, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow() );
+        this.equip( new m.WeaponDefaultCrossbow() );
 
         // Apetrechos
-        this.equip( new m.Pavise() );
+        this.equip( new m.ImplementPavise() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 3, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow() );
+        this.equip( new m.WeaponDefaultCrossbow() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
 
         // Apetrechos
-        this.equip( new m.Pavise() );
+        this.equip( new m.ImplementPavise() );
         break;
       case 4:
         // Habilidades
         fighting.increase( 4, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow() );
+        this.equip( new m.WeaponDefaultCrossbow() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
 
         // Apetrechos
-        this.equip( new m.Pavise() );
+        this.equip( new m.ImplementPavise() );
     }
   }
 };

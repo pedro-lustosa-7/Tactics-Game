@@ -68,8 +68,8 @@ export const OrcAxeman = function ( config = {} ) {
         fighting.increase( 2, 'axe' );
 
         // Armas
-        this.equip( new m.MundaneBattleAxe() );
-        this.equip( new m.MundaneBuckler() );
+        this.equip( new m.WeaponBattleAxe() );
+        this.equip( new m.WeaponBuckler() );
         break;
       case 2:
         // Habilidades
@@ -77,8 +77,8 @@ export const OrcAxeman = function ( config = {} ) {
         fighting.increase( 1, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneBattleAxe() );
-        this.equip( new m.MundaneRondache() );
+        this.equip( new m.WeaponBattleAxe() );
+        this.equip( new m.WeaponRondache() );
         break;
       case 3:
         // Habilidades
@@ -86,8 +86,8 @@ export const OrcAxeman = function ( config = {} ) {
         fighting.increase( 2, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneBattleAxe() );
-        this.equip( new m.MundaneAspis() );
+        this.equip( new m.WeaponBattleAxe() );
+        this.equip( new m.WeaponAspis() );
         break;
       case 4:
         // Habilidades
@@ -95,8 +95,8 @@ export const OrcAxeman = function ( config = {} ) {
         fighting.increase( 3, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneBattleAxe( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneAspis() );
+        this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponAspis() );
     }
   }
 };

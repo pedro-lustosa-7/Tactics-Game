@@ -68,40 +68,40 @@ export const HalfingCrossbowman = function ( config = {} ) {
         fighting.increase( 1, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 1, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneChainMail( { size: 'small' } ) );
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 2, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneChainMail( { size: 'small' } ) );
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 3, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneChainMail( { size: 'small' } ) );
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
     }
   }
 };

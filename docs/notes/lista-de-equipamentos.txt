@@ -86,10 +86,10 @@ Artefatos:
   Armadura Quartzada -> Armadura pesada com cobertura e resistências inferiores a de placas, mas com resistência contra mana, e capacidade de liberar esse mana após afastada.
   Armadura dos Heróis -> Armadura pesada com resistências um pouco superiores a de placas, cobertura 10, condutividade 0 e resistência contra mana.
 
-  Cajado da Autarquia -> Enquanto o cajado estiver ativo: fichas dependentes não são removidas com a inativação do convocante; a inativação de magias que geram fichas não remove fichas já geradas.
-  Cajado de Absorção -> Em remobilizações, confere ação absorver, em que mana é vinculado a cajado. Cajado usa o mana vinculado para canalizar "Rasgar" ou "Raio de Mana".
+  Cetro da Autarquia -> Enquanto o cajado estiver ativo: fichas dependentes não são removidas com a inativação do convocante; a inativação de magias que geram fichas não remove fichas já geradas.
+  Bastão de Absorção -> Em remobilizações, confere ação absorver, em que mana é vinculado a cajado. Cajado usa o mana vinculado para canalizar "Rasgar" ou "Raio de Mana".
+  Báculo do Umbral -> Em combates e remobilizações, vinculante pode usar efeito da magia "Consumir", sob um máximo de até 10 de energia por uso, mas limite de armazenamento de até 40 de energia. Quando com energia, ele pode disparar, com alcance R2, até 10 pontos de 4 pontos de dano de éter em área, em que cada ponto consome 1 ponto da energia armazenada pelo cajado.
   Cajado Chamejante -> Dispara raio de fogo, cujo poder aumenta segundo tempo de sustentação do pré-uso.
-  Cajado do Umbral -> Em combates e remobilizações, vinculante pode usar efeito da magia "Consumir", sob um máximo de até 10 de energia por uso, mas limite de armazenamento de até 40 de energia. Quando com energia, ele pode disparar, com alcance R2, até 10 pontos de 4 pontos de dano de éter em área, em que cada ponto consome 1 ponto da energia armazenada pelo cajado.
 
   Amuleto da Presença -> Após vinculante ser afastado, na remobilização do combate corrente ele retorna ao campo enquanto um espírito.
   Pingente de Oricalco -> A cada combate, a primeira magia de [Enoth/Voth] do oponente que mirar o vinculante é negada automática e gratuitamente.

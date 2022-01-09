@@ -69,8 +69,8 @@ export const DwarfCrossbowman = function ( config = {} ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow() );
-        this.equip( new m.MundaneGladius() );
+        this.equip( new m.WeaponDefaultCrossbow() );
+        this.equip( new m.WeaponGladius() );
         break;
       case 2:
         // Habilidades
@@ -78,11 +78,11 @@ export const DwarfCrossbowman = function ( config = {} ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow() );
-        this.equip( new m.MundaneGladius() );
+        this.equip( new m.WeaponDefaultCrossbow() );
+        this.equip( new m.WeaponGladius() );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Crossbow ).equip( new m.Pitch() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponDefaultCrossbow ).equip( new m.ImplementPitch() );
         break;
       case 3:
         // Habilidades
@@ -90,14 +90,14 @@ export const DwarfCrossbowman = function ( config = {} ) {
         fighting.increase( 4, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow() );
-        this.equip( new m.MundaneGladius() );
+        this.equip( new m.WeaponDefaultCrossbow() );
+        this.equip( new m.WeaponGladius() );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Crossbow ).equip( new m.Pitch() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponDefaultCrossbow ).equip( new m.ImplementPitch() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine() );
+        this.equip( new m.GarmentBrigandine() );
         break;
       case 4:
         // Habilidades
@@ -105,14 +105,14 @@ export const DwarfCrossbowman = function ( config = {} ) {
         fighting.increase( 4, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneGladius() );
+        this.equip( new m.WeaponDefaultCrossbow( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponGladius() );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Crossbow ).equip( new m.Pitch() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponDefaultCrossbow ).equip( new m.ImplementPitch() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine() );
+        this.equip( new m.GarmentBrigandine() );
     }
   }
 };

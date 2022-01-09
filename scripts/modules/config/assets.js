@@ -152,7 +152,7 @@ defineProperties: {
       // De armas
       weapons: {
         unarmed: 'dummy-icon',
-        club: 'dummy-icon',
+        bludgeon: 'dummy-icon',
         sword: 'dummy-icon',
         axe: 'dummy-icon',
         spear: 'dummy-icon',

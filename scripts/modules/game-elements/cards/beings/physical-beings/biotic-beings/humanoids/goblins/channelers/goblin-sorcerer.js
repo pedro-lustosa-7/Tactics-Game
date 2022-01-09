@@ -69,7 +69,7 @@ export const GoblinSorcerer = function ( config = {} ) {
         fighting.increase( 1, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneGladius( { size: 'small' } ) );
+        this.equip( new m.WeaponGladius( { size: 'small' } ) );
 
         // Canalização
         paths.powth.skill = 2;
@@ -79,7 +79,7 @@ export const GoblinSorcerer = function ( config = {} ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneGladius( { size: 'small' } ) );
+        this.equip( new m.WeaponGladius( { size: 'small' } ) );
 
         // Canalização
         [ paths.enoth.polarity, paths.enoth.skill ] = [ 'negative', 1 ];
@@ -90,7 +90,7 @@ export const GoblinSorcerer = function ( config = {} ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneGladius( { size: 'small' } ) );
+        this.equip( new m.WeaponGladius( { size: 'small' } ) );
 
         // Canalização
         paths.metoth.skill = 1;
@@ -102,7 +102,7 @@ export const GoblinSorcerer = function ( config = {} ) {
         fighting.increase( 3, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneGladius( { size: 'small' } ) );
+        this.equip( new m.WeaponGladius( { size: 'small' } ) );
 
         // Canalização
         paths.metoth.skill = 2;

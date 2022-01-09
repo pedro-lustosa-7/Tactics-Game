@@ -68,37 +68,37 @@ export const DwarfSpearman = function ( config = {} ) {
         fighting.increase( 2, 'spear' );
 
         // Armas
-        this.equip( new m.MundanePike() );
+        this.equip( new m.WeaponPike() );
         break;
       case 2:
         // Habilidades
         fighting.increase( 3, 'spear' );
 
         // Armas
-        this.equip( new m.MundanePike() );
+        this.equip( new m.WeaponPike() );
 
         // Trajes
-        this.equip( new m.MundaneScaleArmor() );
+        this.equip( new m.GarmentScaleArmor() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 4, 'spear' );
 
         // Armas
-        this.equip( new m.MundanePike( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponPike( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneScaleArmor() );
+        this.equip( new m.GarmentScaleArmor() );
         break;
       case 4:
         // Habilidades
         fighting.increase( 5, 'spear' );
 
         // Armas
-        this.equip( new m.MundanePike( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponPike( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneScaleArmor() );
+        this.equip( new m.GarmentScaleArmor() );
     }
   }
 };

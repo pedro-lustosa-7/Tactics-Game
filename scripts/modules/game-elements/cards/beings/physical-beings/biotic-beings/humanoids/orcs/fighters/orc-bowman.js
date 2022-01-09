@@ -68,31 +68,31 @@ export const OrcBowman = function ( config = {} ) {
         fighting.increase( 2, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneLongbow() );
+        this.equip( new m.WeaponLongbow() );
         break;
       case 2:
         // Habilidades
         fighting.increase( 3, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneLongbow() );
-        this.equip( new m.MundaneClub() );
+        this.equip( new m.WeaponLongbow() );
+        this.equip( new m.WeaponSmoothClub() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 4, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneLongbow() );
-        this.equip( new m.MundaneClub() );
+        this.equip( new m.WeaponLongbow() );
+        this.equip( new m.WeaponSmoothClub() );
         break;
       case 4:
         // Habilidades
         fighting.increase( 5, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneLongbow( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneClub() );
+        this.equip( new m.WeaponLongbow( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponSmoothClub() );
     }
   }
 };

@@ -69,7 +69,7 @@ export const OgreAxeman = function ( config = {} ) {
         fighting.increase( 1, 'unarmed' );
 
         // Armas
-        this.equip( new m.MundaneBattleAxe( { size: 'large' } ) );
+        this.equip( new m.WeaponBattleAxe( { size: 'large' } ) );
         break;
       case 2:
         // Habilidades
@@ -77,10 +77,10 @@ export const OgreAxeman = function ( config = {} ) {
         fighting.increase( 2, 'unarmed' );
 
         // Armas
-        this.equip( new m.MundaneBattleAxe( { size: 'large' } ) );
+        this.equip( new m.WeaponBattleAxe( { size: 'large' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'large' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'large' } ) );
         break;
       case 3:
         // Habilidades
@@ -88,10 +88,10 @@ export const OgreAxeman = function ( config = {} ) {
         fighting.increase( 2, 'unarmed' );
 
         // Armas
-        this.equip( new m.MundaneBardiche( { size: 'large' } ) );
+        this.equip( new m.WeaponBardiche( { size: 'large' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'large' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'large' } ) );
         break;
       case 4:
         // Habilidades
@@ -99,10 +99,10 @@ export const OgreAxeman = function ( config = {} ) {
         fighting.increase( 3, 'unarmed' );
 
         // Armas
-        this.equip( new m.MundaneBardiche( { size: 'large', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponBardiche( { size: 'large', grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'large' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'large' } ) );
     }
   }
 };

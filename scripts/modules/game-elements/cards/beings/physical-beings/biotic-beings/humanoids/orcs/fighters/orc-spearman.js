@@ -68,7 +68,7 @@ export const OrcSpearman = function ( config = {} ) {
         fighting.increase( 1, 'spear' );
 
         // Armas
-        this.equip( new m.MundaneSpear() );
+        this.equip( new m.WeaponDefaultSpear() );
         break;
       case 2:
         // Habilidades
@@ -76,8 +76,8 @@ export const OrcSpearman = function ( config = {} ) {
         fighting.increase( 1, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneSpear() );
-        this.equip( new m.MundaneShortbow() );
+        this.equip( new m.WeaponDefaultSpear() );
+        this.equip( new m.WeaponShortbow() );
         break;
       case 3:
         // Habilidades
@@ -85,9 +85,9 @@ export const OrcSpearman = function ( config = {} ) {
         fighting.increase( 2, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneSpear() );
-        this.equip( new m.MundaneSpear() );
-        this.equip( new m.MundaneShortbow() );
+        this.equip( new m.WeaponDefaultSpear() );
+        this.equip( new m.WeaponDefaultSpear() );
+        this.equip( new m.WeaponShortbow() );
         break;
       case 4:
         // Habilidades
@@ -95,9 +95,9 @@ export const OrcSpearman = function ( config = {} ) {
         fighting.increase( 3, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneSpear( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneSpear() );
-        this.equip( new m.MundaneShortbow() );
+        this.equip( new m.WeaponDefaultSpear( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultSpear() );
+        this.equip( new m.WeaponShortbow() );
     }
   }
 };

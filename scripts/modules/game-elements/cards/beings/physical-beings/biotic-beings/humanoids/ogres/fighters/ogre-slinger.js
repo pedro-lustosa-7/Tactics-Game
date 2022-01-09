@@ -68,28 +68,28 @@ export const OgreSlinger = function ( config = {} ) {
         fighting.increase( 2, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'large' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'large' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 4, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'large' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'large' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 5, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'large', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'large', grade: 'masterpiece' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 6, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'large', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'large', grade: 'masterpiece' } ) );
     }
   }
 };

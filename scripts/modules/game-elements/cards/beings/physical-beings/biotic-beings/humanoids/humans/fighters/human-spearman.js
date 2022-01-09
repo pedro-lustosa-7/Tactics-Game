@@ -68,34 +68,34 @@ export const HumanSpearman = function ( config = {} ) {
         fighting.increase( 1, 'spear' );
 
         // Armas
-        this.equip( new m.MundaneSpear() );
+        this.equip( new m.WeaponDefaultSpear() );
         break;
       case 2:
         // Habilidades
         fighting.increase( 2, 'spear' );
 
         // Armas
-        this.equip( new m.MundaneHalberd() );
+        this.equip( new m.WeaponHalberd() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 3, 'spear' );
 
         // Armas
-        this.equip( new m.MundaneHalberd() );
+        this.equip( new m.WeaponHalberd() );
 
         // Trajes
-        this.equip( new m.MundaneScaleArmor() );
+        this.equip( new m.GarmentScaleArmor() );
         break;
       case 4:
         // Habilidades
         fighting.increase( 4, 'spear' );
 
         // Armas
-        this.equip( new m.MundaneHalberd( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponHalberd( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneScaleArmor );
+        this.equip( new m.GarmentScaleArmor() );
     }
   }
 };

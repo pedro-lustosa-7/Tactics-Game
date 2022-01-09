@@ -68,39 +68,39 @@ export const ElfSpearman = function ( config = {} ) {
         fighting.increase( 2, 'spear' );
 
         // Armas
-        this.equip( new m.MundaneRanseur() );
+        this.equip( new m.WeaponRanseur() );
         break;
       case 2:
         // Habilidades
         fighting.increase( 3, 'spear' );
 
         // Armas
-        this.equip( new m.MundaneRanseur() );
+        this.equip( new m.WeaponRanseur() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 4, 'spear' );
 
         // Armas
-        this.equip( new m.MundaneRanseur() );
-        this.equip( new m.MundaneSpear() );
+        this.equip( new m.WeaponRanseur() );
+        this.equip( new m.WeaponDefaultSpear() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 4:
         // Habilidades
         fighting.increase( 5, 'spear' );
 
         // Armas
-        this.equip( new m.MundaneRanseur( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneSpear( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponRanseur( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultSpear( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
     }
   }
 };

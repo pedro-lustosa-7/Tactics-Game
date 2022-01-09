@@ -66,12 +66,12 @@ export const CommanderDofro = function ( config = {} ) {
     fighting.increase( 1, 'crossbow' );
 
     /// Armas
-    this.equip( new m.MundaneLongsword( { size: 'small' } ) );
-    this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+    this.equip( new m.WeaponLongsword( { size: 'small' } ) );
+    this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
     /// Trajes
-    this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
-    this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+    this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+    this.equip( new m.GarmentGambeson( { size: 'small' } ) );
   }
 };
 

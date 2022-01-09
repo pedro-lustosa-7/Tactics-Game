@@ -68,37 +68,37 @@ export const ElfSlinger = function ( config = {} ) {
         fighting.increase( 3, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling() );
+        this.equip( new m.WeaponDefaultSling() );
         break;
       case 2:
         // Habilidades
         fighting.increase( 4, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling() );
+        this.equip( new m.WeaponDefaultSling() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 6, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling() );
+        this.equip( new m.WeaponDefaultSling() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 4:
         // Habilidades
         fighting.increase( 7, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling() );
+        this.equip( new m.WeaponDefaultSling() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
     }
   }
 };

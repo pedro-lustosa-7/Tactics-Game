@@ -217,132 +217,89 @@ export { Equipment } from './modules/game-elements/cards/equipments/equipment.js
 ////// Armas
 export { Weapon } from './modules/game-elements/cards/equipments/weapons/weapon.js';
 
-/////// Porretes
-export { Club } from './modules/game-elements/cards/equipments/weapons/clubs/club.js';
-export { MundaneClub } from './modules/game-elements/cards/equipments/weapons/clubs/mundanes/mundane-club.js';
-export { MundaneSpikedClub } from './modules/game-elements/cards/equipments/weapons/clubs/mundanes/mundane-spiked-club.js';
+/////// Clavas
+export { WeaponBludgeon } from './modules/game-elements/cards/equipments/weapons/bludgeons/weapon-bludgeon.js';
 
-/////// Maças Flangeadas
-export { FlangedMace } from './modules/game-elements/cards/equipments/weapons/flanged-maces/flanged-mace.js';
-export { MundaneFlangedMace } from './modules/game-elements/cards/equipments/weapons/flanged-maces/mundanes/mundane-flanged-mace.js';
+//////// Mundanas
+export { WeaponSmoothClub } from './modules/game-elements/cards/equipments/weapons/bludgeons/mundanes/weapon-smooth-club.js';
+export { WeaponSpikedClub } from './modules/game-elements/cards/equipments/weapons/bludgeons/mundanes/weapon-spiked-club.js';
+export { WeaponFlangedMace } from './modules/game-elements/cards/equipments/weapons/bludgeons/mundanes/weapon-flanged-mace.js';
+export { WeaponWarHammer } from './modules/game-elements/cards/equipments/weapons/bludgeons/mundanes/weapon-war-hammer.js';
+export { WeaponGada } from './modules/game-elements/cards/equipments/weapons/bludgeons/mundanes/weapon-gada.js';
+export { WeaponFlail } from './modules/game-elements/cards/equipments/weapons/bludgeons/mundanes/weapon-flail.js';
 
-/////// Martelos de Guerra
-export { WarHammer } from './modules/game-elements/cards/equipments/weapons/war-hammers/war-hammer.js';
-export { MundaneWarHammer } from './modules/game-elements/cards/equipments/weapons/war-hammers/mundanes/mundane-war-hammer.js';
+/////// Espadas
+export { WeaponSword } from './modules/game-elements/cards/equipments/weapons/swords/weapon-sword.js';
 
-/////// Gadas
-export { Gada } from './modules/game-elements/cards/equipments/weapons/gadas/gada.js';
-export { MundaneGada } from './modules/game-elements/cards/equipments/weapons/gadas/mundanes/mundane-gada.js';
+//////// Mundanas
+export { WeaponGladius } from './modules/game-elements/cards/equipments/weapons/swords/mundanes/weapon-gladius.js';
+export { WeaponFalchion } from './modules/game-elements/cards/equipments/weapons/swords/mundanes/weapon-falchion.js';
+export { WeaponBastardSword } from './modules/game-elements/cards/equipments/weapons/swords/mundanes/weapon-bastard-sword.js';
+export { WeaponLongsword } from './modules/game-elements/cards/equipments/weapons/swords/mundanes/weapon-longsword.js';
 
-/////// Manguais
-export { Flail } from './modules/game-elements/cards/equipments/weapons/flais/flail.js';
-export { MundaneFlail } from './modules/game-elements/cards/equipments/weapons/flais/mundanes/mundane-flail.js';
+/////// Machados
+export { WeaponAxe } from './modules/game-elements/cards/equipments/weapons/axes/weapon-axe.js';
 
-/////// Gládios
-export { Gladius } from './modules/game-elements/cards/equipments/weapons/gladius/gladius.js';
-export { MundaneGladius } from './modules/game-elements/cards/equipments/weapons/gladius/mundanes/mundane-gladius.js';
-
-/////// Alfanges
-export { Falchion } from './modules/game-elements/cards/equipments/weapons/falchions/falchion.js';
-export { MundaneFalchion } from './modules/game-elements/cards/equipments/weapons/falchions/mundanes/mundane-falchion.js';
-
-/////// Espadas Bastardas
-export { BastardSword } from './modules/game-elements/cards/equipments/weapons/bastard-swords/bastard-sword.js';
-export { MundaneBastardSword } from './modules/game-elements/cards/equipments/weapons/bastard-swords/mundanes/mundane-bastard-sword.js';
-
-/////// Montantes
-export { Longsword } from './modules/game-elements/cards/equipments/weapons/longswords/longsword.js';
-export { MundaneLongsword } from './modules/game-elements/cards/equipments/weapons/longswords/mundanes/mundane-longsword.js';
-
-/////// Machados de Guerra
-export { BattleAxe } from './modules/game-elements/cards/equipments/weapons/battle-axes/battle-axe.js';
-export { MundaneBattleAxe } from './modules/game-elements/cards/equipments/weapons/battle-axes/mundanes/mundane-battle-axe.js';
-
-/////// Bardiches
-export { Bardiche } from './modules/game-elements/cards/equipments/weapons/bardiches/bardiche.js';
-export { MundaneBardiche } from './modules/game-elements/cards/equipments/weapons/bardiches/mundanes/mundane-bardiche.js';
-
-/////// Achas
-export { Pollaxe } from './modules/game-elements/cards/equipments/weapons/pollaxes/pollaxe.js';
-export { MundanePollaxe } from './modules/game-elements/cards/equipments/weapons/pollaxes/mundanes/mundane-pollaxe.js';
+//////// Mundanos
+export { WeaponBattleAxe } from './modules/game-elements/cards/equipments/weapons/axes/mundanes/weapon-battle-axe.js';
+export { WeaponBardiche } from './modules/game-elements/cards/equipments/weapons/axes/mundanes/weapon-bardiche.js';
+export { WeaponPollaxe } from './modules/game-elements/cards/equipments/weapons/axes/mundanes/weapon-pollaxe.js';
 
 /////// Lanças
-export { Spear } from './modules/game-elements/cards/equipments/weapons/spears/spear.js';
-export { MundaneSpear } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/mundane-spear.js';
+export { WeaponSpear } from './modules/game-elements/cards/equipments/weapons/spears/weapon-spear.js';
 
-/////// Ranseurs
-export { Ranseur } from './modules/game-elements/cards/equipments/weapons/ranseurs/ranseur.js';
-export { MundaneRanseur } from './modules/game-elements/cards/equipments/weapons/ranseurs/mundanes/mundane-ranseur.js';
+//////// Mundanas
+export { WeaponDefaultSpear } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/weapon-default-spear.js';
+export { WeaponRanseur } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/weapon-ranseur.js';
+export { WeaponHalberd } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/weapon-halberd.js';
+export { WeaponPike } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/weapon-pike.js';
 
-/////// Alabardas
-export { Halberd } from './modules/game-elements/cards/equipments/weapons/halberds/halberd.js';
-export { MundaneHalberd } from './modules/game-elements/cards/equipments/weapons/halberds/mundanes/mundane-halberd.js';
+/////// Escudos
+export { WeaponShield } from './modules/game-elements/cards/equipments/weapons/shields/weapon-shield.js';
 
-/////// Piques
-export { Pike } from './modules/game-elements/cards/equipments/weapons/pikes/pike.js';
-export { MundanePike } from './modules/game-elements/cards/equipments/weapons/pikes/mundanes/mundane-pike.js';
-
-/////// Broquéis
-export { Buckler } from './modules/game-elements/cards/equipments/weapons/bucklers/buckler.js';
-export { MundaneBuckler } from './modules/game-elements/cards/equipments/weapons/bucklers/mundanes/mundane-buckler.js';
-
-/////// Rodelas
-export { Rondache } from './modules/game-elements/cards/equipments/weapons/rondaches/rondache.js';
-export { MundaneRondache } from './modules/game-elements/cards/equipments/weapons/rondaches/mundanes/mundane-rondache.js';
-
-/////// Escutuns
-export { Scutum } from './modules/game-elements/cards/equipments/weapons/scutums/scutum.js';
-export { MundaneScutum } from './modules/game-elements/cards/equipments/weapons/scutums/mundanes/mundane-scutum.js';
-
-/////// Áspides
-export { Aspis } from './modules/game-elements/cards/equipments/weapons/aspis/aspis.js';
-export { MundaneAspis } from './modules/game-elements/cards/equipments/weapons/aspis/mundanes/mundane-aspis.js';
+//////// Mundanos
+export { WeaponBuckler } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-buckler.js';
+export { WeaponRondache } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-rondache.js';
+export { WeaponScutum } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-scutum.js';
+export { WeaponAspis } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-aspis.js';
 
 /////// Fundas
-export { Sling } from './modules/game-elements/cards/equipments/weapons/slings/sling.js';
-export { MundaneSling } from './modules/game-elements/cards/equipments/weapons/slings/mundanes/mundane-sling.js';
+export { WeaponSling } from './modules/game-elements/cards/equipments/weapons/slings/weapon-sling.js';
 
-/////// Arcos curtos
-export { Shortbow } from './modules/game-elements/cards/equipments/weapons/shortbows/shortbow.js';
-export { MundaneShortbow } from './modules/game-elements/cards/equipments/weapons/shortbows/mundanes/mundane-shortbow.js';
+//////// Mundanas
+export { WeaponDefaultSling } from './modules/game-elements/cards/equipments/weapons/slings/mundanes/weapon-default-sling.js';
 
-/////// Arcos longos
-export { Longbow } from './modules/game-elements/cards/equipments/weapons/longbows/longbow.js';
-export { MundaneLongbow } from './modules/game-elements/cards/equipments/weapons/longbows/mundanes/mundane-longbow.js';
+/////// Arcos
+export { WeaponBow } from './modules/game-elements/cards/equipments/weapons/bows/weapon-bow.js';
+
+//////// Mundanos
+export { WeaponShortbow } from './modules/game-elements/cards/equipments/weapons/bows/mundanes/weapon-shortbow.js';
+export { WeaponLongbow } from './modules/game-elements/cards/equipments/weapons/bows/mundanes/weapon-longbow.js';
 
 /////// Bestas
-export { Crossbow } from './modules/game-elements/cards/equipments/weapons/crossbows/crossbow.js';
-export { MundaneCrossbow } from './modules/game-elements/cards/equipments/weapons/crossbows/mundanes/mundane-crossbow.js';
+export { WeaponCrossbow } from './modules/game-elements/cards/equipments/weapons/crossbows/weapon-crossbow.js';
+
+//////// Mundanos
+export { WeaponDefaultCrossbow } from './modules/game-elements/cards/equipments/weapons/crossbows/mundanes/weapon-default-crossbow.js';
 
 ////// Trajes
 export { Garment } from './modules/game-elements/cards/equipments/garments/garment.js';
 
-/////// Jaquetões
-export { Gambeson } from './modules/game-elements/cards/equipments/garments/gambesons/gambeson.js';
-export { MundaneGambeson } from './modules/game-elements/cards/equipments/garments/gambesons/mundanes/mundane-gambeson.js';
-
-/////// Cotas de Malhas
-export { ChainMail } from './modules/game-elements/cards/equipments/garments/chain-mails/chain-mail.js';
-export { MundaneChainMail } from './modules/game-elements/cards/equipments/garments/chain-mails/mundanes/mundane-chain-mail.js';
-
-/////// Armaduras Escamadas
-export { ScaleArmor } from './modules/game-elements/cards/equipments/garments/scale-armors/scale-armor.js';
-export { MundaneScaleArmor } from './modules/game-elements/cards/equipments/garments/scale-armors/mundanes/mundane-scale-armor.js';
-
-/////// Brigantinas
-export { Brigandine } from './modules/game-elements/cards/equipments/garments/brigandines/brigandine.js';
-export { MundaneBrigandine } from './modules/game-elements/cards/equipments/garments/brigandines/mundanes/mundane-brigandine.js';
-
-/////// Armaduras de Placas
-export { PlateArmor } from './modules/game-elements/cards/equipments/garments/plate-armors/plate-armor.js';
-export { MundanePlateArmor } from './modules/game-elements/cards/equipments/garments/plate-armors/mundanes/mundane-plate-armor.js';
+/////// Mundanos
+export { GarmentGambeson } from './modules/game-elements/cards/equipments/garments/mundanes/garment-gambeson.js';
+export { GarmentChainMail } from './modules/game-elements/cards/equipments/garments/mundanes/garment-chain-mail.js';
+export { GarmentScaleArmor } from './modules/game-elements/cards/equipments/garments/mundanes/garment-scale-armor.js';
+export { GarmentBrigandine } from './modules/game-elements/cards/equipments/garments/mundanes/garment-brigandine.js';
+export { GarmentPlateArmor } from './modules/game-elements/cards/equipments/garments/mundanes/garment-plate-armor.js';
 
 ////// Apetrechos
 export { Implement } from './modules/game-elements/cards/equipments/implements/implement.js';
-export { Horn } from './modules/game-elements/cards/equipments/implements/mundanes/horn.js';
-export { Pavise } from './modules/game-elements/cards/equipments/implements/mundanes/pavise.js';
-export { Poison } from './modules/game-elements/cards/equipments/implements/mundanes/poison.js';
-export { Pitch } from './modules/game-elements/cards/equipments/implements/mundanes/pitch.js';
+
+/////// Mundanos
+export { ImplementHorn } from './modules/game-elements/cards/equipments/implements/mundanes/implement-horn.js';
+export { ImplementPavise } from './modules/game-elements/cards/equipments/implements/mundanes/implement-pavise.js';
+export { ImplementPoison } from './modules/game-elements/cards/equipments/implements/mundanes/implement-poison.js';
+export { ImplementPitch } from './modules/game-elements/cards/equipments/implements/mundanes/implement-pitch.js';
 
 ///// Magias
 export { Magic } from './modules/game-elements/cards/magics/magic.js';

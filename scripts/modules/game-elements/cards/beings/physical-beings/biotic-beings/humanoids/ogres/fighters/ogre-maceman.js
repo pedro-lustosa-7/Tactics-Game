@@ -65,46 +65,46 @@ export const OgreMaceman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 1, 'club' );
+        fighting.increase( 1, 'bludgeon' );
 
         // Armas
-        this.equip( new m.MundaneClub( { size: 'large' } ) );
+        this.equip( new m.WeaponSmoothClub( { size: 'large' } ) );
         break;
       case 2:
         // Habilidades
-        fighting.increase( 2, 'club' );
+        fighting.increase( 2, 'bludgeon' );
         fighting.increase( 1, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneClub( { size: 'large', grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneBuckler( { size: 'large' } ) );
+        this.equip( new m.WeaponSmoothClub( { size: 'large', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponBuckler( { size: 'large' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'large' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'large' } ) );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 3, 'club' );
+        fighting.increase( 3, 'bludgeon' );
         fighting.increase( 2, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneSpikedClub( { size: 'large' } ) );
-        this.equip( new m.MundaneBuckler( { size: 'large' } ) );
+        this.equip( new m.WeaponSpikedClub( { size: 'large' } ) );
+        this.equip( new m.WeaponBuckler( { size: 'large' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'large' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'large' } ) );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 4, 'club' );
+        fighting.increase( 4, 'bludgeon' );
         fighting.increase( 3, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneSpikedClub( { size: 'large', grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneBuckler( { size: 'large', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponSpikedClub( { size: 'large', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponBuckler( { size: 'large', grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'large' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'large' } ) );
     }
   }
 };

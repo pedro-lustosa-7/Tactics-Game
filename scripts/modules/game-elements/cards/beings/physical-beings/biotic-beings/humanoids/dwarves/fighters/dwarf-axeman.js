@@ -68,8 +68,8 @@ export const DwarfAxeman = function ( config = {} ) {
         fighting.increase( 2, 'axe' );
 
         // Armas
-        this.equip( new m.MundaneBattleAxe() );
-        this.equip( new m.MundaneRondache() );
+        this.equip( new m.WeaponBattleAxe() );
+        this.equip( new m.WeaponRondache() );
         break;
       case 2:
         // Habilidades
@@ -77,11 +77,11 @@ export const DwarfAxeman = function ( config = {} ) {
         fighting.increase( 1, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneBattleAxe( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneRondache() );
+        this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponRondache() );
 
         // Trajes
-        this.equip( new m.MundaneChainMail() );
+        this.equip( new m.GarmentChainMail() );
         break;
       case 3:
         // Habilidades
@@ -89,12 +89,12 @@ export const DwarfAxeman = function ( config = {} ) {
         fighting.increase( 2, 'shield' );
 
         // Armas
-        this.equip( new m.MundanePollaxe() );
-        this.equip( new m.MundaneBattleAxe( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneRondache( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponPollaxe() );
+        this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponRondache( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneChainMail() );
+        this.equip( new m.GarmentChainMail() );
         break;
       case 4:
         // Habilidades
@@ -102,13 +102,13 @@ export const DwarfAxeman = function ( config = {} ) {
         fighting.increase( 3, 'shield' );
 
         // Armas
-        this.equip( new m.MundanePollaxe() );
-        this.equip( new m.MundaneBattleAxe( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneRondache( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponPollaxe() );
+        this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponRondache( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundanePlateArmor() );
-        this.equip( new m.MundaneChainMail() );
+        this.equip( new m.GarmentPlateArmor() );
+        this.equip( new m.GarmentChainMail() );
     }
   }
 };

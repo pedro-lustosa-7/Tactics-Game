@@ -65,34 +65,34 @@ export const OrcMaceman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 1, 'club' );
+        fighting.increase( 1, 'bludgeon' );
 
         // Armas
-        this.equip( new m.MundaneSpikedClub() );
+        this.equip( new m.WeaponSpikedClub() );
 
         // Apetrechos
-        this.equip( new m.Horn() );
+        this.equip( new m.ImplementHorn() );
         break;
       case 2:
         // Habilidades
-        fighting.increase( 2, 'club' );
+        fighting.increase( 2, 'bludgeon' );
 
         // Armas
-        this.equip( new m.MundaneGada() );
+        this.equip( new m.WeaponGada() );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 4, 'club' );
+        fighting.increase( 4, 'bludgeon' );
 
         // Armas
-        this.equip( new m.MundaneGada() );
+        this.equip( new m.WeaponGada() );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 5, 'club' );
+        fighting.increase( 5, 'bludgeon' );
 
         // Armas
-        this.equip( new m.MundaneGada( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponGada( { grade: 'masterpiece' } ) );
     }
   }
 };

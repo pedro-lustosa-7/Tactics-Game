@@ -68,28 +68,28 @@ export const GoblinCrossbowman = function ( config = {} ) {
         fighting.increase( 1, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 2, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 3, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 4, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
     }
   }
 };

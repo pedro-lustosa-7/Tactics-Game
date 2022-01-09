@@ -68,8 +68,8 @@ export const DwarfSwordman = function ( config = {} ) {
         fighting.increase( 3, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneGladius() );
-        this.equip( new m.MundaneScutum() );
+        this.equip( new m.WeaponGladius() );
+        this.equip( new m.WeaponScutum() );
         break;
       case 2:
         // Habilidades
@@ -77,11 +77,11 @@ export const DwarfSwordman = function ( config = {} ) {
         fighting.increase( 2, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneGladius( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneScutum() );
+        this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponScutum() );
 
         // Trajes
-        this.equip( new m.MundaneScaleArmor() );
+        this.equip( new m.GarmentScaleArmor() );
         break;
       case 3:
         // Habilidades
@@ -89,11 +89,11 @@ export const DwarfSwordman = function ( config = {} ) {
         fighting.increase( 3, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneGladius( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneScutum( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponScutum( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneScaleArmor() );
+        this.equip( new m.GarmentScaleArmor() );
         break;
       case 4:
         // Habilidades
@@ -101,11 +101,11 @@ export const DwarfSwordman = function ( config = {} ) {
         fighting.increase( 4, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneGladius( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneScutum( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponScutum( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneScaleArmor() );
+        this.equip( new m.GarmentScaleArmor() );
     }
   }
 };

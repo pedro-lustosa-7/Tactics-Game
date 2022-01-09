@@ -68,43 +68,43 @@ export const HumanSwordman = function ( config = {} ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneLongsword() );
+        this.equip( new m.WeaponLongsword() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 2:
         // Habilidades
         fighting.increase( 4, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneLongsword() );
+        this.equip( new m.WeaponLongsword() );
 
         // Trajes
-        this.equip( new m.MundaneChainMail() );
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentChainMail() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 5, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneLongsword() );
+        this.equip( new m.WeaponLongsword() );
 
         // Trajes
-        this.equip( new m.MundanePlateArmor() );
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentPlateArmor() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 4:
         // Habilidades
         fighting.increase( 7, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneLongsword( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponLongsword( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundanePlateArmor() );
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentPlateArmor() );
+        this.equip( new m.GarmentGambeson() );
     }
   }
 };

@@ -68,37 +68,37 @@ export const GnomeCrossbowman = function ( config = {} ) {
         fighting.increase( 2, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 3, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 5, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 6, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small', grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
     }
   }
 };

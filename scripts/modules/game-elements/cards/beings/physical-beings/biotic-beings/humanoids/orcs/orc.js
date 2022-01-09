@@ -47,7 +47,7 @@ export const Orc = function ( config = {} ) {
     /// De lutador
 
     //// Ajuste de habilidades
-    for( let weapon of [ 'club', 'axe' ] ) fighting.increase( 1, weapon );
+    for( let weapon of [ 'bludgeon', 'axe' ] ) fighting.increase( 1, weapon );
 
     //// Definição dos valores originais das habilidades de luta
     fighting.setBaseSkill();

@@ -46,7 +46,7 @@ export const Ogre = function ( config = {} ) {
     /// De lutador
 
     //// Ajuste de habilidades
-    for( let weapon of [ 'unarmed', 'club' ] ) fighting.increase( 1, weapon );
+    for( let weapon of [ 'unarmed', 'bludgeon' ] ) fighting.increase( 1, weapon );
 
     //// Definição dos valores originais das habilidades de luta
     fighting.setBaseSkill();

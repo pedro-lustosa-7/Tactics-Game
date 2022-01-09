@@ -66,37 +66,37 @@ export const HalfingSorcerer = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Canalização
         paths.powth.skill = 1;
         break;
       case 2:
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Apetrechos
-        this.equip( new m.Pavise( { size: 'small' } ) );
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
 
         // Canalização
         paths.powth.skill = 2;
         break;
       case 3:
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Apetrechos
-        this.equip( new m.Pavise( { size: 'small' } ) );
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
 
         // Canalização
         paths.powth.skill = 4;
         break;
       case 4:
         // Armas
-        this.equip( new m.MundaneCrossbow( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
         // Apetrechos
-        this.equip( new m.Pavise( { size: 'small' } ) );
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
 
         // Canalização
         paths.powth.skill = 5;

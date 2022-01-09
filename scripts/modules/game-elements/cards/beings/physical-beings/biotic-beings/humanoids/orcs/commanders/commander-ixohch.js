@@ -58,7 +58,7 @@ export const CommanderIxohch = function ( config = {} ) {
     fighting.increase( 4, 'axe' );
 
     /// Armas
-    this.equip( new m.MundaneBattleAxe( { grade: 'masterpiece' } ) );
+    this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
 
     // De canalizador
     [ paths.faoth.polarity, paths.faoth.skill ] = [ 'negative', 3 ];

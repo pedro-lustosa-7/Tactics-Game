@@ -68,37 +68,37 @@ export const GnomeSlinger = function ( config = {} ) {
         fighting.increase( 3, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 4, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
 
         // Apetrechos
-        this.equip( new m.Pavise( { size: 'small' } ) );
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 6, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
 
         // Apetrechos
-        this.equip( new m.Pavise( { size: 'small' } ) );
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 8, 'sling' );
 
         // Armas
-        this.equip( new m.MundaneSling( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
 
         // Apetrechos
-        this.equip( new m.Pavise( { size: 'small' } ) );
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
     }
   }
 };

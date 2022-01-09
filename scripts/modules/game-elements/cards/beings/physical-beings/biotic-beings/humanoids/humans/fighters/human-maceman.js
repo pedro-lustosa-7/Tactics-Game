@@ -65,48 +65,48 @@ export const HumanMaceman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 1, 'club' );
+        fighting.increase( 1, 'bludgeon' );
         fighting.increase( 1, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneFlangedMace() );
-        this.equip( new m.MundaneBuckler() );
+        this.equip( new m.WeaponFlangedMace() );
+        this.equip( new m.WeaponBuckler() );
         break;
       case 2:
         // Habilidades
-        fighting.increase( 2, 'club' );
+        fighting.increase( 2, 'bludgeon' );
         fighting.increase( 1, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneFlangedMace() );
-        this.equip( new m.MundaneBuckler() );
+        this.equip( new m.WeaponFlangedMace() );
+        this.equip( new m.WeaponBuckler() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine() );
+        this.equip( new m.GarmentBrigandine() );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 3, 'club' );
+        fighting.increase( 3, 'bludgeon' );
         fighting.increase( 3, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneFlangedMace() );
-        this.equip( new m.MundaneRondache() );
+        this.equip( new m.WeaponFlangedMace() );
+        this.equip( new m.WeaponRondache() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine() );
+        this.equip( new m.GarmentBrigandine() );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 4, 'club' );
+        fighting.increase( 4, 'bludgeon' );
         fighting.increase( 3, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneFlangedMace( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneRondache() );
+        this.equip( new m.WeaponFlangedMace( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponRondache() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine() );
+        this.equip( new m.GarmentBrigandine() );
     }
   }
 };

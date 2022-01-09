@@ -12,7 +12,8 @@ export const Weapon = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( [ 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
-    m.oAssert( [ 'club', 'sword', 'axe', 'spear', 'shield', 'sling', 'bow', 'crossbow' ].includes( typeset.role.name ) );
+    m.oAssert( [ 'bludgeon', 'sword', 'axe', 'spear', 'shield', 'sling', 'bow', 'crossbow' ].includes( typeset.role.name ) );
+    m.oAssert( [ 'melee', 'ranged' ].includes( typeset.role.type ) );
     m.oAssert( typeset.size != 'large' || ![ 'sword', 'bow', 'crossbow' ].includes( typeset.role.name ) );
     m.oAssert( stats.effectivity.current.attacks.every(
       attack => [ 'name', 'modifier', 'damage', 'penetration', 'recovery', 'range' ].every( value => value in attack )
@@ -25,27 +26,6 @@ export const Weapon = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Conteúdo
-
-  //// Tipagem
-  typeset: {
-    let role = typeset.role;
-
-    // Tipo de atuação
-    role.type = ( function () {
-      switch( role.name ) {
-        case 'sword':
-        case 'club':
-        case 'axe':
-        case 'spear':
-        case 'shield':
-          return 'melee';
-        case 'sling':
-        case 'bow':
-        case 'crossbow':
-          return 'ranged';
-      }
-    } )();
-  }
 
   //// Estatísticas
   stats: {

@@ -68,32 +68,32 @@ export const HumanAxeman = function ( config = {} ) {
         fighting.increase( 1, 'axe' );
 
         // Armas
-        this.equip( new m.MundanePollaxe() );
+        this.equip( new m.WeaponPollaxe() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 2:
         // Habilidades
         fighting.increase( 2, 'axe' );
 
         // Armas
-        this.equip( new m.MundanePollaxe() );
+        this.equip( new m.WeaponPollaxe() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine() );
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentBrigandine() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 3, 'axe' );
 
         // Armas
-        this.equip( new m.MundanePollaxe() );
+        this.equip( new m.WeaponPollaxe() );
 
         // Trajes
-        this.equip( new m.MundanePlateArmor() );
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentPlateArmor() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 4:
         // Habilidades
@@ -101,12 +101,12 @@ export const HumanAxeman = function ( config = {} ) {
         fighting.increase( 1, 'crossbow' );
 
         // Armas
-        this.equip( new m.MundanePollaxe( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneCrossbow() );
+        this.equip( new m.WeaponPollaxe( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultCrossbow() );
 
         // Trajes
-        this.equip( new m.MundanePlateArmor() );
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentPlateArmor() );
+        this.equip( new m.GarmentGambeson() );
     }
   }
 };

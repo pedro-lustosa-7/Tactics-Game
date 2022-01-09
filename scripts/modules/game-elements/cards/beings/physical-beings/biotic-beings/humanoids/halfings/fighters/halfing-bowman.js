@@ -68,51 +68,51 @@ export const HalfingBowman = function ( config = {} ) {
         fighting.increase( 3, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneShortbow( { size: 'small' } ) );
+        this.equip( new m.WeaponShortbow( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 4, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneShortbow( { size: 'small' } ) );
+        this.equip( new m.WeaponShortbow( { size: 'small' } ) );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Shortbow ).equip( new m.Pitch() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPitch() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 5, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneShortbow( { size: 'small' } ) );
+        this.equip( new m.WeaponShortbow( { size: 'small' } ) );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Shortbow ).equip( new m.Pitch() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponShortbow ).equip( new m.ImplementPitch() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 6, 'bow' );
 
         // Armas
-        this.equip( new m.MundaneLongbow( { size: 'small' } ) );
+        this.equip( new m.WeaponLongbow( { size: 'small' } ) );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Longbow ).equip( new m.Pitch() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponLongbow ).equip( new m.ImplementPitch() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
     }
   }
 };

@@ -68,41 +68,41 @@ export const ElfSwordman = function ( config = {} ) {
         fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneGladius() );
-        this.equip( new m.MundaneFalchion() );
+        this.equip( new m.WeaponGladius() );
+        this.equip( new m.WeaponFalchion() );
         break;
       case 2:
         // Habilidades
         fighting.increase( 3, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneGladius() );
-        this.equip( new m.MundaneFalchion() );
+        this.equip( new m.WeaponGladius() );
+        this.equip( new m.WeaponFalchion() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 4, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneBastardSword() );
-        this.equip( new m.MundaneBastardSword() );
+        this.equip( new m.WeaponBastardSword() );
+        this.equip( new m.WeaponBastardSword() );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 4:
         // Habilidades
         fighting.increase( 6, 'sword' );
 
         // Armas
-        this.equip( new m.MundaneBastardSword( { grade: 'masterpiece' } ) );
-        this.equip( new m.MundaneBastardSword( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponBastardSword( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponBastardSword( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson() );
+        this.equip( new m.GarmentGambeson() );
     }
   }
 };

@@ -69,11 +69,11 @@ export const HalfingSwordman = function ( config = {} ) {
         fighting.increase( 1, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneFalchion( { size: 'small' } ) );
-        this.equip( new m.MundaneBuckler( { size: 'small' } ) );
+        this.equip( new m.WeaponFalchion( { size: 'small' } ) );
+        this.equip( new m.WeaponBuckler( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
@@ -81,12 +81,12 @@ export const HalfingSwordman = function ( config = {} ) {
         fighting.increase( 2, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneFalchion( { size: 'small' } ) );
-        this.equip( new m.MundaneRondache( { size: 'small' } ) );
+        this.equip( new m.WeaponFalchion( { size: 'small' } ) );
+        this.equip( new m.WeaponRondache( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
@@ -94,12 +94,12 @@ export const HalfingSwordman = function ( config = {} ) {
         fighting.increase( 3, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneBastardSword( { size: 'small' } ) );
-        this.equip( new m.MundaneRondache( { size: 'small' } ) );
+        this.equip( new m.WeaponBastardSword( { size: 'small' } ) );
+        this.equip( new m.WeaponRondache( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
@@ -107,12 +107,12 @@ export const HalfingSwordman = function ( config = {} ) {
         fighting.increase( 4, 'shield' );
 
         // Armas
-        this.equip( new m.MundaneBastardSword( { size: 'small' } ) );
-        this.equip( new m.MundaneScutum( { size: 'small' } ) );
+        this.equip( new m.WeaponBastardSword( { size: 'small' } ) );
+        this.equip( new m.WeaponScutum( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
-        this.equip( new m.MundaneGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
     }
   }
 };

@@ -68,43 +68,43 @@ export const GoblinAxeman = function ( config = {} ) {
         fighting.increase( 2, 'axe' );
 
         // Armas
-        this.equip( new m.MundaneBardiche( { size: 'small' } ) );
+        this.equip( new m.WeaponBardiche( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 3, 'axe' );
 
         // Armas
-        this.equip( new m.MundaneBardiche( { size: 'small' } ) );
+        this.equip( new m.WeaponBardiche( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 4, 'axe' );
 
         // Armas
-        this.equip( new m.MundaneBardiche( { size: 'small' } ) );
+        this.equip( new m.WeaponBardiche( { size: 'small' } ) );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Bardiche ).equip( new m.Poison() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponBardiche ).equip( new m.ImplementPoison() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
         fighting.increase( 5, 'axe' );
 
         // Armas
-        this.equip( new m.MundaneBardiche( { size: 'small', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponBardiche( { size: 'small', grade: 'masterpiece' } ) );
 
         /// Apetrechos
-        this.attachments.embedded.find( attachment => attachment instanceof m.Bardiche ).equip( new m.Poison() );
+        this.attachments.embedded.find( attachment => attachment instanceof m.WeaponBardiche ).equip( new m.ImplementPoison() );
 
         // Trajes
-        this.equip( new m.MundaneBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
     }
   }
 };
