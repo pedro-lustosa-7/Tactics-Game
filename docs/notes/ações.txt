@@ -40,8 +40,8 @@ Ações por Estágios:
   Etapa da Mobilização:
     Ações Dedicadas:
       Mobilizar
-      Conjurar
-      Posicionar
+      Conjurar      ( Apenas para vothes )
+      Posicionar    ( Apenas para halfings )
 
   Etapa da Alocação:
     Ações Dedicadas:
@@ -53,14 +53,22 @@ Ações por Estágios:
   Período do Combate:
     Ações Plenas:
       Atacar
-      Canalizar
+      Canalizar        ( Apenas para canalizadores )
+      Raio de Mana     ( Apenas via apetrecho "Bastão de Absorção" )
+      Rasgar           ( Apenas via apetrecho "Bastão de Absorção" )
+      Raio de Fogo     ( Apenas via apetrecho "Cajado Chamejante" )
+      Consumir         ( Apenas via apetrecho "Báculo do Umbral" )
+      Explosão de Éter ( Apenas via apetrecho "Báculo do Umbral" )
     Ações Parciais:
       Engajar
       Desengajar
       Manejar
-      Expelir
+      Expelir        ( Apenas para metothes )
+      Preparar       ( Apenas via apetrecho "Berrante" )
+      Energizar      ( Apenas via apetrecho "Urna de Ectoplasma" )
+      Mover          ( Apenas via apetrecho "Botas Acelerantes" )
     Ações Livres:
-      Sustentar
+      Sustentar      ( Apenas para canalizadores )
     Ações Reativas:
       Reagir
 
@@ -75,10 +83,10 @@ Ações por Estágios:
       Mover
         Posicionar
         Transferir
-      Conjurar
+      Conjurar      ( Apenas para vothes )
     Ações Livres:
       Manejar
-      Absorver
+      Absorver      ( Apenas para metothes, ou via apetrecho "Urna de Ectoplasma" ou "Bastão de Absorção" )
 
 
 ------------------------------------------------------------------------------

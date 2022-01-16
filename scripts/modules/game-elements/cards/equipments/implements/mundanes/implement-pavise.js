@@ -73,7 +73,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Enquanto seu vinculante estiver em tua grade e inocupado, impede que ele seja alvo de ataques distantes.';
+      'Enquanto vinculante estiver em tua grade e inocupado, impede que ele seja alvo de ataques distantes.';
   }
 
   // Ordem inicial das variações desta carta na grade

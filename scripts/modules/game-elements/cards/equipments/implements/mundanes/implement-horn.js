@@ -24,6 +24,13 @@ export const ImplementHorn = function ( config = {} ) {
   ///// Tamanho
   typeset.size = size;
 
+  //// Efeitos
+
+  ///// Descrição
+  content.effects.description = content.effects.description.replace(
+    '[segments-amount]', size == 'large' ? '3 segmentos' : size == 'medium' ? '2 segmentos' : '1 segmento'
+  );
+
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -73,7 +80,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Prepara humanoides que de outro modo seriam preparados dentro dos 2 segmentos sucedentes ao do uso deste apetrecho.';
+      'Em combates, habilita para vinculante ação parcial "preparar", em que humanoides a se tornarem preparados em até [segments-amount] após ao dessa ação o são no segmento dessa ação.';
   }
 
   // Ordem inicial das variações desta carta na grade

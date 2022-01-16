@@ -60,7 +60,8 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Retrocede o combate atual em 5 segmentos, ou, na falta dessa quantidade, até seu início.\n\n' +
-      'Após usada, esta magia é findada, e seu uso é desabilitado para ambos os jogadores durante a nova resolução dos segmentos retrocedidos.';
+      'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos de "Poção do Alerta"; desabilitados outros usos desta magia.\n\n' +
+      'Após usada, esta magia é findada.';
   }
 
   // Ordem inicial das variações desta carta na grade

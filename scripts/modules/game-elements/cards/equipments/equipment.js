@@ -177,6 +177,12 @@ defineProperties: {
       return new this.constructor();
     }
 
+    // Atribuição de propriedades de 'maxAttachments'
+    let maxAttachments = equipment.maxAttachments;
+
+    /// Magias
+    maxAttachments.magic = 1;
+
     // Atribuição de propriedades de 'content.typeset'
     let typeset = equipment.content.typeset;
 

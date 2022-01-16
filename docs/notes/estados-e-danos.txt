@@ -65,9 +65,8 @@ Tipos de Estados:
     4. Entes projetados são considerados inativos para o que concernir a suas fichas dependentes.
 
   Levitado:
-    1. Apenas pode desferir ataques próximos contra outros entes levitados.
-    2. Apenas pode sofrer ataques próximos de outros entes levitados.
-    3. Quando maior do que este valor, agilidade atual é ajustada para 3.
+    1. Apenas pode sofrer ataques próximos de outros entes levitados, ou enquanto ataques de oportunidade provocados pelo alcance do modo de ataque do vinculante.
+    2. Quando maior do que este valor, agilidade atual é ajustada para 2.
 
 -------------------------------------------------------------------------
 

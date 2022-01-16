@@ -301,6 +301,28 @@ export { ImplementPavise } from './modules/game-elements/cards/equipments/implem
 export { ImplementPoison } from './modules/game-elements/cards/equipments/implements/mundanes/implement-poison.js';
 export { ImplementPitch } from './modules/game-elements/cards/equipments/implements/mundanes/implement-pitch.js';
 
+/////// Artefatos
+export { ImplementScepterOfCommand } from './modules/game-elements/cards/equipments/implements/artifacts/implement-scepter-of-command.js';
+export { ImplementRodOfAbsorption } from './modules/game-elements/cards/equipments/implements/artifacts/implement-rod-of-absorption.js';
+export { ImplementBlazingStaff } from './modules/game-elements/cards/equipments/implements/artifacts/implement-blazing-staff.js';
+export { ImplementShadowWand } from './modules/game-elements/cards/equipments/implements/artifacts/implement-shadow-wand.js';
+export { ImplementShockGauntlets } from './modules/game-elements/cards/equipments/implements/artifacts/implement-shock-gauntlets.js';
+export { ImplementStrengthBracelets } from './modules/game-elements/cards/equipments/implements/artifacts/implement-strength-bracelets.js';
+export { ImplementResolveDiadem } from './modules/game-elements/cards/equipments/implements/artifacts/implement-resolve-diadem.js';
+export { ImplementVigilAmulet } from './modules/game-elements/cards/equipments/implements/artifacts/implement-vigil-amulet.js';
+export { ImplementOrichalcumPendant } from './modules/game-elements/cards/equipments/implements/artifacts/implement-orichalcum-pendant.js';
+export { ImplementRingOfProtection } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ring-of-protection.js';
+export { ImplementRingOfLevitation } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ring-of-levitation.js';
+export { ImplementHowlingFlute } from './modules/game-elements/cards/equipments/implements/artifacts/implement-howling-flute.js';
+export { ImplementEctoplasmUrn } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ectoplasm-urn.js';
+export { ImplementBootsOfSwiftness } from './modules/game-elements/cards/equipments/implements/artifacts/implement-boots-of-swiftness.js';
+export { ImplementHastePotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-haste-potion.js';
+export { ImplementNimblenessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-nimbleness-potion.js';
+export { ImplementAlertnessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-alertness-potion.js';
+export { ImplementNonCombustibleOil } from './modules/game-elements/cards/equipments/implements/artifacts/implement-non-combustible-oil.js';
+export { ImplementFrenzyFragrance } from './modules/game-elements/cards/equipments/implements/artifacts/implement-frenzy-fragrance.js';
+export { ImplementHolyWater } from './modules/game-elements/cards/equipments/implements/artifacts/implement-holy-water.js';
+
 ///// Magias
 export { Magic } from './modules/game-elements/cards/magics/magic.js';
 

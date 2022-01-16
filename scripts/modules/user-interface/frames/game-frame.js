@@ -868,9 +868,8 @@ defineProperties: {
         // Posicionamento das seções posteriores das fileiras com duas seções
         setLatterSectionsPosition( cardDataRows.filter( row => row.children.length == 2 ) );
 
-        // Caso equipamento não seja um apetrecho, monta sua seção de vinculados
-        if( !( sourceCard instanceof m.Implement ) )
-          cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+        // Monta seção de vinculados
+        cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
       }
 
       /// Monta seções de dados para magias
@@ -2093,7 +2092,7 @@ defineProperties: {
         attachmentsSection = buildMultiComponentSection( {
           caption: m.displayTexts.getMisc( 'attachments', { plural: true } ) + ':',
           components: equipmentAttachments,
-          componentsFilter: ( name ) => sourceCard.maxAttachments[name],
+          componentsFilter: ( name ) => sourceCard.maxAttachments[ name ],
           iconsKey: 'equipages',
           textsCallback: ( name ) => equipmentAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
         } );
