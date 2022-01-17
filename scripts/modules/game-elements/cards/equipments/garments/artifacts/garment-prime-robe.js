@@ -1,0 +1,96 @@
+// Módulos
+import * as m from '../../../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const GarmentPrimeRobe = function ( config = {} ) {
+  // Iniciação de propriedades
+  GarmentPrimeRobe.init( this );
+
+  // Identificadores
+  var size = config.size ?? 'medium',
+      { content, content: { typeset }, content: { stats } } = this;
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Nome
+  this.name = `${size}-prime-robe`;
+
+  /// Conteúdo
+
+  //// Tipagem
+
+  ///// Tamanho
+  typeset.size = size;
+
+  // Superconstrutor
+  m.Garment.call( this, config );
+}
+
+/// Propriedades do construtor
+defineProperties: {
+  // Iniciação de propriedades
+  GarmentPrimeRobe.init = function ( garment ) {
+    // Chama 'init' ascendente
+    m.Garment.init( garment );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( garment instanceof GarmentPrimeRobe );
+
+    // Atribuição de propriedades de 'content'
+    let content = garment.content;
+
+    /// Título
+    content.title = 'Manto Primordial';
+
+    /// Imagem
+    content.image = 'card-front';
+
+    /// Epígrafe
+    content.epigraph = '?';
+
+    // Atribuição de propriedades de 'content.typeset'
+    let typeset = content.typeset;
+
+    /// Peso
+    typeset.weight = 'light';
+
+    /// Categoria
+    typeset.grade = 'artifact';
+
+    // Atribuição de propriedades de 'content.stats.effectivity.current'
+    content.stats.effectivity.current = {
+      // Cobertura
+      coverage: 0,
+      // Condutividade
+      conductivity: 1,
+      // Resistências
+      resistances: {
+        // Físicas
+        concussion: 0, pierce: 0, slash: 0,
+        // Elementais
+        fire: 0, shock: 0, mana: 0,
+        // Astrais
+        ether: 0
+      }
+    }
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Descrição
+    effects.description =
+      'Em suas [canalizações/sustentações], vinculante imediatamente restaura 1/3 – arredondado para baixo – do mana que tributar.\n\n' +
+      'Este traje apenas surte efeito enquanto for o único usado por vinculante.';
+  }
+
+  // Ordem inicial das variações desta carta na grade
+  GarmentPrimeRobe.gridOrder = m.data.cards.equipments.push( GarmentPrimeRobe ) + ( m.data.cards.equipments.length - 1 ) * 2;
+}
+
+/// Propriedades do protótipo
+GarmentPrimeRobe.prototype = Object.create( m.Garment.prototype, {
+  // Construtor
+  constructor: { value: GarmentPrimeRobe }
+} );

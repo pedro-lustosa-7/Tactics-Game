@@ -67,7 +67,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Este artefato é consumido.\n\n' +
+      'Este apetrecho é consumido.\n\n' +
       'No combate seguinte a seu uso, enquanto ocuparem a mesma casa de alvo, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, de modo a, assim que possível, sempre acionarem "atacar" contra alvo.';
   }
 

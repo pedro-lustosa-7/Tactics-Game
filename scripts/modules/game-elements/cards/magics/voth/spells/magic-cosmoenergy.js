@@ -74,7 +74,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve: ser o dono; estar projetado; ter polaridade positiva em Voth.\n\n' +
+      'Alvo deve: ser dono; estar projetado; ter polaridade positiva em Voth.\n\n' +
       'Ao ser [usada/sustentada], alvo ganha 4 pontos de energia.\n\n' +
       'Esta magia é uma ação parcial. Em adição, ela é desusada ao prover uma energia total igual ao mana base de Voth de dono.';
   }

@@ -95,7 +95,7 @@ export const equipable = function () {
       // Vincula equipamento a novo vinculante
       this.attach( equipment, attachmentType );
 
-      // Se aplicável, adiciona peso do equipamento à contagem de peso de seu vinculante
+      // Se aplicável, adiciona pontuação de peso do equipamento à contagem de peso de seu vinculante
       if( this.weightScore ) this.weightScore.current += weightModifier;
 
       // Para caso equipamento seja um vinculado embutido
@@ -136,7 +136,7 @@ export const equipable = function () {
       // Desvincula equipamento
       this.detach( equipment );
 
-      // Se aplicável, retira peso do equipamento da contagem de peso de seu vinculante
+      // Se aplicável, retira pontuação de peso do equipamento da contagem de peso de seu vinculante
       if( this.weightScore ) this.weightScore.current -= m.Equipment.getWeightScoreModifier( equipment );
 
       // Sinaliza fim da mudança de equipamento

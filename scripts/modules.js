@@ -292,6 +292,16 @@ export { GarmentScaleArmor } from './modules/game-elements/cards/equipments/garm
 export { GarmentBrigandine } from './modules/game-elements/cards/equipments/garments/mundanes/garment-brigandine.js';
 export { GarmentPlateArmor } from './modules/game-elements/cards/equipments/garments/mundanes/garment-plate-armor.js';
 
+/////// Artefatos
+export { GarmentSublimeRobe } from './modules/game-elements/cards/equipments/garments/artifacts/garment-sublime-robe.js';
+export { GarmentPrimeRobe } from './modules/game-elements/cards/equipments/garments/artifacts/garment-prime-robe.js';
+export { GarmentAbsorptionCuirass } from './modules/game-elements/cards/equipments/garments/artifacts/garment-absorption-cuirass.js';
+export { GarmentBoneMail } from './modules/game-elements/cards/equipments/garments/artifacts/garment-bone-mail.js';
+
+/////// Relíquias
+export { GarmentRobeOfTheMagi } from './modules/game-elements/cards/equipments/garments/relics/garment-robe-of-the-magi.js';
+export { GarmentArmorOfTheHeroes } from './modules/game-elements/cards/equipments/garments/relics/garment-armor-of-the-heroes.js';
+
 ////// Apetrechos
 export { Implement } from './modules/game-elements/cards/equipments/implements/implement.js';
 
@@ -313,7 +323,7 @@ export { ImplementVigilAmulet } from './modules/game-elements/cards/equipments/i
 export { ImplementOrichalcumPendant } from './modules/game-elements/cards/equipments/implements/artifacts/implement-orichalcum-pendant.js';
 export { ImplementRingOfProtection } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ring-of-protection.js';
 export { ImplementRingOfLevitation } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ring-of-levitation.js';
-export { ImplementHowlingFlute } from './modules/game-elements/cards/equipments/implements/artifacts/implement-howling-flute.js';
+export { ImplementWolfmancyFlute } from './modules/game-elements/cards/equipments/implements/artifacts/implement-wolfmancy-flute.js';
 export { ImplementEctoplasmUrn } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ectoplasm-urn.js';
 export { ImplementBootsOfSwiftness } from './modules/game-elements/cards/equipments/implements/artifacts/implement-boots-of-swiftness.js';
 export { ImplementHastePotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-haste-potion.js';

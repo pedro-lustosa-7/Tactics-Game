@@ -74,7 +74,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Quando aplicável, impede que fichas sejam removidas após inativação de seu convocante ou da magia de que são oriundas.\n\n' +
-      'Ao ser desusado, fichas a que o efeito deste artefato foi aplicado são imediatamente removidas, à exceção de fichas dependentes cujo convocante esteja novamente ativo.';
+      'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado são imediatamente removidas, à exceção de fichas dependentes cujo convocante esteja novamente ativo.';
   }
 
   // Ordem inicial das variações desta carta na grade

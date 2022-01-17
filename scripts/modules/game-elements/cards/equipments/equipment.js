@@ -177,12 +177,6 @@ defineProperties: {
       return new this.constructor();
     }
 
-    // Atribuição de propriedades de 'maxAttachments'
-    let maxAttachments = equipment.maxAttachments;
-
-    /// Magias
-    maxAttachments.magic = 1;
-
     // Atribuição de propriedades de 'content.typeset'
     let typeset = equipment.content.typeset;
 
@@ -216,12 +210,12 @@ defineProperties: {
     }
   }
 
-  // Retorna modificador para contagem de peso
+  // Retorna pontuação de peso do equipamento passado
   Equipment.getWeightScoreModifier = function ( equipment ) {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( equipment instanceof Equipment );
 
-    // Identificação do modificador de peso
+    // Identificação da pontuação de peso
     switch( equipment.content.typeset.weight ) {
       case 'light':
         return 0;

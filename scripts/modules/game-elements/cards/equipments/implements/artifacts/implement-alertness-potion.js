@@ -67,9 +67,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Este artefato é consumido.\n\n' +
+      'Este apetrecho é consumido.\n\n' +
       'No combate seguinte a seu uso, tão logo o oponente remova alvo pela primeira vez, retrocede 5 segmentos, ou, na falta dessa quantidade, até o início do combate.\n\n' +
-      'Na nova resolução dos segmentos retrocedidos, são: suprimidos outros efeitos deste artefato; desabilitados usos de "A Visão".';
+      'Na nova resolução dos segmentos retrocedidos, são: suprimidos outros efeitos deste apetrecho; desabilitados usos de "A Visão".';
   }
 
   // Ordem inicial das variações desta carta na grade

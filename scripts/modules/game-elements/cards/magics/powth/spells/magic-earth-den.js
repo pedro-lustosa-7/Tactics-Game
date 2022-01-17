@@ -77,7 +77,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ser o dono e estar na retaguarda. Esta magia é desusada caso ele se desloque da casa em que a usou.\n\n' +
+      'Alvo deve ser dono e estar na retaguarda. Esta magia é desusada caso ele se desloque da casa em que a usou.\n\n' +
       'Em combates, alvo: inicia o período esgotado; não pode ser o alvo direto de ações; não é afetado por ataques e disparos mágicos.';
   }
 

@@ -12,7 +12,8 @@ export const Garment = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
-    m.oAssert( stats.effectivity.current.coverage >= 1 && stats.effectivity.current.coverage <= 10 );
+    m.oAssert( stats.effectivity.current.coverage >= 0 && stats.effectivity.current.coverage <= 10 );
+    m.oAssert( stats.effectivity.current.coverage > 0 || Object.values( stats.effectivity.current.resistances ).every( value => !value ) );
     m.oAssert( stats.effectivity.current.conductivity >= 0 && stats.effectivity.current.conductivity <= 3 );
   }
 

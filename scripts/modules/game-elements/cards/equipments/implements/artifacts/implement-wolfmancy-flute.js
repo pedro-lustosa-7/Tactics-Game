@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ImplementHowlingFlute = function ( config = {} ) {
+export const ImplementWolfmancyFlute = function ( config = {} ) {
   // Iniciação de propriedades
-  ImplementHowlingFlute.init( this );
+  ImplementWolfmancyFlute.init( this );
 
   // Identificadores
   var size = config.size ?? 'medium',
@@ -15,7 +15,7 @@ export const ImplementHowlingFlute = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${size}-howling-flute`;
+  this.name = `${size}-wolfmancy-flute`;
 
   /// Conteúdo
 
@@ -31,18 +31,18 @@ export const ImplementHowlingFlute = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ImplementHowlingFlute.init = function ( implement ) {
+  ImplementWolfmancyFlute.init = function ( implement ) {
     // Chama 'init' ascendente
     m.Implement.init( implement );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementHowlingFlute );
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementWolfmancyFlute );
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
     /// Título
-    content.title = 'Flauta Uivante';
+    content.title = 'Flauta da Lupimancia';
 
     /// Imagem
     content.image = 'card-front';
@@ -74,15 +74,15 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Em pré-combates, vinculante convoca 1 lobo, que posicionas em uma zona de engajamento – nova ou não.\n\n' +
-      'As fichas deste artefato seguem as mesmas regras daquelas de "Chamado Silvestre".';
+      'As fichas deste apetrecho seguem as mesmas regras daquelas de "Chamado Silvestre".';
   }
 
   // Ordem inicial das variações desta carta na grade
-  ImplementHowlingFlute.gridOrder = m.data.cards.equipments.push( ImplementHowlingFlute ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  ImplementWolfmancyFlute.gridOrder = m.data.cards.equipments.push( ImplementWolfmancyFlute ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-ImplementHowlingFlute.prototype = Object.create( m.Implement.prototype, {
+ImplementWolfmancyFlute.prototype = Object.create( m.Implement.prototype, {
   // Construtor
-  constructor: { value: ImplementHowlingFlute }
+  constructor: { value: ImplementWolfmancyFlute }
 } );

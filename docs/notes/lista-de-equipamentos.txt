@@ -80,37 +80,6 @@ Artefatos:
   Espada da Desolação: Concede a vinculante 4 marcadores de temível. Não surte efeito caso vinculante também esteja com Escudo Reluzente.
   Escudo Reluzente: Concede a vinculante 4 marcadores de admirável. Não surte efeito caso vinculante também esteja com Espada da Desolação.
 
-  Manto da Virtude: Apenas pode ser usado por canalizadores com ao menos 1 nível positivo em uma senda, e sem níveis negativos nas demais. Vinculante não pode ser o alvo direto de magias negativas.
-  Manto dos Arcanistas: 1/3 – arredondado para baixo – do mana que vinculante tributar para canalizações ou sustentações é imediatamente retornado para si.
-  Armadura Amaciada -> Armadura de placas cuja contagem de peso é sempre 0.
-  Armadura Quartzada -> Armadura pesada com cobertura e resistências inferiores a de placas, mas com resistência contra mana, e capacidade de liberar esse mana após afastada.
-  Armadura dos Heróis -> Armadura pesada com resistências um pouco superiores a de placas, cobertura 10, condutividade 0 e resistência contra mana.
-
-  Cetro da Autarquia -> Enquanto o cajado estiver ativo: fichas dependentes não são removidas com a inativação do convocante; a inativação de magias que geram fichas não remove fichas já geradas.
-  Bastão de Absorção -> Em remobilizações, confere ação absorver, em que mana é vinculado a cajado. Cajado usa o mana vinculado para canalizar "Rasgar" ou "Raio de Mana".
-  Báculo do Umbral -> Em combates e remobilizações, vinculante pode usar efeito da magia "Consumir", sob um máximo de até 10 de energia por uso, mas limite de armazenamento de até 40 de energia. Quando com energia, ele pode disparar, com alcance R2, até 10 pontos de 4 pontos de dano de éter em área, em que cada ponto consome 1 ponto da energia armazenada pelo cajado.
-  Cajado Chamejante -> Dispara raio de fogo, cujo poder aumenta segundo tempo de sustentação do pré-uso.
-
-  Amuleto da Presença -> Após vinculante ser afastado, na remobilização do combate corrente ele retorna ao campo enquanto um espírito.
-  Pingente de Oricalco -> A cada combate, a primeira magia de [Enoth/Voth] do oponente que mirar o vinculante é negada automática e gratuitamente.
-  Urna de Ectoplasma -> Em remobilizações, confere ação absorver, em que mana é vinculado a urna. Em combates, vinculante pode, com 1 ação parcial, transferir para um espírito o mana vinculado à urna, enquanto convertido em energia.
-
-  Manoplas de Choque -> Ao sofrer, em um único ataque, um dano igual ou superior a 1/4 de sua vida base, o vinculante sofre um ataque de 10 pontos e 2 pontos de dano de choque, que ignora resistências de dano de armaduras. Caso quem originou o dano seja um atacante próximo, ele também sofre esse ataque, embora as resistências de armaduras sejam nesse caso aplicáveis.
-
-  Braceletes da Força -> Em pré-combates, vinculante ganha 3 marcadores de fortalecido.
-  Diadema do Aferro -> Em pré-combates, vinculante ganha 3 marcadores de alentado.
-  Botas Acelerantes -> Seu efeito apenas é habilitado se alvo não estiver levitado. Em combates, confere ação parcial "Mover", mas tendo como alvo apenas casas da grade de dono adjacentes à atual.
-
-  Anel da Proteção -> 1 vez por combate, tão logo o vinculante seja mirado por um ato que permita o uso de pontos de destino em seu favor, eles são usados gratuita e automaticamente.
-  Anel da Levitação -> Confere estado levitado.
-
-  Poção do Alerta -> Apenas é usável em mobilizações e remobilizações, e é afastada após usada. No combate do turno seguinte ao em que é usada, tão logo quem a usou seja removido, o mesmo efeito da magia "A Visão" é acionado.
-  Poção do Ímpeto -> Apenas é usável em mobilizações e remobilizações, e é afastada após usada. No combate do turno seguinte ao em que é usada, bloco de preparo de alvo se torna o 1, caso ainda não o seja.
-  Poção da Ligeireza -> Apenas é usável em mobilizações e remobilizações, e é afastada após usada. Durante o próximo turno, pontos de agilidade usados por alvo são completamente recuperados.
-  Óleo Curativo -> Apenas é usável em mobilizações e remobilizações, e é afastada após usada. Após usado, alvo restaura uma quantidade de pontos de vida igual a: 10, se pequeno; 20, se médio; 30, se grande.
-  Perfume Frenesiante -> Apenas é usável em mobilizações e remobilizações, e é afastada após usada. No combate do turno seguinte ao em que é usada, quem a usou se torna incontrolável, e recebe todos os marcadores de "Enfurecido". Enquanto incontrolável, quem a usou, assim que possível, desferirá ataques próximos contra o inimigo mais próximo.
-  Água Benta -> Apenas é usável em mobilizações e remobilizações, e é afastada após usada. Pelos próximos 3 turnos ao em que foi usada, alvo não pode ser mirado por "arrebatar", "vampirizar" ou "possuir".
-
 ---------------------------------------------------------------------------------------------------
 
 Apetrechos consumíveis, quando alvos da ação "equipar", são afastados ao invés de ativados, mas conferem ao convocante um efeito temporário, e desrelevam a quantidade de vinculados para a ação "equipar".

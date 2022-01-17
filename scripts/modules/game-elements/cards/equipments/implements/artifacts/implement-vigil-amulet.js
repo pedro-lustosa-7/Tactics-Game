@@ -74,7 +74,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Reativa vinculante no pré-combate do turno seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa vacante de tua grade, à tua escolha.\n\n' +
-      'Este artefato não surte efeito caso no momento de sua ativação não haja nenhuma casa vacante em tua grade.';
+      'Este apetrecho não surte efeito caso no momento de sua ativação não haja nenhuma casa vacante em tua grade.';
   }
 
   // Ordem inicial das variações desta carta na grade

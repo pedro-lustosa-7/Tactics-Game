@@ -67,9 +67,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Este artefato é consumido.\n\n' +
+      'Este apetrecho é consumido.\n\n' +
       'No combate seguinte a seu uso, por ataque contra alvo apenas é aplicado a ele o primeiro marcador de incendiado.\n\n' +
-      'Este artefato não surte efeito se alvo estiver vinculado a "Pele Cascosa", "Pele Ferrosa" ou "Pele Rochosa".';
+      'Este apetrecho não surte efeito se alvo estiver vinculado a "Pele Cascosa", "Pele Ferrosa" ou "Pele Rochosa".';
   }
 
   // Ordem inicial das variações desta carta na grade

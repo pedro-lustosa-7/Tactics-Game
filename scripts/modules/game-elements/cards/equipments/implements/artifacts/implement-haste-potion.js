@@ -67,7 +67,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Este artefato é consumido.\n\n' +
+      'Este apetrecho é consumido.\n\n' +
       'No combate seguinte a seu uso, o bloco de preparo de alvo se torna o 3, caso ainda não o seja.';
   }
 

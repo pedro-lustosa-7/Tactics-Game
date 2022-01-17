@@ -34,13 +34,13 @@ defineProperties: {
     let content = magic.content;
 
     /// Título
-    content.title = 'O Vazio';
+    content.title = 'O Vácuo';
 
     /// Imagem
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'No vazio há apenas o que nunca existiu. Lá o pensamento não chega; nenhuma resposta vem.';
+    content.epigraph = 'Onde há vácuo, não há nada mais.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

@@ -89,7 +89,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ser o dono.\n\n' +
+      'Alvo deve ser dono.\n\n' +
       'Dono escolhe uma de suas sendas que não Metoth, e restaura 1 de mana dessa senda para cada mana que tributar.';
   }
 

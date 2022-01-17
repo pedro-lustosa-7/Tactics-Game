@@ -269,8 +269,7 @@ defineProperties: {
 
             // Remontagem das seções
             sourceCard instanceof m.Humanoid ? buildHumanoidStats() :
-            sourceCard instanceof m.Weapon ? buildWeaponStats() :
-            sourceCard instanceof m.Garment ? buildGarmentStats() : null;
+            sourceCard instanceof m.Weapon ? buildWeaponStats() : null;
 
             // Reposicionamento das seções do componente alvo
             positionBodyComponents( [ displayCard.info.cardStats ] );
@@ -464,10 +463,7 @@ defineProperties: {
         buildEquipmentData();
 
         // Estatísticas da carta para armas
-        if( sourceCard instanceof m.Weapon ) buildWeaponStats()
-
-        // Estatísticas da carta para trajes
-        else if( sourceCard instanceof m.Garment ) buildGarmentStats();
+        if( sourceCard instanceof m.Weapon ) buildWeaponStats();
       }
 
       /// Seções para magias
@@ -629,7 +625,7 @@ defineProperties: {
                   // Identificadores
                   var weightModifier = m.Equipment.getWeightScoreModifier( current );
 
-                  // Retorna modificador da contagem de peso do equipamento
+                  // Retorna pontuação de peso do equipamento
                   return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.title }\n`: '';
                 }, '' ).trimEnd()
             }
@@ -778,12 +774,12 @@ defineProperties: {
       /// Monta seções de dados para equipamentos
       function buildEquipmentData() {
         // Identificadores
-        var cardTypeset = sourceCard.content.typeset,
+        var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
             cardDataSections = displayCard.info.cardData.sections,
             cardDataRows = displayCard.info.cardData.rows = [];
 
         // Geração das primeiras fileiras
-        for( let i = 1; i <= 3; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
+        for( let i = 1; i <= 4; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
 
         // Primeira fileira
         cardDataRows[0].addChild(
@@ -817,7 +813,51 @@ defineProperties: {
         );
 
         // Terceira fileira
-        cardDataRows[2].addChild(
+        thirdRow: {
+          // Definição das seções
+
+          /// Primeira
+          let firstSection = sourceCard instanceof m.Weapon ?
+            // Atuação
+            cardDataSections.role = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'role' ) + ':',
+              text: { value: m.displayTexts.getWeapon( cardTypeset.role.name ) },
+              icon: {
+                super: 'roleTypes',
+                sub: cardTypeset.role.type,
+                hoverText: m.displayTexts.getRoleType( cardTypeset.role.type )
+              }
+            } ) : sourceCard instanceof m.Garment ?
+            // Cobertura
+            cardDataSections.coverage = buildSingleComponentSection( {
+              caption: m.displayTexts.getStat( 'coverage' ) + ':',
+              text: { value: cardStats.effectivity.current.coverage ? cardStats.effectivity.current.coverage.toString() : '—' }
+            } ) :
+            // Uso
+            cardDataSections.usage = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'usage' ) + ':',
+              text: { value: m.displayTexts.getUsage( cardTypeset.usage ) }
+            } );
+
+          /// Segunda
+          let secondSection = sourceCard instanceof m.Garment ?
+            // Condutividade
+            cardDataSections.conductivity = buildSingleComponentSection( {
+              caption: m.displayTexts.getStat( 'conductivity' ) + ':',
+              text: { value: cardStats.effectivity.current.conductivity.toString() }
+            } ) :
+            // Empunhadura
+            cardDataSections.wielding = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'wielding' ) + ':',
+              text: { value: m.displayTexts.getWielding( cardTypeset.wielding ) }
+            } );
+
+          // Inserção dos componentes da fileira
+          cardDataRows[2].addChild( firstSection, secondSection );
+        }
+
+        // Quarta fileira
+        cardDataRows[3].addChild(
           // Categoria
           cardDataSections.grade = buildSingleComponentSection( {
             caption: m.displayTexts.getTypeset( 'grade' ) + ':',
@@ -830,46 +870,66 @@ defineProperties: {
           } )
         );
 
-        // Para armas e apetrechos, adiciona fileira adicional
-        if( [ m.Weapon, m.Implement ].some( constructor => sourceCard instanceof constructor ) ) {
-          // Adição da nova fileira
-          cardDataRows.splice( 2, 0, displayCard.info.cardData.addChild( new PIXI.Container() ) );
-
-          // Definição da primeira seção
-          let firstSection = sourceCard instanceof m.Weapon ?
-            // Atuação
-            cardDataSections.role = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'role' ) + ':',
-              text: { value: m.displayTexts.getWeapon( cardTypeset.role.name ) },
-              icon: {
-                super: 'roleTypes',
-                sub: cardTypeset.role.type,
-                hoverText: m.displayTexts.getRoleType( cardTypeset.role.type )
-              }
-            } ) :
-            // Uso
-            cardDataSections.usage = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'usage' ) + ':',
-              text: { value: m.displayTexts.getUsage( cardTypeset.usage ) }
-            } );
-
-          // Inserção dos componentes da fileira
-          cardDataRows[2].addChild(
-            // Primeira seção
-            firstSection,
-            // Empunhadura
-            cardDataSections.wielding = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'wielding' ) + ':',
-              text: { value: m.displayTexts.getWielding( cardTypeset.wielding ) }
-            } )
-          );
-        }
-
         // Posicionamento das seções posteriores das fileiras com duas seções
         setLatterSectionsPosition( cardDataRows.filter( row => row.children.length == 2 ) );
 
-        // Monta seção de vinculados
-        cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
+        // Monta fileira final
+
+        /// Para armas
+        if( sourceCard instanceof m.Weapon )
+          cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) )
+
+        /// Para trajes
+        else if( sourceCard instanceof m.Garment ) {
+          // Identificadores
+          let cardResistances = cardStats.effectivity.current.resistances;
+
+          // Montagem da seção renderizável
+          cardDataSections.resistances = Object.values( cardResistances ).some( value => value ) ?
+            buildMultiComponentSection( {
+              caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
+              components: cardResistances,
+              componentsFilter: ( name ) => cardResistances[ name ],
+              iconsKey: 'damages',
+              textsCallback: ( name ) => cardResistances[ name ] != Infinity ? cardResistances[ name ].toString() : '∞'
+            } ) : new PIXI.Container();
+
+          // Para caso seção tenha conteúdo
+          if( cardDataSections.resistances.children.length ) {
+            // Adição da seção em seu componente
+            cardDataRows.push( displayCard.info.cardData.addChild( cardDataSections.resistances ) );
+
+            // Configurações pós-montagem
+            for( let i = 0; i < cardDataSections.resistances.names.length; i++ ) {
+              let name = cardDataSections.resistances.names[i],
+                  icon = cardDataSections.resistances.icons[i],
+                  text = cardDataSections.resistances.texts[i],
+                  [ currentValue, baseValue ] = [ cardResistances[ name ], cardStats.effectivity.base.resistances[ name ] ];
+
+              // Ajuste de cor do texto
+              if( currentValue > baseValue ) text.tint = m.data.colors.green
+
+              else if( currentValue < baseValue ) text.tint = m.data.colors.red;
+
+              // Textos suspensos
+
+              /// Do ícone alvo
+              icon.hoverText = 'Contra ' + m.displayTexts.getDamage( name );
+
+              /// Do texto alvo
+              text.hoverText = ( function () {
+                // Para caso valor atual e base sejam iguais
+                if( currentValue == baseValue ) return '';
+
+                // Para caso valor base seja infinito
+                if( baseValue == Infinity ) return 'Base: ∞';
+
+                // Para os demais casos
+                return 'Base: ' + baseValue.toString();
+              } )();
+            }
+          }
+        }
       }
 
       /// Monta seções de dados para magias
@@ -1394,75 +1454,6 @@ defineProperties: {
             text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
           }
         } );
-      }
-
-      /// Monta seções de estatísticas para trajes
-      function buildGarmentStats() {
-        // Identificadores
-        var cardEffectivity = sourceCard.content.stats.effectivity,
-            cardResistances = cardEffectivity.current.resistances,
-            cardStatsSections = displayCard.info.cardStats.sections;
-
-        // Cobertura & Condutividade
-        for( let stat of [ 'coverage', 'conductivity' ] ) {
-          // Identificadores
-          let [ currentStat, baseStat ] = [ cardEffectivity.current[ stat ], cardEffectivity.base[ stat ] ];
-
-          // Montagem da seção renderizável
-          cardStatsSections[ stat ] = displayCard.info.cardStats.addChild( buildSingleComponentSection( {
-            caption: m.displayTexts.getStat( stat ) + ':',
-            text: {
-              value: currentStat.toString(),
-              hoverText: currentStat != baseStat ? 'Base: ' + baseStat.toString() : ''
-            }
-          } ) );
-
-          // Ajuste de cor do texto
-          if( cardStatsSections[ stat ].text > baseStat ) cardStatsSections[ stat ].text.tint = m.data.colors.green
-
-          else if( cardStatsSections[ stat ].text < baseStat ) cardStatsSections[ stat ].text.tint = m.data.colors.red;
-        }
-
-        // Resistências
-
-        /// Montagem da seção renderizável
-        cardStatsSections.resistances = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-          caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
-          components: cardResistances,
-          componentsFilter: ( name ) => cardResistances[ name ],
-          iconsKey: 'damages',
-          textsCallback: ( name ) => cardResistances[ name ] != Infinity ? cardResistances[ name ].toString() : '∞'
-        } ) );
-
-        /// Configurações pós-montagem
-        for( let i = 0; i < cardStatsSections.resistances.names.length; i++ ) {
-          let name = cardStatsSections.resistances.names[i],
-              icon = cardStatsSections.resistances.icons[i],
-              text = cardStatsSections.resistances.texts[i],
-              [ currentValue, baseValue ] = [ cardResistances[ name ], cardEffectivity.base.resistances[ name ] ];
-
-          // Ajuste de cor do texto
-          if( currentValue > baseValue ) text.tint = m.data.colors.green
-
-          else if( currentValue < baseValue ) text.tint = m.data.colors.red;
-
-          // Textos suspensos
-
-          /// Do ícone alvo
-          icon.hoverText = 'Contra ' + m.displayTexts.getDamage( name );
-
-          /// Do texto alvo
-          text.hoverText = ( function () {
-            // Para caso valor atual e base sejam iguais
-            if( currentValue == baseValue ) return '';
-
-            // Para caso valor base seja infinito
-            if( baseValue == Infinity ) return 'Base: ∞';
-
-            // Para os demais casos
-            return 'Base: ' + baseValue.toString();
-          } )();
-        }
       }
 
       /// Monta seções do comando
@@ -2316,13 +2307,14 @@ defineProperties: {
 
       // Para resistências
       else if( eventType == 'resistance' && eventData.resistance == 'any' ) {
-        // Remonta seção de resistências
-        this.buildCard( sourceCard, true, sourceCard.isToken ? cardData.sections.resistances : cardStats.sections.resistances );
+        // Remonta seção de resistências, se aplicável
+        if( sourceCard instanceof m.Being )
+          this.buildCard( sourceCard, true, sourceCard.isToken ? cardData.sections.resistances : cardStats.sections.resistances );
       }
 
       // Para equipamentos vinculados
       else if( eventType.startsWith( 'equipment-' ) ) {
-        // Atualiza pontuação de peso, se aplicável
+        // Atualiza contagem de peso, se aplicável
         if( sourceCard.weightScore ) {
           // Identificadores
           let weightScoreSection = cardData.sections.weightScore;
@@ -2338,7 +2330,7 @@ defineProperties: {
             // Identificadores
             var weightModifier = m.Equipment.getWeightScoreModifier( current );
 
-            // Retorna modificador da contagem de peso do equipamento
+            // Retorna pontuação de peso do equipamento
             return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.title }\n`: '';
           }, '' );
 

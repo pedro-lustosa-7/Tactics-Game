@@ -67,7 +67,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Este artefato é consumido.\n\n' +
+      'Este apetrecho é consumido.\n\n' +
       'No combate seguinte a seu uso, alvo não pode ser diretamente mirado por espíritos e demônios.';
   }
 

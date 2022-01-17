@@ -45,9 +45,6 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Vinculamento
-    typeset.attachability = m.Equipment;
-
     /// Raridade
     typeset.rarity = 'common';
 
@@ -83,9 +80,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ser uma relíquia tua.\n\n' +
-      'Em pré-combates, ganhas 1 ponto de destino intransitivo se alvo estiver suspenso.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 4 por combate durante o que alvo esteve sempre suspenso, até ser igual a 4.';
+      'Em pré-combates, ganhas 1 ponto de destino intransitivo se ao menos 1 relíquia tua estiver suspensa.\n\n' +
+      'O custo de mana mínimo desta magia diminui em 4 por combate durante o que uma relíquia tua esteve sempre suspensa, até ser igual a 4.';
   }
 
   // Ordem inicial das variações desta carta na grade

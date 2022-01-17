@@ -74,7 +74,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Em combates, habilita para vinculante ação parcial "mover". O efeito dessa ação é como o da homônima de remobilizações, com a diferença de que apenas podes posicionar vinculante em casas de tua grade adjacentes a em que ele estiver.\n\n' +
-      'O efeito deste artefato é desabilitado enquanto vinculante estiver levitado ou em uma zona de engajamento.';
+      'O efeito deste apetrecho é desabilitado enquanto vinculante estiver levitado ou em uma zona de engajamento.';
   }
 
   // Ordem inicial das variações desta carta na grade

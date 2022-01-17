@@ -31,8 +31,10 @@ export const resistances = function () {
       if( m.app.isInDevelopment ) {
         m.oAssert( [ m.Garment, m.Magic ].some( constructor => source instanceof constructor ) );
         m.oAssert( Object.keys( value ).every( resistanceType => resistanceType in sourceCard.content.stats.effectivity.resistances.current ) );
-        m.oAssert( Object.values( value ).some( resistanceValue => resistanceValue ) );
       }
+
+      // Não executa função caso fonte passada não tenha resistências
+      if( !Object.values( value ).some( resistanceValue => resistanceValue ) ) return false;
 
       // Não executa função caso fonte passada já esteja no arranjo de fontes
       if( this.sources.map( object => object.source ).includes( source ) ) return false;
