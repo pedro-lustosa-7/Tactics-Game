@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas conferiam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

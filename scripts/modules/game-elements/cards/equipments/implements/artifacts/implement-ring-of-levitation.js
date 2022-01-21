@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Ao colocar o anel, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima meus raios abateram os inimigos sem que eles nada pudessem fazer a respeito.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
