@@ -42,7 +42,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'O soldado que se aproximou exalava um aroma como o de framboesa, mas que, de algum modo, ferveu meu sangue, e anuviou minha mente. Sob um estado bestial, logo tudo que pensava era em trucidá-lo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -68,7 +68,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Este apetrecho é consumido.\n\n' +
-      'No combate seguinte a seu uso, enquanto ocuparem a mesma casa de alvo, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, de modo a, assim que possível, sempre acionarem "atacar" contra alvo.';
+      'No combate seguinte a seu uso, enquanto ocuparem a mesma casa de alvo e estiverem com vontade abaixo de 8, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, de modo a, assim que possível, sempre acionarem "atacar" contra alvo. Por ente de baralho seu afetado, oponente pode usar 1 ponto de destino contestável para negar esse efeito.';
   }
 
   // Ordem inicial das variações desta carta na grade

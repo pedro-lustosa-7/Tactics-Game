@@ -325,8 +325,8 @@ export { ImplementRingOfProtection } from './modules/game-elements/cards/equipme
 export { ImplementRingOfLevitation } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ring-of-levitation.js';
 export { ImplementWolfmancyFlute } from './modules/game-elements/cards/equipments/implements/artifacts/implement-wolfmancy-flute.js';
 export { ImplementEctoplasmUrn } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ectoplasm-urn.js';
-export { ImplementBootsOfSwiftness } from './modules/game-elements/cards/equipments/implements/artifacts/implement-boots-of-swiftness.js';
-export { ImplementHastePotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-haste-potion.js';
+export { ImplementFlyingCarpet } from './modules/game-elements/cards/equipments/implements/artifacts/implement-flying-carpet.js';
+export { ImplementAwarenessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-awareness-potion.js';
 export { ImplementNimblenessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-nimbleness-potion.js';
 export { ImplementAlertnessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-alertness-potion.js';
 export { ImplementNonCombustibleOil } from './modules/game-elements/cards/equipments/implements/artifacts/implement-non-combustible-oil.js';

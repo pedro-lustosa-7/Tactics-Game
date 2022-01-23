@@ -42,7 +42,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Usada em situações de risco, quem toma esta poção torna-se capaz de vislumbrar, pouco antes que aconteça, um futuro onde sua vida chega ao fim, mas contra o qual geralmente há tempo para se precaver.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

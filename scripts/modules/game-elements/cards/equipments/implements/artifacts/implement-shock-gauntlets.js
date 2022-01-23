@@ -54,7 +54,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Algumas manoplas são magicamente carregadas, de modo a lançarem uma descarga elétrica ante fortes colisões. O choque que geram, raramente letal, é, sobretudo, um meio para atordoar seu receptor.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

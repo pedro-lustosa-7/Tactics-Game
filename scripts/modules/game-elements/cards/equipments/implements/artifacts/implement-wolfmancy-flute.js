@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Quando tocada sob certa melodia, esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Ao se aproximarem de seu emissor, a melodia os impele a obedecê-lo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

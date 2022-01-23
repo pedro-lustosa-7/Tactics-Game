@@ -463,14 +463,21 @@ defineProperties: {
 
         // Itera pelas cartas a serem validadas
         for( let card of cardsToValidate ) {
+          // Identificadores
+          let targetName = card.name;
+
+          // Caso carta seja um equipamento com tamanho, trata nome alvo para que ele não o discrimine
+          if( card instanceof m.Equipment && card.content.typeset.size )
+            targetName = targetName.replace( new RegExp( '(?<=^|-)' + card.content.typeset.size + '-' ), '' );
+
           // Define dados de carta atual, caso isso ainda não tenha sido feito
-          cardsAmount[ card.name ] ??= {
+          cardsAmount[ targetName ] ??= {
             amount: 0, max: m.Card.getRarityModifier( card )
           };
 
           // Incrementa quantidade da carta alvo no baralho, e, caso ela tenha ultrapassado seu máximo permitido, salva quantidade excedente
-          if( ++cardsAmount[ card.name ].amount > cardsAmount[ card.name ].max )
-            invalidData[ card.name ] = cardsAmount[ card.name ].amount - cardsAmount[ card.name ].max;
+          if( ++cardsAmount[ targetName ].amount > cardsAmount[ targetName ].max )
+            invalidData[ targetName ] = cardsAmount[ targetName ].amount - cardsAmount[ targetName ].max;
         }
 
         // Caso haja invalidações, transfere-as ao objeto de validação

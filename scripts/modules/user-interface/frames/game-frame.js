@@ -98,6 +98,12 @@ defineProperties: {
 
     /// Oculta moldura
     frame.hide = function () {
+      // Identificadores
+      var hoverText = m.GameScreen.current.children.find( child => child.name?.startsWith( this.name + '-' ) && child.name?.endsWith( '-hover-text' ) );
+
+      // Remove texto suspenso de moldura, caso exista
+      if( hoverText ) m.app.removeHoverText( hoverText );
+
       // Oculta moldura
       this.visible = false;
 
@@ -2910,9 +2916,7 @@ defineProperties: {
 
       // Identificadores
       var targetContent = this.container,
-          hoverText = m.GameScreen.current.children.find(
-            child => [ `${ frame.name }-fixedContent-hover-text`, `${ frame.name }-toggleableContent-hover-text` ].includes( child.name )
-          );
+          hoverText = m.GameScreen.current.children.find( child => child.name?.startsWith( frame.name + '-' ) && child.name?.endsWith( '-hover-text' ) );
 
       // Sinaliza início da saída de contedor
       m.events.frameChangeStart.containerOut.emit( frame, { targetContent: targetContent } );

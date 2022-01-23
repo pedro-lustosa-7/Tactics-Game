@@ -113,8 +113,13 @@ export const CardsList = function ( config = {} ) {
           }
           // Para equipamentos com tamanho
           else {
+            // Para relíquias
+            if( sampleCard.content.typeset.grade == 'relic' ) {
+              // Caso tamanhos suportados pelo escopo incluam o da relíquia, adiciona carta à lista
+              if( scopeSizes.includes( sampleCard.content.typeset.size ) ) this.cards.push( sampleCard );
+            }
             // Para armas mundanas
-            if( sampleCard.content.typeset.equipage == 'weapon' && [ 'ordinary', 'masterpiece' ].includes( sampleCard.content.typeset.grade ) ) {
+            else if( sampleCard.content.typeset.equipage == 'weapon' && [ 'ordinary', 'masterpiece' ].includes( sampleCard.content.typeset.grade ) ) {
               // Itera por tamanhos do escopo
               for( let size of scopeSizes ) {
                 // Filtra armas largas não existentes
@@ -124,7 +129,7 @@ export const CardsList = function ( config = {} ) {
                 for( let grade of [ 'ordinary', 'masterpiece' ] ) this.cards.push( new cardConstructor( { size: size, grade: grade } ) );
               }
             }
-            // Para equipamentos que não sejam armas mundanas
+            // Para os demais equipamentos
             else {
               // Itera por tamanhos do escopo
               for( let size of scopeSizes ) {

@@ -42,7 +42,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Os que tomam esta poção tornam-se irrequietos, e não se cansam ante um ritmo motor frenético. Porém, apenas os com ótimo vigor conseguem resistir à exaustão corporal que marca o fim de seu efeito.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -68,7 +68,8 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Este apetrecho é consumido.\n\n' +
-      'No combate seguinte a seu uso, pontos de agilidade usados por alvo são completamente recuperados.';
+      'No combate seguinte a seu uso, pontos de agilidade usados por alvo são completamente recuperados.\n\n' +
+      'No pós-combate seguinte a seu uso, se o vigor atual de alvo for inferior a 8 ele é afastado caso não uses 1 ponto de destino contestável.';
   }
 
   // Ordem inicial das variações desta carta na grade

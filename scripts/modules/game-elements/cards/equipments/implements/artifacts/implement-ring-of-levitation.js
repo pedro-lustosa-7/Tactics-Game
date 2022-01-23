@@ -24,6 +24,11 @@ export const ImplementRingOfLevitation = function ( config = {} ) {
   ///// Tamanho
   typeset.size = size;
 
+  //// Efeitos
+
+  ///// Descrição
+  content.effects.description = content.effects.description.replace( '[weight-score]', size == 'large' ? 0 : size == 'medium' ? 1 : 2 );
+
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -48,7 +53,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Ao colocar o anel, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima meus raios abateram os inimigos sem que eles nada pudessem fazer a respeito.';
+    content.epigraph = 'Ao colocar o anel, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima minhas flechas abateram os inimigos sem que eles nada pudessem fazer a respeito.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -73,7 +78,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Vinculante se torna levitado.';
+      'Vinculante se torna levitado.\n\n' +
+      'Este apetrecho não surte efeito enquanto a contagem de peso de vinculante estiver acima de [weight-score].';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Ao correr, percebi quão fácil era saltar; ao saltar, percebi quão fácil era volitar. Logo parte da luta estava sendo travada acima do solo, sobre os menos afortunados em peso.';
+    content.epigraph = 'Ao correr, percebi quão fácil era saltar; ao saltar, percebi quão fácil era voar. Logo parte da luta estava sendo travada acima do solo, sobre os menos afortunados em peso.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,7 +74,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'No campo, os humanoides cuja contagem de peso atual subtraída por seu tamanho – enquanto convertido em 2 para pequeno, 1 para médio e 0 para grande – resulte em 0 ou menos se tornam levitados, assim como todos os mortos-vivos e bestas.\n\n' +
+      'No campo, tornam-se levitados todos os mortos-vivos e bestas, assim como os humanoides cuja contagem de peso atual for de até: 2, para os de tamanho pequeno; 1, para os de tamanho médio; 0, para os de tamanho grande.\n\n' +
       'Esta magia disputa com "Hipergravidade".';
   }
 

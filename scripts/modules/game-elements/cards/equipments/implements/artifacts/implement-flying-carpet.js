@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ImplementBootsOfSwiftness = function ( config = {} ) {
+export const ImplementFlyingCarpet = function ( config = {} ) {
   // Iniciação de propriedades
-  ImplementBootsOfSwiftness.init( this );
+  ImplementFlyingCarpet.init( this );
 
   // Identificadores
   var size = config.size ?? 'medium',
@@ -15,7 +15,7 @@ export const ImplementBootsOfSwiftness = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${size}-boots-of-swiftness`;
+  this.name = `${size}-flying-carpet`;
 
   /// Conteúdo
 
@@ -31,24 +31,24 @@ export const ImplementBootsOfSwiftness = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ImplementBootsOfSwiftness.init = function ( implement ) {
+  ImplementFlyingCarpet.init = function ( implement ) {
     // Chama 'init' ascendente
     m.Implement.init( implement );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementBootsOfSwiftness );
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementFlyingCarpet );
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
     /// Título
-    content.title = 'Botas Acelerantes';
+    content.title = 'Tapete Voador';
 
     /// Imagem
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Mais velozes do que qualquer animal terrestre, tapetes voadores são eficientes meios de locomoção. Contudo, não suportam muito peso, e para se estabilizarem precisam ser controlados com duas mãos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -57,32 +57,33 @@ defineProperties: {
     typeset.attachability = m.Humanoid;
 
     /// Uso
-    typeset.usage = 'static';
+    typeset.usage = 'dynamic';
 
     /// Peso
-    typeset.weight = 'light';
+    typeset.weight = 'medium';
 
     /// Categoria
     typeset.grade = 'artifact';
 
     /// Empunhadura
-    typeset.wielding = 'no-handed';
+    typeset.wielding = 'two-handed';
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
     /// Descrição
     effects.description =
-      'Em combates, habilita para vinculante ação parcial "mover". O efeito dessa ação é como o da homônima de remobilizações, com a diferença de que apenas podes posicionar vinculante em casas de tua grade adjacentes a em que ele estiver.\n\n' +
-      'O efeito deste apetrecho é desabilitado enquanto vinculante estiver levitado ou em uma zona de engajamento.';
+      'Vinculante se torna levitado.\n\n' +
+      'Em combates, habilita para vinculante ação parcial "mover", cujo efeito é como o da homônima de remobilizações, com a diferença de que podes colocar alvo em zonas de engajamento existentes.\n\n' +
+      'Este apetrecho não surte efeito enquanto a contagem de peso de vinculante estiver acima de 3.';
   }
 
   // Ordem inicial das variações desta carta na grade
-  ImplementBootsOfSwiftness.gridOrder = m.data.cards.equipments.push( ImplementBootsOfSwiftness ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  ImplementFlyingCarpet.gridOrder = m.data.cards.equipments.push( ImplementFlyingCarpet ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-ImplementBootsOfSwiftness.prototype = Object.create( m.Implement.prototype, {
+ImplementFlyingCarpet.prototype = Object.create( m.Implement.prototype, {
   // Construtor
-  constructor: { value: ImplementBootsOfSwiftness }
+  constructor: { value: ImplementFlyingCarpet }
 } );

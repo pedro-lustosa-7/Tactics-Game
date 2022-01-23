@@ -42,7 +42,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Não temas o mal extrafísico, soldado. Foste aspergido por uma água abençoada por um sacerdote da Fé, e, enquanto seu efeito durar, nenhuma entidade astral terá poder sobre ti.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -68,7 +68,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Este apetrecho é consumido.\n\n' +
-      'No combate seguinte a seu uso, alvo não pode ser diretamente mirado por espíritos e demônios.';
+      'No combate seguinte a seu uso, alvo não pode ser diretamente mirado por entes astrais.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -40,7 +40,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Amor e piedade não fazem nenhum bem quando teu objetivo é eliminar o inimigo. Se teu corpo não estiver borbulhando de vontade de o trucidar, estás trabalhando de modo aquém ao ideal.';
+    content.epigraph = 'Amor e piedade não fazem nenhum bem quando teu objetivo é eliminar o inimigo. Se teu corpo não estiver borbulhando de vontade de o aniquilar, estás trabalhando de modo aquém ao ideal.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

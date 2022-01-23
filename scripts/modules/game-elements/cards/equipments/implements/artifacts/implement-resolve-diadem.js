@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Este diadema apura a mente de quem o usa. Mesmo que antes imperassem relutância ou languidez, estas perdem lugar para a mais intensa das prestezas.';
+    content.epigraph = 'Este diadema apura a mente de quem o usa. Mesmo que antes de cingido imperem relutância ou languidez, estas perdem lugar para uma intensa presteza.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

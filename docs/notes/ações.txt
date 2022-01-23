@@ -66,7 +66,7 @@ Ações por Estágios:
       Expelir        ( Apenas para metothes )
       Preparar       ( Apenas via apetrecho "Berrante" )
       Energizar      ( Apenas via apetrecho "Urna de Ectoplasma" )
-      Mover          ( Apenas via apetrecho "Botas Acelerantes" )
+      Mover          ( Apenas via apetrecho "Tapete Voador" )
     Ações Livres:
       Sustentar      ( Apenas para canalizadores )
     Ações Reativas:

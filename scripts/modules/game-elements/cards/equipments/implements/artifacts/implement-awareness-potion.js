@@ -4,14 +4,14 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ImplementHastePotion = function ( config = {} ) {
+export const ImplementAwarenessPotion = function ( config = {} ) {
   // Iniciação de propriedades
-  ImplementHastePotion.init( this );
+  ImplementAwarenessPotion.init( this );
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = 'haste-potion';
+  this.name = 'awareness-potion';
 
   // Superconstrutor
   m.Implement.call( this, config );
@@ -20,12 +20,12 @@ export const ImplementHastePotion = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ImplementHastePotion.init = function ( implement ) {
+  ImplementAwarenessPotion.init = function ( implement ) {
     // Chama 'init' ascendente
     m.Implement.init( implement );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementHastePotion );
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementAwarenessPotion );
 
     // Atribuição de propriedades iniciais
 
@@ -36,13 +36,13 @@ defineProperties: {
     let content = implement.content;
 
     /// Título
-    content.title = 'Poção do Ímpeto';
+    content.title = 'Poção da Clareza';
 
     /// Imagem
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Quando bebo esta poção, fico mais atento, e imediatamente sinto saber o melhor curso de ação a seguir ante a situação em que estiver.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -68,15 +68,15 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Este apetrecho é consumido.\n\n' +
-      'No combate seguinte a seu uso, o bloco de preparo de alvo se torna o 3, caso ainda não o seja.';
+      'No combate seguinte a seu uso: caso ainda não o seja, o bloco de preparo de alvo se torna o 3; do contrário, sua iniciativa atual se torna 10.';
   }
 
   // Ordem inicial das variações desta carta na grade
-  ImplementHastePotion.gridOrder = m.data.cards.equipments.push( ImplementHastePotion ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  ImplementAwarenessPotion.gridOrder = m.data.cards.equipments.push( ImplementAwarenessPotion ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-ImplementHastePotion.prototype = Object.create( m.Implement.prototype, {
+ImplementAwarenessPotion.prototype = Object.create( m.Implement.prototype, {
   // Construtor
-  constructor: { value: ImplementHastePotion }
+  constructor: { value: ImplementAwarenessPotion }
 } );

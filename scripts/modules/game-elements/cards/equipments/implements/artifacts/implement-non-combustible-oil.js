@@ -42,7 +42,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Passado por todo corpo, este óleo inibe a combustão, rapidamente apagando quaisquer chamas ateadas sobre si.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -69,7 +69,7 @@ defineProperties: {
     effects.description =
       'Este apetrecho é consumido.\n\n' +
       'No combate seguinte a seu uso, por ataque contra alvo apenas é aplicado a ele o primeiro marcador de incendiado.\n\n' +
-      'Este apetrecho não surte efeito se alvo estiver vinculado a "Pele Cascosa", "Pele Ferrosa" ou "Pele Rochosa".';
+      'Este apetrecho apenas é usável por alvos não vinculados a "Pele Cascosa", "Pele Ferrosa" ou "Pele Rochosa", e não surte mais efeito caso alvo se vincule a uma dessas magias.';
   }
 
   // Ordem inicial das variações desta carta na grade

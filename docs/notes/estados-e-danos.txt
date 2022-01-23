@@ -46,7 +46,8 @@ Tipos de Estados:
     3. Ganha 1 de custo de fluxo para canalização a cada 2 marcadores.
     4. No pós-combate:
       4.1 Se quantidade de marcadores for maior que o vigor de alvo, este é afastado.
-      4.2 Se quantidade de marcadores for igual ao vigor de alvo ou até 2 pontos menor, oponente pode pagar 1 ponto de destino contestável para afastar alvo.
+      4.2 Se quantidade de marcadores for igual ao vigor de alvo, oponente pode pagar 1 ponto de destino incontestável para afastá-lo.
+      4.3 Se quantidade de marcadores for menor que o vigor de alvo por até 2 pontos, oponente pode pagar 1 ponto de destino contestável para afastá-lo.
 
   Admirável ( Até 10 marcadores ):
     1. Entes inimigos com vontade igual ou menor que seus marcadores devem usar 1 ponto de destino incontestável para mirar alvo em "atacar" ou "canalizar".
@@ -66,7 +67,7 @@ Tipos de Estados:
 
   Levitado:
     1. Apenas pode sofrer ataques próximos de outros entes levitados, ou enquanto ataques de oportunidade provocados pelo alcance do modo de ataque do vinculante.
-    2. Quando maior do que este valor, agilidade atual é ajustada para 2.
+    2. Quando maior do que este valor, agilidade atual é ajustada para 3.
 
 -------------------------------------------------------------------------
 
