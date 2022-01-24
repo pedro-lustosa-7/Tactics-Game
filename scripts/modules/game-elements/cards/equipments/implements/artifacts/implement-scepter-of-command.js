@@ -15,7 +15,7 @@ export const ImplementScepterOfCommand = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${size}-scepter-of-autarchy`;
+  this.name = `${size}-scepter-of-command`;
 
   /// Conteúdo
 
@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Supremo soberano, de o que estiver na terra a no céu, de o que estiver no físico a no astral, que este cetro assegure que nada fuja de teu comando.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

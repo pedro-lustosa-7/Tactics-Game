@@ -53,7 +53,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Caminhei com o bastão pela campina, até o sentir vibrar levemente em minha mão. Ergui-o e sua gema, que começou a brilhar, indicou-me o início da absorção do mana que detectara.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

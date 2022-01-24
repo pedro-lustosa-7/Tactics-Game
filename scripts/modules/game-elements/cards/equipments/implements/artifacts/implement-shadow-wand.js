@@ -53,7 +53,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Similarmente ao povo das sombras, este báculo consome espíritos. O éter armazenado pode, então, ser disparado enquanto uma esfera explosiva.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

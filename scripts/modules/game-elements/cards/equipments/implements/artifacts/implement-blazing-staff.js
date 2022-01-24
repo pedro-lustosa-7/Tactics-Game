@@ -53,7 +53,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Este cajado armazena uma quantidade oscilante de energia, convertida em fogo ao ser ejetada por sua boca. Quando quase quente demais ao toque, sabe-se que ele chegou ao pico de energia liberável.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
