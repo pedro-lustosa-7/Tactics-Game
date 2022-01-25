@@ -606,7 +606,9 @@ defineProperties: {
             caption: m.displayTexts.getTypeset( 'environment' ) + ':',
             text: {
               value: m.displayTexts.getEnvironment( cardTypeset.environment ),
-              hoverText: sourceCard.caller ? `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` : ''
+              hoverText: sourceCard.caller ?
+                `Convocante: ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
+                ( sourceCard.isBounded ? ' (Dependente)' : '' ) : ''
             }
           } )
         );
@@ -710,7 +712,9 @@ defineProperties: {
             caption: m.displayTexts.getTypeset( 'environment' ) + ':',
             text: {
               value: m.displayTexts.getEnvironment( cardTypeset.environment ),
-              hoverText: sourceCard.caller ? `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` : ''
+              hoverText: sourceCard.caller ?
+                `Convocante: ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
+                ( sourceCard.isBounded ? ' (Dependente)' : '' ) : ''
             }
           } )
         );

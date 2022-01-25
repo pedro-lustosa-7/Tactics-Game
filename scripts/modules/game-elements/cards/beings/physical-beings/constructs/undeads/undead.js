@@ -16,8 +16,6 @@ export const Undead = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( caller?.deck instanceof m.MainDeck );
-    m.oAssert( caller.content.stats.combativeness.channeling.paths.voth.skill );
-    m.oAssert( caller.content.stats.combativeness.channeling.paths.enoth.skill );
     m.oAssert( being instanceof m.Being );
     m.oAssert( being.activity == 'withdrawn' );
     m.oAssert( being.content.stats.attributes.base.stamina && !being.isToken );
@@ -80,6 +78,9 @@ defineProperties: {
     if( m.app.isInDevelopment ) m.oAssert( undead instanceof Undead );
 
     // Atribuição de propriedades iniciais
+
+    /// Indica se ente precisa de seu convocante para permanecer ativo
+    undead.isBounded = true;
 
     /// Indica se ente não é controlável por seu jogador
     undead.isUncontrollable = true;

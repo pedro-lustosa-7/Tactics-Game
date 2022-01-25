@@ -6,20 +6,20 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const AstralBeing = function ( config = {} ) {
   // Identificadores
-  var { summoner } = config,
+  var { caller } = config,
       { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.deck instanceof m.MainDeck );
-    m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
+    m.oAssert( caller?.deck instanceof m.MainDeck );
+    m.oAssert( caller.content.stats.combativeness.channeling.paths.voth.skill );
     m.oAssert( AstralBeing.raceNames.includes( typeset.race ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Indica convocante de ente
-  this.caller = summoner;
+  this.caller = caller;
 
   // Superconstrutor
   m.Being.call( this, config );
@@ -42,9 +42,6 @@ defineProperties: {
 
     /// Indica se carta é uma ficha
     astralBeing.isToken = true;
-
-    /// Indica se ente é uma conjuração
-    astralBeing.isSummoned = true;
 
     /// Indica se ente precisa de seu convocante para permanecer ativo
     astralBeing.isBounded = true;

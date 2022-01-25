@@ -40,7 +40,7 @@ Ações por Estágios:
   Etapa da Mobilização:
     Ações Dedicadas:
       Mobilizar
-      Conjurar      ( Apenas para vothes )
+      Convocar      ( Apenas para vothes )
       Posicionar    ( Apenas para halfings )
 
   Etapa da Alocação:
@@ -83,7 +83,7 @@ Ações por Estágios:
       Mover
         Posicionar
         Transferir
-      Conjurar      ( Apenas para vothes )
+      Convocar      ( Apenas para vothes )
     Ações Livres:
       Manejar
       Absorver      ( Apenas para metothes, ou via apetrecho "Urna de Ectoplasma" ou "Bastão de Absorção" )
@@ -102,7 +102,7 @@ Etapa da Mobilização:
   Nos demais turnos, as jogadas são optativas.
 
   Em paridades de um jogador:
-    1. Cada vothe ativo seu gera e se vincula à ação "conjurar", desde que com ao menos 1 opção de conjuração habilitada.
+    1. Cada vothe ativo seu gera e se vincula à ação "convocar", desde que com ao menos 1 opção de convocação habilitada.
     2. Cada halfing ativo seu gera e se vincula à ação "posicionar", desde que ainda não tenha a acionado na etapa atual.
 
   A etapa da mobilização se estende até ambos os jogadores ou passarem a vez ou não poderem mais realizar jogadas.
@@ -155,4 +155,4 @@ Período da Remobilização:
       5.1 Esta ação é livre.
     6. Cada canalizador metothe ativo seu gera e se vincula à ação "absorver", desde que em uma casa com mana vinculado.
       6.1 Esta ação é livre.
-    7. Cada canalizador vothe ativo seu gera e se vincula à ação "conjurar", desde que com ao menos 1 opção de conjuração habilitada.
+    7. Cada canalizador vothe ativo seu gera e se vincula à ação "convocar", desde que com ao menos 1 opção de convocação habilitada.

@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Supremo soberano, de o que estiver na terra a no céu, de o que estiver no físico a no astral, que este cetro assegure que nada fuja de teu comando.';
+    content.epigraph = 'Supremo soberano, de o que estiver na terra a no céu, de o que estiver no físico a no astral, que este cetro assegure que nada fuja de teu poder.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -73,8 +73,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Quando aplicável, impede que fichas sejam removidas após inativação de seu convocante ou da magia de que são oriundas.\n\n' +
-      'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado são imediatamente removidas, à exceção de fichas dependentes cujo convocante esteja novamente ativo.';
+      'Impede que tuas fichas dependentes sejam removidas após inativação do convocante.\n\n' +
+      'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado são imediatamente removidas, à exceção de as cujo convocante esteja novamente ativo.';
   }
 
   // Ordem inicial das variações desta carta na grade

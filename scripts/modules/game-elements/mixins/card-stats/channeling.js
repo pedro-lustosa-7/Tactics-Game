@@ -166,8 +166,8 @@ export const channeling = function () {
       // Determinação do mana total
       mana.base.total = mana.current.total = totalMana;
 
-      // Atribuição da capacidade de conjurar, se aplicável
-      if( paths.voth.skill && sourceCard.content.stats.attributes.base.will >= 2 ) Object.oAssignByCopy( sourceCard, m.summonable.call( sourceCard ) );
+      // Atribuição da capacidade de convocar, se aplicável
+      if( paths.voth.skill && sourceCard.content.stats.attributes.base.will >= 2 ) Object.oAssignByCopy( sourceCard, m.callable.call( sourceCard ) );
     }
   }
 };

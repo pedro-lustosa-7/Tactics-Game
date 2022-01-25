@@ -38,7 +38,7 @@ Tipos de Estados:
     1. Ganha 1 de bônus de ataque próximo a cada marcador.
     2. Ganha 1 de custo de fluxo para canalização a cada marcador.
     3. Impede redução de vontade para menos do que quantidade de seus marcadores.
-    4. Com 3 marcadores, não pode acionar "sustentar" e "conjurar".
+    4. Com 3 marcadores, não pode acionar "sustentar" e "convocar".
 
   Enfermo ( Até 10 marcadores ):
     1. Ganha 1 de penalidade de ataque próximo a cada marcador.

@@ -26,6 +26,11 @@ export const ImplementWolfmancyFlute = function ( config = {} ) {
 
   // Superconstrutor
   m.Implement.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Atribuição da capacidade de convocar
+  Object.oAssignByCopy( this, m.callable.call( this ) );
 }
 
 /// Propriedades do construtor
@@ -48,7 +53,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Quando tocada sob certa melodia, esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Ao se aproximarem de seu emissor, a melodia os impele a obedecê-lo.';
+    content.epigraph = 'Quando tocada sob certa melodia, esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Ao se aproximarem de seu emissor, a melodia lhes induz obediência.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -73,7 +78,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, vinculante convoca 1 lobo, que posicionas em uma zona de engajamento – nova ou não.\n\n' +
+      'Em pré-combates, apetrecho convoca 1 lobo, que posicionas em uma zona de engajamento – nova ou não.\n\n' +
       'As fichas deste apetrecho seguem as mesmas regras daquelas de "Chamado Silvestre".';
   }
 

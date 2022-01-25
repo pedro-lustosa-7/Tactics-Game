@@ -9,14 +9,14 @@ export const IndigoSalamander = function ( config = {} ) {
   IndigoSalamander.init( this );
 
   // Identificadores
-  var { summoner } = config,
+  var { caller } = config,
       { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.summonings );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
+    m.oAssert( caller?.callings );
+    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
+    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
   }
 
   // Superconstrutor
@@ -25,7 +25,7 @@ export const IndigoSalamander = function ( config = {} ) {
   // Configurações da carta
 
   /// Adiciona evento que torna salamandra incontrolável caso seu convocante seja inativado
-  m.events.cardActivityEnd.inactive.add( summoner, this.uncontrol, { context: this } );
+  m.events.cardActivityEnd.inactive.add( caller, this.uncontrol, { context: this } );
 }
 
 /// Propriedades do construtor
@@ -98,7 +98,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Perde 8 pontos de vida em pós-combates, mas imediatamente restaura 1 ponto de vida para cada 2 pontos de dano que infligir.\n\n' +
+      'Em pós-combates, perde 8 pontos de vida; em combates, restaura 1 ponto de vida para cada 2 pontos de dano que infligir.\n\n' +
       'Torna-se permanentemente incontrolável tão logo o convocante seja inativado, ou no pós-combate de um turno em cujo combate não acionou "atacar".\n\n' +
       'Finda alvos que remover.';
   }

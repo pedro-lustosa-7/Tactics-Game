@@ -9,14 +9,14 @@ export const Demon = function ( config = {} ) {
   Demon.init( this );
 
   // Identificadores
-  var { summoner } = config,
+  var { caller } = config,
       { attributes, combativeness } = this.content.stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.summonings );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
+    m.oAssert( caller?.callings );
+    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
+    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -28,7 +28,7 @@ export const Demon = function ( config = {} ) {
     // Ajuste nos valores atuais dos atributos
 
     /// Vontade
-    attributes.current.will = summoner.content.stats.attributes.base.will - 1;
+    attributes.current.will = caller.content.stats.attributes.base.will - 1;
   }
 
   // Superconstrutor
@@ -109,8 +109,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que 3/4 – arredondado para cima – da base.\n\n' +
-      'É afastado tão logo o convocante seja inativado.';
+      'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que 3/4 – arredondado para cima – da base.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -10,7 +10,7 @@ export const Being = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( ( !this.isSummoned && !this.isBounded ) || this.isToken );
+    m.oAssert( !this.isBounded || this.isToken );
     m.oAssert( typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( this.content.traits.every( trait => trait.name && trait.title && trait.description && trait.effect ) );
@@ -69,9 +69,6 @@ defineProperties: {
     if( m.app.isInDevelopment ) m.oAssert( being instanceof Being );
 
     // Atribuição de propriedades iniciais
-
-    /// Indica se ente é uma conjuração
-    being.isSummoned = false;
 
     /// Indica se ente precisa de seu convocante para permanecer ativo
     being.isBounded = false;
@@ -172,10 +169,7 @@ defineProperties: {
       if( this instanceof m.Humanoid ) return new this.constructor( { level: this.content.typeset.experience.level } );
 
       // Para espíritos
-      if( this instanceof m.Spirit ) return new this.constructor( { summoner: this.caller, power: this.content.stats.attributes.base.power } );
-
-      // Para outros entes conjuráveis
-      if( this.isSummoned ) return new this.constructor( { summoner: this.caller } );
+      if( this instanceof m.Spirit ) return new this.constructor( { caller: this.caller, power: this.content.stats.attributes.base.power } );
 
       // Para mortos-vivos
       if( this instanceof m.Undead ) return new this.constructor( { caller: this.caller, being: this.sourceBeing } );

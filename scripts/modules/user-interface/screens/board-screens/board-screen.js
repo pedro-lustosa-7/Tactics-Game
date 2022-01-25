@@ -561,7 +561,8 @@ Object.defineProperties( BoardScreen, {
         if( sampleDeck1 ) {
           // Identificadores
           let orcWarlock = sampleDeck1.cards.find( card => card instanceof m.OrcWarlock ),
-              orcAxeman = sampleDeck1.cards.find( card => card instanceof m.OrcAxeman );
+              orcAxeman = sampleDeck1.cards.find( card => card instanceof m.OrcAxeman ),
+              wolfmancyFlute = sampleDeck1.cards.find( card => card instanceof m.ImplementWolfmancyFlute );
 
           // Ativa orque bruxo
           orcWarlock.activate( 'A1' );
@@ -569,25 +570,28 @@ Object.defineProperties( BoardScreen, {
           // Afasta orque machadeiro
           orcAxeman.inactivate( 'withdrawn' );
 
-          // Conjura espírito
-          orcWarlock.summon( new m.Spirit( { summoner: orcWarlock } ) , 'B1' );
+          // Ativa flauta da lupimancia
+          wolfmancyFlute.activate( orcWarlock );
 
-          // Conjura demônio
-          orcWarlock.summon( new m.Demon( { summoner: orcWarlock } ) , 'B2' );
+          // Convoca espírito
+          orcWarlock.call( new m.Spirit( { caller: orcWarlock } ) , 'B1' );
 
-          // Ativa morto-vivo
+          // Convoca demônio
+          orcWarlock.call( new m.Demon( { caller: orcWarlock } ) , 'B2' );
+
+          // Convoca morto-vivo
           new m.Undead( { caller: orcWarlock, being: orcAxeman } ).activate( 'B3' );
 
-          // Ativa golem
+          // Convoca golem
           new m.Golem( { caller: orcWarlock } ).activate( 'B4' );
 
-          // Ativa urso
+          // Convoca urso
           new m.Bear( { caller: orcWarlock } ).activate( 'A2' );
 
-          // Ativa lobo
-          new m.Wolf( { caller: orcWarlock } ).activate( 'A3' );
+          // Convoca lobo
+          wolfmancyFlute.call( new m.Wolf( { caller: wolfmancyFlute } ), 'A3' );
 
-          // Ativa enxame
+          // Convoca enxame
           new m.Swarm( { caller: orcWarlock } ).activate( 'A4' );
 
           // Finda carta aleatória
@@ -614,20 +618,20 @@ Object.defineProperties( BoardScreen, {
           /// Traje
           mediumGarment.activate( humanWarlock );
 
-          // Conjura salamandra dourada
-          humanWarlock.summon( new m.GoldenSalamander( { summoner: humanWarlock } ) , 'B1' );
+          // Convoca salamandra dourada
+          humanWarlock.call( new m.GoldenSalamander( { caller: humanWarlock } ) , 'B1' );
 
-          // Conjura salamandra anilada
-          humanWarlock.summon( new m.IndigoSalamander( { summoner: humanWarlock } ) , 'B2' );
+          // Convoca salamandra anilada
+          humanWarlock.call( new m.IndigoSalamander( { caller: humanWarlock } ) , 'B2' );
 
           // Ativa gnomo teurgo
           gnomeTheurgist.activate( 'A4' );
 
-          // Conjura tulpa
-          gnomeTheurgist.summon( new m.Tulpa( { summoner: gnomeTheurgist } ) , 'B3' );
+          // Convoca tulpa
+          gnomeTheurgist.call( new m.Tulpa( { caller: gnomeTheurgist } ) , 'B3' );
 
-          // Conjura anjo
-          gnomeTheurgist.summon( new m.Angel( { summoner: gnomeTheurgist } ) , 'B4' );
+          // Convoca anjo
+          gnomeTheurgist.call( new m.Angel( { caller: gnomeTheurgist } ) , 'B4' );
 
           // Ativa comandante
           commanderDofro.activate( 'A3' );

@@ -1,10 +1,10 @@
 Convocações
   Toda ficha é convocada por um ente de baralho, de modo, pois, a se criar uma relação entre ela e o ente via que se ativou, alcunhado de convocante.
 
-  A ação "conjurar" é um meio de se convocar fichas. Ela é, em mobilizações e remobilizações, disponível a vothes com vontade base de no mínimo 2.
+  A ação "convocar" é um meio de se convocar fichas. Ela é, em mobilizações e remobilizações, disponível a vothes com vontade base de no mínimo 2.
 
   Entes Astrais:
-    Todos os entes astrais: são conjurações; têm o tipo de ambiente como astral; são imunes a danos físicos, de fogo e de choque.
+    Todos os entes astrais: são convocações; têm o tipo de ambiente como astral; são imunes a danos físicos, de fogo e de choque.
 
     Atributos:
       Entes astrais têm 4 atributos:
@@ -14,7 +14,7 @@ Convocações
         4. Vontade: Como a vontade de entes físicos.
 
     Vinculamento:
-      À exceção de anjos, o acionante de "conjurar" se torna o dono do ente astral conjurado. Caso esse acionante seja inativado, suas fichas são imediatamente removidas.
+      À exceção de anjos, o acionante de "convocar" se torna o dono do ente astral convocado. Caso esse acionante seja inativado, suas fichas são imediatamente removidas.
 
     Ações:
       Tulpas:
@@ -64,8 +64,8 @@ Convocações
 
     Modo de Convocação:
       Tulpas:
-        1. Para sua opção de conjuração estar habilitada, o vothe também precisa ser um metothe.
-        2. Ao conjurar uma tulpa, o vothe tributa 2 pontos de mana de Metoth, que se torna a energia atual da tulpa.
+        1. Para sua opção de convocação estar habilitada, o vothe também precisa ser um metothe.
+        2. Ao convocar uma tulpa, o vothe tributa 2 pontos de mana de Metoth, que se torna a energia atual da tulpa.
         3. Toda tulpa inicia seus atributos com:
           3.1 Energia: atual em 2; base igual ao mana base de Metoth do dono.
           3.2 Iniciativa em 0.
@@ -73,30 +73,30 @@ Convocações
           3.4 Vontade em 0.
 
       Espíritos:
-        1. Não há pré-requisitos para que a opção de conjuração de espíritos esteja habilitada.
-        2. Ao conjurar um espírito, vothe escolhe seu poder, que pode ser, no máximo, igual a seu nível em Voth.
-        3. Um vothe não pode conjurar novos espíritos se seu nível de Voth menos a soma do poder dos espíritos que já mantém no campo for igual a 0.
+        1. Não há pré-requisitos para que a opção de convocação de espíritos esteja habilitada.
+        2. Ao convocar um espírito, vothe escolhe seu poder, que pode ser, no máximo, igual a seu nível em Voth.
+        3. Um vothe não pode convocar novos espíritos se seu nível de Voth menos a soma do poder dos espíritos que já mantém no campo for igual a 0.
         4. Todo espírito inicia seus atributos com:
           4.1 Energia atual e base em 10.
           4.2 Iniciativa em 4.
-          4.3 Poder igual ao definido na conjuração.
-          4.4 Vontade igual à base do conjurador menos 1.
+          4.3 Poder igual ao definido na convocação.
+          4.4 Vontade igual à base do convocador menos 1.
 
       Demônios:
-        1. Para sua opção de conjuração estar habilitada, o vothe precisa que:
+        1. Para sua opção de convocação estar habilitada, o vothe precisa que:
           1.1 A magia "Evocação Abissal" esteja em uso.
           1.2 Sua polaridade em Voth seja negativa.
           1.3 Seu nível em Voth seja de no mínimo 2.
-        2. Cada vothe pode manter no campo 1 demônio a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de conjuração é desabilitada.
+        2. Cada vothe pode manter no campo 1 demônio a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de convocação é desabilitada.
         3. Todo demônio inicia seus atributos com:
           3.1 Energia atual e base em 10.
           3.2 Iniciativa em 6.
           3.3 Poder em 5.
-          3.4 Vontade igual à base do conjurador menos 1.
+          3.4 Vontade igual à base do convocador menos 1.
           3.5 Resistência contra éter igual a 2, e contra mana igual a 1.
 
       Anjos:
-        1. Para sua opção de conjuração estar habilitada, o vothe precisa que:
+        1. Para sua opção de convocação estar habilitada, o vothe precisa que:
           1.1 A magia "Apelo Celestial" esteja em uso.
           1.2 Sua polaridade em Voth seja positiva.
           1.3 Seu nível em Voth seja de no mínimo 3.
@@ -175,7 +175,7 @@ Convocações
           2.4 Resistência contra perfuração igual a 2.
 
       Salamandras Douradas:
-        1. Para sua opção de conjuração estar habilitada, o vothe precisa que:
+        1. Para sua opção de convocação estar habilitada, o vothe precisa que:
           1.1 A magia "Animação Pirótica" esteja em uso.
           1.2 Seu nível em Voth seja de no mínimo 2.
           1.3 Ele também seja um powthe.
@@ -186,7 +186,7 @@ Convocações
           3.4 Imunidade a todos os danos, à exceção do de mana.
 
       Salamandras Aniladas:
-        1. Para sua opção de conjuração estar habilitada, o vothe precisa que:
+        1. Para sua opção de convocação estar habilitada, o vothe precisa que:
           1.1 A magia "Animação Pirótica" esteja em uso.
           1.2 Sua polaridade em Voth seja negativa.
           1.3 Seu nível em Voth seja de no mínimo 2.
@@ -197,7 +197,7 @@ Convocações
           2.3 Agilidade em 7.
           2.4 Resistência contra mana igual a 1, e imunidade aos demais danos.
 
-      Cada vothe pode manter no campo 1 salamandra – quer dourada, quer anilada – a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de conjuração é desabilitada.
+      Cada vothe pode manter no campo 1 salamandra – quer dourada, quer anilada – a cada 2 níveis em Voth. Enquanto nesse limite, sua opção de convocação é desabilitada.
 
       Golens:
         1. Golens são convocáveis por qualquer ente, através do efeito da relíquia "Bigorna da Criação". Para serem convocados, é preciso que o dono dessa relíquia a use, de modo a na remobilização ele:

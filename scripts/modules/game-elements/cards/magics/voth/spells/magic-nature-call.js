@@ -10,6 +10,11 @@ export const MagicNatureCall = function ( config = {} ) {
 
   // Superconstrutor
   m.Voth.call( this, config );
+
+  // Atribuição de propriedades pós-superconstrutor
+
+  /// Atribuição da capacidade de convocar
+  Object.oAssignByCopy( this, m.callable.call( this ) );
 }
 
 /// Propriedades do construtor

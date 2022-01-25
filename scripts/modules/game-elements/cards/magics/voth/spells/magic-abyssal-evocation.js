@@ -81,7 +81,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Dono deve ter polaridade negativa em Voth.\n\n' +
-      'Em remobilizações, teus canalizadores com ao menos 2 níveis negativos em Voth ganham a opção "demônio" na ação "conjurar", que é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.';
+      'Em remobilizações, teus canalizadores com ao menos 2 níveis negativos em Voth ganham a opção "demônio" na ação "convocar", que é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.';
   }
 
   // Ordem inicial das variações desta carta na grade

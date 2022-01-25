@@ -9,13 +9,13 @@ export const Tulpa = function ( config = {} ) {
   Tulpa.init( this );
 
   // Identificadores
-  var { summoner } = config,
+  var { caller } = config,
       { attributes } = this.content.stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.summonings );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.metoth.skill );
+    m.oAssert( caller?.callings );
+    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.metoth.skill );
   }
 
   // Superconstrutor
@@ -30,7 +30,7 @@ export const Tulpa = function ( config = {} ) {
     // Definição dos valores originais dos atributos
 
     /// Energia
-    attributes.base.energy = summoner.content.stats.combativeness.channeling.mana.base.metoth;
+    attributes.base.energy = caller.content.stats.combativeness.channeling.mana.base.metoth;
 
     /// Outros atributos
     for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
@@ -81,8 +81,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Restaura 2 pontos de energia em pós-combates.\n\n' +
-      'É afastada tão logo o convocante seja inativado.';
+      'Em pós-combates, restaura 2 pontos de energia.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -26,7 +26,7 @@ Metoth – Metamagia ( Similaridades: D&D - Talentos Metamágicos | CoD - Primó
     Refletir      ( Reflect )
 
   Outros:
-    1. Em combates, todo metothe tem acesso à ação "expelir"; em remobilizações, à ação "absorver".
+    1. Em combates, todo metothe tem acesso à ação parcial "expelir"; em remobilizações, à ação livre "absorver".
 
 ---------------------------------------------------------------------------------------------------
 
@@ -129,7 +129,7 @@ Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Enca
     Animação Pirótica   ( Pyrotic Animation )
 
   Outros:
-    1. Todo vothe com vontade base de no mínimo 3 tem acesso à ação "conjurar".
+    1. Todo vothe com vontade base de no mínimo 2 tem acesso à ação "convocar".
 
 ---------------------------------------------------------------------------------------------------
 

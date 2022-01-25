@@ -159,23 +159,6 @@ A agilidade e o raio de mana não têm recuperação, pelo que seus pontos usado
 
 ---------------------------------------------------------------------------------------------------
 
-Jogadas Locais do Período do Combate:
-  Opção:
-    Ação:
-      Atacar
-      Engajar
-      Desengajar
-      Conjurar
-      Canalizar
-      Entregar
-      Manipular
-      Locomover
-      Reagir
-    Inação:
-      Aguardar
-
----------------------------------------------------------------------------------------------------
-
 Ações de Uma Tropa em Um Turno:
 
 ∞ Ações Reativas + ( 1 Ação Plena OU 2 Ações Parciais OU 1 Ação Parcial + 1 Ação Plena )

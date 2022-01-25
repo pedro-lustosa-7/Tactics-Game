@@ -27,6 +27,9 @@ defineProperties: {
     /// Nome
     swarm.name = 'swarm';
 
+    /// Indica se ente está levitado
+    swarm.isLevitated = true;
+
     // Atribuição de propriedades de 'maxAttachments'
     let maxAttachments = swarm.maxAttachments;
 
@@ -106,9 +109,7 @@ defineProperties: {
     /// Resistências
     Object.assign( currentResistances, {
       // Físicas
-      concussion: Infinity, pierce: Infinity, slash: Infinity,
-      // Astrais
-      ether: Infinity
+      concussion: Infinity, pierce: Infinity, slash: Infinity
     } );
 
     // Atribuição de propriedades de 'content.effects'
@@ -117,8 +118,8 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Não pode ser o alvo direto de ataques e magias.\n\n' +
-      'Seu ataque: ignora defesas e levitação; ocorre ao longo de segmentos contíguos, 1 ponto por segmento; ocupa alvos disponíveis, enquanto em andamento; atordoa os a quem infligir ao menos 5 pontos de dano; afasta esta criatura, ao terminar.\n\n' +
-      'Esta criatura é tratada como levitada para efeitos mágicos.';
+      'Seu ataque: ignora defesas; ocorre ao longo de segmentos contíguos, 1 ponto por segmento; ocupa alvos disponíveis, enquanto em andamento; atordoa os a quem infligir ao menos 5 pontos de dano; afasta esta criatura, ao terminar.\n\n' +
+      'Esta criatura sempre levita.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -519,4 +519,4 @@ export { resistances } from './modules/game-elements/mixins/card-stats/resistanc
 export { attachable } from './modules/game-elements/mixins/extensions/attachable.js';
 export { equipable } from './modules/game-elements/mixins/extensions/equipable.js';
 export { channable } from './modules/game-elements/mixins/extensions/channable.js';
-export { summonable } from './modules/game-elements/mixins/extensions/summonable.js';
+export { callable } from './modules/game-elements/mixins/extensions/callable.js';

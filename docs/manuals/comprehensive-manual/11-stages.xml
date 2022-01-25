@@ -169,12 +169,12 @@
             <sentence>
               Se um vothe ocupar o campo, são incluídas 2 novas opções às jogadas de seu jogador:
             </sentence>
-            <list name="deployment-period-conjuration-move-options-list">
+            <list name="deployment-period-call-move-options-list">
               <item>Ativar um de seus reforços conjuráveis.</item>
               <item>Criar e ativar uma tulpa.</item>
             </list>
             <sentence>
-              Para, contudo, a efetivação das opções adicionais, é necessário cumprir seus requisitos e custos de conjuração.
+              Para, contudo, a efetivação das opções adicionais, é necessário cumprir seus requisitos e custos de convocação.
             </sentence>
             <sentence>
               O jogador a ativar uma carta pode colocá-la em qualquer casa vacante de sua grade, sem que sejam feitos posicionamentos de ajuste.
@@ -393,11 +393,11 @@
               Se uma opção de jogada global for escolhida, ela não poderá o ser novamente para a outra jogada global da paridade.
             </sentence>
             <sentence>
-              Adicionalmente, para cada canalizador que completou uma ação de conjurar no turno corrente é gerada uma jogada posposta optativa local, com até <data name="redeployment-period-max-conjuration-move-options-amount">2</data> opções:
+              Adicionalmente, para cada canalizador que completou uma ação de convocar no turno corrente é gerada uma jogada posposta optativa local, com até <data name="redeployment-period-max-convocation-move-options-amount">2</data> opções:
             </sentence>
-            <list name="redeployment-period-max-conjuration-move-options-list">
-              <item>Invocar Alvo &lpar; Agente: O vinculante da jogada; Alvo: O alvo da última ação completa de conjurar do vinculante. &rpar;.</item>
-              <item>Invocar Tulpa &lpar; Agente: O vinculante da jogada; Alvo: O alvo da última ação completa de conjurar do vinculante. &rpar;.</item>
+            <list name="redeployment-period-max-call-move-options-list">
+              <item>Invocar Alvo &lpar; Agente: O vinculante da jogada; Alvo: O alvo da última ação completa de convocar do vinculante. &rpar;.</item>
+              <item>Invocar Tulpa &lpar; Agente: O vinculante da jogada; Alvo: O alvo da última ação completa de convocar do vinculante. &rpar;.</item>
             </list>
             <sentence>
               Vinculantes ou alvos de jogadas efetivadas neste período não poderão mais ser vinculantes ou alvos de jogadas posteriores em sua paridade corrente.

@@ -9,12 +9,12 @@ export const Spirit = function ( config = {} ) {
   Spirit.init( this );
 
   // Identificadores
-  var { summoner, power } = config,
+  var { caller, power } = config,
       { attributes, combativeness } = this.content.stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.summonings );
+    m.oAssert( caller?.callings );
     m.oAssert( !power || ( power >= 1 && power <= 5 ) );
   }
 
@@ -30,7 +30,7 @@ export const Spirit = function ( config = {} ) {
     attributes.current.power = power ?? 3;
 
     /// Vontade
-    attributes.current.will = summoner.content.stats.attributes.base.will - 1;
+    attributes.current.will = caller.content.stats.attributes.base.will - 1;
   }
 
   // Superconstrutor
@@ -97,8 +97,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que metade – arredondada para cima – da base. Em adição, em sua delonga o oponente pode usar 1 ponto de destino contestável para negá-lo.\n\n' +
-      'É afastado tão logo o convocante seja inativado.';
+      'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que metade – arredondada para cima – da base.\n\n' +
+      'Na delonga de ataque "arrebatar", o oponente pode usar 1 ponto de destino contestável para negar o dano a seu alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

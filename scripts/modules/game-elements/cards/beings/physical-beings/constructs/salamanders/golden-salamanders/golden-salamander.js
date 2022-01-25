@@ -9,13 +9,13 @@ export const GoldenSalamander = function ( config = {} ) {
   GoldenSalamander.init( this );
 
   // Identificadores
-  var { summoner } = config,
+  var { caller } = config,
       { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( summoner?.summonings );
-    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
+    m.oAssert( caller?.callings );
+    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
   }
 
   // Superconstrutor
@@ -74,7 +74,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Perde 8 pontos de vida em pós-combates.';
+      'Em pós-combates, perde 8 pontos de vida.';
   }
 
   // Ordem inicial das variações desta carta na grade

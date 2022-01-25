@@ -13,7 +13,6 @@ export const Beast = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( caller?.deck instanceof m.MainDeck );
-    m.oAssert( caller.content.stats.combativeness.channeling.paths.voth.skill );
     m.oAssert( Beast.raceNames.includes( typeset.race ) );
   }
 
@@ -53,6 +52,9 @@ defineProperties: {
 
     /// Indica se carta é uma ficha
     beast.isToken = true;
+
+    /// Indica se ente precisa de seu convocante para permanecer ativo
+    beast.isBounded = true;
 
     /// Indica se ente não é controlável por seu jogador
     beast.isUncontrollable = true;
