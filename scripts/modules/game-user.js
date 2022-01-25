@@ -111,7 +111,7 @@ export const GameUser = function ( config = {} ) {
         new m.GarmentChainMail( { size: 'small' } ),
         new m.GarmentBrigandine(),
         new m.MagicMageArmor(),
-        new m.ImplementBlazingStaff(),
+        new m.GarmentMartyrShroud(),
         new m.ImplementFrenzyFragrance(),
         new m.MagicAkashicBorrowing(),
         new m.MagicTheFeast(),

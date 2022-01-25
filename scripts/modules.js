@@ -295,6 +295,7 @@ export { GarmentPlateArmor } from './modules/game-elements/cards/equipments/garm
 /////// Artefatos
 export { GarmentSublimeRobe } from './modules/game-elements/cards/equipments/garments/artifacts/garment-sublime-robe.js';
 export { GarmentPrimeRobe } from './modules/game-elements/cards/equipments/garments/artifacts/garment-prime-robe.js';
+export { GarmentMartyrShroud } from './modules/game-elements/cards/equipments/garments/artifacts/garment-martyr-shroud.js';
 export { GarmentAbsorptionCuirass } from './modules/game-elements/cards/equipments/garments/artifacts/garment-absorption-cuirass.js';
 export { GarmentBoneMail } from './modules/game-elements/cards/equipments/garments/artifacts/garment-bone-mail.js';
 
