@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Louvados serão os que com a alma de mártir dedicarem a vida nesta guerra; o sangue a tingir sua mortalha será, pois, um testemunho aos anais de sua fé inquebrantável na nobreza de nossa causa.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -81,7 +81,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Quando vinculante for afastado, ganhas 1 ponto de destino transitivo.\n\n' +
+      'Tão logo vinculante seja afastado pelo oponente, ganhas 1 ponto de destino transitivo.\n\n' +
       'Este traje apenas surte efeito enquanto for o único usado por vinculante.';
   }
 

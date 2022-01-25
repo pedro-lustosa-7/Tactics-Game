@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Embutido com propriedades de conservação mânica, este manto é particularmente apropriado para a canalização de magias demandantes.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
