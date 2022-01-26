@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Devido à facilidade que têm em conservar vitalidade, os ossos de malhas costumam ser encantados de modo a capturarem parte da energia vital dispersa com a morte, para então a liberarem enquanto éter.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

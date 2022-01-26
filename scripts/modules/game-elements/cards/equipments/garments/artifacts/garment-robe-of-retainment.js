@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GarmentPrimeRobe = function ( config = {} ) {
+export const GarmentRobeOfRetainment = function ( config = {} ) {
   // Iniciação de propriedades
-  GarmentPrimeRobe.init( this );
+  GarmentRobeOfRetainment.init( this );
 
   // Identificadores
   var size = config.size ?? 'medium',
@@ -15,7 +15,7 @@ export const GarmentPrimeRobe = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${size}-prime-robe`;
+  this.name = `${size}-robe-of-retainment`;
 
   /// Conteúdo
 
@@ -31,18 +31,18 @@ export const GarmentPrimeRobe = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  GarmentPrimeRobe.init = function ( garment ) {
+  GarmentRobeOfRetainment.init = function ( garment ) {
     // Chama 'init' ascendente
     m.Garment.init( garment );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( garment instanceof GarmentPrimeRobe );
+    if( m.app.isInDevelopment ) m.oAssert( garment instanceof GarmentRobeOfRetainment );
 
     // Atribuição de propriedades de 'content'
     let content = garment.content;
 
     /// Título
-    content.title = 'Manto Primordial';
+    content.title = 'Manto da Retenção';
 
     /// Imagem
     content.image = 'card-front';
@@ -86,11 +86,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  GarmentPrimeRobe.gridOrder = m.data.cards.equipments.push( GarmentPrimeRobe ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  GarmentRobeOfRetainment.gridOrder = m.data.cards.equipments.push( GarmentRobeOfRetainment ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-GarmentPrimeRobe.prototype = Object.create( m.Garment.prototype, {
+GarmentRobeOfRetainment.prototype = Object.create( m.Garment.prototype, {
   // Construtor
-  constructor: { value: GarmentPrimeRobe }
+  constructor: { value: GarmentRobeOfRetainment }
 } );

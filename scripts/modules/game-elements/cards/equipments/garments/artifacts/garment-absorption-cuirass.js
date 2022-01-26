@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Se realmente enfrentarei um powthe, sinto-me mais protegido com esta couraça mágica do que com qualquer armadura de placas que o mundo tenha a oferecer.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
