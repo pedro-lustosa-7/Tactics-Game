@@ -228,6 +228,9 @@ export { WeaponWarHammer } from './modules/game-elements/cards/equipments/weapon
 export { WeaponGada } from './modules/game-elements/cards/equipments/weapons/bludgeons/mundanes/weapon-gada.js';
 export { WeaponFlail } from './modules/game-elements/cards/equipments/weapons/bludgeons/mundanes/weapon-flail.js';
 
+//////// Artefatos
+export { WeaponSmasherMaul } from './modules/game-elements/cards/equipments/weapons/bludgeons/artifacts/weapon-smasher-maul.js';
+
 /////// Espadas
 export { WeaponSword } from './modules/game-elements/cards/equipments/weapons/swords/weapon-sword.js';
 
@@ -237,6 +240,9 @@ export { WeaponFalchion } from './modules/game-elements/cards/equipments/weapons
 export { WeaponBastardSword } from './modules/game-elements/cards/equipments/weapons/swords/mundanes/weapon-bastard-sword.js';
 export { WeaponLongsword } from './modules/game-elements/cards/equipments/weapons/swords/mundanes/weapon-longsword.js';
 
+//////// Relíquias
+export { WeaponRadiance } from './modules/game-elements/cards/equipments/weapons/swords/relics/weapon-radiance.js';
+
 /////// Machados
 export { WeaponAxe } from './modules/game-elements/cards/equipments/weapons/axes/weapon-axe.js';
 
@@ -244,6 +250,9 @@ export { WeaponAxe } from './modules/game-elements/cards/equipments/weapons/axes
 export { WeaponBattleAxe } from './modules/game-elements/cards/equipments/weapons/axes/mundanes/weapon-battle-axe.js';
 export { WeaponBardiche } from './modules/game-elements/cards/equipments/weapons/axes/mundanes/weapon-bardiche.js';
 export { WeaponPollaxe } from './modules/game-elements/cards/equipments/weapons/axes/mundanes/weapon-pollaxe.js';
+
+//////// Relíquias
+export { WeaponDesolator } from './modules/game-elements/cards/equipments/weapons/axes/relics/weapon-desolator.js';
 
 /////// Lanças
 export { WeaponSpear } from './modules/game-elements/cards/equipments/weapons/spears/weapon-spear.js';
@@ -254,6 +263,9 @@ export { WeaponRanseur } from './modules/game-elements/cards/equipments/weapons/
 export { WeaponHalberd } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/weapon-halberd.js';
 export { WeaponPike } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/weapon-pike.js';
 
+//////// Artefatos
+export { WeaponDrillSpear } from './modules/game-elements/cards/equipments/weapons/spears/artifacts/weapon-drill-spear.js';
+
 /////// Escudos
 export { WeaponShield } from './modules/game-elements/cards/equipments/weapons/shields/weapon-shield.js';
 
@@ -262,6 +274,9 @@ export { WeaponBuckler } from './modules/game-elements/cards/equipments/weapons/
 export { WeaponRondache } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-rondache.js';
 export { WeaponScutum } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-scutum.js';
 export { WeaponAspis } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-aspis.js';
+
+//////// Artefatos
+export { WeaponWatchfulShield } from './modules/game-elements/cards/equipments/weapons/shields/artifacts/weapon-watchful-shield.js';
 
 /////// Fundas
 export { WeaponSling } from './modules/game-elements/cards/equipments/weapons/slings/weapon-sling.js';

@@ -77,8 +77,7 @@ Apetrechos Mundanos:
 ---------------------------------------------------------------------------------------------------
 
 Artefatos:
-  Espada da Desolação: Concede a vinculante 4 marcadores de temível. Não surte efeito caso vinculante também esteja com Escudo Reluzente.
-  Escudo Reluzente: Concede a vinculante 4 marcadores de admirável. Não surte efeito caso vinculante também esteja com Espada da Desolação.
+  Foice Desolação: Concede a vinculante 4 marcadores de temível. Não surte efeito caso vinculante também esteja com Escudo Reluzente.
 
 ---------------------------------------------------------------------------------------------------
 

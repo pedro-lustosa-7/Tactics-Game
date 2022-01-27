@@ -30,14 +30,14 @@ Tipos de Estados:
     2. Perde 1 de iniciativa a cada 2 marcadores.
 
   Encorajado ( Até 5 marcadores ):
-    1. Restaura 1 de vontade a cada marcador.
+    1. Impede redução de vontade para menos do que quantidade de seus marcadores.
     2. Subtrai seus marcadores dos marcadores de temível em alvo.
     3. Com 3 marcadores, não pode acionar "recuar".
 
   Enfurecido ( Até 5 marcadores ):
     1. Ganha 1 de bônus de ataque próximo a cada marcador.
-    2. Ganha 1 de custo de fluxo para canalização a cada marcador.
-    3. Impede redução de vontade para menos do que quantidade de seus marcadores.
+    2. Ganha 1 de penalidade de defesa próxima a cada marcador.
+    3. Ganha 1 de custo de fluxo para canalização a cada marcador.
     4. Com 3 marcadores, não pode acionar "sustentar" e "convocar".
 
   Enfermo ( Até 10 marcadores ):

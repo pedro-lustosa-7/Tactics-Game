@@ -841,7 +841,7 @@ defineProperties: {
             // Cobertura
             cardDataSections.coverage = buildSingleComponentSection( {
               caption: m.displayTexts.getStat( 'coverage' ) + ':',
-              text: { value: cardStats.effectivity.current.coverage ? cardStats.effectivity.current.coverage.toString() : '—' }
+              text: { value: cardStats.effectivity.current.coverage.toString() }
             } ) :
             // Uso
             cardDataSections.usage = buildSingleComponentSection( {
