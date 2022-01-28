@@ -1,8 +1,8 @@
 Site com Exemplos Diversos de Armas e Armaduras: https://www.armorvenue.com
 
-Raridade por condição:
+Disponibilidade por categoria:
 
-Equipamento             Raridade
+Equipamento             Disponibilidade
   Ordinário               Comum
   Obra-prima              Incomum
   Artefato                Raro

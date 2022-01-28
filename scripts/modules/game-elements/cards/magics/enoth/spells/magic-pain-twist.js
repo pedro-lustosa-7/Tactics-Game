@@ -45,8 +45,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.BioticBeing;
 
-    /// Raridade
-    typeset.rarity = 'uncommon';
+    /// Disponibilidade
+    typeset.availability = 2;
 
     /// Duração
     typeset.duration = 'immediate';
@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Dono escolhe 2 alvos distintos.\n\n' +
-      'O primeiro alvo transfere metade – arredondada para baixo – do dano de vida que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
+      'O primeiro alvo transfere metade do dano de vida que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
       'Podes usar 1 ponto de destino incontestável para que, ao invés de pela metade, esse dano seja transferido integralmente.';
   }
 

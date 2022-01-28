@@ -51,8 +51,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.BioticBeing;
 
-    /// Raridade
-    typeset.rarity = 'uncommon';
+    /// Disponibilidade
+    typeset.availability = 2;
 
     /// Polaridade
     typeset.polarity = 'positive';
@@ -87,7 +87,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'O tamanho de alvo deve ser menor do que grande.\n\n' +
-      'Alvo e seus vinculados mudam o tamanho para o imediatamente maior ao atual. Em adição, a vida de alvo pode estar até 50% – arredondado para cima – acima da base, e aumenta nesse valor.\n\n' +
+      'Alvo e seus vinculados com tamanho o mudam para o imediatamente maior ao atual. Em adição, a vida de alvo pode estar até 50% acima da base, e aumenta nesse valor.\n\n' +
       'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.';
   }
 

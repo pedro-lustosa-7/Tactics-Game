@@ -45,8 +45,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.Magic;
 
-    /// Raridade
-    typeset.rarity = 'common';
+    /// Disponibilidade
+    typeset.availability = 3;
 
     /// Duração
     typeset.duration = 'immediate';
@@ -73,7 +73,7 @@ defineProperties: {
     effects.description =
       'Alvo deve ser uma magia tua suspensa ou de dono, com custo de mana, e com alcance entre R1 e R4.\n\n' +
       'Aumenta em 1 o alcance de alvo.\n\n' +
-      'O custo de mana para canalização desta magia é igual à metade do para canalização de alvo, arredondado para cima e tributado ao mesmo tempo que o de alvo.';
+      'O custo de mana para canalização desta magia é: igual à metade do para canalização de alvo; tributado ao mesmo tempo que o de alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

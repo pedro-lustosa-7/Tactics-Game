@@ -45,8 +45,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.BioticBeing;
 
-    /// Raridade
-    typeset.rarity = 'uncommon';
+    /// Disponibilidade
+    typeset.availability = 2;
 
     /// Duração
     typeset.duration = 'persistent';

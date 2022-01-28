@@ -378,7 +378,7 @@
           <item>Tempo de Canalização.</item>
           <item>Duração.</item>
           <item>Alcance.</item>
-          <item>Raridade.</item>
+          <item>Disponibilidade.</item>
         </list>
         <sentence>
           Contudo, para cada carta apenas é aplicável de <value name="derived-types-min-amount">6</value> a <value name="derived-types-max-amount">10</value> dos tipos derivados.
@@ -1019,14 +1019,14 @@
       </topic>
       <topic name="rarity-type">
         <title>
-          Raridade
+          Disponibilidade
         </title>
         <description>
           <sentence>
-            O tipo de <keyword>raridade</keyword> é aplicável a cartas de criatura, equipamento e magia.
+            O tipo de <keyword>disponibilidade</keyword> é aplicável a cartas de criatura, equipamento e magia.
           </sentence>
           <sentence>
-            A raridade determina a quantidade máxima de cartas iguais permitidas por jogador: quanto mais rara uma carta, menos iguais podem integrar seus baralhos.
+            A disponibilidade determina a quantidade máxima de cartas iguais permitidas por jogador: quanto mais rara uma carta, menos iguais podem integrar seus baralhos.
           </sentence>
           <sentence>
             Há <data name="rarity-type-options-amount">4</data> opções:
@@ -1041,7 +1041,7 @@
             Todas suas opções são válidas para qualquer tipo de carta aplicável.
           </sentence>
           <sentence>
-            Na omissão da raridade de uma carta, é implicitada a comum.
+            Na omissão da disponibilidade de uma carta, é implicitada a comum.
           </sentence>
         </description>
       </topic>

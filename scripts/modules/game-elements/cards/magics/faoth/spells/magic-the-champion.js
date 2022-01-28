@@ -45,8 +45,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.Humanoid;
 
-    /// Raridade
-    typeset.rarity = 'unique';
+    /// Disponibilidade
+    typeset.availability = 1;
 
     /// Duração
     typeset.duration = 'permanent';

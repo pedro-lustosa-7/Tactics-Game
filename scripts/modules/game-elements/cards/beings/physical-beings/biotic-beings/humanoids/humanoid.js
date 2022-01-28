@@ -26,18 +26,18 @@ export const Humanoid = function ( config = {} ) {
   typeset: {
     let role = typeset.role;
 
-    // Raridade
-    typeset.rarity = ( function () {
+    // Disponibilidade
+    typeset.availability = ( function () {
       switch( typeset.experience.level ) {
         case 0:
         case 1:
-          return 'common';
+          return 4;
         case 2:
-          return 'uncommon';
+          return 3;
         case 3:
-          return 'rare';
+          return 2;
         case 4:
-          return 'unique';
+          return 1;
       }
     } )();
 

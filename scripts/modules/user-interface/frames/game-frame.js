@@ -674,10 +674,10 @@ defineProperties: {
               hoverText: m.displayTexts.getExperienceLevel( cardTypeset.experience.level.toString() )
             }
           } ),
-          // Raridade
-          cardDataSections.rarity = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-            text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
+          // Disponibilidade
+          cardDataSections.availability = buildSingleComponentSection( {
+            caption: m.displayTexts.getTypeset( 'availability' ) + ':',
+            text: { value: cardTypeset.availability.toString() }
           } )
         );
 
@@ -873,10 +873,10 @@ defineProperties: {
             caption: m.displayTexts.getTypeset( 'grade' ) + ':',
             text: { value: m.displayTexts.getEquipmentGrade( cardTypeset.grade ) }
           } ),
-          // Raridade
-          cardDataSections.rarity = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-            text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
+          // Disponibilidade
+          cardDataSections.availability = buildSingleComponentSection( {
+            caption: m.displayTexts.getTypeset( 'availability' ) + ':',
+            text: { value: cardTypeset.availability.toString() }
           } )
         );
 
@@ -1218,10 +1218,10 @@ defineProperties: {
                 } )()
               }
             } ) :
-            // Raridade
-            cardDataSections.rarity = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'rarity' ) + ':',
-              text: { value: m.displayTexts.getRarity( cardTypeset.rarity ) }
+            // Disponibilidade
+            cardDataSections.availability = buildSingleComponentSection( {
+              caption: m.displayTexts.getTypeset( 'availability' ) + ':',
+              text: { value: cardTypeset.availability.toString() }
             } )
         );
 

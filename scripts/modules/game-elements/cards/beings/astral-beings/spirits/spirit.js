@@ -97,7 +97,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que metade – arredondada para cima – da base.\n\n' +
+      'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que metade da base.\n\n' +
       'Na delonga de ataque "arrebatar", o oponente pode usar 1 ponto de destino contestável para negar o dano a seu alvo.';
   }
 

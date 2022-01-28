@@ -45,8 +45,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.PhysicalBeing;
 
-    /// Raridade
-    typeset.rarity = 'common';
+    /// Disponibilidade
+    typeset.availability = 3;
 
     /// Duração
     typeset.duration = 'sustained';
@@ -89,8 +89,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Desabilita as ações: “engajar” e “atacar”, entre alvo e entes físicos; "desengajar" e "recuar", para alvo.\n\n' +
-      'À exceção de para ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem cometer essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 4 pontos e 4 pontos de dano de fogo. Em adição, se esse acionante for alvo, esta magia é desusada.';
+      'Sendo entes físicos não levitados, desabilita as ações: “engajar” e “atacar”, entre alvo e outrem; "desengajar" e "recuar", para alvo.\n\n' +
+      'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem cometer essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 4 pontos e 4 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.';
   }
 
   // Ordem inicial das variações desta carta na grade

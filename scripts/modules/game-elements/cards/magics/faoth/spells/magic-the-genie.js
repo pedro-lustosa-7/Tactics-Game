@@ -45,8 +45,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Raridade
-    typeset.rarity = 'uncommon';
+    /// Disponibilidade
+    typeset.availability = 2;
 
     /// Polaridade
     typeset.polarity = 'positive';

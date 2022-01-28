@@ -48,8 +48,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.BioticBeing;
 
-    /// Raridade
-    typeset.rarity = 'common';
+    /// Disponibilidade
+    typeset.availability = 3;
 
     /// Polaridade
     typeset.polarity = 'negative';
@@ -83,7 +83,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pós-combates, alvo perde um percentual – arredondado para cima – de sua vida base, que é igual ao menor valor entre 100% e 26% menos seus pontos de vigor base vezes, então, a potência atual desta magia.';
+      'Em pós-combates, alvo perde um percentual de sua vida base, igual a 26% menos seus pontos de vigor base vezes, então, a potência atual desta magia.\n\n' +
+      'Caso o percentual de vida perdida ultrapasse 100%, ele é ajustado para esse valor.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -107,8 +107,8 @@ defineProperties: {
         return config.plural ? 'Usos' : 'Uso';
       case 'duration':
         return config.plural ? 'Durações' : 'Duração';
-      case 'rarity':
-        return config.plural ? 'Raridades' : 'Raridade';
+      case 'availability':
+        return config.plural ? 'Disponibilidades' : 'Disponibilidade';
       default:
         return defaultFallback;
     }
@@ -219,23 +219,6 @@ defineProperties: {
         return 'Estático';
       case 'dynamic':
         return 'Dinâmico';
-      default:
-        return defaultFallback;
-    }
-  }
-
-  // Para raridades
-  displayTexts.getRarity = function ( string, config = {} ) {
-    // Retorna texto equivalente a 'string'
-    switch( string ) {
-      case 'common':
-        return config.plural ? 'Comuns' : 'Comum';
-      case 'uncommon':
-        return config.plural ? 'Incomuns' : 'Incomum';
-      case 'rare':
-        return config.plural ? 'Raros' : 'Raro';
-      case 'unique':
-        return config.plural ? 'Únicos' : 'Único';
       default:
         return defaultFallback;
     }

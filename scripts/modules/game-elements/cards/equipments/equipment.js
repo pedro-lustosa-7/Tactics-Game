@@ -26,17 +26,17 @@ export const Equipment = function ( config = {} ) {
 
   //// Tipagem
 
-  ///// Raridade
-  typeset.rarity = ( function () {
+  ///// Disponibilidade
+  typeset.availability = ( function () {
     switch( typeset.grade ) {
       case 'ordinary':
-        return 'common';
+        return 4;
       case 'masterpiece':
-        return 'uncommon';
+        return 3;
       case 'artifact':
-        return 'rare';
+        return 2;
       case 'relic':
-        return 'unique';
+        return 1;
     }
   } )();
 

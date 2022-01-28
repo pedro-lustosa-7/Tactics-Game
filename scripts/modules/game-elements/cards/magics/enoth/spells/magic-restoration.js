@@ -48,8 +48,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.Equipment;
 
-    /// Raridade
-    typeset.rarity = 'common';
+    /// Disponibilidade
+    typeset.availability = 3;
 
     /// Polaridade
     typeset.polarity = 'positive';

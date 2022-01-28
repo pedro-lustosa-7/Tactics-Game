@@ -48,8 +48,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.CardSlot;
 
-    /// Raridade
-    typeset.rarity = 'uncommon';
+    /// Disponibilidade
+    typeset.availability = 2;
 
     /// Polaridade
     typeset.polarity = 'negative';

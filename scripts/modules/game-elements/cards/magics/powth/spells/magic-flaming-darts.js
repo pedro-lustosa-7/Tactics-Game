@@ -48,8 +48,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.PhysicalBeing;
 
-    /// Raridade
-    typeset.rarity = 'common';
+    /// Disponibilidade
+    typeset.availability = 3;
 
     /// Duração
     typeset.duration = 'immediate';

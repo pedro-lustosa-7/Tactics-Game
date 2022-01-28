@@ -47,8 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Raridade
-    typeset.rarity = 'uncommon';
+    /// Disponibilidade
+    typeset.availability = 1;
 
     /// Duração
     typeset.duration = 'permanent';
@@ -80,8 +80,8 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Dono deve ter ao menos 1 nível em Enoth.\n\n' +
-      'Em pré-combates, por ente de baralho teu afastado, ocupas uma zona de engajamento – nova ou não – com 1 ficha de zumbi vezes metade – arredondada para cima – do nível em Enoth de dono.\n\n' +
-      'Essas fichas, de controle automático, miram entes do oponente com "atacar", ou com "engajar", ou aguardam, nessa preferência.';
+      'Em pré-combates, por ente de baralho teu afastado, ocupas uma zona de engajamento – nova ou não – com 1 ficha de zumbi vezes metade do nível em Enoth de dono.\n\n' +
+      'Essas fichas, incontroláveis, miram entes do oponente com "atacar", ou com "engajar", ou aguardam, nessa preferência.';
   }
 
   // Ordem inicial das variações desta carta na grade

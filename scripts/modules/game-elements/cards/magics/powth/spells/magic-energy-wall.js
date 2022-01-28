@@ -42,8 +42,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Raridade
-    typeset.rarity = 'rare';
+    /// Disponibilidade
+    typeset.availability = 1;
 
     /// Duração
     typeset.duration = 'persistent';
@@ -75,7 +75,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
-      'Entre entes nas casas afetadas e não afetadas, são desabilitados: disparos mágicos; as ações "atacar", "engajar", "desengajar" e "mover".';
+      'Entre casas afetadas e não afetadas, para entes físicos que não estejam levitados se desabilitam: as ações "atacar", "mover", "engajar" e "desengajar"; disparos mágicos.';
   }
 
   // Ordem inicial das variações desta carta na grade

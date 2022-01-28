@@ -472,7 +472,7 @@ defineProperties: {
 
           // Define dados de carta atual, caso isso ainda não tenha sido feito
           cardsAmount[ targetName ] ??= {
-            amount: 0, max: m.Card.getRarityModifier( card )
+            amount: 0, max: card.content.typeset.availability
           };
 
           // Incrementa quantidade da carta alvo no baralho, e, caso ela tenha ultrapassado seu máximo permitido, salva quantidade excedente

@@ -74,7 +74,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Vinculante se torna levitado.\n\n' +
-      'Em combates, habilita para vinculante ação parcial "mover", cujo efeito é como o da homônima de remobilizações, com a diferença de que podes colocar alvo em zonas de engajamento existentes.\n\n' +
+      'Em combates, habilita a vinculante ação parcial "posicionar", cujo efeito é como o da homônima de remobilizações, com a diferença de que podes colocar alvo em zonas de engajamento existentes.\n\n' +
       'Este apetrecho não surte efeito enquanto a contagem de peso de vinculante estiver acima de 3.';
   }
 

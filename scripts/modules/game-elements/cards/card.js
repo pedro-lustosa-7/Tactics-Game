@@ -16,7 +16,7 @@ export const Card = function ( config = {} ) {
     m.oAssert( this.isToken || this.gridOrder );
     m.oAssert( !this.isToken || this.caller );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
-    m.oAssert( ( this.isToken && !typeset.rarity ) || [ 'common', 'uncommon', 'rare', 'unique' ].includes( typeset.rarity ) );
+    m.oAssert( ( typeset.availability >= 1 && typeset.availability <= 4 ) || ( this.isToken && !typeset.availability ) );
   }
 
   // Superconstrutor
@@ -24,8 +24,14 @@ export const Card = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Ajusta nome
-  if( this.isToken ) this.name += '-token';
+  /// Ajustes para fichas
+  if( this.isToken ) {
+    // De nome
+    this.name += '-token';
+
+    // De disponibilidade
+    typeset.availability = Infinity;
+  }
 
   /// Define moedas originais
   this.coins.base = this.coins.current;
@@ -363,8 +369,8 @@ defineProperties: {
     /// Uso
     typeset.usage = '';
 
-    /// Raridade
-    typeset.rarity = '';
+    /// Disponibilidade
+    typeset.availability = 0;
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
@@ -383,26 +389,6 @@ defineProperties: {
 
     /// Atual
     coins.current = 100;
-  }
-
-  // Retorna limite de cartas iguais permitidas no conjunto de baralhos de um jogador
-  Card.getRarityModifier = function ( card ) {
-    // Validação
-    if( m.app.isInDevelopment ) m.oAssert( card instanceof Card );
-
-    // Identificação do modificador de raridade
-    switch( card.content.typeset.rarity ) {
-      case 'common':
-        return 4;
-      case 'uncommon':
-        return 3;
-      case 'rare':
-        return 2;
-      case 'unique':
-        return 1;
-      default:
-        return 0;
-    }
   }
 }
 

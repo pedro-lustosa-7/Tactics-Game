@@ -48,8 +48,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.Magic;
 
-    /// Raridade
-    typeset.rarity = 'uncommon';
+    /// Disponibilidade
+    typeset.availability = 2;
 
     /// Duração
     typeset.duration = 'persistent';
@@ -82,7 +82,7 @@ defineProperties: {
     effects.description =
       'Alvo deve ser uma magia em uso, persistente ou permanente.\n\n' +
       'Desabilita os efeitos de alvo, mas conserva sua potência atual.\n\n' +
-      'O custo de mana mínimo desta magia é igual a 1/3 – arredondado para cima – da potência atual de alvo.';
+      'O custo de mana mínimo desta magia é igual a 1/3 da potência atual de alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -99,7 +99,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Em pós-combates, perde 8 pontos de vida; em combates, restaura 1 ponto de vida para cada 2 pontos de dano que infligir.\n\n' +
-      'Torna-se permanentemente incontrolável tão logo o convocante seja inativado, ou no pós-combate de um turno em cujo combate não acionou "atacar".\n\n' +
+      'Torna-se caótica e permanentemente incontrolável tão logo o convocante seja inativado, ou no pós-combate de um turno em cujo combate não acionou "atacar".\n\n' +
       'Finda alvos que remover.';
   }
 

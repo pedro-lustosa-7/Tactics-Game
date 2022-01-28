@@ -124,6 +124,7 @@ defineProperties: {
       },
       // De níveis de experiência
       experienceLevels: {
+        0: 'dummy-icon',
         1: 'dummy-icon',
         2: 'dummy-icon',
         3: 'dummy-icon',

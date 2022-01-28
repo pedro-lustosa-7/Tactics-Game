@@ -26,8 +26,8 @@ export const Being = function ( config = {} ) {
 
   //// Tipagem
 
-  ///// Raridade
-  if( stats.command ) typeset.rarity = 'unique';
+  ///// Disponibilidade
+  if( stats.command ) typeset.availability = 1;
 
   //// Estatísticas
   stats: {

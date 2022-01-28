@@ -48,8 +48,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.AstralBeing;
 
-    /// Raridade
-    typeset.rarity = 'rare';
+    /// Disponibilidade
+    typeset.availability = 2;
 
     /// Polaridade
     typeset.polarity = 'positive';

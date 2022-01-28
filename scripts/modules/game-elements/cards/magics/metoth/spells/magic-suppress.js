@@ -45,8 +45,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.Being;
 
-    /// Raridade
-    typeset.rarity = 'rare';
+    /// Disponibilidade
+    typeset.availability = 1;
 
     /// Duração
     typeset.duration = 'immediate';
@@ -73,7 +73,7 @@ defineProperties: {
     effects.description =
       'Alvo deve ter lançado uma intermissão de canalização ainda aberta, cuja magia deve ter potência.\n\n' +
       'Afasta a magia da intermissão de alvo. Podes usar 1 ponto de destino contestável para, ao invés disso, findare-la.\n\n' +
-      'O custo de mana desta magia é igual à potência da magia mirada vezes 1.5, arredondado para cima.';
+      'O custo de mana desta magia é igual à potência da magia mirada vezes 1.5.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -51,8 +51,8 @@ defineProperties: {
     /// Vinculamento
     typeset.attachability = m.Humanoid;
 
-    /// Raridade
-    typeset.rarity = 'rare';
+    /// Disponibilidade
+    typeset.availability = 2;
 
     /// Polaridade
     typeset.polarity = 'negative';
