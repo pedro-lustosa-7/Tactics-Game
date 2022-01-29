@@ -457,7 +457,7 @@ export { MagicTheFeast } from './modules/game-elements/cards/magics/faoth/spells
 export { MagicTheBeast } from './modules/game-elements/cards/magics/faoth/spells/magic-the-beast.js';
 export { MagicTheGate } from './modules/game-elements/cards/magics/faoth/spells/magic-the-gate.js';
 export { MagicTheCastle } from './modules/game-elements/cards/magics/faoth/spells/magic-the-castle.js';
-export { MagicTheCell } from './modules/game-elements/cards/magics/faoth/spells/magic-the-cell.js';
+export { MagicTheDungeon } from './modules/game-elements/cards/magics/faoth/spells/magic-the-dungeon.js';
 export { MagicThePlot } from './modules/game-elements/cards/magics/faoth/spells/magic-the-plot.js';
 export { MagicTheVision } from './modules/game-elements/cards/magics/faoth/spells/magic-the-vision.js';
 export { MagicTheTruce } from './modules/game-elements/cards/magics/faoth/spells/magic-the-truce.js';

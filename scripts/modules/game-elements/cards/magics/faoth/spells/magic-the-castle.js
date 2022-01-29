@@ -28,7 +28,7 @@ defineProperties: {
     magic.name = 'magic-the-castle';
 
     /// Magia Oposta
-    magic.oppositeMagic = m.MagicTheCell;
+    magic.oppositeMagic = m.MagicTheDungeon;
 
     // Atribuição de propriedades de 'content'
     let content = magic.content;
@@ -80,8 +80,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'O oponente deve usar 1 ponto de destino incontestável como custo adicional para acionar "engajar".\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por engajamento feito pelo oponente, até ser igual a 4.';
+      'O oponente deve usar 1 ponto de destino como custo extra para acionar "engajar". Esse ponto é: se com apenas 1 alvo possível à ação, incontestável; do contrário, contestável, em que, caso contestes, escolhes o alvo da ação.\n\n' +
+      'O custo de mana mínimo desta magia diminui em 2 por ações "engajar" e "desengajar" do oponente, até ser igual a 4.';
   }
 
   // Ordem inicial das variações desta carta na grade

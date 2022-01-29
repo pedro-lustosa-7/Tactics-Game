@@ -40,7 +40,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Quem não pode adorar um criador diretamente encontra uma mediação em suas obras.';
+    content.epigraph = 'Quem não vê um criador diretamente o encontra em suas obras.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -58,7 +58,7 @@ defineProperties: {
     let currentStats = content.stats.current;
 
     /// Alcance
-    currentStats.range = 'G2';
+    currentStats.range = 'G0';
 
     // Atribuição de propriedades de 'content.stats.current.flowCost'
     let currentFlowCost = currentStats.flowCost;
@@ -81,7 +81,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Em pré-combates, ganhas 1 ponto de destino intransitivo se ao menos 1 relíquia tua estiver suspensa.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 4 por combate durante o que uma relíquia tua esteve sempre suspensa, até ser igual a 4.';
+      'O custo de mana mínimo desta magia diminui em 4 por combate durante o que ao menos 1 relíquia tua esteve sempre suspensa, até ser igual a 4.';
   }
 
   // Ordem inicial das variações desta carta na grade

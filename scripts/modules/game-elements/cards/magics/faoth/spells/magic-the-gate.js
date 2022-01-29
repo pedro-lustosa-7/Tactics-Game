@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Só encontra aberto o portão quem lá chega primeiro.';
+    content.epigraph = 'Ninguém passa pelos portões da vida sem a aprovação do destino.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,8 +74,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em remobilizações, o oponente pode acionar apenas 1 vez "mobilizar" e "recuar", de modo excludente.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por ente do oponente que em remobilizações mude a atividade para ativa ou suspensa, até ser igual a 4.';
+      'Em combates e remobilizações, o oponente deve usar 1 ponto de destino como custo extra para acionar "mobilizar". Esse ponto é: sendo a ação viável a apenas 1 ente, incontestável; do contrário, contestável, em que, caso contestes, escolhes seu acionante.\n\n' +
+      'O custo de mana mínimo desta magia diminui em 2 por ações "mobilizar" e "recuar" do oponente em combates e remobilizações, até ser igual a 4.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -122,9 +122,9 @@ export const GameUser = function ( config = {} ) {
         new m.MagicEarthDen(),
         new m.MagicAuspiciousWinds(),
         new m.MagicTheChampion(),
-        new m.MagicSuppress(),
-        new m.MagicFreeze(),
-        new m.MagicOrchestrate(),
+        new m.MagicTheCastle(),
+        new m.MagicTheDungeon(),
+        new m.MagicTheGate(),
         new m.MagicWeave()
       ], true );
 
