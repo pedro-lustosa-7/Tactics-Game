@@ -2755,6 +2755,20 @@ defineProperties: {
             ) );
           }
 
+          // Para invalidação na quantidade máxima de relíquias
+          if( !validation.maxRelicCards ) {
+            // Identificadores
+            let validationText = 'Há ',
+                amount = invalidData.maxRelicCards;
+
+            // Ajusta texto de validação
+            validationText +=
+              amount + ( amount == 1 ? ' relíquia excedente' : ' relíquias excedentes' ) + ' no conjunto de baralhos.';
+
+            // Geração do texto de validação
+            bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
+          }
+
           // Para invalidação na quantidade [mínima/máxima] de cartas comandadas
           for( let validationType of [ 'minCommandCards', 'maxCommandCards' ] ) {
             // Filtra tipos de validação válidos

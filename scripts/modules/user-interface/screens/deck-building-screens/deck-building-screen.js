@@ -285,7 +285,7 @@ defineProperties: {
 
         // Notifica usuário sobre quantidade máxima de cartas alcançada
         else if( validation.maxDeckCards === false )
-          m.noticeBar.show( 'O baralho alvo já alcançou sua quantidade máxima de cartas.', 'warning' );
+          m.noticeBar.show( 'O baralho alvo já alcançou a quantidade máxima de cartas.', 'warning' );
 
         // Notifica usuário sobre quantidade insuficiente de moedas
         else if( validation.maxCoinsSpent === false )
@@ -294,6 +294,10 @@ defineProperties: {
         // Notifica usuário sobre quantidade máxima de cartas iguais alcançada
         else if( validation.maxSameCards === false )
           m.noticeBar.show( 'Essa carta já alcançou a quantidade máxima de cópias neste conjunto de baralhos.', 'warning' );
+
+        // Notifica usuário sobre quantidade máxima de relíquias alcançada
+        else if( validation.maxRelicCards === false )
+         m.noticeBar.show( 'Este conjunto de baralhos já alcançou a quantidade máxima de relíquias.', 'warning' );
 
         // Notifica usuário sobre quantidade máxima de cartas comandadas alcançada
         else if( validation.maxCommandCards === false )

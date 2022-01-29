@@ -25,6 +25,9 @@ export const Deck = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Quantidade máxima de relíquias permitidas em conjuntos de baralhos
+  Deck.maxRelics = 2;
+
   // Iniciação de propriedades
   Deck.init =function ( deck ) {
     // Validação
@@ -319,7 +322,7 @@ defineProperties: {
           { shortCircuit = false } = config,
           validation = {
             isValid: false, invalidData: {}, minDeckCards: undefined, maxDeckCards: undefined, maxCoinsSpent: undefined, maxSameCards: undefined,
-            minCommandCards: undefined, maxCommandCards: undefined
+            maxRelicCards: undefined, minCommandCards: undefined, maxCommandCards: undefined
           };
 
       // Validação
@@ -363,6 +366,15 @@ defineProperties: {
 
         // Para uma validação de curto-circuito, retorna objeto de validação se baralho estiver inválido
         if( shortCircuit && !validation.maxSameCards ) return validation;
+      }
+
+      // Validação de quantidade máxima de relíquias, se desejada
+      if( !config.skipMaxRelicCards ) {
+        // Valida quantidade máxima de relíquias
+        validation.maxRelicCards = validateMaxRelicCards.call( mainDeck );
+
+        // Para uma validação de curto-circuito, retorna objeto de validação se baralho estiver inválido
+        if( shortCircuit && !validation.maxRelicCards ) return validation;
       }
 
       // Validação de quantidade mínima e máxima de cartas comandadas, se desejada
@@ -485,6 +497,19 @@ defineProperties: {
 
         // Indica se validação foi bem-sucedida ou não
         return !validation.invalidData.maxSameCards;
+      }
+
+      /// Valida quantidade máxima de relíquias
+      function validateMaxRelicCards() {
+        // Identificadores
+        var cardsToValidate = cards.concat( sideDeck?.cards ?? [] ),
+            relicsAmount = cardsToValidate.filter( card => card.content.typeset.grade == 'relic' ).length;
+
+        // Caso quantidade de relíquias no conjunto de baralhos seja maior que a permitida, registra quantidade excedente no objeto de validação
+        if( relicsAmount > Deck.maxRelics ) Object.assign( validation.invalidData, { maxRelicCards: relicsAmount - Deck.maxRelics } );
+
+        // Indica se validação foi bem-sucedida ou não
+        return !validation.invalidData.maxRelicCards;
       }
 
       /// Valida comando de comandantes

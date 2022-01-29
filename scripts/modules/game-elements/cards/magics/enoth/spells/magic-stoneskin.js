@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Sendo menores, alvo muda as resistências naturais para: 4 contra concussão; 8 contra perfuração; 5 contra corte; 3 contra fogo.\n\n' +
-      'Em adição: perde uma quantidade de pontos de agilidade igual à metade do valor base, até restar no mínimo 1; é afastado ao, em um único ataque, sofrer um dano maior que metade da vida base.\n\n' +
+      'Em adição: perde uma quantidade de pontos de agilidade igual à metade do valor base, até restar no mínimo 1; é afastado ao, em um ataque, sofrer um dano físico maior que metade da vida base.\n\n' +
       'Esta magia disputa com "Pele Cascosa" e "Pele Ferrosa".';
   }
 
