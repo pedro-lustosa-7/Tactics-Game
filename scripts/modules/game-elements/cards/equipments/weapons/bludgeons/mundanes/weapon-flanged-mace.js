@@ -95,7 +95,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Penetração de ataque "bater" não afeta trajes de peso leve.';
+      'Penetração de ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de "Pele Ferrosa".';
   }
 
   // Ordem inicial das variações desta carta na grade

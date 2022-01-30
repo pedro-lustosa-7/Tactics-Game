@@ -128,6 +128,13 @@ defineProperties: {
       // Elementais
       fire: 5
     } );
+
+    // Atribuição de propriedades de 'content.effects'
+    let effects = content.effects;
+
+    /// Descrição
+    effects.description =
+      'É afastado ao, em um ataque, sofrer um dano físico maior que metade da vida base.';
   }
 
   // Ordem inicial das variações desta carta na grade

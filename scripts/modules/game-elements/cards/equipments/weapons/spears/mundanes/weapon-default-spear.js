@@ -113,7 +113,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ataque "arremessar" afasta esta arma caso não elimine seu alvo ou caso a casa em que seu vinculante estiver seja controlada pelo oponente.';
+      'Ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que vinculante estiver seja controlada pelo oponente.';
   }
 
   // Ordem inicial das variações desta carta na grade

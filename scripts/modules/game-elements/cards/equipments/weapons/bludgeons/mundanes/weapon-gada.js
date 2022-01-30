@@ -54,7 +54,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Apenas os mais fortes dos combatentes conseguem manejar gadas com eficácia, mas um golpe com essa arma costuma ser suficiente para atordoar qualquer oponente desprotegido.';
+    content.epigraph = 'Gadas, empregados por muitas civilizações desde suas origens, continuam sendo armas eficazes, mas apenas os mais fortes dos combatentes conseguem os manejar.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -95,7 +95,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ataque "bater" sempre atordoa alvos aos que aplicar dano.';
+      'Se contra golens ou alvos vinculados a "Pele Rochosa", ataque "bater" afasta-os ao aplicar um dano de ao menos 1/3 de sua vida base.';
   }
 
   // Ordem inicial das variações desta carta na grade
