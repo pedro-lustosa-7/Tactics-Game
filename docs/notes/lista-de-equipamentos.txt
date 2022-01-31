@@ -76,8 +76,11 @@ Apetrechos Mundanos:
 
 ---------------------------------------------------------------------------------------------------
 
-Artefatos:
-  Foice Desolação: Concede a vinculante 4 marcadores de temível. Não surte efeito caso vinculante também esteja com Escudo Reluzente.
+Relíquias:
+  Bigorna da Animação: Em remobilizações, habilita para vinculante a opção "Golem" na ação convocar, também habilitando para ele essa ação se ainda não habilitada. Ao escolher essa opção, deves afastar um humanoide em tua grade do campo como tributo para convocar o golem.
+  Espelho da Sintonia: Em pré-combates, vinculante escolhe um humanoide ativo como alvo. Durante o resto do turno, todas as modificações em iniciativa, vigor ou vontade por que um dos dois passar também é aplicada ao outro, mas sem que os atributos do afetado caiam para menos que 1 ou subam para mais que 10.
+  Medalhão do Valor: A cada turno, vinculante, que deve ser uma criatura, não pode ser o alvo direto do oponente enquanto não tiveres afastado uma carta de baralho do oponente naquele turno.
+  Trombeta Sa: Apenas pode ser usada no bloco 1. Ao ser usada, afasta vinculante, mas é suspendida. Encerra período do combate atual.
 
 ---------------------------------------------------------------------------------------------------
 

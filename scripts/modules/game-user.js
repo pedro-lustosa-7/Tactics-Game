@@ -112,7 +112,7 @@ export const GameUser = function ( config = {} ) {
         new m.GarmentBrigandine(),
         new m.MagicMageArmor(),
         new m.GarmentMartyrShroud(),
-        new m.ImplementFrenzyFragrance(),
+        new m.ImplementMirrorOfMutuality(),
         new m.MagicAkashicBorrowing(),
         new m.MagicTheFeast(),
         new m.MagicTheSeeker(),

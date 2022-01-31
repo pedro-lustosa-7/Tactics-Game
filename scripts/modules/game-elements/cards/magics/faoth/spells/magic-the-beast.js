@@ -40,7 +40,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Ninguém nunca quer encontrar a fera que existe com o escuro, mas otimismo é inútil: ela está sempre faminta.';
+    content.epigraph = 'Há uma fera no escuro, à espreita. Ninguém nunca quer a encontrar, mas otimismo é inútil: ela está sempre faminta.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

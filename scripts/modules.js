@@ -349,6 +349,10 @@ export { ImplementNonCombustibleOil } from './modules/game-elements/cards/equipm
 export { ImplementFrenzyFragrance } from './modules/game-elements/cards/equipments/implements/artifacts/implement-frenzy-fragrance.js';
 export { ImplementHolyWater } from './modules/game-elements/cards/equipments/implements/artifacts/implement-holy-water.js';
 
+/////// Relíquias
+export { ImplementAnvilOfSouls } from './modules/game-elements/cards/equipments/implements/relics/implement-anvil-of-souls.js';
+export { ImplementMirrorOfMutuality } from './modules/game-elements/cards/equipments/implements/relics/implement-mirror-of-mutuality.js';
+
 ///// Magias
 export { Magic } from './modules/game-elements/cards/magics/magic.js';
 
