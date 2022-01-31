@@ -128,7 +128,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Claveiros de sociedades anãs costumam formar um pelotão especial de ordem civil, sendo acionados mormente para conter infratores que trajem armaduras.';
+    content.epigraph = 'Claveiros de sociedades anãs costumam formar um pelotão especial de ordem civil, sendo acionados mormente para conter infratores que trajem armaduras metálicas.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

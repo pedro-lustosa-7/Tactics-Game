@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Ao concentrar os pensamentos em um ente vivo enquanto se fita este espelho, após certo tempo ele passa a o mostrar. À medida que se observa a nova reflexão, um elo emocional se estabelece entre ambos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

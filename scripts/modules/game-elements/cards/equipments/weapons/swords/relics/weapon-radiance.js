@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = '?';
+    content.epigraph = 'Quando desembainhada, da Espada que Resplandece irradia uma luminância como a de um brilhante sol. De toque suave e ardor penetrante, essa luz aquece o coração e ilumina a alma de quem a fita.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

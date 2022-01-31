@@ -134,7 +134,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Bestas, armas da superfície recentemente incorporadas ao subterrâneo, são lá malquistas por a maioria dos anões, em função de abalarem os modos de guerra vigentes.';
+    content.epigraph = 'Oriundas da superfície, bestas são malquistas por a maioria dos anões do subterrâneo, visto que abalam as formas de guerra lá vigentes.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;
