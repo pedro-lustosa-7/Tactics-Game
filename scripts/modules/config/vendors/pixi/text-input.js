@@ -616,8 +616,8 @@ class TextInput extends PIXI.Container{
 		return matrix
 	}
 
-	_pixiMatrixToCSS(m){
-		return 'matrix('+[m.a,m.b,m.c,m.d,m.tx,m.ty].join(',')+')'
+	_pixiMatrixToCSS(m0){
+		return 'matrix('+[m0.a,m0.b,m0.c,m0.d,m0.tx,m0.ty].join(',')+')'
 	}
 
 	_comparePixiMatrices(m1,m2){
@@ -692,4 +692,4 @@ pkg.exportTo[0][pkg.exportTo[1]] = TextInput
 		? { PIXI: require('pixi.js'), exportTo: [module,'exports'] }
 		: console.warn('[PIXI.TextInput] could not attach to PIXI namespace. Make sure to include this plugin after pixi.js') || {}
 	)
-)
+);
