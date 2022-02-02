@@ -1,5 +1,5 @@
 Convocações
-  Toda ficha é convocada por um ente de baralho, de modo, pois, a se criar uma relação entre ela e o ente via que se ativou, alcunhado de convocante.
+  Toda ficha é convocada por uma tropa, de modo, pois, a se criar uma relação entre ela e o ente via que se ativou, alcunhado de convocante.
 
   A ação "convocar" é um meio de se convocar fichas. Ela é, em mobilizações e remobilizações, disponível a vothes com vontade base de no mínimo 2.
 

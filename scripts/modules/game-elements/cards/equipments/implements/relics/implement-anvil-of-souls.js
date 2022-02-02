@@ -66,7 +66,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Em remobilizações: habilita para vinculante ação "convocar", caso ainda não a esteja; adiciona à ação "convocar" de vinculante a opção "golem".\n\n' +
-      'Para que vinculante convoque um golem, deves findar um humanoide em tua grade do campo que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pelo ente findado.';
+      'Para que vinculante convoque um golem, deves findar uma tropa tua que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.';
   }
 
   // Ordem inicial das variações desta carta na grade

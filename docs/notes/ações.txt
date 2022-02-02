@@ -67,6 +67,7 @@ Ações por Estágios:
       Preparar       ( Apenas via apetrecho "Berrante" )
       Energizar      ( Apenas via apetrecho "Urna de Ectoplasma" )
       Posicionar     ( Apenas via apetrecho "Tapete Voador" )
+      Encerrar       ( Apenas via apetrecho "Sino do Repouso" )
     Ações Livres:
       Sustentar      ( Apenas para canalizadores )
     Ações Reativas:

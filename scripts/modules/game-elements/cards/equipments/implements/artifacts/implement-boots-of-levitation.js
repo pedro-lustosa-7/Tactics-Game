@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ImplementRingOfLevitation = function ( config = {} ) {
+export const ImplementBootsOfLevitation = function ( config = {} ) {
   // Iniciação de propriedades
-  ImplementRingOfLevitation.init( this );
+  ImplementBootsOfLevitation.init( this );
 
   // Identificadores
   var size = config.size ?? 'medium',
@@ -15,7 +15,7 @@ export const ImplementRingOfLevitation = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${size}-ring-of-levitation`;
+  this.name = `${size}-boots-of-levitation`;
 
   /// Conteúdo
 
@@ -36,24 +36,24 @@ export const ImplementRingOfLevitation = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ImplementRingOfLevitation.init = function ( implement ) {
+  ImplementBootsOfLevitation.init = function ( implement ) {
     // Chama 'init' ascendente
     m.Implement.init( implement );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementRingOfLevitation );
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementBootsOfLevitation );
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
     /// Título
-    content.title = 'Anel da Levitação';
+    content.title = 'Botas da Levitação';
 
     /// Imagem
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Ao colocar o anel, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima minhas flechas abateram os inimigos sem que eles nada pudessem fazer a respeito.';
+    content.epigraph = 'Ao calçar as botas, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima minhas flechas abateram os inimigos sem que eles nada pudessem fazer a respeito.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -83,11 +83,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  ImplementRingOfLevitation.gridOrder = m.data.cards.equipments.push( ImplementRingOfLevitation ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  ImplementBootsOfLevitation.gridOrder = m.data.cards.equipments.push( ImplementBootsOfLevitation ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-ImplementRingOfLevitation.prototype = Object.create( m.Implement.prototype, {
+ImplementBootsOfLevitation.prototype = Object.create( m.Implement.prototype, {
   // Construtor
-  constructor: { value: ImplementRingOfLevitation }
+  constructor: { value: ImplementBootsOfLevitation }
 } );

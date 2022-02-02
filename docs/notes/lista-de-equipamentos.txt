@@ -3,10 +3,10 @@ Site com Exemplos Diversos de Armas e Armaduras: https://www.armorvenue.com
 Disponibilidade por categoria:
 
 Equipamento             Disponibilidade
-  Ordinário               Comum
-  Obra-prima              Incomum
-  Artefato                Raro
-  Relíquia                Único
+  Ordinário               4
+  Obra-prima              3
+  Artefato                2
+  Relíquia                1
 
 Defesas por ataque:
 
@@ -21,66 +21,110 @@ Lista de Armas
 
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-Armas Mundanas:
-
-Clavas:                             ( Bludgeons )
-  Porrete Liso                        ( Smooth Club )
-  Porrete Cravado                     ( Spiked Club )
-  Maça Flangeada                      ( Flanged Mace )
-  Martelo de Guerra                   ( War Hammer )
-  Gada                                ( Gada )
-  Mangual                             ( Flail )
-Espadas:                            ( Swords )
-  Gládio                              ( Gladius )
-  Alfange                             ( Falchion )
-  Espada Bastarda                     ( Bastard Sword )
-  Montante                            ( Longsword )
-Machados:                           ( Axes )
-  Machado de Guerra                   ( Battle Axe )
-  Bardiche                            ( Bardiche )
-  Acha                                ( Pollaxe )
-Lanças:                             ( Spears )
-  Lança                               ( Spear )
-  Rawcon                              ( Ranseur )
-  Alabarda                            ( Halberd )
-  Pique                               ( Pike )
-Escudos:                            ( Shields )
-  Broquel                             ( Buckler )
-  Rodela                              ( Rondache )
-  Escutum                             ( Scutum )
-  Áspide                              ( Aspis )
-Fundas:                             ( Slings )
-  Funda                               ( Sling )
-Arcos:                              ( Bows )
-  Arco curto                          ( Short Bow )
-  Arco longo                          ( Long Bow )
-Bestas:                             ( Crossbows )
-  Besta                               ( Crossbow )
+Armas:
+  Clavas:                               ( Bludgeons )
+    Mundanas:
+      Porrete Liso                        ( Smooth Club )
+      Porrete Cravado                     ( Spiked Club )
+      Maça Flangeada                      ( Flanged Mace )
+      Martelo de Guerra                   ( War Hammer )
+      Gada                                ( Gada )
+      Mangual                             ( Flail )
+    Mágicas:
+      Malho Esmagador                     ( Smasher Maul )
+  Espadas:                              ( Swords )
+    Mundanas:
+      Gládio                              ( Gladius )
+      Alfange                             ( Falchion )
+      Espada Bastarda                     ( Bastard Sword )
+      Montante                            ( Longsword )
+    Mágicas:
+    Machados:                             ( Axes )
+      Resplendor                          ( Radiance )
+    Mundanos:
+      Machado de Guerra                   ( Battle Axe )
+      Bardiche                            ( Bardiche )
+      Acha                                ( Pollaxe )
+    Mágicos:
+      Desoladora                          ( Desolator )
+  Lanças:                               ( Spears )
+    Mundanas:
+      Lança                               ( Spear )
+      Rawcon                              ( Ranseur )
+      Alabarda                            ( Halberd )
+      Pique                               ( Pike )
+    Mágicas:
+      Lança-Furadeira                     ( Drill Spear )
+  Escudos:                              ( Shields )
+    Mundanos:
+      Broquel                             ( Buckler )
+      Rodela                              ( Rondache )
+      Escutum                             ( Scutum )
+      Áspide                              ( Aspis )
+    Mágicos:
+      Escudo Vigilante                    ( Watchful Shield )
+  Fundas:                               ( Slings )
+    Mundanas:
+      Funda                               ( Sling )
+  Arcos:                                ( Bows )
+    Mundanos:
+      Arco curto                          ( Short Bow )
+      Arco longo                          ( Long Bow )
+  Bestas:                               ( Crossbows )
+    Mundanas:
+      Besta                               ( Crossbow )
 
 ---------------------------------------------------------------------------------------------------
 
-Trajes Mundanos:
-  1. Jaquetão                   ( Gambeson )
-  2. Cota de Malhas             ( Chain Mail )
-  3. Armadura Escamada          ( Scale Armor )
-  4. Brigantina                 ( Brigandine )
-  5. Armadura de Placas         ( Plate Armor )
+Trajes:
+  Mundanos:
+    Jaquetão                   ( Gambeson )
+    Cota de Malhas             ( Chain Mail )
+    Armadura Escamada          ( Scale Armor )
+    Brigantina                 ( Brigandine )
+    Armadura de Placas         ( Plate Armor )
+  Mágicos:
+    Manto Sublime              ( Sublime Robe )
+    Manto da Retenção          ( Robe of Retainment )
+    Mortalha do Martírio       ( Martyr Shroud )
+    Couraça de Absorção        ( Absorption Cuirass )
+    Malha de Ossos             ( Bone Mail )
+    Manto dos Arcanistas       ( Robe of the Magi )
+    Armadura dos Heróis        ( Armor of the Heroes )
 
 ---------------------------------------------------------------------------------------------------
 
-Apetrechos Mundanos:
-  1. Berrante                    ( Horn )
-  2. Pavês                       ( Pavise )
-  3. Veneno                      ( Poison )
-  4. Piche                       ( Pitch )
-
----------------------------------------------------------------------------------------------------
-
-Relíquias:
-  Bigorna da Animação: Em remobilizações, habilita para vinculante a opção "Golem" na ação convocar, também habilitando para ele essa ação se ainda não habilitada. Ao escolher essa opção, deves afastar um humanoide em tua grade do campo como tributo para convocar o golem.
-  Espelho da Sintonia: Em pré-combates, vinculante escolhe um humanoide ativo como alvo. Durante o resto do turno, todas as modificações em iniciativa, vigor ou vontade por que um dos dois passar também é aplicada ao outro, mas sem que os atributos do afetado caiam para menos que 1 ou subam para mais que 10.
-  Medalhão do Valor: A cada turno, vinculante, que deve ser uma criatura, não pode ser o alvo direto do oponente enquanto não tiveres afastado uma carta de baralho do oponente naquele turno.
-  Trombeta Sa: Apenas pode ser usada no bloco 1. Ao ser usada, afasta vinculante, mas é suspendida. Encerra período do combate atual.
+Apetrechos
+  Mundanos:
+    Berrante                    ( Horn )
+    Pavês                       ( Pavise )
+    Veneno                      ( Poison )
+    Piche                       ( Pitch )
+  Mágicos:
+    Cetro da Autarquia          ( Scepter of Command )
+    Bastão de Absorção          ( Rod of Absorption )
+    Cajado Chamejante           ( Blazing Staff )
+    Báculo do Umbral            ( Shadow Wand )
+    Manoplas de Choque          ( Shock Gauntlets )
+    Braceletes da Força         ( Strength Bracelets )
+    Diadema do Aferro           ( Resolve Diadem )
+    Amuleto da Presença         ( Vigil Amulet )
+    Pingente de Oricalco        ( Orichalcum Pendant )
+    Anel da Proteção            ( Ring of Protection )
+    Flauta da Lupimancia        ( Wolfmancy Flute )
+    Urna de Ectoplasma          ( Ectoplasm Urn )
+    Tapete Voador               ( Flying Carpet )
+    Botas da Levitação          ( Boots of Levitation )
+    Poção da Clareza            ( Awareness Potion )
+    Poção da Ligeireza          ( Nimbleness Potion )
+    Poção do Alerta             ( Alertness Potion )
+    Óleo Anticombustivo         ( Non Combustible Oil )
+    Perfume Frenesiante         ( Frenzy Fragrance )
+    Água Benta                  ( Holy Water )
+    Máscara da Ocultação        ( Mask of Concealment )
+    Espelho da Sintonia         ( Mirror of Mutuality )
+    Sino do Repouso             ( Bell of Restfulness )
+    Bigorna da Animação         ( Anvil of Souls )
 
 ---------------------------------------------------------------------------------------------------
 

@@ -82,7 +82,7 @@ defineProperties: {
     effects.description =
       'Enquanto ocorrido durante os últimos 5 segmentos do combate atual: suspende teus entes e equipamentos afastados, e restaura para o valor base suas estatísticas; reativa tuas magias afastadas. ' +
       'Após usada, esta magia é findada, e outros usos de si são desabilitados durante os próximos 5 segmentos.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por ente ativo de baralho que o oponente tenha a mais que ti, até ser igual a 2.';
+      'O custo de mana mínimo desta magia diminui em 2 por tropa que o oponente tenha a mais que ti, até ser igual a 2.';
   }
 
   // Ordem inicial das variações desta carta na grade

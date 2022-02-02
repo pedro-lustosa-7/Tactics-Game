@@ -338,10 +338,10 @@ export { ImplementResolveDiadem } from './modules/game-elements/cards/equipments
 export { ImplementVigilAmulet } from './modules/game-elements/cards/equipments/implements/artifacts/implement-vigil-amulet.js';
 export { ImplementOrichalcumPendant } from './modules/game-elements/cards/equipments/implements/artifacts/implement-orichalcum-pendant.js';
 export { ImplementRingOfProtection } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ring-of-protection.js';
-export { ImplementRingOfLevitation } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ring-of-levitation.js';
 export { ImplementWolfmancyFlute } from './modules/game-elements/cards/equipments/implements/artifacts/implement-wolfmancy-flute.js';
 export { ImplementEctoplasmUrn } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ectoplasm-urn.js';
 export { ImplementFlyingCarpet } from './modules/game-elements/cards/equipments/implements/artifacts/implement-flying-carpet.js';
+export { ImplementBootsOfLevitation } from './modules/game-elements/cards/equipments/implements/artifacts/implement-boots-of-levitation.js';
 export { ImplementAwarenessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-awareness-potion.js';
 export { ImplementNimblenessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-nimbleness-potion.js';
 export { ImplementAlertnessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-alertness-potion.js';
@@ -350,8 +350,10 @@ export { ImplementFrenzyFragrance } from './modules/game-elements/cards/equipmen
 export { ImplementHolyWater } from './modules/game-elements/cards/equipments/implements/artifacts/implement-holy-water.js';
 
 /////// Relíquias
-export { ImplementAnvilOfSouls } from './modules/game-elements/cards/equipments/implements/relics/implement-anvil-of-souls.js';
+export { ImplementMaskOfConcealment } from './modules/game-elements/cards/equipments/implements/relics/implement-mask-of-concealment.js';
 export { ImplementMirrorOfMutuality } from './modules/game-elements/cards/equipments/implements/relics/implement-mirror-of-mutuality.js';
+export { ImplementBellOfRestfulness } from './modules/game-elements/cards/equipments/implements/relics/implement-bell-of-restfulness.js';
+export { ImplementAnvilOfSouls } from './modules/game-elements/cards/equipments/implements/relics/implement-anvil-of-souls.js';
 
 ///// Magias
 export { Magic } from './modules/game-elements/cards/magics/magic.js';

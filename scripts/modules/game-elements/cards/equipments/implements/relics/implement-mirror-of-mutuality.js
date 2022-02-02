@@ -65,7 +65,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, escolhes um ente de baralho ativo, a ser o alvo do efeito deste apetrecho durante o turno atual.\n\n' +
+      'Em pré-combates, escolhes 1 tropa, a ser o alvo do efeito deste apetrecho durante o turno atual.\n\n' +
       'Marcadores de "alentado", "desalentado", "encorajado" e "enfurecido" aplicados a vinculante ou alvo são também aplicados ao outro. A inativação de um ou o desuso deste apetrecho não afeta os estados atuais do outro, e, em seu reuso, este apetrecho não surte mais efeito no turno atual.';
   }
 
