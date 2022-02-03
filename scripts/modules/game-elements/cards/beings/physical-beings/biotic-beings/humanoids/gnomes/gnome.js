@@ -106,14 +106,14 @@ defineProperties: {
         // Efeito
         effect: function () {}
       },
-      // Primazia Vothista
+      // Aptidão Vôthica
       {
         // Nome
-        name: 'voth-primacy',
+        name: 'voth-aptitude',
         // Título
-        title: 'Primazia Vothista',
+        title: 'Aptidão Vôthica',
         // Descrição:
-        description: 'Quando canalizadas por gnomos, magias de Voth ganham gratuitamente o efeito de "Potencializar", magia que, pois, é invinculável a elas.',
+        description: 'Magias de Voth canalizadas por gnomos ganham automática e gratuitamente o efeito de "Potencializar", magia que, pois, é invinculável a elas.',
         // Efeito
         effect: function () {}
       }

@@ -101,7 +101,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Ganhas 1.500 moedas adicionais para a montagem do baralho principal, mas não podes usar um baralho coadjuvante.\n\n' +
-      'Ao início de arranjos, este comandante é colocado em tua reserva, irreversivelmente alheio. Em batalhas, és derrotado assim que estiveres sem entes ativos.';
+      'Ao início de arranjos: este comandante é colocado em tua reserva, irreversivelmente alheado; defines, então, um ente teu como o novo comandante de teu baralho na partida atual.';
   }
 
   // Ordem inicial das variações desta carta na grade

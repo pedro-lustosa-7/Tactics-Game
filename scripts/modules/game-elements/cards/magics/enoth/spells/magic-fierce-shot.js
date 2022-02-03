@@ -31,7 +31,7 @@ defineProperties: {
     let content = magic.content;
 
     /// Título
-    content.title = 'Disparo Poderoso';
+    content.title = 'Disparo Penetrante';
 
     /// Imagem
     content.image = 'card-front';

@@ -134,8 +134,8 @@ Período do Combate:
     Disponível:
       Preparado: Se o fluxo estiver na paridade de seu jogador em seu segmento de preparo.
       Aguardando: Se o fluxo passou pela paridade de seu jogador em seu segmento de preparo sem que ele tenha sido acionado.
-        Aposto: Se aguardando por até 1 turno intransitivo; podem ser acionados durante uma intermissão.
-        Ocioso: Se aguardando por mais de 1 turno intransitivo; podem ser acionados durante uma intermissão.
+        Aposto: Se aguardando por até 1 turno, de modo intransitivo; podem ser acionados durante uma intermissão.
+        Ocioso: Se aguardando por mais de 1 turno, de modo intransitivo; podem ser acionados durante uma intermissão.
     Indisponível:
       Despreparado: Se o fluxo ainda não alcançou a paridade de seu jogador em seu segmento de preparo.
       Ocupado: Se estiver cometendo uma ação.

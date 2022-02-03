@@ -55,7 +55,7 @@ Convocações
           2. Dissipar:
             2.1 Afasta 1 magia negativa.
           3. Amparar:
-            3.1 Durante 1 turno transitivo, alvo não pode ser mirado por entes astrais ou por magias negativas. Ações já em andamento provenientes dessas fontes, como "vampirizar", são interrompidas.
+            3.1 Durante, de modo transitivo, 1 turno, alvo não pode ser mirado por entes astrais ou por magias negativas. Ações já em andamento provenientes dessas fontes, como "vampirizar", são interrompidas.
             3.2 Durante este período, efeitos de magias negativas já vinculadas a ele são desabilitados.
 
       Em remobilizações, todas as fichas de entes astrais têm acesso às ações:

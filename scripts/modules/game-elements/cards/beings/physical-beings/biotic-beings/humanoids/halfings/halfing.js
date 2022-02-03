@@ -83,18 +83,18 @@ defineProperties: {
         // Título
         title: 'Batedores Irrequietos',
         // Descrição:
-        description: 'Em mobilizações, cada halfing ativo do jogador da paridade atual gera e se vincula à ação "posicionar", desde que ainda não tenha a acionado na etapa atual.',
+        description: 'Em mobilizações, a cada halfing ativo do jogador da paridade atual é habilitada a ação dedicada e singular "posicionar", cujo efeito é igual ao da homônima de remobilizações.',
         // Efeito
         effect: function () {}
       },
-      // Destino Favorecido
+      // Destino Agraciado
       {
         // Nome
-        name: 'fortunate-fate',
+        name: 'blessed-fate',
         // Título
-        title: 'Destino Afortunado',
+        title: 'Destino Agraciado',
         // Descrição:
-        description: 'Em pré-combates, cada halfing ativo ou suspenso gera e se vincula a 1 ponto de destino intransitivo, usável: apenas via o vinculante; antes dos pontos de destino de jogadores.',
+        description: 'Em pré-combates, cada halfing ativo ou suspenso se vincula a 1 ponto de destino embutido e intransitivo, a ser usado via o vinculante antes dos pontos de destino de seu jogador.',
         // Efeito
         effect: function () {}
       }

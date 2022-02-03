@@ -77,25 +77,25 @@ defineProperties: {
 
     /// Inserção de características
     traits.push(
-      // Mistura Social
+      // Diversidade Social
       {
         // Nome
-        name: 'social-mixing',
+        name: 'social-diversity',
         // Título
-        title: 'Mistura Social',
+        title: 'Diversidade Social',
         // Descrição:
         description: 'Em escopos de comando, o máximo de humanos comandáveis, quando não [nulo/infinito], aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho esteja acima da mínima por 1, 3 e 5.',
         // Efeito
         effect: function () {}
       },
-      // Adaptabilidade Tática
+      // Flexibilidade Tática
       {
         // Nome
-        name: 'tactical-adaptability',
+        name: 'tactical-flexibility',
         // Título
-        title: 'Adaptabilidade Tática',
+        title: 'Flexibilidade Tática',
         // Descrição:
-        description: 'Em cada paridade de remobilizações, as 2 primeiras ações cometidas via humanos são livres.',
+        description: 'Em paridades de remobilizações, as 2 primeiras ações dedicadas cometidas via humanos são convertidas para livres.',
         // Efeito
         effect: function () {}
       }

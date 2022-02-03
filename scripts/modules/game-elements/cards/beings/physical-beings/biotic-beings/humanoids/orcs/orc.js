@@ -81,11 +81,11 @@ defineProperties: {
       // Adrenalina Feroz
       {
         // Nome
-        name: 'savage-adrenaline',
+        name: 'fierce-adrenaline',
         // Título
         title: 'Adrenalina Feroz',
         // Descrição:
-        description: 'Marcadores de enfurecido de orques são removidos ao fim de turnos transitivos. Em adição, eles ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem em um mesmo combate, sejam oriundos de uma ou várias ações.',
+        description: 'Orques ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem durante um mesmo combate. Em adição, esses marcadores, independentemente da procedência, são removidos de orques de modo transitivo.',
         // Efeito
         effect: function () {}
       },
@@ -96,7 +96,7 @@ defineProperties: {
         // Título
         title: 'Disparos Poderosos',
         // Descrição:
-        description: 'O alcance máximo dos ataques "disparar" de fundas e arcos usados por orques aumenta em 1, até R5.',
+        description: 'O alcance máximo dos ataques "disparar" de arcos e fundas usados por orques aumenta em 1, até R5.',
         // Efeito
         effect: function () {}
       }
