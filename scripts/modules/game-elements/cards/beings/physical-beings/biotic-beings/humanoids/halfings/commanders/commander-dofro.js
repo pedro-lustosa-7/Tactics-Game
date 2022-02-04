@@ -21,42 +21,38 @@ export const CommanderDofro = function ( config = {} ) {
         fighting = this.content.stats.combativeness.fighting;
 
     // De comandante
-
-    /// Criaturas
-    command.setScope( 'creature', {
-      min: 8, max: 8
-    } );
-
-    /// Equipamentos
-    command.setScope( 'equipment', {
-      min: 1
-    } );
-
-    /// Raças
-    command.setScope( 'race', {
-      halfing: { min: 3, max: 3 },
-      human: { max: 1 },
-      orc: { max: 1 },
-      elf: { max: 1 },
-      dwarf: { max: 1 },
-      gnome: { max: 1 },
-      goblin: { max: 1 },
-      ogre: { max: 1 }
-    } );
-
-    /// Tipos de atuação
-    command.setScope( 'role.type', {
-      melee: { min: 2, max: 4 },
-      ranged: { min: 1, max: 3 },
-      magical: { min: 1, max: 3 }
-    } );
-
-    /// Níveis de experiência
-    command.setScope( 'experience.level', {
-      1: { max: 3 },
-      2: { max: 3 },
-      3: { max: 3 },
-      4: { max: 3 }
+    command.setScopes( {
+      creature: {
+        race: {
+          halfing: { min: 3, max: 3 },
+          human: { max: 1 },
+          orc: { max: 1 },
+          elf: { max: 1 },
+          dwarf: { max: 1 },
+          gnome: { max: 1 },
+          goblin: { max: 1 },
+          ogre: { max: 1 }
+        },
+        roleType: {
+          melee: { min: 2, max: 4 },
+          ranged: { min: 1, max: 3 },
+          magical: { min: 1, max: 3 }
+        },
+        experienceLevel: {
+          1: { max: 3 },
+          2: { max: 3 },
+          3: { max: 3 },
+          4: { max: 3 }
+        },
+        total: {
+          min: 8, max: 8
+        }
+      },
+      equipment: {
+        total: {
+          min: 1
+        }
+      }
     } );
 
     // De lutador

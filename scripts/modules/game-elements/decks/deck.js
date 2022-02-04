@@ -329,7 +329,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( !sideDeck || ( sideDeck instanceof m.SideDeck && mainDeck.owner == sideDeck.owner ) );
         m.oAssert( commander && !sideDeck?.commander );
-        m.oAssert( !creatures.find( creature => creature.content.stats.command ) );
+        m.oAssert( !creatures.some( creature => creature.content.stats.command ) );
       }
 
       // Validação de quantidade mínima de cartas no baralho, se desejada
@@ -518,41 +518,39 @@ defineProperties: {
         var invalidData = { minCommandCards: {}, maxCommandCards: {} },
             commandScopes = commander.content.stats.command.scopes;
 
-        // Validação de tipos primitivos
-        for( let key of [ 'creature', 'equipment', 'magic' ] ) {
+        // Itera por superescopos
+        for( let superScope in commandScopes ) {
           // Identificadores
-          let primitiveType = cards[ key + 's' ];
+          let primitiveType = cards[ superScope + 's' ];
 
-          // Validação da quantidade mínima do valor alvo no baralho
-          if( primitiveType.length < commandScopes[ key ].min )
-            invalidData.minCommandCards[ key ] = commandScopes[ key ].min - primitiveType.length;
+          // Validação de quantidade de tipos primitivos
 
-          // Validação da quantidade máxima do valor alvo no baralho
-          if( primitiveType.length > commandScopes[ key ].max )
-            invalidData.maxCommandCards[ key ] = primitiveType.length - commandScopes[ key ].max;
+          /// Mínima
+          if( primitiveType.length < commandScopes[ superScope ].total.min )
+            invalidData.minCommandCards[ superScope ] = commandScopes[ superScope ].total.min - primitiveType.length;
+
+          /// Máxima
+          if( primitiveType.length > commandScopes[ superScope ].total.max )
+            invalidData.maxCommandCards[ superScope ] = primitiveType.length - commandScopes[ superScope ].total.max;
         }
 
-        // Validação de raça
-        validateScope( 'race' );
-
-        // Validação de atuação e experiência
-        for( let superKey of [ 'role', 'experience' ] )
-          for( let subKey in commandScopes[ superKey ] ) validateScope( superKey, subKey );
+        // Validação dos escopos de criaturas
+        for( let scope of [ [ 'race' ], [ 'role', 'type' ], [ 'experience', 'level' ] ] ) validateCreatureScopes( scope );
 
         // Retorna objeto de validação
         return invalidData;
 
-        // Valida escopo de comando
-        function validateScope( ...keys ) {
+        // Valida escopos de criaturas
+        function validateCreatureScopes( keys ) {
           // Identificadores
-          var targetScope = keys.reduce( ( accumulator, current ) => accumulator[ current ], commandScopes ),
+          var linkedKeys = keys.reduce( ( accumulator, current ) => accumulator += current[0].toUpperCase() + current.slice( 1 ) ),
+              targetScope = commandScopes.creature[ linkedKeys ],
               creatureValues = creatures.map(
                 creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
               ),
               sideDeckCreatureValues = sideDeck?.cards.creatures.map(
                 creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
-              ),
-              linkedKeys = keys[0] + keys.slice( 1 ).map( key => key[ 0 ].toUpperCase() + key.slice( 1 ) ).join( '' );
+              );
 
           // Itera por chaves do escopo alvo
           for( let value in targetScope ) {

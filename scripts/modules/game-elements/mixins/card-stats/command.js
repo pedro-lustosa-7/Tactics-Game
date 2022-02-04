@@ -12,82 +12,104 @@ export const command = function () {
   return {
     // Escopos do comando
     scopes: ( function () {
-      // Define escopos
+      // Identificadores
       var scopes = {
-        // Escopo das criaturas
-        creature: {},
-        // Escopo dos equipamentos
-        equipment: {},
-        // Escopo das magias
-        magic: {},
-        // Escopo das raças
-        race: {
-          human: {},
-          orc: {},
-          elf: {},
-          dwarf: {},
-          halfing: {},
-          gnome: {},
-          goblin: {},
-          ogre: {}
-        },
-        // Escopo das atuações
-        role: {
-          // Por tipo
-          type: {
+        // Escopo de criaturas
+        creature: {
+          // Escopo de raças
+          race: {
+            human: {},
+            orc: {},
+            elf: {},
+            dwarf: {},
+            halfing: {},
+            gnome: {},
+            goblin: {},
+            ogre: {}
+          },
+          // Escopo de tipos de atuação
+          roleType: {
             melee: {},
             ranged: {},
             magical: {}
-          }
-        },
-        // Escopo da experiência
-        experience: {
-          // Por nível
-          level: {
+          },
+          // Escopo de níveis de experiência
+          experienceLevel: {
             1: {},
             2: {},
             3: {},
             4: {}
-          }
-        }
+          },
+          // Junções
+          joins: []
+        },
+        // Escopo de equipamentos
+        equipment: {},
+        // Escopo de magias
+        magic: {}
+      },
+      defaultAmount = {
+        min: 0, max: Infinity
       };
 
-      // Trata propriedades dos escopos
-      adjustProperties( scopes, Object.keys( scopes ) );
+      // Itera por superescopos
+      for( let superScope in scopes ) {
+        // Itera por subescopos
+        for( let subScope in scopes[ superScope ] ) {
+          // Filtra junções
+          if( subScope == 'joins' ) continue;
+
+          // Atribui a propriedades de subescopos quantidade padrão de cartas
+          Object.keys( scopes[ superScope ][ subScope ] ).forEach( key => scopes[ superScope ][ subScope ][ key ] = defaultAmount );
+        }
+
+        // Atribui a superescopo quantidade padrão de cartas
+        scopes[ superScope ].total = defaultAmount;
+      }
 
       // Retorna escopos
       return scopes;
+    } )(),
+    // Atribui valores aos escopos de comando
+    setScopes: function ( scopes ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( scopes.constructor == Object );
+        m.oAssert( Object.keys( scopes ).every( superScope => Object.keys( this.scopes ).includes( superScope ) ) );
+        m.oAssert( Object.keys( scopes.creature ?? {} ).every( subScope => Object.keys( this.scopes.creature ).includes( subScope ) ) );
+        m.oAssert( Object.keys( scopes.equipment ?? {} ).every( subScope => Object.keys( this.scopes.equipment ).includes( subScope ) ) );
+        m.oAssert( Object.keys( scopes.magic ?? {} ).every( subScope => Object.keys( this.scopes.magic ).includes( subScope ) ) );
 
-      // Funções
-
-      /// Trata propriedades dos escopos
-      function adjustProperties( targetObject, propertiesArray ) {
-        // Itera por propriedades
-        for( let property of propertiesArray ) {
-          // Captura propriedades da propriedade alvo, se existentes
-          let subProperties = Object.keys( targetObject[ property ] );
-
-          // Itera por propriedades da propriedade alvo
-          if( subProperties.length ) adjustProperties( targetObject[ property ], subProperties )
-
-          // Atribui à propriedade alvo as propriedades definidoras do escopo
-          else targetObject[ property ] = {
-            min: 0, max: Infinity
-          }
+        // Para caso haja escopos de criaturas
+        if( scopes.creature ) {
+          m.oAssert(
+            Object.keys( scopes.creature.race ?? {} ).every( value => Object.keys( this.scopes.creature.race ).includes( value ) )
+          );
+          m.oAssert(
+            Object.keys( scopes.creature.roleType ?? {} ).every( value => Object.keys( this.scopes.creature.roleType ).includes( value ) )
+          );
+          m.oAssert(
+            Object.keys( scopes.creature.experienceLevel ?? {} ).every( value => Object.keys( this.scopes.creature.experienceLevel ).includes( value ) )
+          );
         }
       }
-    } )(),
-    // Atribui valores ao escopo alvo
-    setScope: function ( scopeString, properties ) {
-      // Identificadores
-      var scope = scopeString.split( '.' ).reduce( ( accumulator, current ) => accumulator[ current ], this.scopes );
 
-      // Atribuição de propriedades ao escopo alvo
-      for( let property in properties )
-        typeof scope[ property ] == 'object' ? Object.assign( scope[ property ], properties[ property ] ) : scope[ property ] = properties[ property ];
+      // Itera por escopos passados
+      for( let superScope in scopes ) {
+        // Atribuição de propriedades de superescopos
+        if( scopes[ superScope ].total ) Object.assign( this.scopes[ superScope ].total, scopes[ superScope ].total );
 
-      // Retorna escopo alvo
-      return scope;
+        // Itera por subescopos
+        for( let subScope in scopes[ superScope ] ) {
+          // Filtra quantidade total de cartas e junções
+          if( [ 'total', 'joins' ].includes( subScope ) ) continue;
+
+          // Atribuição de propriedades de subescopos
+          Object.keys( scopes[ superScope ][ subScope ] ).forEach(
+            key => Object.assign( this.scopes[ superScope ][ subScope ][ key ], scopes[ superScope ][ subScope ][ key ] )
+          );
+        }
+      }
     }
   }
 };

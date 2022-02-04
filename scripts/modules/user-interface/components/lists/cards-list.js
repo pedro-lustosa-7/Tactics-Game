@@ -32,10 +32,10 @@ export const CardsList = function ( config = {} ) {
   buildCards: {
     // Identificadores
     let scopes = commander?.content.stats.command.scopes,
-        scopeRaces = scopes?.creature.max ?
-          Object.keys( scopes.race ).filter( race => scopes.race[ race ].max ) : [],
-        scopeExperienceLevels = scopes?.creature.max ?
-          Object.keys( scopes.experience.level ).filter( level => scopes.experience.level[ level ].max ).map( level => Number( level ) ) : [];
+        scopeRaces = scopes?.creature.total.max ?
+          Object.keys( scopes.creature.race ).filter( race => scopes.creature.race[ race ].max ) : [],
+        scopeExperienceLevels = scopes?.creature.total.max ?
+          Object.keys( scopes.creature.experienceLevel ).filter( level => scopes.creature.experienceLevel[ level ].max ).map( level => Number( level ) ) : [];
 
     // Identificação do tipo de lista
     switch( type ) {
@@ -46,7 +46,7 @@ export const CardsList = function ( config = {} ) {
       }
       case 'creature': {
         // Apenas adiciona cartas de criaturas caso escopo as abarque
-        if( !scopes.creature.max ) break;
+        if( !scopes.creature.total.max ) break;
 
         // Itera por construtores de criaturas
         for( let cardConstructor of m.data.cards.creatures ) {
@@ -64,7 +64,7 @@ export const CardsList = function ( config = {} ) {
           if( !scopeRaces.includes( cardRace ) ) continue;
 
           // Filtra cargos fora do escopo
-          if( !scopes.role.type[ cardRoleType ].max ) continue;
+          if( !scopes.creature.roleType[ cardRoleType ].max ) continue;
 
           // Adiciona à lista cartas de criaturas, por nível de experiência
           for( let level of scopeExperienceLevels ) this.cards.push( new cardConstructor( { level: level } ) );
@@ -73,7 +73,7 @@ export const CardsList = function ( config = {} ) {
       }
       case 'equipment': {
         // Apenas adiciona cartas de equipamentos caso escopo os abarque
-        if( !scopes.equipment.max ) break;
+        if( !scopes.equipment.total.max ) break;
 
         // Identificadores
         let [ scopeSizes, commanderSize ] = [ [], commander.content.typeset.size ],
@@ -146,7 +146,7 @@ export const CardsList = function ( config = {} ) {
       }
       case 'magic': {
         // Apenas adiciona cartas de magias caso escopo as abarque
-        if( !scopes.magic.max ) break;
+        if( !scopes.magic.total.max ) break;
 
         // Identificadores
         let [ scopePaths, commanderPaths ] = [ [], commander.content.stats.channeling?.paths ?? {} ],

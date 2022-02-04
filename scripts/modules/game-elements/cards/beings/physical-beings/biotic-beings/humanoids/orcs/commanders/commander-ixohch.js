@@ -22,34 +22,32 @@ export const CommanderIxohch = function ( config = {} ) {
         { paths } = channeling;
 
     // De comandante
-
-    /// Criaturas
-    command.setScope( 'creature', {
-      min: 9, max: 12
-    } );
-
-    /// Equipamentos
-    command.setScope( 'equipment', {
-      max: 5
-    } );
-
-    /// Raças
-    command.setScope( 'race', {
-      orc: { min: 4 },
-      goblin: { min: 2, max: 4 },
-      ogre: { min: 1, max: 3 },
-      human: { max: 0 },
-      elf: { max: 0 },
-      dwarf: { max: 0 },
-      halfing: { max: 0 },
-      gnome: { max: 0 }
-    } );
-
-    /// Tipos de atuação
-    command.setScope( 'role.type', {
-      melee: { min: 5, max: 8 },
-      ranged: { max: 4 },
-      magical: { min: 2, max: 4 }
+    command.setScopes( {
+      creature: {
+        race: {
+          orc: { min: 4 },
+          goblin: { min: 2, max: 4 },
+          ogre: { min: 1, max: 3 },
+          human: { max: 0 },
+          elf: { max: 0 },
+          dwarf: { max: 0 },
+          halfing: { max: 0 },
+          gnome: { max: 0 }
+        },
+        roleType: {
+          melee: { min: 5, max: 8 },
+          ranged: { max: 4 },
+          magical: { min: 2, max: 4 }
+        },
+        total: {
+          min: 9, max: 12
+        }
+      },
+      equipment: {
+        total: {
+          max: 5
+        }
+      }
     } );
 
     // De lutador

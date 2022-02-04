@@ -20,29 +20,27 @@ export const CommanderTheMagnate = function ( config = {} ) {
     let command = this.content.stats.command;
 
     // De comandante
-
-    /// Criaturas
-    command.setScope( 'creature', {
-      min: 6, max: 12
-    } );
-
-    /// Raças
-    command.setScope( 'race', {
-      dwarf: { max: 5 },
-      human: { max: 4 },
-      halfing: { max: 2 },
-      gnome: { max: 2 },
-      goblin: { max: 2 },
-      ogre: { max: 1 },
-      orc: { max: 0 },
-      elf: { max: 0 }
-    } );
-
-    /// Tipos de atuação
-    command.setScope( 'role.type', {
-      melee: { min: 2, max: 6 },
-      ranged: { max: 4 },
-      magical: { max: 4 }
+    command.setScopes( {
+      creature: {
+        race: {
+          dwarf: { max: 5 },
+          human: { max: 4 },
+          halfing: { max: 2 },
+          gnome: { max: 2 },
+          goblin: { max: 2 },
+          ogre: { max: 1 },
+          orc: { max: 0 },
+          elf: { max: 0 }
+        },
+        roleType: {
+          melee: { min: 2, max: 6 },
+          ranged: { max: 4 },
+          magical: { max: 4 }
+        },
+        total: {
+          min: 6, max: 12
+        }
+      }
     } );
   }
 };

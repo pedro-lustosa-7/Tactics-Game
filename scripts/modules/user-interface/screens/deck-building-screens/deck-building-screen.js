@@ -1090,7 +1090,7 @@ Object.defineProperties( DeckBuildingScreen, {
 
           // Alterna visibilidade entre lista de comandantes e outra
           card.addListener( 'dblclick', this.changeSection.bind(
-            this, [ 'creature', 'equipment', 'magic' ].find( type => card.content.stats.command.scopes[ type ].max ) + 's'
+            this, [ 'creature', 'equipment', 'magic' ].find( type => card.content.stats.command.scopes[ type ].total.max ) + 's'
           ) );
 
           // Adiciona carta alvo ao baralho ativo
@@ -1113,7 +1113,7 @@ Object.defineProperties( DeckBuildingScreen, {
         DeckBuildingScreen.buildCardLists.call( this, deckCards.commander );
 
         // Alterna visibilidade entre lista de comandantes e outra
-        this.changeSection( [ 'creature', 'equipment', 'magic' ].find( type => deckCards.commander.content.stats.command.scopes[ type ].max ) + 's' );
+        this.changeSection( [ 'creature', 'equipment', 'magic' ].find( type => deckCards.commander.content.stats.command.scopes[ type ].total.max ) + 's' );
 
         // Na moldura central, monta conteúdo sobre seção dos baralhos
         DeckBuildingScreen.buildDecksContent.call( this );
@@ -1232,22 +1232,36 @@ Object.defineProperties( DeckBuildingScreen, {
     value: function ( sectionType ) {
       // Identificadores
       var [ filtersBody, listCards ] = [ this.cardFilters.bars[ sectionType ].sections.body, this.cardLists.sections[ sectionType ].cards ],
-          propertyPathStart = sectionType == 'command' ? [ 'content', 'stats', 'command', 'scopes' ] : [ 'content', 'typeset' ],
-          getTargetCards = sectionType == 'command' ?
-            ( path, name ) => listCards.filter( card =>
-              card.content.stats.command.scopes.creature.max && path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card )[ name ].max
-            ) :
-            ( path, name ) => listCards.filter(
-              card => path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card ) == name
-            );
+          propertyPathStart = sectionType == 'command' ? [ 'content', 'stats', 'command', 'scopes', 'creature' ] : [ 'content', 'typeset' ];
 
       // Itera por seções no corpo da barra de filtros alvo
       for( let section in filtersBody.sections ) {
         // Identificadores
         let filtersSection = filtersBody.sections[ section ],
-            propertyPath = propertyPathStart.concat( section.search( /[A-Z]/ ) == -1 ?
-              Array.of( section ) : section.replace( /[A-Z].*/g, '.' ).concat( section.slice( section.search( /[A-Z]/ ) ).toLowerCase() ).split( '.' )
-            );
+            propertyPath, getTargetCards;
+
+        // Para caso tipo de seção seja a de comando
+        if( sectionType == 'command' ) {
+          // Define caminho para a propriedade relativa à seção de filtros alvo
+          propertyPath = propertyPathStart.concat( Array.of( section ) );
+
+          // Define função a identificar cartas afetadas por filtros da seção alvo
+          getTargetCards = ( path, name ) => listCards.filter( card =>
+            card.content.stats.command.scopes.creature.total.max &&
+            path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card )[ name ].max
+          );
+        }
+        else {
+          // Define caminho para a propriedade relativa à seção do filtro alvo
+          propertyPath = propertyPathStart.concat( section.search( /[A-Z]/ ) == -1 ?
+            Array.of( section ) : section.replace( /[A-Z].*/g, '.' ).concat( section.slice( section.search( /[A-Z]/ ) ).toLowerCase() ).split( '.' )
+          );
+
+          // Define função a identificar cartas afetadas por filtros da seção alvo
+          getTargetCards = ( path, name ) => listCards.filter(
+            card => path.reduce( ( accumulator, current ) => accumulator = accumulator[ current ], card ) == name
+          );
+        }
 
         // Itera por filtros da seção de filtros
         for( let filter of filtersSection.filtersArray ) {

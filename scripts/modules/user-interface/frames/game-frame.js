@@ -1477,7 +1477,7 @@ defineProperties: {
         commandSections.primitiveType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.displayTexts.getMisc( 'primitiveType' ) + ':',
           components: { creature: null, equipment: null, magic: null },
-          componentsFilter: ( name ) => scopes[ name ].max > 0,
+          componentsFilter: ( name ) => scopes[ name ].total.max > 0,
           iconsKey: 'primitiveTypes',
           textsCallback: commander.deck ? ( name ) => commander.deck.cards[ name + 's' ].length.toString() : () => '0'
         } ) );
@@ -1489,9 +1489,9 @@ defineProperties: {
               text = commandSections.primitiveType.texts[i];
 
           // Ajuste de cor do texto
-          if( text.text < scopes[ name ].min || text.text > scopes[ name ].max ) text.tint = m.data.colors.red
+          if( text.text < scopes[ name ].total.min || text.text > scopes[ name ].total.max ) text.tint = m.data.colors.red
 
-          else if( text.text == scopes[ name ].max ) text.tint = m.data.colors.green;
+          else if( text.text == scopes[ name ].total.max ) text.tint = m.data.colors.green;
 
           // Textos suspensos
 
@@ -1499,14 +1499,14 @@ defineProperties: {
           icon.hoverText = m.displayTexts.getPrimitiveType( name, { plural: true } );
 
           /// Do texto alvo
-          text.hoverText = getTextsHoverText( scopes[ name ] );
+          text.hoverText = getTextsHoverText( scopes[ name ].total );
         }
 
         // Seção da raça
         commandSections.race = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.displayTexts.getTypeset( 'race' ) + ':',
-          components: scopes.race,
-          componentsFilter: ( name ) => scopes.race[ name ].max > 0,
+          components: scopes.creature.race,
+          componentsFilter: ( name ) => scopes.creature.race[ name ].max > 0,
           iconsKey: 'races',
           textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.race == name ).length.toString()
         } ) );
@@ -1518,9 +1518,9 @@ defineProperties: {
               text = commandSections.race.texts[i];
 
           // Ajuste de cor do texto
-          if( text.text < scopes.race[ name ].min || text.text > scopes.race[ name ].max ) text.tint = m.data.colors.red
+          if( text.text < scopes.creature.race[ name ].min || text.text > scopes.creature.race[ name ].max ) text.tint = m.data.colors.red
 
-          else if( text.text == scopes.race[ name ].max ) text.tint = m.data.colors.green;
+          else if( text.text == scopes.creature.race[ name ].max ) text.tint = m.data.colors.green;
 
           // Textos suspensos
 
@@ -1528,14 +1528,14 @@ defineProperties: {
           icon.hoverText = m.displayTexts.getRace( name, { plural: true } );
 
           /// Do texto alvo
-          text.hoverText = getTextsHoverText( scopes.race[ name ] );
+          text.hoverText = getTextsHoverText( scopes.creature.race[ name ] );
         }
 
         // Seção do tipo de atuação
         commandSections.roleType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.displayTexts.getTypeset( 'roleType' ) + ':',
-          components: scopes.role.type,
-          componentsFilter: ( name ) => scopes.role.type[ name ].max > 0,
+          components: scopes.creature.roleType,
+          componentsFilter: ( name ) => scopes.creature.roleType[ name ].max > 0,
           iconsKey: 'roleTypes',
           textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.role.type == name ).length.toString()
         } ) );
@@ -1547,9 +1547,9 @@ defineProperties: {
               text = commandSections.roleType.texts[i];
 
           // Ajuste de cor do texto
-          if( text.text < scopes.role.type[ name ].min || text.text > scopes.role.type[ name ].max ) text.tint = m.data.colors.red
+          if( text.text < scopes.creature.roleType[ name ].min || text.text > scopes.creature.roleType[ name ].max ) text.tint = m.data.colors.red
 
-          else if( text.text == scopes.role.type[ name ].max ) text.tint = m.data.colors.green;
+          else if( text.text == scopes.creature.roleType[ name ].max ) text.tint = m.data.colors.green;
 
           // Textos suspensos
 
@@ -1557,14 +1557,14 @@ defineProperties: {
           icon.hoverText = m.displayTexts.getRoleType( name, { person: true, plural: true } );
 
           /// Do texto alvo
-          text.hoverText = getTextsHoverText( scopes.role.type[ name ] );
+          text.hoverText = getTextsHoverText( scopes.creature.roleType[ name ] );
         }
 
         // Seção do nível de experiência
         commandSections.experienceLevel = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.displayTexts.getTypeset( 'experienceLevel' ) + ':',
-          components: scopes.experience.level,
-          componentsFilter: ( name ) => scopes.experience.level[ name ].max > 0,
+          components: scopes.creature.experienceLevel,
+          componentsFilter: ( name ) => scopes.creature.experienceLevel[ name ].max > 0,
           iconsKey: 'experienceLevels',
           textsCallback: ( name ) => creatures.filter( creature => creature.content.typeset.experience.level == name ).length.toString()
         } ) );
@@ -1576,9 +1576,9 @@ defineProperties: {
               text = commandSections.experienceLevel.texts[i];
 
           // Ajuste de cor do texto
-          if( text.text < scopes.experience.level[ name ].min || text.text > scopes.experience.level[ name ].max ) text.tint = m.data.colors.red
+          if( text.text < scopes.creature.experienceLevel[ name ].min || text.text > scopes.creature.experienceLevel[ name ].max ) text.tint = m.data.colors.red
 
-          else if( text.text == scopes.experience.level[ name ].max ) text.tint = m.data.colors.green;
+          else if( text.text == scopes.creature.experienceLevel[ name ].max ) text.tint = m.data.colors.green;
 
           // Textos suspensos
 
@@ -1586,7 +1586,7 @@ defineProperties: {
           icon.hoverText = m.displayTexts.getExperienceLevel( name );
 
           /// Do texto alvo
-          text.hoverText = getTextsHoverText( scopes.experience.level[ name ] );
+          text.hoverText = getTextsHoverText( scopes.creature.experienceLevel[ name ] );
         }
 
         // Retorna texto suspenso de texto do escopo passado
