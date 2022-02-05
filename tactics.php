@@ -48,8 +48,12 @@
           # Data atual
           $current_date = date( 'd/m/Y H:i:s' );
 
+          # Coleta de dados do navegador do usuário
+          extract( get_browser( null, true ), EXTR_SKIP );
+
           # Texto a inserir no arquivo
-          $log_text = "Usuário: $user_name\n  IP: $user_ip ( Proxy: $proxy_ip )\n  Data: $current_date\n\n";
+          $log_text =
+            "Usuário: $user_name\n  IP: $user_ip ( Proxy: $proxy_ip )\n  Dispositivo: $platform – $device_type – $browser $version\n  Data: $current_date\n\n";
 
           # Inseri texto no arquivo
           file_put_contents( $log_file, $log_text, FILE_APPEND );
