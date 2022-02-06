@@ -104,29 +104,34 @@ export const CardsList = function ( config = {} ) {
         // Itera por construtores de equipamentos
         for( let cardConstructor of m.data.cards.equipments ) {
           // Identificadores
-          let sampleCard = new cardConstructor();
+          let sampleCard = new cardConstructor(),
+              { equipage: cardEquipage, size: cardSize, grade: cardGrade } = sampleCard.content.typeset;
+
+          // Filtra categorias fora do escopo, se não advirem de armas mundanas
+          if( ( cardEquipage != 'weapon' || [ 'artifact', 'relic' ].includes( cardGrade ) ) && !scopes.equipment.grade[ cardGrade ].max ) continue;
 
           // Para equipamentos sem tamanho
-          if( !sampleCard.content.typeset.size ) {
+          if( !cardSize ) {
             // Adiciona carta à lista
             this.cards.push( sampleCard );
           }
           // Para equipamentos com tamanho
           else {
             // Para relíquias
-            if( sampleCard.content.typeset.grade == 'relic' ) {
+            if( cardGrade == 'relic' ) {
               // Caso tamanhos suportados pelo escopo incluam o da relíquia, adiciona carta à lista
-              if( scopeSizes.includes( sampleCard.content.typeset.size ) ) this.cards.push( sampleCard );
+              if( scopeSizes.includes( cardSize ) ) this.cards.push( sampleCard );
             }
             // Para armas mundanas
-            else if( sampleCard.content.typeset.equipage == 'weapon' && [ 'ordinary', 'masterpiece' ].includes( sampleCard.content.typeset.grade ) ) {
+            else if( cardEquipage == 'weapon' && [ 'ordinary', 'masterpiece' ].includes( cardGrade ) ) {
               // Itera por tamanhos do escopo
               for( let size of scopeSizes ) {
                 // Filtra armas largas não existentes
                 if( size == 'large' && [ 'sword', 'bow', 'crossbow' ].includes( sampleCard.content.typeset.role.name ) ) continue;
 
-                // Itera por categorias mundanas, e adiciona à lista as variações da carta
-                for( let grade of [ 'ordinary', 'masterpiece' ] ) this.cards.push( new cardConstructor( { size: size, grade: grade } ) );
+                // Itera por categorias mundanas, e adiciona à lista as categorias da carta abarcadas pelo escopo
+                for( let grade of [ 'ordinary', 'masterpiece' ] )
+                  if( scopes.equipment.grade[ grade ].max ) this.cards.push( new cardConstructor( { size: size, grade: grade } ) );
               }
             }
             // Para os demais equipamentos

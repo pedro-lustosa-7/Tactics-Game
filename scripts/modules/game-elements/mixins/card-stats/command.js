@@ -39,12 +39,18 @@ export const command = function () {
             2: {},
             3: {},
             4: {}
-          },
-          // Junções
-          joins: []
+          }
         },
         // Escopo de equipamentos
-        equipment: {},
+        equipment: {
+          // Escopo de categorias
+          grade: {
+            ordinary: {},
+            masterpiece: {},
+            artifact: {},
+            relic: {}
+          }
+        },
         // Escopo de magias
         magic: {}
       },
@@ -56,9 +62,6 @@ export const command = function () {
       for( let superScope in scopes ) {
         // Itera por subescopos
         for( let subScope in scopes[ superScope ] ) {
-          // Filtra junções
-          if( subScope == 'joins' ) continue;
-
           // Atribui a propriedades de subescopos quantidade padrão de cartas
           Object.keys( scopes[ superScope ][ subScope ] ).forEach( key => scopes[ superScope ][ subScope ][ key ] = defaultAmount );
         }
@@ -92,6 +95,13 @@ export const command = function () {
             Object.keys( scopes.creature.experienceLevel ?? {} ).every( value => Object.keys( this.scopes.creature.experienceLevel ).includes( value ) )
           );
         }
+
+        // Para caso haja escopos de equipamentos
+        if( scopes.equipment ) {
+          m.oAssert(
+            Object.keys( scopes.equipment.grade ?? {} ).every( value => Object.keys( this.scopes.equipment.grade ).includes( value ) )
+          );
+        }
       }
 
       // Itera por escopos passados
@@ -101,8 +111,8 @@ export const command = function () {
 
         // Itera por subescopos
         for( let subScope in scopes[ superScope ] ) {
-          // Filtra quantidade total de cartas e junções
-          if( [ 'total', 'joins' ].includes( subScope ) ) continue;
+          // Filtra quantidade total de cartas
+          if( subScope == 'total' ) continue;
 
           // Atribuição de propriedades de subescopos
           Object.keys( scopes[ superScope ][ subScope ] ).forEach(

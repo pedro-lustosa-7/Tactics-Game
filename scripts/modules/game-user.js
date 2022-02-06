@@ -117,7 +117,7 @@ export const GameUser = function ( config = {} ) {
         new m.MagicTheFeast(),
         new m.MagicTheSeeker(),
         new m.WeaponSmasherMaul(),
-        new m.WeaponRadiance(),
+        new m.MagicTelepathy(),
         new m.MagicSubmission(),
         new m.MagicEarthDen(),
         new m.MagicAuspiciousWinds(),

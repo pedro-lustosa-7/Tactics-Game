@@ -40,6 +40,14 @@ export const CommanderTheMagnate = function ( config = {} ) {
         total: {
           min: 6, max: 12
         }
+      },
+      equipment: {
+        grade: {
+          relic: { max: 2 }
+        },
+        total: {
+          min: 8
+        }
       }
     } );
   }

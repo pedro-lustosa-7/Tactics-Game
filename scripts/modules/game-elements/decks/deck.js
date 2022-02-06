@@ -322,7 +322,7 @@ defineProperties: {
           { shortCircuit = false } = config,
           validation = {
             isValid: false, invalidData: {}, minDeckCards: undefined, maxDeckCards: undefined, maxCoinsSpent: undefined, maxSameCards: undefined,
-            maxRelicCards: undefined, minCommandCards: undefined, maxCommandCards: undefined
+            minCommandCards: undefined, maxCommandCards: undefined
           };
 
       // Validação
@@ -366,15 +366,6 @@ defineProperties: {
 
         // Para uma validação de curto-circuito, retorna objeto de validação se baralho estiver inválido
         if( shortCircuit && !validation.maxSameCards ) return validation;
-      }
-
-      // Validação de quantidade máxima de relíquias, se desejada
-      if( !config.skipMaxRelicCards ) {
-        // Valida quantidade máxima de relíquias
-        validation.maxRelicCards = validateMaxRelicCards.call( mainDeck );
-
-        // Para uma validação de curto-circuito, retorna objeto de validação se baralho estiver inválido
-        if( shortCircuit && !validation.maxRelicCards ) return validation;
       }
 
       // Validação de quantidade mínima e máxima de cartas comandadas, se desejada
@@ -499,19 +490,6 @@ defineProperties: {
         return !validation.invalidData.maxSameCards;
       }
 
-      /// Valida quantidade máxima de relíquias
-      function validateMaxRelicCards() {
-        // Identificadores
-        var cardsToValidate = cards.concat( sideDeck?.cards ?? [] ),
-            relicsAmount = cardsToValidate.filter( card => card.content.typeset.grade == 'relic' ).length;
-
-        // Caso quantidade de relíquias no conjunto de baralhos seja maior que a permitida, registra quantidade excedente no objeto de validação
-        if( relicsAmount > Deck.maxRelics ) Object.assign( validation.invalidData, { maxRelicCards: relicsAmount - Deck.maxRelics } );
-
-        // Indica se validação foi bem-sucedida ou não
-        return !validation.invalidData.maxRelicCards;
-      }
-
       /// Valida comando de comandantes
       function validateCommand() {
         // Identificadores
@@ -535,56 +513,60 @@ defineProperties: {
         }
 
         // Validação dos escopos de criaturas
-        for( let scope of [ [ 'race' ], [ 'role', 'type' ], [ 'experience', 'level' ] ] ) validateCreatureScopes( scope );
+        for( let scope of [ [ 'race' ], [ 'role', 'type' ], [ 'experience', 'level' ] ] ) validateScopes( scope, 'creature' );
+
+        // Validação dos escopos de equipamentos
+        validateScopes( [ 'grade' ], 'equipment' );
 
         // Retorna objeto de validação
         return invalidData;
 
-        // Valida escopos de criaturas
-        function validateCreatureScopes( keys ) {
+        // Valida escopos
+        function validateScopes( keys, superScope ) {
           // Identificadores
           var linkedKeys = keys.reduce( ( accumulator, current ) => accumulator += current[0].toUpperCase() + current.slice( 1 ) ),
-              targetScope = commandScopes.creature[ linkedKeys ],
-              creatureValues = creatures.map(
-                creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
+              targetScope = commandScopes[ superScope ][ linkedKeys ],
+              scopeCards = cards[ superScope + 's' ],
+              cardValues = scopeCards.map(
+                card => keys.reduce( ( accumulator, current ) => accumulator[ current ], card.content.typeset )
               ),
-              sideDeckCreatureValues = sideDeck?.cards.creatures.map(
-                creature => keys.reduce( ( accumulator, current ) => accumulator[ current ], creature.content.typeset )
+              sideDeckCardValues = sideDeck?.cards[ superScope + 's' ].map(
+                card => keys.reduce( ( accumulator, current ) => accumulator[ current ], card.content.typeset )
               );
 
           // Itera por chaves do escopo alvo
           for( let value in targetScope ) {
             // Identificadores
             let scopeAmount = targetScope[ value ],
-                creaturesFromValue = creatureValues.filter( creatureValue => creatureValue == value ),
-                sideDeckCreaturesFromValue = sideDeckCreatureValues?.filter( creatureValue => creatureValue == value );
+                cardsFromValue = cardValues.filter( cardValue => cardValue == value ),
+                sideDeckCardsFromValue = sideDeckCardValues?.filter( cardValue => cardValue == value );
 
             // Validação da quantidade mínima do valor alvo no baralho
-            if( creaturesFromValue.length < scopeAmount.min ) {
+            if( cardsFromValue.length < scopeAmount.min ) {
               // Inicia objeto de invalidação alvo, se aplicável
               invalidData.minCommandCards[ linkedKeys ] ??= {};
 
               // Salva no objeto de invalidação diferença entre a quantidade mínima do valor alvo e a no baralho
-              invalidData.minCommandCards[ linkedKeys ][ value ] = scopeAmount.min - creaturesFromValue.length;
+              invalidData.minCommandCards[ linkedKeys ][ value ] = scopeAmount.min - cardsFromValue.length;
             }
 
             // Validação da quantidade máxima do valor alvo no baralho
-            if( creaturesFromValue.length > scopeAmount.max ) {
+            if( cardsFromValue.length > scopeAmount.max ) {
               // Inicia objeto de invalidação alvo, se aplicável
               invalidData.maxCommandCards[ linkedKeys ] ??= {};
 
               // Salva no objeto de invalidação diferença entre a quantidade máxima do valor alvo e a no baralho
-              invalidData.maxCommandCards[ linkedKeys ][ value ] = creaturesFromValue.length - scopeAmount.max;
+              invalidData.maxCommandCards[ linkedKeys ][ value ] = cardsFromValue.length - scopeAmount.max;
             }
 
             // Se aplicável, validação de valores permitidos no baralho coadjuvante
-            if( scopeAmount.max == 0 && sideDeckCreaturesFromValue?.length ) {
+            if( scopeAmount.max == 0 && sideDeckCardsFromValue?.length ) {
               // Inicia objeto de invalidação alvo, se aplicável
               invalidData.maxCommandCards[ linkedKeys ] ??= {};
 
               // Salva no objeto de invalidação diferença entre a quantidade máxima do valor alvo e a no conjunto de baralhos
               invalidData.maxCommandCards[ linkedKeys ][ value ] =
-                ( invalidData.maxCommandCards[ linkedKeys ][ value ] ?? 0 ) + sideDeckCreaturesFromValue.length
+                ( invalidData.maxCommandCards[ linkedKeys ][ value ] ?? 0 ) + sideDeckCardsFromValue.length
             }
           }
         }

@@ -1470,7 +1470,7 @@ defineProperties: {
       function buildCommandSections( commander ) {
         // Identificadores
         var scopes = commander.content.stats.command.scopes,
-            creatures = commander.deck?.cards.creatures ?? [],
+            [ creatures, equipments ] = [ commander.deck?.cards.creatures ?? [], commander.deck?.cards.equipments ?? [] ],
             commandSections = displayCard.info.cardCommand.sections;
 
         // Seção dos tipos primitivos
@@ -1587,6 +1587,35 @@ defineProperties: {
 
           /// Do texto alvo
           text.hoverText = getTextsHoverText( scopes.creature.experienceLevel[ name ] );
+        }
+
+        // Seção da categoria de equipamentos
+        commandSections.grade = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+          caption: m.displayTexts.getTypeset( 'grade' ) + ':',
+          components: scopes.equipment.grade,
+          componentsFilter: ( name ) => scopes.equipment.grade[ name ].max > 0,
+          iconsKey: 'equipmentsGrade',
+          textsCallback: ( name ) => equipments.filter( equipment => equipment.content.typeset.grade == name ).length.toString()
+        } ) );
+
+        /// Definição dos textos suspensos
+        for( let i = 0; i < commandSections.grade.names.length; i++ ) {
+          let name = commandSections.grade.names[i],
+              icon = commandSections.grade.icons[i],
+              text = commandSections.grade.texts[i];
+
+          // Ajuste de cor do texto
+          if( text.text < scopes.equipment.grade[ name ].min || text.text > scopes.equipment.grade[ name ].max ) text.tint = m.data.colors.red
+
+          else if( text.text == scopes.equipment.grade[ name ].max ) text.tint = m.data.colors.green;
+
+          // Textos suspensos
+
+          /// Do ícone alvo
+          icon.hoverText = m.displayTexts.getEquipmentGrade( name );
+
+          /// Do texto alvo
+          text.hoverText = getTextsHoverText( scopes.equipment.grade[ name ] );
         }
 
         // Retorna texto suspenso de texto do escopo passado
@@ -2755,20 +2784,6 @@ defineProperties: {
             ) );
           }
 
-          // Para invalidação na quantidade máxima de relíquias
-          if( !validation.maxRelicCards ) {
-            // Identificadores
-            let validationText = 'Há ',
-                amount = invalidData.maxRelicCards;
-
-            // Ajusta texto de validação
-            validationText +=
-              amount + ( amount == 1 ? ' relíquia excedente' : ' relíquias excedentes' ) + ' no conjunto de baralhos.';
-
-            // Geração do texto de validação
-            bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
-          }
-
           // Para invalidação na quantidade [mínima/máxima] de cartas comandadas
           for( let validationType of [ 'minCommandCards', 'maxCommandCards' ] ) {
             // Filtra tipos de validação válidos
@@ -2776,8 +2791,10 @@ defineProperties: {
 
             // Identificadores
             let validationText = validationType == 'minCommandCards' ? 'Falta incluir no baralho principal ao menos: ' : 'Falta remover: ',
-                { race = {}, roleType = {}, experienceLevel = {} } = invalidData[ validationType ],
-                [ raceEntries, roleEntries, experienceEntries ] = [ Object.entries( race ), Object.entries( roleType ), Object.entries( experienceLevel ) ];
+                { race = {}, roleType = {}, experienceLevel = {}, grade = {} } = invalidData[ validationType ],
+                [ raceEntries, roleEntries, experienceEntries, gradeEntries ] = [
+                  Object.entries( race ), Object.entries( roleType ), Object.entries( experienceLevel ), Object.entries( grade )
+                ];
 
             // Itera por tipos primitivos inválidos
             for( let primitiveType of [ 'creature', 'equipment', 'magic' ] ) {
@@ -2816,6 +2833,15 @@ defineProperties: {
 
               // Ajusta texto de validação
               validationText += `${ amount } ${ amount == 1 ? 'carta' : 'cartas' } de ${ m.displayTexts.getExperienceLevel( target ).toLowerCase() }; `;
+            }
+
+            // Itera por entradas de categorias inválidas
+            for( let entry of gradeEntries ) {
+              // Identificadores
+              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ m.displayTexts.getEquipmentGrade( target, { plural: amount != 1 } ).toLowerCase() }; `;
             }
 
             // Remoção da pontuação final

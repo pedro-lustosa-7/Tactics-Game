@@ -49,8 +49,11 @@ export const CommanderDofro = function ( config = {} ) {
         }
       },
       equipment: {
+        grade: {
+          relic: { min: 1, max: 1 }
+        },
         total: {
-          min: 1
+          min: 4
         }
       }
     } );
@@ -127,9 +130,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Na montagem de teu baralho principal, deves obrigatória e gratuitamente incluir uma relíquia, alcunhada de "preciosa".\n\n' +
-      'Ao fim de arranjos, deves permutar a preciosa com uma carta do oponente que não [seu comandante/uma relíquia].\n\n' +
-      'Em batalhas, derrotas o oponente assim que a preciosa não estiver ativa.';
+      'Ao fim de arranjos, deves permutar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de valor igual ou menor que o da relíquia. ' +
+      'Caso, então, o tamanho dessa relíquia não seja igual ao de nenhum ente de seu novo baralho, ele é alterado para o de seu comandante.\n\n' +
+      'Em batalhas, derrotas o oponente assim que a relíquia permutada não estiver ativa.';
   }
 
   // Ordem inicial das variações desta carta na grade

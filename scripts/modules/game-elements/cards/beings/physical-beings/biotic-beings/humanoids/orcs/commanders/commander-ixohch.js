@@ -44,8 +44,12 @@ export const CommanderIxohch = function ( config = {} ) {
         }
       },
       equipment: {
+        grade: {
+          artifact: { max: 2 },
+          relic: { max: 0 }
+        },
         total: {
-          max: 5
+          max: 6
         }
       }
     } );
