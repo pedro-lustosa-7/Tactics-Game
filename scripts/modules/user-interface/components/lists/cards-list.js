@@ -66,8 +66,17 @@ export const CardsList = function ( config = {} ) {
           // Filtra cargos fora do escopo
           if( !scopes.creature.roleType[ cardRoleType ].max ) continue;
 
-          // Adiciona à lista cartas de criaturas, por nível de experiência
-          for( let level of scopeExperienceLevels ) this.cards.push( new cardConstructor( { level: level } ) );
+          // Itera por níveis de experiência abarcados pelo escopo
+          for( let level of scopeExperienceLevels ) {
+            // Identificadores
+            let currentCard = new cardConstructor( { level: level } );
+
+            // Filtra cartas que não atendem restrições especiais, se existentes
+            if( scopes.creature.total.constraint && !scopes.creature.total.constraint.check( currentCard ) ) continue;
+
+            // Adiciona carta à lista
+            this.cards.push( currentCard );
+          }
         }
         break;
       }
@@ -112,6 +121,9 @@ export const CardsList = function ( config = {} ) {
 
           // Para equipamentos sem tamanho
           if( !cardSize ) {
+            // Filtra cartas que não atendem restrições especiais, se existentes
+            if( scopes.equipment.total.constraint && !scopes.equipment.total.constraint.check( sampleCard ) ) continue;
+
             // Adiciona carta à lista
             this.cards.push( sampleCard );
           }
@@ -119,8 +131,14 @@ export const CardsList = function ( config = {} ) {
           else {
             // Para relíquias
             if( cardGrade == 'relic' ) {
-              // Caso tamanhos suportados pelo escopo incluam o da relíquia, adiciona carta à lista
-              if( scopeSizes.includes( cardSize ) ) this.cards.push( sampleCard );
+              // Filtra tamanhos não abarcados pelo escopo
+              if( !scopeSizes.includes( cardSize ) ) continue;
+
+              // Filtra cartas que não atendem restrições especiais, se existentes
+              if( scopes.equipment.total.constraint && !scopes.equipment.total.constraint.check( sampleCard ) ) continue;
+
+              // Adiciona carta à lista
+              this.cards.push( sampleCard );
             }
             // Para armas mundanas
             else if( cardEquipage == 'weapon' && [ 'ordinary', 'masterpiece' ].includes( cardGrade ) ) {
@@ -129,9 +147,20 @@ export const CardsList = function ( config = {} ) {
                 // Filtra armas largas não existentes
                 if( size == 'large' && [ 'sword', 'bow', 'crossbow' ].includes( sampleCard.content.typeset.role.name ) ) continue;
 
-                // Itera por categorias mundanas, e adiciona à lista as categorias da carta abarcadas pelo escopo
-                for( let grade of [ 'ordinary', 'masterpiece' ] )
-                  if( scopes.equipment.grade[ grade ].max ) this.cards.push( new cardConstructor( { size: size, grade: grade } ) );
+                // Itera por categorias mundanas
+                for( let grade of [ 'ordinary', 'masterpiece' ] ) {
+                  // Filtra categorias não abarcadas pelo escopo
+                  if( !scopes.equipment.grade[ grade ].max ) continue;
+
+                  // Gera carta com categoria e tamanho alvos
+                  let currentCard = new cardConstructor( { size: size, grade: grade } );
+
+                  // Filtra cartas que não atendem restrições especiais, se existentes
+                  if( scopes.equipment.total.constraint && !scopes.equipment.total.constraint.check( currentCard ) ) continue;
+
+                  // Adiciona carta à lista
+                  this.cards.push( currentCard );
+                }
               }
             }
             // Para os demais equipamentos
@@ -141,8 +170,14 @@ export const CardsList = function ( config = {} ) {
                 // Filtra armas largas não existentes
                 if( size == 'large' && [ 'sword', 'bow', 'crossbow' ].includes( sampleCard.content.typeset.role?.name ) ) continue;
 
-                // Adiciona à lista variações da carta
-                this.cards.push( new cardConstructor( { size: size } ) );
+                // Gera carta com tamanho alvo
+                let currentCard = new cardConstructor( { size: size } );
+
+                // Filtra cartas que não atendem restrições especiais, se existentes
+                if( scopes.equipment.total.constraint && !scopes.equipment.total.constraint.check( currentCard ) ) continue;
+
+                // Adiciona carta à lista
+                this.cards.push( currentCard );
               }
             }
           }
@@ -197,7 +232,10 @@ export const CardsList = function ( config = {} ) {
           // Filtra magias cuja senda esteja fora do escopo
           if( !scopePaths.includes( sampleCard.content.typeset.path ) ) continue;
 
-          // Adiciona à lista carta de magia alvo
+          // Filtra cartas que não atendem restrições especiais, se existentes
+          if( scopes.magic.total.constraint && !scopes.magic.total.constraint.check( sampleCard ) ) continue;
+
+          // Adiciona carta à lista
           this.cards.push( sampleCard );
         }
       }

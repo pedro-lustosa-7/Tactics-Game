@@ -1621,7 +1621,8 @@ defineProperties: {
         // Retorna texto suspenso de texto do escopo passado
         function getTextsHoverText( scope ) {
           return `Mínimo: ${ scope.min.toString() }\n` +
-                 `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }`;
+                 `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }` +
+                 ( scope.constraint ? '\n' + scope.constraint.description : '' );
         }
       }
 
@@ -2791,7 +2792,7 @@ defineProperties: {
 
             // Identificadores
             let validationText = validationType == 'minCommandCards' ? 'Falta incluir no baralho principal ao menos: ' : 'Falta remover: ',
-                { race = {}, roleType = {}, experienceLevel = {}, grade = {} } = invalidData[ validationType ],
+                { race = {}, roleType = {}, experienceLevel = {}, grade = {}, constraints = [] } = invalidData[ validationType ],
                 [ raceEntries, roleEntries, experienceEntries, gradeEntries ] = [
                   Object.entries( race ), Object.entries( roleType ), Object.entries( experienceLevel ), Object.entries( grade )
                 ];
@@ -2842,6 +2843,13 @@ defineProperties: {
 
               // Ajusta texto de validação
               validationText += `${ amount } ${ m.displayTexts.getEquipmentGrade( target, { plural: amount != 1 } ).toLowerCase() }; `;
+            }
+
+            // Itera por superescopos com restrições especiais inválidas
+            for( let superScope of constraints ) {
+              // Ajusta texto de validação
+              validationText +=
+                `cartas de ${ m.displayTexts.getPrimitiveType( superScope, { plural: true } ).toLowerCase() } fora de restrições especiais; `;
             }
 
             // Remoção da pontuação final

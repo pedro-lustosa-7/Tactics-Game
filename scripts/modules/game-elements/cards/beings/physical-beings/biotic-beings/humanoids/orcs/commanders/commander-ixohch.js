@@ -39,18 +39,14 @@ export const CommanderIxohch = function ( config = {} ) {
           ranged: { max: 4 },
           magical: { min: 2, max: 4 }
         },
-        total: {
-          min: 9, max: 12
-        }
+        total: { min: 9, max: 12 }
       },
       equipment: {
         grade: {
           artifact: { max: 2 },
           relic: { max: 0 }
         },
-        total: {
-          max: 6
-        }
+        total: { max: 6 }
       }
     } );
 

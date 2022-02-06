@@ -510,6 +510,20 @@ defineProperties: {
           /// Máxima
           if( primitiveType.length > commandScopes[ superScope ].total.max )
             invalidData.maxCommandCards[ superScope ] = primitiveType.length - commandScopes[ superScope ].total.max;
+
+          // Validação de restrições especiais
+
+          /// Filtra superescopos sem restrições especiais
+          if( !commandScopes[ superScope ].total.constraint ) continue;
+
+          /// Verifica se existem cartas no conjunto de baralhos que não atendem às restrições especiais
+          if( !commandScopes[ superScope ].total.constraint.check( ...( cards[ superScope + 's' ].concat( sideDeck?.cards[ superScope + 's' ] ?? [] ) ) ) ) {
+            // Inicia objeto de invalidação alvo, se aplicável
+            invalidData.maxCommandCards.constraints ??= [];
+
+            // Salva invalidação de uma restrição especial de superescopo alvo
+            invalidData.maxCommandCards.constraints.push( superScope );
+          }
         }
 
         // Validação dos escopos de criaturas
@@ -527,44 +541,45 @@ defineProperties: {
           var linkedKeys = keys.reduce( ( accumulator, current ) => accumulator += current[0].toUpperCase() + current.slice( 1 ) ),
               targetScope = commandScopes[ superScope ][ linkedKeys ],
               scopeCards = cards[ superScope + 's' ],
+              sideDeckScopeCards = sideDeck?.cards[ superScope + 's' ],
               cardValues = scopeCards.map(
                 card => keys.reduce( ( accumulator, current ) => accumulator[ current ], card.content.typeset )
               ),
-              sideDeckCardValues = sideDeck?.cards[ superScope + 's' ].map(
+              sideDeckCardValues = sideDeckScopeCards?.map(
                 card => keys.reduce( ( accumulator, current ) => accumulator[ current ], card.content.typeset )
               );
 
           // Itera por chaves do escopo alvo
           for( let value in targetScope ) {
             // Identificadores
-            let scopeAmount = targetScope[ value ],
-                cardsFromValue = cardValues.filter( cardValue => cardValue == value ),
-                sideDeckCardsFromValue = sideDeckCardValues?.filter( cardValue => cardValue == value );
+            let scopeStats = targetScope[ value ],
+                cardsFromValue = scopeCards.filter( ( card, index ) => cardValues[ index ] == value ),
+                sideDeckCardsFromValue = sideDeckScopeCards?.filter( ( card, index ) => sideDeckCardValues[ index ] == value );
 
-            // Validação da quantidade mínima do valor alvo no baralho
-            if( cardsFromValue.length < scopeAmount.min ) {
+            // Validação da quantidade mínima de cartas com o valor alvo no baralho
+            if( cardsFromValue.length < scopeStats.min ) {
               // Inicia objeto de invalidação alvo, se aplicável
               invalidData.minCommandCards[ linkedKeys ] ??= {};
 
-              // Salva no objeto de invalidação diferença entre a quantidade mínima do valor alvo e a no baralho
-              invalidData.minCommandCards[ linkedKeys ][ value ] = scopeAmount.min - cardsFromValue.length;
+              // Salva no objeto de invalidação diferença entre a quantidade mínima de cartas com o valor alvo e a no baralho
+              invalidData.minCommandCards[ linkedKeys ][ value ] = scopeStats.min - cardsFromValue.length;
             }
 
-            // Validação da quantidade máxima do valor alvo no baralho
-            if( cardsFromValue.length > scopeAmount.max ) {
+            // Validação da quantidade máxima de cartas com o valor alvo no baralho
+            if( cardsFromValue.length > scopeStats.max ) {
               // Inicia objeto de invalidação alvo, se aplicável
               invalidData.maxCommandCards[ linkedKeys ] ??= {};
 
-              // Salva no objeto de invalidação diferença entre a quantidade máxima do valor alvo e a no baralho
-              invalidData.maxCommandCards[ linkedKeys ][ value ] = cardsFromValue.length - scopeAmount.max;
+              // Salva no objeto de invalidação diferença entre a quantidade máxima de cartas com o valor alvo e a no baralho
+              invalidData.maxCommandCards[ linkedKeys ][ value ] = cardsFromValue.length - scopeStats.max;
             }
 
             // Se aplicável, validação de valores permitidos no baralho coadjuvante
-            if( scopeAmount.max == 0 && sideDeckCardsFromValue?.length ) {
+            if( scopeStats.max == 0 && sideDeckCardsFromValue?.length ) {
               // Inicia objeto de invalidação alvo, se aplicável
               invalidData.maxCommandCards[ linkedKeys ] ??= {};
 
-              // Salva no objeto de invalidação diferença entre a quantidade máxima do valor alvo e a no conjunto de baralhos
+              // Salva no objeto de invalidação diferença entre a quantidade máxima de cartas com o valor alvo e a no conjunto de baralhos
               invalidData.maxCommandCards[ linkedKeys ][ value ] =
                 ( invalidData.maxCommandCards[ linkedKeys ][ value ] ?? 0 ) + sideDeckCardsFromValue.length
             }

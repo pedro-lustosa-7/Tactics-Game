@@ -100,7 +100,7 @@ export const GameUser = function ( config = {} ) {
         new m.HalfingSpearman( { level: 1 } ),
         new m.GnomeTheurgist( { level: 3 } ),
         new m.DwarfAxeman( { level: 4 } ),
-        new m.HalfingTheurgist( { level: 3 } ),
+        new m.HalfingSlinger( { level: 3 } ),
         new m.HumanWarlock( { level: 3 } ),
         new m.HalfingCrossbowman( { level: 1 } ),
         new m.ElfSpearman( { level: 2 } ),

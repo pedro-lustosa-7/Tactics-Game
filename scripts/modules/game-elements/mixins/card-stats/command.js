@@ -54,7 +54,7 @@ export const command = function () {
         // Escopo de magias
         magic: {}
       },
-      defaultAmount = {
+      scopeStats = {
         min: 0, max: Infinity
       };
 
@@ -62,12 +62,15 @@ export const command = function () {
       for( let superScope in scopes ) {
         // Itera por subescopos
         for( let subScope in scopes[ superScope ] ) {
-          // Atribui a propriedades de subescopos quantidade padrão de cartas
-          Object.keys( scopes[ superScope ][ subScope ] ).forEach( key => scopes[ superScope ][ subScope ][ key ] = defaultAmount );
+          // Atribui a propriedades de subescopos as estatísticas de escopo
+          Object.keys( scopes[ superScope ][ subScope ] ).forEach( key => scopes[ superScope ][ subScope ][ key ] = scopeStats );
         }
 
-        // Atribui a superescopo quantidade padrão de cartas
-        scopes[ superScope ].total = defaultAmount;
+        // Atribui a superescopo as estatísticas de escopo
+        scopes[ superScope ].total = scopeStats;
+
+        // Adiciona a estatísticas de escopo de superescopos propriedade para restrições especiais
+        scopes[ superScope ].total.constraint = null;
       }
 
       // Retorna escopos
@@ -111,7 +114,7 @@ export const command = function () {
 
         // Itera por subescopos
         for( let subScope in scopes[ superScope ] ) {
-          // Filtra quantidade total de cartas
+          // Filtra escopo do total de cartas
           if( subScope == 'total' ) continue;
 
           // Atribuição de propriedades de subescopos

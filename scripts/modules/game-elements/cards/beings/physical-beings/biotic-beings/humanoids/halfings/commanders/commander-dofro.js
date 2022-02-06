@@ -44,17 +44,18 @@ export const CommanderDofro = function ( config = {} ) {
           3: { max: 3 },
           4: { max: 3 }
         },
-        total: {
-          min: 8, max: 8
-        }
+        total: { min: 8, max: 8, constraint: {
+          check: ( ...cards ) => cards.every( card => card.content.typeset.race != 'halfing' || card.content.typeset.role.type != 'magical' ),
+          description:
+            'Sem ' + m.displayTexts.getRace( 'halfing', { plural: true } ).toLowerCase() + ' ' +
+            m.displayTexts.getRoleType( 'magical', { person: true, plural: true } ).toLowerCase() + '.'
+        } }
       },
       equipment: {
         grade: {
           relic: { min: 1, max: 1 }
         },
-        total: {
-          min: 4
-        }
+        total: { min: 4 }
       }
     } );
 
