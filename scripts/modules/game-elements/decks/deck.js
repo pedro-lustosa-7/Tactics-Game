@@ -25,9 +25,6 @@ export const Deck = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
-  // Quantidade máxima de relíquias permitidas em conjuntos de baralhos
-  Deck.maxRelics = 2;
-
   // Iniciação de propriedades
   Deck.init =function ( deck ) {
     // Validação

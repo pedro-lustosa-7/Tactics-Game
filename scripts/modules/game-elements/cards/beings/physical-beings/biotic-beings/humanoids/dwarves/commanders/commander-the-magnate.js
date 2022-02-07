@@ -23,8 +23,8 @@ export const CommanderTheMagnate = function ( config = {} ) {
     command.setScopes( {
       creature: {
         race: {
-          dwarf: { max: 5 },
-          human: { max: 4 },
+          dwarf: { max: 4 },
+          human: { max: 2 },
           halfing: { max: 2 },
           gnome: { max: 2 },
           goblin: { max: 2 },
@@ -36,6 +36,10 @@ export const CommanderTheMagnate = function ( config = {} ) {
           melee: { min: 2, max: 6 },
           ranged: { max: 4 },
           magical: { max: 4 }
+        },
+        experienceLevel: {
+          1: { max: 0 },
+          2: { max: 3 }
         },
         total: { min: 6, max: 12 }
       },
@@ -67,7 +71,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
-    //// Título
+    /// Título
     content.title = 'O Magnata';
 
     /// Imagem

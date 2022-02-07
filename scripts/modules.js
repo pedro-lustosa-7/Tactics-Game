@@ -158,6 +158,9 @@ export { HalfingSorcerer } from './modules/game-elements/cards/beings/physical-b
 ///////// Gnomos
 export { Gnome } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/gnome.js';
 
+////////// Comandantes
+export { CommanderFinnael } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/commanders/commander-finnael.js';
+
 ////////// Lutadores
 export { GnomeSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/fighters/gnome-spearman.js';
 export { GnomeSlinger } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/fighters/gnome-slinger.js';

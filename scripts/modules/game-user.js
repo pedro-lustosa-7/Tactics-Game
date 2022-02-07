@@ -35,10 +35,10 @@ export const GameUser = function ( config = {} ) {
       firstMainDeck.add( [
         new m.CommanderIxohch(),
         new m.OrcMaceman( { level: 1 } ),
-        new m.OrcAxeman( { level: 3 } ),
+        new m.OrcAxeman( { level: 4 } ),
         new m.OrcAxeman( { level: 2 } ),
         new m.GoblinMaceman( { level: 2 } ),
-        new m.GoblinAxeman( { level: 4 } ),
+        new m.GoblinAxeman( { level: 3 } ),
         new m.OgreMaceman( { level: 3 } ),
         new m.OgreWizard( { level: 1 } ),
         new m.GoblinSorcerer( { level: 3 } ),
@@ -70,7 +70,7 @@ export const GameUser = function ( config = {} ) {
 
       /// Adição das cartas
       firstSideDeck.add( [
-        new m.OgreAxeman( { level: 4 } ),
+        new m.OgreAxeman( { level: 3 } ),
         new m.GoblinCrossbowman( { level: 2 } ),
         new m.WeaponScutum(),
         new m.WeaponBattleAxe(),
@@ -98,8 +98,8 @@ export const GameUser = function ( config = {} ) {
       secondMainDeck.add( [
         new m.CommanderDofro(),
         new m.HalfingSpearman( { level: 1 } ),
-        new m.GnomeTheurgist( { level: 3 } ),
-        new m.DwarfAxeman( { level: 4 } ),
+        new m.GnomeTheurgist( { level: 4 } ),
+        new m.DwarfAxeman( { level: 3 } ),
         new m.HalfingSlinger( { level: 3 } ),
         new m.HumanWarlock( { level: 3 } ),
         new m.HalfingCrossbowman( { level: 1 } ),

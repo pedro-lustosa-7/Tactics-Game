@@ -2833,7 +2833,7 @@ defineProperties: {
               let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ amount == 1 ? 'carta' : 'cartas' } de ${ m.displayTexts.getExperienceLevel( target ).toLowerCase() }; `;
+              validationText += `${ amount } ${ amount == 1 ? 'criatura' : 'criaturas' } de ${ m.displayTexts.getExperienceLevel( target ).toLowerCase() }; `;
             }
 
             // Itera por entradas de categorias inválidas

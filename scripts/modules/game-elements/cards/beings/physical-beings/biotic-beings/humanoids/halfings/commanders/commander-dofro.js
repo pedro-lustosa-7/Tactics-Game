@@ -39,16 +39,17 @@ export const CommanderDofro = function ( config = {} ) {
           magical: { min: 1, max: 3 }
         },
         experienceLevel: {
-          1: { max: 3 },
-          2: { max: 3 },
           3: { max: 3 },
-          4: { max: 3 }
+          4: { min: 1, max: 1 }
         },
         total: { min: 8, max: 8, constraint: {
-          check: ( ...cards ) => cards.every( card => card.content.typeset.race != 'halfing' || card.content.typeset.role.type != 'magical' ),
+          check: ( ...cards ) => cards.every( card =>
+            ( card.content.typeset.race != 'halfing' || card.content.typeset.role.type != 'magical' ) && card.content.typeset.experience.grade != 'elite'
+          ),
           description:
             'Sem ' + m.displayTexts.getRace( 'halfing', { plural: true } ).toLowerCase() + ' ' +
-            m.displayTexts.getRoleType( 'magical', { person: true, plural: true } ).toLowerCase() + '.'
+            m.displayTexts.getRoleType( 'magical', { person: true, plural: true } ).toLowerCase() + '; obrigatório ' +
+            m.displayTexts.getRoleType( 'magical', { person: true } ).toLowerCase() + ' de ' + m.displayTexts.getExperienceLevel( 4 ).toLowerCase() + '.'
         } }
       },
       equipment: {
@@ -93,7 +94,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
-    //// Título
+    /// Título
     content.title = 'Dofro';
 
     /// Imagem
@@ -133,7 +134,7 @@ defineProperties: {
     effects.description =
       'Ao fim de arranjos, deves permutar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de valor igual ou menor que o da relíquia. ' +
       'Caso, então, o tamanho dessa relíquia não seja igual ao de nenhum ente de seu novo baralho, ele é alterado para o de seu comandante.\n\n' +
-      'Em batalhas, derrotas o oponente assim que a relíquia permutada não estiver ativa.';
+      'Em batalhas, derrotas o oponente caso a relíquia permutada não esteja ativa.';
   }
 
   // Ordem inicial das variações desta carta na grade

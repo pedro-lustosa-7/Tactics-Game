@@ -39,7 +39,12 @@ export const CommanderIxohch = function ( config = {} ) {
           ranged: { max: 4 },
           magical: { min: 2, max: 4 }
         },
-        total: { min: 9, max: 12 }
+        total: { min: 9, max: 12, constraint: {
+          check: ( ...cards ) => cards.every( card => card.content.typeset.experience.level != 4 || card.content.typeset.race == 'orc' ),
+          description:
+            'Sem criaturas de ' + m.displayTexts.getExperienceLevel( 4 ).toLowerCase() + ' outras que ' +
+            m.displayTexts.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
+        } }
       },
       equipment: {
         grade: {
@@ -84,7 +89,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
-    //// Título
+    /// Título
     content.title = 'Ixohch';
 
     /// Imagem
