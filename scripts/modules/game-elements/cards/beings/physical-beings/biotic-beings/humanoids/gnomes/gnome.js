@@ -101,10 +101,8 @@ defineProperties: {
         name: 'shared-magic',
         // Título
         title: 'Mágica Compartilhada',
-        // Descrição:
-        description: 'Magias ativadas por gnomos voltam a estar suspensas após [interrompida sua canalização/seu desuso].',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'Magias ativadas por gnomos voltam a estar suspensas após [interrompida sua canalização/seu desuso].'
       },
       // Aptidão Vôthica
       {
@@ -112,10 +110,8 @@ defineProperties: {
         name: 'voth-aptitude',
         // Título
         title: 'Aptidão Vôthica',
-        // Descrição:
-        description: 'Magias de Voth canalizadas por gnomos ganham automática e gratuitamente o efeito de "Potencializar", magia que, pois, é invinculável a elas.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'Magias de Voth canalizadas por gnomos ganham automática e gratuitamente o efeito de "Potencializar", magia que, pois, é invinculável a elas.'
       }
     );
 

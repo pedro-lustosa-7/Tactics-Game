@@ -11,7 +11,10 @@ export const Deck = function ( config = {} ) {
     m.oAssert( !config.coinRating || config.coinRating in this.constructor.coinRating );
   }
 
-  // Atribuição de propriedades
+  // Superconstrutor
+  PIXI.utils.EventEmitter.call( this );
+
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
   this.name = config.name.endsWith( '-' + this.type ) ? config.name : config.name + '-' + this.type;
@@ -21,6 +24,11 @@ export const Deck = function ( config = {} ) {
 
   /// Quantidade máxima de moedas
   this.coins.max = this.coins.base;
+
+  // Eventos
+
+  /// Para ajustar moedas do baralho e de suas cartas
+  m.events.deckChangeEnd.any.add( this, ( eventData ) => this.adjustDeckCoins( eventData ) );
 }
 
 /// Propriedades do construtor
@@ -62,15 +70,19 @@ defineProperties: {
         m.oAssert( cards.every( card => !card.isToken ) );
         m.oAssert( cards.every( card => !card.isEmbedded ) );
         m.oAssert( cards.every( card => !card.attachments.external.length ) );
+        m.oAssert( cards.every( card => !card.content.stats.command || ( this == mainDeck && !this.cards.commander ) ) );
       }
+
+      // Não executa função caso não haja cartas a serem adicionadas
+      if( !cards.length ) return cards;
+
+      // Sinaliza início da adição de cartas
+      m.events.deckChangeStart.add.emit( this, { cards: cards } );
 
       // Adição das cartas ao baralho
       for( let card of cards ) {
         // Adiciona carta ao baralho
         this.cards.push( card );
-
-        // Atualiza quantidade de moedas gastas do baralho
-        this.coins.spent += card.coins.current;
 
         // Vincula baralho à carta
         card.deck = this;
@@ -81,6 +93,9 @@ defineProperties: {
 
       // Atualiza data de modificação
       mainDeck.modifiedDate = new Date().toISOString();
+
+      // Sinaliza fim da adição de cartas
+      m.events.deckChangeEnd.add.emit( this, { cards: cards } );
 
       // Caso não se tenha requerido validação, retorna cartas adicionadas
       if( skipValidation ) return cards;
@@ -98,8 +113,9 @@ defineProperties: {
     /// Remove cartas do baralho
     deck.remove = function ( cards ) {
       // Identificadores
-      var cardsToRemove = cards.filter( card => card.deck == this ),
-          mainDeck = this.type == 'main-deck' ? this : this.mainDeck;
+      var mainDeck = this.type == 'main-deck' ? this : this.mainDeck,
+          cardsToRemove = cards.filter( card => card.deck == this ),
+          removedCards = cardsToRemove.slice();
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -108,6 +124,12 @@ defineProperties: {
         m.oAssert( cards.every( card => !card.attachments.external.length ) );
       }
 
+      // Não executa função caso não haja cartas a serem removidas
+      if( !cardsToRemove.length ) return cards;
+
+      // Sinaliza início da remoção de cartas
+      m.events.deckChangeStart.remove.emit( this, { cards: cardsToRemove } );
+
       // Remoção de cartas do baralho
       while( cardsToRemove.length ) {
         // Identificadores
@@ -115,9 +137,6 @@ defineProperties: {
 
         // Remove carta do baralho
         this.cards.splice( this.cards.indexOf( targetCard ), 1 );
-
-        // Atualiza quantidade de moedas gastas do baralho
-        this.coins.spent -= targetCard.coins.current;
 
         // Remove baralho de carta
         targetCard.deck = null;
@@ -128,6 +147,9 @@ defineProperties: {
 
       // Atualiza data de modificação
       mainDeck.modifiedDate = new Date().toISOString();
+
+      // Sinaliza fim da remoção de cartas
+      m.events.deckChangeEnd.remove.emit( this, { cards: removedCards } );
 
       // Retorna cartas passadas
       return cards;
@@ -585,6 +607,58 @@ defineProperties: {
       }
     }
 
+    /// Ajusta moedas do baralho e de suas cartas
+    deck.adjustDeckCoins = function ( eventData = {} ) {
+      // Identificadores
+      var deckHasDwarf = this.cards.beings.some( card => card.content.typeset.race == 'dwarf' ),
+          deckHasElf = this.cards.beings.some( card => card.content.typeset.race == 'elf' ),
+          { eventType, cards } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ 'add', 'remove' ].includes( eventType ) );
+        m.oAssert( cards?.length );
+        m.oAssert( cards.every( card => card instanceof m.Card ) );
+      }
+
+      // Para caso anões estejam entre as cartas alteradas, ou tenha sido adicionado equipamentos ao baralho e este tenha anões
+      if( ( deckHasDwarf && eventType == 'add' && cards.some( card => card instanceof m.Equipment ) ) || cards.some( card => card instanceof m.Dwarf ) ) {
+        // Identificadores
+        let dwarvesAmount = this.cards.beings.filter( being => being.content.typeset.race == 'dwarf' ).length,
+            coinsToReduce = Math.min( dwarvesAmount * 10, 60 );
+
+        // Ajusta valor atual de equipamentos segundo quantidade de anões atualmente no baralho, até valor mínimo de 5
+        for( let equipment of this.cards.equipments ) equipment.coins.current = Math.max( equipment.coins.base - coinsToReduce, 5 );
+      }
+
+      // Para caso elfos estejam entre as cartas alteradas, ou tenha sido adicionado magias ao baralho e este tenha elfos
+      if( ( deckHasElf && eventType == 'add' && cards.some( card => card instanceof m.Magic ) ) || cards.some( card => card instanceof m.Elf ) ) {
+        // Identificadores
+        let elfChannelers = this.cards.beings.filter( being => being.content.typeset.race == 'elf' && being.content.stats.combativeness.channeling ),
+            coinsToReduce = {};
+
+        // Define moedas a serem reduzidas por senda
+        for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] )
+          coinsToReduce[ path ] = Math.min(
+            elfChannelers.reduce( ( accumulator, current ) => accumulator += current.content.stats.combativeness.channeling.paths[ path ].skill, 0 ) * 5, 60
+          );
+
+        // Ajusta valor atual de magias segundo quantidade de elfos atualmente no baralho com nível na senda da magia, até valor mínimo de 5
+        for( let magic of this.cards.magics )
+          magic.coins.current = Math.max( magic.coins.base - coinsToReduce[ magic.content.typeset.path ], 5 );
+      }
+
+      // Ajusta valor de moedas gastas no baralho
+      this.coins.spent = this.cards.reduce( ( accumulator, current ) => accumulator += current.coins.current, 0 );
+
+      // Caso evento seja de remoção, restaura valor das cartas removidas para o seu original
+      if( eventType == 'remove' )
+        for( let card of cards ) card.coins.current = card.coins.base;
+
+      // Retorna moedas gastas no baralho
+      return this.coins.spent;
+    }
+
     // Atribuição de propriedades de 'coins'
     let coins = deck.coins;
 
@@ -619,3 +693,9 @@ defineProperties: {
     cards.magics = [];
   }
 }
+
+/// Propriedades do protótipo
+Deck.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
+  // Construtor
+  constructor: { value: Deck }
+} );

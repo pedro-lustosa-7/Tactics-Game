@@ -77,16 +77,14 @@ defineProperties: {
 
     /// Inserção de características
     traits.push(
-      // Diversidade Social
+      // Diversidade Social – Implementado via 'adjustMaxHumans', em 'mixins/card-stats/command.js'
       {
         // Nome
         name: 'social-diversity',
         // Título
         title: 'Diversidade Social',
-        // Descrição:
-        description: 'Em escopos de comando, o máximo de humanos comandáveis, quando não [nulo/infinito], aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho esteja acima da mínima por 1, 3 e 5.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'Em escopos de comando, o máximo de humanos comandáveis, quando não [nulo/infinito], aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho esteja acima da mínima por 1, 3 e 5.'
       },
       // Flexibilidade Tática
       {
@@ -94,10 +92,8 @@ defineProperties: {
         name: 'tactical-flexibility',
         // Título
         title: 'Flexibilidade Tática',
-        // Descrição:
-        description: 'Em paridades de remobilizações, as 2 primeiras ações dedicadas cometidas via humanos são convertidas para livres.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'Em paridades de remobilizações, as 2 primeiras ações dedicadas cometidas via humanos são convertidas para livres.'
       }
     );
 

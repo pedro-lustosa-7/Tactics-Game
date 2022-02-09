@@ -84,10 +84,8 @@ defineProperties: {
         name: 'fierce-adrenaline',
         // Título
         title: 'Adrenalina Feroz',
-        // Descrição:
-        description: 'Orques ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem durante um mesmo combate. Em adição, esses marcadores, independentemente da procedência, são removidos de orques de modo transitivo.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'Orques ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem durante um mesmo combate. Em adição, esses marcadores, independentemente da procedência, são removidos de orques de modo transitivo.'
       },
       // Disparos Poderosos
       {
@@ -95,10 +93,8 @@ defineProperties: {
         name: 'powerful-shots',
         // Título
         title: 'Disparos Poderosos',
-        // Descrição:
-        description: 'O alcance máximo dos ataques "disparar" de arcos e fundas usados por orques aumenta em 1, até R5.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'O alcance máximo dos ataques "disparar" de arcos e fundas usados por orques aumenta em 1, até R5.'
       }
     );
 

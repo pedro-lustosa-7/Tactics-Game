@@ -13,7 +13,7 @@ export const Being = function ( config = {} ) {
     m.oAssert( !this.isBounded || this.isToken );
     m.oAssert( typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
-    m.oAssert( this.content.traits.every( trait => trait.name && trait.title && trait.description && trait.effect ) );
+    m.oAssert( this.content.traits.every( trait => trait.name && trait.title && trait.description ) );
     m.oAssert( stats.effectivity.conductivity.current >= 0 && stats.effectivity.conductivity.current <= 3 );
   }
 

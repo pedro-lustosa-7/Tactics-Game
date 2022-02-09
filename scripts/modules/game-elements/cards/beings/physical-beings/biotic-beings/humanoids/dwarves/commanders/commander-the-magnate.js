@@ -41,7 +41,7 @@ export const CommanderTheMagnate = function ( config = {} ) {
           1: { max: 0 },
           2: { max: 3 }
         },
-        total: { min: 6, max: 12 }
+        total: { min: 6, max: 10 }
       },
       equipment: {
         grade: {

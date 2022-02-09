@@ -58,6 +58,12 @@ defineProperties: {
   // Para fim de mudanças no uso de cartas
   events.cardUseEnd = {};
 
+  // Para início de mudanças em baralhos
+  events.deckChangeStart = {};
+
+  // Para fim de mudanças em baralhos
+  events.deckChangeEnd = {};
+
   // Métodos não configuráveis de 'events'
   Object.defineProperties( events, {
     // Adiciona evento
@@ -1311,6 +1317,82 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-use-end-use-out', 'card-use-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'deckChangeStart'
+  deckChangeStart: {
+    // Identificadores
+    let deckChangeStart = events.deckChangeStart;
+
+    // Qualquer mudança de baralho
+    deckChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'deck-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'deck-change-start-any', target, handler, config )
+    };
+
+    // Adição de cartas ao baralho
+    deckChangeStart.add = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'deck-change-start-add', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'deck-change-start-add', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'deck-change-start-add', 'deck-change-start-any' );
+      }
+    };
+
+    // Remoção de cartas do baralho
+    deckChangeStart.remove = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'deck-change-start-remove', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'deck-change-start-remove', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'deck-change-start-remove', 'deck-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'deckChangeEnd'
+  deckChangeEnd: {
+    // Identificadores
+    let deckChangeEnd = events.deckChangeEnd;
+
+    // Qualquer mudança de baralho
+    deckChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'deck-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'deck-change-end-any', target, handler, config )
+    };
+
+    // Adição de cartas ao baralho
+    deckChangeEnd.add = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'deck-change-end-add', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'deck-change-end-add', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'deck-change-end-add', 'deck-change-end-any' );
+      }
+    };
+
+    // Remoção de cartas do baralho
+    deckChangeEnd.remove = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'deck-change-end-remove', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'deck-change-end-remove', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'deck-change-end-remove', 'deck-change-end-any' );
       }
     };
   }

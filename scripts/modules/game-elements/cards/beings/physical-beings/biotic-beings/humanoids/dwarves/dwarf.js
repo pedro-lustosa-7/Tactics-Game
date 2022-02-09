@@ -76,16 +76,14 @@ defineProperties: {
 
     /// Inserção de características
     traits.push(
-      // Produção Engenhosa
+      // Produção Engenhosa – Implementado via 'adjustDeckCoins', em 'decks/deck.js'
       {
         // Nome
         name: 'ingenious-craftsmanship',
         // Título
         title: 'Produção Engenhosa',
-        // Descrição:
-        description: 'Ao montar baralhos, o valor de equipamentos é reduzido em 10 moedas por anão no baralho alvo, até uma redução máxima de 60 moedas ou um custo mínimo de 5 moedas.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'Ao montar baralhos, o valor de equipamentos é reduzido em 10 moedas por anão no baralho alvo, até uma redução máxima de 60 moedas ou um custo mínimo de 5 moedas.'
       },
       // Essência Antimágica
       {
@@ -93,10 +91,8 @@ defineProperties: {
         name: 'antimagic-essence',
         // Título
         title: 'Essência Antimágica',
-        // Descrição:
-        description: 'Anões não podem ser o alvo direto de magias de [Enoth/Voth] com potência menor do que 6.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'Anões não podem ser o alvo direto de magias de [Enoth/Voth] com potência menor do que 6.'
       }
     );
 

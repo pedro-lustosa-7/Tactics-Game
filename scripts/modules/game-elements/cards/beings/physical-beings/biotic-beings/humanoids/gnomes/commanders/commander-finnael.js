@@ -35,7 +35,7 @@ export const CommanderFinnael = function ( config = {} ) {
         },
         roleType: {
           melee: { min: 2, max: 4 },
-          ranged: { min: 2, max: 3 },
+          ranged: { min: 0, max: 2 },
           magical: { min: 2, max: 4 }
         },
         total: { min: 7, max: 9 }

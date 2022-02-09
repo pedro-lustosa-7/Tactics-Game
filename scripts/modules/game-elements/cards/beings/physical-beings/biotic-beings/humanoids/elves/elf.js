@@ -77,16 +77,14 @@ defineProperties: {
 
     /// Inserção de características
     traits.push(
-      // Maestria Arcana
+      // Maestria Arcana – Implementado via 'adjustDeckCoins', em 'decks/deck.js'
       {
         // Nome
         name: 'arcane-mastery',
         // Título
         title: 'Maestria Arcana',
-        // Descrição:
-        description: 'Ao montar baralhos, o valor de magias é reduzido em 5 moedas por nível de sua senda detido por elfos no baralho alvo, até uma redução máxima de 60 moedas por senda ou um custo mínimo de 5 moedas.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'Ao montar baralhos, o valor de magias é reduzido em 5 moedas por nível de sua senda detido por elfos no baralho alvo, até uma redução máxima de 60 moedas por senda ou um custo mínimo de 5 moedas.'
       },
       // Empunhadura Exímia
       {
@@ -94,10 +92,8 @@ defineProperties: {
         name: 'dexterous-wielding',
         // Título
         title: 'Empunhadura Exímia',
-        // Descrição:
-        description: 'Elfos não sofrem penalidades de empunhadura dupla.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'Elfos não sofrem penalidades de empunhadura dupla.'
       }
     );
 

@@ -17,7 +17,7 @@ export const SideDeck = function ( config = {} ) {
   // Superconstrutor
   m.Deck.call( this, config );
 
-  // Configurações pós-superconstrutor
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Atribuição do dono
   this.owner = config.mainDeck.owner;

@@ -14,7 +14,7 @@ export const MainDeck = function ( config = {} ) {
   // Superconstrutor
   m.Deck.call( this, config );
 
-  // Configurações pós-superconstrutor
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Datas de criação e modificação
   this.modifiedDate = this.createdDate = new Date().toISOString();
@@ -24,6 +24,14 @@ export const MainDeck = function ( config = {} ) {
 
   /// Caso dono seja um jogador, define este baralho como o seu do jogo
   if( this.owner instanceof m.Player ) this.owner.gameDeck = this;
+
+  // Eventos
+
+  /// Para ajustar quantidade máxima de humanos aceitos pelo comandante deste baralho, quando existente
+  m.events.deckChangeEnd.any.add( this, ( eventData ) => this.cards.commander?.content.stats.command.adjustMaxHumans( eventData ) );
+
+  /// Para redefinir quantidade máxima de humanos aceitos pelo comandante deste baralho quando ele estiver para ser removido do baralho
+  m.events.deckChangeStart.remove.add( this, ( eventData ) => this.cards.commander?.content.stats.command.adjustMaxHumans( eventData ) );
 }
 
 /// Propriedades do construtor

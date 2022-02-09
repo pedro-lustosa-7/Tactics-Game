@@ -39,7 +39,7 @@ export const CommanderIxohch = function ( config = {} ) {
           ranged: { max: 4 },
           magical: { min: 2, max: 4 }
         },
-        total: { min: 9, max: 12, constraint: {
+        total: { min: 9, max: 11, constraint: {
           check: ( ...cards ) => cards.every( card => card.content.typeset.experience.level != 4 || card.content.typeset.race == 'orc' ),
           description:
             'Sem criaturas de ' + m.displayTexts.getExperienceLevel( 4 ).toLowerCase() + ' outras que ' +

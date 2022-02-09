@@ -86,10 +86,8 @@ defineProperties: {
         name: 'timely-ambush',
         // Título
         title: 'Emboscada Oportuna',
-        // Descrição:
-        description: 'Em combates, quando o fluxo chega ao segmento de preparo de um goblin suspenso, a ele é habilitada a ação livre e singular "mobilizar", cometível durante o resto do combate atual e enquanto mirando uma zona de engajamento existente.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'Em combates, quando o fluxo chega ao segmento de preparo de um goblin suspenso, a ele é habilitada a ação livre e singular "mobilizar", cometível durante o resto do combate atual e enquanto mirando uma zona de engajamento existente.'
       },
       // Recuo Matreiro
       {
@@ -97,10 +95,8 @@ defineProperties: {
         name: 'slippery-retreat',
         // Título
         title: 'Recuo Matreiro',
-        // Descrição:
-        description: 'A ação "desengajar" de goblines: é livre; pode mirar o rol do acionante, para o suspender.',
-        // Efeito
-        effect: function () {}
+        // Descrição
+        description: 'A ação "desengajar" de goblines: é livre; pode mirar o rol do acionante, para o suspender.'
       }
     );
 
