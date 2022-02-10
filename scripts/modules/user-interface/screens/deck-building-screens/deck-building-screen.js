@@ -1346,20 +1346,11 @@ Object.defineProperties( DeckBuildingScreen, {
         for( let list of lists ) {
           // Itera por entradas da lista alvo
           for( let entry of list.entries ) {
-            // Identificadores
-            let { card, coins: coinsContainer } = entry;
-
             // Redefine valor atual da carta alvo
-            card.coins.current = card.coins.base;
+            entry.card.coins.current = entry.card.coins.base;
 
-            // Atualiza texto sobre valor da carta
-            coinsContainer.bitmap.text = card.coins.current.toString();
-
-            // Atualiza texto suspenso sobre valor da carta
-            coinsContainer.bitmap.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
-
-            // Atualiza posição do contedor de moedas da entrada alvo
-            list.entries.positionCoinsContainer( entry );
+            // Atualiza texto sobre o valor da carta da entrada alvo
+            list.entries.setCoinsText( entry );
           }
         }
       }
@@ -1372,20 +1363,11 @@ Object.defineProperties( DeckBuildingScreen, {
 
         // Itera por entradas da lista de equipamentos
         for( let entry of equipmentsList.entries ) {
-          // Identificadores
-          let { card, coins: coinsContainer } = entry;
-
           // Atualiza valor atual da carta alvo
-          card.coins.current = Math.max( card.coins.base - coinsToReduce, 5 );
+          entry.card.coins.current = Math.max( entry.card.coins.base - coinsToReduce, 5 );
 
-          // Atualiza texto sobre valor da carta
-          coinsContainer.bitmap.text = card.coins.current.toString();
-
-          // Atualiza texto suspenso sobre valor da carta
-          coinsContainer.bitmap.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
-
-          // Atualiza posição do contedor de moedas da entrada alvo
-          equipmentsList.entries.positionCoinsContainer( entry );
+          // Atualiza texto sobre o valor da carta da entrada alvo
+          equipmentsList.entries.setCoinsText( entry );
         }
       }
 
@@ -1403,20 +1385,11 @@ Object.defineProperties( DeckBuildingScreen, {
 
         // Itera por entradas da lista de magias
         for( let entry of magicsList.entries ) {
-          // Identificadores
-          let { card, coins: coinsContainer } = entry;
-
           // Atualiza valor atual da carta alvo
-          card.coins.current = Math.max( card.coins.base - coinsToReduce[ card.content.typeset.path ], 5 );
+          entry.card.coins.current = Math.max( entry.card.coins.base - coinsToReduce[ entry.card.content.typeset.path ], 5 );
 
-          // Atualiza texto sobre valor da carta
-          coinsContainer.bitmap.text = card.coins.current.toString();
-
-          // Atualiza texto suspenso sobre valor da carta
-          coinsContainer.bitmap.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
-
-          // Atualiza posição do contedor de moedas da entrada alvo
-          magicsList.entries.positionCoinsContainer( entry );
+          // Atualiza texto sobre o valor da carta da entrada alvo
+          magicsList.entries.setCoinsText( entry );
         }
       }
     }

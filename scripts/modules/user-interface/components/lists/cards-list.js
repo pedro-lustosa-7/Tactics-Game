@@ -249,6 +249,9 @@ export const CardsList = function ( config = {} ) {
       // Gera entrada, e a inseri na tela
       let entry = this.addChild( new PIXI.Container() );
 
+      // Inserção da entrada no arranjo de entradas
+      this.entries.push( entry );
+
       // Inserção da carta na entrada, e sua captura
       entry.card = entry.addChild( card );
 
@@ -258,22 +261,14 @@ export const CardsList = function ( config = {} ) {
           textStyle = { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 },
           coinsText = coinsContainer.bitmap = coinsContainer.addChild( new PIXI.BitmapText( card.coins.current.toString(), textStyle ) );
 
-      // Salva entrada em seu arranjo
-      this.entries.push( entry );
-
       // Redimensionamento do ícone de moedas
       coinsIcon.scale.set( .26 );
 
-      // Posicionamento do contedor de moedas
-      this.entries.positionCoinsContainer( entry );
-
-      // Textos suspensos
-
-      /// Do ícone de moedas
+      // Definição do texto suspenso do ícone de moedas
       coinsIcon.hoverText = m.displayTexts.getMisc( 'coin', { plural: true } );
 
-      /// Do texto de moedas
-      coinsText.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
+      // Configurações do texto sobre moedas
+      this.entries.setCoinsText( entry );
 
       // Itera por componentes do contedor de moedas
       for( let component of [ 'bitmap', 'icon' ] ) {
@@ -374,14 +369,20 @@ defineProperties: {
       }
     }
 
-    // Posiciona contedor de moedas da entrada passada
-    entries.positionCoinsContainer = function ( entry ) {
+    // Define texto sobre o valor da carta da entrada passada
+    entries.setCoinsText = function ( entry ) {
       // Identificadores
       var { card, coins: coinsContainer } = entry,
           { icon: coinsIcon, bitmap: coinsText } = coinsContainer;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( entries.includes( entry ) );
+
+      // Definição do texto sobre o valor da carta da entrada alvo
+      coinsText.text = card.coins.current.toString();
+
+      // Atualização do texto suspenso sobre o valor da carta da entrada alvo
+      coinsText.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
 
       // Posicionamentos
 
