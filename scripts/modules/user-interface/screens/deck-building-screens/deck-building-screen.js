@@ -24,12 +24,16 @@ export const DeckBuildingScreen = function ( config = {} ) {
 
   //// Principal
   this.decks.main = Object.oAssignByCopy(
-    new m.MainDeck( { name: this.name, owner: m.GameUser.current } ), mainDeck, ...Object.keys( mainDeck ).filter( key => key != 'sideDeck' )
+    new m.MainDeck( { name: this.name, owner: m.GameUser.current } ), mainDeck, ...Object.keys( mainDeck ).filter(
+      key => [ 'name', 'coins', 'cards', 'displayName', 'createdDate', 'modifiedDate', 'matches' ].includes( key )
+    )
   );
 
   //// Coadjuvante
   this.decks.side = Object.oAssignByCopy(
-    new m.SideDeck( { name: this.name, mainDeck: this.decks.main } ), sideDeck, ...Object.keys( sideDeck ).filter( key => key != 'mainDeck' )
+    new m.SideDeck( { name: this.name, mainDeck: this.decks.main } ), sideDeck, ...Object.keys( sideDeck ).filter(
+      key => [ 'name', 'coins', 'cards' ].includes( key )
+    )
   );
 
   //// Ativo
@@ -57,6 +61,10 @@ export const DeckBuildingScreen = function ( config = {} ) {
 
   //// Para configurar saída da tela
   m.events.screenChangeStart.leave.add( this, DeckBuildingScreen.setupScreenLeaving );
+
+  //// Para ajustar valores das cartas de listas em função de alterações nos baralhos da tela
+  for( let deckType of [ 'main', 'side' ] )
+    m.events.deckChangeEnd.any.add( this.decks[ deckType ], DeckBuildingScreen.adjustCardListsCoins, { context: this } );
 }
 
 /// Propriedades do construtor
@@ -1007,8 +1015,13 @@ Object.defineProperties( DeckBuildingScreen, {
         // Na moldura central, monta conteúdo sobre seção de comandante
         DeckBuildingScreen.buildCommanderContent.call( this );
 
-        // Adiciona à moldura central evento para atualização do baralho ativo
+        // Eventos
+
+        /// Para atualização do baralho ativo de acordo com o componente visível da moldura central
         m.events.frameChangeEnd.component.add( middleFrame, this.decks.updateActiveDeck, { context: this.decks } );
+
+        /// Para atualização do valor de cartas das listas de cartas de acordo com o baralho ativo atual
+        m.events.frameChangeEnd.component.add( middleFrame, DeckBuildingScreen.adjustCardListsCoins, { context: this } );
 
         // Inseri contedor de informações na tela
         this.addChild( infoContainer );
@@ -1206,6 +1219,9 @@ Object.defineProperties( DeckBuildingScreen, {
         // Visibilidade
         listSections[ listType ].visible = false;
 
+        // Ajusta valores de cartas das listas
+        DeckBuildingScreen.adjustCardListsCoins.call( this );
+
         // Inserção na tela
         this.addChildAt( listSections[ listType ], 0 );
 
@@ -1290,6 +1306,119 @@ Object.defineProperties( DeckBuildingScreen, {
         ( m.app.pixi.screen.width - cardsList.displayOffset ) / 2,
         filterBar.height + ( m.app.pixi.screen.height - filterBar.height - infoContainer.height ) * .5 - cardsList.height * .5
       );
+    }
+  },
+  adjustCardListsCoins: {
+    value: function ( eventData = {} ) {
+      // Identificadores
+      var { equipments: equipmentsList, magics: magicsList } = this.cardLists.sections,
+          activeDeck = this.decks.active,
+          { eventCategory, cards } = eventData;
+
+      // Caso não haja um baralho ativo, redefine valor das cartas de listas para o original
+      if( !activeDeck ) resetCardValues( equipmentsList, magicsList )
+
+      // Para caso haja um baralho ativo
+      else {
+        // Para caso função tenha sido chamada via uma alteração de cartas no baralho ativo
+        if( eventCategory == 'deck-change' ) {
+          // Caso uma carta de anão esteja entre as alteradas, atualiza valor de cartas na lista de equipamentos
+          if( cards.some( card => card.content.typeset.race == 'dwarf' ) ) adjustEquipmentValues();
+
+          // Caso uma carta de um elfo canalizador esteja entre as alteradas, atualiza valor de cartas na lista de magias
+          if( cards.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ) ) adjustMagicValues();
+        }
+        // Para caso função tenha sido chamada via outras formas
+        else {
+          // Ajusta valor de cartas na lista de equipamentos segundo existência ou não de anões no baralho ativo
+          activeDeck.cards.some( card => card.content.typeset.race == 'dwarf' ) ?
+            adjustEquipmentValues() : resetCardValues( equipmentsList );
+
+          // Ajusta valor de cartas na lista de magias segundo existência ou não de elfos canalizadores no baralho ativo
+          activeDeck.cards.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ) ?
+            adjustMagicValues() : resetCardValues( magicsList );
+        }
+      }
+
+      // Redefine valor de cartas das listas passadas para o original
+      function resetCardValues( ...lists ) {
+        // Itera por listas passadas
+        for( let list of lists ) {
+          // Itera por entradas da lista alvo
+          for( let entry of list.entries ) {
+            // Identificadores
+            let { card, coins: coinsContainer } = entry;
+
+            // Redefine valor atual da carta alvo
+            card.coins.current = card.coins.base;
+
+            // Atualiza texto sobre valor da carta
+            coinsContainer.bitmap.text = card.coins.current.toString();
+
+            // Atualiza texto suspenso sobre valor da carta
+            coinsContainer.bitmap.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
+
+            // Atualiza posição do contedor de moedas da entrada alvo
+            list.entries.positionCoinsContainer( entry );
+          }
+        }
+      }
+
+      // Ajusta valores da lista de equipamentos segundo quantidade de anões no baralho ativo
+      function adjustEquipmentValues() {
+        // Identificadores
+        var dwarvesAmount = activeDeck.cards.beings.filter( being => being.content.typeset.race == 'dwarf' ).length,
+            coinsToReduce = Math.min( dwarvesAmount * 10, 60 );
+
+        // Itera por entradas da lista de equipamentos
+        for( let entry of equipmentsList.entries ) {
+          // Identificadores
+          let { card, coins: coinsContainer } = entry;
+
+          // Atualiza valor atual da carta alvo
+          card.coins.current = Math.max( card.coins.base - coinsToReduce, 5 );
+
+          // Atualiza texto sobre valor da carta
+          coinsContainer.bitmap.text = card.coins.current.toString();
+
+          // Atualiza texto suspenso sobre valor da carta
+          coinsContainer.bitmap.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
+
+          // Atualiza posição do contedor de moedas da entrada alvo
+          equipmentsList.entries.positionCoinsContainer( entry );
+        }
+      }
+
+      // Ajusta valores da lista de equipamentos segundo quantidade de anões no baralho ativo
+      function adjustMagicValues() {
+        // Identificadores
+        let elfChannelers = activeDeck.cards.beings.filter( being => being.content.typeset.race == 'elf' && being.content.stats.combativeness.channeling ),
+            coinsToReduce = {};
+
+        // Define moedas a serem reduzidas por senda
+        for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] )
+          coinsToReduce[ path ] = Math.min(
+            elfChannelers.reduce( ( accumulator, current ) => accumulator += current.content.stats.combativeness.channeling.paths[ path ].skill, 0 ) * 5, 60
+          );
+
+        // Itera por entradas da lista de magias
+        for( let entry of magicsList.entries ) {
+          // Identificadores
+          let { card, coins: coinsContainer } = entry;
+
+          // Atualiza valor atual da carta alvo
+          card.coins.current = Math.max( card.coins.base - coinsToReduce[ card.content.typeset.path ], 5 );
+
+          // Atualiza texto sobre valor da carta
+          coinsContainer.bitmap.text = card.coins.current.toString();
+
+          // Atualiza texto suspenso sobre valor da carta
+          coinsContainer.bitmap.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
+
+          // Atualiza posição do contedor de moedas da entrada alvo
+          magicsList.entries.positionCoinsContainer( entry );
+        }
+      }
     }
   },
   // Na moldura central, monta conteúdo sobre seção de comandante

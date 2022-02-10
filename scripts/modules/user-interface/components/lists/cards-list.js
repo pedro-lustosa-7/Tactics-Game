@@ -258,16 +258,14 @@ export const CardsList = function ( config = {} ) {
           textStyle = { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 },
           coinsText = coinsContainer.bitmap = coinsContainer.addChild( new PIXI.BitmapText( card.coins.current.toString(), textStyle ) );
 
+      // Salva entrada em seu arranjo
+      this.entries.push( entry );
+
       // Redimensionamento do ícone de moedas
       coinsIcon.scale.set( .26 );
 
-      // Posicionamentos
-
-      /// Do ícone de moedas
-      coinsIcon.position.set( coinsText.x + coinsText.width + 6, coinsText.height * .5 - coinsIcon.height * .5 );
-
-      /// Do contedor de moedas
-      coinsContainer.position.set( card.width * .5 - coinsContainer.width * .5, card.height + 12 );
+      // Posicionamento do contedor de moedas
+      this.entries.positionCoinsContainer( entry );
 
       // Textos suspensos
 
@@ -288,9 +286,6 @@ export const CardsList = function ( config = {} ) {
         // Adiciona evento para exibição do texto suspenso
         coinsContainer[ component ].addListener( 'mouseover', m.app.showHoverText );
       }
-
-      // Salva entrada em seu arranjo
-      this.entries.push( entry );
     }
   }
 
@@ -377,6 +372,24 @@ defineProperties: {
         // Atualiza entrada anterior
         previousEntry = currentEntry;
       }
+    }
+
+    // Posiciona contedor de moedas da entrada passada
+    entries.positionCoinsContainer = function ( entry ) {
+      // Identificadores
+      var { card, coins: coinsContainer } = entry,
+          { icon: coinsIcon, bitmap: coinsText } = coinsContainer;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( entries.includes( entry ) );
+
+      // Posicionamentos
+
+      /// Do ícone de moedas
+      coinsIcon.position.set( coinsText.x + coinsText.width + 6, coinsText.height * .5 - coinsIcon.height * .5 );
+
+      /// Do contedor de moedas
+      coinsContainer.position.set( card.width * .5 - coinsContainer.width * .5, card.height + 12 );
     }
   }
 }

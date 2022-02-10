@@ -611,7 +611,7 @@ defineProperties: {
     deck.adjustDeckCoins = function ( eventData = {} ) {
       // Identificadores
       var deckHasDwarf = this.cards.beings.some( card => card.content.typeset.race == 'dwarf' ),
-          deckHasElf = this.cards.beings.some( card => card.content.typeset.race == 'elf' ),
+          deckHasElfChanneler = this.cards.beings.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ),
           { eventType, cards } = eventData;
 
       // Validação
@@ -632,7 +632,7 @@ defineProperties: {
       }
 
       // Para caso elfos estejam entre as cartas alteradas, ou tenha sido adicionado magias ao baralho e este tenha elfos
-      if( ( deckHasElf && eventType == 'add' && cards.some( card => card instanceof m.Magic ) ) || cards.some( card => card instanceof m.Elf ) ) {
+      if( ( deckHasElfChanneler && eventType == 'add' && cards.some( card => card instanceof m.Magic ) ) || cards.some( card => card instanceof m.Elf ) ) {
         // Identificadores
         let elfChannelers = this.cards.beings.filter( being => being.content.typeset.race == 'elf' && being.content.stats.combativeness.channeling ),
             coinsToReduce = {};
