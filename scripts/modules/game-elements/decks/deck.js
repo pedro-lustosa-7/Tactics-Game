@@ -621,32 +621,13 @@ defineProperties: {
         m.oAssert( cards.every( card => card instanceof m.Card ) );
       }
 
-      // Para caso anões estejam entre as cartas alteradas, ou tenha sido adicionado equipamentos ao baralho e este tenha anões
-      if( ( deckHasDwarf && eventType == 'add' && cards.some( card => card instanceof m.Equipment ) ) || cards.some( card => card instanceof m.Dwarf ) ) {
-        // Identificadores
-        let dwarvesAmount = this.cards.beings.filter( being => being.content.typeset.race == 'dwarf' ).length,
-            coinsToReduce = Math.min( dwarvesAmount * 10, 60 );
+      // Ativa característica 'Produção Engenhosa', caso: anões estejam entre as cartas alteradas; foram adicionados equipamentos ao baralho e este tenha anões
+      if( ( deckHasDwarf && eventType == 'add' && cards.some( card => card instanceof m.Equipment ) ) || cards.some( card => card instanceof m.Dwarf ) )
+        m.Dwarf.triggerIngeniousCraftsmanship( this );
 
-        // Ajusta valor atual de equipamentos segundo quantidade de anões atualmente no baralho, até valor mínimo de 5
-        for( let equipment of this.cards.equipments ) equipment.coins.current = Math.max( equipment.coins.base - coinsToReduce, 5 );
-      }
-
-      // Para caso elfos estejam entre as cartas alteradas, ou tenha sido adicionado magias ao baralho e este tenha elfos
-      if( ( deckHasElfChanneler && eventType == 'add' && cards.some( card => card instanceof m.Magic ) ) || cards.some( card => card instanceof m.Elf ) ) {
-        // Identificadores
-        let elfChannelers = this.cards.beings.filter( being => being.content.typeset.race == 'elf' && being.content.stats.combativeness.channeling ),
-            coinsToReduce = {};
-
-        // Define moedas a serem reduzidas por senda
-        for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] )
-          coinsToReduce[ path ] = Math.min(
-            elfChannelers.reduce( ( accumulator, current ) => accumulator += current.content.stats.combativeness.channeling.paths[ path ].skill, 0 ) * 5, 60
-          );
-
-        // Ajusta valor atual de magias segundo quantidade de elfos atualmente no baralho com nível na senda da magia, até valor mínimo de 5
-        for( let magic of this.cards.magics )
-          magic.coins.current = Math.max( magic.coins.base - coinsToReduce[ magic.content.typeset.path ], 5 );
-      }
+      // Ativa característica 'Maestria Arcana', caso: elfos estejam entre as cartas alteradas; foram adicionadas magias ao baralho e este tenha elfos
+      if( ( deckHasElfChanneler && eventType == 'add' && cards.some( card => card instanceof m.Magic ) ) || cards.some( card => card instanceof m.Elf ) )
+        m.Elf.triggerArcaneMastery( this );
 
       // Ajusta valor de moedas gastas no baralho
       this.coins.spent = this.cards.reduce( ( accumulator, current ) => accumulator += current.coins.current, 0 );

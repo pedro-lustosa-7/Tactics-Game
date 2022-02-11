@@ -1315,7 +1315,7 @@ Object.defineProperties( DeckBuildingScreen, {
           activeDeck = this.decks.active,
           { eventCategory, cards } = eventData;
 
-      // Caso não haja um baralho ativo, redefine valor das cartas de listas para o original
+      // Caso não haja um baralho ativo, redefine valor das cartas nas listas de equipamentos e magias para o original
       if( !activeDeck ) resetCardValues( equipmentsList, magicsList )
 
       // Para caso haja um baralho ativo
@@ -1349,7 +1349,7 @@ Object.defineProperties( DeckBuildingScreen, {
             // Redefine valor atual da carta alvo
             entry.card.coins.current = entry.card.coins.base;
 
-            // Atualiza texto sobre o valor da carta da entrada alvo
+            // Atualiza texto sobre o valor da carta alvo
             list.entries.setCoinsText( entry );
           }
         }
@@ -1357,40 +1357,20 @@ Object.defineProperties( DeckBuildingScreen, {
 
       // Ajusta valores da lista de equipamentos segundo quantidade de anões no baralho ativo
       function adjustEquipmentValues() {
-        // Identificadores
-        var dwarvesAmount = activeDeck.cards.beings.filter( being => being.content.typeset.race == 'dwarf' ).length,
-            coinsToReduce = Math.min( dwarvesAmount * 10, 60 );
+        // Ativa característica 'Produção Engenhosa', tendo como referência o baralho ativo e como alvo as cartas da lista de equipamentos
+        m.Dwarf.triggerIngeniousCraftsmanship( activeDeck, equipmentsList.cards );
 
-        // Itera por entradas da lista de equipamentos
-        for( let entry of equipmentsList.entries ) {
-          // Atualiza valor atual da carta alvo
-          entry.card.coins.current = Math.max( entry.card.coins.base - coinsToReduce, 5 );
-
-          // Atualiza texto sobre o valor da carta da entrada alvo
-          equipmentsList.entries.setCoinsText( entry );
-        }
+        // Atualiza texto sobre o valor das cartas da lista de equipamentos
+        for( let entry of equipmentsList.entries ) equipmentsList.entries.setCoinsText( entry );
       }
 
-      // Ajusta valores da lista de equipamentos segundo quantidade de anões no baralho ativo
+      // Ajusta valores da lista de magias segundo quantidade de elfos canalizadores no baralho ativo
       function adjustMagicValues() {
-        // Identificadores
-        let elfChannelers = activeDeck.cards.beings.filter( being => being.content.typeset.race == 'elf' && being.content.stats.combativeness.channeling ),
-            coinsToReduce = {};
+        // Ativa característica 'Maestria Arcana', tendo como referência o baralho ativo e como alvo as cartas da lista de magias
+        m.Elf.triggerArcaneMastery( activeDeck, magicsList.cards );
 
-        // Define moedas a serem reduzidas por senda
-        for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] )
-          coinsToReduce[ path ] = Math.min(
-            elfChannelers.reduce( ( accumulator, current ) => accumulator += current.content.stats.combativeness.channeling.paths[ path ].skill, 0 ) * 5, 60
-          );
-
-        // Itera por entradas da lista de magias
-        for( let entry of magicsList.entries ) {
-          // Atualiza valor atual da carta alvo
-          entry.card.coins.current = Math.max( entry.card.coins.base - coinsToReduce[ entry.card.content.typeset.path ], 5 );
-
-          // Atualiza texto sobre o valor da carta da entrada alvo
-          magicsList.entries.setCoinsText( entry );
-        }
+        // Atualiza texto sobre o valor das cartas da lista de magias
+        for( let entry of magicsList.entries ) magicsList.entries.setCoinsText( entry );
       }
     }
   },

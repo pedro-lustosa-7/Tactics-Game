@@ -129,41 +129,6 @@ export const command = function () {
 
       // Ajusta valor original do escopo de quantidade máxima de humanos
       this.scopes.creature.race.human.baseMax = this.scopes.creature.race.human.max;
-    },
-    // Ajusta quantidade máxima de humanos no comando segundo quantidade acima da mínima de outras criaturas
-    adjustMaxHumans: function ( eventData = {} ) {
-      // Identificadores
-      var raceScope = this.scopes.creature.race,
-          { eventType, eventPhase, cards } = eventData;
-
-      // Não executa função caso quantidade máxima de humanos seja por padrão nula
-      if( !raceScope.human.max ) return false;
-
-      // Redefine quantidade máxima de humanos para o valor original caso o comandante esteja para ser removido do baralho atual
-      if( eventPhase == 'start' && eventType == 'remove' && cards?.includes( sourceCard ) ) return raceScope.human.max = raceScope.human.baseMax;
-
-      // Captura incremento a ser adicionado à quantidade máxima de humanos
-      let increment = ( function () {
-            // Identificadores
-            var increment = 0,
-                targetRaces = Object.keys( raceScope ).filter( race => raceScope[ race ].max && race != 'human' );
-
-            // Itera por raças passíveis de incrementarem a quantidade máxima de humanos
-            for( let race of targetRaces ) {
-              // Identificadores
-              let raceAmount = sourceCard.deck?.cards.creatures.filter( card => card.content.typeset.race == race ).length ?? 0,
-                  amountAboveMin = raceAmount - raceScope[ race ].min;
-
-              // Ajusta incremento com base na diferença entre quantidade atual da raça alvo e sua quantidade mínima
-              increment += amountAboveMin >= 5 ? 3 : amountAboveMin >= 3 ? 2 : amountAboveMin >= 1 ? 1 : 0;
-            }
-
-            // Retorna incremento a ser adiciono
-            return increment;
-          } ).call( this );
-
-      // Retorna valor ajustado da quantidade máxima de humanos no comando
-      return raceScope.human.max = raceScope.human.baseMax + increment;
     }
   }
 };

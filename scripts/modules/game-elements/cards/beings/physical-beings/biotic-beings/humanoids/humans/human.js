@@ -76,9 +76,9 @@ defineProperties: {
     let traits = human.content.traits;
 
     /// Inserção de características
-    traits.push(
-      // Diversidade Social – Implementado via 'adjustMaxHumans', em 'mixins/card-stats/command.js'
-      {
+    Object.assign( traits, {
+      // Diversidade Social – Implementado via 'triggerSocialDiversity'
+      socialDiversity: {
         // Nome
         name: 'social-diversity',
         // Título
@@ -87,7 +87,7 @@ defineProperties: {
         description: 'Em escopos de comando, o máximo de humanos comandáveis, quando não [nulo/infinito], aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho esteja acima da mínima por 1, 3 e 5.'
       },
       // Flexibilidade Tática
-      {
+      tacticalFlexibility: {
         // Nome
         name: 'tactical-flexibility',
         // Título
@@ -95,7 +95,7 @@ defineProperties: {
         // Descrição
         description: 'Em paridades de remobilizações, as 2 primeiras ações dedicadas cometidas via humanos são convertidas para livres.'
       }
-    );
+    } );
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = human.content.stats.attributes.current;
@@ -135,6 +135,43 @@ defineProperties: {
       modifier: 0,
       recovery: 3
     } );
+  }
+
+  // Ativação do efeito da característica 'socialDiversity'
+  Human.triggerSocialDiversity = function ( commander, eventData = {} ) {
+    // Identificadores
+    var { command } = commander.content.stats,
+        { race: raceScope } = command.scopes.creature,
+        { eventPhase, eventType, cards } = eventData;
+
+    // Não executa função caso quantidade máxima de humanos seja por padrão nula
+    if( !raceScope.human.max ) return false;
+
+    // Redefine quantidade máxima de humanos para o valor original caso o comandante esteja para ser removido do baralho atual
+    if( eventPhase == 'start' && eventType == 'remove' && cards?.includes( commander ) ) return raceScope.human.max = raceScope.human.baseMax;
+
+    // Captura incremento a ser adicionado à quantidade máxima de humanos
+    let increment = ( function () {
+      // Identificadores
+      var increment = 0,
+          targetRaces = Object.keys( raceScope ).filter( race => raceScope[ race ].max && race != 'human' );
+
+      // Itera por raças passíveis de incrementarem a quantidade máxima de humanos
+      for( let race of targetRaces ) {
+        // Identificadores
+        let raceAmount = commander.deck?.cards.creatures.filter( card => card.content.typeset.race == race ).length ?? 0,
+            amountAboveMin = raceAmount - raceScope[ race ].min;
+
+        // Ajusta incremento com base na diferença entre quantidade atual da raça alvo e sua quantidade mínima
+        increment += amountAboveMin >= 5 ? 3 : amountAboveMin >= 3 ? 2 : amountAboveMin >= 1 ? 1 : 0;
+      }
+
+      // Retorna incremento a ser adicionado
+      return increment;
+    } ).call( command );
+
+    // Retorna valor ajustado da quantidade máxima de humanos no comando
+    return raceScope.human.max = raceScope.human.baseMax + increment;
   }
 }
 

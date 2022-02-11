@@ -77,9 +77,9 @@ defineProperties: {
     let traits = orc.content.traits;
 
     /// Inserção de características
-    traits.push(
+    Object.assign( traits, {
       // Adrenalina Feroz
-      {
+      fierceAdrenaline: {
         // Nome
         name: 'fierce-adrenaline',
         // Título
@@ -88,7 +88,7 @@ defineProperties: {
         description: 'Orques ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem durante um mesmo combate. Em adição, esses marcadores, independentemente da procedência, são removidos de orques de modo transitivo.'
       },
       // Disparos Poderosos
-      {
+      powerfulShots: {
         // Nome
         name: 'powerful-shots',
         // Título
@@ -96,7 +96,7 @@ defineProperties: {
         // Descrição
         description: 'O alcance máximo dos ataques "disparar" de arcos e fundas usados por orques aumenta em 1, até R5.'
       }
-    );
+    } );
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = orc.content.stats.attributes.current;

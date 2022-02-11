@@ -13,7 +13,7 @@ export const Being = function ( config = {} ) {
     m.oAssert( !this.isBounded || this.isToken );
     m.oAssert( typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
-    m.oAssert( this.content.traits.every( trait => trait.name && trait.title && trait.description ) );
+    m.oAssert( Object.values( this.content.traits ).every( trait => trait.name && trait.title && trait.description ) );
     m.oAssert( stats.effectivity.conductivity.current >= 0 && stats.effectivity.conductivity.current <= 3 );
   }
 
@@ -191,7 +191,7 @@ defineProperties: {
     let content = being.content;
 
     /// Indica características do ente
-    content.traits = [];
+    content.traits = {};
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

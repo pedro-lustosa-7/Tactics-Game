@@ -94,9 +94,9 @@ defineProperties: {
     let traits = gnome.content.traits;
 
     /// Inserção de características
-    traits.push(
+    Object.assign( traits, {
       // Mágica Compartilhada
-      {
+      sharedMagic: {
         // Nome
         name: 'shared-magic',
         // Título
@@ -105,7 +105,7 @@ defineProperties: {
         description: 'Magias ativadas por gnomos voltam a estar suspensas após [interrompida sua canalização/seu desuso].'
       },
       // Aptidão Vôthica
-      {
+      vothAptitude: {
         // Nome
         name: 'voth-aptitude',
         // Título
@@ -113,7 +113,7 @@ defineProperties: {
         // Descrição
         description: 'Magias de Voth canalizadas por gnomos ganham automática e gratuitamente o efeito de "Potencializar", magia que, pois, é invinculável a elas.'
       }
-    );
+    } );
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = gnome.content.stats.attributes.current;

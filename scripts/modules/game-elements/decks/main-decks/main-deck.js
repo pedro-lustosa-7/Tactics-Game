@@ -28,10 +28,10 @@ export const MainDeck = function ( config = {} ) {
   // Eventos
 
   /// Para ajustar quantidade máxima de humanos aceitos pelo comandante deste baralho, quando existente
-  m.events.deckChangeEnd.any.add( this, ( eventData ) => this.cards.commander?.content.stats.command.adjustMaxHumans( eventData ) );
+  m.events.deckChangeEnd.any.add( this, ( eventData ) => this.cards.commander ? m.Human.triggerSocialDiversity( this.cards.commander, eventData ) : null );
 
   /// Para redefinir quantidade máxima de humanos aceitos pelo comandante deste baralho quando ele estiver para ser removido do baralho
-  m.events.deckChangeStart.remove.add( this, ( eventData ) => this.cards.commander?.content.stats.command.adjustMaxHumans( eventData ) );
+  m.events.deckChangeStart.remove.add( this, ( eventData ) => this.cards.commander ? m.Human.triggerSocialDiversity( this.cards.commander, eventData ) : null );
 }
 
 /// Propriedades do construtor

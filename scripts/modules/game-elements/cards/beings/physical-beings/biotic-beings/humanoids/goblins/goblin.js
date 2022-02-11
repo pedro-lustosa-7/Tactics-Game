@@ -79,9 +79,9 @@ defineProperties: {
     let traits = goblin.content.traits;
 
     /// Inserção de características
-    traits.push(
+    Object.assign( traits, {
       // Emboscada Oportuna
-      {
+      timelyAmbush: {
         // Nome
         name: 'timely-ambush',
         // Título
@@ -90,7 +90,7 @@ defineProperties: {
         description: 'Em combates, quando o fluxo chega ao segmento de preparo de um goblin suspenso, a ele é habilitada a ação livre e singular "mobilizar", cometível durante o resto do combate atual e enquanto mirando uma zona de engajamento existente.'
       },
       // Recuo Matreiro
-      {
+      slipperyRetreat: {
         // Nome
         name: 'slippery-retreat',
         // Título
@@ -98,7 +98,7 @@ defineProperties: {
         // Descrição
         description: 'A ação "desengajar" de goblines: é livre; pode mirar o rol do acionante, para o suspender.'
       }
-    );
+    } );
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = goblin.content.stats.attributes.current;

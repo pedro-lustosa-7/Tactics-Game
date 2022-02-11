@@ -541,7 +541,8 @@ defineProperties: {
 
               // Retorna ícone do título
               return new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconPath.super ][ iconPath.sub ] ] );
-            } )();
+            } )(),
+            cardTraits = Object.values( sourceCard.content.traits ?? {} );
 
         // Inserção dos elementos
         titleContainer.addChild( titleText, titleIcon );
@@ -553,14 +554,14 @@ defineProperties: {
         titleText.position.set( titleIcon.width + 10, titleContainer.height * .5 - titleText.height * .5 );
 
         // Definição do texto suspenso sobre características, se aplicável
-        if( sourceCard.content.traits?.length ) {
+        if( cardTraits.length ) {
           // Montagem do texto suspenso
 
           /// Cabeçalho
           titleIcon.hoverText = `Características de ${ m.displayTexts.getRace( sourceCard.content.typeset.race, { plural: true } ) }\n\n`;
 
           /// Corpo
-          for( let trait of sourceCard.content.traits ) titleIcon.hoverText += `${ trait.title }\n  ${ trait.description }\n\n`;
+          for( let trait of cardTraits ) titleIcon.hoverText += `${ trait.title }\n  ${ trait.description }\n\n`;
 
           /// Remoção da quebra de linha final
           titleIcon.hoverText = titleIcon.hoverText.trimEnd();

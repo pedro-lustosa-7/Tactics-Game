@@ -76,9 +76,9 @@ defineProperties: {
     let traits = elf.content.traits;
 
     /// Inserção de características
-    traits.push(
-      // Maestria Arcana – Implementado via 'adjustDeckCoins', em 'decks/deck.js'
-      {
+    Object.assign( traits, {
+      // Maestria Arcana – Implementado via 'triggerArcaneMastery'
+      arcaneMastery: {
         // Nome
         name: 'arcane-mastery',
         // Título
@@ -87,7 +87,7 @@ defineProperties: {
         description: 'Ao montar baralhos, o valor de magias é reduzido em 5 moedas por nível de sua senda detido por elfos no baralho alvo, até uma redução máxima de 60 moedas por senda ou um custo mínimo de 5 moedas.'
       },
       // Empunhadura Exímia
-      {
+      dexterousWielding: {
         // Nome
         name: 'dexterous-wielding',
         // Título
@@ -95,7 +95,7 @@ defineProperties: {
         // Descrição
         description: 'Elfos não sofrem penalidades de empunhadura dupla.'
       }
-    );
+    } );
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = elf.content.stats.attributes.current;
@@ -135,6 +135,29 @@ defineProperties: {
       modifier: 0,
       recovery: 3
     } );
+  },
+
+  // Ativação do efeito da característica 'arcaneMastery'
+  Elf.triggerArcaneMastery = function ( deck, magics = deck.cards.magics ) {
+    // Identificadores
+    var elfChannelers = deck.cards.beings.filter( being => being.content.typeset.race == 'elf' && being.content.stats.combativeness.channeling ),
+        coinsToReduce = {};
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( deck instanceof m.Deck && magics instanceof Array );
+      m.oAssert( magics.every( magic => magic instanceof m.Magic ) );
+    }
+
+    // Define moedas a serem reduzidas por senda
+    for( let path of [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ] )
+      coinsToReduce[ path ] = Math.min(
+        elfChannelers.reduce( ( accumulator, current ) => accumulator += current.content.stats.combativeness.channeling.paths[ path ].skill, 0 ) * 5, 60
+      );
+
+    // Ajusta valor atual de magias passadas segundo quantidade de elfos atualmente no baralho alvo com nível na senda da magia, até valor mínimo de 5
+    for( let magic of magics )
+      magic.coins.current = Math.max( magic.coins.base - coinsToReduce[ magic.content.typeset.path ], 5 );
   }
 }
 

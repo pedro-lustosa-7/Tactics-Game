@@ -75,9 +75,9 @@ defineProperties: {
     let traits = halfing.content.traits;
 
     /// Inserção de características
-    traits.push(
+    Object.assign( traits, {
       // Batedores Irrequietos
-      {
+      restlessScouting: {
         // Nome
         name: 'restless-scouting',
         // Título
@@ -86,7 +86,7 @@ defineProperties: {
         description: 'Em mobilizações, a cada halfing ativo do jogador da paridade atual é habilitada a ação dedicada e singular "posicionar", cujo efeito é igual ao da homônima de remobilizações.'
       },
       // Destino Agraciado
-      {
+      blessedFate: {
         // Nome
         name: 'blessed-fate',
         // Título
@@ -94,7 +94,7 @@ defineProperties: {
         // Descrição
         description: 'Em pré-combates, cada halfing ativo ou suspenso se vincula a 1 ponto de destino embutido e intransitivo, a ser usado via o vinculante antes dos pontos de destino de seu jogador.'
       }
-    );
+    } );
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = halfing.content.stats.attributes.current;

@@ -75,9 +75,9 @@ defineProperties: {
     let traits = dwarf.content.traits;
 
     /// Inserção de características
-    traits.push(
-      // Produção Engenhosa – Implementado via 'adjustDeckCoins', em 'decks/deck.js'
-      {
+    Object.assign( traits, {
+      // Produção Engenhosa – Implementado via 'triggerIngeniousCraftsmanship'
+      ingeniousCraftsmanship: {
         // Nome
         name: 'ingenious-craftsmanship',
         // Título
@@ -86,7 +86,7 @@ defineProperties: {
         description: 'Ao montar baralhos, o valor de equipamentos é reduzido em 10 moedas por anão no baralho alvo, até uma redução máxima de 60 moedas ou um custo mínimo de 5 moedas.'
       },
       // Essência Antimágica
-      {
+      antimagicEssence: {
         // Nome
         name: 'antimagic-essence',
         // Título
@@ -94,7 +94,7 @@ defineProperties: {
         // Descrição
         description: 'Anões não podem ser o alvo direto de magias de [Enoth/Voth] com potência menor do que 6.'
       }
-    );
+    } );
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = dwarf.content.stats.attributes.current;
@@ -143,6 +143,22 @@ defineProperties: {
       // Elementais
       mana: 3
     } );
+  }
+
+  // Ativação do efeito da característica 'ingeniousCraftsmanship'
+  Dwarf.triggerIngeniousCraftsmanship = function ( deck, equipments = deck.cards.equipments ) {
+    // Identificadores
+    var dwarvesAmount = deck.cards.beings.filter( being => being.content.typeset.race == 'dwarf' ).length,
+        coinsToReduce = Math.min( dwarvesAmount * 10, 60 );
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( deck instanceof m.Deck && equipments instanceof Array );
+      m.oAssert( equipments.every( equipment => equipment instanceof m.Equipment ) );
+    }
+
+    // Ajusta valor atual de equipamentos segundo quantidade de anões atualmente no baralho, até valor mínimo de 5
+    for( let equipment of equipments ) equipment.coins.current = Math.max( equipment.coins.base - coinsToReduce, 5 );
   }
 }
 

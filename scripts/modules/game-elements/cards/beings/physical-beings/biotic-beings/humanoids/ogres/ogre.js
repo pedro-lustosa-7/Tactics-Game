@@ -76,9 +76,9 @@ defineProperties: {
     let traits = ogre.content.traits;
 
     /// Inserção de características
-    traits.push(
+    Object.assign( traits, {
       // Caminhada Lenta
-      {
+      slowPace: {
         // Nome
         name: 'slow-pace',
         // Título
@@ -87,7 +87,7 @@ defineProperties: {
         description: 'As ações "engajar" e "desengajar" de ogros são plenas.'
       },
       // Afã Combativo
-      {
+      fightingEagerness: {
         // Nome
         name: 'fighting-eagerness',
         // Título
@@ -95,7 +95,7 @@ defineProperties: {
         // Descrição
         description: 'Cada ogro em uma zona de engajamento ganha 1 ataque de oportunidade por ação "engajar" do oponente que for completada e mirar sua zona, a ser desferido contra um alvo à escolha do atacante.'
       }
-    );
+    } );
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = ogre.content.stats.attributes.current;
