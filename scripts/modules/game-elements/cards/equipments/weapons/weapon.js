@@ -41,7 +41,7 @@ export const Weapon = function ( config = {} ) {
       for( let damageType in attack.damage ) {
         attack.damage[ damageType ] *= sizeModifier;
 
-        if( [ 'concussion', 'pierce', 'slash' ].includes( damageType ) ) attack.damage[ damageType ] += masterpieceModifier;
+        if( [ 'blunt', 'slash', 'pierce' ].includes( damageType ) ) attack.damage[ damageType ] += masterpieceModifier;
       }
       // Penetração
       attack.penetration *= sizeModifier;

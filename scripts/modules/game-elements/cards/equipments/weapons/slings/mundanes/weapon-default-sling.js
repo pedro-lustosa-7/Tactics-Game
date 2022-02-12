@@ -72,7 +72,7 @@ defineProperties: {
         name: 'shoot',
         modifier: 0,
         damage: {
-          concussion: 2
+          blunt: 2
         },
         penetration: 1,
         recovery: 4,

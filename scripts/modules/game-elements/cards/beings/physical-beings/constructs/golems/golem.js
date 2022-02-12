@@ -99,7 +99,7 @@ defineProperties: {
       name: 'bash',
       modifier: 0,
       damage: {
-        concussion: 10
+        blunt: 10
       },
       recovery: 3,
       range: 'M3'
@@ -124,7 +124,7 @@ defineProperties: {
     /// Resistências
     Object.assign( currentResistances, {
       // Físicas
-      concussion: 8, pierce: Infinity, slash: 15,
+      blunt: 8, slash: 15, pierce: Infinity,
       // Elementais
       fire: 5
     } );

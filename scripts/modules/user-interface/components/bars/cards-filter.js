@@ -387,7 +387,7 @@ Object.defineProperties( CardsFilter, {
         filtersContainer.addChild( filter );
 
         // Redimensiona filtro
-        filter.scale.set( .3 );
+        filter.oScaleByGreaterSize( 30 );
 
         // Posiciona filtro
         filter.position.set(

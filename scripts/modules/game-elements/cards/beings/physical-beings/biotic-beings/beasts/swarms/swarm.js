@@ -109,7 +109,7 @@ defineProperties: {
     /// Resistências
     Object.assign( currentResistances, {
       // Físicas
-      concussion: Infinity, pierce: Infinity, slash: Infinity
+      blunt: Infinity, slash: Infinity, pierce: Infinity
     } );
 
     // Atribuição de propriedades de 'content.effects'

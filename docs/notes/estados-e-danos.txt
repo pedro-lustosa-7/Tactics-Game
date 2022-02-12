@@ -75,11 +75,12 @@ Tipos de Dano:
   Concussão:
     Caso dano seja igual ou superior a 1/4 da vida de alvo, ele é atordoado por 1 segmento.
 
-  Perfuração:
-
   Corte:
     Caso alvo tenha proteção contra corte, o que restar desse dano é convertido em dano concussivo.
     Em adição, caso penetração do dano cortante seja maior do que proteção contra corte do traje, o traje é afastado, e o dano é aplicado por inteiro a alvo, enquanto cortante.
+
+  Perfuração:
+
 
   Fogo:
     Alvo é incendiado. Nesse estado, ele se torna indefeso e recebe o dano de fogo ao fim de cada segmento de uma sequência contígua, que: para entes de tamanho pequeno, é composta por 2 segmentos; para médios, 3; para grandes, 4.

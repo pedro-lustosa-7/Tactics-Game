@@ -544,12 +544,12 @@ defineProperties: {
   displayTexts.getDamage = function ( string ) {
     // Retorna texto equivalente a 'string'
     switch( string ) {
-      case 'concussion':
+      case 'blunt':
         return 'Concussão';
-      case 'pierce':
-        return 'Perfuração';
       case 'slash':
         return 'Corte';
+      case 'pierce':
+        return 'Perfuração';
       case 'fire':
         return 'Fogo';
       case 'shock':

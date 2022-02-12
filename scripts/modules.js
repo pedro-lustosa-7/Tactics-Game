@@ -13,6 +13,7 @@ import './modules/config/vendors/utils/array-cycle.js';
 //// Do Pixi
 import './modules/config/vendors/pixi/double-click-event.js';
 import './modules/config/vendors/pixi/text-input.js';
+import './modules/config/vendors/pixi/scale-by-greater-size.js';
 
 //// Do jogo
 import { app } from './modules/config/app.js';

@@ -17,7 +17,7 @@ export const resistances = function () {
     // Resistências atuais
     current: {
       // Físicas
-      concussion: 0, pierce: 0, slash: 0,
+      blunt: 0, slash: 0, pierce: 0,
       // Elementais
       fire: 0, shock: 0, mana: 0,
       // Astrais

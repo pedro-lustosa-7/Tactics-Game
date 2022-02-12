@@ -534,9 +534,7 @@ defineProperties: {
               // Identificadores
               var iconPath =
                 sourceCard instanceof m.Being ? { super: 'races', sub: sourceCard.content.typeset.race } :
-                sourceCard instanceof m.Weapon ? { super: 'weapons', sub: sourceCard.content.typeset.role.name } :
-                [ m.Garment, m.Implement ].some( constructor => sourceCard instanceof constructor ) ?
-                  { super: 'equipages', sub: sourceCard.content.typeset.equipage } :
+                sourceCard instanceof m.Equipment ? { super: 'equipages', sub: sourceCard.content.typeset.equipage } :
                 sourceCard instanceof m.Magic ? { super: 'paths', sub: sourceCard.content.typeset.path } : null;
 
               // Retorna ícone do título
@@ -548,7 +546,7 @@ defineProperties: {
         titleContainer.addChild( titleText, titleIcon );
 
         // Redimensionamento do ícone
-        titleIcon.scale.set( .34 );
+        titleIcon.oScaleByGreaterSize( 34 );
 
         // Posicionamento do texto
         titleText.position.set( titleIcon.width + 10, titleContainer.height * .5 - titleText.height * .5 );
@@ -1303,7 +1301,7 @@ defineProperties: {
                 baseStat = cardFighting.weapons[ name ].baseSkill;
 
             // Ajuste de cor do texto
-            if( text.text == baseStat ) text.tint = m.data.colors.gray;
+            if( text.text > baseStat ) text.tint = m.data.colors.green;
 
             // Textos suspensos
 
@@ -1687,7 +1685,7 @@ defineProperties: {
         } );
 
         // Redimensionamento do ícone
-        sectionIcon?.scale.set( .18 );
+        sectionIcon?.oScaleByGreaterSize( 18 );
 
         // Posicionamento dos elementos
 
@@ -1754,7 +1752,7 @@ defineProperties: {
           sectionContainer.addChild( componentContainers[i] );
 
           // Redimensionamento do ícone do componente
-          componentIcons[i].scale.set( .18 );
+          componentIcons[i].oScaleByGreaterSize( 18 );
 
           // Posicionamento do componente
 
@@ -2584,7 +2582,7 @@ defineProperties: {
               coinsText = coinsContainer.bitmap = coinsContainer.addChild( new PIXI.BitmapText( String( deckCoins.max - deckCoins.spent ), textStyle ) );
 
           // Redimensionamento do ícone
-          coinsIcon.scale.set( .21 );
+          coinsIcon.oScaleByGreaterSize( 21 );
 
           // Posicionamentos
 
@@ -2929,7 +2927,7 @@ defineProperties: {
         );
 
         // Redimensiona opção alvo
-        option.scale.set( .12 );
+        option.oScaleByGreaterSize( 12 );
 
         // Posiciona opção alvo
         option.x = previousOption ? previousOption.x + previousOption.width + marginX : 0;

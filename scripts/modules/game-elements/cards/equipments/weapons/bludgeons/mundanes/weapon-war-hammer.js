@@ -72,7 +72,7 @@ defineProperties: {
         name: 'bash',
         modifier: 1,
         damage: {
-          concussion: 4
+          blunt: 4
         },
         penetration: 2,
         recovery: 1,

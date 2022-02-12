@@ -262,7 +262,7 @@ export const CardsList = function ( config = {} ) {
           coinsText = coinsContainer.bitmap = coinsContainer.addChild( new PIXI.BitmapText( card.coins.current.toString(), textStyle ) );
 
       // Redimensionamento do ícone de moedas
-      coinsIcon.scale.set( .26 );
+      coinsIcon.oScaleByGreaterSize( 26 );
 
       // Definição do texto suspenso do ícone de moedas
       coinsIcon.hoverText = m.displayTexts.getMisc( 'coin', { plural: true } );

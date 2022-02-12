@@ -68,7 +68,7 @@ defineProperties: {
       // Resistências
       resistances: {
         // Físicas
-        concussion: 0, pierce: 2, slash: 4,
+        blunt: 0, slash: 4, pierce: 2,
         // Elementais
         fire: 0, shock: 1, mana: 0,
         // Astrais

@@ -8,7 +8,7 @@ Ataque Distante
 Tipos de Dano
 
  Físico
-  Concussão  Perfuração  Corte
+  Concussão  Corte  Perfuração
 
  Elemental
   Fogo       Choque      Mana

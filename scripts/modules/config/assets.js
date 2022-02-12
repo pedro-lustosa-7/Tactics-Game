@@ -83,7 +83,7 @@ defineProperties: {
         penetration: 'dummy-icon',
         recovery: 'dummy-icon',
         range: 'dummy-icon',
-        conductivity: 'dummy-icon'
+        conductivity: 'shock'
       },
       // De atributos
       attributes: {
@@ -110,7 +110,7 @@ defineProperties: {
         swarm: 'dummy-icon',
         undead: 'dummy-icon',
         salamander: 'dummy-icon',
-        golem: 'dummy-icon',
+        golem: 'golem',
         tulpa: 'dummy-icon',
         spirit: 'dummy-icon',
         demon: 'dummy-icon',
@@ -132,9 +132,9 @@ defineProperties: {
       },
       // De equipagens
       equipages: {
-        weapon: 'dummy-icon',
-        garment: 'dummy-icon',
-        implement: 'dummy-icon'
+        weapon: 'weapon',
+        garment: 'garment',
+        implement: 'implement'
       },
       // De tamanhos
       sizes: {
@@ -152,28 +152,28 @@ defineProperties: {
       },
       // De armas
       weapons: {
-        unarmed: 'dummy-icon',
-        bludgeon: 'dummy-icon',
-        sword: 'dummy-icon',
-        axe: 'dummy-icon',
-        spear: 'dummy-icon',
-        shield: 'dummy-icon',
-        sling: 'dummy-icon',
-        bow: 'dummy-icon',
-        crossbow: 'dummy-icon'
+        unarmed: 'unarmed',
+        bludgeon: 'bludgeon',
+        sword: 'sword',
+        axe: 'axe',
+        spear: 'spear',
+        shield: 'shield',
+        sling: 'sling',
+        bow: 'bow',
+        crossbow: 'crossbow'
       },
       // De manobras
       maneuvers: {
-        unarmed: 'dummy-icon',
-        bash: 'dummy-icon',
-        cut: 'dummy-icon',
-        thrust: 'dummy-icon',
+        unarmed: 'unarmed',
+        bash: 'blunt',
+        cut: 'slash',
+        thrust: 'pierce',
         shoot: 'dummy-icon',
         throw: 'dummy-icon',
         scratch: 'dummy-icon',
         bite: 'dummy-icon',
         swarm: 'dummy-icon',
-        burn: 'dummy-icon',
+        burn: 'fire',
         rapture: 'dummy-icon',
         repress: 'dummy-icon',
         dodge: 'dummy-icon',
@@ -183,13 +183,13 @@ defineProperties: {
       },
       // De danos
       damages: {
-        concussion: 'dummy-icon',
-        pierce: 'dummy-icon',
-        slash: 'dummy-icon',
-        fire: 'dummy-icon',
-        shock: 'dummy-icon',
-        mana: 'dummy-icon',
-        ether: 'dummy-icon'
+        blunt: 'blunt',
+        slash: 'slash',
+        pierce: 'pierce',
+        fire: 'fire',
+        shock: 'shock',
+        mana: 'mana',
+        ether: 'ether'
       },
       // De sendas
       paths: {

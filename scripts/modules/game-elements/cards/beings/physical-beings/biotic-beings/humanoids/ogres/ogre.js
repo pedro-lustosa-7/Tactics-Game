@@ -123,7 +123,7 @@ defineProperties: {
       name: 'unarmed',
       modifier: 0,
       damage: {
-        concussion: 3
+        blunt: 3
       },
       recovery: 3,
       range: 'M3'

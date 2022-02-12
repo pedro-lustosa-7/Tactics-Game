@@ -81,7 +81,7 @@ defineProperties: {
     /// Resistências
     Object.assign( currentResistances, {
       // Físicas
-      concussion: Infinity, pierce: Infinity, slash: Infinity,
+      blunt: Infinity, slash: Infinity, pierce: Infinity,
       // Elementais
       fire: Infinity
     } );
