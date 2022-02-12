@@ -23,28 +23,31 @@ export const CommanderFinnael = function ( config = {} ) {
     // De comandante
     command.setScopes( {
       creature: {
+        total: { min: 7, max: 9 },
         race: {
-          gnome: { min: 3 },
-          dwarf: { min: 4 },
-          human: { max: 0 },
-          orc: { max: 0 },
-          elf: { max: 0 },
-          halfing: { max: 0 },
-          goblin: { max: 0 },
-          ogre: { max: 0 }
+          dwarf: { min: 4, max: 6 },
+          gnome: { min: 3, max: 5 }
         },
         roleType: {
           melee: { min: 2, max: 4 },
           ranged: { min: 0, max: 2 },
           magical: { min: 2, max: 4 }
         },
-        total: { min: 7, max: 9 }
+        experienceLevel: {
+          1: { max: 9 },
+          2: { max: 9 },
+          3: { max: 9 },
+          4: { max: 9 }
+        }
       },
       equipment: {
+        total: { min: 10, max: 12 },
         grade: {
+          ordinary: { max: 12 },
+          masterpiece: { max: 12 },
+          artifact: { max: 12 },
           relic: { min: 0, max: 2 }
-        },
-        total: { min: 10, max: 12 }
+        }
       },
       magic: {
         total: { min: 10, max: 12 }

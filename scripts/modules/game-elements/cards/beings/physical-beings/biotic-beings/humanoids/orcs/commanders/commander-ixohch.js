@@ -24,34 +24,39 @@ export const CommanderIxohch = function ( config = {} ) {
     // De comandante
     command.setScopes( {
       creature: {
-        race: {
-          orc: { min: 4 },
-          goblin: { min: 2, max: 4 },
-          ogre: { min: 1, max: 3 },
-          human: { max: 0 },
-          elf: { max: 0 },
-          dwarf: { max: 0 },
-          halfing: { max: 0 },
-          gnome: { max: 0 }
-        },
-        roleType: {
-          melee: { min: 5, max: 8 },
-          ranged: { max: 4 },
-          magical: { min: 2, max: 4 }
-        },
         total: { min: 9, max: 11, constraint: {
           check: ( ...cards ) => cards.every( card => card.content.typeset.experience.level != 4 || card.content.typeset.race == 'orc' ),
           description:
             'Sem criaturas de ' + m.displayTexts.getExperienceLevel( 4 ).toLowerCase() + ' outras que ' +
             m.displayTexts.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
-        } }
+        } },
+        race: {
+          orc: { min: 4, max: 8 },
+          goblin: { min: 2, max: 4 },
+          ogre: { min: 1, max: 3 }
+        },
+        roleType: {
+          melee: { min: 4, max: 8 },
+          ranged: { max: 4 },
+          magical: { min: 2, max: 4 }
+        },
+        experienceLevel: {
+          1: { max: 11 },
+          2: { max: 11 },
+          3: { max: 11 },
+          4: { max: 8 }
+        }
       },
       equipment: {
+        total: { max: 6 },
         grade: {
-          artifact: { max: 2 },
-          relic: { max: 0 }
-        },
-        total: { max: 6 }
+          ordinary: { max: 6 },
+          masterpiece: { max: 6 },
+          artifact: { max: 2 }
+        }
+      },
+      magic: {
+        total: { min: 12, max: 20 }
       }
     } );
 

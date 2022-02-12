@@ -185,6 +185,9 @@ export { GoblinSorcerer } from './modules/game-elements/cards/beings/physical-be
 ///////// Ogros
 export { Ogre } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/ogres/ogre.js';
 
+////////// Comandantes
+export { CommanderGamomba } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/ogres/commanders/commander-gamomba.js';
+
 ////////// Lutadores
 export { OgreMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/ogres/fighters/ogre-maceman.js';
 export { OgreAxeman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/ogres/fighters/ogre-axeman.js';

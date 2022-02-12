@@ -23,12 +23,21 @@ export const CommanderDofro = function ( config = {} ) {
     // De comandante
     command.setScopes( {
       creature: {
+        total: { min: 8, max: 8, constraint: {
+          check: ( ...cards ) => cards.every( card =>
+            ( card.content.typeset.race != 'halfing' || card.content.typeset.role.type != 'magical' ) && card.content.typeset.experience.grade != 'elite'
+          ),
+          description:
+            'Sem ' + m.displayTexts.getRace( 'halfing', { plural: true } ).toLowerCase() + ' ' +
+            m.displayTexts.getRoleType( 'magical', { person: true, plural: true } ).toLowerCase() + '; obrigatório ' +
+            m.displayTexts.getRoleType( 'magical', { person: true } ).toLowerCase() + ' de ' + m.displayTexts.getExperienceLevel( 4 ).toLowerCase() + '.'
+        } },
         race: {
-          halfing: { min: 3, max: 3 },
           human: { max: 1 },
           orc: { max: 1 },
           elf: { max: 1 },
           dwarf: { max: 1 },
+          halfing: { min: 3, max: 3 },
           gnome: { max: 1 },
           goblin: { max: 1 },
           ogre: { max: 1 }
@@ -39,24 +48,23 @@ export const CommanderDofro = function ( config = {} ) {
           magical: { min: 1, max: 3 }
         },
         experienceLevel: {
+          1: { max: 7 },
+          2: { max: 7 },
           3: { max: 3 },
           4: { min: 1, max: 1 }
-        },
-        total: { min: 8, max: 8, constraint: {
-          check: ( ...cards ) => cards.every( card =>
-            ( card.content.typeset.race != 'halfing' || card.content.typeset.role.type != 'magical' ) && card.content.typeset.experience.grade != 'elite'
-          ),
-          description:
-            'Sem ' + m.displayTexts.getRace( 'halfing', { plural: true } ).toLowerCase() + ' ' +
-            m.displayTexts.getRoleType( 'magical', { person: true, plural: true } ).toLowerCase() + '; obrigatório ' +
-            m.displayTexts.getRoleType( 'magical', { person: true } ).toLowerCase() + ' de ' + m.displayTexts.getExperienceLevel( 4 ).toLowerCase() + '.'
-        } }
+        }
       },
       equipment: {
+        total: { min: 5, max: 21 },
         grade: {
+          ordinary: { max: 21 },
+          masterpiece: { max: 21 },
+          artifact: { max: 21 },
           relic: { min: 1, max: 1 }
-        },
-        total: { min: 4 }
+        }
+      },
+      magic: {
+        total: { max: 16 }
       }
     } );
 

@@ -22,15 +22,14 @@ export const CommanderTheMagnate = function ( config = {} ) {
     // De comandante
     command.setScopes( {
       creature: {
+        total: { min: 5, max: 10 },
         race: {
-          dwarf: { max: 4 },
           human: { max: 2 },
+          dwarf: { max: 4 },
           halfing: { max: 2 },
           gnome: { max: 2 },
           goblin: { max: 2 },
-          ogre: { max: 1 },
-          orc: { max: 0 },
-          elf: { max: 0 }
+          ogre: { max: 1 }
         },
         roleType: {
           melee: { min: 2, max: 6 },
@@ -38,16 +37,22 @@ export const CommanderTheMagnate = function ( config = {} ) {
           magical: { max: 4 }
         },
         experienceLevel: {
-          1: { max: 0 },
-          2: { max: 3 }
-        },
-        total: { min: 6, max: 10 }
+          2: { max: 3 },
+          3: { max: 10 },
+          4: { max: 10 }
+        }
       },
       equipment: {
+        total: { min: 6, max: 24 },
         grade: {
+          ordinary: { max: 24 },
+          masterpiece: { max: 24 },
+          artifact: { max: 24 },
           relic: { max: 2 }
-        },
-        total: { min: 8 }
+        }
+      },
+      magic: {
+        total: { max: 18 }
       }
     } );
   }

@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const CommanderGamonba = function ( config = {} ) {
+export const CommanderGamomba = function ( config = {} ) {
   // Iniciação de propriedades
-  CommanderGamonba.init( this );
+  CommanderGamomba.init( this );
 
   // Superconstrutor
   m.Ogre.call( this, config );
@@ -23,33 +23,29 @@ export const CommanderGamonba = function ( config = {} ) {
     // De comandante
     command.setScopes( {
       creature: {
+        total: { min: 6, max: 9 },
         race: {
           halfing: { min: 3, max: 6 },
-          goblin: { min: 3, max: 6 },
-          human: { max: 0 },
-          orc: { max: 0 },
-          elf: { max: 0 },
-          dwarf: { max: 0 },
-          gnome: { max: 0 },
-          ogre: { max: 0 }
+          goblin: { min: 3, max: 6 }
         },
         roleType: {
           melee: { min: 2, max: 6 },
-          ranged: { min: 0, max: 3 },
-          magical: { min: 0, max: 3 }
+          ranged: { max: 3 },
+          magical: { max: 3 }
         },
         experienceLevel: {
-          1: { min: 2 },
-          2: { min: 3 }
-        },
-        total: { min: 6, max: 9 }
+          1: { min: 2, max: 7 },
+          2: { min: 2, max: 7 },
+          3: { max: 5 },
+          4: { max: 5 }
+        }
       },
       equipment: {
+        total: { max: 20 },
         grade: {
-          masterpiece: { max: 0 },
-          relic: { max: 0 }
-        },
-        total: { max: 20 }
+          ordinary: { max: 20 },
+          artifact: { max: 20 }
+        }
       },
       magic: {
         total: { max: 20 }
@@ -69,30 +65,31 @@ export const CommanderGamonba = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  CommanderGamonba.init = function ( commander ) {
+  CommanderGamomba.init = function ( commander ) {
     // Chama 'init' ascendente
     m.Ogre.init( commander );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( commander instanceof CommanderGamonba );
+    if( m.app.isInDevelopment ) m.oAssert( commander instanceof CommanderGamomba );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    commander.name = 'commander-gamonba';
+    commander.name = 'commander-gamomba';
 
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
     /// Título
-    content.title = 'Gamonba';
+    content.title = 'Gamomba';
 
     /// Imagem
     content.image = 'card-front';
 
     /// Epígrafe
     content.epigraph =
-      'Marginalizada por seu desejo de se tornar uma guerreira a despeito de seu sexo, ainda jovem Gamonba foi coagida a abandonar sua vila ogra.';
+      'Marginalizada por desejar se tornar uma guerreira a despeito de seu sexo, ainda jovem Gamomba abandonou sua aldeia ogra em busca de maior acolhimento.\n\n' +
+      'Seus deambulos acabaram quando encontrou moradia em uma vila halfing já habituada a abrigar goblines desertores de maltas próximas. Com o tempo, Gamomba se tornou a principal protetora e matriarca da vila, sendo lá alcunhada de Grande Mãe.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;
@@ -125,11 +122,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  CommanderGamonba.gridOrder = m.data.cards.commanders.push( CommanderGamonba );
+  CommanderGamomba.gridOrder = m.data.cards.commanders.push( CommanderGamomba );
 }
 
 /// Propriedades do protótipo
-CommanderGamonba.prototype = Object.create( m.Ogre.prototype, {
+CommanderGamomba.prototype = Object.create( m.Ogre.prototype, {
   // Construtor
-  constructor: { value: CommanderGamonba }
+  constructor: { value: CommanderGamomba }
 } );

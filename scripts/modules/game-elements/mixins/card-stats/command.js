@@ -55,7 +55,7 @@ export const command = function () {
         magic: {}
       },
       scopeStats = {
-        min: 0, max: Infinity
+        min: 0, max: 0
       };
 
       // Itera por superescopos
