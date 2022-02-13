@@ -12,7 +12,49 @@ export const CommanderDummyCommander = function ( config = {} ) {
   m.Human.call( this, config );
 
   // Testes de estatísticas
-  stats: {}
+  stats: {
+    let command = this.content.stats.command;
+
+    // De comandante
+    command.setScopes( {
+      creature: {
+        total: { max: Infinity },
+        race: {
+          human: { max: Infinity },
+          orc: { max: Infinity },
+          elf: { max: Infinity },
+          dwarf: { max: Infinity },
+          halfing: { max: Infinity },
+          gnome: { max: Infinity },
+          goblin: { max: Infinity },
+          ogre: { max: Infinity }
+        },
+        roleType: {
+          melee: { max: Infinity },
+          ranged: { max: Infinity },
+          magical: { max: Infinity }
+        },
+        experienceLevel: {
+          1: { max: Infinity },
+          2: { max: Infinity },
+          3: { max: Infinity },
+          4: { max: Infinity }
+        }
+      },
+      equipment: {
+        total: { max: Infinity },
+        grade: {
+          ordinary: { max: Infinity },
+          masterpiece: { max: Infinity },
+          artifact: { max: Infinity },
+          relic: { max: Infinity }
+        }
+      },
+      magic: {
+        total: { max: Infinity }
+      }
+    } );
+  }
 };
 
 /// Propriedades do construtor

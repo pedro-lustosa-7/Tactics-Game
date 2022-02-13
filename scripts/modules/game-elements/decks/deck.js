@@ -76,10 +76,13 @@ defineProperties: {
       // Não executa função caso não haja cartas a serem adicionadas
       if( !cards.length ) return cards;
 
-      // Sinaliza início da adição de cartas
-      m.events.deckChangeStart.add.emit( this, { cards: cards } );
+      // Sinaliza ao baralho início da adição de cartas
+      m.events.deckChangeStart.add.emit( this, { cards: cards, deck: this } );
 
-      // Adição das cartas ao baralho
+      // Sinaliza às cartas passadas início da inclusão no baralho
+      cards.forEach( card => m.events.deckChangeStart.add.emit( card, { cards: cards, deck: this } ) );
+
+      // Itera por cartas passadas
       for( let card of cards ) {
         // Adiciona carta ao baralho
         this.cards.push( card );
@@ -94,8 +97,11 @@ defineProperties: {
       // Atualiza data de modificação
       mainDeck.modifiedDate = new Date().toISOString();
 
-      // Sinaliza fim da adição de cartas
-      m.events.deckChangeEnd.add.emit( this, { cards: cards } );
+      // Sinaliza às cartas passadas fim da inclusão no baralho
+      cards.forEach( card => m.events.deckChangeEnd.add.emit( card, { cards: cards, deck: this } ) );
+
+      // Sinaliza ao baralho fim da adição de cartas
+      m.events.deckChangeEnd.add.emit( this, { cards: cards, deck: this } );
 
       // Caso não se tenha requerido validação, retorna cartas adicionadas
       if( skipValidation ) return cards;
@@ -127,8 +133,11 @@ defineProperties: {
       // Não executa função caso não haja cartas a serem removidas
       if( !cardsToRemove.length ) return cards;
 
-      // Sinaliza início da remoção de cartas
-      m.events.deckChangeStart.remove.emit( this, { cards: cardsToRemove } );
+      // Sinaliza ao baralho início da remoção de cartas
+      m.events.deckChangeStart.remove.emit( this, { cards: cardsToRemove, deck: this } );
+
+      // Sinaliza às cartas passadas início de sua remoção do baralho
+      cardsToRemove.forEach( card => m.events.deckChangeStart.remove.emit( card, { cards: cardsToRemove, deck: this } ) );
 
       // Remoção de cartas do baralho
       while( cardsToRemove.length ) {
@@ -148,8 +157,11 @@ defineProperties: {
       // Atualiza data de modificação
       mainDeck.modifiedDate = new Date().toISOString();
 
-      // Sinaliza fim da remoção de cartas
-      m.events.deckChangeEnd.remove.emit( this, { cards: removedCards } );
+      // Sinaliza às cartas passadas fim de sua remoção do baralho
+      removedCards.forEach( card => m.events.deckChangeEnd.remove.emit( card, { cards: removedCards, deck: this } ) );
+
+      // Sinaliza ao baralho fim da remoção de cartas
+      m.events.deckChangeEnd.remove.emit( this, { cards: removedCards, deck: this } );
 
       // Retorna cartas passadas
       return cards;

@@ -17,6 +17,9 @@ export const Card = function ( config = {} ) {
     m.oAssert( !this.isToken || this.caller );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( ( typeset.availability >= 1 && typeset.availability <= 4 ) || ( this.isToken && !typeset.availability ) );
+    m.oAssert( content.effects.actions.every(
+      action => typeof action.execute == 'function' && [ 'creation' ].includes( action.executeOn )
+    ) );
   }
 
   // Superconstrutor
@@ -58,6 +61,9 @@ export const Card = function ( config = {} ) {
 
   /// Mostra menu de contexto do jogo
   this.addListener( 'rightclick', m.GameContextMenu.showContextMenu );
+
+  // Executa efeitos a serem ativados com a criação da carta, quando existentes
+  content.effects.actions.filter( action => action.executeOn == 'creation' ).forEach( action => action.execute( this ) );
 }
 
 /// Propriedades do construtor
@@ -375,8 +381,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Eventos
-    effects.events = [];
+    /// Ações
+    effects.actions = [];
 
     /// Descrição
     effects.description = '';

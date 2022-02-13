@@ -2451,8 +2451,9 @@ defineProperties: {
       // Definição do tipo de conteúdo
       this.type = 'deck';
 
-      // Se baralho principal tiver um coadjuvante, adiciona componente de baralho coadjuvante ao arranjo de componentes
-      if( sourceDeck.sideDeck ) componentsArray.push( 'sideDeck' );
+      // Se baralho principal tiver um coadjuvante com moedas e – salvo a tela de montagem de baralhos – com cartas, adiciona componente de baralho coadjuvante ao arranjo de componentes
+      if( sourceDeck.sideDeck?.coins.max && ( currentScreen instanceof m.DeckBuildingScreen || sourceDeck.sideDeck.cards.length ) )
+        componentsArray.push( 'sideDeck' );
 
       // Se na tela de montagem de baralhos, adiciona componente de validação ao arranjo de componentes
       if( currentScreen instanceof m.DeckBuildingScreen ) componentsArray.push( 'validation' );

@@ -61,10 +61,6 @@ export const DeckBuildingScreen = function ( config = {} ) {
 
   //// Para configurar saída da tela
   m.events.screenChangeStart.leave.add( this, DeckBuildingScreen.setupScreenLeaving );
-
-  //// Para ajustar valores das cartas de listas em função de alterações nos baralhos da tela
-  for( let deckType of [ 'main', 'side' ] )
-    m.events.deckChangeEnd.any.add( this.decks[ deckType ], DeckBuildingScreen.adjustCardListsCoins, { context: this } );
 }
 
 /// Propriedades do construtor
@@ -411,20 +407,11 @@ defineProperties: {
         gameModal = null;
       }
 
-      // Para caso baralho coadjuvante exista, mas não tenha cartas
-      if( this.main.sideDeck && !this.main.sideDeck.cards.length ) {
-        // Desrelaciona baralhos principal e coadjuvante
-        [ this.main.sideDeck, this.side.mainDeck ] = [ null, null ];
-
-        // Remove baralho coadjuvante do arranjo de conjunto de baralhos
-        decksSet.pop();
-      }
-
       // Caso modal de submissão do nome do conjunto de baralhos ainda não tenha sido mostrada, mostra-a
       if( !gameModal )
         return new m.PromptModal( {
           name: 'decks-name-modal', action: setDecksName.bind( decks ), inputConfig: configDecksNameInput.bind( decks ),
-          text: `Define o nome deste ${ this.main.sideDeck ? 'conjunto de baralhos' : 'baralho' }.`
+          text: `Define o nome deste ${ this.main.sideDeck?.cards.length ? 'conjunto de baralhos' : 'baralho' }.`
         } ).insert();
 
       // Remove do canvas modal de inserção do nome do baralho, caso exista
@@ -457,8 +444,8 @@ defineProperties: {
       // Emite aviso informando que conjunto de baralhos foi salvo
       return new m.AlertModal( {
         text: deckBuildingScreen.isToEdit ?
-          `${ this.main.sideDeck ? 'Conjunto de baralhos' : 'Baralho' } editado.` :
-          `${ this.main.sideDeck ? 'Conjunto de baralhos' : 'Baralho' } salvo. Doravante podes o encontrar na tela de definição de partidas e na tela de visualização de baralhos.`,
+          `${ this.main.sideDeck?.cards.length ? 'Conjunto de baralhos' : 'Baralho' } editado.` :
+          `${ this.main.sideDeck?.cards.length ? 'Conjunto de baralhos' : 'Baralho' } salvo. Doravante podes o encontrar na tela de definição de partidas e na tela de visualização de baralhos.`,
         action: () => m.GameScreen.change( new m.OpeningScreen() )
       } ).insert();
 
@@ -1133,6 +1120,10 @@ Object.defineProperties( DeckBuildingScreen, {
 
       // Eventos
 
+      //// Para ajustar valores das cartas de listas em função de alterações nos baralhos da tela
+      for( let deckType of [ 'main', 'side' ] )
+        m.events.deckChangeEnd.any.add( this.decks[ deckType ], DeckBuildingScreen.adjustCardListsCoins, { context: this } );
+
       /// Adiciona evento de definição da moldura em foco
       window.addEventListener( 'keydown', DeckBuildingScreen.setFocusedFrame );
 
@@ -1163,6 +1154,10 @@ Object.defineProperties( DeckBuildingScreen, {
     value: function () {
       // Identificadores
       var { navigation } = this.cardLists;
+
+      // Remove eventos para ajustar valores das cartas de listas em função de alterações nos baralhos da tela
+      for( let deckType of [ 'main', 'side' ] )
+        m.events.deckChangeEnd.any.remove( this.decks[ deckType ], DeckBuildingScreen.adjustCardListsCoins, { context: this } );
 
       // Remove eventos 'keydown'
       for( let eventHandler of [
@@ -1421,6 +1416,9 @@ Object.defineProperties( DeckBuildingScreen, {
       // Identificadores
       var targetFrame = this.infoContainer.sections.middleFrame,
           deckComponent = targetDeck.type == 'main-deck' ? targetFrame.content.container.components.mainDeck : targetFrame.content.container.components.sideDeck;
+
+      // Não executa função caso o componente de baralho alvo não exista
+      if( !deckComponent ) return false;
 
       // Atualiza moldura, tomando como referência baralho passado
       targetFrame.content.updateDeck( targetDeck );
