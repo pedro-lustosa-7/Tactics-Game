@@ -297,11 +297,11 @@ defineProperties: {
 
         // Notifica usuário sobre quantidade máxima de cartas iguais alcançada
         else if( validation.maxSameCards === false )
-          m.noticeBar.show( 'Essa carta já alcançou a quantidade máxima de cópias neste conjunto de baralhos.', 'warning' );
+          m.noticeBar.show( 'Essa carta já atingiu seu limite de disponibilidade.', 'warning' );
 
         // Notifica usuário sobre quantidade máxima de cartas comandadas alcançada
         else if( validation.maxCommandCards === false )
-          m.noticeBar.show( 'O comando deste baralho principal já alcançou a quantidade máxima de cartas afins a essa.', 'warning' );
+          m.noticeBar.show( 'O comando do baralho principal já alcançou a quantidade máxima de cartas afins a essa.', 'warning' );
 
         // Encerra função
         return false;
@@ -336,11 +336,16 @@ defineProperties: {
 
       // Para caso carta alvo seja a de comandante
       if( targetCard.content.stats.command ) {
+        // Define mensagem sobre ação negada
+        let denyMessage = deckBuildingScreen.isToEdit ?
+          'Não podes remover o comandante de um baralho em edição.' :
+          'Para removeres o comandante, deves reiniciar a montagem do baralho, clicando no botão "Voltar".';
+
         // Emite som de ação negada
         m.assets.audios.soundEffects[ 'click-deny' ].play();
 
-        // Notifica usuário sobre como remover comandante
-        m.noticeBar.show( 'Para removeres o comandante, deves reiniciar a montagem do baralho, clicando no botão "Voltar".', 'warning' );
+        // Notifica usuário sobre ação negada
+        m.noticeBar.show( denyMessage, 'warning' );
 
         // Encerra função
         return false;
@@ -434,7 +439,7 @@ defineProperties: {
 
       // Do contrário
       else {
-        // Remove conjunto orginal, e adiciona a versão editada em seu lugar
+        // Remove conjunto original, e adiciona a versão editada em seu lugar
         m.GameUser.current.decks.splice( m.GameUser.current.decks.indexOf( this.base ), 1, this.main );
 
         // Atualiza data de modificação do baralho
@@ -471,7 +476,7 @@ defineProperties: {
         }
 
         // Ajusta final do texto de confirmação
-        confirmationText = confirmationText.replace( / e $/, '. Realmente desejas concluir a montagem?' );
+        confirmationText = confirmationText.replace( / e $/, `. Realmente desejas concluir a ${ deckBuildingScreen.isToEdit ? 'edição' : 'montagem' }?` );
 
         // Retorna texto de confirmação
         return confirmationText;

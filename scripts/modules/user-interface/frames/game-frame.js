@@ -2582,6 +2582,9 @@ defineProperties: {
               textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
               coinsText = coinsContainer.bitmap = coinsContainer.addChild( new PIXI.BitmapText( String( deckCoins.max - deckCoins.spent ), textStyle ) );
 
+          // Destaca cor do texto sobre moedas disponíveis caso seu valor seja negativo
+          if( coinsText.text < 0 ) coinsText.tint = m.data.colors.red;
+
           // Redimensionamento do ícone
           coinsIcon.oScaleByGreaterSize( 21 );
 
@@ -2697,6 +2700,7 @@ defineProperties: {
         var componentHeading = deckComponents.validation.sections.heading,
             validation = sourceDeck.validate(),
             { invalidData } = validation,
+            sideDeck = sourceDeck.type == 'side-deck' ? sourceDeck : sourceDeck.sideDeck,
             bodyContainer = new PIXI.Container(),
             textStyle = {
               fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, maxWidth: frame.width - frame.width * .015 * 2,
@@ -2706,7 +2710,8 @@ defineProperties: {
         // Geração dos textos de validação
 
         /// Para conjunto de baralhos válido
-        if( validation.isValid ) bodyContainer.addChild( new PIXI.BitmapText( 'Conjunto de baralhos válido.', textStyle ) )
+        if( validation.isValid )
+          bodyContainer.addChild( new PIXI.BitmapText( ( sideDeck?.cards.length ? 'Conjunto de baralhos' : 'Baralho' ) + ' válido.', textStyle ) )
 
         /// Para conjunto de baralhos inválido
         else {
@@ -2780,9 +2785,7 @@ defineProperties: {
           // Para invalidação na quantidade máxima de cartas iguais
           if( !validation.maxSameCards ) {
             // Geração do texto de validação
-            bodyContainer.addChild( new PIXI.BitmapText(
-              'No conjunto de baralhos, a quantidade de uma ou mais cartas iguais ultrapassa a máxima permitida.', textStyle
-            ) );
+            bodyContainer.addChild( new PIXI.BitmapText( 'Uma ou mais cartas excederam seu limite de disponibilidade.', textStyle ) );
           }
 
           // Para invalidação na quantidade [mínima/máxima] de cartas comandadas
@@ -2849,7 +2852,7 @@ defineProperties: {
             for( let superScope of constraints ) {
               // Ajusta texto de validação
               validationText +=
-                `cartas de ${ m.displayTexts.getPrimitiveType( superScope, { plural: true } ).toLowerCase() } fora de restrições especiais; `;
+                `cartas de ${ m.displayTexts.getPrimitiveType( superScope, { plural: true } ).toLowerCase() } que transgridem restrições especiais; `;
             }
 
             // Remoção da pontuação final
@@ -2898,8 +2901,11 @@ defineProperties: {
 
       // Atualiza contedor de moedas
 
-      /// Texto
+      /// Texto sobre moedas disponíveis
       coinsContainer.bitmap.text = targetCoins.max - targetCoins.spent;
+
+      /// Definição da cor do texto sobre moedas disponíveis
+      coinsContainer.bitmap.tint = coinsContainer.bitmap.text < 0 ? m.data.colors.red : m.data.colors.white;
 
       /// Texto suspenso
       coinsContainer.bitmap.hoverText = `Valor máximo: ${ targetCoins.max }\n` + `Valor usado: ${ targetCoins.spent }`;

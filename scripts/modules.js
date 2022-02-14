@@ -78,8 +78,10 @@ export { Humanoid } from './modules/game-elements/cards/beings/physical-beings/b
 export { Human } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/human.js';
 
 ////////// Comandantes
+export { CommanderGaspar } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/commanders/commander-gaspar.js';
 if( app.isInDevelopment )
   import( './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/commanders/commander-dummy-commander.js' );
+
 
 ////////// Lutadores
 export { HumanMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-maceman.js';

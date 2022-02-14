@@ -60,8 +60,8 @@ export const CommanderFinnael = function ( config = {} ) {
     fighting.increase( 2, 'sword' );
 
     /// Armas
-    this.equip( new m.WeaponFalchion( { size: 'small' } ) );
     this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+    this.equip( new m.WeaponFalchion( { size: 'small' } ) );
 
     /// Trajes
     this.equip( new m.GarmentGambeson( { size: 'small' } ) );

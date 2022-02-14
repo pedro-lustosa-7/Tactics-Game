@@ -102,7 +102,7 @@ defineProperties: {
 
     /// Epígrafe
     content.epigraph =
-      'Ao [dormir/meditar], Ixohch, via o que reputa como visões de Mllku – o deus local da renovação –, vê um futuro em que todos os orques, acuados pelo imperialismo de povos citadinos, uniram-se para reivindicar suas terras e vidas. ' +
+      'Ao [dormir/meditar], Ixohch, via o que reputa como visões de Mllk – o deus local da purificação –, vê um futuro em que todos os orques, acuados pelo imperialismo de povos citadinos, uniram-se para reivindicar suas terras e vidas. ' +
       'Anos proferindo tais visões a sua tribo o transitaram de guerreiro a profeta.\n\n' +
       'Ele, então, conseguiu alistar tribos vizinhas para uma marcha às terras civilizadas, sob um exército alcunhado de A Grande Horda.';
 
