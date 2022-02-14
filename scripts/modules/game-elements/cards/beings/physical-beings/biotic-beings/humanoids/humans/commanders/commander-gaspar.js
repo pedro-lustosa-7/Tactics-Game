@@ -136,7 +136,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'A remoção de teu comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.';
+      'A remoção deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.';
   }
 
   // Ordem inicial das variações desta carta na grade
