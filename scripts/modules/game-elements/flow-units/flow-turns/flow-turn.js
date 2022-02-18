@@ -38,11 +38,14 @@ defineProperties: {
       // Incrementa contador do turno e atualiza seu nome de exibição
       this.displayName = `Turno ${ ++this.counter }`;
 
-      // Captura paridades do turno
-      var paritiesArray = this.getParities();
+      // Para caso turno seja um da batalha
+      if( this instanceof m.BattleTurn ) {
+        // Captura paridades do turno
+        var paritiesArray = this.getParities();
 
-      // Alterna posição de todas as paridades do turno
-      for( let parities of paritiesArray ) parities.push( parities.shift() );
+        // Alterna posição de todas as paridades do turno
+        for( let parities of paritiesArray ) parities.push( parities.shift() );
+      }
 
       // Redefine estágio descendente ativo do turno
       this.children.active = this.children[0];
@@ -59,8 +62,8 @@ defineProperties: {
       // Se turno for um palco do fluxo, remove suas jogadas
       if( this.isFlowStaging ) this.unsetMoves();
 
-      // Se contador for um número par, redefine ordem das paridades
-      if( this.counter % 2 == 0 ) {
+      // Se turno for um da batalha e contador for um número par, redefine ordem das paridades
+      if( this instanceof m.BattleTurn && this.counter % 2 == 0 ) {
         // Captura paridades do turno
         let paritiesArray = this.getParities();
 

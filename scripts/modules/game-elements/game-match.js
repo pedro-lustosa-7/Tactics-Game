@@ -105,7 +105,7 @@ defineProperties: {
       this.decks.arrange();
 
       // Inicia rodada
-      this.flow.round.start();
+      this.flow.round.setNewRound();
 
       // Itera por paridades
       for( let parity of [ 'odd', 'even' ] ) {

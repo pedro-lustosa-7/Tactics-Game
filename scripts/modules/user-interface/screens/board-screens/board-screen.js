@@ -226,6 +226,80 @@ defineProperties: {
         `Pontos transitivos: ${ currentFate.transitive }`;
     }
 
+    /// Monta menu de fluxo
+    infoBar.buildFlowMenu = function ( eventData ) {
+      // Identificadores
+      var generalSection = this.sections.general,
+          flowContainer = generalSection.flow,
+          flowMenu = boardScreen.children.find( child => child.name == 'flow-options-menu' );
+
+      // Caso já exista um menu de fluxo, remove-o da tela
+      if( flowMenu ) boardScreen.removeChild( flowMenu ).destroy( { children: true } );
+
+      // Adiciona à tela novo menu de fluxo
+      flowMenu = boardScreen.addChild( new m.OptionsMenu( {
+        name: 'flow-options-menu',
+        triggers: [ flowContainer ],
+        options: setMenuOptions(),
+        styleData: {
+          optionsText: { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+        }
+      } ) );
+
+      // Posiciona menu de fluxo
+      flowMenu.position.set( flowContainer.getBounds().x, this.y + this.height );
+
+      // Torna menu visível
+      flowMenu.visible = true;
+
+      // Monta opções do menu de fluxo
+      function setMenuOptions() {
+        // Identificadores
+        var currentStage = boardScreen.match.flow.round,
+            options = {};
+
+        // Itera por estágios atuais da partida
+        do {
+          // Define opção para o estágio atual
+          options[ currentStage.name ] = {
+            text: currentStage.displayName,
+            action: changeDisplayedStage.bind( infoBar, currentStage ),
+            keepAfterAction: true
+          }
+
+          // Atualiza estágio atual
+          currentStage = currentStage.children.active;
+        }
+        while( currentStage && !( currentStage instanceof m.FlowMove ) );
+
+        // Retorna opções do menu de fluxo
+        return options;
+      }
+
+      // Altera estágio a ser exibido no contedor de fluxo para o passado
+      function changeDisplayedStage( stage ) {
+        // Identificadores
+        var { bitmap: flowText, arrow: flowArrow } = flowContainer;
+
+        // Não executa função caso texto do estágio sendo exibido seja igual ao da opção do menu clicada
+        if( flowText.text == stage.displayName ) return false;
+
+        // Oculta menu de seleção de fluxo
+        flowMenu.visible = false;
+
+        // Atualiza texto sobre fluxo
+        flowText.text = stage.displayName;
+
+        // Posicionamentos horizontais
+
+        /// Da seta de escolha da exibição do estágio atual
+        flowArrow.x = flowText.x + flowText.width + flowArrow.width * .5 + 4;
+
+        /// Do contedor da seção geral
+        generalSection.x = this.width * .5 - generalSection.width * .5;
+      }
+    }
+
     // Atribuição de propriedades de 'infoBar.sections'
     let infoBarSections = infoBar.sections;
 
@@ -256,7 +330,7 @@ Object.defineProperties( BoardScreen, {
           gameMatch = this.match = m.GameMatch.current = new m.GameMatch( {
             decks: { odd: m.GameUser.current.decks[ 0 ], even: m.GameUser.current.decks[ 1 ] }
           } ),
-          { decks: gameDecks, players: gamePlayers } = gameMatch,
+          { players: gamePlayers, decks: gameDecks, flow: gameFlow } = gameMatch,
           { field, pools } = gameMatch.environments;
 
       // Molduras da tela
@@ -311,9 +385,6 @@ Object.defineProperties( BoardScreen, {
           /// Nomeação do texto suspenso
           configIcon.hoverTextName = 'info-bar-hover-text';
 
-          /// Interatividade
-          configIcon.buttonMode = configIcon.interactive = true;
-
           // Configurações da seta de escolha da exibição do estágio atual
 
           /// Redimensionamento
@@ -336,13 +407,19 @@ Object.defineProperties( BoardScreen, {
           /// Da seta de escolha da exibição do estágio atual
           flowArrow.position.set( flowText.x + flowText.width + flowArrow.width * .5 + arrowMarginX, flowContainer.height * .5 );
 
+          // Torna interativos ícone de configurações e contedor de fluxo
+          for( let component of [ configIcon, flowContainer ] ) component.buttonMode = component.interactive = true;
+
           // Eventos
 
-          /// Para emissão do som ao clicar em ícone de configurações
-          configIcon.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+          /// Para emissão de som ao clicar em ícone de configurações e em contedor do fluxo
+          for( let component of [ configIcon, flowContainer ] ) component.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
           /// Para exibição de texto suspenso do ícone de configurações
           configIcon.addListener( 'mouseover', m.app.showHoverText );
+
+          /// Para montagem de menus do fluxo atualizados quando contedor do fluxo for clicado
+          flowContainer.addListener( 'click', infoBar.buildFlowMenu, infoBar );
         }
 
         /// De paridades
@@ -641,7 +718,8 @@ Object.defineProperties( BoardScreen, {
       // Variáveis globais, para depuração
       if( m.app.isInDevelopment ) {
         // Variáveis da partida
-        [ window.gameMatch, window.gamePlayers, window.gameDecks, window.field, window.pools ] = [ gameMatch, gamePlayers, gameDecks, field, pools ];
+        [ window.gameMatch, window.gamePlayers, window.gameDecks, window.gameFlow, window.field, window.pools ] =
+        [ gameMatch, gamePlayers, gameDecks, gameFlow, field, pools ];
 
         // Outras variáveis
         [ window.infoBar, window.contextMenu ] = [ this.infoBar, this.contextMenu ];
@@ -663,7 +741,7 @@ Object.defineProperties( BoardScreen, {
 
       // Remove variáveis globais, se em ambiente de desenvolvimento
       if( m.app.isInDevelopment )
-        for( let key of [ 'gameMatch', 'gamePlayers', 'gameDecks', 'field', 'pools', 'infoBar', 'contextMenu' ] ) window[ key ] = null;
+        for( let key of [ 'gameMatch', 'gamePlayers', 'gameDecks', 'gameFlow', 'field', 'pools', 'infoBar', 'contextMenu' ] ) window[ key ] = null;
     }
   },
   // Define moldura em foco

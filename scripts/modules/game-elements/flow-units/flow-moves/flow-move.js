@@ -51,7 +51,7 @@ defineProperties: {
     move.options = [];
 
     /// Indica se jogada pode ser feita
-    move.isDoable = false;
+    move.isReady = false;
 
     /// Indica se jogada foi feita
     move.isDone = false;

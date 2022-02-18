@@ -41,11 +41,26 @@ defineProperties: {
     /// Tipo de fluxo
     round.flowType = 'round';
 
+    /// Contador de rodadas
+    round.counter = 0;
+
     /// Estágios descendentes
     round.children.push(
       new m.SetupPhase( { parent: round } ),
       new m.BattlePhase( { parent: round } )
     );
+
+    /// Prepara nova rodada
+    round.setNewRound = function () {
+      // Apenas executa função se rodada tiver sido iniciada com sucesso
+      if( !this.start() ) return false;
+
+      // Incrementa contador da rodada e atualiza seu nome de exibição
+      this.displayName = `Rodada ${ ++this.counter }`;
+
+      // Retorna rodada
+      return this;
+    }
   }
 }
 

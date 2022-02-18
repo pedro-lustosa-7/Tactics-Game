@@ -8,10 +8,13 @@ export const FlowUnit = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( this.name && this.displayName && this.flowType );
 
-  // Atribuição de propriedades
+  // Superconstrutor
+  PIXI.utils.EventEmitter.call( this );
+
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Estágio ascendente
-  this.parent = config.parent || this.parent;
+  if( config.parent ) this.parent = config.parent;
 }
 
 /// Propriedades do construtor
@@ -55,6 +58,9 @@ defineProperties: {
       // Apenas executa função se estágio pertencer à partida atual
       if( ![ this, this.getParentStage( m.FlowRound ) ].includes( m.GameMatch.current?.flow.round ) ) return false;
 
+      // Caso já exista uma mesma unidade de fluxo ativa, progride seu estágio ascendente
+      if( this.parent && m.GameMatch.current.flow[ this.flowType ] ) return this.parent.progress();
+
       // Ativa estágio
       this.isActive = true;
 
@@ -65,7 +71,7 @@ defineProperties: {
       m.GameMatch.current.flow[ this.flowType ] = this;
 
       // Se estágio for uma jogada, indica que já é jogável
-      if( this instanceof m.FlowMove ) this.isDoable = true;
+      if( this instanceof m.FlowMove ) this.isReady = true;
 
       // Ativa primeiro de seus estágios descendentes, se aplicável
       if( this.children.length ) this.children.active = this.children[0].start();
@@ -124,8 +130,8 @@ defineProperties: {
       // Desativa estágio
       this.isActive = false;
 
-      // Na partida, deixa de apontar estágio como o ativo de sua unidade de fluxo
-      m.GameMatch.current.flow[ this.flowType ] = null;
+      // Na partida, caso estágio não seja uma rodada, deixa de o apontar como o ativo de sua unidade de fluxo
+      if( !( this instanceof m.FlowRound ) ) m.GameMatch.current.flow[ this.flowType ] = null;
 
       // Se estágio for um turno, redefine-o
       if( this instanceof m.FlowTurn ) this.reset()
@@ -156,7 +162,7 @@ defineProperties: {
       }
       while( parent );
 
-      // Se o estágio não for um ascendente de alvo, retorna falso
+      // Se o estágio passado não for um ascendente de alvo, retorna falso
       return false;
     }
 
@@ -167,3 +173,9 @@ defineProperties: {
     children.active = null;
   }
 }
+
+/// Propriedades do protótipo
+FlowUnit.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
+  // Construtor
+  constructor: { value: FlowUnit }
+} );
