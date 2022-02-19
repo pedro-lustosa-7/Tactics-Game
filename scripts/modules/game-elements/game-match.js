@@ -18,7 +18,10 @@ export const GameMatch = function ( config = {} ) {
     m.oAssert( [ decks.odd, decks.even ].every( deck => deck.owner instanceof m.GameUser ) );
   }
 
-  // Atribuição de propriedades
+  // Superconstrutor
+  PIXI.utils.EventEmitter.call( this );
+
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Nome
   this.name = name || this.name;
@@ -261,3 +264,9 @@ defineProperties: {
     moves.even = [];
   }
 }
+
+/// Propriedades do protótipo
+GameMatch.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
+  // Construtor
+  constructor: { value: GameMatch }
+} );

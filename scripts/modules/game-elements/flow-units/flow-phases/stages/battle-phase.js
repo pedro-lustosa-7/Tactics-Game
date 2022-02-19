@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -32,6 +32,9 @@ defineProperties: {
 
     /// Nome de exibição
     phase.displayName = 'Fase da Batalha';
+
+    /// Evento relacionado
+    phase.flowEvent = 'battlePhase';
 
     /// Estágios descendentes
     phase.children.push(

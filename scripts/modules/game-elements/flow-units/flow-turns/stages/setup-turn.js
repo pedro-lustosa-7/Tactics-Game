@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -30,6 +30,9 @@ defineProperties: {
     /// Nome
     turn.name = 'setup-turn';
 
+    /// Evento relacionado
+    turn.flowEvent = 'setupTurn';
+
     /// Indica que turno é um palco do fluxo
     turn.isFlowStaging = true;
 
@@ -37,7 +40,7 @@ defineProperties: {
     turn.children.push(
       new m.FlowParity( { parent: turn, parity: 'odd' } ),
       new m.FlowParity( { parent: turn, parity: 'even' } )
-    )
+    );
 
     /// Retorna paridades do turno
     turn.getParities = function () {

@@ -503,26 +503,26 @@ export { FlowRound } from './modules/game-elements/flow-units/flow-rounds/flow-r
 
 ///// Fases
 export { FlowPhase } from './modules/game-elements/flow-units/flow-phases/flow-phase.js';
-export { SetupPhase } from './modules/game-elements/flow-units/flow-phases/setup-phase.js';
-export { BattlePhase } from './modules/game-elements/flow-units/flow-phases/battle-phase.js';
+export { SetupPhase } from './modules/game-elements/flow-units/flow-phases/stages/setup-phase.js';
+export { BattlePhase } from './modules/game-elements/flow-units/flow-phases/stages/battle-phase.js';
 
 ///// Etapas
 export { FlowStep } from './modules/game-elements/flow-units/flow-steps/flow-step.js';
-export { ArrangementStep } from './modules/game-elements/flow-units/flow-steps/arrangement-step.js';
-export { DeploymentStep } from './modules/game-elements/flow-units/flow-steps/deployment-step.js';
-export { AllocationStep } from './modules/game-elements/flow-units/flow-steps/allocation-step.js';
-export { BattleStep } from './modules/game-elements/flow-units/flow-steps/battle-step.js';
+export { ArrangementStep } from './modules/game-elements/flow-units/flow-steps/stages/arrangement-step.js';
+export { DeploymentStep } from './modules/game-elements/flow-units/flow-steps/stages/deployment-step.js';
+export { AllocationStep } from './modules/game-elements/flow-units/flow-steps/stages/allocation-step.js';
+export { BattleStep } from './modules/game-elements/flow-units/flow-steps/stages/battle-step.js';
 
 ///// Turnos
 export { FlowTurn } from './modules/game-elements/flow-units/flow-turns/flow-turn.js';
-export { SetupTurn } from './modules/game-elements/flow-units/flow-turns/setup-turn.js';
-export { BattleTurn } from './modules/game-elements/flow-units/flow-turns/battle-turn.js';
+export { SetupTurn } from './modules/game-elements/flow-units/flow-turns/stages/setup-turn.js';
+export { BattleTurn } from './modules/game-elements/flow-units/flow-turns/stages/battle-turn.js';
 
 ///// Períodos
 export { FlowPeriod } from './modules/game-elements/flow-units/flow-periods/flow-period.js';
-export { BreakPeriod } from './modules/game-elements/flow-units/flow-periods/break-period.js';
-export { CombatPeriod } from './modules/game-elements/flow-units/flow-periods/combat-period.js';
-export { RedeploymentPeriod } from './modules/game-elements/flow-units/flow-periods/redeployment-period.js';
+export { BreakPeriod } from './modules/game-elements/flow-units/flow-periods/stages/break-period.js';
+export { CombatPeriod } from './modules/game-elements/flow-units/flow-periods/stages/combat-period.js';
+export { RedeploymentPeriod } from './modules/game-elements/flow-units/flow-periods/stages/redeployment-period.js';
 
 ///// Blocos
 export { FlowBlock } from './modules/game-elements/flow-units/flow-blocks/flow-block.js';

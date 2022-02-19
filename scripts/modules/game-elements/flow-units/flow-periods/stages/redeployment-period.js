@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -33,11 +33,14 @@ defineProperties: {
     /// Nome de exibição
     period.displayName = 'Período da Remobilização';
 
+    /// Evento relacionado
+    period.flowEvent = 'redeploymentPeriod';
+
     /// Estágios descendentes
     period.children.push(
       new m.FlowParity( { parent: period, parity: 'odd' } ),
       new m.FlowParity( { parent: period, parity: 'even' } )
-    )
+    );
 
     /// Gera as jogadas do palco
     period.setMoves = function () {

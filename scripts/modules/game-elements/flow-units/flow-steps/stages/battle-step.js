@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -33,10 +33,13 @@ defineProperties: {
     /// Nome de exibição
     step.displayName = 'Etapa da Batalha';
 
+    /// Evento relacionado
+    step.flowEvent = 'battleStep';
+
     /// Estágios descendentes
     step.children.push(
       new m.BattleTurn( { parent: step } )
-    )
+    );
   }
 }
 

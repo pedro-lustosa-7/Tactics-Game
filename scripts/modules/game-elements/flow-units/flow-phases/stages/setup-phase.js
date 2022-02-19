@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -33,12 +33,15 @@ defineProperties: {
     /// Nome de exibição
     phase.displayName = 'Fase do Preparo';
 
+    /// Evento relacionado
+    phase.flowEvent = 'setupPhase';
+
     /// Estágios descendentes
     phase.children.push(
       new m.ArrangementStep( { parent: phase } ),
       new m.DeploymentStep( { parent: phase } ),
       new m.AllocationStep( { parent: phase } )
-    )
+    );
   }
 }
 

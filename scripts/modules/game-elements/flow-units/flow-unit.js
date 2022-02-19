@@ -6,7 +6,10 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const FlowUnit = function ( config = {} ) {
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( this.name && this.displayName && this.flowType );
+  if( m.app.isInDevelopment ) {
+    m.oAssert( this.name && this.displayName && this.flowType );
+    m.oAssert( this.flowEvent || this instanceof m.FlowMove );
+  }
 
   // Superconstrutor
   PIXI.utils.EventEmitter.call( this );
@@ -35,6 +38,9 @@ defineProperties: {
     /// Tipo de fluxo
     flowUnit.flowType = '';
 
+    /// Evento relacionado
+    flowUnit.flowEvent = '';
+
     /// Estágio ascendente
     flowUnit.parent = null;
 
@@ -58,8 +64,8 @@ defineProperties: {
       // Apenas executa função se estágio pertencer à partida atual
       if( ![ this, this.getParentStage( m.FlowRound ) ].includes( m.GameMatch.current?.flow.round ) ) return false;
 
-      // Caso já exista uma mesma unidade de fluxo ativa, progride seu estágio ascendente
-      if( this.parent && m.GameMatch.current.flow[ this.flowType ] ) return this.parent.progress();
+      // Apenas executa função caso não exista uma mesma unidade de fluxo ativa
+      if( m.GameMatch.current.flow[ this.flowType ]?.isActive ) return false;
 
       // Ativa estágio
       this.isActive = true;
@@ -88,6 +94,9 @@ defineProperties: {
       // Apenas executa função se estágio tiver estágios descendentes
       if( !this.children.length ) return false;
 
+      // Sinaliza início da progressão de fluxo
+      for( let receiver of [ m.GameScreen.current, m.GameMatch.current ] ) m.events.flowProgressStart[ this.flowEvent ].emit( receiver, { stage: this } );
+
       // Encerra estágio descendente atualmente ativo
       this.children.active.end();
 
@@ -102,12 +111,17 @@ defineProperties: {
         // Desativa a si mesmo
         this.end();
 
-        // Progride estágio ascendente, ou, caso ele não exista, retorna si mesmo
-        return this.parent?.progress() || this;
+        // Se aplicável, progride estágio ascendente
+        this.parent?.progress();
+      }
+      // Para caso exista um estágio descendente ativo
+      else {
+        // Inicia novo estágio descendente ativo
+        this.children.active.start();
       }
 
-      // Inicia novo estágio descendente ativo
-      this.children.active.start();
+      // Sinaliza fim da progressão de fluxo
+      for( let receiver of [ m.GameScreen.current, m.GameMatch.current ] ) m.events.flowProgressEnd[ this.flowEvent ].emit( receiver, { stage: this } );
 
       // Retorna estágio
       return this;

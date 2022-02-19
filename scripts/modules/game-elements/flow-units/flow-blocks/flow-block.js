@@ -22,6 +22,9 @@ export const FlowBlock = function ( config = {} ) {
   /// Nome de exibição
   this.displayName = config.displayName;
 
+  /// Evento relacionado
+  this.flowEvent = config.parent instanceof m.CombatPeriod ? 'combatBlock' : 'breakBlock';
+
   // Superconstrutor
   m.FlowUnit.call( this, config );
 

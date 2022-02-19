@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -30,11 +30,14 @@ defineProperties: {
     /// Nome
     turn.name = 'battle-turn';
 
+    /// Evento relacionado
+    turn.flowEvent = 'battleTurn';
+
     /// Estágios descendentes
     turn.children.push(
-      new m.BreakPeriod( { name: 'precombat', displayName: 'Período Intersticial do Pré-combate', parent: turn } ),
+      new m.BreakPeriod( { name: 'precombat', displayName: 'Período do Pré-combate', parent: turn } ),
       new m.CombatPeriod( { parent: turn } ),
-      new m.BreakPeriod( { name: 'postcombat', displayName: 'Período Intersticial do Pós-combate', parent: turn } ),
+      new m.BreakPeriod( { name: 'postcombat', displayName: 'Período do Pós-combate', parent: turn } ),
       new m.RedeploymentPeriod( { parent: turn } )
     );
 

@@ -22,6 +22,9 @@ export const FlowParity = function ( config = {} ) {
   /// Nome de exibição
   this.displayName = config.parity == 'odd' ? 'Paridade Ímpar' : 'Paridade Par';
 
+  /// Evento relacionado
+  this.flowEvent = config.parity + 'Parity';
+
   /// Paridade
   this.parity = config.parity;
 

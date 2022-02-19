@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -22,6 +22,9 @@ export const BreakPeriod = function ( config = {} ) {
   /// Nome de exibição
   this.displayName = config.displayName;
 
+  /// Evento relacionado
+  this.flowEvent = config.name + 'BreakPeriod';
+
   // Superconstrutor
   m.FlowPeriod.call( this, config );
 }
@@ -43,9 +46,10 @@ defineProperties: {
 
     /// Estágios descendentes
     period.children.push(
-      new m.FlowBlock( { name: 'traits-block', displayName: 'Bloco das Características', parent: period, segments: 3 } ),
+      new m.FlowBlock( { name: 'beings-block', displayName: 'Bloco dos Entes', parent: period } ),
+      new m.FlowBlock( { name: 'equipments-block', displayName: 'Bloco dos Equipamentos', parent: period } ),
       new m.FlowBlock( { name: 'magics-block', displayName: 'Bloco das Magias', parent: period, segments: 20 } )
-    )
+    );
 
     /// Gera as jogadas do palco
     period.setMoves = function () {};

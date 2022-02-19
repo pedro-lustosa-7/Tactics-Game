@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -33,12 +33,15 @@ defineProperties: {
     /// Nome de exibição
     period.displayName = 'Período do Combate';
 
+    /// Evento relacionado
+    period.flowEvent = 'combatPeriod';
+
     /// Estágios descendentes
     period.children.push(
       new m.FlowBlock( { name: 'block-3', displayName: 'Bloco 3', parent: period, segments: 10 } ),
       new m.FlowBlock( { name: 'block-2', displayName: 'Bloco 2', parent: period, segments: 10 } ),
       new m.FlowBlock( { name: 'block-1', displayName: 'Bloco 1', parent: period, segments: 10 } )
-    )
+    );
 
     /// Gera as jogadas do palco
     period.setMoves = function () {

@@ -64,6 +64,12 @@ defineProperties: {
   // Para fim de mudanças em baralhos
   events.deckChangeEnd = {};
 
+  // Para início de progressões em fluxo
+  events.flowProgressStart = {};
+
+  // Para fim de progressões em fluxo
+  events.flowProgressEnd = {};
+
   // Métodos não configuráveis de 'events'
   Object.defineProperties( events, {
     // Adiciona evento
@@ -1393,6 +1399,692 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'deck-change-end-remove', 'deck-change-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'flowProgressStart'
+  flowProgressStart: {
+    // Identificadores
+    let flowProgressStart = events.flowProgressStart;
+
+    // Qualquer progressão de fluxo
+    flowProgressStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-any', target, handler, config )
+    };
+
+    // Para rodadas
+    flowProgressStart.round = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-round', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-round', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'flow-progress-start-round', 'flow-progress-start-any' );
+      }
+    };
+
+    // Para fases
+    flowProgressStart.phase = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-phase', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-phase', target, handler, config )
+    };
+
+    // Para fases do preparo
+    flowProgressStart.setupPhase = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-setup-phase', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-setup-phase', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-setup-phase', 'flow-progress-start-phase', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para fases da batalha
+    flowProgressStart.battlePhase = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-battle-phase', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-battle-phase', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-battle-phase', 'flow-progress-start-phase', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para etapas
+    flowProgressStart.step = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-step', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-step', target, handler, config )
+    };
+
+    // Para etapas do arranjo
+    flowProgressStart.arrangementStep = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-arrangement-step', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-arrangement-step', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-arrangement-step', 'flow-progress-start-step', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para etapas da mobilização
+    flowProgressStart.deploymentStep = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-deployment-step', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-deployment-step', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-deployment-step', 'flow-progress-start-step', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para etapas da alocação
+    flowProgressStart.allocationStep = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-allocation-step', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-allocation-step', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-allocation-step', 'flow-progress-start-step', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para etapas da batalha
+    flowProgressStart.battleStep = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-battle-step', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-battle-step', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-battle-step', 'flow-progress-start-step', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para turnos
+    flowProgressStart.turn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-turn', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-turn', target, handler, config )
+    };
+
+    // Para turnos do preparo
+    flowProgressStart.setupTurn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-setup-turn', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-setup-turn', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-setup-turn', 'flow-progress-start-turn', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para turnos da batalha
+    flowProgressStart.battleTurn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-battle-turn', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-battle-turn', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-battle-turn', 'flow-progress-start-turn',  'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para paridades
+    flowProgressStart.parity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-parity', target, handler, config )
+    };
+
+    // Para paridades ímpares
+    flowProgressStart.oddParity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-odd-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-odd-parity', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-odd-parity', 'flow-progress-start-parity', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para paridades pares
+    flowProgressStart.evenParity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-even-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-even-parity', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-even-parity', 'flow-progress-start-parity', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para períodos
+    flowProgressStart.period = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-period', target, handler, config )
+    };
+
+    // Para períodos intersticiais
+    flowProgressStart.breakPeriod = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-break-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-break-period', target, handler, config )
+    };
+
+    // Para períodos de pré-combates
+    flowProgressStart.precombatBreakPeriod = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-precombat-break-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-precombat-break-period', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-precombat-break-period', 'flow-progress-start-break-period', 'flow-progress-start-period',
+          'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para períodos de pós-combates
+    flowProgressStart.postcombatBreakPeriod = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-postcombat-break-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-postcombat-break-period', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-postcombat-break-period', 'flow-progress-start-break-period', 'flow-progress-start-period',
+          'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para períodos de combates
+    flowProgressStart.combatPeriod = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-combat-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-combat-period', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-combat-period', 'flow-progress-start-period', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para períodos de remobilizações
+    flowProgressStart.redeploymentPeriod = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-redeployment-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-redeployment-period', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-redeployment-period', 'flow-progress-start-period', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para blocos
+    flowProgressStart.block = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-block', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-block', target, handler, config )
+    };
+
+    // Para blocos de períodos intersticiais
+    flowProgressStart.breakBlock = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-break-block', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-break-block', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-break-block', 'flow-progress-start-block', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para blocos de combates
+    flowProgressStart.combatBlock = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-combat-block', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-combat-block', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-combat-block', 'flow-progress-start-block', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para segmentos
+    flowProgressStart.segment = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-segment', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-segment', target, handler, config )
+    };
+
+    // Para segmentos de períodos intersticiais
+    flowProgressStart.breakSegment = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-break-segment', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-break-segment', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-break-segment', 'flow-progress-start-segment', 'flow-progress-start-any'
+        );
+      }
+    };
+
+    // Para segmentos de combates
+    flowProgressStart.combatSegment = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-start-combat-segment', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-start-combat-segment', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-start-combat-segment', 'flow-progress-start-segment', 'flow-progress-start-any'
+        );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'flowProgressEnd'
+  flowProgressEnd: {
+    // Identificadores
+    let flowProgressEnd = events.flowProgressEnd;
+
+    // Qualquer progressão de fluxo
+    flowProgressEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-any', target, handler, config )
+    };
+
+    // Para rodadas
+    flowProgressEnd.round = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-round', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-round', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'flow-progress-end-round', 'flow-progress-end-any' );
+      }
+    };
+
+    // Para fases
+    flowProgressEnd.phase = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-phase', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-phase', target, handler, config )
+    };
+
+    // Para fases do preparo
+    flowProgressEnd.setupPhase = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-setup-phase', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-setup-phase', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-setup-phase', 'flow-progress-end-phase', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para fases da batalha
+    flowProgressEnd.battlePhase = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-battle-phase', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-battle-phase', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-battle-phase', 'flow-progress-end-phase', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para etapas
+    flowProgressEnd.step = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-step', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-step', target, handler, config )
+    };
+
+    // Para etapas do arranjo
+    flowProgressEnd.arrangementStep = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-arrangement-step', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-arrangement-step', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-arrangement-step', 'flow-progress-end-step', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para etapas da mobilização
+    flowProgressEnd.deploymentStep = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-deployment-step', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-deployment-step', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-deployment-step', 'flow-progress-end-step', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para etapas da alocação
+    flowProgressEnd.allocationStep = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-allocation-step', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-allocation-step', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-allocation-step', 'flow-progress-end-step', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para etapas da batalha
+    flowProgressEnd.battleStep = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-battle-step', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-battle-step', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-battle-step', 'flow-progress-end-step', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para turnos
+    flowProgressEnd.turn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-turn', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-turn', target, handler, config )
+    };
+
+    // Para turnos do preparo
+    flowProgressEnd.setupTurn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-setup-turn', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-setup-turn', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-setup-turn', 'flow-progress-end-turn', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para turnos da batalha
+    flowProgressEnd.battleTurn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-battle-turn', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-battle-turn', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-battle-turn', 'flow-progress-end-turn',  'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para paridades
+    flowProgressEnd.parity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-parity', target, handler, config )
+    };
+
+    // Para paridades ímpares
+    flowProgressEnd.oddParity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-odd-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-odd-parity', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-odd-parity', 'flow-progress-end-parity', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para paridades pares
+    flowProgressEnd.evenParity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-even-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-even-parity', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-even-parity', 'flow-progress-end-parity', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para períodos
+    flowProgressEnd.period = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-period', target, handler, config )
+    };
+
+    // Para períodos intersticiais
+    flowProgressEnd.breakPeriod = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-break-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-break-period', target, handler, config )
+    };
+
+    // Para períodos de pré-combates
+    flowProgressEnd.precombatBreakPeriod = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-precombat-break-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-precombat-break-period', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-precombat-break-period', 'flow-progress-end-break-period', 'flow-progress-end-period', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para períodos de pós-combates
+    flowProgressEnd.postcombatBreakPeriod = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-postcombat-break-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-postcombat-break-period', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-postcombat-break-period', 'flow-progress-end-break-period', 'flow-progress-end-period', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para períodos de combates
+    flowProgressEnd.combatPeriod = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-combat-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-combat-period', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-combat-period', 'flow-progress-end-period', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para períodos de remobilizações
+    flowProgressEnd.redeploymentPeriod = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-redeployment-period', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-redeployment-period', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-redeployment-period', 'flow-progress-end-period', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para blocos
+    flowProgressEnd.block = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-block', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-block', target, handler, config )
+    };
+
+    // Para blocos de períodos intersticiais
+    flowProgressEnd.breakBlock = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-break-block', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-break-block', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-break-block', 'flow-progress-end-block', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para blocos de combates
+    flowProgressEnd.combatBlock = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-combat-block', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-combat-block', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-combat-block', 'flow-progress-end-block', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para segmentos
+    flowProgressEnd.segment = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-segment', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-segment', target, handler, config )
+    };
+
+    // Para segmentos de períodos intersticiais
+    flowProgressEnd.breakSegment = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-break-segment', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-break-segment', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-break-segment', 'flow-progress-end-segment', 'flow-progress-end-any'
+        );
+      }
+    };
+
+    // Para segmentos de combates
+    flowProgressEnd.combatSegment = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-progress-end-combat-segment', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-progress-end-combat-segment', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'flow-progress-end-combat-segment', 'flow-progress-end-segment', 'flow-progress-end-any'
+        );
       }
     };
   }

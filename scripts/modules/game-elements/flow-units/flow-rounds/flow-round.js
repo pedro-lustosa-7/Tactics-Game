@@ -41,6 +41,9 @@ defineProperties: {
     /// Tipo de fluxo
     round.flowType = 'round';
 
+    /// Evento relacionado
+    round.flowEvent = 'round';
+
     /// Contador de rodadas
     round.counter = 0;
 

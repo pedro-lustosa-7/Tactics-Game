@@ -226,6 +226,33 @@ defineProperties: {
         `Pontos transitivos: ${ currentFate.transitive }`;
     }
 
+    /// Atualiza exibidor do estágio atual
+    infoBar.updateDisplayedStage = function ( eventData ) {
+      // Identificadores
+      var gameMatch = boardScreen.match,
+          generalSection = this.sections.general,
+          flowContainer = generalSection.flow,
+          { bitmap: flowText, arrow: flowArrow } = flowContainer,
+          currentStage = gameMatch.flow[ flowText.flowType ] ?? gameMatch.flow.period ?? gameMatch.flow.step ?? gameMatch.flow.round;
+
+      // Não executa função caso texto e tipo de fluxo do exibidor do estágio ainda seja igual ao do estágio ativo
+      if( flowText.text == currentStage.displayName && flowText.flowType == currentStage.flowType ) return false;
+
+      // Atualiza texto sobre fluxo
+      flowText.text = currentStage.displayName;
+
+      // Atualiza tipo de fluxo
+      flowText.flowType = currentStage.flowType;
+
+      // Posicionamentos horizontais
+
+      /// Da seta de escolha da exibição do estágio atual
+      flowArrow.x = flowText.x + flowText.width + flowArrow.width * .5 + 4;
+
+      /// Do contedor da seção geral
+      generalSection.x = this.width * .5 - generalSection.width * .5;
+    }
+
     /// Monta menu de fluxo
     infoBar.buildFlowMenu = function ( eventData ) {
       // Identificadores
@@ -289,6 +316,9 @@ defineProperties: {
 
         // Atualiza texto sobre fluxo
         flowText.text = stage.displayName;
+
+        // Atualiza tipo de fluxo a que texto é relativo
+        flowText.flowType = stage.flowType;
 
         // Posicionamentos horizontais
 
@@ -385,6 +415,11 @@ Object.defineProperties( BoardScreen, {
           /// Nomeação do texto suspenso
           configIcon.hoverTextName = 'info-bar-hover-text';
 
+          // Configurações do exibidor do estágio atual
+
+          /// Tipo de fluxo sendo exibido
+          flowText.flowType = 'step';
+
           // Configurações da seta de escolha da exibição do estágio atual
 
           /// Redimensionamento
@@ -420,6 +455,9 @@ Object.defineProperties( BoardScreen, {
 
           /// Para montagem de menus do fluxo atualizados quando contedor do fluxo for clicado
           flowContainer.addListener( 'click', infoBar.buildFlowMenu, infoBar );
+
+          /// Para atualizar indicador do estágio atual
+          m.events.flowProgressEnd.any.add( this, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
         }
 
         /// De paridades
