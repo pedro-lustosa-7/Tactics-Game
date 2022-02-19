@@ -189,6 +189,18 @@
             <key type="filename">../images/source/icons/equipments/garment.png</key>
             <key type="filename">../images/source/icons/equipments/implement.png</key>
             <key type="filename">../images/source/icons/equipments/weapon.png</key>
+            <key type="filename">../images/source/icons/magics/apolar.png</key>
+            <key type="filename">../images/source/icons/magics/enoth.png</key>
+            <key type="filename">../images/source/icons/magics/faoth.png</key>
+            <key type="filename">../images/source/icons/magics/immediate.png</key>
+            <key type="filename">../images/source/icons/magics/metoth.png</key>
+            <key type="filename">../images/source/icons/magics/negative.png</key>
+            <key type="filename">../images/source/icons/magics/permanent.png</key>
+            <key type="filename">../images/source/icons/magics/persistent.png</key>
+            <key type="filename">../images/source/icons/magics/positive.png</key>
+            <key type="filename">../images/source/icons/magics/powth.png</key>
+            <key type="filename">../images/source/icons/magics/sustained.png</key>
+            <key type="filename">../images/source/icons/magics/voth.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -462,6 +474,18 @@
             <filename>../images/source/icons/damages/shock.png</filename>
             <filename>../images/source/icons/damages/slash.png</filename>
             <filename>../images/source/icons/damages/blunt.png</filename>
+            <filename>../images/source/icons/magics/apolar.png</filename>
+            <filename>../images/source/icons/magics/enoth.png</filename>
+            <filename>../images/source/icons/magics/faoth.png</filename>
+            <filename>../images/source/icons/magics/immediate.png</filename>
+            <filename>../images/source/icons/magics/metoth.png</filename>
+            <filename>../images/source/icons/magics/negative.png</filename>
+            <filename>../images/source/icons/magics/permanent.png</filename>
+            <filename>../images/source/icons/magics/persistent.png</filename>
+            <filename>../images/source/icons/magics/positive.png</filename>
+            <filename>../images/source/icons/magics/powth.png</filename>
+            <filename>../images/source/icons/magics/sustained.png</filename>
+            <filename>../images/source/icons/magics/voth.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

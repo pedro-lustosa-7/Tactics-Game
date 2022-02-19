@@ -193,24 +193,24 @@ defineProperties: {
       },
       // De sendas
       paths: {
-        metoth: 'dummy-icon',
-        enoth: 'dummy-icon',
-        powth: 'dummy-icon',
-        voth: 'dummy-icon',
-        faoth: 'dummy-icon'
+        metoth: 'metoth',
+        enoth: 'enoth',
+        powth: 'powth',
+        voth: 'voth',
+        faoth: 'faoth'
       },
       // De polaridades
       polarities: {
-        negative: 'dummy-icon',
-        apolar: 'dummy-icon',
-        positive: 'dummy-icon'
+        negative: 'negative',
+        apolar: 'apolar',
+        positive: 'positive'
       },
       // De durações
       durations: {
-        immediate: 'dummy-icon',
-        sustained: 'dummy-icon',
-        persistent: 'dummy-icon',
-        permanent: 'dummy-icon'
+        immediate: 'immediate',
+        sustained: 'sustained',
+        persistent: 'persistent',
+        permanent: 'permanent'
       },
       // De botões
       buttons: {
