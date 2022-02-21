@@ -41,7 +41,7 @@ export const CommanderNathera = function ( config = {} ) {
         }
       },
       magic: {
-        total: { min: 21, max: 24 }
+        total: { min: 6, max: 24 }
       }
     } );
 
