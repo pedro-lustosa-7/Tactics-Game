@@ -1473,6 +1473,8 @@ defineProperties: {
             commandSections = displayCard.info.cardCommand.sections;
 
         // Seção dos tipos primitivos
+
+        /// Montagem
         commandSections.primitiveType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.displayTexts.getMisc( 'primitiveType' ) + ':',
           components: { creature: null, equipment: null, magic: null },
@@ -1502,6 +1504,8 @@ defineProperties: {
         }
 
         // Seção da raça
+
+        /// Montagem
         commandSections.race = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.displayTexts.getTypeset( 'race' ) + ':',
           components: scopes.creature.race,
@@ -1531,6 +1535,8 @@ defineProperties: {
         }
 
         // Seção do tipo de atuação
+
+        /// Montagem
         commandSections.roleType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.displayTexts.getTypeset( 'roleType' ) + ':',
           components: scopes.creature.roleType,
@@ -1560,6 +1566,8 @@ defineProperties: {
         }
 
         // Seção do nível de experiência
+
+        /// Montagem
         commandSections.experienceLevel = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.displayTexts.getTypeset( 'experienceLevel' ) + ':',
           components: scopes.creature.experienceLevel,
@@ -1589,32 +1597,35 @@ defineProperties: {
         }
 
         // Seção da categoria de equipamentos
-        commandSections.grade = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
-          caption: m.displayTexts.getTypeset( 'grade' ) + ':',
-          components: scopes.equipment.grade,
-          componentsFilter: ( name ) => scopes.equipment.grade[ name ].max > 0,
-          iconsKey: 'equipmentsGrade',
-          textsCallback: ( name ) => equipments.filter( equipment => equipment.content.typeset.grade == name ).length.toString()
-        } ) );
+        if( Object.values( scopes.equipment.grade ).some( amount => amount.max > 0 ) ) {
+          // Montagem
+          commandSections.grade = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
+            caption: m.displayTexts.getTypeset( 'grade' ) + ':',
+            components: scopes.equipment.grade,
+            componentsFilter: ( name ) => scopes.equipment.grade[ name ].max > 0,
+            iconsKey: 'equipmentsGrade',
+            textsCallback: ( name ) => equipments.filter( equipment => equipment.content.typeset.grade == name ).length.toString()
+          } ) );
 
-        /// Definição dos textos suspensos
-        for( let i = 0; i < commandSections.grade.names.length; i++ ) {
-          let name = commandSections.grade.names[i],
-              icon = commandSections.grade.icons[i],
-              text = commandSections.grade.texts[i];
+          // Definição dos textos suspensos
+          for( let i = 0; i < commandSections.grade.names.length; i++ ) {
+            let name = commandSections.grade.names[i],
+                icon = commandSections.grade.icons[i],
+                text = commandSections.grade.texts[i];
 
-          // Ajuste de cor do texto
-          if( text.text < scopes.equipment.grade[ name ].min || text.text > scopes.equipment.grade[ name ].max ) text.tint = m.data.colors.red
+            // Ajuste de cor do texto
+            if( text.text < scopes.equipment.grade[ name ].min || text.text > scopes.equipment.grade[ name ].max ) text.tint = m.data.colors.red
 
-          else if( text.text == scopes.equipment.grade[ name ].max ) text.tint = m.data.colors.green;
+            else if( text.text == scopes.equipment.grade[ name ].max ) text.tint = m.data.colors.green;
 
-          // Textos suspensos
+            // Textos suspensos
 
-          /// Do ícone alvo
-          icon.hoverText = m.displayTexts.getEquipmentGrade( name );
+            /// Do ícone alvo
+            icon.hoverText = m.displayTexts.getEquipmentGrade( name );
 
-          /// Do texto alvo
-          text.hoverText = getTextsHoverText( scopes.equipment.grade[ name ] );
+            /// Do texto alvo
+            text.hoverText = getTextsHoverText( scopes.equipment.grade[ name ] );
+          }
         }
 
         // Retorna texto suspenso de texto do escopo passado

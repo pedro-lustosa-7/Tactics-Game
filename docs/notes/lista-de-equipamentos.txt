@@ -123,7 +123,7 @@ Apetrechos
     Água Benta                  ( Holy Water )
     Máscara da Ocultação        ( Mask of Concealment )
     Espelho da Sintonia         ( Mirror of Mutuality )
-    Sino do Repouso             ( Bell of Restfulness )
+    Sino do Descanso            ( Bell of Rest )
     Bigorna da Animação         ( Anvil of Souls )
 
 ---------------------------------------------------------------------------------------------------

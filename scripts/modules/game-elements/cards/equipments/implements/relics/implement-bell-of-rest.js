@@ -4,14 +4,14 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ImplementBellOfRestfulness = function ( config = {} ) {
+export const ImplementBellOfRest = function ( config = {} ) {
   // Iniciação de propriedades
-  ImplementBellOfRestfulness.init( this );
+  ImplementBellOfRest.init( this );
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `bell-of-restfulness`;
+  this.name = `bell-of-rest`;
 
   // Superconstrutor
   m.Implement.call( this, config );
@@ -20,24 +20,24 @@ export const ImplementBellOfRestfulness = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ImplementBellOfRestfulness.init = function ( implement ) {
+  ImplementBellOfRest.init = function ( implement ) {
     // Chama 'init' ascendente
     m.Implement.init( implement );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementBellOfRestfulness );
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementBellOfRest );
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
     /// Título
-    content.title = 'Sino do Repouso';
+    content.title = 'Sino do Descanso';
 
     /// Imagem
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'O Sino do Repouso emite um tinido grave, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.';
+    content.epigraph = 'O Sino do Descanso emite um tinido grave, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -69,11 +69,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  ImplementBellOfRestfulness.gridOrder = m.data.cards.equipments.push( ImplementBellOfRestfulness ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  ImplementBellOfRest.gridOrder = m.data.cards.equipments.push( ImplementBellOfRest ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-ImplementBellOfRestfulness.prototype = Object.create( m.Implement.prototype, {
+ImplementBellOfRest.prototype = Object.create( m.Implement.prototype, {
   // Construtor
-  constructor: { value: ImplementBellOfRestfulness }
+  constructor: { value: ImplementBellOfRest }
 } );

@@ -67,7 +67,7 @@ Ações por Estágios:
       Preparar       ( Apenas via apetrecho "Berrante" )
       Energizar      ( Apenas via apetrecho "Urna de Ectoplasma" )
       Posicionar     ( Apenas via apetrecho "Tapete Voador" )
-      Encerrar       ( Apenas via apetrecho "Sino do Repouso" )
+      Encerrar       ( Apenas via apetrecho "Sino do Descanso" )
     Ações Livres:
       Sustentar      ( Apenas para canalizadores )
     Ações Reativas:
@@ -130,7 +130,7 @@ Etapa da Alocação:
 
 Período do Combate:
 
-  Disponibilidade de Tropas:
+  Disponibilidade de Entes Ativos:
     Disponível:
       Preparado: Se o fluxo estiver na paridade de seu jogador em seu segmento de preparo.
       Aguardando: Se o fluxo passou pela paridade de seu jogador em seu segmento de preparo sem que ele tenha sido acionado.

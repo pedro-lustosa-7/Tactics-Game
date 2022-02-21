@@ -80,7 +80,7 @@ defineProperties: {
 
     /// Epígrafe
     content.epigraph =
-      'Ainda que tão vasta quanto grandes civilizações, na floresta onde vive Nathera, tudo a conhece. Sem assentamento – mas sempre acaudatada por animais e seguidores –, ela transita pelas comunidades de lá por mais tempo do que qualquer vivo se lembra, curando feridas e enfermidades, e apregoando que todos nessa floresta pertencem a uma única comunidade, que deve lutar para a preservar do expansionismo de povos desmatadores.';
+      'Ainda que tão vasta quanto grandes civilizações, na floresta onde vive Nathera, tudo a conhece. Sem assentamento – mas sempre acaudatada por animais e seguidores –, ela transita pelas comunidades élficas de lá há mais tempo do que qualquer outro se lembra, curando feridas e enfermidades, e apregoando sobre o pertencimento de todos nessa floresta a uma única comunidade, que deve lutar para a preservar do expansionismo de povos desmatadores.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

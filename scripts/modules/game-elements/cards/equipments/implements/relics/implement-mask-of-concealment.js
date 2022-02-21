@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Enquanto quem a usar estiver inerte, em poucos segundos esta máscara o tornará invisível perante a visão dos outros.';
+    content.epigraph = 'Após certo tempo imóvel, quem estiver com esta máscara deixará de ser detectável por sentidos físicos: ao olharem para seu portador, será visto apenas o que estiver além de si.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -65,8 +65,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Vinculante deve ser uma criatura.\n\n' +
-      'Em combates, vinculante não pode ser o alvo direto de [ataques/magias] enquanto não estiver ocupado.';
+      'Em combates e após 3 segmentos sem estar ocupado, enquanto continuar inocupado vinculante não pode ser o alvo direto de atos de entes físicos.';
   }
 
   // Ordem inicial das variações desta carta na grade
