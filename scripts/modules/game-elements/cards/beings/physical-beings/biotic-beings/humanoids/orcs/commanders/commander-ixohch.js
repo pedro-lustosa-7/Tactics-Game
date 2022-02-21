@@ -44,7 +44,7 @@ export const CommanderIxohch = function ( config = {} ) {
           1: { max: 11 },
           2: { max: 11 },
           3: { max: 11 },
-          4: { max: 8 }
+          4: { max: 6 }
         }
       },
       equipment: {

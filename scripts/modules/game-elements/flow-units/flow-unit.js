@@ -95,7 +95,7 @@ defineProperties: {
       if( !this.children.length ) return false;
 
       // Sinaliza início da progressão de fluxo
-      for( let receiver of [ m.GameScreen.current, m.GameMatch.current ] ) m.events.flowProgressStart[ this.flowEvent ].emit( receiver, { stage: this } );
+      m.events.flowProgressStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this } );
 
       // Encerra estágio descendente atualmente ativo
       this.children.active.end();
@@ -121,7 +121,7 @@ defineProperties: {
       }
 
       // Sinaliza fim da progressão de fluxo
-      for( let receiver of [ m.GameScreen.current, m.GameMatch.current ] ) m.events.flowProgressEnd[ this.flowEvent ].emit( receiver, { stage: this } );
+      m.events.flowProgressEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this } );
 
       // Retorna estágio
       return this;

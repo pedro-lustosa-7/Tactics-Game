@@ -457,7 +457,7 @@ Object.defineProperties( BoardScreen, {
           flowContainer.addListener( 'click', infoBar.buildFlowMenu, infoBar );
 
           /// Para atualizar indicador do estágio atual
-          m.events.flowProgressEnd.any.add( this, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
+          m.events.flowProgressEnd.any.add( gameMatch, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
         }
 
         /// De paridades

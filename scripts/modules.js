@@ -117,6 +117,9 @@ export { OrcSorcerer } from './modules/game-elements/cards/beings/physical-being
 ///////// Elfos
 export { Elf } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elves/elf.js';
 
+////////// Comandantes
+export { CommanderNathera } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elves/commanders/commander-nathera.js';
+
 ////////// Lutadores
 export { ElfSwordman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elves/fighters/elf-swordman.js';
 export { ElfSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elves/fighters/elf-spearman.js';
