@@ -1,0 +1,4 @@
+Por padrão, pontos de destino podem ser usados:
+  1. Em delongas do atacante de paradas de combate, para dobrar o dano a ser desferido. Esse dano amplificado é chamado de crítico, e pode ser contestado.
+  2. Em delongas do defensor de paradas de combate, para reduzir pela metade o dano a ser desferido. Esse uso pode ser contestado.
+  3. Em casos de o acionante sofrer pontos de dano de até 1/5 - arredondado para baixo - de sua vida base, para impedir que seu ato seja interrompido. Esse uso pode ser contestado.
