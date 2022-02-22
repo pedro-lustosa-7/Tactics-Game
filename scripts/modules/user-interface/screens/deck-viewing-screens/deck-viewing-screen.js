@@ -261,7 +261,9 @@ defineProperties: {
       // Identificadores
       var currentIndex = this.rows.indexOf( targetRow ),
           targetIndex = currentIndex + amount,
-          isSelected = targetRow == this.selectedRow;
+          isSelected = targetRow == this.selectedRow,
+          [ userDecks, targetDeck ] = [ m.GameUser.current.decks, targetRow?.source ],
+          targetDeckIndex = userDecks.indexOf( targetDeck );
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -286,6 +288,9 @@ defineProperties: {
 
       // Reposiciona fileira alvo
       this.removeRow( targetRow, true ).addRow( targetRow, targetIndex );
+
+      // No arranjo de baralhos do jogador, reposiciona baralho relativo à fileira
+      if( targetDeckIndex != -1 ) userDecks.splice( targetIndex, 0, userDecks.splice( targetDeckIndex, 1 ).pop() );
 
       // Preserva seleção da fileira alvo, se aplicável
       if( isSelected ) this.changeSelectedRow( targetRow );
