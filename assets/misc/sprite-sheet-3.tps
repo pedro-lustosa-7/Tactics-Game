@@ -185,7 +185,11 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
+            <key type="filename">../images/source/icons/beings/angel.png</key>
+            <key type="filename">../images/source/icons/beings/demon.png</key>
             <key type="filename">../images/source/icons/beings/golem.png</key>
+            <key type="filename">../images/source/icons/beings/spirit.png</key>
+            <key type="filename">../images/source/icons/beings/tulpa.png</key>
             <key type="filename">../images/source/icons/equipments/garment.png</key>
             <key type="filename">../images/source/icons/equipments/implement.png</key>
             <key type="filename">../images/source/icons/equipments/weapon.png</key>
@@ -486,6 +490,10 @@
             <filename>../images/source/icons/magics/powth.png</filename>
             <filename>../images/source/icons/magics/sustained.png</filename>
             <filename>../images/source/icons/magics/voth.png</filename>
+            <filename>../images/source/icons/beings/angel.png</filename>
+            <filename>../images/source/icons/beings/demon.png</filename>
+            <filename>../images/source/icons/beings/spirit.png</filename>
+            <filename>../images/source/icons/beings/tulpa.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>
