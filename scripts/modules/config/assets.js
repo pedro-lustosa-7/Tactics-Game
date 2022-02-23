@@ -79,21 +79,21 @@ defineProperties: {
       },
       // De estatísticas diversas
       stats: {
-        modifier: 'dummy-icon',
-        penetration: 'dummy-icon',
-        recovery: 'dummy-icon',
-        range: 'dummy-icon',
+        modifier: 'modifier',
+        penetration: 'penetration',
+        recovery: 'recovery',
+        range: 'range',
         conductivity: 'shock'
       },
       // De atributos
       attributes: {
-        health: 'dummy-icon',
-        initiative: 'dummy-icon',
-        stamina: 'dummy-icon',
-        agility: 'dummy-icon',
-        will: 'dummy-icon',
-        energy: 'dummy-icon',
-        power: 'dummy-icon'
+        health: 'health',
+        initiative: 'initiative',
+        stamina: 'stamina',
+        agility: 'agility',
+        will: 'will',
+        energy: 'energy',
+        power: 'power'
       },
       // De raças
       races: {
@@ -110,7 +110,7 @@ defineProperties: {
         swarm: 'dummy-icon',
         undead: 'dummy-icon',
         salamander: 'dummy-icon',
-        golem: 'golem',
+        golem: 'dummy-icon',
         tulpa: 'dummy-icon',
         spirit: 'dummy-icon',
         demon: 'dummy-icon',
@@ -124,11 +124,11 @@ defineProperties: {
       },
       // De níveis de experiência
       experienceLevels: {
-        0: 'dummy-icon',
-        1: 'dummy-icon',
-        2: 'dummy-icon',
-        3: 'dummy-icon',
-        4: 'dummy-icon'
+        0: 'level-0',
+        1: 'level-1',
+        2: 'level-2',
+        3: 'level-3',
+        4: 'level-4'
       },
       // De equipagens
       equipages: {
@@ -138,17 +138,17 @@ defineProperties: {
       },
       // De tamanhos
       sizes: {
-        null: 'dummy-icon',
-        small: 'dummy-icon',
-        medium: 'dummy-icon',
-        large: 'dummy-icon'
+        null: 'null-size',
+        small: 'small',
+        medium: 'medium',
+        large: 'large'
       },
       // De categorias de equipamentos
       equipmentsGrade: {
-        ordinary: 'dummy-icon',
-        masterpiece: 'dummy-icon',
-        artifact: 'dummy-icon',
-        relic: 'dummy-icon'
+        ordinary: 'ordinary',
+        masterpiece: 'masterpiece',
+        artifact: 'artifact',
+        relic: 'relic'
       },
       // De armas
       weapons: {
@@ -168,15 +168,15 @@ defineProperties: {
         bash: 'blunt',
         cut: 'slash',
         thrust: 'pierce',
-        shoot: 'dummy-icon',
-        throw: 'dummy-icon',
-        scratch: 'dummy-icon',
-        bite: 'dummy-icon',
-        swarm: 'dummy-icon',
+        shoot: 'shoot',
+        throw: 'throw',
+        scratch: 'scratch',
+        bite: 'bite',
+        swarm: 'swarm',
         burn: 'fire',
-        rapture: 'dummy-icon',
-        repress: 'dummy-icon',
-        dodge: 'dummy-icon',
+        rapture: 'rapture',
+        repress: 'ether',
+        dodge: 'agility',
         block: 'dummy-icon',
         repel: 'dummy-icon',
         cover: 'dummy-icon'
@@ -222,7 +222,7 @@ defineProperties: {
         arrow: 'arrow',
         coin: 'coin',
         config: 'config',
-        fatePoints: 'dummy-icon'
+        fatePoints: 'fate-points'
       }
     }
   };

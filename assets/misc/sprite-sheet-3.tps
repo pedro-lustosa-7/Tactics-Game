@@ -26,7 +26,7 @@
             </struct>
         </array>
         <key>allowRotation</key>
-        <true/>
+        <false/>
         <key>shapeDebug</key>
         <false/>
         <key>dpi</key>
@@ -185,40 +185,6 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
-            <key type="filename">../images/source/icons/beings/angel.png</key>
-            <key type="filename">../images/source/icons/beings/demon.png</key>
-            <key type="filename">../images/source/icons/beings/golem.png</key>
-            <key type="filename">../images/source/icons/beings/spirit.png</key>
-            <key type="filename">../images/source/icons/beings/tulpa.png</key>
-            <key type="filename">../images/source/icons/equipments/garment.png</key>
-            <key type="filename">../images/source/icons/equipments/implement.png</key>
-            <key type="filename">../images/source/icons/equipments/weapon.png</key>
-            <key type="filename">../images/source/icons/magics/apolar.png</key>
-            <key type="filename">../images/source/icons/magics/enoth.png</key>
-            <key type="filename">../images/source/icons/magics/faoth.png</key>
-            <key type="filename">../images/source/icons/magics/immediate.png</key>
-            <key type="filename">../images/source/icons/magics/metoth.png</key>
-            <key type="filename">../images/source/icons/magics/negative.png</key>
-            <key type="filename">../images/source/icons/magics/permanent.png</key>
-            <key type="filename">../images/source/icons/magics/persistent.png</key>
-            <key type="filename">../images/source/icons/magics/positive.png</key>
-            <key type="filename">../images/source/icons/magics/powth.png</key>
-            <key type="filename">../images/source/icons/magics/sustained.png</key>
-            <key type="filename">../images/source/icons/magics/voth.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>32,32,64,64</rect>
-                <key>scale9Paddings</key>
-                <rect>32,32,64,64</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">../images/source/icons/buttons/round-button-gray.png</key>
             <key type="filename">../images/source/icons/buttons/round-button-red.png</key>
             <key type="filename">../images/source/icons/misc/coin.png</key>
@@ -239,6 +205,10 @@
             </struct>
             <key type="filename">../images/source/icons/damages/blunt.png</key>
             <key type="filename">../images/source/icons/damages/ether.png</key>
+            <key type="filename">../images/source/icons/maneuvers/bite.png</key>
+            <key type="filename">../images/source/icons/maneuvers/throw.png</key>
+            <key type="filename">../images/source/icons/stats/modifier.png</key>
+            <key type="filename">../images/source/icons/stats/range.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -285,6 +255,8 @@
             </struct>
             <key type="filename">../images/source/icons/damages/pierce.png</key>
             <key type="filename">../images/source/icons/equipments/sword.png</key>
+            <key type="filename">../images/source/icons/maneuvers/scratch.png</key>
+            <key type="filename">../images/source/icons/stats/agility.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -300,6 +272,7 @@
                 <false/>
             </struct>
             <key type="filename">../images/source/icons/damages/shock.png</key>
+            <key type="filename">../images/source/icons/stats/energy.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -331,6 +304,7 @@
             </struct>
             <key type="filename">../images/source/icons/equipments/axe.png</key>
             <key type="filename">../images/source/icons/equipments/crossbow.png</key>
+            <key type="filename">../images/source/icons/maneuvers/rapture.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -375,6 +349,49 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">../images/source/icons/equipments/garment.png</key>
+            <key type="filename">../images/source/icons/equipments/implement.png</key>
+            <key type="filename">../images/source/icons/equipments/weapon.png</key>
+            <key type="filename">../images/source/icons/grades/artifact.png</key>
+            <key type="filename">../images/source/icons/grades/level-0.png</key>
+            <key type="filename">../images/source/icons/grades/level-1.png</key>
+            <key type="filename">../images/source/icons/grades/level-2.png</key>
+            <key type="filename">../images/source/icons/grades/level-3.png</key>
+            <key type="filename">../images/source/icons/grades/level-4.png</key>
+            <key type="filename">../images/source/icons/grades/masterpiece.png</key>
+            <key type="filename">../images/source/icons/grades/ordinary.png</key>
+            <key type="filename">../images/source/icons/grades/relic.png</key>
+            <key type="filename">../images/source/icons/magics/apolar.png</key>
+            <key type="filename">../images/source/icons/magics/enoth.png</key>
+            <key type="filename">../images/source/icons/magics/faoth.png</key>
+            <key type="filename">../images/source/icons/magics/immediate.png</key>
+            <key type="filename">../images/source/icons/magics/metoth.png</key>
+            <key type="filename">../images/source/icons/magics/negative.png</key>
+            <key type="filename">../images/source/icons/magics/permanent.png</key>
+            <key type="filename">../images/source/icons/magics/persistent.png</key>
+            <key type="filename">../images/source/icons/magics/positive.png</key>
+            <key type="filename">../images/source/icons/magics/powth.png</key>
+            <key type="filename">../images/source/icons/magics/sustained.png</key>
+            <key type="filename">../images/source/icons/magics/voth.png</key>
+            <key type="filename">../images/source/icons/misc/fate-points.png</key>
+            <key type="filename">../images/source/icons/sizes/large.png</key>
+            <key type="filename">../images/source/icons/sizes/medium.png</key>
+            <key type="filename">../images/source/icons/sizes/null-size.png</key>
+            <key type="filename">../images/source/icons/sizes/small.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>32,32,64,64</rect>
+                <key>scale9Paddings</key>
+                <rect>32,32,64,64</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">../images/source/icons/equipments/shield.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -391,6 +408,8 @@
                 <false/>
             </struct>
             <key type="filename">../images/source/icons/equipments/sling.png</key>
+            <key type="filename">../images/source/icons/maneuvers/shoot.png</key>
+            <key type="filename">../images/source/icons/stats/will.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -406,6 +425,8 @@
                 <false/>
             </struct>
             <key type="filename">../images/source/icons/equipments/spear.png</key>
+            <key type="filename">../images/source/icons/stats/power.png</key>
+            <key type="filename">../images/source/icons/stats/recovery.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -435,6 +456,21 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">../images/source/icons/maneuvers/swarm.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>8,6,16,11</rect>
+                <key>scale9Paddings</key>
+                <rect>8,6,16,11</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">../images/source/icons/misc/arrow.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -450,6 +486,66 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">../images/source/icons/stats/health.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>8,7,16,15</rect>
+                <key>scale9Paddings</key>
+                <rect>8,7,16,15</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">../images/source/icons/stats/initiative.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>8,5,16,9</rect>
+                <key>scale9Paddings</key>
+                <rect>8,5,16,9</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">../images/source/icons/stats/penetration.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>8,8,15,16</rect>
+                <key>scale9Paddings</key>
+                <rect>8,8,15,16</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">../images/source/icons/stats/stamina.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>8,6,16,13</rect>
+                <key>scale9Paddings</key>
+                <rect>8,6,16,13</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
         </map>
         <key>fileList</key>
         <array>
@@ -458,7 +554,6 @@
             <filename>../images/source/icons/misc/arrow.png</filename>
             <filename>../images/source/icons/misc/coin.png</filename>
             <filename>../images/source/icons/misc/config.png</filename>
-            <filename>../images/source/icons/beings/golem.png</filename>
             <filename>../images/source/icons/equipments/axe.png</filename>
             <filename>../images/source/icons/equipments/bow.png</filename>
             <filename>../images/source/icons/equipments/crossbow.png</filename>
@@ -490,10 +585,37 @@
             <filename>../images/source/icons/magics/powth.png</filename>
             <filename>../images/source/icons/magics/sustained.png</filename>
             <filename>../images/source/icons/magics/voth.png</filename>
-            <filename>../images/source/icons/beings/angel.png</filename>
-            <filename>../images/source/icons/beings/demon.png</filename>
-            <filename>../images/source/icons/beings/spirit.png</filename>
-            <filename>../images/source/icons/beings/tulpa.png</filename>
+            <filename>../images/source/icons/grades/artifact.png</filename>
+            <filename>../images/source/icons/grades/level-1.png</filename>
+            <filename>../images/source/icons/grades/level-2.png</filename>
+            <filename>../images/source/icons/grades/level-3.png</filename>
+            <filename>../images/source/icons/grades/level-4.png</filename>
+            <filename>../images/source/icons/grades/masterpiece.png</filename>
+            <filename>../images/source/icons/grades/ordinary.png</filename>
+            <filename>../images/source/icons/grades/relic.png</filename>
+            <filename>../images/source/icons/maneuvers/bite.png</filename>
+            <filename>../images/source/icons/maneuvers/rapture.png</filename>
+            <filename>../images/source/icons/maneuvers/scratch.png</filename>
+            <filename>../images/source/icons/maneuvers/shoot.png</filename>
+            <filename>../images/source/icons/maneuvers/swarm.png</filename>
+            <filename>../images/source/icons/maneuvers/throw.png</filename>
+            <filename>../images/source/icons/misc/fate-points.png</filename>
+            <filename>../images/source/icons/sizes/large.png</filename>
+            <filename>../images/source/icons/sizes/medium.png</filename>
+            <filename>../images/source/icons/sizes/small.png</filename>
+            <filename>../images/source/icons/stats/agility.png</filename>
+            <filename>../images/source/icons/stats/energy.png</filename>
+            <filename>../images/source/icons/stats/health.png</filename>
+            <filename>../images/source/icons/stats/initiative.png</filename>
+            <filename>../images/source/icons/stats/modifier.png</filename>
+            <filename>../images/source/icons/stats/power.png</filename>
+            <filename>../images/source/icons/stats/range.png</filename>
+            <filename>../images/source/icons/stats/recovery.png</filename>
+            <filename>../images/source/icons/stats/stamina.png</filename>
+            <filename>../images/source/icons/stats/will.png</filename>
+            <filename>../images/source/icons/stats/penetration.png</filename>
+            <filename>../images/source/icons/sizes/null-size.png</filename>
+            <filename>../images/source/icons/grades/level-0.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

@@ -407,7 +407,7 @@ Object.defineProperties( BoardScreen, {
           // Configurações do ícone de configurações
 
           /// Redimensionamento
-          configIcon.scale.set( .15 );
+          configIcon.oScaleByGreaterSize( 15 );
 
           /// Definição do texto suspenso
           configIcon.hoverText = 'Configurações';
@@ -500,7 +500,7 @@ Object.defineProperties( BoardScreen, {
                     );
 
                 // Redimensiona ícone
-                activityIcon.scale.set( .28 );
+                activityIcon.oScaleByGreaterSize( 28 );
 
                 // Posiciona componentes
 
@@ -536,7 +536,7 @@ Object.defineProperties( BoardScreen, {
                   fateText = fateData.bitmap = fateData.addChild( new PIXI.BitmapText( `${ currentFate.intransitive + currentFate.transitive }`, textStyle ) );
 
               // Redimensionamento do ícone
-              fateIcon.scale.set( .28 );
+              fateIcon.oScaleByGreaterSize( 28 );
 
               // Posicionamento dos componentes
 
