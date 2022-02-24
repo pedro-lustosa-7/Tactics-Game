@@ -110,7 +110,7 @@ defineProperties: {
         swarm: 'dummy-icon',
         undead: 'dummy-icon',
         salamander: 'dummy-icon',
-        golem: 'dummy-icon',
+        golem: 'golem',
         tulpa: 'dummy-icon',
         spirit: 'dummy-icon',
         demon: 'dummy-icon',
@@ -118,9 +118,9 @@ defineProperties: {
       },
       // De tipos de atuação
       roleTypes: {
-        melee: 'dummy-icon',
-        ranged: 'dummy-icon',
-        magical: 'dummy-icon'
+        melee: 'melee',
+        ranged: 'ranged',
+        magical: 'magical'
       },
       // De níveis de experiência
       experienceLevels: {

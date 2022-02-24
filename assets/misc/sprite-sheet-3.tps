@@ -185,6 +185,53 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
+            <key type="filename">../images/source/icons/beings/golem.png</key>
+            <key type="filename">../images/source/icons/equipments/garment.png</key>
+            <key type="filename">../images/source/icons/equipments/implement.png</key>
+            <key type="filename">../images/source/icons/equipments/weapon.png</key>
+            <key type="filename">../images/source/icons/grades/artifact.png</key>
+            <key type="filename">../images/source/icons/grades/level-0.png</key>
+            <key type="filename">../images/source/icons/grades/level-1.png</key>
+            <key type="filename">../images/source/icons/grades/level-2.png</key>
+            <key type="filename">../images/source/icons/grades/level-3.png</key>
+            <key type="filename">../images/source/icons/grades/level-4.png</key>
+            <key type="filename">../images/source/icons/grades/masterpiece.png</key>
+            <key type="filename">../images/source/icons/grades/ordinary.png</key>
+            <key type="filename">../images/source/icons/grades/relic.png</key>
+            <key type="filename">../images/source/icons/magics/apolar.png</key>
+            <key type="filename">../images/source/icons/magics/enoth.png</key>
+            <key type="filename">../images/source/icons/magics/faoth.png</key>
+            <key type="filename">../images/source/icons/magics/immediate.png</key>
+            <key type="filename">../images/source/icons/magics/metoth.png</key>
+            <key type="filename">../images/source/icons/magics/negative.png</key>
+            <key type="filename">../images/source/icons/magics/permanent.png</key>
+            <key type="filename">../images/source/icons/magics/persistent.png</key>
+            <key type="filename">../images/source/icons/magics/positive.png</key>
+            <key type="filename">../images/source/icons/magics/powth.png</key>
+            <key type="filename">../images/source/icons/magics/sustained.png</key>
+            <key type="filename">../images/source/icons/magics/voth.png</key>
+            <key type="filename">../images/source/icons/misc/fate-points.png</key>
+            <key type="filename">../images/source/icons/roles/magical.png</key>
+            <key type="filename">../images/source/icons/roles/melee.png</key>
+            <key type="filename">../images/source/icons/roles/ranged.png</key>
+            <key type="filename">../images/source/icons/sizes/large.png</key>
+            <key type="filename">../images/source/icons/sizes/medium.png</key>
+            <key type="filename">../images/source/icons/sizes/null-size.png</key>
+            <key type="filename">../images/source/icons/sizes/small.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>32,32,64,64</rect>
+                <key>scale9Paddings</key>
+                <rect>32,32,64,64</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">../images/source/icons/buttons/round-button-gray.png</key>
             <key type="filename">../images/source/icons/buttons/round-button-red.png</key>
             <key type="filename">../images/source/icons/misc/coin.png</key>
@@ -346,49 +393,6 @@
                 <rect>3,8,5,16</rect>
                 <key>scale9Paddings</key>
                 <rect>3,8,5,16</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
-            <key type="filename">../images/source/icons/equipments/garment.png</key>
-            <key type="filename">../images/source/icons/equipments/implement.png</key>
-            <key type="filename">../images/source/icons/equipments/weapon.png</key>
-            <key type="filename">../images/source/icons/grades/artifact.png</key>
-            <key type="filename">../images/source/icons/grades/level-0.png</key>
-            <key type="filename">../images/source/icons/grades/level-1.png</key>
-            <key type="filename">../images/source/icons/grades/level-2.png</key>
-            <key type="filename">../images/source/icons/grades/level-3.png</key>
-            <key type="filename">../images/source/icons/grades/level-4.png</key>
-            <key type="filename">../images/source/icons/grades/masterpiece.png</key>
-            <key type="filename">../images/source/icons/grades/ordinary.png</key>
-            <key type="filename">../images/source/icons/grades/relic.png</key>
-            <key type="filename">../images/source/icons/magics/apolar.png</key>
-            <key type="filename">../images/source/icons/magics/enoth.png</key>
-            <key type="filename">../images/source/icons/magics/faoth.png</key>
-            <key type="filename">../images/source/icons/magics/immediate.png</key>
-            <key type="filename">../images/source/icons/magics/metoth.png</key>
-            <key type="filename">../images/source/icons/magics/negative.png</key>
-            <key type="filename">../images/source/icons/magics/permanent.png</key>
-            <key type="filename">../images/source/icons/magics/persistent.png</key>
-            <key type="filename">../images/source/icons/magics/positive.png</key>
-            <key type="filename">../images/source/icons/magics/powth.png</key>
-            <key type="filename">../images/source/icons/magics/sustained.png</key>
-            <key type="filename">../images/source/icons/magics/voth.png</key>
-            <key type="filename">../images/source/icons/misc/fate-points.png</key>
-            <key type="filename">../images/source/icons/sizes/large.png</key>
-            <key type="filename">../images/source/icons/sizes/medium.png</key>
-            <key type="filename">../images/source/icons/sizes/null-size.png</key>
-            <key type="filename">../images/source/icons/sizes/small.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>32,32,64,64</rect>
-                <key>scale9Paddings</key>
-                <rect>32,32,64,64</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
@@ -616,6 +620,10 @@
             <filename>../images/source/icons/stats/penetration.png</filename>
             <filename>../images/source/icons/sizes/null-size.png</filename>
             <filename>../images/source/icons/grades/level-0.png</filename>
+            <filename>../images/source/icons/beings/golem.png</filename>
+            <filename>../images/source/icons/roles/magical.png</filename>
+            <filename>../images/source/icons/roles/melee.png</filename>
+            <filename>../images/source/icons/roles/ranged.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>
