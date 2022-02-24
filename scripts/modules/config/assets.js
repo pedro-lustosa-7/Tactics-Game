@@ -177,9 +177,9 @@ defineProperties: {
         rapture: 'rapture',
         repress: 'ether',
         dodge: 'agility',
-        block: 'dummy-icon',
-        repel: 'dummy-icon',
-        cover: 'dummy-icon'
+        block: 'shield',
+        repel: 'shield',
+        cover: 'shield'
       },
       // De danos
       damages: {
