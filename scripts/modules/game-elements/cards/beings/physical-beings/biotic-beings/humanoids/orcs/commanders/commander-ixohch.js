@@ -52,7 +52,8 @@ export const CommanderIxohch = function ( config = {} ) {
         grade: {
           ordinary: { max: 6 },
           masterpiece: { max: 6 },
-          artifact: { max: 2 }
+          artifact: { max: 2 },
+          relic: { max: 1 }
         }
       },
       magic: {

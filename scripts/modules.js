@@ -180,6 +180,9 @@ export { GnomeWizard } from './modules/game-elements/cards/beings/physical-being
 ///////// Goblines
 export { Goblin } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/goblins/goblin.js';
 
+////////// Comandantes
+export { CommanderWimis } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/goblins/commanders/commander-wimis.js';
+
 ////////// Lutadores
 export { GoblinMaceman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/goblins/fighters/goblin-maceman.js';
 export { GoblinAxeman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/goblins/fighters/goblin-axeman.js';
