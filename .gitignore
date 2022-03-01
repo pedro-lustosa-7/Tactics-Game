@@ -2,4 +2,4 @@
 /docs/spreadsheets/.~lock*
 
 # Arquivo com módulos concatenados, para uso em produção
-/scripts/tactics-release.js
+/scripts/tactics-game-release.js

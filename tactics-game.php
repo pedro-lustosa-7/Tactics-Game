@@ -3,27 +3,27 @@
   require_once( dirname( __FILE__, 2 ) . '/config/main.php' );
 ?>
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang='pt-BR'>
   <head>
     <!-- Dados Gerais -->
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta charset='utf-8'>
+    <meta name='viewport' content='width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no'>
 
-    <title>Tactics Card Game</title>
+    <title>Jogo – TCG</title>
 
     <!-- Favicons -->
-    <link rel="apple-touch-icon" href="../assets/images/icons/favicons/favicon-256.jpg" type="image/jpeg" sizes="256x256">
-    <link rel="icon" href="../assets/images/icons/favicons/favicon-128.jpg" type="image/jpeg" sizes="128x128">
-    <link rel="icon" href="../assets/images/icons/favicons/favicon-32.jpg" type="image/jpeg" sizes="32x32">
-    <link rel="icon" href="../assets/images/icons/favicons/favicon-16.jpg" type="image/jpeg" sizes="16x16">
+    <link rel='apple-touch-icon' href='/assets/images/icons/favicons/favicon-256.jpg' type='image/jpeg' sizes='256x256'>
+    <link rel='icon' href='/assets/images/icons/favicons/favicon-128.jpg' type='image/jpeg' sizes='128x128'>
+    <link rel='icon' href='/assets/images/icons/favicons/favicon-32.jpg' type='image/jpeg' sizes='32x32'>
+    <link rel='icon' href='/assets/images/icons/favicons/favicon-16.jpg' type='image/jpeg' sizes='16x16'>
 
     <!-- Folhas de Estilo -->
-    <link href="styles/tactics.css" rel="stylesheet">
-    <link href="styles/fonts.css" rel="stylesheet">
+    <link href='/styles/presets/fonts/source-sans-pro.css' rel='stylesheet'>
+    <link href='styles/tactics-game.css' rel='stylesheet'>
 
     <!-- Scripts Internos -->
     <script src='scripts/libs/pixi/pixi.js'></script>
-    <script src='scripts/tactics.js' type='module'></script>
+    <script src='scripts/tactics-game.js' type='module'></script>
 
     <?
       # Para caso ambiente seja o de produção
@@ -61,10 +61,10 @@
       endif;
     ?>
   </head>
-  <body id="tactics">
+  <body id='tactics-game'>
     <!-- Jogo -->
-    <div class="game-container">
-      <canvas id="game-canvas" class="screen"></canvas>
+    <div class='game-container'>
+      <canvas id='game-canvas' class='screen'></canvas>
     </div>
 
     <!-- Trilha sonora -->
@@ -120,8 +120,8 @@
     ?>
 
     <!-- Barra de notificações -->
-    <div id="notice-bar">
-      <span class="text"></span>
+    <div id='notice-bar'>
+      <span class='text'></span>
     </div>
   </body>
 </html>
