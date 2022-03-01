@@ -10,7 +10,7 @@ export const FlowMove = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( [ m.FlowSegment, m.FlowParity ].some( flowUnit => config.parent instanceof flowUnit ) );
+    m.oAssert( [ m.FlowBlock, m.FlowSegment, m.FlowParity ].some( flowUnit => config.parent instanceof flowUnit ) );
     m.oAssert( !this.children.length );
   }
 
@@ -19,8 +19,8 @@ export const FlowMove = function ( config = {} ) {
 
   // Definição de propriedades pós-superconstrutor
 
-  /// Dono, obrigatoriedade
-  for( let property of [ 'owner', 'isPostponable' ] ) this[ property ] = config[ property ] || this[ property ];
+  /// Origem, obrigatoriedade
+  for( let property of [ 'source', 'isPostponable' ] ) this[ property ] = config[ property ] || this[ property ];
 }
 
 /// Propriedades do construtor
@@ -44,11 +44,8 @@ defineProperties: {
     /// Tipo de fluxo
     move.flowType = 'move';
 
-    /// Dono
-    move.owner = null;
-
-    /// Opções
-    move.options = [];
+    /// Origem
+    move.source = null;
 
     /// Indica se jogada pode ser feita
     move.isReady = false;
@@ -64,9 +61,6 @@ defineProperties: {
 
     /// Indica se jogada está adiada
     move.isPostponed = false;
-
-    /// Vinculatividade
-    Object.oAssignByCopy( move, m.attachable.call( move ) );
   }
 }
 

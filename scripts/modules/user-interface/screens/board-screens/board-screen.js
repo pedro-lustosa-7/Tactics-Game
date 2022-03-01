@@ -139,6 +139,36 @@ defineProperties: {
       } ).insert();
     }
 
+    // Atribuição de propriedades de 'frames'
+    let frames = boardScreen.frames;
+
+    /// Controla visibilidade de molduras
+    frames.controlVisibility = function ( eventData = {} ) {
+      // Altera visibilidade de molduras em função de se etapa do arranjo foi iniciada ou encerrada
+      switch( eventData.method ) {
+        case 'start':
+          // Oculta molduras das reservas
+          for( let frame of [ 0, 1 ] ) this[ frame ].hide();
+
+          // Exibe molduras do campo
+          for( let frame of [ 2, 3 ] ) this[ frame ].show();
+
+          // Encerra operação
+          break;
+        case 'end':
+          // Oculta molduras campo
+          for( let frame of [ 2, 3 ] ) this[ frame ].hide();
+
+          // Exibe molduras das reservas
+          for( let frame of [ 0, 1 ] ) this[ frame ].show();
+
+          // Encerra operação
+          break;
+        default:
+          return false;
+      }
+    }
+
     // Atribuição de propriedades de 'infoBar'
     let infoBar = boardScreen.infoBar;
 
@@ -227,7 +257,10 @@ defineProperties: {
     }
 
     /// Atualiza exibidor do estágio atual
-    infoBar.updateDisplayedStage = function ( eventData ) {
+    infoBar.updateDisplayedStage = function ( eventData = {} ) {
+      // Apenas executa função ao início de estágios
+      if( eventData.method != 'start' ) return false;
+
       // Identificadores
       var gameMatch = boardScreen.match,
           generalSection = this.sections.general,
@@ -363,27 +396,35 @@ Object.defineProperties( BoardScreen, {
           { players: gamePlayers, decks: gameDecks, flow: gameFlow } = gameMatch,
           { field, pools } = gameMatch.environments;
 
-      // Molduras da tela
+      // Monta molduras da tela
+      configScreenFrames: {
+        // Montagem das molduras
 
-      /// Do rol ímpar
-      pools.odd.addChild( new m.GameFrame( {
-        name: 'frame-1', type: 'poolFrame', substitute: pools.odd.reserve, y: pools.odd.reserve.y - m.Pool.paddingY * .5
-      } ) );
+        /// Do rol ímpar
+        pools.odd.addChild( new m.GameFrame( {
+          name: 'frame-1', type: 'poolFrame', substitute: pools.odd.reserve, y: pools.odd.reserve.y - m.Pool.paddingY * .5
+        } ) );
 
-      /// Do rol par
-      pools.even.addChild( new m.GameFrame( {
-        name: 'frame-2', type: 'poolFrame', substitute: pools.even.reserve, y: pools.even.reserve.y - m.Pool.paddingY * .5
-      } ) );
+        /// Do rol par
+        pools.even.addChild( new m.GameFrame( {
+          name: 'frame-2', type: 'poolFrame', substitute: pools.even.reserve, y: pools.even.reserve.y - m.Pool.paddingY * .5
+        } ) );
 
-      /// Da grade ímpar do campo
-      field.addChild( new m.GameFrame( {
-        name: 'frame-3', type: 'fieldFrame', substitute: field.grids.odd, y: field.grids.odd.y - m.Field.paddingY * .5
-      } ) );
+        /// Da grade ímpar do campo
+        field.addChild( new m.GameFrame( {
+          name: 'frame-3', type: 'fieldFrame', substitute: field.grids.odd, y: field.grids.odd.y - m.Field.paddingY * .5
+        } ) );
 
-      /// Da grade par do campo
-      field.addChild( new m.GameFrame( {
-        name: 'frame-4', type: 'fieldFrame', substitute: field.grids.even, y: field.grids.even.y - m.Field.paddingY * .5
-      } ) );
+        /// Da grade par do campo
+        field.addChild( new m.GameFrame( {
+          name: 'frame-4', type: 'fieldFrame', substitute: field.grids.even, y: field.grids.even.y - m.Field.paddingY * .5
+        } ) );
+
+        // Eventos
+
+        /// Para controlar visibilidade de molduras segundo se fluxo está ou não na etapa do arranjo
+        m.events.flowChangeEnd.arrangementStep.add( gameMatch, this.frames.controlVisibility, { context: this.frames } );
+      }
 
       // Monta barra de informações
       buildInfoBar: {
@@ -400,7 +441,7 @@ Object.defineProperties( BoardScreen, {
           // Identificadores
           let configIcon = generalSection.config = generalSection.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.config ] ) ),
               flowContainer = generalSection.flow = generalSection.addChild( new PIXI.Container() ),
-              flowText = flowContainer.bitmap = flowContainer.addChild( new PIXI.BitmapText( 'Etapa do Arranjo', textStyle ) ),
+              flowText = flowContainer.bitmap = flowContainer.addChild( new PIXI.BitmapText( '', textStyle ) ),
               flowArrow = flowContainer.arrow = flowContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) ),
               [ configMarginX, arrowMarginX ] = [ 8, 4 ];
 
@@ -457,7 +498,7 @@ Object.defineProperties( BoardScreen, {
           flowContainer.addListener( 'click', infoBar.buildFlowMenu, infoBar );
 
           /// Para atualizar indicador do estágio atual
-          m.events.flowProgressEnd.any.add( gameMatch, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
+          m.events.flowChangeEnd.any.add( gameMatch, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
         }
 
         /// De paridades
@@ -568,6 +609,11 @@ Object.defineProperties( BoardScreen, {
                 // Adição de evento para exibição de texto suspenso
                 component.addListener( 'mouseover', m.app.showHoverText );
               }
+
+              // Eventos
+
+              /// Para, na barra de informações, atualizar pontos de destino do jogador alvo
+              m.events.fatePointsChangeEnd.any.add( gamePlayers[ parity ], infoBar.updateFateData, { context: infoBar } );
             }
 
             // Iteração por subseções

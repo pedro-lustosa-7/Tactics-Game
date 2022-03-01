@@ -70,6 +70,14 @@ export const GameMatch = function ( config = {} ) {
 
   //// Róis
   for( let parity of [ 'odd', 'even' ] ) this.environments.pools[ parity ] = new m.Pool( { owner: this.players[ parity ] } );
+
+  // Eventos
+
+  /// Para adicionar pontos de destino intransitivos pré-definidos
+  m.events.flowChangeEnd.precombatBreakPeriod.add( this, this.addDefaultFatePoints );
+
+  /// Para limpar pontos de destino
+  for( let flowEvent of [ 'round', 'battleTurn', 'redeploymentPeriod' ] ) m.events.flowChangeEnd[ flowEvent ].add( this, this.clearFatePoints );
 }
 
 /// Propriedades do construtor
@@ -108,19 +116,25 @@ defineProperties: {
       this.decks.arrange();
 
       // Inicia rodada
-      this.flow.round.setNewRound();
+      this.flow.round.start();
+    }
 
-      // Itera por paridades
-      for( let parity of [ 'odd', 'even' ] ) {
-        // Adiciona evento para, na barra de informações, atualização de pontos de destino do jogador alvo
-        m.events.fatePointsChangeEnd.any.add( this.players[ parity ], m.GameScreen.current.infoBar.updateFateData, { context: m.GameScreen.current.infoBar } );
+    /// Adiciona pontos de destino intransitivos pré-definidos
+    match.addDefaultFatePoints = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio alvo
+      if( eventData.method != 'start' ) return false;
 
-        // Confere a jogador alvo pontos de destino intransitivos
-        this.players[ parity ].fatePoints.increase( 2 );
-      }
+      // Confere a jogadores pontos de destino intransitivos
+      for( let parity of [ 'odd', 'even' ] ) this.players[ parity ].fatePoints.increase( 2 );
+    }
 
-      // Exibe molduras do campo
-      for( let frame of [ 2, 3 ] ) m.GameScreen.current.frames[ frame ].show();
+    /// Limpa pontos de destino
+    match.clearFatePoints = function ( eventData = {} ) {
+      // Apenas executa função ao fim do estágio alvo
+      if( eventData.method != 'end' ) return false;
+
+      // Zera pontos de destino de jogadores
+      for( let parity of [ 'odd', 'even' ] ) this.players[ parity ].fatePoints.decrease( Infinity, eventData.eventType == 'round' ? 'all' : 'intransitive' );
     }
 
     // Atribuição de propriedades de 'players'

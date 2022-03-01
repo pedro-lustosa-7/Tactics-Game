@@ -27,17 +27,9 @@ export const attachable = function () {
 
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( attachment instanceof m.Card );
         m.oAssert( attachmentType in this.attachments );
-        m.oAssert( [ m.Card, m.FlowMove ].some( constructor => attachment instanceof constructor ) );
-
-        // Caso vinculado seja uma carta
-        if( attachment instanceof m.Card ) m.oAssert( this instanceof attachment.content.typeset.attachability );
-
-        // Caso vinculado seja uma jogada
-        else if( attachment instanceof m.FlowMove ) {
-          m.oAssert( attachmentType == 'external' );
-          m.oAssert( this instanceof m.Being );
-        }
+        m.oAssert( this instanceof attachment.content.typeset.attachability );
       }
 
       // Se vinculado já estiver em alvo, encerra função

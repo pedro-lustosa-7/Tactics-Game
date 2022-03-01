@@ -41,6 +41,12 @@ defineProperties: {
     /// Paridade
     player.parity = '';
 
+    /// Indica prontidão de jogador para realizar ações
+    player.readiness = {};
+
+    /// Pontos de destino
+    player.fatePoints = {};
+
     /// Usuário
     player.user = null;
 
@@ -53,8 +59,14 @@ defineProperties: {
     /// Rol
     player.pool = null;
 
-    /// Pontos de destino
-    player.fatePoints = {};
+    // Atribuição de propriedades de 'readiness'
+    let readiness = player.readiness;
+
+    /// Indica o quanto jogador ainda pode realizar ações
+    readiness.degree = 0;
+
+    /// Indica se jogador pode ou não realizar ações
+    readiness.isReady = false;
 
     // Atribuição de propriedades de 'fatePoints'
     let fatePoints = player.fatePoints;
@@ -99,14 +111,14 @@ defineProperties: {
     }
 
     /// Reduz do jogador pontos de destino
-    fatePoints.decrease = function ( amount = Infinity, type = 'any' ) {
+    fatePoints.decrease = function ( amount = Infinity, type = 'intransitive' ) {
       // Identificadores
-      var targetTypes = type == 'any' ? Object.keys( this.current ) : [ type ];
+      var targetTypes = type == 'all' ? Object.keys( this.current ) : [ type ];
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( amount >= 0 );
-        m.oAssert( [ 'any' ].concat( Object.keys( this.current ) ).includes( type ) );
+        m.oAssert( [ 'all' ].concat( Object.keys( this.current ) ).includes( type ) );
       }
 
       // Não executa função caso não haja pontos de destino reduzíveis

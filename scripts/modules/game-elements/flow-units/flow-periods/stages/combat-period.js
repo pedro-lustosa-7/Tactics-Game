@@ -78,10 +78,7 @@ defineProperties: {
             // Gera jogada por ente válido
             for( let being of fieldBeings ) {
               // Gera jogada
-              let move = new m.FlowMove( { parent: parity, owner: m.GameMatch.current.players[ parity.parity ], isPostponable: true } );
-
-              // Vincula jogada a ente
-              being.attach( move );
+              let move = new m.FlowMove( { parent: parity, source: being, isPostponable: true } );
 
               // Inseri jogada em arranjos pertinentes
               for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( move );
@@ -99,16 +96,14 @@ defineProperties: {
       // Identificadores
       var gameFlow = m.GameMatch.current.flow;
 
-      // Remoção das jogadas capturadas pela partida e, quando aplicável, vinculadas a entes
+      // Remoção das jogadas capturadas pela partida
       while( gameFlow.moves.length ) {
-        // Remove jogada da lista de jogadas do palco, e a captura
-        let move = gameFlow.moves.shift();
+        // Remove jogada da lista de jogadas do palco, e captura a paridade de seu dono
+        let move = gameFlow.moves.shift(),
+            moveParity = move.source.deck?.owner.parity ?? move.source.caller.deck.owner.parity;
 
         // Remove jogada da lista de jogadas de seu jogador
-        gameFlow.moves[ move.owner.parity ].splice( gameFlow.moves[ move.owner.parity ].indexOf( move ), 1 );
-
-        // Desvincula jogada de seu vinculante, se aplicável
-        move.attacher?.detach( move );
+        gameFlow.moves[ moveParity ].splice( gameFlow.moves[ moveParity ].indexOf( move ), 1 );
       }
 
       // Remoção das jogadas inseridas no fluxo

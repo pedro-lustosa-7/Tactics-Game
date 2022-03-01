@@ -56,7 +56,7 @@ defineProperties: {
       // Geração e captura das jogadas
       for( let parity of parities ) {
         // Gera jogada
-        let move = new m.FlowMove( { parent: parity, owner: m.GameMatch.current.players[ parity.parity ] } );
+        let move = new m.FlowMove( { parent: parity, source: m.GameMatch.current.players[ parity.parity ] } );
 
         // Inseri jogada em arranjos pertinentes
         for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( move );

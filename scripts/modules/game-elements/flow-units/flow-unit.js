@@ -67,6 +67,9 @@ defineProperties: {
       // Apenas executa função caso não exista uma mesma unidade de fluxo ativa
       if( m.GameMatch.current.flow[ this.flowType ]?.isActive ) return false;
 
+      // Sinaliza início da mudança de fluxo
+      if( this.flowEvent ) m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
+
       // Ativa estágio
       this.isActive = true;
 
@@ -82,6 +85,12 @@ defineProperties: {
       // Ativa primeiro de seus estágios descendentes, se aplicável
       if( this.children.length ) this.children.active = this.children[0].start();
 
+      // Caso estágio seja uma rodada, incrementa seu contador e atualiza seu nome de exibição
+      if( this instanceof m.FlowRound ) this.displayName = `Rodada ${ ++this.counter }`;
+
+      // Sinaliza fim da mudança de fluxo
+      if( this.flowEvent ) m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
+
       // Retorna estágio
       return this;
     }
@@ -93,9 +102,6 @@ defineProperties: {
 
       // Apenas executa função se estágio tiver estágios descendentes
       if( !this.children.length ) return false;
-
-      // Sinaliza início da progressão de fluxo
-      m.events.flowProgressStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this } );
 
       // Encerra estágio descendente atualmente ativo
       this.children.active.end();
@@ -120,9 +126,6 @@ defineProperties: {
         this.children.active.start();
       }
 
-      // Sinaliza fim da progressão de fluxo
-      m.events.flowProgressEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this } );
-
       // Retorna estágio
       return this;
     }
@@ -131,6 +134,9 @@ defineProperties: {
     flowUnit.end = function () {
       // Apenas executa função se estágio estiver ativo
       if( !this.isActive ) return false;
+
+      // Sinaliza início da mudança de fluxo
+      if( this.flowEvent ) m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
 
       // Para caso haja um estágio descendente ativo
       if( this.children.active ) {
@@ -155,6 +161,9 @@ defineProperties: {
 
       // Se estágio for uma jogada não feita, indica que está adiada
       else if( this instanceof m.FlowMove && !this.isDone ) this.isPostponed = true;
+
+      // Sinaliza fim da mudança de fluxo
+      if( this.flowEvent ) m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
 
       // Retorna estágio
       return this;

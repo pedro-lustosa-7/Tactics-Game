@@ -142,6 +142,9 @@ defineProperties: {
     /// Atividade
     card.activity = 'unlinked';
 
+    /// Ações
+    card.actions = [];
+
     /// Vinculatividade
     Object.oAssignByCopy( card, m.attachable.call( card ) );
 

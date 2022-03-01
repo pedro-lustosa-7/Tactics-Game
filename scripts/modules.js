@@ -542,6 +542,12 @@ export { FlowParity } from './modules/game-elements/flow-units/flow-parities/flo
 ///// Jogadas
 export { FlowMove } from './modules/game-elements/flow-units/flow-moves/flow-move.js';
 
+//// Ações
+export { GameAction } from './modules/game-elements/actions/game-action.js';
+
+///// Não relacionadas ao combate
+export { NonCombatAction } from './modules/game-elements/actions/non-combat-actions/non-combat-action.js';
+
 //// Misturas
 
 ///// Estatísticas de cartas

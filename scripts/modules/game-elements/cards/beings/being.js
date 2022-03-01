@@ -76,6 +76,9 @@ defineProperties: {
     /// Indica se ente não é controlável por seu jogador
     being.isUncontrollable = false;
 
+    /// Indica prontidão de ente para realizar ações
+    being.readiness = {};
+
     /// Ativa ente
     being.activate = function ( slotName ) {
       // Identificadores
@@ -279,6 +282,18 @@ defineProperties: {
 
     /// Defesas
     currentNaturalManeuvers.defenses = [];
+
+    // Atribuição de propriedades de 'readiness'
+    let readiness = being.readiness;
+
+    /// Indica estado de prontidão do ente
+    readiness.status = '';
+
+    /// Indica o quanto ente ainda pode realizar ações
+    readiness.degree = 0;
+
+    /// Indica se ente pode ou não realizar ações
+    readiness.isReady = false;
   }
 }
 
