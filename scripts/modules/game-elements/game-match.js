@@ -74,10 +74,11 @@ export const GameMatch = function ( config = {} ) {
   // Eventos
 
   /// Para adicionar pontos de destino intransitivos pré-definidos
-  m.events.flowChangeEnd.precombatBreakPeriod.add( this, this.addDefaultFatePoints );
+  m.events.flowChangeEnd.precombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
 
   /// Para limpar pontos de destino
-  for( let flowEvent of [ 'round', 'battleTurn', 'redeploymentPeriod' ] ) m.events.flowChangeEnd[ flowEvent ].add( this, this.clearFatePoints );
+  for( let flowEvent of [ 'round', 'battleTurn', 'redeploymentPeriod' ] )
+    m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
 }
 
 /// Propriedades do construtor
@@ -119,24 +120,6 @@ defineProperties: {
       this.flow.round.start();
     }
 
-    /// Adiciona pontos de destino intransitivos pré-definidos
-    match.addDefaultFatePoints = function ( eventData = {} ) {
-      // Apenas executa função ao início do estágio alvo
-      if( eventData.method != 'start' ) return false;
-
-      // Confere a jogadores pontos de destino intransitivos
-      for( let parity of [ 'odd', 'even' ] ) this.players[ parity ].fatePoints.increase( 2 );
-    }
-
-    /// Limpa pontos de destino
-    match.clearFatePoints = function ( eventData = {} ) {
-      // Apenas executa função ao fim do estágio alvo
-      if( eventData.method != 'end' ) return false;
-
-      // Zera pontos de destino de jogadores
-      for( let parity of [ 'odd', 'even' ] ) this.players[ parity ].fatePoints.decrease( Infinity, eventData.eventType == 'round' ? 'all' : 'intransitive' );
-    }
-
     // Atribuição de propriedades de 'players'
     let players = match.players;
 
@@ -145,6 +128,24 @@ defineProperties: {
 
     /// Par
     players.even = undefined;
+
+    /// Adiciona pontos de destino intransitivos pré-definidos
+    players.addDefaultFatePoints = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio alvo
+      if( eventData.method != 'start' ) return false;
+
+      // Confere a jogadores pontos de destino intransitivos
+      for( let parity of [ 'odd', 'even' ] ) this[ parity ].fatePoints.increase( 2 );
+    }
+
+    /// Limpa pontos de destino
+    players.clearFatePoints = function ( eventData = {} ) {
+      // Apenas executa função ao fim do estágio alvo
+      if( eventData.method != 'end' ) return false;
+
+      // Zera pontos de destino de jogadores
+      for( let parity of [ 'odd', 'even' ] ) this[ parity ].fatePoints.decrease( Infinity, eventData.eventType == 'round' ? 'all' : 'intransitive' );
+    }
 
     // Atribuição de propriedades de 'decks'
     let decks = match.decks;

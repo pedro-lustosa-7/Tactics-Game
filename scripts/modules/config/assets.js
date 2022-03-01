@@ -105,16 +105,16 @@ defineProperties: {
         gnome: 'dummy-icon',
         goblin: 'dummy-icon',
         ogre: 'dummy-icon',
-        bear: 'dummy-icon',
-        wolf: 'dummy-icon',
-        swarm: 'dummy-icon',
+        bear: 'bear',
+        wolf: 'wolf',
+        swarm: 'bee',
         undead: 'dummy-icon',
         salamander: 'dummy-icon',
         golem: 'golem',
         tulpa: 'dummy-icon',
         spirit: 'dummy-icon',
-        demon: 'dummy-icon',
-        angel: 'dummy-icon'
+        demon: 'demon',
+        angel: 'angel'
       },
       // De tipos de atuação
       roleTypes: {

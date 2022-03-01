@@ -185,7 +185,12 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
+            <key type="filename">../images/source/icons/beings/angel.png</key>
+            <key type="filename">../images/source/icons/beings/bear.png</key>
+            <key type="filename">../images/source/icons/beings/bee.png</key>
+            <key type="filename">../images/source/icons/beings/demon.png</key>
             <key type="filename">../images/source/icons/beings/golem.png</key>
+            <key type="filename">../images/source/icons/beings/wolf.png</key>
             <key type="filename">../images/source/icons/equipments/garment.png</key>
             <key type="filename">../images/source/icons/equipments/implement.png</key>
             <key type="filename">../images/source/icons/equipments/weapon.png</key>
@@ -624,6 +629,11 @@
             <filename>../images/source/icons/roles/magical.png</filename>
             <filename>../images/source/icons/roles/melee.png</filename>
             <filename>../images/source/icons/roles/ranged.png</filename>
+            <filename>../images/source/icons/beings/angel.png</filename>
+            <filename>../images/source/icons/beings/bear.png</filename>
+            <filename>../images/source/icons/beings/demon.png</filename>
+            <filename>../images/source/icons/beings/wolf.png</filename>
+            <filename>../images/source/icons/beings/bee.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

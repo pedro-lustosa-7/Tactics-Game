@@ -144,6 +144,9 @@ defineProperties: {
 
     /// Controla visibilidade de molduras
     frames.controlVisibility = function ( eventData = {} ) {
+      // Apenas executa função caso evento concerna à etapa do arranjo
+      if( eventData.eventType != 'arrangement-step' ) return false;
+
       // Altera visibilidade de molduras em função de se etapa do arranjo foi iniciada ou encerrada
       switch( eventData.method ) {
         case 'start':
