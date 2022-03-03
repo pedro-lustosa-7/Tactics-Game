@@ -63,7 +63,7 @@ export const CardsList = function ( config = {} ) {
           // Filtra raças fora do escopo
           if( !scopeRaces.includes( cardRace ) ) continue;
 
-          // Filtra cargos fora do escopo
+          // Filtra atuações fora do escopo
           if( !scopes.creature.roleType[ cardRoleType ].max ) continue;
 
           // Itera por níveis de experiência abarcados pelo escopo

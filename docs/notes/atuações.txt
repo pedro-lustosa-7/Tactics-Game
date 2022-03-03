@@ -1,4 +1,4 @@
-Cargos de Luta
+Atuações de Luta
 
   Luta Próxima
     Claveiro
@@ -49,7 +49,7 @@ Domínio Base de Armas:
 
 ------------------
 
-Atributos por Cargos
+Atributos por Atuação
 
 Luta Próxima
 
@@ -104,7 +104,7 @@ Canalização:
     Recruta: Normal; Regular: *; Veterano: *; Elite: Ótima
 
 * 1 Atributo é aprimorado no regular, e os 2 restantes no veterano.
-  Qual é aprimorado no regular varia conforme a raça e cargo.
+  Qual é aprimorado no regular varia conforme a raça e a atuação.
   Abaixo, uma lista de qual atributo é aprimorado no nível regular por raça, em que: I = Vigor, A = Agilidade e V = Vontade; o primeiro caractere é o atributo aprimorado por lutadores próximos, o segundo, o por lutadores distantes, o terceiro, o por canalizadores.
 
 Humanos:
@@ -126,7 +126,7 @@ Ogros:
 
 ------------------
 
-Cargos de Canalização:
+Atuações de Canalização:
   Teurgo
   Bruxo
   Mago

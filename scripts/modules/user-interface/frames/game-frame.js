@@ -2832,7 +2832,7 @@ defineProperties: {
               validationText += `${ amount } ${ m.displayTexts.getRace( target, { plural: amount != 1 } ).toLowerCase() }; `;
             }
 
-            // Itera por entradas de tipos de cargos inválidos
+            // Itera por entradas de tipos de atuação inválidas
             for( let entry of roleEntries ) {
               // Identificadores
               let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
