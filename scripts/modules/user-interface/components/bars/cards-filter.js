@@ -108,7 +108,7 @@ export const CardsFilter = function ( config = {} ) {
           iconsKey: 'sizes',
           hoverTextMethod: 'getSize'
         } ) );
-        // Filtros de categoria
+        // Filtros de categoria de equipamentos
         filterBody.sections.grade = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'ordinary', 'masterpiece', 'artifact', 'relic' ],
           iconsKey: 'equipmentsGrade',

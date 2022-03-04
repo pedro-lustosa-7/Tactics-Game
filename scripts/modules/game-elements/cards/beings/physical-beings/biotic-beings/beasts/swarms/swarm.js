@@ -55,7 +55,7 @@ defineProperties: {
     typeset.race = 'swarm';
 
     /// Tamanho
-    typeset.size = 'small';
+    typeset.size = null;
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = content.stats.attributes.current;

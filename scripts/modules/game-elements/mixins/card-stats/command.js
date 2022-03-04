@@ -27,7 +27,7 @@ export const command = function () {
             goblin: {},
             ogre: {}
           },
-          // Escopo de tipos de atuação
+          // Escopo tipos de atuação
           roleType: {
             melee: {},
             ranged: {},

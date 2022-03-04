@@ -1,8 +1,8 @@
 Site com Exemplos Diversos de Armas e Armaduras: https://www.armorvenue.com
 
-Disponibilidade por categoria:
+Disponibilidade por categorias:
 
-Equipamento             Disponibilidade
+Categoria            Disponibilidade
   Ordinário               4
   Obra-prima              3
   Artefato                2

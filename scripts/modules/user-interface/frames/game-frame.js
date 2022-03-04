@@ -2850,7 +2850,7 @@ defineProperties: {
               validationText += `${ amount } ${ amount == 1 ? 'criatura' : 'criaturas' } de ${ m.displayTexts.getExperienceLevel( target ).toLowerCase() }; `;
             }
 
-            // Itera por entradas de categorias inválidas
+            // Itera por entradas de categorias de equipamento inválidas
             for( let entry of gradeEntries ) {
               // Identificadores
               let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
