@@ -9,372 +9,543 @@
       Este manual é uma versão resumida das regras de <cite class="game-name">Tactics</cite>, e explicará o que precisas saber para que comeces a jogá-lo.
     </p>
   </header>
-  <section class="card-primitive-types">
+  <section class="cards-info">
     <header class="content-header">
       <h3 class="title">
-        Tipos primitivos de cartas
+        Informações sobre cartas
       </h3>
+    </header>
+    <section class="cards-activity">
+      <header class="content-header">
+        <h4 class="title">
+          Atividade de cartas
+        </h4>
+      </header>
+      <div class="content-body">
+        <p class="text-block">
+          Do início ao fim de uma partida, cada jogador sempre pode visualizar todas as suas cartas, assim como as do oponente. Porém, apenas uma parcela dessas
+          cartas costuma interagir com a partida ao mesmo tempo. A <b>atividade</b> é a propriedade de uma carta que indica seu estado atual de interação com
+          uma partida, que varia entre alheio, inativo e ativo.
+        </p>
+        <p class="text-block">
+          Cartas <b>alheias</b> são todas que estão fora de baralhos que interagem com a partida, como, por exemplo, as que não estão em nenhum dos baralhos de
+          seus jogadores. Já as cartas em um baralho que interage com a partida estão <b>inativas</b> quando no momento não estão interagindo com a partida,
+          e <b>ativas</b> quando no momento estão interagindo.
+        </p>
+        <p class="text-block">
+          Cartas inativas estão em 1 de 3 sub-atividades. Quando uma carta inativa pode por padrão se tornar ativa, sua sub-atividade é a <b>suspensa</b>;
+          nesses casos, seu jogador, em geral, consegue ativar a carta com facilidade, e, inclusive, pode, na maioria dos casos, suspendê-la novamente, sendo
+          isso conveniente. Quando, porém, uma carta é <b>removida</b> da partida – geralmente, por força de um ato do oponente –, ela é inativada e por padrão
+          não pode mais se tornar ativa; nesses casos, ao invés de suspensa, sua sub-atividade é: <b>afastada</b>, se for possível a algumas cartas do jogo
+          ainda assim interagirem com ela; <b>findada</b>, do contrário.
+        </p>
+      </div>
+    </section>
+    <section class="cards-data">
+      <header class="content-header">
+        <h4 class="title">
+          Dados de cartas
+        </h4>
+      </header>
+      <div class="content-body">
+        <p class="text-block">
+          O <b>conteúdo</b> de uma carta de <cite class="game-name">Tactics</cite> é discriminado em designação, tipagem, estatísticas, efeitos e temática.
+          Essencialmente, a diferença entre esses conteúdos é:
+        </p>
+        <ul class="cards-content-list">
+          <li>
+            <p class="text-block">
+              A <b>designação</b> é como uma carta é por padrão chamada, e é composta por um <b>título</b> e um <b>subtítulo</b>.
+            </p>
+          </li>
+          <li>
+            <p class="text-block">
+              A <b>tipagem</b> abarca informações <em>qualitativas</em> que cartas têm em comum com outras cartas, e é composta por 1 <b>tipo primitivo</b> e
+              vários <b>tipos acrescidos</b>.
+            </p>
+          </li>
+          <li>
+            <p class="text-block">
+              As <b>estatísticas</b> abarcam informações <em>quantitativas</em> que cartas têm em comum com outras cartas.
+            </p>
+          </li>
+          <li>
+            <p class="text-block">
+              Os <b>efeitos</b> são as mecânicas exclusivas de cada carta.
+            </p>
+          </li>
+          <li>
+            <p class="text-block">
+              A <b>temática</b> agrupa informações puramente artísticas de cartas, que por padrão consistem em uma <b>imagem</b> e uma <b>epígrafe</b>.
+            </p>
+          </li>
+        </ul>
+        <p class="text-block">
+          Todas as cartas têm uma designação, tipagem e temática, mas nem sempre estatísticas ou efeitos. Em adição, a tipagem e as estatísticas de uma carta
+          também são coletivamente chamadas de <b>dados</b>. Nas próximas seções, serão apresentados alguns dos dados básicos de cartas.
+        </p>
+        <section class="card-primitive-types">
+          <header class="content-header">
+            <h5 class="title">
+              Tipos primitivos de cartas
+            </h5>
+          </header>
+          <div class="content-body">
+            <p class="text-block">
+              Toda carta pertence a 1 de 3 tipos primitivos: ente, equipamento e magia.
+            </p>
+            <ul class="primitive-types-list">
+              <li>
+                <p class="text-block">
+                  <b>Entes</b> são as cartas que desenvolvem uma partida, através da realização de <b>ações</b>. Por padrão, eles são ativados diretamente por
+                  seus jogadores.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  <b>Equipamentos</b> precisam de entes para serem ativados. Um equipamento aprimora as estatísticas do ente que o ativou, [e/ou] lhe confere
+                  efeitos ou ações.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  <b>Magias</b> provocam efeitos diversos, mas apenas podem ser ativadas por <b>canalizadores</b>, que são entes com estatísticas que permitem
+                  essa ativação.
+                </p>
+              </li>
+            </ul>
+            <p class="text-block">
+              Em adição, todo baralho que interage com partidas contém 1 <b>comandante</b>, que é um tipo especial de ente. Os comandantes são as cartas mais
+              importantes do jogo, pois em suas partidas vence quem remove o comandante do oponente.
+            </p>
+            <p class="text-block">
+              Por fim, qualquer ente que não seja um comandante é também chamado de <b>criatura</b>, e cartas de equipamento e de magia são também chamadas de
+              <b>ativos</b>.
+            </p>
+          </div>
+        </section>
+        <section class="attacks-damages-resistances">
+          <header class="content-header">
+            <h5 class="title">
+              Ataques, danos e resistências
+            </h5>
+          </header>
+          <div class="content-body">
+            <p class="text-block">
+              O modo mais comum de remover entes da partida é lhes desferindo <b>ataques</b>. Cada ataque agrupa uma quantidade de pontos, e cada ponto de
+              ataque, por sua vez, agrupa uma quantidade de pontos de <b>dano</b>.
+            </p>
+            <p class="text-block">
+              Todo ponto de dano pertence a 1 de 7 tipos possíveis, em que:
+            </p>
+            <ul class="damage-types-list">
+              <li>
+                <p class="text-block">
+                  Há os danos de <b>concussão</b>, de <b>corte</b> e de <b>perfuração</b>, que são também chamados de <b>danos físicos</b>.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Há os danos de <b>fogo</b>, de <b>choque</b> e de <b>mana</b>, que são também chamados de <b>danos elementais</b>.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Há o dano de <b>éter</b>, que é também chamado de <b>dano astral</b>.
+                </p>
+              </li>
+            </ul>
+            <p class="text-block">
+              No jogo, ataques geralmente são descritos através de expressões como <q>1 ataque de 3 pontos e 5 pontos de dano de corte</q>, que, em uma
+              paráfrase mais extensa, equivale a <q>1 ataque em que cada um de seus 3 pontos contém 5 pontos de dano de corte</q>, de modo que, nessa expressão
+              de exemplo, o total de pontos de dano do ataque seja 15.
+            </p>
+            <p class="text-block">
+              É possível que um ataque tenha mais de um tipo de dano. Nesses ataques, o primeiro tipo de dano expresso, que por padrão é o com mais pontos, é
+              chamado de <b>principal</b>, e os outros são chamados de <b>colaterais</b>.
+            </p>
+            <p class="text-block">
+              <b>Resistências</b> são estatísticas que subtraem seu valor dos pontos de dano de cada ponto de ataque, ou, caso os pontos de resistência sejam
+              maiores que os pontos de dano, reduzem-nos para 0. Para cada tipo de dano há um tipo de resistência de mesmo nome, que afeta apenas os pontos do
+              dano homônimo.
+            </p>
+            <p class="text-block">
+              Dessa forma, um ente que, por exemplo, tenha 3 pontos de resistência contra mana reduz para 6 o total de pontos de dano infligidos por 1 ataque de
+              6 pontos e 4 pontos de dano de mana. Caso essa resistência fosse igual ou maior que 4, esses pontos de dano, por extensão, seriam reduzidos para
+              0.
+            </p>
+            <p class="text-block">
+              Não há um valor máximo para pontos de dano e para pontos de resistência, mas cada ataque não pode ter mais do que 10 pontos.
+            </p>
+            <p class="text-block">
+              Por fim, chama-se de <b>natural</b> todo ataque ou resistência que provenha diretamente de um ente, em contraste com ataques e resistências
+              oriundas de ativos.
+            </p>
+          </div>
+        </section>
+        <section class="being-races">
+          <header class="content-header">
+            <h5 class="title">
+              Raças de entes
+            </h5>
+          </header>
+          <div class="content-body">
+            <p class="text-block">
+              O tipo de <b>raça</b> de um ente influencia diversas estatísticas suas.
+            </p>
+            <p class="text-block">
+              Existem ao todo 18 raças, mas apenas 8, chamadas de <b>humanoides</b>, podem integrar baralhos. Elas são: <b>humano</b>, <b>orque</b>,
+              <b>elfo</b>, <b>anão</b>, <b>halfing</b>, <b>gnomo</b>, <b>goblin</b>, <b>ogro</b>. As demais raças precisam ser <b>convocadas</b> na
+              partida através de ações de entes ou de efeitos, e suas cartas são chamadas de <b>fichas</b>.
+            </p>
+            <p class="text-block">
+              Os humanoides e as <b>bestas</b> – que, por sua vez, é uma designação para as raças <b>urso</b>, <b>lobo</b> e <b>enxame</b> – são também
+              chamados de <b>entes bióticos</b>, ao passo que as outras raças são também chamadas de <b>entes abióticos</b>.
+            </p>
+            <p class="text-block">
+              As raças também podem ser discriminadas em função de seu tipo de <b>ambiente</b>, que varia entre <b>físico</b> e <b>astral</b>. As raças
+              cujo ambiente seja o físico são também chamadas de <b>entes físicos</b>, e elas abarcam todos os entes bióticos e os <b>constructos</b> –
+              que, por sua vez, é uma designação para as raças <b>morto-vivo</b>, <b>salamandra</b> e <b>golem</b>. Similarmente, as raças cujo ambiente
+              seja o astral são também chamadas de <b>entes astrais</b>, e elas abarcam as raças <b>tulpa</b>, <b>espírito</b>, <b>demônio</b> e
+              <b>anjo</b>.
+            </p>
+            <p class="text-block">
+              Por fim, cada humanoide tem 2 efeitos especiais, que, chamados de <b>características</b>, são aplicados a todas as cartas de sua raça.
+            </p>
+          </div>
+        </section>
+        <section class="equipment-equipages">
+          <header class="content-header">
+            <h5 class="title">
+              Equipagens de equipamentos
+            </h5>
+          </header>
+          <div class="content-body">
+            <p class="text-block">
+              O tipo de <b>equipagem</b> determina a função de um equipamento. Há apenas 3 equipagens: arma, traje e apetrecho.
+            </p>
+            <ul class="equipment-equipage-list">
+              <li>
+                <p class="text-block">
+                  <b>Armas</b> concedem a entes ações de combate e, às vezes, efeitos. Toda arma tem um tipo de <b>atuação</b>, que varia entre <b>clava</b>,
+                  <b>espada</b>, <b>machado</b>, <b>lança</b>, <b>escudo</b>, <b>funda</b>, <b>arco</b> e <b>besta</b>.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  <b>Trajes</b> concedem a entes estatísticas de resistência ou efeitos.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  <b>Apetrechos</b> concedem a entes efeitos.
+                </p>
+              </li>
+            </ul>
+            <p class="text-block">
+              Independentemente de sua equipagem, os humanoides são os únicos entes que podem ativar equipamentos.
+            </p>
+          </div>
+        </section>
+        <section class="being-combativeness">
+          <header class="content-header">
+            <h5 class="title">
+              Combatividade de entes
+            </h5>
+          </header>
+          <div class="content-body">
+            <p class="text-block">
+              Ações de entes que se relacionam com combates são controladas por suas estatísticas de <b>combatividade</b>. Essas estatísticas, por sua vez, são
+              discriminadas em estatísticas de luta e de canalização.
+            </p>
+            <p class="text-block">
+              Chama-se de <b>luta</b> qualquer tipo de combate que não se relacione com magias. Todos os entes têm estatísticas de luta, que variam de 1 a 10. O
+              valor de uma estatística de luta define a quantidade máxima de pontos que por padrão seu ente pode delegar a um ataque que use aquela estatística,
+              sendo a quantidade mínima sempre 1.
+            </p>
+            <p class="text-block">
+              As estatísticas de luta básicas de um ente representam cada um de seus ataques naturais. Todo humanoide, por exemplo, tem apenas 1 ataque natural,
+              que é representado pela estatística de luta <q>desarmado</q>, cujo valor geralmente é 5. Isso implica, pois, que por padrão todo humanoide pode
+              desferir um ataque que use essa estatística, e, sendo o valor da estatística 5, por padrão ele pode delegar a esse ataque até 5 pontos. Já ursos,
+              ainda exemplificativamente, têm 2 ataques naturais, representados pelas estatísticas de luta <q>arranhar</q> e <q>morder</q>, cujos valores são,
+              respectivamente, 7 e 5. Com isso, ursos por padrão podem sempre desferir ataques que usem uma dessas estatísticas, mas, para <q>arranhar</q>, os
+              pontos máximos que podem ser delegados ao ataque são 7 e, para <q>morder</q>, são 5.
+            </p>
+            <p class="text-block">
+              Além de estatísticas de luta para ataques naturais, humanoides também têm estatísticas de luta para armas. Para cada atuação de uma arma existe
+              uma estatística de luta equivalente, que é, pois, a usada em ações de combate concedidas pela respectiva arma. Um humanoide que, como exemplo,
+              tenha ativado uma arma cuja atuação seja machado usará, em ataques concedidos por essa arma, sua estatística de luta <q>machados</q>.
+            </p>
+            <p class="text-block">
+              Todo efeito de uma magia é provocado através de sua <b>canalização</b>. As estatísticas de canalização representam, pois, a capacidade de um ente
+              canalizar magias, e seus valores variam de 1 a 5.
+            </p>
+            <p class="text-block">
+              O valor de uma estatística de canalização define o <b>mana</b> que seu ente possui para a canalização de magias que usem aquela estatística, em
+              que o mana total de uma estatística é igual a 4 vezes seu valor. Quase todas as magias requerem um <b>custo de mana</b> para serem canalizadas,
+              que é subtraído do mana da estatística de canalização atinente. Com isso, um ente apenas pode canalizar magias cujo custo de mana seja igual
+              ou menor que o mana ainda disponível em sua estatística de canalização atinente.
+            </p>
+          </div>
+        </section>
+        <section class="humanoid-roles">
+          <header class="content-header">
+            <h5 class="title">
+              Atuações de humanoides
+            </h5>
+          </header>
+          <div class="content-body">
+            <p class="text-block">
+              A <b>atuação</b> é um tipo que existe para humanoides. Ela influencia suas estatísticas de luta e de canalização, sendo, pois, a responsável por
+              determinar qual o papel mais adequado de um humanoide em partidas. Toda atuação tem um nome e um tipo, em que:
+            </p>
+            <ul class="being-roles-list">
+              <li>
+                <p class="text-block">
+                  Entes cujo nome da atuação seja <b>claveiro</b>, <b>espadeiro</b>, <b>machadeiro</b> ou <b>lanceiro</b> possuem valores acima da média de sua
+                  raça nas, respectivamente, estatísticas de luta <q>clavas</q>, <q>espadas</q>, <q>machados</q> e <q>lanças</q>. Logo, eles são mais eficientes
+                  na linha de frente de combates, e, dessa forma, seu tipo de atuação é o <b>combate próximo</b>.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Entes cujo nome da atuação seja <b>fundeiro</b>, <b>arqueiro</b> ou <b>besteiro</b> possuem valores acima da média de sua raça nas,
+                  respectivamente, estatísticas de luta <q>fundas</q>, <q>arcos</q> e <q>bestas</q>. Logo, eles são mais eficientes longe de engajamentos
+                  diretos, onde podem disparar contra inimigos os projéteis das armas de atuação equivalente sem o risco de serem atacados por combatentes
+                  próximos. Dessa forma, seu tipo de atuação é o <b>combate distante</b>.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Entes cujo nome da atuação seja <b>teurgo</b>, <b>bruxo</b>, <b>mago</b> ou <b>feiticeiro</b> possuem estatísticas de canalização, pelo
+                  que eles são mais eficientes canalizando magias. Dessa forma, seu tipo de atuação é o <b>combate mágico</b>.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section class="humanoid-experiences">
+          <header class="content-header">
+            <h5 class="title">
+              Experiências de humanoides
+            </h5>
+          </header>
+          <div class="content-body">
+            <p class="text-block">
+              A <b>experiência</b> é um tipo que existe apenas para humanoides. Ela determina quão boas suas estatísticas são em relação a outros
+              humanoides de mesma raça e atuação, e varia em <b>níveis</b> de 0 a 4, em que quanto maior o nível de experiência de um ente melhores suas
+              estatísticas são. Em adição, criaturas podem ser designadas segundo seu nível de experiência, em que:
+            </p>
+            <ul class="being-experience-grade-list">
+              <li>
+                <p class="text-block">
+                  Não existem criaturas de nível 0. Esse nível representa entes sem nenhuma aptitude para combates, e é atribuído apenas a alguns
+                  comandantes.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Criaturas de nível 1 são chamadas de: <b>recrutas</b> se combatentes próximos ou combatentes distantes; <b>noviços</b> se combatentes
+                  mágicos.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Criaturas de nível 2 são chamadas de: <b>regulares</b> se combatentes próximos ou combatentes distantes; <b>discípulos</b> se
+                  combatentes mágicos.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Criaturas de nível 3 são chamadas de: <b>veteranos</b> se combatentes próximos ou combatentes distantes; <b>adeptos</b> se combatentes
+                  mágicos.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Criaturas de nível 4 são chamadas de: <b>elitistas</b> se combatentes próximos ou combatentes distantes; <b>mestres</b> se combatentes
+                  mágicos.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section class="being-attributes">
+          <header class="content-header">
+            <h5 class="title">
+              Atributos de entes
+            </h5>
+          </header>
+          <div class="content-body">
+            <p class="text-block">
+              Os <b>atributos</b> são as estatísticas básicas de um ente, e são definidos, sobretudo, segundo sua raça e, em menor grau e quando aplicável,
+              segundo sua experiência.
+            </p>
+            <p class="text-block">
+              Os atributos de entes bióticos são sempre:
+            </p>
+            <ul class="biotic-beings-attributes-list">
+              <li>
+                <p class="text-block">
+                  Sua <b>vida</b>, que define quantos pontos de dano um ente pode sofrer. Todo ponto de dano sofrido por um ente é subtraído de seus pontos de
+                  vida, e, quando estes chegam a 0, o ente é removido da partida. Não há restrições para a quantidade de pontos de vida que entes podem ter.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Sua <b>iniciativa</b>, que define a partir de em que ponto de um turno da partida o ente pode realizar ações. Os pontos de iniciativa nunca
+                  podem ser maiores do que 10 ou menores do que 1.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Seu <b>vigor</b>, que interage com alguns efeitos de modo a, geralmente, prejudicar entes com poucos pontos nesse atributo. Os pontos de vigor
+                  nunca podem ser maiores do que 10, e, caso eles cheguem a 0, seu ente é removido da partida.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Sua <b>agilidade</b>, que influencia o desempenho em combates próximos, de modo a entes gastarem seus pontos de agilidade para desferirem
+                  ataques mais precisos ou para se esquivarem dos ataques de inimigos. Os pontos de agilidade nunca podem ser maiores do que 10, e eles são
+                  comumente gastos por entes que estejam em combates próximos, até que cheguem a 0.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  Sua <b>vontade</b>, que, como o vigor, interage com alguns efeitos de modo a, geralmente, prejudicar entes com poucos pontos nesse atributo. Os
+                  pontos de vontade nunca podem ser maiores do que 10, e, caso eles cheguem a 0, seu ente é removido da partida.
+                </p>
+              </li>
+            </ul>
+            <p class="text-block">
+              Os atributos de constructos são como os de entes bióticos, exceto que eles não têm nem vigor nem vontade. Já entes astrais têm iniciativa, vontade,
+              e 2 atributos exclusivos:
+            </p>
+            <ul class="astral-beings-exclusive-attributes-list">
+              <li>
+                <p class="text-block">
+                  A <b>energia</b>, que é similar à vida de entes físicos, com a diferença de que seus pontos nunca podem ser maiores do que 20.
+                </p>
+              </li>
+              <li>
+                <p class="text-block">
+                  O <b>poder</b>, que, sempre entre 1 e 5, equivale aos pontos de dano de cada ponto de ataques desferidos pelo ente astral.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section class="equipment-grades">
+          <header class="content-header">
+            <h5 class="title">
+              Categorias de equipamentos
+            </h5>
+          </header>
+          <div class="content-body">
+            <p class="text-block">
+              O tipo de <b>categoria</b> de equipamentos interage com algumas mecânicas, e os discrimina em <b>ordinários</b>, <b>obras-primas</b>,
+              <b>artefatos</b> e <b>relíquias</b>. Ordinários e obras-primas são também chamados de <b>equipamentos mundanos</b>, e artefatos e relíquias
+              são também chamados de <b>equipamentos mágicos</b>.
+            </p>
+          </div>
+        </section>
+      </div>
+    </section>
+  </section>
+  <section class="card-relationships">
+    <header class="content-header">
+      <h4 class="title">
+        Relações entre cartas
+      </h4>
     </header>
     <div class="content-body">
       <p class="text-block">
-        As cartas de <cite class="game-name">Tactics</cite> pertencem a 1 de 3 <b>tipos primitivos</b>: entes, equipamentos e magias.
+        Uma relação básica que uma carta pode ter com outra é a de <b>agência</b>, em que se chama de <b>agente</b> uma carta que afeta outra carta,
+        chamada de <b>alvo</b>.
       </p>
-      <ul class="primitive-types-list">
+      <p class="text-block">
+        Caso um agente afete um alvo de um modo em que essa relação persista pelo fluxo da partida, entre essas cartas também existe uma relação de
+        <b>vinculamento</b>, em que o alvo é chamado de <b>vinculante</b>, e o agente, de <b>vinculado</b>.
+      </p>
+      <p class="text-block">
+        Entre cartas, muitas vezes existe também uma relação de <b>posse</b>, em que uma carta, chamada de <b>dono</b>, possui outra, chamada de
+        <b>pertence</b>.
+      </p>
+      <p class="text-block">
+        No jogo, essas 3 relações ocorrem do seguinte modo:
+      </p>
+      <ul class="max-attachments-by-attacher-list">
+        <li>
+
+        </li>
+      </ul>
+
+      <p class="text-block">
+        Para que, por exemplo, um ente use um equipamento durante uma partida, este equipamento precisa primeiro se vincular ao ente, sob uma relação de
+        agência e vinculamento em que o ente se torna, ao mesmo tempo, o alvo e o vinculante do equipamento. As ações e os efeitos deste equipamento, por sua
+        vez, podem ser aplicadas a um alvo distinto de seu vinculante.
+      </p>
+      <p>
+        Cada tipo de carta pode ser o vinculante de uma quantidade máxima pré-definida de vinculados, em que:
+      </p>
+      <ul class="max-attachments-by-attacher-list">
         <li>
           <p class="text-block">
-            <b>Entes</b> são as "peças" que movem uma partida. Sem eles, não seria possível as realizar.
+            Um ente pode ser o vinculante de até 3 magias. Se o ente for um humanoide, ele também pode ser o vinculante de até 3 armas, 2 trajes e 2
+            apetrechos.
           </p>
         </li>
         <li>
           <p class="text-block">
-            <b>Equipamentos</b> geralmente se vinculam a entes na intenção de aprimorar suas estatísticas [e/ou] lhes conferir novas ações.
+            Uma arma pode ser a vinculante de até 1 apetrecho e 1 magia.
           </p>
         </li>
         <li>
           <p class="text-block">
-            <b>Magias</b> provocam efeitos diversos, mas apenas podem ser usadas através de entes com estatísticas de canalização.
+            Trajes e apetrechos não podem ser os vinculantes de nada.
+          </p>
+        </li>
+        <li>
+          <p class="text-block">
+            Uma magia pode ser a vinculante de até 1 magia.
           </p>
         </li>
       </ul>
-      <p class="text-block">
-        Em adição, todo baralho do jogo contém 1 <b>comandante</b>, que é um tipo especial de ente. Os comandantes são as cartas mais importantes do jogo, pois
-        em suas partidas deves remover o comandante do oponente para vencer.
-      </p>
-      <p class="text-block">
-        Por fim, qualquer ente que não seja um comandante é também chamado de <b>criatura</b>, e cartas de equipamento e de magia são também chamadas de
-        <b>ativos</b>.
-      </p>
     </div>
   </section>
-  <section class="card-appended-types">
+  <section class="magic-paths">
     <header class="content-header">
-      <h3 class="title">
-        Tipos acrescidos de cartas
-      </h3>
+      <h4 class="title">
+        Sendas de magias
+      </h4>
     </header>
     <div class="content-body">
       <p class="text-block">
-        Além do tipo primitivo, toda carta tem um conjunto de <b>tipos acrescidos</b>. Abaixo são apresentados alguns dos tipos acrescidos de cada tipo
-        primitivo, mas mais detalhes sobre eles e outros tipos acrescidos serão informados ao longo de seções posteriores deste manual.
+        O tipo de <b>senda</b> de uma magia caracteriza sua jogabilidade e seus efeitos. Toda magia pertence a 1 de 5 sendas, em que:
       </p>
-      <section class="being-intro-appended-types">
-        <header class="content-header">
-          <h4 class="title">
-            Tipos acrescidos de entes
-          </h4>
-        </header>
-        <div class="content-body">
-          <section class="being-race">
-            <header class="content-header">
-              <h5 class="title">
-                Raça
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                A <b>raça</b> de um ente influencia diversas estatísticas suas.
-              </p>
-              <p class="text-block">
-                Existem ao todo 18 raças, mas apenas 8, chamadas de <b>humanoides</b>, podem integrar baralhos. Elas são: <b>humano</b>, <b>orque</b>,
-                <b>elfo</b>, <b>anão</b>, <b>halfing</b>, <b>gnomo</b>, <b>goblin</b>, <b>ogro</b>. As demais raças precisam ser <b>convocadas</b> na partida
-                através de ações de entes ou de efeitos, e suas cartas são chamadas de <b>fichas</b>.
-              </p>
-              <p class="text-block">
-                Os humanoides e as <b>bestas</b> – que, por sua vez, é uma designação para as raças <b>urso</b>, <b>lobo</b> e <b>enxame</b> – são também
-                chamados de <b>entes bióticos</b>, ao passo que as outras raças são também chamadas de <b>entes abióticos</b>.
-              </p>
-              <p class="text-block">
-                As raças também podem ser discriminadas em função de seu tipo de <b>ambiente</b>, que varia entre <b>físico</b> e <b>astral</b>. As raças cujo
-                ambiente seja o físico são também chamadas de <b>entes físicos</b>, e elas abarcam todos os entes bióticos e os <b>constructos</b> – que, por
-                sua vez, é uma designação para as raças <b>morto-vivo</b>, <b>salamandra</b> e <b>golem</b>. Similarmente, as raças cujo ambiente seja o astral
-                são também chamadas de <b>entes astrais</b>, e elas abarcam as raças <b>tulpa</b>, <b>espírito</b>, <b>demônio</b> e <b>anjo</b>.
-              </p>
-              <p class="text-block">
-                Por fim, cada humanoide tem 2 <b>características</b>. As características provocam efeitos diversos, e contribuem para que cada humanoide tenha
-                uma jogabilidade distinta.
-              </p>
-            </div>
-          </section>
-          <section class="being-size">
-            <header class="content-header">
-              <h5 class="title">
-                Tamanho
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                O <b>tamanho</b> de um ente contribui para a definição de sua vida e do dano causado por seus ataques naturais, e, para humanoides, determina
-                quais equipamentos podem ser vinculados a ele.
-              </p>
-              <p class="text-block">
-                O tamanho padrão de humanoides é: <b>pequeno</b> para halfings, gnomos e goblines; <b>grande</b> para ogros; <b>médio</b> para as demais raças.
-                No caso de bestas, o tamanho de lobos é pequeno, o de ursos é médio, e enxames não têm tamanho. O tamanho das demais raças é inexistente ou, em
-                termos de interação com mecânicas do jogo, irrelevante.
-              </p>
-            </div>
-          </section>
-          <section class="being-role">
-            <header class="content-header">
-              <h5 class="title">
-                Atuação
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                A <b>atuação</b> de um ente influencia suas estatísticas de luta e de canalização, sendo, pois, a responsável por determinar qual o papel mais
-                adequado de um ente em partidas. Toda atuação tem um nome e um tipo, em que:
-              </p>
-              <ul class="being-roles-list">
-                <li>
-                  <p class="text-block">
-                    Entes cujo nome da atuação seja <b>claveiro</b>, <b>espadeiro</b>, <b>machadeiro</b> ou <b>lanceiro</b> são peritos em manusear armas cujo
-                    nome da atuação seja, respectivamente, <b>clava</b>, <b>espada</b>, <b>machado</b> e <b>lança</b>. Logo, eles são mais eficientes na linha
-                    de frente de combates, e, dessa forma, seu tipo de atuação é o <b>combate próximo</b>.
-                  </p>
-                </li>
-                <li>
-                  <p class="text-block">
-                    Entes cujo nome da atuação seja <b>fundeiro</b>, <b>arqueiro</b> ou <b>besteiro</b> são peritos em manusear armas cujo nome da atuação seja,
-                    respectivamente, <b>funda</b>, <b>arco</b> e <b>besta</b>. Logo, eles são mais eficientes longe de engajamentos diretos, onde podem disparar
-                    contra inimigos os projéteis de suas armas sem o risco de serem atacados por combatentes próximos. Dessa forma, seu tipo de atuação é o
-                    <b>combate distante</b>.
-                  </p>
-                </li>
-                <li>
-                  <p class="text-block">
-                    Entes cujo nome da atuação seja <b>teurgo</b>, <b>bruxo</b>, <b>mago</b> ou <b>feiticeiro</b> possuem estatísticas de canalização, pelo que
-                    eles são mais eficientes canalizando magias. Dessa forma, seu tipo de atuação é o <b>combate mágico</b>.
-                  </p>
-                </li>
-              </ul>
-              <p class="text-block">
-                A atuação é um tipo acrescido que existe apenas para humanoides.
-              </p>
-            </div>
-          </section>
-          <section class="being-experience">
-            <header class="content-header">
-              <h5 class="title">
-                Experiência
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                A <b>experiência</b> de um ente determina quão boas suas estatísticas são em relação a outros entes de mesma raça e atuação. Ela varia em
-                <b>níveis</b> de 0 a 4, em que quanto maior o nível de experiência de um ente melhores suas estatísticas são. Em adição, criaturas podem ser
-                designadas segundo seu nível de experiência, em que:
-              </p>
-              <ul class="being-experience-grade-list">
-                <li>
-                  <p class="text-block">
-                    Não existem criaturas de nível 0. Esse nível representa entes sem nenhuma aptitude para combates, e é atribuído apenas a alguns comandantes.
-                  </p>
-                </li>
-                <li>
-                  <p class="text-block">
-                    Criaturas de nível 1 são chamadas de <b>recrutas</b> se forem combatentes próximos ou combatentes distantes, ou de <b>noviços</b> se forem
-                    combatentes mágicos.
-                  </p>
-                </li>
-                <li>
-                  <p class="text-block">
-                    Criaturas de nível 2 são chamadas de <b>regulares</b> se forem combatentes próximos ou combatentes distantes, ou de <b>discípulos</b> se
-                    forem combatentes mágicos.
-                  </p>
-                </li>
-                <li>
-                  <p class="text-block">
-                    Criaturas de nível 3 são chamadas de <b>veteranos</b> se forem combatentes próximos ou combatentes distantes, ou de <b>adeptos</b> se forem
-                    combatentes mágicos.
-                  </p>
-                </li>
-                <li>
-                  <p class="text-block">
-                    Criaturas de nível 4 são chamadas de <b>elitistas</b> se forem combatentes próximos ou combatentes distantes, ou de <b>mestres</b> se forem
-                    combatentes mágicos.
-                  </p>
-                </li>
-              </ul>
-              <p class="text-block">
-                Tal como a atuação, a experiência é um tipo acrescido que existe apenas para humanoides.
-              </p>
-            </div>
-          </section>
-        </div>
-      </section>
-      <section class="equipment-intro-appended-types">
-        <header class="content-header">
-          <h4 class="title">
-            Tipos acrescidos de equipamentos
-          </h4>
-        </header>
-        <div class="content-body">
-          <section class="equipment-equipage">
-            <header class="content-header">
-              <h5 class="title">
-                Equipagem
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                A <b>equipagem</b> de um equipamento determina como ele é usado. Há apenas 3 equipagens, a saber:
-              </p>
-              <ul class="equipment-equipage-list">
-                <li>
-                  <b>Armas</b>, que são usadas em manobras de combate, como meio de ataque ou de defesa.
-                </li>
-                <li>
-                  <b>Trajes</b>, que são geralmente usados para se resistir a tipos de danos.
-                </li>
-                <li>
-                  <b>Apetrechos</b>, que são usados pelos efeitos que provocam.
-                </li>
-              </ul>
-            </div>
-          </section>
-          <section class="equipment-size">
-            <header class="content-header">
-              <h5 class="title">
-                Tamanho
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                O <b>tamanho</b> de um equipamento determina a quais humanoides ele pode ser vinculado, e, para armas e trajes, contribui para a definição de
-                estatísticas.
-              </p>
-              <p class="text-block">
-                Tal como os tamanhos de entes, os tamanhos de equipamentos são <b>pequeno</b>, <b>médio</b> e <b>grande</b>. Um equipamento apenas pode ser
-                vinculado a humanoides que tenham um tamanho igual ao seu.
-              </p>
-              <p class="text-block">
-                Em adição, alguns apetrechos não têm tamanho, de modo a poderem ser destinados a humanoides de qualquer tamanho. Nesses casos, o tamanho do
-                apetrecho é apontado como <b>nulo</b>.
-              </p>
-              <p class="text-block">
-                O termo <b>alvo</b> é usado para designar o tipo de carta a que um equipamento é destinado. O alvo de armas, trajes e apetrechos com tamanho é
-                sempre humanoides; o alvo de apetrechos sem tamanho em sua maior parte também é humanoides, mas, em raros casos, pode ser armas.
-              </p>
-            </div>
-          </section>
-          <section class="equipment-weight">
-            <header class="content-header">
-              <h5 class="title">
-                Peso
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                O <b>peso</b> de um equipamento em particular limita os equipamentos a que um ente pode se vincular, sob esta mecânica:
-              </p>
-              <p class="text-block">
-                Cada peso tem uma <b>pontuação de peso</b> equivalente, que é: 0 para o peso <b>leve</b>; 1 para o peso <b>médio</b>;
-                2 para o peso <b>pesado</b>. A soma das pontuações de peso dos equipamentos vinculados a um ente resulta na <b>contagem de peso</b> desse ente,
-                cujo limite é 5. Com isso, um ente não pode se vincular a equipamentos que fariam com que sua contagem de peso atual ultrapassasse seu limite.
-              </p>
-            </div>
-          </section>
-          <section class="equipment-grade">
-            <header class="content-header">
-              <h5 class="title">
-                Categoria
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                A <b>categoria</b> de um equipamento interage com alguns efeitos e mecânicas. Ela discrimina os equipamentos em <b>ordinários</b>,
-                <b>obras-primas</b>, <b>artefatos</b> e <b>relíquias</b>.
-              </p>
-              <p class="text-block">
-                Ordinários e obras-primas são também chamados de <b>equipamentos mundanos</b>, e artefatos e relíquias são também chamados de <b>equipamentos
-                mágicos</b>.
-              </p>
-            </div>
-          </section>
-        </div>
-      </section>
-      <section class="magic-intro-appended-types">
-        <header class="content-header">
-          <h4 class="title">
-            Tipos acrescidos de magias
-          </h4>
-        </header>
-        <div class="content-body">
-          <section class="magic-path">
-            <header class="content-header">
-              <h5 class="title">
-                Sendas
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                A <b>senda</b> de uma magia caracteriza sua jogabilidade e seus efeitos. Toda magia pertence a 1 de 5 sendas, em que:
-              </p>
-              <ul class="magic-paths-list">
-                <li>
-                  Magias de <b>Metoth</b> (de <b>met</b>amagic) manipulam magias ou o mana em si. Elas facilitam canalizações, impedem a canalização de magias
-                  ou as dissipam, restauram ou modificam o mana de seu canalizador, alteram estatísticas de magias, e afins.
-                </li>
-                <li>
-                  Magias de <b>Enoth</b> (de <b>en</b>tropy) manipulam a matéria para aprimorar ou prejudicar capacidades físicas de entes e equipamentos. Elas
-                  modificam ou interagem com dados de cartas como a vida, o vigor, o tamanho, o peso, a condutividade, as resistências físicas e afins.
-                </li>
-                <li>
-                  Magias de <b>Powth</b> (de <b>pow</b>er) utilizam forças elementais para controlar o campo de batalha, de modo a desabilitar, proteger ou
-                  causar danos elementais a entes. Seus efeitos se fundamentam na manipulação da eletricidade, do ar, do fogo, da terra ou do mana em si.
-                </li>
-                <li>
-                  Magias de <b>Voth</b> (de <b>vo</b>lition) manipulam a mente e a volição de entes. Elas convocam fichas, controlam cartas do oponentes,
-                  interagem com dados como a vontade, a iniciativa e as ações de um ente, permitem que seu canalizador acesse o ambiente astral, e afins.
-                </li>
-                <li>
-                  Magias de <b>Faoth</b> (de <b>fa</b>te) manipulam o destino e a sorte. Elas interagem com pontos de destino, alteram o fluxo da partida e
-                  algumas de suas regras. Em adição, a canalização de quase todas suas magias, que a princípio costuma ser onerosa, é gradualmente facilitada em
-                  função de eventos ocorridos ao longo da partida, de modo a esta ser uma senda cujo potencial impacto em partidas aumenta à medida que ela
-                  transcorre.
-                </li>
-              </ul>
-            </div>
-          </section>
-        </div>
-      </section>
-    </div>
-  </section>
-  <section class="card-stats">
-    <header class="content-header">
-      <h3 class="title">
-        Estatísticas de cartas
-      </h3>
-    </header>
-    <div class="content-body">
-      <p class="text-block">
-        Ela, em particular, é o principal fator que define quão bom cada <b>atributo</b>
-        do ente pode ser. Os atributos, por sua vez, são as estatísticas básicas de um ente, que por padrão consistem em:
-      </p>
-      <ul class="being-default-attributes-list">
+      <ul class="magic-paths-list">
         <li>
-          Sua <b>vida</b>, que define quantos pontos de dano um ente pode sofrer. Todo ponto de dano sofrido por um ente é subtraído de seus pontos de
-          vida, e, quando estes chegam a 0, o ente é removido da partida. Existem muitas formas de infligir a entes pontos de dano, pelo que reduzir
-          seus pontos de vida para 0 é o modo mais comum de os remover da partida.
+          Magias de <b>Metoth</b> (de <i lang="en"><b>met</b>amagic</i>) manipulam magias ou o mana em si. Elas facilitam canalizações, impedem a
+          canalização de magias ou as dissipam, restauram ou modificam o mana de seu canalizador, alteram estatísticas de magias, e afins.
         </li>
         <li>
-          Sua <b>iniciativa</b>, que define a partir de em que ponto de um turno da partida o ente pode realizar ações. Existem poucas formas de alterar
-          os pontos de iniciativa de um ente, e eles nunca podem ser maiores do que 10 ou menores do que 1.
+          Magias de <b>Enoth</b> (de <i lang="en"><b>en</b>tropy</i>) manipulam a matéria para aprimorar ou prejudicar capacidades físicas de entes e
+          equipamentos. Elas [modificam/interagem com] dados como a vida, o vigor, o tamanho, o peso, as resistências físicas e afins.
         </li>
         <li>
-          Seu <b>vigor</b>, que interage com alguns efeitos de cartas de modo a, geralmente, prejudicar entes com poucos pontos nesse atributo. Existem
-          poucas formas de alterar os pontos de vigor de um ente, e: eles nunca podem ser maiores do que 10; caso eles cheguem a 0, o ente é removido
-          da partida.
+          Magias de <b>Powth</b> (de <i lang="en"><b>pow</b>er</i>) utilizam forças elementais para controlar o campo de batalha, de modo a desabilitar
+          entes, protegê-los ou lhes causar danos elementais. Seus efeitos se fundamentam na manipulação da eletricidade, do ar, do fogo, da terra ou do
+          mana em si.
         </li>
         <li>
-          Sua <b>agilidade</b>, que, sobretudo, influencia o desempenho de entes em combates próximos, de modo a entes gastarem seus pontos de agilidade
-          para desferirem ataques mais precisos ou para se esquivarem dos ataques de inimigos. Os pontos de agilidade de um ente nunca podem ser maiores
-          do que 10, e eles são comumente gastos por entes que estejam em combates próximos, até que cheguem a 0.
+          Magias de <b>Voth</b> (de <i lang="en"><b>vo</b>lition</i>) manipulam a mente e a volição de entes. Elas convocam fichas, controlam cartas do
+          oponente, interagem com dados como a vontade, a iniciativa e as ações de um ente, permitem que seu canalizador acesse o ambiente astral, e
+          afins.
         </li>
         <li>
-          Sua <b>vontade</b>, que, como o vigor, interage com alguns efeitos de cartas de modo a, geralmente, prejudicar entes com poucos pontos nesse
-          atributo. Existem poucas formas de alterar os pontos de vontade de um ente, e: eles nunca podem ser maiores do que 10; caso eles cheguem a
-          0, o ente é removido da partida.
+          Magias de <b>Faoth</b> (de <i lang="en"><b>fa</b>te</i>) manipulam o destino. Elas interagem com pontos de destino, alteram o fluxo de partidas
+          e algumas regras do jogo. Em adição, a canalização de quase todas suas magias, que a princípio costuma ser onerosa, é gradualmente facilitada
+          em função de eventos ocorridos ao longo de uma partida, de modo que à medida que esta transcorre o potencial impacto desta senda lá aumenta.
         </li>
       </ul>
     </div>
@@ -395,6 +566,66 @@
       </p>
       <p class="text-block">
 
+      </p>
+    </div>
+  </section>
+  <section class="being-size">
+    <header class="content-header">
+      <h6 class="title">
+        Tamanho
+      </h6>
+    </header>
+    <div class="content-body">
+      <p class="text-block">
+        O <b>tamanho</b> de um ente contribui para a definição de sua vida e do dano causado por seus ataques naturais, e, para humanoides,
+        determina quais equipamentos podem ser vinculados a ele.
+      </p>
+      <p class="text-block">
+        O tamanho padrão de humanoides é: <b>pequeno</b> para halfings, gnomos e goblines; <b>grande</b> para ogros; <b>médio</b> para as demais
+        raças. No caso de bestas, o tamanho de lobos é pequeno, o de ursos é médio, e enxames não têm tamanho. O tamanho das demais raças é
+        inexistente ou, em termos de mecânicas do jogo, irrelevante.
+      </p>
+    </div>
+  </section>
+  <section class="equipment-size">
+    <header class="content-header">
+      <h5 class="title">
+        Tamanho
+      </h5>
+    </header>
+    <div class="content-body">
+      <p class="text-block">
+        O <b>tamanho</b> de um equipamento determina a quais humanoides ele pode ser vinculado, e, para armas e trajes, contribui para a definição de
+        estatísticas.
+      </p>
+      <p class="text-block">
+        Tal como os tamanhos de entes, os tamanhos de equipamentos são <b>pequeno</b>, <b>médio</b> e <b>grande</b>. Um equipamento apenas pode ser
+        vinculado a humanoides que tenham um tamanho igual ao seu.
+      </p>
+      <p class="text-block">
+        Em adição, alguns apetrechos não têm tamanho, de modo a poderem ser destinados a humanoides de qualquer tamanho. Nesses casos, o tamanho do
+        apetrecho é apontado como <b>nulo</b>.
+      </p>
+      <p class="text-block">
+        O termo <b>alvo</b> é usado para designar o tipo de carta a que um equipamento é destinado. O alvo de armas, trajes e apetrechos com tamanho é
+        sempre humanoides; o alvo de apetrechos sem tamanho em sua maior parte também é humanoides, mas, em raros casos, pode ser armas.
+      </p>
+    </div>
+  </section>
+  <section class="equipment-weight">
+    <header class="content-header">
+      <h5 class="title">
+        Peso
+      </h5>
+    </header>
+    <div class="content-body">
+      <p class="text-block">
+        O <b>peso</b> de um equipamento em particular limita os equipamentos a que um ente pode se vincular, sob esta mecânica:
+      </p>
+      <p class="text-block">
+        Cada peso tem uma <b>pontuação de peso</b> equivalente, que é: 0 para o peso <b>leve</b>; 1 para o peso <b>médio</b>;
+        2 para o peso <b>pesado</b>. A soma das pontuações de peso dos equipamentos vinculados a um ente resulta na <b>contagem de peso</b> desse ente,
+        cujo limite é 5. Com isso, um ente não pode se vincular a equipamentos que fariam com que sua contagem de peso atual ultrapassasse seu limite.
       </p>
     </div>
   </section>
