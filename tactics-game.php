@@ -9,7 +9,7 @@
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no'>
 
-    <title>TCG – Jogo</title>
+    <title>Tactics – Jogo</title>
 
     <!-- Favicons -->
     <link rel='apple-touch-icon' href='/assets/images/icons/favicons/favicon-256.jpg' type='image/jpeg' sizes='256x256'>

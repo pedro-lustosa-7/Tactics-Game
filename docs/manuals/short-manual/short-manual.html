@@ -137,32 +137,32 @@
                 manobras ofensivas, também chamadas de ataques, e manobras defensivas, também chamadas de defesas.
               </p>
               <p class="text-block">
-                O modo mais comum de remover entes da partida é lhes desferindo <b>ataques</b>. Cada ataque agrupa uma quantidade de pontos, que, atribuídos
-                pelo jogador do atacante, variam de 1 a 10.
+                O modo mais comum de remover entes da partida é lhes desferindo <b>ataques</b>. Cada ataque agrupa uma quantidade de pontos, que variam de 1 a
+                10 e são atribuídos pelo jogador do atacante.
               </p>
               <p class="text-block">
-                <b>Defesas</b>, por sua vez, são ações feitas apenas em resposta a um ataque, e pelo ente que está sendo atacado. Tal como ataques, cada defesa
-                agrupa uma quantidade de pontos, que, atribuídos pelo jogador do defensor, variam de 1 a 10.
+                <b>Defesas</b>, por sua vez, são ações feitas apenas em resposta a ataques, e pelo ente que está sendo atacado. Tal como ataques, cada defesa
+                agrupa uma quantidade de pontos, que variam de 1 a 10 e são atribuídos pelo jogador do defensor.
               </p>
               <p class="text-block">
-                Os pontos de ataque e de defesa podem ser complementados por pontos de 1 ou mais <b>modificadores</b> de, respectivamente, ataque e defesa.
+                Os pontos de ataques e de defesas podem ser complementados por pontos de 1 ou mais <b>modificadores</b> de, respectivamente, ataque e defesa.
                 Alguns desses modificadores, chamados de <b>estáticos</b>, são automaticamente aplicados, ao passo que os demais, chamados de <b>dinâmicos</b>,
-                são aplicados ao juízo do jogador. É possível que os pontos de um modificador estático sejam negativos. Com isso, modificadores com pontos
+                são aplicados ao juízo de seu jogador. É possível que os pontos de um modificador estático sejam negativos. Com isso, modificadores com pontos
                 positivos são também chamados de <b>bônus</b>, e os com pontos negativos são também chamados de <b>penalidades</b>. A quantidade de pontos de
-                cada modificador varia de -5 a 5.
+                cada modificador varia de -5 a 5, e o total de pontos de modificadores a complementarem um ataque ou defesa varia de -10 a 10.
               </p>
               <p class="text-block">
-                A interação entre um ataque e uma defesa forma uma <b>parada de combate</b>, que procede de acordo com as etapas abaixo:
+                A interação entre um ataque e uma defesa é resolvida em uma <b>parada de combate</b>, que procede de acordo com as etapas abaixo:
               </p>
-              <ol class="combat-stop-steps">
+              <ol class="combat-break-steps-list">
                 <li>
                   <p class="text-block">
-                    O jogador do ente atacante atribui os pontos do ataque que escolheu desferir contra o defensor.
+                    O jogador do ente atacante atribui pontos para o ataque que escolheu desferir contra o defensor.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    O jogador do ente defensor escolhe uma manobra defensiva em resposta a esse ataque, e atribui seus pontos.
+                    O jogador do ente defensor escolhe uma manobra defensiva em resposta a esse ataque, e atribui pontos a ela.
                   </p>
                 </li>
                 <li>
@@ -178,24 +178,51 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    Modificadores de ataque estáticos são automaticamente adicionados à parada. O jogador do ente atacante, então, acrescenta ao total de seus
-                    pontos modificadores de ataque dinâmicos, caso deseje.
+                    Modificadores de defesa estáticos são automaticamente adicionados à parada.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    O jogador do ente defensor adiciona à parada modificadores de defesa. Os modificadores de defesa também são discriminados em estáticos e
-                    dinâmicos, sob a mesma diferença que no caso dos modificadores de ataque.
+                    O jogador do ente defensor acrescenta ao total de pontos dos modificadores de defesa estáticos pontos de modificadores de defesa dinâmicos,
+                    caso deseje.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    O total de modificadores de defesa é subtraído do total de modificadores de ataque – o resultado dessa operação é chamado de <b>modificador
+                    do combate</b>, que é, pois, o modificador final da parada. O valor do modificador do combate pode ser negativo.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    O modificador do combate é subtraído dos pontos de defesa. O resultado dessa operação é convertido para 0 ou 10 caso seja, respectivamente,
+                    menor ou maior que esses valores.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    O novo valor dos pontos de defesa é subtraído dos pontos de ataque. O resultado dessa operação também é convertido para 0 ou 10 caso seja,
+                    respectivamente, menor ou maior que esses valores, e equivale aos <b>pontos efetivos</b> do ataque da parada.
                   </p>
                 </li>
               </ol>
-                ma parada de combate,
-                , o jogador do ente defensor, então, escolhe uma manobra defensiva em resposta a esse
-                ataque e atribui seus pontos, a serem subtraídos dos pontos do ataque. Antes de os pontos de ataque serem subtraídos pelos pontos de defesa,
-
-                Ao fim da parada de combate, apenas são desferidos contra o ente defensor
-                os pontos de ataque que
-
+              <p class="text-block">
+                Ao fim de uma parada de combate, os pontos de ataque efetivos são infligidos ao defensor. Se, porém, eles forem 0, isso implica que o defensor
+                conseguiu evitar o ataque por completo.
+              </p>
+              <p class="text-block">
+                É possível que entes não tenham nenhuma defesa válida para uma manobra ofensiva lhes desferida. Nesses casos, uma parada de combate ainda é
+                lançada, mas é encerrada tão logo o jogador do atacante atribua os pontos para o ataque, pelo que seus pontos efetivos são iguais aos pontos
+                atribuídos.
+              </p>
+              <p class="text-block">
+                Ao invés de por ações, alguns ataques são provocados por efeitos – em especial, de magias. Nesses casos, eles não são manobras, por padrão não
+                têm uma defesa válida, e tampouco lançam paradas de combate, sendo todos os seus pontos automaticamente infligidos ao ente que sofre seu efeito.
+              </p>
+              <p class="text-block">
+                Por fim, chama-se de <b>natural</b> todo ataque ou defesa que provenha diretamente de um ente, em contraste com ataques e defesas oriundas de
+                ativos.
+              </p>
             </div>
           </section>
           <section class="damages-and-resistances">
@@ -206,11 +233,11 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                O modo mais comum de remover entes da partida é lhes desferindo <b>ataques</b>. Cada ataque agrupa uma quantidade de pontos, e cada ponto de
-                ataque, por sua vez, agrupa uma quantidade de pontos de <b>dano</b>.
+                Cada ponto de ataque agrupa uma quantidade de pontos de <b>dano</b>, de modo que, quando um ponto de ataque é infligido a um ente, seus pontos
+                de dano por extensão também o são.
               </p>
               <p class="text-block">
-                Todo ponto de dano pertence a 1 de 7 tipos possíveis, em que:
+                Todo ponto de dano pertence a 1 de 7 tipos, em que:
               </p>
               <ul class="damage-types-list">
                 <li>
@@ -231,29 +258,27 @@
               </ul>
               <p class="text-block">
                 No jogo, ataques geralmente são descritos através de expressões como <q>1 ataque de 3 pontos e 5 pontos de dano de corte</q>, que, em uma
-                paráfrase mais extensa, equivale a <q>1 ataque em que cada um de seus 3 pontos contém 5 pontos de dano de corte</q>, de modo que, nessa expressão
-                de exemplo, o total de pontos de dano do ataque seja 15.
+                paráfrase mais extensa, equivale a <q>1 ataque em que cada um de seus 3 pontos contém 5 pontos de dano de corte</q>, de modo que, nessa
+                expressão de exemplo, o total de pontos de dano do ataque seja 15.
               </p>
               <p class="text-block">
-                É possível que um ataque tenha mais de um tipo de dano. Nesses ataques, o primeiro tipo de dano expresso, que por padrão é o com mais pontos, é
-                chamado de <b>principal</b>, e os outros são chamados de <b>colaterais</b>.
+                É possível que um ataque tenha mais de um tipo de dano, como em <q>1 ataque de 4 pontos e 4 pontos de dano de concussão mais 2 pontos de dano de
+                perfuração</q>. Nesses ataques, o primeiro tipo de dano expresso, que por padrão é o com mais pontos, é chamado de <b>principal</b>, e os outros
+                são chamados de <b>colaterais</b>.
               </p>
               <p class="text-block">
-                <b>Resistências</b> são estatísticas que subtraem seu valor dos pontos de dano de cada ponto de ataque, ou, caso os pontos de resistência sejam
-                maiores que os pontos de dano, reduzem-nos para 0. Para cada tipo de dano há um tipo de resistência de mesmo nome, que afeta apenas os pontos do
-                dano homônimo.
+                <b>Resistências</b> são estatísticas que subtraem seu valor dos pontos de dano de cada ponto de ataque infligido a seu ente, ou, caso os pontos
+                de resistência sejam maiores que esses pontos de dano, reduzem-nos para 0. Para cada tipo de dano há um tipo de resistência de mesmo nome, que
+                afeta apenas os pontos do dano homônimo.
               </p>
               <p class="text-block">
-                Dessa forma, um ente que, por exemplo, tenha 3 pontos de resistência contra mana reduz para 6 o total de pontos de dano infligidos por 1 ataque de
-                6 pontos e 4 pontos de dano de mana. Caso essa resistência fosse igual ou maior que 4, esses pontos de dano, por extensão, seriam reduzidos para
-                0.
+                Dessa forma, um ente que, por exemplo, tenha 3 pontos de resistência contra mana reduz para 6 o total de pontos de dano infligidos por 1 ataque
+                de 6 pontos e 4 pontos de dano de mana. Caso essa resistência fosse igual ou maior que 4, esses pontos de dano, por extensão, seriam reduzidos
+                para 0.
               </p>
               <p class="text-block">
-                Não há um valor máximo para pontos de dano e para pontos de resistência, mas cada ataque não pode ter mais do que 10 pontos.
-              </p>
-              <p class="text-block">
-                Por fim, chama-se de <b>natural</b> todo ataque ou resistência que provenha diretamente de um ente, em contraste com ataques e resistências
-                oriundas de ativos.
+                Por fim, tal como no caso de ataques e defesas, chama-se de <b>natural</b> toda resistência que provenha diretamente de um ente, em contraste
+                com resistências oriundas de ativos.
               </p>
             </div>
           </section>
@@ -280,8 +305,7 @@
                 As raças também podem ser discriminadas em função de seu tipo de <b>ambiente</b>, que varia entre <b>físico</b> e <b>astral</b>. As raças
                 cujo ambiente seja o físico são também chamadas de <b>entes físicos</b>, e elas abarcam todos os entes bióticos e os <b>constructos</b> –
                 que, por sua vez, é uma designação para as raças <b>morto-vivo</b>, <b>salamandra</b> e <b>golem</b>. Similarmente, as raças cujo ambiente
-                seja o astral são também chamadas de <b>entes astrais</b>, e elas abarcam as raças <b>tulpa</b>, <b>espírito</b>, <b>demônio</b> e
-                <b>anjo</b>.
+                seja o astral são também chamadas de <b>entes astrais</b>, e elas abarcam as raças <b>tulpa</b>, <b>espírito</b>, <b>demônio</b> e <b>anjo</b>.
               </p>
               <p class="text-block">
                 Por fim, cada humanoide tem 2 efeitos especiais, que, chamados de <b>características</b>, são aplicados a todas as cartas de sua raça.
@@ -298,11 +322,11 @@
               <p class="text-block">
                 O tipo de <b>equipagem</b> determina a função de um equipamento. Há apenas 3 equipagens: arma, traje e apetrecho.
               </p>
-              <ul class="equipment-equipage-list">
+              <ul class="equipment-equipages-list">
                 <li>
                   <p class="text-block">
-                    <b>Armas</b> concedem a entes ações de combate e, às vezes, efeitos. Toda arma tem um tipo de <b>atuação</b>, que varia entre <b>clava</b>,
-                    <b>espada</b>, <b>machado</b>, <b>lança</b>, <b>escudo</b>, <b>funda</b>, <b>arco</b> e <b>besta</b>.
+                    <b>Armas</b> concedem a entes manobras e, às vezes, efeitos. Toda arma tem uma <b>atuação</b>, que varia entre <b>clava</b>, <b>espada</b>,
+                    <b>machado</b>, <b>lança</b>, <b>escudo</b>, <b>funda</b>, <b>arco</b> e <b>besta</b>.
                   </p>
                 </li>
                 <li>
@@ -317,7 +341,7 @@
                 </li>
               </ul>
               <p class="text-block">
-                Independentemente de sua equipagem, os humanoides são os únicos entes que podem ativar equipamentos.
+                Independentemente da equipagem, os humanoides são os únicos entes que podem ativar equipamentos.
               </p>
             </div>
           </section>
@@ -329,30 +353,30 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Ações de entes que se relacionam com combates são controladas por suas estatísticas de <b>combatividade</b>. Essas estatísticas, por sua vez, são
-                discriminadas em estatísticas de luta e de canalização.
+                Ações de entes que se relacionam com combates são controladas por suas estatísticas de <b>combatividade</b>. Essas estatísticas, por sua vez,
+                são discriminadas em estatísticas de luta e de canalização.
               </p>
               <p class="text-block">
-                Chama-se de <b>luta</b> qualquer tipo de combate que não se relacione com magias. Todos os entes têm estatísticas de luta, que variam de 1 a 10. O
-                valor de uma estatística de luta define a quantidade máxima de pontos que por padrão seu ente pode delegar a um ataque que use aquela estatística,
-                sendo a quantidade mínima sempre 1.
+                Chama-se de <b>luta</b> qualquer tipo de combate que não se relacione com magias. Todos os entes têm estatísticas de luta, que variam de 1 a 10.
+                O valor de uma estatística de luta define a quantidade máxima de pontos que por padrão seu ente pode atribuir a uma manobra que use aquela
+                estatística, sendo a quantidade mínima sempre 1.
               </p>
               <p class="text-block">
-                As estatísticas de luta básicas de um ente representam cada um de seus ataques naturais. Todo humanoide, por exemplo, tem apenas 1 ataque natural,
-                que é representado pela estatística de luta <q>desarmado</q>, cujo valor geralmente é 5. Isso implica, pois, que por padrão todo humanoide pode
-                desferir um ataque que use essa estatística, e, sendo o valor da estatística 5, por padrão ele pode delegar a esse ataque até 5 pontos. Já ursos,
-                ainda exemplificativamente, têm 2 ataques naturais, representados pelas estatísticas de luta <q>arranhar</q> e <q>morder</q>, cujos valores são,
-                respectivamente, 7 e 5. Com isso, ursos por padrão podem sempre desferir ataques que usem uma dessas estatísticas, mas, para <q>arranhar</q>, os
-                pontos máximos que podem ser delegados ao ataque são 7 e, para <q>morder</q>, são 5.
+                As estatísticas de luta básicas de um ente representam cada um de seus ataques naturais. Todo humanoide, por exemplo, tem apenas 1 ataque
+                natural, que é representado pela estatística de luta <q>desarmado</q>, cujo valor geralmente é 5. Isso implica, pois, que por padrão todo
+                humanoide pode desferir um ataque que use essa estatística, e, sendo o valor da estatística 5, por padrão ele pode atribuir a esse ataque até 5
+                pontos. Já ursos, ainda exemplificativamente, têm 2 ataques naturais, representados pelas estatísticas de luta <q>arranhar</q> e <q>morder</q>,
+                cujos valores são, respectivamente, 7 e 5. Com isso, ursos por padrão podem sempre desferir ataques que usem uma dessas estatísticas, mas, para
+                <q>arranhar</q>, os pontos máximos que podem ser atribuídos ao ataque são 7 e, para <q>morder</q>, são 5.
               </p>
               <p class="text-block">
                 Além de estatísticas de luta para ataques naturais, humanoides também têm estatísticas de luta para armas. Para cada atuação de uma arma existe
-                uma estatística de luta equivalente, que é, pois, a usada em ações de combate concedidas pela respectiva arma. Um humanoide que, como exemplo,
-                tenha ativado uma arma cuja atuação seja machado usará, em ataques concedidos por essa arma, sua estatística de luta <q>machados</q>.
+                uma estatística de luta equivalente, que é, pois, a usada em manobras concedidas pela respectiva arma. Um humanoide que, como exemplo, tenha
+                ativado uma arma cuja atuação seja machado usará, em ataques e defesas concedidos por essa arma, sua estatística de luta <q>machados</q>.
               </p>
               <p class="text-block">
-                Todo efeito de uma magia é provocado através de sua <b>canalização</b>. As estatísticas de canalização representam, pois, a capacidade de um ente
-                canalizar magias, e seus valores variam de 1 a 5.
+                Todo efeito de uma magia é provocado através de sua <b>canalização</b>. As estatísticas de canalização representam, pois, a capacidade de um
+                ente canalizar magias, e seus valores variam de 1 a 5.
               </p>
               <p class="text-block">
                 O valor de uma estatística de canalização define o <b>mana</b> que seu ente possui para a canalização de magias que usem aquela estatística, em
@@ -370,22 +394,22 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                A <b>atuação</b> é um tipo que existe para humanoides. Ela influencia suas estatísticas de luta e de canalização, sendo, pois, a responsável por
-                determinar qual o papel mais adequado de um humanoide em partidas. Toda atuação tem um nome e um tipo, em que:
+                A <b>atuação</b> de um humanoide influencia suas estatísticas de luta e de canalização, sendo, pois, a responsável por determinar qual seu papel
+                mais adequado em combates. Toda atuação tem um nome e um tipo, em que:
               </p>
               <ul class="being-roles-list">
                 <li>
                   <p class="text-block">
-                    Entes cujo nome da atuação seja <b>claveiro</b>, <b>espadeiro</b>, <b>machadeiro</b> ou <b>lanceiro</b> possuem valores acima da média de sua
-                    raça nas, respectivamente, estatísticas de luta <q>clavas</q>, <q>espadas</q>, <q>machados</q> e <q>lanças</q>. Logo, eles são mais eficientes
-                    na linha de frente de combates, e, dessa forma, seu tipo de atuação é o <b>combate próximo</b>.
+                    Entes cujo nome da atuação seja <b>claveiro</b>, <b>espadeiro</b>, <b>machadeiro</b> ou <b>lanceiro</b> têm valores acima do valor base para
+                    sua raça nas, respectivamente, estatísticas de luta <q>clavas</q>, <q>espadas</q>, <q>machados</q> e <q>lanças</q>. Logo, eles são mais
+                    eficientes na linha de frente de combates, e, dessa forma, seu tipo de atuação é o <b>combate próximo</b>.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    Entes cujo nome da atuação seja <b>fundeiro</b>, <b>arqueiro</b> ou <b>besteiro</b> possuem valores acima da média de sua raça nas,
+                    Entes cujo nome da atuação seja <b>fundeiro</b>, <b>arqueiro</b> ou <b>besteiro</b> têm valores acima do valor base para sua raça nas,
                     respectivamente, estatísticas de luta <q>fundas</q>, <q>arcos</q> e <q>bestas</q>. Logo, eles são mais eficientes longe de engajamentos
-                    diretos, onde podem disparar contra inimigos os projéteis das armas de atuação equivalente sem o risco de serem atacados por combatentes
+                    próximos, onde podem desferir contra inimigos os ataques das armas de atuação equivalente sem o risco de serem atacados por combatentes
                     próximos. Dessa forma, seu tipo de atuação é o <b>combate distante</b>.
                   </p>
                 </li>
@@ -396,6 +420,11 @@
                   </p>
                 </li>
               </ul>
+              <p class="text-block">
+                É comum que lutadores tenham valores acima do valor base para sua raça também em estatísticas de luta que não estejam diretamente associadas ao
+                nome de sua atuação. Contudo, salvo raras exceções sua estatística de luta acima do valor base por mais pontos é a associada ao seu nome de
+                atuação.
+              </p>
             </div>
           </section>
           <section class="humanoid-experiences">
@@ -406,14 +435,17 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                A <b>experiência</b> é um tipo que existe apenas para humanoides. Ela determina quão boas suas estatísticas são em relação a outros
-                humanoides de mesma raça e atuação, e varia em <b>níveis</b> de 0 a 4, em que quanto maior o nível de experiência de um ente melhores suas
-                estatísticas são. Em adição, criaturas podem ser designadas segundo seu nível de experiência, em que:
+                A <b>experiência</b> de um humanoide determina quão boas suas estatísticas são em relação a outros entes de mesma raça e atuação. Ela varia em
+                <b>níveis</b> de 0 a 4, em que quanto maior o nível de experiência de um humanoide melhores suas estatísticas são.
+              </p>
+              <p class="text-block">
+                Níveis de experiência são associados a uma <b>categoria</b> de experiência, que atribui uma designação a seu humanoide. Comandantes são sempre
+                chamados de comandantes, mas para criaturas essa relação é:
               </p>
               <ul class="being-experience-grade-list">
                 <li>
                   <p class="text-block">
-                    Não existem criaturas de nível 0. Esse nível representa entes sem nenhuma aptitude para combates, e é atribuído apenas a alguns
+                    Não existem criaturas de nível 0. Esse nível representa humanoides sem nenhuma aptitude para combates, e é atribuído apenas a alguns
                     comandantes.
                   </p>
                 </li>
@@ -425,8 +457,8 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    Criaturas de nível 2 são chamadas de: <b>regulares</b> se combatentes próximos ou combatentes distantes; <b>discípulos</b> se
-                    combatentes mágicos.
+                    Criaturas de nível 2 são chamadas de: <b>regulares</b> se combatentes próximos ou combatentes distantes; <b>discípulos</b> se combatentes
+                    mágicos.
                   </p>
                 </li>
                 <li>
@@ -452,7 +484,7 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Os <b>atributos</b> são as estatísticas básicas de um ente, e são definidos, sobretudo, segundo sua raça e, em menor grau e quando aplicável,
+                Os <b>atributos</b> são estatísticas básicas de um ente, e são definidos, sobretudo, segundo sua raça e, em menor grau e para humanoides,
                 segundo sua experiência.
               </p>
               <p class="text-block">
@@ -461,49 +493,50 @@
               <ul class="biotic-beings-attributes-list">
                 <li>
                   <p class="text-block">
-                    Sua <b>vida</b>, que define quantos pontos de dano um ente pode sofrer. Todo ponto de dano sofrido por um ente é subtraído de seus pontos de
-                    vida, e, quando estes chegam a 0, o ente é removido da partida. Não há restrições para a quantidade de pontos de vida que entes podem ter.
+                    A <b>vida</b>, que define quantos pontos de dano podem ser infligidos a seu ente. Todo ponto de dano infligido a um ente é subtraído de
+                    seus pontos de vida, e, quando estes chegam a 0, o ente é removido da partida. Não há restrições para a quantidade de pontos de vida que
+                    entes podem ter.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    Sua <b>iniciativa</b>, que define a partir de em que ponto de um turno da partida o ente pode realizar ações. Os pontos de iniciativa nunca
-                    podem ser maiores do que 10 ou menores do que 1.
+                    A <b>iniciativa</b>, que define os momentos no fluxo de uma partida a partir dos que seu ente pode realizar ações. Os pontos de iniciativa
+                    variam de 1 a 10.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    Seu <b>vigor</b>, que interage com alguns efeitos de modo a, geralmente, prejudicar entes com poucos pontos nesse atributo. Os pontos de vigor
-                    nunca podem ser maiores do que 10, e, caso eles cheguem a 0, seu ente é removido da partida.
+                    O <b>vigor</b>, que interage com alguns efeitos de modo a, geralmente, prejudicar seu ente se ele tiver poucos pontos nesse atributo. Os
+                    pontos de vigor variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da partida.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    Sua <b>agilidade</b>, que influencia o desempenho em combates próximos, de modo a entes gastarem seus pontos de agilidade para desferirem
-                    ataques mais precisos ou para se esquivarem dos ataques de inimigos. Os pontos de agilidade nunca podem ser maiores do que 10, e eles são
-                    comumente gastos por entes que estejam em combates próximos, até que cheguem a 0.
+                    A <b>agilidade</b>, que confere a seu ente a defesa natural <q>esquiva</q>, e cujos pontos podem ser, em combates próximos, usados como
+                    modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente. Os pontos de agilidade variam de 0 a 10, e eles são comumente
+                    gastos por entes que estejam em combates próximos, até que cheguem a 0.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    Sua <b>vontade</b>, que, como o vigor, interage com alguns efeitos de modo a, geralmente, prejudicar entes com poucos pontos nesse atributo. Os
-                    pontos de vontade nunca podem ser maiores do que 10, e, caso eles cheguem a 0, seu ente é removido da partida.
+                    A <b>vontade</b>, que, como o vigor, interage com alguns efeitos de modo a, geralmente, prejudicar seu ente se ele tiver poucos pontos nesse
+                    atributo. Os pontos de vontade variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da partida.
                   </p>
                 </li>
               </ul>
               <p class="text-block">
-                Os atributos de constructos são como os de entes bióticos, exceto que eles não têm nem vigor nem vontade. Já entes astrais têm iniciativa, vontade,
-                e 2 atributos exclusivos:
+                Os atributos de constructos são como os de entes bióticos, exceto que eles não têm nem vigor nem vontade. Já entes astrais têm iniciativa,
+                vontade e 2 atributos exclusivos:
               </p>
               <ul class="astral-beings-exclusive-attributes-list">
                 <li>
                   <p class="text-block">
-                    A <b>energia</b>, que é similar à vida de entes físicos, com a diferença de que seus pontos nunca podem ser maiores do que 20.
+                    A <b>energia</b>, que é similar à vida de entes físicos, com a diferença de que seus pontos não podem ser maiores do que 20.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    O <b>poder</b>, que, sempre entre 1 e 5, equivale aos pontos de dano de cada ponto de ataques desferidos pelo ente astral.
+                    O <b>poder</b>, que, variando entre 1 e 5, equivale aos pontos de dano dos pontos dos ataques desferidos por seu ente.
                   </p>
                 </li>
               </ul>
@@ -550,10 +583,11 @@
         No jogo, essas 3 relações ocorrem do seguinte modo:
       </p>
       <ul class="max-attachments-by-attacher-list">
-        <li>
 
-        </li>
-      </ul>
+      </<section>
+
+      </section>
+
 
       <p class="text-block">
         Para que, por exemplo, um ente use um equipamento durante uma partida, este equipamento precisa primeiro se vincular ao ente, sob uma relação de
