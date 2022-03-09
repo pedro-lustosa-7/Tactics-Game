@@ -132,22 +132,22 @@ Atuações de Canalização:
   Mago
   Feiticeiro
 
-Teurgo –
-  1. Ter domínio positivo de ao menos 1 de 3 arcanos: Enoth, Voth, Faoth.
-  2. Não ter nenhum domínio negativo em qualquer um destes arcanos: Enoth, Voth, Faoth.
-  3. A soma dos níveis absolutos de Enoth, Voth, Faoth precisa ser maior ou igual à soma dos níveis absolutos dos demais arcano.
+Teurgo:
+  1. Ter domínio positivo de ao menos 1 destas sendas: Enoth, Voth, Faoth.
+  2. Não ter nenhum domínio negativo em qualquer uma destas sendas: Enoth, Voth, Faoth.
+  3. A soma dos níveis de Enoth, Voth, Faoth precisa ser maior ou igual à soma dos níveis das demais senda.
 
-Bruxo –
-  1. Ter domínio negativo de ao menos 1 de 3 arcanos: Enoth, Voth, Faoth.
-  2. Não ter nenhum domínio positivo em qualquer um destes arcanos: Enoth, Voth, Faoth.
-  3. A soma dos níveis absolutos de Enoth, Voth, Faoth precisa ser maior ou igual à soma dos níveis absolutos dos demais arcano.
+Bruxo:
+  1. Ter domínio negativo de ao menos 1 destas sendas: Enoth, Voth, Faoth.
+  2. Não ter nenhum domínio positivo em qualquer uma destas sendas: Enoth, Voth, Faoth.
+  3. A soma dos níveis de Enoth, Voth, Faoth precisa ser maior ou igual à soma dos níveis das demais senda.
 
-Mago –
+Mago:
   1. Não ser teurgo ou bruxo.
-  2. Dominar o arcano Metoth.
-  3. O nível de Metoth precisa ser maior ou igual ao nível individual de qualquer outro arcano.
+  2. Dominar a senda Metoth.
+  3. O nível de Metoth precisa ser maior ou igual ao nível individual de qualquer outra senda.
 
-Feiticeiro –
+Feiticeiro:
   1. Não ser mago.
 
 ------------------

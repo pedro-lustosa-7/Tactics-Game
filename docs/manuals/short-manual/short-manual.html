@@ -104,14 +104,14 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    <b>Equipamentos</b> precisam de entes para serem ativados. Um equipamento aprimora as estatísticas do ente que o ativou, [e/ou] lhe confere
-                    efeitos ou ações.
+                    <b>Equipamentos</b> precisam de entes para serem ativados. Por padrão, um equipamento aprimora as estatísticas do ente que o ativou, [e/ou]
+                    lhe confere efeitos ou ações.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    <b>Magias</b> provocam efeitos diversos, mas apenas podem ser ativadas por <b>canalizadores</b>, que são entes com estatísticas que permitem
-                    essa ativação.
+                    <b>Magias</b> apenas podem ser ativadas por entes com estatísticas especiais, chamados de <b>canalizadores</b>. Por padrão, elas consomem o
+                    <b>mana</b> de seu canalizador para provocar efeitos diversos.
                   </p>
                 </li>
               </ul>
@@ -345,6 +345,51 @@
               </p>
             </div>
           </section>
+          <section class="magic-paths">
+            <header class="content-header">
+              <h5 class="title">
+                Sendas de magias
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                O tipo de <b>senda</b> de uma magia caracteriza sua jogabilidade e seus efeitos. Toda magia pertence a 1 de 5 sendas, em que a senda de:
+              </p>
+              <ul class="magic-paths-list">
+                <li>
+                  <p class="text-block">
+                    <b>Metoth</b> (de <i lang="en"><b>met</b>amagic</i>) manipula magias ou o mana em si. Suas magias facilitam, dificultam ou impedem
+                    canalizações, alteram dados de magias, restauram ou alteram o mana de seu canalizador e afins.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    <b>Enoth</b> (de <i lang="en"><b>en</b>tropy</i>) manipula a matéria para alterar diversos dados de entes físicos – particularmente,
+                    bióticos – e equipamentos, de modo a aprimorar ou prejudicar suas capacidades de combate.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    <b>Powth</b> (de <i lang="en"><b>pow</b>er</i>) utiliza forças elementais para controlar o campo de batalha, de modo a desabilitar, proteger
+                    ou infligir danos elementais a entes. Suas magias manipulam a eletricidade, o ar, o fogo, a terra ou o mana em si.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    <b>Voth</b> (de <i lang="en"><b>vo</b>lition</i>) manipula a mente e a volição. Suas magias controlam cartas do oponente, expandem ou
+                    limitam ações de entes, convocam fichas, permitem que seu canalizador acesse o ambiente astral e afins.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    <b>Faoth</b> (de <i lang="en"><b>fa</b>te</i>) manipula o destino. Suas magias alteram o fluxo da partida e algumas regras do jogo, e
+                    [facilitam o ganho/expandem o uso] de <b>pontos de destino</b>, que são recursos que, simulando a sorte, os jogadores podem gastar em
+                    mecânicas do jogo e em efeitos de algumas cartas.
+                  </p>
+                </li>
+              </ul>
+            </div>
+          </section>
           <section class="being-combativeness">
             <header class="content-header">
               <h5 class="title">
@@ -354,7 +399,7 @@
             <div class="content-body">
               <p class="text-block">
                 Ações de entes que se relacionam com combates são controladas por suas estatísticas de <b>combatividade</b>. Essas estatísticas, por sua vez,
-                são discriminadas em estatísticas de luta e de canalização.
+                são discriminadas em estatísticas de luta e de canalização, e seus valores são também chamados de <b>níveis</b>.
               </p>
               <p class="text-block">
                 Chama-se de <b>luta</b> qualquer tipo de combate que não se relacione com magias. Todos os entes têm estatísticas de luta, que variam de 1 a 10.
@@ -363,7 +408,7 @@
               </p>
               <p class="text-block">
                 As estatísticas de luta básicas de um ente representam cada um de seus ataques naturais. Todo humanoide, por exemplo, tem apenas 1 ataque
-                natural, que é representado pela estatística de luta <q>desarmado</q>, cujo valor geralmente é 5. Isso implica, pois, que por padrão todo
+                natural, que é representado pela estatística de luta <q>desarmado</q>, cujo nível geralmente é 5. Isso implica, pois, que por padrão todo
                 humanoide pode desferir um ataque que use essa estatística, e, sendo o valor da estatística 5, por padrão ele pode atribuir a esse ataque até 5
                 pontos. Já ursos, ainda exemplificativamente, têm 2 ataques naturais, representados pelas estatísticas de luta <q>arranhar</q> e <q>morder</q>,
                 cujos valores são, respectivamente, 7 e 5. Com isso, ursos por padrão podem sempre desferir ataques que usem uma dessas estatísticas, mas, para
@@ -371,18 +416,67 @@
               </p>
               <p class="text-block">
                 Além de estatísticas de luta para ataques naturais, humanoides também têm estatísticas de luta para armas. Para cada atuação de uma arma existe
-                uma estatística de luta equivalente, que é, pois, a usada em manobras concedidas pela respectiva arma. Um humanoide que, como exemplo, tenha
-                ativado uma arma cuja atuação seja machado usará, em ataques e defesas concedidos por essa arma, sua estatística de luta <q>machados</q>.
+                uma estatística de luta equivalente, cujo nome é igual ao plural do nome da atuação da arma, e que é, pois, a usada em manobras concedidas pela
+                respectiva arma. Um humanoide que, como exemplo, tenha ativado uma arma cuja atuação seja machado usará, em ataques e defesas concedidos por
+                essa arma, sua estatística de luta <q>machados</q>.
               </p>
               <p class="text-block">
-                Todo efeito de uma magia é provocado através de sua <b>canalização</b>. As estatísticas de canalização representam, pois, a capacidade de um
-                ente canalizar magias, e seus valores variam de 1 a 5.
+                As estatísticas de canalização representam a capacidade de um ente canalizar magias. Seus valores variam de 1 a 5, e para cada senda há uma
+                estatística de canalização de mesmo nome, que é a usada para a canalização de magias da senda homônima.
               </p>
               <p class="text-block">
-                O valor de uma estatística de canalização define o <b>mana</b> que seu ente possui para a canalização de magias que usem aquela estatística, em
-                que o mana total de uma estatística é igual a 4 vezes seu valor. Quase todas as magias requerem um <b>custo de mana</b> para serem canalizadas,
-                que é subtraído do mana da estatística de canalização atinente. Com isso, um ente apenas pode canalizar magias cujo custo de mana seja igual
-                ou menor que o mana ainda disponível em sua estatística de canalização atinente.
+                Magias apenas podem ser ativadas por entes que tenham algum nível na estatística de canalização de sua senda. Em adição, quase todas as magias
+                requerem um <b>custo de mana</b> para serem canalizadas. O nível de uma estatística de canalização, pois, define o mana que seu ente possui para
+                a canalização de magias da senda atinente, em que o mana concedido por uma estatística é igual a 4 vezes seu nível. Ao se canalizar uma magia,
+                seu custo de mana é subtraído do mana de sua senda ainda disponível por seu canalizador, pelo que essa canalização apenas é possível caso o
+                custo de mana de sua magia seja igual ou menor que o mana ainda disponível para sua senda.
+              </p>
+              <p class="text-block">
+                O mana total de um canalizador <em>não é</em>, porém, igual à soma dos manas concedidos por suas estatísticas de canalização, mas sim igual ao
+                mana de sua estatística de canalização com o maior valor. Isso implica que o mana gasto para a canalização de uma magia de certa senda afeta o
+                mana disponível para a canalização de magias de todas as outras sendas das que esse canalizador tem níveis. No parágrafo abaixo, essa dinâmica
+                é exemplificada:
+              </p>
+              <p class="text-block">
+                O mana total de um canalizador que tenha 3 níveis em Powth e 2 níveis em Metoth é igual a 12, ao passo que seu mana inicialmente disponível para
+                essas sendas é de, respectivamente, 12 e 8. Caso ele gaste 3 pontos de mana para canalizar uma magia de Powth, seu mana total passará a ser 9,
+                seu mana para Powth também passará a ser 9, e seu mana para Metoth continuará a ser 8. Caso ele, então, gaste 5 pontos de mana para canalizar
+                uma magia de Metoth, seu mana total passará a ser 4, assim como seu mana para Powth e para Metoth. Caso, por fim, ele use 4 pontos de mana para
+                canalizar uma magia de qualquer uma dessas sendas, seu mana total passará a ser 0, pelo que ele não poderá mais canalizar nenhuma magia com
+                custo de mana.
+              </p>
+              <p class="text-block">
+                O mana atual de um canalizador para uma senda nunca pode ser maior do que seu mana inicialmente disponível para essa senda, chamado de base. Em
+                adição, não é possível que entes se beneficiem de efeitos para que consigam canalizar magias com custo de mana atual superior a 20.
+              </p>
+            </div>
+          </section>
+          <section class="magic-polarities">
+            <header class="content-header">
+              <h5 class="title">
+                Polaridades de magias
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                O tipo de <b>polaridade</b> discrimina magias em positivas, apolares e negativas.
+              </p>
+              <p class="text-block">
+                Magias <b>positivas</b> provocam efeitos benéficos; elas, essencialmente, beneficiam algo diretamente. Em contraste, magias <b>negativas</b>
+                provocam efeitos maléficos; elas, essencialmente, prejudicam algo diretamente. Magias <b>apolares</b> não carregam uma nuança intrínseca de bem
+                ou mal; alguns de seus efeitos sempre ou beneficiam ou prejudicam algo diretamente, ao passo que outros são ambíguos, na medida em que
+                prejudicam algo em alguns aspectos, mas o beneficiam em outro.
+              </p>
+              <p class="text-block">
+                Magias positivas e negativas são também chamadas de magias <b>polares</b>, e existem apenas nas sendas Enoth, Voth e Faoth. Canalizadores com
+                níveis nessas sendas também têm uma polaridade associada ao nível, que, similarmente, é positiva ou negativa. Quando uma magia apolar ou de
+                mesma polaridade que a da estatística atinente de seu canalizador é canalizada, seu custo de mana não sofre alterações; quando, porém, uma
+                magia de polaridade oposta à da estatística atinente do canalizador é canalizada, seu custo de mana aumenta em 20% vezes o nível dessa
+                estatística. Como exemplo, uma magia positiva cujo custo de mana seja 4 necessita de 6 pontos de mana para ser canalizada por um canalizador de
+                nível negativo 2 em sua senda.
+              </p>
+              <p class="text-block">
+                Por fim, para cada magia polar, existe uma magia correspondente com a polaridade oposta, chamada de <b>magia oposta</b>.
               </p>
             </div>
           </section>
@@ -425,6 +519,28 @@
                 nome de sua atuação. Contudo, salvo raras exceções sua estatística de luta acima do valor base por mais pontos é a associada ao seu nome de
                 atuação.
               </p>
+              <p class="text-block">
+                Quanto às atuações de combate mágico, resumidamente um combatente mágico é:
+              </p>
+              <ol class="magic-roles-list">
+                <li>
+                  <p class="text-block">
+                    Um teurgo ou bruxo caso tenha 1 ou mais níveis em Enoth, Voth ou Faoth, que, para teurgos, precisam ser apenas positivos, e, para bruxos,
+                    precisam ser apenas negativos. Em adição, o resultado da soma de seus níveis nessas sendas precisa ser maior ou igual que o resultado da
+                    soma de seus níveis nas demais sendas.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Um mago caso não seja um teurgo ou bruxo e seu mana total possa ser determinado por seu nível em Metoth.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Um feiticeiro caso não seja um mago.
+                  </p>
+                </li>
+              </ol>
             </div>
           </section>
           <section class="humanoid-experiences">
@@ -506,8 +622,8 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    O <b>vigor</b>, que interage com alguns efeitos de modo a, geralmente, prejudicar seu ente se ele tiver poucos pontos nesse atributo. Os
-                    pontos de vigor variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da partida.
+                    O <b>vigor</b>, que interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou prejudicam entes com
+                    poucos pontos nesse atributo. Os pontos de vigor variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da partida.
                   </p>
                 </li>
                 <li>
@@ -519,8 +635,9 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    A <b>vontade</b>, que, como o vigor, interage com alguns efeitos de modo a, geralmente, prejudicar seu ente se ele tiver poucos pontos nesse
-                    atributo. Os pontos de vontade variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da partida.
+                    A <b>vontade</b>, que, como o vigor, interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou
+                    prejudicam entes com poucos pontos nesse atributo. Os pontos de vontade variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da
+                    partida.
                   </p>
                 </li>
               </ul>
@@ -618,43 +735,6 @@
           <p class="text-block">
             Uma magia pode ser a vinculante de até 1 magia.
           </p>
-        </li>
-      </ul>
-    </div>
-  </section>
-  <section class="magic-paths">
-    <header class="content-header">
-      <h4 class="title">
-        Sendas de magias
-      </h4>
-    </header>
-    <div class="content-body">
-      <p class="text-block">
-        O tipo de <b>senda</b> de uma magia caracteriza sua jogabilidade e seus efeitos. Toda magia pertence a 1 de 5 sendas, em que:
-      </p>
-      <ul class="magic-paths-list">
-        <li>
-          Magias de <b>Metoth</b> (de <i lang="en"><b>met</b>amagic</i>) manipulam magias ou o mana em si. Elas facilitam canalizações, impedem a
-          canalização de magias ou as dissipam, restauram ou modificam o mana de seu canalizador, alteram estatísticas de magias, e afins.
-        </li>
-        <li>
-          Magias de <b>Enoth</b> (de <i lang="en"><b>en</b>tropy</i>) manipulam a matéria para aprimorar ou prejudicar capacidades físicas de entes e
-          equipamentos. Elas [modificam/interagem com] dados como a vida, o vigor, o tamanho, o peso, as resistências físicas e afins.
-        </li>
-        <li>
-          Magias de <b>Powth</b> (de <i lang="en"><b>pow</b>er</i>) utilizam forças elementais para controlar o campo de batalha, de modo a desabilitar
-          entes, protegê-los ou lhes causar danos elementais. Seus efeitos se fundamentam na manipulação da eletricidade, do ar, do fogo, da terra ou do
-          mana em si.
-        </li>
-        <li>
-          Magias de <b>Voth</b> (de <i lang="en"><b>vo</b>lition</i>) manipulam a mente e a volição de entes. Elas convocam fichas, controlam cartas do
-          oponente, interagem com dados como a vontade, a iniciativa e as ações de um ente, permitem que seu canalizador acesse o ambiente astral, e
-          afins.
-        </li>
-        <li>
-          Magias de <b>Faoth</b> (de <i lang="en"><b>fa</b>te</i>) manipulam o destino. Elas interagem com pontos de destino, alteram o fluxo de partidas
-          e algumas regras do jogo. Em adição, a canalização de quase todas suas magias, que a princípio costuma ser onerosa, é gradualmente facilitada
-          em função de eventos ocorridos ao longo de uma partida, de modo que à medida que esta transcorre o potencial impacto desta senda lá aumenta.
         </li>
       </ul>
     </div>
