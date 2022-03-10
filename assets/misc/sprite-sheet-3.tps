@@ -189,7 +189,17 @@
             <key type="filename">../images/source/icons/beings/bear.png</key>
             <key type="filename">../images/source/icons/beings/bee.png</key>
             <key type="filename">../images/source/icons/beings/demon.png</key>
+            <key type="filename">../images/source/icons/beings/dwarf.png</key>
+            <key type="filename">../images/source/icons/beings/elf.png</key>
+            <key type="filename">../images/source/icons/beings/gnome.png</key>
+            <key type="filename">../images/source/icons/beings/goblin.png</key>
             <key type="filename">../images/source/icons/beings/golem.png</key>
+            <key type="filename">../images/source/icons/beings/halfing.png</key>
+            <key type="filename">../images/source/icons/beings/human.png</key>
+            <key type="filename">../images/source/icons/beings/ogre.png</key>
+            <key type="filename">../images/source/icons/beings/orc.png</key>
+            <key type="filename">../images/source/icons/beings/salamander.png</key>
+            <key type="filename">../images/source/icons/beings/undead.png</key>
             <key type="filename">../images/source/icons/beings/wolf.png</key>
             <key type="filename">../images/source/icons/equipments/garment.png</key>
             <key type="filename">../images/source/icons/equipments/implement.png</key>
@@ -634,6 +644,16 @@
             <filename>../images/source/icons/beings/demon.png</filename>
             <filename>../images/source/icons/beings/wolf.png</filename>
             <filename>../images/source/icons/beings/bee.png</filename>
+            <filename>../images/source/icons/beings/dwarf.png</filename>
+            <filename>../images/source/icons/beings/elf.png</filename>
+            <filename>../images/source/icons/beings/gnome.png</filename>
+            <filename>../images/source/icons/beings/goblin.png</filename>
+            <filename>../images/source/icons/beings/halfing.png</filename>
+            <filename>../images/source/icons/beings/human.png</filename>
+            <filename>../images/source/icons/beings/ogre.png</filename>
+            <filename>../images/source/icons/beings/orc.png</filename>
+            <filename>../images/source/icons/beings/salamander.png</filename>
+            <filename>../images/source/icons/beings/undead.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

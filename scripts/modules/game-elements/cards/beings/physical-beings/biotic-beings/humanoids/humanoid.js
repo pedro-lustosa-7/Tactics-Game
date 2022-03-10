@@ -144,6 +144,12 @@ export const Humanoid = function ( config = {} ) {
 
   // Superconstrutor
   m.BioticBeing.call( this, config );
+
+  // Eventos
+
+  /// Ajusta agilidade do humanoide em função de sua contagem de peso
+  for( let equipEvent of [ 'equipmentIn', 'equipmentOut' ] )
+    m.events.cardContentEnd[ equipEvent ].add( this, this.weightScore.adjustAgility, { context: this.weightScore } );
 }
 
 /// Propriedades do construtor
@@ -301,6 +307,32 @@ defineProperties: {
 
     /// Contagem máxima
     weightScore.max = 5;
+
+    /// Ajusta agilidade de seu humanoide
+    weightScore.adjustAgility = function ( eventData ) {
+      // Identificadores
+      var { eventType, equipment } = eventData,
+          isEquipmentIn = eventType == 'equipment-in',
+          humanoidAttributes = humanoid.content.stats.attributes,
+          [ baseAgility, currentAgility ] = [ humanoidAttributes.base.agility, humanoidAttributes.current.agility ],
+          agilityMinValue = 1,
+          weightModifier = m.Equipment.getWeightScoreModifier( equipment );
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( equipment instanceof m.Equipment );
+        m.oAssert( [ 'equipment-in', 'equipment-out' ].includes( eventType ) );
+      }
+
+      // Não executa função caso evento seja um de entrada de equipamento e pontos de agilidade atuais do humanoide sejam iguais ou inferiores ao valor limite
+      if( isEquipmentIn && currentAgility <= agilityMinValue ) return;
+
+      // Ajusta agilidade de humanoide
+      humanoidAttributes.current.agility = Math.max(
+        ( isEquipmentIn ? currentAgility - weightModifier :
+                          baseAgility - this.weightScore - ( baseAgility - Math.min( currentAgility + this.weightScore + weightModifier, baseAgility ) )
+        ), agilityMinValue );
+    }
 
     // Atribuição de propriedades de 'garments'
     let garments = humanoid.garments;

@@ -8,7 +8,7 @@ Ataque Distante
 Tipos de Dano
 
  Físico
-  Concussão  Corte  Perfuração
+  Concussão  Corte       Perfuração
 
  Elemental
   Fogo       Choque      Mana
@@ -42,11 +42,11 @@ Parada de Combate
 
 Etapas = Pontos de Ataque -> Pontos de Defesa -> Modificador de Ataque -> Modificador de Defesa -> ( Delonga )
 
-Modificador de [Ataque/Defesa] Fixo / Modificador de [Ataque/Defesa] Efêmero
+Modificador de [Ataque/Defesa] Estático / Modificador de [Ataque/Defesa] Dinâmico
 
-Modificador de Combate = Modificador de Ataque - Modificador de Defesa
+Modificador do Combate = Modificador de Ataque - Modificador de Defesa
 
-Pontos de Defesa Finais = Pontos de Defesa - Modificador de Combate
+Pontos de Defesa Finais = Pontos de Defesa - Modificador do Combate
 
 ---------------------------------------------------------------------------------------------------
 
@@ -153,7 +153,7 @@ Bônus de Defesa:
 
 Recuperação de Pontos do Quadro de Combatividade
 
-A arma primária e a arma secundária têm recuperação, enquanto um atributo de sua carta de equipamento. Armas com alta recuperação mantêm mais pontos dentre os usados na forma de [ataque/defesa] da arma, que podem ser usados para se defender de outros ataques no palco do fluxo, ou para desferir ataques de oportunidade.
+A arma primária e a arma secundária têm recuperação, enquanto uma estatística do ataque desferido. Armas com alta recuperação mantêm mais pontos dentre os usados na forma de [ataque/defesa] da arma, que podem ser usados para se defender de outros ataques no palco do fluxo, ou para desferir ataques de oportunidade.
 
 A agilidade e o raio de mana não têm recuperação, pelo que seus pontos usados como forma de [ataque/defesa] ou bônus são integralmente perdidos pelo resto do palco do fluxo.
 

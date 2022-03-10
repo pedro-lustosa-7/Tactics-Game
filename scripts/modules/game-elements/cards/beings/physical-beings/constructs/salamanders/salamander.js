@@ -56,7 +56,7 @@ defineProperties: {
     typeset.race = 'salamander';
 
     /// Tamanho
-    typeset.size = 'medium';
+    typeset.size = null;
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = salamander.content.stats.attributes.current;

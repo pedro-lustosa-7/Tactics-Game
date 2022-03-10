@@ -110,8 +110,8 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    <b>Magias</b> apenas podem ser ativadas por entes com estatísticas especiais, chamados de <b>canalizadores</b>. Por padrão, elas consomem o
-                    <b>mana</b> de seu canalizador para provocar efeitos diversos.
+                    <b>Magias</b> apenas podem ser ativadas por entes com estatísticas especiais, chamados de <b>canalizadores</b>. Por padrão, elas gastam
+                    pontos de <b>mana</b> de seu canalizador para provocar efeitos diversos.
                   </p>
                 </li>
               </ul>
@@ -273,8 +273,8 @@
               </p>
               <p class="text-block">
                 Dessa forma, um ente que, por exemplo, tenha 3 pontos de resistência contra mana reduz para 6 o total de pontos de dano infligidos por 1 ataque
-                de 6 pontos e 4 pontos de dano de mana. Caso essa resistência fosse igual ou maior que 4, esses pontos de dano, por extensão, seriam reduzidos
-                para 0.
+                efetivo de 6 pontos e 4 pontos de dano de mana. Caso essa resistência fosse igual ou maior que 4, esses pontos de dano, por extensão, seriam
+                reduzidos para 0.
               </p>
               <p class="text-block">
                 Por fim, tal como no caso de ataques e defesas, chama-se de <b>natural</b> toda resistência que provenha diretamente de um ente, em contraste
@@ -282,10 +282,29 @@
               </p>
             </div>
           </section>
-          <section class="being-races">
+          <section class="attacks-penetration">
             <header class="content-header">
               <h5 class="title">
-                Raças de entes
+                Penetração de ataques
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                Presente em alguns ataques, a <b>penetração</b> é uma estatística que reduz a eficácia de resistências. Quando um ataque é desferido com sucesso,
+                antes que os pontos de seu dano principal interajam com a resistência equivalente do defensor o valor da penetração desse ataque é subtraído dos
+                pontos dessa resistência. O resultado dessa operação, convertido para 0 caso seja menor que esse valor, é, pois, o valor que é então subtraído
+                dos pontos do dano principal desse ataque.
+              </p>
+              <p class="text-block">
+                Como exemplo, um ataque efetivo de 3 pontos e 8 pontos de dano de corte cuja penetração seja 2 reduz para 4 uma resistência contra corte de 6 do
+                ente a que o ataque é infligido, de modo que os pontos de dano infligidos a esse ente sejam 12, ao invés de 6.
+              </p>
+            </div>
+          </section>
+          <section class="beings-race">
+            <header class="content-header">
+              <h5 class="title">
+                Raça de entes
               </h5>
             </header>
             <div class="content-body">
@@ -312,10 +331,10 @@
               </p>
             </div>
           </section>
-          <section class="equipment-equipages">
+          <section class="equipments-equipage">
             <header class="content-header">
               <h5 class="title">
-                Equipagens de equipamentos
+                Equipagem de equipamentos
               </h5>
             </header>
             <div class="content-body">
@@ -345,10 +364,10 @@
               </p>
             </div>
           </section>
-          <section class="magic-paths">
+          <section class="magics-path">
             <header class="content-header">
               <h5 class="title">
-                Sendas de magias
+                Senda de magias
               </h5>
             </header>
             <div class="content-body">
@@ -390,7 +409,7 @@
               </ul>
             </div>
           </section>
-          <section class="being-combativeness">
+          <section class="beings-combativeness">
             <header class="content-header">
               <h5 class="title">
                 Combatividade de entes
@@ -451,10 +470,10 @@
               </p>
             </div>
           </section>
-          <section class="magic-polarities">
+          <section class="magics-polarity">
             <header class="content-header">
               <h5 class="title">
-                Polaridades de magias
+                Polaridade de magias
               </h5>
             </header>
             <div class="content-body">
@@ -480,10 +499,10 @@
               </p>
             </div>
           </section>
-          <section class="humanoid-roles">
+          <section class="humanoids-role">
             <header class="content-header">
               <h5 class="title">
-                Atuações de humanoides
+                Atuação de humanoides
               </h5>
             </header>
             <div class="content-body">
@@ -543,10 +562,10 @@
               </ol>
             </div>
           </section>
-          <section class="humanoid-experiences">
+          <section class="humanoids-experience">
             <header class="content-header">
               <h5 class="title">
-                Experiências de humanoides
+                Experiência de humanoides
               </h5>
             </header>
             <div class="content-body">
@@ -659,6 +678,57 @@
               </ul>
             </div>
           </section>
+          <section class="physical-beings-and-equipments-size">
+            <header class="content-header">
+              <h5 class="title">
+                Tamanho de entes físicos e equipamentos
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                O <b>tamanho</b> é um tipo existente para quase todos os entes físicos e equipamentos. Discriminado em <b>pequeno</b>, <b>médio</b> e
+                <b>grande</b>, ele, sobretudo, limita os equipamentos ativáveis por um humanoide para apenas os sem tamanho ou os com um tamanho igual ao seu.
+                Como exemplo, um humanoide cujo tamanho seja pequeno apenas pode ativar equipamentos sem tamanho ou cujo tamanho também seja pequeno.
+              </p>
+              <p class="text-block">
+                O tamanho de entes físicos é definido por sua raça, em que: enxames e salamandras não têm tamanho; halfings, gnomos, goblines e lobos são
+                pequenos; humanos, orques, elfos, anões e ursos são médios; ogros e golens são grandes; o tamanho de mortos-vivos varia, mas, em termos de
+                mecânicas, é quase irrelevante.
+              </p>
+              <p class="text-block">
+                Quanto a equipamentos, apenas alguns apetrechos não têm tamanho; nesses casos, seu tamanho é apontado como <b>nulo</b>. Por padrão, os demais
+                equipamentos têm uma versão de sua carta para cada tipo de tamanho. Armas cuja atuação seja espada, arco ou besta não têm, porém, uma versão da
+                carta no tamanho grande.
+              </p>
+              <p class="text-block">
+                Além de restringir a ativação de equipamentos, o tamanho também contribui para: no caso de entes, sua vida e seu dano de ataques naturais; no
+                caso de equipamentos, a eficácia de alguns efeitos, o dano, a penetração e o alcance de armas, e as resistências de trajes.
+              </p>
+            </div>
+          </section>
+          <section class="equipments-weight">
+            <header class="content-header">
+              <h5 class="title">
+                Peso de equipamentos
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                Todos os equipamentos têm um tipo de <b>peso</b>, discriminado em <b>leve</b>, <b>médio</b> e <b>pesado</b>. O peso de um equipamento não é
+                relevante para ele em si, mas sim para o humanoide que o ativa, pois a quantidade de equipamentos que um humanoide pode ativar é controlada por
+                sua <b>contagem de peso</b>, definida desta forma:
+              </p>
+              <p class="text-block">
+                Cada peso tem uma <b>pontuação de peso</b> equivalente, que é: 0 para o peso leve; 1 para o peso <b>médio</b>; 2 para o peso <b>pesado</b>. A
+                soma das pontuações de peso dos equipamentos ativados por um humanoide resulta em sua contagem de peso, que não pode ser maior do que 5. Desse
+                modo, um humanoide não pode ativar equipamentos que fariam com que sua contagem de peso atual ultrapassasse 5.
+              </p>
+              <p class="text-block">
+                Sempre que é alterado, o valor atual da contagem de peso de um humanoide também se subtrai do valor base de sua agilidade, até que o valor atual
+                desta seja de no mínimo 1.
+              </p>
+            </div>
+          </section>
           <section class="equipment-grades">
             <header class="content-header">
               <h5 class="title">
@@ -755,66 +825,6 @@
       </p>
       <p class="text-block">
 
-      </p>
-    </div>
-  </section>
-  <section class="being-size">
-    <header class="content-header">
-      <h6 class="title">
-        Tamanho
-      </h6>
-    </header>
-    <div class="content-body">
-      <p class="text-block">
-        O <b>tamanho</b> de um ente contribui para a definição de sua vida e do dano causado por seus ataques naturais, e, para humanoides,
-        determina quais equipamentos podem ser vinculados a ele.
-      </p>
-      <p class="text-block">
-        O tamanho padrão de humanoides é: <b>pequeno</b> para halfings, gnomos e goblines; <b>grande</b> para ogros; <b>médio</b> para as demais
-        raças. No caso de bestas, o tamanho de lobos é pequeno, o de ursos é médio, e enxames não têm tamanho. O tamanho das demais raças é
-        inexistente ou, em termos de mecânicas do jogo, irrelevante.
-      </p>
-    </div>
-  </section>
-  <section class="equipment-size">
-    <header class="content-header">
-      <h5 class="title">
-        Tamanho
-      </h5>
-    </header>
-    <div class="content-body">
-      <p class="text-block">
-        O <b>tamanho</b> de um equipamento determina a quais humanoides ele pode ser vinculado, e, para armas e trajes, contribui para a definição de
-        estatísticas.
-      </p>
-      <p class="text-block">
-        Tal como os tamanhos de entes, os tamanhos de equipamentos são <b>pequeno</b>, <b>médio</b> e <b>grande</b>. Um equipamento apenas pode ser
-        vinculado a humanoides que tenham um tamanho igual ao seu.
-      </p>
-      <p class="text-block">
-        Em adição, alguns apetrechos não têm tamanho, de modo a poderem ser destinados a humanoides de qualquer tamanho. Nesses casos, o tamanho do
-        apetrecho é apontado como <b>nulo</b>.
-      </p>
-      <p class="text-block">
-        O termo <b>alvo</b> é usado para designar o tipo de carta a que um equipamento é destinado. O alvo de armas, trajes e apetrechos com tamanho é
-        sempre humanoides; o alvo de apetrechos sem tamanho em sua maior parte também é humanoides, mas, em raros casos, pode ser armas.
-      </p>
-    </div>
-  </section>
-  <section class="equipment-weight">
-    <header class="content-header">
-      <h5 class="title">
-        Peso
-      </h5>
-    </header>
-    <div class="content-body">
-      <p class="text-block">
-        O <b>peso</b> de um equipamento em particular limita os equipamentos a que um ente pode se vincular, sob esta mecânica:
-      </p>
-      <p class="text-block">
-        Cada peso tem uma <b>pontuação de peso</b> equivalente, que é: 0 para o peso <b>leve</b>; 1 para o peso <b>médio</b>;
-        2 para o peso <b>pesado</b>. A soma das pontuações de peso dos equipamentos vinculados a um ente resulta na <b>contagem de peso</b> desse ente,
-        cujo limite é 5. Com isso, um ente não pode se vincular a equipamentos que fariam com que sua contagem de peso atual ultrapassasse seu limite.
       </p>
     </div>
   </section>
