@@ -272,13 +272,17 @@
                 afeta apenas os pontos do dano homônimo.
               </p>
               <p class="text-block">
-                Dessa forma, um ente que, por exemplo, tenha 3 pontos de resistência contra mana reduz para 6 o total de pontos de dano infligidos por 1 ataque
-                efetivo de 6 pontos e 4 pontos de dano de mana. Caso essa resistência fosse igual ou maior que 4, esses pontos de dano, por extensão, seriam
+                Dessa forma, um ente que, por exemplo, tenha 3 pontos de resistência contra mana reduz para 5 o total de pontos de dano infligidos por 1 ataque
+                de 5 pontos efetivos e 4 pontos de dano de mana. Caso essa resistência fosse igual ou maior que 4, esses pontos de dano, por extensão, seriam
                 reduzidos para 0.
               </p>
               <p class="text-block">
-                Por fim, tal como no caso de ataques e defesas, chama-se de <b>natural</b> toda resistência que provenha diretamente de um ente, em contraste
-                com resistências oriundas de ativos.
+                Tal como no caso de ataques e de defesas, chama-se de <b>natural</b> toda resistência que provenha diretamente de um ente, em contraste com
+                resistências oriundas de ativos.
+              </p>
+              <p class="text-block">
+                Por fim, é comum que as estatísticas de resistência de um ente provenham de múltiplas fontes. Independentemente da origem, os pontos de um mesmo
+                tipo de resistência que afetem uma mesma carta são por padrão somados.
               </p>
             </div>
           </section>
@@ -296,8 +300,9 @@
                 dos pontos do dano principal desse ataque.
               </p>
               <p class="text-block">
-                Como exemplo, um ataque efetivo de 3 pontos e 8 pontos de dano de corte cuja penetração seja 2 reduz para 4 uma resistência contra corte de 6 do
-                ente a que o ataque é infligido, de modo que os pontos de dano infligidos a esse ente sejam 12, ao invés de 6.
+                Como exemplo, um ataque de 3 pontos efetivos e 7 pontos de dano de corte cuja penetração seja 2 reduz para 4 uma resistência contra corte de 6
+                do ente a que o ataque é infligido, de modo que, desconsiderando outros fatores, os pontos de dano infligidos a esse ente sejam 9, ao invés de
+                3.
               </p>
             </div>
           </section>
@@ -693,7 +698,7 @@
               <p class="text-block">
                 O tamanho de entes físicos é definido por sua raça, em que: enxames e salamandras não têm tamanho; halfings, gnomos, goblines e lobos são
                 pequenos; humanos, orques, elfos, anões e ursos são médios; ogros e golens são grandes; o tamanho de mortos-vivos varia, mas, em termos de
-                mecânicas, é quase irrelevante.
+                mecânicas, é irrelevante.
               </p>
               <p class="text-block">
                 Quanto a equipamentos, apenas alguns apetrechos não têm tamanho; nesses casos, seu tamanho é apontado como <b>nulo</b>. Por padrão, os demais
@@ -702,7 +707,7 @@
               </p>
               <p class="text-block">
                 Além de restringir a ativação de equipamentos, o tamanho também contribui para: no caso de entes, sua vida e seu dano de ataques naturais; no
-                caso de equipamentos, a eficácia de alguns efeitos, o dano, a penetração e o alcance de armas, e as resistências de trajes.
+                caso de equipamentos, a eficácia de alguns efeitos, o dano, a penetração e o alcance de ataques de armas, e as resistências de trajes.
               </p>
             </div>
           </section>
@@ -719,27 +724,77 @@
                 sua <b>contagem de peso</b>, definida desta forma:
               </p>
               <p class="text-block">
-                Cada peso tem uma <b>pontuação de peso</b> equivalente, que é: 0 para o peso leve; 1 para o peso <b>médio</b>; 2 para o peso <b>pesado</b>. A
-                soma das pontuações de peso dos equipamentos ativados por um humanoide resulta em sua contagem de peso, que não pode ser maior do que 5. Desse
-                modo, um humanoide não pode ativar equipamentos que fariam com que sua contagem de peso atual ultrapassasse 5.
+                Cada peso tem uma <b>pontuação de peso</b> equivalente, que é: 0 para o peso leve; 1 para o peso médio; 2 para o peso pesado. A soma das
+                pontuações de peso dos equipamentos ativados por um humanoide resulta em sua contagem de peso, que não pode ser maior do que 5. Desse modo,
+                um humanoide não pode ativar equipamentos que fariam com que sua contagem de peso atual ultrapassasse 5.
               </p>
               <p class="text-block">
-                Sempre que é alterado, o valor atual da contagem de peso de um humanoide também se subtrai do valor base de sua agilidade, até que o valor atual
-                desta seja de no mínimo 1.
+                A contagem de peso também influencia a agilidade atual de seu humanoide, de modo que o valor desta seja por padrão o maior valor entre 1 e o
+                valor base da agilidade menos o valor atual da contagem de peso.
               </p>
             </div>
           </section>
-          <section class="equipment-grades">
+          <section class="garments-coverage">
             <header class="content-header">
               <h5 class="title">
-                Categorias de equipamentos
+                Cobertura de trajes
               </h5>
             </header>
             <div class="content-body">
               <p class="text-block">
-                O tipo de <b>categoria</b> de equipamentos interage com algumas mecânicas, e os discrimina em <b>ordinários</b>, <b>obras-primas</b>,
-                <b>artefatos</b> e <b>relíquias</b>. Ordinários e obras-primas são também chamados de <b>equipamentos mundanos</b>, e artefatos e relíquias
-                são também chamados de <b>equipamentos mágicos</b>.
+                A <b>cobertura</b> de um traje limita a quantos pontos efetivos de um ataque suas resistências são aplicáveis. Seu valor, que varia de 0 a 10,
+                equivale, pois, à quantidade de pontos de ataque efetivos cujos pontos de dano serão reduzidos pelos pontos da resistência atinente do traje.
+              </p>
+              <p class="text-block">
+                Trajes cujo valor da cobertura seja 0 são considerados sem cobertura e não têm estatísticas de resistência, pelo que são usados apenas por seus
+                efeitos. Em adição, resistências naturais também não têm cobertura; em seu caso, seus pontos afetam todos os pontos efetivos de um ataque.
+              </p>
+              <p class="text-block">
+                Como exemplo, 1 ataque de 5 pontos efetivos e 10 pontos de dano de concussão que é desferido contra um ente sem resistências naturais e com um
+                traje cuja resistência contra concussão seja 6 e a cobertura seja 4 inflige a esse ente 26 pontos de dano, em que os pontos de dano dos
+                primeiros 4 pontos de ataque são reduzidos pela resistência contra concussão do traje – de modo que se tornam 4 – e os pontos de dano do último
+                ponto de ataque, já acima da cobertura desse traje, são infligidos por completo. Nessa mesma situação, se o ente defensor tivesse também 3
+                pontos de resistência natural contra concussão, os pontos de dano infligidos a ele seriam 11, em que, nos 4 primeiros pontos de ataque,
+                os pontos da resistência natural se somariam aos pontos da resistência do traje para reduzir para 1 o dano de cada ponto de ataque, e, no último
+                ponto de ataque, a resistência natural reduziria o dano para 7.
+              </p>
+            </div>
+          </section>
+          <section class="physical-beings-and-garments-conductivity">
+            <header class="content-header">
+              <h5 class="title">
+                Condutividade de entes físicos e trajes
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                A <b>condutividade</b> é uma estatística que afeta alguns efeitos que envolvam eletricidade, de modo que, quanto maior a condutividade de um
+                ente, mais propenso ele é de ser afetado por esses efeitos.
+              </p>
+              <p class="text-block">
+                À exceção de enxames e salamandras, que não têm condutividade, todos os entes físicos têm uma condutividade natural, cujo valor por padrão é 1.
+                Contudo, o valor efetivo da condutividade de um ente é igual ao maior valor entre o de sua condutividade natural atual e o da condutividade de
+                trajes que estejam com ele. Com isso, a condutividade de um humanoide que tenha ativado uma brigantina, cuja condutividade é 2, é por padrão
+                também 2. Há, porém, 1 exceção: se a cobertura de um traje for 10, a condutividade de um ente com esse traje será igual à condutividade desse
+                traje.
+              </p>
+            </div>
+          </section>
+          <section class="equipments-grade">
+            <header class="content-header">
+              <h5 class="title">
+                Categoria de equipamentos
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                O tipo de <b>categoria</b> de equipamentos os discrimina em <b>ordinários</b>, <b>obras-primas</b>, <b>artefatos</b> e <b>relíquias</b>.
+                Ordinários e obras-primas são também chamados de <b>equipamentos mundanos</b>, e artefatos e relíquias são também chamados de
+                <b>equipamentos mágicos</b>.
+              </p>
+              <p class="text-block">
+                A categoria de obras-primas abarca apenas armas, e suas cartas consistem em uma versão melhorada de cada arma mundana, em que a recuperação de
+                suas manobras e os danos físicos de seus ataques são aumentados em 1. As demais categorias abarcam todas as equipagens.
               </p>
             </div>
           </section>
@@ -770,10 +825,6 @@
         No jogo, essas 3 relações ocorrem do seguinte modo:
       </p>
       <ul class="max-attachments-by-attacher-list">
-
-      </<section>
-
-      </section>
 
 
       <p class="text-block">
@@ -825,6 +876,20 @@
       </p>
       <p class="text-block">
 
+      </p>
+    </div>
+  </section>
+  <section class="cards-availability">
+    <header class="content-header">
+      <h5 class="title">
+        Disponibilidade de cartas
+      </h5>
+    </header>
+    <div class="content-body">
+      <p class="text-block">
+        Em <cite class="game-name">Tactics</cite>, há um limite para quantas vezes uma mesma carta pode estar no conjunto de baralhos de um jogador.
+        Esse limite varia entre cartas, sendo igual ao valor de seu tipo de <b>disponibilidade</b>. Como exemplo, uma carta cuja disponibilidade seja 3
+        pode estar em um conjunto de baralhos até 3 vezes, em qualquer combinação de ocorrência em seu baralho principal e seu baralho coadjuvante.
       </p>
     </div>
   </section>

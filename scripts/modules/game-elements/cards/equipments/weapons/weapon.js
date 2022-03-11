@@ -29,37 +29,43 @@ export const Weapon = function ( config = {} ) {
 
   //// Estatísticas
   stats: {
+    // Identificadores
     let [ attacks, defenses ] = [ stats.effectivity.current.attacks, stats.effectivity.current.defenses ],
         masterpieceModifier = typeset.grade == 'masterpiece' ? 1 : 0,
         sizeModifier = typeset.size == 'large' ? 3 : typeset.size == 'medium' ? 2 : 1;
 
     // Efetividade
 
-    /// Ataques
+    /// Ajusta ataques
     for( let attack of attacks ) {
-      // Dano
+      // Ajusta danos
       for( let damageType in attack.damage ) {
+        // Multiplica dano por modificador de tamanho
         attack.damage[ damageType ] *= sizeModifier;
 
+        // Adiciona a danos físicos modificador de obra-prima
         if( [ 'blunt', 'slash', 'pierce' ].includes( damageType ) ) attack.damage[ damageType ] += masterpieceModifier;
       }
 
-      // Penetração
+      // Multiplica penetração pelo modificador de tamanho
       attack.penetration *= sizeModifier;
 
-      // Recuperação
+      // Adiciona à recuperação modificador de obra-prima
       attack.recovery += masterpieceModifier;
 
       // Alcance
 
-      /// Caso não seja arremessar
+      /// Para caso não seja arremessar
       if( attack.name != 'throw' ) {
+        // Captura o índice de seu dígito
         let digitIndex = attack.range.search( /\d/ );
+
+        // Adiciona ao alcance modificador de tamanho
         attack.range = attack.range.slice( 0, digitIndex ) + ( Number( attack.range.slice( digitIndex ) ) + sizeModifier );
       }
     }
 
-    /// Defesas
+    /// Adiciona à recuperação de defesas modificador de obra-prima, se aplicável
     if( masterpieceModifier ) for( let defense of defenses ) defense.recovery += masterpieceModifier;
   }
 

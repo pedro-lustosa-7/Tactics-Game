@@ -312,11 +312,9 @@ defineProperties: {
     weightScore.adjustAgility = function ( eventData ) {
       // Identificadores
       var { eventType, equipment } = eventData,
-          isEquipmentIn = eventType == 'equipment-in',
+          weightModifier = m.Equipment.getWeightScoreModifier( equipment ),
           humanoidAttributes = humanoid.content.stats.attributes,
-          [ baseAgility, currentAgility ] = [ humanoidAttributes.base.agility, humanoidAttributes.current.agility ],
-          agilityMinValue = 1,
-          weightModifier = m.Equipment.getWeightScoreModifier( equipment );
+          baseAgility = humanoidAttributes.base.agility;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -324,14 +322,17 @@ defineProperties: {
         m.oAssert( [ 'equipment-in', 'equipment-out' ].includes( eventType ) );
       }
 
-      // Não executa função caso evento seja um de entrada de equipamento e pontos de agilidade atuais do humanoide sejam iguais ou inferiores ao valor limite
-      if( isEquipmentIn && currentAgility <= agilityMinValue ) return;
+      // Não executa função caso equipamento alvo não tenha pontuação de peso
+      if( !weightModifier ) return;
 
-      // Ajusta agilidade de humanoide
-      humanoidAttributes.current.agility = Math.max(
-        ( isEquipmentIn ? currentAgility - weightModifier :
-                          baseAgility - this.weightScore - ( baseAgility - Math.min( currentAgility + this.weightScore + weightModifier, baseAgility ) )
-        ), agilityMinValue );
+      // Caso evento seja um de entrada de equipamento, desconta da agilidade atual peso do novo equipamento, até o valor mínimo de 1
+      if( eventType == 'equipment-in' ) return humanoidAttributes.decrease( weightModifier, 'agility' );
+
+      // Não continua função caso contagem de peso atual leve agilidade base para seu valor mínimo
+      if( baseAgility - this.current <= 1 ) return;
+
+      // Caso evento seja um de saída de equipamento, aumenta agilidade atual por até toda pontuação de peso retirada, até o valor máximo de 10
+      return humanoidAttributes.increase( Math.min( baseAgility - this.current - 1, weightModifier ), 'agility' );
     }
 
     // Atribuição de propriedades de 'garments'
