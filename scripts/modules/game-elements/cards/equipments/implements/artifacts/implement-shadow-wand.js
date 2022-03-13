@@ -27,7 +27,7 @@ export const ImplementShadowWand = function ( config = {} ) {
   //// Efeitos
 
   ///// Descrição
-  content.effects.description = content.effects.description.replace( '[max-energy]', size == 'large' ? 14 : size == 'medium' ? 10 : 6 );
+  content.effects.description = content.effects.description.replace( '[max-energy]', size == 'large' ? 8 : size == 'medium' ? 6 : 4 );
 
   // Superconstrutor
   m.Implement.call( this, config );
@@ -78,7 +78,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em combates, habilita para vinculante ações plenas: "consumir", cujo efeito é como o da magia homônima, com a diferença de que mira alvos cuja energia atual máxima – transferida para este apetrecho – seja [max-energy] e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e inflige a seus ocupantes 1 ataque de até 10 pontos e 4 pontos de dano de éter, em que por ponto de ataque removes 1 ponto da energia transferida para este apetrecho.';
+      'Em combates, habilita para vinculante ações plenas: "consumir", cujo efeito é como o da magia homônima, com a diferença de que mira alvos cuja energia atual máxima – transferida para este apetrecho – seja [max-energy] e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e inflige a seus ocupantes 1 ataque de até 10 pontos e 3 pontos de dano de éter, em que por ponto de ataque removes 1 ponto da energia transferida para este apetrecho.';
   }
 
   // Ordem inicial das variações desta carta na grade

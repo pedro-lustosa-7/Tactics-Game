@@ -90,7 +90,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Sendo entes físicos não levitados, desabilita as ações: “engajar” e “atacar”, entre alvo e outrem; "desengajar" e "recuar", para alvo.\n\n' +
-      'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem cometer essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 4 pontos e 4 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.';
+      'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem cometer essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.';
   }
 
   // Ordem inicial das variações desta carta na grade

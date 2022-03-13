@@ -85,7 +85,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Em pré-combates ou tão logo seja usada, vinculante e outros entes teus em sua casa ganham 3 marcadores de encorajado.\n\n' +
-      'Remove de vinculante e dos em sua casa o estado "apossado", e previne que eles o ganhem.\n\n' +
+      'Remove de vinculante e dos em sua casa a condição "apossado", e previne que eles a ganhem.\n\n' +
       'Fichas na casa de vinculante: se dependentes, são removidas; do contrário, tornam-se caótica e permanentemente incontroláveis.';
   }
 

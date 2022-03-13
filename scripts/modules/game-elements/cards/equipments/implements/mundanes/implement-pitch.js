@@ -63,7 +63,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Vinculante deve ser capaz de atacar com "disparar", cujo dano principal deve ser de perfuração.\n\n' +
-      'Ataques "disparar" de vinculante diminuem em 1 o alcance e dobram a penalidade de distância, mas ganham 2 pontos de dano de fogo por ponto de ataque efetivado.';
+      'Ataques "disparar" de vinculante ganham 2 pontos de dano de fogo, mas dobram a perda de pontos de ataque por alcance e diminuem este em 1.';
   }
 
   // Ordem inicial das variações desta carta na grade

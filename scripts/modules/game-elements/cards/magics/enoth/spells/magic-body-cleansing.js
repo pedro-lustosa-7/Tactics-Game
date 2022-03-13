@@ -83,7 +83,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Remove de alvo os estados "enfraquecido", "desalentado", "enfermo" e "apossado", e previne que ele os ganhe.';
+      'Remove de alvo as condições "enfraquecido", "desalentado", "enfermo" e "apossado", e previne que ele as ganhe.';
   }
 
   // Ordem inicial das variações desta carta na grade

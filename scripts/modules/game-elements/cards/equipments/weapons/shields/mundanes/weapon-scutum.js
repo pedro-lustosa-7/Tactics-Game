@@ -30,6 +30,11 @@ export const WeaponScutum = function ( config = {} ) {
   ///// Categoria
   typeset.grade = grade;
 
+  //// Efeitos
+
+  ///// Descrição
+  content.effects.description = content.effects.description.replace( '[damage-limit]', size == 'large' ? 150 : size == 'medium' ? 100 : 50 );
+
   // Superconstrutor
   m.WeaponShield.call( this, config );
 }
@@ -99,7 +104,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Esta arma é afastada após defesa "bloquear" prevenir, ao longo de um ou mais usos, um total de 50 pontos de dano vezes seu tamanho, enquanto convertido em 1 para pequeno, 2 para médio e 3 para grande.';
+      'Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais usos, um total de [damage-limit] pontos de dano.';
   }
 
   // Ordem inicial das variações desta carta na grade

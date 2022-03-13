@@ -74,7 +74,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Para todos no campo: remove estado "levitado", e previne sua aquisição; quando acima deste valor, ajusta agilidade atual para 3; dobra a pontuação de peso de equipamentos.\n\n' +
+      'Para todos no campo: remove condição "levitado", e previne sua aquisição; quando acima deste valor, ajusta agilidade atual para 3; dobra a pontuação de peso de equipamentos.\n\n' +
       'Ante contagens de peso ajustadas acima da máxima, suspende equipamentos – se embutidos, retornando-os em seu desuso – sob esta precedência: externo, embutido; pesado, médio; apetrecho, arma, traje. Esta magia disputa com "Hipogravidade".';
   }
 

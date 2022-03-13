@@ -1,4 +1,4 @@
-Tipos de Estados:
+Tipos de Condições:
   Indefeso:
     1. Não pode acionar.
     2. Não pode reagir.
@@ -57,11 +57,11 @@ Tipos de Estados:
 
   Apossado:
     1. É controlado pelo oponente até estar esgotado.
-    2. Sai desse estado ao se esgotar.
+    2. Sai dessa condição ao se esgotar.
 
   Projetado:
     1. Altera raça para espírito.
-    2. Inicia estado com: Energia igual ao dobro do vigor atual de sua raça original; poder igual a seu nível de experiência; iniciativa e vontade iguais aos valores atuais de sua raça original.
+    2. Inicia condição com: Energia igual ao dobro do vigor atual de sua raça original; poder igual a seu nível de experiência; iniciativa e vontade iguais aos valores atuais de sua raça original.
     3. Para magias, custo de mana é substituído por custo de energia, mas alvo ainda não pode canalizar magias: de sendas sem níveis; com custo de mana acima de seu base para a senda alvo.
     4. Entes projetados são considerados inativos para o que concernir a suas fichas dependentes.
 
@@ -83,7 +83,7 @@ Tipos de Dano:
 
 
   Fogo:
-    Alvo é incendiado. Nesse estado, ele se torna indefeso e recebe o dano de fogo ao fim de cada segmento de uma sequência contígua, que: para entes de tamanho pequeno, é composta por 2 segmentos; para médios, 3; para grandes, 4.
+    Alvo é incendiado. Nessa condição, ele se torna indefeso e recebe o dano de fogo ao fim de cada segmento de uma sequência contígua, que: para entes de tamanho pequeno, é composta por 2 segmentos; para médios, 3; para grandes, 4.
     Por padrão, o dano de fogo é rateado pelos segmentos de sua sequência. Caso, porém, o dano total seja menor do que o dobro da agilidade de alvo, esse dano é aplicado em um único segmento.
     Após todo dano de fogo ter sido aplicado, alvo não está mais incendiado.
 

@@ -9,14 +9,95 @@
       Este manual é uma versão resumida das regras de <cite class="game-name">Tactics</cite>, e explicará o que precisas saber para que comeces a jogá-lo.
     </p>
   </header>
-  <section class="cards-info">
+  <nav id="manual-summary">
+    <header class="content-header">
+      <h3 class="title">
+        Sumário
+      </h3>
+    </header>
+    <div class="content-body">
+      <ol class="manual-sections-list">
+        <li>
+          <a href="#cards-info">Informações sobre cartas</a>
+          <ol>
+            <li>
+              <a href="#cards-activity">Atividade de cartas</a>
+            </li>
+            <li>
+              <a href="#cards-data">Dados de cartas</a>
+              <ol>
+                <li>
+                  <a href="#card-primitive-types">Tipos primitivos de cartas</a>
+                </li>
+                <li>
+                  <a href="#attacks-and-defenses">Ataques e defesas</a>
+                </li>
+                <li>
+                  <a href="#maneuvers-recovery">Recuperação de manobras</a>
+                </li>
+                <li>
+                  <a href="#damages-and-resistances">Danos e resistências</a>
+                </li>
+                <li>
+                  <a href="#attacks-penetration">Penetração de ataques</a>
+                </li>
+                <li>
+                  <a href="#beings-race">Raça de entes</a>
+                </li>
+                <li>
+                  <a href="#equipments-equipage">Equipagem de equipamentos</a>
+                </li>
+                <li>
+                  <a href="#magics-path">Senda de magias</a>
+                </li>
+                <li>
+                  <a href="#beings-combativeness">Combatividade de entes</a>
+                </li>
+                <li>
+                  <a href="#magics-polarity">Polaridade de magias</a>
+                </li>
+                <li>
+                  <a href="#humanoids-role">Atuação de humanoides</a>
+                </li>
+                <li>
+                  <a href="#humanoids-experience">Experiência de humanoides</a>
+                </li>
+                <li>
+                  <a href="#being-attributes">Atributos de entes</a>
+                </li>
+                <li>
+                  <a href="#physical-beings-and-equipments-size">Tamanho de entes físicos e equipamentos</a>
+                </li>
+                <li>
+                  <a href="#equipments-weight">Peso de equipamentos</a>
+                </li>
+                <li>
+                  <a href="#garments-coverage">Cobertura de trajes</a>
+                </li>
+                <li>
+                  <a href="#physical-beings-and-garments-conductivity">Condutividade de entes físicos e trajes</a>
+                </li>
+                <li>
+                  <a href="#equipments-grade">Categoria de equipamentos</a>
+                </li>
+              </ol>
+            </li>
+            <li>
+              <a href="#card-relationships">Relações entre cartas</a>
+            </li>
+          </ol>
+        </li>
+      </ol>
+    </div>
+  </nav>
+  <section id="cards-info">
     <header class="content-header">
       <h3 class="title">
         Informações sobre cartas
       </h3>
     </header>
     <div class="content-body">
-      <section class="cards-activity">
+      <section id="cards-activity">
         <header class="content-header">
           <h4 class="title">
             Atividade de cartas
@@ -34,15 +115,15 @@
             partida, e <b>ativas</b> quando no momento estão interagindo.
           </p>
           <p class="text-block">
-            Cartas inativas estão em 1 de 3 sub-atividades. Quando uma carta inativa pode por padrão se tornar ativa, sua sub-atividade é a <b>suspensa</b>;
+            Cartas inativas estão em 1 de 3 subatividades. Quando uma carta inativa pode por padrão se tornar ativa, sua subatividade é a <b>suspensa</b>;
             nesses casos, seu jogador, em geral, consegue ativar a carta com facilidade, e, inclusive, pode, na maioria dos casos, suspendê-la novamente, sendo
             isso conveniente. Quando, porém, uma carta é <b>removida</b> da partida – geralmente, por força de um ato do oponente –, ela é inativada e por
-            padrão não pode mais se tornar ativa; nesses casos, ao invés de suspensa, sua sub-atividade é: <b>afastada</b>, se for possível a algumas cartas do
+            padrão não pode mais se tornar ativa; nesses casos, ao invés de suspensa, sua subatividade é: <b>afastada</b>, se for possível a algumas cartas do
             jogo ainda assim interagirem com ela; <b>findada</b>, do contrário.
           </p>
         </div>
       </section>
-      <section class="cards-data">
+      <section id="cards-data">
         <header class="content-header">
           <h4 class="title">
             Dados de cartas
@@ -85,7 +166,7 @@
             Todas as cartas têm uma designação, tipagem e temática, mas nem sempre estatísticas ou efeitos. Em adição, a tipagem e as estatísticas de uma carta
             também são coletivamente chamadas de <b>dados</b>. Nas próximas seções, serão apresentados alguns dos dados básicos de cartas.
           </p>
-          <section class="card-primitive-types">
+          <section id="card-primitive-types">
             <header class="content-header">
               <h5 class="title">
                 Tipos primitivos de cartas
@@ -125,7 +206,7 @@
               </p>
             </div>
           </section>
-          <section class="attacks-and-defenses">
+          <section id="attacks-and-defenses">
             <header class="content-header">
               <h5 class="title">
                 Ataques e defesas
@@ -133,23 +214,36 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Dentre as ações que entes podem realizar, as que envolvem o combate não mágico são chamadas de <b>manobras</b>. Elas são discriminadas em
-                manobras ofensivas, também chamadas de ataques, e manobras defensivas, também chamadas de defesas.
+                Dentre as ações que entes podem realizar, as que envolvem o combate não mágico agrupam subações chamadas de <b>manobras</b>. Elas são
+                discriminadas em <b>manobras ofensivas</b>, também chamadas de <b>ataques</b>, e <b>manobras defensivas</b>, também chamadas de <b>defesas</b>.
               </p>
               <p class="text-block">
-                O modo mais comum de remover entes da partida é lhes desferindo <b>ataques</b>. Cada ataque agrupa uma quantidade de pontos, que variam de 1 a
-                10 e são atribuídos pelo jogador do atacante.
+                No jogo, existem várias manobras ofensivas e defensivas, diferenciadas, em particular, por seu nome – como em <q>Bater</q>, <q>Cortar</q>
+                e <q>Bloquear</q> – e por suas estatísticas. Todavia, cada ente apenas tem acesso a uma parcela do total de manobras, definida por fatores como
+                seus dados e equipamentos.
               </p>
               <p class="text-block">
-                <b>Defesas</b>, por sua vez, são ações feitas apenas em resposta a ataques, e pelo ente que está sendo atacado. Tal como ataques, cada defesa
-                agrupa uma quantidade de pontos, que variam de 1 a 10 e são atribuídos pelo jogador do defensor.
+                As manobras ofensivas consistem em um ente atacante desferindo um ataque contra um ente defensor, normalmente com o propósito de o remover da
+                partida. As manobras defensivas, por sua vez, são ações feitas apenas em resposta a esses ataques, e por o seu defensor. Cada defesa, porém,
+                apenas é válida para uma parcela pequena de ataques, pelo que um ente defensor apenas pode se defender de ataques para os que tenha 1 ou mais
+                defesas válidas. Neste manual, o <a href="#maneuvers-appendix">apêndice de manobras</a> lista todas as manobras existentes no jogo, assim como
+                que defesas são válidas para que ataques.
               </p>
               <p class="text-block">
-                Os pontos de ataques e de defesas podem ser complementados por pontos de 1 ou mais <b>modificadores</b> de, respectivamente, ataque e defesa.
-                Alguns desses modificadores, chamados de <b>estáticos</b>, são automaticamente aplicados, ao passo que os demais, chamados de <b>dinâmicos</b>,
-                são aplicados ao juízo de seu jogador. É possível que os pontos de um modificador estático sejam negativos. Com isso, modificadores com pontos
-                positivos são também chamados de <b>bônus</b>, e os com pontos negativos são também chamados de <b>penalidades</b>. A quantidade de pontos de
-                cada modificador varia de -5 a 5, e o total de pontos de modificadores a complementarem um ataque ou defesa varia de -10 a 10.
+                A perícia com que uma manobra é feita é representada por pontos. Ao início de combates, cada manobra que um ente pode acionar tem de 1 a 10
+                pontos – essa quantidade inicial varia em função de estatísticas de seu ente. Quando um ente aciona uma manobra, seu jogador <b>atribui</b> a
+                ela uma quantidade de seus pontos a sua escolha, que, ao fim da manobra, são por padrão <b>perdidos</b> – i.e., não podem mais ser atribuídos a
+                outras manobras durante o resto do combate em que se estiver. Como exemplo, um ente que tenha 7 pontos iniciais disponíveis para uma defesa
+                <q>Repelir</q> e, em resposta a um ataque, atribua a essa manobra 4 pontos terá, ao fim de seu cometimento, apenas 3 pontos disponíveis para
+                usar em outras manobras.
+              </p>
+              <p class="text-block">
+                Os pontos de ataques e de defesas podem ser complementados por pontos de 1 ou mais <b>modificadores</b> de, respectivamente, ataque e defesa,
+                oriundos de diversas mecânicas e cartas. Alguns desses modificadores, chamados de <b>estáticos</b>, são sempre aplicados, ao passo que os
+                demais, chamados de <b>dinâmicos</b>, são aplicados ao juízo de seu jogador. É possível que os pontos de um modificador estático sejam
+                negativos. Com isso, modificadores com pontos positivos são também chamados de <b>bônus</b>, e os com pontos negativos são também chamados de
+                <b>penalidades</b>. A quantidade de pontos de cada modificador varia de -5 a 5, e o total de pontos de modificadores a complementarem um ataque
+                ou defesa varia de -10 a 10.
               </p>
               <p class="text-block">
                 A interação entre um ataque e uma defesa é resolvida em uma <b>parada de combate</b>, que procede de acordo com as etapas abaixo:
@@ -162,7 +256,7 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    O jogador do ente defensor escolhe uma manobra defensiva em resposta a esse ataque, e atribui pontos a ela.
+                    O jogador do ente defensor escolhe uma manobra defensiva válida em resposta a esse ataque, e atribui pontos a ela.
                   </p>
                 </li>
                 <li>
@@ -202,7 +296,7 @@
                 <li>
                   <p class="text-block">
                     O novo valor dos pontos de defesa é subtraído dos pontos de ataque. O resultado dessa operação também é convertido para 0 ou 10 caso seja,
-                    respectivamente, menor ou maior que esses valores, e equivale aos <b>pontos efetivos</b> do ataque da parada.
+                    respectivamente, menor ou maior que esses valores, e equivale aos pontos <b>efetivos</b> do ataque da parada.
                   </p>
                 </li>
               </ol>
@@ -211,13 +305,13 @@
                 conseguiu evitar o ataque por completo.
               </p>
               <p class="text-block">
-                É possível que entes não tenham nenhuma defesa válida para uma manobra ofensiva lhes desferida. Nesses casos, uma parada de combate ainda é
-                lançada, mas é encerrada tão logo o jogador do atacante atribua os pontos para o ataque, pelo que seus pontos efetivos são iguais aos pontos
-                atribuídos.
+                Nos casos em que o defensor não tenha nenhuma defesa válida para a manobra ofensiva desferida, uma parada de combate ainda é lançada, mas é
+                encerrada tão logo o jogador do atacante atribua os pontos para o ataque, pelo que seus pontos efetivos são iguais aos pontos atribuídos.
               </p>
               <p class="text-block">
-                Ao invés de por ações, alguns ataques são provocados por efeitos – em especial, de magias. Nesses casos, eles não são manobras, por padrão não
-                têm uma defesa válida, e tampouco lançam paradas de combate, sendo todos os seus pontos automaticamente infligidos ao ente que sofre seu efeito.
+                Ao invés de por ações de entes, alguns ataques são provocados por efeitos de cartas – em especial, de magias. Nesses casos, eles não são
+                manobras, por padrão não têm uma defesa válida, e tampouco lançam paradas de combate, sendo todos os seus pontos automaticamente infligidos ao
+                ente que sofre seu efeito.
               </p>
               <p class="text-block">
                 Por fim, chama-se de <b>natural</b> todo ataque ou defesa que provenha diretamente de um ente, em contraste com ataques e defesas oriundas de
@@ -225,7 +319,28 @@
               </p>
             </div>
           </section>
-          <section class="damages-and-resistances">
+          <section id="maneuvers-recovery">
+            <header class="content-header">
+              <h5 class="title">
+                Recuperação de manobras
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                A <b>recuperação</b> é uma estatística que indica a capacidade de sua manobra <b>preservar</b> pontos lhe atribuídos, para que possam ser
+                atribuídos novamente em um mesmo combate. Seu valor, que varia de 0 a 6 pontos, equivale aos pontos atribuídos a uma manobra que ao seu fim são
+                preservados.
+              </p>
+              <p class="text-block">
+                Como exemplo, quando 4 pontos são atribuídos a um ataque cuja recuperação seja 3, ao seu fim 1 ponto atribuído a ele é perdido e os outros 3
+                pontos são preservados.
+              </p>
+              <p class="text-block">
+                Quando uma manobra é encerrada, o valor de sua recuperação diminui em 2 pontos, até que chegue a 0.
+              </p>
+            </div>
+          </section>
+          <section id="damages-and-resistances">
             <header class="content-header">
               <h5 class="title">
                 Danos e resistências
@@ -257,6 +372,10 @@
                 </li>
               </ul>
               <p class="text-block">
+                Cada tipo de dano costuma provocar um efeito específico no ente a que é infligido. Neste manual, o <a href="#damage-types-appendix">apêndice de
+                tipos de dano</a> descreve os efeitos provocados por cada um.
+              </p>
+              <p class="text-block">
                 No jogo, ataques geralmente são descritos através de expressões como <q>1 ataque de 3 pontos e 5 pontos de dano de corte</q>, que, em uma
                 paráfrase mais extensa, equivale a <q>1 ataque em que cada um de seus 3 pontos contém 5 pontos de dano de corte</q>, de modo que, nessa
                 expressão de exemplo, o total de pontos de dano do ataque seja 15.
@@ -286,7 +405,7 @@
               </p>
             </div>
           </section>
-          <section class="attacks-penetration">
+          <section id="attacks-penetration">
             <header class="content-header">
               <h5 class="title">
                 Penetração de ataques
@@ -306,7 +425,7 @@
               </p>
             </div>
           </section>
-          <section class="beings-race">
+          <section id="beings-race">
             <header class="content-header">
               <h5 class="title">
                 Raça de entes
@@ -336,7 +455,7 @@
               </p>
             </div>
           </section>
-          <section class="equipments-equipage">
+          <section id="equipments-equipage">
             <header class="content-header">
               <h5 class="title">
                 Equipagem de equipamentos
@@ -369,7 +488,7 @@
               </p>
             </div>
           </section>
-          <section class="magics-path">
+          <section id="magics-path">
             <header class="content-header">
               <h5 class="title">
                 Senda de magias
@@ -389,7 +508,7 @@
                 <li>
                   <p class="text-block">
                     <b>Enoth</b> (de <i lang="en"><b>en</b>tropy</i>) manipula a matéria para alterar diversos dados de entes físicos – particularmente,
-                    bióticos – e equipamentos, de modo a aprimorar ou prejudicar suas capacidades de combate.
+                    bióticos – e de equipamentos, de modo a aprimorar ou prejudicar suas capacidades de combate.
                   </p>
                 </li>
                 <li>
@@ -414,7 +533,7 @@
               </ul>
             </div>
           </section>
-          <section class="beings-combativeness">
+          <section id="beings-combativeness">
             <header class="content-header">
               <h5 class="title">
                 Combatividade de entes
@@ -450,10 +569,10 @@
               </p>
               <p class="text-block">
                 Magias apenas podem ser ativadas por entes que tenham algum nível na estatística de canalização de sua senda. Em adição, quase todas as magias
-                requerem um <b>custo de mana</b> para serem canalizadas. O nível de uma estatística de canalização, pois, define o mana que seu ente possui para
-                a canalização de magias da senda atinente, em que o mana concedido por uma estatística é igual a 4 vezes seu nível. Ao se canalizar uma magia,
-                seu custo de mana é subtraído do mana de sua senda ainda disponível por seu canalizador, pelo que essa canalização apenas é possível caso o
-                custo de mana de sua magia seja igual ou menor que o mana ainda disponível para sua senda.
+                requerem um <b>custo de mana</b> para serem canalizadas. O nível de uma estatística de canalização, pois, define o mana base que seu ente possui
+                para a canalização de magias da senda atinente, em que o mana concedido por uma estatística é igual a 4 vezes seu nível. Ao se canalizar uma
+                magia, seu custo de mana é subtraído do mana de sua senda ainda disponível por seu canalizador, pelo que essa canalização apenas é possível caso
+                o custo de mana de sua magia seja igual ou menor que o mana ainda disponível para sua senda.
               </p>
               <p class="text-block">
                 O mana total de um canalizador <em>não é</em>, porém, igual à soma dos manas concedidos por suas estatísticas de canalização, mas sim igual ao
@@ -470,12 +589,12 @@
                 custo de mana.
               </p>
               <p class="text-block">
-                O mana atual de um canalizador para uma senda nunca pode ser maior do que seu mana inicialmente disponível para essa senda, chamado de base. Em
-                adição, não é possível que entes se beneficiem de efeitos para que consigam canalizar magias com custo de mana atual superior a 20.
+                O mana atual de um canalizador para uma senda nunca pode ser maior do que seu mana base para essa senda. Em adição, não é possível que entes se
+                beneficiem de efeitos para que consigam canalizar magias com custo de mana atual superior a 20.
               </p>
             </div>
           </section>
-          <section class="magics-polarity">
+          <section id="magics-polarity">
             <header class="content-header">
               <h5 class="title">
                 Polaridade de magias
@@ -504,7 +623,7 @@
               </p>
             </div>
           </section>
-          <section class="humanoids-role">
+          <section id="humanoids-role">
             <header class="content-header">
               <h5 class="title">
                 Atuação de humanoides
@@ -567,7 +686,7 @@
               </ol>
             </div>
           </section>
-          <section class="humanoids-experience">
+          <section id="humanoids-experience">
             <header class="content-header">
               <h5 class="title">
                 Experiência de humanoides
@@ -616,7 +735,7 @@
               </ul>
             </div>
           </section>
-          <section class="being-attributes">
+          <section id="being-attributes">
             <header class="content-header">
               <h5 class="title">
                 Atributos de entes
@@ -652,9 +771,9 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    A <b>agilidade</b>, que confere a seu ente a defesa natural <q>esquiva</q>, e cujos pontos podem ser, em combates próximos, usados como
-                    modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente. Os pontos de agilidade variam de 0 a 10, e eles são comumente
-                    gastos por entes que estejam em combates próximos, até que cheguem a 0.
+                    A <b>agilidade</b>, que confere a seu ente a defesa natural <q>esquiva</q> e cujos pontos podem ser, em paradas de combate próximo, gastos
+                    como modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente. Os pontos de agilidade variam de 0 a 10, e eles
+                    são comumente usados por entes que estejam em combates próximos, até que cheguem a 0.
                   </p>
                 </li>
                 <li>
@@ -683,7 +802,7 @@
               </ul>
             </div>
           </section>
-          <section class="physical-beings-and-equipments-size">
+          <section id="physical-beings-and-equipments-size">
             <header class="content-header">
               <h5 class="title">
                 Tamanho de entes físicos e equipamentos
@@ -711,7 +830,7 @@
               </p>
             </div>
           </section>
-          <section class="equipments-weight">
+          <section id="equipments-weight">
             <header class="content-header">
               <h5 class="title">
                 Peso de equipamentos
@@ -729,12 +848,12 @@
                 um humanoide não pode ativar equipamentos que fariam com que sua contagem de peso atual ultrapassasse 5.
               </p>
               <p class="text-block">
-                A contagem de peso também influencia a agilidade atual de seu humanoide, de modo que o valor desta seja por padrão o maior valor entre 1 e o
-                valor base da agilidade menos o valor atual da contagem de peso.
+                A contagem de peso também influencia a agilidade atual de seu humanoide, de modo que o valor inicial desta seja por padrão o maior valor entre 1
+                e o valor base da agilidade menos o valor atual da contagem de peso.
               </p>
             </div>
           </section>
-          <section class="garments-coverage">
+          <section id="garments-coverage">
             <header class="content-header">
               <h5 class="title">
                 Cobertura de trajes
@@ -760,7 +879,7 @@
               </p>
             </div>
           </section>
-          <section class="physical-beings-and-garments-conductivity">
+          <section id="physical-beings-and-garments-conductivity">
             <header class="content-header">
               <h5 class="title">
                 Condutividade de entes físicos e trajes
@@ -773,14 +892,13 @@
               </p>
               <p class="text-block">
                 À exceção de enxames e salamandras, que não têm condutividade, todos os entes físicos têm uma condutividade natural, cujo valor por padrão é 1.
-                Contudo, o valor efetivo da condutividade de um ente é igual ao maior valor entre o de sua condutividade natural atual e o da condutividade de
-                trajes que estejam com ele. Com isso, a condutividade de um humanoide que tenha ativado uma brigantina, cuja condutividade é 2, é por padrão
-                também 2. Há, porém, 1 exceção: se a cobertura de um traje for 10, a condutividade de um ente com esse traje será igual à condutividade desse
-                traje.
+                Contudo, o valor efetivo da condutividade de um ente é igual ao maior valor entre o de sua condutividade natural e o da condutividade de trajes
+                que estejam com ele. Com isso, a condutividade de um humanoide que tenha ativado uma brigantina, cuja condutividade é 2, é por padrão também 2.
+                Há, porém, 1 exceção: se a cobertura de um traje for 10, a condutividade de um ente com esse traje é igual à condutividade desse traje.
               </p>
             </div>
           </section>
-          <section class="equipments-grade">
+          <section id="equipments-grade">
             <header class="content-header">
               <h5 class="title">
                 Categoria de equipamentos
@@ -800,67 +918,67 @@
           </section>
         </div>
       </section>
-    </div>
-  </section>
-  <section class="card-relationships">
-    <header class="content-header">
-      <h4 class="title">
-        Relações entre cartas
-      </h4>
-    </header>
-    <div class="content-body">
-      <p class="text-block">
-        Uma relação básica que uma carta pode ter com outra é a de <b>agência</b>, em que se chama de <b>agente</b> uma carta que afeta outra carta,
-        chamada de <b>alvo</b>.
-      </p>
-      <p class="text-block">
-        Caso um agente afete um alvo de um modo em que essa relação persista pelo fluxo da partida, entre essas cartas também existe uma relação de
-        <b>vinculamento</b>, em que o alvo é chamado de <b>vinculante</b>, e o agente, de <b>vinculado</b>.
-      </p>
-      <p class="text-block">
-        Entre cartas, muitas vezes existe também uma relação de <b>posse</b>, em que uma carta, chamada de <b>dono</b>, possui outra, chamada de
-        <b>pertence</b>.
-      </p>
-      <p class="text-block">
-        No jogo, essas 3 relações ocorrem do seguinte modo:
-      </p>
-      <ul class="max-attachments-by-attacher-list">
+      <section id="card-relationships">
+        <header class="content-header">
+          <h4 class="title">
+            Relações entre cartas
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Uma relação básica que uma carta pode ter com outra é a de <b>agência</b>, em que se chama de <b>agente</b> uma carta que afeta outra carta,
+            chamada de <b>alvo</b>.
+          </p>
+          <p class="text-block">
+            Caso um agente afete um alvo de um modo em que essa relação persista pelo fluxo da partida, entre essas cartas também existe uma relação de
+            <b>vinculamento</b>, em que o alvo é chamado de <b>vinculante</b>, e o agente, de <b>vinculado</b>.
+          </p>
+          <p class="text-block">
+            Entre cartas, muitas vezes existe também uma relação de <b>posse</b>, em que uma carta, chamada de <b>dono</b>, possui outra, chamada de
+            <b>pertence</b>.
+          </p>
+          <p class="text-block">
+            No jogo, essas 3 relações ocorrem do seguinte modo:
+          </p>
+          <ul class="max-attachments-by-attacher-list">
 
 
-      <p class="text-block">
-        Para que, por exemplo, um ente use um equipamento durante uma partida, este equipamento precisa primeiro se vincular ao ente, sob uma relação de
-        agência e vinculamento em que o ente se torna, ao mesmo tempo, o alvo e o vinculante do equipamento. As ações e os efeitos deste equipamento, por sua
-        vez, podem ser aplicadas a um alvo distinto de seu vinculante.
-      </p>
-      <p>
-        Cada tipo de carta pode ser o vinculante de uma quantidade máxima pré-definida de vinculados, em que:
-      </p>
-      <ul class="max-attachments-by-attacher-list">
-        <li>
           <p class="text-block">
-            Um ente pode ser o vinculante de até 3 magias. Se o ente for um humanoide, ele também pode ser o vinculante de até 3 armas, 2 trajes e 2
-            apetrechos.
+            Para que, por exemplo, um ente use um equipamento durante uma partida, este equipamento precisa primeiro se vincular ao ente, sob uma relação de
+            agência e vinculamento em que o ente se torna, ao mesmo tempo, o alvo e o vinculante do equipamento. As ações e os efeitos deste equipamento, por sua
+            vez, podem ser aplicadas a um alvo distinto de seu vinculante.
           </p>
-        </li>
-        <li>
-          <p class="text-block">
-            Uma arma pode ser a vinculante de até 1 apetrecho e 1 magia.
+          <p>
+            Cada tipo de carta pode ser o vinculante de uma quantidade máxima pré-definida de vinculados, em que:
           </p>
-        </li>
-        <li>
-          <p class="text-block">
-            Trajes e apetrechos não podem ser os vinculantes de nada.
-          </p>
-        </li>
-        <li>
-          <p class="text-block">
-            Uma magia pode ser a vinculante de até 1 magia.
-          </p>
-        </li>
-      </ul>
+          <ul class="max-attachments-by-attacher-list">
+            <li>
+              <p class="text-block">
+                Um ente pode ser o vinculante de até 3 magias. Se o ente for um humanoide, ele também pode ser o vinculante de até 3 armas, 2 trajes e 2
+                apetrechos.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                Uma arma pode ser a vinculante de até 1 apetrecho e 1 magia.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                Trajes e apetrechos não podem ser os vinculantes de nada.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                Uma magia pode ser a vinculante de até 1 magia.
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
     </div>
   </section>
-  <section class="deck-building">
+  <section id="deck-building">
     <header class="content-header">
       <h3 class="title">
         Montando Baralhos
@@ -879,7 +997,7 @@
       </p>
     </div>
   </section>
-  <section class="cards-availability">
+  <section id="cards-availability">
     <header class="content-header">
       <h5 class="title">
         Disponibilidade de cartas
@@ -891,6 +1009,46 @@
         Esse limite varia entre cartas, sendo igual ao valor de seu tipo de <b>disponibilidade</b>. Como exemplo, uma carta cuja disponibilidade seja 3
         pode estar em um conjunto de baralhos até 3 vezes, em qualquer combinação de ocorrência em seu baralho principal e seu baralho coadjuvante.
       </p>
+    </div>
+  </section>
+  <section id="actions-appendix">
+    <header class="content-header">
+      <h3 class="title">
+        Apêndice de ações
+      </h3>
+    </header>
+    <div class="content-body">
+
+    </div>
+  </section>
+  <section id="maneuvers-appendix">
+    <header class="content-header">
+      <h3 class="title">
+        Apêndice de manobras
+      </h3>
+    </header>
+    <div class="content-body">
+
+    </div>
+  </section>
+  <section id="damage-types-appendix">
+    <header class="content-header">
+      <h3 class="title">
+        Apêndice de tipos de danos
+      </h3>
+    </header>
+    <div class="content-body">
+
+    </div>
+  </section>
+  <section id="conditions-appendix">
+    <header class="content-header">
+      <h3 class="title">
+        Apêndice de condições
+      </h3>
+    </header>
+    <div class="content-body">
+
     </div>
   </section>
 </article>

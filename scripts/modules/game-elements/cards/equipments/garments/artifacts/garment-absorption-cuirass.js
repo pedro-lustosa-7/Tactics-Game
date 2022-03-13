@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Se realmente enfrentarei um powthe, sinto-me mais protegido com esta couraça mágica do que com qualquer armadura de placas que o mundo tenha a oferecer.';
+    content.epigraph = 'Se realmente enfrentarei um powthe, sinto-me mais protegido com esta couraça mágica do que com qualquer armadura de placas que tenhas para oferecer.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -82,7 +82,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'A vinculante e aos em sua casa são desabilitados atos que acarretem em disparos com dano de mana.\n\n' +
-      'Em adição, todo disparo com dano de mana e cujo alvo direto ocupe a casa de vinculante altera seu alvo para vinculante.';
+      'Em adição, todo disparo com dano de mana que mire diretamente um ente na casa de vinculante outro que este altera seu alvo para vinculante.';
   }
 
   // Ordem inicial das variações desta carta na grade

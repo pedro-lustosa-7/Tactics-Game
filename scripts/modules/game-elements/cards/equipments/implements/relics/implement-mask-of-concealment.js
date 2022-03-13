@@ -65,7 +65,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em combates e após 3 segmentos sem estar ocupado, enquanto continuar inocupado vinculante não pode ser o alvo direto de atos de entes físicos.';
+      'Em combates e após 5 segmentos sem estar ocupado, enquanto continuar inocupado vinculante não pode ser o alvo direto de atos de entes físicos.\n\n' +
+      'O efeito deste apetrecho é relevado tanto antes quanto depois de vinculante se ocupar.';
   }
 
   // Ordem inicial das variações desta carta na grade

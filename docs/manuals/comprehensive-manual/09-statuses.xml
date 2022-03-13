@@ -3,16 +3,16 @@
   <title>
     Sobre as Condições
   </title>
-  <topic name="statuses-index">
+  <topic name="conditions-index">
     <title>
       Índice de Condições
     </title>
-    <topic name="being-statuses">
+    <topic name="being-conditions">
       <title>
         Condições de Entes
       </title>
       <description>
-        <list name="being-statuses-list">
+        <list name="being-conditions-list">
           <set name="hastened-set">
             <key name="hastened">
               Acelerado

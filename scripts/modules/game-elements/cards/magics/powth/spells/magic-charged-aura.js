@@ -77,8 +77,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em paradas de combate com alvo lançadas por armas de alcance superior a M3, seu outro participante sofre 1 ponto de dano de choque por ponto de ataque da parada, após a definição destes.\n\n' +
-      'Caso esse dano o atordoe, a parada: se ele tiver a iniciado, é encerrada; do contrário, prossegue, com ele sem reagir.';
+      'Em paradas de combate próximo com alvo lançadas por armas de alcance superior a M3, seu outro participante sofre 1 ponto de dano de choque por ponto de ataque da parada, após a atribuição destes.\n\n' +
+      'Caso o dano desta magia atordoe seu alvo, a parada de combate é encerrada e: se esse alvo tiver a iniciado, o ataque é impedido; do contrário, todos seus pontos de ataque são infligidos.';
   }
 
   // Ordem inicial das variações desta carta na grade

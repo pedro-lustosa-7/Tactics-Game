@@ -77,7 +77,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Concede a alvo 4 pontos de resistência contra mana.';
+      'Concede a alvo 4 pontos de resistência natural contra mana.';
   }
 
   // Ordem inicial das variações desta carta na grade

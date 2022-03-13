@@ -79,7 +79,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Em remobilizações: habilita para vinculante ação "absorver", quando aplicável; ação "absorver" de vinculante transfere o mana para este apetrecho, sob o limite total de [mana-limit] pontos.\n\n' +
-      'Em combates, habilita para vinculante ações plenas "raio de mana" – cujo efeito é como o do ataque homônimo – e "rasgar" – cujo efeito é como o da magia homônima –, em que o mana usável pelos efeitos é o neste apetrecho.';
+      'Em combates, habilita para vinculante ações plenas "raio de mana" – cujo efeito é como o do ataque homônimo – e "rasgar" – cujo efeito é como o da magia homônima –, em que o mana usável por esses atos é o neste apetrecho.';
   }
 
   // Ordem inicial das variações desta carta na grade

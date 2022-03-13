@@ -63,7 +63,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Vinculante deve ter um ataque com dano de corte ou de perfuração.\n\n' +
-      'Ataques de vinculante com dano de corte ou de perfuração adicionam a seu alvo 1 marcador de enfermo para cada ponto de ataque efetivado.';
+      'Ataques de vinculante com dano de corte ou de perfuração adicionam a entes bióticos que sejam seu alvo 1 marcador de enfermo por ponto de ataque que infligiu ao menos 1 ponto de um desses tipos de dano.';
   }
 
   // Ordem inicial das variações desta carta na grade

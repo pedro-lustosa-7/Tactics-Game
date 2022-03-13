@@ -74,8 +74,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Dispara contra alvo 1 ataque, cujos pontos são iguais ao mana tributado e se convertem em 5 pontos de dano de mana.\n\n' +
-      'O ataque desta magia é afetado pelo modificador de distância padrão do ataque "disparar".';
+      'Dispara contra alvo 1 ataque, cujos pontos são iguais ao mana tributado e têm 5 pontos de dano de mana.\n\n' +
+      'O ataque desta magia perde uma quantidade de pontos igual ao dígito de seu alcance efetivo.';
   }
 
   // Ordem inicial das variações desta carta na grade
