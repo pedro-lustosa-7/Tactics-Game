@@ -57,7 +57,8 @@ export const CommanderFinnael = function ( config = {} ) {
     // De lutador
 
     /// Habilidades
-    fighting.increase( 2, 'sword' );
+    fighting.increase( 3, 'crossbow' );
+    fighting.increase( 1, 'sword' );
 
     /// Armas
     this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
@@ -102,7 +103,7 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'swordman';
+    role.name = 'crossbowman';
 
     // Atribuição de propriedades de 'content.typeset.experience'
     let experience = content.typeset.experience;

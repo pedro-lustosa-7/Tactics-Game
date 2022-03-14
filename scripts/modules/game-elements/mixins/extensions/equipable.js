@@ -39,7 +39,7 @@ export const equipable = function () {
         // Para vinculados externos
         if( attachmentType == 'external' ) {
           m.oAssert( this.activity == 'active' );
-          m.oAssert( this.deck == equipment.deck );
+          m.oAssert( ( this.deck ?? this.caller.deck ) == equipment.deck );
         }
 
         // Para vinculados embutidos
@@ -120,7 +120,7 @@ export const equipable = function () {
       if( m.app.isInDevelopment ) {
         m.oAssert( equipment instanceof m.Equipment );
         m.oAssert( !equipment.isEmbedded );
-        m.oAssert( this.deck == equipment.deck );
+        m.oAssert( ( this.deck ?? this.caller.deck ) == equipment.deck );
       }
 
       // Encerra função caso equipamento não esteja em vinculante alvo

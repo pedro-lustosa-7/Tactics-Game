@@ -114,7 +114,7 @@ export const GameUser = function ( config = {} ) {
         new m.GarmentMartyrShroud(),
         new m.ImplementMaskOfConcealment(),
         new m.MagicAkashicBorrowing(),
-        new m.MagicTheFeast(),
+        new m.ImplementPoison(),
         new m.MagicTheSeeker(),
         new m.WeaponSmasherMaul(),
         new m.MagicTelepathy(),

@@ -101,7 +101,7 @@ defineProperties: {
       damage: {
         blunt: 10
       },
-      recovery: 3,
+      recovery: 2,
       range: 'M3'
     } );
 

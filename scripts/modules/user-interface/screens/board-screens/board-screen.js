@@ -984,9 +984,6 @@ Object.defineProperties( BoardScreen, {
               for( let attachment of targetCard.attachments.external ) {
                 // Mostra 'card' caso seja um vinculado direto de 'targetCard'
                 if( attachment == card ) return true;
-
-                // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
-                if( attachment.attachments.external.includes( card ) ) return true;
               }
 
               // Sinaliza que 'card' pode ser omitido

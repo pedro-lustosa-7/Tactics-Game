@@ -93,7 +93,7 @@ defineProperties: {
       damage: {
         pierce: 1
       },
-      recovery: 3,
+      recovery: 0,
       range: 'M0'
     } );
 

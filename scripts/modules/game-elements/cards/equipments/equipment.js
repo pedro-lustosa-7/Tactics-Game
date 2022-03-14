@@ -11,7 +11,7 @@ export const Equipment = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( typeset.attachability );
+    m.oAssert( [ m.Humanoid, m.Weapon ].includes( typeset.attachability ) );
     m.oAssert( [ 'weapon', 'garment', 'implement' ].includes( typeset.equipage ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
     m.oAssert( [ 'ordinary', 'masterpiece', 'artifact', 'relic' ].includes( typeset.grade ) );

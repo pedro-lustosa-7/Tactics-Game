@@ -34,10 +34,10 @@ export const CommanderGamomba = function ( config = {} ) {
           magical: { max: 3 }
         },
         experienceLevel: {
-          1: { min: 2, max: 7 },
-          2: { min: 2, max: 7 },
-          3: { max: 5 },
-          4: { max: 5 }
+          1: { max: 7 },
+          2: { min: 2, max: 9 },
+          3: { max: 7 },
+          4: { max: 7 }
         }
       },
       equipment: {

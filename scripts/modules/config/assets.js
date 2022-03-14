@@ -73,9 +73,9 @@ defineProperties: {
       },
       // De tipos primitivos
       primitiveTypes: {
-        creature: 'dummy-icon',
-        equipment: 'dummy-icon',
-        magic: 'dummy-icon'
+        creature: 'creature',
+        equipment: 'equipment',
+        magic: 'magic'
       },
       // De estatísticas diversas
       stats: {

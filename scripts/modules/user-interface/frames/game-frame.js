@@ -606,7 +606,7 @@ defineProperties: {
             text: {
               value: m.displayTexts.getEnvironment( cardTypeset.environment ),
               hoverText: sourceCard.caller ?
-                `Convocante: ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
+                `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
                 ( sourceCard.isBounded ? ' (Dependente)' : '' ) : ''
             }
           } )
@@ -712,7 +712,7 @@ defineProperties: {
             text: {
               value: m.displayTexts.getEnvironment( cardTypeset.environment ),
               hoverText: sourceCard.caller ?
-                `Convocante: ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
+                `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
                 ( sourceCard.isBounded ? ' (Dependente)' : '' ) : ''
             }
           } )
@@ -785,7 +785,18 @@ defineProperties: {
         // Identificadores
         var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
             cardDataSections = displayCard.info.cardData.sections,
-            cardDataRows = displayCard.info.cardData.rows = [];
+            cardDataRows = displayCard.info.cardData.rows = [],
+            sourceAttacher = sourceCard.attacher,
+            sourceOwner = ( function () {
+              // Identificadores
+              let sourceOwner = sourceAttacher;
+
+              // Busca ente a que pertence o equipamento
+              while( sourceOwner && !( sourceOwner instanceof m.Being ) ) sourceOwner = sourceOwner.attacher;
+
+              // Retorna dono
+              return sourceOwner;
+            } )();
 
         // Geração das primeiras fileiras
         for( let i = 1; i <= 4; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
@@ -802,7 +813,11 @@ defineProperties: {
             caption: m.displayTexts.getMisc( 'target' ) + ':',
             text: {
               value: m.displayTexts.getAttachability( cardTypeset.attachability.name ),
-              hoverText: sourceCard.attacher ? `Vinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot.name }` : ''
+              hoverText: !sourceAttacher ? '' : sourceAttacher == sourceOwner ?
+                `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }` : (
+                  `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }\n` +
+                  `Vinculado a ${ sourceAttacher.content.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
+                )
             }
           } )
         );
@@ -963,7 +978,12 @@ defineProperties: {
             caption: m.displayTexts.getMisc( 'target' ) + ':',
             text: {
               value: m.displayTexts.getAttachability( cardTypeset.attachability?.name ),
-              hoverText: sourceCard.attacher ? `Vinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot.name }` : ''
+              hoverText: ( (
+                sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.title } em ${ sourceCard.channeler.slot.name }` : ''
+              ) + (
+                sourceCard.attacher ?
+                  `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.caller.slot.name }` : ''
+              ) ).trimStart()
             }
           } )
         );
@@ -2391,12 +2411,48 @@ defineProperties: {
 
       // Para vinculantes
       else if( eventType.startsWith( 'attacher-' ) ) {
-        // Captura seção sobre alvo
+        // Captura seção sobre alvo, se existente
         let targetSection = cardData.sections.target;
 
-        // Se aplicável, atualiza texto suspenso sobre alvo
-        if( targetSection )
-          targetSection.text.hoverText = sourceCard.attacher ? `Vinculado a ${sourceCard.attacher.content.title} em ${sourceCard.attacher.slot.name}` : '';
+        // Apenas executa operação caso exista uma seção sobre alvo
+        if( !targetSection ) return this;
+
+        // Atualiza texto suspenso da seção sobre alvo
+        targetSection.text.hoverText = ( function () {
+          // Para caso carta de referência seja um equipamento
+          if( sourceCard instanceof m.Equipment ) {
+            //  Identificadores
+            let sourceAttacher = sourceCard.attacher,
+                sourceOwner = ( function () {
+                  // Identificadores
+                  let sourceOwner = sourceAttacher;
+
+                  // Busca ente a que pertence o equipamento
+                  while( sourceOwner && !( sourceOwner instanceof m.Being ) ) sourceOwner = sourceOwner.attacher;
+
+                  // Retorna dono
+                  return sourceOwner;
+            } )();
+
+            // Retorna texto suspenso atualizado
+            return !sourceAttacher ? '' : sourceAttacher == sourceOwner ?
+              `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }` : (
+                `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }\n` +
+                `Vinculado a ${ sourceAttacher.content.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
+              );
+          }
+
+          // Para caso carta alvo seja uma magia
+          else if( sourceCard instanceof m.Magic ) {
+            // Retorna texto suspenso atualizado
+            return ( (
+              sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.title } em ${ sourceCard.channeler.slot.name }` : ''
+            ) + (
+              sourceCard.attacher ?
+                `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.caller.slot.name }` : ''
+            ) ).trimStart();
+          }
+        } )();
       }
 
       // Para vinculados

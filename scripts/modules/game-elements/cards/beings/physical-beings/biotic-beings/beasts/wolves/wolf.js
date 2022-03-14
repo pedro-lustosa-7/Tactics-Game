@@ -84,7 +84,7 @@ defineProperties: {
       damage: {
         pierce: 6
       },
-      recovery: 3,
+      recovery: 1,
       range: 'M0'
     } );
 

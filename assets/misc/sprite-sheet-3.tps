@@ -26,7 +26,7 @@
             </struct>
         </array>
         <key>allowRotation</key>
-        <false/>
+        <true/>
         <key>shapeDebug</key>
         <false/>
         <key>dpi</key>
@@ -226,6 +226,9 @@
             <key type="filename">../images/source/icons/magics/sustained.png</key>
             <key type="filename">../images/source/icons/magics/voth.png</key>
             <key type="filename">../images/source/icons/misc/fate-points.png</key>
+            <key type="filename">../images/source/icons/primitive-types/creature.png</key>
+            <key type="filename">../images/source/icons/primitive-types/equipment.png</key>
+            <key type="filename">../images/source/icons/primitive-types/magic.png</key>
             <key type="filename">../images/source/icons/roles/magical.png</key>
             <key type="filename">../images/source/icons/roles/melee.png</key>
             <key type="filename">../images/source/icons/roles/ranged.png</key>
@@ -654,6 +657,9 @@
             <filename>../images/source/icons/beings/orc.png</filename>
             <filename>../images/source/icons/beings/salamander.png</filename>
             <filename>../images/source/icons/beings/undead.png</filename>
+            <filename>../images/source/icons/primitive-types/creature.png</filename>
+            <filename>../images/source/icons/primitive-types/equipment.png</filename>
+            <filename>../images/source/icons/primitive-types/magic.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>
