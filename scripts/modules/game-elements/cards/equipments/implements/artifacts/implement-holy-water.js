@@ -67,7 +67,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Este apetrecho é consumido.\n\n' +
+      'Este apetrecho é um consumível.\n\n' +
       'No combate seguinte a seu uso, alvo não pode ser diretamente mirado por entes astrais.';
   }
 

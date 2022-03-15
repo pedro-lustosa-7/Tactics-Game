@@ -163,19 +163,22 @@ defineProperties: {
     /// Usa magia
     magic.use = function () {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.activity == 'active' );
+        m.oAssert( this.channeler );
+      }
 
       // Encerra função caso magia já esteja sendo usada
       if( this.isInUse ) return false;
 
       // Sinaliza início da mudança de uso
-      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
+      for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
 
       // Identifica que magia está sendo usada
       this.isInUse = true;
 
       // Sinaliza fim da mudança de uso
-      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
+      for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
       // Retorna magia
       return this;
@@ -187,13 +190,15 @@ defineProperties: {
       if( !this.isInUse ) return false;
 
       // Sinaliza início da mudança de uso
-      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
+      for( let eventTarget of [ this, this.channeler ] )
+        if( eventTarget ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
       // Identifica que magia não está mais sendo usada
       this.isInUse = false;
 
       // Sinaliza fim da mudança de uso
-      for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
+      for( let eventTarget of [ this, this.channeler ] )
+        if( eventTarget ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
       // Retorna magia
       return this;

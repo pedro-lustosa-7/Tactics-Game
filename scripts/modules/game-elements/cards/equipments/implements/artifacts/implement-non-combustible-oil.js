@@ -67,7 +67,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Este apetrecho é consumido.\n\n' +
+      'Este apetrecho é um consumível.\n\n' +
       'No combate seguinte a seu uso, por ataque contra alvo apenas é aplicado a ele o primeiro marcador de incendiado.\n\n' +
       'Este apetrecho apenas é usável por alvos não vinculados a "Pele Cascosa", "Pele Ferrosa" ou "Pele Rochosa", e não surte mais efeito caso alvo se vincule a uma dessas magias.';
   }

@@ -951,21 +951,28 @@
             <div class="content-body">
               <p class="text-block">
                 Caso um agente afete um alvo de modo que essa relação persista pelo fluxo da partida, entre essas cartas existe uma relação de
-                <b>vinculamento</b>, em que o alvo é chamado de <b>vinculante</b>, e o agente, de <b>vinculado</b>.
+                <b>vinculamento</b>, em que o alvo é chamado de <b>vinculante</b>, e o agente, de <b>vinculado</b>. Por padrão, vinculamentos ocorrem quando:
               </p>
+              <ol class="attachments-case-list">
+                <li>
+                  <p class="text-block">
+                    Um equipamento é ativado. Nesses casos, o equipamento assume a condição de vinculado, e a carta que o ativou, de vinculante.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Uma magia cuja duração não seja imediata aplica seu efeito a uma carta. Nesses casos, a magia assume a condição de vinculada, e o alvo de
+                    seu efeito, de vinculante.
+                  </p>
+                </li>
+              </ol>
               <p class="text-block">
-                Para que, por exemplo, um ente use um equipamento durante uma partida, este equipamento precisa primeiro se vincular ao ente, sob uma relação de
-                agência e vinculamento em que o ente se torna, ao mesmo tempo, o alvo e o vinculante do equipamento. As ações e os efeitos deste equipamento, por sua
-                vez, podem ser aplicadas a um alvo distinto de seu vinculante.
-              </p>
-              <p>
-                Cada tipo de carta pode ser o vinculante de uma quantidade máxima pré-definida de vinculados, em que:
+                Existem limites para quantos vinculados cada carta pode ter, em que por padrão:
               </p>
               <ul class="max-attachments-by-attacher-list">
                 <li>
                   <p class="text-block">
-                    Um ente pode ser o vinculante de até 3 magias. Se o ente for um humanoide, ele também pode ser o vinculante de até 3 armas, 2 trajes e 2
-                    apetrechos.
+                    Um ente pode ser o vinculante de até 3 magias. Humanoides também podem ser o vinculante de até 3 armas, 2 trajes e 2 apetrechos.
                   </p>
                 </li>
                 <li>
@@ -984,6 +991,25 @@
                   </p>
                 </li>
               </ul>
+              <p class="text-block">
+                Com isso, um equipamento vinculável apenas pode ser ativado por cartas que não tenham alcançado seu limite de vinculados para sua equipagem.
+                Similarmente, o efeito de uma magia vinculável apenas pode mirar alvos que ainda não tenham alcançado o limite de magias vinculadas.
+              </p>
+              <p class="text-block">
+                Quando uma carta muda sua atividade, todos os equipamentos vinculados a ela também mudam sua atividade para que seja igual à da carta. No caso
+                de magias, elas conservam sua atividade, mas, à exceção de se a duração da magia for permanente e a nova atividade da carta vinculante for ativa
+                ou suspensa, deixam de estar vinculadas a essa carta.
+              </p>
+              <p class="text-block">
+                Alguns equipamentos vinculados a cartas existem apenas enquanto parte do conteúdo desta carta, ao invés de enquanto cartas distintas. Eles,
+                chamados de <b>equipamentos embutidos</b>, contribuem para o limite de vinculados de sua carta, e não são separados de seu vinculante quando
+                este muda de atividade, embora ainda possam ser removidos de si via efeitos. Em geral, quanto maior a experiência de um humanoide, melhores e
+                mais numerosos são seus equipamentos embutidos.
+              </p>
+              <p class="text-block">
+                Em adição, alguns apetrechos, quando explicitado por seu efeito, são <b>consumíveis</b>. Apetrechos consumíveis não se vinculam às cartas que os
+                ativam, e sua ativação imediatamente os afasta, mas seu efeito é aplicado à carta que o ativou, durante a duração apontada por esse efeito.
+              </p>
             </div>
           </section>
           <section id="attachment-relationship">

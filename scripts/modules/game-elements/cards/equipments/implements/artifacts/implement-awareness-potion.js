@@ -67,7 +67,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Este apetrecho é consumido.\n\n' +
+      'Este apetrecho é um consumível.\n\n' +
       'No combate seguinte a seu uso: caso ainda não o seja, o bloco de preparo de alvo se torna o 3; do contrário, sua iniciativa atual se torna 10.';
   }
 

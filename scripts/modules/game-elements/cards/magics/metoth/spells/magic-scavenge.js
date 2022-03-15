@@ -49,7 +49,7 @@ defineProperties: {
     typeset.availability = 2;
 
     /// Duração
-    typeset.duration = 'immediate';
+    typeset.duration = 'sustained';
 
     // Atribuição de propriedades de 'content.stats.current'
     let currentStats = content.stats.current;
@@ -63,13 +63,17 @@ defineProperties: {
     /// Custo de fluxo para canalização
     currentFlowCost.toChannel = 2;
 
+    /// Custo de fluxo para sustentação
+    currentFlowCost.toSustain = 2;
+
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
     /// Descrição
     effects.description =
-      'Alvo deve ser uma magia tua afastada.\n\n' +
-      'Finda alvo, e restaura 4 pontos do mana de Metoth de dono.';
+      'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
+      'Ao ser usada e a cada sustentação, restaura 4 pontos do mana de Metoth de dono.\n\n' +
+      'Esta magia é desusada tão logo o mana de Metoth atual de dono seja igual a seu mana base.';
   }
 
   // Ordem inicial das variações desta carta na grade
