@@ -156,7 +156,7 @@
             <div class="content-body">
               <p class="text-block">
                 O espaço físico do jogo é dividido em 3 <b>ambientes</b>: o campo; o rol ímpar; o rol par. Cada um desses ambientes contém <b>casas</b>, que são
-                delimitações em que as cartas dos jogadores são por padrão colocadas.
+                delimitações em que as cartas dos jogadores são colocadas – por padrão, 1 por casa.
               </p>
               <section id="the-field">
                 <header class="content-header">
@@ -245,13 +245,132 @@
                 <b>corpo</b> – para a coluna 2, <b>corpo esquerdo</b>; para a 3, <b>corpo direito</b>.
               </p>
               <p class="text-block">
-                Uma <b>zona de engajamento</b> consiste em uma casa na divisória do campo, que é criada entre colunas das grades do campo para que se inicie
-                um confronto próximo entre cartas dos jogadores. Diferentemente das demais casas, uma zona de engajamento pode ser ocupada por cartas de ambos
-                os jogadores, e sem restrições quantitativas. Pode existir ao mesmo tempo 1 zona de engajamento por coluna de uma grade do campo, e a nomeação
-                de uma consiste da letra E seguida do número das colunas entre as quais está.
+                Uma <b>zona de engajamento</b> consiste em uma casa na divisória, que é criada entre colunas das grades do campo para que se inicie um confronto
+                próximo entre cartas dos jogadores. Diferentemente das demais casas, uma zona de engajamento pode ser ocupada por cartas de ambos os jogadores,
+                e sem restrições quantitativas. Uma zona de engajamento apenas existe enquanto ao menos 1 carta a ocupar, e, ao mesmo tempo, pode haver 1 zona
+                de engajamento por zona vertical do campo.
+              </p>
+              <p class="text-block">
+                As <b>zonas de controle</b>, discriminadas em par e ímpar, apontam quais casas são controladas pelo jogador de sua paridade. A zona de controle
+                de um jogador é igual às casas de sua grade mais as zonas de engajamento em que ele tenha mais cartas do que o oponente. Caso os jogadores
+                tenham uma quantidade igual de cartas em uma zona de engajamento, nenhum no momento a controla; ao invés de em uma zona de controle, diz-se que
+                o controle dessa zona de engajamento está, pois, <b>disputado</b>.
               </p>
             </div>
           </section>
+          <section id="card-slot-names">
+            <header class="content-header">
+              <h5 class="title">
+                Nomeação de casas
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                A nomeação completa de uma casa em um ambiente consiste, nesta ordem, de uma letra identificadora de seu ambiente – <b>F</b> para o campo,
+                <b>T</b> para a banca e <b>R</b> para a reserva –, de um número identificador do jogador que a controla – <b>1</b> para o ímpar, <b>2</b> para o
+                par –, de um hífen, da letra de sua fileira e do número de sua coluna. Como exemplo, o nome <q>T2-D3</q> aponta para a casa na fileira D e
+                coluna 3 da banca par. Porém, quando o ambiente em que uma casa está é implicitável, é comum que ela seja referida apenas por a parte de seu
+                nome após o hífen; para o mesmo exemplo, essa abreviação equivale, pois, a <q>D3</q>.
+              </p>
+              <p class="text-block">
+                Para casas em grades do campo, também é possível usar uma nomeação alternativa, em que uma casa é especificada por, nesta ordem, sua zona
+                vertical, sua zona horizontal e a paridade de sua grade. Como exemplo, a expressão <q>corpo esquerdo da retaguarda ímpar</q> equivale à casa
+                <q>F1-B2</q>, ou seja, a casa na fileira B e coluna 2 da grade ímpar do campo.
+              </p>
+              <p class="text-block">
+                Por fim, a nomeação de uma zona de engajamento consiste da letra Z seguida do número das colunas entre as quais está. Como exemplo, <q>Z3</q>
+                aponta uma zona de engajamento no corpo direito do campo.
+              </p>
+            </div>
+          </section>
+        </div>
+      </section>
+      <section id="game-flow">
+        <header class="content-header">
+          <h4 class="title">
+            Fluxo
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Toda partida de <cite class="game-name">Tactics</cite> transcorre segundo um fluxo pré-definido, expresso através de várias <b>unidades de
+            fluxo</b>, como <q>turno</q>, <q>etapa</q>, etc. Essas unidades de fluxo, por sua vez, se organizam em uma cadeia hierárquica de instâncias suas –
+            como <q>turno do arranjo</q> e <q>turno da batalha</q>, <q>etapa do arranjo</q> e <q>etapa da mobilização</q>, etc. –, chamadas de <b>estágios</b>.
+          </p>
+          <p class="text-block">
+            Neste manual, o fluxo completo de uma partida é detalhado no capítulo <a href="#match-flow">Fluxo de uma partida</a>. Por ora, as informações mais
+            fundamentais que precisas saber sobre esse fluxo são:
+          </p>
+          <ol class="flow-main-info-list">
+            <li>
+              <p class="text-block">
+                O estágio principal de uma partida é a <b>etapa da batalha</b>. Lá, ocorre a competição dos jogadores pela vitória, enquanto alegorizada como
+                uma batalha entre seus exércitos – isso é, cartas do baralho principal.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                A etapa da batalha progride através de <b>turnos da batalha</b>. Em cada turno da batalha, há um <b>período do combate</b>, que é o estágio em
+                que o confronto entre os jogadores ocorre.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                Em cada período do combate, há 30 <b>segmentos</b>, agrupados em 3 <b>blocos</b> de 10 segmentos. Cada carta do jogo que desenvolve partidas tem
+                um <b>segmento de preparo</b> específico, que é o segmento a partir do qual ela pode interagir com a partida durante seu período do combate
+                atual.
+              </p>
+            </li>
+          </ol>
+          <p class="text-block">
+            Por fim, quando é possível implicitar a unidade de fluxo de um estágio, é comum que ela seja parcial ou completamente omitida de seu nome, de modo
+            que um estágio como <q>período do combate</q> seja simplesmente chamado de <q>combate</q>.
+          </p>
+        </div>
+      </section>
+      <section id="fate-points">
+        <header class="content-header">
+          <h4 class="title">
+            Pontos de destino
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Um dos pilares da jogabilidade de <cite class="game-name">Tactics</cite> é o de que nenhum ato de jogadores durante uma partida dependa de fatores
+            aleatórios – ou seja, de certo grau de sorte – para serem bem-sucedidos ou não. Todavia, este jogo <em>simula</em> o papel da sorte no desfecho de
+            alguns atos através de recursos limitados concedidos a cada jogador, chamados de <b>pontos de destino</b>. Cada jogador pode ter até 9 pontos de
+            destino ao mesmo tempo.
+          </p>
+          <p class="text-block">
+            Um jogador pode gastar 1 ponto de destino seu em mecânicas e atos que explicitem isso, e, em troca, ele é beneficiado de uma forma também descrita
+            pela mecânica ou ato em questão. Se essa mecânica ou ato qualificar o ponto de destino a ser gasto como <b>incontestável</b>, o oponente não pode
+            impedir que esse jogador seja beneficiado por seu uso. Por outro lado, tão logo esse jogador gaste um ponto de destino que seja qualificado como
+            <b>contestável</b>, se o oponente tiver 1 ou mais pontos de destino uma <b>parada de destino</b> é lançada. Essa parada de destino é resolvida pelo
+            oponente, que tem apenas 2 opções:
+          </p>
+          <ol class="fate-break-options-list">
+            <li>
+              <p class="text-block">
+                Não contestar o ponto de destino gasto pelo outro jogador. Nesse caso, a parada de destino é resolvida em favor desse outro jogador, que é
+                beneficiado pelo uso de seu ponto de destino.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                Também gastar 1 ponto de destino seu para, com isso, contestar o ponto de destino gasto pelo outro jogador. Nesse caso, a parada de destino é
+                resolvida em favor do contestante, que impede que o outro jogador seja beneficiado pelo uso de seu ponto de destino.
+              </p>
+            </li>
+          </ol>
+          <p class="text-block">
+            Adicionalmente, todo ponto de destino é discriminado em intransitivo e transitivo. Um ponto de destino <b>intransitivo</b> expira ao fim do turno em
+            que foi ganho, pelo que seu jogador o perde caso não o use até lá. Um ponto de destino <b>transitivo</b> por padrão nunca expira, pelo que seu
+            jogador pode o usar em qualquer ponto da partida. Pontos de destino intransitivos são sempre gastos antes de transitivos.
+          </p>
+          <p class="text-block">
+            Ao início de cada turno da batalha, cada jogador ganha 2 pontos de destino intransitivos. Outros pontos de destino podem ser ganhos através de
+            mecânicas de algumas cartas.
+          </p>
         </div>
       </section>
     </div>
@@ -271,21 +390,20 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Do início ao fim de uma partida, cada jogador sempre pode visualizar todas as suas cartas, assim como as do oponente. Porém, apenas uma parcela
-            dessas cartas costuma interagir com a partida ao mesmo tempo. A <b>atividade</b> é a propriedade de uma carta que indica seu estado atual de
-            interação com uma partida, que varia entre alheio, inativo e ativo.
+            Apenas uma parcela das cartas de jogadores interage com sua partida ao mesmo tempo. A <b>atividade</b> é, pois, a propriedade de uma carta que
+            indica seu estado atual de interação com uma partida, que varia entre alheio, inativo e ativo.
           </p>
           <p class="text-block">
-            Cartas <b>alheias</b> são todas que estão fora de baralhos que interagem com a partida, como, por exemplo, as que não estão em nenhum dos baralhos
-            de seus jogadores. Já as cartas em um baralho que interage com a partida estão <b>inativas</b> quando no momento não estão interagindo com a
-            partida, e <b>ativas</b> quando no momento estão interagindo.
+            Cartas <b>alheias</b> são todas que estão fora dos baralhos principais de uma partida; elas, desse modo, não podem interagir com essa partida. Já as
+            cartas em um dos baralhos principais de uma partida estão <b>inativas</b> quando no momento não estão interagindo com ela, e <b>ativas</b> quando
+            no momento estão interagindo.
           </p>
           <p class="text-block">
             Cartas inativas estão em 1 de 3 subatividades. Quando uma carta inativa pode por padrão se tornar ativa, sua subatividade é a <b>suspensa</b>;
-            nesses casos, seu jogador, em geral, consegue ativar a carta com facilidade, e, inclusive, pode, na maioria dos casos, suspendê-la novamente, sendo
-            isso conveniente. Quando, porém, uma carta é <b>removida</b> da partida – geralmente, por força de um ato do oponente –, ela é inativada e por
-            padrão não pode mais se tornar ativa; nesses casos, ao invés de suspensa, sua subatividade é: <b>afastada</b>, se for possível a algumas cartas do
-            jogo ainda assim interagirem com ela; <b>findada</b>, do contrário.
+            nesses casos, seu jogador em geral consegue a ativar com facilidade, e, inclusive, pode, na maioria dos casos, suspendê-la novamente, sendo isso
+            conveniente. Quando, porém, uma carta é <b>removida</b> da partida – geralmente, por força de um ato do oponente –, ela é inativada e por padrão
+            não pode mais se tornar ativa; nesses casos, ao invés de suspensa, sua subatividade é: <b>afastada</b>, se for possível a algumas cartas do jogo
+            ainda assim interagirem com ela; <b>findada</b>, do contrário.
           </p>
         </div>
       </section>
@@ -1226,6 +1344,16 @@
         Esse limite varia entre cartas, sendo igual ao valor de seu tipo de <b>disponibilidade</b>. Como exemplo, uma carta cuja disponibilidade seja 3
         pode estar em um conjunto de baralhos até 3 vezes, em qualquer combinação de ocorrência em seu baralho principal e seu baralho coadjuvante.
       </p>
+    </div>
+  </section>
+  <section id="match-flow">
+    <header class="content-header">
+      <h3 class="title">
+        Fluxo de uma partida
+      </h3>
+    </header>
+    <div class="content-body">
+
     </div>
   </section>
   <section id="actions-appendix">
