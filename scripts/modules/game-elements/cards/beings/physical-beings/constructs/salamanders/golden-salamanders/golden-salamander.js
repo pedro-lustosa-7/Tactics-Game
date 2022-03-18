@@ -61,7 +61,7 @@ defineProperties: {
     /// Ataques
     currentNaturalManeuvers.attacks.push( {
       name: 'burn',
-      modifier: 0,
+      staticModifier: 0,
       damage: {
         fire: 6
       },

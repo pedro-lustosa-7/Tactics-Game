@@ -70,7 +70,7 @@ defineProperties: {
       // Ataques
       attacks: [ {
         name: 'cut',
-        modifier: 2,
+        staticModifier: 2,
         damage: {
           slash: 3
         },
@@ -81,11 +81,11 @@ defineProperties: {
       // Defesas
       defenses: [ {
         name: 'block',
-        modifier: 2,
+        staticModifier: 2,
         recovery: 0
       }, {
         name: 'repel',
-        modifier: 1,
+        staticModifier: 1,
         recovery: 0
       } ]
     }

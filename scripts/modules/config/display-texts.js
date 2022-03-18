@@ -130,6 +130,8 @@ defineProperties: {
         return config.plural ? 'Resistências' : 'Resistência';
       case 'modifier':
         return config.plural ? 'Modificadores' : 'Modificador';
+      case 'staticModifier':
+        return config.plural ? 'Modificadores Estáticos' : 'Modificador Estático';
       case 'penetration':
         return config.plural ? 'Penetrações' : 'Penetração';
       case 'recovery':
@@ -141,9 +143,9 @@ defineProperties: {
       case 'conductivity':
         return config.plural ? 'Condutividades' : 'Condutividade';
       case 'flowCost':
-        return config.plural ? 'Custos de fluxo' : 'Custo de fluxo';
+        return config.plural ? 'Custos de Fluxo' : 'Custo de Fluxo';
       case 'manaCost':
-        return config.plural ? 'Custos de mana' : 'Custo de mana';
+        return config.plural ? 'Custos de Mana' : 'Custo de Mana';
       case 'potency':
         return config.plural ? 'Potências' : 'Potência';
       default:

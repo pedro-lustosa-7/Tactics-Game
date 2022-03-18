@@ -70,7 +70,7 @@ defineProperties: {
       // Ataques
       attacks: [ {
         name: 'thrust',
-        modifier: -1,
+        staticModifier: -1,
         damage: {
           pierce: 5
         },
@@ -81,11 +81,11 @@ defineProperties: {
       // Defesas
       defenses: [ {
         name: 'block',
-        modifier: -1,
+        staticModifier: -1,
         recovery: 0
       }, {
         name: 'repel',
-        modifier: -1,
+        staticModifier: -1,
         recovery: 0
       } ]
     }

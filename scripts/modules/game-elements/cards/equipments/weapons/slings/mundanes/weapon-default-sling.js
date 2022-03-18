@@ -70,7 +70,7 @@ defineProperties: {
       // Ataques
       attacks: [ {
         name: 'shoot',
-        modifier: 0,
+        staticModifier: 0,
         damage: {
           blunt: 2
         },

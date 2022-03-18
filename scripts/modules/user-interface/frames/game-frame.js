@@ -2049,7 +2049,7 @@ defineProperties: {
             hoverText += m.displayTexts.getManeuver( target.name ) + ':';
 
             // Adiciona modificador ao texto suspenso, se existente
-            if( target.modifier ) hoverText += `\n  Modificador: ${ target.modifier }`;
+            if( target.staticModifier ) hoverText += `\n  Modificador estático: ${ target.staticModifier }`;
 
             // Adiciona danos ao texto suspenso
             for( let damageType in target.damage ) hoverText += `\n  Dano de ${ m.displayTexts.getDamage( damageType ) }: ${ target.damage[ damageType ] }`;

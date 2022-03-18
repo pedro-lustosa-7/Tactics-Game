@@ -124,7 +124,7 @@ defineProperties: {
     /// Ataques
     currentNaturalManeuvers.attacks.push( {
       name: 'unarmed',
-      modifier: 0,
+      staticModifier: 0,
       damage: {
         blunt: 1
       },
@@ -135,7 +135,7 @@ defineProperties: {
     /// Defesas
     currentNaturalManeuvers.defenses.push( {
       name: 'dodge',
-      modifier: 0,
+      staticModifier: 0,
       recovery: 3
     } );
   }

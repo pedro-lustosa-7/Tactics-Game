@@ -67,7 +67,7 @@ defineProperties: {
       // Ataques
       attacks: [ {
         name: 'thrust',
-        modifier: 0,
+        staticModifier: 0,
         damage: {
           pierce: 4
         },
@@ -76,7 +76,7 @@ defineProperties: {
         range: 'M4'
       }, {
         name: 'bash',
-        modifier: 1,
+        staticModifier: 1,
         damage: {
           blunt: 2
         },
@@ -85,7 +85,7 @@ defineProperties: {
         range: 'M4'
       }, {
         name: 'throw',
-        modifier: -1,
+        staticModifier: -1,
         damage: {
           pierce: 4
         },
@@ -96,11 +96,11 @@ defineProperties: {
       // Defesas
       defenses: [ {
         name: 'block',
-        modifier: 1,
+        staticModifier: 1,
         recovery: 0
       }, {
         name: 'repel',
-        modifier: 0,
+        staticModifier: 0,
         recovery: 0
       } ]
     }

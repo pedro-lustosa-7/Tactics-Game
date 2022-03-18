@@ -16,10 +16,10 @@ export const Weapon = function ( config = {} ) {
     m.oAssert( [ 'melee', 'ranged' ].includes( typeset.role.type ) );
     m.oAssert( typeset.size != 'large' || ![ 'sword', 'bow', 'crossbow' ].includes( typeset.role.name ) );
     m.oAssert( stats.effectivity.current.attacks.every(
-      attack => [ 'name', 'modifier', 'damage', 'penetration', 'recovery', 'range' ].every( value => value in attack )
+      attack => [ 'name', 'staticModifier', 'damage', 'penetration', 'recovery', 'range' ].every( value => value in attack )
     ) );
     m.oAssert( stats.effectivity.current.defenses.every(
-      defense => [ 'name', 'modifier', 'recovery' ].every( value => value in defense )
+      defense => [ 'name', 'staticModifier', 'recovery' ].every( value => value in defense )
     ) );
   }
 

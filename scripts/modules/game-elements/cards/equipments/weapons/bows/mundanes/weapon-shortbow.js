@@ -70,7 +70,7 @@ defineProperties: {
       // Ataques
       attacks: [ {
         name: 'shoot',
-        modifier: 0,
+        staticModifier: 0,
         damage: {
           pierce: 1
         },
@@ -79,7 +79,7 @@ defineProperties: {
         range: 'R0'
       }, {
         name: 'bash',
-        modifier: 0,
+        staticModifier: 0,
         damage: {
           blunt: 1
         },
@@ -90,11 +90,11 @@ defineProperties: {
       // Defesas
       defenses: [ {
         name: 'block',
-        modifier: -1,
+        staticModifier: -1,
         recovery: 0
       }, {
         name: 'repel',
-        modifier: -1,
+        staticModifier: -1,
         recovery: 0
       } ]
     }

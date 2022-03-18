@@ -85,7 +85,7 @@ defineProperties: {
     /// Ataques
     currentNaturalManeuvers.attacks.push( {
       name: 'scratch',
-      modifier: 0,
+      staticModifier: 0,
       damage: {
         slash: 6
       },
@@ -95,7 +95,7 @@ defineProperties: {
 
     currentNaturalManeuvers.attacks.push( {
       name: 'bite',
-      modifier: 0,
+      staticModifier: 0,
       damage: {
         pierce: 8
       },
@@ -106,7 +106,7 @@ defineProperties: {
     /// Defesas
     currentNaturalManeuvers.defenses.push( {
       name: 'dodge',
-      modifier: 0,
+      staticModifier: 0,
       recovery: 3
     } );
   }

@@ -390,20 +390,20 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Apenas uma parcela das cartas de jogadores interage com sua partida ao mesmo tempo. A <b>atividade</b> é, pois, a propriedade de uma carta que
-            indica seu estado atual de interação com uma partida, que varia entre alheio, inativo e ativo.
+            Apenas uma parcela das cartas em uma partida interage com ela ao mesmo tempo. A <b>atividade</b> é, pois, a propriedade de uma carta que indica seu
+            estado atual de interação com uma partida, que varia entre alheio, inativo e ativo.
           </p>
           <p class="text-block">
-            Cartas <b>alheias</b> são todas que estão fora dos baralhos principais de uma partida; elas, desse modo, não podem interagir com essa partida. Já as
-            cartas em um dos baralhos principais de uma partida estão <b>inativas</b> quando no momento não estão interagindo com ela, e <b>ativas</b> quando
-            no momento estão interagindo.
+            Cartas <b>alheias</b> são todas que estão fora dos baralhos principais de uma partida; desse modo, elas por padrão não podem interagir com essa
+            partida. Já as cartas nos baralhos principais de uma partida estão <b>inativas</b> quando no momento não estão interagindo com ela, e <b>ativas</b>
+            quando no momento estão interagindo.
           </p>
           <p class="text-block">
             Cartas inativas estão em 1 de 3 subatividades. Quando uma carta inativa pode por padrão se tornar ativa, sua subatividade é a <b>suspensa</b>;
             nesses casos, seu jogador em geral consegue a ativar com facilidade, e, inclusive, pode, na maioria dos casos, suspendê-la novamente, sendo isso
             conveniente. Quando, porém, uma carta é <b>removida</b> da partida – geralmente, por força de um ato do oponente –, ela é inativada e por padrão
-            não pode mais se tornar ativa; nesses casos, ao invés de suspensa, sua subatividade é: <b>afastada</b>, se for possível a algumas cartas do jogo
-            ainda assim interagirem com ela; <b>findada</b>, do contrário.
+            não pode mais se tornar ativa; nesses casos, ao invés de suspensa, sua subatividade é: <b>afastada</b>, se for possível a mecânicas de algumas
+            cartas do jogo ainda assim interagirem com ela; <b>findada</b>, do contrário.
           </p>
         </div>
       </section>
@@ -463,26 +463,27 @@
               <ul class="primitive-types-list">
                 <li>
                   <p class="text-block">
-                    <b>Entes</b> são as cartas que desenvolvem uma partida, através da realização de <b>ações</b>. Por padrão, eles são ativados diretamente por
-                    seus jogadores.
+                    <b>Entes</b> são as cartas que desenvolvem uma partida, através do cometimento de <b>ações</b>. Quando ativados, eles ocupam uma casa do
+                    campo, por padrão à escolha de seu jogador.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    <b>Equipamentos</b> precisam de entes para serem ativados. Por padrão, um equipamento aprimora as estatísticas do ente que o ativou, [e/ou]
+                    <b>Equipamentos</b> precisam de entes para serem ativados. Normalmente, um equipamento aprimora as estatísticas do ente que o ativou, [e/ou]
                     lhe confere efeitos ou ações.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
                     <b>Magias</b> apenas podem ser ativadas por entes com estatísticas especiais, chamados de <b>canalizadores</b>. Por padrão, elas gastam
-                    pontos de <b>mana</b> de seu canalizador para provocar efeitos diversos.
+                    pontos de <b>mana</b> de seu canalizador para provocar seus efeitos.
                   </p>
                 </li>
               </ul>
               <p class="text-block">
-                Em adição, todo baralho que interage com partidas contém 1 <b>comandante</b>, que é um tipo especial de ente. Os comandantes são as cartas mais
-                importantes do jogo, pois em suas partidas vence quem remove o comandante do oponente.
+                Em adição, todo baralho principal contém 1 <b>comandante</b>, que é um tipo especial de ente. Em batalhas, o comandante de cada jogador por
+                padrão precisa estar sempre ativo, e a remoção de um dos comandantes é, na maior parte dos casos, o único modo de se encerrar uma partida
+                de <cite class="game-name">Tactics</cite>, em que o vencedor é o jogador cujo comandante não foi removido.
               </p>
               <p class="text-block">
                 Por fim, qualquer ente que não seja um comandante é também chamado de <b>criatura</b>, e cartas de equipamento e de magia são também chamadas de
@@ -498,36 +499,44 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Dentre as ações que entes podem realizar, as que envolvem o combate não mágico agrupam subações chamadas de <b>manobras</b>. Elas são
+                Dentre as ações que entes podem cometer, as que envolvem o combate não mágico agrupam subações chamadas de <b>manobras</b>. Elas são
                 discriminadas em <b>manobras ofensivas</b>, também chamadas de <b>ataques</b>, e <b>manobras defensivas</b>, também chamadas de <b>defesas</b>.
               </p>
               <p class="text-block">
-                No jogo, existem várias manobras ofensivas e defensivas, diferenciadas, em particular, por seu nome – como em <q>Bater</q>, <q>Cortar</q>
-                e <q>Bloquear</q> – e por suas estatísticas. Todavia, cada ente apenas tem acesso a uma parcela do total de manobras, definida por fatores como
-                seus dados e equipamentos.
+                No jogo, existem várias manobras ofensivas e defensivas, com nome – como <q>Bater</q>, <q>Cortar</q> e <q>Bloquear</q> – e estatísticas
+                próprias. Todavia, cada ente apenas tem acesso a uma parcela do total de manobras, definida por fatores como os dados e equipamentos do ente.
               </p>
               <p class="text-block">
                 As manobras ofensivas consistem em um ente atacante desferindo um ataque contra um ente defensor, normalmente com o propósito de o remover da
                 partida. As manobras defensivas, por sua vez, são ações feitas apenas em resposta a esses ataques, e por o seu defensor. Cada defesa, porém,
-                apenas é válida para uma parcela pequena de ataques, pelo que um ente defensor apenas pode se defender de ataques para os que tenha 1 ou mais
-                defesas válidas. Neste manual, o <a href="#maneuvers-appendix">apêndice de manobras</a> lista todas as manobras existentes no jogo, assim como
-                que defesas são válidas para que ataques.
+                apenas é válida para uma parcela de ataques, pelo que um ente apenas pode se defender de ataques para os que tenha 1 ou mais defesas válidas.
+                Neste manual, o <a href="#maneuvers-appendix">apêndice de manobras</a> lista todas as manobras do jogo, assim como que defesas são válidas para
+                que ataques.
               </p>
               <p class="text-block">
-                A perícia com que uma manobra é feita é representada por pontos. Ao início de combates, cada manobra que um ente pode acionar tem de 1 a 10
+                A perícia com que uma manobra é feita é representada por pontos. Ao início de cada combate, cada manobra que um ente pode acionar tem de 1 a 10
                 pontos – essa quantidade inicial varia em função de estatísticas de seu ente. Quando um ente aciona uma manobra, seu jogador <b>atribui</b> a
-                ela uma quantidade de seus pontos a sua escolha, que, ao fim da manobra, são por padrão <b>perdidos</b> – i.e., não podem mais ser atribuídos a
-                outras manobras durante o resto do combate em que se estiver. Como exemplo, um ente que tenha 7 pontos iniciais disponíveis para uma defesa
-                <q>Repelir</q> e, em resposta a um ataque, atribua a essa manobra 4 pontos terá, ao fim de seu cometimento, apenas 3 pontos disponíveis para
-                usar em outras manobras.
+                ela uma quantidade de seus pontos a sua escolha, que, ao fim da manobra, são por padrão perdidos durante o resto do combate em que se estiver –
+                isso é, não podem mais ser atribuídos a outras manobras durante esse período. Ao início de um novo turno da batalha, todos esses pontos perdidos
+                são restaurados, de modo que os pontos de cada manobra voltam a seu valor inicial.
+              </p>
+              <p class="text-block">
+                Como exemplo, um ente que tenha 7 pontos iniciais disponíveis para uma defesa <q>Repelir</q> e, em resposta a um ataque, atribua a essa manobra
+                4 pontos terá, ao fim de seu cometimento e até o próximo turno da batalha, apenas 3 pontos disponíveis para usar em outras manobras.
               </p>
               <p class="text-block">
                 Os pontos de ataques e de defesas podem ser complementados por pontos de 1 ou mais <b>modificadores</b> de, respectivamente, ataque e defesa,
                 oriundos de diversas mecânicas e cartas. Alguns desses modificadores, chamados de <b>estáticos</b>, são sempre aplicados, ao passo que os
-                demais, chamados de <b>dinâmicos</b>, são aplicados ao juízo de seu jogador. É possível que os pontos de um modificador estático sejam
-                negativos. Com isso, modificadores com pontos positivos são também chamados de <b>bônus</b>, e os com pontos negativos são também chamados de
-                <b>penalidades</b>. A quantidade de pontos de cada modificador varia de -5 a 5, e o total de pontos de modificadores a complementarem um ataque
-                ou defesa varia de -10 a 10.
+                demais, chamados de <b>dinâmicos</b>, são aplicados ao juízo de seu jogador. Os pontos de um modificador estático são sempre preservados, sendo,
+                com isso, integralmente reutilizados em outras manobras com esse modificador; os pontos de um modificador dinâmico, por sua vez, são, como o
+                padrão para pontos de manobras, sempre perdidos durante o resto do combate em que se estiver.
+              </p>
+              <p class="text-block">
+                É possível que os pontos de um modificador estático sejam negativos. Com isso, modificadores com pontos positivos são também chamados de
+                <b>bônus</b>, e os com pontos negativos são também chamados de <b>penalidades</b>. A quantidade de pontos de cada modificador varia de -5 a 5,
+                e o total de pontos de modificadores a complementarem um ataque ou defesa é de -10 e 10. Assim, se a soma de todos os pontos de modificadores de
+                uma manobra ultrapassar essa delimitação, o resultado dessa soma é convertido para -10 se menor do que este valor ou para 10 se maior do que
+                este valor.
               </p>
               <p class="text-block">
                 A interação entre um ataque e uma defesa é resolvida em uma <b>parada de combate</b>, que procede de acordo com as etapas abaixo:
@@ -568,29 +577,39 @@
                 <li>
                   <p class="text-block">
                     O total de modificadores de defesa é subtraído do total de modificadores de ataque – o resultado dessa operação é chamado de <b>modificador
-                    do combate</b>, que é, pois, o modificador final da parada. O valor do modificador do combate pode ser negativo.
+                    do combate</b>, que é, pois, o modificador final da parada. O valor desse modificador pode ser negativo.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
                     O modificador do combate é subtraído dos pontos de defesa. O resultado dessa operação é convertido para 0 ou 10 caso seja, respectivamente,
-                    menor ou maior que esses valores.
+                    menor ou maior do que esses valores.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
                     O novo valor dos pontos de defesa é subtraído dos pontos de ataque. O resultado dessa operação também é convertido para 0 ou 10 caso seja,
-                    respectivamente, menor ou maior que esses valores, e equivale aos pontos <b>efetivos</b> do ataque da parada.
+                    respectivamente, menor ou maior do que esses valores, e equivale aos pontos <b>efetivos</b> do ataque da parada.
                   </p>
                 </li>
               </ol>
               <p class="text-block">
                 Ao fim de uma parada de combate, os pontos de ataque efetivos são infligidos ao defensor. Se, porém, eles forem 0, isso implica que o defensor
-                conseguiu evitar o ataque por completo.
+                conseguiu evitar o ataque por completo. No parágrafo abaixo, a dinâmica de uma parada de combate é exemplificada:
               </p>
               <p class="text-block">
-                Nos casos em que o defensor não tenha nenhuma defesa válida para a manobra ofensiva desferida, uma parada de combate ainda é lançada, mas é
-                encerrada tão logo o jogador do atacante atribua os pontos para o ataque, pelo que seus pontos efetivos são iguais aos pontos atribuídos.
+                Um ente de um jogador aciona o ataque <q>Cortar</q> contra um ente do oponente, o que lança uma parada de combate. Nesta parada, o jogador do
+                atacante atribui 7 pontos ao ataque e, então, o jogador do defensor atribui 5 pontos à defesa <q>Bloquear</q>. A manobra do atacante possui um
+                bônus estático de 1 ponto, e o jogador do atacante acrescenta a esse ponto 3 pontos de um modificador dinâmico, de modo que o modificador de
+                ataque final dessa parada seja 4. O defensor não tem nenhum modificador estático para sua manobra, mas seu jogador inclui 5 pontos de um
+                modificador dinâmico, que equivalem, pois, ao modificador de defesa dessa parada. O modificador de defesa é, então, subtraído do modificador de
+                ataque, de modo que o modificador do combate dessa parada seja -1. Esse modificador é, então, subtraído dos pontos de defesa da parada, o que os
+                aumenta para 6. Por fim, os pontos ajustados de defesa são subtraídos dos pontos de ataque, e, assim, a parada é encerrada com o ente atacante
+                desferindo apenas 1 ponto de ataque contra o ente defensor.
+              </p>
+              <p class="text-block">
+                Nos casos em que o defensor não tenha nenhuma defesa válida para a manobra ofensiva desferida, uma parada de combate ainda é lançada, mas seus
+                pontos de defesa e modificador de defesa são sempre 0, pelo que apenas eventuais penalidades de ataque afetam os pontos de ataque atribuídos.
               </p>
               <p class="text-block">
                 Ao invés de por ações de entes, alguns ataques são provocados por efeitos de cartas – em especial, de magias. Nesses casos, eles não são
@@ -603,6 +622,25 @@
               </p>
             </div>
           </section>
+          <section id="opportunity-attacks">
+            <header class="content-header">
+              <h5 class="title">
+                Ataques de oportunidade
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                Durante um combate, cada ente pode cometer uma quantidade limitada de ações, e de modo que, por padrão, apenas 1 ataque pode ser desferido por
+                ente. Contudo, algumas ações provocam um <b>ataque de oportunidade</b> contra seu acionante. Esses são ataques extras, que, pois, não afetam a
+                quantidade de ações que um ente pode cometer em um combate e podem ser desferidos por qualquer ente válido do jogador que não os provocou. Por
+                sua vez, os entes válidos para desferir um ataque de oportunidade variam segundo a ação ou mecânica que o provocou, e são por ela especificados.
+              </p>
+              <p class="text-block">
+                Não há limites para a quantidade de ataques de oportunidade que um ente pode desferir por combate, mas, para que um seja desferido, é preciso
+                que seu ente ainda tenha 1 ou mais pontos de ataque para atribuir.
+              </p>
+            </div>
+          </section>
           <section id="maneuvers-recovery">
             <header class="content-header">
               <h5 class="title">
@@ -611,16 +649,14 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                A <b>recuperação</b> é uma estatística que indica a capacidade de sua manobra <b>preservar</b> pontos lhe atribuídos, para que possam ser
-                atribuídos novamente em um mesmo combate. Seu valor, que varia de 0 a 6 pontos, equivale aos pontos atribuídos a uma manobra que ao seu fim são
-                preservados.
+                A <b>recuperação</b> é uma estatística que indica a capacidade de sua manobra preservar pontos lhe atribuídos, para que possam ser atribuídos
+                novamente em um mesmo combate. Seu valor varia de 0 a 6, e equivale ao máximo de pontos atribuídos a sua manobra que ao seu fim são preservados.
+                Como exemplo, quando 4 pontos são atribuídos a um ataque cuja recuperação atual seja 3, ao seu fim 1 ponto atribuído a ele é perdido e os outros
+                3 pontos são preservados.
               </p>
               <p class="text-block">
-                Como exemplo, quando 4 pontos são atribuídos a um ataque cuja recuperação seja 3, ao seu fim 1 ponto atribuído a ele é perdido e os outros 3
-                pontos são preservados.
-              </p>
-              <p class="text-block">
-                Quando uma manobra é encerrada, o valor de sua recuperação diminui em 2 pontos, até que chegue a 0.
+                Cada vez que uma manobra é encerrada, o valor de sua recuperação diminui em 2 pontos, sendo convertido para 0 quando menor do que este valor. Ao
+                início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
               </p>
             </div>
           </section>
@@ -1043,7 +1079,7 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    A <b>iniciativa</b>, que define os momentos no fluxo de uma partida a partir dos que seu ente pode realizar ações. Os pontos de iniciativa
+                    A <b>iniciativa</b>, que define os momentos no fluxo de uma partida a partir dos que seu ente pode cometer ações. Os pontos de iniciativa
                     variam de 1 a 10.
                   </p>
                 </li>
@@ -1218,7 +1254,7 @@
             <div class="content-body">
               <p class="text-block">
                 Uma relação de <b>agência</b> ocorre sempre que uma carta afeta, de qualquer forma, outra, como quando uma ativa outra, ou o efeito de uma afeta
-                outra, ou uma realiza ações contra outra, e afins. Nessa relação, chama-se de <b>agente</b> a carta que afeta, e de <b>alvo</b> a carta que é
+                outra, ou uma comete ações contra outra, e afins. Nessa relação, chama-se de <b>agente</b> a carta que afeta, e de <b>alvo</b> a carta que é
                 afetada.
               </p>
               <p class="text-block">

@@ -89,7 +89,7 @@ defineProperties: {
     /// Ataques
     currentNaturalManeuvers.attacks.push( {
       name: 'swarm',
-      modifier: 0,
+      staticModifier: 0,
       damage: {
         pierce: 1
       },

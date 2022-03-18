@@ -97,7 +97,7 @@ defineProperties: {
     /// Ataques
     currentNaturalManeuvers.attacks.push( {
       name: 'bash',
-      modifier: 0,
+      staticModifier: 0,
       damage: {
         blunt: 10
       },
@@ -108,7 +108,7 @@ defineProperties: {
     /// Defesas
     currentNaturalManeuvers.defenses.push( {
       name: 'dodge',
-      modifier: 0,
+      staticModifier: 0,
       recovery: 3
     } );
 

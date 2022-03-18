@@ -75,7 +75,7 @@ defineProperties: {
       // Ataques
       attacks: [ {
         name: 'bash',
-        modifier: 0,
+        staticModifier: 0,
         damage: {
           blunt: 2
         },
@@ -86,15 +86,15 @@ defineProperties: {
       // Defesas
       defenses: [ {
         name: 'block',
-        modifier: 3,
+        staticModifier: 3,
         recovery: 0
       }, {
         name: 'repel',
-        modifier: 3,
+        staticModifier: 3,
         recovery: 0
       }, {
         name: 'cover',
-        modifier: 3,
+        staticModifier: 3,
         recovery: 0
       } ]
     }

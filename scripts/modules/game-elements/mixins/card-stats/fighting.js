@@ -60,8 +60,8 @@ export const fighting = function () {
             }
           },
           astralAttacks = [
-            { name: 'rapture', modifier: 0, damage: { ether: 0 }, recovery: 0, range: 'M0' },
-            { name: 'repress', modifier: 0, damage: { ether: 0 }, recovery: 0, range: 'M0' }
+            { name: 'rapture', staticModifier: 0, damage: { ether: 0 }, recovery: 0, range: 'M0' },
+            { name: 'repress', staticModifier: 0, damage: { ether: 0 }, recovery: 0, range: 'M0' }
           ];
 
       // Validação

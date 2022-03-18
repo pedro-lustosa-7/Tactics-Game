@@ -79,7 +79,7 @@ defineProperties: {
       },
       // De estatísticas diversas
       stats: {
-        modifier: 'modifier',
+        staticModifier: 'modifier',
         penetration: 'penetration',
         recovery: 'recovery',
         range: 'range',
