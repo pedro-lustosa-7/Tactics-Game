@@ -27,14 +27,8 @@ export const Card = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Ajustes para fichas
-  if( this.isToken ) {
-    // De nome
-    this.name += '-token';
-
-    // De disponibilidade
-    typeset.availability = Infinity;
-  }
+  /// Ajusta nome de fichas
+  if( this.isToken ) this.name += '-token';
 
   /// Define moedas originais
   this.coins.base = this.coins.current;
