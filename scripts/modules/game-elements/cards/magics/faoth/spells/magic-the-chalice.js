@@ -74,8 +74,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ganhas 1 ponto de destino intransitivo a cada 3 pontos de mana tributados por uma mesma canalização ou sustentação, enquanto computados ao fim da ação originadora.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 1 a cada 2 pontos de mana tributados por uma mesma canalização ou sustentação, até ser igual a 5.';
+      'Ganhas 1 ponto de destino intransitivo a cada 3 pontos de mana gastos em uma mesma canalização ou sustentação, enquanto computados ao fim da ação originadora.\n\n' +
+      'O custo de mana mínimo desta magia diminui em 1 a cada 2 pontos de mana gastos em uma mesma canalização ou sustentação, até ser igual a 5.';
   }
 
   // Ordem inicial das variações desta carta na grade

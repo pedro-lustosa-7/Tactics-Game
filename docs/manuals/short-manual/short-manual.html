@@ -908,8 +908,8 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                O <b>alcance</b>: em um engajamento próximo, possibilita ataques de oportunidade; em outros casos, determina a distância máxima até a que [seu
-                ataque pode ser desferido/o efeito de sua carta pode ser aplicado].
+                O <b>alcance</b> é uma estatística que: em engajamentos próximos, possibilita ataques de oportunidade; em outros casos, determina a distância
+                máxima até a que [seu ataque pode ser desferido/o efeito de sua carta pode ser aplicado].
               </p>
               <p class="text-block">
                 Todo alcance é formado por um <b>escopo</b>, expresso por uma letra, seguido de uma <b>extensão</b>, expressa por um dígito. Essencialmente, o
@@ -1036,6 +1036,44 @@
               <p class="text-block">
                 O mana atual de um canalizador para uma senda nunca pode ser maior do que seu mana base para essa senda. Em adição, não é possível que entes se
                 beneficiem de efeitos para que consigam canalizar magias com custo de mana atual superior a 20.
+              </p>
+            </div>
+          </section>
+          <section id="actions-flow-cost">
+            <header class="content-header">
+              <h5 class="title">
+                Custo de fluxo de ações
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                A maior parte das ações é concluída no momento em que é iniciada. Contudo, algumas – em particular, a canalização de magias – levam certo tempo
+                até serem concluídas. Esse tempo é indicado por seu <b>custo de fluxo</b>, que, em períodos do combate, é medido em segmentos. Como exemplo, se
+                uma ação com um custo de fluxo igual a 3 é acionada no segmento 6 do bloco 2 de um combate, ela apenas é concluída no segmento 3 do bloco 2
+                desse combate.
+              </p>
+              <p class="text-block">
+                Durante o progresso de uma ação, o ente que a comete se torna <b>ocupado</b>, e não pode, nesse estado, cometer outras ações, salvo uma ação
+                para <b>abortar</b> sua ação em andamento. Quando uma ação é abortada, ela é, pois, voluntariamente <b>interrompida</b> por seu jogador. Em
+                contraste, uma ação interrompida via outros atos – em geral, oriundos do oponente – é qualificada como <b>impedida</b>. Infligir 1 ou mais
+                pontos de dano a um acionante por padrão impede sua ação, e é o modo mais comum de se conseguir isso.
+              </p>
+              <p class="text-block">
+                Uma ação pode ser cometida ao longo de segmentos de blocos distintos; assim, para o cálculo de seu custo de fluxo, todos os segmentos de um
+                combate são considerados como em um único bloco. Por outro lado, não é possível que uma ação progrida para além de um período do combate, pelo
+                que ao fim de um todas as ações ainda em progresso são automaticamente impedidas. Em adição, ações cujo custo de fluxo seja 0 são consideradas
+                sem custo de fluxo – o padrão.
+              </p>
+              <p class="text-block">
+                O valor base do custo de fluxo para canalização de magias varia de 0 a 5; por extensão, esses valores equivalem, respectivamente, ao <b>custo de
+                fluxo mínimo</b> e ao <b>custo de fluxo máximo</b> de canalizações. É possível que efeitos ajustem o custo de fluxo para canalização de uma
+                magia, mas seu valor atual nunca pode ser menor do que seu valor mínimo e, enquanto ele for maior do que seu valor máximo, sua magia não pode
+                ser canalizada.
+              </p>
+              <p class="text-block">
+                Imediatamente antes de a canalização de uma magia se iniciar, seu jogador atribui a ela o mana a ser usado para essa canalização. Contudo, esse
+                mana apenas é gasto quando a canalização de sua magia for concluída, pelo que, caso ela seja interrompida, o mana lhe atribuído é preservado por
+                seu canalizador.
               </p>
             </div>
           </section>

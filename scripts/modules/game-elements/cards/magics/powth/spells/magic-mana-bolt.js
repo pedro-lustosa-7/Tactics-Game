@@ -74,7 +74,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Dispara contra alvo 1 ataque, cujos pontos são iguais ao mana tributado e têm 5 pontos de dano de mana.\n\n' +
+      'Dispara contra alvo 1 ataque, cujos pontos são iguais ao mana gasto e têm 5 pontos de dano de mana.\n\n' +
       'O ataque desta magia tem uma penalidade igual ao dígito de seu alcance efetivo.';
   }
 

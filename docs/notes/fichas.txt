@@ -44,7 +44,7 @@ Convocações
           3. Possuir:
             3.1 Ente escolhe um alvo, que precisa: estar disponível ou despreparado; ter uma vontade atual igual ou menor que a sua.
             3.2 Em adição, ele precisa usar uma quantidade de energia igual ao maior valor entre 5 e: ( Vontade de Alvo - Poder de Ente ) * 5.
-            3.3 Após esta energia ser tributada, esta ação pode ser negada com 1 ponto de destino: incontestável, para espíritos; contestável, para demônios.
+            3.3 Após esta energia ser gasta, esta ação pode ser negada com 1 ponto de destino: incontestável, para espíritos; contestável, para demônios.
             3.4 Caso a ação seja negada, o ente astral ainda perde sua energia.
             3.5 Caso a ação não seja negada, alvo se torna apossado.
 
@@ -65,7 +65,7 @@ Convocações
     Modo de Convocação:
       Tulpas:
         1. Para sua opção de convocação estar habilitada, o vothe também precisa ser um metothe.
-        2. Ao convocar uma tulpa, o vothe tributa 2 pontos de mana de Metoth, que se torna a energia atual da tulpa.
+        2. Ao convocar uma tulpa, o vothe gasta 2 pontos de mana de Metoth, que se torna a energia atual da tulpa.
         3. Toda tulpa inicia seus atributos com:
           3.1 Energia: atual em 2; base igual ao mana base de Metoth do dono.
           3.2 Iniciativa em 0.

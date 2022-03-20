@@ -1,6 +1,6 @@
 Processo de canalizações e uso de magias:
 
-  1. O canalizador aciona "canalizar", e, se aplicável, escolhe, nesta ordem, o alvo da magia e o mana que tributará para sua canalização.
+  1. O canalizador aciona "canalizar", e, se aplicável, escolhe, nesta ordem, o alvo da magia e o mana que gastará para sua canalização.
 
   2. Caso ainda não esteja ativa, a magia alvo de "canalizar" é então ativada, e se vincula indefinidamente ao canalizador, que passa agora a ser reconhecido como seu dono.
 
@@ -8,7 +8,7 @@ Processo de canalizações e uso de magias:
 
   4. Se o canalizador for interrompido durante a canalização da magia, seu mana e seu vínculo com essa magia não são afetados, mas a ação é cometida, pelo que ele se esgota.
 
-  5. Ao completar o custo de fluxo de canalização da magia, o mana reservado para sua canalização é tributado, e se transforma na potência dessa magia.
+  5. Ao completar o custo de fluxo de canalização da magia, o mana reservado para sua canalização é gasto, e se transforma na potência dessa magia.
 
   6. Uma intermissão de canalização é então lançada. Nessa intermissão, é possível cometer ações em resposta à canalização que dono estará prestes a fazer, como, por exemplo, iniciar a canalização de outras magias.
 
@@ -17,9 +17,9 @@ Processo de canalizações e uso de magias:
   8. Se a magia for:
     8.1 Imediata: ela entra em desuso imediatamente após sua canalização.
 
-    8.2 Sustentada: para que ela continue em uso, dono pode tributar seu custo de fluxo e de mana para sustentação, em que:
-      8.2.1 O mana para sustentação não é convertido em potência, e apenas é tributado ao fim do custo de fluxo para sustentação.
-      8.2.2 Ao fim do custo de fluxo para sustentação, dono pode pagar novamente os custos de fluxo e de mana para sustentação da magia para que ela continue em uso, desde e até que o mana total já tributado para a magia não exceda seu custo de uso máximo.
+    8.2 Sustentada: para que ela continue em uso, dono pode pagar seu custo de fluxo e de mana para sustentação, em que:
+      8.2.1 O mana para sustentação não é convertido em potência, e apenas é gasto ao fim do custo de fluxo para sustentação.
+      8.2.2 Ao fim do custo de fluxo para sustentação, dono pode pagar novamente os custos de fluxo e de mana para sustentação da magia para que ela continue em uso, desde e até que o mana total já gasto para a magia não exceda seu custo máximo de uso.
       8.2.3 Dono continua ocupado durante o período em que estiver sustentando a magia.
 
     8.3 Persistente: ela continua em uso por uma quantidade de turnos relativa a sua potência e a seu custo de persistência, em que:
@@ -49,7 +49,7 @@ Processo de canalizações e uso de magias:
 
   14. Uma magia que é vinculada a outra magia:
     14.1 Por extensão, ativa a canalização de alvo no momento desse vínculo, e é desvinculada após o custo de fluxo para canalização de alvo ter se encerrado, de maneira bem-sucedida ou não.
-    14.2 O mana reservado para a vinculante é tributado ao mesmo tempo que o mana de alvo o é, mas ele não se acrescenta a sua potência.
+    14.2 O mana reservado para a vinculante é gasto ao mesmo tempo que o mana de alvo o é, mas ele não se acrescenta a sua potência.
 
 -----------------------------------------------------
 

@@ -76,7 +76,7 @@ defineProperties: {
     effects.description =
       'Quando maior, a potência atual desta magia substitui a potência atual de tuas magias permanentes, de modo também retroativo.\n\n' +
       'O custo de mana mínimo desta magia diminui em 5 por magia permanente atualmente em uso por ti, até ser igual a 5.\n\n' +
-      'A canalização desta magia é impedida caso em seu decorrer seu custo de mana mínimo ultrapasse o mana a ser tributado.';
+      'A canalização desta magia é impedida caso em seu decorrer seu custo de mana mínimo ultrapasse o mana a ser gasto.';
   }
 
   // Ordem inicial das variações desta carta na grade

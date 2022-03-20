@@ -81,7 +81,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em suas [canalizações/sustentações], vinculante imediatamente restaura 1/3 – arredondado para baixo – do mana que tributar.\n\n' +
+      'Em suas [canalizações/sustentações], vinculante imediatamente restaura 1/3 – arredondado para baixo – do mana que gastar.\n\n' +
       'Este traje apenas surte efeito enquanto for o único usado por vinculante.';
   }
 

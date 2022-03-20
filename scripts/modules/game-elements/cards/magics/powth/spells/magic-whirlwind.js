@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser uma zona de engajamento.\n\n' +
-      'Os ocupantes de alvo esgotam-se, e podes mover cada um para zonas de engajamento – novas ou não – ou casas vazias de seu jogador, sob alcance máximo igual ao mana tributado menos 1.\n\n' +
+      'Os ocupantes de alvo esgotam-se, e podes mover cada um para zonas de engajamento – novas ou não – ou casas vazias de seu jogador, sob alcance máximo igual ao mana gasto menos 1.\n\n' +
       'Para cada um que moveres, o oponente pode usar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.';
   }
 

@@ -41,7 +41,7 @@ defineProperties: {
     /// Paridade
     player.parity = '';
 
-    /// Indica prontidão de jogador para realizar ações
+    /// Indica prontidão de jogador para cometer ações
     player.readiness = {};
 
     /// Pontos de destino
@@ -62,10 +62,10 @@ defineProperties: {
     // Atribuição de propriedades de 'readiness'
     let readiness = player.readiness;
 
-    /// Indica o quanto jogador ainda pode realizar ações
+    /// Indica o quanto jogador ainda pode cometer ações
     readiness.degree = 0;
 
-    /// Indica se jogador pode ou não realizar ações
+    /// Indica se jogador pode ou não cometer ações
     readiness.isReady = false;
 
     // Atribuição de propriedades de 'fatePoints'

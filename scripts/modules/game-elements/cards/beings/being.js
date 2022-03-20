@@ -76,7 +76,7 @@ defineProperties: {
     /// Indica se ente não é controlável por seu jogador
     being.isUncontrollable = false;
 
-    /// Indica prontidão de ente para realizar ações
+    /// Indica prontidão de ente para cometer ações
     being.readiness = {};
 
     /// Ativa ente
@@ -289,10 +289,10 @@ defineProperties: {
     /// Indica estado de prontidão do ente
     readiness.status = '';
 
-    /// Indica o quanto ente ainda pode realizar ações
+    /// Indica o quanto ente ainda pode cometer ações
     readiness.degree = 0;
 
-    /// Indica se ente pode ou não realizar ações
+    /// Indica se ente pode ou não cometer ações
     readiness.isReady = false;
   }
 }

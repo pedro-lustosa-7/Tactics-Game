@@ -3,9 +3,9 @@ Propriedades de Ações:
   Cometimento:
     Em períodos do combate:
       Ação Proativa: Jogador escolhe a acionar.
-        Ação Plena: Ação não pode ser realizada por acionante esgotado, e sempre o esgota.
-        Ação Parcial: Ação não pode ser realizada por acionante esgotado, e apenas o esgota caso ele já tenha feito outra ação parcial no estágio atual.
-        Ação Livre: Ação pode ser realizada por acionante esgotado, e nunca o esgota se ele ainda não o estiver.
+        Ação Plena: Ação não pode ser cometida por acionante esgotado, e sempre o esgota.
+        Ação Parcial: Ação não pode ser cometida por acionante esgotado, e apenas o esgota caso ele já tenha feito outra ação parcial no estágio atual.
+        Ação Livre: Ação pode ser cometida por acionante esgotado, e nunca o esgota se ele ainda não o estiver.
       Ação Reativa: Ação é uma resposta automática a outra.
     Em outros estágios:
       Ação Dedicada: Seu cometimento contribui para o limite de jogadas de seu jogador no estágio atual.

@@ -73,7 +73,7 @@ defineProperties: {
     effects.description =
       'Alvo deve ser uma magia tua suspensa ou de dono, e com custo de mana.\n\n' +
       'Dobra a potência de alvo, após aferida.\n\n' +
-      'O custo de mana para canalização desta magia é: igual à metade do para canalização de alvo; tributado ao mesmo tempo que o de alvo.';
+      'O custo de mana para canalização desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade
