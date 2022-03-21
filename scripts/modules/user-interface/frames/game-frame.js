@@ -2199,51 +2199,52 @@ defineProperties: {
           }, '' ).trimEnd();
         }
 
-        // Adição das magias
+        // Adição das magias, se aplicável
+        if( sourceCard.maxAttachments.magic ) {
+          // Montagem da seção renderizável
+          buildMultiComponentSection( {
+            insertInto: { section: attachmentsSection, position: attachmentsSection.containers.length },
+            components: magicAttachments,
+            iconsKey: 'primitiveTypes',
+            textsCallback: ( name ) => magicAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
+          } );
 
-        /// Montagem da seção renderizável
-        buildMultiComponentSection( {
-          insertInto: { section: attachmentsSection, position: attachmentsSection.containers.length },
-          components: magicAttachments,
-          iconsKey: 'primitiveTypes',
-          textsCallback: ( name ) => magicAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
-        } );
+          // Captura do índice das magias
+          let magicIndex = attachmentsSection.names.indexOf( 'magic' );
 
-        /// Captura do índice das magias
-        let magicIndex = attachmentsSection.names.indexOf( 'magic' );
+          // Textos suspensos
 
-        /// Textos suspensos
+          /// Do ícone
+          attachmentsSection.icons[ magicIndex ].hoverText = m.displayTexts.getPrimitiveType( 'magic', { plural: true } );
 
-        //// Do ícone
-        attachmentsSection.icons[ magicIndex ].hoverText = m.displayTexts.getPrimitiveType( 'magic', { plural: true } );
+          /// Do texto
+          attachmentsSection.texts[ magicIndex ].hoverText = attachmentsArray.filter( attachment => attachment instanceof m.Magic ).reduce(
+            function ( accumulator, current ) {
+              // Captura vinculados de alvo
+              let attachmentsArray = Object.values( current.attachments ).flat().filter( attachment => attachment instanceof m.Card );
 
-        //// Do texto
-        attachmentsSection.texts[ magicIndex ].hoverText = attachmentsArray.filter( attachment => attachment instanceof m.Magic ).reduce(
-          function ( accumulator, current ) {
-            // Captura vinculados de alvo
-            let attachmentsArray = Object.values( current.attachments ).flat().filter( attachment => attachment instanceof m.Card );
+              // Inicia linha de texto suspenso com título de alvo
+              accumulator += current.content.title;
 
-            // Inicia linha de texto suspenso com título de alvo
-            accumulator += current.content.title;
+              // Inclui adendo sobre origem de alvo
+              accumulator += ` (Em ${ current.slot.name.slice( current.slot.name.indexOf( '-' ) + 1 ) }`;
 
-            // Inclui adendo sobre origem de alvo
-            accumulator += ` (Em ${ current.slot.name.slice( current.slot.name.indexOf( '-' ) + 1 ) }`;
+              // Inclui vinculados de alvo, se existentes
+              if( attachmentsArray.length ) {
+                // Inicia frase sobre vinculados
+                accumulator += '; com ';
 
-            // Inclui vinculados de alvo, se existentes
-            if( attachmentsArray.length ) {
-              // Inicia frase sobre vinculados
-              accumulator += '; com ';
+                // Acrescenta nome de vinculados
+                accumulator += attachmentsArray.map( attachment => attachment.content.title.toLowerCase() +
+                  ` em ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`
+                ).join( ', ' );
+              }
 
-              // Acrescenta nome de vinculados
-              accumulator += attachmentsArray.map( attachment => attachment.content.title.toLowerCase() +
-                ` em ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`
-              ).join( ', ' );
-            }
-
-            // Encerra adendo e linha atual
-            return accumulator += ')\n';
-          },
-        '' ).trimEnd();
+              // Encerra adendo e linha atual
+              return accumulator += ')\n';
+            },
+          '' ).trimEnd();
+        }
 
         // Retorna seção de vinculados
         return attachmentsSection;
