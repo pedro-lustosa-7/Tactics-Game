@@ -607,7 +607,7 @@ defineProperties: {
               value: m.displayTexts.getEnvironment( cardTypeset.environment ),
               hoverText: sourceCard.caller ?
                 `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
-                ( sourceCard.isBounded ? ' (Dependente)' : '' ) : ''
+                ( sourceCard.isOwned ? ' (Pertence)' : '' ) : ''
             }
           } )
         );
@@ -713,7 +713,7 @@ defineProperties: {
               value: m.displayTexts.getEnvironment( cardTypeset.environment ),
               hoverText: sourceCard.caller ?
                 `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
-                ( sourceCard.isBounded ? ' (Dependente)' : '' ) : ''
+                ( sourceCard.isOwned ? ' (Pertence)' : '' ) : ''
             }
           } )
         );

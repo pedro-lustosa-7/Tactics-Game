@@ -10,7 +10,7 @@ export const Being = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( !this.isBounded || this.isToken );
+    m.oAssert( !this.isOwned || this.isToken );
     m.oAssert( typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( Object.values( this.content.traits ).every( trait => trait.name && trait.title && trait.description ) );
@@ -71,7 +71,7 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Indica se ente precisa de seu convocante para permanecer ativo
-    being.isBounded = false;
+    being.isOwned = false;
 
     /// Indica se ente não é controlável por seu jogador
     being.isUncontrollable = false;

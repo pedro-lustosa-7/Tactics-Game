@@ -38,8 +38,8 @@ export const callable = function () {
       // Adiciona criatura ao arranjo de convocações para sua raça
       callings[ creatureRace ].push( creature );
 
-      // Se criatura for dependente, adiciona evento para a inativar quando seu convocante for inativado
-      if( creature.isBounded )
+      // Se criatura for um pertence, adiciona evento para a inativar quando seu convocante for inativado
+      if( creature.isOwned )
         m.events.cardActivityEnd.inactive.add( this, function () {
           if( creature.activity != 'unlinked' ) creature.inactivate( 'withdrawn' );
         }, { once: true } );

@@ -44,7 +44,7 @@ defineProperties: {
     astralBeing.isToken = true;
 
     /// Indica se ente precisa de seu convocante para permanecer ativo
-    astralBeing.isBounded = true;
+    astralBeing.isOwned = true;
 
     // Atribuição de propriedades de 'content'
     let content = astralBeing.content;

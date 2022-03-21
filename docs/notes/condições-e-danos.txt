@@ -63,7 +63,7 @@ Tipos de Condições:
     1. Altera raça para espírito.
     2. Inicia condição com: Energia igual ao dobro do vigor atual de sua raça original; poder igual a seu nível de experiência; iniciativa e vontade iguais aos valores atuais de sua raça original.
     3. Para magias, custo de mana é substituído por custo de energia, mas alvo ainda não pode canalizar magias: de sendas sem níveis; com custo de mana acima de seu base para a senda alvo.
-    4. Entes projetados são considerados inativos para o que concernir a suas fichas dependentes.
+    4. Entes projetados são considerados inativos para o que concernir a suas fichas pertencidas.
 
   Levitado:
     1. Apenas pode sofrer ataques próximos de outros entes levitados, ou enquanto ataques de oportunidade provocados pelo alcance do modo de ataque do vinculante.

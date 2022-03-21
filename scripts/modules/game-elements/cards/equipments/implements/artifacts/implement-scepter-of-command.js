@@ -73,7 +73,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Impede que tuas fichas dependentes sejam removidas após inativação do convocante.\n\n' +
+      'Impede que tuas fichas pertencidas sejam removidas após inativação do convocante.\n\n' +
       'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado são imediatamente removidas, à exceção de as cujo convocante esteja novamente ativo.';
   }
 

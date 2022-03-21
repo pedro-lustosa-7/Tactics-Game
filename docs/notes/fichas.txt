@@ -128,7 +128,7 @@ Convocações
         3. Agilidade: Como a agilidade de outros entes físicos.
 
     Vinculamento:
-      Constructos não são dependentes de seu dono.
+      Constructos não são pertences de seu convocante.
 
     Ações:
       Mortos-vivos:

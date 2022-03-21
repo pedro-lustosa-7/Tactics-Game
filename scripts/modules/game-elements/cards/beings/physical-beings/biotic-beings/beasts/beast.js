@@ -54,7 +54,7 @@ defineProperties: {
     beast.isToken = true;
 
     /// Indica se ente precisa de seu convocante para permanecer ativo
-    beast.isBounded = true;
+    beast.isOwned = true;
 
     /// Indica se ente não é controlável por seu jogador
     beast.isUncontrollable = true;

@@ -16,7 +16,7 @@
       </h3>
     </header>
     <div class="content-body">
-      <ol class="manual-sections-list">
+      <ol id="manual-sections-list">
         <li>
           <a href="#game-components">Componentes do jogo</a>
           <ol>
@@ -166,7 +166,7 @@
             Jogadores interagem com partidas de <cite class="game-name">Tactics</cite> através das cartas desse jogo. O <b>conteúdo</b> de uma carta é
             discriminado em designação, tipagem, estatísticas, efeitos e temática. Essencialmente, a diferença entre esses conteúdos é:
           </p>
-          <ul class="cards-content-list">
+          <ul id="cards-content-list">
             <li>
               <p class="text-block">
                 A <b>designação</b> é como uma carta é por padrão chamada, e é composta por um <b>título</b> e um <b>subtítulo</b>.
@@ -252,7 +252,7 @@
                   <p class="text-block">
                     No <b>campo</b> ficam as cartas que estão interagindo diretamente com uma partida. Ele é dividido em 2 grades e 1 divisória, em que:
                   </p>
-                  <ul class="field-places-list">
+                  <ul id="field-places-list">
                     <li>
                       <p class="text-block">
                         Cada grade tem 8 casas, distribuídas em 2 fileiras e 4 colunas. Uma grade, chamada de ímpar, pertence ao jogador ímpar, e a outra,
@@ -281,7 +281,7 @@
                   <p class="text-block">
                     Nos <b>róis</b> ficam as cartas que não estão interagindo diretamente com uma partida. Os dois róis do jogo têm a mesma estrutura, em que:
                   </p>
-                  <ul class="pool-places-list">
+                  <ul id="pool-places-list">
                     <li>
                       <p class="text-block">
                         Na parte de cima, fica a <b>banca</b>. A banca é um subambiente composto por 30 casas, distribuídas em 5 fileiras e 6 colunas. Ela
@@ -385,7 +385,7 @@
             Neste manual, o fluxo completo de uma partida é detalhado no capítulo <a href="#match-flow">Fluxo de uma partida</a>. Por ora, as informações mais
             fundamentais que precisas saber sobre esse fluxo são:
           </p>
-          <ol class="flow-main-info-list">
+          <ol id="flow-main-info-list">
             <li>
               <p class="text-block">
                 O estágio principal de uma partida é a <b>etapa da batalha</b>. Lá, ocorre a competição dos jogadores pela vitória, enquanto alegorizada como
@@ -433,7 +433,7 @@
             se o oponente tiver 1 ou mais pontos de destino uma <b>parada de destino</b> é lançada. Essa parada de destino é resolvida pelo oponente, que tem
             apenas 2 opções:
           </p>
-          <ul class="fate-break-options-list">
+          <ul id="fate-break-options-list">
             <li>
               <p class="text-block">
                 Não contestar o ponto de destino gasto pelo outro jogador. Nesse caso, a parada de destino é resolvida em favor desse outro jogador, que é
@@ -506,7 +506,7 @@
           <p class="text-block">
             Toda carta pertence a 1 de 3 tipos primitivos: ente, equipamento e magia.
           </p>
-          <ul class="primitive-types-list">
+          <ul id="primitive-types-list">
             <li>
               <p class="text-block">
                 <b>Entes</b> são as cartas que desenvolvem uma partida, através do cometimento de <b>ações</b>. Quando ativados, eles ocupam uma casa do campo,
@@ -577,7 +577,7 @@
           <p class="text-block">
             O tipo de <b>equipagem</b> determina a função de um equipamento. Há apenas 3 equipagens: arma, traje e apetrecho.
           </p>
-          <ul class="equipment-equipages-list">
+          <ul id="equipment-equipages-list">
             <li>
               <p class="text-block">
                 <b>Armas</b> concedem a entes ações de combate, influenciadas por sua <b>atuação</b>. A atuação de armas varia entre <b>clava</b>,
@@ -607,7 +607,7 @@
           <p class="text-block">
             O tipo de <b>senda</b> de uma magia caracteriza sua jogabilidade e seus efeitos. Toda magia pertence a 1 de 5 sendas, em que a senda de:
           </p>
-          <ul class="magic-paths-list">
+          <ul id="magic-paths-list">
             <li>
               <p class="text-block">
                 <b>Metoth</b> (de <i lang="en"><b>met</b>amagic</i>) manipula magias ou o mana em si. Suas magias facilitam, dificultam ou impedem
@@ -664,6 +664,66 @@
               </p>
             </div>
           </section>
+          <section id="ownership-relationship">
+            <header class="content-header">
+              <h5 class="title">
+                Posse
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                Quando uma carta é ativada por intermédio de outra, entre as duas se estabelece uma relação de <b>posse</b>. Nessa relação, a carta via que a
+                outra se ativou é chamada de <b>dono</b>, e a carta ativada, de <b>pertence</b>. Em adição, toda carta que no momento não seja um pertence é
+                qualificada como <b>livre</b>, e, em contraste, toda carta que no momento o seja é qualificada como <b>pertencida</b>.
+              </p>
+              <p class="text-block">
+                Dentro das possibilidades do jogo, as relações de posse se estabelecem entre estes tipos de cartas:
+              </p>
+              <ul id="ownership-relationship-cases-list">
+                <li>
+                  <p class="text-block">
+                    Humanoides e equipamentos, em que os primeiros são donos dos últimos.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Entes e magias, em que os primeiros são donos das últimas.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Cartas de baralho e fichas, em que as primeiras são donas das últimas.
+                  </p>
+                </li>
+              </ul>
+              <p class="text-block">
+                No caso de fichas, a relação de posse ocorre apenas para bestas, mortos-vivos, tulpas, espíritos e demônios.
+              </p>
+              <p class="text-block">
+                Quando um dono é inativado:
+              </p>
+              <ul id="cards-activity-by-owner-list">
+                <li>
+                  <p class="text-block">
+                    Seus equipamentos mudam a atividade para a sua nova.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Suas magias mudam a atividade para a sua nova se ela for afastada ou findada.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Suas fichas são imediatamente removidas.
+                  </p>
+                </li>
+              </ul>
+              <p class="text-block">
+                Uma relação de posse se mantém apenas enquanto o pertence permanecer ativo. Com isso, caso ele seja inativado, por extensão volta a estar livre.
+              </p>
+            </div>
+          </section>
           <section id="attachment-relationship">
             <header class="content-header">
               <h5 class="title">
@@ -673,9 +733,12 @@
             <div class="content-body">
               <p class="text-block">
                 Caso uma carta afete [outra carta/uma casa] de modo que essa relação persista pelo fluxo da partida, entre esses componentes existe uma relação
-                de <b>vinculamento</b>, em que o alvo é chamado de <b>vinculante</b>, e o agente, de <b>vinculado</b>. Por padrão, vinculamentos ocorrem quando:
+                de <b>vinculamento</b>, em que o alvo é chamado de <b>vinculante</b>, e o agente, de <b>vinculado</b>.
               </p>
-              <ul class="attachments-case-list">
+              <p class="text-block">
+                Dentro das possibilidades do jogo, as relações de vinculamento se estabelecem quando:
+              </p>
+              <ul id="attachments-case-list">
                 <li>
                   <p class="text-block">
                     Um equipamento é ativado. Nesses casos, o equipamento assume a condição de vinculado, e a carta que o ativou, de vinculante.
@@ -689,9 +752,9 @@
                 </li>
               </ul>
               <p class="text-block">
-                Existem limites para quantos vinculados um vinculante pode ter, em que:
+                Existem limites para a quantidade de vinculados que componentes podem ter, em que:
               </p>
-              <ul class="max-attachments-by-attacher-list">
+              <ul id="max-attachments-by-attacher-list">
                 <li>
                   <p class="text-block">
                     Cada ente pode ser o vinculante de até 3 magias.
@@ -724,49 +787,37 @@
                 </li>
               </ul>
               <p class="text-block">
-                Desse modo: um equipamento vinculável apenas pode ser ativado por cartas que não tenham alcançado o limite de vinculados para sua equipagem; uma
-                magia vinculável apenas pode mirar alvos que não tenham alcançado o limite de magias vinculadas.
+                Desse modo, uma carta apenas pode se vincular a um componente caso este não tenha alcançado o limite de vinculados atinente a essa carta. Em
+                adição, enquanto um humanoide é sempre o dono de equipamentos ativados via ele, ele apenas é o vinculante de equipamentos diretamente vinculados
+                a ele, pelo que um apetrecho vinculado a uma arma vinculada a um humanoide apenas afeta o limite de vinculados de sua arma.
               </p>
               <p class="text-block">
                 Alguns apetrechos, chamados de <b>consumíveis</b>, excepcionalmente não se vinculam às cartas que os ativam; ao invés disso, eles são afastados
-                logo após sua ativação. O efeito de um consumível, contudo, é aplicado à carta que o ativa, e por padrão persiste durante o próximo turno da
-                batalha.
+                logo após sua ativação, e seus efeitos são aplicados durante o turno da batalha seguinte ao em que são ativados.
               </p>
               <p class="text-block">
-                Alguns equipamentos se vinculam a cartas enquanto sendo apenas parte de seu conteúdo, de modo a não poderem ser dissociados de seu vinculante.
-                Esses equipamentos, qualificados como <b>embutidos</b>, contribuem para o limite de vinculados de sua carta, mas apenas podem ser desvinculados
-                desta através de alguns efeitos, e, após isso, por padrão eles são irreversivelmente alheados.
+                Alguns equipamentos se vinculam a cartas enquanto sendo apenas parte de seu conteúdo, de modo a não poderem ser dissociados dela. Esses
+                equipamentos, qualificados como <b>embutidos</b>, contribuem para o limite de vinculados de sua carta, mas apenas podem ser desvinculados
+                desta através de alguns efeitos, e, após isso, por padrão eles são alheados.
               </p>
               <p class="text-block">
                 Quando uma carta muda de atividade:
               </p>
-              <ul>
+              <ul id="cards-activity-by-attacher-list">
                 <li>
                   <p class="text-block">
-                    Os equipamentos vinculados a ela mudam a atividade para a sua nova. Em seguida, caso não sejam equipamentos embutidos, eles são
-                    desvinculados. Com isso, um equipamento não embutido apenas pode estar vinculado a uma carta enquanto ambos estiverem ativos.
+                    Os equipamentos vinculados a ela mudam a atividade para a sua nova. Em seguida, os que não estejam embutidos são desvinculados. Com isso, um
+                    equipamento não embutido apenas pode estar vinculado a uma carta enquanto ambos estiverem ativos.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    As magias vinculadas a ela por padrão continuam ativas, mas são desvinculadas. Porém, algumas magias, apontadas em
-                    <a href="#magics-duration">Duração de magias</a>, apenas são desvinculadas se seu vinculante for removido.
+                    As magias vinculadas a ela por padrão são desvinculadas, mas continuam ativas se seu dono for distinto. Algumas magias, porém, apenas são
+                    desvinculadas se seu vinculante for removido; neste manual, esses casos são indicados na seção <a href="#magics-duration">Duração de
+                    magias</a>.
                   </p>
                 </li>
               </ul>
-            </div>
-          </section>
-          <section id="attachment-relationship">
-            <header class="content-header">
-              <h5 class="title">
-                Posse
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                Entre cartas, muitas vezes existe também uma relação de <b>posse</b>, em que uma carta, chamada de <b>dono</b>, possui outra, chamada de
-                <b>pertence</b>.
-              </p>
             </div>
           </section>
         </div>
@@ -821,7 +872,7 @@
           <p class="text-block">
             A interação entre um ataque e uma defesa é resolvida em uma <b>parada de combate</b>, que procede de acordo com as etapas abaixo:
           </p>
-          <ol class="combat-break-steps-list">
+          <ol id="combat-break-steps-list">
             <li>
               <p class="text-block">
                 O jogador do ente atacante atribui pontos para o ataque que escolheu desferir contra o defensor.
@@ -954,7 +1005,7 @@
           <p class="text-block">
             Todo dano pertence a 1 de 7 tipos, em que:
           </p>
-          <ul class="damage-types-list">
+          <ul id="damage-types-list">
             <li>
               <p class="text-block">
                 Há os danos de <b>concussão</b>, de <b>corte</b> e de <b>perfuração</b>, que são também chamados de <b>danos físicos</b>.
@@ -1058,7 +1109,7 @@
             espada, machado, lança ou escudo. Um ataque de escopo <q>M</q> apenas pode ser desferido contra um ente que esteja na mesma casa do atacante;
             por consequência, essa casa precisa ser uma zona de engajamento. Em adição, esse alcance possibilita ataques de oportunidade, destas formas:
           </p>
-          <ul class="melee-range-first-attack-cases-list">
+          <ul id="melee-range-first-attack-cases-list">
             <li>
               <p class="text-block">
                 Quando um ataque de escopo <q>M</q> esteja para ser desferido, se seu defensor tiver disponível um ataque de escopo <q>M</q> cuja extensão
@@ -1092,7 +1143,7 @@
           <p class="text-block">
             Por fim, usado apenas por magias, o escopo global varia de G0 a G2, em que:
           </p>
-          <ul class="global-range-extensions-list">
+          <ul id="global-range-extensions-list">
             <li>
               <p class="text-block">
                 O alcance G0 indica magias cujo efeito não mira algo em específico.
@@ -1262,7 +1313,7 @@
             A <b>atuação</b> de um humanoide influencia suas estatísticas de luta e de canalização, sendo, pois, a responsável por determinar qual seu papel
             mais adequado em combates. Toda atuação tem um nome e um tipo, em que:
           </p>
-          <ul class="being-roles-list">
+          <ul id="being-roles-list">
             <li>
               <p class="text-block">
                 Humanoides cujo nome da atuação seja <b>claveiro</b>, <b>espadeiro</b>, <b>machadeiro</b> ou <b>lanceiro</b> têm valores acima do valor base
@@ -1293,7 +1344,7 @@
           <p class="text-block">
             Quanto às atuações de combate mágico, resumidamente um combatente mágico é:
           </p>
-          <ol class="magic-roles-list">
+          <ol id="magic-roles-list">
             <li>
               <p class="text-block">
                 Um teurgo ou bruxo caso tenha 1 ou mais níveis em Enoth, Voth ou Faoth, que, para teurgos, precisam ser apenas positivos, e, para bruxos,
@@ -1329,7 +1380,7 @@
             Níveis de experiência são associados a uma <b>categoria</b> de experiência, que atribui uma designação a seu humanoide. Comandantes são sempre
             chamados de comandantes, mas para criaturas essa relação é:
           </p>
-          <ul class="being-experience-grade-list">
+          <ul id="being-experience-grade-list">
             <li>
               <p class="text-block">
                 Não existem criaturas de nível 0. Esse nível representa humanoides sem nenhuma aptitude para combates, e é atribuído apenas a alguns
@@ -1377,7 +1428,7 @@
           <p class="text-block">
             Os atributos de entes bióticos são sempre:
           </p>
-          <ul class="biotic-beings-attributes-list">
+          <ul id="biotic-beings-attributes-list">
             <li>
               <p class="text-block">
                 A <b>vida</b>, que define quantos pontos de dano podem ser infligidos a seu ente. Todo ponto de dano infligido a um ente é subtraído de
@@ -1417,7 +1468,7 @@
             Os atributos de constructos são como os de entes bióticos, exceto que eles não têm nem vigor nem vontade. Já entes astrais têm iniciativa,
             vontade e 2 atributos exclusivos:
           </p>
-          <ul class="astral-beings-exclusive-attributes-list">
+          <ul id="astral-beings-exclusive-attributes-list">
             <li>
               <p class="text-block">
                 A <b>energia</b>, que é similar à vida de entes físicos, com a diferença de que seus pontos não podem ser maiores do que 20.
@@ -1460,7 +1511,7 @@
           <p class="text-block">
             Além de restringir a ativação de equipamentos, o tamanho também contribui para:
           </p>
-          <ul class="size-extra-effects-list">
+          <ul id="size-extra-effects-list">
             <li>
               <p class="text-block">
                 No caso de entes físicos, sua vida, além do dano e do alcance de seus ataques naturais.
@@ -1594,7 +1645,7 @@
           <p class="text-block">
             A disponibilidade de:
           </p>
-          <ul class="availability-by-card-type-list">
+          <ul id="availability-by-card-type-list">
             <li>
               <p class="text-block">
                 Comandantes é sempre 1.

@@ -80,7 +80,7 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Indica se ente precisa de seu convocante para permanecer ativo
-    undead.isBounded = true;
+    undead.isOwned = true;
 
     /// Indica se ente não é controlável por seu jogador
     undead.isUncontrollable = true;

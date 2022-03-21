@@ -79,8 +79,8 @@ defineProperties: {
       description: 'Mostrar apenas cartas relacionadas a em que cursor pairar',
       trigger: 'Tecla "6" (Somente enquanto pressionada)',
       combinations: [
-        { description: 'Vinculadas' },
-        { description: 'Possuídas', ctrlKey: true },
+        { description: 'Possuídas' },
+        { description: 'Vinculadas', ctrlKey: true },
         { description: 'Em uso', shiftKey: true }
       ]
     }, {
@@ -971,32 +971,17 @@ Object.defineProperties( BoardScreen, {
       // Captura escopo alvo
       var scope =
         event.shiftKey ? 'inUse' :
-        event.ctrlKey  ? 'owned' : 'attachments';
+        event.ctrlKey  ? 'attachments' : 'owned';
 
       // Executa filtro segundo escopo
       switch( scope ) {
-        // Para cartas vinculadas a 'targetCard'
-        case 'attachments':
-          return matchCards.forEach( function ( card ) {
-            // Define visibilidade de cartas outras que 'targetCard'
-            if( card != targetCard ) card.visible = ( function () {
-              // Itera por vinculados externos de 'targetCard'
-              for( let attachment of targetCard.attachments.external ) {
-                // Mostra 'card' caso seja um vinculado direto de 'targetCard'
-                if( attachment == card ) return true;
-              }
-
-              // Sinaliza que 'card' pode ser omitido
-              return false;
-            } )();
-          } );
-        // Para cartas pertencentes a 'targetCard'
+        // Para pertences de 'targetCard'
         case 'owned':
           return matchCards.forEach( function ( card ) {
             // Define visibilidade de cartas outras que 'targetCard'
             if( card != targetCard ) card.visible = ( function () {
-              // Para entes, oculta 'card' caso não seja dependente de outras ou não tenha como convocante 'targetCard'
-              if( card instanceof m.Being ) return card.isBounded && card.caller == targetCard;
+              // Para entes, oculta 'card' caso não seja um pertence ou não tenha como convocante 'targetCard'
+              if( card instanceof m.Being ) return card.isOwned && card.caller == targetCard;
 
               // Para equipamentos
               if( card instanceof m.Equipment ) {
@@ -1015,6 +1000,21 @@ Object.defineProperties( BoardScreen, {
 
               // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
               if( card instanceof m.Magic ) return card.channeler == targetCard;
+            } )();
+          } );
+        // Para vinculados de 'targetCard'
+        case 'attachments':
+          return matchCards.forEach( function ( card ) {
+            // Define visibilidade de cartas outras que 'targetCard'
+            if( card != targetCard ) card.visible = ( function () {
+              // Itera por vinculados externos de 'targetCard'
+              for( let attachment of targetCard.attachments.external ) {
+                // Mostra 'card' caso seja um vinculado direto de 'targetCard'
+                if( attachment == card ) return true;
+              }
+
+              // Sinaliza que 'card' pode ser omitido
+              return false;
             } )();
           } );
         // Para cartas em uso por 'targetCard'

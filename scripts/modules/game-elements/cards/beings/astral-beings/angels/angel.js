@@ -49,7 +49,7 @@ defineProperties: {
     astralBeing.name = 'angel';
 
     /// Indica se ente precisa de seu convocante para permanecer ativo
-    astralBeing.isBounded = false;
+    astralBeing.isOwned = false;
 
     // Atribuição de propriedades de 'maxAttachments'
     let maxAttachments = astralBeing.maxAttachments;
