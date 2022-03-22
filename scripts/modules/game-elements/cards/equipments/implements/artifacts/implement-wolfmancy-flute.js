@@ -78,8 +78,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, este apetrecho convoca 1 lobo, que posicionas em uma zona de engajamento – nova ou não.\n\n' +
-      'As fichas deste apetrecho seguem as mesmas regras daquelas de "Chamado Silvestre".';
+      'Em pré-combates, este apetrecho convoca 1 lobo, que posicionas em uma zona de engajamento – nova ou não.';
   }
 
   // Ordem inicial das variações desta carta na grade

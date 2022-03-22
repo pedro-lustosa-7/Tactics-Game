@@ -79,8 +79,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, escolhes para uma zona de engajamento – nova ou não – 1 dentre 3 convocações: 1 urso; 3 lobos; 1 enxame.\n\n' +
-      'As fichas desta magia são: em combates, incontroláveis, sob que, nesta preferência, miram entes do oponente com "atacar", ou com "engajar", ou aguardam; em remobilizações, controláveis, mas o alvo de suas ações "posicionar" deve ser uma zona de engajamento, nova ou não.';
+      'Em pré-combates, escolhes para uma zona de engajamento – nova ou não – 1 dentre 3 convocações desta magia: 1 urso; 3 lobos; 1 enxame.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -59,8 +59,8 @@ export const GameUser = function ( config = {} ) {
         new m.MagicAstralProjection(),
         new m.MagicRage(),
         new m.MagicThunderStrike(),
-        new m.MagicAirCocoon(),
-        new m.MagicTheBeast(),
+        new m.MagicMacabreCommunion(),
+        new m.MagicNatureCall(),
         new m.MagicThePlot(),
         new m.MagicTheHoard()
       ], true );

@@ -80,8 +80,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Dono deve ter ao menos 1 nível em Enoth.\n\n' +
-      'Em pré-combates, por ente de baralho teu afastado, ocupas uma zona de engajamento – nova ou não – com 1 ficha de zumbi vezes metade do nível em Enoth de dono.\n\n' +
-      'Essas fichas, incontroláveis, miram entes do oponente com "atacar", ou com "engajar", ou aguardam, nessa preferência.';
+      'Em pré-combates, por ente de baralho teu afastado, esta magia convoca 1 ficha de zumbi vezes metade do nível em Enoth de dono. Então, distribuis essas fichas em zonas de engajamento – novas ou não.';
   }
 
   // Ordem inicial das variações desta carta na grade
