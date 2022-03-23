@@ -48,7 +48,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Destemido, o anão investiu contra o golem com seu malho encantado, que com facilidade colidiu contra o busto do constructo, imediatamente o desintegrando de volta à terra.';
+    content.epigraph = 'Destemido, o anão investiu rumo ao inimigo com seu malho encantado, e com facilidade acertou seu busto. Após o impacto, de seu corpo, de pedra, não restou nada senão ruína e pó.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -92,7 +92,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ataque "bater": se contra golens ou alvos vinculados a "Pele Rochosa", afasta-os ao aplicar um dano de ao menos 1/3 de sua vida base; é automaticamente um crítico caso o oponente não use 1 ponto de destino contestável.';
+      'Se contra alvos vinculados a "Pele Rochosa", ataque "bater" os afasta ao aplicar um dano crítico.\n\n' +
+      'Ataque "bater" é automaticamente um crítico caso o oponente não use 1 ponto de destino contestável.';
   }
 
   // Ordem inicial das variações desta carta na grade

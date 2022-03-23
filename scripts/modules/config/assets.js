@@ -111,8 +111,8 @@ defineProperties: {
         undead: 'undead',
         salamander: 'salamander',
         golem: 'golem',
-        tulpa: 'dummy-icon',
-        spirit: 'dummy-icon',
+        tulpa: 'tulpa',
+        spirit: 'spirit',
         demon: 'demon',
         angel: 'angel'
       },

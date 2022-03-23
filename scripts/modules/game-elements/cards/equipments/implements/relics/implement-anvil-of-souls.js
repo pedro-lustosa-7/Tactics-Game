@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado. Usado comumente para animar golens, esse metal, sob um formato granular, é inserido no centro de seus corpos.';
+    content.epigraph = 'Usada comumente para fabricar golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

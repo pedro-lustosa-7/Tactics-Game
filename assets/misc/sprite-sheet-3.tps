@@ -199,6 +199,8 @@
             <key type="filename">../images/source/icons/beings/ogre.png</key>
             <key type="filename">../images/source/icons/beings/orc.png</key>
             <key type="filename">../images/source/icons/beings/salamander.png</key>
+            <key type="filename">../images/source/icons/beings/spirit.png</key>
+            <key type="filename">../images/source/icons/beings/tulpa.png</key>
             <key type="filename">../images/source/icons/beings/undead.png</key>
             <key type="filename">../images/source/icons/beings/wolf.png</key>
             <key type="filename">../images/source/icons/equipments/garment.png</key>
@@ -660,6 +662,8 @@
             <filename>../images/source/icons/primitive-types/creature.png</filename>
             <filename>../images/source/icons/primitive-types/equipment.png</filename>
             <filename>../images/source/icons/primitive-types/magic.png</filename>
+            <filename>../images/source/icons/beings/spirit.png</filename>
+            <filename>../images/source/icons/beings/tulpa.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

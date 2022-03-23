@@ -5,8 +5,8 @@ Propriedades de Ações:
       Ação Proativa: Jogador escolhe a acionar.
         Ação Plena: Ação não pode ser cometida por acionante esgotado, e sempre o esgota.
         Ação Parcial: Ação não pode ser cometida por acionante esgotado, e apenas o esgota caso ele já tenha feito outra ação parcial no estágio atual.
-        Ação Livre: Ação pode ser cometida por acionante esgotado, e nunca o esgota se ele ainda não o estiver.
-      Ação Reativa: Ação é uma resposta automática a outra.
+        Ação Livre: Ação não pode ser cometida por acionante esgotado, mas nunca o esgota se ele ainda não o estiver.
+      Ação Reativa: Ação é uma resposta automática a outra. Pode ser cometida por acionante esgotado.
     Em outros estágios:
       Ação Dedicada: Seu cometimento contribui para o limite de jogadas de seu jogador no estágio atual.
       Ação Livre: Seu cometimento não contribui para o limite de jogadas de seu jogador no estágio atual, mas, por padrão, apenas pode ser cometida 1 vez por vinculado.
@@ -74,6 +74,8 @@ Ações por Estágios:
     Ações Livres:
       Sustentar      ( Apenas para canalizadores )
     Ações Reativas:
+      Atacar
+      Defender
       Reagir
 
   Período da Remobilização:

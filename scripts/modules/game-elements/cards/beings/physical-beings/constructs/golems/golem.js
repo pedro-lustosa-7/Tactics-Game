@@ -60,7 +60,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Após esculpidos, golens são animados através da transferência da alma de um humanoide para seu corpo. Essa alma, sem mais memórias e volição, é incapaz de outro intento senão o de servir a seu dono.';
+    content.epigraph = 'Moldados com ferro, golens são animados através da transferência de uma alma humanoide para seu corpo. Essa alma, sem mais memórias e volição, é incapaz de outro intento senão o de servir a seu dono.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -116,7 +116,7 @@ defineProperties: {
     let conductivity = content.stats.effectivity.conductivity;
 
     /// Atual
-    conductivity.current = 1;
+    conductivity.current = 3;
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
     let currentResistances = content.stats.effectivity.resistances.current;
@@ -128,13 +128,6 @@ defineProperties: {
       // Elementais
       fire: 5
     } );
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'É afastado ao, em um ataque, sofrer um dano físico maior que metade da vida base.';
   }
 
   // Ordem inicial das variações desta carta na grade

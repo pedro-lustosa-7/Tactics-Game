@@ -908,6 +908,74 @@
               </ul>
             </div>
           </section>
+          <section id="usage">
+            <header class="content-header">
+              <h5 class="title">
+                Uso
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                Quando uma carta de ativo é ativada, suas mecânicas – como seus efeitos, ou as [ações/estatísticas] que concede a seu dono – não necessariamente
+                também o são, ou persistem durante todo seu tempo de ativação. Em muitos casos, para ativar – ou, no caso destas, <b>usar</b> – suas mecânicas é
+                necessário que o dono cometa uma ação distinta da cometida para ativar o ativo. O tipo de <b>uso</b> de um ativo indica, pois, se enquanto ele
+                estiver ativo suas mecânicas: indissociavelmente também estão, caso em que seu uso é <b>estático</b>; são usadas de modo alternável, caso em que
+                seu uso é <b>dinâmico</b>.
+              </p>
+              <hr>
+              <p class="text-block">
+                Equipamentos não embutidos são por padrão ativados através da ação <q>equipar</q>, cujo alvo deve ser um equipamento suspenso do jogador do
+                acionante. Após um equipamento ser ativado:
+              </p>
+              <ul id="usage-by-equipment-list">
+                <li>
+                  <p class="text-block">
+                    Caso ele seja uma arma, pode ser usado e desusado segundo a vontade de seu jogador. Com isso, o uso de toda arma é dinâmico.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Caso ele seja um traje, é sempre usado, e apenas é desusado quando é inativado. Com isso, o uso de todo traje é estático.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Caso ele seja um apetrecho, seu uso varia por carta, entre estático e dinâmico.
+                  </p>
+                </li>
+              </ul>
+              <p class="text-block">
+                A ação <q>manejar</q> é cometida por humanoides para alternar o uso de seus equipamentos dinâmicos. Em adição, todo equipamento não embutido
+                que esteja ativo pode:
+              </p>
+              <ul id="equipment-related-actions-list">
+                <li>
+                  <p class="text-block">
+                    Ser suspenso por seu dono através da ação <q>desequipar</q>. Nesse caso, como sua atividade volta a ser a suspensa, ele posteriormente pode
+                    ser reativado, seja pelo mesmo humanoide, seja por outros.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Alterar seu dono e seu vinculante para outro humanoide ativo na grade de seu jogador. Para isso, o dono original comete a ação
+                    <q>transferir</q>, e seu jogador escolhe o novo dono do equipamento.
+                  </p>
+                </li>
+              </ul>
+              <p class="text-block">
+                As ações <q>equipar</q>, <q>desequipar</q> e <q>transferir</q> apenas podem ser cometidas por entes que não estejam em zonas de engajamento.
+              </p>
+              <hr>
+              <p class="text-block">
+                O uso de magias é sempre dinâmico. Por padrão, elas são tanto ativadas quanto usadas através da ação <q>canalizar</q>, cujo alvo deve ser ou uma
+                magia suspensa do jogador do acionante – para a ativar e, então, usá-la 1 vez – ou uma magia ativa do acionante – para a usar outras vezes.
+              </p>
+              <p class="text-block">
+                Diferentemente de equipamentos, não há nenhuma ação que suspenda magias ativas, pelo que, por padrão, ao longo de uma batalha uma magia apenas é
+                usável pelo primeiro ente que a ativar.
+              </p>
+            </div>
+          </section>
         </div>
       </section>
       <section id="attacks-and-defenses">
@@ -1076,6 +1144,19 @@
           <p class="text-block">
             Cada vez que uma manobra é encerrada, o valor de sua recuperação diminui em 2 pontos, sendo convertido para 0 quando menor do que este valor. Ao
             início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
+          </p>
+        </div>
+      </section>
+      <section id="wielding">
+        <header class="content-header">
+          <h4 class="title">
+            Empunhadura
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Em adição, quando um equipamento dinâmico é usado, ele pode ocupar <b>mãos</b> de seu dono. Todo humanoide tem a princípio 2 mãos disponíveis, e,
+            enquanto um equipamento estiver em uso, uma quantidade de suas mãos relativa à <b>empunhadura</b> do equipamento precisa ser ocupada.
           </p>
         </div>
       </section>

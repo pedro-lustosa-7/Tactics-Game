@@ -95,7 +95,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Se contra golens ou alvos vinculados a "Pele Rochosa", ataque "bater" afasta-os ao aplicar um dano de ao menos 1/3 de sua vida base.';
+      'Se contra alvos vinculados a "Pele Rochosa", ataque "bater" os afasta ao aplicar um dano crítico.';
   }
 
   // Ordem inicial das variações desta carta na grade
