@@ -750,6 +750,10 @@
                 Fichas controladas pela <abbr>IA</abbr> seguem uma lógica completamente determinista, pelo que elas sempre farão o mesmo ato ante uma mesma
                 situação.
               </p>
+              <p class="text-block">
+                Por fim, detalhes sobre a ativação de cada ficha são encontrados na descrição da ação <a href="">convocar</a>, que as ativa e, por padrão, é
+                habilitada apenas a vothes – isso é, canalizadores de Voth.
+              </p>
             </div>
           </section>
           <section id="ownership">
@@ -924,8 +928,8 @@
               </p>
               <hr>
               <p class="text-block">
-                Equipamentos não embutidos são por padrão ativados através da ação <q>equipar</q>, cujo alvo deve ser um equipamento suspenso do jogador do
-                acionante. Após um equipamento ser ativado:
+                Equipamentos não embutidos são por padrão ativados através da ação <q><a href="">equipar</a></q>, cujo alvo deve ser um equipamento suspenso do
+                jogador do acionante. Após um equipamento ser ativado:
               </p>
               <ul id="usage-by-equipment-list">
                 <li>
@@ -945,20 +949,20 @@
                 </li>
               </ul>
               <p class="text-block">
-                A ação <q>manejar</q> é cometida por humanoides para alternar o uso de seus equipamentos dinâmicos. Em adição, todo equipamento não embutido
-                que esteja ativo pode:
+                A ação <q><a href="">manejar</a></q> é cometida por humanoides para alternar o uso de seus equipamentos dinâmicos. Em adição, todo equipamento
+                não embutido que esteja ativo pode:
               </p>
               <ul id="equipment-related-actions-list">
                 <li>
                   <p class="text-block">
-                    Ser suspenso por seu dono através da ação <q>desequipar</q>. Nesse caso, como sua atividade volta a ser a suspensa, ele posteriormente pode
-                    ser reativado, seja pelo mesmo humanoide, seja por outros.
+                    Ser suspenso por seu dono através da ação <q><a href="">desequipar</a></q>. Nesse caso, como sua atividade volta a ser a suspensa, ele
+                    posteriormente pode ser reativado, seja pelo mesmo humanoide, seja por outros.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
                     Alterar seu dono e seu vinculante para outro humanoide ativo na grade de seu jogador. Para isso, o dono original comete a ação
-                    <q>transferir</q>, e seu jogador escolhe o novo dono do equipamento.
+                    <q><a href="">transferir</a></q>, e seu jogador escolhe o novo dono do equipamento.
                   </p>
                 </li>
               </ul>
@@ -967,8 +971,9 @@
               </p>
               <hr>
               <p class="text-block">
-                O uso de magias é sempre dinâmico. Por padrão, elas são tanto ativadas quanto usadas através da ação <q>canalizar</q>, cujo alvo deve ser ou uma
-                magia suspensa do jogador do acionante – para a ativar e, então, usá-la 1 vez – ou uma magia ativa do acionante – para a usar outras vezes.
+                O uso de magias é sempre dinâmico. Por padrão, elas são tanto ativadas quanto usadas através da ação <q><a href="">canalizar</a></q>, cujo alvo
+                deve ser ou uma magia suspensa do jogador do acionante – para a ativar e, então, usá-la 1 vez – ou uma magia ativa do acionante – para a usar
+                outras vezes.
               </p>
               <p class="text-block">
                 Diferentemente de equipamentos, não há nenhuma ação que suspenda magias ativas, pelo que, por padrão, ao longo de uma batalha uma magia apenas é
@@ -978,52 +983,97 @@
           </section>
         </div>
       </section>
-      <section id="attacks-and-defenses">
+      <section id="actions-flow-cost">
         <header class="content-header">
-          <h5 class="title">
-            Ataques e defesas
-          </h5>
+          <h4 class="title">
+            Custo de fluxo de ações
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            Dentre as ações que entes podem cometer, as que envolvem o combate não mágico agrupam subações chamadas de <b>manobras</b>. Elas são
-            discriminadas em <b>manobras ofensivas</b>, também chamadas de <b>ataques</b>, e <b>manobras defensivas</b>, também chamadas de <b>defesas</b>.
+            Por padrão, ações são concluídas no momento em que são iniciadas. Contudo, algumas – em particular, <q>canalizar</q> – podem levar certo tempo até
+            serem concluídas. Esse tempo é indicado por seu <b>custo de fluxo</b>, que, em períodos do combate, é medido em segmentos. Como exemplo, se uma ação
+            com um custo de fluxo igual a 3 é acionada no segmento 6 do bloco 2 de um combate, ela apenas é concluída no segmento 3 do bloco 2 desse combate.
+            Ações cujo custo de fluxo seja 0 são consideradas sem custo de fluxo, sendo concluídas imediatamente.
           </p>
           <p class="text-block">
-            No jogo, existem várias manobras ofensivas e defensivas, com nome – como <q>Bater</q>, <q>Cortar</q> e <q>Bloquear</q> – e estatísticas
-            próprias. Todavia, cada ente apenas tem acesso a uma parcela do total de manobras, definida por fatores como os dados e equipamentos do ente.
+            Durante o progresso de uma ação, o ente que a comete se torna <b>ocupado</b> e não pode, nesse estado, cometer outras ações, salvo a ação livre
+            <q><a href="">abortar</a></q>, via que ele voluntariamente <b>interrompe</b> a ação em andamento. Uma ação também pode ser interrompida via outros
+            atos – em geral, oriundos do oponente –; nesses casos, ela é qualificada como <b>impedida</b>.
           </p>
           <p class="text-block">
-            As manobras ofensivas consistem em um ente atacante desferindo um ataque contra um ente defensor, normalmente com o propósito de o remover da
-            partida. As manobras defensivas, por sua vez, são ações feitas apenas em resposta a esses ataques, e por o seu defensor. Cada defesa, porém,
-            apenas é válida para uma parcela de ataques, pelo que um ente apenas pode se defender de ataques para os que tenha 1 ou mais defesas válidas.
-            Neste manual, o <a href="#maneuvers-appendix">apêndice de manobras</a> lista todas as manobras do jogo, assim como que defesas são válidas para
-            que ataques.
+            Toda ação interrompida é considerada como cometida para efeito de se determinar as ações restantes que seu ente pode cometer, pelo que um ente se
+            esgota caso sua ação interrompida seja uma plena ou uma segunda parcial.
           </p>
           <p class="text-block">
-            A perícia com que uma manobra é feita é representada por pontos. Ao início de cada combate, cada manobra que um ente pode acionar tem de 1 a 10
-            pontos – essa quantidade inicial varia em função de estatísticas de seu ente. Quando um ente aciona uma manobra, seu jogador <b>atribui</b> a
-            ela uma quantidade de seus pontos a sua escolha, que, ao fim da manobra, são por padrão perdidos durante o resto do combate em que se estiver –
-            isso é, não podem mais ser atribuídos a outras manobras durante esse período. Ao início de um novo turno da batalha, todos esses pontos perdidos
-            são restaurados, de modo que os pontos de cada manobra voltam a seu valor inicial.
+            Uma ação pode ser cometida ao longo de segmentos de blocos distintos; assim, para o cálculo de seu custo de fluxo, todos os segmentos de um combate
+            são considerados como em um único bloco. Por outro lado, não é possível que uma ação progrida para além de um período do combate, pelo que ao fim de
+            um todas as ações ainda em progresso são automaticamente impedidas.
           </p>
           <p class="text-block">
-            Como exemplo, um ente que tenha 7 pontos iniciais disponíveis para uma defesa <q>Repelir</q> e, em resposta a um ataque, atribua a essa manobra
-            4 pontos terá, ao fim de seu cometimento e até o próximo turno da batalha, apenas 3 pontos disponíveis para usar em outras manobras.
+            Uma magia apenas é usada quando a ação <q>canalizar</q> que a mirou é concluída. O custo de fluxo base dessa ação varia por magia, de 0 a 5; por
+            extensão, esses valores equivalem, respectivamente, ao <b>custo de fluxo mínimo</b> e ao <b>custo de fluxo máximo</b> de toda magia. É possível que
+            efeitos ajustem o custo de fluxo para canalização de uma magia, mas seu valor atual nunca pode ser menor do que seu valor mínimo, e enquanto ele for
+            maior do que seu valor máximo sua magia não pode ser canalizada.
+          </p>
+        </div>
+      </section>
+      <section id="attacks-and-defenses">
+        <header class="content-header">
+          <h4 class="title">
+            Ataques e defesas
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Dentre as ações que entes podem cometer, as que envolvem o combate não mágico agrupam subações chamadas de <b>manobras</b>. Elas são discriminadas
+            em <b>manobras ofensivas</b>, também chamadas de <b>ataques</b>, e <b>manobras defensivas</b>, também chamadas de <b>defesas</b>. Todo ataque e
+            defesa pertence, respectivamente, às superações <q><a href="">atacar</a></q> e <q><a href="">defender</a></q>.
+          </p>
+          <p class="text-block">
+            No jogo, existem várias manobras ofensivas e defensivas, com nome – como <q>bater</q>, <q>cortar</q> e <q>repelir</q> – e estatísticas próprias.
+            Todavia, cada ente apenas tem acesso a uma parcela do total de manobras. Por padrão, as manobras de um ente equivalem às concedidas por sua raça –
+            chamadas de <b>naturais</b> – e às concedidas por suas armas em uso; em adição, powthes – isso é, canalizadores de Powth – têm acesso a uma manobra
+            especial, chamada de <q><a href="">raio de mana</a></q>.
+          </p>
+          <p class="text-block">
+            As manobras ofensivas, por padrão ações plenas, consistem em um ente atacante desferindo um ataque contra um ente defensor, normalmente com o
+            propósito de o remover da partida. Por sua vez, as manobras defensivas são ações reativas em resposta a esses ataques, cometidas por seu defensor.
+            Cada defesa, porém, apenas é válida para uma parcela de ataques, pelo que um ente apenas pode se defender de ataques para os que tenha 1 ou mais
+            defesas válidas. Neste manual, o <a href="#maneuvers-appendix">apêndice de manobras</a> lista todas as manobras do jogo, assim como que defesas são
+            válidas para que ataques.
+          </p>
+          <p class="text-block">
+            A perícia com que uma manobra é feita é representada por pontos. Ao início de cada combate, cada fonte de manobras de um ente – como cada manobra
+            natural sua, ou as manobras de uma arma em uso – tem de 1 a 10 pontos – essa quantidade inicial varia em função de estatísticas de seu ente. Quando
+            um ente aciona uma manobra de uma de suas fontes de manobras, seu jogador <b>atribui</b> a ela uma quantidade de seus pontos a sua escolha, que, ao
+            fim da manobra, são por padrão perdidos durante o resto do combate em que se estiver – isso é, não podem mais ser atribuídos a outras manobras da
+            mesma fonte durante esse período. Ao início de um novo turno da batalha, todos esses pontos perdidos são restaurados, de modo que os pontos de cada
+            fonte de manobras voltam a seu valor inicial.
+          </p>
+          <p class="text-block">
+            Como exemplo, um ente que tenha 7 pontos iniciais disponíveis para a arma em uso <q>espada bastarda</q> e atribua, em resposta a um ataque, 4 pontos
+            para a defesa dessa arma <q>bloquear</q> terá, ao fim de seu cometimento e até o próximo turno da batalha, apenas 3 pontos disponíveis para usar em
+            outras manobras com essa arma.
+          </p>
+          <p class="text-block">
+            Entes podem ter até 3 fontes de manobras distintas ao mesmo tempo, em que 2 podem provir de ataques naturais ou de armas – sendo discriminadas em
+            fonte de manobras <b>primária</b> e <b>secundária</b> – e 1 é reservada para a defesa natural <q>esquiva</q>, quando existente. Em adição, todos os
+            entes que cometem manobras têm um <b>quadro de combatividade</b>, que indica seus pontos base e ainda disponíveis para suas fontes de manobras
+            atuais.
           </p>
           <p class="text-block">
             Os pontos de ataques e de defesas podem ser complementados por pontos de 1 ou mais <b>modificadores</b> de, respectivamente, ataque e defesa,
-            oriundos de diversas mecânicas e cartas. Alguns desses modificadores, chamados de <b>estáticos</b>, são sempre aplicados, ao passo que os
-            demais, chamados de <b>dinâmicos</b>, são aplicados ao juízo de seu jogador. Os pontos de um modificador estático são sempre preservados, sendo,
-            com isso, integralmente reutilizados em outras manobras com esse modificador; os pontos de um modificador dinâmico, por sua vez, são, como o
-            padrão para pontos de manobras, sempre perdidos durante o resto do combate em que se estiver.
+            oriundos de diversas mecânicas e cartas. Alguns desses modificadores, chamados de <b>estáticos</b>, são sempre aplicados, ao passo que os demais,
+            chamados de <b>dinâmicos</b>, são aplicados ao juízo de seu jogador. Os pontos de um modificador estático são sempre preservados, sendo, com isso,
+            integralmente reutilizados em outras manobras com esse modificador; por sua vez, os pontos de um modificador dinâmico são, como o padrão para pontos
+            de fontes de manobras, sempre perdidos durante o resto do combate em que se estiver.
           </p>
           <p class="text-block">
             É possível que os pontos de um modificador estático sejam negativos. Com isso, modificadores com pontos positivos são também chamados de
-            <b>bônus</b>, e os com pontos negativos são também chamados de <b>penalidades</b>. A quantidade de pontos de cada modificador varia de -5 a 5,
-            e o total de pontos de modificadores a complementarem um ataque ou defesa é de -10 e 10. Assim, se a soma de todos os pontos de modificadores de
-            uma manobra ultrapassar essa delimitação, o resultado dessa soma é convertido para -10 se menor do que este valor ou para 10 se maior do que
-            este valor.
+            <b>bônus</b>, e os com pontos negativos são também chamados de <b>penalidades</b>. A quantidade de pontos de cada modificador varia de -5 a 5, e o
+            total de pontos de modificadores a complementarem um ataque ou defesa é de -10 e 10. Assim, se a soma de todos os pontos de modificadores de uma
+            manobra ultrapassar essa delimitação, o resultado dessa soma é convertido para -10 se menor do que este valor ou para 10 se maior do que este valor.
           </p>
           <p class="text-block">
             A interação entre um ataque e uma defesa é resolvida em uma <b>parada de combate</b>, que procede de acordo com as etapas abaixo:
@@ -1082,30 +1132,80 @@
           </ol>
           <p class="text-block">
             Ao fim de uma parada de combate, os pontos de ataque efetivos são infligidos ao defensor. Se, porém, eles forem 0, isso implica que o defensor
-            conseguiu evitar o ataque por completo. No parágrafo abaixo, a dinâmica de uma parada de combate é exemplificada:
+            conseguiu evitar o ataque por completo.
           </p>
           <p class="text-block">
-            Um ente de um jogador aciona o ataque <q>Cortar</q> contra um ente do oponente, o que lança uma parada de combate. Nesta parada, o jogador do
-            atacante atribui 7 pontos ao ataque e, então, o jogador do defensor atribui 5 pontos à defesa <q>Bloquear</q>. A manobra do atacante possui um
+            No parágrafo abaixo, a dinâmica de uma parada de combate é exemplificada:
+          </p>
+          <p class="text-block">
+            Um ente de um jogador aciona o ataque <q>cortar</q> contra um ente do oponente, o que lança uma parada de combate. Nesta parada, o jogador do
+            atacante atribui 7 pontos ao ataque e, então, o jogador do defensor atribui 5 pontos à defesa <q>bloquear</q>. A manobra do atacante possui um
             bônus estático de 1 ponto, e o jogador do atacante acrescenta a esse ponto 3 pontos de um modificador dinâmico, de modo que o modificador de
-            ataque final dessa parada seja 4. O defensor não tem nenhum modificador estático para sua manobra, mas seu jogador inclui 5 pontos de um
-            modificador dinâmico, que equivalem, pois, ao modificador de defesa dessa parada. O modificador de defesa é, então, subtraído do modificador de
-            ataque, de modo que o modificador do combate dessa parada seja -1. Esse modificador é, então, subtraído dos pontos de defesa da parada, o que os
-            aumenta para 6. Por fim, os pontos ajustados de defesa são subtraídos dos pontos de ataque, e, assim, a parada é encerrada com o ente atacante
-            desferindo apenas 1 ponto de ataque contra o ente defensor.
+            ataque final dessa parada seja 4. O defensor não tem nenhum modificador estático para sua manobra, mas seu jogador inclui 5 pontos de um modificador
+            dinâmico, que equivalem, pois, ao modificador de defesa dessa parada. O modificador de defesa é, então, subtraído do modificador de ataque, de modo
+            que o modificador do combate dessa parada seja -1. Esse modificador é, então, subtraído dos pontos de defesa da parada, o que os aumenta para 6. Por
+            fim, os pontos ajustados de defesa são subtraídos dos pontos de ataque, e, assim, a parada é encerrada com o ente atacante desferindo apenas 1 ponto
+            de ataque contra o ente defensor.
           </p>
           <p class="text-block">
             Nos casos em que o defensor não tenha nenhuma defesa válida para a manobra ofensiva desferida, uma parada de combate ainda é lançada, mas seus
             pontos de defesa e modificador de defesa são sempre 0, pelo que apenas eventuais penalidades de ataque afetam os pontos de ataque atribuídos.
           </p>
           <p class="text-block">
-            Ao invés de por ações de entes, alguns ataques são provocados por efeitos de cartas – em especial, de magias. Nesses casos, eles não são
-            manobras, por padrão não têm uma defesa válida, e tampouco lançam paradas de combate, sendo todos os seus pontos automaticamente infligidos ao
-            ente que sofre seu efeito.
+            Ao invés de por ações de entes, alguns ataques são provocados por efeitos de cartas – em especial, de magias. Nesses casos, eles não são manobras,
+            por padrão não têm uma defesa válida, e tampouco lançam paradas de combate, sendo todos os seus pontos automaticamente infligidos ao ente que sofre
+            seu efeito.
+          </p>
+        </div>
+      </section>
+      <section id="hands-and-wielding">
+        <header class="content-header">
+          <h4 class="title">
+            Mãos e empunhadura
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Enquanto um equipamento dinâmico é usado, na maioria dos casos ele precisa ocupar <b>mãos</b> de seu dono. Todo humanoide tem a princípio 2 mãos
+            disponíveis, discriminadas em <b>hábil</b> – que equivale a sua fonte de manobras primária – e <b>inábil</b> – que equivale a sua fonte de manobras
+            secundária. A quantidade de mãos que um equipamento em uso ocupa é definida por sua <b>empunhadura</b>, em que equipamentos:
+          </p>
+          <ul id="hands-occupied-by-wielding-list">
+            <li>
+              <p class="text-block">
+                <b>Amanuais</b> não ocupam nenhuma mão.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                <b>Unimanuais</b> e <b>multimanuais</b> ocupam 1 mão.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                <b>Bimanuais</b> ocupam 2 mãos.
+              </p>
+            </li>
+          </ul>
+          <hr>
+          <p class="text-block">
+            Quando as 2 mãos de um humanoide estão disponíveis, armas ocupam primeiro sua mão habil, e apetrechos, sua mão inábil. Quando apenas 1 mão está
+            disponível, a mão ocupada primeiro por qualquer equipamento é a que estiver vacante.
           </p>
           <p class="text-block">
-            Por fim, chama-se de <b>natural</b> todo ataque ou defesa que provenha diretamente de um ente, em contraste com ataques e defesas oriundas de
-            ativos.
+            Caso as mãos requeridas por um equipamento excedam as mãos disponíveis de seu dono, os equipamentos já em uso por ele são desusados até que haja
+            mãos disponíveis suficientes para o uso desse equipamento. Nesses casos, o equipamento em sua mão inábil é desusado primeiro, quando existente.
+          </p>
+          <hr>
+          <p class="text-block">
+            Por padrão, as mãos de um humanoide não cometem manobras de equipamentos com a mesma eficácia. Com isso, um equipamento que seja a fonte de manobras
+            secundária de um humanoide lhe concede uma penalidade de -2 durante o cometimento de suas manobras.
+          </p>
+          <p class="text-block">
+            Adicionalmente, embora tanto equipamentos unimanuais quanto multimanuais ocupem apenas 1 mão, as manobras das últimas também recebem uma penalidade
+            de -2 enquanto nenhuma mão de seu dono estiver disponível. Nessa situação, enquanto uma arma multimanual que ocupe sua mão hábil tem uma penalidade
+            de -2, uma arma multimanual que ocupe sua mão inábil soma a essa penalidade a penalidade de estar na mão inábil, de modo que a penalidade final seja
+            de -4.
           </p>
         </div>
       </section>
@@ -1144,19 +1244,6 @@
           <p class="text-block">
             Cada vez que uma manobra é encerrada, o valor de sua recuperação diminui em 2 pontos, sendo convertido para 0 quando menor do que este valor. Ao
             início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
-          </p>
-        </div>
-      </section>
-      <section id="wielding">
-        <header class="content-header">
-          <h4 class="title">
-            Empunhadura
-          </h4>
-        </header>
-        <div class="content-body">
-          <p class="text-block">
-            Em adição, quando um equipamento dinâmico é usado, ele pode ocupar <b>mãos</b> de seu dono. Todo humanoide tem a princípio 2 mãos disponíveis, e,
-            enquanto um equipamento estiver em uso, uma quantidade de suas mãos relativa à <b>empunhadura</b> do equipamento precisa ser ocupada.
           </p>
         </div>
       </section>
@@ -1205,6 +1292,9 @@
             perfuração</q>. Nesses ataques, o primeiro tipo de dano expresso, que por padrão é o com mais pontos, é chamado de <b>principal</b>, e os outros
             são chamados de <b>colaterais</b>.
           </p>
+          <p class="text-block">
+            Infligir 1 ou mais pontos de dano a um acionante por padrão impede sua ação, e é o modo mais comum de se conseguir isso.
+          </p>
         </div>
       </section>
       <section id="resistance-types">
@@ -1250,6 +1340,32 @@
           <p class="text-block">
             Como exemplo, um ataque de 3 pontos efetivos e 7 pontos de dano de corte cuja penetração seja 2 reduz para 4 uma resistência contra corte de 6
             do ente que o sofre, de modo que os pontos de dano infligidos a esse ente sejam 9, ao invés de 3.
+          </p>
+        </div>
+      </section>
+      <section id="garments-coverage">
+        <header class="content-header">
+          <h5 class="title">
+            Cobertura de trajes
+          </h5>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            A <b>cobertura</b> de um traje limita a quantos pontos efetivos de um ataque suas resistências são aplicáveis. Seu valor varia de 0 a 10, e
+            equivale, pois, à quantidade de pontos de ataque efetivos cujos pontos de dano serão reduzidos pelos pontos da resistência homônima do traje.
+          </p>
+          <p class="text-block">
+            Trajes cujo valor da cobertura seja 0 são considerados sem cobertura e não têm estatísticas de resistências, pelo que são usados apenas por seus
+            efeitos. Em adição, resistências naturais também não têm cobertura; em seu caso, seus pontos afetam todos os pontos efetivos de um ataque.
+          </p>
+          <p class="text-block">
+            Como exemplo, 1 ataque de 5 pontos efetivos e 10 pontos de dano de concussão que é desferido contra um ente sem resistências naturais e com um
+            traje cuja resistência contra concussão seja 6 e a cobertura seja 4 inflige a esse ente 26 pontos de dano, em que os pontos de dano dos
+            primeiros 4 pontos de ataque são reduzidos pela resistência contra concussão do traje – de modo que se tornam 4 – e os pontos de dano do último
+            ponto de ataque, já acima da cobertura desse traje, são infligidos por completo. Nessa mesma situação, se o ente defensor tivesse também 3
+            pontos de resistência natural contra concussão, os pontos de dano infligidos a ele seriam 11, em que, nos 4 primeiros pontos de ataque,
+            os pontos da resistência natural se somariam aos pontos da resistência do traje para reduzir para 1 o dano de cada ponto de ataque, e, no último
+            ponto de ataque, a resistência natural reduziria o dano para 7.
           </p>
         </div>
       </section>
@@ -1333,18 +1449,19 @@
       </section>
       <section id="beings-combativeness">
         <header class="content-header">
-          <h5 class="title">
+          <h4 class="title">
             Combatividade de entes
-          </h5>
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            Ações de entes que se relacionam com combates são controladas por suas estatísticas de <b>combatividade</b>. Essas estatísticas, por sua vez,
-            são discriminadas em estatísticas de luta e de canalização, e seus valores são também chamados de <b>níveis</b>.
+            Ações de entes que se relacionam com combates são controladas por suas estatísticas de <b>combatividade</b>. Essas estatísticas, por sua vez, são
+            discriminadas em estatísticas de luta e de canalização, e seus valores são também chamados de <b>níveis</b>.
           </p>
+          <hr>
           <p class="text-block">
-            Chama-se de <b>luta</b> qualquer tipo de combate que não se relacione com magias. Todos os entes têm estatísticas de luta, que variam de 1 a 10.
-            O valor de uma estatística de luta define a quantidade máxima de pontos que por padrão seu ente pode atribuir a uma manobra que use aquela
+            Chama-se de <b>luta</b> qualquer tipo de combate que não se relacione com magias. Todos os entes têm estatísticas de luta, cujo valor varia de 1 a
+            10. O valor de uma estatística de luta define a quantidade máxima de pontos que por padrão seu ente pode atribuir a uma manobra que use aquela
             estatística, sendo a quantidade mínima sempre 1.
           </p>
           <p class="text-block">
@@ -1361,6 +1478,7 @@
             respectiva arma. Um humanoide que, como exemplo, tenha ativado uma arma cuja atuação seja machado usará, em ataques e defesas concedidos por
             essa arma, sua estatística de luta <q>machados</q>.
           </p>
+          <hr>
           <p class="text-block">
             As estatísticas de canalização representam a capacidade de um ente canalizar magias. Seus valores variam de 1 a 5, e para cada senda há uma
             estatística de canalização de mesmo nome, que é a usada para a canalização de magias da senda homônima.
@@ -1389,39 +1507,6 @@
           <p class="text-block">
             O mana atual de um canalizador para uma senda nunca pode ser maior do que seu mana base para essa senda. Em adição, não é possível que entes se
             beneficiem de efeitos para que consigam canalizar magias com custo de mana atual superior a 20.
-          </p>
-        </div>
-      </section>
-      <section id="actions-flow-cost">
-        <header class="content-header">
-          <h5 class="title">
-            Custo de fluxo de ações
-          </h5>
-        </header>
-        <div class="content-body">
-          <p class="text-block">
-            A maior parte das ações é concluída no momento em que é iniciada. Contudo, algumas – em particular, a canalização de magias – levam certo tempo
-            até serem concluídas. Esse tempo é indicado por seu <b>custo de fluxo</b>, que, em períodos do combate, é medido em segmentos. Como exemplo, se
-            uma ação com um custo de fluxo igual a 3 é acionada no segmento 6 do bloco 2 de um combate, ela apenas é concluída no segmento 3 do bloco 2
-            desse combate.
-          </p>
-          <p class="text-block">
-            Durante o progresso de uma ação, o ente que a comete se torna <b>ocupado</b>, e não pode, nesse estado, cometer outras ações, salvo uma ação
-            para <b>abortar</b> sua ação em andamento. Quando uma ação é abortada, ela é, pois, voluntariamente <b>interrompida</b> por seu jogador. Em
-            contraste, uma ação interrompida via outros atos – em geral, oriundos do oponente – é qualificada como <b>impedida</b>. Infligir 1 ou mais
-            pontos de dano a um acionante por padrão impede sua ação, e é o modo mais comum de se conseguir isso.
-          </p>
-          <p class="text-block">
-            Uma ação pode ser cometida ao longo de segmentos de blocos distintos; assim, para o cálculo de seu custo de fluxo, todos os segmentos de um
-            combate são considerados como em um único bloco. Por outro lado, não é possível que uma ação progrida para além de um período do combate, pelo
-            que ao fim de um todas as ações ainda em progresso são automaticamente impedidas. Em adição, ações cujo custo de fluxo seja 0 são consideradas
-            sem custo de fluxo – o padrão.
-          </p>
-          <p class="text-block">
-            O valor base do custo de fluxo para canalização de magias varia de 0 a 5; por extensão, esses valores equivalem, respectivamente, ao <b>custo de
-            fluxo mínimo</b> e ao <b>custo de fluxo máximo</b> de canalizações. É possível que efeitos ajustem o custo de fluxo para canalização de uma
-            magia, mas seu valor atual nunca pode ser menor do que seu valor mínimo e, enquanto ele for maior do que seu valor máximo, sua magia não pode
-            ser canalizada.
           </p>
           <p class="text-block">
             Imediatamente antes de a canalização de uma magia se iniciar, seu jogador atribui a ela o mana a ser usado para essa canalização. Contudo, esse
@@ -1729,32 +1814,6 @@
             A contagem de peso também influencia a agilidade atual de seu humanoide, em que, desconsiderando outros ajustes de agilidade – como seus pontos
             gastos durante um combate –, o valor atual da agilidade de um humanoide é igual ao maior valor entre 1 e o valor base de sua agilidade menos o
             valor de sua contagem de peso. Esse valor é ajustado tão logo a contagem de peso de seu humanoide seja alterada.
-          </p>
-        </div>
-      </section>
-      <section id="garments-coverage">
-        <header class="content-header">
-          <h5 class="title">
-            Cobertura de trajes
-          </h5>
-        </header>
-        <div class="content-body">
-          <p class="text-block">
-            A <b>cobertura</b> de um traje limita a quantos pontos efetivos de um ataque suas resistências são aplicáveis. Seu valor varia de 0 a 10, e
-            equivale, pois, à quantidade de pontos de ataque efetivos cujos pontos de dano serão reduzidos pelos pontos da resistência homônima do traje.
-          </p>
-          <p class="text-block">
-            Trajes cujo valor da cobertura seja 0 são considerados sem cobertura e não têm estatísticas de resistências, pelo que são usados apenas por seus
-            efeitos. Em adição, resistências naturais também não têm cobertura; em seu caso, seus pontos afetam todos os pontos efetivos de um ataque.
-          </p>
-          <p class="text-block">
-            Como exemplo, 1 ataque de 5 pontos efetivos e 10 pontos de dano de concussão que é desferido contra um ente sem resistências naturais e com um
-            traje cuja resistência contra concussão seja 6 e a cobertura seja 4 inflige a esse ente 26 pontos de dano, em que os pontos de dano dos
-            primeiros 4 pontos de ataque são reduzidos pela resistência contra concussão do traje – de modo que se tornam 4 – e os pontos de dano do último
-            ponto de ataque, já acima da cobertura desse traje, são infligidos por completo. Nessa mesma situação, se o ente defensor tivesse também 3
-            pontos de resistência natural contra concussão, os pontos de dano infligidos a ele seriam 11, em que, nos 4 primeiros pontos de ataque,
-            os pontos da resistência natural se somariam aos pontos da resistência do traje para reduzir para 1 o dano de cada ponto de ataque, e, no último
-            ponto de ataque, a resistência natural reduziria o dano para 7.
           </p>
         </div>
       </section>

@@ -93,7 +93,7 @@ defineProperties: {
         // Título
         title: 'Empunhadura Exímia',
         // Descrição
-        description: 'Elfos não sofrem penalidades de empunhadura dupla.'
+        description: 'Elfos não sofrem penalidades de empunhadura relativas a equipamentos [multimanuais/em mãos inábeis].'
       }
     } );
 

@@ -72,6 +72,7 @@ Ações por Estágios:
       Posicionar     ( Apenas via apetrecho "Tapete Voador" )
       Encerrar       ( Apenas via apetrecho "Sino do Descanso" )
     Ações Livres:
+      Abortar
       Sustentar      ( Apenas para canalizadores )
     Ações Reativas:
       Atacar

@@ -98,7 +98,7 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Usa arma
-    weapon.use = function( rank = 'primary' ) {
+    weapon.use = function( rank ) {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
 
@@ -107,6 +107,9 @@ defineProperties: {
 
       // Sinaliza início da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
+
+      // Caso categoria não tenha sido explicitada, define-a como a da mão vacante
+      rank ??= !this.attacher.content.stats.effectivity.maneuvers.primary.source ? 'primary' : 'secondary';
 
       // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
       if( !this.attacher.hands.put( this, rank ) ) return false;

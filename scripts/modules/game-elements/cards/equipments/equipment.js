@@ -108,13 +108,17 @@ defineProperties: {
       if( this.content.typeset.usage == 'static' ) this.use()
 
       // Usa carta, se seu vinculante for um equipamento ativo
-      else if( this.attacher instanceof Equipment && this.attacher.activity == 'active' ) this.use();
+      else if( attacher instanceof Equipment && attacher.activity == 'active' ) this.use();
 
       // Validação de uso automático para armas
       useWeapons: if( this instanceof m.Weapon ) {
+        // Não usa arma caso não haja mãos disponíveis
         if( !attacher.hands.available ) break useWeapons;
+
+        // Não usa arma caso haja apenas 1 mão disponível e arma seja bimanual
         if( attacher.hands.available == 1 && this.content.typeset.wielding == 'two-handed' ) break useWeapons;
 
+        // Usa arma, na mão que estiver vacante
         this.use( !attacher.content.stats.effectivity.maneuvers.primary.source ? 'primary' : 'secondary' );
       }
 
