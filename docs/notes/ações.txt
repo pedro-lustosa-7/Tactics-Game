@@ -73,10 +73,10 @@ Ações por Estágios:
       Encerrar       ( Apenas via apetrecho "Sino do Descanso" )
     Ações Livres:
       Abortar
-      Sustentar      ( Apenas para canalizadores )
     Ações Reativas:
       Atacar
       Defender
+      Sustentar      ( Apenas para canalizadores )
       Reagir
 
   Período da Remobilização:

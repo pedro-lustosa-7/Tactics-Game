@@ -57,7 +57,7 @@ export const Weapon = function ( config = {} ) {
 
       /// Para caso não seja arremessar
       if( attack.name != 'throw' ) {
-        // Captura o índice de seu dígito
+        // Captura o índice de sua extensão
         let digitIndex = attack.range.search( /\d/ );
 
         // Adiciona ao alcance modificador de tamanho

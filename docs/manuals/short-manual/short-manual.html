@@ -72,7 +72,7 @@
                   <a href="#attacks-and-defenses">Ataques e defesas</a>
                 </li>
                 <li>
-                  <a href="#opportunity-attacks">Ataques de oportunidade</a>
+                  <a href="#reactive-attacks">Ataques reativos</a>
                 </li>
                 <li>
                   <a href="#maneuvers-recovery">Recuperação de manobras</a>
@@ -1058,9 +1058,13 @@
           </p>
           <p class="text-block">
             Entes podem ter até 3 fontes de manobras distintas ao mesmo tempo, em que 2 podem provir de ataques naturais ou de armas – sendo discriminadas em
-            fonte de manobras <b>primária</b> e <b>secundária</b> – e 1 é reservada para a defesa natural <q>esquiva</q>, quando existente. Em adição, todos os
-            entes que cometem manobras têm um <b>quadro de combatividade</b>, que indica seus pontos base e ainda disponíveis para suas fontes de manobras
-            atuais.
+            fonte de manobras <b>primária</b> e <b>secundária</b> – e 1 é reservada para a defesa natural <q>esquiva</q>, quando existente. Quando uma fonte de
+            manobras é alterada – através, normalmente, da ação <q>manejar</q> –, os pontos perdidos via a antiga fonte persistem na nova fonte, de modo a serem
+            subtraídos dos pontos iniciais desta; o resultado dessa operação é convertido para 0 caso seja menor do que esse valor.
+          </p>
+          <p class="text-block">
+            Todos os entes que cometem manobras têm um <b>quadro de combatividade</b>, que indica seus pontos base e ainda disponíveis para suas fontes de
+            manobras atuais.
           </p>
           <p class="text-block">
             Os pontos de ataques e de defesas podem ser complementados por pontos de 1 ou mais <b>modificadores</b> de, respectivamente, ataque e defesa,
@@ -1127,6 +1131,13 @@
               <p class="text-block">
                 O novo valor dos pontos de defesa é subtraído dos pontos de ataque. O resultado dessa operação também é convertido para 0 ou 10 caso seja,
                 respectivamente, menor ou maior do que esses valores, e equivale aos pontos <b>efetivos</b> do ataque da parada.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                Caso haja ao menos 1 ponto de ataque efetivo e ao menos 1 dos jogadores tenha 1 ou mais pontos de destino, a parada de combate é concluída após
+                sua <b>delonga</b> – neste manual, essa etapa é explicada na seção <a href="#damage-types">tipos de dano</a>. Do contrário, ela é concluída
+                imediatamente.
               </p>
             </li>
           </ol>
@@ -1209,30 +1220,30 @@
           </p>
         </div>
       </section>
-      <section id="opportunity-attacks">
+      <section id="reactive-attacks">
         <header class="content-header">
-          <h5 class="title">
-            Ataques de oportunidade
-          </h5>
+          <h4 class="title">
+            Ataques reativos
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            Durante um combate, cada ente pode cometer uma quantidade limitada de ações, e de modo que, por padrão, apenas 1 ataque pode ser desferido por
-            ente. Contudo, algumas ações provocam um <b>ataque de oportunidade</b> contra seu acionante. Esses são ataques extras, que, pois, não afetam a
-            quantidade de ações que um ente pode cometer em um combate e podem ser desferidos por qualquer ente válido do jogador que não os provocou. Por
-            sua vez, os entes válidos para desferir um ataque de oportunidade variam segundo a ação ou mecânica que o provocou, e são por ela especificados.
+            Embora normalmente ataques sejam ações plenas – pelo que, por padrão, cada ente apenas pode cometer 1 por combate –, algumas ações provocam um
+            <b>ataque reativo</b> contra seu acionante. Esses ataques são ações reativas, e podem ser desferidos por qualquer ente válido do jogador que não os
+            provocou. Por sua vez, os entes válidos para desferir um ataque reativo variam segundo a ação ou mecânica que o provocou, e são por ela
+            especificados.
           </p>
           <p class="text-block">
-            Não há limites para a quantidade de ataques de oportunidade que um ente pode desferir por combate, mas, para que um seja desferido, é preciso
-            que seu ente ainda tenha 1 ou mais pontos de ataque para atribuir.
+            Ainda que não haja limites para a quantidade de ataques reativos que um ente pode desferir por combate, para que um o seja, é preciso que seu ente
+            tenha 1 ou mais pontos de ataque para atribuir.
           </p>
         </div>
       </section>
       <section id="maneuvers-recovery">
         <header class="content-header">
-          <h5 class="title">
+          <h4 class="title">
             Recuperação de manobras
-          </h5>
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
@@ -1242,21 +1253,21 @@
             3 pontos são preservados.
           </p>
           <p class="text-block">
-            Cada vez que uma manobra é encerrada, o valor de sua recuperação diminui em 2 pontos, sendo convertido para 0 quando menor do que este valor. Ao
-            início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
+            Cada vez que uma manobra é concluída, o valor da recuperação de todas as manobras de sua fonte diminui em 2 pontos, sendo convertido para 0 quando
+            menor do que este valor. Ao início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
           </p>
         </div>
       </section>
       <section id="damage-types">
         <header class="content-header">
-          <h5 class="title">
+          <h4 class="title">
             Tipos de dano
-          </h5>
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            Cada ponto de ataque agrupa uma quantidade de pontos de <b>dano</b>. Dessa forma, quando um ponto de ataque é infligido a um ente, seus pontos
-            de dano por extensão também o são.
+            Cada ponto de ataque agrupa uma quantidade de pontos de <b>dano</b>. Dessa forma, quando um ponto de ataque é infligido a um ente, seus pontos de
+            dano por extensão também o são.
           </p>
           <p class="text-block">
             Todo dano pertence a 1 de 7 tipos, em que:
@@ -1282,166 +1293,181 @@
             Quase todos esses tipos de dano têm mecânicas próprias, que influenciam como afetam o ente a que seus pontos são infligidos. Neste manual, o
             <a href="#damage-types-appendix">apêndice de tipos de dano</a> descreve as particularidades de cada um.
           </p>
+          <hr>
           <p class="text-block">
             Ataques geralmente são descritos através de expressões como <q>1 ataque de 3 pontos e 5 pontos de dano de corte</q>, que, em uma paráfrase mais
-            extensa, equivale a <q>1 ataque em que cada um de seus 3 pontos contém 5 pontos de dano de corte</q>, de modo que, nesse exemplo, o total de
-            pontos de dano do ataque seja 15.
+            extensa, equivale a <q>1 ataque em que cada um de seus 3 pontos contém 5 pontos de dano de corte</q>, de modo que, nesse exemplo, o total de pontos
+            de dano do ataque seja 15.
           </p>
           <p class="text-block">
             É possível que um ataque tenha mais de um tipo de dano, como em <q>1 ataque de 4 pontos e 4 pontos de dano de concussão mais 2 pontos de dano de
             perfuração</q>. Nesses ataques, o primeiro tipo de dano expresso, que por padrão é o com mais pontos, é chamado de <b>principal</b>, e os outros
             são chamados de <b>colaterais</b>.
           </p>
+          <hr>
           <p class="text-block">
-            Infligir 1 ou mais pontos de dano a um acionante por padrão impede sua ação, e é o modo mais comum de se conseguir isso.
+            Na delonga de uma parada de combate, o total de pontos de dano a serem infligidos ao defensor – já definido – pode ser ajustado por jogadores que
+            gastem 1 ponto de destino incontestável. Caso o jogador do atacante gaste esse ponto, o dano total é dobrado; caso o jogador do defensor o gaste, o
+            dano total é reduzido pela metade. Os jogadores resolvem a delonga ao mesmo tempo, e não têm conhecimento da decisão do outro jogador até o seu fim.
+            Caso ambos os jogadores gastem pontos de destino lá, o dano total primeiro é dobrado, e então é reduzido pela metade.
+          </p>
+          <p class="text-block">
+            Após a delonga de uma parada de combate, seu dano final é considerado um <b>crítico</b> caso ele tenha sido dobrado em relação a seu valor inicial,
+            e uma <b>escoriação</b> caso ele tenha sido reduzido pela metade em relação a seu valor inicial.
           </p>
         </div>
       </section>
       <section id="resistance-types">
         <header class="content-header">
-          <h5 class="title">
+          <h4 class="title">
             Tipos de resistência
-          </h5>
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            <b>Resistências</b> são estatísticas existentes em alguns entes e equipamentos, cujo propósito é reduzir danos infligidos a um ente. Para cada
-            tipo de dano há um tipo de resistência de mesmo nome, que interage apenas com o tipo de dano homônimo. Quando um ente tem a resistência que
-            interage com um dano a lhe ser infligido, por ponto de ataque infligido a primeira subtrai seus pontos desses pontos de dano. Caso os pontos de
-            resistência sejam maiores do que os pontos do dano atinente de um ponto de ataque, estes são reduzidos para 0.
+            Existentes em alguns entes e trajes, <b>resistências</b> são estatísticas que reduzem danos infligidos a um ente. Para cada tipo de dano há um tipo
+            de resistência de mesmo nome, que interage apenas com o tipo de dano homônimo. Quando um ente tem a resistência que interage com um dano a lhe ser
+            infligido, por ponto de ataque infligido a primeira subtrai seus pontos desses pontos de dano. Caso os pontos de resistência sejam maiores do que os
+            pontos do dano atinente de um ponto de ataque, estes são reduzidos para 0.
           </p>
           <p class="text-block">
-            Como exemplo, um ente que sofre 1 ataque de 5 pontos e 4 pontos de dano de mana: sem nenhuma resistência contra mana, sofre 20 pontos de dano;
-            com uma resistência contra mana de 3, sofre apenas 5 pontos de dano; com uma resistência contra mana igual ou maior do que 4, não sofre nenhum
-            ponto de dano.
+            Como exemplo, um ente que sofre 1 ataque de 5 pontos e 4 pontos de dano de mana: sem nenhuma resistência contra mana, sofre 20 pontos de dano; com
+            uma resistência contra mana de 3, sofre apenas 5 pontos de dano; com uma resistência contra mana igual ou maior do que 4, não sofre nenhum ponto de
+            dano.
           </p>
           <p class="text-block">
-            Tal como no caso de ataques e de defesas, chama-se de <b>natural</b> toda resistência que provenha diretamente de um ente. Em adição a essa
-            fonte de resistência, as resistências de um ente também podem provir de equipamentos que ativa e de efeitos aplicados a ele. Independentemente
-            da origem, os pontos de um mesmo tipo de resistência que afetem uma mesma carta são por padrão somados, pelo que um ente que, como exemplo,
-            tenha 3 pontos de resistência natural contra mana e 2 pontos de resistência contra mana provindos de um equipamento tem ao todo 5 pontos de
-            resistência contra mana.
+            Tal como no caso de ataques e de defesas, chama-se de <b>natural</b> toda resistência que provenha diretamente de um ente. Em adição a essa fonte de
+            resistência, as resistências de um ente também podem provir de trajes em uso e de efeitos aplicados a ele. Independentemente da origem, os pontos de
+            um mesmo tipo de resistência que afetem uma mesma carta são por padrão somados, pelo que um ente que, como exemplo, tenha 3 pontos de resistência
+            natural contra mana e 2 pontos de resistência contra mana provindos de um traje tem ao todo 5 pontos de resistência contra mana.
           </p>
         </div>
       </section>
       <section id="attacks-penetration">
         <header class="content-header">
-          <h5 class="title">
+          <h4 class="title">
             Penetração de ataques
-          </h5>
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
             Presente em alguns ataques, a <b>penetração</b> é uma estatística que reduz a eficácia de resistências. Quando um ataque é desferido com sucesso,
-            antes que os pontos de seu dano principal interajam com a resistência homônima do defensor o valor da penetração desse ataque é subtraído dos
-            pontos dessa resistência. O resultado dessa operação, convertido para 0 caso seja menor que esse valor, é, pois, o valor que é então subtraído
-            dos pontos do dano principal desse ataque.
+            antes que os pontos de seu dano principal interajam com a resistência homônima do defensor o valor da penetração desse ataque é subtraído dos pontos
+            dessa resistência. O resultado dessa operação, convertido para 0 caso seja menor do que esse valor, é, pois, o valor que é então subtraído dos
+            pontos do dano principal desse ataque.
           </p>
           <p class="text-block">
-            Como exemplo, um ataque de 3 pontos efetivos e 7 pontos de dano de corte cuja penetração seja 2 reduz para 4 uma resistência contra corte de 6
-            do ente que o sofre, de modo que os pontos de dano infligidos a esse ente sejam 9, ao invés de 3.
+            Como exemplo, um ataque de 3 pontos efetivos e 7 pontos de dano de corte cuja penetração seja 2 reduz para 4 uma resistência contra corte de 6 do
+            ente que o sofre, de modo que os pontos de dano infligidos a esse ente sejam 9, ao invés de 3.
           </p>
         </div>
       </section>
       <section id="garments-coverage">
         <header class="content-header">
-          <h5 class="title">
+          <h4 class="title">
             Cobertura de trajes
-          </h5>
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            A <b>cobertura</b> de um traje limita a quantos pontos efetivos de um ataque suas resistências são aplicáveis. Seu valor varia de 0 a 10, e
-            equivale, pois, à quantidade de pontos de ataque efetivos cujos pontos de dano serão reduzidos pelos pontos da resistência homônima do traje.
+            A <b>cobertura</b> de um traje limita a quantos pontos efetivos de um ataque suas resistências são aplicáveis. Seu valor varia de 0 a 10, e equivale,
+            pois, à quantidade de pontos de ataque efetivos cujos pontos de dano serão reduzidos pelos pontos da resistência homônima do traje.
           </p>
           <p class="text-block">
             Trajes cujo valor da cobertura seja 0 são considerados sem cobertura e não têm estatísticas de resistências, pelo que são usados apenas por seus
             efeitos. Em adição, resistências naturais também não têm cobertura; em seu caso, seus pontos afetam todos os pontos efetivos de um ataque.
           </p>
           <p class="text-block">
-            Como exemplo, 1 ataque de 5 pontos efetivos e 10 pontos de dano de concussão que é desferido contra um ente sem resistências naturais e com um
-            traje cuja resistência contra concussão seja 6 e a cobertura seja 4 inflige a esse ente 26 pontos de dano, em que os pontos de dano dos
-            primeiros 4 pontos de ataque são reduzidos pela resistência contra concussão do traje – de modo que se tornam 4 – e os pontos de dano do último
-            ponto de ataque, já acima da cobertura desse traje, são infligidos por completo. Nessa mesma situação, se o ente defensor tivesse também 3
-            pontos de resistência natural contra concussão, os pontos de dano infligidos a ele seriam 11, em que, nos 4 primeiros pontos de ataque,
-            os pontos da resistência natural se somariam aos pontos da resistência do traje para reduzir para 1 o dano de cada ponto de ataque, e, no último
-            ponto de ataque, a resistência natural reduziria o dano para 7.
+            Como exemplo, 1 ataque de 5 pontos efetivos e 10 pontos de dano de concussão que é desferido contra um ente sem resistências naturais e com um traje
+            cuja resistência contra concussão seja 6 e a cobertura seja 4 inflige a esse ente 26 pontos de dano, em que os pontos de dano dos primeiros 4 pontos
+            de ataque são reduzidos pela resistência contra concussão do traje – de modo que se tornam 4 – e os pontos de dano do último ponto de ataque, já
+            acima da cobertura desse traje, são infligidos por completo. Nessa mesma situação, se o ente defensor tivesse também 3 pontos de resistência natural
+            contra concussão, os pontos de dano infligidos a ele seriam 11, em que, nos 4 primeiros pontos de ataque, os pontos da resistência natural se
+            somariam aos pontos da resistência do traje para reduzir para 1 o dano de cada ponto de ataque, e, no último ponto de ataque, a resistência natural
+            reduziria o dano para 7.
           </p>
         </div>
       </section>
       <section id="attacks-and-magics-range">
         <header class="content-header">
-          <h5 class="title">
+          <h4 class="title">
             Alcance de ataques e magias
-          </h5>
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            O <b>alcance</b> é uma estatística que: em engajamentos próximos, possibilita ataques de oportunidade; em outros casos, determina a distância
-            máxima até a que [seu ataque pode ser desferido/o efeito de sua carta pode ser aplicado].
+            O <b>alcance</b> é uma estatística que: em engajamentos próximos, possibilita ataques reativos; em outros casos, determina a distância máxima até a
+            que seu ataque ou efeito pode mirar.
           </p>
           <p class="text-block">
-            Todo alcance é formado por um <b>escopo</b>, expresso por uma letra, seguido de uma <b>extensão</b>, expressa por um dígito. Essencialmente, o
+            Todo alcance é formado por um <b>escopo</b> – expresso por uma letra – seguido de uma <b>extensão</b> – expressa por um dígito. Essencialmente, o
             escopo de um alcance aponta ao que sua extensão se aplica, ao passo que a extensão de um alcance aponta sua eficácia em seu escopo.
           </p>
           <p class="text-block">
-            Existem 3 escopos de alcance: o <b>escopo próximo</b>, que é expresso pela letra <q>M</q> e indica que o alcance é aplicado a ataques próximos;
-            o <b>escopo distante</b>, que é expresso pela letra <q>R</q> e indica que o alcance é aplicado a casas do campo; o <b>escopo global</b>, que é
+            Existem 3 escopos de alcance: o <b>escopo próximo</b>, que é expresso pela letra <q>M</q> e indica que o alcance é aplicado a ataques próximos; o
+            <b>escopo distante</b>, que é expresso pela letra <q>R</q> e indica que o alcance é aplicado a casas do campo; o <b>escopo global</b>, que é
             expresso pela letra <q>G</q> e indica que o alcance é aplicado a ambientes do jogo.
           </p>
+          <hr>
           <p class="text-block">
-            O escopo próximo varia de M0 a M8, e é usado apenas para ataques próximos, como os comumente desferidos por armas cuja atuação seja clava,
-            espada, machado, lança ou escudo. Um ataque de escopo <q>M</q> apenas pode ser desferido contra um ente que esteja na mesma casa do atacante;
-            por consequência, essa casa precisa ser uma zona de engajamento. Em adição, esse alcance possibilita ataques de oportunidade, destas formas:
+            O escopo próximo varia de M0 a M8, e é usado apenas para ataques próximos, como os comumente desferidos por ataques naturais e armas brancas, como
+            clavas e espadas. Um ataque de escopo <q>M</q> apenas pode ser desferido contra um ente que esteja na mesma casa do atacante; por consequência, essa
+            casa precisa ser uma zona de engajamento. Em adição, esse alcance possibilita ataques reativos, destas formas:
           </p>
           <ul id="melee-range-first-attack-cases-list">
             <li>
               <p class="text-block">
-                Quando um ataque de escopo <q>M</q> esteja para ser desferido, se seu defensor tiver disponível um ataque de escopo <q>M</q> cuja extensão
-                seja maior, ele pode cometer um ataque de oportunidade contra seu atacante antes que este lance sua parada de combate. Esse ataque de
-                oportunidade deve ter o escopo <q>M</q>, e uma extensão maior que a que o provocou; ao seu fim, o ataque do atacante original procede caso
-                ele ainda o possa desferir.
+                Quando um ataque de escopo <q>M</q> esteja para ser desferido, se seu defensor tiver disponível um ataque de escopo <q>M</q> cuja extensão seja
+                maior, ele pode cometer um ataque reativo contra seu atacante antes que este lance sua parada de combate. Esse ataque reativo deve ter o escopo
+                <q>M</q>, e uma extensão maior que a que o provocou; ao seu fim, o ataque do atacante original procede caso ele ainda o possa desferir.
               </p>
             </li>
             <li>
               <p class="text-block">
-                Quando um ataque de escopo <q>R</q> esteja para ser desferido ou uma magia esteja para ser canalizada, se o oponente tiver na mesma casa
-                desse acionante 1 ou mais entes com um ataque de escopo <q>M</q> disponível, ele pode escolher um desses entes para desferir um ataque de
-                oportunidade contra o acionante. Esse ataque de oportunidade deve ter um alcance de escopo <q>M</q>, e, ao seu fim, o acionante prossegue
-                com seu ataque ou canalização, caso ele ainda possa.
+                Quando um ataque de escopo <q>R</q> esteja para ser desferido ou uma magia esteja para ser canalizada, se o oponente tiver na mesma casa desse
+                acionante 1 ou mais entes com um ataque de escopo <q>M</q> disponível, ele pode escolher um desses entes para desferir um ataque reativo contra
+                o acionante. Esse ataque reativo deve ter um alcance de escopo <q>M</q>, e, ao seu fim, o acionante prossegue com seu ataque ou canalização,
+                caso ele ainda possa.
               </p>
             </li>
           </ul>
+          <hr>
           <p class="text-block">
-            O escopo distante varia de R0 a R5, e é usado para ataques distantes – como os de armas cuja atuação seja funda, arco ou besta – e algumas
-            magias. Um ataque ou efeito de escopo <q>R</q> pode afetar apenas o que estiver a <var>n</var> casas de seu acionante, em que <var>n</var> é
-            igual à extensão do alcance. A distância entre o acionante e uma casa é calculada sempre horizontal ou verticalmente, pelo que casas em uma
-            linha não reta até ele são computadas enquanto uma combinação da distância horizontal e vertical até elas. Em adição, para efeitos da
-            determinação desse alcance, as casas da divisória – efetivamente criadas apenas enquanto zonas de engajamento – são sempre computadas, mesmo
-            quando no momento não existirem.
+            O escopo distante varia de R0 a R5, e é usado para algumas magias e para os ataques <q>disparar</q> – presente em fundas, arcos e bestas – e
+            <q>arremessar</q> – presente em algumas lanças. Um ataque ou efeito de escopo <q>R</q> pode mirar apenas o que estiver a <var>n</var> casas de seu
+            acionante, em que <var>n</var> é igual à extensão do alcance. A distância entre o acionante e uma casa é calculada sempre horizontal ou
+            verticalmente, pelo que casas em uma linha não reta até ele são computadas enquanto uma combinação da distância horizontal e vertical até elas. Em
+            adição, para efeitos da determinação desse alcance, as casas da divisória – efetivamente criadas apenas enquanto zonas de engajamento – são sempre
+            computadas, mesmo quando não existirem.
           </p>
           <p class="text-block">
-            Com isso, o alcance: R0 abarca apenas o que estiver na mesma casa que o acionante, tal como os alcances de escopo próximo; R1 abarca o que
-            estiver a 1 casa de distância do acionante, horizontal ou verticalmente; R2 abarca o que estiver a 2 casas de distância do acionante se em linha
-            reta, ou a 1 casa de distância se em uma diagonal; etc.
+            Com isso, o alcance: R0 abarca apenas o que estiver na mesma casa que o acionante, tal como os alcances de escopo próximo; R1 abarca o que estiver a
+            1 casa de distância do acionante, horizontal ou verticalmente; R2 abarca o que estiver a 2 casas de distância do acionante se em linha reta, ou a 1
+            casa de distância se em uma diagonal; etc.
           </p>
+          <p class="text-block">
+            Quando um ataque com escopo <q>R</q> é desferido, em sua parada de combate ele sofre uma penalidade igual à extensão de seu alcance efetivo. Como
+            exemplo, caso um ataque com alcance entre R3 e R5 seja desferido contra um alvo a 3 casas de distância de seu acionante, seu alcance efetivo é o R3,
+            pelo que ele sofre uma penalidade de alcance igual a -3 na parada de combate lançada.
+          </p>
+          <hr>
           <p class="text-block">
             Por fim, usado apenas por magias, o escopo global varia de G0 a G2, em que:
           </p>
           <ul id="global-range-extensions-list">
             <li>
               <p class="text-block">
-                O alcance G0 indica magias cujo efeito não mira algo em específico.
+                O alcance G0 indica magias cujo efeito não mira um alvo específico.
               </p>
             </li>
             <li>
               <p class="text-block">
-                O alcance G1 indica magias cujo efeito pode mirar o que estiver em qualquer casa do campo.
+                O alcance G1 indica magias cujo efeito pode mirar qualquer alvo que esteja no campo.
               </p>
             </li>
             <li>
               <p class="text-block">
-                O alcance G2 indica magias cujo efeito pode mirar o que estiver em qualquer casa do campo e de bancas.
+                O alcance G2 indica magias cujo efeito pode mirar qualquer alvo que esteja no campo ou nas bancas.
               </p>
             </li>
           </ul>
@@ -1461,21 +1487,20 @@
           <hr>
           <p class="text-block">
             Chama-se de <b>luta</b> qualquer tipo de combate que não se relacione com magias. Todos os entes têm estatísticas de luta, cujo valor varia de 1 a
-            10. O valor de uma estatística de luta define a quantidade máxima de pontos que por padrão seu ente pode atribuir a uma manobra que use aquela
-            estatística, sendo a quantidade mínima sempre 1.
+            10. O valor de uma estatística de luta define a quantidade inicial de pontos para fontes de manobras relacionadas a ela.
           </p>
           <p class="text-block">
-            As estatísticas de luta básicas de um ente representam cada um de seus ataques naturais. Todo humanoide, por exemplo, tem apenas 1 ataque
-            natural, que é representado pela estatística de luta <q>desarmado</q>, cujo nível geralmente é 5. Isso implica, pois, que por padrão todo
-            humanoide pode desferir um ataque que use essa estatística, e, sendo o valor da estatística 5, por padrão ele pode atribuir a esse ataque até 5
-            pontos. Já ursos, ainda exemplificativamente, têm 2 ataques naturais, representados pelas estatísticas de luta <q>arranhar</q> e <q>morder</q>,
-            cujos valores são, respectivamente, 7 e 5. Com isso, ursos por padrão podem sempre desferir ataques que usem uma dessas estatísticas, mas, para
-            <q>arranhar</q>, os pontos máximos que podem ser atribuídos ao ataque são 7 e, para <q>morder</q>, são 5.
+            As estatísticas de luta básicas de um ente representam cada um de seus ataques naturais. Todo humanoide, por exemplo, tem apenas 1 ataque natural,
+            que é representado pela estatística de luta <q>desarmado</q>, cujo nível geralmente é 5. Isso implica, pois, que por padrão todo humanoide pode
+            desferir um ataque que use essa estatística, e, sendo o valor da estatística 5, por padrão ele pode atribuir a esse ataque até 5 pontos. Já ursos,
+            ainda exemplificativamente, têm 2 ataques naturais, representados pelas estatísticas de luta <q>arranhar</q> e <q>morder</q>, cujos valores são,
+            respectivamente, 7 e 5. Com isso, ursos por padrão podem sempre desferir ataques que usem uma dessas estatísticas, mas, para <q>arranhar</q>, os
+            pontos máximos que podem ser atribuídos ao ataque são 7 e, para <q>morder</q>, são 5.
           </p>
           <p class="text-block">
             Além de estatísticas de luta para ataques naturais, humanoides também têm estatísticas de luta para armas. Para cada atuação de uma arma existe
             uma estatística de luta equivalente, cujo nome é igual ao plural do nome da atuação da arma, e que é, pois, a usada em manobras concedidas pela
-            respectiva arma. Um humanoide que, como exemplo, tenha ativado uma arma cuja atuação seja machado usará, em ataques e defesas concedidos por
+            respectiva arma. Um humanoide que, como exemplo, esteja com uma arma em uso cuja atuação seja machado usará, em ataques e defesas concedidos por
             essa arma, sua estatística de luta <q>machados</q>.
           </p>
           <hr>
@@ -1517,9 +1542,9 @@
       </section>
       <section id="magics-polarity">
         <header class="content-header">
-          <h5 class="title">
+          <h4 class="title">
             Polaridade de magias
-          </h5>
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
@@ -1527,17 +1552,17 @@
           </p>
           <p class="text-block">
             Magias <b>positivas</b> provocam efeitos benéficos; elas, essencialmente, beneficiam algo diretamente. Em contraste, magias <b>negativas</b>
-            provocam efeitos maléficos; elas, essencialmente, prejudicam algo diretamente. Magias <b>apolares</b> não carregam uma nuança intrínseca de bem
-            ou mal; alguns de seus efeitos sempre ou beneficiam ou prejudicam algo diretamente, ao passo que outros são ambíguos, na medida em que
-            prejudicam algo em alguns aspectos, mas o beneficiam em outro.
+            provocam efeitos maléficos; elas, essencialmente, prejudicam algo diretamente. Magias <b>apolares</b> não carregam uma nuança intrínseca de bem ou
+            mal; alguns de seus efeitos sempre ou beneficiam ou prejudicam algo diretamente, ao passo que outros são ambíguos, na medida em que prejudicam algo
+            em alguns aspectos, mas o beneficiam em outros.
           </p>
           <p class="text-block">
-            Magias positivas e negativas são também chamadas de magias <b>polares</b>, e existem apenas nas sendas Enoth, Voth e Faoth. Canalizadores com
-            níveis nessas sendas também têm uma polaridade associada ao nível, que, similarmente, é positiva ou negativa. Quando uma magia apolar ou de
-            mesma polaridade que a da estatística atinente de seu canalizador é canalizada, seu custo de mana não sofre alterações; quando, porém, uma
-            magia de polaridade oposta à da estatística atinente do canalizador é canalizada, seu custo de mana aumenta em 20% vezes o nível dessa
-            estatística. Como exemplo, uma magia positiva cujo custo de mana seja 4 necessita de 6 pontos de mana para ser canalizada por um canalizador de
-            nível negativo 2 em sua senda.
+            Magias positivas e negativas são também chamadas de magias <b>polares</b>, e existem apenas nas sendas Enoth, Voth e Faoth. Canalizadores com níveis
+            nessas sendas também têm uma polaridade associada ao nível, que, similarmente, é positiva ou negativa. Quando uma magia apolar ou de mesma
+            polaridade que a da estatística atinente de seu canalizador é canalizada, seu custo de mana não sofre alterações; quando, porém, uma magia de
+            polaridade oposta à da estatística atinente do canalizador é canalizada, seu custo de mana aumenta em 20% vezes o nível dessa estatística. Como
+            exemplo, uma magia positiva cujo custo de mana seja 4 necessita de 6 pontos de mana para ser canalizada por um canalizador de nível negativo 2 em
+            sua senda.
           </p>
           <p class="text-block">
             Por fim, para cada magia polar, existe uma magia correspondente com a polaridade oposta, chamada de <b>magia oposta</b>.
@@ -1546,9 +1571,9 @@
       </section>
       <section id="magics-duration">
         <header class="content-header">
-          <h5 class="title">
+          <h4 class="title">
             Duração de magias
-          </h5>
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
@@ -1558,9 +1583,9 @@
       </section>
       <section id="humanoids-role">
         <header class="content-header">
-          <h5 class="title">
+          <h4 class="title">
             Atuação de humanoides
-          </h5>
+          </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
@@ -1579,7 +1604,7 @@
               <p class="text-block">
                 Humanoides cujo nome da atuação seja <b>fundeiro</b>, <b>arqueiro</b> ou <b>besteiro</b> têm valores acima do valor base para sua raça nas,
                 respectivamente, estatísticas de luta <q>fundas</q>, <q>arcos</q> e <q>bestas</q>. Logo, eles são mais eficientes fora de zonas de
-                engajamento, onde podem desferir contra inimigos ataques distantes sem o risco de sofrerem ataques de oportunidade. Dessa forma, seu tipo de
+                engajamento, onde podem desferir contra inimigos ataques distantes sem o risco de sofrerem ataques reativos. Dessa forma, seu tipo de
                 atuação é o <b>combate distante</b>.
               </p>
             </li>
@@ -1737,6 +1762,11 @@
           <p class="text-block">
             Ao início de turnos da batalha, os valores atuais da iniciativa, vigor, agilidade, vontade e poder de cada ente são por padrão redefinidos para
             seus valores base. A vida e a energia, por outro lado, preservam seus valores atuais.
+          </p>
+          <hr>
+          <p class="text-block">
+            Infligir 1 ou mais pontos de dano por padrão impede uma eventual ação em andamento do ente afetado. Contudo, caso o dano total infligido seja igual
+            a até 1/5 da vida base desse ente, sua ação em andamento não é impedida caso seu jogador gaste 1 ponto de destino contestável.
           </p>
         </div>
       </section>
@@ -1905,6 +1935,30 @@
             Equipamentos que tenham um mesmo título e categoria mas tamanhos diferentes compartilham seu limite de disponibilidade. Como exemplo, caso seja
             incluída em um conjunto de baralhos uma arma ordinária pequena, apenas será possível incluir a esse conjunto mais 3 armas ordinárias com esse
             título, quer sejam pequenas, médias ou grandes.
+          </p>
+        </div>
+      </section>
+      <section id="conditions">
+        <header class="content-header">
+          <h4 class="title">
+            Condições
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Ao longo de um combate, entes podem ser afetados por várias <b>condições</b>. Uma condição é, essencialmente, um conjunto de modificações que altera
+            capacidades de combate de um ente.
+          </p>
+          <p class="text-block">
+            As condições são discriminadas em binárias e gradativas. Uma <b>condição binária</b> não varia a intensidade de seus efeitos. Em contraste, uma
+            <b>condição gradativa</b> aplica seus efeitos sob intensidades distintas, representadas por <b>marcadores</b>; desse modo, quanto mais marcadores
+            de uma condição gradativa um ente tiver, maior o grau com que ele é afetado por ela.
+          </p>
+          <p class="text-block">
+            Por padrão, toda condição de um ente é removida quando ele é inativado ou ao início do turno da batalha seguinte ao em que ela foi aplicada.
+          </p>
+          <p class="text-block">
+            Neste manual, o <a href="conditions-appendix">apêndice de condições</a> descreve todas as condições do jogo.
           </p>
         </div>
       </section>

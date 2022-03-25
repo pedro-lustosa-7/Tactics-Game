@@ -30,7 +30,7 @@ Convocações
               1.1.2 Apenas mira entes cuja vida atual seja, arredondado para cima, [igual a/menor que]: metade da base, para espíritos; 3/4 da base, para demônios.
               1.1.3 Usa 2 pontos de energia para gerar cada ponto de ataque, até 10.
               1.1.4 Seu dano é etéreo, e igual ao poder do atacante.
-              1.1.5 Na delonga da parada de ataque, o ataque de espíritos pode ser negado com 1 ponto de destino contestável.
+              1.1.5 Na delonga da parada de ataque, o ponto de destino do oponente reduz o dano do ataque para 0.
               1.1.6 Caso ataque seja negado, o ente astral ainda perde sua energia.
             1.2 Reprimir:
               1.1.1 Apenas pode ser usado contra entes astrais.

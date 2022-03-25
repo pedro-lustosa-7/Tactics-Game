@@ -98,7 +98,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que metade da base.\n\n' +
-      'Na delonga de ataque "arrebatar", o oponente pode usar 1 ponto de destino contestável para negar o dano a seu alvo.';
+      'Na delonga de ataque "arrebatar", o ponto de destino usável pelo oponente reduz o dano desse ataque para 0.';
   }
 
   // Ordem inicial das variações desta carta na grade

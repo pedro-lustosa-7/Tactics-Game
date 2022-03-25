@@ -104,7 +104,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ataque "disparar": tem custo de fluxo, de 1 segmento; não é habilitado em ataques de oportunidade.';
+      'Ataque "disparar": tem custo de fluxo, de 1 segmento; não desfere ataques reativos.';
   }
 
   // Ordem inicial das variações desta carta na grade

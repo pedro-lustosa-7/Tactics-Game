@@ -95,8 +95,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Vinculante ganha 1 ataque de oportunidade para cada ataque próximo do oponente que mire outro ente teu na mesma zona de engajamento. ' +
-      'Esse ataque de oportunidade mira quem o provocou, e usa o ataque "estocar" desta arma.';
+      'Vinculante ganha 1 ataque reativo para cada ataque próximo do oponente que mire outro ente teu na mesma zona de engajamento. ' +
+      'Esse ataque reativo mira quem o provocou, e usa o ataque "estocar" desta arma.';
   }
 
   // Ordem inicial das variações desta carta na grade

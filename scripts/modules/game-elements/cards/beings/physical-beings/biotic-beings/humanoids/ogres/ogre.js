@@ -93,7 +93,7 @@ defineProperties: {
         // Título
         title: 'Afã Combativo',
         // Descrição
-        description: 'Cada ogro em uma zona de engajamento ganha 1 ataque de oportunidade por ação "engajar" do oponente que for completada e mirar sua zona, a ser desferido contra um alvo à escolha do atacante.'
+        description: 'Cada ogro em uma zona de engajamento ganha 1 ataque reativo por ação "engajar" concluída do oponente que tenha mirado sua zona, a ser desferido contra um alvo nessa zona à escolha do atacante.'
       }
     } );
 
