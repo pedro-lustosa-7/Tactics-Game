@@ -76,6 +76,9 @@ defineProperties: {
     /// Energia
     currentAttributes.energy = 2;
 
+    /// Vontade
+    currentAttributes.will = 1;
+
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 

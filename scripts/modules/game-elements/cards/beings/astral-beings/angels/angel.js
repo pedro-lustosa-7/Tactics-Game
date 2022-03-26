@@ -87,6 +87,9 @@ defineProperties: {
     /// Poder
     currentAttributes.power = Infinity;
 
+    /// Vontade
+    currentAttributes.will = 10;
+
     // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
     let currentResistances = content.stats.effectivity.resistances.current;
 
