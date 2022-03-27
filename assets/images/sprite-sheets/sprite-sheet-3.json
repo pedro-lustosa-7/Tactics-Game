@@ -738,6 +738,6 @@
 	"format": "RGBA8888",
 	"size": {"w":1024,"h":2048},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:09ee9df3601e15999ba8585c72906d37:509cd649f25b6c6179f40b28a6df7b73:5239cb361db246989096c3e02d6c1599$"
+	"smartupdate": "$TexturePacker:SmartUpdate:59be1c6c5858705d25e6a52a1e3d9699:a2a06147f52934633f286fe49b9e14ff:5239cb361db246989096c3e02d6c1599$"
 }
 }
