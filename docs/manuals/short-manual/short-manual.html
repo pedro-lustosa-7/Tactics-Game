@@ -813,7 +813,8 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    Suas magias mudam a atividade para a sua nova se ela for afastada ou findada.
+                    Suas magias por padrão mudam a atividade para a sua nova se ela for afastada ou findada. Contudo, essa situação é descrita melhor na seção
+                    <a href="#magics-duration">Duração de magias</a>.
                   </p>
                 </li>
                 <li>
@@ -835,8 +836,8 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Caso uma carta afete [outra carta/uma casa] de modo persistente pelo fluxo da partida, entre esses componentes existe uma relação de
-                <b>vinculamento</b>, em que o alvo é chamado de <b>vinculante</b>, e o agente, de <b>vinculado</b>.
+                Caso um componente afete outro de modo persistente pelo fluxo da partida, entre esses componentes existe uma relação de <b>vinculamento</b>, em
+                que o alvo é chamado de <b>vinculante</b>, e o agente, de <b>vinculado</b>.
               </p>
               <p class="text-block">
                 Dentro das possibilidades do jogo, as relações de vinculamento se estabelecem quando:
@@ -849,8 +850,14 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    Uma magia aplica a uma carta ou casa um efeito que não é imediatamente encerrado. Nesses casos, a magia assume a condição de vinculada, e o
-                    alvo de seu efeito, de vinculante.
+                    Uma magia aplica a uma carta ou casa do campo um efeito que não é imediatamente encerrado. Nesses casos, a magia assume a condição de
+                    vinculada, e o alvo de seu efeito, de vinculante.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Pontos de mana são transferidos de um canalizador para uma casa do campo. Nesses casos, o mana transferido assume a condição de vinculado, e
+                    sua casa, de vinculante.
                   </p>
                 </li>
               </ul>
@@ -880,7 +887,7 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    Cada casa pode ser a vinculante de até 1 magia.
+                    Cada casa do campo pode ser a vinculante de até 1 magia e 20 pontos de mana.
                   </p>
                 </li>
                 <li>
@@ -890,9 +897,9 @@
                 </li>
               </ul>
               <p class="text-block">
-                Desse modo, uma carta apenas pode se vincular a um componente caso este não tenha alcançado o limite de vinculados atinente a essa carta. Em
-                adição, enquanto um humanoide é sempre o dono de equipamentos ativados via ele, ele apenas é o vinculante de equipamentos diretamente vinculados
-                a ele, pelo que um apetrecho vinculado a uma arma vinculada a um humanoide apenas afeta o limite de vinculados de sua arma.
+                Desse modo, um componente apenas pode se vincular a outro caso este não tenha alcançado o limite de vinculados atinente àquele. Em adição,
+                enquanto um humanoide é sempre o dono de equipamentos ativados via ele, ele apenas é o vinculante de equipamentos diretamente vinculados
+                a ele, pelo que um apetrecho vinculado a uma arma vinculada a um humanoide apenas afeta o limite de vinculados dessa arma.
               </p>
               <p class="text-block">
                 Alguns apetrechos, chamados de <b>consumíveis</b>, excepcionalmente não se vinculam às cartas que os ativam; ao invés disso, eles são afastados
@@ -1009,8 +1016,8 @@
           </p>
           <p class="text-block">
             Durante o progresso de uma ação, o ente que a comete se torna <b>ocupado</b> e não pode, nesse estado, cometer outras ações, salvo a ação livre
-            <q><a href="">abortar</a></q>, via que ele voluntariamente <b>interrompe</b> a ação em andamento. Uma ação também pode ser interrompida via outros
-            atos – em geral, oriundos do oponente –; nesses casos, ela é qualificada como <b>impedida</b>.
+            <q><a href="">abortar</a></q>, via que ele <b>interrompe</b> a ação em andamento, que é qualificada como <b>abortada</b>. Uma ação também pode ser
+            interrompida via outros atos – em geral, oriundos do oponente –; nesses casos, ao invés de como abortada, ela é qualificada como <b>impedida</b>.
           </p>
           <p class="text-block">
             Toda ação interrompida é considerada como cometida para efeito de se determinar as ações restantes que seu ente pode cometer, pelo que um ente se
@@ -1585,40 +1592,21 @@
                 canalizar uma magia de qualquer uma dessas sendas, seu mana total passará a ser 0, pelo que ele não poderá mais canalizar nenhuma magia com
                 custo de mana.
               </p>
+              <p class="text-block">
+                O mana atual de um canalizador para uma senda nunca pode ser maior do que o mana base dessa senda.
+              </p>
               <hr>
               <p class="text-block">
-                O mana atual de um canalizador para uma senda nunca pode ser maior do que o mana base dessa senda. Em adição, não é possível se beneficiar de
-                efeitos para que se consiga gastar mais do que 20 pontos de mana com a canalização de qualquer magia, pelo que magias com custo de mana mínimo
-                atual superior a 20 não são canalizáveis.
+                De modo complementar aos custos de mana mínimo e máximo, chama-se de <b>custo de uso</b> o mana que é efetivamente gasto com uma magia durante
+                um uso seu. O custo de uso de toda magia é limitado por um <b>custo máximo de uso</b>, que, quando não indicado o contrário, é igual a 20.
+                Durante um uso de uma magia, não é possível gastar mais mana com ela do que o valor de seu custo máximo de uso, pelo que magias cujo custo de
+                mana mínimo atual seja maior do que seu custo máximo de uso não são canalizáveis.
               </p>
-            </div>
-          </section>
-          <section id="magics-polarity">
-            <header class="content-header">
-              <h5 class="title">
-                Polaridade de magias
-              </h5>
-            </header>
-            <div class="content-body">
+              <hr>
               <p class="text-block">
-                O tipo de <b>polaridade</b> discrimina magias em positivas, apolares e negativas.
-              </p>
-              <p class="text-block">
-                Magias <b>positivas</b> provocam efeitos benéficos; elas, essencialmente, beneficiam algo diretamente. Em contraste, magias <b>negativas</b>
-                provocam efeitos maléficos; elas, essencialmente, prejudicam algo diretamente. Magias <b>apolares</b> não carregam uma nuança intrínseca de bem
-                ou mal; alguns de seus efeitos sempre ou beneficiam ou prejudicam algo diretamente, ao passo que outros são ambivalentes, na medida em que
-                prejudicam algo em alguns aspectos, mas o beneficiam em outros.
-              </p>
-              <p class="text-block">
-                Magias positivas e negativas são também chamadas de magias <b>polares</b>, e existem apenas nas sendas Enoth, Voth e Faoth. Canalizadores com
-                níveis nessas sendas também têm uma polaridade associada ao nível, que, similarmente, é positiva ou negativa. Quando uma magia apolar ou de
-                mesma polaridade que a da estatística atinente de seu canalizador é canalizada, seu custo de mana não sofre alterações; quando, porém, uma magia
-                de polaridade oposta à da estatística atinente do canalizador é canalizada, seu custo de mana aumenta em 20% vezes o nível dessa estatística.
-                Como exemplo, uma magia positiva cujo custo de mana seja 4 necessita de 6 pontos de mana para ser canalizada por um canalizador de nível
-                negativo 2 em sua senda.
-              </p>
-              <p class="text-block">
-                Por fim, para cada magia polar, existe uma magia correspondente com a polaridade oposta, chamada de <b>magia oposta</b>.
+                Por fim, de modo a controlarem melhor o mana, metothes – isso é, canalizadores de Metoth – têm acesso às ações <q><a href="">expelir</a></q> e
+                <q><a href="">absorver</a></q>, que, respectivamente, transferem parte de seu mana de Metoth para a casa em que estão e transferem até todo o
+                mana da casa em que estão para seu mana de Metoth, enquanto o restaurando.
               </p>
             </div>
           </section>
@@ -1631,12 +1619,13 @@
             <div class="content-body">
               <p class="text-block">
                 A <b>potência</b> de uma magia representa sua energia mágica, que viabiliza sua manifestação. A potência de toda magia em desuso é sempre 0, e,
-                ao ser usada, durante esse tempo de uso a potência base de uma magia passa a, por padrão, ser igual ao mana gasto em sua canalização, mas sem
-                que seja incluído o mana gasto por força de diferenças de polaridade entre ela e a senda de seu canalizador.
+                ao ser usada, durante esse tempo de uso a potência base de uma magia passa a, por padrão, ser igual ao mana gasto em sua canalização. Desse
+                modo, a princípio a potência de uma magia é igual a seu custo de uso, embora esses valores possam divergir por força de efeitos ou do tempo de
+                uso de uma magia.
               </p>
               <p class="text-block">
-                Em geral, a potência de uma magia interage com mecânicas que, sobretudo, buscam suprimir seus efeitos, ou interromper seu uso. Nesses casos,
-                quanto maior a potência de uma magia, mais difícil é a suprimir ou a interromper.
+                Em geral, a potência interage com mecânicas que, sobretudo, buscam suprimir os efeitos de sua magia, ou interromper seu uso. Nesses casos,
+                quanto maior a potência de uma magia, mais difícil é a suprimir e a interromper.
               </p>
             </div>
           </section>
@@ -1666,6 +1655,41 @@
               </p>
             </div>
           </section>
+          <section id="magics-polarity">
+            <header class="content-header">
+              <h5 class="title">
+                Polaridade de magias
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                O tipo de <b>polaridade</b> discrimina magias em positivas, apolares e negativas.
+              </p>
+              <p class="text-block">
+                Magias <b>positivas</b> provocam efeitos benéficos; elas, essencialmente, beneficiam algo diretamente. Em contraste, magias <b>negativas</b>
+                provocam efeitos maléficos; elas, essencialmente, prejudicam algo diretamente. Magias <b>apolares</b> não carregam uma nuança intrínseca de bem
+                ou mal; alguns de seus efeitos sempre ou beneficiam ou prejudicam algo diretamente, ao passo que outros são ambivalentes, na medida em que
+                prejudicam algo em alguns aspectos, mas o beneficiam em outros.
+              </p>
+              <p class="text-block">
+                Magias positivas e negativas são também chamadas de magias <b>polares</b>, e existem apenas nas sendas Enoth, Voth e Faoth. Canalizadores com
+                níveis nessas sendas também têm uma polaridade associada ao nível, que, similarmente, é positiva ou negativa.
+              </p>
+              <p class="text-block">
+                Quando uma magia apolar ou de mesma polaridade que a da estatística atinente de seu canalizador é canalizada, seu custo de mana não sofre
+                alterações; quando, porém, uma magia de polaridade oposta à da estatística atinente do canalizador é canalizada, seu custo de mana aumenta em
+                20% vezes o nível dessa estatística. Como exemplo, uma magia positiva cujo custo de mana seja 4 e que pertença a um ente com nível negativo 2 em
+                sua senda necessita de 6 pontos de mana para ser canalizada – isso é, o resultado arredondado de 4 vezes 1.4. Esse acréscimo ao custo padrão de
+                mana de uma magia é chamado de <b>ônus de polaridade</b>.
+              </p>
+              <p class="text-block">
+                O ônus de polaridade não é relevado na determinação [do custo de uso/da potência] de magias.
+              </p>
+              <p class="text-block">
+                Por fim, para cada magia polar, existe uma magia correspondente com a polaridade oposta, chamada de <b>magia oposta</b>.
+              </p>
+            </div>
+          </section>
           <section id="magics-duration">
             <header class="content-header">
               <h5 class="title">
@@ -1674,7 +1698,73 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-
+                A <b>duração</b> de uma magia define o tempo durante o que ela fica em uso, e é discriminada em imediata, sustentada, persistente e permanente.
+              </p>
+              <hr>
+              <p class="text-block">
+                Quando uma magia <b>imediata</b> entra em uso, ela provoca seu efeito e, então, é imediatamente desusada, de modo, pois, que tanto seu uso
+                quanto seu desuso ocorrem na mesma paridade em que ela é canalizada.
+              </p>
+              <hr>
+              <p class="text-block">
+                Quando uma magia <b>sustentada</b> entra em uso, seu efeito é provocado de modo parcial [e/ou] extensível, e, embora a ação <q>canalizar</q>
+                seja concluída, seu canalizador em sequência comete a ação reativa <q><a href="">sustentar</a></q>, de modo que ele continue ocupado e que sua
+                magia permaneça em uso enquanto essa ação estiver em andamento.
+              </p>
+              <p class="text-block">
+                A ação <q>sustentar</q> sempre tem um custo de fluxo – que varia segundo a magia alvo –, e, ao seu fim, ocorre uma <b>sustentação</b> de sua
+                magia, que provoca um efeito expresso na descrição do efeito dessa magia. Por padrão, mesmo após uma sustentação, a ação <q>sustentar</q>
+                continua em andamento, pelo que seu custo de fluxo é aplicado a uma nova sustentação. Apesar disso, essa ação, como as demais, pode ser
+                interrompida a qualquer momento, através, por exemplo, da ação <q>abortar</q>.
+              </p>
+              <p class="text-block">
+                A maioria das magias sustentadas também tem um custo de mana para sustentação. Esse, pois, é o mana que precisa ser gasto pelo canalizador de
+                uma magia sustentada ao fim de cada custo de fluxo seu para sustentação, do contrário sua sustentação é impedida. O mana gasto em sustentações
+                também precisa provir da senda de sua magia, também é afetável pelo ônus de polaridade e também contribui para o custo de uso dessa magia; ele,
+                porém, não afeta sua potência.
+              </p>
+              <p class="text-block">
+                Caso não seja abortada e o mana de seu canalizador seja suficiente, por padrão uma ação <q>sustentar</q> continua em andamento até que o custo
+                de uso de sua magia alcance seu custo máximo de uso, após o que essa ação é concluída.
+              </p>
+              <hr>
+              <p class="text-block">
+                Quando uma magia <b>persistente</b> entra em uso, ela continua em uso durante uma quantidade de tempo relativa a sua potência, a seu custo de
+                persistência e a seu segmento de uso, em que:
+              </p>
+              <ul id="persistent-magic-steps-list">
+                <li>
+                  <p class="text-block">
+                    O <b>custo de persistência</b> é por padrão igual ao custo de mana mínimo de sua magia, e é, nesses casos, qualificado como <b>estático</b>.
+                    Alguns efeitos, porém, podem atribuir a suas magias um valor distinto para esse custo, sendo ele, nesses casos, qualificado como
+                    <b>dinâmico</b>.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    O <b>segmento de uso</b> de uma magia é, em cada período do combate, igual ao segmento a partir do qual ela entrou em seu uso atual.
+                  </p>
+                </li>
+                <li>
+                  <p class="text-block">
+                    Ao fim de cada segmento de uso de uma magia persistente, seu custo de persistência é subtraído de sua potência atual. Quando a potência
+                    atual dessa magia chega a zero, ela é desusada.
+                  </p>
+                </li>
+              </ul>
+              <p class="text-block">
+                O mana a ser atribuído para canalização de magias com custo de persistência estático precisa ser sempre um múltiplo desse custo.
+              </p>
+              <hr>
+              <p class="text-block">
+                Quando uma magia <b>permanente</b> entra em uso, ela por padrão continua em uso até o fim da partida. Se, contudo, for uma magia vinculável, ela
+                é desvinculada e desusada após seu vinculante ser removido, mas não após ele ser suspendido.
+              </p>
+              <hr>
+              <p class="text-block">
+                Qualquer magia com dono continua ativa caso ele seja suspenso; em adição, as que estejam em uso também não são afetadas por outras mudanças na
+                atividade de seu dono. Por outro lado, magias ajustam sua atividade para a do dono tão logo elas estejam em desuso e ele tenha sido removido, e,
+                após isso, essas magias voltam a estar livres.
               </p>
             </div>
           </section>

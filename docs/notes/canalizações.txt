@@ -2,11 +2,11 @@ Processo de canalizações e uso de magias:
 
   1. O canalizador aciona "canalizar", e, se aplicável, escolhe, nesta ordem, o alvo da magia e o mana que gastará para sua canalização.
 
-  2. Caso ainda não esteja ativa, a magia alvo de "canalizar" é então ativada, e se vincula indefinidamente ao canalizador, que passa agora a ser reconhecido como seu dono.
+  2. Caso ainda não esteja ativa, a magia alvo de "canalizar" é então ativada, e se torna um pertence de seu canalizador.
 
-  3. O canalizador ocupa-se por uma quantidade de segmentos igual ao custo de fluxo de canalização da magia, a começar pelo segmento em que "canalizar" é acionado.
+  3. O canalizador ocupa-se por uma quantidade de segmentos igual ao custo de fluxo de canalização da magia, em que 1 é o custo de fluxo após o segmento em que "canalizar" é acionado.
 
-  4. Se o canalizador for interrompido durante a canalização da magia, seu mana e seu vínculo com essa magia não são afetados, mas a ação é cometida, pelo que ele se esgota.
+  4. Se o canalizador for interrompido durante a canalização da magia, seu mana e sua posse da magia não são afetados, mas a ação é cometida, pelo que ele se esgota.
 
   5. Ao completar o custo de fluxo de canalização da magia, o mana reservado para sua canalização é gasto, e se transforma na potência dessa magia.
 
@@ -31,15 +31,15 @@ Processo de canalizações e uso de magias:
 
     8.4 Permanente: ela continua em uso até o fim da etapa da batalha.
 
-  9. Uma magia que entra em desuso ainda conserva seu vínculo com o dono, e sua atividade ativa.
+  9. Uma magia que entra em desuso ainda continua sendo um pertence de dono, e sua atividade continua ativa.
 
   10. Se o dono for suspenso:
     10.1 O estado de uso de suas magias é conservado.
-    10.2 Caso magias em uso entrem em desuso após essa suspensão, continuam a conservar seu vínculo com dono, e sua atividade ativa.
+    10.2 Caso magias em uso entrem em desuso após essa suspensão, continuam a pertencer a dono, e sua atividade continua sendo a ativa.
 
   11. Se o dono for removido:
-    11.1 Suas magias em desuso mudam sua atividade para a nova de dono, e então não conservam mais seu vínculo com ele.
-    11.2 Suas magias em uso continuam em uso, e, caso entrem em desuso após essa remoção, sua atividade muda para a do dono, e então não conservam mais seu vínculo com ele.
+    11.1 Suas magias em desuso mudam sua atividade para a nova de dono, e então não são mais pertences dele.
+    11.2 Suas magias em uso continuam em uso, e, caso entrem em desuso após essa remoção, sua atividade muda para a do dono, e então não são mais pertences dele.
 
   12. Se o alvo de uma magia for suspenso, esta magia:
     12.1 Caso não seja permanente, é desusada.

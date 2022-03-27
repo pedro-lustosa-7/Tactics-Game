@@ -77,12 +77,12 @@ defineProperties: {
 
     /// Inserção de características
     Object.assign( traits, {
-      // Diversidade Social – Implementado via 'triggerSocialDiversity'
-      socialDiversity: {
+      // Integração Social – Implementado via 'triggerSocialIntegration'
+      socialIntegration: {
         // Nome
-        name: 'social-diversity',
+        name: 'social-integration',
         // Título
-        title: 'Diversidade Social',
+        title: 'Integração Social',
         // Descrição
         description: 'Em escopos de comando, o máximo de humanos comandáveis, quando não [nulo/infinito], aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho esteja acima da mínima por 1, 3 e 5.'
       },
@@ -137,8 +137,8 @@ defineProperties: {
     } );
   }
 
-  // Ativação do efeito da característica 'socialDiversity'
-  Human.triggerSocialDiversity = function ( commander, eventData = {} ) {
+  // Ativação do efeito da característica 'socialIntegration'
+  Human.triggerSocialIntegration = function ( commander, eventData = {} ) {
     // Identificadores
     var { command } = commander.content.stats,
         { race: raceScope } = command.scopes.creature,

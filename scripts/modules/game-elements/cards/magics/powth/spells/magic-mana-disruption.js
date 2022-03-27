@@ -94,7 +94,7 @@ defineProperties: {
     effects.description =
       'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
       'Ao ser usada, gera 1 ataque de 1 ponto e 4 pontos de dano de mana. Cada sustentação adiciona ao ataque 1 ponto.\n\n' +
-      'Ao ser desusada, o ataque é disparado contra os ocupantes: de alvo, se esta magia foi completada; da casa de dono, do contrário.';
+      'Ao ser desusada, o ataque é disparado contra ocupantes: de alvo, se esta magia não foi impedida; da casa de dono, do contrário.';
   }
 
   // Ordem inicial das variações desta carta na grade

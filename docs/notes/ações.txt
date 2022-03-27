@@ -77,7 +77,6 @@ Ações por Estágios:
       Atacar
       Defender
       Sustentar      ( Apenas para canalizadores )
-      Reagir
 
   Período da Remobilização:
     Ações Dedicadas:
