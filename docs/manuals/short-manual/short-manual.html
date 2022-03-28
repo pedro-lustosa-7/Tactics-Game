@@ -2242,7 +2242,312 @@
       </h3>
     </header>
     <div class="content-body">
-
+      <dl id="conditions-list">
+        <div class="condition-container incapacitated">
+          <div class="condition-header">
+            <dt>Indefeso</dt> <span class="condition-markers">Binária</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Não pode cometer nenhuma ação.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container stunned">
+          <div class="condition-header">
+            <dt>Atordoado</dt> <span class="condition-markers">Binária</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Torna-se indefeso.
+              </li>
+              <li>
+                Torna-se esgotado.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container floating">
+          <div class="condition-header">
+            <dt>Levitado</dt> <span class="condition-markers">Binária</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Apenas sofre ataques próximos:
+                <ul>
+                  <li>
+                    De outros entes levitados.
+                  </li>
+                  <li>
+                    De ataques reativos provocados pelo alcance de seus ataques próximos.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                Quando maior que este valor, agilidade atual é ajustada para 3.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container possessed">
+          <div class="condition-header">
+            <dt>Apossado</dt> <span class="condition-markers">Binária</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                É controlado pelo oponente até estar esgotado.
+              </li>
+              <li>
+                Sai dessa condição ao se esgotar.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container projected">
+          <div class="condition-header">
+            <dt>Projetado</dt> <span class="condition-markers">Binária</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Altera raça para espírito.
+              </li>
+              <li>
+                Inicia condição com:
+                <ul>
+                  <li>
+                    Energia igual ao dobro do vigor atual de sua raça original.
+                  </li>
+                  <li>
+                    Poder igual a 1 mais seu nível de experiência.
+                  </li>
+                  <li>
+                    Iniciativa e vontade iguais aos valores atuais de sua raça original.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                Para magias:
+                <ul>
+                  <li>
+                    Energia é gasta no lugar de mana.
+                  </li>
+                  <li>
+                    Ainda não é possível canalizar magias de sendas sem níveis, ou com custo de mana acima do mana base para a senda alvo.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                É considerado inativo para o que concernir fichas que convocou.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container burning">
+          <div class="condition-header">
+            <dt>Incendiado</dt> <span class="condition-markers">Até 4 marcadores</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Torna-se indefeso.
+              </li>
+              <li>
+                Ao fim:
+                <ul>
+                  <li>
+                    De um segmento do combate, 1 marcador é removido.
+                  </li>
+                  <li>
+                    Do combate, todos os marcadores são removidos.
+                  </li>
+                </ul>
+              </li>
+              <li>
+                Quando um marcador é removido, sofre <var>X</var> pontos de dano de fogo, em que <var>X</var> é igual ao total de pontos de dano de fogo ainda a
+                serem infligidos divididos pela quantidade restante de marcadores de "Incendiado".
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container strengthened">
+          <div class="condition-header">
+            <dt>Fortalecido</dt> <span class="condition-markers">Até 5 marcadores</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Ganha 1 de vigor a cada marcador.
+              </li>
+              <li>
+                A cada 2 marcadores, aumenta em 1 pontos de dano de ataques <q>bater</q>, <q>desarmado</q>, <q>arranhar</q> e <q>morder</q>.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container weakened">
+          <div class="condition-header">
+            <dt>Enfraquecido</dt> <span class="condition-markers">Até 5 marcadores</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Perde 1 de vigor a cada marcador.
+              </li>
+              <li>
+                A cada 2 marcadores, diminui em 1 pontos de dano de ataques <q>bater</q>, <q>desarmado</q>, <q>arranhar</q> e <q>morder</q>.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container livened">
+          <div class="condition-header">
+            <dt>Alentado</dt> <span class="condition-markers">Até 5 marcadores</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Ganha 1 de vontade a cada marcador.
+              </li>
+              <li>
+                Ganha 1 de iniciativa a cada 2 marcadores.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container unlivened">
+          <div class="condition-header">
+            <dt>Desalentado</dt> <span class="condition-markers">Até 5 marcadores</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Perde 1 de vontade a cada marcador.
+              </li>
+              <li>
+                Perde 1 de iniciativa a cada 2 marcadores.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container encouraged">
+          <div class="condition-header">
+            <dt>Encorajado</dt> <span class="condition-markers">Até 5 marcadores</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Vontade não pode ser reduzida para um valor menor que a quantidade de seus marcadores.
+              </li>
+              <li>
+                Condição <q>temível</q> em outrem apenas o afeta enquanto com uma quantidade de marcadores igual à original menos o dobro de seus marcadores de
+                <q>encorajado</q>.
+              </li>
+              <li>
+                A partir de com 3 marcadores, não pode acionar <q>recuar</q>.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container enraged">
+          <div class="condition-header">
+            <dt>Enfurecido</dt> <span class="condition-markers">Até 5 marcadores</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Ganha 1 de bônus de ataque próximo a cada marcador.
+              </li>
+              <li>
+                A cada marcador, aumenta em 1 custo de fluxo para canalização de suas magias.
+              </li>
+              <li>
+                A partir de com 3 marcadores, não pode acionar <q>sustentar</q> e <q>convocar</q>.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container sick">
+          <div class="condition-header">
+            <dt>Enfermo</dt> <span class="condition-markers">Até 10 marcadores</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Ganha 1 de penalidade de ataque próximo a cada marcador.
+              </li>
+              <li>
+                Ganha 1 de penalidade de ataque distante a cada 2 marcadores.
+              </li>
+              <li>
+                A cada 2 marcadores, aumenta em 1 custo de fluxo para canalização de suas magias.
+              </li>
+              <li>
+                No pós-combate:
+                <ul>
+                  <li>
+                    Se quantidade de marcadores for maior que seu vigor, é afastado.
+                  </li>
+                  <li>
+                    Se quantidade de marcadores for igual a seu vigor, oponente pode gastar 1 ponto de destino incontestável para o afastar.
+                  </li>
+                  <li>
+                    Se quantidade de marcadores for menor que seu vigor por 1 ponto, oponente pode gastar 1 ponto de destino contestável para o afastar.
+                  </li>
+                </ul>
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container awed">
+          <div class="condition-header">
+            <dt>Admirável</dt> <span class="condition-markers">Até 10 marcadores</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Oponente deve gastar 1 ponto de destino incontestável para que qualquer ente seu com vontade igual ou menor que os marcadores do alvo desta
+                condição:
+              </li>
+              <ul>
+                <li>
+                  Possa o mirar em <q>atacar</q>.
+                </li>
+                <li>
+                  Possa o mirar em <q>canalizar</q>.
+                </li>
+              </ul>
+            </ul>
+          </dd>
+        </div>
+        <div class="condition-container feared">
+          <div class="condition-header">
+            <dt>Temível</dt> <span class="condition-markers">Até 10 marcadores</span>
+          </div>
+          <dd>
+            <ul class="condition-effects-list">
+              <li>
+                Oponente deve gastar 1 ponto de destino contestável para que qualquer ente seu com vontade igual ou menor que os marcadores do alvo desta
+                condição:
+              </li>
+              <ul>
+                <li>
+                  Possa o mirar em <q>engajar</q>.
+                </li>
+                <li>
+                  Em pré-combates e quando em uma zona de engajamento com esse alvo, não se torne incontrolável durante o combate atual enquanto continuar na
+                  mesma zona de engajamento que a desse alvo.
+                </li>
+              </ul>
+            </ul>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
 </article>
