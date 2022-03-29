@@ -70,7 +70,7 @@ defineProperties: {
     effects.description =
       'Alvo deve ser um espírito ou tulpa, e sua energia atual deve ser menor ou igual ao mana base de Metoth de dono.\n\n' +
       'Alvo é findado, e dono restaura 1 ponto de mana de Metoth para cada ponto da energia atual de alvo.\n\n' +
-      'Se alvo for um espírito, o oponente pode, então, usar 1 ponto de destino contestável para repreparar dono e o deixar apossado.';
+      'Sendo alvo um espírito, o oponente então pode gastar 1 ponto de destino contestável para repreparar dono e o deixar apossado.';
   }
 
   // Ordem inicial das variações desta carta na grade

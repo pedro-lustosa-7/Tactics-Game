@@ -73,7 +73,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em combates, na primeira vez em que vinculante for alvo de um ato do oponente que permita que uses 1 ponto de destino, este é usado automática e gratuitamente.';
+      'Em combates, na primeira vez em que vinculante for alvo de um ato do oponente que permita que gastes 1 ponto de destino, este é usado automática e gratuitamente.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -135,7 +135,7 @@ Voth – Volição ( Similaridades: D&D - Escola de Conjuração, Escola de Enca
 
 Faoth – Destino ( Similaridades: D&D - Escola de Adivinhação | CoD - Tempo, Destino )
 
-  Fornece pontos de destino; expande modos de usar pontos de destino; modifica regras da partida; manipula fluxo da partida.
+  Fornece pontos de destino; expande modos de gastar pontos de destino; modifica regras da partida; manipula fluxo da partida.
 
   Magias:
     O Campeão    ( The Champion )

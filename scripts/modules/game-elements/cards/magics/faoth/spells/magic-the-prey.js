@@ -83,8 +83,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Para atos contra alvo, seu jogador não pode usar pontos de destino.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo use via ele, até ser igual a 3.';
+      'Para atos contra alvo, seu jogador não pode gastar pontos de destino.\n\n' +
+      'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 3.';
   }
 
   // Ordem inicial das variações desta carta na grade

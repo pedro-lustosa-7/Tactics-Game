@@ -93,7 +93,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Se contra alvos vinculados a "Pele Rochosa", ataque "bater" os afasta ao aplicar um dano crítico.\n\n' +
-      'Ataque "bater" é automaticamente um crítico caso o oponente não use 1 ponto de destino contestável.';
+      'Ataque "bater" é automaticamente um crítico caso o oponente não gaste 1 ponto de destino contestável.';
   }
 
   // Ordem inicial das variações desta carta na grade

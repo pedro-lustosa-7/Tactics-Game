@@ -4,14 +4,14 @@ Tipos de Dano:
 
   Corte:
     Caso alvo tenha proteção contra corte, o que restar desse dano é convertido em dano concussivo.
-    Em adição, caso penetração do dano cortante seja maior do que proteção contra corte do traje, o traje é afastado, e o dano é aplicado por inteiro a alvo, enquanto cortante.
+    Em adição, caso penetração do dano cortante seja maior que proteção contra corte do traje, o traje é afastado, e o dano é aplicado por inteiro a alvo, enquanto cortante.
 
   Perfuração:
 
 
   Fogo:
     Alvo é incendiado. Nessa condição, ele se torna indefeso e recebe o dano de fogo ao fim de cada segmento de uma sequência contígua, que: para entes de tamanho pequeno, é composta por 2 segmentos; para médios, 3; para grandes, 4.
-    Por padrão, o dano de fogo é rateado pelos segmentos de sua sequência. Caso, porém, o dano total seja menor do que o dobro da agilidade de alvo, esse dano é aplicado em um único segmento.
+    Por padrão, o dano de fogo é rateado pelos segmentos de sua sequência. Caso, porém, o dano total seja menor que o dobro da agilidade de alvo, esse dano é aplicado em um único segmento.
     Após todo dano de fogo ter sido aplicado, alvo não está mais incendiado.
 
   Choque:
@@ -37,29 +37,30 @@ Tipos de Condições:
     1. Apenas pode sofrer ataques próximos:
       1.1 De outros entes levitados.
       1.2 De ataques reativos provocados pelo alcance de seus ataques próximos.
-    2. Quando maior que este valor, agilidade atual é ajustada para 3.
+    2. Quando maior que este valor, ajusta agilidade atual para 3.
 
   Apossado:
     1. É controlado pelo oponente até estar esgotado.
-    2. Sai dessa condição ao se esgotar.
+    2. Sai desta condição ao se esgotar.
 
   Projetado:
-    1. Altera raça para espírito.
-    2. Inicia condição com:
-      2.1 Energia igual ao dobro do vigor atual de sua raça original.
-      2.2 Poder igual a 1 mais seu nível de experiência.
-      2.3 Iniciativa e vontade iguais aos valores atuais de sua raça original.
-    3. Para magias:
-      3.1 Energia é gasta no lugar de mana.
-      3.2 Ainda não é possível canalizar magias de sendas sem níveis, ou com custo de mana acima do mana base para a senda alvo.
-    4. É considerado inativo para o que concernir fichas que convocou.
+    1. Altera a raça para espírito.
+    2. É considerado inativo para o que concernir fichas que convocou.
+    3. Inicia condição com:
+      3.1 Iniciativa e vontade iguais aos valores atuais de sua raça original.
+      3.2 Energia igual ao dobro do vigor atual de sua raça original.
+      3.3 Poder igual a 1 mais seu nível de experiência.
+    4. Para suas magias:
+      4.1 Energia é gasta no lugar de mana.
+      4.2 Ainda não é possível canalizar magias de sendas sem níveis, ou com custo de mana acima do mana base para a senda alvo.
+
 
   Incendiado ( Até 4 marcadores ):
     1. Torna-se indefeso.
     2. Ao fim:
-      2.1 De um segmento do combate, 1 marcador é removido.
-      2.2 Do combate, todos os marcadores são removidos.
-    3. Quando um marcador é removido, sofre X pontos de dano de fogo, em que X é igual ao total de pontos de dano de fogo ainda a serem infligidos divididos pela quantidade restante de marcadores de "Incendiado".
+      2.1 De um segmento do combate, perde 1 marcador.
+      2.2 Do combate, perde todos os marcadores.
+    3. Quando perde um marcador, sofre X pontos de dano de fogo, em que X é igual ao total de pontos de dano de fogo ainda a serem infligidos a ele divididos pela quantidade restante de seus marcadores.
 
   Fortalecido ( Até 5 marcadores ):
     1. Ganha 1 de vigor a cada marcador.
@@ -78,8 +79,8 @@ Tipos de Condições:
     2. Perde 1 de iniciativa a cada 2 marcadores.
 
   Encorajado ( Até 5 marcadores ):
-    1. Vontade não pode ser reduzida para um valor menor que a quantidade de seus marcadores.
-    2. Condição temível em outrem apenas o afeta enquanto com uma quantidade de marcadores igual à original menos o dobro de seus marcadores de encorajado.
+    1. Não pode ter sua vontade reduzida para um valor menor que a quantidade de seus marcadores.
+    2. É afetado por condição temível em outrem apenas enquanto com uma quantidade de marcadores igual à original menos o dobro de seus marcadores desta condição.
     3. A partir de com 3 marcadores, não pode acionar "recuar".
 
   Enfurecido ( Até 5 marcadores ):
@@ -97,11 +98,11 @@ Tipos de Condições:
       4.3 Se quantidade de marcadores for menor que seu vigor por 1 ponto, oponente pode gastar 1 ponto de destino contestável para o afastar.
 
   Admirável ( Até 10 marcadores ):
-    1. Oponente deve gastar 1 ponto de destino incontestável para que qualquer ente seu com vontade igual ou menor que os marcadores do alvo desta condição:
+    1. O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino incontestável para que qualquer ente seu com vontade igual ou menor que seus marcadores desta condição:
       1.1 Possa o mirar em "atacar".
       1.2 Possa o mirar em "canalizar".
 
   Temível ( Até 10 marcadores ):
-    1. Oponente deve gastar 1 ponto de destino contestável para que qualquer ente seu com vontade igual ou menor que os marcadores do alvo desta condição:
+    1. O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino contestável para que qualquer ente seu com vontade igual ou menor que seus marcadores desta condição:
       1.1 Possa o mirar em "engajar".
       1.2 Em pré-combates e quando em uma zona de engajamento com esse alvo, não se torne incontrolável durante o combate atual enquanto continuar na mesma zona de engajamento que a desse alvo.

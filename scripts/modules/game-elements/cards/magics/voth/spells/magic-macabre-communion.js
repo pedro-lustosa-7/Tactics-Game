@@ -81,7 +81,7 @@ defineProperties: {
     effects.description =
       'Dono deve ter ao menos 1 nível em Enoth.\n\n' +
       'Em pré-combates, por ente de baralho teu afastado, esta magia convoca 1 ficha de zumbi vezes metade do nível em Enoth de dono. Então, distribuis essas fichas em zonas de engajamento – novas ou não.\n\n' +
-      'Esta magia não convoca zumbis enquanto tiveres mais do que 50.';
+      'Esta magia não convoca zumbis enquanto tiveres mais que 50.';
   }
 
   // Ordem inicial das variações desta carta na grade

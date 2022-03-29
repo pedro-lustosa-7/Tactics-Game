@@ -105,7 +105,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Penetração de ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".\n\n' +
-      'Esta arma é afastada se ataque "estocar" for bem-sucedido mas não remover o alvo.';
+      'Esta arma é afastada se ataque "perfurar" for bem-sucedido mas não remover o alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

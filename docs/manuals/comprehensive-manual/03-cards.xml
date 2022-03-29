@@ -1156,15 +1156,15 @@
     </paragraph>
     <paragraph>
       <sentence>
-        Exceto se explicitado o contrário, o valor de uma estatística nunca pode ser menor do que 1.
+        Exceto se explicitado o contrário, o valor de uma estatística nunca pode ser menor que 1.
       </sentence>
       <sentence>
-        Caso um efeito reduza um valor para um resultado final que seria menor do que 1, essa redução é detida em 1.
+        Caso um efeito reduza um valor para um resultado final que seria menor que 1, essa redução é detida em 1.
       </sentence>
     </paragraph>
     <paragraph>
       <sentence>
-        Estatísticas de arcano podem ter um valor igual ou menor do que 0.
+        Estatísticas de arcano podem ter um valor igual ou menor que 0.
       </sentence>
     </paragraph>
   </temp>

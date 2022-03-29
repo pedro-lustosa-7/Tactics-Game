@@ -74,7 +74,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em combates e remobilizações, o oponente deve usar 1 ponto de destino como custo extra para acionar "mobilizar". Esse ponto é: sendo a ação viável a apenas 1 ente, incontestável; do contrário, contestável, em que, caso contestes, escolhes seu acionante.\n\n' +
+      'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino como custo para acionar "mobilizar". Esse ponto é: sendo a ação viável a apenas 1 ente, incontestável; do contrário, contestável, em que, caso contestes, escolhes seu acionante.\n\n' +
       'O custo de mana mínimo desta magia diminui em 2 por ações "mobilizar" e "recuar" do oponente em combates e remobilizações, até ser igual a 4.';
   }
 

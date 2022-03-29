@@ -82,7 +82,7 @@ defineProperties: {
     effects.description =
       'O oponente não ganha mais pontos de destino.\n\n' +
       'Esta magia disputa com "A Primavera", enquanto em uso pelo oponente.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o oponente use no combate atual, até ser igual a 3.';
+      'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o oponente gaste no combate atual, até ser igual a 3.';
   }
 
   // Ordem inicial das variações desta carta na grade

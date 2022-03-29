@@ -82,7 +82,7 @@ defineProperties: {
     effects.description =
       'Em pré-combates, ganhas 2 pontos de destino intransitivos.\n\n' +
       'Esta magia disputa com "O Inverno", enquanto em uso pelo oponente.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que uses no combate atual, até ser igual a 3.';
+      'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que gastes no combate atual, até ser igual a 3.';
   }
 
   // Ordem inicial das variações desta carta na grade

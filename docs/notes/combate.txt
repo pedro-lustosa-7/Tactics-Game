@@ -129,9 +129,9 @@ Pontos de Defesa:
 
   Se, ao fim da parada de combate:
 
-    1. Os pontos de ataque forem maior do que os pontos de defesa, o ataque foi desferido com sucesso, e o defensor perderá uma quantidade de vida igual ao dano da forma de ataque vezes o número de pontos de ataque que excederam os de defesa.
+    1. Os pontos de ataque forem maior que os pontos de defesa, o ataque foi desferido com sucesso, e o defensor perderá uma quantidade de vida igual ao dano da forma de ataque vezes o número de pontos de ataque que excederam os de defesa.
 
-    2. Os pontos de defesa forem maior do que os pontos de ataque, o ataque falhou em atingir o alvo, e:
+    2. Os pontos de defesa forem maior que os pontos de ataque, o ataque falhou em atingir o alvo, e:
 
       2.1 Se a forma de defesa da parada foi "Arma Primária" ou "Arma Secundária", o ataque atingiu essa arma, que perderá uma quantidade de durabilidade igual ao dano da forma de ataque vezes o número de pontos de ataque que excederam o bônus de defesa, se existente. Um bônus de defesa maior que os pontos de ataque, contudo, eveita que o dano seja infligido à arma.
 
@@ -143,11 +143,11 @@ Definindo Bônus de Ataque e Defesa
 
 Bônus de Ataque:
    Após a etapa da designação de pontos de defesa, o atacante poderá designar um bônus de ataque à parada, que será subtraído pelo bônus de defesa e então subtrairá os pontos de defesa do defensor.
-   Por padrão, em ataques próximos é possível usar até metade dos pontos totais de agilidade como bônus de ataque. Contudo, em ataques distantes ou mágicos não é possível usar a agilidade como um bônus de ataque.
+   Por padrão, em ataques próximos é possível gastar até metade dos pontos totais de agilidade como bônus de ataque. Contudo, em ataques distantes ou mágicos não é possível gastar a agilidade como um bônus de ataque.
 
 Bônus de Defesa:
    Após a etapa da designação do bônus de ataque, o defensor poderá designar um bônus de defesa à parada, que subtrairá o bônus de ataque e então subtrairá os pontos de defesa do defensor.
-   Por padrão, se a forma de defesa tiver sido "Arma Primária" ou "Arma Secundária", é possível usar até metade dos pontos totais de agilidade como bônus de defesa. Contudo, se a forma de defesa tiver sido "Agilidade", não é possível a agilidade como um bônus de defesa.
+   Por padrão, se a forma de defesa tiver sido "Arma Primária" ou "Arma Secundária", é possível gastar até metade dos pontos totais de agilidade como bônus de defesa. Contudo, se a forma de defesa tiver sido "Agilidade", não é possível a agilidade como um bônus de defesa.
 
 ---------------------------------------------------------------------------------------------------
 

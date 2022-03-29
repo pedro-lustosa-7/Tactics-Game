@@ -92,7 +92,7 @@ defineProperties: {
         // Título
         title: 'Essência Antimágica',
         // Descrição
-        description: 'Anões não podem ser o alvo direto de magias de [Enoth/Voth] com potência menor do que 6.'
+        description: 'Anões não podem ser o alvo direto de magias de [Enoth/Voth] com potência menor que 6.'
       }
     } );
 
@@ -132,7 +132,7 @@ defineProperties: {
     currentNaturalManeuvers.defenses.push( {
       name: 'dodge',
       staticModifier: 0,
-      recovery: 3
+      recovery: 0
     } );
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'

@@ -80,7 +80,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em combates e remobilizações, o oponente deve usar 1 ponto de destino como custo extra para acionar "posicionar". Esse ponto é: se com apenas 1 alvo possível à ação, incontestável; do contrário, contestável, em que, caso contestes, escolhes o alvo da ação.\n\n' +
+      'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino como custo para acionar "posicionar". Esse ponto é: se com apenas 1 alvo possível à ação, incontestável; do contrário, contestável, em que, caso contestes, escolhes o alvo da ação.\n\n' +
       'O custo de mana mínimo desta magia diminui em 2 por ações "posicionar" do oponente em combates e remobilizações, até ser igual a 4.';
   }
 

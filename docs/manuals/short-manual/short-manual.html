@@ -1031,8 +1031,8 @@
           <p class="text-block">
             Uma magia apenas é usada quando a ação <q>canalizar</q> que a mirou é concluída. O custo de fluxo base dessa ação varia por magia, de 0 a 5; por
             extensão, esses valores equivalem, respectivamente, ao <b>custo de fluxo mínimo</b> e ao <b>custo de fluxo máximo</b> de toda magia. É possível que
-            efeitos ajustem o custo de fluxo para canalização de uma magia, mas seu valor atual nunca pode ser menor do que seu valor mínimo, e enquanto ele for
-            maior do que seu valor máximo sua magia não pode ser canalizada.
+            efeitos ajustem o custo de fluxo para canalização de uma magia, mas seu valor atual nunca pode ser menor que seu valor mínimo, e enquanto ele for
+            maior que seu valor máximo sua magia não pode ser canalizada.
           </p>
         </div>
       </section>
@@ -1133,9 +1133,9 @@
               </p>
               <p class="text-block">
                 Entes podem ter até 3 fontes de manobras distintas ao mesmo tempo, em que 2 podem provir de ataques naturais ou de armas – sendo discriminadas
-                em fonte de manobras <b>primária</b> e <b>secundária</b> – e 1 é reservada para a defesa natural <q>esquiva</q>, quando existente. Quando uma
+                em fonte de manobras <b>primária</b> e <b>secundária</b> – e 1 é reservada para a defesa natural <q>esquivar</q>, quando existente. Quando uma
                 fonte de manobras é alterada – através, normalmente, da ação <q>manejar</q> –, os pontos perdidos via a antiga fonte persistem na nova fonte, de
-                modo a serem subtraídos dos pontos iniciais desta; o resultado dessa operação é convertido para 0 caso seja menor do que esse valor.
+                modo a serem subtraídos dos pontos iniciais desta; o resultado dessa operação é convertido para 0 caso seja menor que esse valor.
               </p>
               <p class="text-block">
                 Todos os entes que cometem manobras têm um <b>quadro de combatividade</b>, que indica seus pontos base e ainda disponíveis para suas fontes de
@@ -1152,8 +1152,8 @@
                 É possível que os pontos de um modificador estático sejam negativos. Com isso, modificadores com pontos positivos são também chamados de
                 <b>bônus</b>, e os com pontos negativos são também chamados de <b>penalidades</b>. A quantidade de pontos de cada modificador varia de -5 a 5,
                 e o total de pontos de modificadores a complementarem um ataque ou defesa é de -10 e 10. Assim, se a soma de todos os pontos de modificadores de
-                uma manobra ultrapassar essa delimitação, o resultado dessa soma é convertido para -10 se menor do que este valor ou para 10 se maior do que
-                este valor.
+                uma manobra ultrapassar essa delimitação, o resultado dessa soma é convertido para -10 se menor que este valor ou para 10 se maior que este
+                valor.
               </p>
               <p class="text-block">
                 A interação entre um ataque e uma defesa é resolvida em uma <b>parada de combate</b>, que procede de acordo com as etapas abaixo:
@@ -1200,13 +1200,13 @@
                 <li>
                   <p class="text-block">
                     O modificador do combate é subtraído dos pontos de defesa. O resultado dessa operação é convertido para 0 ou 10 caso seja, respectivamente,
-                    menor ou maior do que esses valores.
+                    menor ou maior que esses valores.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
                     O novo valor dos pontos de defesa é subtraído dos pontos de ataque. O resultado dessa operação também é convertido para 0 ou 10 caso seja,
-                    respectivamente, menor ou maior do que esses valores, e equivale aos pontos <b>efetivos</b> do ataque da parada.
+                    respectivamente, menor ou maior que esses valores, e equivale aos pontos <b>efetivos</b> do ataque da parada.
                   </p>
                 </li>
                 <li>
@@ -1330,7 +1330,7 @@
               </p>
               <p class="text-block">
                 Cada vez que uma manobra é concluída, o valor da recuperação de todas as manobras de sua fonte diminui em 2 pontos, sendo convertido para 0
-                quando menor do que este valor. Ao início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
+                quando menor que este valor. Ao início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
               </p>
             </div>
           </section>
@@ -1408,7 +1408,7 @@
               </p>
               <p class="text-block">
                 Como exemplo, um ente que sofre 1 ataque de 5 pontos e 4 pontos de dano de mana: sem nenhuma resistência contra mana, sofre 20 pontos de dano;
-                com uma resistência contra mana de 3, sofre apenas 5 pontos de dano; com uma resistência contra mana igual ou maior do que 4, não sofre nenhum
+                com uma resistência contra mana de 3, sofre apenas 5 pontos de dano; com uma resistência contra mana igual ou maior que 4, não sofre nenhum
                 ponto de dano.
               </p>
               <p class="text-block">
@@ -1429,8 +1429,8 @@
               <p class="text-block">
                 Presente em alguns ataques, a <b>penetração</b> é uma estatística que reduz a eficácia de resistências. Quando um ataque é desferido com sucesso,
                 antes que os pontos de seu dano principal interajam com a resistência homônima do defensor o valor da penetração desse ataque é subtraído dos
-                pontos dessa resistência. O resultado dessa operação, convertido para 0 caso seja menor do que esse valor, é, pois, o valor que é então
-                subtraído dos pontos do dano principal desse ataque.
+                pontos dessa resistência. O resultado dessa operação, convertido para 0 caso seja menor que esse valor, é, pois, o valor que é então subtraído
+                dos pontos do dano principal desse ataque.
               </p>
               <p class="text-block">
                 Como exemplo, um ataque de 3 pontos efetivos e 7 pontos de dano de corte cuja penetração seja 2 reduz para 4 uma resistência contra corte de 6
@@ -1593,14 +1593,14 @@
                 custo de mana.
               </p>
               <p class="text-block">
-                O mana atual de um canalizador para uma senda nunca pode ser maior do que o mana base dessa senda.
+                O mana atual de um canalizador para uma senda nunca pode ser maior que o mana base dessa senda.
               </p>
               <hr>
               <p class="text-block">
                 De modo complementar aos custos de mana mínimo e máximo, chama-se de <b>custo de uso</b> o mana que é efetivamente gasto com uma magia durante
                 um uso seu. O custo de uso de toda magia é limitado por um <b>custo máximo de uso</b>, que, quando não indicado o contrário, é igual a 20.
                 Durante um uso de uma magia, não é possível gastar mais mana com ela do que o valor de seu custo máximo de uso, pelo que magias cujo custo de
-                mana mínimo atual seja maior do que seu custo máximo de uso não são canalizáveis.
+                mana mínimo atual seja maior que seu custo máximo de uso não são canalizáveis.
               </p>
               <hr>
               <p class="text-block">
@@ -1926,7 +1926,7 @@
                 </li>
                 <li>
                   <p class="text-block">
-                    A <b>agilidade</b>, que confere a seu ente a defesa natural <q><a href="">esquiva</a></q> e cujos pontos podem ser, em paradas de combate
+                    A <b>agilidade</b>, que confere a seu ente a defesa natural <q><a href="">esquivar</a></q> e cujos pontos podem ser, em paradas de combate
                     próximo, gastos como modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente. Os pontos de agilidade variam de 0 a 10,
                     e eles são comumente usados por entes que estejam em combates próximos, até que cheguem a 0.
                   </p>
@@ -2043,7 +2043,7 @@
               </p>
               <p class="text-block">
                 Cada peso tem uma <b>pontuação de peso</b> equivalente, que é: 0 para o peso leve; 1 para o peso médio; 2 para o peso pesado. A soma das
-                pontuações de peso dos equipamentos vinculados a um humanoide resulta em sua contagem de peso, que não pode ser maior do que 5. Desse modo, um
+                pontuações de peso dos equipamentos vinculados a um humanoide resulta em sua contagem de peso, que não pode ser maior que 5. Desse modo, um
                 humanoide não pode ser o dono de equipamentos que fariam com que sua contagem de peso atual ultrapassasse 5.
               </p>
               <p class="text-block">
@@ -2222,7 +2222,379 @@
       </h3>
     </header>
     <div class="content-body">
-
+      <dl id="maneuvers-list">
+        <div id="maneuver-unarmed" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Desarmado</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>concussão.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>humanoides.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd>esquivar.</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+        <div id="maneuver-bash" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Bater</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>concussão.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>clavas, escudos, golens.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd>bloquear, esquivar.</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+        <div id="maneuver-cut" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Cortar</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>corte.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>espadas, machados.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd>bloquear, esquivar.</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+        <div id="maneuver-thrust" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Perfurar</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>perfuração.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>lanças.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd>repelir, esquivar.</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+        <div id="maneuver-shoot" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Disparar</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>concussão ou perfuração.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>fundas, arcos, bestas.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd>cobrir.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Este ataque tem uma penalidade igual à extensão de seu alcance efetivo.
+            </p>
+          </dd>
+        </div>
+        <div id="maneuver-throw" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Arremessar</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>perfuração.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>lanças.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd>cobrir, esquivar.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              O alcance deste ataque é sempre R0.
+            </p>
+            <p class="text-block">
+              Defesa <q>esquivar</q> tem uma penalidade de -3.
+            </p>
+          </dd>
+        </div>
+        <div id="maneuver-scratch" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Arranhar</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>corte.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>ursos.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd>esquivar.</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+        <div id="maneuver-bite" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Morder</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>perfuração.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>ursos, lobos.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd>esquivar.</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+        <div id="maneuver-swarm" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Enxamear</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>perfuração.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>enxames.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd><abbr title="Não aplicável">N/A</abbr>.</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+        <div id="maneuver-burn" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Incendiar</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>fogo.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>salamandras.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd>esquivar</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Exclusivo a salamandras, os pontos iniciais da estatística deste ataque são iguais a 3 mais o nível de Powth do convocante de seu ente.
+            </p>
+          </dd>
+        </div>
+        <div id="maneuver-mana-bolt" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Raio de Mana</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>mana.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>powthes.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd><abbr title="Não aplicável">N/A</abbr>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Este ataque é um disparo mágico com custo de mana. Seus pontos são iguais aos pontos de mana gastos, e têm 5 pontos de dano de mana.
+            </p>
+            <p class="text-block">
+              Este ataque tem uma penalidade igual à extensão de seu alcance efetivo.
+            </p>
+          </dd>
+        </div>
+        <div id="maneuver-rapture" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Arrebatar</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>éter.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>espíritos, demônios.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd><abbr title="Não aplicável">N/A</abbr>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Este ataque apenas mira entes físicos, e seu ente gasta 2 pontos de sua energia por ponto de ataque que atribuir.
+            </p>
+          </dd>
+        </div>
+        <div id="maneuver-repress" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Reprimir</dt> <span class="maneuver-markers">Ataque</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-damage">
+                <dt>Dano Principal</dt>
+                <dd>éter.</dd>
+              </div>
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>espíritos, demônios.</dd>
+              </div>
+              <div class="maneuver-info-container valid-defenses">
+                <dt>Defesas Válidas</dt>
+                <dd><abbr title="Não aplicável">N/A</abbr>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Este ataque apenas mira entes astrais, e seus pontos são iguais a 1/4 da energia atual de seu ente.
+            </p>
+          </dd>
+        </div>
+        <div id="maneuver-dodge" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Esquivar</dt> <span class="maneuver-markers">Defesa</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>entes bióticos, golens.</dd>
+              </div>
+              <div class="maneuver-info-container valid-attacks">
+                <dt>Válida Contra</dt>
+                <dd>desarmado, bater, cortar, perfurar, arremessar, arranhar, morder e incendiar.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              A estatística desta defesa é a agilidade de seu ente. Desse modo, seu ente gasta 1 ponto de agilidade por ponto de defesa que atribuir.
+            </p>
+            <p class="text-block">
+              Esta defesa por padrão não tem recuperação.
+            </p>
+          </dd>
+        </div>
+        <div id="maneuver-block" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Bloquear</dt> <span class="maneuver-markers">Defesa</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>armas.</dd>
+              </div>
+              <div class="maneuver-info-container valid-attacks">
+                <dt>Válida Contra</dt>
+                <dd>bater, cortar.</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+        <div id="maneuver-repel" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Repelir</dt> <span class="maneuver-markers">Defesa</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>armas.</dd>
+              </div>
+              <div class="maneuver-info-container valid-attacks">
+                <dt>Válida Contra</dt>
+                <dd>perfurar.</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+        <div id="maneuver-cover" class="maneuver-container">
+          <div class="maneuver-header">
+            <dt>Cobrir</dt> <span class="maneuver-markers">Defesa</span>
+          </div>
+          <dd>
+            <dl class="maneuver-info-list">
+              <div class="maneuver-info-container main-sources">
+                <dt>Fontes Principais</dt>
+                <dd>escudos.</dd>
+              </div>
+              <div class="maneuver-info-container valid-attacks">
+                <dt>Válida Contra</dt>
+                <dd>disparar, arremessar.</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
   <section id="damage-types-appendix">
@@ -2232,7 +2604,6 @@
       </h3>
     </header>
     <div class="content-body">
-
     </div>
   </section>
   <section id="conditions-appendix">
@@ -2243,11 +2614,14 @@
     </header>
     <div class="content-body">
       <dl id="conditions-list">
-        <div class="condition-container incapacitated">
+        <div id="condition-incapacitated" class="condition-container">
           <div class="condition-header">
             <dt>Indefeso</dt> <span class="condition-markers">Binária</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 Não pode cometer nenhuma ação.
@@ -2255,11 +2629,14 @@
             </ul>
           </dd>
         </div>
-        <div class="condition-container stunned">
+        <div id="condition-stunned" class="condition-container">
           <div class="condition-header">
             <dt>Atordoado</dt> <span class="condition-markers">Binária</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 Torna-se indefeso.
@@ -2270,11 +2647,14 @@
             </ul>
           </dd>
         </div>
-        <div class="condition-container floating">
+        <div id="condition-floating" class="condition-container">
           <div class="condition-header">
             <dt>Levitado</dt> <span class="condition-markers">Binária</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 Apenas sofre ataques próximos:
@@ -2288,51 +2668,60 @@
                 </ul>
               </li>
               <li>
-                Quando maior que este valor, agilidade atual é ajustada para 3.
+                Quando maior que este valor, ajusta agilidade atual para 3.
               </li>
             </ul>
           </dd>
         </div>
-        <div class="condition-container possessed">
+        <div id="condition-possessed" class="condition-container">
           <div class="condition-header">
             <dt>Apossado</dt> <span class="condition-markers">Binária</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 É controlado pelo oponente até estar esgotado.
               </li>
               <li>
-                Sai dessa condição ao se esgotar.
+                Sai desta condição ao se esgotar.
               </li>
             </ul>
           </dd>
         </div>
-        <div class="condition-container projected">
+        <div id="condition-projected" class="condition-container">
           <div class="condition-header">
             <dt>Projetado</dt> <span class="condition-markers">Binária</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
-                Altera raça para espírito.
+                Altera a raça para espírito.
+              </li>
+              <li>
+                É considerado inativo para o que concernir fichas que convocou.
               </li>
               <li>
                 Inicia condição com:
                 <ul>
+                  <li>
+                    Iniciativa e vontade iguais aos valores atuais de sua raça original.
+                  </li>
                   <li>
                     Energia igual ao dobro do vigor atual de sua raça original.
                   </li>
                   <li>
                     Poder igual a 1 mais seu nível de experiência.
                   </li>
-                  <li>
-                    Iniciativa e vontade iguais aos valores atuais de sua raça original.
-                  </li>
                 </ul>
               </li>
               <li>
-                Para magias:
+                Para suas magias:
                 <ul>
                   <li>
                     Energia é gasta no lugar de mana.
@@ -2342,17 +2731,17 @@
                   </li>
                 </ul>
               </li>
-              <li>
-                É considerado inativo para o que concernir fichas que convocou.
-              </li>
             </ul>
           </dd>
         </div>
-        <div class="condition-container burning">
+        <div id="condition-burning" class="condition-container">
           <div class="condition-header">
             <dt>Incendiado</dt> <span class="condition-markers">Até 4 marcadores</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 Torna-se indefeso.
@@ -2361,25 +2750,28 @@
                 Ao fim:
                 <ul>
                   <li>
-                    De um segmento do combate, 1 marcador é removido.
+                    De um segmento do combate, perde 1 marcador.
                   </li>
                   <li>
-                    Do combate, todos os marcadores são removidos.
+                    Do combate, perde todos os marcadores.
                   </li>
                 </ul>
               </li>
               <li>
-                Quando um marcador é removido, sofre <var>X</var> pontos de dano de fogo, em que <var>X</var> é igual ao total de pontos de dano de fogo ainda a
-                serem infligidos divididos pela quantidade restante de marcadores de "Incendiado".
+                Quando perde um marcador, sofre <var>X</var> pontos de dano de fogo, em que <var>X</var> é igual ao total de pontos de dano de fogo ainda a
+                serem infligidos a ele divididos pela quantidade restante de seus marcadores.
               </li>
             </ul>
           </dd>
         </div>
-        <div class="condition-container strengthened">
+        <div id="condition-strengthened" class="condition-container">
           <div class="condition-header">
             <dt>Fortalecido</dt> <span class="condition-markers">Até 5 marcadores</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 Ganha 1 de vigor a cada marcador.
@@ -2390,11 +2782,14 @@
             </ul>
           </dd>
         </div>
-        <div class="condition-container weakened">
+        <div id="condition-weakened" class="condition-container">
           <div class="condition-header">
             <dt>Enfraquecido</dt> <span class="condition-markers">Até 5 marcadores</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 Perde 1 de vigor a cada marcador.
@@ -2405,11 +2800,14 @@
             </ul>
           </dd>
         </div>
-        <div class="condition-container livened">
+        <div id="condition-livened" class="condition-container">
           <div class="condition-header">
             <dt>Alentado</dt> <span class="condition-markers">Até 5 marcadores</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 Ganha 1 de vontade a cada marcador.
@@ -2420,11 +2818,14 @@
             </ul>
           </dd>
         </div>
-        <div class="condition-container unlivened">
+        <div id="condition-unlivened" class="condition-container">
           <div class="condition-header">
             <dt>Desalentado</dt> <span class="condition-markers">Até 5 marcadores</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 Perde 1 de vontade a cada marcador.
@@ -2435,18 +2836,21 @@
             </ul>
           </dd>
         </div>
-        <div class="condition-container encouraged">
+        <div id="condition-encouraged" class="condition-container">
           <div class="condition-header">
             <dt>Encorajado</dt> <span class="condition-markers">Até 5 marcadores</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
-                Vontade não pode ser reduzida para um valor menor que a quantidade de seus marcadores.
+                Não pode ter sua vontade reduzida para um valor menor que a quantidade de seus marcadores.
               </li>
               <li>
-                Condição <q>temível</q> em outrem apenas o afeta enquanto com uma quantidade de marcadores igual à original menos o dobro de seus marcadores de
-                <q>encorajado</q>.
+                É afetado por condição <q>temível</q> em outrem apenas enquanto com uma quantidade de marcadores igual à original menos o dobro de seus
+                marcadores desta condição.
               </li>
               <li>
                 A partir de com 3 marcadores, não pode acionar <q>recuar</q>.
@@ -2454,11 +2858,14 @@
             </ul>
           </dd>
         </div>
-        <div class="condition-container enraged">
+        <div id="condition-enraged" class="condition-container">
           <div class="condition-header">
             <dt>Enfurecido</dt> <span class="condition-markers">Até 5 marcadores</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 Ganha 1 de bônus de ataque próximo a cada marcador.
@@ -2472,11 +2879,14 @@
             </ul>
           </dd>
         </div>
-        <div class="condition-container sick">
+        <div id="condition-sick" class="condition-container">
           <div class="condition-header">
             <dt>Enfermo</dt> <span class="condition-markers">Até 10 marcadores</span>
           </div>
           <dd>
+            <p class="text-block">
+              O alvo desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
                 Ganha 1 de penalidade de ataque próximo a cada marcador.
@@ -2504,46 +2914,42 @@
             </ul>
           </dd>
         </div>
-        <div class="condition-container awed">
+        <div id="condition-awed" class="condition-container">
           <div class="condition-header">
             <dt>Admirável</dt> <span class="condition-markers">Até 10 marcadores</span>
           </div>
           <dd>
+            <p class="text-block">
+              O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino incontestável para que qualquer ente seu com vontade igual ou menor
+              que seus marcadores desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
-                Oponente deve gastar 1 ponto de destino incontestável para que qualquer ente seu com vontade igual ou menor que os marcadores do alvo desta
-                condição:
+                Possa o mirar em <q>atacar</q>.
               </li>
-              <ul>
-                <li>
-                  Possa o mirar em <q>atacar</q>.
-                </li>
-                <li>
-                  Possa o mirar em <q>canalizar</q>.
-                </li>
-              </ul>
+              <li>
+                Possa o mirar em <q>canalizar</q>.
+              </li>
             </ul>
           </dd>
         </div>
-        <div class="condition-container feared">
+        <div id="condition-feared" class="condition-container">
           <div class="condition-header">
             <dt>Temível</dt> <span class="condition-markers">Até 10 marcadores</span>
           </div>
           <dd>
+            <p class="text-block">
+              O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino contestável para que qualquer ente seu com vontade igual ou menor que
+              seus marcadores desta condição:
+            </p>
             <ul class="condition-effects-list">
               <li>
-                Oponente deve gastar 1 ponto de destino contestável para que qualquer ente seu com vontade igual ou menor que os marcadores do alvo desta
-                condição:
+                Possa o mirar em <q>engajar</q>.
               </li>
-              <ul>
-                <li>
-                  Possa o mirar em <q>engajar</q>.
-                </li>
-                <li>
-                  Em pré-combates e quando em uma zona de engajamento com esse alvo, não se torne incontrolável durante o combate atual enquanto continuar na
-                  mesma zona de engajamento que a desse alvo.
-                </li>
-              </ul>
+              <li>
+                Em pré-combates e quando em uma zona de engajamento com esse alvo, não se torne incontrolável durante o combate atual enquanto continuar na
+                mesma zona de engajamento que a desse alvo.
+              </li>
             </ul>
           </dd>
         </div>

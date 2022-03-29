@@ -92,7 +92,7 @@ defineProperties: {
         // Título
         title: 'Destino Agraciado',
         // Descrição
-        description: 'Em pré-combates, cada halfing ativo ou suspenso se vincula a 1 ponto de destino embutido e intransitivo, a ser usado via o vinculante antes dos pontos de destino de seu jogador.'
+        description: 'Em pré-combates, cada halfing ativo ou suspenso se vincula a 1 ponto de destino embutido e intransitivo, a ser gasto via o vinculante antes dos pontos de destino de seu jogador.'
       }
     } );
 
@@ -132,7 +132,7 @@ defineProperties: {
     currentNaturalManeuvers.defenses.push( {
       name: 'dodge',
       staticModifier: 0,
-      recovery: 3
+      recovery: 0
     } );
   }
 }

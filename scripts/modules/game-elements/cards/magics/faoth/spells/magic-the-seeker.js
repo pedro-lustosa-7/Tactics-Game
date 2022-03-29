@@ -85,7 +85,7 @@ defineProperties: {
     effects.description =
       'Em pré-combates, se alvo estiver ativo e sem um aspirado, ele escolhe 1 ente ativo adversário para o ser, até a inativação deste.\n\n' +
       'Quando aplicável, atos de alvo contra o aspirado ou contra seus vinculados usam automática e gratuitamente pontos de destino.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo use via ele, até ser igual a 3.';
+      'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 3.';
   }
 
   // Ordem inicial das variações desta carta na grade

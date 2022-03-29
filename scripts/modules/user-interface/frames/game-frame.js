@@ -1889,7 +1889,7 @@ defineProperties: {
 
               // Itera por manobras da categoria alvo
               for( let maneuver of maneuvers ) {
-                // Filtra esquiva
+                // Filtra "esquivar"
                 if( maneuver.name == 'dodge' ) continue;
 
                 // Define componente para mostrar manobra

@@ -80,7 +80,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, podes ilimitadamente usar 1 ponto de destino incontestável para suspenderes 1 magia tua afastada.\n\n' +
+      'Em pré-combates, podes ilimitadamente gastar 1 ponto de destino incontestável para suspenderes 1 magia tua afastada.\n\n' +
       'O custo de mana mínimo desta magia diminui em 2 por magia que uses – repetidamente ou não –, até ser igual a 5.';
   }
 

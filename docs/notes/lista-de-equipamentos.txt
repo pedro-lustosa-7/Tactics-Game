@@ -15,7 +15,7 @@ Bash -> Block || Dodge
 Cut -> Block || Dodge
 Thrust -> Repel || Dodge
 Shoot -> Cover
-Throw -> Cover || Floor( Dodge / 2 )
+Throw -> Cover || Math.max( Dodge - 3, 0 )
 
 Lista de Armas
 

@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
-      'Alvo não pode: usar sua agilidade; tornar-se levitado; acionar "engajar", "desengajar", "posicionar", "recuar" e – para ataques próximos – "atacar".';
+      'Alvo não pode: gastar sua agilidade; tornar-se levitado; acionar "engajar", "desengajar", "posicionar", "recuar" e – para ataques próximos – "atacar".';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -69,7 +69,7 @@ defineProperties: {
     effects.description =
       'Este apetrecho é um consumível.\n\n' +
       'No combate seguinte a seu uso, a agilidade de alvo, enquanto para [manobras/modificadores], tem 5 pontos de recuperação.\n\n' +
-      'No pós-combate seguinte a seu uso, se o vigor atual de alvo for inferior a 8 ele é afastado caso não uses 1 ponto de destino contestável.';
+      'No pós-combate seguinte a seu uso, se o vigor atual de alvo for inferior a 8 ele é afastado caso não gastes 1 ponto de destino contestável.';
   }
 
   // Ordem inicial das variações desta carta na grade

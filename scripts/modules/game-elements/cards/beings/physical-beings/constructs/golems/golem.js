@@ -109,7 +109,7 @@ defineProperties: {
     currentNaturalManeuvers.defenses.push( {
       name: 'dodge',
       staticModifier: 0,
-      recovery: 3
+      recovery: 0
     } );
 
     // Atribuição de propriedades de 'content.stats.effectivity.conductivity'

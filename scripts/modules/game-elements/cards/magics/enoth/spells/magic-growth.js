@@ -86,7 +86,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'O tamanho de alvo deve ser menor do que grande.\n\n' +
+      'O tamanho de alvo deve ser menor que grande.\n\n' +
       'Alvo e seus vinculados com tamanho o mudam para o imediatamente maior ao atual. Em adição, a vida de alvo pode estar até 50% acima da base, e aumenta nesse valor.\n\n' +
       'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.';
   }

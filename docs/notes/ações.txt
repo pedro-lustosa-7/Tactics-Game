@@ -65,6 +65,7 @@ Ações por Estágios:
     Ações Parciais:
       Engajar
       Desengajar
+      Interceptar
       Manejar
       Expelir        ( Apenas para metothes )
       Preparar       ( Apenas via apetrecho "Berrante" )

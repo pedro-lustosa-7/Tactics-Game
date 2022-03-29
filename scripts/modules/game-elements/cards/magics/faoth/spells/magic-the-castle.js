@@ -80,7 +80,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'O oponente deve usar 1 ponto de destino como custo extra para acionar "engajar". Esse ponto é: se com apenas 1 alvo possível à ação, incontestável; do contrário, contestável, em que, caso contestes, escolhes o alvo da ação.\n\n' +
+      'O oponente deve gastar 1 ponto de destino como custo para acionar "engajar". Esse ponto é: se com apenas 1 alvo possível à ação, incontestável; do contrário, contestável, em que, caso contestes, escolhes o alvo da ação.\n\n' +
       'O custo de mana mínimo desta magia diminui em 2 por ações "engajar" e "desengajar" do oponente, até ser igual a 4.';
   }
 
