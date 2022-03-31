@@ -1109,7 +1109,7 @@
                 No jogo, existem várias manobras ofensivas e defensivas, com nome – como <q>bater</q>, <q>cortar</q> e <q>repelir</q> – e estatísticas próprias.
                 Todavia, cada ente apenas tem acesso a uma parcela do total de manobras. Por padrão, as manobras de um ente equivalem às concedidas por sua raça
                 – chamadas de <b>naturais</b> – e às concedidas por suas armas em uso; em adição, powthes – isso é, canalizadores de Powth – têm acesso a uma
-                manobra especial, chamada de <q><a href="">raio de mana</a></q>.
+                manobra especial, chamada de <q><a href="#maneuver-mana-bolt">raio de mana</a></q>.
               </p>
               <p class="text-block">
                 As manobras ofensivas, por padrão ações plenas, consistem em um ente atacante desferindo um ataque contra um ente defensor, normalmente com o
@@ -1286,13 +1286,13 @@
               <hr>
               <p class="text-block">
                 Por padrão, as mãos de um humanoide não cometem manobras de equipamentos com a mesma eficácia. Com isso, um equipamento que seja a fonte de
-                manobras secundária de um humanoide lhe concede uma penalidade de -2 durante o cometimento de suas manobras.
+                manobras secundária de um humanoide lhe concede 2 pontos de penalidade durante o cometimento de suas manobras.
               </p>
               <p class="text-block">
-                Adicionalmente, embora tanto equipamentos unimanuais quanto multimanuais ocupem apenas 1 mão, as manobras das últimas também recebem uma
-                penalidade de -2 enquanto nenhuma mão de seu dono estiver disponível. Nessa situação, enquanto uma arma multimanual que ocupe sua mão hábil tem
-                uma penalidade de -2, uma arma multimanual que ocupe sua mão inábil soma a essa penalidade a penalidade de estar na mão inábil, de modo que a
-                penalidade final seja de -4.
+                Adicionalmente, embora tanto equipamentos unimanuais quanto multimanuais ocupem apenas 1 mão, as manobras das últimas também recebem 2 pontos de
+                penalidade enquanto nenhuma mão de seu dono estiver disponível. Nessa situação, enquanto uma arma multimanual que ocupe sua mão hábil tem
+                uma penalidade de 2 pontos, uma arma multimanual que ocupe sua mão inábil soma a essa penalidade a penalidade de estar na mão inábil, de modo
+                que a penalidade final seja de 4 pontos.
               </p>
             </div>
           </section>
@@ -1366,8 +1366,8 @@
                 </li>
               </ul>
               <p class="text-block">
-                Quase todos esses tipos de dano têm mecânicas próprias, que influenciam como afetam o ente a que seus pontos são infligidos. Neste manual, o
-                <a href="#damage-types-appendix">apêndice de tipos de dano</a> descreve as particularidades de cada um.
+                A maior parte desses tipos de dano também têm mecânicas próprias, que influenciam como afetam o ente a que seus pontos são infligidos. Neste
+                manual, o <a href="#damage-types-appendix">apêndice de tipos de dano</a> descreve as particularidades de cada um.
               </p>
               <hr>
               <p class="text-block">
@@ -1525,7 +1525,7 @@
               <p class="text-block">
                 Quando uma manobra ofensiva com escopo <q>R</q> é desferida, em sua parada de combate ela sofre uma penalidade igual à extensão de seu alcance
                 efetivo. Como exemplo, caso um ataque com alcance entre R3 e R5 seja desferido contra um alvo a 3 casas de distância de seu acionante, seu
-                alcance efetivo é o R3, pelo que ele sofre uma penalidade de alcance igual a -3 na parada de combate lançada.
+                alcance efetivo é o R3, pelo que ele tem 3 pontos de penalidade de alcance na parada de combate lançada.
               </p>
               <hr>
               <p class="text-block">
@@ -2354,7 +2354,7 @@
               O alcance deste ataque é sempre R0.
             </p>
             <p class="text-block">
-              Defesa <q>esquivar</q> tem uma penalidade de -3.
+              Defesa <q>esquivar</q> tem uma penalidade de 3 pontos.
             </p>
           </dd>
         </div>
@@ -2604,6 +2604,84 @@
       </h3>
     </header>
     <div class="content-body">
+      <dl id="damages-list">
+        <div id="damage-blunt" class="damage-container">
+          <div class="damage-header">
+            <dt>Concussão</dt> <span class="damage-markers">Físico</span>
+          </div>
+          <dd>
+            <p class="text-block">
+              Caso se inflija um dano crítico de concussão, seu alvo se torna atordoado durante o resto do segmento em que se estiver.
+            </p>
+          </dd>
+        </div>
+        <div id="damage-slash" class="damage-container">
+          <div class="damage-header">
+            <dt>Corte</dt> <span class="damage-markers">Físico</span>
+          </div>
+          <dd>
+            <p class="text-block">
+              Por ponto de ataque, a cada 5 pontos de dano de corte infligidos, seu alvo ganha 1 marcador de <a href="#condition-bleeding">ensanguentado</a>.
+            </p>
+          </dd>
+        </div>
+        <div id="damage-pierce" class="damage-container">
+          <div class="damage-header">
+            <dt>Perfuração</dt> <span class="damage-markers">Físico</span>
+          </div>
+          <dd>
+            <p class="text-block">
+              Este tipo de dano não tem efeitos especiais.
+            </p>
+          </dd>
+        </div>
+        <div id="damage-fire" class="damage-container">
+          <div class="damage-header">
+            <dt>Fogo</dt> <span class="damage-markers">Elemental</span>
+          </div>
+          <dd>
+            <p class="text-block">
+              Caso o dano total de fogo a ser infligido por um ataque seja maior que o dobro da agilidade atual de seu alvo, este se torna
+              <a href="#condition-burning">incendiado</a>, e, ao invés de ser infligido imediatamente, esse dano de fogo é infligido via os marcadores de
+              incendiado, cuja quantidade em alvo é redefinida para: 2, se seu tamanho for igual a pequeno; 3, se seu tamanho for igual a médio; 4, se seu
+              tamanho for igual a grande.
+            </p>
+            <p class="text-block">
+              Todo dano de fogo a ser infligido via a condição incendiado é somado a outros ainda a serem infligidos ao mesmo alvo via essa condição.
+            </p>
+          </dd>
+        </div>
+        <div id="damage-shock" class="damage-container">
+          <div class="damage-header">
+            <dt>Choque</dt> <span class="damage-markers">Elemental</span>
+          </div>
+          <dd>
+            <p class="text-block">
+              Caso se inflija um dano total de choque [igual a/maior que] 1/4 da vida base de seu alvo, ele se torna atordoado durante o resto do segmento em que se estiver.
+            </p>
+          </dd>
+        </div>
+        <div id="damage-mana" class="damage-container">
+          <div class="damage-header">
+            <dt>Mana</dt> <span class="damage-markers">Elemental</span>
+          </div>
+          <dd>
+            <p class="text-block">
+              Este tipo de dano não tem efeitos especiais.
+            </p>
+          </dd>
+        </div>
+        <div id="damage-ether" class="damage-container">
+          <div class="damage-header">
+            <dt>Éter</dt> <span class="damage-markers">Astral</span>
+          </div>
+          <dd>
+            <p class="text-block">
+              Contra entes físicos, o dano de éter apenas é infligido caso ele reduza para 0 a vida de seu alvo.
+            </p>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
   <section id="conditions-appendix">
@@ -2635,7 +2713,7 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta entes bióticos. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2679,7 +2757,7 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta entes bióticos. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2697,7 +2775,7 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta humanoides. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2740,7 +2818,7 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta entes bióticos. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2759,7 +2837,25 @@
               </li>
               <li>
                 Quando perde um marcador, sofre <var>X</var> pontos de dano de fogo, em que <var>X</var> é igual ao total de pontos de dano de fogo ainda a
-                serem infligidos a ele divididos pela quantidade restante de seus marcadores.
+                serem infligidos a ele divididos pela quantidade atual de seus marcadores – incluindo o que acabou de ser perdido.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div id="condition-bleeding" class="condition-container">
+          <div class="condition-header">
+            <dt>Ensanguentado</dt> <span class="condition-markers">Até 5 marcadores</span>
+          </div>
+          <dd>
+            <p class="text-block">
+              Esta condição apenas afeta entes bióticos. Seu alvo:
+            </p>
+            <ul class="condition-effects-list">
+              <li>
+                Ao fim do combate, perde todos os marcadores.
+              </li>
+              <li>
+                Quando perde um marcador, perde 2 pontos de vida.
               </li>
             </ul>
           </dd>
@@ -2770,7 +2866,7 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta entes bióticos. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2788,7 +2884,7 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta entes bióticos. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2806,7 +2902,7 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta entes bióticos. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2824,7 +2920,7 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta entes bióticos. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2842,7 +2938,7 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta entes bióticos. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2864,14 +2960,14 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta entes bióticos. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
-                Ganha 1 de bônus de ataque próximo a cada marcador.
+                Ganha 1 de bônus em ataques próximos a cada marcador.
               </li>
               <li>
-                A cada marcador, aumenta em 1 custo de fluxo para canalização de suas magias.
+                A cada marcador, aumenta em 1 o custo de fluxo para canalização de suas magias.
               </li>
               <li>
                 A partir de com 3 marcadores, não pode acionar <q>sustentar</q> e <q>convocar</q>.
@@ -2885,17 +2981,17 @@
           </div>
           <dd>
             <p class="text-block">
-              O alvo desta condição:
+              Esta condição apenas afeta entes bióticos. Seu alvo:
             </p>
             <ul class="condition-effects-list">
               <li>
-                Ganha 1 de penalidade de ataque próximo a cada marcador.
+                Ganha 1 de penalidade em manobras próximas a cada marcador.
               </li>
               <li>
-                Ganha 1 de penalidade de ataque distante a cada 2 marcadores.
+                Ganha 1 de penalidade em ataques distantes a cada 2 marcadores.
               </li>
               <li>
-                A cada 2 marcadores, aumenta em 1 custo de fluxo para canalização de suas magias.
+                A cada 2 marcadores, aumenta em 1 o custo de fluxo para canalização de suas magias.
               </li>
               <li>
                 No pós-combate:
@@ -2920,8 +3016,8 @@
           </div>
           <dd>
             <p class="text-block">
-              O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino incontestável para que qualquer ente seu com vontade igual ou menor
-              que seus marcadores desta condição:
+              O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino incontestável para que qualquer humanoide seu com vontade igual ou
+              menor que seus marcadores desta condição:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2929,6 +3025,17 @@
               </li>
               <li>
                 Possa o mirar em <q>canalizar</q>.
+              </li>
+            </ul>
+            <p class="text-block">
+              Em adição:
+            </p>
+            <ul class="condition-effects-list">
+              <li>
+                Bestas do oponente do jogador do alvo desta condição são inevitavelmente afetadas por ela, de modo a nunca atacarem o alvo desta condição.
+              </li>
+              <li>
+                Os demais entes do oponente do jogador do alvo desta condição não são afetados por ela.
               </li>
             </ul>
           </dd>
@@ -2939,8 +3046,8 @@
           </div>
           <dd>
             <p class="text-block">
-              O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino contestável para que qualquer ente seu com vontade igual ou menor que
-              seus marcadores desta condição:
+              O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino contestável para que qualquer humanoide seu com vontade igual ou menor
+              que seus marcadores desta condição:
             </p>
             <ul class="condition-effects-list">
               <li>
@@ -2949,6 +3056,17 @@
               <li>
                 Em pré-combates e quando em uma zona de engajamento com esse alvo, não se torne incontrolável durante o combate atual enquanto continuar na
                 mesma zona de engajamento que a desse alvo.
+              </li>
+            </ul>
+            <p class="text-block">
+              Em adição:
+            </p>
+            <ul class="condition-effects-list">
+              <li>
+                Bestas do oponente do jogador do alvo desta condição são inevitavelmente afetadas por ela, de modo a nunca atacarem o alvo desta condição.
+              </li>
+              <li>
+                Os demais entes do oponente do jogador do alvo desta condição não são afetados por ela.
               </li>
             </ul>
           </dd>

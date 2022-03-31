@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Sendo menores, alvo muda as resistências naturais para: 2 contra concussão; 8 contra corte; 5 contra perfuração.\n\n' +
-      'Em adição: sua condutividade natural se torna 3; as resistências contra fogo de seus trajes são reduzidas pela metade, arredondada para baixo.\n\n' +
+      'Em adição, a condutividade natural de alvo se torna 3, e as resistências contra fogo de seus trajes são reduzidas pela metade, arredondada para baixo.\n\n' +
       'Esta magia disputa com "Pele Cascosa" e "Pele Rochosa".';
   }
 
