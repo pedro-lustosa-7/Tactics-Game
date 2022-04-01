@@ -2184,13 +2184,56 @@
     </header>
     <div class="content-body">
       <p class="text-block">
+        Para que se inicie uma partida do formato construído, é necessário que cada jogador escolha o conjunto de baralhos que usará lá, dentre os que
+        previamente montou ou dentre os pelo jogo montados e disponibilizados a qualquer jogador. Embora escolher um dos baralhos montados pelo jogo seja o modo
+        mais rápido de iniciar uma partida – e torne opcional a montagem de baralhos –, em <cite class="game-name">Tactics</cite> todas as cartas estão
+        disponíveis para uso a todos os jogadores, e o processo de montar baralhos é a melhor forma de as conhecer.
+      </p>
+      <p class="text-block">
         Na montagem de um conjunto de baralhos, o primeiro passo é a escolha de seu comandante. Só é possível escolher 1 comandante por conjunto de baralhos, a
         integrar obrigatoriamente seu baralho principal.
       </p>
       <p class="text-block">
-        Após a escolha do comandante, as demais cartas do conjunto de baralhos são escolhidas. Contudo, de todas as cartas disponíveis no jogo, apenas podem
-        integrar um conjunto de baralhos aquelas que forem abarcadas pelo <b>comando</b> de seu comandante. O comando, por sua vez, é um conteúdo especial
-        existente apenas em cartas de comandantes, por padrão formado por:
+        Após a escolha do comandante, as demais cartas do conjunto de baralhos são escolhidas. Contudo, de todas as disponíveis no jogo, apenas podem integrar
+        um conjunto de baralhos as que forem abarcadas pelo <b>comando</b> de seu comandante. Por sua vez, o comando é um conteúdo especial, que, existente
+        apenas em cartas de comandantes, representa o que um comandante tem meios de integrar a seu exército. O comando por padrão é formado por:
+      </p>
+      <ol id="command-structure-list">
+        <li>
+          <p class="text-block">
+            Uma <b>seção de tipos primitivos</b>, em que cada componente equivale a um dos tipos primitivos de cartas.
+          </p>
+        </li>
+        <li>
+          <p class="text-block">
+            Uma <b>seção de raças</b>, em que cada componente equivale a uma raça de humanoides.
+          </p>
+        </li>
+        <li>
+          <p class="text-block">
+            Uma seção de <b>atuações</b>, em que cada componente equivale a um tipo de atuação de humanoides.
+          </p>
+        </li>
+        <li>
+          <p class="text-block">
+            Uma seção de <b>experiência</b>, em que cada componente equivale a um nível de experiência de humanoides.
+          </p>
+        </li>
+        <li>
+          <p class="text-block">
+            Uma seção de <b>categoria</b>, em que cada componente equivale a uma categoria de equipamentos.
+          </p>
+        </li>
+      </ol>
+      <p class="text-block">
+        Cada componente de uma seção exibe a quantidade mínima e máxima das cartas lhe atinentes que podem integrar o baralho principal de seu comandante, não o
+        incluindo. Como exemplo, se, na seção de atuações, o componente de combatentes próximos indica uma quantidade mínima de 2 e uma quantidade máxima de 6,
+        isso significa que um dos requisitos de um conjunto de baralhos com seu comandante é que no baralho principal tenha entre 2 e 6 criaturas cujo tipo de
+        atuação seja o combate próximo.
+      </p>
+      <p class="text-block">
+        A falta de um componente relacionado a uma seção indica que nenhuma carta atinente a ele pode integrar o baralho principal – e, por extensão, o conjunto
+        de baralhos – de seu comandante – isso é, equivale a um mínimo e um máximo de 0 cartas de seu tipo.
       </p>
     </div>
   </section>
