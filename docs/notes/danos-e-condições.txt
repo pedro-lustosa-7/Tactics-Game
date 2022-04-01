@@ -75,6 +75,12 @@ Tipos de Condições:
     3. Quando perde um marcador, sofre X pontos de dano de fogo, em que X é igual ao total de pontos de dano de fogo ainda a serem infligidos a ele divididos
        pela quantidade atual de seus marcadores – incluindo o que acabou de ser perdido.
 
+  Ensanguentado ( Até 5 marcadores ):
+    Esta condição apenas afeta entes bióticos. Seu alvo:
+
+    1. Ao fim do combate, perde todos os marcadores.
+    2. Quando perde um marcador, perde 2 pontos de vida.
+
   Fortalecido ( Até 5 marcadores ):
     Esta condição apenas afeta entes bióticos. Seu alvo:
 
