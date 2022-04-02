@@ -62,8 +62,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ser uma magia tua suspensa ou de dono, com custo de mana, e de Metoth. Em adição, a casa de dono deve conter mana.\n\n' +
-      'Ao definir o custo de mana para canalizar alvo, dono pode, exclusiva ou inclusivamente, usar o mana da casa em que estiver, sob um máximo total igual a seu mana base de Metoth.';
+      'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de Metoth. Em adição, a casa de dono deve conter mana.\n\n' +
+      'Inicia uma canalização de alvo em que dono pode atribuir para seu custo de canalização o mana da casa em que estiver, exclusiva ou inclusivamente e sob uma atribuição total de até seu mana base de Metoth.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -31,7 +31,7 @@ defineProperties: {
     let content = magic.content;
 
     /// Título
-    content.title = 'Dor Dirigida';
+    content.title = 'Dor Encaminhada';
 
     /// Imagem
     content.image = 'card-front';
@@ -78,8 +78,8 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Dono escolhe 2 alvos distintos.\n\n' +
-      'O primeiro alvo transfere metade do dano de vida que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
-      'Podes gastar 1 ponto de destino incontestável para que, ao invés de pela metade, esse dano seja transferido integralmente.';
+      'O primeiro alvo transfere seus marcadores de ensanguentado e o dano físico que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
+      'Podes gastar 1 ponto de destino contestável para que o dano transferido seja dobrado.';
   }
 
   // Ordem inicial das variações desta carta na grade

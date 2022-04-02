@@ -77,7 +77,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ser uma magia em uso, persistente ou permanente.\n\n' +
+      'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
       'Afasta alvo. Podes gastar 1 ponto de destino incontestável para, ao invés disso, findare-lo.\n\n' +
       'O custo de mana desta magia é igual à potência atual de alvo.';
   }

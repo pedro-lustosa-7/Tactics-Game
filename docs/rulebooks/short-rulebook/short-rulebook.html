@@ -1,4 +1,4 @@
-<article id="short-manual">
+<article id="short-rulebook">
   <header class="content-header intro">
     <p class="text-block">
       <cite class="game-name">Tactics</cite> é um jogo de cartas competitivo para 2 jogadores que une a temática de fantasia medieval, a riqueza de mecânicas
@@ -9,14 +9,14 @@
       Este manual é uma versão resumida das regras de <cite class="game-name">Tactics</cite>, e explicará o que precisas saber para que comeces a jogá-lo.
     </p>
   </header>
-  <nav id="manual-summary">
+  <nav id="rulebook-summary">
     <header class="content-header">
       <h3 class="title">
         Sumário
       </h3>
     </header>
     <div class="content-body">
-      <ol id="manual-sections-list">
+      <ol id="rulebook-sections-list">
         <li>
           <a href="#game-components">Componentes do jogo</a>
           <ol>
@@ -1735,9 +1735,8 @@
               <ul id="persistent-magic-steps-list">
                 <li>
                   <p class="text-block">
-                    O <b>custo de persistência</b> é por padrão igual ao custo de mana mínimo de sua magia, e é, nesses casos, qualificado como <b>estático</b>.
-                    Alguns efeitos, porém, podem atribuir a suas magias um valor distinto para esse custo, sendo ele, nesses casos, qualificado como
-                    <b>dinâmico</b>.
+                    O <b>custo de persistência</b> é por padrão igual ao custo de mana mínimo de sua magia. Em adição, ele é qualificado como <b>estático</b>
+                    quando sua definição não varia em função do efeito de sua carta; do contrário, ele é qualificado como <b>dinâmico</b>.
                   </p>
                 </li>
                 <li>
@@ -1753,7 +1752,7 @@
                 </li>
               </ul>
               <p class="text-block">
-                O mana a ser atribuído para canalização de magias com custo de persistência estático precisa ser sempre um múltiplo desse custo.
+                O mana a ser atribuído para canalização de magias com custo de persistência por padrão precisa ser um múltiplo desse custo.
               </p>
               <hr>
               <p class="text-block">
@@ -2186,37 +2185,38 @@
       <p class="text-block">
         Para que se inicie uma partida do formato construído, é necessário que cada jogador escolha o conjunto de baralhos que usará lá, dentre os que
         previamente montou ou dentre os pelo jogo montados e disponibilizados a qualquer jogador. Embora escolher um dos baralhos montados pelo jogo seja o modo
-        mais rápido de iniciar uma partida – e torne opcional a montagem de baralhos –, em <cite class="game-name">Tactics</cite> todas as cartas estão
-        disponíveis para uso a todos os jogadores, e o processo de montar baralhos é a melhor forma de as conhecer.
+        mais rápido de iniciar uma partida – e torne opcional a montagem de baralhos –, todas as cartas de <cite class="game-name">Tactics</cite> estão
+        disponíveis para todos os jogadores, e o processo de montar baralhos é a melhor forma de as conhecer.
       </p>
+      <hr>
       <p class="text-block">
         Na montagem de um conjunto de baralhos, o primeiro passo é a escolha de seu comandante. Só é possível escolher 1 comandante por conjunto de baralhos, a
         integrar obrigatoriamente seu baralho principal.
       </p>
       <p class="text-block">
         Após a escolha do comandante, as demais cartas do conjunto de baralhos são escolhidas. Contudo, de todas as disponíveis no jogo, apenas podem integrar
-        um conjunto de baralhos as que forem abarcadas pelo <b>comando</b> de seu comandante. Por sua vez, o comando é um conteúdo especial, que, existente
-        apenas em cartas de comandantes, representa o que um comandante tem meios de integrar a seu exército. O comando por padrão é formado por:
+        um conjunto de baralhos as que forem abarcadas pelo <b>comando</b> do comandante escolhido. Por sua vez, o comando é um conteúdo especial, que,
+        existente apenas em cartas de comandantes, representa o que um comandante tem meios de integrar a seu exército. O comando por padrão é formado por:
       </p>
       <ol id="command-structure-list">
         <li>
           <p class="text-block">
-            Uma <b>seção de tipos primitivos</b>, em que cada componente equivale a um dos tipos primitivos de cartas.
+            Uma seção de <b>tipo primitivo</b>, em que cada componente equivale a um tipo primitivo de cartas.
           </p>
         </li>
         <li>
           <p class="text-block">
-            Uma <b>seção de raças</b>, em que cada componente equivale a uma raça de humanoides.
+            Uma seção de <b>raça</b>, em que cada componente equivale a uma raça de humanoides.
           </p>
         </li>
         <li>
           <p class="text-block">
-            Uma seção de <b>atuações</b>, em que cada componente equivale a um tipo de atuação de humanoides.
+            Uma seção de <b>tipo de atuação</b>, em que cada componente equivale a um tipo de atuação de humanoides.
           </p>
         </li>
         <li>
           <p class="text-block">
-            Uma seção de <b>experiência</b>, em que cada componente equivale a um nível de experiência de humanoides.
+            Uma seção de <b>nível de experiência</b>, em que cada componente equivale a um nível de experiência de humanoides.
           </p>
         </li>
         <li>
@@ -2228,12 +2228,43 @@
       <p class="text-block">
         Cada componente de uma seção exibe a quantidade mínima e máxima das cartas lhe atinentes que podem integrar o baralho principal de seu comandante, não o
         incluindo. Como exemplo, se, na seção de atuações, o componente de combatentes próximos indica uma quantidade mínima de 2 e uma quantidade máxima de 6,
-        isso significa que um dos requisitos de um conjunto de baralhos com seu comandante é que no baralho principal tenha entre 2 e 6 criaturas cujo tipo de
+        isso significa que um dos requisitos de um conjunto de baralhos com seu comandante é que no baralho principal haja entre 2 e 6 criaturas cujo tipo de
         atuação seja o combate próximo.
       </p>
       <p class="text-block">
-        A falta de um componente relacionado a uma seção indica que nenhuma carta atinente a ele pode integrar o baralho principal – e, por extensão, o conjunto
-        de baralhos – de seu comandante – isso é, equivale a um mínimo e um máximo de 0 cartas de seu tipo.
+        A falta de um componente relacionado a uma seção indica que nenhuma carta atinente a ele pode integrar o baralho principal de seu comandante – isso é,
+        equivale a um mínimo e a um máximo de 0 cartas de seu tipo.
+      </p>
+      <p class="text-block">
+        Adicionalmente, alguns comandos também têm 1 ou mais <b>restrições especiais</b>, que abarcam qualquer restrição que não pode ser expressa pelas
+        restrições quantitativas de um componente do comando. Caso um comando tenha restrições especiais, elas são descritas em seu componente de criaturas.
+      </p>
+      <p class="text-block">
+        Embora as restrições de um comando não se apliquem a baralhos coadjuvantes, em partidas uma permuta de cartas entre ele e seu baralho principal apenas é
+        válida se após essa permuta o baralho principal continuaria a atender todos os requisitos do comando de seu comandante.
+      </p>
+      <hr>
+      <p class="text-block">
+        Além do comando, <b>moedas</b> são outro elemento presente em montagens de baralhos, com o propósito de balancear cartas e baralhos.
+      </p>
+      <p class="text-block">
+        Cada carta é <b>apreçada</b> a um valor em moedas, que representa sua utilidade estimada em partidas em relação a outras cartas. Com isso, em tese,
+        quanto maior o preço de uma carta, mais ela é estimada pelo jogo como útil em partidas. Todo baralho tem uma quantidade inicial de moedas disponíveis,
+        que, por padrão, é de 3000 em baralhos principais e 1000 em baralhos coadjuvantes. Quando uma carta é adicionada a um baralho, suas moedas são
+        subtraídas da quantidade de moedas ainda disponíveis para esse baralho, de modo que um baralho seja válido apenas enquanto sua quantidade de moedas
+        disponíveis não for reduzida para um valor abaixo de 0.
+      </p>
+      <p class="text-block">
+        A soma do preço de todas as cartas de um baralho é igual ao preço desse baralho, que, pois, no máximo pode ser igual a sua quantidade inicial de moedas
+        disponíveis. Partidas de <cite class="game-name">Tactics</cite> ocorrem preferencialmente entre baralhos principais com preços próximos.
+      </p>
+      <hr>
+      <p class="text-block">
+        Por fim, para que um conjunto de baralhos seja válido, também é preciso que a quantidade de cartas em seus baralhos esteja dentro de seus limites mínimo
+        e máximo, e que a disponibilidade de suas cartas tenha sido respeitada.
+      </p>
+      <p class="text-block">
+        Após um conjunto de baralhos ser indicado como válido, é possível o salvar e, então, escolhê-lo para ser usado em novas partidas.
       </p>
     </div>
   </section>

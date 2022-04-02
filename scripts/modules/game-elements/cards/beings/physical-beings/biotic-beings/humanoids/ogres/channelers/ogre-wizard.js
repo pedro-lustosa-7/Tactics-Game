@@ -115,7 +115,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Por superstição, ogros costumam proibir a prática de magia em suas aldeias. Todavia, eles permitem que alguns desenvolvam sua energia mágica para que atuem como um antídoto desse veneno.';
+    content.epigraph = 'Por superstição, ogros costumam proibir a prática de magia em suas aldeias. Todavia, eles permitem que alguns desenvolvam sua energia mágica a fim de que atuem como um antídoto para esse veneno.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

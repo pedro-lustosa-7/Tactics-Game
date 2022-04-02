@@ -88,7 +88,7 @@ defineProperties: {
     effects.description =
       'Dono deve estar projetado; alvo deve ser do baralho adversário. Se a vontade atual deste for a maior, esta magia não surte efeito.\n\n' +
       'Suspende dono – não ativável – e move alvo – agora controlado por ti – para sua casa. Ele apenas pode ativar cartas do oponente.\n\n' +
-      'O custo de mana desta magia é igual ao dobro do vigor atual de alvo. Por turno, sua potência se reduz pela vontade base de alvo.';
+      'O custo de mana desta magia é igual ao dobro do vigor atual de alvo, e seu custo de persistência é igual à vontade base de alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

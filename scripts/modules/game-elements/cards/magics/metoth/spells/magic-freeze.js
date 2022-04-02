@@ -80,8 +80,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ser uma magia em uso, persistente ou permanente.\n\n' +
-      'Desabilita os efeitos de alvo, mas conserva sua potência atual.\n\n' +
+      'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
+      'Desabilita os efeitos de alvo, mas impede que sua potência atual seja reduzida por seu custo de persistência, se existente.\n\n' +
       'O custo de mana mínimo desta magia é igual a 1/3 da potência atual de alvo.';
   }
 

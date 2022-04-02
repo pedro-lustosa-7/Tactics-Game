@@ -71,9 +71,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ser uma magia tua suspensa ou de dono, com custo de mana, e com alcance entre R1 e R4.\n\n' +
-      'Aumenta em 1 o alcance de alvo.\n\n' +
-      'O custo de mana para canalização desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.';
+      'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana, e com alcance entre R1 e R4.\n\n' +
+      'Inicia uma canalização de alvo em que a extensão de seu alcance aumenta em 1.\n\n' +
+      'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

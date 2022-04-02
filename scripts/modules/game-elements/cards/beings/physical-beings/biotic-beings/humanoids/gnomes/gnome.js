@@ -102,7 +102,7 @@ defineProperties: {
         // Título
         title: 'Mágica Compartilhada',
         // Descrição
-        description: 'Magias ativadas por gnomos voltam a estar suspensas após [interrompida sua canalização/seu desuso].'
+        description: 'Magias ativadas por gnomos voltam a estar suspensas e livres após seu desuso ou após sua canalização ser interrompida.'
       },
       // Aptidão Vôthica
       vothAptitude: {

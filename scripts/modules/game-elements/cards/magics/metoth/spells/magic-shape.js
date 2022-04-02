@@ -90,7 +90,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser dono.\n\n' +
-      'Dono escolhe uma de suas sendas que não Metoth, e restaura 1 de mana da senda escolhida para cada mana que gastar com esta magia.';
+      'Dono escolhe uma de suas sendas que não Metoth, e restaura 1 ponto de mana da senda escolhida por ponto de mana que gastar com esta magia.';
   }
 
   // Ordem inicial das variações desta carta na grade
