@@ -55,25 +55,41 @@ Pilha de Blocos do Período do Combate
   )
 
 Pilha de Segmentos do Período do Combate
-  Segmento 10
-  Segmento 9
-  Segmento 8
-  Segmento 7
-  Segmento 6
-  Segmento 5
-  Segmento 4
-  Segmento 3
-  Segmento 2
-  Segmento 1
+  Bloco [3/2/1]:
+    Segmento 10
+    Segmento 9
+    Segmento 8
+    Segmento 7
+    Segmento 6
+    Segmento 5
+    Segmento 4
+    Segmento 3
+    Segmento 2
+    Segmento 1
 
 Pilha de Paridades do Período do Combate
-  Estágio Ímpar
-  Estágio Par
+  Paridade Ímpar
+  Paridade Par
 
 Pilha de Jogadas do Período do Combate
-  Jogada 1
-  Jogada 2
-  Jogada 3
+  "Jogada de" + Nome do Jogador ou Título da Carta
+
+Intermissões:
+  Intermissões são lançadas:
+    1. Quando a ação "canalizar" estiver para ser concluída. ( Intermissão de canalização )
+    2. Quando a ação "engajar" estiver para ser concluída. ( Intermissão de engajamento )
+    3. Quando o fluxo progredir para um segmento sem jogadas previstas. ( Intermissão de avanço )
+
+  Quando uma intermissão é lançada, cada jogador tem 1 segundo para avocar o fluxo.
 
 Jogada 1 -------------------------- Jogada 2
             Espaço de Intermissão
+
+Jogadas são vinculadas a jogadores ou a cartas. Uma jogada é concluída após um conjunto de ações.
+Jogadas vinculadas a um jogador geralmente são concluídas após apenas 1 ação.
+Jogadas vinculadas a um ente são concluídas quando ele se torna esgotado.
+
+Completude de jogadas
+  Jogada aberta -> Nenhuma ação relativa à jogada foi cometida.
+  Jogada em andamento -> Uma ou mais ações relativas à jogada foram cometidas, mas ainda é possível cometer mais ações.
+  Jogada concluída -> Todas as ações relativas à jogada foram cometidas.

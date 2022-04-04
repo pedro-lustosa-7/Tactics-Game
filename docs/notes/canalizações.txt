@@ -8,7 +8,7 @@ Processo de canalizações e uso de magias:
 
   4. Se o canalizador for interrompido durante a canalização da magia, seu mana e sua posse da magia não são afetados, mas a ação é cometida, pelo que ele se esgota.
 
-  5. Ao completar o custo de fluxo de canalização da magia, o mana reservado para sua canalização é gasto, e se transforma na potência dessa magia.
+  5. Ao concluir o custo de fluxo de canalização da magia, o mana reservado para sua canalização é gasto, e se transforma na potência dessa magia.
 
   6. Uma intermissão de canalização é então lançada. Nessa intermissão, é possível cometer ações em resposta à canalização que dono estará prestes a fazer, como, por exemplo, iniciar a canalização de outras magias.
 

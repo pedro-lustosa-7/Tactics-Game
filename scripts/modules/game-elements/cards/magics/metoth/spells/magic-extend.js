@@ -72,7 +72,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana, e com alcance entre R1 e R4.\n\n' +
-      'Inicia uma canalização de alvo em que a extensão de seu alcance aumenta em 1.\n\n' +
+      'Inicia uma canalização de alvo em que seu alcance aumenta em 1.\n\n' +
       'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.';
   }
 

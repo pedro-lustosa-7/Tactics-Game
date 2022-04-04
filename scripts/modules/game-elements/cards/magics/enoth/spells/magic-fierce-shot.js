@@ -79,7 +79,7 @@ defineProperties: {
     effects.description =
       'Alvo deve ser capaz de atacar com "disparar".\n\n' +
       'No combate atual, o próximo ataque "disparar" de alvo adiciona a seus pontos de penetração a extensão de seu alcance efetivo.\n\n' +
-      'Em adição, esse ataque é automaticamente um crítico se seu alcance efetivo for maior que 2.';
+      'Em adição, esse ataque é automaticamente um crítico se seu alcance efetivo for maior que R2.';
   }
 
   // Ordem inicial das variações desta carta na grade

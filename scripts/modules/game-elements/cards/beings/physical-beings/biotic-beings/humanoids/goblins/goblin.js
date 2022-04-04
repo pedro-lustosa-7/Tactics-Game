@@ -87,7 +87,7 @@ defineProperties: {
         // Título
         title: 'Emboscada Oportuna',
         // Descrição
-        description: 'Em combates, quando o fluxo chega ao segmento de preparo de um goblin suspenso, a ele é habilitada a ação livre e singular "mobilizar", cometível durante o resto do combate atual e enquanto mirando uma zona de engajamento existente.'
+        description: 'Em combates, goblines suspensos também se associam a jogadas. Enquanto suspensos, eles podem cometer apenas a ação livre e singular "mobilizar", cujo efeito é igual ao da homônima de mobilizações, com a diferença de que seu alvo deve ser uma zona de engajamento existente.'
       },
       // Recuo Matreiro
       slipperyRetreat: {
@@ -96,7 +96,7 @@ defineProperties: {
         // Título
         title: 'Recuo Matreiro',
         // Descrição
-        description: 'A ação "desengajar" de goblines: é livre; pode mirar o rol do acionante, para o suspender.'
+        description: 'A ação "desengajar" de goblines: é livre; pode mirar a banca do acionante, para o suspender.'
       }
     } );
 

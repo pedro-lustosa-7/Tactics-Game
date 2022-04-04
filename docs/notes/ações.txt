@@ -13,11 +13,12 @@ Propriedades de Ações:
 
   Completude:
     Ação Incompleta:
-      Ação em Progresso: Ação que está em andamento.
+      Ação em Andamento: Ação que está ocupando seu acionante.
       Ação Interrompida: Ação que foi interrompida.
-        Ação Abortada: Ação que foi interrompida por decisão de seu jogador.
-        Ação Impedida: Ação que foi interrompida sem que tenha sido por decisão de seu jogador.
-    Ação Completa: Ação que se completou.
+        Ação Abortada: Ação que foi interrompida via a ação "abortar".
+        Ação Impedida: Ação que foi interrompida via outros meios que não pela ação "abortar".
+    Ação Completa:
+      Ação Concluída: Ação que foi concluída.
 
   Ocorrência:
     Ação Pontual: Ação cometida no curso natural do turno.

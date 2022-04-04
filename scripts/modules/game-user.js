@@ -60,7 +60,7 @@ export const GameUser = function ( config = {} ) {
         new m.MagicRage(),
         new m.MagicThunderStrike(),
         new m.MagicFireball(),
-        new m.MagicOrchestrate(),
+        new m.MagicFierceShot(),
         new m.MagicThePlot(),
         new m.MagicTheHoard()
       ], true );

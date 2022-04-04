@@ -382,14 +382,21 @@
             como <q>turno do arranjo</q> e <q>turno da batalha</q>, <q>etapa do arranjo</q> e <q>etapa da mobilização</q>, etc. –, chamadas de <b>estágios</b>.
           </p>
           <p class="text-block">
-            Neste manual, o fluxo completo de uma partida é detalhado no capítulo <a href="#match-flow">Fluxo de uma partida</a>. Por ora, as informações mais
-            fundamentais que precisas saber sobre esse fluxo são:
+            Neste manual, o fluxo completo de uma partida é detalhado no capítulo <a href="#matches-flow">Fluxo de Partidas</a>. Por ora, as informações que
+            precisas saber sobre esse fluxo são:
           </p>
           <ol id="flow-main-info-list">
             <li>
               <p class="text-block">
-                O estágio principal de uma partida é a <b>etapa da batalha</b>. Lá ocorre a competição dos jogadores pela vitória, enquanto alegorizada como uma
-                batalha entre seus exércitos – isso é, cartas do baralho principal.
+                A unidade de fluxo mais anterior do jogo – e, por extensão, de suas partidas – é a <b>rodada</b>. Seus estágios são numéricos – como <q>rodada
+                1</q> e <q>rodada 2</q> –, e cada um inicia uma nova competição entre os jogadores de uma partida. Geralmente, uma partida dura apenas 1 rodada,
+                de modo que o vencedor dessa rodada seja também o vencedor de sua partida.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                O estágio principal de uma rodada é a <b>etapa da batalha</b>. Lá ocorre a resolução de sua competição, enquanto através de, alegoricamente, uma
+                batalha entre os exércitos – isso é, cartas do baralho principal – dos jogadores.
               </p>
             </li>
             <li>
@@ -412,12 +419,33 @@
             </li>
             <li>
               <p class="text-block">
-                Em cada segmento de um período do combate, existem 2 estágios de <b>paridades</b>: ímpar e par. Em turnos da batalha ímpares, a paridade ímpar
-                vem antes da paridade par; em turnos da batalha pares, o oposto ocorre. Por padrão, cada jogador apenas pode desenvolver um período do combate
-                nos estágios de paridade iguais a sua paridade.
+                Em cada segmento de um período do combate, existem 2 estágios de <b>paridades</b>: ímpar e par. Em turnos da batalha com numeração ímpar, a
+                paridade ímpar vem antes da paridade par; em turnos da batalha com numeração par, o oposto ocorre. Por padrão, cada jogador desenvolve um
+                período do combate nos estágios de paridade iguais a sua paridade.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                A unidade de fluxo mais posterior do jogo é a <b>jogada</b>. Com isso, jogadores desenvolvem uma partida desenvolvendo suas jogadas.
               </p>
             </li>
           </ol>
+          <hr>
+          <p class="text-block">
+            Chama-se de <b>palco do fluxo</b> qualquer estágio que gere estágios de jogadas, e de <b>palco da jogada</b> o estágio que estiver imediatamente
+            acima do estágio de uma jogada. O período do combate é um palco do fluxo, e lá as paridades são o palco de jogadas.
+          </p>
+          <p class="text-block">
+            As jogadas de palcos do fluxo que não o período do combate são diretamente associadas a um jogador; nesses casos, elas são nomeadas via a paridade
+            de seu jogador, como em <q>jogada ímpar</q>. Por outro lado, cada jogada do período do combate é associada a uma carta de um jogador; nesses casos,
+            elas são nomeadas via a designação de sua carta seguida da paridade de seu jogador, como em <q>jogada do orque lanceiro recruta par</q>.
+          </p>
+          <p class="text-block">
+            Quando mais de 1 jogada existe no mesmo palco do fluxo para o mesmo jogador ou carta, elas são numeradas ao fim de seu nome, como em <q>jogada par
+            2</q>. Adicionalmente, se em um baralho principal existir mais de uma carta com a mesma designação, em suas jogadas a designação da carta também é
+            numerada, como em <q>jogada do orque lanceiro recruta 2 par</q>.
+          </p>
+          <hr>
           <p class="text-block">
             Por fim, quando é possível implicitar a unidade de fluxo de um estágio, é comum que ela seja parcial ou completamente omitida de seu nome, de modo
             que um estágio como <q>período do combate</q> seja simplesmente chamado de <q>combate</q>.
@@ -432,21 +460,35 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Partidas de <cite class="game-name">Tactics</cite> são desenvolvidas através de <b>ações</b> cometidas pelos jogadores, na maior parte das vezes por
-            intermédio de suas cartas.
+            Jogadas são desenvolvidas através de <b>ações</b> cometidas pelos jogadores. Normalmente, uma jogada agrupa várias ações que podem ser cometidas, e
+            cabe a seu jogador escolher qual cometer.
+          </p>
+          <hr>
+          <p class="text-block">
+            Embora jogadas dependam de ações para serem desenvolvidas, nem sempre ações dependem de jogadas para serem cometidas. Elas são, em relação ao
+            cometimento, discriminadas em proativas e reativas. <b>Ações proativas</b> são as relacionadas a uma jogada, e são cometidas sem que tenham sido
+            provocadas por outras ações; em contraste, <b>ações reativas</b> não se subordinam a uma jogada, e são cometidas apenas em resposta a outras ações.
           </p>
           <p class="text-block">
-            Ações são, em relação ao cometimento, discriminadas em proativas e reativas. <b>Ações proativas</b> são cometidas sem que tenham sido provocadas por
-            outras ações; em contraste, <b>ações reativas</b> são cometidas em resposta a outras ações.
+            Em combates, toda carta no campo por padrão tem 1 jogada, que, porém, apenas pode começar a ser desenvolvida quando o fluxo chegar ao <b>segmento de
+            preparo</b> de sua carta, que varia por carta. Assim, durante cada combate, antes de o fluxo chegar à paridade de um jogador no segmento de preparo
+            de uma carta sua, esta está <b>despreparada</b> e, em tal estado, apenas pode cometer ações reativas; após a chegada do fluxo a essa paridade, essa
+            carta se torna <b>preparada</b>, de modo a poder cometer também ações proativas.
+          </p>
+          <hr>
+          <p class="text-block">
+            Quando uma jogada é <b>concluída</b>, seu jogador não pode mais cometer ações relativas a ela. Contudo, uma jogada que é desenvolvida não é
+            necessariamente concluída. Jogadas ainda não concluídas – quer tenham sido desenvolvidas, quer não – são qualificadas como <b>abertas</b>, e, nesse
+            estado, seu jogador ainda pode as desenvolver via ações.
           </p>
           <p class="text-block">
-            Em combates, toda carta que comete ações tem um <b>segmento de preparo</b> específico. Durante cada combate, antes de o fluxo chegar à paridade de
-            um jogador no segmento de preparo de uma carta sua, esta está <b>despreparada</b> e, em tal estado, apenas pode cometer ações reativas; após a
-            chegada do fluxo a essa paridade, essa carta se torna <b>preparada</b>, de modo a poder cometer também ações proativas.
+            Ações proativas de palcos do fluxo que não combates são subclassificadas em <b>dedicadas</b> e <b>livres</b>. Uma ação dedicada desenvolve e conclui
+            sua jogada, ao passo que uma ação livre a desenvolve, mas não a conclui. Desse modo, antes de concluir uma jogada cometendo 1 ação dedicada, um
+            jogador pode a desenvolver cometendo ações livres.
           </p>
           <p class="text-block">
-            Ações proativas de combates são subclassificadas em <b>plenas</b>, <b>parciais</b> e <b>livres</b>. Durante um combate, cartas que cometem ações
-            podem por padrão cometer uma quantidade limitada de ações plenas e parciais, sob uma destas combinações:
+            Ações proativas de combates são subclassificadas em <b>plenas</b>, <b>parciais</b> e <b>livres</b>. Cartas no campo por padrão concluem sua jogada
+            quando a desenvolvem via uma destas combinações:
           </p>
           <ul id="proactive-action-combinations-list">
             <li>
@@ -466,12 +508,32 @@
             </li>
           </ul>
           <p class="text-block">
-            Após uma carta concluir uma dessas combinações, ela se torna <b>esgotada</b> até o fim do período do combate em que se estiver. Enquanto estiverem
-            esgotadas, cartas não podem mais cometer ações proativas, embora por padrão ainda possam cometer uma quantidade ilimitada de ações reativas.
+            Após uma carta concluir sua jogada, ela se torna <b>esgotada</b> até o fim do período do combate em que se estiver. Ainda que uma carta esgotada não
+            possa mais cometer ações proativas, por padrão ela ainda pode cometer uma quantidade ilimitada de ações reativas.
           </p>
+          <hr>
+          <p class="text-block">
+            Ações proativas são qualificadas como <b>singulares</b> quando:
+          </p>
+          <ul id="singular-actions-meaning-list">
+            <li>
+              <p class="text-block">
+                Em palcos do fluxo que não combates, podem ser cometidas apenas 1 vez por alvo e por palco do fluxo.
+              </p>
+            </li>
+            <li>
+              <p class="text-block">
+                Em combates, podem ser cometidas apenas 1 vez por carta associada e por combate.
+              </p>
+            </li>
+          </ul>
+          <p class="text-block">
+            Ações livres de palcos do fluxo outros que combates são por padrão singulares.
+          </p>
+          <hr>
           <p class="text-block">
             Por fim, neste manual o <a href="#actions-appendix">apêndice de ações</a> descreve todas as ações do jogo, seja de períodos do combate, seja de
-            outros estágios.
+            outros palcos do fluxo.
           </p>
         </div>
       </section>
@@ -511,8 +573,9 @@
           </ul>
           <p class="text-block">
             Adicionalmente, todo ponto de destino é discriminado em intransitivo e transitivo. Um ponto de destino <b>intransitivo</b> expira ao fim do turno em
-            que foi ganho, pelo que seu jogador o perde caso não o use até lá. Um ponto de destino <b>transitivo</b> por padrão nunca expira, pelo que seu
-            jogador pode o usar em qualquer ponto da partida. Pontos de destino intransitivos são sempre gastos antes de transitivos.
+            que foi ganho, pelo que seu jogador o perde caso não o use até lá. Um ponto de destino <b>transitivo</b> por padrão expira apenas ao fim da rodada
+            em que foi ganho, pelo que seu jogador pode o usar em qualquer turno de sua batalha. Pontos de destino intransitivos são sempre gastos antes de
+            transitivos.
           </p>
           <p class="text-block">
             Ao início de cada turno da batalha, cada jogador ganha 2 pontos de destino intransitivos. Outros pontos de destino podem ser ganhos através de
@@ -549,12 +612,12 @@
             Cartas inativas estão em 1 de 3 subatividades. Quando uma carta inativa pode por padrão se tornar ativa, sua subatividade é a <b>suspensa</b>;
             nesses casos, seu jogador em geral consegue a ativar com facilidade, e, inclusive, pode, na maioria dos casos, suspendê-la novamente, sendo isso
             conveniente. Quando, porém, uma carta é <b>removida</b> da partida – geralmente, por força de um ato do oponente –, ela é inativada e por padrão
-            não pode mais se tornar ativa; nesses casos, ao invés de suspensa, sua subatividade é: <b>afastada</b>, se for possível a efeitos de algumas cartas
-            do jogo ainda assim interagirem com ela; <b>findada</b>, do contrário. Quando não explicitado o contrário, uma carta que é removida é por padrão
-            afastada.
+            não pode mais se tornar ativa durante o resto da rodada em que se estiver; nesses casos, ao invés de suspensa, sua subatividade é: <b>afastada</b>,
+            se for possível a efeitos de algumas cartas do jogo ainda assim interagirem com ela; <b>findada</b>, do contrário. Quando não explicitado o
+            contrário, uma carta que é removida é por padrão afastada.
           </p>
           <p class="text-block">
-            Todas as cartas de um baralho principal iniciam partidas suspensas, e cabe a seu jogador escolher quando ativar cada uma. Algumas podem ser ativadas
+            Todas as cartas de um baralho principal iniciam rodadas suspensas, e cabe a seu jogador escolher quando ativar cada uma. Algumas podem ser ativadas
             diretamente por ele, sem pré-requisitos; outras precisam o ser através de ações de cartas já ativas.
           </p>
         </div>
@@ -598,8 +661,8 @@
               </ul>
               <p class="text-block">
                 Em adição, todo baralho principal contém 1 <b>comandante</b>, que é um tipo especial de ente. Em batalhas, o comandante de cada jogador por
-                padrão precisa estar sempre ativo, e a remoção de um dos comandantes é, na maior parte dos casos, o único modo de se encerrar uma partida de
-                <cite class="game-name">Tactics</cite>, em que o vencedor é o jogador cujo comandante não foi removido.
+                padrão precisa estar sempre ativo, e a remoção de um dos comandantes é, na maior parte dos casos, o único modo de se encerrar uma rodada, em que
+                o vencedor é o jogador cujo comandante não foi removido.
               </p>
               <p class="text-block">
                 Por fim, qualquer ente que não seja um comandante é também chamado de <b>criatura</b>, e cartas de equipamento e de magia são também chamadas de
@@ -1009,24 +1072,25 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Por padrão, ações são concluídas no momento em que são iniciadas. Contudo, algumas – em particular, <q>canalizar</q> – podem levar certo tempo até
-            serem concluídas. Esse tempo é indicado por seu <b>custo de fluxo</b>, que, em períodos do combate, é medido em segmentos. Como exemplo, se uma ação
-            com um custo de fluxo igual a 3 é acionada no segmento 6 do bloco 2 de um combate, ela apenas é concluída no segmento 3 do bloco 2 desse combate.
-            Ações cujo custo de fluxo seja 0 são consideradas sem custo de fluxo, sendo concluídas imediatamente.
+            Por padrão, ações são <b>concluídas</b> no momento em que são iniciadas. Contudo, algumas – em particular, <q>canalizar</q> – podem levar certo
+            tempo até serem concluídas. Esse tempo é indicado por seu <b>custo de fluxo</b>, que, em períodos do combate, é medido em segmentos. Como exemplo,
+            se uma ação com um custo de fluxo igual a 3 é acionada no segmento 6 do bloco 2 de um combate, ela apenas é concluída no segmento 3 do bloco 2 desse
+            combate. Ações cujo custo de fluxo seja 0 são consideradas sem custo de fluxo, sendo concluídas imediatamente.
           </p>
           <p class="text-block">
-            Durante o progresso de uma ação, o ente que a comete se torna <b>ocupado</b> e não pode, nesse estado, cometer outras ações, salvo a ação livre
-            <q><a href="">abortar</a></q>, via que ele <b>interrompe</b> a ação em andamento, que é qualificada como <b>abortada</b>. Uma ação também pode ser
-            interrompida via outros atos – em geral, oriundos do oponente –; nesses casos, ao invés de como abortada, ela é qualificada como <b>impedida</b>.
+            Durante o progresso de uma ação – que, nesse estado, é qualificada como <b>em andamento</b> –, o ente que a comete se torna <b>ocupado</b> e não
+            pode, nesse estado, cometer outras ações, salvo a ação livre <q><a href="">abortar</a></q>, via que ele <b>interrompe</b> a ação em andamento, que é
+            então qualificada como <b>abortada</b>. Uma ação também pode ser interrompida via outros atos – em geral, oriundos do oponente –; nesses casos, ao
+            invés de como abortada, ela é qualificada como <b>impedida</b>.
           </p>
           <p class="text-block">
-            Toda ação interrompida é considerada como cometida para efeito de se determinar as ações restantes que seu ente pode cometer, pelo que um ente se
-            esgota caso sua ação interrompida seja uma plena ou uma segunda parcial.
+            Uma ação interrompida não é considerada concluída, mas é considerada cometida, pelo que ainda desenvolve sua jogada. Com isso, um ente se esgota
+            caso sua ação interrompida seja uma plena ou uma segunda parcial.
           </p>
           <p class="text-block">
             Uma ação pode ser cometida ao longo de segmentos de blocos distintos; assim, para o cálculo de seu custo de fluxo, todos os segmentos de um combate
-            são considerados como em um único bloco. Por outro lado, não é possível que uma ação progrida para além de um período do combate, pelo que ao fim de
-            um todas as ações ainda em progresso são automaticamente impedidas.
+            são considerados em um único bloco. Por outro lado, não é possível que uma ação progrida para além de um período do combate, pelo que ao fim de um
+            todas as ações ainda em andamento são automaticamente impedidas.
           </p>
           <p class="text-block">
             Uma magia apenas é usada quando a ação <q>canalizar</q> que a mirou é concluída. O custo de fluxo base dessa ação varia por magia, de 0 a 5; por
@@ -1113,18 +1177,18 @@
               </p>
               <p class="text-block">
                 As manobras ofensivas, por padrão ações plenas, consistem em um ente atacante desferindo um ataque contra um ente defensor, normalmente com o
-                propósito de o remover da partida. Por sua vez, as manobras defensivas são ações reativas em resposta a esses ataques, cometidas por seu
+                propósito de o remover da batalha. Por sua vez, as manobras defensivas são ações reativas em resposta a esses ataques, cometidas por seu
                 defensor. Cada defesa, porém, apenas é válida para uma parcela de ataques, pelo que um ente apenas pode se defender de ataques para os que tenha
                 1 ou mais defesas válidas. Neste manual, o <a href="#maneuvers-appendix">apêndice de manobras</a> lista todas as manobras do jogo, assim como
                 que defesas são válidas para que ataques.
               </p>
               <p class="text-block">
                 A perícia com que uma manobra é feita é representada por pontos. Ao início de cada combate, cada fonte de manobras de um ente – como cada
-                manobra natural sua, ou as manobras de uma arma em uso – tem de 1 a 10 pontos – essa quantidade inicial é igual ao valor da estatística de luta
-                do ente relativa à manobra. Quando um ente aciona uma manobra de uma de suas fontes de manobras, seu jogador <b>atribui</b> a ela uma quantidade
-                de seus pontos a sua escolha, que, ao fim da manobra, são por padrão perdidos durante o resto do combate em que se estiver – isso é, não podem
-                mais ser atribuídos a outras manobras da mesma fonte durante esse período. Ao início de um novo turno da batalha, todos esses pontos perdidos
-                são restaurados, de modo que os pontos de cada fonte de manobras voltam a seu valor inicial.
+                manobra natural sua, ou as manobras de uma arma em uso – tem de 1 a 10 pontos, em que a quantidade inicial de pontos é igual ao valor da
+                estatística de luta do ente relativa à fonte de manobras. Quando um ente aciona uma manobra de uma de suas fontes de manobras, seu jogador
+                <b>atribui</b> a ela uma quantidade de seus pontos a sua escolha, que, ao fim da manobra, são por padrão perdidos durante o resto do combate em
+                que se estiver – isso é, não podem mais ser atribuídos a outras manobras da mesma fonte durante esse período. Ao início de um novo turno da
+                batalha, todos esses pontos perdidos são restaurados, de modo que os pontos de cada fonte de manobras voltam a seu valor inicial.
               </p>
               <p class="text-block">
                 Como exemplo, um ente que tenha 7 pontos iniciais disponíveis para a arma em uso <q>espada bastarda</q> e atribua, em resposta a um ataque, 4
@@ -1756,8 +1820,8 @@
               </p>
               <hr>
               <p class="text-block">
-                Quando uma magia <b>permanente</b> entra em uso, ela por padrão continua em uso até o fim da partida. Se, contudo, for uma magia vinculável, ela
-                é desvinculada e desusada após seu vinculante ser removido, mas não após ele ser suspendido.
+                Quando uma magia <b>permanente</b> entra em uso, ela por padrão continua em uso até o fim da rodada em que se estiver. Se, contudo, for uma
+                magia vinculável, ela é desvinculada e desusada após seu vinculante ser removido, mas não após ele ser suspendido.
               </p>
               <hr>
               <p class="text-block">
@@ -1906,7 +1970,7 @@
                 <li>
                   <p class="text-block">
                     A <b>vida</b>, que define quantos pontos de dano podem ser infligidos a seu ente. Todo ponto de dano infligido a um ente é subtraído de seus
-                    pontos de vida, e, quando estes chegam a 0, o ente é removido da partida. Não há restrições para a quantidade de pontos de vida que entes
+                    pontos de vida, e, quando estes chegam a 0, o ente é removido da batalha. Não há restrições para a quantidade de pontos de vida que entes
                     podem ter.
                   </p>
                 </li>
@@ -1920,21 +1984,21 @@
                 <li>
                   <p class="text-block">
                     O <b>vigor</b>, que interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou prejudicam entes com
-                    poucos pontos nesse atributo. Os pontos de vigor variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da partida.
+                    poucos pontos nesse atributo. Os pontos de vigor variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da batalha.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
-                    A <b>agilidade</b>, que confere a seu ente a defesa natural <q><a href="">esquivar</a></q> e cujos pontos podem ser, em paradas de combate
-                    próximo, gastos como modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente. Os pontos de agilidade variam de 0 a 10,
-                    e eles são comumente usados por entes que estejam em combates próximos, até que cheguem a 0.
+                    A <b>agilidade</b>, que confere a seu ente a defesa natural <q><a href="maneuver-dodge">esquivar</a></q> e cujos pontos podem ser, em
+                    paradas de combate próximo, gastos como modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente. Os pontos de agilidade
+                    variam de 0 a 10, e eles são comumente usados por entes que estejam em combates próximos, até que cheguem a 0.
                   </p>
                 </li>
                 <li>
                   <p class="text-block">
                     A <b>vontade</b>, que, como o vigor, interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou
                     prejudicam entes com poucos pontos nesse atributo. Os pontos de vontade variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da
-                    partida.
+                    batalha.
                   </p>
                 </li>
               </ul>
@@ -2268,14 +2332,25 @@
       </p>
     </div>
   </section>
-  <section id="match-flow">
+  <section id="matches-flow">
     <header class="content-header">
       <h3 class="title">
-        Fluxo de uma partida
+        Fluxo de Partidas
       </h3>
     </header>
     <div class="content-body">
+      <section>
+        <header class="content-header">
+          <h4 class="title">
 
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+
+          </p>
+        </div>
+      </section>
     </div>
   </section>
   <section id="actions-appendix">

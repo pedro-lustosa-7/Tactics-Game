@@ -71,9 +71,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ter lançado uma intermissão de canalização ainda aberta, cuja magia deve: ser de uma senda de dono; ser polar; ter potência igual ou maior que o custo mínimo de sua magia oposta.\n\n' +
-      'Dono canaliza a magia oposta à da intermissão de alvo, mas via seu mana de Metoth, sob um custo igual à potência dessa magia.\n\n' +
-      'Após a conversão desse mana em potência, esta magia é findada.';
+      'Alvo deve ter lançado uma intermissão de canalização ainda aberta, cuja magia deve ser polar e de uma senda de dono.\n\n' +
+      'Dono canaliza a magia oposta à da intermissão de alvo, mas via seu mana de Metoth e sob um custo igual à potência dessa magia.\n\n' +
+      'Se a canalização da magia oposta à da intermissão de alvo for concluída, esta magia é então findada.';
   }
 
   // Ordem inicial das variações desta carta na grade

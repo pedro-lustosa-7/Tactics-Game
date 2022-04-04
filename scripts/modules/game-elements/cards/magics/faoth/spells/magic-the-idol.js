@@ -70,17 +70,17 @@ defineProperties: {
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
     /// Custo de mana mínimo para canalização
-    currentManaCostToChannel.min = 8;
+    currentManaCostToChannel.min = 16;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 8;
+    currentManaCostToChannel.max = 16;
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
     /// Descrição
     effects.description =
-      'Em pré-combates, ganhas 1 ponto de destino intransitivo se ao menos 1 relíquia tua estiver suspensa.\n\n' +
+      'Em pré-combates, ganhas 1 ponto de destino transitivo por relíquia tua que estiver suspensa.\n\n' +
       'O custo de mana mínimo desta magia diminui em 4 por combate durante o que ao menos 1 relíquia tua esteve sempre suspensa, até ser igual a 4.';
   }
 

@@ -80,7 +80,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'O oponente deve gastar 1 ponto de destino incontestável como custo para acionar "canalizar". Esse ponto é recuperado caso sua canalização seja interrompida.\n\n' +
+      'O oponente deve gastar 1 ponto de destino incontestável para usar cada magia sua, do contrário sua canalização é impedida ao fim de seu custo de fluxo.\n\n' +
       'O custo de mana mínimo desta magia diminui em 2 por magia que o oponente use – repetidamente ou não –, até ser igual a 5.';
   }
 

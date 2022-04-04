@@ -83,7 +83,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Para atos contra alvo, seu jogador não pode gastar pontos de destino.\n\n' +
+      'Para atos contra alvo ou contra seus pertences, seu jogador não pode gastar pontos de destino.\n\n' +
       'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 3.';
   }
 
