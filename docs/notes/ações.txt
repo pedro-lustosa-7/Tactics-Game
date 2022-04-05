@@ -39,7 +39,7 @@ Propriedades de Ações:
 Ações por Estágios:
 
   Etapa do Arranjo:
-    Substituir
+    Permutar
 
   Etapa da Mobilização:
     Ações Dedicadas:
