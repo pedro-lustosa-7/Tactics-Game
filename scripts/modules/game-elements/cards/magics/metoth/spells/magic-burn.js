@@ -72,7 +72,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de uma senda de dono que não Metoth.\n\n' +
-      'Inicia uma canalização de alvo em que dono pode atribuir para seu custo de canalização seu mana de Metoth, exclusiva ou inclusivamente e sob uma atribuição total de até seu mana base da senda de alvo. ' +
+      'Inicia uma canalização de alvo em que, tendo acabado o mana de sua senda, dono pode atribuir ao custo de canalização seu mana de Metoth, sob um valor total de até seu mana base de Metoth.\n\n' +
       'Sendo a canalização de alvo concluída, esta magia é findada.';
   }
 

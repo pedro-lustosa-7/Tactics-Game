@@ -320,7 +320,7 @@
               </p>
             </div>
           </section>
-          <section id="card-slot-names">
+          <section id="card-slot-naming">
             <header class="content-header">
               <h5 class="title">
                 Nomeação de casas
@@ -366,7 +366,7 @@
           </p>
           <p class="text-block">
             As seções abaixo contém as informações mais fundamentais sobre o fluxo de <cite class="game-name">Tactics</cite>, enquanto necessárias para o
-            entendimento de outros conceitos do jogo. Contudo, o conteúdo restante sobre o fluxo de <cite class="game-name">Tactics</cite> é descrito no
+            entendimento de vários outros conceitos do jogo. Contudo, o conteúdo restante sobre o fluxo de <cite class="game-name">Tactics</cite> é descrito no
             capítulo <a href="#matches-flow">Fluxo de Partidas</a>.
           </p>
           <section id="main-flow-structure">
@@ -407,18 +407,31 @@
               </p>
             </div>
           </section>
-          <section id="moves">
+          <section id="game-stagings">
             <header class="content-header">
               <h5 class="title">
-                Jogadas
+                Palcos do jogo
               </h5>
             </header>
             <div class="content-body">
               <p class="text-block">
-                Chama-se de <b>palco do fluxo</b> qualquer estágio que gere estágios de jogadas, e de <b>palco de jogadas</b> qualquer estágio que fique
-                imediatamente acima de estágios de jogadas, quer no momento contenham alguma jogada ou não. Na etapa da batalha, o período do combate é um de
-                seus palcos do fluxo, e lá as paridades são o palco de jogadas.
+                Chama-se de <b>palco do fluxo</b> qualquer estágio que gere estágios de jogadas. Dessa forma, uma jogada pode ser desenvolvida apenas enquanto
+                se estiver no palco do fluxo que a gerou, pelo que a conclusão deste automaticamente a remove. Na etapa da batalha, o período do combate é um de
+                seus palcos do fluxo.
               </p>
+              <p class="text-block">
+                Adicionalmente, chama-se de <b>palco de jogadas</b> qualquer estágio que na estrutura do fluxo fique imediatamente acima de estágios de jogadas,
+                quer no momento contenham alguma jogada ou não. No período do combate, suas paridades são o palco de jogadas.
+              </p>
+            </div>
+          </section>
+          <section id="moves-naming">
+            <header class="content-header">
+              <h5 class="title">
+                Nomeação de jogadas
+              </h5>
+            </header>
+            <div class="content-body">
               <p class="text-block">
                 As jogadas de palcos do fluxo que não o combate são diretamente associadas a um jogador; nesses casos, elas são nomeadas via a paridade de seu
                 jogador, como em <q>jogada ímpar</q>. Por outro lado, cada jogada do combate é associada a uma carta de um jogador; nesses casos, elas são
@@ -736,8 +749,9 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Uma relação de <b>agência</b> ocorre sempre que um componente do jogo afeta, de qualquer forma, outro, como quando uma carta ativa outra, ou o
-                efeito de uma afeta outra. Nessa relação, chama-se de <b>agente</b> o componente que afeta, e de <b>alvo</b> o componente que é afetado.
+                Uma relação de <b>agência</b> ocorre sempre que um componente do jogo afeta, de qualquer forma, outro, como quando uma carta comete uma ação que
+                mira outra – como uma ativação –, ou o efeito de uma afeta outra. Nessa relação, chama-se de <b>agente</b> o componente que afeta, e de
+                <b>alvo</b> o componente que é afetado.
               </p>
               <p class="text-block">
                 Por ser uma das interações mais básicas do jogo, é comum que relações de agência também se enquadrem em outras relações.
@@ -1117,62 +1131,42 @@
                 A interação entre um ataque e uma defesa é resolvida em uma <b>parada de combate</b>, que procede de acordo com as etapas abaixo:
               </p>
               <ol id="combat-break-steps-list">
-                <li>
-                  <p class="text-block">
-                    O jogador do ente atacante atribui pontos para o ataque que escolheu desferir contra o defensor.
-                  </p>
+                <li class="text-block">
+                  O jogador do ente atacante atribui pontos para o ataque que escolheu desferir contra o defensor.
                 </li>
-                <li>
-                  <p class="text-block">
-                    O jogador do ente defensor escolhe uma manobra defensiva válida em resposta a esse ataque, e atribui pontos a ela.
-                  </p>
+                <li class="text-block">
+                  O jogador do ente defensor escolhe uma manobra defensiva válida em resposta a esse ataque, e atribui pontos a ela.
                 </li>
-                <li>
-                  <p class="text-block">
-                    Modificadores de ataque estáticos são automaticamente adicionados à parada.
-                  </p>
+                <li class="text-block">
+                  Modificadores de ataque estáticos são automaticamente adicionados à parada.
                 </li>
-                <li>
-                  <p class="text-block">
-                    O jogador do ente atacante acrescenta ao total de pontos dos modificadores de ataque estáticos pontos de modificadores de ataque dinâmicos,
-                    caso deseje.
-                  </p>
+                <li class="text-block">
+                  O jogador do ente atacante acrescenta ao total de pontos dos modificadores de ataque estáticos pontos de modificadores de ataque dinâmicos,
+                  caso deseje.
                 </li>
-                <li>
-                  <p class="text-block">
-                    Modificadores de defesa estáticos são automaticamente adicionados à parada.
-                  </p>
+                <li class="text-block">
+                  Modificadores de defesa estáticos são automaticamente adicionados à parada.
                 </li>
-                <li>
-                  <p class="text-block">
-                    O jogador do ente defensor acrescenta ao total de pontos dos modificadores de defesa estáticos pontos de modificadores de defesa dinâmicos,
-                    caso deseje.
-                  </p>
+                <li class="text-block">
+                  O jogador do ente defensor acrescenta ao total de pontos dos modificadores de defesa estáticos pontos de modificadores de defesa dinâmicos,
+                  caso deseje.
                 </li>
-                <li>
-                  <p class="text-block">
-                    O total de modificadores de defesa é subtraído do total de modificadores de ataque – o resultado dessa operação é chamado de <b>modificador
-                    do combate</b>, que é, pois, o modificador final da parada. O valor desse modificador pode ser negativo.
-                  </p>
+                <li class="text-block">
+                  O total de modificadores de defesa é subtraído do total de modificadores de ataque – o resultado dessa operação é chamado de <b>modificador do
+                  combate</b>, que é, pois, o modificador final da parada. O valor desse modificador pode ser negativo.
                 </li>
-                <li>
-                  <p class="text-block">
-                    O modificador do combate é subtraído dos pontos de defesa. O resultado dessa operação é convertido para 0 ou 10 caso seja, respectivamente,
-                    menor ou maior que esses valores.
-                  </p>
+                <li class="text-block">
+                  O modificador do combate é subtraído dos pontos de defesa. O resultado dessa operação é convertido para 0 ou 10 caso seja, respectivamente,
+                  menor ou maior que esses valores.
                 </li>
-                <li>
-                  <p class="text-block">
-                    O novo valor dos pontos de defesa é subtraído dos pontos de ataque. O resultado dessa operação também é convertido para 0 ou 10 caso seja,
-                    respectivamente, menor ou maior que esses valores, e equivale aos pontos <b>efetivos</b> do ataque da parada.
-                  </p>
+                <li class="text-block">
+                  O novo valor dos pontos de defesa é subtraído dos pontos de ataque. O resultado dessa operação também é convertido para 0 ou 10 caso seja,
+                  respectivamente, menor ou maior que esses valores, e equivale aos pontos <b>efetivos</b> do ataque da parada.
                 </li>
-                <li>
-                  <p class="text-block">
-                    Caso haja ao menos 1 ponto de ataque efetivo e ao menos 1 dos jogadores tenha 1 ou mais pontos de destino, a parada de combate é concluída
-                    após sua <b>delonga</b> – neste manual, essa etapa é explicada na seção <a href="#damage-types">tipos de dano</a>. Do contrário, ela é
-                    concluída imediatamente.
-                  </p>
+                <li class="text-block">
+                  Caso haja ao menos 1 ponto de ataque efetivo e ao menos 1 dos jogadores tenha 1 ou mais pontos de destino, a parada de combate é concluída
+                  após sua <b>delonga</b> – neste manual, essa etapa é explicada na seção <a href="#damage-types">tipos de dano</a>. Do contrário, ela é
+                  concluída imediatamente.
                 </li>
               </ol>
               <p class="text-block">
@@ -2075,30 +2069,20 @@
         existente apenas em cartas de comandantes, representa o que um comandante tem meios de integrar a seu exército. O comando por padrão é formado por:
       </p>
       <ol id="command-structure-list">
-        <li>
-          <p class="text-block">
-            Uma seção de <b>tipo primitivo</b>, em que cada componente equivale a um tipo primitivo de cartas.
-          </p>
+        <li class="text-block">
+          Uma seção de <b>tipo primitivo</b>, em que cada componente equivale a um tipo primitivo de cartas.
         </li>
-        <li>
-          <p class="text-block">
-            Uma seção de <b>raça</b>, em que cada componente equivale a uma raça de humanoides.
-          </p>
+        <li class="text-block">
+          Uma seção de <b>raça</b>, em que cada componente equivale a uma raça de humanoides.
         </li>
-        <li>
-          <p class="text-block">
-            Uma seção de <b>tipo de atuação</b>, em que cada componente equivale a um tipo de atuação de humanoides.
-          </p>
+        <li class="text-block">
+          Uma seção de <b>tipo de atuação</b>, em que cada componente equivale a um tipo de atuação de humanoides.
         </li>
-        <li>
-          <p class="text-block">
-            Uma seção de <b>nível de experiência</b>, em que cada componente equivale a um nível de experiência de humanoides.
-          </p>
+        <li class="text-block">
+          Uma seção de <b>nível de experiência</b>, em que cada componente equivale a um nível de experiência de humanoides.
         </li>
-        <li>
-          <p class="text-block">
-            Uma seção de <b>categoria</b>, em que cada componente equivale a uma categoria de equipamentos.
-          </p>
+        <li class="text-block">
+          Uma seção de <b>categoria</b>, em que cada componente equivale a uma categoria de equipamentos.
         </li>
       </ol>
       <p class="text-block">
@@ -2191,8 +2175,8 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Na fase do preparo, os jogadores de uma partida preparam seus baralhos e suas cartas para o início do confronto entre eles na rodada atual. Essa
-                fase é desenvolvida ao longo de 3 etapas, que, nesta ordem, são:
+                Na <b>fase do preparo</b>, os jogadores de uma partida preparam seus baralhos e suas cartas para o início do confronto entre eles na rodada
+                atual. Essa fase é desenvolvida ao longo de 3 etapas, que, nesta ordem, são:
               </p>
               <ol id="setup-phase-steps-list">
                 <li class="text-block">
@@ -2214,25 +2198,26 @@
                 </header>
                 <div class="content-body">
                   <p class="text-block">
-                    Na etapa do arranjo, cada jogador escolhe até 5 cartas de seu baralho principal e de seu baralho coadjuvante para serem permutadas entre si.
+                    Na etapa do arranjo, cada jogador pode escolher até 5 cartas de seu baralho principal e de seu baralho coadjuvante para serem permutadas
+                    entre si.
                   </p>
                   <p class="text-block">
-                    Essa etapa se desenvolve através de palcos do fluxo chamados <b>turnos do arranjo</b>, cada qual formado pelas paridades ímpar e par, sempre
-                    nessa ordem. Cada paridade passa o controle do fluxo para o jogador de mesma paridade.
+                    Essa etapa se desenvolve através de palcos do fluxo chamados de <b>turnos do arranjo</b>, cada qual formado pelas paridades ímpar e par,
+                    sempre nessa ordem. Cada paridade passa o controle do fluxo para o jogador de mesma paridade.
                   </p>
                   <p class=text-block>
                     Se o controlador do fluxo não tiver um baralho coadjuvante, o fluxo avança automaticamente; se, porém, ele tiver um baralho
                     coadjuvante, ele pode ou liberar o fluxo ou desenvolver 1 jogada – mas via apenas a ação dedicada <q><a href="">permutar</a></q>.
                   </p>
                   <p class="text-block">
-                    Para acionar <q>permutar</q>, o controlador do fluxo escolhe 1 carta de seu baralho principal, que se torna, pois, o primeiro alvo dessa
-                    ação. Em seguida, ele escolhe 1 carta de seu baralho coadjuvante, que se torna o segundo alvo dessa ação. Após a ação <q>permutar</q> ser
-                    cometida, o fluxo avança.
+                    Para acionar <q>permutar</q>, o controlador do fluxo escolhe 1 carta de seu baralho principal, que se torna, pois, o acionante dessa ação.
+                    Em seguida, ele escolhe 1 carta de seu baralho coadjuvante, que se torna o alvo dessa ação. Após a ação <q>permutar</q> ser cometida, o
+                    fluxo avança.
                   </p>
                   <p class="text-block">
                     A etapa do arranjo é concluída quando 1 destas condições é atendida:
                   </p>
-                  <ul id="arrangement-step-end-conditions">
+                  <ul id="arrangement-step-end-conditions-list">
                     <li class="text-block">
                       Seu turno atual é concluído sem que algum jogador tenha desenvolvido uma jogada.
                     </li>
@@ -2250,7 +2235,35 @@
                 </header>
                 <div class="content-body">
                   <p class="text-block">
-
+                    Na etapa da mobilização, cada jogador pode ocupar até todas as casas de sua grade do campo com entes seus.
+                  </p>
+                  <p class="text-block">
+                    Essa etapa se desenvolve através de palcos do fluxo chamados de <b>turnos da mobilização</b>, cada qual formado pelas paridades ímpar e par,
+                    sempre nessa ordem. Cada paridade passa o controle do fluxo para o jogador de mesma paridade e por padrão contém 1 jogada.
+                  </p>
+                  <p class="text-block">
+                    No primeiro turno da mobilização, é obrigatório que cada jogador desenvolva sua jogada, via a ação dedicada <q><a href="">mobilizar</a></q>,
+                    cujo acionante deve ser o comandante do jogador e o alvo deve ser uma casa sua no campo, à escolha desse jogador.
+                  </p>
+                  <p class="text-block">
+                    Nos turnos da mobilização posteriores ao primeiro, cada jogador pode liberar o fluxo ou desenvolver sua jogada via, ainda, <q>mobilizar</q>
+                    – mas agora aceitando qualquer ente seu ainda suspenso como acionante, e qualquer casa sua no campo ainda desocupada como alvo – ou, quando
+                    aplicável, via estas outras 2 ações dedicadas:
+                  </p>
+                  <ul id="deployment-step-special-actions-list">
+                    <li class="text-block">
+                      <q><a href="">Convocar</a></q>.
+                    </li>
+                    <li class="text-block">
+                      <q><a href="">Posicionar</a></q>.
+                    </li>
+                  </ul>
+                  <p class="text-block">
+                    Quando não for mais possível a um controlador do fluxo cometer alguma destas 3 ações, o fluxo avança automaticamente, sem, pois, que sua
+                    jogada seja desenvolvida.
+                  </p>
+                  <p class="text-block">
+                    A etapa da mobilização é concluída quando um turno seu for concluído sem que algum jogador tenha desenvolvido uma jogada.
                   </p>
                 </div>
               </section>
@@ -2262,7 +2275,38 @@
                 </header>
                 <div class="content-body">
                   <p class="text-block">
-
+                    Na etapa da alocação, cada jogador pode vincular a seus entes ativos equipamentos, alternar o uso destes e canalizar certas magias.
+                  </p>
+                  <p class="text-block">
+                    Essa etapa se desenvolve através de palcos do fluxo chamados de <b>turnos da alocação</b>, cada qual formado pelas paridades ímpar e par,
+                    sempre nessa ordem. Cada paridade passa o controle do fluxo para o jogador de mesma paridade e por padrão contém 1 jogada.
+                  </p>
+                  <p class="text-block">
+                    Em cada turno da alocação, o controlador do fluxo pode liberar o fluxo ou desenvolver sua jogada via estas 2 ações dedicadas:
+                  </p>
+                  <ul id="allocation-step-full-actions-list">
+                    <li class="text-block">
+                      <q><a href="">Equipar</a></q>.
+                    </li>
+                    <li class="text-block">
+                      <q><a href="">Canalizar</a></q>.
+                    </li>
+                  </ul>
+                  <p class="text-block">
+                    Embora isto já seja explicado na descrição da ação <q>canalizar</q> para a etapa da alocação, convém salientar que: o alvo dessa ação deve
+                    ser uma magia persistente ou uma cujo efeito tenha como alvo outra magia; a magia canalizada não pode mirar componentes do oponente, como
+                    suas cartas ou casas.
+                  </p>
+                  <p class="text-block">
+                    Em adição, antes de uma das ações dedicadas ser cometida, o controlador do fluxo também pode cometer a ação livre
+                    <q><a href="">manejar</a></q>.
+                  </p>
+                  <p class="text-block">
+                    Quando não for mais possível a um controlador do fluxo cometer alguma das ações dedicadas, o fluxo avança automaticamente, sem, pois, que
+                    sua jogada seja desenvolvida.
+                  </p>
+                  <p class="text-block">
+                    A etapa da alocação é concluída quando um turno seu for concluído sem que algum jogador tenha desenvolvido uma jogada.
                   </p>
                 </div>
               </section>
@@ -2276,8 +2320,108 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-
+                Na <b>fase da batalha</b>, os jogadores de uma partida iniciam seu confronto na rodada atual. Essa fase é desenvolvida ao longo apenas da etapa
+                da batalha – que, assim, para efeitos práticos é um estágio igual à fase da batalha.
               </p>
+              <p class="text-block">
+                A etapa da batalha contém turnos da batalha; por sua vez, esses turnos contém 4 períodos, que, nesta ordem, são:
+              </p>
+              <ol id="battle-phase-periods-list">
+                <li class="text-block">
+                  O <b>período do pré-combate</b>, em que são resolvidas mecânicas diversas – em sua maior parte de modo automático – em preparação para o
+                  próximo período.
+                </li>
+                <li class="text-block">
+                  O período do combate, já introduzido na seção <a href="#flow">Fluxo</a>.
+                </li>
+                <li class="text-block">
+                  O <b>período do pós-combate</b>, em que são resolvidas mecânicas diversas – em sua maior parte de modo automático – em preparação para o
+                  próximo período.
+                </li>
+                <li class="text-block">
+                  O <b>período da remobilização</b>, em que os jogadores podem ajustar de modo parcial seus entes e equipamentos ativos, assim como o
+                  posicionamento no campo de suas cartas já ativas.
+                </li>
+              </ol>
+              <p class="text-block">
+                Adicionalmente, o pré-combate e o pós-combate são também chamados de <b>períodos intersticiais</b>.
+              </p>
+              <section id="combat-period">
+                <header class="content-header">
+                  <h6 class="title">
+                    Período do combate
+                  </h6>
+                </header>
+                <div class="content-body">
+                  <p class="text-block">
+
+                  </p>
+                </div>
+              </section>
+              <section id="break-periods">
+                <header class="content-header">
+                  <h6 class="title">
+                    Períodos intersticiais
+                  </h6>
+                </header>
+                <div class="content-body">
+                  <p class="text-block">
+
+                  </p>
+                </div>
+              </section>
+              <section id="redeployment-period">
+                <header class="content-header">
+                  <h6 class="title">
+                    Período da remobilização
+                  </h6>
+                </header>
+                <div class="content-body">
+                  <p class="text-block">
+                    No período da remobilização, cada jogador ajusta a composição atual de suas tropas.
+                  </p>
+                  <p class="text-block">
+                    Esse período é formado pelas paridades ímpar e par, em que, como no período do combate, o estágio que vem primeiro é o de paridade igual ao
+                    da numeração do turno da batalha em que se estiver. Cada paridade passa o controle do fluxo para o jogador de mesma paridade.
+                  </p>
+                  <p class="text-block">
+                    Por padrão, cada paridade desse período tem 2 jogadas. Porém, jogadores que ao início de uma remobilização ainda tenham ao menos 1 ponto de
+                    destino ganham 1 jogada adicional, de modo que sua paridade tenha 3 jogadas.
+                  </p>
+                  <p class="text-block">
+                    Nesse período, o controlador do fluxo pode liberar o fluxo ou concluir suas jogadas via, quando aplicável, estas ações dedicadas:
+                  </p>
+                  <ul id="redeployment-period-full-actions-list">
+                    <li class="text-block">
+                      <q><a href="">Ativar</a></q>, que é uma superação para as ações <q><a href="">mobilizar</a></q> e <q><a href="">equipar</a></q>.
+                    </li>
+                    <li class="text-block">
+                      <q><a href="">Suspender</a></q>, que é uma superação para as ações <q><a href="">recuar</a></q> e <q><a href="">desequipar</a></q>.
+                    </li>
+                    <li class="text-block">
+                      <q><a href="">Mover</a></q>, que é uma superação para as ações <q><a href="">posicionar</a></q> e <q><a href="">transferir</a></q>.
+                    </li>
+                    <li class="text-block">
+                      <q><a href="">Convocar</a></q>.
+                    </li>
+                  </ul>
+                  <p class="text-block">
+                    Em adição, até antes de sua última ação dedicada ser cometida, quando aplicável o controlador do fluxo também pode cometer estas ações
+                    livres:
+                  </p>
+                  <ul id="redeployment-period-free-actions-list">
+                    <li class="text-block">
+                      <q><a href="">Manejar</a></q>.
+                    </li>
+                    <li class="text-block">
+                      <q><a href="">Absorver</a></q>.
+                    </li>
+                  </ul>
+                  <p class="text-block">
+                    Com a conclusão de sua última paridade, o período da remobilização é concluído, e um novo turno da batalha é iniciado.
+                  </p>
+                </div>
+              </section>
             </div>
           </section>
         </div>
