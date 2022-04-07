@@ -111,7 +111,7 @@ defineProperties: {
         // Título
         title: 'Aptidão Vôthica',
         // Descrição
-        description: 'Magias de Voth canalizadas por gnomos ganham automática e gratuitamente o efeito de "Potencializar", magia que, pois, é invinculável a elas.'
+        description: 'Magias de Voth canalizadas por gnomos ganham automática e gratuitamente o efeito de "Potencializar", magia que, pois, não as afeta.'
       }
     } );
 

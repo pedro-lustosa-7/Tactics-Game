@@ -83,7 +83,7 @@ defineProperties: {
         // Título
         title: 'Batedores Irrequietos',
         // Descrição
-        description: 'Em mobilizações, a cada halfing ativo do jogador da paridade atual é habilitada a ação dedicada e singular "posicionar", cujo efeito é igual ao da homônima de remobilizações.'
+        description: 'Em mobilizações, a cada halfing ativo do controlador do fluxo é habilitada a ação plena e singular "posicionar", cujo efeito é igual ao da homônima de remobilizações.'
       },
       // Destino Agraciado
       blessedFate: {

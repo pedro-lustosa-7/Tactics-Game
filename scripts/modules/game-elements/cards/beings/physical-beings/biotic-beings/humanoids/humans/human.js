@@ -93,7 +93,7 @@ defineProperties: {
         // Título
         title: 'Flexibilidade Tática',
         // Descrição
-        description: 'Em paridades de remobilizações, as 2 primeiras ações dedicadas cometidas via humanos são convertidas para livres.'
+        description: 'Em remobilizações e por jogador, as 2 primeiras ações plenas cometidas via humanos são convertidas para livres.'
       }
     } );
 
