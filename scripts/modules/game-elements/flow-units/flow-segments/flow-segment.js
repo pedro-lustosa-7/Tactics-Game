@@ -31,16 +31,10 @@ export const FlowSegment = function ( config = {} ) {
   // Definição de propriedades pós-superconstrutor
 
   /// Estágios descendentes
-  children: {
-    let parentPeriod = this.getParentStage( m.FlowPeriod );
-
-    if( parentPeriod instanceof m.CombatPeriod ) {
-      this.children.push(
-        new m.FlowParity( { parent: this, parity: 'odd' } ),
-        new m.FlowParity( { parent: this, parity: 'even' } )
-      );
-    }
-  }
+  this.children.push(
+    new m.FlowParity( { parent: this, parity: 'odd' } ),
+    new m.FlowParity( { parent: this, parity: 'even' } )
+  );
 }
 
 /// Propriedades do construtor

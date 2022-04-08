@@ -10,7 +10,7 @@ export const FlowMove = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( [ m.FlowBlock, m.FlowSegment, m.FlowParity ].some( flowUnit => config.parent instanceof flowUnit ) );
+    m.oAssert( config.parent instanceof m.FlowParity );
     m.oAssert( !this.children.length );
   }
 

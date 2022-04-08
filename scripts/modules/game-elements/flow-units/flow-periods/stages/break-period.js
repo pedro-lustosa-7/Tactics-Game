@@ -46,8 +46,8 @@ defineProperties: {
 
     /// Estágios descendentes
     period.children.push(
-      new m.FlowBlock( { name: 'beings-block', displayName: 'Bloco dos Entes', parent: period } ),
-      new m.FlowBlock( { name: 'equipments-block', displayName: 'Bloco dos Equipamentos', parent: period } ),
+      new m.FlowBlock( { name: 'beings-block', displayName: 'Bloco dos Entes', parent: period, segments: 10 } ),
+      new m.FlowBlock( { name: 'equipments-block', displayName: 'Bloco dos Equipamentos', parent: period, segments: 10 } ),
       new m.FlowBlock( { name: 'magics-block', displayName: 'Bloco das Magias', parent: period, segments: 20 } )
     );
 

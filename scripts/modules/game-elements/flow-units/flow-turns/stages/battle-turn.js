@@ -45,14 +45,20 @@ defineProperties: {
     turn.getParities = function () {
       // Identificadores
       var paritiesArray = [],
+          breakPeriods = this.children.filter( period => period instanceof m.BreakPeriod ),
           combatPeriod = this.children.find( period => period instanceof m.CombatPeriod ),
           redeploymentPeriod = this.children.find( period => period instanceof m.RedeploymentPeriod );
 
+      // Captura das paridades dos períodos intersticiais
+      for( let breakPeriod of breakPeriods ) {
+        for( let block of breakPeriod.children ) {
+          for( let segment of block.children ) paritiesArray.push( segment.children );
+        }
+      }
+
       // Captura das paridades do período do combate
       for( let block of combatPeriod.children ) {
-        for( let segment of block.children ) {
-          paritiesArray.push( segment.children );
-        }
+        for( let segment of block.children ) paritiesArray.push( segment.children );
       }
 
       // Captura das paridades do período da mobilização

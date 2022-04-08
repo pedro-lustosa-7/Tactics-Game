@@ -6,34 +6,52 @@ Estágios
 
     Etapa do Arranjo
     -- Turno do Arranjo
-    ---- Paridade
+    ---- Paridades
     ------ Jogadas
 
     Etapa da Mobilização
     -- Turno da Mobilização
-    ---- Paridade
+    ---- Paridades
     ------ Jogadas
 
     Etapa da Alocação
     -- Turno da Alocação
-    ---- Paridade
+    ---- Paridades
     ------ Jogadas
 
     Etapa da Batalha
     -- Turno da Batalha
     ---- Período do Pré-Combate
-    ------  Blocos
+    ------  Bloco dos Entes
     -------- Segmentos
-    ---------- Jogadas
+    ---------- Paridades
+    ------------ Jogadas
+    ------  Bloco dos Equipamentos
+    -------- Segmentos
+    ---------- Paridades
+    ------------ Jogadas
+    ------  Bloco das Magias
+    -------- Segmentos
+    ---------- Paridades
+    ------------ Jogadas
     ---- Período do Combate
     ------ Blocos
     -------- Segmentos
-    ---------- Paridade
+    ---------- Paridades
     ------------ Jogadas
     ---- Período do Pós-Combate
-    ------  Blocos
+    ------  Bloco dos Entes
     -------- Segmentos
-    ---------- Jogadas
+    ---------- Paridades
+    ------------ Jogadas
+    ------  Bloco dos Equipamentos
+    -------- Segmentos
+    ---------- Paridades
+    ------------ Jogadas
+    ------  Bloco das Magias
+    -------- Segmentos
+    ---------- Paridades
+    ------------ Jogadas
     ---- Período da Remobilização
     ------ Paridade
     -------- Jogadas
