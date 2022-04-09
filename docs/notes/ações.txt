@@ -62,7 +62,6 @@ Ações por Estágios:
     Ações Parciais:
       Engajar
       Desengajar
-      Interceptar
       Manejar
       Expelir        ( Apenas para metothes )
       Preparar       ( Apenas via apetrecho "Berrante" )
@@ -74,6 +73,7 @@ Ações por Estágios:
     Ações Reativas:
       Atacar
       Defender
+      Interceptar
       Sustentar      ( Apenas para canalizadores )
 
   Período da Remobilização:

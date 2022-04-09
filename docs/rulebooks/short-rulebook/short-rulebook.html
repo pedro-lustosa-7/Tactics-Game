@@ -896,6 +896,51 @@
           </section>
         </div>
       </section>
+      <section id="adjustment-placements">
+        <header class="content-header">
+          <h4 class="title">
+            Posicionamentos de ajuste
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Segundo seu tipo de ambiente, entes em uma grade do campo são atraídos para uma fileira específica, que é a vanguarda para entes físicos e a
+            retaguarda para entes astrais. Desse modo, ao início de cada turno da batalha, entes em uma grade do campo que não estejam em sua fileira de
+            preferência mudam automaticamente sua posição para que ocupem uma casa dessa fileira, sendo isso possível.
+          </p>
+          <p class="text-block">
+            Esse reposicionamento automático de um ente para sua fileira de preferência é chamado de <b>posicionamento de ajuste</b>, e as casas relevadas para
+            esse ajuste são as da coluna de um ente e as de colunas adjacentes a essa. Com isso, um posicionamento de ajuste ocorre, nesta precedência, quando:
+          </p>
+          <ol id="adjustment-placements-cases-list">
+            <li class="text-block">
+              Em uma coluna do campo:
+              <ol>
+                <li class="text-block">
+                  Um ente ocupa a casa que não está em sua fileira de preferência, e a casa que está em sua fileira de preferência está desocupada.
+                </li>
+                <li class="text-block">
+                  Um ente físico ocupa a casa na retaguarda, e um ente astral ocupa a casa na vanguarda. Nesse caso, a posição desses entes é invertida.
+                </li>
+              </ol>
+            </li>
+            <li class="text-block">
+              Da esquerda para direita, entre colunas adjacentes do campo:
+            </li>
+            <ol>
+              <li class="text-block">
+                As casas de uma coluna estão ocupadas por entes de um mesmo ambiente, mas na coluna adjacente a casa que está na fileira de preferência desses
+                entes está desocupada. Nesse caso, na coluna completamente ocupada o ente que não esteja em sua fileira de preferência é deslocado para a casa
+                de sua fileira de preferência na coluna adjacente.
+              </li>
+              <li class="text-block">
+                As casas de uma coluna estão ocupadas por entes de um mesmo ambiente, e as casas da coluna adjacente estão ocupadas por entes de seu ambiente
+                oposto. Nesse caso, entre essas colunas, os entes que não estão em sua fileira de preferência permutam sua posição entre si.
+              </li>
+            </ol>
+          </ol>
+        </div>
+      </section>
       <section id="component-relationships">
         <header class="content-header">
           <h4 class="title">
@@ -1827,7 +1872,7 @@
               <ul id="persistent-magic-steps-list">
                 <li class="text-block">
                   O <b>custo de persistência</b> é por padrão igual ao custo de mana mínimo de sua magia. Em adição, ele é qualificado como <b>estático</b>
-                  quando sua definição não varia em função do efeito de sua carta; do contrário, ele é qualificado como <b>dinâmico</b>.
+                  quando seu valor não varia em função do efeito de sua carta; do contrário, ele é qualificado como <b>dinâmico</b>.
                 </li>
                 <li class="text-block">
                   O <b>segmento de uso</b> de uma magia é, em cada período do combate, igual ao segmento a partir do qual ela entrou em seu uso atual.
@@ -2366,10 +2411,10 @@
               </p>
               <ul id="deployment-step-special-actions-list">
                 <li class="text-block">
-                  <q><a href="">Convocar</a></q>.
+                  <q><a href="">Convocar</a></q>, enquanto apenas para vothes.
                 </li>
                 <li class="text-block">
-                  <q><a href="">Posicionar</a></q>.
+                  <q><a href="">Posicionar</a></q>, enquanto apenas para halfings.
                 </li>
               </ul>
               <p class="text-block">
@@ -2396,7 +2441,7 @@
                 cada qual com 1 jogada.
               </p>
               <p class="text-block">
-                Em cada turno da alocação, por padrão o controlador do fluxo pode desenvolver sua jogada via:
+                Em cada turno da alocação, o controlador do fluxo pode desenvolver sua jogada basicamente via:
               </p>
               <ul id="allocation-step-default-actions-list">
                 <li class="text-block">
@@ -2447,8 +2492,43 @@
                 </header>
                 <div class="content-body">
                   <p class="text-block">
-
+                    A estrutura do período do combate já foi descrita ao longo da seção <a href="#flow">Fluxo</a>. Com relação às ações desse período, elas
+                    basicamente são:
                   </p>
+                  <ul id="combat-period-default-actions-list">
+                    <li class="text-block">
+                      A ação plena ou reativa <q><a href="">atacar</a></q>, em que o acionante desfere uma manobra ofensiva contra um ente.
+                    </li>
+                    <li class="text-block">
+                      A ação reativa <q><a href="">defender</a></q>, em que o acionante comete uma manobra defensiva contra uma manobra ofensiva lhe desferida.
+                    </li>
+                    <li class="text-block">
+                      A ação parcial <q><a href="">engajar</a></q>, que, necessária para desferir ataques próximos, ou cria uma zona de engajamento entre o
+                      acionante e outro ente ou posiciona o acionante em uma zona de engajamento já existente.
+                    </li>
+                    <li class="text-block">
+                      A ação reativa <q><a href="">interceptar</a></q>, que altera para o acionante o ente alvo de uma ação <q>engajar</q>.
+                    </li>
+                    <li class="text-block">
+                      A ação parcial <q><a href="">desengajar</a></q>, que desloca o acionante de uma zona de engajamento para uma casa adjacente na grade do
+                      campo de seu jogador.
+                    </li>
+                    <li class="text-block">
+                      A ação parcial <q><a href="">manejar</a></q>, que alterna equipamentos em uso do acionante.
+                    </li>
+                    <li class="text-block">
+                      A ação plena <q><a href="">canalizar</a></q>, em que o acionante usa a magia alvo ao fim de seu custo de fluxo.
+                    </li>
+                    <li class="text-block">
+                      A ação reativa <q><a href="">sustentar</a></q>, em que o acionante deixa a magia que canalizou ainda em uso.
+                    </li>
+                    <li class="text-block">
+                      A ação livre <q><a href="">abortar</a></q>, em que o acionante interrompe sua ação em andamento.
+                    </li>
+                    <li class="text-block">
+                      A ação parcial <q><a href="">expelir</a></q>, em que um metothe transfere para sua casa o mana de sua senda de Metoth.
+                    </li>
+                  </ul>
                 </div>
               </section>
               <section id="redeployment-period">
@@ -2466,7 +2546,7 @@
                     remobilização, ainda tenham ao menos 1 ponto de destino ganham 1 jogada adicional, de modo que sua paridade tenha 3 jogadas.
                   </p>
                   <p class="text-block">
-                    Em cada remobilização, por padrão o controlador do fluxo pode desenvolver suas jogadas via:
+                    Em cada remobilização, o controlador do fluxo pode desenvolver suas jogadas basicamente via:
                   </p>
                   <ul id="redeployment-period-default-actions-list">
                     <li class="text-block">
@@ -2482,10 +2562,13 @@
                       <q><a href="">transferir</a></q>.
                     </li>
                     <li class="text-block">
-                      A ação plena <q><a href="">convocar</a></q>.
+                      A ação livre <q><a href="">manejar</a></q>.
                     </li>
                     <li class="text-block">
-                      As ações livres <q><a href="">manejar</a></q> e <q><a href="">absorver</a></q>.
+                      A ação plena <q><a href="">convocar</a></q>, enquanto por padrão apenas para vothes.
+                    </li>
+                    <li class="text-block">
+                      A ação livre <q><a href="">absorver</a></q>, enquanto por padrão apenas para metothes.
                     </li>
                   </ul>
                   <p class="text-block">

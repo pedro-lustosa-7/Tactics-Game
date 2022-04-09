@@ -1,60 +1,63 @@
-Estágios
-
-  Fases ->
-    Fase do Preparo = Etapa do Arranjo + Etapa da Mobilização + Etapa da Alocação
-    Fase da Batalha = Etapa da Batalha
-
-    Etapa do Arranjo
-    -- Turno do Arranjo
-    ---- Paridades
-    ------ Jogadas
-
-    Etapa da Mobilização
-    -- Turno da Mobilização
-    ---- Paridades
-    ------ Jogadas
-
-    Etapa da Alocação
-    -- Turno da Alocação
-    ---- Paridades
-    ------ Jogadas
-
-    Etapa da Batalha
-    -- Turno da Batalha
-    ---- Período do Pré-Combate
-    ------  Bloco dos Entes
-    -------- Segmentos
-    ---------- Paridades
-    ------------ Jogadas
-    ------  Bloco dos Equipamentos
-    -------- Segmentos
-    ---------- Paridades
-    ------------ Jogadas
-    ------  Bloco das Magias
-    -------- Segmentos
-    ---------- Paridades
-    ------------ Jogadas
-    ---- Período do Combate
-    ------ Blocos
-    -------- Segmentos
-    ---------- Paridades
-    ------------ Jogadas
-    ---- Período do Pós-Combate
-    ------  Bloco dos Entes
-    -------- Segmentos
-    ---------- Paridades
-    ------------ Jogadas
-    ------  Bloco dos Equipamentos
-    -------- Segmentos
-    ---------- Paridades
-    ------------ Jogadas
-    ------  Bloco das Magias
-    -------- Segmentos
-    ---------- Paridades
-    ------------ Jogadas
-    ---- Período da Remobilização
-    ------ Paridade
-    -------- Jogadas
+Fluxo Completo de Tactics
+  Rodada
+    Fase do Preparo
+      Etapa do Arranjo
+        Turno do Arranjo
+          Paridade Ímpar
+            Jogada Ímpar
+          Paridade Par
+            Jogada Par
+      Etapa da Mobilização
+        Turno da Mobilização
+          Paridade Ímpar
+            Jogada Ímpar
+          Paridade Par
+            Jogada Par
+      Etapa da Alocação
+        Turno da Alocação
+          Paridade Ímpar
+            Jogada Ímpar
+          Paridade Par
+            Jogada Par
+    Fase da Batalha
+      Etapa da Batalha
+        Turno da Batalha
+          Período do Pré-Combate
+            Bloco dos Entes
+              Segmentos
+                Paridades
+            Bloco dos Equipamentos
+              Segmentos
+                Paridades
+            Bloco das Magias
+              Segmentos
+                Paridades
+          Período do Combate
+            Bloco 3
+              Segmentos
+                Paridades
+                  Jogadas
+            Bloco 2
+              Segmentos
+                Paridades
+                  Jogadas
+            Bloco 1
+              Segmentos
+                Paridades
+                  Jogadas
+          Período do Pós-Combate
+            Bloco dos Entes
+              Segmentos
+                Paridades
+            Bloco dos Equipamentos
+              Segmentos
+                Paridades
+            Bloco das Magias
+              Segmentos
+                Paridades
+          Período da Remobilização
+            Paridades
+              Jogadas
 
 ---------------------------------------------------------------------------------------------------
 
@@ -92,22 +95,9 @@ Pilha de Paridades do Período do Combate
 Pilha de Jogadas do Período do Combate
   "Jogada de" + Nome do Jogador ou Título da Carta
 
-Intermissões:
-  Intermissões são lançadas:
-    1. Quando a ação "canalizar" estiver para ser concluída. ( Intermissão de canalização )
-    2. Quando a ação "engajar" estiver para ser concluída. ( Intermissão de engajamento )
-    3. Quando o fluxo progredir para um segmento sem jogadas previstas. ( Intermissão de avanço )
+Intermissões são lançadas quando o fluxo progredir para um segmento sem jogadas previstas.
 
-  Quando uma intermissão é lançada, cada jogador tem 1 segundo para avocar o fluxo.
+Quando uma intermissão é lançada, cada jogador tem 1 segundo para avocar o fluxo.
 
-Jogada 1 -------------------------- Jogada 2
+Segmento 6 -------------------------- Segmento 5
             Espaço de Intermissão
-
-Jogadas são vinculadas a jogadores ou a cartas. Uma jogada é concluída após um conjunto de ações.
-Jogadas vinculadas a um jogador geralmente são concluídas após apenas 1 ação.
-Jogadas vinculadas a um ente são concluídas quando ele se torna esgotado.
-
-Completude de jogadas
-  Jogada aberta -> Nenhuma ação relativa à jogada foi cometida.
-  Jogada em andamento -> Uma ou mais ações relativas à jogada foram cometidas, mas ainda é possível cometer mais ações.
-  Jogada concluída -> Todas as ações relativas à jogada foram cometidas.
