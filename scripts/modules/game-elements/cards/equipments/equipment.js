@@ -69,9 +69,6 @@ defineProperties: {
     /// Indica se equipamento é um vinculado embutido
     equipment.isEmbedded = false;
 
-    /// Indica se equipamento está sendo usado
-    equipment.isInUse = false;
-
     /// Ativa equipamento
     equipment.activate = function ( attacher ) {
       // Identificadores
@@ -92,37 +89,37 @@ defineProperties: {
       // Equipa vinculados externos, ou encerra função caso isso não tenha sido possível
       if( !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
 
-      // Procedimentos para caso carta ainda não esteja ativa
+      // Procedimentos para caso equipamento ainda não esteja ativo
       if( formerActivity != 'active' ) {
         // Altera atividade
         this.activity = 'active';
 
-        // Ativa vinculados embutidos da carta
+        // Ativa vinculados embutidos do equipamento
         for( let attachment of this.attachments.embedded ) attachment.activate( this );
       }
 
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
 
-      // Usa carta, se estática
+      // Usa equipamento, se estático
       if( this.content.typeset.usage == 'static' ) this.use()
 
-      // Usa carta, se seu vinculante for um equipamento ativo
-      else if( attacher instanceof Equipment && attacher.activity == 'active' ) this.use();
+      // Usa equipamento, se seu vinculante for um equipamento ativo
+      else if( attacher instanceof Equipment && attacher.activity == 'active' ) this.use()
 
-      // Validação de uso automático para armas
-      useWeapons: if( this instanceof m.Weapon ) {
-        // Não usa arma caso não haja mãos disponíveis
-        if( !attacher.hands.available ) break useWeapons;
+      // Do contrário, avalia se equipamento deve ser usado automaticamente
+      else {
+        // Encerra função caso seu vinculante não tenha mãos disponíveis para o uso do equipamento
+        if( !attacher.hands?.available ) return this;
 
-        // Não usa arma caso haja apenas 1 mão disponível e arma seja bimanual
-        if( attacher.hands.available == 1 && this.content.typeset.wielding == 'two-handed' ) break useWeapons;
+        // Encerra função caso caso haja apenas 1 mão disponível e o equipamento seja bimanual
+        if( attacher.hands.available == 1 && this.content.typeset.wielding == 'two-handed' ) return this;
 
-        // Usa arma, na mão que estiver vacante
-        this.use( !attacher.content.stats.effectivity.maneuvers.primary.source ? 'primary' : 'secondary' );
+        // Usa equipamento
+        this.use();
       }
 
-      // Retorna carta
+      // Retorna equipamento
       return this;
     }
 
@@ -141,7 +138,7 @@ defineProperties: {
         if( this.isEmbedded ) m.oAssert( this.attacher.activity != 'active' || this.content.typeset.usage == 'dynamic' );
       }
 
-      // Encerra função caso carta já esteja com atividade alvo
+      // Encerra função caso equipamento já esteja com atividade alvo
       if( this.activity == newActivity ) return false;
 
       // Sinaliza início da mudança de atividade
@@ -153,9 +150,13 @@ defineProperties: {
       // Altera atividade
       this.activity = newActivity;
 
-      // Inativa vinculados de carta
+      // Itera por tipos de vinculamento do equipamento
       for( let attachmentType in this.attachments ) {
-        for( let attachment of this.attachments[attachmentType] ) {
+        // Cria arranjo de cartas atualmente vinculadas a equipamento
+        let attachments = this.attachments[ attachmentType ].slice();
+
+        // Itera por vinculados
+        for( let attachment of attachments ) {
           // Inativação de equipamentos
           if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity );
         }
@@ -164,7 +165,7 @@ defineProperties: {
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
 
-      // Retorna carta
+      // Retorna equipamento
       return this;
     }
 

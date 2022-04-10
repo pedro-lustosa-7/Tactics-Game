@@ -216,24 +216,52 @@ defineProperties: {
     /// Atualiza seção de dados dos baralhos do jogo
     infoBar.updateDeckData = function ( eventData ) {
       // Identificadores
-      var { eventTarget: card, formerActivity } = eventData,
+      var { eventCategory, eventTarget: card, formerActivity, useTarget } = eventData,
           { deckData } = this.sections[ card.deck.owner.parity ].sections,
-          activitySections = deckData.sections,
-          [ formerSection, newSection ] = [ activitySections[ formerActivity ], activitySections[ card.activity ] ],
+          targetSections = deckData.sections,
+          formerKeyword = eventCategory == 'card-activity' ? formerActivity : card.isInUse ? 'active' : 'inUse',
+          newKeyword = card.isInUse ? 'inUse' : card.activity,
+          [ formerSection, newSection ] = [ targetSections[ formerKeyword ], targetSections[ newKeyword ] ],
           componentsArray = card.deck.owner.parity == 'odd' ? deckData.children.slice().reverse() : deckData.children;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( card instanceof m.Card );
-        m.oAssert( formerActivity == 'unlinked' || formerSection );
-        m.oAssert( card.activity == 'unlinked' || newSection );
+        m.oAssert( [ 'card-activity', 'card-use' ].includes( eventCategory ) );
+
+        // Para caso evento seja de mudança de atividade
+        if( eventCategory == 'card-activity' ) {
+          m.oAssert( formerActivity == 'unlinked' || formerSection );
+          m.oAssert( card.activity == 'unlinked' || newSection );
+        }
       }
 
-      // Atualiza quantidade de cartas da atividade original da carta alvo, se aplicável
-      if( formerSection ) formerSection.bitmap.text = card.deck.cards[ formerActivity ].length.toString();
+      // Para eventos mudança de uso, apenas executa função caso alvo do evento seja igual ao alvo do uso
+      if( eventCategory == 'card-use' && card != useTarget ) return;
 
-      // Atualiza quantidade de cartas da atividade nova da carta alvo, se aplicável
-      if( newSection ) newSection.bitmap.text = card.deck.cards[ card.activity ].length.toString();
+      // Para caso haja uma antiga seção
+      if( formerSection ) {
+        // Captura quantidade de cartas da antiga seção
+        let cardsArray = card.deck.cards[ formerKeyword ];
+
+        // Ajusta quantidade de cartas da antiga seção, caso ela seja a de cartas ativas
+        if( formerKeyword == 'active' ) cardsArray = cardsArray.filter( card => !card.isInUse );
+
+        // Atualiza quantidade de cartas da antiga seção da carta alvo
+        formerSection.bitmap.text = cardsArray.length.toString();
+      }
+
+      // Para caso haja uma nova seção
+      if( newSection ) {
+        // Captura quantidade de cartas da nova seção
+        let cardsArray = card.deck.cards[ newKeyword ];
+
+        // Ajusta quantidade de cartas da nova seção, para caso carta alvo esteja ativa mas em desuso
+        if( newKeyword == 'active' ) cardsArray = cardsArray.filter( card => !card.isInUse );
+
+        // Atualiza quantidade de cartas da nova seção da carta alvo
+        newSection.bitmap.text = cardsArray.length.toString();
+      }
 
       // Atualiza posicionamento horizontal dos contedores na seção de atividade
       for( let i = 0, previousComponent; i < componentsArray.length; i++, previousComponent = componentsArray[ i - 1 ] )
@@ -533,15 +561,17 @@ Object.defineProperties( BoardScreen, {
             // Conteúdo da subseção de dados do baralho
             deckDataContent: {
               // Itera por atividades
-              for( let activity of [ 'active', 'suspended', 'withdrawn', 'ended' ] ) {
+              for( let activity of [ 'inUse', 'active', 'suspended', 'withdrawn', 'ended' ] ) {
                 // Identificadores
                 let activityContainer = deckSections[ activity ] = deckData.addChild( new PIXI.Container() ),
-                    activityIcon = activityContainer.icon = activityContainer.addChild(
-                      new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.activities[ activity ] ] )
-                    ),
-                    activityText = activityContainer.bitmap = activityContainer.addChild(
-                      new PIXI.BitmapText( gameDecks[ parity ].cards[ activity ].length.toString(), textStyle )
-                    );
+                    activityIcon = activityContainer.icon = activityContainer.addChild( new PIXI.Sprite(
+                      PIXI.utils.TextureCache[ m.assets.images.icons.activities[ activity ] ]
+                    ) ),
+                    activityText = activityContainer.bitmap = activityContainer.addChild( new PIXI.BitmapText(
+                      activity != 'active' ? gameDecks[ parity ].cards[ activity ].length.toString() :
+                                             gameDecks[ parity ].cards.active.filter( card => !card.isInUse ).length.toString(),
+                      textStyle ) ),
+                    usageText = activity == 'inUse' ? 'em uso ' : activity == 'active' ? 'em desuso ' : '';
 
                 // Redimensiona ícone
                 activityIcon.oScaleByGreaterSize( 28 );
@@ -561,8 +591,8 @@ Object.defineProperties( BoardScreen, {
 
                 /// Definição
                 activityIcon.hoverText =
-                  'Cartas ' + m.displayTexts.getParity( parity, { plural: true } ).toLowerCase() + ' ' +
-                  m.displayTexts.getActivity( activity, { plural: true, feminine: true } ).toLowerCase();
+                  'Cartas ' + m.displayTexts.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usageText +
+                  m.displayTexts.getParity( parity, { plural: true } ).toLowerCase();
 
                 /// Nomeação
                 activityIcon.hoverTextName = `info-bar-hover-text`;
@@ -777,7 +807,7 @@ Object.defineProperties( BoardScreen, {
           // Vicula equipamentos a humano
 
           /// Arma
-          mediumWeapon.activate( humanWarlock );
+          mediumWeapon.activate( humanWarlock ).disuse();
 
           /// Traje
           mediumGarment.activate( humanWarlock );

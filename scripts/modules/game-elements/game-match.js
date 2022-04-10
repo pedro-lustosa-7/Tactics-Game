@@ -167,10 +167,16 @@ defineProperties: {
         for( let deck of playerDecks ) {
           for( let card of deck.cards ) {
             // Adiciona evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
-            m.events.cardActivityEnd.any.add( card, playerGameDeck.updateActivityList, { context: playerGameDeck } );
+            m.events.cardActivityEnd.any.add( card, playerGameDeck.updateActivityLists, { context: playerGameDeck } );
 
-            // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho
+            // Adiciona evento para atualizar arranjo de uso do baralho do jogo em função de mudança de uso da carta
+            m.events.cardUseEnd.any.add( card, playerGameDeck.updateUseList, { context: playerGameDeck } );
+
+            // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de atividade
             m.events.cardActivityEnd.any.add( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
+
+            // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de uso
+            m.events.cardUseEnd.any.add( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
 
             // Adiciona evento para atualizar estilo de casa de uma carta conforme atividade desta
             m.events.cardActivityEnd.any.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
@@ -201,10 +207,16 @@ defineProperties: {
         // Remoção de eventos das cartas
         this[ parity ].cards.concat( this[ parity ].sideDeck?.cards ?? [] ).forEach( function ( card ) {
           // Remove evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
-          m.events.cardActivityEnd.any.remove( card, decks[ parity ].updateActivityList, { context: decks[ parity ] } );
+          m.events.cardActivityEnd.any.remove( card, decks[ parity ].updateActivityLists, { context: decks[ parity ] } );
 
-          // Remove evento para, na barra de informações, atualizar seção de dados do baralho
+          // Remove evento para atualizar arranjo de uso do baralho do jogo em função de mudança de uso da carta
+          m.events.cardUseEnd.any.remove( card, decks[ parity ].updateUseList, { context: decks[ parity ] } );
+
+          // Remove evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de atividade
           m.events.cardActivityEnd.any.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
+
+          // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de uso
+          m.events.cardUseEnd.any.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
 
           // Remove evento para atualizar estilo de casa de uma carta conforme atividade desta
           m.events.cardActivityEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );

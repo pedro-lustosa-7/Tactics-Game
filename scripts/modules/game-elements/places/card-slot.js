@@ -98,8 +98,7 @@ defineProperties: {
           this.lineStyle( borderSize, m.data.colors.red, 1, 1 );
           break;
         case 'ended':
-          this.lineStyle( borderSize, m.data.colors.semiwhite1, 1, 1 );
-          this.card?.addChild( this.card.body.back );
+          this.card?.addChild( this.card.body.back ) ?? this.lineStyle( borderSize, m.data.colors.semiwhite1, 1, 1 );
           break;
         case 'empty':
           this.lineStyle( 1, m.data.colors.semiwhite1, 1, 1 );

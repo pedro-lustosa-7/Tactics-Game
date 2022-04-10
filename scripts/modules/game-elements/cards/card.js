@@ -127,6 +127,9 @@ defineProperties: {
     /// Ordem da carta em grades
     card.gridOrder = 0;
 
+    /// Indica se carta está sendo usada
+    card.isInUse = false;
+
     /// Indica se carta é uma ficha
     card.isToken = false;
 

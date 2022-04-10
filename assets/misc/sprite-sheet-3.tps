@@ -26,7 +26,7 @@
             </struct>
         </array>
         <key>allowRotation</key>
-        <true/>
+        <false/>
         <key>shapeDebug</key>
         <false/>
         <key>dpi</key>
@@ -185,6 +185,11 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
+            <key type="filename">../images/source/icons/activities/active.png</key>
+            <key type="filename">../images/source/icons/activities/ended.png</key>
+            <key type="filename">../images/source/icons/activities/in-use.png</key>
+            <key type="filename">../images/source/icons/activities/suspended.png</key>
+            <key type="filename">../images/source/icons/activities/withdrawn.png</key>
             <key type="filename">../images/source/icons/beings/angel.png</key>
             <key type="filename">../images/source/icons/beings/bear.png</key>
             <key type="filename">../images/source/icons/beings/bee.png</key>
@@ -664,6 +669,11 @@
             <filename>../images/source/icons/primitive-types/magic.png</filename>
             <filename>../images/source/icons/beings/spirit.png</filename>
             <filename>../images/source/icons/beings/tulpa.png</filename>
+            <filename>../images/source/icons/activities/active.png</filename>
+            <filename>../images/source/icons/activities/ended.png</filename>
+            <filename>../images/source/icons/activities/suspended.png</filename>
+            <filename>../images/source/icons/activities/withdrawn.png</filename>
+            <filename>../images/source/icons/activities/in-use.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

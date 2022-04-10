@@ -69,9 +69,6 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
-    /// Indica se magia está sendo usada
-    magic.isInUse = false;
-
     /// Indica canalizador dono da magia
     magic.channeler = null;
 
@@ -114,7 +111,7 @@ defineProperties: {
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
 
-      // Retorna carta
+      // Retorna magia
       return this;
     }
 
@@ -132,7 +129,7 @@ defineProperties: {
         m.oAssert( !channelerMagics || channelerMagics.includes( this ) );
       }
 
-      // Encerra função caso carta já esteja com atividade alvo
+      // Encerra função caso magia já esteja com atividade alvo
       if( formerActivity == newActivity ) return false;
 
       // Sinaliza início da mudança de atividade
@@ -150,13 +147,13 @@ defineProperties: {
       // Altera atividade
       this.activity = newActivity;
 
-      // Inativa vinculados de carta
+      // Inativa vinculados da magia
       for( let attachment of this.attachments.external ) attachment.inactivate( newActivity );
 
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
 
-      // Retorna carta
+      // Retorna magia
       return this;
     }
 
@@ -198,7 +195,7 @@ defineProperties: {
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.channeler ] )
-        if( eventTarget ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
+        if( eventTarget ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
 
       // Retorna magia
       return this;

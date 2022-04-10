@@ -28,26 +28,28 @@ defineProperties: {
   displayTexts.getActivity = function ( string, config = {} ) {
     // Retorna texto equivalente a 'string'
     switch( string ) {
+      case 'inUse':
+      case 'in-use':
       case 'active':
         return config.feminine && config.plural ? 'Ativas' :
                config.feminine                  ? 'Ativa' :
-               config.plural                    ? 'Ativos' :
-                                                  'Ativo';
+               config.plural                    ? 'Ativos' : 'Ativo';
+      case 'inactive':
+        return config.feminine && config.plural ? 'Inativas' :
+               config.feminine                  ? 'Inativa' :
+               config.plural                    ? 'Inativos' : 'Inativo';
       case 'suspended':
         return config.feminine && config.plural ? 'Suspensas' :
                config.feminine                  ? 'Suspensa' :
-               config.plural                    ? 'Suspensos' :
-                                                  'Suspenso';
+               config.plural                    ? 'Suspensos' : 'Suspenso';
       case 'withdrawn':
         return config.feminine && config.plural ? 'Afastadas' :
                config.feminine                  ? 'Afastada' :
-               config.plural                    ? 'Afastados' :
-                                                  'Afastado';
+               config.plural                    ? 'Afastados' : 'Afastado';
       case 'ended':
         return config.feminine && config.plural ? 'Findadas' :
                config.feminine                  ? 'Findada' :
-               config.plural                    ? 'Findados' :
-                                                  'Findado';
+               config.plural                    ? 'Findados' : 'Findado';
       default:
         return defaultFallback;
     }

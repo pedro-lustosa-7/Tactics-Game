@@ -76,7 +76,7 @@ defineProperties: {
     deck.sideDeck = null;
 
     /// Atualiza colocação de carta alvo em listas de atividade do baralho
-    deck.updateActivityList = function ( eventData ) {
+    deck.updateActivityLists = function ( eventData ) {
       // Identificadores
       var { eventTarget, formerActivity } = eventData;
 
@@ -93,6 +93,27 @@ defineProperties: {
       this.cards[ eventTarget.activity ]?.push( eventTarget );
     }
 
+    /// Atualiza colocação de carta alvo em lista de uso do baralho
+    deck.updateUseList = function ( eventData ) {
+      // Identificadores
+      var { eventTarget, useTarget } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( useTarget instanceof m.Card );
+
+      // Apenas executa função caso alvo do uso seja igual ao alvo do evento
+      if( eventTarget != useTarget ) return;
+
+      // Para caso carta atualmente esteja em uso
+      if( useTarget.isInUse ) {
+        // Adiciona carta à lista de cartas em uso, caso ela ainda não esteja lá
+        if( !this.cards.inUse.includes( useTarget ) ) this.cards.inUse.push( useTarget );
+      }
+
+      // Do contrário, remove carta da lista de cartas em uso, caso ela esteja lá
+      else if( this.cards.inUse.includes( useTarget ) ) this.cards.inUse.splice( this.cards.inUse.indexOf( useTarget ), 1 );
+    }
+
     // Atribuição de propriedades de 'coins'
     let coins = deck.coins;
 
@@ -101,6 +122,9 @@ defineProperties: {
 
     // Atribuição de propriedades de 'cards'
     let cards = deck.cards;
+
+    /// Cartas em uso
+    cards.inUse = [];
 
     /// Cartas ativas
     cards.active = [];

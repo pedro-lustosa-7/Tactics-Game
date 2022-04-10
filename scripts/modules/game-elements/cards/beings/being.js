@@ -83,30 +83,39 @@ defineProperties: {
     being.activate = function ( slotName ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ];
+          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.caller.deck ];
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.MainDeck );
 
-      // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart.active.emit( this );
+      // Sinaliza início da mudança de atividade, se aplicável
+      if( formerActivity != 'active' ) m.events.cardActivityStart.active.emit( this );
 
-      // Coloca carta no campo, ou encerra função caso isso não tenha sido possível
+      // Sinaliza início da mudança de uso, se aplicável
+      if( !formerUsage ) m.events.cardUseStart.useIn.emit( this, { useTarget: this } );
+
+      // Coloca ente no campo, ou encerra função caso isso não tenha sido possível
       if( !match.environments.field.put( this, slotName ) ) return false;
 
-      // Encerra função caso carta já esteja ativa
+      // Encerra função caso ente já esteja ativo
       if( formerActivity == 'active' ) return this;
 
       // Altera atividade
       this.activity = 'active';
 
-      // Ativa vinculados embutidos da carta
+      // Identifica que ente está sendo usado
+      this.isInUse = true;
+
+      // Ativa vinculados embutidos do ente
       for( let attachment of this.attachments.embedded ) attachment.activate( this );
 
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
 
-      // Retorna carta
+      // Sinaliza fim da mudança de uso, se aplicável
+      if( !formerUsage ) m.events.cardUseEnd.useIn.emit( this, { useTarget: this } );
+
+      // Retorna ente
       return this;
     }
 
@@ -114,7 +123,7 @@ defineProperties: {
     being.inactivate = function ( newActivity ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ];
+          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.caller.deck ];
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -122,44 +131,57 @@ defineProperties: {
         m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
       }
 
-      // Caso carta não seja uma de baralho e nova atividade seja suspensa, ajusta-a para afastada
+      // Caso ente não seja um de baralho e nova atividade seja suspensa, ajusta-a para afastada
       if( !this.deck && newActivity == 'suspended' ) newActivity = 'withdrawn';
 
-      // Encerra função caso carta já esteja com atividade alvo
+      // Encerra função caso ente já esteja com atividade alvo
       if( formerActivity == newActivity ) return false;
+
+      // Sinaliza início da mudança de uso, se aplicável
+      if( formerUsage ) m.events.cardUseStart.useOut.emit( this, { useTarget: this } );
 
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
 
-      // Para caso carta seja do baralho
+      // Para caso ente seja do baralho
       if( this.deck ) {
-        // Se ativa, coloca carta no rol, ou encerra função caso isso não tenha sido possível
+        // Se ativo, coloca ente no rol, ou encerra função caso isso não tenha sido possível
         if( this.activity == 'active' && !deck.owner.pool.put( this ) ) return false;
       }
       // Do contrário
       else {
-        // Se ativa, retira carta do campo, ou encerra função caso isso não tenha sido possível
+        // Se ativo, retira ente do campo, ou encerra função caso isso não tenha sido possível
         if( this.activity == 'active' && !m.GameMatch.current.environments.field.remove( this ) ) return false;
       }
 
       // Altera atividade
       this.activity = newActivity;
 
-      // Inativa vinculados da carta
+      // Identifica que ente não está mais sendo usado
+      this.isInUse = false;
+
+      // Itera por tipos de vinculamento do ente
       for( let attachmentType in this.attachments ) {
-        for( let attachment of this.attachments[ attachmentType ] ) {
+        // Cria arranjo de cartas atualmente vinculadas a ente
+        let attachments = this.attachments[ attachmentType ].slice();
+
+        // Itera por vinculados
+        for( let attachment of attachments ) {
           // Inativação de equipamentos
           if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity );
         }
       }
 
+      // Sinaliza fim da mudança de uso, se aplicável
+      if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
+
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
 
-      // Caso carta não seja de baralho, alheia-a
+      // Caso ente não seja de baralho, alheia-o
       if( !this.deck ) this.unlink();
 
-      // Retorna carta
+      // Retorna ente
       return this;
     }
 

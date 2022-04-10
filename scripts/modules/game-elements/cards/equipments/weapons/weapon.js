@@ -98,7 +98,10 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Usa arma
-    weapon.use = function( rank ) {
+    weapon.use = function() {
+      // Identificadores
+      var rank = !this.attacher.content.stats.effectivity.maneuvers.primary.source ? 'primary' : 'secondary';
+
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
 
@@ -108,9 +111,6 @@ defineProperties: {
       // Sinaliza início da mudança de uso
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
 
-      // Caso categoria não tenha sido explicitada, define-a como a da mão vacante
-      rank ??= !this.attacher.content.stats.effectivity.maneuvers.primary.source ? 'primary' : 'secondary';
-
       // Adiciona equipamento a mãos do vinculante, ou encerra função caso isso não tenha sido possível
       if( !this.attacher.hands.put( this, rank ) ) return false;
 
@@ -119,7 +119,7 @@ defineProperties: {
 
       // Usa equipamentos vinculados
       for( let attachmentType in this.attachments ) {
-        for( let attachment of this.attachments[attachmentType] ) {
+        for( let attachment of this.attachments[ attachmentType ] ) {
           if( attachment instanceof m.Equipment ) attachment.use();
         }
       }
@@ -141,7 +141,7 @@ defineProperties: {
 
       // Desusa equipamentos vinculados
       for( let attachmentType in this.attachments ) {
-        for( let attachment of this.attachments[attachmentType] ) {
+        for( let attachment of this.attachments[ attachmentType ] ) {
           if( attachment instanceof m.Equipment ) attachment.disuse();
         }
       }

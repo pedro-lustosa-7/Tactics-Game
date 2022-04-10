@@ -185,7 +185,7 @@
         </struct>
         <key>individualSpriteSettings</key>
         <map type="IndividualSpriteSettingsMap">
-            <key type="filename">../images/source/cards/card-back.jpg</key>
+            <key type="filename">../images/source/cards/card-back.png</key>
             <key type="filename">../images/source/cards/card-front.jpg</key>
             <key type="filename">../images/source/cards/cards-slot-body.jpg</key>
             <struct type="IndividualSpriteSettings">
@@ -222,8 +222,8 @@
         <array>
             <filename>../images/source/cards/cards-slot-body.jpg</filename>
             <filename>../images/source/icons/dummy-icon.png</filename>
-            <filename>../images/source/cards/card-back.jpg</filename>
             <filename>../images/source/cards/card-front.jpg</filename>
+            <filename>../images/source/cards/card-back.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

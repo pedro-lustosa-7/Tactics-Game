@@ -66,10 +66,11 @@ defineProperties: {
     icons: {
       // De atividades
       activities: {
-        active: 'dummy-icon',
-        suspended: 'dummy-icon',
-        withdrawn: 'dummy-icon',
-        ended: 'dummy-icon'
+        inUse: 'in-use',
+        active: 'active',
+        suspended: 'suspended',
+        withdrawn: 'withdrawn',
+        ended: 'ended'
       },
       // De tipos primitivos
       primitiveTypes: {
