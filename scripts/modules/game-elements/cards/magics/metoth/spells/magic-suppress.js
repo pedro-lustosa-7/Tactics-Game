@@ -71,9 +71,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ter lançado uma intermissão de canalização ainda aberta, cuja magia deve ter potência.\n\n' +
-      'Afasta a magia da intermissão de alvo. Podes gastar 1 ponto de destino contestável para, ao invés disso, findare-la.\n\n' +
-      'O custo de mana desta magia é igual à potência da magia mirada vezes 1.5.';
+      'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ter mana lhe atribuído.\n\n' +
+      'Impede a ação de alvo e afasta – ou finda, caso gastes 1 ponto de destino contestável – a magia mirada por essa ação.\n\n' +
+      'O custo de mana desta magia é igual à potência prevista da magia mirada por alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

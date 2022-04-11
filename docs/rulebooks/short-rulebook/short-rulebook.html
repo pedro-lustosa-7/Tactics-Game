@@ -355,9 +355,9 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Toda partida de <cite class="game-name">Tactics</cite> transcorre segundo um fluxo pré-definido. As seções abaixo contém as informações mais básicas
+            Toda partida de <cite class="game-name">Tactics</cite> transcorre segundo um fluxo pré-definido. As seções abaixo contém as principais informações
             sobre esse fluxo, que em sua maior parte são necessárias para o entendimento de outros conceitos do jogo. Contudo, o conteúdo restante sobre o fluxo
-            de <cite class="game-name">Tactics</cite> é descrito no capítulo <a href="#matches-flow">Fluxo de Partidas</a>.
+            de <cite class="game-name">Tactics</cite> é descrito no capítulo <a href="#round-steps">Etapas de uma Rodada</a>.
           </p>
           <section id="flow-control">
             <header class="content-header">
@@ -445,8 +445,9 @@
                     As fases de uma partida são segmentadas em <b>etapas</b>.
                   </p>
                   <p class="text-block">
-                    Enquanto a fase do preparo é formada por 3 etapas – descritas no capítulo <a href="#matches-flow">Fluxo de Partidas</a> –, a fase da batalha
-                    é formada por apenas a <b>etapa da batalha</b>. Assim, para efeitos práticos, a fase da batalha e a etapa da batalha são estágios iguais.
+                    Enquanto a fase do preparo é formada por 3 etapas – descritas no capítulo <a href="#round-steps">Etapas de uma Rodada</a> –, a fase da
+                    batalha é formada por apenas a <b>etapa da batalha</b>. Assim, para efeitos práticos, a fase da batalha e a etapa da batalha são estágios
+                    iguais.
                   </p>
                 </div>
               </section>
@@ -478,8 +479,8 @@
                     Um <b>período</b> é uma unidade de fluxo com estágios apenas em turnos da batalha.
                   </p>
                   <p class="text-block">
-                    Dentre os 4 períodos em um turno da batalha – detalhados no capítulo <a href="#matches-flow">Fluxo de Partidas</a> –, o mais importante é o
-                    <b>período do combate</b>, pois é lá que ocorre a maior parte do confronto entre os jogadores de sua partida.
+                    Dentre os 4 períodos em um turno da batalha – detalhados no capítulo <a href="#round-steps">Etapas de uma Rodada</a> –, o mais importante é
+                    o <b>período do combate</b>, pois é lá que ocorre a maior parte do confronto entre os jogadores de sua partida.
                   </p>
                 </div>
               </section>
@@ -491,8 +492,7 @@
                 </header>
                 <div class="content-body">
                   <p class="text-block">
-                    <b>Blocos</b> e <b>segmentos</b> são unidades de fluxo genéricas, na medida em que seus estágios apenas têm em comum o fato de que agrupam
-                    outros estágios.
+                    <b>Blocos</b> e <b>segmentos</b> são unidades de fluxo genéricas, na medida em que seus estágios apenas agrupam outros estágios.
                   </p>
                   <p class="text-block">
                     Em cada período do combate, há 30 <b>segmentos</b>, agrupados em 3 <b>blocos</b>, cada um com 10 segmentos. Esses estágios são numéricos –
@@ -541,7 +541,8 @@
                   </p>
                   <p class="text-block">
                     Adicionalmente, chama-se de <b>palco de jogadas</b> qualquer estágio que na hierarquia do fluxo fique imediatamente acima de estágios de
-                    jogadas, quer no momento tenham alguma jogada ou não. No período do combate, suas paridades são o palco de jogadas.
+                    jogadas, quer no momento tenham alguma jogada ou não. As paridades são sempre palcos de jogadas, sendo esse o caso, por exemplo, das no
+                    período do combate.
                   </p>
                   <hr>
                   <p class="text-block">
@@ -565,32 +566,73 @@
               </section>
             </div>
           </section>
-          <section id="advancing-the-flow">
+          <section id="flow-advancement">
             <header class="content-header">
               <h5 class="title">
-                Avançando o fluxo
+                Avanço do fluxo
               </h5>
             </header>
             <div class="content-body">
               <p class="text-block">
-                O fluxo da partida <b>avança</b> linearmente, de um palco de jogadas para o seguinte. Quando ele chega a um palco de jogadas com jogadas, seu
-                avanço é <b>suspenso</b>, de modo que o atual controlador do fluxo possa desenvolver suas jogadas abertas. Após todas as jogadas abertas atuais
-                do controlador do fluxo terem sido concluídas, o fluxo é automaticamente <b>liberado</b>, de modo a sair de seu estado suspenso e continuar seu
-                avanço, até ser suspenso novamente, ao, por padrão, chegar a outro palco de jogadas com jogadas.
+                O fluxo de uma partida <b>avança</b> linearmente, de um palco de jogadas para o seguinte. Quando ele chega a um palco de jogadas sem jogadas,
+                ele por padrão continua seu avanço, sendo o tempo durante o que ele avança por palcos de jogadas sem jogadas chamado de <b>intermissão</b>.
+                Quando ele chega a um palco de jogadas com jogadas, seu avanço é <b>suspenso</b>, de modo que o atual controlador do fluxo possa desenvolver
+                suas jogadas abertas.
               </p>
               <p class="text-block">
                 Quando o fluxo está suspenso, jogadas do palco de jogadas em que se estiver que sejam qualificadas como <b>obrigatórias</b> precisam ser
-                concluídas nesse mesmo palco. Contudo, para as demais jogadas – qualificadas como <b>optativas</b> –, ao invés de as desenvolver lá, o
-                controlador do fluxo tem a opção de liberar o fluxo, de modo que ele volte a avançar e que, quando ele estiver suspenso em outro palco de
-                jogadas desse controlador no mesmo palco do fluxo, o controlador possa tanto desenvolver as jogadas do palco de jogadas em que se estiver quanto
-                as suas ainda abertas de palcos de jogadas anteriores. Quando não explicitado o contrário, jogadas são por padrão optativas.
+                concluídas nesse mesmo palco. Contudo, para as demais jogadas – qualificadas como <b>optativas</b> –, ao invés de desenvolver todas ou alguma
+                lá, a qualquer momento o controlador do fluxo tem a opção de <b>liberar</b> o fluxo, de modo que ele volte a avançar. Quando não explicitado o
+                contrário, jogadas são por padrão optativas.
+              </p>
+              <p class="text-block">
+                Além de poder ser liberado pelo controlador do fluxo, o fluxo é liberado automaticamente quando esse controlador conclui todas suas jogadas
+                abertas. Após o fluxo ser liberado, ele continua seu avanço até ser suspenso novamente, ao, por padrão, chegar a outro palco de jogadas com
+                jogadas. Lá, seu controlador pode tanto desenvolver as jogadas desse palco de jogadas como as jogadas ainda abertas de outros palcos de jogadas
+                seus do palco do fluxo em que se estiver.
               </p>
               <hr>
               <p class="text-block">
                 Ao início de cada combate, por padrão é gerada para cada carta no campo 1 jogada, que é colocada na paridade de seu jogador no segmento que for
-                igual ao <b>segmento de preparo</b> da carta, que varia por carta. Desse modo, no combate a jogada de uma carta apenas pode começar a ser
-                desenvolvida quando o fluxo chega à paridade de seu jogador em seu segmento de preparo. Antes disso, essa jogada está fechada, e sua carta,
-                <b>despreparada</b>; com a chegada do fluxo a seu palco de jogadas, essa jogada se torna aberta, e sua carta, <b>preparada</b>.
+                igual ao <b>segmento de preparo</b> de sua carta, que varia segundo uma estatística dessa carta chamada de iniciativa, descrita na seção
+                <a href="#being-attributes">Atributos de entes</a>.
+              </p>
+              <p class="text-block">
+                Desse modo, no combate a jogada de uma carta apenas pode começar a ser desenvolvida quando o fluxo chega à paridade de seu jogador em seu
+                segmento de preparo. Antes disso, essa jogada está fechada, e sua carta, <b>despreparada</b>; com a chegada do fluxo a seu palco de jogadas,
+                essa jogada se torna aberta, e sua carta, <b>preparada</b>.
+              </p>
+              <p class="text-block">
+                Caso uma carta não desenvolva sua jogada durante um combate, se seu segmento de preparo não estiver no bloco 3, no período do combate seguinte
+                essa carta é qualificada como <b>adiantada</b>. Em tal estado, sua jogada lá é colocada na paridade do segmento situado 1 bloco acima de seu
+                segmento de preparo. Como exemplo, se o segmento de preparo de uma carta for o segmento 5 do bloco 2, nos combates em que ela estiver adiantada
+                sua jogada é colocada no segmento 5 do bloco 3. Cartas cujo segmento de preparo esteja no bloco 3 nunca se tornam adiantadas.
+              </p>
+            </div>
+          </section>
+          <section id="flow-courses">
+            <header class="content-header">
+              <h4 class="title">
+                Cursos do fluxo
+              </h4>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                O <b>curso</b> do fluxo de uma partida indica quando ele é suspenso, e é discriminado em natural e provocado.
+              </p>
+              <p class="text-block">
+                No <b>curso natural</b>, o fluxo é suspenso quando chega a um palco de jogadas com jogadas. Esse, pois, é o curso padrão do fluxo, e o único
+                possível para qualquer palco do fluxo que não seja o período do combate.
+              </p>
+              <p class="text-block">
+                Em um período do combate, quando um controlador do fluxo tiver jogadas abertas, é possível que ele suspenda o fluxo durante intermissões, de
+                modo que ele possa as desenvolver em palcos de jogadas seus sem jogadas de nenhuma carta. Quando o fluxo é suspenso desse modo, ele entra no
+                <b>curso provocado</b>, voltando ao curso natural após ser liberado.
+              </p>
+              <p class="text-block">
+                Um fluxo no curso provocado se comporta quase do mesmo modo que um fluxo suspenso no curso natural. A diferença é que no curso provocado seu
+                controlador precisa desenvolver ao menos 1 jogada; caso o fluxo seja liberado sem que isso tenha acontecido, esse controlador não poderá mais
+                suspender o fluxo durante o resto da rodada em que se estiver.
               </p>
             </div>
           </section>
@@ -2334,311 +2376,299 @@
       </p>
     </div>
   </section>
-  <section id="matches-flow">
+  <section id="round-steps">
     <header class="content-header">
       <h3 class="title">
-        Fluxo de Partidas
+        Etapas de uma Rodada
       </h3>
     </header>
     <div class="content-body">
-      <section id="flow-steps">
+      <p class="text-block">
+        As seções abaixo descrevem as etapas de uma rodada, em sua ordem de aparição.
+      </p>
+      <section id="arrangement-step">
         <header class="content-header">
           <h4 class="title">
-            Etapas do fluxo
+            Etapa do arranjo
           </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            As seções abaixo descrevem as etapas de uma rodada, em sua ordem de aparição.
+            Na <b>etapa do arranjo</b>, cada jogador pode escolher até 5 cartas de seu baralho principal e de seu baralho coadjuvante para serem permutadas
+            entre si.
           </p>
-          <section id="arrangement-step">
+          <p class="text-block">
+            Essa etapa se desenvolve através de <b>turnos do arranjo</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade par, cada
+            qual com 1 jogada.
+          </p>
+          <p class=text-block>
+            Se o controlador do fluxo não tiver um baralho coadjuvante, o fluxo avança automaticamente, sem, pois, que sua jogada seja desenvolvida. Se, porém,
+            ele tiver um baralho coadjuvante, ele pode a desenvolver via a ação plena <q><a href="">permutar</a></q>.
+          </p>
+          <p class="text-block">
+            Para acionar <q>permutar</q>, o controlador do fluxo escolhe 1 carta de seu baralho principal, que se torna, pois, o acionante dessa ação. Em
+            seguida, ele escolhe 1 carta de seu baralho coadjuvante, que se torna o alvo dessa ação.
+          </p>
+          <p class="text-block">
+            A etapa do arranjo é concluída quando 1 destas condições é atendida:
+          </p>
+          <ul id="arrangement-step-end-conditions-list">
+            <li class="text-block">
+              Seu turno atual é concluído sem que algum jogador tenha desenvolvido uma jogada.
+            </li>
+            <li class="text-block">
+              Seu turno 5 é concluído.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section id="deployment-step">
+        <header class="content-header">
+          <h4 class="title">
+            Etapa da mobilização
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Na <b>etapa da mobilização</b>, cada jogador pode ocupar até todas as casas de sua grade do campo com entes seus.
+          </p>
+          <p class="text-block">
+            Essa etapa se desenvolve através de <b>turnos da mobilização</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade
+            par, cada qual com 1 jogada.
+          </p>
+          <p class="text-block">
+            No primeiro turno da mobilização, a jogada de ambos os jogadores deve ser obrigatoriamente desenvolvida, e via a ação plena
+            <q><a href="">mobilizar</a></q>, cujo acionante deve ser o comandante do controlador do fluxo.
+          </p>
+          <p class="text-block">
+            Nos turnos da mobilização posteriores ao primeiro, cada jogador pode desenvolver sua jogada via, ainda, <q>mobilizar</q> – mas agora aceitando
+            qualquer ente seu ainda suspenso como acionante – ou, quando aplicável, via estas outras 2 ações plenas:
+          </p>
+          <ul id="deployment-step-special-actions-list">
+            <li class="text-block">
+              <q><a href="">Convocar</a></q>, enquanto apenas para vothes.
+            </li>
+            <li class="text-block">
+              <q><a href="">Posicionar</a></q>, enquanto apenas para halfings.
+            </li>
+          </ul>
+          <p class="text-block">
+            Quando um controlador do fluxo não puder cometer nenhuma dessas ações, o fluxo avança automaticamente, sem, pois, que sua jogada seja desenvolvida.
+          </p>
+          <p class="text-block">
+            A etapa da mobilização é concluída quando um turno seu for concluído sem que algum jogador tenha desenvolvido uma jogada.
+          </p>
+        </div>
+      </section>
+      <section id="allocation-step">
+        <header class="content-header">
+          <h4 class="title">
+            Etapa da alocação
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Na <b>etapa da alocação</b>, cada jogador pode vincular a seus entes no campo equipamentos, alternar o uso destes e canalizar certas magias.
+          </p>
+          <p class="text-block">
+            Essa etapa se desenvolve através de <b>turnos da alocação</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade par,
+            cada qual com 1 jogada.
+          </p>
+          <p class="text-block">
+            Em cada turno da alocação, o controlador do fluxo pode desenvolver sua jogada basicamente via:
+          </p>
+          <ul id="allocation-step-default-actions-list">
+            <li class="text-block">
+              As ações plenas <q><a href="">equipar</a></q> e <q><a href="">canalizar</a></q>.
+            </li>
+            <li class="text-block">
+              A ação livre <q><a href="">manejar</a></q>.
+            </li>
+          </ul>
+          <p class="text-block">
+            Durante esta etapa, o custo de fluxo de uma ação cometida é registrado, de modo que seja somado ao custo de fluxo de outras ações cometidas pelo
+            mesmo acionante. Com isso, nesta etapa um acionante apenas pode cometer ações cujo custo de fluxo, quando somado ao total do custo de fluxo de
+            ações que ele já cometeu lá, não resulte em um valor maior que 5.
+          </p>
+          <p class="text-block">
+            Em adição, embora isto já seja explicado na descrição da ação <q>canalizar</q> para a etapa da alocação, convém salientar que: o alvo dessa ação
+            deve ser uma magia persistente ou uma cujo efeito tenha como alvo outra magia; a magia canalizada não pode mirar componentes do oponente, como
+            suas cartas ou casas.
+          </p>
+          <p class="text-block">
+            Quando um controlador do fluxo não puder cometer nenhuma ação plena, o fluxo avança automaticamente, sem, pois, que sua jogada seja desenvolvida.
+          </p>
+          <p class="text-block">
+            A etapa da alocação é concluída quando um turno seu for concluído sem que algum jogador tenha desenvolvido uma jogada.
+          </p>
+        </div>
+      </section>
+      <section id="battle-step">
+        <header class="content-header">
+          <h4 class="title">
+            Etapa da batalha
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Cada turno de uma etapa da batalha contém, nesta ordem, estes períodos: o pré-combate, o combate, o pós-combate e a remobilização.
+          </p>
+          <p class="text-block">
+            Cada um desses períodos é um palco do fluxo. Em adição, os períodos do pré-combate e do pós-combate são também chamados de <b>períodos
+            intersticiais</b>.
+          </p>
+          <section id="combat-period">
             <header class="content-header">
               <h5 class="title">
-                Etapa do arranjo
+                Período do combate
               </h5>
             </header>
             <div class="content-body">
               <p class="text-block">
-                Na <b>etapa do arranjo</b>, cada jogador pode escolher até 5 cartas de seu baralho principal e de seu baralho coadjuvante para serem permutadas
-                entre si.
+                A estrutura do período do combate já é descrita ao longo da seção <a href="#flow">Fluxo</a>. Com relação às ações desse período, elas
+                basicamente são:
               </p>
-              <p class="text-block">
-                Essa etapa se desenvolve através de <b>turnos do arranjo</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade par,
-                cada qual com 1 jogada.
-              </p>
-              <p class=text-block>
-                Se o controlador do fluxo não tiver um baralho coadjuvante, o fluxo avança automaticamente, sem, pois, que sua jogada seja desenvolvida. Se,
-                porém, ele tiver um baralho coadjuvante, ele pode a desenvolver via a ação plena <q><a href="">permutar</a></q>.
-              </p>
-              <p class="text-block">
-                Para acionar <q>permutar</q>, o controlador do fluxo escolhe 1 carta de seu baralho principal, que se torna, pois, o acionante dessa ação.
-                Em seguida, ele escolhe 1 carta de seu baralho coadjuvante, que se torna o alvo dessa ação.
-              </p>
-              <p class="text-block">
-                A etapa do arranjo é concluída quando 1 destas condições é atendida:
-              </p>
-              <ul id="arrangement-step-end-conditions-list">
+              <ul id="combat-period-default-actions-list">
                 <li class="text-block">
-                  Seu turno atual é concluído sem que algum jogador tenha desenvolvido uma jogada.
+                  A ação plena ou reativa <q><a href="">atacar</a></q>, em que o acionante desfere uma manobra ofensiva contra um ente.
                 </li>
                 <li class="text-block">
-                  Seu turno 5 é concluído.
+                  A ação reativa <q><a href="">defender</a></q>, em que o acionante comete uma manobra defensiva contra uma manobra ofensiva lhe desferida.
+                </li>
+                <li class="text-block">
+                  A ação parcial <q><a href="">engajar</a></q>, que, necessária para desferir ataques próximos, ou cria uma zona de engajamento entre o
+                  acionante e outro ente ou posiciona o acionante em uma zona de engajamento já existente.
+                </li>
+                <li class="text-block">
+                  A ação reativa <q><a href="">interceptar</a></q>, que altera para o acionante o ente alvo de uma ação <q>engajar</q>.
+                </li>
+                <li class="text-block">
+                  A ação parcial <q><a href="">desengajar</a></q>, que desloca o acionante de uma zona de engajamento para uma casa adjacente na grade do
+                  campo de seu jogador.
+                </li>
+                <li class="text-block">
+                  A ação parcial <q><a href="">manejar</a></q>, que alterna equipamentos em uso do acionante.
+                </li>
+                <li class="text-block">
+                  A ação plena <q><a href="">canalizar</a></q>, em que o acionante usa a magia alvo ao fim de seu custo de fluxo.
+                </li>
+                <li class="text-block">
+                  A ação reativa <q><a href="">sustentar</a></q>, em que o acionante deixa a magia que canalizou ainda em uso.
+                </li>
+                <li class="text-block">
+                  A ação livre <q><a href="">abortar</a></q>, em que o acionante interrompe sua ação em andamento.
+                </li>
+                <li class="text-block">
+                  A ação parcial <q><a href="">expelir</a></q>, em que um metothe transfere para sua casa o mana de sua senda de Metoth.
                 </li>
               </ul>
             </div>
           </section>
-          <section id="deployment-step">
+          <section id="redeployment-period">
             <header class="content-header">
               <h5 class="title">
-                Etapa da mobilização
+                Período da remobilização
               </h5>
             </header>
             <div class="content-body">
               <p class="text-block">
-                Na <b>etapa da mobilização</b>, cada jogador pode ocupar até todas as casas de sua grade do campo com entes seus.
+                No <b>período da remobilização</b>, cada jogador ajusta a composição atual de suas tropas.
               </p>
               <p class="text-block">
-                Essa etapa se desenvolve através de <b>turnos da mobilização</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade
-                par, cada qual com 1 jogada.
+                Esse período é formado por 1 paridade ímpar e 1 paridade par, cada qual com por padrão 2 jogadas. Porém, jogadores que, ao início de uma
+                remobilização, ainda tenham ao menos 1 ponto de destino ganham 1 jogada adicional, de modo que sua paridade tenha 3 jogadas.
               </p>
               <p class="text-block">
-                No primeiro turno da mobilização, a jogada de ambos os jogadores deve ser obrigatoriamente desenvolvida, e via a ação plena
-                <q><a href="">mobilizar</a></q>, cujo acionante deve ser o comandante do controlador do fluxo.
+                Em cada remobilização, o controlador do fluxo pode desenvolver suas jogadas basicamente via:
               </p>
-              <p class="text-block">
-                Nos turnos da mobilização posteriores ao primeiro, cada jogador pode desenvolver sua jogada via, ainda, <q>mobilizar</q> – mas agora aceitando
-                qualquer ente seu ainda suspenso como acionante – ou, quando aplicável, via estas outras 2 ações plenas:
-              </p>
-              <ul id="deployment-step-special-actions-list">
+              <ul id="redeployment-period-default-actions-list">
                 <li class="text-block">
-                  <q><a href="">Convocar</a></q>, enquanto apenas para vothes.
+                  A ação plena <q><a href="">ativar</a></q>, que é uma superação para as ações <q><a href="">mobilizar</a></q> e <q><a href="">equipar</a></q>.
                 </li>
                 <li class="text-block">
-                  <q><a href="">Posicionar</a></q>, enquanto apenas para halfings.
+                  A ação plena <q><a href="">suspender</a></q>, que é uma superação para as ações <q><a href="">recuar</a></q> e
+                  <q><a href="">desequipar</a></q>.
                 </li>
-              </ul>
-              <p class="text-block">
-                Quando um controlador do fluxo não puder cometer nenhuma dessas ações, o fluxo avança automaticamente, sem, pois, que sua jogada seja
-                desenvolvida.
-              </p>
-              <p class="text-block">
-                A etapa da mobilização é concluída quando um turno seu for concluído sem que algum jogador tenha desenvolvido uma jogada.
-              </p>
-            </div>
-          </section>
-          <section id="allocation-step">
-            <header class="content-header">
-              <h5 class="title">
-                Etapa da alocação
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                Na <b>etapa da alocação</b>, cada jogador pode vincular a seus entes no campo equipamentos, alternar o uso destes e canalizar certas magias.
-              </p>
-              <p class="text-block">
-                Essa etapa se desenvolve através de <b>turnos da alocação</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade par,
-                cada qual com 1 jogada.
-              </p>
-              <p class="text-block">
-                Em cada turno da alocação, o controlador do fluxo pode desenvolver sua jogada basicamente via:
-              </p>
-              <ul id="allocation-step-default-actions-list">
                 <li class="text-block">
-                  As ações plenas <q><a href="">equipar</a></q> e <q><a href="">canalizar</a></q>.
+                  A ação plena <q><a href="">mover</a></q>, que é uma superação para as ações <q><a href="">posicionar</a></q> e
+                  <q><a href="">transferir</a></q>.
                 </li>
                 <li class="text-block">
                   A ação livre <q><a href="">manejar</a></q>.
                 </li>
+                <li class="text-block">
+                  A ação plena <q><a href="">convocar</a></q>, enquanto por padrão apenas para vothes.
+                </li>
+                <li class="text-block">
+                  A ação livre <q><a href="">absorver</a></q>, enquanto por padrão apenas para metothes.
+                </li>
               </ul>
               <p class="text-block">
-                Durante esta etapa, o custo de fluxo de uma ação cometida é registrado, de modo que seja somado ao custo de fluxo de outras ações cometidas pelo
-                mesmo acionante. Com isso, nesta etapa um acionante apenas pode cometer ações cujo custo de fluxo, quando somado ao total do custo de fluxo de
-                ações que ele já cometeu lá, não resulte em um valor maior que 5.
-              </p>
-              <p class="text-block">
-                Em adição, embora isto já seja explicado na descrição da ação <q>canalizar</q> para a etapa da alocação, convém salientar que: o alvo dessa ação
-                deve ser uma magia persistente ou uma cujo efeito tenha como alvo outra magia; a magia canalizada não pode mirar componentes do oponente, como
-                suas cartas ou casas.
-              </p>
-              <p class="text-block">
-                Quando um controlador do fluxo não puder cometer nenhuma ação plena, o fluxo avança automaticamente, sem, pois, que sua jogada seja
-                desenvolvida.
-              </p>
-              <p class="text-block">
-                A etapa da alocação é concluída quando um turno seu for concluído sem que algum jogador tenha desenvolvido uma jogada.
+                Com a conclusão de sua última paridade, o período da remobilização é concluído, e um novo turno da batalha é iniciado.
               </p>
             </div>
           </section>
-          <section id="battle-step">
+          <section id="break-periods">
             <header class="content-header">
               <h5 class="title">
-                Etapa da batalha
+                Períodos intersticiais
               </h5>
             </header>
             <div class="content-body">
               <p class="text-block">
-                Cada turno de uma etapa da batalha contém, nesta ordem, estes períodos: o pré-combate, o combate, o pós-combate e a remobilização.
+                O <b>pré-combate</b> e o <b>pós-combate</b> têm a mesma estrutura de fluxo, com a diferença de que o primeiro se destina a executar mecânicas em
+                preparação para o próximo combate, e o segundo se destina a executar mecânicas em preparação para a próxima remobilização.
               </p>
               <p class="text-block">
-                Cada um desses períodos é um palco do fluxo. Em adição, os períodos do pré-combate e do pós-combate são também chamados de <b>períodos
-                intersticiais</b>.
+                Esses períodos têm 3 blocos, que, nesta ordem, são:
               </p>
-              <section id="combat-period">
-                <header class="content-header">
-                  <h6 class="title">
-                    Período do combate
-                  </h6>
-                </header>
-                <div class="content-body">
-                  <p class="text-block">
-                    A estrutura do período do combate já foi descrita ao longo da seção <a href="#flow">Fluxo</a>. Com relação às ações desse período, elas
-                    basicamente são:
-                  </p>
-                  <ul id="combat-period-default-actions-list">
-                    <li class="text-block">
-                      A ação plena ou reativa <q><a href="">atacar</a></q>, em que o acionante desfere uma manobra ofensiva contra um ente.
-                    </li>
-                    <li class="text-block">
-                      A ação reativa <q><a href="">defender</a></q>, em que o acionante comete uma manobra defensiva contra uma manobra ofensiva lhe desferida.
-                    </li>
-                    <li class="text-block">
-                      A ação parcial <q><a href="">engajar</a></q>, que, necessária para desferir ataques próximos, ou cria uma zona de engajamento entre o
-                      acionante e outro ente ou posiciona o acionante em uma zona de engajamento já existente.
-                    </li>
-                    <li class="text-block">
-                      A ação reativa <q><a href="">interceptar</a></q>, que altera para o acionante o ente alvo de uma ação <q>engajar</q>.
-                    </li>
-                    <li class="text-block">
-                      A ação parcial <q><a href="">desengajar</a></q>, que desloca o acionante de uma zona de engajamento para uma casa adjacente na grade do
-                      campo de seu jogador.
-                    </li>
-                    <li class="text-block">
-                      A ação parcial <q><a href="">manejar</a></q>, que alterna equipamentos em uso do acionante.
-                    </li>
-                    <li class="text-block">
-                      A ação plena <q><a href="">canalizar</a></q>, em que o acionante usa a magia alvo ao fim de seu custo de fluxo.
-                    </li>
-                    <li class="text-block">
-                      A ação reativa <q><a href="">sustentar</a></q>, em que o acionante deixa a magia que canalizou ainda em uso.
-                    </li>
-                    <li class="text-block">
-                      A ação livre <q><a href="">abortar</a></q>, em que o acionante interrompe sua ação em andamento.
-                    </li>
-                    <li class="text-block">
-                      A ação parcial <q><a href="">expelir</a></q>, em que um metothe transfere para sua casa o mana de sua senda de Metoth.
-                    </li>
-                  </ul>
-                </div>
-              </section>
-              <section id="redeployment-period">
-                <header class="content-header">
-                  <h6 class="title">
-                    Período da remobilização
-                  </h6>
-                </header>
-                <div class="content-body">
-                  <p class="text-block">
-                    No <b>período da remobilização</b>, cada jogador ajusta a composição atual de suas tropas.
-                  </p>
-                  <p class="text-block">
-                    Esse período é formado por 1 paridade ímpar e 1 paridade par, cada qual com por padrão 2 jogadas. Porém, jogadores que, ao início de uma
-                    remobilização, ainda tenham ao menos 1 ponto de destino ganham 1 jogada adicional, de modo que sua paridade tenha 3 jogadas.
-                  </p>
-                  <p class="text-block">
-                    Em cada remobilização, o controlador do fluxo pode desenvolver suas jogadas basicamente via:
-                  </p>
-                  <ul id="redeployment-period-default-actions-list">
-                    <li class="text-block">
-                      A ação plena <q><a href="">ativar</a></q>, que é uma superação para as ações <q><a href="">mobilizar</a></q> e
-                      <q><a href="">equipar</a></q>.
-                    </li>
-                    <li class="text-block">
-                      A ação plena <q><a href="">suspender</a></q>, que é uma superação para as ações <q><a href="">recuar</a></q> e
-                      <q><a href="">desequipar</a></q>.
-                    </li>
-                    <li class="text-block">
-                      A ação plena <q><a href="">mover</a></q>, que é uma superação para as ações <q><a href="">posicionar</a></q> e
-                      <q><a href="">transferir</a></q>.
-                    </li>
-                    <li class="text-block">
-                      A ação livre <q><a href="">manejar</a></q>.
-                    </li>
-                    <li class="text-block">
-                      A ação plena <q><a href="">convocar</a></q>, enquanto por padrão apenas para vothes.
-                    </li>
-                    <li class="text-block">
-                      A ação livre <q><a href="">absorver</a></q>, enquanto por padrão apenas para metothes.
-                    </li>
-                  </ul>
-                  <p class="text-block">
-                    Com a conclusão de sua última paridade, o período da remobilização é concluído, e um novo turno da batalha é iniciado.
-                  </p>
-                </div>
-              </section>
-              <section id="break-periods">
-                <header class="content-header">
-                  <h6 class="title">
-                    Períodos intersticiais
-                  </h6>
-                </header>
-                <div class="content-body">
-                  <p class="text-block">
-                    O <b>pré-combate</b> e o <b>pós-combate</b> têm a mesma estrutura de fluxo, com a diferença de que o primeiro se destina a executar
-                    mecânicas em preparação para o próximo combate, e o segundo se destina a executar mecânicas em preparação para a próxima remobilização.
-                  </p>
-                  <p class="text-block">
-                    Esses períodos têm 3 blocos, que, nesta ordem, são:
-                  </p>
-                  <ol id="break-period-blocks-list">
-                    <li class="text-block">
-                      O bloco dos entes.
-                    </li>
-                    <li class="text-block">
-                      O bloco dos equipamentos.
-                    </li>
-                    <li class="text-block">
-                      O bloco das magias.
-                    </li>
-                  </ol>
-                  <p class="text-block">
-                    Cada bloco agrupa segmentos, cuja quantidade é 10 para o bloco dos entes e dos equipamentos, e 20 para o bloco das magias. Os segmentos
-                    desses blocos são numerados – como <q>segmento 6</q> –  e são ordenados decrescentemente, de modo que o segmento 1 seja o último de cada
-                    bloco. Por sua vez, cada segmento desses blocos é formado por 1 paridade ímpar e 1 paridade par.
-                  </p>
-                  <p class="text-block">
-                    O bloco dos entes executa, nesta ordem, estes processos:
-                  </p>
-                  <ol id="break-period-being-block-processes-list">
-                    <li class="text-block">
-                      Apenas em pré-combates, a iniciativa, o vigor, a vontade e o poder de entes são redefinidos para seu valor base, e a agilidade é
-                      redefinida para o maior valor entre 1 e seu valor base menos a contagem de peso atual de seu ente.
-                    </li>
-                    <li class="text-block">
-                      Apenas em pré-combates, posicionamentos de ajuste são feitos.
-                    </li>
-                    <li class="text-block">
-                      Os efeitos oriundos de entes são resolvidos, no segmento de número igual à iniciativa de seu ente e na paridade igual à paridade de seu
-                      jogador.
-                    </li>
-                  </ol>
-                  <p class="text-block">
-                    No bloco dos equipamentos, os efeitos oriundos de equipamentos em uso são resolvidos, no segmento de número igual à iniciativa de seu dono e
-                    na paridade igual à paridade de seu jogador.
-                  </p>
-                  <p class="text-block">
-                    No bloco das magias, os efeitos oriundos de magias em uso são resolvidos, no segmento de número igual à potência atual de sua magia e na
-                    paridade igual à paridade de seu jogador.
-                  </p>
-                  <p class="text-block">
-                    Em qualquer bloco, efeitos a serem resolvidos em um mesmo segmento e paridade o são por ordem em que foram provocados, do mais antigo ao
-                    mais recente.
-                  </p>
-                  <p class="text-block">
-                    Após a conclusão do bloco de magias de um período intersticial, o fluxo avança para o próximo período.
-                  </p>
-                </div>
-              </section>
+              <ol id="break-period-blocks-list">
+                <li class="text-block">
+                  O bloco dos entes.
+                </li>
+                <li class="text-block">
+                  O bloco dos equipamentos.
+                </li>
+                <li class="text-block">
+                  O bloco das magias.
+                </li>
+              </ol>
+              <p class="text-block">
+                Cada bloco agrupa segmentos, cuja quantidade é 10 para o bloco dos entes e dos equipamentos, e 20 para o bloco das magias. Os segmentos desses
+                blocos são numerados – como <q>segmento 6</q> –  e são ordenados decrescentemente, de modo que o segmento 1 seja o último de cada bloco. Por sua
+                vez, cada segmento desses blocos é formado por 1 paridade ímpar e 1 paridade par.
+              </p>
+              <p class="text-block">
+                O bloco dos entes executa, nesta ordem, estes processos:
+              </p>
+              <ol id="break-period-being-block-processes-list">
+                <li class="text-block">
+                  Apenas em pré-combates, a iniciativa, o vigor, a vontade e o poder de entes são redefinidos para seu valor base, e a agilidade é redefinida
+                  para o maior valor entre 1 e seu valor base menos a contagem de peso atual de seu ente.
+                </li>
+                <li class="text-block">
+                  Apenas em pré-combates, posicionamentos de ajuste são feitos.
+                </li>
+                <li class="text-block">
+                  Os efeitos oriundos de entes são resolvidos, no segmento de número igual à iniciativa de seu ente e na paridade igual à paridade de seu
+                  jogador.
+                </li>
+              </ol>
+              <p class="text-block">
+                No bloco dos equipamentos, os efeitos oriundos de equipamentos em uso são resolvidos, no segmento de número igual à iniciativa de seu dono e
+                na paridade igual à paridade de seu jogador.
+              </p>
+              <p class="text-block">
+                No bloco das magias, os efeitos oriundos de magias em uso são resolvidos, no segmento de número igual à potência atual de sua magia e na
+                paridade igual à paridade de seu jogador.
+              </p>
+              <p class="text-block">
+                Em qualquer bloco, efeitos a serem resolvidos em um mesmo segmento e paridade o são por ordem em que foram provocados, do mais antigo ao mais
+                recente.
+              </p>
+              <p class="text-block">
+                Após a conclusão do bloco de magias de um período intersticial, o fluxo avança para o próximo período.
+              </p>
             </div>
           </section>
         </div>

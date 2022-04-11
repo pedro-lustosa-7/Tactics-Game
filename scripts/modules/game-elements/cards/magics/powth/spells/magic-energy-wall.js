@@ -74,7 +74,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
+      'Dono deve estar em sua grade do campo. Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
       'Entre casas afetadas e não afetadas, para entes físicos que não estejam levitados se desabilitam: as ações "atacar", "mover", "engajar" e "desengajar"; disparos mágicos.';
   }
 

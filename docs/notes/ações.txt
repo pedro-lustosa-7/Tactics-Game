@@ -7,6 +7,10 @@ Propriedades de Ações:
       Ação Livre: Quando é cometida, ela desenvolve sua jogada, mas nunca a conclui.
     Ação Reativa: Não é vinculada a uma jogada, e depende de outras ações para ser acionada.
 
+  Iteratividade:
+    Ação Iterativa: Acionante pode repetir a mesma ação em um mesmo palco do fluxo.
+    Ação Singular: Acionante não pode repetir a mesma ação em um mesmo palco do fluxo.
+
   Completude:
     Ação Incompleta:
       Ação em Andamento: Ação que está ocupando seu acionante.
@@ -17,14 +21,8 @@ Propriedades de Ações:
       Ação Concluída: Ação que foi concluída.
 
   Ocorrência:
-    Ação Pontual: Ação cometida no curso natural do turno.
-    Ação Deslocada: Ação cometida no curso provocado do turno.
-      Ação Adiantada: Ação cometida antes de sua previsão no curso natural.
-      Ação Adiada: Ação cometida depois de sua previsão no curso natural.
-
-  Abertura:
-    Aberta: Lança uma intermissão em algum ponto de seu cometimento.
-    Fechada: Não lança uma intermissão durante seu cometimento.
+    Ação Pontual: Ação proativa cometida no palco de jogadas de sua jogada.
+    Ação Adiada: Ação proativa cometida fora do palco de jogadas de sua jogada.
 
   Agência:
     Ação Individual: Para que ação seja cometida, ela não acarreta o cometimento de outra.
@@ -135,12 +133,9 @@ Período do Combate:
 
   Disponibilidade de Entes Ativos:
     Disponível:
-      Preparado: Se o fluxo estiver na paridade de seu jogador em seu segmento de preparo.
-      Aguardando: Se o fluxo passou pela paridade de seu jogador em seu segmento de preparo sem que ele tenha sido acionado.
-        Aposto: Se aguardando por até 1 turno, de modo intransitivo; podem ser acionados durante uma intermissão.
-        Ocioso: Se aguardando por mais de 1 turno, de modo intransitivo; podem ser acionados durante uma intermissão.
+      Preparado: Se sua jogada no combate atual estiver aberta.
     Indisponível:
-      Despreparado: Se o fluxo ainda não alcançou a paridade de seu jogador em seu segmento de preparo.
+      Despreparado: Se o fluxo ainda não alcançou sua jogada no combate atual.
       Ocupado: Se estiver cometendo uma ação.
       Esgotado: Se não puder mais cometer ações proativas durante o combate atual.
 

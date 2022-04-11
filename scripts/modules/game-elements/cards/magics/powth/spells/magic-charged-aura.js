@@ -77,7 +77,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em paradas de combate próximo com alvo lançadas por armas de alcance superior a M3, seu outro participante sofre 1 ponto de dano de choque por ponto de ataque da parada, após a atribuição destes.\n\n' +
+      'Em paradas de combate próximo com alvo lançadas por armas de alcance inferior a M4, seu outro participante sofre 1 ponto de dano de choque por ponto de ataque da parada, após a atribuição destes.\n\n' +
       'Caso o dano desta magia atordoe seu alvo, a parada de combate é encerrada e: se esse alvo tiver a iniciado, o ataque é impedido; do contrário, todos seus pontos de ataque são infligidos.';
   }
 

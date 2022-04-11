@@ -95,9 +95,9 @@ Pilha de Paridades do Período do Combate
 Pilha de Jogadas do Período do Combate
   "Jogada de" + Nome do Jogador ou Título da Carta
 
-Intermissões são lançadas quando o fluxo progredir para um segmento sem jogadas previstas.
+No período do combate, intermissão é como se chama o tempo durante o que o fluxo avança por palcos de jogadas sem jogadas.
 
-Quando uma intermissão é lançada, cada jogador tem 1 segundo para avocar o fluxo.
+Por palco de jogadas de uma intermissão, cada jogador tem 1 segundo para suspender o fluxo.
 
 Segmento 6 -------------------------- Segmento 5
-            Espaço de Intermissão
+                  Intermissão

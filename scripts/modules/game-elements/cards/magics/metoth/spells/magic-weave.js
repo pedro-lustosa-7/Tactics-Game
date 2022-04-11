@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Ao definir [ganhos/custos] de mana de dono ou de alvo, se ao outro for aplicável até metade do processo, o máximo dessa parcela – arredondada para baixo – lhe é transferido.\n\n' +
-      'Para magias a que o efeito é aplicado, seu mana total é o usado por outras mecânicas, como potência ou custo máximo de uso.\n\n' +
+      'Para magias a que o efeito é aplicado, seu mana gasto ao todo é o usado por outras mecânicas, como potência ou custo de uso.\n\n' +
       'Esta magia é desusada com [dono/alvo] suspenso ou projetado.';
   }
 

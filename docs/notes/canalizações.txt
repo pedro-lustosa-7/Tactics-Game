@@ -10,46 +10,44 @@ Processo de canalizações e uso de magias:
 
   5. Ao concluir o custo de fluxo de canalização da magia, o mana reservado para sua canalização é gasto, e se transforma na potência dessa magia.
 
-  6. Uma intermissão de canalização é então lançada. Nessa intermissão, é possível cometer ações em resposta à canalização que dono estará prestes a fazer, como, por exemplo, iniciar a canalização de outras magias.
+  6. A magia é canalizada, tornando-se assim em uso.
 
-  7. Ao fim da intermissão de canalização lançada pela magia, ela é canalizada, tornando-se, por extensão, uma magia em uso.
+  7. Se a magia for:
+    7.1 Imediata: ela entra em desuso imediatamente após sua canalização.
 
-  8. Se a magia for:
-    8.1 Imediata: ela entra em desuso imediatamente após sua canalização.
+    7.2 Sustentada: para que ela continue em uso, dono pode pagar seu custo de fluxo e de mana para sustentação, em que:
+      7.2.1 O mana para sustentação não é convertido em potência, e apenas é gasto ao fim do custo de fluxo para sustentação.
+      7.2.2 Ao fim do custo de fluxo para sustentação, dono pode pagar novamente os custos de fluxo e de mana para sustentação da magia para que ela continue em uso, desde e até que o mana total já gasto para a magia não exceda seu custo máximo de uso.
+      7.2.3 Dono continua ocupado durante o período em que estiver sustentando a magia.
 
-    8.2 Sustentada: para que ela continue em uso, dono pode pagar seu custo de fluxo e de mana para sustentação, em que:
-      8.2.1 O mana para sustentação não é convertido em potência, e apenas é gasto ao fim do custo de fluxo para sustentação.
-      8.2.2 Ao fim do custo de fluxo para sustentação, dono pode pagar novamente os custos de fluxo e de mana para sustentação da magia para que ela continue em uso, desde e até que o mana total já gasto para a magia não exceda seu custo máximo de uso.
-      8.2.3 Dono continua ocupado durante o período em que estiver sustentando a magia.
+    7.3 Persistente: ela continua em uso por uma quantidade de turnos relativa a sua potência e a seu custo de persistência, em que:
+      7.3.1 A potência base da magia é igual àquela definida ao fim de seu custo de canalização, e a atual é inicialmente igual a ela.
+      7.3.2 O custo de persistência da magia é por padrão igual a seu custo de mana mínimo, e é, nessa condição, chamado de custo estático. Alguns efeitos, porém, podem alterar seu custo de persistência, sendo ele, nessa condição, dinâmico.
+      7.3.3 Ao fim de cada turno da magia, de sua potência atual é subtraído seu custo de persistência. Quando a potência atual chega a zero, a magia é desusada.
+      7.3.4 O fim de turnos da magia é transitivo. Com isso, ele equivale, em cada novo turno do período do combate, ao início do segmento do bloco em que ela começou seu uso.
+      7.3.5 Para magias com custo de persistência estático, o mana reservado para sua canalização precisa ser sempre um múltiplo desse custo de persistência.
 
-    8.3 Persistente: ela continua em uso por uma quantidade de turnos relativa a sua potência e a seu custo de persistência, em que:
-      8.3.1 A potência base da magia é igual àquela definida ao fim de seu custo de canalização, e a atual é inicialmente igual a ela.
-      8.3.2 O custo de persistência da magia é por padrão igual a seu custo de mana mínimo, e é, nessa condição, chamado de custo estático. Alguns efeitos, porém, podem alterar seu custo de persistência, sendo ele, nessa condição, dinâmico.
-      8.3.3 Ao fim de cada turno da magia, de sua potência atual é subtraído seu custo de persistência. Quando a potência atual chega a zero, a magia é desusada.
-      8.3.4 O fim de turnos da magia é transitivo. Com isso, ele equivale, em cada novo turno do período do combate, ao início do segmento do bloco em que ela começou seu uso.
-      8.3.5 Para magias com custo de persistência estático, o mana reservado para sua canalização precisa ser sempre um múltiplo desse custo de persistência.
+    7.4 Permanente: ela continua em uso até o fim da etapa da batalha.
 
-    8.4 Permanente: ela continua em uso até o fim da etapa da batalha.
+  8. Uma magia que entra em desuso ainda continua sendo um pertence de dono, e sua atividade continua ativa.
 
-  9. Uma magia que entra em desuso ainda continua sendo um pertence de dono, e sua atividade continua ativa.
+  9. Se o dono for suspenso:
+    9.1 O estado de uso de suas magias é conservado.
+    9.2 Caso magias em uso entrem em desuso após essa suspensão, continuam a pertencer a dono, e sua atividade continua sendo a ativa.
 
-  10. Se o dono for suspenso:
-    10.1 O estado de uso de suas magias é conservado.
-    10.2 Caso magias em uso entrem em desuso após essa suspensão, continuam a pertencer a dono, e sua atividade continua sendo a ativa.
+  10. Se o dono for removido:
+    10.1 Suas magias em desuso mudam sua atividade para a nova de dono, e então não são mais pertences dele.
+    10.2 Suas magias em uso continuam em uso, e, caso entrem em desuso após essa remoção, sua atividade muda para a do dono, e então não são mais pertences dele.
 
-  11. Se o dono for removido:
-    11.1 Suas magias em desuso mudam sua atividade para a nova de dono, e então não são mais pertences dele.
-    11.2 Suas magias em uso continuam em uso, e, caso entrem em desuso após essa remoção, sua atividade muda para a do dono, e então não são mais pertences dele.
+  11. Se o alvo de uma magia for suspenso, esta magia:
+    11.1 Caso não seja permanente, é desusada.
+    11.2 Caso seja permanente, continua em uso.
 
-  12. Se o alvo de uma magia for suspenso, esta magia:
-    12.1 Caso não seja permanente, é desusada.
-    12.2 Caso seja permanente, continua em uso.
+  12. Se o alvo de uma magia for removido, esta magia é desusada, exceto caso ele também seja o dono, caso em que "11" se aplica.
 
-  13. Se o alvo de uma magia for removido, esta magia é desusada, exceto caso ele também seja o dono, caso em que "11" se aplica.
-
-  14. Uma magia que é vinculada a outra magia:
-    14.1 Por extensão, ativa a canalização de alvo no momento desse vínculo, e é desvinculada após o custo de fluxo para canalização de alvo ter se encerrado, de maneira bem-sucedida ou não.
-    14.2 O mana reservado para a vinculante é gasto ao mesmo tempo que o mana de alvo o é, mas ele não se acrescenta a sua potência.
+  13. Uma magia que é vinculada a outra magia:
+    13.1 Por extensão, ativa a canalização de alvo no momento desse vínculo, e é desvinculada após o custo de fluxo para canalização de alvo ter se encerrado, de maneira bem-sucedida ou não.
+    13.2 O mana reservado para a vinculante é gasto ao mesmo tempo que o mana de alvo o é, mas ele não se acrescenta a sua potência.
 
 -----------------------------------------------------
 
