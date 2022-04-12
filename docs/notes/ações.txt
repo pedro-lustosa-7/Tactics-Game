@@ -52,6 +52,11 @@ Ações por Estágios:
     Ações Plenas:
       Atacar
       Canalizar        ( Apenas para canalizadores )
+      Vampirizar       ( Apenas espíritos e demônios )
+      Possuir          ( Apenas espíritos e demônios )
+      Expulsar         ( Apenas anjos )
+      Dissipar         ( Apenas anjos )
+      Amparar          ( Apenas anjos )
       Raio de Mana     ( Apenas via apetrecho "Bastão de Absorção" )
       Rasgar           ( Apenas via apetrecho "Bastão de Absorção" )
       Raio de Fogo     ( Apenas via apetrecho "Cajado Chamejante" )

@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'O pensamento de outrem chega até mim como uma forte intuição, para qual imagino um significado.';
+    content.epigraph = 'O pensamento de outrem chega até mim como uma forte intuição, para qual concebo um significado.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -70,16 +70,16 @@ defineProperties: {
     currentManaCostToChannel.min = 1;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 5;
+    currentManaCostToChannel.max = 4;
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
     /// Descrição
     effects.description =
-      'Alvo deve estar disponível ou despreparado, e se sua vontade for maior que o dobro da potência desta magia, ela não surte efeito.\n\n' +
-      'Alvo simula 1 curso de ações – com seus alvos – lhe exequível, que se torna o único acionável por ele enquanto o puder ser.\n\n' +
-      'Se dono estiver projetado, esta magia é uma ação livre, com alcance G1.';
+      'Durante o resto do combate atual, toda nova ação proativa de alvo apenas é iniciada 2 segmentos após ser declarada.\n\n' +
+      'Esta magia não surte efeito se a vontade de alvo for maior que o dobro de sua potência.\n\n' +
+      'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.';
   }
 
   // Ordem inicial das variações desta carta na grade

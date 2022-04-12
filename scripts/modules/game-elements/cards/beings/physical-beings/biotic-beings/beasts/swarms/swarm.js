@@ -118,7 +118,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Não pode ser o alvo direto de ataques e magias.\n\n' +
-      'Seu ataque: ignora defesas; ocorre ao longo de segmentos contíguos, 1 ponto por segmento; ocupa alvos disponíveis, enquanto em andamento; atordoa os a quem infligir ao menos 5 pontos de dano; afasta esta criatura, ao terminar.\n\n' +
+      'Seu ataque: dura 5 segmentos, em que são desferidos 2 pontos por segmento; enquanto em andamento, torna seu alvo indefeso; esgota seu alvo se lhe infligir ao menos 5 pontos de dano; ao ser concluído, remove esta criatura.\n\n' +
       'Esta criatura sempre levita.';
   }
 

@@ -66,7 +66,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Dono deve estar projetado.\n\n' +
-      'Dono escolhe e canaliza qualquer magia alheia da qual atualmente atenda aos requisitos de canalização.';
+      'Dono escolhe qualquer magia alheia que no momento lhe seja canalizável, e inicia sua canalização.';
   }
 
   // Ordem inicial das variações desta carta na grade

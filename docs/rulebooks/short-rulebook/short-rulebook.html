@@ -603,10 +603,16 @@
                 essa jogada se torna aberta, e sua carta, <b>preparada</b>.
               </p>
               <p class="text-block">
-                Caso uma carta não desenvolva sua jogada durante um combate, se seu segmento de preparo não estiver no bloco 3, no período do combate seguinte
-                essa carta é qualificada como <b>adiantada</b>. Em tal estado, sua jogada lá é colocada na paridade do segmento situado 1 bloco acima de seu
-                segmento de preparo. Como exemplo, se o segmento de preparo de uma carta for o segmento 5 do bloco 2, nos combates em que ela estiver adiantada
-                sua jogada é colocada no segmento 5 do bloco 3. Cartas cujo segmento de preparo esteja no bloco 3 nunca se tornam adiantadas.
+                Após uma carta concluir sua jogada, ela deixa de estar preparada e se torna <b>esgotada</b> até o fim do período do combate em que se estiver.
+                Todavia, enquanto uma carta estiver esgotada, ela pode ser <b>repreparada</b> por alguns efeitos de outras cartas; nesses casos, é gerada uma
+                nova jogada para essa carta, que é colocada na mesma paridade em que ela foi repreparada. Com isso, enquanto essa nova jogada estiver aberta,
+                sua carta volta a estar preparada, sendo esgotada novamente após a concluir.
+              </p>
+              <p class="text-block">
+                Por fim, caso uma carta não desenvolva alguma jogada sua durante um combate, se seu segmento de preparo não estiver no bloco 3, no período do
+                combate seguinte essa carta é qualificada como <b>adiantada</b>. Em tal estado, sua jogada lá é colocada na paridade do segmento situado 1 bloco
+                acima de seu segmento de preparo. Como exemplo, se o segmento de preparo de uma carta for o segmento 5 do bloco 2, nos combates em que ela
+                estiver adiantada sua jogada é colocada no segmento 5 do bloco 3. Cartas cujo segmento de preparo esteja no bloco 3 nunca se tornam adiantadas.
               </p>
             </div>
           </section>
@@ -702,8 +708,7 @@
                 </li>
               </ul>
               <p class="text-block">
-                Após uma carta concluir sua jogada, ela se torna <b>esgotada</b> até o fim do período do combate em que se estiver. Ainda que uma carta esgotada
-                não possa mais cometer ações proativas, por padrão ela ainda pode cometer uma quantidade ilimitada de ações reativas.
+                Cartas esgotadas não podem mais cometer ações proativas, mas por padrão ainda podem cometer uma quantidade ilimitada de ações reativas.
               </p>
             </div>
           </section>
@@ -3231,10 +3236,11 @@
             </p>
             <ul class="condition-effects-list">
               <li>
-                É controlado pelo oponente até estar esgotado.
+                É controlado pelo oponente. Com isso, suas jogadas ainda permanecem nos palcos de jogadas de seu jogador original, mas apenas podem ser
+                desenvolvidas nos palcos de jogadas do oponente.
               </li>
               <li>
-                Sai desta condição ao se esgotar.
+                Continua a poder [ativar/usar] somente cartas do baralho de seu jogador original.
               </li>
             </ul>
           </dd>

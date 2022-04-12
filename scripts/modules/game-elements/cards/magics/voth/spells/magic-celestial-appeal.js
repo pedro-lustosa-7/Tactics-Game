@@ -40,7 +40,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja alma é pura, e o poder mágico, notável.';
+    content.epigraph = 'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja causa é pura, e o poder mágico, notável.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -81,8 +81,8 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Dono deve ter polaridade positiva em Voth.\n\n' +
-      'Em remobilizações, teus canalizadores com ao menos 3 níveis positivos em Voth ganham a opção "anjo" na ação "convocar", que é desabilitada a um enquanto ele tiver 1 anjo ativo.\n\n' +
-      'Esta magia não é mais usável após usares uma magia negativa, e é afastada se isso for feito enquanto em uso.';
+      'Em remobilizações, a teus canalizadores com ao menos 3 níveis positivos em Voth e sem 1 anjo ativo é habilitada a opção "anjo" na ação "convocar".\n\n' +
+      'Esta magia, quer esteja em uso ou não, é findada após usares uma magia negativa.';
   }
 
   // Ordem inicial das variações desta carta na grade

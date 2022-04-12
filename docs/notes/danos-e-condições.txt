@@ -49,8 +49,8 @@ Tipos de Condições:
   Apossado:
     Esta condição apenas afeta entes bióticos. Seu alvo:
 
-    1. É controlado pelo oponente até estar esgotado.
-    2. Sai desta condição ao se esgotar.
+    1. É controlado pelo oponente. Com isso, suas jogadas ainda permanecem nos palcos de jogadas de seu jogador original, mas apenas podem ser desenvolvidas nos palcos de jogadas do oponente.
+    2. Continua a poder [ativar/usar] somente cartas do baralho de seu jogador original.
 
   Projetado:
     Esta condição apenas afeta humanoides. Seu alvo:

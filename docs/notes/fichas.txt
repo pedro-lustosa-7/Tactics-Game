@@ -42,7 +42,7 @@ Convocações
             2.3 O máximo de energia que pode ser ganhado desse modo é igual ao dobro do vigor atual de alvo. Quando isso acontecer, a ação é concluída.
             2.4 Em cada segmento de coleta de energia, antes disso a vontade e o vigor atual de alvo são verificados novamente, e caso eles não permitam mais a continuidade dessa ação, ela é interrompida.
           3. Possuir:
-            3.1 Ente escolhe um alvo, que precisa: estar disponível ou despreparado; ter uma vontade atual igual ou menor que a sua.
+            3.1 Ente escolhe um alvo, que não deve estar esgotado e deve ter uma vontade atual igual ou menor que a sua.
             3.2 Em adição, ele precisa gastar uma quantidade de energia igual ao maior valor entre 5 e: ( Vontade de Alvo - Poder de Ente ) * 5.
             3.3 Após esta energia ser gasta, esta ação pode ser negada com 1 ponto de destino: incontestável, para espíritos; contestável, para demônios.
             3.4 Caso a ação seja negada, o ente astral ainda perde sua energia.
@@ -51,16 +51,15 @@ Convocações
       Anjos:
         No combate, as ações de anjos são:
           1. Expulsar:
-            1.1 Afasta 1 demônio ou 1 salamandra anilada.
+            1.1 Remove 1 demônio.
           2. Dissipar:
             2.1 Afasta 1 magia negativa.
           3. Amparar:
-            3.1 Durante, de modo transitivo, 1 turno, alvo não pode ser mirado por entes astrais ou por magias negativas. Ações já em andamento provenientes dessas fontes, como "vampirizar", são interrompidas.
-            3.2 Durante este período, efeitos de magias negativas já vinculadas a ele são desabilitados.
+            3.1 Durante o resto do combate atual, alvo não pode ser mirado por entes astrais ou por magias negativas. Ações já em andamento provenientes dessas fontes, como "vampirizar", são impedidas.
+            3.2 Desusa magias negativas já vinculadas a alvo.
 
-      Em remobilizações, todas as fichas de entes astrais têm acesso às ações:
-        1. Mover: Funciona do mesmo modo que com entes físicos.
-        2. Remover: Remove ente astral do campo.
+      Em remobilizações, todas as fichas de entes astrais têm acesso a:
+        1. Posicionar: Funciona do mesmo modo que com entes físicos.
 
     Modo de Convocação:
       Tulpas:

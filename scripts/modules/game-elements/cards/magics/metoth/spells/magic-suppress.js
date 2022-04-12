@@ -55,7 +55,7 @@ defineProperties: {
     let currentStats = content.stats.current;
 
     /// Alcance
-    currentStats.range = 'R4';
+    currentStats.range = 'R3';
 
     // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
@@ -73,7 +73,7 @@ defineProperties: {
     effects.description =
       'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ter mana lhe atribuído.\n\n' +
       'Impede a ação de alvo e afasta – ou finda, caso gastes 1 ponto de destino contestável – a magia mirada por essa ação.\n\n' +
-      'O custo de mana desta magia é igual à potência prevista da magia mirada por alvo.';
+      'O custo de mana desta magia é igual à metade da potência prevista para a magia sendo canalizada por alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -94,7 +94,7 @@ defineProperties: {
     effects.description =
       'Alvo não deve ter o máximo de marcadores de enfurecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
       'Ao ser [usada/sustentada], alvo ganha 1 marcador de enfurecido.\n\n' +
-      'Se dono estiver projetado, usar esta magia é uma ação livre, com alcance G1.';
+      'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.';
   }
 
   // Ordem inicial das variações desta carta na grade

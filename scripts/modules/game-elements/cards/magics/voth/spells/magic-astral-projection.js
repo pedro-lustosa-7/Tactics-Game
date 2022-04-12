@@ -69,7 +69,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser dono.\n\n' +
-      'Ao ser sustentada, esta magia é desusada, e dono: é repreparado; torna-se projetado até o fim do combate atual.';
+      'Ao ser sustentada, esta magia é desusada, e dono se torna repreparado e projetado.';
   }
 
   // Ordem inicial das variações desta carta na grade

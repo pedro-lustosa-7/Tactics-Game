@@ -72,8 +72,8 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ser polar e de uma senda de dono.\n\n' +
-      'Dono inicia a canalização da magia oposta à de alvo, via seu mana de Metoth e sob um custo igual à potência prevista dessa magia.\n\n' +
-      'Se a canalização da magia oposta à de alvo for concluída, esta magia é então findada.';
+      'Dono inicia a canalização da magia oposta à sendo canalizada por alvo, via seu mana de Metoth e sob um custo de canalização igual à potência prevista para a magia de alvo.\n\n' +
+      'Concluída a canalização de dono, esta magia é findada.';
   }
 
   // Ordem inicial das variações desta carta na grade

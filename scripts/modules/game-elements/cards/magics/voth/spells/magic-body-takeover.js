@@ -86,9 +86,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Dono deve estar projetado; alvo deve ser do baralho adversário. Se a vontade atual deste for a maior, esta magia não surte efeito.\n\n' +
-      'Suspende dono – não ativável – e move alvo – agora controlado por ti – para sua casa. Ele apenas pode ativar cartas do oponente.\n\n' +
-      'O custo de mana desta magia é igual ao dobro do vigor atual de alvo, e seu custo de persistência é igual à vontade base de alvo.';
+      'Alvo deve ser uma criatura adversária; dono deve estar projetado e, até o uso desta magia, não deve ter menos vontade que alvo.\n\n' +
+      'Ao ser usada e em pré-combates, alvo se torna apossado. Em adição, move alvo para a casa de dono, que é suspenso e não pode ser ativado durante o uso desta magia.\n\n' +
+      'O custo de mana mínimo desta magia é igual ao vigor de alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade
