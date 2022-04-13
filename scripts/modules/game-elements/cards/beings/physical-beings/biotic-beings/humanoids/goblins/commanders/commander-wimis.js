@@ -22,6 +22,8 @@ export const CommanderWimis = function ( config = {} ) {
         { paths } = channeling;
 
     // De comandante
+
+    /// Escopos do comando
     command.setScopes( {
       creature: {
         total: { min: 7, max: 10, constraint: {
@@ -62,6 +64,11 @@ export const CommanderWimis = function ( config = {} ) {
       magic: {
         total: { min: 4, max: 22 }
       }
+    } );
+
+    /// Moedas disponíveis
+    Object.assign( command.availableCoins, {
+      mainDeck: 2500, sideDeck: 840
     } );
 
     // De lutador
@@ -143,7 +150,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Criaturas de nível 1 tuas a serem afastadas pelo oponente são, ao invés disso, suspensas, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.';
+      'Humanoides de nível 1 teus a serem afastados pelo oponente são, ao invés disso, suspensos, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.';
   }
 
   // Ordem inicial das variações desta carta na grade

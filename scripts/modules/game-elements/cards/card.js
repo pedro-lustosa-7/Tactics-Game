@@ -9,12 +9,16 @@ export const Card = function ( config = {} ) {
   var deck = config.deck,
       { content, content: { typeset }, content: { stats } } = this;
 
+  // Até que quantidade de moedas de uma carta seja definida, torna-a 100
+  if( !stats.command && !this.isToken ) this.coins.current ||= 100;
+
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( !deck || deck instanceof m.Deck );
     m.oAssert( this.name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( this.isToken || this.gridOrder );
     m.oAssert( !this.isToken || this.caller );
+    m.oAssert( ( ( stats.command || this.isToken ) && !this.coins.current ) || ( this.coins.current >= 5 && this.coins.current <= 200 ) );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( ( typeset.availability >= 1 && typeset.availability <= 4 ) || ( this.isToken && !typeset.availability ) );
     m.oAssert( content.effects.actions.every(
@@ -394,7 +398,7 @@ defineProperties: {
     coins.base = 0;
 
     /// Atual
-    coins.current = 100;
+    coins.current = 0;
   }
 }
 

@@ -42,11 +42,6 @@ defineProperties: {
   // Quantidade máxima de cartas permitidas
   MainDeck.maxCards = 30;
 
-  // Classificação monetária
-  MainDeck.coinRating = {
-    low: 2250, medium: 3000, high: 3750
-  };
-
   // Iniciação de propriedades
   MainDeck.init = function ( deck ) {
     // Chama 'init' ascendente
@@ -113,12 +108,6 @@ defineProperties: {
       // Do contrário, remove carta da lista de cartas em uso, caso ela esteja lá
       else if( this.cards.inUse.includes( useTarget ) ) this.cards.inUse.splice( this.cards.inUse.indexOf( useTarget ), 1 );
     }
-
-    // Atribuição de propriedades de 'coins'
-    let coins = deck.coins;
-
-    /// Quantidade original de moedas
-    coins.base = MainDeck.coinRating.medium;
 
     // Atribuição de propriedades de 'cards'
     let cards = deck.cards;

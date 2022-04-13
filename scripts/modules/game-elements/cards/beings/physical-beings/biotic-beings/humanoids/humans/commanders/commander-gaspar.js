@@ -18,6 +18,8 @@ export const CommanderGaspar = function ( config = {} ) {
         fighting = this.content.stats.combativeness.fighting;
 
     // De comandante
+
+    /// Escopos do comando
     command.setScopes( {
       creature: {
         total: { min: 8, max: 10, constraint: {
@@ -64,6 +66,11 @@ export const CommanderGaspar = function ( config = {} ) {
       magic: {
         total: { min: 4, max: 17 }
       }
+    } );
+
+    /// Moedas disponíveis
+    Object.assign( command.availableCoins, {
+      mainDeck: 3000, sideDeck: 1000
     } );
 
     // De lutador

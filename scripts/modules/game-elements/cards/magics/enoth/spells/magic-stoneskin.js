@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Sendo menores, alvo muda as resistências naturais para: 4 contra concussão; 5 contra corte; 8 contra perfuração; 3 contra fogo.\n\n' +
-      'Em adição, alvo ganha 2 de penalidade em manobras próximas, e é afastado ao, em um ataque, sofrer um dano físico maior que metade de sua vida base.\n\n' +
+      'Em adição, alvo ganha 2 pontos de penalidade em manobras próximas, e é afastado ao, em um ataque, sofrer um dano físico maior que metade de sua vida base.\n\n' +
       'Esta magia disputa com "Pele Cascosa" e "Pele Ferrosa".';
   }
 

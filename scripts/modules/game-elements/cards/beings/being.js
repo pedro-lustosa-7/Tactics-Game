@@ -51,11 +51,15 @@ export const Being = function ( config = {} ) {
     for( let origin of [ 'base', 'current' ] ) Object.oAssignByCopy( effectivity.resistances.natural[origin], effectivity.resistances.current );
   }
 
-  /// Para comandantes, ordem da carta em grades
+  // Para comandantes, ajusta ordem da carta em grades
   if( stats.command ) this.gridOrder = this.constructor.gridOrder;
 
   // Superconstrutor
   m.Card.call( this, config );
+
+  // Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
+  if( stats.command )
+    for( let eventType of [ 'add', 'remove' ] ) m.events.deckChangeEnd[ eventType ].add( this, ( eventData ) => eventData.deck.setMaxCoins() );
 }
 
 /// Propriedades do construtor

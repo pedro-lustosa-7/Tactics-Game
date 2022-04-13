@@ -79,6 +79,10 @@ export const command = function () {
       // Retorna escopos
       return scopes;
     } )(),
+    // Moedas disponíveis para o conjunto de baralhos do comandante alvo
+    availableCoins: {
+      mainDeck: 0, sideDeck: 0
+    },
     // Atribui valores aos escopos de comando
     setScopes: function ( scopes ) {
       // Validação

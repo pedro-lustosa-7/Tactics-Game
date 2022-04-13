@@ -22,6 +22,8 @@ export const CommanderIxohch = function ( config = {} ) {
         { paths } = channeling;
 
     // De comandante
+
+    /// Escopos do comando
     command.setScopes( {
       creature: {
         total: { min: 9, max: 11, constraint: {
@@ -59,6 +61,11 @@ export const CommanderIxohch = function ( config = {} ) {
       magic: {
         total: { min: 12, max: 20 }
       }
+    } );
+
+    /// Moedas disponíveis
+    Object.assign( command.availableCoins, {
+      mainDeck: 3000, sideDeck: 1000
     } );
 
     // De lutador
@@ -140,7 +147,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Para cada humanoide do oponente que removeres, ganhas 1 ponto de destino: intransitivo, se esse humanoide for um orque, goblin ou ogro; transitivo, do contrário.\n\n' +
-      'Magias de Faoth do oponente têm seus efeitos desabilitados enquanto sua potência atual for menor ou igual ao dobro de teus pontos de destino.';
+      'Magias de Faoth do oponente têm seus efeitos desabilitados enquanto sua potência atual for [menor que/igual ao] dobro de teus pontos de destino.';
   }
 
   // Ordem inicial das variações desta carta na grade

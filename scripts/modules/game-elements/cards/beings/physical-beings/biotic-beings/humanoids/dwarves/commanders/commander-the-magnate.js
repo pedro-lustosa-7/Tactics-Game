@@ -20,6 +20,8 @@ export const CommanderTheMagnate = function ( config = {} ) {
     let command = this.content.stats.command;
 
     // De comandante
+
+    /// Escopos do comando
     command.setScopes( {
       creature: {
         total: { min: 5, max: 10 },
@@ -54,6 +56,11 @@ export const CommanderTheMagnate = function ( config = {} ) {
       magic: {
         total: { max: 18 }
       }
+    } );
+
+    /// Moedas disponíveis
+    Object.assign( command.availableCoins, {
+      mainDeck: 4500, sideDeck: 0
     } );
   }
 };
@@ -109,33 +116,10 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Ações
-    effects.actions.push( {
-      // Efeitos a serem ativados quando carta for adicionada a um baralho
-      execute: ( card ) => m.events.deckChangeEnd.add.add( card, function ( eventData ) {
-        // Acrescenta moedas ao valor máximo de seu baralho principal
-        eventData.deck.coins.max += 1500;
-
-        // Nulifica moedas máximas do baralho coadjuvante, se aplicável
-        if( eventData.deck.sideDeck ) eventData.deck.sideDeck.coins.max = 0;
-      } ),
-      executeOn: 'creation'
-    }, {
-      // Efeitos a serem ativados quando carta for removida de um baralho
-      execute: ( card ) => m.events.deckChangeEnd.remove.add( card, function ( eventData ) {
-        // Reduz moedas do valor máximo do baralho principal em que estava
-        eventData.deck.coins.max -= 1500;
-
-        // Restaura moedas máximas do baralho coadjuvante para seu valor base
-        if( eventData.deck.sideDeck ) eventData.deck.sideDeck.coins.max = eventData.deck.sideDeck.coins.base;
-      } ),
-      executeOn: 'creation'
-    } );
-
     /// Descrição
     effects.description =
-      'Ganhas 1.500 moedas adicionais para a montagem do baralho principal, mas não podes usar um baralho coadjuvante.\n\n' +
-      'Ao início de arranjos: este comandante é colocado em tua reserva, irreversivelmente alheado; defines, então, um ente teu como o novo comandante de teu baralho na partida atual.';
+      'Não podes usar um baralho coadjuvante.\n\n' +
+      'Ao início de arranjos: este comandante é colocado em tua reserva, irreversivelmente alheado; defines, então, um ente teu como o novo comandante de teu baralho na rodada atual.';
   }
 
   // Ordem inicial das variações desta carta na grade

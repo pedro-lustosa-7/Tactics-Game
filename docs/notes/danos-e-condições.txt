@@ -115,15 +115,15 @@ Tipos de Condições:
   Enfurecido ( Até 5 marcadores ):
     Esta condição apenas afeta entes bióticos. Seu alvo:
 
-    1. Ganha 1 de bônus em ataques próximos a cada marcador.
+    1. Ganha 1 ponto de bônus em ataques próximos a cada marcador.
     2. A cada marcador, aumenta em 1 o custo de fluxo para canalização de suas magias.
     3. A partir de com 3 marcadores, não pode acionar "sustentar" e "convocar".
 
   Enfermo ( Até 10 marcadores ):
     Esta condição apenas afeta entes bióticos. Seu alvo:
 
-    1. Ganha 1 de penalidade em manobras próximas a cada marcador.
-    2. Ganha 1 de penalidade em ataques distantes a cada 2 marcadores.
+    1. Ganha 1 ponto de penalidade em manobras próximas a cada marcador.
+    2. Ganha 1 ponto de penalidade em ataques distantes a cada 2 marcadores.
     3. A cada 2 marcadores, aumenta em 1 o custo de fluxo para canalização de suas magias.
     4. No pós-combate:
       4.1 Se quantidade de marcadores for maior que seu vigor, é afastado.

@@ -21,6 +21,8 @@ export const CommanderFinnael = function ( config = {} ) {
         fighting = this.content.stats.combativeness.fighting;
 
     // De comandante
+
+    /// Escopos do comando
     command.setScopes( {
       creature: {
         total: { min: 7, max: 9 },
@@ -52,6 +54,11 @@ export const CommanderFinnael = function ( config = {} ) {
       magic: {
         total: { min: 10, max: 12 }
       }
+    } );
+
+    /// Moedas disponíveis
+    Object.assign( command.availableCoins, {
+      mainDeck: 3250, sideDeck: 1080
     } );
 
     // De lutador

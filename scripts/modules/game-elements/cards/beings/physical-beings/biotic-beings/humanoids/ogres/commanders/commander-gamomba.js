@@ -21,6 +21,8 @@ export const CommanderGamomba = function ( config = {} ) {
         fighting = this.content.stats.combativeness.fighting;
 
     // De comandante
+
+    /// Escopos do comando
     command.setScopes( {
       creature: {
         total: { min: 6, max: 9 },
@@ -50,6 +52,11 @@ export const CommanderGamomba = function ( config = {} ) {
       magic: {
         total: { max: 20 }
       }
+    } );
+
+    /// Moedas disponíveis
+    Object.assign( command.availableCoins, {
+      mainDeck: 3500, sideDeck: 1160
     } );
 
     // De lutador

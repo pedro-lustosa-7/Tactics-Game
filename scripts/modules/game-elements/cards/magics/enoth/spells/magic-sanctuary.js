@@ -80,7 +80,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, entes bióticos em tua grade restauram 25 pontos de vida.';
+      'Em pré-combates, entes bióticos em tua grade restauram sua vida para o valor base.';
   }
 
   // Ordem inicial das variações desta carta na grade

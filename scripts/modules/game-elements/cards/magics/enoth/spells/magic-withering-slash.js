@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser capaz de atacar com "cortar".\n\n' +
-      'No combate atual, caso o próximo ataque "cortar" de alvo inflija dano, o ente mirado é afastado ou, se já seria removido, findado.\n\n' +
+      'No combate atual, caso o próximo ataque "cortar" de alvo inflija dano, o ente mirado é afastado ou, se esse ataque já o removeria, findado.\n\n' +
       'O oponente pode gastar 1 ponto de destino incontestável para que, ao invés disso, esse ataque seja automaticamente um crítico.';
   }
 

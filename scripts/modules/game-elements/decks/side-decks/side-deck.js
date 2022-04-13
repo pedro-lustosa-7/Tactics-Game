@@ -37,11 +37,6 @@ defineProperties: {
   // Quantidade máxima de cartas permitidas
   SideDeck.maxCards = 10;
 
-  // Classificação monetária
-  SideDeck.coinRating = {
-    low: 800, medium: 1000, high: 1200
-  };
-
   // Iniciação de propriedades
   SideDeck.init = function ( deck ) {
     // Chama 'init' ascendente
@@ -57,12 +52,6 @@ defineProperties: {
 
     /// Baralho principal vinculado a este baralho
     deck.mainDeck = null;
-
-    // Atribuição de propriedades de 'coins'
-    let coins = deck.coins;
-
-    /// Quantidade original de moedas
-    coins.base = SideDeck.coinRating.medium;
   }
 }
 

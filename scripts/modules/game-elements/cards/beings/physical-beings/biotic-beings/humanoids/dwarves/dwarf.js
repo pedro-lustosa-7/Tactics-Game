@@ -83,7 +83,7 @@ defineProperties: {
         // Título
         title: 'Produção Engenhosa',
         // Descrição
-        description: 'Ao montar baralhos, o valor de equipamentos é reduzido em 10 moedas por anão no baralho alvo, até uma redução máxima de 60 moedas ou um custo mínimo de 5 moedas.'
+        description: 'Ao montar baralhos, o preço de equipamentos é reduzido em 10 moedas por anão no baralho alvo, até uma redução máxima de 60 moedas ou um preço mínimo de 5 moedas.'
       },
       // Essência Antimágica
       antimagicEssence: {

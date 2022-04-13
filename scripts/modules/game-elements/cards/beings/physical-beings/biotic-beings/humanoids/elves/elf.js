@@ -84,7 +84,7 @@ defineProperties: {
         // Título
         title: 'Maestria Arcana',
         // Descrição
-        description: 'Ao montar baralhos, o valor de magias é reduzido em 5 moedas por nível de sua senda detido por elfos no baralho alvo, até uma redução máxima de 60 moedas por senda ou um custo mínimo de 5 moedas.'
+        description: 'Ao montar baralhos, o preço de magias é reduzido em 5 moedas por nível de sua senda detido por elfos no baralho alvo, até uma redução máxima de 60 moedas por senda ou um preço mínimo de 5 moedas.'
       },
       // Empunhadura Exímia
       dexterousWielding: {

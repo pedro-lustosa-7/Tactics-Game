@@ -84,7 +84,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Afasta alvo.\n\n' +
-      'O custo de mana desta magia é igual ao dobro do vigor atual de alvo.';
+      'O custo de mana desta magia é igual ao dobro do vigor de alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

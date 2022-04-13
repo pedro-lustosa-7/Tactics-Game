@@ -83,8 +83,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pós-combates, alvo restaura um percentual de sua vida base, igual a 15% mais seus pontos de vigor base vezes, então, a potência atual desta magia.\n\n' +
-      'Caso o percentual de vida restaurada ultrapasse 100%, ele é ajustado para esse valor.';
+      'Em pós-combates, alvo restaura um percentual de sua vida base, igual a 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
+      'O percentual de vida a ser restaurada é ajustado 90% caso ultrapasse esse valor.';
   }
 
   // Ordem inicial das variações desta carta na grade

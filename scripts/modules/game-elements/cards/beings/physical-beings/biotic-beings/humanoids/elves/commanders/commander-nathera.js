@@ -22,6 +22,8 @@ export const CommanderNathera = function ( config = {} ) {
         { paths } = channeling;
 
     // De comandante
+
+    /// Escopos do comando
     command.setScopes( {
       creature: {
         total: { min: 5, max: 8 },
@@ -43,6 +45,11 @@ export const CommanderNathera = function ( config = {} ) {
       magic: {
         total: { min: 6, max: 24 }
       }
+    } );
+
+    /// Moedas disponíveis
+    Object.assign( command.availableCoins, {
+      mainDeck: 2500, sideDeck: 840
     } );
 
     // De canalizador

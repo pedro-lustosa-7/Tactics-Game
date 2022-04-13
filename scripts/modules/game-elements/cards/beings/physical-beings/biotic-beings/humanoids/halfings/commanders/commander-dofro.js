@@ -21,6 +21,8 @@ export const CommanderDofro = function ( config = {} ) {
         fighting = this.content.stats.combativeness.fighting;
 
     // De comandante
+
+    /// Escopos do comando
     command.setScopes( {
       creature: {
         total: { min: 8, max: 8, constraint: {
@@ -66,6 +68,11 @@ export const CommanderDofro = function ( config = {} ) {
       magic: {
         total: { max: 16 }
       }
+    } );
+
+    /// Moedas disponíveis
+    Object.assign( command.availableCoins, {
+      mainDeck: 2750, sideDeck: 920
     } );
 
     // De lutador
@@ -140,8 +147,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ao fim de arranjos, deves permutar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de valor igual ou menor que o da relíquia. ' +
-      'Caso, então, o tamanho dessa relíquia não seja igual ao de nenhum ente de seu novo baralho, ele é alterado para o de seu comandante.\n\n' +
+      'Ao fim de arranjos, deves permutar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de preço igual ou menor que o da relíquia. ' +
+      'Caso o tamanho da relíquia permutada não seja igual ao de nenhum ente de seu novo baralho, ele muda para o de seu comandante.\n\n' +
       'Em batalhas, derrotas o oponente caso a relíquia permutada não esteja ativa.';
   }
 

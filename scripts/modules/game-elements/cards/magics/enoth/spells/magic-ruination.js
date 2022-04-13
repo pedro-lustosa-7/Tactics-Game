@@ -76,7 +76,7 @@ defineProperties: {
     currentManaCostToChannel.min = 1;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 5;
+    currentManaCostToChannel.max = 6;
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;

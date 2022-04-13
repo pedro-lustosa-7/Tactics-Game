@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Em combates, é comum que alguns enothes ladeiem escravos e prisioneiros de guerra, a fim de os usarem como recipientes para ferimentos dos combatentes na vanguarda.';
+    content.epigraph = 'Em combates, é comum que alguns enothes ladeiem escravos e prisioneiros de guerra, para os quais transferem os ferimentos de combatentes na vanguarda. Ao menos quando tudo dá certo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -77,9 +77,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Dono escolhe 2 alvos distintos.\n\n' +
+      'Dono escolhe 2 alvos distintos, inclusivamente.\n\n' +
       'O primeiro alvo transfere seus marcadores de ensanguentado e o dano físico que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
-      'Podes gastar 1 ponto de destino contestável para que o dano transferido seja dobrado.';
+      'Ao ser usada, caso dono não seja o segundo alvo, o oponente pode gastar 1 ponto de destino contestável para que ele o seja.';
   }
 
   // Ordem inicial das variações desta carta na grade

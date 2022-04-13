@@ -16,6 +16,8 @@ export const CommanderDummyCommander = function ( config = {} ) {
     let command = this.content.stats.command;
 
     // De comandante
+
+    /// Escopos do comando
     command.setScopes( {
       creature: {
         total: { max: Infinity },
@@ -53,6 +55,11 @@ export const CommanderDummyCommander = function ( config = {} ) {
       magic: {
         total: { max: Infinity }
       }
+    } );
+
+    /// Moedas disponíveis
+    Object.assign( command.availableCoins, {
+      mainDeck: 3000, sideDeck: 1000
     } );
   }
 };

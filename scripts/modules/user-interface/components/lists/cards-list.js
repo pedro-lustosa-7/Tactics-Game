@@ -369,7 +369,7 @@ defineProperties: {
       }
     }
 
-    // Define texto sobre o valor da carta da entrada passada
+    // Define texto sobre moedas da carta da entrada passada
     entries.setCoinsText = function ( entry ) {
       // Identificadores
       var { card, coins: coinsContainer } = entry,
@@ -378,11 +378,11 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( entries.includes( entry ) );
 
-      // Definição do texto sobre o valor da carta da entrada alvo
-      coinsText.text = card.coins.current.toString();
+      // Definição do texto sobre moedas da carta da entrada alvo, em função de se ela é ou não um comandante
+      coinsText.text = ( !card.content.stats.command ? card.coins.current : card.content.stats.command.availableCoins.mainDeck ).toString();
 
-      // Atualização do texto suspenso sobre o valor da carta da entrada alvo
-      coinsText.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
+      // Atualização do texto suspenso sobre o preço da carta da entrada alvo, se ela não for um comandante
+      if( !card.content.stats.command ) coinsText.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
 
       // Posicionamentos
 

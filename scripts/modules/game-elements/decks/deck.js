@@ -6,10 +6,7 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Deck = function ( config = {} ) {
   // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( config.name );
-    m.oAssert( !config.coinRating || config.coinRating in this.constructor.coinRating );
-  }
+  if( m.app.isInDevelopment ) m.oAssert( config.name );
 
   // Superconstrutor
   PIXI.utils.EventEmitter.call( this );
@@ -19,16 +16,10 @@ export const Deck = function ( config = {} ) {
   /// Nome
   this.name = config.name.endsWith( '-' + this.type ) ? config.name : config.name + '-' + this.type;
 
-  /// Quantidade original de moedas
-  if( config.coinRating ) this.coins.base = this.constructor.coinRating[ config.coinRating ];
-
-  /// Quantidade máxima de moedas
-  this.coins.max = this.coins.base;
-
   // Eventos
 
   /// Para ajustar moedas do baralho e de suas cartas
-  m.events.deckChangeEnd.any.add( this, ( eventData ) => this.adjustDeckCoins( eventData ) );
+  m.events.deckChangeEnd.any.add( this, ( eventData ) => this.adjustCoins( eventData ) );
 }
 
 /// Propriedades do construtor
@@ -359,7 +350,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( !sideDeck || ( sideDeck instanceof m.SideDeck && mainDeck.owner == sideDeck.owner ) );
-        m.oAssert( commander && !sideDeck?.commander );
+        m.oAssert( commander && !sideDeck?.cards.commander );
         m.oAssert( !creatures.some( creature => creature.content.stats.command ) );
       }
 
@@ -619,8 +610,22 @@ defineProperties: {
       }
     }
 
-    /// Ajusta moedas do baralho e de suas cartas
-    deck.adjustDeckCoins = function ( eventData = {} ) {
+    /// Define quantidade máxima de moedas
+    deck.setMaxCoins = function () {
+      // Identificadores
+      var mainDeck = this.type == 'main-deck' ? this : this.mainDeck;
+
+      // Definição da quantidade máxima de moedas
+
+      /// Do baralho principal
+      mainDeck.coins.max = mainDeck.cards.commander?.content.stats.command.availableCoins.mainDeck ?? 0;
+
+      /// Do baralho coadjuvante
+      if( mainDeck.sideDeck ) mainDeck.sideDeck.coins.max = mainDeck.cards.commander?.content.stats.command.availableCoins.sideDeck ?? 0;
+    }
+
+    /// Ajusta moedas gastas do baralho e valor atual de moedas de suas cartas
+    deck.adjustCoins = function ( eventData = {} ) {
       // Identificadores
       var deckHasDwarf = this.cards.beings.some( card => card.content.typeset.race == 'dwarf' ),
           deckHasElfChanneler = this.cards.beings.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ),
@@ -654,9 +659,6 @@ defineProperties: {
 
     // Atribuição de propriedades de 'coins'
     let coins = deck.coins;
-
-    /// Quantidade original de moedas
-    coins.base = 0;
 
     /// Quantidade máxima de moedas
     coins.max = 0;

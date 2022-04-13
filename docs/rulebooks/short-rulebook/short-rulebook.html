@@ -591,7 +591,15 @@
                 jogadas. Lá, seu controlador pode tanto desenvolver as jogadas desse palco de jogadas como as jogadas ainda abertas de outros palcos de jogadas
                 seus do palco do fluxo em que se estiver.
               </p>
-              <hr>
+            </div>
+          </section>
+          <section id="combat-moves">
+            <header class="content-header">
+              <h5 class="title">
+                Jogadas de combates
+              </h5>
+            </header>
+            <div class="content-body">
               <p class="text-block">
                 Ao início de cada combate, por padrão é gerada para cada carta no campo 1 jogada, que é colocada na paridade de seu jogador no segmento que for
                 igual ao <b>segmento de preparo</b> de sua carta, que varia segundo uma estatística dessa carta chamada de iniciativa, descrita na seção
@@ -606,12 +614,12 @@
                 Após uma carta concluir sua jogada, ela deixa de estar preparada e se torna <b>esgotada</b> até o fim do período do combate em que se estiver.
                 Todavia, enquanto uma carta estiver esgotada, ela pode ser <b>repreparada</b> por alguns efeitos de outras cartas; nesses casos, é gerada uma
                 nova jogada para essa carta, que é colocada na mesma paridade em que ela foi repreparada. Com isso, enquanto essa nova jogada estiver aberta,
-                sua carta volta a estar preparada, sendo esgotada novamente após a concluir.
+                sua carta volta a estar preparada, tornando-se esgotada novamente após a concluir.
               </p>
               <p class="text-block">
-                Por fim, caso uma carta não desenvolva alguma jogada sua durante um combate, se seu segmento de preparo não estiver no bloco 3, no período do
-                combate seguinte essa carta é qualificada como <b>adiantada</b>. Em tal estado, sua jogada lá é colocada na paridade do segmento situado 1 bloco
-                acima de seu segmento de preparo. Como exemplo, se o segmento de preparo de uma carta for o segmento 5 do bloco 2, nos combates em que ela
+                Por fim, caso uma carta não desenvolva 1 ou mais jogadas suas durante um combate, se seu segmento de preparo não estiver no bloco 3, no período
+                do combate seguinte essa carta é qualificada como <b>adiantada</b>. Em tal estado, sua jogada lá é colocada na paridade do segmento situado 1
+                bloco acima de seu segmento de preparo. Como exemplo, se o segmento de preparo de uma carta for o segmento 5 do bloco 2, nos combates em que ela
                 estiver adiantada sua jogada é colocada no segmento 5 do bloco 3. Cartas cujo segmento de preparo esteja no bloco 3 nunca se tornam adiantadas.
               </p>
             </div>
@@ -1153,8 +1161,8 @@
               </p>
               <p class="text-block">
                 Alguns equipamentos se vinculam a cartas enquanto sendo apenas parte de seu conteúdo, de modo a não poderem ser dissociados dela. Esses
-                equipamentos, qualificados como <b>embutidos</b>, contribuem para o limite de vinculados de sua carta, mas apenas podem ser desvinculados
-                desta através de alguns efeitos, e, após isso, por padrão eles são alheados.
+                equipamentos, qualificados como <b>embutidos</b>, contribuem para o limite de vinculados de sua carta, mas apenas podem ser desvinculados desta
+                através de alguns efeitos, e, após isso, eles são alheados.
               </p>
               <p class="text-block">
                 Quando uma carta muda de atividade:
@@ -2141,38 +2149,39 @@
             <div class="content-body">
               <p class="text-block">
                 O <b>tamanho</b> é um tipo existente para quase todos os entes físicos e equipamentos. Discriminado em <b>pequeno</b>, <b>médio</b> e
-                <b>grande</b>, ele, sobretudo, limita os equipamentos ativáveis por um humanoide para apenas os sem tamanho ou os com um tamanho igual ao seu.
+                <b>grande</b>, ele, sobretudo, limita os equipamentos ativáveis por um humanoide para apenas os com um tamanho igual ao seu, ou os sem tamanho.
                 Como exemplo, um humanoide cujo tamanho seja pequeno apenas pode ativar equipamentos sem tamanho ou cujo tamanho também seja pequeno.
               </p>
               <p class="text-block">
                 O tamanho de entes físicos é definido por sua raça, em que: enxames e salamandras não têm tamanho; halfings, gnomos, goblines e lobos são
-                pequenos; humanos, orques, elfos, anões e ursos são médios; ogros e golens são grandes; o tamanho de mortos-vivos varia, mas, em termos de
-                mecânicas, é irrelevante.
+                pequenos; humanos, orques, elfos, anões, ursos e mortos-vivos são médios; ogros e golens são grandes.
               </p>
               <p class="text-block">
                 Quanto a equipamentos, apenas alguns apetrechos não têm tamanho; nesses casos, seu tamanho é apontado como <b>nulo</b>. Por padrão, os demais
-                equipamentos têm uma versão de sua carta para cada tipo de tamanho. Armas cuja atuação seja espada, arco ou besta não têm, porém, uma versão da
-                carta no tamanho grande.
+                equipamentos têm uma versão de sua carta para cada tipo de tamanho. Contudo, armas cuja atuação seja espada, arco ou besta não têm uma versão
+                sua no tamanho grande.
               </p>
               <p class="text-block">
                 Além de restringir a ativação de equipamentos, o tamanho também contribui para:
               </p>
               <ul id="size-extra-effects-list">
                 <li class="text-block">
-                  No caso de entes físicos, sua vida, além do dano e do alcance de seus ataques naturais.
+                  A vida de entes bióticos, em que, desrelevando a influência de dados como a raça e a experiência, a vida base de um ente pequeno corresponde
+                  à metade da de um ente médio e à terça parte da de um ente grande. Desse modo, para, como exemplo, um ente grande com 54 pontos de vida base,
+                  essa vida no tamanho pequeno teria 18 pontos, e no tamanho médio, 36 pontos.
+                </li>
+                <li class="text-block">
+                  O alcance de ataques naturais e de armas. Nesses casos, o valor dessa estatística é igual a seu valor em um tamanho pequeno somado a 1 por
+                  aumento de tamanho. Como exemplo, uma arma pequena que tenha um ataque de alcance M2 ajusta esse alcance para M3 em sua versão média e para M4
+                  em sua versão grande.
+                </li>
+                <li class="text-block">
+                  O dano e a penetração de ataques naturais e de armas, assim como as resistências de trajes. Nesses casos, os valores dessas estatísticas são
+                  iguais a seus valores em um tamanho pequeno vezes: 2 para tamanhos médios; 3 para tamanhos grandes. Como exemplo, uma arma pequena que tenha
+                  um ataque de penetração 2 ajusta essa penetração para 4 em sua versão média e para 6 em sua versão grande.
                 </li>
                 <li class="text-block">
                   A eficácia de alguns efeitos de equipamentos; nesses casos, em geral quanto maior um equipamento, melhor seu efeito é.
-                </li>
-                <li class="text-block">
-                  O dano e a penetração de ataques de armas, assim como as resistências de trajes. Nesses casos, os valores dessas estatísticas são iguais a
-                  seus valores em equipamentos pequenos vezes: 2 para equipamentos médios; 3 para equipamentos grandes. Como exemplo, uma arma pequena que
-                  tenha um ataque de penetração 2 ajusta essa penetração para 4 em sua versão média e para 6 em sua versão grande.
-                </li>
-                <li class="text-block">
-                  O alcance de ataques de armas. Nesses casos, o valor dessa estatística é igual a seu valor em equipamentos pequenos somado a: 1 para
-                  equipamentos médios; 2 para equipamentos grandes. Como exemplo, uma arma pequena que tenha um ataque de alcance M2 ajusta esse alcance para
-                  M3 em sua versão média e para M4 em sua versão grande.
                 </li>
               </ul>
             </div>
@@ -2311,74 +2320,104 @@
         mais rápido de iniciar uma partida – e torne opcional a montagem de baralhos –, todas as cartas de <cite class="game-name">Tactics</cite> estão
         disponíveis para todos os jogadores, e o processo de montar baralhos é a melhor forma de as conhecer.
       </p>
-      <hr>
-      <p class="text-block">
-        Na montagem de um conjunto de baralhos, o primeiro passo é a escolha de seu comandante. Só é possível escolher 1 comandante por conjunto de baralhos, a
-        integrar obrigatoriamente seu baralho principal.
-      </p>
-      <p class="text-block">
-        Após a escolha do comandante, as demais cartas do conjunto de baralhos são escolhidas. Contudo, de todas as disponíveis no jogo, apenas podem integrar
-        um conjunto de baralhos as que forem abarcadas pelo <b>comando</b> do comandante escolhido. Por sua vez, o comando é um conteúdo especial, que,
-        existente apenas em cartas de comandantes, representa o que um comandante tem meios de integrar a seu exército. O comando por padrão é formado por:
-      </p>
-      <ol id="command-structure-list">
-        <li class="text-block">
-          Uma seção de <b>tipo primitivo</b>, em que cada componente equivale a um tipo primitivo de cartas.
-        </li>
-        <li class="text-block">
-          Uma seção de <b>raça</b>, em que cada componente equivale a uma raça de humanoides.
-        </li>
-        <li class="text-block">
-          Uma seção de <b>tipo de atuação</b>, em que cada componente equivale a um tipo de atuação de humanoides.
-        </li>
-        <li class="text-block">
-          Uma seção de <b>nível de experiência</b>, em que cada componente equivale a um nível de experiência de humanoides.
-        </li>
-        <li class="text-block">
-          Uma seção de <b>categoria</b>, em que cada componente equivale a uma categoria de equipamentos.
-        </li>
-      </ol>
-      <p class="text-block">
-        Cada componente de uma seção exibe a quantidade mínima e máxima das cartas lhe atinentes que podem integrar o baralho principal de seu comandante, não o
-        incluindo. Como exemplo, se, na seção de atuações, o componente de combatentes próximos indica uma quantidade mínima de 2 e uma quantidade máxima de 6,
-        isso significa que um dos requisitos de um conjunto de baralhos com seu comandante é que no baralho principal haja entre 2 e 6 criaturas cujo tipo de
-        atuação seja o combate próximo.
-      </p>
-      <p class="text-block">
-        A falta de um componente relacionado a uma seção indica que nenhuma carta atinente a ele pode integrar o baralho principal de seu comandante – isso é,
-        equivale a um mínimo e a um máximo de 0 cartas de seu tipo.
-      </p>
-      <p class="text-block">
-        Adicionalmente, alguns comandos também têm 1 ou mais <b>restrições especiais</b>, que abarcam qualquer restrição que não pode ser expressa pelas
-        restrições quantitativas de um componente do comando. Caso um comando tenha restrições especiais, elas são descritas em seu componente de criaturas.
-      </p>
-      <p class="text-block">
-        Embora as restrições de um comando não se apliquem a baralhos coadjuvantes, em partidas uma permuta de cartas entre ele e seu baralho principal apenas é
-        válida se após essa permuta o baralho principal continuaria a atender todos os requisitos do comando de seu comandante.
-      </p>
-      <hr>
-      <p class="text-block">
-        Além do comando, <b>moedas</b> são outro elemento presente em montagens de baralhos, com o propósito de balancear cartas e baralhos.
-      </p>
-      <p class="text-block">
-        Cada carta é <b>apreçada</b> a um valor em moedas, que representa sua utilidade estimada em partidas em relação a outras cartas. Com isso, em tese,
-        quanto maior o preço de uma carta, mais ela é estimada pelo jogo como útil em partidas. Todo baralho tem uma quantidade inicial de moedas disponíveis,
-        que, por padrão, é de 3000 em baralhos principais e 1000 em baralhos coadjuvantes. Quando uma carta é adicionada a um baralho, suas moedas são
-        subtraídas da quantidade de moedas ainda disponíveis para esse baralho, de modo que um baralho seja válido apenas enquanto sua quantidade de moedas
-        disponíveis não for reduzida para um valor abaixo de 0.
-      </p>
-      <p class="text-block">
-        A soma do preço de todas as cartas de um baralho é igual ao preço desse baralho, que, pois, no máximo pode ser igual a sua quantidade inicial de moedas
-        disponíveis. Partidas de <cite class="game-name">Tactics</cite> ocorrem preferencialmente entre baralhos principais com preços próximos.
-      </p>
-      <hr>
-      <p class="text-block">
-        Por fim, para que um conjunto de baralhos seja válido, também é preciso que a quantidade de cartas em seus baralhos esteja dentro de seus limites mínimo
-        e máximo, e que a disponibilidade de suas cartas tenha sido respeitada.
-      </p>
-      <p class="text-block">
-        Após um conjunto de baralhos ser indicado como válido, é possível o salvar e, então, escolhê-lo para ser usado em novas partidas.
-      </p>
+      <section id="commanders-command">
+        <header class="content-header">
+          <h4 class="title">
+            Comando de Comandantes
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Na montagem de um conjunto de baralhos, o primeiro passo é a escolha de seu comandante. Só é possível escolher 1 comandante por conjunto de
+            baralhos, a integrar obrigatoriamente seu baralho principal.
+          </p>
+          <p class="text-block">
+            Após a escolha do comandante, as demais cartas do conjunto de baralhos são escolhidas. Contudo, de todas as disponíveis no jogo, apenas podem
+            integrar um conjunto de baralhos as que forem abarcadas pelo <b>comando</b> do comandante escolhido. Por sua vez, o comando é um conteúdo especial,
+            que, existente apenas em cartas de comandantes, representa o que um comandante tem meios de integrar a seu exército.
+          </p>
+          <p class="text-block">
+            O comando por padrão é, nesta ordem, formado por:
+          </p>
+          <ol id="command-structure-list">
+            <li class="text-block">
+              Uma seção de <b>tipo primitivo</b>, em que cada componente equivale a um tipo primitivo de cartas.
+            </li>
+            <li class="text-block">
+              Uma seção de <b>raça</b>, em que cada componente equivale a uma raça de humanoides.
+            </li>
+            <li class="text-block">
+              Uma seção de <b>tipo de atuação</b>, em que cada componente equivale a um tipo de atuação de humanoides.
+            </li>
+            <li class="text-block">
+              Uma seção de <b>nível de experiência</b>, em que cada componente equivale a um nível de experiência de humanoides.
+            </li>
+            <li class="text-block">
+              Uma seção de <b>categoria</b>, em que cada componente equivale a uma categoria de equipamentos.
+            </li>
+          </ol>
+          <p class="text-block">
+            Cada componente de uma seção exibe a quantidade mínima e máxima das cartas lhe atinentes que podem integrar o baralho principal de seu comandante,
+            não o incluindo. Como exemplo, se, na seção de atuações, o componente de combatentes próximos indica uma quantidade mínima de 2 e uma quantidade
+            máxima de 6, isso significa que um dos requisitos de um conjunto de baralhos com seu comandante é que no baralho principal haja entre 2 e 6
+            criaturas cujo tipo de atuação seja o combate próximo.
+          </p>
+          <p class="text-block">
+            A falta de um componente relacionado a uma seção indica que nenhuma carta atinente a ele pode integrar o baralho principal de seu comandante – isso
+            é, equivale a um mínimo e a um máximo de 0 cartas lhe atinentes.
+          </p>
+          <p class="text-block">
+            Adicionalmente, alguns comandos também têm 1 ou mais <b>restrições especiais</b>, que abarcam qualquer restrição que não pode ser expressa pelas
+            restrições quantitativas de um componente do comando. Caso um comando tenha restrições especiais, elas são descritas em seu componente de criaturas.
+          </p>
+          <p class="text-block">
+            Embora as restrições de um comando não se apliquem a baralhos coadjuvantes, em partidas uma permuta de cartas entre ele e seu baralho principal
+            apenas é válida se após essa permuta o baralho principal continuaria a atender todos os requisitos do comando de seu comandante.
+          </p>
+        </div>
+      </section>
+      <section id="coins">
+        <header class="content-header">
+          <h4 class="title">
+            Moedas
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Além do comando, <b>moedas</b> são outro elemento presente em montagens de baralhos, com o propósito principal de balancear as cartas de
+            <cite class="game-name">Tactics</cite>.
+          </p>
+          <p class="text-block">
+            Todo comandante é gratuito. Em adição, eles definem a quantidade inicial de moedas disponíveis para cada baralho de seu conjunto de baralhos. As
+            demais cartas são <b>apreçadas</b> a um valor em moedas, que representa sua utilidade estimada em partidas em relação a outras cartas. Com isso, em
+            tese, quanto maior o preço de uma carta, mais ela é estimada pelo jogo como útil em partidas.
+          </p>
+          <p class="text-block">
+            Quando uma carta é adicionada a um baralho, suas moedas são subtraídas da quantidade de moedas ainda disponíveis para esse baralho, de modo que um
+            baralho seja válido apenas enquanto sua quantidade de moedas disponíveis não for reduzida para um valor abaixo de 0.
+          </p>
+          <p class="text-block">
+            A soma do preço de todas as cartas de um baralho é igual ao preço desse baralho, que, pois, no máximo pode ser igual a sua quantidade inicial de
+            moedas disponíveis.
+          </p>
+        </div>
+      </section>
+      <section id="extra-validations">
+        <header class="content-header">
+          <h4 class="title">
+            Validações adicionais
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Além da conformidade com o comando de seu comandante e com seus limites de moedas, para que um conjunto de baralhos seja válido também é preciso que
+            a quantidade de cartas em seus baralhos esteja dentro de seus limites mínimo e máximo, e que a disponibilidade de suas cartas tenha sido respeitada.
+          </p>
+          <p class="text-block">
+            Após um conjunto de baralhos estar válido, é possível o salvar e, então, escolhê-lo para ser usado em novas partidas.
+          </p>
+        </div>
+      </section>
     </div>
   </section>
   <section id="round-steps">
@@ -3440,7 +3479,7 @@
             </p>
             <ul class="condition-effects-list">
               <li>
-                Ganha 1 de bônus em ataques próximos a cada marcador.
+                Ganha 1 ponto de bônus em ataques próximos a cada marcador.
               </li>
               <li>
                 A cada marcador, aumenta em 1 o custo de fluxo para canalização de suas magias.
@@ -3461,10 +3500,10 @@
             </p>
             <ul class="condition-effects-list">
               <li>
-                Ganha 1 de penalidade em manobras próximas a cada marcador.
+                Ganha 1 ponto de penalidade em manobras próximas a cada marcador.
               </li>
               <li>
-                Ganha 1 de penalidade em ataques distantes a cada 2 marcadores.
+                Ganha 1 ponto de penalidade em ataques distantes a cada 2 marcadores.
               </li>
               <li>
                 A cada 2 marcadores, aumenta em 1 o custo de fluxo para canalização de suas magias.
