@@ -92,7 +92,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Caso o oponente não gaste 1 ponto de destino contestável, ataque "bater" atordoa seu alvo, durante o mesmo tempo do atordoamento provocado por danos críticos de concussão.\n\n' +
+      'Caso o oponente não gaste 1 ponto de destino contestável, ataque "bater" atordoa seu alvo durante o resto do segmento em que se estiver.\n\n' +
       'Ataque "bater" afasta alvos vinculados a "Pele Rochosa" ao lhes infligir um dano crítico.';
   }
 

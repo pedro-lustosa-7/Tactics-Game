@@ -78,7 +78,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em combates, habilita para vinculante ação plena "raio de fogo", que é similar ao ataque "raio de mana", com estas diferenças: a cada combate, os pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já decorridos no combate atual, na razão de 1 ponto para 3 segmentos; o dano é de [fire-damage] pontos de fogo.';
+      'Em combates, habilita para dono ação plena "raio de fogo", que é similar à manobra "raio de mana", com estas diferenças: a cada combate, os pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já decorridos no combate atual, na razão de 1 ponto para 3 segmentos; o dano é de [fire-damage] pontos de fogo.';
   }
 
   // Ordem inicial das variações desta carta na grade

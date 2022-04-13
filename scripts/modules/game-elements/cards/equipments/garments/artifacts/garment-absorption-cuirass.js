@@ -81,8 +81,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'A vinculante e aos em sua casa são desabilitados atos que acarretem em disparos com dano de mana.\n\n' +
-      'Em adição, todo disparo com dano de mana que mire diretamente um ente na casa de vinculante outro que este altera seu alvo para vinculante.';
+      'A dono e aos em sua casa são desabilitados atos que acarretem em disparos com dano de mana.\n\n' +
+      'Em adição, todo disparo com dano de mana que mire diretamente um ente na casa de dono outro que ele altera seu alvo para dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

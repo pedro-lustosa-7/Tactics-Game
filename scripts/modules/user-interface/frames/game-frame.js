@@ -2667,7 +2667,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone
-          coinsIcon.hoverText = m.displayTexts.getMisc( 'coin', { plural: true } );
+          coinsIcon.hoverText = 'Moedas disponíveis';
 
           /// Do texto
           coinsText.hoverText = `Valor máximo: ${ deckCoins.max }\n` + `Valor usado: ${ deckCoins.spent }`;

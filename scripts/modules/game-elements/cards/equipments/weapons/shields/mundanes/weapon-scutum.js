@@ -104,7 +104,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais usos, um total de [damage-limit] pontos de dano.';
+      'Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais cometimentos, um total de [damage-limit] pontos de dano.';
   }
 
   // Ordem inicial das variações desta carta na grade

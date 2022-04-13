@@ -84,9 +84,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates ou tão logo seja usada, vinculante e outros entes teus em sua casa ganham 3 marcadores de encorajado.\n\n' +
-      'Remove de vinculante e dos em sua casa a condição "apossado", e previne que eles a ganhem.\n\n' +
-      'Fichas na casa de vinculante: sendo pertences, são removidas; do contrário, tornam-se caótica e permanentemente incontroláveis.';
+      'Em pré-combates ou tão logo seja usada, dono e outros entes bióticos teus em sua casa ganham 3 marcadores de encorajado.\n\n' +
+      'Remove de dono e dos em sua casa a condição "apossado", e impede que eles a ganhem.\n\n' +
+      'Fichas na casa de dono: sendo pertences, são removidas; do contrário, tornam-se caótica e permanentemente incontroláveis.';
   }
 
   // Ordem inicial das variações desta carta na grade

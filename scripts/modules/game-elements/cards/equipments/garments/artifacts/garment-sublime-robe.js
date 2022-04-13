@@ -81,8 +81,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, vinculante ganha 5 marcadores de admirável.\n\n' +
-      'Este traje apenas surte efeito enquanto for o único usado por vinculante.';
+      'Em pré-combates, dono ganha 5 marcadores de admirável.\n\n' +
+      'Este traje apenas surte efeito enquanto for o único usado por dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

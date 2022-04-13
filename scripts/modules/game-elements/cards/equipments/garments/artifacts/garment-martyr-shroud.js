@@ -81,8 +81,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Tão logo vinculante seja afastado pelo oponente, ganhas 1 ponto de destino transitivo.\n\n' +
-      'Este traje apenas surte efeito enquanto for o único usado por vinculante.';
+      'Tão logo dono seja afastado pelo oponente, ganhas 1 ponto de destino transitivo.\n\n' +
+      'Este traje apenas surte efeito enquanto for o único usado por dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

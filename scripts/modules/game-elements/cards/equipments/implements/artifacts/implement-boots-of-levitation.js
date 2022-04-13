@@ -78,8 +78,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Vinculante se torna levitado.\n\n' +
-      'Este apetrecho não surte efeito enquanto a contagem de peso de vinculante estiver acima de [weight-score].';
+      'Dono se torna levitado.\n\n' +
+      'Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de [weight-score].';
   }
 
   // Ordem inicial das variações desta carta na grade

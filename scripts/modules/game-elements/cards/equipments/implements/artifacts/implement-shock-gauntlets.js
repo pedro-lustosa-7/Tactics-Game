@@ -79,8 +79,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ataques "desarmado" de vinculante ganham um dano colateral de [damage-amount] de choque.\n\n' +
-      'O dano colateral deste apetrecho também é aplicado contra vinculante.';
+      'Ataques "desarmado" de dono ganham um dano colateral de [damage-amount] de choque.\n\n' +
+      'O dano colateral deste apetrecho também é aplicado contra dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

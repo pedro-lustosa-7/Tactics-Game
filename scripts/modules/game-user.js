@@ -122,7 +122,6 @@ export const GameUser = function ( config = {} ) {
         new m.MagicEarthDen(),
         new m.MagicAuspiciousWinds(),
         new m.MagicTheChampion(),
-        new m.MagicSuppress(),
         new m.MagicStoneskin(),
         new m.MagicOrchestrate(),
         new m.MagicWeave()
@@ -138,7 +137,6 @@ export const GameUser = function ( config = {} ) {
         new m.DwarfCrossbowman( { level: 1 } ),
         new m.GnomeWarlock( { level: 3 } ),
         new m.WeaponFlail(),
-        new m.GarmentGambeson(),
         new m.ImplementPoison(),
         new m.WeaponLongbow(),
         new m.MagicBarkskin(),

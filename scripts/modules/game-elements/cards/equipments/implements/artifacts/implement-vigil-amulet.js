@@ -73,7 +73,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Reativa vinculante no pré-combate do turno seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa vacante de tua grade, à tua escolha.\n\n' +
+      'Reativa dono no pré-combate do turno seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa vacante de tua grade, à tua escolha.\n\n' +
       'Este apetrecho não surte efeito caso no pré-combate em que ocorreria não haja nenhuma casa vacante em tua grade.';
   }
 

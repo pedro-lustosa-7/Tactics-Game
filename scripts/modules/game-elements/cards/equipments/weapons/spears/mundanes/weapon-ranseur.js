@@ -95,7 +95,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Se defesa "repelir" for bem-sucedida com sobra de 3 ou mais e contra uma arma, esta é afastada.';
+      'Em paradas de combate de defesa "repelir" contra um ataque de uma arma, esta é afastada se seus pontos de ataque forem menores que os pontos finais de defesa por uma diferença de ao menos 3 pontos.';
   }
 
   // Ordem inicial das variações desta carta na grade

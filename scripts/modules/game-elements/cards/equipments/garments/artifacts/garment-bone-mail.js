@@ -81,7 +81,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pós-combates, vinculante e os em sua casa sofrem 1 ataque de 5 pontos e 1 ponto de dano de éter. A esse dano é, até que tenha 5 pontos, adicionado 1 ponto por tropa que for afastada enquanto este traje estiver em uso.\n\n' +
+      'Em pós-combates, dono e os em sua casa sofrem 1 ataque de 5 pontos e 1 ponto de dano de éter. A esse dano é, até que tenha 5 pontos, adicionado 1 ponto por tropa que for afastada enquanto este traje estiver em uso.\n\n' +
       'O dano do ataque deste traje: volta a ser de 1 ponto, caso o traje seja inativado; quando maior que 1, em pré-combates é reduzido em 1 ponto.';
   }
 

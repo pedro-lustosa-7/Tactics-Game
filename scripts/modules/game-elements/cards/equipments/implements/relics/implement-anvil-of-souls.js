@@ -65,8 +65,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em remobilizações: habilita para vinculante ação "convocar", quando aplicável; adiciona à ação "convocar" de vinculante a opção "golem".\n\n' +
-      'Para que vinculante convoque um golem, deves findar uma tropa tua que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.';
+      'Em remobilizações: habilita para dono ação "convocar", quando aplicável; adiciona à ação "convocar" de dono a opção "golem".\n\n' +
+      'Para que dono convoque um golem, deves findar uma tropa tua que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.';
   }
 
   // Ordem inicial das variações desta carta na grade

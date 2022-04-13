@@ -68,7 +68,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Este apetrecho é um consumível.\n\n' +
-      'No combate seguinte a seu uso: caso ainda não o seja, o bloco de preparo de alvo se torna o 3; do contrário, sua iniciativa atual se torna 10.';
+      'No combate seguinte a seu uso: caso alvo seja uma criatura, ele se torna adiantado; do contrário, sua iniciativa atual se torna 10.';
   }
 
   // Ordem inicial das variações desta carta na grade

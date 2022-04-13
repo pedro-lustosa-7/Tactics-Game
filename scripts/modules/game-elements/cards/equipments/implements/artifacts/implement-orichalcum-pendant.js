@@ -62,7 +62,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] do oponente cujo alvo direto seja vinculante.';
+      'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] do oponente cujo alvo direto seja dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

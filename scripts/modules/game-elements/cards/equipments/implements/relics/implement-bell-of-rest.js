@@ -37,7 +37,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'O Sino do Descanso emite um tinido grave, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.';
+    content.epigraph = 'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -65,7 +65,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'A partir do bloco 1 de combates de turnos de mesma paridade que a tua, habilita para vinculante ação parcial "encerrar", que interrompe entes ocupados e desabilita quaisquer ações durante o resto do combate atual, de modo a ininterruptamente avançar o fluxo até o pós-combate de seu turno.';
+      'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita para dono ação parcial "encerrar", que impede a ação de entes ocupados e desabilita suspensões do fluxo durante o resto do combate atual.';
   }
 
   // Ordem inicial das variações desta carta na grade

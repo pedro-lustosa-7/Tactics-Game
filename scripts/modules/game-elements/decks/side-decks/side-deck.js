@@ -27,6 +27,9 @@ export const SideDeck = function ( config = {} ) {
 
   /// Atribuição do baralho coadjuvante de seu baralho principal
   this.mainDeck.sideDeck = this;
+
+  /// Atribuição de suas moedas máximas, para caso baralho principal já tenha um comandante
+  if( this.mainDeck.cards.commander ) this.setMaxCoins();
 }
 
 /// Propriedades do construtor

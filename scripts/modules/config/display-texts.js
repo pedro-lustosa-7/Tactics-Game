@@ -696,8 +696,6 @@ defineProperties: {
         return 'Mãos';
       case 'target':
         return config.plural ? 'Alvos' : 'Alvo';
-      case 'coin':
-        return config.plural ? 'Moedas' : 'Moeda';
       case 'fatePoints':
         return config.plural ? 'Pontos de destino' : 'Ponto de destino';
       default:

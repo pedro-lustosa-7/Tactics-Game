@@ -54,7 +54,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Gadas, empregados por muitas civilizações desde suas origens, continuam sendo armas eficazes, mas apenas os mais fortes dos combatentes conseguem os manejar.';
+    content.epigraph = 'Gadas, empregados por muitas civilizações desde suas origens, continuam sendo armas eficazes, mas apenas os mais fortes dos combatentes conseguem os manejar adequadamente.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -95,7 +95,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Caso o oponente não gaste 1 ponto de destino contestável, ataque "bater" atordoa seu alvo, durante o mesmo tempo do atordoamento provocado por danos críticos de concussão.';
+      'Caso o oponente não gaste 1 ponto de destino contestável, ataque "bater" atordoa seu alvo durante o resto do segmento em que se estiver.';
   }
 
   // Ordem inicial das variações desta carta na grade

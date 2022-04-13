@@ -80,7 +80,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em combates, habilita para vinculante ação parcial "preparar", em que humanoides a se tornarem preparados em até [segments-amount] após ao dessa ação o são no segmento dessa ação.';
+      'Em combates, habilita para dono ação parcial "preparar", em que tropas tuas a se tornarem preparadas em até [segments-amount] após ao dessa ação o são concluída essa ação.';
   }
 
   // Ordem inicial das variações desta carta na grade

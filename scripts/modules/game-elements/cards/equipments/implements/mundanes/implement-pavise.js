@@ -73,8 +73,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Impede que vinculante seja alvo de ataques distantes.\n\n' +
-      'Este apetrecho não surte efeito enquanto vinculante estiver levitado, ou em uma zona de engajamento, ou ocupado com ação "atacar" ou com um ato que resulte em um disparo mágico.';
+      'Impede que dono seja alvo de manobras ofensivas distantes.\n\n' +
+      'Este apetrecho não surte efeito enquanto dono estiver levitado, ou em uma zona de engajamento, ou ocupado com a ação "atacar" ou com um ato que quando concluído resulte em um disparo mágico.';
   }
 
   // Ordem inicial das variações desta carta na grade

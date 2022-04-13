@@ -84,7 +84,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates ou tão logo seja usada, vinculante ganha 5 marcadores de temível.\n\n' +
+      'Em pré-combates ou tão logo seja usada, dono ganha 5 marcadores de temível.\n\n' +
       'Finda alvos que remover.';
   }
 

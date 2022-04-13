@@ -73,8 +73,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Canalizações de vinculante ganham automática e gratuitamente os efeitos de "Acelerar", "Estender" e "Potencializar", magias cujo uso, pois, torna-se desabilitado a ele.\n\n' +
-      'Este traje apenas surte efeito enquanto for o único usado por vinculante.';
+      'Canalizações de dono ganham automática e gratuitamente os efeitos de "Acelerar", "Estender" e "Potencializar", magias cuja canalização, pois, torna-se desabilitada a ele.\n\n' +
+      'Este traje apenas surte efeito enquanto for o único usado por dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

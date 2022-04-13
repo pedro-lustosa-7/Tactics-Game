@@ -244,6 +244,9 @@ export const CardsList = function ( config = {} ) {
 
   /// Geração das entradas de cartas
   buildEntries: {
+    // Identificadores
+    let coinsIconHoverText = type == 'command' ? 'Moedas disponíveis para o baralho principal' : 'Preço';
+
     // Itera por cartas da lista
     for( let card of this.cards ) {
       // Gera entrada, e a inseri na tela
@@ -265,7 +268,7 @@ export const CardsList = function ( config = {} ) {
       coinsIcon.oScaleByGreaterSize( 26 );
 
       // Definição do texto suspenso do ícone de moedas
-      coinsIcon.hoverText = m.displayTexts.getMisc( 'coin', { plural: true } );
+      coinsIcon.hoverText = coinsIconHoverText;
 
       // Configurações do texto sobre moedas
       this.entries.setCoinsText( entry );
