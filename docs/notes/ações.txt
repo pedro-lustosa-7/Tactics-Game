@@ -33,7 +33,8 @@ Propriedades de Ações:
 Ações por Estágios:
 
   Etapa do Arranjo:
-    Permutar
+    Ações Plenas:
+      Permutar
 
   Etapa da Mobilização:
     Ações Plenas:
@@ -93,6 +94,7 @@ Ações por Estágios:
       Convocar      ( Apenas para vothes )
     Ações Livres:
       Manejar
+      Desconvocar   ( Apenas para fichas controláveis )
       Absorver      ( Apenas para metothes, ou via apetrecho "Urna de Ectoplasma" ou "Bastão de Absorção" )
 
 

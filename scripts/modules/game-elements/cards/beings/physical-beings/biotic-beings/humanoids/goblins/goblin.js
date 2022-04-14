@@ -87,7 +87,7 @@ defineProperties: {
         // Título
         title: 'Emboscada Oportuna',
         // Descrição
-        description: 'Em combates, goblines suspensos também se associam a jogadas. Enquanto suspensos, eles podem cometer apenas a ação livre e singular "mobilizar", cujo efeito é igual ao da homônima de mobilizações, com a diferença de que seu alvo deve ser uma zona de engajamento existente.'
+        description: 'Em combates, cada goblin suspenso também tem 1 jogada. Enquanto suspensos, eles podem cometer apenas a ação livre e singular "mobilizar", cujo efeito é igual ao da homônima de mobilizações, com a diferença de que seu alvo deve ser uma zona de engajamento existente.'
       },
       // Recuo Matreiro
       slipperyRetreat: {

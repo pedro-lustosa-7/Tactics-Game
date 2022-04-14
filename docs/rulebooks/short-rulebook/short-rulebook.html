@@ -2726,7 +2726,109 @@
       </h3>
     </header>
     <div class="content-body">
-
+      <dl id="actions-list">
+        <div id="action-deploy" class="action-container">
+          <div class="action-header">
+            <dt>Mobilizar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer ente suspenso.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>qualquer casa no campo que esteja desocupada e esteja na grade do jogador de acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#deployment-step">turnos da mobilização</a>, <a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante ocupa alvo.
+            </p>
+            <p class="text-block">
+              Excepcionalmente para goblines, esta ação também pode ser cometida no <a href="#combat-period">período do combate</a>, mas, lá, seu alvo deve ser
+              uma zona de engajamento existente.
+            </p>
+          </dd>
+        </div>
+        <div id="action-swap" class="action-container">
+          <div class="action-header">
+            <dt>Permutar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer carta de um baralho principal.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>qualquer carta do baralho coadjuvante do conjunto de baralhos de acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#arrangement-step">turnos do arranjo</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante e alvo trocam seus baralhos para o do outro, desde que isso não invalide o baralho principal, caso em que um outro alvo deve ser
+              escolhido.
+            </p>
+          </dd>
+        </div>
+        <div id="action-place" class="action-container">
+          <div class="action-header">
+            <dt>Posicionar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer ente em uma grade do campo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>qualquer casa no campo que esteja na grade de acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante ocupa alvo.
+            </p>
+            <p class="text-block">
+              Caso alvo já esteja sendo ocupado por outro ente: se esse ente também puder acionar <q>posicionar</q> – enquanto desenvolvendo uma jogada distinta
+              da de acionante –, ambos cometem essa ação, de modo que suas casas no campo sejam trocadas; do contrário, outro alvo deve ser escolhido.
+            </p>
+            <p class="text-block">
+              Excepcionalmente para halfings, esta ação também pode ser cometida na <a href="#deployment-step">etapa da mobilização</a>, desde que apenas 1 vez
+              por acionante.
+            </p>
+            <p class="text-block">
+              Excepcionalmente para os apetrechos <q>Tapete Voador</q>, esta ação também pode ser cometida em <a href="#combat-period">períodos do combate</a>,
+              mas, lá, seu alvo também pode ser zonas de engajamento existentes.
+            </p>
+          </dd>
+        </div>
+      </dl>
     </div>
   </section>
   <section id="maneuvers-appendix">

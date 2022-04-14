@@ -60,6 +60,7 @@ Convocações
 
       Em remobilizações, todas as fichas de entes astrais têm acesso a:
         1. Posicionar: Funciona do mesmo modo que com entes físicos.
+        2  Desconvocar: Ação livre que remove esta ficha. 
 
     Modo de Convocação:
       Tulpas:
