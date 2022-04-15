@@ -28,7 +28,7 @@ export const Demon = function ( config = {} ) {
     // Ajuste nos valores atuais dos atributos
 
     /// Vontade
-    attributes.current.will = caller.content.stats.attributes.base.will - 1;
+    attributes.current.will = caller.content.stats.attributes.base.will;
   }
 
   // Superconstrutor
@@ -41,7 +41,12 @@ export const Demon = function ( config = {} ) {
   //// Estatísticas
   stats: {
     // Definição dos valores originais dos atributos
-    Object.oAssignByCopy( attributes.base, attributes.current );
+
+    /// Energia
+    attributes.base.energy = 20;
+
+    /// Outros atributos
+    for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
     // Definição das habilidades de luta
     combativeness.fighting.addAstralBeingWeapons();
@@ -85,7 +90,7 @@ defineProperties: {
     let currentAttributes = content.stats.attributes.current;
 
     /// Energia
-    currentAttributes.energy = 10;
+    currentAttributes.energy = 15;
 
     /// Iniciativa
     currentAttributes.initiative = 6;
@@ -98,8 +103,6 @@ defineProperties: {
 
     /// Resistências
     Object.assign( currentResistances, {
-      // Elementais
-      mana: 1,
       // Astrais
       ether: 2
     } );

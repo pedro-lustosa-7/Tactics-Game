@@ -75,7 +75,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Para todos no campo: remove condição "levitado", e impede sua aquisição; quando acima deste valor, ajusta agilidade atual para 3; dobra a pontuação de peso de equipamentos.\n\n' +
-      'Ante contagens de peso ajustadas para além do limite, remove equipamentos embutidos e suspende os demais, sob esta precedência: não embutido, embutido; pesado, médio; apetrecho, traje, arma. Esta magia disputa com "Hipogravidade".';
+      'Ante contagens de peso ajustadas para além do limite, remove equipamentos embutidos e suspende os externos, sob esta precedência: externo, embutido; pesado, médio; apetrecho, traje, arma. Esta magia disputa com "Hipogravidade".';
   }
 
   // Ordem inicial das variações desta carta na grade

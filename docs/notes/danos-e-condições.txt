@@ -58,9 +58,9 @@ Tipos de Condições:
     1. Altera a raça para espírito.
     2. É considerado inativo para o que concernir fichas que convocou.
     3. Inicia condição com:
-      3.1 Iniciativa e vontade iguais aos valores atuais de sua raça original.
-      3.2 Energia igual ao dobro do vigor atual de sua raça original.
-      3.3 Poder igual a 1 mais seu nível de experiência.
+      3.1 Energia base igual a 20, e atual igual ao dobro do vigor atual de sua raça original.
+      3.2 Poder igual a 1 mais seu nível de experiência.
+      3.3 Iniciativa e vontade iguais aos valores atuais de sua raça original.
     4. Para suas magias:
       4.1 Energia é gasta no lugar de mana.
       4.2 Ainda não é possível canalizar magias de sendas sem níveis, ou com custo de mana acima do mana base para a senda alvo.

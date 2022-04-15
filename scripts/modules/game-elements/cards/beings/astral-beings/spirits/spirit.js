@@ -30,7 +30,7 @@ export const Spirit = function ( config = {} ) {
     attributes.current.power = power ?? 3;
 
     /// Vontade
-    attributes.current.will = caller.content.stats.attributes.base.will - 1;
+    attributes.current.will = caller.content.stats.attributes.base.will;
   }
 
   // Superconstrutor
@@ -43,7 +43,12 @@ export const Spirit = function ( config = {} ) {
   //// Estatísticas
   stats: {
     // Definição dos valores originais dos atributos
-    Object.oAssignByCopy( attributes.base, attributes.current );
+
+    /// Energia
+    attributes.base.energy = 20;
+
+    /// Outros atributos
+    for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];
 
     // Definição das habilidades de luta
     combativeness.fighting.addAstralBeingWeapons();

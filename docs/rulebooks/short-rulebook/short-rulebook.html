@@ -664,8 +664,8 @@
             cabe a seu jogador escolher qual cometer.
           </p>
           <p class="text-block">
-            Neste manual, o <a href="#actions-appendix">apêndice de ações</a> descreve todas as ações do jogo, enquanto separadas por palco do fluxo. Com isso,
-            as próximas seções desta seção descrevem apenas algumas das propriedades de ações.
+            Neste manual, o <a href="#actions-appendix">apêndice de ações</a> descreve todas as ações do jogo, alfabetadas. Com isso, as próximas seções desta
+            seção descrevem apenas algumas das propriedades de ações.
           </p>
           <section id="actions-commitment">
             <header class="content-header">
@@ -1042,12 +1042,12 @@
                 <abbr>IA</abbr> identifica como seus inimigos as cartas de ambos os jogadores.
               </p>
               <p class="text-block">
-                Fichas controladas pela <abbr>IA</abbr> seguem uma lógica completamente determinista, pelo que elas sempre farão o mesmo ato ante uma mesma
-                situação.
+                Fichas controladas pela <abbr>IA</abbr> seguem uma lógica distinta por raça, mas em todos os casos completamente determinista, pelo que elas
+                sempre farão o mesmo ato ante uma mesma situação.
               </p>
               <p class="text-block">
-                Por fim, detalhes sobre a ativação de cada ficha são encontrados na descrição da ação <q><a href="">convocar</a></q>, que as ativa e, por
-                padrão, é habilitada apenas a vothes – isso é, canalizadores de Voth.
+                Por fim, os modos de ativação de cada ficha são encontrados na descrição da ação <q><a href="">convocar</a></q>, por padrão habilitada apenas
+                a vothes – isso é, canalizadores de Voth.
               </p>
             </div>
           </section>
@@ -1162,15 +1162,16 @@
               <p class="text-block">
                 Alguns equipamentos se vinculam a cartas enquanto sendo apenas parte de seu conteúdo, de modo a não poderem ser dissociados dela. Esses
                 equipamentos, qualificados como <b>embutidos</b>, contribuem para o limite de vinculados de sua carta, mas apenas podem ser desvinculados desta
-                através de alguns efeitos, e, após isso, eles são alheados.
+                através de alguns efeitos, e, após isso, eles são alheados. Em contraste com tais equipamentos, os equipamentos que existem enquanto cartas
+                dissociáveis de outras são qualificados como <b>externos</b>.
               </p>
               <p class="text-block">
                 Quando uma carta muda de atividade:
               </p>
               <ul id="cards-activity-by-attacher-list">
                 <li class="text-block">
-                  Os equipamentos vinculados a ela mudam a atividade para a sua nova. Em seguida, os que não estejam embutidos são desvinculados. Com isso, um
-                  equipamento não embutido apenas pode estar vinculado a uma carta enquanto ambos estiverem ativos.
+                  Os equipamentos vinculados a ela mudam a atividade para a sua nova. Em seguida, os que sejam externos são desvinculados. Com isso, um
+                  equipamento externo apenas pode estar vinculado a uma carta enquanto ambos estiverem ativos.
                 </li>
                 <li class="text-block">
                   As magias vinculadas a ela por padrão são desvinculadas, mas continuam ativas se seu dono for distinto. Algumas magias, porém, apenas são
@@ -1196,7 +1197,7 @@
               </p>
               <hr>
               <p class="text-block">
-                Equipamentos não embutidos são por padrão ativados através da ação <q><a href="">equipar</a></q>, cujo alvo deve ser um equipamento suspenso do
+                Equipamentos externos são por padrão ativados através da ação <q><a href="">equipar</a></q>, cujo alvo deve ser um equipamento suspenso do
                 jogador do acionante. Após um equipamento ser ativado:
               </p>
               <ul id="usage-by-equipment-list">
@@ -1212,7 +1213,7 @@
               </ul>
               <p class="text-block">
                 A ação <q><a href="">manejar</a></q> é cometida por humanoides para alternar o uso de seus equipamentos dinâmicos. Em adição, todo equipamento
-                não embutido que esteja ativo pode:
+                externo que esteja ativo pode:
               </p>
               <ul id="equipment-related-actions-list">
                 <li class="text-block">
@@ -2535,9 +2536,8 @@
             ações que ele já cometeu lá, não resulte em um valor maior que 5.
           </p>
           <p class="text-block">
-            Em adição, embora isto já seja explicado na descrição da ação <q>canalizar</q> para a etapa da alocação, convém salientar que: o alvo dessa ação
-            deve ser uma magia persistente ou uma cujo efeito tenha como alvo outra magia; a magia canalizada não pode mirar componentes do oponente, como
-            suas cartas ou casas.
+            Em adição, embora isto já seja explicado na descrição da ação <q>canalizar</q>, convém salientar que: o alvo dessa ação deve ser uma magia
+            persistente ou uma cujo efeito tenha como alvo outra magia; a magia canalizada não pode mirar componentes do oponente, como suas cartas ou casas.
           </p>
           <p class="text-block">
             Quando um controlador do fluxo não puder cometer nenhuma ação plena, o fluxo avança automaticamente, sem, pois, que sua jogada seja desenvolvida.
@@ -2727,6 +2727,283 @@
     </header>
     <div class="content-body">
       <dl id="actions-list">
+        <div id="action-attack" class="action-container">
+          <div class="action-header">
+            <dt>Atacar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena ou reativa.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer ente ativo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>qualquer ente ativo.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Esta é uma superação para ações que cometem manobras ofensivas. Ataques são detalhados em <a href="#attacks-and-defenses">Ataques e defesas</a>.
+            </p>
+          </dd>
+        </div>
+        <div id="action-activate" class="action-container">
+          <div class="action-header">
+            <dt>Ativar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>dependente da subação.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>dependente da subação.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Esta é uma superação para as ações <q><a href="#action-deploy">mobilizar</a></q> e <q><a href="#action-equip">equipar</a></q>, que ativam cartas
+              de, respectivamente, entes e equipamentos.
+            </p>
+          </dd>
+        </div>
+        <div id="action-summon" class="action-container">
+          <div class="action-header">
+            <dt>Convocar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer vothe em uma grade do campo; donos de <q>Bigorna da Animação</q>.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>qualquer ente cuja convocação esteja habilitada para convocante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#deployment-step">turnos da mobilização</a>, <a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante gera e ativa 1 ficha de alvo, que seu jogador posiciona em uma casa desocupada do campo que esteja em sua grade.
+            </p>
+            <p class="text-block">
+              As opções de convocação desta ação, e seus pré-requisitos, são:
+            </p>
+            <ul id="action-summon-options-list">
+              <li class="text-block">
+                <q>Tulpa</q>, habilitada a todos os vothes que também sejam metothes e que tenham ao menos 2 pontos disponíveis de mana de Metoth, a serem
+                gastos nesta convocação.
+              </li>
+              <li class="text-block">
+                <q>Espírito</q>, habilitado a todos os vothes com um nível em Voth maior que o poder somado de todas suas fichas de espírito no momento ativas.
+              </li>
+              <li class="text-block">
+                <q>Demônio</q>, habilitado apenas via a magia <q>Evocação Abissal</q>.
+              </li>
+              <li class="text-block">
+                <q>Anjo</q>, habilitado apenas via a magia <q>Apelo Celestial</q>.
+              </li>
+              <li class="text-block">
+                <q>Salamandra dourada</q>, habilitada apenas via a magia <q>Animação Pirótica</q>.
+              </li>
+              <li class="text-block">
+                <q>Salamandra anilada</q>, também habilitada apenas via a magia <q>Animação Pirótica</q>.
+              </li>
+              <li class="text-block">
+                <b>Golem</b>, habilitado apenas via o apetrecho <q>Bigorna da Animação</q>.
+              </li>
+            </ul>
+            <p class="text-block">
+              As demais fichas não são convocáveis através desta ação, sendo, pois, convocadas apenas via efeitos de cartas, em que:
+            </p>
+            <ul id="tokens-card-summoners-list">
+              <li class="text-block">
+                Lobos são convocáveis, sobretudo, via a magia <q>Chamado Silvestre</q> e via o apetrecho <q>Flauta da Lupimancia</q>.
+              </li>
+              <li class="text-block">
+                Ursos e enxames são convocáveis, sobretudo, via a magia <q>Chamado Silvestre</q>.
+              </li>
+              <li class="text-block">
+                Mortos-vivos são convocáveis via a magia <q>Comunhão Macabra</q>.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div id="action-defend" class="action-container">
+          <div class="action-header">
+            <dt>Defender</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação reativa.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer ente sendo atacado.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>o atacante de acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Esta é uma superação para ações que cometem manobras defensivas. Defesas são detalhadas em <a href="#attacks-and-defenses">Ataques e defesas</a>.
+            </p>
+          </dd>
+        </div>
+        <div id="action-unsummon" class="action-container">
+          <div class="action-header">
+            <dt>Desconvocar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação livre.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer ficha controlável em uma grade do campo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>inexistente.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Remove acionante.
+            </p>
+          </dd>
+        </div>
+        <div id="action-unequip" class="action-container">
+          <div class="action-header">
+            <dt>Desequipar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer humanoide em uma grade do campo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>qualquer equipamento pertencido pelo acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Suspende alvo, no processo: suspendendo também equipamentos vinculados a ele; desusando as magias vinculadas a ele cuja duração não seja
+              permanente.
+            </p>
+          </dd>
+        </div>
+        <div id="action-equip" class="action-container">
+          <div class="action-header">
+            <dt>Equipar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer humanoide em uma grade do campo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>qualquer equipamento suspenso do jogador de acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#allocation-step">turnos da alocação</a>, <a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante ativa alvo. Caso alvo não seja um consumível, acionante, por extensão, torna-se seu dono.
+            </p>
+            <p class="text-block">
+              Equipamentos de uso estático são automaticamente usados após serem mirados por esta ação. Já os de uso dinâmico o são se seu dono puder os usar
+              sem precisar desusar 1 ou mais pertences seus.
+            </p>
+          </dd>
+        </div>
+        <div id="action-handle" class="action-container">
+          <div class="action-header">
+            <dt>Manejar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação parcial em combates; em outros palcos do fluxo, ação livre.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer humanoide ativo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>qualquer equipamento dinâmico pertencido pelo acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd>
+                  <a href="#allocation-step">turnos da alocação</a>, <a href="#combat-period">períodos do combate</a>,
+                  <a href="#redeployment-period">períodos da remobilização</a>.
+                </dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Se alvo: estiver em uso, é desusado; estiver em desuso, é usado.
+            </p>
+            <p class="text-block">
+              Quando usado, interações de alvo com mãos e com outros equipamentos em uso são detalhadas em <a href="#hands-and-wielding">Mãos e empunhadura</a>.
+            </p>
+          </dd>
+        </div>
         <div id="action-deploy" class="action-container">
           <div class="action-header">
             <dt>Mobilizar</dt>
@@ -2739,7 +3016,7 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer ente suspenso.</dd>
+                <dd>qualquer humanoide suspenso.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
@@ -2756,6 +3033,35 @@
             <p class="text-block">
               Excepcionalmente para goblines, esta ação também pode ser cometida no <a href="#combat-period">período do combate</a>, mas, lá, seu alvo deve ser
               uma zona de engajamento existente.
+            </p>
+          </dd>
+        </div>
+        <div id="action-move" class="action-container">
+          <div class="action-header">
+            <dt>Mover</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>dependente da subação.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>dependente da subação.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Esta é uma superação para as ações <q><a href="#action-relocate">posicionar</a></q> e <q><a href="#action-transfer">transferir</a></q>, que,
+              respectivamente, mudam a casa ocupada por uma tropa e mudam o dono de um equipamento.
             </p>
           </dd>
         </div>
@@ -2788,7 +3094,7 @@
             </p>
           </dd>
         </div>
-        <div id="action-place" class="action-container">
+        <div id="action-relocate" class="action-container">
           <div class="action-header">
             <dt>Posicionar</dt>
           </div>
@@ -2819,12 +3125,103 @@
               da de acionante –, ambos cometem essa ação, de modo que suas casas no campo sejam trocadas; do contrário, outro alvo deve ser escolhido.
             </p>
             <p class="text-block">
-              Excepcionalmente para halfings, esta ação também pode ser cometida na <a href="#deployment-step">etapa da mobilização</a>, desde que apenas 1 vez
-              por acionante.
+              Excepcionalmente para halfings, esta ação também pode ser cometida em <a href="#deployment-step">turnos da mobilização</a>, desde que, ao longo de
+              sua etapa da mobilização, apenas 1 vez por acionante.
             </p>
             <p class="text-block">
-              Excepcionalmente para os apetrechos <q>Tapete Voador</q>, esta ação também pode ser cometida em <a href="#combat-period">períodos do combate</a>,
-              mas, lá, seu alvo também pode ser zonas de engajamento existentes.
+              Excepcionalmente para os donos de apetrechos <q>Tapete Voador</q>, esta ação também pode ser cometida em <a href="#combat-period">períodos do
+              combate</a>, e, lá, seu alvo também pode ser zonas de engajamento existentes.
+            </p>
+          </dd>
+        </div>
+        <div id="action-retreat" class="action-container">
+          <div class="action-header">
+            <dt>Recuar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer humanoide em uma grade do campo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>inexistente.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Suspende acionante, no processo: suspendendo também seus equipamentos pertencidos; desusando as magias vinculadas a ele cuja duração não seja
+              permanente; removendo suas fichas pertencidas.
+            </p>
+          </dd>
+        </div>
+        <div id="action-suspend" class="action-container">
+          <div class="action-header">
+            <dt>Suspender</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>dependente da subação.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>dependente da subação.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Esta é uma superação para as ações <q><a href="#action-retreat">recuar</a></q> e <q><a href="#action-unequip">desequipar</a></q>, que suspendem
+              cartas de, respectivamente, entes e equipamentos.
+            </p>
+          </dd>
+        </div>
+        <div id="action-transfer" class="action-container">
+          <div class="action-header">
+            <dt>Transferir</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>qualquer humanoide em uma grade do campo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>qualquer equipamento pertencido pelo acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante escolhe 1 humanoide em sua grade do campo. Alvo passa a ser o pertence e o vinculado do humanoide escolhido, desde que os requisitos
+              para essas relações sejam atendidos; nos casos em que eles não o forem, um outro humanoide deve ser escolhido.
+            </p>
+            <p class="text-block">
+              Ao sofrer a ação, alvo é automaticamente desusado caso acionante o esteja usando. Em adição, a verificação para o uso automático de alvo por seu
+              novo dono ocorre tal como a em <a href="#action-equip">Equipar</a>.
             </p>
           </dd>
         </div>
@@ -3405,13 +3802,13 @@
                 Inicia condição com:
                 <ul>
                   <li>
-                    Iniciativa e vontade iguais aos valores atuais de sua raça original.
-                  </li>
-                  <li>
-                    Energia igual ao dobro do vigor atual de sua raça original.
+                    Energia base igual a 20, e atual igual ao dobro do vigor atual de sua raça original.
                   </li>
                   <li>
                     Poder igual a 1 mais seu nível de experiência.
+                  </li>
+                  <li>
+                    Iniciativa e vontade iguais aos valores atuais de sua raça original.
                   </li>
                 </ul>
               </li>

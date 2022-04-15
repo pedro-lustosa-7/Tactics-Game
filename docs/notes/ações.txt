@@ -74,6 +74,7 @@ Ações por Estágios:
       Encerrar       ( Apenas via apetrecho "Sino do Descanso" )
     Ações Livres:
       Abortar
+      Mobilizar      ( Apenas para goblines )
     Ações Reativas:
       Atacar
       Defender
