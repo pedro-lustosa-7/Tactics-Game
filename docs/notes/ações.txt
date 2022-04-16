@@ -96,7 +96,7 @@ Ações por Estágios:
     Ações Livres:
       Manejar
       Desconvocar   ( Apenas para fichas controláveis )
-      Absorver      ( Apenas para metothes, ou via apetrecho "Urna de Ectoplasma" ou "Bastão de Absorção" )
+      Absorver      ( Apenas para metothes, ou via apetrechos "Bastão de Absorção" ou "Urna de Ectoplasma" )
 
 
 ------------------------------------------------------------------------------

@@ -93,7 +93,7 @@ defineProperties: {
         // Título
         title: 'Afã Combativo',
         // Descrição
-        description: 'Cada ogro em uma zona de engajamento ganha 1 ataque reativo por ação "engajar" concluída do oponente que tenha mirado sua zona, a ser desferido contra um alvo nessa zona à escolha do atacante.'
+        description: 'Quando um ente cometer "engajar" ou "desengajar", o oponente pode escolher 1 ogro em sua casa para desferir contra ele 1 ataque próximo reativo, antes do ataque distante reativo provocado por essas ações.'
       }
     } );
 

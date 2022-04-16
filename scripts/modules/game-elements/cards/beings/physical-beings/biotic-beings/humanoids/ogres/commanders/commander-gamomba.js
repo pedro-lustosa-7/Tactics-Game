@@ -124,8 +124,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Este comandante desreleva o efeito de "Caminhada Lenta" ao ocupar zonas de engajamento já com ao menos 1 tropa tua.\n\n' +
-      'Enquanto este comandante ocupar casas com: halfings teus, atos contra ele para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "desengajar" se torna livre, e pode mirar outras zonas de engajamento existentes.';
+      'Este comandante desreleva o efeito de "Caminhada Lenta" ao [entrar/sair] de zonas de engajamento com ao menos 1 tropa tua.\n\n' +
+      'Enquanto este comandante ocupar casas com: halfings teus, atos contra ele para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "desengajar" se torna livre, e pode mirar outras zonas de engajamento ocupadas.';
   }
 
   // Ordem inicial das variações desta carta na grade

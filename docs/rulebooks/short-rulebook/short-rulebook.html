@@ -244,11 +244,11 @@
                   </p>
                   <ul id="field-places-list">
                     <li class="text-block">
-                      Cada grade tem 8 casas, distribuídas em 2 fileiras e 4 colunas. Uma grade, chamada de ímpar, pertence ao jogador ímpar, e a outra, chamada
-                      de par, pertence ao jogador par. No campo, por padrão um jogador coloca suas cartas na grade de sua paridade.
+                      Cada grade tem 8 casas, distribuídas em 2 fileiras e 4 colunas. Uma grade, qualificada como ímpar, pertence ao jogador ímpar, e a outra,
+                      qualificada como par, pertence ao jogador par. No campo, por padrão um jogador coloca suas cartas na grade de sua paridade.
                     </li>
                     <li class="text-block">
-                      A divisória é o espaço que separa uma grade de outra. Diferentemente das grades, ela não tem casas pré-definidas.
+                      A divisória é o espaço que separa uma grade de outra. Ela tem 4 casas, em que cada uma ocupa o espaço entre colunas de grades do campo.
                     </li>
                   </ul>
                   <p class="text-block">
@@ -271,12 +271,12 @@
                     <li class="text-block">
                       Na parte de cima, fica a <b>banca</b>. A banca é um subambiente composto por 30 casas, distribuídas em 5 fileiras e 6 colunas. Ela
                       comporta as cartas do baralho principal de um jogador; ao início de uma partida, todas essas cartas são colocadas lá. De cima para baixo,
-                      as fileiras das bancas são alfabetadas de A a E, e, da esquerda para direita, suas colunas são numeradas de 1 a 6.
+                      suas fileiras são alfabetadas de A a E, e, da esquerda para direita, suas colunas são numeradas de 1 a 6.
                     </li>
                     <li class="text-block">
                       Na parte de baixo, fica a <b>reserva</b>. A reserva é um subambiente composto por 10 casas, distribuídas em 2 fileiras e 5 colunas. Ela
                       comporta as cartas do baralho coadjuvante de um jogador; ao início de uma partida, todas essas cartas são colocadas lá. De cima para
-                      baixo, as fileiras das reservas são alfabetadas de A a B; da esquerda para direita, suas colunas são numeradas de 1 a 5.
+                      baixo, suas fileiras são alfabetadas de A a B; da esquerda para direita, suas colunas são numeradas de 1 a 5.
                     </li>
                   </ul>
                   <p class="text-block">
@@ -307,16 +307,19 @@
                 <b>corpo</b> – para a coluna 2, <b>corpo esquerdo</b>; para a 3, <b>corpo direito</b>.
               </p>
               <p class="text-block">
-                Uma <b>zona de engajamento</b> consiste em uma casa na divisória, que é criada entre colunas das grades do campo para que se inicie um confronto
-                próximo entre cartas dos jogadores. Diferentemente das demais casas, uma zona de engajamento pode ser ocupada por cartas de ambos os jogadores,
-                e sem restrições quantitativas. Uma zona de engajamento apenas existe enquanto ao menos 1 carta a ocupar, e, ao mesmo tempo, pode haver 1 zona
-                de engajamento por zona vertical do campo.
+                As <b>zonas de engajamento</b> correspondem às casas da divisória. Diferentemente das demais casas, uma zona de engajamento pode ser ocupada por
+                cartas de ambos os jogadores, sob o limite de 12 cartas por jogador. Por padrão, cartas nos róis não podem ser diretamente colocadas lá; ao
+                serem colocadas no campo, elas, pois, primeiro ocupam uma casa da grade de seu jogador para então, no decorrer de sua partida, poderem ocupar
+                essas zonas.
               </p>
               <p class="text-block">
-                As <b>zonas de controle</b>, discriminadas em par e ímpar, apontam quais casas são controladas pelo jogador de sua paridade. A zona de controle
-                de um jogador é igual às casas de sua grade mais as zonas de engajamento em que ele tenha mais cartas do que o oponente. Caso os jogadores
-                tenham uma quantidade igual de cartas em uma zona de engajamento, nenhum no momento a controla; ao invés de em uma zona de controle, diz-se que
-                o controle dessa zona de engajamento está, pois, <b>disputado</b>.
+                As <b>zonas de controle</b>, discriminadas em par e ímpar, apontam quais casas são controladas pelo jogador de mesma paridade. A zona de
+                controle de um jogador é igual às casas de sua grade mais as zonas de engajamento em que ele tenha mais cartas que o oponente.
+              </p>
+              <p class="text-block">
+                Zonas de engajamento sem cartas não são controladas por nenhum jogador; diz-se, assim, que seu controle está <b>vacante</b>. Em adição, zonas de
+                engajamento com cartas, mas em que cada jogador tenha a mesma quantidade do outro, também não são controladas por nenhum jogador; nesses casos,
+                diz-se que seu controle está <b>disputado</b>.
               </p>
             </div>
           </section>
@@ -335,13 +338,13 @@
                 nome após o hífen; para o mesmo exemplo, essa abreviação equivale, pois, a <q>D3</q>.
               </p>
               <p class="text-block">
-                Para casas em grades do campo, também é possível usar uma nomeação alternativa, em que uma casa é especificada por, nesta ordem, sua zona
-                vertical, sua zona horizontal e a paridade de sua grade. Como exemplo, a expressão <q>corpo esquerdo da retaguarda ímpar</q> equivale à casa
-                <q>F1-B2</q>, ou seja, a casa na fileira B e coluna 2 da grade ímpar do campo.
+                Para casas em grades do campo, é possível usar uma nomeação alternativa, em que uma casa é especificada por, nesta ordem, sua zona vertical, sua
+                zona horizontal e a paridade de sua grade. Como exemplo, a expressão <q>corpo esquerdo da retaguarda ímpar</q> equivale à casa <q>F1-B2</q>, ou
+                seja, a casa na fileira B e coluna 2 da grade ímpar do campo.
               </p>
               <p class="text-block">
                 Por fim, a nomeação de uma zona de engajamento consiste da letra Z seguida do número das colunas entre as quais está. Como exemplo, <q>Z3</q>
-                aponta uma zona de engajamento no corpo direito do campo.
+                aponta a zona de engajamento do corpo direito do campo.
               </p>
             </div>
           </section>
@@ -1253,13 +1256,13 @@
             Por padrão, ações são <b>concluídas</b> no momento em que são iniciadas. Contudo, algumas – em particular, <q>canalizar</q> – podem levar certo
             tempo até serem concluídas. Esse tempo é indicado por seu <b>custo de fluxo</b>, que, em períodos do combate, é medido em segmentos. Como exemplo,
             se uma ação com um custo de fluxo igual a 3 é acionada no segmento 6 do bloco 2 de um combate, ela apenas é concluída no segmento 3 do bloco 2 desse
-            combate. Ações cujo custo de fluxo seja 0 são consideradas sem custo de fluxo, sendo concluídas imediatamente.
+            combate. Ações cujo custo de fluxo seja 0 são consideradas sem custo de fluxo, sendo, pois, as que são concluídas imediatamente.
           </p>
           <p class="text-block">
             Durante o progresso de uma ação – que, nesse estado, é qualificada como <b>em andamento</b> –, o ente que a comete se torna <b>ocupado</b> e não
-            pode, nesse estado, cometer outras ações, salvo a ação livre <q><a href="">abortar</a></q>, via que ele <b>interrompe</b> a ação em andamento, que é
-            então qualificada como <b>abortada</b>. Uma ação também pode ser interrompida via outros atos – em geral, oriundos do oponente –; nesses casos, ao
-            invés de como abortada, ela é qualificada como <b>impedida</b>.
+            pode, nesse estado, cometer outras ações, salvo a ação livre <q><a href="#action-abort">abortar</a></q>, via que ele <b>interrompe</b> a ação em
+            andamento, que é então qualificada como <b>abortada</b>. Uma ação também pode ser interrompida via outros atos – em geral, oriundos do oponente –;
+            nesses casos, ao invés de como abortada, ela é qualificada como <b>impedida</b>.
           </p>
           <p class="text-block">
             Uma ação interrompida não é considerada concluída, mas é considerada cometida, pelo que ainda desenvolve sua jogada. Com isso, um ente se esgota
@@ -1273,8 +1276,8 @@
           <p class="text-block">
             Uma magia apenas é usada quando a ação <q>canalizar</q> que a mirou é concluída. O custo de fluxo base dessa ação varia por magia, de 0 a 5; por
             extensão, esses valores equivalem, respectivamente, ao <b>custo de fluxo mínimo</b> e ao <b>custo de fluxo máximo</b> de toda magia. É possível que
-            efeitos ajustem o custo de fluxo para canalização de uma magia, mas seu valor atual nunca pode ser menor que seu valor mínimo, e enquanto ele for
-            maior que seu valor máximo sua magia não pode ser canalizada.
+            efeitos ajustem o custo de fluxo para canalização de uma magia, mas seu valor atual nunca pode ser menor que o custo de fluxo mínimo, e enquanto ele
+            for maior que o custo de fluxo máximo sua magia não pode ser canalizada.
           </p>
         </div>
       </section>
@@ -1710,11 +1713,10 @@
               <hr>
               <p class="text-block">
                 O escopo distante varia de R0 a R5, e é usado para algumas magias e para os ataques <q>disparar</q> – presente em fundas, arcos e bestas – e
-                <q>arremessar</q> – presente em algumas lanças. Um ataque ou efeito de escopo <q>R</q> pode mirar apenas o que estiver a <var>n</var> casas de
-                seu acionante, em que <var>n</var> é igual à extensão do alcance. A distância entre o acionante e uma casa é calculada sempre horizontal ou
-                verticalmente, pelo que casas em uma linha não reta até ele são computadas enquanto uma combinação da distância horizontal e vertical até elas.
-                Em adição, para efeitos da determinação desse alcance, as casas da divisória – efetivamente criadas apenas enquanto zonas de engajamento – são
-                sempre computadas, mesmo quando não existirem.
+                <q>arremessar</q> – presente em algumas lanças. Um ataque ou efeito de escopo <q>R</q> pode mirar apenas o que estiver a <var>n</var> casas –
+                incluindo zonas de engajamento – de seu acionante, em que <var>n</var> é igual à extensão do alcance. A distância entre o acionante e uma casa é
+                calculada sempre horizontal ou verticalmente, pelo que casas em uma linha não reta até ele são computadas enquanto uma combinação da distância
+                horizontal e vertical até elas.
               </p>
               <p class="text-block">
                 Com isso, o alcance: R0 abarca apenas o que estiver na mesma casa que o acionante, tal como os alcances de escopo próximo; R1 abarca o que
@@ -1797,9 +1799,9 @@
               </p>
               <hr>
               <p class="text-block">
-                Por fim, de modo a controlarem melhor o mana, metothes – isso é, canalizadores de Metoth – têm acesso às ações <q><a href="">expelir</a></q> e
-                <q><a href="">absorver</a></q>, que, respectivamente, transferem parte de seu mana de Metoth para a casa em que estão e transferem até todo o
-                mana da casa em que estão para seu mana de Metoth, enquanto o restaurando.
+                Por fim, de modo a controlarem melhor o mana, metothes – isso é, canalizadores de Metoth – têm acesso às ações
+                <q><a href="#action-expel">expelir</a></q> e <q><a href="#action-absorb">absorver</a></q>, que, respectivamente, transferem parte de seu mana de
+                Metoth para a casa em que estão e transferem até todo o mana da casa em que estão para seu mana de Metoth, enquanto o restaurando.
               </p>
             </div>
           </section>
@@ -2007,8 +2009,8 @@
                 <li class="text-block">
                   Humanoides cujo nome da atuação seja <b>fundeiro</b>, <b>arqueiro</b> ou <b>besteiro</b> têm valores acima do valor base para sua raça nas,
                   respectivamente, estatísticas de luta <q>fundas</q>, <q>arcos</q> e <q>bestas</q>. Logo, eles são mais eficientes fora de zonas de
-                  engajamento, onde podem desferir contra inimigos ataques distantes sem o risco de sofrerem ataques reativos. Dessa forma, seu tipo de
-                  atuação é o <b>combate distante</b>.
+                  engajamento, onde podem desferir contra inimigos ataques distantes sem o risco de sofrerem ataques reativos. Dessa forma, seu tipo de atuação
+                  é o <b>combate distante</b>.
                 </li>
                 <li class="text-block">
                   Humanoides cujo nome da atuação seja <b>teurgo</b>, <b>bruxo</b>, <b>mago</b> ou <b>feiticeiro</b> possuem estatísticas de canalização, pelo
@@ -2513,35 +2515,42 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Na <b>etapa da alocação</b>, cada jogador pode vincular a seus entes no campo equipamentos, alternar o uso destes e canalizar certas magias.
+            Na <b>etapa da alocação</b>, cada jogador pode, sobretudo, vincular a seus entes no campo equipamentos e canalizar magias que os preparam para os
+            combates da etapa da batalha.
           </p>
           <p class="text-block">
-            Essa etapa se desenvolve através de <b>turnos da alocação</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade par,
-            cada qual com 1 jogada.
+            Esta etapa se desenvolve através de <b>turnos da alocação</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade par, cada
+            qual com 1 jogada.
           </p>
           <p class="text-block">
-            Em cada turno da alocação, o controlador do fluxo pode desenvolver sua jogada basicamente via:
+            Em cada turno da alocação, o controlador do fluxo pode desenvolver sua jogada via:
           </p>
           <ul id="allocation-step-default-actions-list">
             <li class="text-block">
-              As ações plenas <q><a href="">equipar</a></q> e <q><a href="">canalizar</a></q>.
+              As ações plenas <q><a href="#action-equip">equipar</a></q> e <q><a href="#action-channel">canalizar</a></q>.
             </li>
             <li class="text-block">
-              A ação livre <q><a href="">manejar</a></q>.
+              A ação livre <q><a href="#action-handle">manejar</a></q>.
             </li>
           </ul>
           <p class="text-block">
-            Durante esta etapa, o custo de fluxo de uma ação cometida é registrado, de modo que seja somado ao custo de fluxo de outras ações cometidas pelo
-            mesmo acionante. Com isso, nesta etapa um acionante apenas pode cometer ações cujo custo de fluxo, quando somado ao total do custo de fluxo de
-            ações que ele já cometeu lá, não resulte em um valor maior que 5.
-          </p>
-          <p class="text-block">
-            Em adição, embora isto já seja explicado na descrição da ação <q>canalizar</q>, convém salientar que: o alvo dessa ação deve ser uma magia
-            persistente ou uma cujo efeito tenha como alvo outra magia; a magia canalizada não pode mirar componentes do oponente, como suas cartas ou casas.
-          </p>
-          <p class="text-block">
             Quando um controlador do fluxo não puder cometer nenhuma ação plena, o fluxo avança automaticamente, sem, pois, que sua jogada seja desenvolvida.
           </p>
+          <hr>
+          <p class="text-block">
+            Em etapas da alocação, o custo de fluxo de uma ação cometida é registrado e somado ao custo de fluxo de outras ações cometidas pelo mesmo acionante,
+            de modo que durante uma etapa da alocação um acionante apenas possa cometer ações cujo custo de fluxo combinado não resulte em um valor maior que 5.
+            Como exemplo, se em um turno da alocação um ente canaliza uma magia cujo custo de fluxo seja 3, durante o resto de sua etapa da alocação apenas é
+            possível que ele cometa ações cujo custo de fluxo não ultrapasse 2, e, após cometida uma ação cujo custo de fluxo seja 2, esse ente não pode mais
+            cometer lá ações que tenham custo de fluxo.
+          </p>
+          <p class="text-block">
+            Durante etapas da alocação, o alvo de <q>canalizar</q> apenas pode ser uma magia persistente ou uma que mire outra magia. Em adição, magias
+            canalizadas lá não podem mirar componentes do oponente de seu jogador, como suas cartas ou casas. Por fim, para propósitos do controle da potência
+            de magias persistentes, o segmento de uso de magias canalizadas lá fica excepcionalmente em um período chamado de
+            <a href="#break-periods">pós-combate</a>, sendo, no bloco das magias, o segmento cujo número seja igual ao valor de sua potência atual.
+          </p>
+          <hr>
           <p class="text-block">
             A etapa da alocação é concluída quando um turno seu for concluído sem que algum jogador tenha desenvolvido uma jogada.
           </p>
@@ -2580,15 +2589,16 @@
                   A ação reativa <q><a href="">defender</a></q>, em que o acionante comete uma manobra defensiva contra uma manobra ofensiva lhe desferida.
                 </li>
                 <li class="text-block">
-                  A ação parcial <q><a href="">engajar</a></q>, que, necessária para desferir ataques próximos, ou cria uma zona de engajamento entre o
-                  acionante e outro ente ou posiciona o acionante em uma zona de engajamento já existente.
+                  A ação parcial <q><a href="">engajar</a></q>, que, necessária para desferir ataques próximos, posiciona o acionante em uma zona de
+                  engajamento.
                 </li>
                 <li class="text-block">
-                  A ação reativa <q><a href="">interceptar</a></q>, que altera para o acionante o ente alvo de uma ação <q>engajar</q>.
+                  A ação reativa <q><a href="">interceptar</a></q>, em que o acionante é colocado em uma zona de engajamento recém-ocupada por um ente do
+                  oponente.
                 </li>
                 <li class="text-block">
-                  A ação parcial <q><a href="">desengajar</a></q>, que desloca o acionante de uma zona de engajamento para uma casa adjacente na grade do
-                  campo de seu jogador.
+                  A ação parcial <q><a href="">desengajar</a></q>, que desloca o acionante de uma zona de engajamento para a casa adjacente na vanguarda de seu
+                  jogador.
                 </li>
                 <li class="text-block">
                   A ação parcial <q><a href="">manejar</a></q>, que alterna equipamentos em uso do acionante.
@@ -2727,6 +2737,66 @@
     </header>
     <div class="content-body">
       <dl id="actions-list">
+        <div id="action-abort" class="action-container">
+          <div class="action-header">
+            <dt>Abortar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação livre.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um ente ocupado.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>inexistente.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante interrompe sua ação em andamento. O interrompimento de ações é detalhado em <a href="#actions-flow-cost">Custo de fluxo de ações</a>.
+            </p>
+          </dd>
+        </div>
+        <div id="action-absorb" class="action-container">
+          <div class="action-header">
+            <dt>Absorver</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação livre.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um metothe em uma casa com mana.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>a casa em que acionante estiver.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#redeployment-period">períodos da remobilização</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante transfere para seu mana de Metoth até todo mana em alvo, de modo a restaurar 1 ponto de mana de Metoth por ponto de mana transferido.
+            </p>
+            <p class="text-block">
+              Esta ação também é habilitada a donos dos apetrechos <q>Bastão de Absorção</q> e <q>Urna de Ectoplasma</q> enquanto eles estiverem em uso, mas,
+              nesses casos, o mana é transferido para o apetrecho, ao invés de para acionante.
+            </p>
+          </dd>
+        </div>
         <div id="action-attack" class="action-container">
           <div class="action-header">
             <dt>Atacar</dt>
@@ -2739,11 +2809,11 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer ente ativo.</dd>
+                <dd>um ente ativo.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>qualquer ente ativo.</dd>
+                <dd>um ente ativo.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -2751,7 +2821,8 @@
               </div>
             </dl>
             <p class="text-block">
-              Esta é uma superação para ações que cometem manobras ofensivas. Ataques são detalhados em <a href="#attacks-and-defenses">Ataques e defesas</a>.
+              Esta é uma superação para ações que cometem manobras ofensivas. Ataques são detalhados, sobretudo, em <a href="#attacks-and-defenses">Ataques e
+              defesas</a>.
             </p>
           </dd>
         </div>
@@ -2784,6 +2855,56 @@
             </p>
           </dd>
         </div>
+        <div id="action-channel" class="action-container">
+          <div class="action-header">
+            <dt>Canalizar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um canalizador ativo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>uma magia suspensa ou pertencente a acionante e em desuso.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#allocation-step">turnos da alocação</a>, <a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante canaliza alvo, seguindo este processo:
+            </p>
+            <ol id="steps-to-channel-list">
+              <li class="text-block">
+                Acionante escolhe o alvo da magia, se existente.
+              </li>
+              <li class="text-block">
+                Acionante atribui pontos de seu <a href="#channeling-stats">mana</a> para a canalização da magia, se necessário.
+              </li>
+              <li class="text-block">
+                Acionante ativa a magia, caso ela ainda não esteja ativa. Por extensão, essa magia se torna um pertence de acionante.
+              </li>
+              <li class="text-block">
+                Acionante paga o custo de fluxo de canalização da magia. O funcionamento do custo de fluxo em combates é detalhado em
+                <a href="#actions-flow-cost">Custo de fluxo de ações</a>; já em turnos da alocação, é detalhado em <a href="#allocation-step">Etapa da
+                alocação</a>.
+              </li>
+              <li class="text-block">
+                Ao fim do custo de fluxo da magia, o mana lhe atribuído é gasto, e é convertido em sua <a href="#magics-potency">potência</a>.
+              </li>
+              <li class="text-block">
+                A canalização é concluída, e sua magia entra em uso, durante um tempo dependente de sua <a href="#magics-duration">duração</a>.
+              </li>
+            </ol>
+          </dd>
+        </div>
         <div id="action-summon" class="action-container">
           <div class="action-header">
             <dt>Convocar</dt>
@@ -2796,11 +2917,11 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer vothe em uma grade do campo; donos de <q>Bigorna da Animação</q>.</dd>
+                <dd>um vothe em uma grade do campo; um dono de <q>Bigorna da Animação</q>.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>qualquer ente cuja convocação esteja habilitada para convocante.</dd>
+                <dd>um ente cuja convocação esteja habilitada para acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -2838,7 +2959,7 @@
               </li>
             </ul>
             <p class="text-block">
-              As demais fichas não são convocáveis através desta ação, sendo, pois, convocadas apenas via efeitos de cartas, em que:
+              As demais fichas não são convocáveis através desta ação, sendo, pois, convocadas diretamente via efeitos de cartas, em que:
             </p>
             <ul id="tokens-card-summoners-list">
               <li class="text-block">
@@ -2865,7 +2986,7 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer ente sendo atacado.</dd>
+                <dd>um ente sendo atacado.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
@@ -2877,7 +2998,8 @@
               </div>
             </dl>
             <p class="text-block">
-              Esta é uma superação para ações que cometem manobras defensivas. Defesas são detalhadas em <a href="#attacks-and-defenses">Ataques e defesas</a>.
+              Esta é uma superação para ações que cometem manobras defensivas. Defesas são detalhadas, sobretudo, em <a href="#attacks-and-defenses">Ataques e
+              defesas</a>.
             </p>
           </dd>
         </div>
@@ -2893,7 +3015,7 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer ficha controlável em uma grade do campo.</dd>
+                <dd>uma ficha controlável em uma grade do campo.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
@@ -2909,6 +3031,37 @@
             </p>
           </dd>
         </div>
+        <div id="action-disengage" class="action-container">
+          <div class="action-header">
+            <dt>Desengajar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação parcial.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um ente físico em uma zona de engajamento controlada por seu jogador.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>a casa na vanguarda do jogador de acionante adjacente a acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante ocupa alvo. Todavia, esta ação apenas pode ser cometida enquanto alvo estiver desocupado.
+            </p>
+            <p class="text-block">
+              Quando esta ação é iniciada, o oponente pode escolher um ente seu para desferir contra acionante um ataque distante reativo, sendo isso possível.
+            </p>
+          </dd>
+        </div>
         <div id="action-unequip" class="action-container">
           <div class="action-header">
             <dt>Desequipar</dt>
@@ -2921,11 +3074,11 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer humanoide em uma grade do campo.</dd>
+                <dd>um humanoide em uma grade do campo.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>qualquer equipamento pertencido pelo acionante.</dd>
+                <dd>um equipamento pertencido pelo acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -2935,6 +3088,45 @@
             <p class="text-block">
               Suspende alvo, no processo: suspendendo também equipamentos vinculados a ele; desusando as magias vinculadas a ele cuja duração não seja
               permanente.
+            </p>
+          </dd>
+        </div>
+        <div id="action-engage" class="action-container">
+          <div class="action-header">
+            <dt>Engajar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação parcial.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um ente físico em uma vanguarda ou em uma zona de engajamento controlada por seu jogador.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>uma zona de engajamento.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante ocupa alvo.
+            </p>
+            <p class="text-block">
+              Se acionante estiver em uma vanguarda, o alvo desta ação, definido automaticamente, é igual à zona de engajamento lhe adjacente. Por outro lado,
+              se acionante estiver em uma zona de engajamento, ele escolhe uma zona de engajamento adjacente a em que estiver para que seja o alvo desta ação.
+            </p>
+            <p class="text-block">
+              Quando esta ação é iniciada, o oponente pode escolher um ente seu para desferir contra acionante um ataque distante reativo, sendo isso possível.
+            </p>
+            <p class="text-block">
+              Por fim, concluída esta ação, se não houver nenhum ente do oponente em alvo mas houver um ente seu na casa de sua vanguarda adjacente a alvo, esse
+              ente é automaticamente deslocado para lá, a não ser que outro ente do oponente cometa a ação reativa <a href="#action-intercept">interceptar</a>.
             </p>
           </dd>
         </div>
@@ -2950,11 +3142,11 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer humanoide em uma grade do campo.</dd>
+                <dd>um humanoide em uma grade do campo.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>qualquer equipamento suspenso do jogador de acionante.</dd>
+                <dd>um equipamento suspenso do jogador de acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -2970,6 +3162,35 @@
             </p>
           </dd>
         </div>
+        <div id="action-expel" class="action-container">
+          <div class="action-header">
+            <dt>Expelir</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação parcial.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um metothe em uma grade do campo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>a casa em que acionante estiver.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante transfere para alvo até todo seu mana disponível de Metoth. Por padrão, o mana transferido permanece lá até o fim da etapa da batalha em
+              que se estiver, e pode ser retransferido para metothes via a ação <a href="action-absorb">absorver</a>.
+            </p>
+          </dd>
+        </div>
         <div id="action-handle" class="action-container">
           <div class="action-header">
             <dt>Manejar</dt>
@@ -2982,11 +3203,11 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer humanoide ativo.</dd>
+                <dd>um humanoide ativo.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>qualquer equipamento dinâmico pertencido pelo acionante.</dd>
+                <dd>um equipamento dinâmico pertencido pelo acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3016,11 +3237,11 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer humanoide suspenso.</dd>
+                <dd>um humanoide suspenso.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>qualquer casa no campo que esteja desocupada e esteja na grade do jogador de acionante.</dd>
+                <dd>uma casa no campo que esteja desocupada e esteja na grade do jogador de acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3032,7 +3253,7 @@
             </p>
             <p class="text-block">
               Excepcionalmente para goblines, esta ação também pode ser cometida no <a href="#combat-period">período do combate</a>, mas, lá, seu alvo deve ser
-              uma zona de engajamento existente.
+              uma zona de engajamento ocupada.
             </p>
           </dd>
         </div>
@@ -3061,7 +3282,7 @@
             </dl>
             <p class="text-block">
               Esta é uma superação para as ações <q><a href="#action-relocate">posicionar</a></q> e <q><a href="#action-transfer">transferir</a></q>, que,
-              respectivamente, mudam a casa ocupada por uma tropa e mudam o dono de um equipamento.
+              respectivamente, mudam a casa ocupada por um ente ativo e mudam o dono de um equipamento.
             </p>
           </dd>
         </div>
@@ -3077,11 +3298,11 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer carta de um baralho principal.</dd>
+                <dd>uma carta de um baralho principal.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>qualquer carta do baralho coadjuvante do conjunto de baralhos de acionante.</dd>
+                <dd>uma carta do baralho coadjuvante do conjunto de baralhos de acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3106,11 +3327,11 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer ente em uma grade do campo.</dd>
+                <dd>um ente em uma grade do campo.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>qualquer casa no campo que esteja na grade de acionante.</dd>
+                <dd>uma casa no campo que esteja na grade de acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3126,11 +3347,11 @@
             </p>
             <p class="text-block">
               Excepcionalmente para halfings, esta ação também pode ser cometida em <a href="#deployment-step">turnos da mobilização</a>, desde que, ao longo de
-              sua etapa da mobilização, apenas 1 vez por acionante.
+              uma etapa da mobilização, apenas 1 vez por acionante.
             </p>
             <p class="text-block">
-              Excepcionalmente para os donos de apetrechos <q>Tapete Voador</q>, esta ação também pode ser cometida em <a href="#combat-period">períodos do
-              combate</a>, e, lá, seu alvo também pode ser zonas de engajamento existentes.
+              Excepcionalmente para donos dos apetrechos <q>Tapete Voador</q>, esta ação também pode ser cometida em <a href="#combat-period">períodos do
+              combate</a>, e, lá, seu alvo também pode ser zonas de engajamento ocupadas.
             </p>
           </dd>
         </div>
@@ -3146,7 +3367,7 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer humanoide em uma grade do campo.</dd>
+                <dd>um humanoide em uma grade do campo.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
@@ -3192,6 +3413,35 @@
             </p>
           </dd>
         </div>
+        <div id="action-sustain" class="action-container">
+          <div class="action-header">
+            <dt>Sustentar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação reativa.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um ente que tenha canalizado uma magia sustentada.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>a magia canalizada por acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante mantém alvo em uso, e o sustenta após cada custo de fluxo seu para sustentação. O funcionamento de magias sustentadas é detalhado em
+              <a href="#magics-duration">Duração de magias</a>.
+            </p>
+          </dd>
+        </div>
         <div id="action-transfer" class="action-container">
           <div class="action-header">
             <dt>Transferir</dt>
@@ -3204,11 +3454,11 @@
               </div>
               <div class="action-info-container committer">
                 <dt>Acionante</dt>
-                <dd>qualquer humanoide em uma grade do campo.</dd>
+                <dd>um humanoide em uma grade do campo.</dd>
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>qualquer equipamento pertencido pelo acionante.</dd>
+                <dd>um equipamento pertencido pelo acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3221,7 +3471,7 @@
             </p>
             <p class="text-block">
               Ao sofrer a ação, alvo é automaticamente desusado caso acionante o esteja usando. Em adição, a verificação para o uso automático de alvo por seu
-              novo dono ocorre tal como a em <a href="#action-equip">Equipar</a>.
+              novo dono ocorre tal como em <a href="#action-equip">Equipar</a>.
             </p>
           </dd>
         </div>

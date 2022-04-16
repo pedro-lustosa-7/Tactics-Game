@@ -91,7 +91,7 @@ Desferindo Ataques Próximos:
     3. É criada uma ponte de engajamento na coluna do acionante.
     4. É lançado o espaço de intermissão, e habilitada ao oponente a jogada "Interceptar".
     5. O oponente pode usar Interceptar para, aproveitando-se da ponte de engajamento, usar uma das cartas adjacentes à que será engajada para negar esse engajamento e, ao invés disso, definir a zona de engajamento entre a carta escolhida e o engajador original.
-    6. Se o engajador não for interceptado, seu alvo, antes de ser arrastado para a zona de engajamento, poderá desferir um ataque reativo contra ele caso sua arma seja de alcance com escopo distante ou global.
+    6. Se o engajador não for interceptado, seu alvo, antes de ser arrastado para a zona de engajamento, poderá desferir um ataque reativo contra ele caso sua arma seja de alcance com escopo distante.
     7. Após o eventual ataque reativo, o alvo será arrastado para a zona de engajamento.
   2. Para entrar em uma zona de engajamento:
     1. Usa-se a ação parcial rápida "Engajar".
