@@ -37,10 +37,9 @@ Convocações
               1.1.2 Seus pontos de ataque equivalem a 1/4 da energia atual do ente, arredondado para cima.
               1.1.3 Seu dano é etéreo, e igual ao poder do atacante.
           2. Vampirizar:
-            2.1 Ente escolhe um alvo, que precisa ter uma vontade atual igual ou menor que a sua.
-            2.2 A cada 5 segmentos desde o início da ação, o ente astral ganha uma energia igual à metade do vigor atual – arredondado para cima – de seu alvo.
-            2.3 O máximo de energia que pode ser ganhado desse modo é igual ao dobro do vigor atual de alvo. Quando isso acontecer, a ação é concluída.
-            2.4 Em cada segmento de coleta de energia, antes disso a vontade e o vigor atual de alvo são verificados novamente, e caso eles não permitam mais a continuidade dessa ação, ela é interrompida.
+            2.1 Após iniciada, esta ação por padrão fica em andamento até o fim do combate atual ou até acionante estar com 20 pontos de energia, embora possa ser abortada.
+            2.2 Ao fim de cada 5 segmentos desde o início desta ação, acionante restaura uma quantidade de pontos de energia igual à metade do vigor de alvo, tendo como referência seu valor no momento de cada restauração.
+            2.3 Imediatamente antes de acionante restaurar sua energia via esta ação, ela é impedida caso a vontade de alvo seja no momento maior que a de acionante.
           3. Possuir:
             3.1 Ente escolhe um alvo, que não deve estar esgotado e deve ter uma vontade atual igual ou menor que a sua.
             3.2 Em adição, ele precisa gastar uma quantidade de energia igual ao maior valor entre 5 e: ( Vontade de Alvo - Poder de Ente ) * 5.
@@ -50,13 +49,12 @@ Convocações
 
       Anjos:
         No combate, as ações de anjos são:
-          1. Expulsar:
-            1.1 Remove 1 demônio.
-          2. Dissipar:
-            2.1 Afasta 1 magia negativa.
-          3. Amparar:
-            3.1 Durante o resto do combate atual, alvo não pode ser mirado por entes astrais ou por magias negativas. Ações já em andamento provenientes dessas fontes, como "vampirizar", são impedidas.
-            3.2 Desusa magias negativas já vinculadas a alvo.
+          1. Banir:
+            1.1 Remove 1 demônio, ou finda 1 magia negativa em uso.
+          2. Amparar:
+            2.1 Após iniciada, esta ação por padrão fica em andamento até o fim do combate atual, embora possa ser abortada.
+            2.2 Ao ser iniciada, desusa magias negativas vinculadas a alvo, e impede ações em andamento de [entes astrais do oponente/magias negativas] que o mirem diretamente.
+            2.3 Enquanto esta ação estiver em andamento, alvo não pode ser diretamente mirado por entes astrais do oponente e por magias negativas.
 
       Em remobilizações, todas as fichas de entes astrais têm acesso a:
         1. Posicionar: Funciona do mesmo modo que com entes físicos.

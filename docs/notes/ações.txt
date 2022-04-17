@@ -34,7 +34,7 @@ Ações por Estágios:
 
   Etapa do Arranjo:
     Ações Plenas:
-      Permutar
+      Trocar
 
   Etapa da Mobilização:
     Ações Plenas:
@@ -53,11 +53,10 @@ Ações por Estágios:
     Ações Plenas:
       Atacar
       Canalizar        ( Apenas para canalizadores )
+      Banir            ( Apenas anjos )
+      Amparar          ( Apenas anjos )
       Vampirizar       ( Apenas espíritos e demônios )
       Possuir          ( Apenas espíritos e demônios )
-      Expulsar         ( Apenas anjos )
-      Dissipar         ( Apenas anjos )
-      Amparar          ( Apenas anjos )
       Raio de Mana     ( Apenas via apetrecho "Bastão de Absorção" )
       Rasgar           ( Apenas via apetrecho "Bastão de Absorção" )
       Raio de Fogo     ( Apenas via apetrecho "Cajado Chamejante" )

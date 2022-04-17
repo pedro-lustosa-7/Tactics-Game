@@ -42,7 +42,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Quem controla a matéria e a mente tem pouca dificuldade em expressar seus pensamentos aos mortos. Quando estes pavimentam campos de batalha, tal habilidade costuma ser apreciada.';
+    content.epigraph = 'Quem controla a matéria e a mente tem pouca dificuldade em angariar o serviço dos mortos. Os que pavimentam campos de batalha costumam ser uma mão de obra barata e apreciada.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -80,8 +80,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Dono deve ter ao menos 1 nível em Enoth.\n\n' +
-      'Em pré-combates, por ente de baralho teu afastado, esta magia convoca 1 ficha de zumbi vezes metade do nível em Enoth de dono. Então, distribuis essas fichas em zonas de engajamento – novas ou não.\n\n' +
-      'Esta magia não convoca zumbis enquanto tiveres mais que 50.';
+      'Em pré-combates, por humanoide teu afastado, esta magia convoca 1 ficha de zumbi vezes metade do nível em Enoth de dono, que então distribuis em zonas de engajamento.';
   }
 
   // Ordem inicial das variações desta carta na grade

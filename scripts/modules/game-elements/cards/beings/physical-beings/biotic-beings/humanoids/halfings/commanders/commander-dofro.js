@@ -147,9 +147,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Ao fim de arranjos, deves permutar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de preço igual ou menor que o da relíquia. ' +
-      'Caso o tamanho da relíquia permutada não seja igual ao de nenhum ente de seu novo baralho, ele muda para o de seu comandante.\n\n' +
-      'Em batalhas, derrotas o oponente caso a relíquia permutada não esteja ativa.';
+      'Ao fim de arranjos, deves trocar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de preço igual ou menor que o da relíquia. ' +
+      'Se o tamanho da relíquia trocada não for igual ao de nenhum ente de seu novo baralho, ele muda para o de seu comandante.\n\n' +
+      'Em batalhas, derrotas o oponente caso a relíquia trocada não esteja ativa.';
   }
 
   // Ordem inicial das variações desta carta na grade

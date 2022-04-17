@@ -121,8 +121,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, este comandante convoca 1 lobo por – e para cada – zona de engajamento existente.\n\n' +
-      'Tão logo o oponente: crie uma zona de engajamento, este comandante convoca 1 urso para lá; afaste uma tropa tua, este comandante convoca 1 enxame para uma zona de engajamento – nova ou não – a tua escolha.';
+      'Tão logo um ente do oponente ocupe uma zona de engajamento desocupada, este comandante convoca 1 urso para lá.\n\n' +
+      'Tão logo o oponente afaste uma tropa tua, este comandante convoca 1 enxame para uma zona de engajamento a tua escolha.\n\n' +
+      'Em pré-combates, este comandante convoca 1 lobo por – e para cada – zona de engajamento ocupada.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -189,7 +189,7 @@ defineProperties: {
       return validation;
     }
 
-    /// Permuta cartas entre dois baralhos
+    /// Troca baralho de cartas
     deck.swap = function ( cardsSet, skipValidation = false ) {
       // Identificadores
       var { old: oldCards, new: newCards } = cardsSet,
@@ -226,7 +226,7 @@ defineProperties: {
       // Valida baralhos, e captura seu objeto de validação
       for( let deck of [ this, newCardsDeck ] ) validationArray.push( deck.validate( { shortCircuit: true, skipMinDeckCards: true } ) );
 
-      // Caso ao menos um dos baralhos esteja inválido, desfaz a permutação
+      // Caso ao menos um dos baralhos esteja inválido, desfaz a troca
       if( validationArray.some( validation => !validation.isValid ) ) this.swap( { old: newCards, new: oldCards }, true );
 
       // Retorna arranjo de validação

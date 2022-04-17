@@ -93,7 +93,7 @@ defineProperties: {
         // Título
         title: 'Afã Combativo',
         // Descrição
-        description: 'Quando um ente cometer "engajar" ou "desengajar", o oponente pode escolher 1 ogro em sua casa para desferir contra ele 1 ataque próximo reativo, antes do ataque distante reativo provocado por essas ações.'
+        description: '1 ogro na mesma casa de um ente adversário que acione "engajar" ou "desengajar" pode desferir contra ele 1 ataque próximo reativo, antes do ataque distante reativo provocado por essas ações.'
       }
     } );
 

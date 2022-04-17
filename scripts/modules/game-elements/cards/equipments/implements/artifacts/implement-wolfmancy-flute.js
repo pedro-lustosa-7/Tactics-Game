@@ -78,7 +78,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, este apetrecho convoca 1 lobo, que posicionas em uma zona de engajamento – nova ou não.';
+      'Em pré-combates, este apetrecho convoca 1 lobo, que posicionas em uma zona de engajamento.';
   }
 
   // Ordem inicial das variações desta carta na grade

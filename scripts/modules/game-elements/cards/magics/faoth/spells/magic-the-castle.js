@@ -80,8 +80,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'O oponente deve gastar 1 ponto de destino como custo para acionar "engajar". Esse ponto é: se com apenas 1 alvo possível à ação, incontestável; do contrário, contestável, em que, caso contestes, escolhes o alvo da ação.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por ações "engajar" e "desengajar" do oponente, até ser igual a 4.';
+      '1 vez por parada de combate defensiva tua, podes gastar 1 ponto de destino incontestável para conceder ao defensor 3 pontos de bônus de defesa.\n\n' +
+      'O custo de mana mínimo desta magia diminui em 2 por parada de combate lançada pelo oponente, até ser igual a 4.';
   }
 
   // Ordem inicial das variações desta carta na grade

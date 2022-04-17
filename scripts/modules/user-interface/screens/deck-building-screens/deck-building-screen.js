@@ -528,7 +528,7 @@ defineProperties: {
         htmlInput.value = this.main.displayName;
 
         /// Texto de aviso
-        targetInput.placeholder = 'Apenas são aceitas letras latinas';
+        targetInput.placeholder = 'Apenas dígitos e letras latinas';
 
         /// Quantidade máxima de caracteres
         targetInput.maxLength = 30;
@@ -536,9 +536,9 @@ defineProperties: {
         /// Validade inicial
         if( htmlInput.value.length > 0 && htmlInput.value.length <= targetInput.maxLength ) targetInput.isValid = true;
 
-        // Evento para limitar caracteres usáveis para espaços e letras do alfabeto latino básico, suplementar e estendido-A
+        // Evento para limitar caracteres usáveis para espaços, dígitos e letras do alfabeto latino básico, suplementar e estendido-A
         targetInput.addListener( 'input', () =>
-          htmlInput.value = htmlInput.value.trimStart().replace( /[^ A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u017E]/g, '' ).replace( /\s+/g, ' ' )
+          htmlInput.value = htmlInput.value.trimStart().replace( /[^ 0-9A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u017E]/g, '' ).replace( /\s+/g, ' ' )
         );
 
         // Evento para definir validade do campo de inserção

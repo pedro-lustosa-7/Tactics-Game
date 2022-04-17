@@ -89,7 +89,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Sendo entes físicos não levitados, desabilita as ações: “engajar” e “atacar”, entre alvo e outrem; "desengajar" e "recuar", para alvo.\n\n' +
+      'Para alvo, se ele não estiver levitado desabilita as ações “engajar”, "interceptar" e "desengajar". Entre alvo e outros entes físicos, se ambos não estiverem levitados desabilita a ação “atacar”.\n\n' +
       'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem cometer essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.';
   }
 

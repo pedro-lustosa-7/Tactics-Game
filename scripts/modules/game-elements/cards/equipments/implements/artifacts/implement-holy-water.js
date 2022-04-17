@@ -42,7 +42,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Não temas o mal extrafísico, soldado. Foste aspergido por uma água abençoada por um sacerdote da Fé, e, enquanto seu efeito durar, nenhuma entidade astral terá poder sobre ti.';
+    content.epigraph = 'Soldado, não temas o mal extrafísico: foste aspergido por uma água abençoada por um Alto Sacerdote. Enquanto seu efeito durar, nenhuma entidade astral terá poder sobre ti.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

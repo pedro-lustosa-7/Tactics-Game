@@ -74,7 +74,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Dono se torna levitado.\n\n' +
-      'Em combates, habilita a dono ação parcial "posicionar", cujo efeito é como o da homônima de remobilizações, com a diferença de que podes o colocar em zonas de engajamento existentes.\n\n' +
+      'Em combates, habilita a dono ação parcial "posicionar", cujo efeito é como o da homônima de remobilizações, com a diferença de que podes o colocar em zonas de engajamento ocupadas.\n\n' +
       'Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de 3.';
   }
 

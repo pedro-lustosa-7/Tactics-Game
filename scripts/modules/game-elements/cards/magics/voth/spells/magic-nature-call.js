@@ -79,7 +79,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, escolhes 1 de 3 opções: 1 urso, 3 lobos ou 1 enxame. Esta magia convoca a opção escolhida para uma zona de engajamento – nova ou não – também a tua escolha.';
+      'Em pré-combates, escolhes 1 de 3 opções: 1 urso, 3 lobos ou 1 enxame. Esta magia convoca a opção escolhida para uma zona de engajamento também a tua escolha.';
   }
 
   // Ordem inicial das variações desta carta na grade

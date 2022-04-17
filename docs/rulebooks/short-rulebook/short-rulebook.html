@@ -206,7 +206,7 @@
             Em partidas do formato construído, cada jogador também pode usar 1 <b>baralho coadjuvante</b>, formado por até 10 cartas. Um baralho coadjuvante é
             optativamente montado em conjunto com um baralho principal, e, quando existente, sempre se vincula ao baralho principal com o que foi montado. Suas
             cartas não interagem com partidas, mas, ao início de uma, seu jogador pode escolher até 5 cartas de seu baralho principal e de seu baralho
-            coadjuvante para serem permutadas entre si.
+            coadjuvante para trocarem de baralho entre si.
           </p>
           <p class="text-block">
             Um baralho principal e seu eventual baralho coadjuvante são coletivamente chamados de <b>conjunto de baralhos</b>. Do início ao fim de uma partida,
@@ -962,41 +962,55 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Segundo seu tipo de ambiente, entes em uma grade do campo são atraídos para uma fileira específica, que é a vanguarda para entes físicos e a
-            retaguarda para entes astrais. Desse modo, ao início de cada turno da batalha, entes em uma grade do campo que não estejam em sua fileira de
-            preferência mudam automaticamente sua posição para que ocupem uma casa dessa fileira, sendo isso possível.
+            Segundo seu tipo de ambiente, entes em uma grade do campo são atraídos para zonas específicas. Para entes físicos, essas zonas são, nesta ordem de
+            preferência, zonas de engajamento ocupadas apenas por entes do oponente e a vanguarda de seu jogador; para entes astrais, a zona de preferência é a
+            retaguarda de seu jogador. Desse modo, ao início de cada turno da batalha, entes em uma grade do campo que não estejam em sua zona de maior
+            preferência mudam automaticamente sua posição para que a ocupem, sendo isso possível.
           </p>
           <p class="text-block">
-            Esse reposicionamento automático de um ente para sua fileira de preferência é chamado de <b>posicionamento de ajuste</b>, e as casas relevadas para
-            esse ajuste são as da coluna de um ente e as de colunas adjacentes a essa. Com isso, um posicionamento de ajuste ocorre, nesta precedência, quando:
+            O reposicionamento automático de um ente para uma zona de preferência é chamado de <b>posicionamento de ajuste</b>, e as casas relevadas por esse
+            ajuste são: a zona de engajamento adjacente à coluna de um ente; as casas da coluna de um ente; as casas de colunas adjacentes à coluna de um ente.
+          </p>
+          <p class="text-block">
+            Posicionamentos de ajuste ocorrem seguindo, nesta ordem, estes processos:
           </p>
           <ol id="adjustment-placements-cases-list">
             <li class="text-block">
-              Em uma coluna do campo:
+              Da esquerda para direita, em cada coluna das grades do campo:
               <ol>
                 <li class="text-block">
-                  Um ente ocupa a casa que não está em sua fileira de preferência, e a casa que está em sua fileira de preferência está desocupada.
+                  Em uma coluna com apenas 1 casa ocupada, se o ocupante da coluna não estiver em sua fileira de preferência ele muda a casa ocupada lá para a
+                  da fileira de preferência.
                 </li>
                 <li class="text-block">
-                  Um ente físico ocupa a casa na retaguarda, e um ente astral ocupa a casa na vanguarda. Nesse caso, a posição desses entes é invertida.
+                  Em uma coluna com suas 2 casas ocupadas, um ente físico que ocupe sua retaguarda e um ente astral que ocupe sua vanguarda trocam de posição
+                  entre si.
                 </li>
               </ol>
             </li>
             <li class="text-block">
-              Da esquerda para direita, entre colunas adjacentes do campo:
+              Da esquerda para direita, entre colunas adjacentes das grades do campo:
+              <ol>
+                <li class="text-block">
+                  Se as casas de uma coluna estiverem ocupadas por entes de um mesmo ambiente, mas na coluna adjacente a casa da fileira de preferência desses
+                  entes estiver desocupada, na coluna completamente ocupada o ente que não esteja em sua fileira de preferência é deslocado para a casa de sua
+                  fileira de preferência na coluna adjacente.
+                </li>
+                <li class="text-block">
+                  Se as casas de uma coluna estiverem ocupadas por entes de um mesmo ambiente, e as casas da coluna adjacente estiverem ocupadas por entes de
+                  seu ambiente oposto, entre essas colunas, os entes que não estiverem em sua fileira de preferência trocam de posição entre si.
+                </li>
+              </ol>
             </li>
-            <ol>
-              <li class="text-block">
-                As casas de uma coluna estão ocupadas por entes de um mesmo ambiente, mas na coluna adjacente a casa que está na fileira de preferência desses
-                entes está desocupada. Nesse caso, na coluna completamente ocupada o ente que não esteja em sua fileira de preferência é deslocado para a casa
-                de sua fileira de preferência na coluna adjacente.
-              </li>
-              <li class="text-block">
-                As casas de uma coluna estão ocupadas por entes de um mesmo ambiente, e as casas da coluna adjacente estão ocupadas por entes de seu ambiente
-                oposto. Nesse caso, entre essas colunas, os entes que não estão em sua fileira de preferência permutam sua posição entre si.
-              </li>
-            </ol>
+            <li class="text-block">
+              Da esquerda para direita, se uma zona de engajamento estiver ocupada apenas por entes de um jogador e o outro jogador tiver um ente físico na casa
+              de sua vanguarda adjacente a essa zona de engajamento, esse ente é deslocado para essa zona de engajamento.
+            </li>
           </ol>
+          <p class="text-block">
+            Em adição, em combates posicionamentos de ajuste de entes físicos para zonas de engajamento podem ser provocados através da ação
+            <q><a href="#action-engage">engajar</a></q>.
+          </p>
         </div>
       </section>
       <section id="component-relationships">
@@ -1035,6 +1049,11 @@
                 em outras palavras, <b>convocou</b> – a ficha é chamada de <b>convocante</b>, e essa ficha, de <b>convocada</b>.
               </p>
               <p class="text-block">
+                Fichas geralmente são convocadas através da ação <q><a href="#action-summon">convocar</a></q>, por padrão habilitada apenas a vothes – isso é,
+                canalizadores de Voth. Na descrição de <q>convocar</q>, os modos de ativação de cada ficha são encontrados.
+              </p>
+              <hr>
+              <p class="text-block">
                 Nem sempre o jogador de uma ficha a controla. Qualificadas como <b>incontroláveis</b>, as fichas de bestas e de mortos-vivos são controladas
                 pela <abbr title="Inteligência Artificial">IA</abbr> do jogo. As demais fichas, qualificadas como <b>controláveis</b>, são controladas por seu
                 jogador.
@@ -1046,11 +1065,12 @@
               </p>
               <p class="text-block">
                 Fichas controladas pela <abbr>IA</abbr> seguem uma lógica distinta por raça, mas em todos os casos completamente determinista, pelo que elas
-                sempre farão o mesmo ato ante uma mesma situação.
+                sempre fazem um mesmo ato ante uma mesma situação.
               </p>
+              <hr>
               <p class="text-block">
-                Por fim, os modos de ativação de cada ficha são encontrados na descrição da ação <q><a href="">convocar</a></q>, por padrão habilitada apenas
-                a vothes – isso é, canalizadores de Voth.
+                Por fim, cada jogador pode ter até 40 fichas ativas ao mesmo tempo. Enquanto esse limite tiver sido alcançado, efeitos de seu jogador que geram
+                novas fichas são desabilitados.
               </p>
             </div>
           </section>
@@ -2374,8 +2394,8 @@
             restrições quantitativas de um componente do comando. Caso um comando tenha restrições especiais, elas são descritas em seu componente de criaturas.
           </p>
           <p class="text-block">
-            Embora as restrições de um comando não se apliquem a baralhos coadjuvantes, em partidas uma permuta de cartas entre ele e seu baralho principal
-            apenas é válida se após essa permuta o baralho principal continuaria a atender todos os requisitos do comando de seu comandante.
+            Embora as restrições de um comando não se apliquem a baralhos coadjuvantes, em partidas uma troca de cartas entre um baralho coadjuvante e seu
+            baralho principal apenas é válida se após ela o baralho principal continuaria a atender todos os requisitos do comando de seu comandante.
           </p>
         </div>
       </section>
@@ -2441,20 +2461,16 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Na <b>etapa do arranjo</b>, cada jogador pode escolher até 5 cartas de seu baralho principal e de seu baralho coadjuvante para serem permutadas
+            Na <b>etapa do arranjo</b>, cada jogador pode escolher até 5 cartas de seu baralho principal e de seu baralho coadjuvante para trocarem de baralho
             entre si.
           </p>
           <p class="text-block">
-            Essa etapa se desenvolve através de <b>turnos do arranjo</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade par, cada
+            Esta etapa se desenvolve através de <b>turnos do arranjo</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade par, cada
             qual com 1 jogada.
           </p>
           <p class=text-block>
             Se o controlador do fluxo não tiver um baralho coadjuvante, o fluxo avança automaticamente, sem, pois, que sua jogada seja desenvolvida. Se, porém,
-            ele tiver um baralho coadjuvante, ele pode a desenvolver via a ação plena <q><a href="">permutar</a></q>.
-          </p>
-          <p class="text-block">
-            Para acionar <q>permutar</q>, o controlador do fluxo escolhe 1 carta de seu baralho principal, que se torna, pois, o acionante dessa ação. Em
-            seguida, ele escolhe 1 carta de seu baralho coadjuvante, que se torna o alvo dessa ação.
+            ele tiver um baralho coadjuvante, ele pode a desenvolver via a ação plena <q><a href="#action-swap">trocar</a></q>.
           </p>
           <p class="text-block">
             A etapa do arranjo é concluída quando 1 destas condições é atendida:
@@ -2480,12 +2496,12 @@
             Na <b>etapa da mobilização</b>, cada jogador pode ocupar até todas as casas de sua grade do campo com entes seus.
           </p>
           <p class="text-block">
-            Essa etapa se desenvolve através de <b>turnos da mobilização</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade
+            Esta etapa se desenvolve através de <b>turnos da mobilização</b>, que são seus palcos do fluxo. Cada turno tem 1 paridade ímpar e 1 paridade
             par, cada qual com 1 jogada.
           </p>
           <p class="text-block">
             No primeiro turno da mobilização, a jogada de ambos os jogadores deve ser obrigatoriamente desenvolvida, e via a ação plena
-            <q><a href="">mobilizar</a></q>, cujo acionante deve ser o comandante do controlador do fluxo.
+            <q><a href="#action-deploy">mobilizar</a></q>, cujo acionante deve ser o comandante do controlador do fluxo.
           </p>
           <p class="text-block">
             Nos turnos da mobilização posteriores ao primeiro, cada jogador pode desenvolver sua jogada via, ainda, <q>mobilizar</q> – mas agora aceitando
@@ -2493,10 +2509,10 @@
           </p>
           <ul id="deployment-step-special-actions-list">
             <li class="text-block">
-              <q><a href="">Convocar</a></q>, enquanto apenas para vothes.
+              <q><a href="#action-summon">Convocar</a></q>, enquanto apenas para vothes.
             </li>
             <li class="text-block">
-              <q><a href="">Posicionar</a></q>, enquanto apenas para halfings.
+              <q><a href="#action-relocate">Posicionar</a></q>, enquanto apenas para halfings.
             </li>
           </ul>
           <p class="text-block">
@@ -2567,101 +2583,9 @@
             Cada turno de uma etapa da batalha contém, nesta ordem, estes períodos: o pré-combate, o combate, o pós-combate e a remobilização.
           </p>
           <p class="text-block">
-            Cada um desses períodos é um palco do fluxo. Em adição, os períodos do pré-combate e do pós-combate são também chamados de <b>períodos
-            intersticiais</b>.
+            Os períodos do pré-combate e do pós-combate são também chamados de <b>períodos intersticiais</b>. Ademais, cada período da etapa da batalha é um
+            palco do fluxo.
           </p>
-          <section id="combat-period">
-            <header class="content-header">
-              <h5 class="title">
-                Período do combate
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                A estrutura do período do combate já é descrita ao longo da seção <a href="#flow">Fluxo</a>. Com relação às ações desse período, elas
-                basicamente são:
-              </p>
-              <ul id="combat-period-default-actions-list">
-                <li class="text-block">
-                  A ação plena ou reativa <q><a href="">atacar</a></q>, em que o acionante desfere uma manobra ofensiva contra um ente.
-                </li>
-                <li class="text-block">
-                  A ação reativa <q><a href="">defender</a></q>, em que o acionante comete uma manobra defensiva contra uma manobra ofensiva lhe desferida.
-                </li>
-                <li class="text-block">
-                  A ação parcial <q><a href="">engajar</a></q>, que, necessária para desferir ataques próximos, posiciona o acionante em uma zona de
-                  engajamento.
-                </li>
-                <li class="text-block">
-                  A ação reativa <q><a href="">interceptar</a></q>, em que o acionante é colocado em uma zona de engajamento recém-ocupada por um ente do
-                  oponente.
-                </li>
-                <li class="text-block">
-                  A ação parcial <q><a href="">desengajar</a></q>, que desloca o acionante de uma zona de engajamento para a casa adjacente na vanguarda de seu
-                  jogador.
-                </li>
-                <li class="text-block">
-                  A ação parcial <q><a href="">manejar</a></q>, que alterna equipamentos em uso do acionante.
-                </li>
-                <li class="text-block">
-                  A ação plena <q><a href="">canalizar</a></q>, em que o acionante usa a magia alvo ao fim de seu custo de fluxo.
-                </li>
-                <li class="text-block">
-                  A ação reativa <q><a href="">sustentar</a></q>, em que o acionante deixa a magia que canalizou ainda em uso.
-                </li>
-                <li class="text-block">
-                  A ação livre <q><a href="">abortar</a></q>, em que o acionante interrompe sua ação em andamento.
-                </li>
-                <li class="text-block">
-                  A ação parcial <q><a href="">expelir</a></q>, em que um metothe transfere para sua casa o mana de sua senda de Metoth.
-                </li>
-              </ul>
-            </div>
-          </section>
-          <section id="redeployment-period">
-            <header class="content-header">
-              <h5 class="title">
-                Período da remobilização
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                No <b>período da remobilização</b>, cada jogador ajusta a composição atual de suas tropas.
-              </p>
-              <p class="text-block">
-                Esse período é formado por 1 paridade ímpar e 1 paridade par, cada qual com por padrão 2 jogadas. Porém, jogadores que, ao início de uma
-                remobilização, ainda tenham ao menos 1 ponto de destino ganham 1 jogada adicional, de modo que sua paridade tenha 3 jogadas.
-              </p>
-              <p class="text-block">
-                Em cada remobilização, o controlador do fluxo pode desenvolver suas jogadas basicamente via:
-              </p>
-              <ul id="redeployment-period-default-actions-list">
-                <li class="text-block">
-                  A ação plena <q><a href="">ativar</a></q>, que é uma superação para as ações <q><a href="">mobilizar</a></q> e <q><a href="">equipar</a></q>.
-                </li>
-                <li class="text-block">
-                  A ação plena <q><a href="">suspender</a></q>, que é uma superação para as ações <q><a href="">recuar</a></q> e
-                  <q><a href="">desequipar</a></q>.
-                </li>
-                <li class="text-block">
-                  A ação plena <q><a href="">mover</a></q>, que é uma superação para as ações <q><a href="">posicionar</a></q> e
-                  <q><a href="">transferir</a></q>.
-                </li>
-                <li class="text-block">
-                  A ação livre <q><a href="">manejar</a></q>.
-                </li>
-                <li class="text-block">
-                  A ação plena <q><a href="">convocar</a></q>, enquanto por padrão apenas para vothes.
-                </li>
-                <li class="text-block">
-                  A ação livre <q><a href="">absorver</a></q>, enquanto por padrão apenas para metothes.
-                </li>
-              </ul>
-              <p class="text-block">
-                Com a conclusão de sua última paridade, o período da remobilização é concluído, e um novo turno da batalha é iniciado.
-              </p>
-            </div>
-          </section>
           <section id="break-periods">
             <header class="content-header">
               <h5 class="title">
@@ -2674,7 +2598,7 @@
                 preparação para o próximo combate, e o segundo se destina a executar mecânicas em preparação para a próxima remobilização.
               </p>
               <p class="text-block">
-                Esses períodos têm 3 blocos, que, nesta ordem, são:
+                Estes períodos têm 3 blocos, que, nesta ordem, são:
               </p>
               <ol id="break-period-blocks-list">
                 <li class="text-block">
@@ -2693,35 +2617,122 @@
                 vez, cada segmento desses blocos é formado por 1 paridade ímpar e 1 paridade par.
               </p>
               <p class="text-block">
-                O bloco dos entes executa, nesta ordem, estes processos:
+                Em cada bloco, os efeitos vigentes de cartas de seu tipo primitivo são resolvidos, em uma paridade igual à de seu jogador. Para o bloco dos
+                entes e dos equipamentos, essa paridade é a no segmento de número igual à iniciativa do, respectivamente, [ente/dono] de que o efeito é oriundo.
+                Para o bloco das magias, essa paridade é a no segmento de número igual à potência atual da magia de que o efeito é oriundo.
               </p>
-              <ol id="break-period-being-block-processes-list">
+              <p class="text-block">
+                Efeitos a serem resolvidos em um mesmo segmento e paridade o são por ordem em que foram provocados, do mais antigo ao mais recente.
+              </p>
+              <p class="text-block">
+                Em adição, em pré-combates:
+              </p>
+              <ul id="break-period-extra-process-list">
                 <li class="text-block">
-                  Apenas em pré-combates, a iniciativa, o vigor, a vontade e o poder de entes são redefinidos para seu valor base, e a agilidade é redefinida
-                  para o maior valor entre 1 e seu valor base menos a contagem de peso atual de seu ente.
+                  Antes de os efeitos do bloco dos entes serem resolvidos, os atributos de entes são ajustados, de modo que a iniciativa, o vigor, a vontade e
+                  o poder de todos sejam redefinidos para o valor base, e a agilidade de todos seja redefinida para o maior valor entre 1 e seu valor base menos
+                  a <a href="#weight-and-weight-score">contagem de peso</a> atual de seu ente.
                 </li>
                 <li class="text-block">
-                  Apenas em pré-combates, posicionamentos de ajuste são feitos.
+                  Depois de os efeitos do bloco das magias serem resolvidos, <a href="#adjustment-placements">posicionamentos de ajuste</a> são feitos.
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section id="combat-period">
+            <header class="content-header">
+              <h5 class="title">
+                Período do combate
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                A estrutura do período do combate já é descrita ao longo da seção <a href="#flow">Fluxo</a>. Com relação às ações deste período, elas são
+                basicamente:
+              </p>
+              <ul id="combat-period-default-actions-list">
+                <li class="text-block">
+                  A ação plena ou reativa <q><a href="#action-attack">atacar</a></q>, em que o acionante desfere uma manobra ofensiva contra um ente.
                 </li>
                 <li class="text-block">
-                  Os efeitos oriundos de entes são resolvidos, no segmento de número igual à iniciativa de seu ente e na paridade igual à paridade de seu
-                  jogador.
+                  A ação reativa <q><a href="#action-defend">defender</a></q>, em que o acionante comete uma manobra defensiva contra uma manobra ofensiva lhe
+                  desferida.
                 </li>
-              </ol>
+                <li class="text-block">
+                  A ação parcial <q><a href="#action-engage">engajar</a></q>, que, necessária para desferir ataques próximos, posiciona o acionante em uma zona
+                  de engajamento.
+                </li>
+                <li class="text-block">
+                  A ação reativa <q><a href="#action-intercept">interceptar</a></q>, em que o acionante é colocado em uma zona de engajamento a ser ocupada por
+                  um ente do oponente.
+                </li>
+                <li class="text-block">
+                  A ação parcial <q><a href="#action-disengage">desengajar</a></q>, que desloca o acionante de uma zona de engajamento para a casa adjacente na
+                  vanguarda de seu jogador.
+                </li>
+                <li class="text-block">
+                  A ação parcial <q><a href="#action-handle">manejar</a></q>, que alterna equipamentos em uso do acionante.
+                </li>
+                <li class="text-block">
+                  A ação plena <q><a href="#action-channel">canalizar</a></q>, em que o acionante usa a magia alvo ao fim de seu custo de fluxo.
+                </li>
+                <li class="text-block">
+                  A ação reativa <q><a href="#action-sustain">sustentar</a></q>, em que o acionante mantém em uso a magia que canalizou.
+                </li>
+                <li class="text-block">
+                  A ação livre <q><a href="#action-abort">abortar</a></q>, em que o acionante interrompe sua ação em andamento.
+                </li>
+                <li class="text-block">
+                  A ação parcial <q><a href="#action-expel">expelir</a></q>, em que um metothe transfere para sua casa o mana de sua senda de Metoth.
+                </li>
+              </ul>
+            </div>
+          </section>
+          <section id="redeployment-period">
+            <header class="content-header">
+              <h5 class="title">
+                Período da remobilização
+              </h5>
+            </header>
+            <div class="content-body">
               <p class="text-block">
-                No bloco dos equipamentos, os efeitos oriundos de equipamentos em uso são resolvidos, no segmento de número igual à iniciativa de seu dono e
-                na paridade igual à paridade de seu jogador.
+                No <b>período da remobilização</b>, cada jogador ajusta a composição atual dos entes em suas grades do campo.
               </p>
               <p class="text-block">
-                No bloco das magias, os efeitos oriundos de magias em uso são resolvidos, no segmento de número igual à potência atual de sua magia e na
-                paridade igual à paridade de seu jogador.
+                Este período é formado por 1 paridade ímpar e 1 paridade par, cada qual com por padrão 2 jogadas. Porém, jogadores que, ao início de uma
+                remobilização, ainda tenham ao menos 1 ponto de destino ganham 1 jogada adicional, de modo que sua paridade tenha 3 jogadas.
               </p>
               <p class="text-block">
-                Em qualquer bloco, efeitos a serem resolvidos em um mesmo segmento e paridade o são por ordem em que foram provocados, do mais antigo ao mais
-                recente.
+                As jogadas de períodos da remobilização apenas podem ser desenvolvidas por entes que estejam em grades do campo, e via:
               </p>
+              <ul id="redeployment-period-default-actions-list">
+                <li class="text-block">
+                  A ação plena <q><a href="#action-activate">ativar</a></q>, que é uma superação para as ações <q><a href="#action-deploy">mobilizar</a></q> e
+                  <q><a href="#action-equip">equipar</a></q>.
+                </li>
+                <li class="text-block">
+                  A ação plena <q><a href="#action-suspend">suspender</a></q>, que é uma superação para as ações <q><a href="#action-retreat">recuar</a></q> e
+                  <q><a href="#action-unequip">desequipar</a></q>.
+                </li>
+                <li class="text-block">
+                  A ação plena <q><a href="#action-move">mover</a></q>, que é uma superação para as ações <q><a href="#action-relocate">posicionar</a></q> e
+                  <q><a href="#action-transfer">transferir</a></q>.
+                </li>
+                <li class="text-block">
+                  A ação plena <q><a href="#action-summon">convocar</a></q>, enquanto por padrão apenas para vothes.
+                </li>
+                <li class="text-block">
+                  A ação livre <q><a href="#action-unsummon">desconvocar</a></q>, enquanto apenas para fichas controláveis.
+                </li>
+                <li class="text-block">
+                  A ação livre <q><a href="#action-handle">manejar</a></q>.
+                </li>
+                <li class="text-block">
+                  A ação livre <q><a href="#action-absorb">absorver</a></q>, enquanto por padrão apenas para metothes.
+                </li>
+              </ul>
               <p class="text-block">
-                Após a conclusão do bloco de magias de um período intersticial, o fluxo avança para o próximo período.
+                Com a conclusão do período da remobilização, um novo turno da batalha é iniciado.
               </p>
             </div>
           </section>
@@ -2797,6 +2808,41 @@
             </p>
           </dd>
         </div>
+        <div id="action-protect" class="action-container">
+          <div class="action-header">
+            <dt>Amparar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um anjo ativo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>um ente ativo do jogador de acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Após iniciada, esta ação por padrão fica em andamento até o fim do combate atual, embora possa ser abortada.
+            </p>
+            <p class="text-block">
+              Ao ser iniciada, desusa magias negativas vinculadas a alvo, e impede ações em andamento de [entes astrais do oponente/magias negativas] que o
+              mirem diretamente.
+            </p>
+            <p class="text-block">
+              Enquanto esta ação estiver em andamento, alvo não pode ser diretamente mirado por entes astrais do oponente e por magias negativas.
+            </p>
+          </dd>
+        </div>
         <div id="action-attack" class="action-container">
           <div class="action-header">
             <dt>Atacar</dt>
@@ -2852,6 +2898,34 @@
             <p class="text-block">
               Esta é uma superação para as ações <q><a href="#action-deploy">mobilizar</a></q> e <q><a href="#action-equip">equipar</a></q>, que ativam cartas
               de, respectivamente, entes e equipamentos.
+            </p>
+          </dd>
+        </div>
+        <div id="action-banish" class="action-container">
+          <div class="action-header">
+            <dt>Banir</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um anjo ativo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>um demônio ativo; uma magia negativa em uso.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Finda alvo.
             </p>
           </dd>
         </div>
@@ -3047,7 +3121,7 @@
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>a casa na vanguarda do jogador de acionante adjacente a acionante.</dd>
+                <dd>a casa da vanguarda do jogador de acionante adjacente a acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3055,10 +3129,11 @@
               </div>
             </dl>
             <p class="text-block">
-              Acionante ocupa alvo. Todavia, esta ação apenas pode ser cometida enquanto alvo estiver desocupado.
+              Acionante ocupa alvo. Todavia, esta ação é desabilitada enquanto alvo já estiver ocupado.
             </p>
             <p class="text-block">
-              Quando esta ação é iniciada, o oponente pode escolher um ente seu para desferir contra acionante um ataque distante reativo, sendo isso possível.
+              Quando esta ação é iniciada, o oponente pode escolher 1 ente seu em uma casa de sua grade do campo ou na mesma casa de acionante para desferir
+              contra acionante um ataque distante reativo, sendo isso possível.
             </p>
           </dd>
         </div>
@@ -3107,7 +3182,7 @@
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>uma zona de engajamento.</dd>
+                <dd>uma zona de engajamento adjacente a acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3118,15 +3193,25 @@
               Acionante ocupa alvo.
             </p>
             <p class="text-block">
-              Se acionante estiver em uma vanguarda, o alvo desta ação, definido automaticamente, é igual à zona de engajamento lhe adjacente. Por outro lado,
-              se acionante estiver em uma zona de engajamento, ele escolhe uma zona de engajamento adjacente a em que estiver para que seja o alvo desta ação.
+              Se acionante estiver em uma vanguarda ou em uma zona de engajamento no flanco do campo, o alvo desta ação é definido automaticamente, visto nesses
+              casos haver apenas 1 zona de engajamento adjacente a acionante.
             </p>
             <p class="text-block">
-              Quando esta ação é iniciada, o oponente pode escolher um ente seu para desferir contra acionante um ataque distante reativo, sendo isso possível.
+              Quando esta ação é iniciada, o oponente, em qualquer ordem, pode:
             </p>
+            <ul id="engage-action-reactive-actions-list">
+              <li class="text-block">
+                Escolher 1 ente seu em uma casa de sua grade do campo ou na mesma casa de acionante para desferir contra acionante um ataque distante reativo,
+                sendo isso possível.
+              </li>
+              <li class="text-block">
+                Se alvo estiver desocupado, escolher 1 ente físico seu em uma casa da vanguarda diagonal a alvo para acionar
+                <a href="#action-intercept">interceptar</a>.
+              </li>
+            </ul>
             <p class="text-block">
-              Por fim, concluída esta ação, se não houver nenhum ente do oponente em alvo mas houver um ente seu na casa de sua vanguarda adjacente a alvo, esse
-              ente é automaticamente deslocado para lá, a não ser que outro ente do oponente cometa a ação reativa <a href="#action-intercept">interceptar</a>.
+              Por fim, concluída esta ação, se não houver nenhum ente do oponente em alvo mas houver um ente físico seu na casa de sua vanguarda adjacente a
+              alvo, esse ente sofre um posicionamento de ajuste, de modo que seja automaticamente deslocado para alvo.
             </p>
           </dd>
         </div>
@@ -3188,6 +3273,38 @@
             <p class="text-block">
               Acionante transfere para alvo até todo seu mana disponível de Metoth. Por padrão, o mana transferido permanece lá até o fim da etapa da batalha em
               que se estiver, e pode ser retransferido para metothes via a ação <a href="action-absorb">absorver</a>.
+            </p>
+          </dd>
+        </div>
+        <div id="action-intercept" class="action-container">
+          <div class="action-header">
+            <dt>Interceptar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação reativa.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um ente físico em uma vanguarda.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>uma zona de engajamento desocupada e diagonal à casa de acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante ocupa alvo.
+            </p>
+            <p class="text-block">
+              Esta ação apenas pode ser cometida em resposta a uma ação <q><a href="#action-engage">engajar</a></q> de um ente do oponente que mire alvo, de
+              modo que acionante ocupe alvo imediatamente antes desse outro ente.
             </p>
           </dd>
         </div>
@@ -3286,35 +3403,6 @@
             </p>
           </dd>
         </div>
-        <div id="action-swap" class="action-container">
-          <div class="action-header">
-            <dt>Permutar</dt>
-          </div>
-          <dd>
-            <dl class="action-info-list">
-              <div class="action-info-container commitment">
-                <dt>Cometimento</dt>
-                <dd>ação plena.</dd>
-              </div>
-              <div class="action-info-container committer">
-                <dt>Acionante</dt>
-                <dd>uma carta de um baralho principal.</dd>
-              </div>
-              <div class="action-info-container target">
-                <dt>Alvo</dt>
-                <dd>uma carta do baralho coadjuvante do conjunto de baralhos de acionante.</dd>
-              </div>
-              <div class="action-info-container flow-stagings">
-                <dt>Palcos do Fluxo Padrão</dt>
-                <dd><a href="#arrangement-step">turnos do arranjo</a>.</dd>
-              </div>
-            </dl>
-            <p class="text-block">
-              Acionante e alvo trocam seus baralhos para o do outro, desde que isso não invalide o baralho principal, caso em que um outro alvo deve ser
-              escolhido.
-            </p>
-          </dd>
-        </div>
         <div id="action-relocate" class="action-container">
           <div class="action-header">
             <dt>Posicionar</dt>
@@ -3351,7 +3439,7 @@
             </p>
             <p class="text-block">
               Excepcionalmente para donos dos apetrechos <q>Tapete Voador</q>, esta ação também pode ser cometida em <a href="#combat-period">períodos do
-              combate</a>, e, lá, seu alvo também pode ser zonas de engajamento ocupadas.
+              combate</a>. Lá, ela é uma ação parcial, e seu alvo também pode ser zonas de engajamento ocupadas.
             </p>
           </dd>
         </div>
@@ -3472,6 +3560,71 @@
             <p class="text-block">
               Ao sofrer a ação, alvo é automaticamente desusado caso acionante o esteja usando. Em adição, a verificação para o uso automático de alvo por seu
               novo dono ocorre tal como em <a href="#action-equip">Equipar</a>.
+            </p>
+          </dd>
+        </div>
+        <div id="action-swap" class="action-container">
+          <div class="action-header">
+            <dt>Trocar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>uma carta de um baralho principal.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>uma carta do baralho coadjuvante do conjunto de baralhos de acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#arrangement-step">turnos do arranjo</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante e alvo trocam de baralho entre si, desde que isso não invalide o baralho principal, caso em que um outro alvo deve ser escolhido.
+            </p>
+          </dd>
+        </div>
+        <div id="action-vampirize" class="action-container">
+          <div class="action-header">
+            <dt>Vampirizar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um espírito ativo; um demônio ativo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>um ente físico ativo cuja vontade não seja maior que a do acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Após iniciada, esta ação por padrão fica em andamento até o fim do combate atual ou até acionante estar com 20 pontos de energia, embora possa ser
+              abortada.
+            </p>
+            <p class="text-block">
+              Ao fim de cada 5 segmentos desde o início desta ação, acionante restaura uma quantidade de pontos de energia igual à metade do vigor de alvo,
+              tendo como referência seu valor no momento de cada restauração.
+            </p>
+            <p class="text-block">
+              Imediatamente antes de acionante restaurar sua energia via esta ação, ela é impedida caso a vontade de alvo seja no momento maior que a de
+              acionante.
             </p>
           </dd>
         </div>
