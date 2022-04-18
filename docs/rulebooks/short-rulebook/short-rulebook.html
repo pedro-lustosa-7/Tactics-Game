@@ -1,9 +1,9 @@
 <article id="short-rulebook">
   <header class="content-header intro">
     <p class="text-block">
-      <cite class="game-name">Tactics</cite> é um jogo de cartas competitivo para 2 jogadores que une a temática de fantasia medieval, a riqueza de mecânicas
-      comum a jogos de RPG e o determinismo do xadrez. Em suas partidas, cada jogador assume o controle de um exército – constituído de suas cartas – e enfrenta
-      o exército do oponente, em uma batalha que normalmente apenas chega ao fim com a remoção do comandante de um dos jogadores.
+      <cite class="game-name">Tactics</cite> é um jogo de cartas competitivo para 2 jogadores que une a temática de fantasia medieval, o determinismo do xadrez
+      e uma riqueza de mecânicas mais comum a jogos de RPG. Em suas partidas, cada jogador assume o controle de um exército – constituído de suas cartas – e
+      enfrenta o exército do oponente, em uma batalha que normalmente apenas chega ao fim com a remoção do comandante de um dos jogadores.
     </p>
     <p class="text-block">
       Este manual de regras explicará o que precisas saber para que comeces a jogar <cite class="game-name">Tactics</cite>.
@@ -21,35 +21,58 @@
           <a href="#game-components">Componentes do jogo</a>
           <ol>
             <li>
-              <a href="#game-players">Jogadores</a>
+              <a href="#players">Jogadores</a>
             </li>
             <li>
-              <a href="#cards-and-decks">Cartas e baralhos</a>
+              <a href="#cards">Cartas</a>
             </li>
             <li>
-              <a href="#game-places">Lugares</a>
+              <a href="#decks">Baralhos</a>
+            </li>
+            <li>
+              <a href="#places">Lugares</a>
               <ol>
                 <li>
-                  <a href="#game-environments">Ambientes</a>
-                  <ol>
-                    <li>
-                      <a href="#the-field">O Campo</a>
-                    </li>
-                    <li>
-                      <a href="#the-pools">Os Róis</a>
-                    </li>
-                  </ol>
+                  <a href="#environments">Ambientes</a>
                 </li>
                 <li>
-                  <a href="#game-field-zones">Zonas do campo</a>
+                  <a href="#field-zones">Zonas do campo</a>
                 </li>
                 <li>
-                  <a href="#card-slot-names">Nomeação de cartas</a>
+                  <a href="#card-slots-naming">Nomeação de cartas</a>
                 </li>
               </ol>
             </li>
             <li>
-              <a href="#game-flow">Fluxo</a>
+              <a href="#flow">Fluxo</a>
+              <ol>
+                <li>
+                  <a href="#flow-control">Controle do fluxo</a>
+                </li>
+                <li>
+                  <a href="#flow-units-and-stages">Unidades de fluxo e estágios</a>
+                </li>
+                <li>
+                  <a href="#flow-advancement">Avanço do fluxo</a>
+                </li>
+                <li>
+                  <a href="#combat-moves">Jogadas de combates</a>
+                </li>
+                <li>
+                  <a href="#flow-courses">Cursos do fluxo</a>
+                </li>
+              </ol>
+            </li>
+            <li>
+              <a href="#actions">Ações</a>
+              <ol>
+                <li>
+                  <a href="#actions-commitment">Cometimento de ações</a>
+                </li>
+                <li>
+                  <a href="#actions-iteration">Iteratividade de ações</a>
+                </li>
+              </ol>
             </li>
             <li>
               <a href="#fate-points">Pontos de destino</a>
@@ -57,31 +80,16 @@
           </ol>
         </li>
         <li>
-          <a href="#cards-info">Informações sobre cartas</a>
+          <a href="#game-mechanics">Mecânicas do Jogo</a>
           <ol>
             <li>
               <a href="#cards-activity">Atividade de cartas</a>
             </li>
             <li>
-              <a href="#cards-data">Dados de cartas</a>
+              <a href="#basic-card-differences">Diferenças básicas entre cartas</a>
               <ol>
                 <li>
                   <a href="#card-primitive-types">Tipos primitivos de cartas</a>
-                </li>
-                <li>
-                  <a href="#attacks-and-defenses">Ataques e defesas</a>
-                </li>
-                <li>
-                  <a href="#reactive-attacks">Ataques reativos</a>
-                </li>
-                <li>
-                  <a href="#maneuvers-recovery">Recuperação de manobras</a>
-                </li>
-                <li>
-                  <a href="#damages-and-resistances">Danos e resistências</a>
-                </li>
-                <li>
-                  <a href="#attacks-penetration">Penetração de ataques</a>
                 </li>
                 <li>
                   <a href="#beings-race">Raça de entes</a>
@@ -92,11 +100,95 @@
                 <li>
                   <a href="#magics-path">Senda de magias</a>
                 </li>
+              </ol>
+            </li>
+            <li>
+              <a href="#adjustment-placements">Posicionamentos de ajuste</a>
+            </li>
+            <li>
+              <a href="#component-relationships">Relações entre componentes</a>
+              <ol>
                 <li>
-                  <a href="#beings-combativeness">Combatividade de entes</a>
+                  <a href="#agency">Agência</a>
+                </li>
+                <li>
+                  <a href="#summoning">Convocação</a>
+                </li>
+                <li>
+                  <a href="#ownership">Posse</a>
+                </li>
+                <li>
+                  <a href="#attachment">Vinculamento</a>
+                </li>
+                <li>
+                  <a href="#usage">Uso</a>
+                </li>
+              </ol>
+            </li>
+            <li>
+              <a href="#actions-flow-cost">Custo de fluxo de ações</a>
+            </li>
+            <li>
+              <a href="#beings-combativeness">Combatividade de entes</a>
+              <ol>
+                <li>
+                  <a href="#fighting-stats">Estatísticas de luta</a>
+                </li>
+                <li>
+                  <a href="#attacks-and-defenses">Ataques e defesas</a>
+                </li>
+                <li>
+                  <a href="#hands-and-wielding">Mãos e empunhadura</a>
+                </li>
+                <li>
+                  <a href="#reactive-attacks">Ataques reativos</a>
+                </li>
+                <li>
+                  <a href="#maneuvers-recovery">Recuperação de manobras</a>
+                </li>
+                <li>
+                  <a href="#damage-types">Tipos de dano</a>
+                </li>
+                <li>
+                  <a href="#resistance-types">Tipos de resistência</a>
+                </li>
+                <li>
+                  <a href="#attacks-penetration">Penetração de ataques</a>
+                </li>
+                <li>
+                  <a href="#garments-coverage">Cobertura de trajes</a>
+                </li>
+                <li>
+                  <a href="#attacks-and-magics-range">Alcance de ataques e magias</a>
+                </li>
+                <li>
+                  <a href="#channeling-stats">Estatísticas de canalização</a>
+                </li>
+                <li>
+                  <a href="#magics-potency">Potência de magias</a>
+                </li>
+                <li>
+                  <a href="#magic-clashes">Disputas mágicas</a>
                 </li>
                 <li>
                   <a href="#magics-polarity">Polaridade de magias</a>
+                </li>
+                <li>
+                  <a href="#magics-duration">Duração de magias</a>
+                </li>
+              </ol>
+            </li>
+            <li>
+              <a href="#conditions">Condições</a>
+            </li>
+            <li>
+              <a href="#being-differences">Diferenças entre entes</a>
+              <ol>
+                <li>
+                  <a href="#being-attributes">Atributos de entes</a>
+                </li>
+                <li>
+                  <a href="#physical-beings-size">Tamanho de entes físicos</a>
                 </li>
                 <li>
                   <a href="#humanoids-role">Atuação de humanoides</a>
@@ -104,30 +196,80 @@
                 <li>
                   <a href="#humanoids-experience">Experiência de humanoides</a>
                 </li>
+              </ol>
+            </li>
+            <li>
+              <a href="#misc-card-data">Outros dados de cartas</a>
+              <ol>
                 <li>
-                  <a href="#being-attributes">Atributos de entes</a>
+                  <a href="#weight-and-weight-score">Peso e contagem de peso</a>
                 </li>
                 <li>
-                  <a href="#physical-beings-and-equipments-size">Tamanho de entes físicos e equipamentos</a>
-                </li>
-                <li>
-                  <a href="#equipments-weight">Peso de equipamentos</a>
-                </li>
-                <li>
-                  <a href="#garments-coverage">Cobertura de trajes</a>
-                </li>
-                <li>
-                  <a href="#physical-beings-and-garments-conductivity">Condutividade de entes físicos e trajes</a>
+                  <a href="#conductivity">Condutividade</a>
                 </li>
                 <li>
                   <a href="#equipments-grade">Categoria de equipamentos</a>
                 </li>
+                <li>
+                  <a href="#availability">Disponibilidade</a>
+                </li>
               </ol>
             </li>
+          </ol>
+        </li>
+        <li>
+          <a href="#decks-building">Montando Baralhos</a>
+          <ol>
             <li>
-              <a href="#card-relationships">Relações entre cartas</a>
+              <a href="#commanders-command">Comando de comandantes</a>
+            </li>
+            <li>
+              <a href="#cards-price">Preço de cartas</a>
+            </li>
+            <li>
+              <a href="#extra-validations">Validações adicionais</a>
             </li>
           </ol>
+        </li>
+        <li>
+          <a href="#round-steps">Etapas de uma Rodada</a>
+          <ol>
+            <li>
+              <a href="#arrangement-step">Etapa do arranjo</a>
+            </li>
+            <li>
+              <a href="#deployment-step">Etapa da mobilização</a>
+            </li>
+            <li>
+              <a href="#allocation-step">Etapa da alocação</a>
+            </li>
+            <li>
+              <a href="#battle-step">Etapa da batalha</a>
+              <ol>
+                <li>
+                  <a href="#break-periods">Períodos intersticiais</a>
+                </li>
+                <li>
+                  <a href="#combat-period">Período do combate</a>
+                </li>
+                <li>
+                  <a href="#redeployment-period">Período da remobilização</a>
+                </li>
+              </ol>
+            </li>
+          </ol>
+        </li>
+        <li>
+          <a href="#actions-appendix">Apêndice de ações</a>
+        </li>
+        <li>
+          <a href="#maneuvers-appendix">Apêndice de manobras</a>
+        </li>
+        <li>
+          <a href="#damage-types-appendix">Apêndice de tipos de danos</a>
+        </li>
+        <li>
+          <a href="#conditions-appendix">Apêndice de condições</a>
         </li>
       </ol>
     </div>
@@ -323,7 +465,7 @@
               </p>
             </div>
           </section>
-          <section id="card-slot-naming">
+          <section id="card-slots-naming">
             <header class="content-header">
               <h5 class="title">
                 Nomeação de casas
@@ -2002,10 +2144,10 @@
           </p>
         </div>
       </section>
-      <section id="basic-being-differences">
+      <section id="being-differences">
         <header class="content-header">
           <h4 class="title">
-            Diferenças básicas entre entes
+            Diferenças entre entes
           </h4>
         </header>
         <div class="content-body">
@@ -2163,10 +2305,10 @@
               </p>
             </div>
           </section>
-          <section id="physical-beings-and-equipments-size">
+          <section id="physical-beings-size">
             <header class="content-header">
               <h5 class="title">
-                Tamanho de entes físicos e equipamentos
+                Tamanho de entes físicos
               </h5>
             </header>
             <div class="content-body">
@@ -2246,10 +2388,10 @@
               </p>
             </div>
           </section>
-          <section id="physical-beings-and-garments-conductivity">
+          <section id="conductivity">
             <header class="content-header">
               <h5 class="title">
-                Condutividade de entes físicos e trajes
+                Condutividade
               </h5>
             </header>
             <div class="content-body">
@@ -2287,10 +2429,10 @@
               </p>
             </div>
           </section>
-          <section id="cards-availability">
+          <section id="availability">
             <header class="content-header">
               <h5 class="title">
-                Disponibilidade de cartas
+                Disponibilidade
               </h5>
             </header>
             <div class="content-body">
@@ -2331,7 +2473,7 @@
       </section>
     </div>
   </section>
-  <section id="deck-building">
+  <section id="decks-building">
     <header class="content-header">
       <h3 class="title">
         Montando Baralhos
@@ -2347,7 +2489,7 @@
       <section id="commanders-command">
         <header class="content-header">
           <h4 class="title">
-            Comando de Comandantes
+            Comando de comandantes
           </h4>
         </header>
         <div class="content-body">
@@ -2400,10 +2542,10 @@
           </p>
         </div>
       </section>
-      <section id="coins">
+      <section id="cards-price">
         <header class="content-header">
           <h4 class="title">
-            Moedas
+            Preço de cartas
           </h4>
         </header>
         <div class="content-body">
