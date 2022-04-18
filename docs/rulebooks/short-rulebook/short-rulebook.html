@@ -1037,7 +1037,7 @@
               </p>
             </div>
           </section>
-          <section id="call">
+          <section id="summoning">
             <header class="content-header">
               <h5 class="title">
                 Convocação
@@ -1220,8 +1220,8 @@
               </p>
               <hr>
               <p class="text-block">
-                Equipamentos externos são por padrão ativados através da ação <q><a href="">equipar</a></q>, cujo alvo deve ser um equipamento suspenso do
-                jogador do acionante. Após um equipamento ser ativado:
+                Equipamentos externos são por padrão ativados através da ação <q><a href="#action-equip">equipar</a></q>, cujo alvo deve ser um equipamento
+                suspenso do jogador do acionante. Após um equipamento ser ativado:
               </p>
               <ul id="usage-by-equipment-list">
                 <li class="text-block">
@@ -1253,9 +1253,9 @@
               </p>
               <hr>
               <p class="text-block">
-                O uso de magias é sempre dinâmico. Por padrão, elas são tanto ativadas quanto usadas através da ação <q><a href="">canalizar</a></q>, cujo alvo
-                deve ser ou uma magia suspensa do jogador do acionante – para a ativar e, então, usá-la 1 vez – ou uma magia ativa do acionante – para a usar
-                outras vezes.
+                O uso de magias é sempre dinâmico. Por padrão, elas são tanto ativadas quanto usadas através da ação
+                <q><a href="#action-channel">canalizar</a></q>, cujo alvo deve ser ou uma magia suspensa do jogador do acionante – para a ativar e, então,
+                usá-la 1 vez – ou uma magia ativa do acionante – para a usar outras vezes.
               </p>
               <p class="text-block">
                 Diferentemente de equipamentos, não há nenhuma ação que suspenda magias ativas, pelo que, por padrão, ao longo de uma batalha uma magia apenas é
@@ -1750,17 +1750,17 @@
               </p>
               <hr>
               <p class="text-block">
-                Por fim, usado apenas por magias, o escopo global varia de G0 a G2, em que:
+                Por fim, usado apenas por magias e por ataques de entes astrais, o escopo global varia de G0 a G2, em que:
               </p>
               <ul id="global-range-extensions-list">
                 <li class="text-block">
-                  O alcance G0 indica magias cujo efeito não mira um alvo específico.
+                  O alcance G0 indica [magias/ataques] que não miram um alvo específico.
                 </li>
                 <li class="text-block">
-                  O alcance G1 indica magias cujo efeito pode mirar qualquer alvo que esteja no campo.
+                  O alcance G1 indica [magias/ataques] que podem mirar qualquer alvo que esteja no campo.
                 </li>
                 <li class="text-block">
-                  O alcance G2 indica magias cujo efeito pode mirar qualquer alvo que esteja no campo ou nas bancas.
+                  O alcance G2 indica [magias/ataques] que podem mirar qualquer alvo que esteja no campo ou nas bancas.
                 </li>
               </ul>
             </div>
@@ -2129,9 +2129,9 @@
                   poucos pontos nesse atributo. Os pontos de vigor variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da batalha.
                 </li>
                 <li class="text-block">
-                  A <b>agilidade</b>, que confere a seu ente a defesa natural <q><a href="maneuver-dodge">esquivar</a></q> e cujos pontos podem ser, em
-                  paradas de combate próximo, gastos como modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente. Os pontos de agilidade
-                  variam de 0 a 10, e eles são comumente usados por entes que estejam em combates próximos, até que cheguem a 0.
+                  A <b>agilidade</b>, que confere a seu ente a defesa natural <q><a href="maneuver-dodge">esquivar</a></q> e cujos pontos podem ser, em paradas
+                  de combate próximo, gastos como modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente. Os pontos de agilidade variam de
+                  0 a 10, e eles são comumente usados por entes que estejam em combates próximos, até que cheguem a 0.
                 </li>
                 <li class="text-block">
                   A <b>vontade</b>, que, como o vigor, interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou
@@ -2177,7 +2177,8 @@
               </p>
               <p class="text-block">
                 O tamanho de entes físicos é definido por sua raça, em que: enxames e salamandras não têm tamanho; halfings, gnomos, goblines e lobos são
-                pequenos; humanos, orques, elfos, anões, ursos e mortos-vivos são médios; ogros e golens são grandes.
+                pequenos; humanos, orques, elfos, anões e ursos são médios; ogros e golens são grandes; o tamanho de mortos-vivos varia, mas não é relevado por
+                nenhuma mecânica do jogo.
               </p>
               <p class="text-block">
                 Quanto a equipamentos, apenas alguns apetrechos não têm tamanho; nesses casos, seu tamanho é apontado como <b>nulo</b>. Por padrão, os demais
@@ -2945,7 +2946,7 @@
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>uma magia suspensa ou pertencente a acionante e em desuso.</dd>
+                <dd>uma magia suspensa; uma magia pertencente a acionante e em desuso.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -2979,6 +2980,46 @@
             </ol>
           </dd>
         </div>
+        <div id="action-consume" class="action-container">
+          <div class="action-header">
+            <dt>Consumir</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um dono de <q>Báculo do Umbral</q>.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>uma tulpa; um espírito.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Esta ação simula o efeito da magia <q>consumir</q>, mas com estas diferenças:
+            </p>
+            <ul id="action-consume-features-list">
+              <li class="text-block">
+                Apenas mira alvos com até <var>n</var> pontos de energia, em que <var>n</var> varia segundo o tamanho do equipamento que habilita esta ação,
+                sendo indicado na descrição de seu efeito.
+              </li>
+              <li class="text-block">
+                A energia de alvo é transferida para este apetrecho, ao invés de ser convertida em mana para o acionante.
+              </li>
+              <li class="text-block">
+                Pontos de destino não são usáveis.
+              </li>
+            </ul>
+          </dd>
+        </div>
         <div id="action-summon" class="action-container">
           <div class="action-header">
             <dt>Convocar</dt>
@@ -3003,7 +3044,8 @@
               </div>
             </dl>
             <p class="text-block">
-              Acionante gera e ativa 1 ficha de alvo, que seu jogador posiciona em uma casa desocupada do campo que esteja em sua grade.
+              Acionante gera e <a href="#summoning">convoca</a> 1 ficha de alvo, que seu jogador posiciona em uma casa desocupada do campo que esteja em sua
+              grade.
             </p>
             <p class="text-block">
               As opções de convocação desta ação, e seus pré-requisitos, são:
@@ -3153,7 +3195,7 @@
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>um equipamento pertencido pelo acionante.</dd>
+                <dd>um equipamento externo pertencido por acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3215,6 +3257,64 @@
             </p>
           </dd>
         </div>
+        <div id="action-finish" class="action-container">
+          <div class="action-header">
+            <dt>Encerrar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação parcial.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um dono de <q>Sino do Descanso</q>.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>inexistente.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Impede a ação de entes ocupados e desabilita suspensões do fluxo durante o resto do combate em que se estiver, de modo que ele se encerre sem
+              novos desenvolvimentos de jogadas.
+            </p>
+          </dd>
+        </div>
+        <div id="action-energize" class="action-container">
+          <div class="action-header">
+            <dt>Energizar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação parcial.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um dono de <q>Urna de Ectoplasma</q>.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>um espírito; um demônio.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante remove do equipamento que lhe habilitou esta ação até todo mana lhe vinculado. Alvo, então, restaura uma quantidade de energia igual ao
+              mana removido.
+            </p>
+          </dd>
+        </div>
         <div id="action-equip" class="action-container">
           <div class="action-header">
             <dt>Equipar</dt>
@@ -3231,7 +3331,7 @@
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>um equipamento suspenso do jogador de acionante.</dd>
+                <dd>um equipamento externo suspenso do jogador de acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3271,8 +3371,40 @@
               </div>
             </dl>
             <p class="text-block">
-              Acionante transfere para alvo até todo seu mana disponível de Metoth. Por padrão, o mana transferido permanece lá até o fim da etapa da batalha em
-              que se estiver, e pode ser retransferido para metothes via a ação <a href="action-absorb">absorver</a>.
+              Acionante transfere para alvo até todo seu mana disponível de Metoth.
+            </p>
+            <p class="text-block">
+              O mana em alvo pode ser retransferido para metothes via a ação <a href="#action-absorb">absorver</a>, e, se inafetado, ele permanece lá até o fim
+              da etapa da batalha em que se estiver.
+            </p>
+          </dd>
+        </div>
+        <div id="action-ether-blast" class="action-container">
+          <div class="action-header">
+            <dt>Explosão de Éter</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um dono de <q>Báculo do Umbral</q>.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>uma casa do campo.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante mira os ocupantes de alvo com um disparo de alcance R3, que desfere 1 ataque de até 10 pontos e 3 pontos de dano de éter. Por ponto de
+              ataque atribuído a esse disparo, 1 ponto de energia é removido do equipamento que habilita esta ação.
             </p>
           </dd>
         </div>
@@ -3324,7 +3456,7 @@
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>um equipamento dinâmico pertencido pelo acionante.</dd>
+                <dd>um equipamento dinâmico pertencido por acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3399,7 +3531,7 @@
             </dl>
             <p class="text-block">
               Esta é uma superação para as ações <q><a href="#action-relocate">posicionar</a></q> e <q><a href="#action-transfer">transferir</a></q>, que,
-              respectivamente, mudam a casa ocupada por um ente ativo e mudam o dono de um equipamento.
+              respectivamente, mudam a casa ocupada por um ente ativo e mudam o dono de um equipamento externo.
             </p>
           </dd>
         </div>
@@ -3440,6 +3572,166 @@
             <p class="text-block">
               Excepcionalmente para donos dos apetrechos <q>Tapete Voador</q>, esta ação também pode ser cometida em <a href="#combat-period">períodos do
               combate</a>. Lá, ela é uma ação parcial, e seu alvo também pode ser zonas de engajamento ocupadas.
+            </p>
+          </dd>
+        </div>
+        <div id="action-possess" class="action-container">
+          <div class="action-header">
+            <dt>Possuir</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um espírito ativo; um demônio ativo.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>
+                  um humanoide ativo cuja vontade não seja maior que a de acionante, cujo dobro do vigor seja menor que a energia de acionante e cujo nível
+                  de experiência seja menor que o poder de acionante.
+                </dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Alvo se torna apossado.
+            </p>
+            <p class="text-block">
+              Para que esta ação seja cometida, acionante deve gastar uma quantidade de energia igual ao dobro do vigor de alvo. Em adição, após a energia ser
+              gasta, esta ação pode ser negada com 1 ponto de destino: sendo acionante um espírito, incontestável; sendo acionante um demônio, contestável.
+            </p>
+          </dd>
+        </div>
+        <div id="action-ready" class="action-container">
+          <div class="action-header">
+            <dt>Preparar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação parcial.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um dono de <q>Berrante</q>.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>tropas despreparadas do jogador de acionante.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Acionante prepara tropas de seu jogador que do contrário se tornariam preparadas <var>n</var> segmentos após ao em que esta ação foi cometida, em
+              que <var>n</var> varia segundo o tamanho do equipamento que habilitou a acionante esta ação, sendo indicado na descrição de seu efeito.
+            </p>
+          </dd>
+        </div>
+        <div id="action-fire-bolt" class="action-container">
+          <div class="action-header">
+            <dt>Raio de Fogo</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um dono de <q>Cajado Chamejante</q>.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>um ente físico ativo.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Esta ação simula a manobra <q><a href="#maneuver-mana-bolt">raio de mana</a></q>, mas com estas diferenças:
+            </p>
+            <ul id="action-fire-bolt-features-list">
+              <li class="text-block">
+                A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já decorridos no combate em que se estiver, na razão
+                de 1 ponto por 3 segmentos.
+              </li>
+              <li class="text-block">
+                O dano do ataque é de fogo, e seus pontos variam segundo o tamanho do equipamento que habilita esta ação, sendo indicados na descrição de seu
+                efeito.
+              </li>
+            </ul>
+          </dd>
+        </div>
+        <div id="action-mana-bolt" class="action-container">
+          <div class="action-header">
+            <dt>Raio de Mana</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um dono de <q>Bastão de Absorção</q>.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>um ente ativo.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Esta ação simula a manobra <q><a href="#maneuver-mana-bolt">raio de mana</a></q>, mas os pontos de mana gastos em seu ataque são os vinculados ao
+              equipamento que habilitou a acionante esta ação.
+            </p>
+          </dd>
+        </div>
+        <div id="action-tear" class="action-container">
+          <div class="action-header">
+            <dt>Rasgar</dt>
+          </div>
+          <dd>
+            <dl class="action-info-list">
+              <div class="action-info-container commitment">
+                <dt>Cometimento</dt>
+                <dd>ação plena.</dd>
+              </div>
+              <div class="action-info-container committer">
+                <dt>Acionante</dt>
+                <dd>um dono de <q>Bastão de Absorção</q>.</dd>
+              </div>
+              <div class="action-info-container target">
+                <dt>Alvo</dt>
+                <dd>uma magia em uso, e persistente ou permanente.</dd>
+              </div>
+              <div class="action-info-container flow-stagings">
+                <dt>Palcos do Fluxo Padrão</dt>
+                <dd><a href="#combat-period">períodos do combate</a>.</dd>
+              </div>
+            </dl>
+            <p class="text-block">
+              Esta ação simula o efeito da magia <q>rasgar</q>, mas os pontos de mana gastos por ela são os vinculados ao equipamento que a habilitou a
+              acionante.
             </p>
           </dd>
         </div>
@@ -3546,7 +3838,7 @@
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>um equipamento pertencido pelo acionante.</dd>
+                <dd>um equipamento externo pertencido por acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3607,7 +3899,7 @@
               </div>
               <div class="action-info-container target">
                 <dt>Alvo</dt>
-                <dd>um ente físico ativo cuja vontade não seja maior que a do acionante.</dd>
+                <dd>um humanoide ativo cuja vontade não seja maior que a de acionante.</dd>
               </div>
               <div class="action-info-container flow-stagings">
                 <dt>Palcos do Fluxo Padrão</dt>
@@ -3623,8 +3915,7 @@
               tendo como referência seu valor no momento de cada restauração.
             </p>
             <p class="text-block">
-              Imediatamente antes de acionante restaurar sua energia via esta ação, ela é impedida caso a vontade de alvo seja no momento maior que a de
-              acionante.
+              Imediatamente antes de cada restauração de energia via esta ação, ela é impedida caso a vontade de alvo seja no momento maior que a de acionante.
             </p>
           </dd>
         </div>
@@ -3770,7 +4061,7 @@
               O alcance deste ataque é sempre R0.
             </p>
             <p class="text-block">
-              Defesa <q>esquivar</q> tem uma penalidade de 3 pontos.
+              Em adição, a defesa <q><a href="#maneuver-dodge">esquivar</a></q> tem uma penalidade de 3 pontos contra este ataque.
             </p>
           </dd>
         </div>
@@ -3857,7 +4148,7 @@
               </div>
             </dl>
             <p class="text-block">
-              Exclusivo a salamandras, os pontos iniciais da estatística deste ataque são iguais a 3 mais o nível de Powth do convocante de seu ente.
+              Exclusivo a salamandras, os pontos iniciais da estatística deste ataque são iguais a 3 mais o nível de Powth do convocante de sua salamandra.
             </p>
           </dd>
         </div>
@@ -3908,7 +4199,13 @@
               </div>
             </dl>
             <p class="text-block">
-              Este ataque apenas mira entes físicos, e seu ente gasta 2 pontos de sua energia por ponto de ataque que atribuir.
+              Este ataque apenas mira entes físicos, e o atacante gasta 2 pontos de sua energia por ponto de ataque que atribuir. O atacante pode gastar toda
+              sua energia neste ataque, nesse caso sendo apenas removido após o cometer.
+            </p>
+            <p class="text-block">
+              Em adição, antes do cometimento deste ataque, seu defensor pode desferir contra o atacante 1 ataque reativo via a manobra
+              <q><a href="#maneuver-mana-bolt">raio de mana</a></q>, se a tiver. Após tal ataque reativo, este ataque é impedido caso não haja mais energia
+              para lhe atribuir ao menos 1 ponto.
             </p>
           </dd>
         </div>
@@ -3932,7 +4229,11 @@
               </div>
             </dl>
             <p class="text-block">
-              Este ataque apenas mira entes astrais, e seus pontos são iguais a 1/4 da energia atual de seu ente.
+              Este ataque apenas mira entes astrais, e seus pontos são iguais a 1/4 da energia atual do atacante.
+            </p>
+            <p class="text-block">
+              Em adição, antes do cometimento deste ataque, seu defensor pode desferir contra o atacante 1 ataque reativo via a manobra
+              <q><a href="#maneuver-mana-bolt">raio de mana</a></q>, se a tiver.
             </p>
           </dd>
         </div>
@@ -3955,7 +4256,7 @@
               A estatística desta defesa é a agilidade de seu ente. Desse modo, seu ente gasta 1 ponto de agilidade por ponto de defesa que atribuir.
             </p>
             <p class="text-block">
-              Esta defesa por padrão não tem recuperação.
+              Em adição, esta defesa por padrão não tem recuperação.
             </p>
           </dd>
         </div>

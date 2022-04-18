@@ -53,7 +53,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Este cajado armazena uma quantidade oscilante de energia, convertida em fogo ao ser ejetada por sua boca. Quando quase quente demais ao toque, sabe-se que ele chegou ao pico de energia liberável.';
+    content.epigraph = 'Este cajado armazena uma quantidade oscilante de energia, convertida em um disparo de fogo ao ser ejetada por sua boca. Ele atinge seu pico de energia quando fica quase quente demais ao toque.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -78,7 +78,9 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em combates, habilita para dono ação plena "raio de fogo", que é similar à manobra "raio de mana", com estas diferenças: a cada combate, os pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já decorridos no combate atual, na razão de 1 ponto para 3 segmentos; o dano é de [fire-damage] pontos de fogo.';
+      'Em combates, habilita para dono ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
+      '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já decorridos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
+      '2. O dano é de [fire-damage] pontos de fogo.';
   }
 
   // Ordem inicial das variações desta carta na grade

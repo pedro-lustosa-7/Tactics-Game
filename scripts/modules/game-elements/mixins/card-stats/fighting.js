@@ -53,21 +53,21 @@ export const fighting = function () {
       // Identificadores
       var astralBeingWeapons = {
             rapture: {
-              name: 'rapture', skill: 0, baseSkill: 0, type: 'melee'
+              name: 'rapture', skill: 0, baseSkill: 0, type: 'global'
             },
             repress: {
-              name: 'repress', skill: 0, baseSkill: 0, type: 'melee'
+              name: 'repress', skill: 0, baseSkill: 0, type: 'global'
             }
           },
           astralAttacks = [
-            { name: 'rapture', staticModifier: 0, damage: { ether: 0 }, recovery: 0, range: 'M0' },
-            { name: 'repress', staticModifier: 0, damage: { ether: 0 }, recovery: 0, range: 'M0' }
+            { name: 'rapture', staticModifier: 0, damage: { ether: 0 }, recovery: 0, range: 'G1' },
+            { name: 'repress', staticModifier: 0, damage: { ether: 0 }, recovery: 0, range: 'G1' }
           ];
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.AstralBeing );
 
-      // Adiciona armas de entes astrais à propriedade, desde que já não existam
+      // Adiciona armas de entes astrais à propriedade, desde que ainda não existam
       for( let weapon in astralBeingWeapons ) this.weapons[ weapon ] ??= astralBeingWeapons[ weapon ];
 
       // Define valor inicial da habilidade de reprimir

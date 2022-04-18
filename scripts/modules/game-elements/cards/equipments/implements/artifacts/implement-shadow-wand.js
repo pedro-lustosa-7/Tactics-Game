@@ -53,7 +53,7 @@ defineProperties: {
     content.image = 'card-front';
 
     /// Epígrafe
-    content.epigraph = 'Similarmente ao povo das sombras, este báculo consome espíritos. O éter armazenado pode, então, ser disparado enquanto uma esfera explosiva.';
+    content.epigraph = 'Este báculo, nomeado em alusão ao povo das sombras, é capaz de devorar espíritos. Ele também pode liberar o éter drenado, via o disparo de uma esfera explosiva.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -78,7 +78,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em combates, habilita para dono ações plenas: "consumir", cujo efeito é como o da magia homônima, com a diferença de que mira alvos cuja energia atual máxima – transferida para este apetrecho – seja [max-energy] e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e inflige a seus ocupantes 1 ataque de até 10 pontos e 3 pontos de dano de éter, em que por ponto de ataque removes 1 ponto da energia transferida para este apetrecho.';
+      'Em combates, habilita para dono ações plenas: "consumir", cujo efeito é como o da magia homônima, com a diferença de que mira alvos cuja energia máxima – transferida para este apetrecho – seja [max-energy] e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e desfere contra seus ocupantes 1 ataque de até 10 pontos e 3 pontos de dano de éter, em que por ponto de ataque removes 1 ponto da energia transferida para este apetrecho.';
   }
 
   // Ordem inicial das variações desta carta na grade

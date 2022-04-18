@@ -87,7 +87,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser uma criatura adversária; dono deve estar projetado e, até o uso desta magia, não deve ter menos vontade que alvo.\n\n' +
-      'Ao ser usada e em pré-combates, alvo se torna apossado. Em adição, move alvo para a casa de dono, que é suspenso e não pode ser ativado durante o uso desta magia.\n\n' +
+      'Ao ser usada e em pré-combates, alvo se torna apossado. Em adição, ao ser usada move alvo para a casa de dono, que é suspenso e não pode ser ativado durante o uso desta magia.\n\n' +
       'O custo de mana mínimo desta magia é igual ao vigor de alvo.';
   }
 

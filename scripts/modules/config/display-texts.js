@@ -324,20 +324,20 @@ defineProperties: {
     // Retorna texto equivalente a 'string'
     switch( string ) {
       case 'melee':
-        return config.person && config.plural ? 'Combatentes Próximos' :
+        return config.person && config.plural  ? 'Combatentes Próximos' :
                config.person                   ? 'Combatente Próximo' :
                config.plural                   ? 'Combates Próximos' :
-                                                  'Combate Próximo';
+                                                 'Combate Próximo';
       case 'ranged':
-        return config.person && config.plural ? 'Combatentes Distantes' :
+        return config.person && config.plural  ? 'Combatentes Distantes' :
                config.person                   ? 'Combatente Distante' :
                config.plural                   ? 'Combates Distantes' :
-                                                  'Combate Distante';
+                                                 'Combate Distante';
       case 'magical':
-        return config.person && config.plural ? 'Combatentes Mágicos' :
+        return config.person && config.plural  ? 'Combatentes Mágicos' :
                config.person                   ? 'Combatente Mágico' :
                config.plural                   ? 'Combates Mágicos' :
-                                                  'Combate Mágico';
+                                                 'Combate Mágico';
       default:
         return defaultFallback;
     }
