@@ -188,13 +188,16 @@
                   <a href="#being-attributes">Atributos de entes</a>
                 </li>
                 <li>
-                  <a href="#physical-beings-size">Tamanho de entes físicos</a>
-                </li>
-                <li>
                   <a href="#humanoids-role">Atuação de humanoides</a>
                 </li>
                 <li>
                   <a href="#humanoids-experience">Experiência de humanoides</a>
+                </li>
+                <li>
+                  <a href="#token-base-stats">Estatísticas base de fichas</a>
+                </li>
+                <li>
+                  <a href="#physical-beings-size">Tamanho de entes físicos</a>
                 </li>
               </ol>
             </li>
@@ -1772,7 +1775,7 @@
                 Existentes em alguns entes e trajes, <b>resistências</b> são estatísticas que reduzem danos infligidos a um ente. Para cada tipo de dano há um
                 tipo de resistência de mesmo nome, que interage apenas com o tipo de dano homônimo. Quando um ente tem a resistência que interage com um dano a
                 lhe ser infligido, por ponto de ataque infligido a primeira subtrai seus pontos desses pontos de dano. Caso os pontos de resistência sejam
-                maiores do que os pontos do dano atinente de um ponto de ataque, estes são reduzidos para 0.
+                maiores que os pontos do dano atinente de um ponto de ataque, estes são reduzidos para 0.
               </p>
               <p class="text-block">
                 Como exemplo, um ente que sofre 1 ataque de 5 pontos e 4 pontos de dano de mana: sem nenhuma resistência contra mana, sofre 20 pontos de dano;
@@ -1854,7 +1857,7 @@
               </p>
               <hr>
               <p class="text-block">
-                O escopo próximo varia de M0 a M8, e é usado apenas para ataques próximos, como os comumente desferidos por ataques naturais e armas brancas,
+                O escopo próximo varia de M0 a M8, e é usado apenas para ataques próximos, como os comumente desferidos por ataques naturais e armas próximas,
                 como clavas e espadas. Um ataque de escopo <q>M</q> apenas pode ser desferido contra um ente que esteja na mesma casa do atacante; por
                 consequência, essa casa precisa ser uma zona de engajamento. Em adição, esse alcance possibilita ataques reativos, destas formas:
               </p>
@@ -2151,6 +2154,69 @@
           </h4>
         </header>
         <div class="content-body">
+          <section id="being-attributes">
+            <header class="content-header">
+              <h5 class="title">
+                Atributos de entes
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                Os <b>atributos</b> são as estatísticas básicas de entes, e são definidos, sobretudo, segundo sua raça. Exceto quando explicitado o contrário,
+                os valores de atributos variam de 0 a 10.
+              </p>
+              <p class="text-block">
+                Os atributos de entes bióticos são sempre:
+              </p>
+              <ul id="biotic-beings-attributes-list">
+                <li class="text-block">
+                  A <b>vida</b>, que, variando para além de 10, define quantos pontos de dano podem ser infligidos a seu ente. Todo ponto de dano infligido a um
+                  ente é subtraído de seus pontos de vida, e quando estes chegam a 0, o ente é removido da batalha. Não há restrições para a quantidade de
+                  pontos de vida que entes podem ter.
+                </li>
+                <li class="text-block">
+                  A <b>iniciativa</b>, que define o segmento de preparo de seu ente, enquanto sendo, no bloco 3 – para comandantes – ou no bloco 2 – para
+                  criaturas –, aquele cujo número é igual ao valor de sua iniciativa. Como exemplo, o segmento de preparo de uma criatura cuja iniciativa seja 4
+                  é o segmento 4 do bloco 2. Entes cuja iniciativa base seja 0 não geram jogadas em combates, pelo que lá nunca cometem ações proativas; entes
+                  cuja iniciativa <em>chegue</em> a 0 também não podem cometer ações proativas, mas apenas enquanto ela continuar nesse valor.
+                </li>
+                <li class="text-block">
+                  O <b>vigor</b>, que interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou prejudicam entes com
+                  poucos pontos nesse atributo. Caso os pontos de vigor cheguem a 0, seu ente é removido da batalha.
+                </li>
+                <li class="text-block">
+                  A <b>agilidade</b>, que confere a seu ente a defesa natural <q><a href="#maneuver-dodge">esquivar</a></q> e cujos pontos podem ser, em paradas
+                  de combate próximo, gastos como modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente.
+                </li>
+                <li class="text-block">
+                  A <b>vontade</b>, que, como o vigor, interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou
+                  prejudicam entes com poucos pontos nesse atributo. Caso os pontos de vontade cheguem a 0, seu ente é removido da batalha.
+                </li>
+              </ul>
+              <p class="text-block">
+                Os atributos de constructos são como os de entes bióticos, exceto que eles não têm nem vigor nem vontade. Já entes astrais têm iniciativa,
+                vontade e 2 atributos exclusivos:
+              </p>
+              <ul id="astral-beings-exclusive-attributes-list">
+                <li class="text-block">
+                  A <b>energia</b>, que é similar à vida de entes físicos, com a diferença de que seus pontos não podem ser maiores que 20.
+                </li>
+                <li class="text-block">
+                  O <b>poder</b>, que, variando de 0 a 5, equivale aos pontos de dano de cada ponto de ataque desferido por seu ente. Com isso, entes cujo poder
+                  seja 0 não são capazes de infligir dano, e, por extensão, não têm ataques.
+                </li>
+              </ul>
+              <p class="text-block">
+                Ao início de turnos da batalha, todos os valores dos atributos de entes são por padrão redefinidos para seus valores base, exceto a vida e a
+                energia, que preservam seus valores atuais.
+              </p>
+              <p class="text-block">
+                Por fim, infligir 1 ou mais pontos de dano por padrão impede uma eventual ação em andamento do ente afetado. Contudo, caso o dano total
+                infligido seja igual a até 1/5 da [vida/energia] base desse ente, sua ação em andamento não é impedida caso seu jogador gaste 1 ponto de destino
+                contestável.
+              </p>
+            </div>
+          </section>
           <section id="humanoids-role">
             <header class="content-header">
               <h5 class="title">
@@ -2159,33 +2225,39 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                A <b>atuação</b> de um humanoide influencia suas estatísticas de luta e de canalização, sendo, pois, a responsável por determinar qual seu papel
-                mais adequado em combates. Toda atuação tem um nome e um tipo, em que:
+                A <b>atuação</b> de um humanoide influencia o valor de seus atributos e de sua combatividade, e de um modo que determina qual o papel mais
+                adequado de seu humanoide em combates.
+              </p>
+              <p class="text-block">
+                Toda atuação tem um nome e um tipo, em que:
               </p>
               <ul id="being-roles-list">
                 <li class="text-block">
-                  Humanoides cujo nome da atuação seja <b>claveiro</b>, <b>espadeiro</b>, <b>machadeiro</b> ou <b>lanceiro</b> têm valores acima do valor base
-                  para sua raça nas, respectivamente, estatísticas de luta <q>clavas</q>, <q>espadas</q>, <q>machados</q> e <q>lanças</q>. Logo, eles são mais
-                  eficientes lutando em zonas de engajamento. Dessa forma, seu tipo de atuação é o <b>combate próximo</b>.
+                  O tipo de atuação chamado de <b>combate próximo</b> agrupa humanoides cujo nome da atuação seja <b>claveiro</b>, <b>espadeiro</b>,
+                  <b>machadeiro</b> ou <b>lanceiro</b>. Esses humanoides, mais eficientes no papel de combatentes próximos, costumam ter a vida, o vigor, a
+                  agilidade e níveis em <q>clavas</q>, <q>espadas</q>, <q>machados</q> ou <q>lanças</q> acima do valor base para sua raça, mas a iniciativa e a
+                  vontade abaixo do valor base. Em adição, eles têm armas próximas embutidas, e, geralmente, trajes também.
                 </li>
                 <li class="text-block">
-                  Humanoides cujo nome da atuação seja <b>fundeiro</b>, <b>arqueiro</b> ou <b>besteiro</b> têm valores acima do valor base para sua raça nas,
-                  respectivamente, estatísticas de luta <q>fundas</q>, <q>arcos</q> e <q>bestas</q>. Logo, eles são mais eficientes fora de zonas de
-                  engajamento, onde podem desferir contra inimigos ataques distantes sem o risco de sofrerem ataques reativos. Dessa forma, seu tipo de atuação
-                  é o <b>combate distante</b>.
+                  O tipo de atuação chamado de <b>combate distante</b> agrupa humanoides cujo nome da atuação seja <b>fundeiro</b>, <b>arqueiro</b> ou
+                  <b>besteiro</b>. Esses humanoides, mais eficientes no papel de combatentes distantes, têm todos os atributos por volta do valor base para sua
+                  raça, mas costumam ter níveis em <q>fundas</q>, <q>arcos</q> ou <q>bestas</q> acima do base. Em adição, eles têm armas distantes embutidas, e,
+                  às vezes, trajes também.
                 </li>
                 <li class="text-block">
-                  Humanoides cujo nome da atuação seja <b>teurgo</b>, <b>bruxo</b>, <b>mago</b> ou <b>feiticeiro</b> possuem estatísticas de canalização, pelo
-                  que eles são mais eficientes canalizando magias. Dessa forma, seu tipo de atuação é o <b>combate mágico</b>.
+                  O tipo de atuação chamado de <b>combate mágico</b> agrupa humanoides cujo nome da atuação seja <b>teurgo</b>, <b>bruxo</b>, <b>mago</b> ou
+                  <b>feiticeiro</b>. Esses humanoides, mais eficientes no papel de combatentes mágicos, têm níveis de canalização acima do valor base para sua
+                  raça – que, salvo para gnomos, é sempre 0 –, e costumam ter a iniciativa e a vontade também acima do valor base, mas a vida, o vigor e a
+                  agilidade abaixo do valor base. Em adição, em geral eles não têm equipamentos embutidos.
                 </li>
               </ul>
               <p class="text-block">
-                É comum que lutadores tenham valores acima do valor base para sua raça também em estatísticas de luta que não estejam diretamente associadas ao
-                nome de sua atuação. Contudo, salvo raras exceções sua estatística de luta acima do valor base por mais pontos é a associada ao seu nome de
-                atuação.
+                É comum que lutadores tenham valores acima do base para sua raça em mais de uma estatística de luta, mas, salvo raras exceções, sua estatística
+                de luta acima do valor base por mais pontos é a associada ao seu nome de atuação. Como exemplo, a melhor estatística de luta de besteiros por
+                padrão é a <q>bestas</q>.
               </p>
               <p class="text-block">
-                Quanto às atuações de combate mágico, resumidamente um combatente mágico é:
+                Quanto às atuações de combate mágico, um combatente mágico é:
               </p>
               <ol id="magic-roles-list">
                 <li class="text-block">
@@ -2194,7 +2266,7 @@
                   de seus níveis nas demais sendas.
                 </li>
                 <li class="text-block">
-                  Um mago caso não seja um teurgo ou bruxo e seu mana total possa ser determinado por seu nível em Metoth.
+                  Um mago caso não seja um teurgo ou bruxo e caso seu mana total possa ser determinado por seu nível em Metoth.
                 </li>
                 <li class="text-block">
                   Um feiticeiro caso não seja um mago.
@@ -2210,8 +2282,8 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                A <b>experiência</b> de um humanoide determina quão boas suas estatísticas são em relação a outros entes de mesma raça e atuação. Ela varia em
-                <b>níveis</b> de 0 a 4, em que quanto maior o nível de experiência de um humanoide melhores suas estatísticas são.
+                A <b>experiência</b> de um humanoide determina quão bons são seus atributos e combatividade em relação a outros humanoides de mesma raça e
+                atuação. Ela varia em <b>níveis</b> de 0 a 4, em que quanto maior o nível de experiência de um humanoide melhores suas estatísticas são.
               </p>
               <p class="text-block">
                 Níveis de experiência são associados a uma <b>categoria</b> de experiência, que atribui uma designação a seu humanoide. Comandantes são sempre
@@ -2236,73 +2308,147 @@
                 </li>
               </ul>
               <p class="text-block">
-                Em adição, é comum que a quantidade e a qualidade de equipamentos embutidos de um lutador seja diretamente proporcional a seu nível de
-                experiência.
+                Em adição, particularmente para lutadores, é comum que a quantidade e a qualidade de equipamentos embutidos de um humanoide seja diretamente
+                proporcional a seu nível de experiência.
               </p>
             </div>
           </section>
-          <section id="being-attributes">
+          <section id="token-base-stats">
             <header class="content-header">
               <h5 class="title">
-                Atributos de entes
+                Estatísticas base de fichas
               </h5>
             </header>
             <div class="content-body">
               <p class="text-block">
-                Os <b>atributos</b> são estatísticas básicas de um ente, e são definidos, sobretudo, segundo sua raça e, em menor grau e para humanoides,
-                segundo sua experiência.
+                Diferentemente de humanoides, fichas não têm nem atuação nem experiência. Com isso, o único tipo acrescido que influencia suas estatísticas é a
+                raça.
               </p>
               <p class="text-block">
-                Os atributos de entes bióticos são sempre:
+                As seções abaixo indicam as estatísticas base de fichas por raça ou grupo de raças.
               </p>
-              <ul id="biotic-beings-attributes-list">
-                <li class="text-block">
-                  A <b>vida</b>, que define quantos pontos de dano podem ser infligidos a seu ente. Todo ponto de dano infligido a um ente é subtraído de seus
-                  pontos de vida, e, quando estes chegam a 0, o ente é removido da batalha. Não há restrições para a quantidade de pontos de vida que entes
-                  podem ter.
-                </li>
-                <li class="text-block">
-                  A <b>iniciativa</b>, que define o segmento de preparo de seu ente. Os pontos de iniciativa por padrão variam de 1 a 10, e o segmento de
-                  preparo de um ente é, no bloco 3 – para comandantes – ou no bloco 2 – para criaturas –, aquele cujo número é igual ao valor de sua
-                  iniciativa. Como exemplo, o segmento de preparo de uma criatura cuja iniciativa seja 4 é o segmento 4 do bloco 2.
-                </li>
-                <li class="text-block">
-                  O <b>vigor</b>, que interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou prejudicam entes com
-                  poucos pontos nesse atributo. Os pontos de vigor variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da batalha.
-                </li>
-                <li class="text-block">
-                  A <b>agilidade</b>, que confere a seu ente a defesa natural <q><a href="maneuver-dodge">esquivar</a></q> e cujos pontos podem ser, em paradas
-                  de combate próximo, gastos como modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente. Os pontos de agilidade variam de
-                  0 a 10, e eles são comumente usados por entes que estejam em combates próximos, até que cheguem a 0.
-                </li>
-                <li class="text-block">
-                  A <b>vontade</b>, que, como o vigor, interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou
-                  prejudicam entes com poucos pontos nesse atributo. Os pontos de vontade variam de 0 a 10, e, caso eles cheguem a 0, seu ente é removido da
-                  batalha.
-                </li>
-              </ul>
-              <p class="text-block">
-                Os atributos de constructos são como os de entes bióticos, exceto que eles não têm nem vigor nem vontade. Já entes astrais têm iniciativa,
-                vontade e 2 atributos exclusivos:
-              </p>
-              <ul id="astral-beings-exclusive-attributes-list">
-                <li class="text-block">
-                  A <b>energia</b>, que é similar à vida de entes físicos, com a diferença de que seus pontos não podem ser maiores do que 20.
-                </li>
-                <li class="text-block">
-                  O <b>poder</b>, que, normalmente entre 1 e 5, equivale aos pontos de dano dos pontos dos ataques desferidos por seu ente.
-                </li>
-              </ul>
-              <p class="text-block">
-                Ao início de turnos da batalha, os valores atuais da iniciativa, vigor, agilidade, vontade e poder de cada ente são por padrão redefinidos para
-                seus valores base. A vida e a energia, por outro lado, preservam seus valores atuais.
-              </p>
-              <hr>
-              <p class="text-block">
-                Por fim, infligir 1 ou mais pontos de dano por padrão impede uma eventual ação em andamento do ente afetado. Contudo, caso o dano total
-                infligido seja igual a até 1/5 da [vida/energia] base desse ente, sua ação em andamento não é impedida caso seu jogador gaste 1 ponto de destino
-                contestável.
-              </p>
+              <section id="beast-base-stats">
+                <header class="content-header">
+                  <h6 class="title">
+                    Estatísticas base de bestas
+                  </h6>
+                </header>
+                <div class="content-body">
+                  <p class="text-block">
+                    Toda besta tem as mesmas estatísticas base por raça, em que:
+                  </p>
+                  <ul id="beast-stats-list">
+                    <li class="text-block">
+                      Ursos têm 44 pontos de vida, 5 pontos de iniciativa, 6 pontos de vigor, 4 pontos de agilidade, 1 ponto de vontade. Em adição, eles têm
+                      acesso às manobras <q><a href="#maneuver-dodge">esquivar</a></q>, <q><a href="#maneuver-scratch">arranhar</a></q> – com 7 pontos iniciais
+                      e 6 pontos de dano – e <q><a href="#maneuver-bite">morder</a></q> – com 5 pontos iniciais e 8 pontos de dano.
+                    </li>
+                    <li class="text-block">
+                      Lobos têm 12 pontos de vida, 4 pontos de iniciativa, 5 pontos de vigor, 8 pontos de agilidade, 1 ponto de vontade. Em adição, eles têm
+                      acesso às manobras <q><a href="#maneuver-dodge">esquivar</a></q> e <q><a href="#maneuver-bite">morder</a></q> – com 5 pontos iniciais e 6
+                      pontos de dano.
+                    </li>
+                    <li class="text-block">
+                      Enxames têm 1 ponto de vida, 9 pontos de iniciativa, 1 ponto de vigor, nenhum ponto de agilidade, 1 ponto de vontade. Em adição, eles têm
+                      acesso à manobra <q><a href="#maneuver-swarm">enxamear</a></q> – com 10 pontos iniciais e 1 ponto de dano –, e têm resistência infinita
+                      contra danos físicos, além de efeitos que os tornam difíceis de serem mirados por [magias/ataques] e os permitem desabilitar a maior parte
+                      dos entes que atacam.
+                    </li>
+                  </ul>
+                </div>
+              </section>
+              <section id="golem-base-stats">
+                <header class="content-header">
+                  <h6 class="title">
+                    Estatísticas base de golens
+                  </h6>
+                </header>
+                <div class="content-body">
+                  <p class="text-block">
+                    Tal como bestas, toda ficha de golem compartilha as mesmas estatísticas base.
+                  </p>
+                  <p class="text-block">
+                    Golens têm 60 pontos de vida, 6 pontos de iniciativa e 2 pontos de agilidade. Em adição, eles têm acesso às manobras
+                    <q><a href="#maneuver-dodge">esquivar</a></q> e <q><a href="#maneuver-bash">bater</a></q> – com 5 pontos iniciais e 10 pontos de dano –,
+                    além de 8 pontos de resistência contra concussão, 15 pontos de resistência contra corte, 5 pontos de resistência contra fogo e resistência
+                    infinita contra perfuração, choque e éter.
+                  </p>
+                </div>
+              </section>
+              <section id="salamander-base-stats">
+                <header class="content-header">
+                  <h6 class="title">
+                    Estatísticas base de salamandras
+                  </h6>
+                </header>
+                <div class="content-body">
+                  <p class="text-block">
+                    Existem 2 fichas de salamandras: as salamandras douradas e as salamandras aniladas.
+                  </p>
+                  <p class="text-block">
+                    Ambas as fichas de salamandras têm 5 pontos de iniciativa e 7 pontos de agilidade, além de resistência infinita contra danos físicos, fogo,
+                    choque e éter. Em adição, elas têm a manobra <q><a href="#maneuver-burn">incendiar</a></q>, cujos pontos iniciais são iguais a 3 mais o
+                    nível de Powth de seu convocante.
+                  </p>
+                  <p class="text-block">
+                    Salamandras douradas têm 24 pontos de vida, ao passo que as aniladas têm 32 pontos de vida e 1 ponto de resistência contra mana. Em adição,
+                    essas fichas se discriminam entre si também em função do dano de <q>incendiar</q> – de 6 pontos para salamandras douradas, e 10 pontos para
+                    aniladas – e de seus efeitos, que, para as salamandras aniladas, são melhores, mas com brecha para as deixar incontroláveis.
+                  </p>
+                </div>
+              </section>
+              <section id="undead-base-stats">
+                <header class="content-header">
+                  <h6 class="title">
+                    Estatísticas base de mortos-vivos
+                  </h6>
+                </header>
+                <div class="content-body">
+                  <p class="text-block">
+                    Todo morto-vivo é gerado tendo como referência um ente afastado, chamado de <b>ente modelo</b>.
+                  </p>
+                  <p class="text-block">
+                    A vida e os ataques de um morto-vivo são iguais, respectivamente, à vida base e aos ataques naturais de seu ente modelo. Em adição, todos os
+                    mortos-vivos têm 1 ponto de iniciativa, 1 ponto de agilidade, 2 pontos na estatística de luta <q>desarmado</q>, 2 pontos de resistência
+                    contra perfuração e resistência infinita contra choque e éter.
+                  </p>
+                </div>
+              </section>
+              <section id="astral-being-base-stats">
+                <header class="content-header">
+                  <h6 class="title">
+                    Estatísticas base de entes astrais
+                  </h6>
+                </header>
+                <div class="content-body">
+                  <p class="text-block">
+                    Todo ente astral tem resistência infinita contra danos físicos, fogo e choque. Em adição:
+                  </p>
+                  <ul id="astral-being-stats-list">
+                    <li class="text-block">
+                      Tulpas têm 1 ponto de vontade e nenhum ponto de iniciativa e poder. Sua energia base é igual ao mana base de Metoth de seu convocante,
+                      mas sua energia inicial é de 2 pontos. Todavia, seu efeito lhes permite restaurar 2 pontos de energia ao fim de cada combate.
+                    </li>
+                    <li class="text-block">
+                      Espíritos têm uma energia base de 20 pontos, uma energia inicial de 10 pontos, 4 pontos de iniciativa, vontade igual à vontade base de seu
+                      convocante, e poder definido por seu convocante, que pode ser igual a até seu nível de Voth. Ademais, eles têm acesso às manobras
+                      <q><a href="#maneuver-rapture">arrebatar</a></q> e <q><a href="#maneuver-repress">reprimir</a></q>, e às ações
+                      <q><a href="#action-vampirize">vampirizar</a></q> e <q><a href="#action-possess">possuir</a></q>.
+                    </li>
+                    <li class="text-block">
+                      Demônios têm uma energia base de 20 pontos, uma energia inicial de 15 pontos, 6 pontos de iniciativa, 5 pontos de poder, vontade igual à
+                      vontade base de seu convocante e 2 pontos de resistência contra éter. Ademais, tal como espíritos, eles têm acesso às manobras
+                      <q><a href="#maneuver-rapture">arrebatar</a></q> e <q><a href="#maneuver-repress">reprimir</a></q>, e às ações
+                      <q><a href="#action-vampirize">vampirizar</a></q> e <q><a href="#action-possess">possuir</a></q>.
+                    </li>
+                    <li class="text-block">
+                      Anjos têm 10 pontos de iniciativa e vontade, e, excepcionalmente, energia e poder infinitos, além de resistência infinita contra tudo.
+                      Porém, eles não têm manobras, sendo convocados, pois, apenas por suas ações especiais, que são <q><a href="#action-banish">banir</a></q> e
+                      <q><a href="#action-protect">amparar</a></q>.
+                    </li>
+                  </ul>
+                </div>
+              </section>
             </div>
           </section>
           <section id="physical-beings-size">
@@ -2319,8 +2465,8 @@
               </p>
               <p class="text-block">
                 O tamanho de entes físicos é definido por sua raça, em que: enxames e salamandras não têm tamanho; halfings, gnomos, goblines e lobos são
-                pequenos; humanos, orques, elfos, anões e ursos são médios; ogros e golens são grandes; o tamanho de mortos-vivos varia, mas não é relevado por
-                nenhuma mecânica do jogo.
+                pequenos; humanos, orques, elfos, anões e ursos são médios; ogros e golens são grandes; o tamanho de mortos-vivos é igual ao tamanho de seu ente
+                modelo.
               </p>
               <p class="text-block">
                 Quanto a equipamentos, apenas alguns apetrechos não têm tamanho; nesses casos, seu tamanho é apontado como <b>nulo</b>. Por padrão, os demais
@@ -4289,9 +4435,6 @@
                 <dd>esquivar</dd>
               </div>
             </dl>
-            <p class="text-block">
-              Exclusivo a salamandras, os pontos iniciais da estatística deste ataque são iguais a 3 mais o nível de Powth do convocante de sua salamandra.
-            </p>
           </dd>
         </div>
         <div id="maneuver-mana-bolt" class="maneuver-container">
@@ -4395,7 +4538,7 @@
               </div>
             </dl>
             <p class="text-block">
-              A estatística desta defesa é a agilidade de seu ente. Desse modo, seu ente gasta 1 ponto de agilidade por ponto de defesa que atribuir.
+              A estatística desta defesa é sempre a agilidade de seu ente. Desse modo, seu ente gasta 1 ponto de agilidade por ponto de defesa que atribuir.
             </p>
             <p class="text-block">
               Em adição, esta defesa por padrão não tem recuperação.

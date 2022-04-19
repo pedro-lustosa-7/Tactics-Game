@@ -123,7 +123,7 @@ defineProperties: {
     effects.description =
       'Tão logo um ente do oponente ocupe uma zona de engajamento desocupada, este comandante convoca 1 urso para lá.\n\n' +
       'Tão logo o oponente afaste uma tropa tua, este comandante convoca 1 enxame para uma zona de engajamento a tua escolha.\n\n' +
-      'Em pré-combates, este comandante convoca 1 lobo por – e para cada – zona de engajamento ocupada.';
+      'Em pré-combates, este comandante convoca 1 lobo por – e para cada – zona de engajamento disputada ou controlada por ti.';
   }
 
   // Ordem inicial das variações desta carta na grade
