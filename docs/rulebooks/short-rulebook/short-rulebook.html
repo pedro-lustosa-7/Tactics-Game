@@ -945,10 +945,12 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Um dos pilares da jogabilidade de <cite class="game-name">Tactics</cite> é o de que nenhum ato de jogadores durante uma partida dependa de fatores
-            aleatórios – ou seja, de certo grau de sorte – para serem bem-sucedidos ou não. Todavia, este jogo <em>simula</em> o papel da sorte no desfecho de
-            alguns atos através de recursos limitados concedidos a cada jogador, chamados de <b>pontos de destino</b>. Cada jogador pode ter até 9 pontos de
-            destino ao mesmo tempo.
+            Um dos pilares da jogabilidade de <cite class="game-name">Tactics</cite> é que nenhum ato – como ações ou efeitos – varie em função da sorte. Porém,
+            este jogo <em>simula</em> o papel da sorte no desfecho de alguns atos através de recursos limitados concedidos a cada jogador, chamados de <b>pontos
+            de destino</b>.
+          </p>
+          <p class="text-block">
+            Cada jogador pode ter até 9 pontos de destino ao mesmo tempo.
           </p>
           <p class="text-block">
             Um jogador pode gastar 1 ponto de destino seu em mecânicas que explicitem isso, e, em troca, ele é beneficiado de uma forma também descrita pela
@@ -4285,7 +4287,7 @@
               </div>
               <div class="maneuver-info-container valid-defenses">
                 <dt>Defesas Válidas</dt>
-                <dd>esquivar.</dd>
+                <dd><a href="#maneuver-dodge">esquivar</a>.</dd>
               </div>
             </dl>
           </dd>
@@ -4306,7 +4308,7 @@
               </div>
               <div class="maneuver-info-container valid-defenses">
                 <dt>Defesas Válidas</dt>
-                <dd>bloquear, esquivar.</dd>
+                <dd><a href="#maneuver-block">bloquear</a>, <a href="#maneuver-dodge">esquivar</a>.</dd>
               </div>
             </dl>
           </dd>
@@ -4327,7 +4329,7 @@
               </div>
               <div class="maneuver-info-container valid-defenses">
                 <dt>Defesas Válidas</dt>
-                <dd>bloquear, esquivar.</dd>
+                <dd><a href="#maneuver-block">bloquear</a>, <a href="#maneuver-dodge">esquivar</a>.</dd>
               </div>
             </dl>
           </dd>
@@ -4348,7 +4350,7 @@
               </div>
               <div class="maneuver-info-container valid-defenses">
                 <dt>Defesas Válidas</dt>
-                <dd>repelir, esquivar.</dd>
+                <dd><a href="#maneuver-repel">repelir</a>, <a href="#maneuver-dodge">esquivar</a>.</dd>
               </div>
             </dl>
           </dd>
@@ -4369,7 +4371,7 @@
               </div>
               <div class="maneuver-info-container valid-defenses">
                 <dt>Defesas Válidas</dt>
-                <dd>cobrir.</dd>
+                <dd><a href="#maneuver-cover">cobrir</a>.</dd>
               </div>
             </dl>
             <p class="text-block">
@@ -4393,14 +4395,14 @@
               </div>
               <div class="maneuver-info-container valid-defenses">
                 <dt>Defesas Válidas</dt>
-                <dd>cobrir, esquivar.</dd>
+                <dd><a href="#maneuver-cover">cobrir</a>, <a href="#maneuver-dodge">esquivar</a>.</dd>
               </div>
             </dl>
             <p class="text-block">
               O alcance deste ataque é sempre R0.
             </p>
             <p class="text-block">
-              Em adição, a defesa <q><a href="#maneuver-dodge">esquivar</a></q> tem uma penalidade de 3 pontos contra este ataque.
+              Em adição, a defesa <q>esquivar</q> tem uma penalidade de 3 pontos contra este ataque.
             </p>
           </dd>
         </div>
@@ -4420,7 +4422,7 @@
               </div>
               <div class="maneuver-info-container valid-defenses">
                 <dt>Defesas Válidas</dt>
-                <dd>esquivar.</dd>
+                <dd><a href="#maneuver-dodge">esquivar</a>.</dd>
               </div>
             </dl>
           </dd>
@@ -4441,7 +4443,7 @@
               </div>
               <div class="maneuver-info-container valid-defenses">
                 <dt>Defesas Válidas</dt>
-                <dd>esquivar.</dd>
+                <dd><a href="#maneuver-dodge">esquivar</a>.</dd>
               </div>
             </dl>
           </dd>
@@ -4483,7 +4485,7 @@
               </div>
               <div class="maneuver-info-container valid-defenses">
                 <dt>Defesas Válidas</dt>
-                <dd>esquivar</dd>
+                <dd><a href="#maneuver-dodge">esquivar</a>.</dd>
               </div>
             </dl>
           </dd>
@@ -4511,7 +4513,7 @@
               Este ataque é um disparo mágico com custo de mana. Seus pontos são iguais aos pontos de mana gastos, e têm 5 pontos de dano de mana.
             </p>
             <p class="text-block">
-              Este ataque tem uma penalidade igual à extensão de seu alcance efetivo.
+              Em adição, este ataque tem uma penalidade igual à extensão de seu alcance efetivo.
             </p>
           </dd>
         </div>
@@ -4542,9 +4544,12 @@
               toda sua energia neste ataque, e, caso gaste toda energia, é removido após o cometer.
             </p>
             <p class="text-block">
-              Antes do cometimento deste ataque, é possível desferir contra o atacante 1 ataque reativo, em que, para determinação de seu alcance efetivo, o
-              atacante de <q>arrebatar</q> é considerado na casa de seu defensor. Após tal ataque reativo, este ataque é impedido caso não haja mais energia
-              para lhe atribuir ao menos 1 ponto.
+              Antes do cometimento deste ataque, é possível desferir contra o atacante 1 ataque reativo – mas, por padrão, apenas via
+              <a href="#maneuver-mana-bolt">raio de mana</a>, por ser a única manobra que pode afetar entes astrais. Para determinação do alcance efetivo desse
+              ataque reativo, o atacante de <q>arrebatar</q> é considerado na casa de seu defensor.
+            </p>
+            <p class="text-block">
+              Após seu atacante sofrer um ataque reativo, este ataque é impedido caso não haja mais energia para lhe atribuir ao menos 1 ponto.
             </p>
           </dd>
         </div>
@@ -4574,8 +4579,9 @@
               Este ataque apenas mira entes astrais, e seus pontos são iguais a 1/4 da energia atual do atacante.
             </p>
             <p class="text-block">
-              Antes do cometimento deste ataque, é possível desferir contra o atacante 1 ataque reativo, em que, para determinação de seu alcance efetivo, o
-              atacante de <q>reprimir</q> é considerado na casa de seu defensor.
+              Antes do cometimento deste ataque, é possível desferir contra o atacante 1 ataque reativo – mas, por padrão, apenas via
+              <a href="#maneuver-mana-bolt">raio de mana</a>, por ser a única manobra que pode afetar entes astrais. Para determinação do alcance efetivo desse
+              ataque reativo, o atacante de <q>repelir</q> é considerado na casa de seu defensor.
             </p>
           </dd>
         </div>
@@ -4591,7 +4597,11 @@
               </div>
               <div class="maneuver-info-container valid-attacks">
                 <dt>Válida Contra</dt>
-                <dd>desarmado, bater, cortar, perfurar, arremessar, arranhar, morder e incendiar.</dd>
+                <dd>
+                  <a href="#maneuver-unarmed">desarmado</a>, <a href="#maneuver-bash">bater</a>, <a href="#maneuver-cut">cortar</a>,
+                  <a href="#maneuver-thrust">perfurar</a>, <a href="#maneuver-throw">arremessar</a>, <a href="#maneuver-scratch">arranhar</a>,
+                  <a href="#maneuver-bite">morder</a> e <a href="#maneuver-burn">incendiar</a>.
+                </dd>
               </div>
             </dl>
             <p class="text-block">
@@ -4614,7 +4624,7 @@
               </div>
               <div class="maneuver-info-container valid-attacks">
                 <dt>Válida Contra</dt>
-                <dd>bater, cortar.</dd>
+                <dd><a href="#maneuver-bash">bater</a>, <a href="#maneuver-cut">cortar</a>.</dd>
               </div>
             </dl>
           </dd>
@@ -4631,7 +4641,7 @@
               </div>
               <div class="maneuver-info-container valid-attacks">
                 <dt>Válida Contra</dt>
-                <dd>perfurar.</dd>
+                <dd><a href="#maneuver-thrust">perfurar</a>.</dd>
               </div>
             </dl>
           </dd>
@@ -4648,7 +4658,7 @@
               </div>
               <div class="maneuver-info-container valid-attacks">
                 <dt>Válida Contra</dt>
-                <dd>disparar, arremessar.</dd>
+                <dd><a href="#maneuver-shoot">disparar</a>, <a href="#maneuver-throw">arremessar</a>.</dd>
               </div>
             </dl>
           </dd>
