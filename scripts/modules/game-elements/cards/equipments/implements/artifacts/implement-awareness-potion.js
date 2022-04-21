@@ -68,7 +68,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Este apetrecho é um consumível.\n\n' +
-      'No combate seguinte a seu uso: caso alvo seja uma criatura não adiantada no combate atual, ele se torna adiantado; do contrário, sua iniciativa se torna 10.';
+      'No combate seguinte a seu uso: caso alvo seja uma criatura que não esteja adiantada, ele se torna adiantado; do contrário, sua iniciativa se torna 10.';
   }
 
   // Ordem inicial das variações desta carta na grade

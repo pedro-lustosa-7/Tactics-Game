@@ -68,7 +68,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ser um espírito ou tulpa, e sua energia atual deve ser [menor que/igual ao] mana base de Metoth de dono.\n\n' +
+      'Alvo deve ser um espírito ou tulpa, e sua energia deve ser [menor que/igual ao] mana base de Metoth de dono.\n\n' +
       'Dono restaura 1 ponto de mana de Metoth por ponto da energia de alvo, que é então findado.\n\n' +
       'Sendo alvo um espírito, o oponente então pode gastar 1 ponto de destino contestável para tornar dono repreparado e apossado.';
   }

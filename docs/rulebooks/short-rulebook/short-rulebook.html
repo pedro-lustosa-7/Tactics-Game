@@ -863,8 +863,8 @@
             cabe a seu jogador escolher qual cometer.
           </p>
           <p class="text-block">
-            Neste manual, o <a href="#actions-appendix">apêndice de ações</a> descreve todas as ações do jogo, alfabetadas. Com isso, as próximas seções desta
-            seção descrevem apenas algumas das propriedades de ações.
+            Neste manual, o <a href="#actions-appendix">Apêndice de Ações</a> descreve todas as ações do jogo, alfabetadas. Com isso, as subseções desta seção
+            se destinam a descrever algumas das propriedades de ações.
           </p>
           <section id="actions-commitment">
             <header class="content-header">
@@ -875,13 +875,13 @@
             <div class="content-body">
               <p class="text-block">
                 Embora jogadas dependam de ações para serem desenvolvidas, nem sempre ações dependem de jogadas para serem cometidas. Elas são, em relação ao
-                <b>cometimento</b>, discriminadas em proativas e reativas. <b>Ações proativas</b> são as relacionadas a uma jogada, e são cometidas sem que
-                tenham sido provocadas por outras ações; em contraste, <b>ações reativas</b> não se relacionam a uma jogada, e são cometidas apenas por força de
-                outras ações.
+                <b>cometimento</b>, discriminadas em proativas e reativas. <b>Ações proativas</b> são as que desenvolvem jogadas, e são cometidas sem que tenham
+                sido provocadas por outras ações; em contraste, <b>ações reativas</b> não se relacionam com jogadas, e apenas podem ser cometidas quando
+                provocadas por outras ações.
               </p>
               <p class="text-block">
-                Com isso, em combates, cartas despreparadas podem apenas cometer ações reativas, ao passo que cartas preparadas podem cometer tanto ações
-                reativas quanto proativas.
+                Com isso, em combates, cartas despreparadas ou esgotadas apenas podem cometer ações reativas, ao passo que cartas preparadas podem cometer tanto
+                ações reativas quanto proativas.
               </p>
               <hr>
               <p class="text-block">
@@ -915,7 +915,7 @@
                 </li>
               </ul>
               <p class="text-block">
-                Cartas esgotadas não podem mais cometer ações proativas, mas por padrão ainda podem cometer uma quantidade ilimitada de ações reativas.
+                Por fim, não há limites para a quantidade de ações reativas que cartas podem cometer.
               </p>
             </div>
           </section>
@@ -927,11 +927,22 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                A <b>iteratividade</b> de uma ação determina se é possível ou não que um mesmo acionante a repita em um mesmo palco do fluxo. Caso isso seja
-                possível, a ação é qualificada como <b>iterativa</b>; do contrário, ela é qualificada como <b>singular</b>.
+                A <b>iteratividade</b> de uma ação determina:
+              </p>
+              <ul id="#actions-iteration-by-phase-list">
+                <li class="text-block">
+                  Na fase do preparo, se é possível ou não que um acionante repita uma ação em uma mesma etapa.
+                </li>
+                <li class="text-block">
+                  Na fase da batalha, se é possível ou não que um acionante repita uma ação em um mesmo período.
+                </li>
+              </ul>
+              <p class="text-block">
+                Para ambos os casos, uma ação é qualificada como <b>iterativa</b> quando sua repetição pode ocorrer; do contrário, ela é qualificada como
+                <b>singular</b>.
               </p>
               <p class="text-block">
-                Por padrão, todas as ações são iterativas, exceto ações livres de palcos do fluxo outros que combates.
+                Por padrão, ações livres são singulares, e todas as outras são iterativas.
               </p>
             </div>
           </section>
@@ -946,38 +957,37 @@
         <div class="content-body">
           <p class="text-block">
             Um dos pilares da jogabilidade de <cite class="game-name">Tactics</cite> é que nenhum ato – como ações ou efeitos – varie em função da sorte. Porém,
-            este jogo <em>simula</em> o papel da sorte no desfecho de alguns atos através de recursos limitados concedidos a cada jogador, chamados de <b>pontos
-            de destino</b>.
+            este jogo <em>simula</em> o papel da sorte no desfecho de alguns atos através de recursos limitados, chamados de <b>pontos de destino</b>.
           </p>
           <p class="text-block">
-            Cada jogador pode ter até 9 pontos de destino ao mesmo tempo.
+            Pontos de destino são concedidos a jogadores ao longo de turnos da batalha, através, sobretudo, de efeitos de algumas cartas. Cada jogador pode ter
+            até 9 pontos ao mesmo tempo, e, essencialmente, um jogador pode gastar 1 ponto seu em uma mecânica que explicite isso para em troca ser beneficiado
+            de uma forma descrita por essa mecânica.
           </p>
           <p class="text-block">
-            Um jogador pode gastar 1 ponto de destino seu em mecânicas que explicitem isso, e, em troca, ele é beneficiado de uma forma também descrita pela
-            mecânica em questão. Se essa mecânica qualificar o ponto de destino a ser gasto como <b>incontestável</b>, o oponente não pode impedir que esse
-            jogador seja beneficiado por seu uso. Por outro lado, tão logo esse jogador gaste um ponto de destino que seja qualificado como <b>contestável</b>,
-            se o oponente tiver 1 ou mais pontos de destino uma <b>parada de destino</b> é lançada. Essa parada de destino é resolvida pelo oponente, que tem
-            apenas 2 opções:
+            A depender da mecânica, pontos de destino podem ser gastos de modo contestável ou não. Se uma mecânica qualificar seu ponto de destino a ser gasto
+            como <b>incontestável</b>, quem o gasta não pode ser impedido de se beneficiar por seu uso. Por outro lado, tão logo um jogador gaste um ponto de
+            destino que seja qualificado como <b>contestável</b>, se o oponente tiver 1 ou mais pontos de destino uma <b>parada de destino</b> é lançada e
+            resolvida por ele, que para isso escolhe 1 de 2 opções:
           </p>
           <ul id="fate-break-options-list">
             <li class="text-block">
-              Não contestar o ponto de destino gasto pelo outro jogador. Nesse caso, a parada de destino é resolvida em favor desse outro jogador, que é
-              beneficiado pelo uso de seu ponto de destino.
+              Não contestar o ponto de destino gasto. Nesse caso, a parada de destino é resolvida em favor do jogador que o gastou, que é beneficiado por seu
+              uso.
             </li>
             <li class="text-block">
-              Também gastar 1 ponto de destino seu para, com isso, contestar o ponto de destino gasto pelo outro jogador. Nesse caso, a parada de destino é
-              resolvida em favor do contestante, que impede que o outro jogador seja beneficiado pelo uso de seu ponto de destino.
+              Contestar o ponto de destino gasto, gastando, para isso, 1 ponto de destino seu. Nesse caso, a parada de destino é resolvida em favor do
+              contestante, que impede que o outro jogador seja beneficiado pelo uso de seu ponto de destino.
             </li>
           </ul>
           <p class="text-block">
             Adicionalmente, todo ponto de destino é discriminado em intransitivo e transitivo. Um ponto de destino <b>intransitivo</b> expira ao fim do turno em
-            que foi ganho, pelo que seu jogador o perde caso não o use até lá. Um ponto de destino <b>transitivo</b> por padrão expira apenas ao fim da rodada
-            em que foi ganho, pelo que seu jogador pode o usar em qualquer turno de sua batalha. Pontos de destino intransitivos são sempre gastos antes de
-            transitivos.
+            que foi ganho, pelo que seu jogador o perde caso não o use até lá. Já um ponto de destino <b>transitivo</b> por padrão expira apenas ao fim da
+            rodada em que foi ganho, pelo que seu jogador pode o gastar em qualquer momento dessa rodada. Pontos de destino intransitivos são automaticamente
+            gastos antes de transitivos.
           </p>
           <p class="text-block">
-            Ao início de cada turno da batalha, cada jogador ganha 2 pontos de destino intransitivos. Outros pontos de destino podem ser ganhos através de
-            efeitos de algumas cartas.
+            Por fim, ao início de cada turno da batalha, por padrão cada jogador ganha 2 pontos de destino intransitivos.
           </p>
         </div>
       </section>
@@ -1478,9 +1488,9 @@
           </p>
           <p class="text-block">
             Durante o progresso de uma ação – que, nesse estado, é qualificada como <b>em andamento</b> –, o ente que a comete se torna <b>ocupado</b> e não
-            pode, nesse estado, cometer outras ações, salvo a ação livre <q><a href="#action-abort">abortar</a></q>, via que ele <b>interrompe</b> a ação em
-            andamento, que é então qualificada como <b>abortada</b>. Uma ação também pode ser interrompida via outros atos – em geral, oriundos do oponente –;
-            nesses casos, ao invés de como abortada, ela é qualificada como <b>impedida</b>.
+            pode, nesse estado, cometer outras ações, salvo a ação livre e iterativa <q><a href="#action-abort">abortar</a></q>, via que ele <b>interrompe</b> a
+            ação em andamento, que é então qualificada como <b>abortada</b>. Uma ação também pode ser interrompida via outros atos – em geral, oriundos do
+            oponente –; nesses casos, ao invés de como abortada, ela é qualificada como <b>impedida</b>.
           </p>
           <p class="text-block">
             Uma ação interrompida não é considerada concluída, mas é considerada cometida, pelo que ainda desenvolve sua jogada. Com isso, um ente se esgota
@@ -3116,6 +3126,9 @@
             <p class="text-block">
               Acionante interrompe sua ação em andamento. O interrompimento de ações é detalhado em <a href="#actions-flow-cost">Custo de fluxo de ações</a>.
             </p>
+            <p class="text-block">
+              Esta ação é iterativa.
+            </p>
           </dd>
         </div>
         <div id="action-absorb" class="action-container">
@@ -3842,8 +3855,8 @@
               Acionante ocupa alvo.
             </p>
             <p class="text-block">
-              Excepcionalmente para goblines, esta ação também pode ser cometida no <a href="#combat-period">período do combate</a>, mas, lá, seu alvo deve ser
-              uma zona de engajamento ocupada.
+              Excepcionalmente para goblines, esta ação também pode ser cometida no <a href="#combat-period">período do combate</a>. Lá, ela é uma ação livre, e
+              seu alvo deve ser uma zona de engajamento ocupada.
             </p>
           </dd>
         </div>
@@ -3907,8 +3920,8 @@
               da de acionante –, ambos cometem essa ação, de modo que suas casas no campo sejam trocadas; do contrário, outro alvo deve ser escolhido.
             </p>
             <p class="text-block">
-              Excepcionalmente para halfings, esta ação também pode ser cometida em <a href="#deployment-step">turnos da mobilização</a>, desde que, ao longo de
-              uma etapa da mobilização, apenas 1 vez por acionante.
+              Excepcionalmente para halfings, esta ação também pode ser cometida em <a href="#deployment-step">turnos da mobilização</a>, enquanto uma ação
+              singular.
             </p>
             <p class="text-block">
               Excepcionalmente para donos dos apetrechos <q>Tapete Voador</q>, esta ação também pode ser cometida em <a href="#combat-period">períodos do

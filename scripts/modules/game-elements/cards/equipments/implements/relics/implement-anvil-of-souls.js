@@ -65,7 +65,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em remobilizações: habilita para dono ação "convocar", quando aplicável; adiciona à ação "convocar" de dono a opção "golem".\n\n' +
+      'Em remobilizações: habilita para dono ação "convocar", quando aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
       'Para que dono convoque um golem, deves findar uma tropa tua que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.';
   }
 

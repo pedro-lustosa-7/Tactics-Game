@@ -98,9 +98,9 @@ defineProperties: {
       // Mágica Compartilhada
       sharedMagic: {
         // Nome
-        name: 'shared-magic',
+        name: 'inbreed-magic',
         // Título
-        title: 'Mágica Compartilhada',
+        title: 'Mágica Consanguínea',
         // Descrição
         description: 'Magias ativadas por gnomos voltam a estar suspensas e livres após seu desuso ou após sua canalização ser interrompida.'
       },

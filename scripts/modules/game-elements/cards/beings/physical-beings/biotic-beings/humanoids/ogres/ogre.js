@@ -89,9 +89,9 @@ defineProperties: {
       // Afã Combativo
       fightingEagerness: {
         // Nome
-        name: 'fighting-eagerness',
+        name: 'fighting-readiness',
         // Título
-        title: 'Afã Combativo',
+        title: 'Prontidão Combativa',
         // Descrição
         description: '1 ogro na mesma casa de um ente adversário que acione "engajar" ou "desengajar" pode desferir contra ele 1 ataque próximo reativo, antes do ataque distante reativo provocado por essas ações.'
       }

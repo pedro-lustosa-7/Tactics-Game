@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Em alvo: ações “canalizar” e "sustentar” são desabilitadas e, se em andamento, impedidas; todo mana vinculado a si é removido.\n\n' +
-      'Em adição, esta magia desabilita o efeito de magias que atendam todas estas condições: não sejam disparos; não tenham uma potência atual maior que o dobro da desta magia; mirem alvo ou seus vinculados, diretos ou não.';
+      'Em adição, esta magia desabilita o efeito de magias que atendam todas estas condições: não sejam disparos; não tenham uma potência maior que o dobro da desta magia; mirem alvo ou seus vinculados, diretos ou não.';
   }
 
   // Ordem inicial das variações desta carta na grade

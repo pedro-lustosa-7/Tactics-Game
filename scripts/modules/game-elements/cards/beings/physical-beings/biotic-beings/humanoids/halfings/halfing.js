@@ -83,7 +83,7 @@ defineProperties: {
         // Título
         title: 'Batedores Irrequietos',
         // Descrição
-        description: 'Em mobilizações, a cada halfing ativo do controlador do fluxo é habilitada a ação plena e singular "posicionar", cujo efeito é igual ao da homônima de remobilizações.'
+        description: 'Em mobilizações, a cada halfing ativo é habilitada a ação plena e singular "posicionar", cujo efeito é igual ao em remobilizações.'
       },
       // Destino Agraciado
       blessedFate: {
@@ -92,7 +92,7 @@ defineProperties: {
         // Título
         title: 'Destino Agraciado',
         // Descrição
-        description: 'Em pré-combates, cada halfing ativo ou suspenso se vincula a 1 ponto de destino embutido e intransitivo, a ser gasto via o vinculante antes dos pontos de destino de seu jogador.'
+        description: 'Em turnos da batalha, o primeiro ponto de destino usado via cada halfing é gratuito, e pode ser usado mesmo quando seu jogador não tiver pontos de destino.'
       }
     } );
 

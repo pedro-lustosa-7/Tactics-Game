@@ -69,7 +69,7 @@ defineProperties: {
     effects.description =
       'Este apetrecho é um consumível.\n\n' +
       'No combate seguinte a seu uso, por ataque com dano de fogo contra alvo apenas lhe é aplicado o 1º marcador de incendiado.\n\n' +
-      'Este apetrecho apenas é usável por alvos não vinculados a "Pele Cascosa", "Pele Ferrosa" ou "Pele Rochosa", e não surte mais efeito caso alvo se vincule a uma dessas magias.';
+      'Este apetrecho não é ativável por alvos vinculados a "Pele Cascosa", "Pele Ferrosa" ou "Pele Rochosa", e não surte efeito enquanto alvo estiver vinculado a uma dessas magias.';
   }
 
   // Ordem inicial das variações desta carta na grade

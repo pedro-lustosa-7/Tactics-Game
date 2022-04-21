@@ -92,7 +92,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Caso o oponente não gaste 1 ponto de destino contestável, ataque "bater" atordoa seu alvo durante o resto do segmento em que se estiver.\n\n' +
+      'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.\n\n' +
       'Ataque "bater" afasta alvos vinculados a "Pele Rochosa" ao lhes infligir um dano crítico.';
   }
 

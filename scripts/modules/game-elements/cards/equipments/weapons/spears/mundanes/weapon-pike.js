@@ -95,8 +95,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Dono ganha 1 ataque reativo para cada ataque próximo do oponente que mire outro ente teu na mesma zona de engajamento. ' +
-      'Esse ataque reativo mira quem o provocou, e usa o ataque "perfurar" desta arma.';
+      'Dono ganha 1 ataque reativo para cada ataque próximo do oponente em sua zona de engajamento que mire outro ente teu. ' +
+      'Esse ataque reativo usa a manobra "perfurar" desta arma, mira quem o provocou, e é desferido antes do ataque de seu alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

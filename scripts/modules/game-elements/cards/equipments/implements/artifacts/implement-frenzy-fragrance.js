@@ -68,7 +68,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Este apetrecho é um consumível.\n\n' +
-      'No combate seguinte a seu uso, enquanto ocuparem a mesma casa de alvo e estiverem com vontade abaixo de 8, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, de modo a, assim que possível, sempre acionarem "atacar" contra alvo. Por tropa sua afetada, o oponente pode gastar 1 ponto de destino contestável para negar esse efeito.';
+      'No combate seguinte a seu uso, enquanto ocuparem a mesma casa de alvo e estiverem com vontade abaixo de 8, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, assim que possível sempre acionando "atacar" contra alvo. Por tropa afetada sua, o oponente pode gastar 1 ponto de destino contestável para a manter sob seu controle.';
   }
 
   // Ordem inicial das variações desta carta na grade

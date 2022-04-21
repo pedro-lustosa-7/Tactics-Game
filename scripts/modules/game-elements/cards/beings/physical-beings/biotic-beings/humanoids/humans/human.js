@@ -80,7 +80,7 @@ defineProperties: {
       // Integração Social – Implementado via 'triggerSocialIntegration'
       socialIntegration: {
         // Nome
-        name: 'social-integration',
+        name: 'social-mixing',
         // Título
         title: 'Integração Social',
         // Descrição

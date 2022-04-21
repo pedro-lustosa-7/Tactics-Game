@@ -95,7 +95,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Caso o oponente não gaste 1 ponto de destino contestável, ataque "bater" atordoa seu alvo durante o resto do segmento em que se estiver.';
+      'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.';
   }
 
   // Ordem inicial das variações desta carta na grade

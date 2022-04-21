@@ -77,8 +77,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Havendo alcance, todo disparo mágico cuja potência atual não seja maior que o dobro da desta magia e contra um alvo que [seja/esteja em] uma casa contígua à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
-      'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de suas casas contíguas lhe é irreversivelmente transferido.';
+      'Havendo alcance, todo disparo mágico cuja potência não seja maior que o dobro da desta magia e contra um alvo que [seja/esteja em] uma casa adjacente à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
+      'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes lhe é irreversivelmente transferido.';
   }
 
   // Ordem inicial das variações desta carta na grade
