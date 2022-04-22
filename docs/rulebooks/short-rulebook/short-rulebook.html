@@ -931,10 +931,10 @@
               </p>
               <ul id="#actions-iteration-by-phase-list">
                 <li class="text-block">
-                  Na fase do preparo, se é possível ou não que um acionante repita uma ação em uma mesma etapa.
+                  Na fase do preparo, se é possível ou não que uma carta repita uma ação em uma mesma etapa.
                 </li>
                 <li class="text-block">
-                  Na fase da batalha, se é possível ou não que um acionante repita uma ação em um mesmo período.
+                  Na fase da batalha, se é possível ou não que uma carta repita uma ação em um mesmo período.
                 </li>
               </ul>
               <p class="text-block">
@@ -1008,25 +1008,43 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Apenas uma parcela das cartas em uma partida interage com ela ao mesmo tempo. A <b>atividade</b> é, pois, a propriedade de uma carta que indica seu
+            Apenas uma parcela das cartas em uma partida interage com ela ao mesmo tempo. A <b>atividade</b> é, pois, a propriedade de cartas que indica seu
             estado atual de interação com uma partida, que varia entre alheio, inativo e ativo.
           </p>
           <p class="text-block">
-            Cartas <b>alheias</b> são todas que estão fora dos baralhos principais de uma partida; desse modo, elas por padrão não podem interagir com essa
-            partida. Já as cartas nos baralhos principais de uma partida estão <b>inativas</b> quando no momento não estão interagindo com ela, e <b>ativas</b>
-            quando no momento estão interagindo.
+            Em relação a uma partida, uma carta está:
+          </p>
+          <ul id="cards-activity-list">
+            <li class="text-block">
+              <b>Alheia</b> quando não está em um de seus baralhos principais.
+            </li>
+            <li class="text-block">
+              <b>Inativa</b> quando está em um de seus baralhos principais, mas no momento não está interagindo com ela.
+            </li>
+            <li class="text-block">
+              <b>Ativa</b> quando está em um de seus baralhos principais, e no momento está interagindo com ela.
+            </li>
+          </ul>
+          <hr>
+          <p class="text-block">
+            Cartas inativas sempre estão em 1 de 3 subatividades, que são: suspensa, afastada e findada.
           </p>
           <p class="text-block">
-            Cartas inativas estão em 1 de 3 subatividades. Quando uma carta inativa pode por padrão se tornar ativa, sua subatividade é a <b>suspensa</b>;
-            nesses casos, seu jogador em geral consegue a ativar com facilidade, e, inclusive, pode, na maioria dos casos, suspendê-la novamente, sendo isso
-            conveniente. Quando, porém, uma carta é <b>removida</b> da partida – geralmente, por força de um ato do oponente –, ela é inativada e por padrão
-            não pode mais se tornar ativa durante o resto da rodada em que se estiver; nesses casos, ao invés de suspensa, sua subatividade é: <b>afastada</b>,
-            se for possível a efeitos de algumas cartas do jogo ainda assim interagirem com ela; <b>findada</b>, do contrário. Quando não explicitado o
-            contrário, uma carta que é removida é por padrão afastada.
+            Quando uma carta inativa pode por padrão se tornar ativa, ela está <b>suspensa</b>. Nesses casos, seu jogador em geral consegue a ativar com
+            facilidade e, inclusive, na maioria dos casos pode a suspender novamente, caso queira.
           </p>
           <p class="text-block">
-            Todas as cartas de um baralho principal iniciam rodadas suspensas, e cabe a seu jogador escolher quando ativar cada uma. Algumas podem ser ativadas
-            diretamente por ele, sem pré-requisitos; outras precisam o ser através de ações de cartas já ativas.
+            Por outro lado, uma carta nos demais estados inativos por padrão não pode mais se tornar ativa durante o resto da rodada em que se estiver. Nesses
+            casos, a subatividade da carta é: <b>afastada</b>, se for possível a alguns efeitos ainda assim interagirem com ela; <b>findada</b>, do contrário.
+          </p>
+          <p class="text-block">
+            Em adição, quando uma carta altera sua atividade de ativa ou suspensa para afastada, findada ou – em raras situações – alheia, diz-se que ela é
+            <b>removida</b>. Quando não explicitado o contrário, mecânicas que declaram remover uma carta por padrão a afastam.
+          </p>
+          <hr>
+          <p class="text-block">
+            Todas as cartas de baralhos principais iniciam uma rodada suspensas, e cabe a seu jogador escolher quando ativar cada uma. Algumas podem ser
+            ativadas sem intermédios; outras precisam o ser através de ações de cartas já ativas.
           </p>
         </div>
       </section>
@@ -1049,22 +1067,23 @@
               </p>
               <ul id="primitive-types-list">
                 <li class="text-block">
-                  <b>Entes</b> são as únicas cartas capazes de cometer ações. Quando ativados, eles ocupam uma casa do campo, por padrão à escolha de seu
-                  jogador.
+                  <b>Entes</b> são as únicas cartas capazes de cometer ações. Quando ativados, eles ocupam o campo, sendo colocados por seu jogador por padrão
+                  em uma casa de sua grade.
                 </li>
                 <li class="text-block">
-                  <b>Equipamentos</b> precisam de entes para serem ativados. Normalmente, um equipamento aprimora as estatísticas do ente que o ativou, [e/ou]
-                  lhe confere efeitos ou ações.
+                  <b>Equipamentos</b> são ativados via ações de entes. Quando um equipamento é ativado, ele normalmente aprimora as estatísticas do ente que o
+                  ativou, [e/ou] lhe confere novas ações ou efeitos.
                 </li>
                 <li class="text-block">
-                  <b>Magias</b> apenas podem ser ativadas por entes com estatísticas especiais, chamados de <b>canalizadores</b>. Por padrão, elas gastam pontos
-                  de <b>mana</b> de seu canalizador para provocar seus efeitos.
+                  <b>Magias</b> também são ativadas via ações de entes, e provocam efeitos diversos. Apenas entes com estatísticas de <b>canalização</b>
+                  conseguem as ativar, e eles, chamados de <b>canalizadores</b>, normalmente precisam gastar pontos de seu <b>mana</b> para provocar os efeitos
+                  das magias que ativam.
                 </li>
               </ul>
               <p class="text-block">
                 Em adição, todo baralho principal contém 1 <b>comandante</b>, que é um tipo especial de ente. Em batalhas, o comandante de cada jogador por
-                padrão precisa estar sempre ativo, e a remoção de um dos comandantes é, na maior parte dos casos, o único modo de se encerrar uma rodada, em que
-                o vencedor é o jogador cujo comandante não foi removido.
+                padrão precisa estar sempre ativo, e a remoção de um é, na maior parte dos casos, o único modo de se encerrar a rodada em que se estiver, em que
+                seu vencedor é o jogador cujo comandante não foi removido.
               </p>
               <p class="text-block">
                 Por fim, qualquer ente que não seja um comandante é também chamado de <b>criatura</b>, e cartas de equipamento e de magia são também chamadas de
@@ -1080,12 +1099,12 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                O tipo de <b>raça</b> de um ente influencia o valor de diversas estatísticas suas.
+                O tipo de <b>raça</b> de um ente é o principal fator a determinar a maior parte de seus outros dados.
               </p>
               <p class="text-block">
                 Existem ao todo 18 raças, mas apenas 8, chamadas de <b>humanoides</b>, podem integrar baralhos. Elas são: <b>humano</b>, <b>orque</b>,
-                <b>elfo</b>, <b>anão</b>, <b>halfing</b>, <b>gnomo</b>, <b>goblin</b> e <b>ogro</b>. As demais raças apenas existem em uma partida após serem
-                ativadas através de ações ou efeitos, e suas cartas são chamadas de <b>fichas</b>.
+                <b>elfo</b>, <b>anão</b>, <b>halfing</b>, <b>gnomo</b>, <b>goblin</b> e <b>ogro</b>. As demais raças, cujas cartas são chamadas de
+                <b>fichas</b>, apenas existem em uma partida após serem ativadas através de [ações/efeitos] de outras cartas.
               </p>
               <p class="text-block">
                 Os humanoides e as <b>bestas</b> – que, por sua vez, é uma designação para as raças <b>urso</b>, <b>lobo</b> e <b>enxame</b> – são também
@@ -1095,7 +1114,7 @@
                 As raças também podem ser discriminadas em função de seu tipo de <b>ambiente</b>, que varia entre <b>físico</b> e <b>astral</b>. As raças cujo
                 ambiente seja o físico são também chamadas de <b>entes físicos</b>, e elas abarcam todos os entes bióticos e os <b>constructos</b> – que, por
                 sua vez, é uma designação para as raças <b>morto-vivo</b>, <b>salamandra</b> e <b>golem</b>. Similarmente, as raças cujo ambiente seja o astral
-                são também chamadas de <b>entes astrais</b>, e elas abarcam as raças <b>tulpa</b>, <b>espírito</b>, <b>demônio</b> e <b>anjo</b>.
+                são também chamadas de <b>entes astrais</b>, e elas são: <b>tulpa</b>, <b>espírito</b>, <b>demônio</b> e <b>anjo</b>.
               </p>
               <p class="text-block">
                 Por fim, cada humanoide tem 2 efeitos especiais, que, chamados de <b>características</b>, são aplicados a todas as cartas de sua raça.
@@ -1110,15 +1129,15 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                O tipo de <b>equipagem</b> determina a função de um equipamento. Há apenas 3 equipagens: arma, traje e apetrecho.
+                O tipo de <b>equipagem</b> determina a função de um equipamento, e é discriminado em arma, traje e apetrecho.
               </p>
               <ul id="equipment-equipages-list">
                 <li class="text-block">
-                  <b>Armas</b> concedem a entes ações de combate, influenciadas por sua <b>atuação</b>. A atuação de armas varia entre <b>clava</b>,
-                  <b>espada</b>, <b>machado</b>, <b>lança</b>, <b>escudo</b>, <b>funda</b>, <b>arco</b> e <b>besta</b>.
+                  <b>Armas</b> concedem a entes ações de combate. As ações concedidas são em grande parte dependentes da <b>atuação</b> de sua arma, que varia
+                  entre <b>clava</b>, <b>espada</b>, <b>machado</b>, <b>lança</b>, <b>escudo</b>, <b>funda</b>, <b>arco</b> e <b>besta</b>.
                 </li>
                 <li class="text-block">
-                  <b>Trajes</b>, em sua maior parte, protegem entes durante combates.
+                  <b>Trajes</b>, em sua maior parte, concedem a entes estatísticas que os protegem durante combates.
                 </li>
                 <li class="text-block">
                   <b>Apetrechos</b> provocam efeitos diversos.
@@ -1134,24 +1153,27 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                O tipo de <b>senda</b> de uma magia caracteriza sua jogabilidade e seus efeitos. Toda magia pertence a 1 de 5 sendas, em que a senda de:
+                O tipo de <b>senda</b> de uma magia caracteriza seus efeitos.
+              </p>
+              <p class="text-block">
+                Toda magia pertence a 1 de 5 sendas, em que a senda de:
               </p>
               <ul id="magic-paths-list">
                 <li class="text-block">
                   <b>Metoth</b> (de <i lang="en"><b>met</b>amagic</i>) manipula magias ou o mana em si. Suas magias facilitam, dificultam ou impedem
-                  canalizações, alteram dados de magias, restauram ou alteram o mana de seu canalizador e afins.
+                  canalizações, alteram dados de magias, restauram ou alteram o mana de seu canalizador, e afins.
                 </li>
                 <li class="text-block">
                   <b>Enoth</b> (de <i lang="en"><b>en</b>tropy</i>) manipula a matéria para alterar diversos dados de entes físicos – particularmente, bióticos
                   – e de equipamentos, de modo a aprimorar ou prejudicar suas capacidades de combate.
                 </li>
                 <li class="text-block">
-                  <b>Powth</b> (de <i lang="en"><b>pow</b>er</i>) utiliza forças elementais para controlar o campo de batalha, de modo a desabilitar, proteger
-                  ou ferir entes. Suas magias manipulam a eletricidade, o ar, o fogo, a terra ou o mana em si.
+                  <b>Powth</b> (de <i lang="en"><b>pow</b>er</i>) utiliza forças elementais para controlar o campo, de modo a desabilitar, proteger ou ferir
+                  entes. Suas magias manipulam a eletricidade, o ar, o fogo, a terra ou o mana em si.
                 </li>
                 <li class="text-block">
-                  <b>Voth</b> (de <i lang="en"><b>vo</b>lition</i>) manipula a mente e a volição. Suas magias controlam cartas do oponente, expandem ou limitam
-                  ações de entes, ativam fichas, permitem que seu canalizador acesse o ambiente astral e afins.
+                  <b>Voth</b> (de <i lang="en"><b>vo</b>lition</i>) manipula a mente e a volição. Suas magias controlam cartas do oponente, expandem ou
+                  prejudicam ações de entes, ativam fichas, permitem que seu canalizador acesse o ambiente astral, e afins.
                 </li>
                 <li class="text-block">
                   <b>Faoth</b> (de <i lang="en"><b>fa</b>te</i>) manipula o destino. Suas magias concedem ou modificam pontos de destino, expandem os casos de
@@ -1176,8 +1198,8 @@
             preferência mudam automaticamente sua posição para que a ocupem, sendo isso possível.
           </p>
           <p class="text-block">
-            O reposicionamento automático de um ente para uma zona de preferência é chamado de <b>posicionamento de ajuste</b>, e as casas relevadas por esse
-            ajuste são: a zona de engajamento adjacente à coluna de um ente; as casas da coluna de um ente; as casas de colunas adjacentes à coluna de um ente.
+            O reposicionamento automático de um ente para uma zona de preferência é chamado de <b>posicionamento de ajuste</b>, e as casas consideradas para o
+            ajuste de um ente são: a zona de engajamento adjacente a sua coluna; as casas de sua coluna; as casas de colunas adjacentes a sua coluna.
           </p>
           <p class="text-block">
             Posicionamentos de ajuste ocorrem seguindo, nesta ordem, estes processos:
@@ -1237,11 +1259,14 @@
             <div class="content-body">
               <p class="text-block">
                 Uma relação de <b>agência</b> ocorre sempre que um componente do jogo afeta, de qualquer forma, outro, como quando uma carta comete uma ação que
-                mira outra – como uma ativação –, ou o efeito de uma afeta outra. Nessa relação, chama-se de <b>agente</b> o componente que afeta, e de
-                <b>alvo</b> o componente que é afetado.
+                mira outra – por exemplo, uma ativação –, ou o efeito de uma carta interage com outra. Nessa relação, chama-se de <b>agente</b> o componente que
+                afeta, e de <b>alvo</b> o componente que é afetado.
               </p>
               <p class="text-block">
-                Por ser uma das interações mais básicas do jogo, é comum que relações de agência também se enquadrem em outras relações.
+                Em adição, quando uma relação de agência se estabelece via o cometimento de uma ação, o agente também é chamado de <b>acionante</b>.
+              </p>
+              <p class="text-block">
+                Por esta ser uma das relações mais básicas do jogo, é comum que os relacionantes de uma agência também se enquadrem em outras relações.
               </p>
             </div>
           </section>
@@ -1267,9 +1292,9 @@
                 jogador.
               </p>
               <p class="text-block">
-                Por padrão, as fichas incontroláveis são <b>leais</b>; nesses casos, a <abbr>IA</abbr> identifica como seus inimigos apenas as cartas do
-                oponente de seu jogador. Todavia, algumas mecânicas podem fazer com que fichas incontroláveis sejam <b>caóticas</b>, e, nesses casos, a
-                <abbr>IA</abbr> identifica como seus inimigos as cartas de ambos os jogadores.
+                Por padrão, fichas incontroláveis são <b>leais</b>; nesses casos, a <abbr>IA</abbr> identifica como seus inimigos apenas as cartas do oponente
+                de seu jogador. Todavia, algumas mecânicas podem fazer com que fichas incontroláveis sejam <b>caóticas</b>, e, nesses casos, a <abbr>IA</abbr>
+                identifica como seus inimigos as cartas de ambos os jogadores.
               </p>
               <p class="text-block">
                 Fichas controladas pela <abbr>IA</abbr> seguem uma lógica distinta por raça, mas em todos os casos completamente determinista, pelo que elas
@@ -1277,8 +1302,11 @@
               </p>
               <hr>
               <p class="text-block">
-                Por fim, cada jogador pode ter até 40 fichas ativas ao mesmo tempo. Enquanto esse limite tiver sido alcançado, efeitos de seu jogador que geram
-                novas fichas são desabilitados.
+                Cada jogador pode ter até 40 fichas ativas ao mesmo tempo. Enquanto esse limite tiver sido alcançado, efeitos de seu jogador que geram novas
+                fichas são desabilitados.
+              </p>
+              <p class="text-block">
+                Por fim, quando uma ficha é removida, ela é permanentemente retirada da partida, pelo que seu estado de atividade sempre muda para o alheio.
               </p>
             </div>
           </section>
@@ -1290,26 +1318,30 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Quando uma carta é ativada por intermédio de outra, entre as duas se estabelece uma relação de <b>posse</b>. Nessa relação, a carta via que a
-                outra se ativou é chamada de <b>dono</b>, e a carta ativada, de <b>pertence</b>. Em adição, toda carta que no momento não seja um pertence é
-                qualificada como <b>livre</b>, e, em contraste, toda carta que no momento o seja é qualificada como <b>pertencida</b>.
+                Quando uma carta é ativada por intermédio de outra, na maioria dos casos entre as duas se estabelece uma relação de <b>posse</b>. Nessa relação,
+                a carta via que a outra se ativou é chamada de <b>dono</b>, e a carta ativada, de <b>pertence</b>.
               </p>
               <p class="text-block">
-                Dentro das possibilidades do jogo, as relações de posse se estabelecem entre estes tipos de cartas:
+                Em adição, toda carta que no momento não seja um pertence é qualificada como <b>livre</b>, e, em contraste, toda carta que no momento o seja é
+                qualificada como <b>pertencida</b>.
+              </p>
+              <p class="text-block">
+                Dentro das possibilidades do jogo, as relações de posse se estabelecem quando:
               </p>
               <ul id="ownership-relationship-cases-list">
                 <li class="text-block">
-                  Humanoides e equipamentos, em que os primeiros são donos dos últimos.
+                  Humanoides ativam equipamentos, em que os primeiros são donos dos últimos.
                 </li>
                 <li class="text-block">
-                  Entes e magias, em que os primeiros são donos das últimas.
+                  Entes ativam magias, em que os primeiros são donos das últimas.
                 </li>
                 <li class="text-block">
-                  Cartas de baralho e fichas, em que as primeiras são donas das últimas.
+                  Cartas de baralho ativam fichas, em que as primeiras geralmente são donas das últimas.
                 </li>
               </ul>
               <p class="text-block">
-                No caso de fichas, a relação de posse ocorre apenas para bestas, mortos-vivos, tulpas, espíritos e demônios.
+                Excepcionalmente para fichas, a relação de posse ocorre apenas para bestas, mortos-vivos, tulpas, espíritos e demônios. As demais fichas são
+                consideradas sempre livres.
               </p>
               <p class="text-block">
                 Quando um dono é inativado:
@@ -1323,7 +1355,7 @@
                   <a href="#magics-duration">Duração de magias</a>.
                 </li>
                 <li class="text-block">
-                  Suas fichas são imediatamente removidas.
+                  Suas fichas pertencidas são removidas.
                 </li>
               </ul>
               <p class="text-block">
@@ -1355,7 +1387,7 @@
                 </li>
                 <li class="text-block">
                   Pontos de mana são transferidos de um canalizador para uma casa do campo. Nesses casos, o mana transferido assume a condição de vinculado, e
-                  sua casa, de vinculante.
+                  casa para a qual foi transferido, de vinculante.
                 </li>
               </ul>
               <p class="text-block">
@@ -1382,20 +1414,25 @@
                 </li>
               </ul>
               <p class="text-block">
-                Desse modo, um componente apenas pode se vincular a outro caso este não tenha alcançado o limite de vinculados atinente àquele. Em adição,
-                enquanto um humanoide é sempre o dono de equipamentos ativados via ele, ele apenas é o vinculante de equipamentos diretamente vinculados
-                a ele, pelo que um apetrecho vinculado a uma arma vinculada a um humanoide apenas afeta o limite de vinculados dessa arma.
+                Desse modo, um componente apenas pode se vincular a outro caso este não tenha alcançado o limite de vinculados atinente àquele.
               </p>
+              <p class="text-block">
+                Em adição, enquanto um humanoide é sempre o dono de equipamentos que ativa, ele apenas é o vinculante de equipamentos diretamente vinculados a
+                ele. Com isso, um apetrecho vinculado a uma arma vinculada a um humanoide apenas afeta o limite de vinculados de sua arma.
+              </p>
+              <hr>
               <p class="text-block">
                 Alguns apetrechos, chamados de <b>consumíveis</b>, excepcionalmente não se vinculam às cartas que os ativam; ao invés disso, eles são afastados
-                logo após sua ativação, e seus efeitos são aplicados durante o turno da batalha seguinte ao em que são ativados.
+                logo após sua ativação, e seus efeitos são aplicados durante o turno da batalha seguinte ao em que foram ativados.
               </p>
+              <hr>
               <p class="text-block">
                 Alguns equipamentos se vinculam a cartas enquanto sendo apenas parte de seu conteúdo, de modo a não poderem ser dissociados dela. Esses
-                equipamentos, qualificados como <b>embutidos</b>, contribuem para o limite de vinculados de sua carta, mas apenas podem ser desvinculados desta
-                através de alguns efeitos, e, após isso, eles são alheados. Em contraste com tais equipamentos, os equipamentos que existem enquanto cartas
+                equipamentos, qualificados como <b>embutidos</b>, contribuem para o limite de vinculados de sua carta, mas apenas podem ser desvinculados
+                através de efeitos que removem equipamentos, e, após isso, eles são alheados. Em contraste, os equipamentos que existem enquanto cartas
                 dissociáveis de outras são qualificados como <b>externos</b>.
               </p>
+              <hr>
               <p class="text-block">
                 Quando uma carta muda de atividade:
               </p>
@@ -1405,9 +1442,9 @@
                   equipamento externo apenas pode estar vinculado a uma carta enquanto ambos estiverem ativos.
                 </li>
                 <li class="text-block">
-                  As magias vinculadas a ela por padrão são desvinculadas, mas continuam ativas se seu dono for distinto. Algumas magias, porém, apenas são
-                  desvinculadas se seu vinculante for removido; neste manual, esses casos são indicados na seção <a href="#magics-duration">Duração de
-                  magias</a>.
+                  As magias vinculadas a ela por padrão são desvinculadas, mas continuam ativas se seu dono for uma carta distinta. Algumas magias, porém,
+                  apenas são desvinculadas se seu vinculante for removido; neste manual, esses casos são indicados na seção <a href="#magics-duration">Duração
+                  de magias</a>.
                 </li>
               </ul>
             </div>
@@ -1420,50 +1457,54 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Quando uma carta de ativo é ativada, suas mecânicas – como seus efeitos, ou as [ações/estatísticas] que concede a seu dono – não necessariamente
-                também o são, ou persistem durante todo seu tempo de ativação. Em muitos casos, para ativar – ou, no caso destas, <b>usar</b> – suas mecânicas é
-                necessário que o dono cometa uma ação distinta da cometida para ativar o ativo. O tipo de <b>uso</b> de um ativo indica, pois, se enquanto ele
-                estiver ativo suas mecânicas: indissociavelmente também estão, caso em que seu uso é <b>estático</b>; são usadas de modo alternável, caso em que
-                seu uso é <b>dinâmico</b>.
+                Quando um ativo é ativado, suas mecânicas – como seus efeitos, ou as [ações/estatísticas] que concede a seu dono – não necessariamente também o
+                são, ou persistem durante todo seu tempo de ativação. Em muitos casos, para ativar as mecânicas de um ativo – ou, em outras palavras, para as
+                <b>usar</b> – é necessário que seu dono cometa uma ação distinta da que cometeu para o ativar.
+              </p>
+              <p class="text-block">
+                Com isso, o tipo de <b>uso</b> de um ativo indica se enquanto ele estiver ativo suas mecânicas necessariamente também estão ou podem ser usadas
+                de modo alternável. Para o primeiro caso, diz-se que o uso do ativo é <b>estático</b>; para o segundo, <b>dinâmico</b>.
               </p>
               <hr>
               <p class="text-block">
                 Equipamentos externos são por padrão ativados através da ação <q><a href="#action-equip">equipar</a></q>, cujo alvo deve ser um equipamento
-                suspenso do jogador do acionante. Após um equipamento ser ativado:
+                suspenso do jogador do acionante.
+              </p>
+              <p class="text-block">
+                Após um equipamento ser ativado:
               </p>
               <ul id="usage-by-equipment-list">
                 <li class="text-block">
-                  Caso ele seja uma arma, pode ser usado e desusado segundo a vontade de seu jogador. Com isso, o uso de toda arma é dinâmico.
+                  Caso ele seja uma arma, pode ser usado e desusado segundo a vontade de seu jogador. Assim, o uso de toda arma é dinâmico.
                 </li>
                 <li class="text-block">
-                  Caso ele seja um traje, é sempre usado, e apenas é desusado quando é inativado. Com isso, o uso de todo traje é estático.
+                  Caso ele seja um traje, é sempre usado, e apenas é desusado quando é inativado. Assim, o uso de todo traje é estático.
                 </li>
                 <li class="text-block">
-                  Caso ele seja um apetrecho, seu uso varia por carta, entre estático e dinâmico.
+                  Caso ele seja um apetrecho, seu uso varia por carta. Assim, para alguns ele é estático, para outros, dinâmico.
                 </li>
               </ul>
               <p class="text-block">
-                A ação <q><a href="">manejar</a></q> é cometida por humanoides para alternar o uso de seus equipamentos dinâmicos. Em adição, todo equipamento
-                externo que esteja ativo pode:
+                O uso de um equipamento dinâmico é alternado através da ação <q><a href="#action-handle">manejar</a></q>.
+              </p>
+              <p class="text-block">
+                Em adição, todo equipamento externo que esteja ativo pode:
               </p>
               <ul id="equipment-related-actions-list">
                 <li class="text-block">
-                  Ser suspenso por seu dono através da ação <q><a href="">desequipar</a></q>. Nesse caso, como sua atividade volta a ser a suspensa, ele
-                  posteriormente pode ser reativado, seja pelo mesmo humanoide, seja por outros.
+                  Ser suspenso por seu dono através da ação <q><a href="#action-unequip">desequipar</a></q>. Nesse caso, como sua atividade volta a ser a
+                  suspensa, ele pode ser reativado via outra ação <q>equipar</q>, seja pelo antigo dono, seja por novos.
                 </li>
                 <li class="text-block">
                   Alterar seu dono e seu vinculante para outro humanoide ativo na grade de seu jogador. Para isso, o dono original comete a ação
-                  <q><a href="">transferir</a></q>, e seu jogador escolhe o novo dono do equipamento.
+                  <q><a href="#action-transfer">transferir</a></q>, e seu jogador escolhe o novo [dono/vinculante] do equipamento.
                 </li>
               </ul>
-              <p class="text-block">
-                As ações <q>equipar</q>, <q>desequipar</q> e <q>transferir</q> apenas podem ser cometidas por entes que não estejam em zonas de engajamento.
-              </p>
               <hr>
               <p class="text-block">
                 O uso de magias é sempre dinâmico. Por padrão, elas são tanto ativadas quanto usadas através da ação
                 <q><a href="#action-channel">canalizar</a></q>, cujo alvo deve ser ou uma magia suspensa do jogador do acionante – para a ativar e, então,
-                usá-la 1 vez – ou uma magia ativa do acionante – para a usar outras vezes.
+                usá-la 1 vez – ou uma magia já ativa do acionante – para a usar outras vezes.
               </p>
               <p class="text-block">
                 Diferentemente de equipamentos, não há nenhuma ação que suspenda magias ativas, pelo que, por padrão, ao longo de uma batalha uma magia apenas é
@@ -1482,30 +1523,41 @@
         <div class="content-body">
           <p class="text-block">
             Por padrão, ações são <b>concluídas</b> no momento em que são iniciadas. Contudo, algumas – em particular, <q>canalizar</q> – podem levar certo
-            tempo até serem concluídas. Esse tempo é indicado por seu <b>custo de fluxo</b>, que, em períodos do combate, é medido em segmentos. Como exemplo,
-            se uma ação com um custo de fluxo igual a 3 é acionada no segmento 6 do bloco 2 de um combate, ela apenas é concluída no segmento 3 do bloco 2 desse
-            combate. Ações cujo custo de fluxo seja 0 são consideradas sem custo de fluxo, sendo, pois, as que são concluídas imediatamente.
+            tempo até serem concluídas. Esse tempo é indicado por seu <b>custo de fluxo</b>, cujo valor, em períodos do combate, corresponde à quantidade de
+            segmentos que ela leva até ser concluída. Como exemplo, se uma ação com um custo de fluxo igual a 3 é acionada no segmento 6 do bloco 2 de um
+            combate, ela apenas é concluída no segmento 3 do bloco 2 desse combate.
           </p>
+          <p class="text-block">
+            Ações cujo custo de fluxo seja 0 são consideradas sem custo de fluxo, sendo, pois, as que são concluídas imediatamente.
+          </p>
+          <hr>
           <p class="text-block">
             Durante o progresso de uma ação – que, nesse estado, é qualificada como <b>em andamento</b> –, o ente que a comete se torna <b>ocupado</b> e não
             pode, nesse estado, cometer outras ações, salvo a ação livre e iterativa <q><a href="#action-abort">abortar</a></q>, via que ele <b>interrompe</b> a
-            ação em andamento, que é então qualificada como <b>abortada</b>. Uma ação também pode ser interrompida via outros atos – em geral, oriundos do
-            oponente –; nesses casos, ao invés de como abortada, ela é qualificada como <b>impedida</b>.
+            ação em andamento, que é então qualificada como <b>abortada</b>.
           </p>
           <p class="text-block">
-            Uma ação interrompida não é considerada concluída, mas é considerada cometida, pelo que ainda desenvolve sua jogada. Com isso, um ente se esgota
-            caso sua ação interrompida seja uma plena ou uma segunda parcial.
+            Uma ação em andamento pode ser interrompida via outras maneiras que não a ação <q>abortar</q> – em geral, oriundas do oponente. Em todos os outros
+            casos via que uma ação é interrompida, ao invés de como abortada, ela é qualificada como <b>impedida</b>.
           </p>
           <p class="text-block">
-            Uma ação pode ser cometida ao longo de segmentos de blocos distintos; assim, para o cálculo de seu custo de fluxo, todos os segmentos de um combate
-            são considerados em um único bloco. Por outro lado, não é possível que uma ação progrida para além de um período do combate, pelo que ao fim de um
-            todas as ações ainda em andamento são automaticamente impedidas.
+            Em adição, uma ação interrompida não é considerada concluída, mas é considerada cometida, pelo que ainda desenvolve sua jogada. Com isso, um ente se
+            esgota caso sua ação interrompida seja uma plena ou uma segunda parcial.
           </p>
+          <hr>
+          <p class="text-block">
+            Para o cálculo do custo de fluxo de uma ação, todos os segmentos de um combate são considerados em um único bloco, pelo que uma ação pode estar em
+            andamento ao longo de segmentos de blocos distintos. Por outro lado, não é possível que uma ação progrida para além de seu palco do fluxo. Assim,
+            ao fim de um combate todas as ações ainda em andamento são automaticamente impedidas.
+          </p>
+          <hr>
           <p class="text-block">
             Uma magia apenas é usada quando a ação <q>canalizar</q> que a mirou é concluída. O custo de fluxo base dessa ação varia por magia, de 0 a 5; por
-            extensão, esses valores equivalem, respectivamente, ao <b>custo de fluxo mínimo</b> e ao <b>custo de fluxo máximo</b> de toda magia. É possível que
-            efeitos ajustem o custo de fluxo para canalização de uma magia, mas seu valor atual nunca pode ser menor que o custo de fluxo mínimo, e enquanto ele
-            for maior que o custo de fluxo máximo sua magia não pode ser canalizada.
+            extensão, esses valores equivalem, respectivamente, ao <b>custo de fluxo mínimo</b> e ao <b>custo de fluxo máximo</b> de toda magia.
+          </p>
+          <p class="text-block">
+            É possível que efeitos ajustem o custo de fluxo para canalização de uma magia, mas seu valor atual nunca pode ser menor que o custo de fluxo mínimo,
+            e enquanto ele for maior que o custo de fluxo máximo sua magia não pode ser canalizada.
           </p>
         </div>
       </section>
