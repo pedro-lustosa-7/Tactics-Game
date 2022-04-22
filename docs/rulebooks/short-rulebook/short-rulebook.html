@@ -72,6 +72,9 @@
                 <li>
                   <a href="#actions-iteration">Iteratividade de ações</a>
                 </li>
+                <li>
+                  <a href="#actions-flow-cost">Custo de fluxo de ações</a>
+                </li>
               </ol>
             </li>
             <li>
@@ -103,7 +106,7 @@
               </ol>
             </li>
             <li>
-              <a href="#adjustment-placements">Posicionamentos de ajuste</a>
+              <a href="#conditions">Condições</a>
             </li>
             <li>
               <a href="#component-relationships">Relações entre componentes</a>
@@ -126,7 +129,7 @@
               </ol>
             </li>
             <li>
-              <a href="#actions-flow-cost">Custo de fluxo de ações</a>
+              <a href="#adjustment-placements">Posicionamentos de ajuste</a>
             </li>
             <li>
               <a href="#beings-combativeness">Combatividade de entes</a>
@@ -177,9 +180,6 @@
                   <a href="#magics-duration">Duração de magias</a>
                 </li>
               </ol>
-            </li>
-            <li>
-              <a href="#conditions">Condições</a>
             </li>
             <li>
               <a href="#being-differences">Diferenças entre entes</a>
@@ -946,6 +946,48 @@
               </p>
             </div>
           </section>
+          <section id="actions-flow-cost">
+            <header class="content-header">
+              <h5 class="title">
+                Custo de fluxo de ações
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                Em períodos do combate, ao serem cometidas, algumas ações podem requerer certo tempo antes de serem <b>concluídas</b>. Uma ação que é cometida,
+                mas ainda não foi concluída, é qualificada como <b>em andamento</b>.
+              </p>
+              <p class="text-block">
+                O tempo até a conclusão de uma ação é indicado por seu <b>custo de fluxo</b>, cujo valor, em combates, equivale à quantidade de segmentos
+                requeridos para essa conclusão. Como exemplo, se uma ação com um custo de fluxo igual a 3 é cometida no segmento 6 do bloco 2 de um combate, ela
+                apenas é concluída no segmento 3 do bloco 2 desse combate, ao início da mesma paridade de seu cometimento.
+              </p>
+              <p class="text-block">
+                Ações cujo custo de fluxo seja 0 são consideradas sem custo de fluxo, sendo, pois, concluídas tão logo são cometidas. Quando não explicitado o
+                contrário, esse é o custo de fluxo padrão de toda ação.
+              </p>
+              <hr>
+              <p class="text-block">
+                Enquanto uma ação está em andamento, a carta que a comete deixa de estar preparada e se torna <b>ocupada</b>. Nesse estado, ela não pode cometer
+                outras ações, salvo a ação livre e iterativa <q><a href="#action-abort">abortar</a></q>, via que ela <b>interrompe</b> sua ação em andamento,
+                que é então qualificada como <b>abortada</b>.
+              </p>
+              <p class="text-block">
+                Uma ação em andamento pode ser interrompida via outras formas que não a ação <q>abortar</q>, descritas ao longo deste manual. Em todos os outros
+                casos via que uma ação é interrompida, ao invés de como abortada, ela é qualificada como <b>impedida</b>.
+              </p>
+              <p class="text-block">
+                Ações proativas desenvolvem sua jogada tão logo seu cometimento se inicie, e, após uma ser concluída ou interrompida, a carta que a cometia
+                deixa de estar ocupada e ou volta a estar preparada ou – caso essa ação tenha sido uma plena ou segunda parcial – se esgota.
+              </p>
+              <hr>
+              <p class="text-block">
+                Para o cálculo do custo de fluxo de ações, todos os segmentos de um combate são considerados em um único bloco, pelo que uma ação pode estar em
+                andamento ao longo de segmentos de blocos distintos. Por outro lado, não é possível que ações progridam para além de seu palco do fluxo. Assim,
+                ao fim de um combate todas as ações ainda em andamento são automaticamente impedidas.
+              </p>
+            </div>
+          </section>
         </div>
       </section>
       <section id="fate-points">
@@ -1082,7 +1124,7 @@
               </ul>
               <p class="text-block">
                 Em adição, todo baralho principal contém 1 <b>comandante</b>, que é um tipo especial de ente. Em batalhas, o comandante de cada jogador por
-                padrão precisa estar sempre ativo, e a remoção de um é, na maior parte dos casos, o único modo de se encerrar a rodada em que se estiver, em que
+                padrão precisa estar sempre ativo, e a remoção de um é, na maior parte dos casos, o único modo de encerrar a rodada em que se estiver, em que
                 seu vencedor é o jogador cujo comandante não foi removido.
               </p>
               <p class="text-block">
@@ -1184,62 +1226,48 @@
           </section>
         </div>
       </section>
-      <section id="adjustment-placements">
+      <section id="conditions">
         <header class="content-header">
           <h4 class="title">
-            Posicionamentos de ajuste
+            Condições
           </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            Segundo seu tipo de ambiente, entes em uma grade do campo são atraídos para zonas específicas. Para entes físicos, essas zonas são, nesta ordem de
-            preferência, zonas de engajamento ocupadas apenas por entes do oponente e a vanguarda de seu jogador; para entes astrais, a zona de preferência é a
-            retaguarda de seu jogador. Desse modo, ao início de cada turno da batalha, entes em uma grade do campo que não estejam em sua zona de maior
-            preferência mudam automaticamente sua posição para que a ocupem, sendo isso possível.
+            Ao longo de um turno da batalha, entes podem ser afetados por várias <b>condições</b>. Uma condição é, essencialmente, um conjunto de modificações
+            das capacidades de combate de um ente.
           </p>
           <p class="text-block">
-            O reposicionamento automático de um ente para uma zona de preferência é chamado de <b>posicionamento de ajuste</b>, e as casas consideradas para o
-            ajuste de um ente são: a zona de engajamento adjacente a sua coluna; as casas de sua coluna; as casas de colunas adjacentes a sua coluna.
+            Neste manual, o <a href="conditions-appendix">apêndice de condições</a> descreve todas as condições do jogo.
+          </p>
+          <hr>
+          <p class="text-block">
+            As condições são discriminadas em binárias e gradativas.
           </p>
           <p class="text-block">
-            Posicionamentos de ajuste ocorrem seguindo, nesta ordem, estes processos:
+            Uma condição <b>binária</b> não varia a intensidade de seus efeitos. Em contraste, uma condição <b>gradativa</b> aplica seus efeitos sob
+            intensidades distintas, representadas por <b>marcadores</b>. Desse modo, quanto mais marcadores de uma condição gradativa um ente tiver, maior o
+            grau sob que ela o afeta.
           </p>
-          <ol id="adjustment-placements-cases-list">
-            <li class="text-block">
-              Da esquerda para direita, em cada coluna das grades do campo:
-              <ol>
-                <li class="text-block">
-                  Em uma coluna com apenas 1 casa ocupada, se o ocupante da coluna não estiver em sua fileira de preferência ele muda a casa ocupada lá para a
-                  da fileira de preferência.
-                </li>
-                <li class="text-block">
-                  Em uma coluna com suas 2 casas ocupadas, um ente físico que ocupe sua retaguarda e um ente astral que ocupe sua vanguarda trocam de posição
-                  entre si.
-                </li>
-              </ol>
-            </li>
-            <li class="text-block">
-              Da esquerda para direita, entre colunas adjacentes das grades do campo:
-              <ol>
-                <li class="text-block">
-                  Se as casas de uma coluna estiverem ocupadas por entes de um mesmo ambiente, mas na coluna adjacente a casa da fileira de preferência desses
-                  entes estiver desocupada, na coluna completamente ocupada o ente que não esteja em sua fileira de preferência é deslocado para a casa de sua
-                  fileira de preferência na coluna adjacente.
-                </li>
-                <li class="text-block">
-                  Se as casas de uma coluna estiverem ocupadas por entes de um mesmo ambiente, e as casas da coluna adjacente estiverem ocupadas por entes de
-                  seu ambiente oposto, entre essas colunas, os entes que não estiverem em sua fileira de preferência trocam de posição entre si.
-                </li>
-              </ol>
-            </li>
-            <li class="text-block">
-              Da esquerda para direita, se uma zona de engajamento estiver ocupada apenas por entes de um jogador e o outro jogador tiver um ente físico na casa
-              de sua vanguarda adjacente a essa zona de engajamento, esse ente é deslocado para essa zona de engajamento.
-            </li>
-          </ol>
+          <hr>
           <p class="text-block">
-            Em adição, em combates posicionamentos de ajuste de entes físicos para zonas de engajamento podem ser provocados através da ação
-            <q><a href="#action-engage">engajar</a></q>.
+            Toda condição de um ente é completamente removida tão logo ele seja inativado, assim como, quando existente, após o tempo especificado pela condição
+            ou pelo efeito que a aplica.
+          </p>
+          <p class="text-block">
+            Em adição:
+          </p>
+          <ul id="conditions-removal-list">
+            <li class="text-block">
+              Condições binárias e marcadores <b>intransitivos</b> de condições gradativas também são removidos ao fim do turno em que foram ganhos.
+            </li>
+            <li class="text-block">
+              Marcadores <b>transitivos</b> de condições gradativas também são removidos ao fim do mesmo segmento do mesmo período do turno da batalha seguinte
+              ao em que foram ganhos.
+            </li>
+          </ul>
+          <p class="text-block">
+            Quando não explicitado o contrário, todo marcador ganho de uma condição gradativa é intransitivo.
           </p>
         </div>
       </section>
@@ -1463,7 +1491,7 @@
               </p>
               <p class="text-block">
                 Com isso, o tipo de <b>uso</b> de um ativo indica se enquanto ele estiver ativo suas mecânicas necessariamente também estão ou podem ser usadas
-                de modo alternável. Para o primeiro caso, diz-se que o uso do ativo é <b>estático</b>; para o segundo, <b>dinâmico</b>.
+                de modo alternável. Para o primeiro caso, diz-se que seu uso é <b>estático</b>; para o segundo, <b>dinâmico</b>.
               </p>
               <hr>
               <p class="text-block">
@@ -1496,7 +1524,7 @@
                   suspensa, ele pode ser reativado via outra ação <q>equipar</q>, seja pelo antigo dono, seja por novos.
                 </li>
                 <li class="text-block">
-                  Alterar seu dono e seu vinculante para outro humanoide ativo na grade de seu jogador. Para isso, o dono original comete a ação
+                  Alterar seu dono e vinculante para outro humanoide ativo na grade de seu jogador. Para isso, o dono original comete a ação
                   <q><a href="#action-transfer">transferir</a></q>, e seu jogador escolhe o novo [dono/vinculante] do equipamento.
                 </li>
               </ul>
@@ -1507,57 +1535,77 @@
                 usá-la 1 vez – ou uma magia já ativa do acionante – para a usar outras vezes.
               </p>
               <p class="text-block">
-                Diferentemente de equipamentos, não há nenhuma ação que suspenda magias ativas, pelo que, por padrão, ao longo de uma batalha uma magia apenas é
-                usável pelo primeiro ente que a ativar.
+                Uma magia apenas é usada quando a ação <q>canalizar</q> que a mirou é concluída. O custo de fluxo base dessa ação varia por magia, de 0 a 5; por
+                extensão, esses valores equivalem, respectivamente, ao <b>custo de fluxo mínimo</b> e ao <b>custo de fluxo máximo</b> de toda magia.
+              </p>
+              <p class="text-block">
+                É possível que efeitos ajustem o custo de fluxo para canalização de uma magia, mas seu valor atual nunca pode ser menor que o custo de fluxo
+                mínimo, e enquanto ele for maior que o custo de fluxo máximo sua magia não pode ser canalizada.
+              </p>
+              <p class="text-block">
+                Por fim, diferentemente de equipamentos, não há nenhuma ação que suspenda magias ativas, pelo que ao longo de uma batalha uma magia por padrão
+                apenas é usável pelo primeiro ente que a ativa.
               </p>
             </div>
           </section>
         </div>
       </section>
-      <section id="actions-flow-cost">
+      <section id="adjustment-placements">
         <header class="content-header">
           <h4 class="title">
-            Custo de fluxo de ações
+            Posicionamentos de ajuste
           </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            Por padrão, ações são <b>concluídas</b> no momento em que são iniciadas. Contudo, algumas – em particular, <q>canalizar</q> – podem levar certo
-            tempo até serem concluídas. Esse tempo é indicado por seu <b>custo de fluxo</b>, cujo valor, em períodos do combate, corresponde à quantidade de
-            segmentos que ela leva até ser concluída. Como exemplo, se uma ação com um custo de fluxo igual a 3 é acionada no segmento 6 do bloco 2 de um
-            combate, ela apenas é concluída no segmento 3 do bloco 2 desse combate.
+            Segundo seu tipo de ambiente, entes em uma grade do campo são atraídos para zonas específicas. Para entes físicos, essas zonas são, nesta ordem de
+            preferência, zonas de engajamento ocupadas apenas por entes do oponente e a vanguarda de seu jogador; para entes astrais, a zona de preferência é a
+            retaguarda de seu jogador. Desse modo, ao início de cada turno da batalha, entes em uma grade do campo que não estejam em sua zona de maior
+            preferência mudam automaticamente sua posição para que a ocupem, sendo isso possível.
           </p>
           <p class="text-block">
-            Ações cujo custo de fluxo seja 0 são consideradas sem custo de fluxo, sendo, pois, as que são concluídas imediatamente.
-          </p>
-          <hr>
-          <p class="text-block">
-            Durante o progresso de uma ação – que, nesse estado, é qualificada como <b>em andamento</b> –, o ente que a comete se torna <b>ocupado</b> e não
-            pode, nesse estado, cometer outras ações, salvo a ação livre e iterativa <q><a href="#action-abort">abortar</a></q>, via que ele <b>interrompe</b> a
-            ação em andamento, que é então qualificada como <b>abortada</b>.
+            O reposicionamento automático de um ente para uma zona de preferência é chamado de <b>posicionamento de ajuste</b>, e as casas consideradas para o
+            ajuste de um ente são: a zona de engajamento adjacente a sua coluna; as casas de sua coluna; as casas de colunas adjacentes a sua coluna.
           </p>
           <p class="text-block">
-            Uma ação em andamento pode ser interrompida via outras maneiras que não a ação <q>abortar</q> – em geral, oriundas do oponente. Em todos os outros
-            casos via que uma ação é interrompida, ao invés de como abortada, ela é qualificada como <b>impedida</b>.
+            Posicionamentos de ajuste ocorrem seguindo, nesta ordem, estes processos:
           </p>
+          <ol id="adjustment-placements-cases-list">
+            <li class="text-block">
+              Da esquerda para direita, em cada coluna das grades do campo:
+              <ol>
+                <li class="text-block">
+                  Em uma coluna com apenas 1 casa ocupada, se o ocupante da coluna não estiver em sua fileira de preferência ele muda a casa ocupada lá para a
+                  da fileira de preferência.
+                </li>
+                <li class="text-block">
+                  Em uma coluna com suas 2 casas ocupadas, um ente físico que ocupe sua retaguarda e um ente astral que ocupe sua vanguarda trocam de posição
+                  entre si.
+                </li>
+              </ol>
+            </li>
+            <li class="text-block">
+              Da esquerda para direita, entre colunas adjacentes das grades do campo:
+              <ol>
+                <li class="text-block">
+                  Se as casas de uma coluna estiverem ocupadas por entes de um mesmo ambiente, mas na coluna adjacente a casa da fileira de preferência desses
+                  entes estiver desocupada, na coluna completamente ocupada o ente que não esteja em sua fileira de preferência é deslocado para a casa de sua
+                  fileira de preferência na coluna adjacente.
+                </li>
+                <li class="text-block">
+                  Se as casas de uma coluna estiverem ocupadas por entes de um mesmo ambiente, e as casas da coluna adjacente estiverem ocupadas por entes de
+                  seu ambiente oposto, entre essas colunas, os entes que não estiverem em sua fileira de preferência trocam de posição entre si.
+                </li>
+              </ol>
+            </li>
+            <li class="text-block">
+              Da esquerda para direita, se uma zona de engajamento estiver ocupada apenas por entes de um jogador e o outro jogador tiver um ente físico na casa
+              de sua vanguarda adjacente a essa zona de engajamento, esse ente é deslocado para essa zona de engajamento.
+            </li>
+          </ol>
           <p class="text-block">
-            Em adição, uma ação interrompida não é considerada concluída, mas é considerada cometida, pelo que ainda desenvolve sua jogada. Com isso, um ente se
-            esgota caso sua ação interrompida seja uma plena ou uma segunda parcial.
-          </p>
-          <hr>
-          <p class="text-block">
-            Para o cálculo do custo de fluxo de uma ação, todos os segmentos de um combate são considerados em um único bloco, pelo que uma ação pode estar em
-            andamento ao longo de segmentos de blocos distintos. Por outro lado, não é possível que uma ação progrida para além de seu palco do fluxo. Assim,
-            ao fim de um combate todas as ações ainda em andamento são automaticamente impedidas.
-          </p>
-          <hr>
-          <p class="text-block">
-            Uma magia apenas é usada quando a ação <q>canalizar</q> que a mirou é concluída. O custo de fluxo base dessa ação varia por magia, de 0 a 5; por
-            extensão, esses valores equivalem, respectivamente, ao <b>custo de fluxo mínimo</b> e ao <b>custo de fluxo máximo</b> de toda magia.
-          </p>
-          <p class="text-block">
-            É possível que efeitos ajustem o custo de fluxo para canalização de uma magia, mas seu valor atual nunca pode ser menor que o custo de fluxo mínimo,
-            e enquanto ele for maior que o custo de fluxo máximo sua magia não pode ser canalizada.
+            Em adição, em combates posicionamentos de ajuste de entes físicos para zonas de engajamento podem ser provocados através da ação
+            <q><a href="#action-engage">engajar</a></q>.
           </p>
         </div>
       </section>
@@ -2236,30 +2284,6 @@
               </p>
             </div>
           </section>
-        </div>
-      </section>
-      <section id="conditions">
-        <header class="content-header">
-          <h4 class="title">
-            Condições
-          </h4>
-        </header>
-        <div class="content-body">
-          <p class="text-block">
-            Ao longo de um combate, entes podem ser afetados por várias <b>condições</b>. Uma condição é, essencialmente, um conjunto de modificações que altera
-            capacidades de combate de um ente. Neste manual, o <a href="conditions-appendix">apêndice de condições</a> descreve todas as condições do jogo.
-          </p>
-          <p class="text-block">
-            As condições são discriminadas em binárias e gradativas. Uma condição <b>binária</b> não varia a intensidade de seus efeitos. Em contraste, uma
-            condição <b>gradativa</b> aplica seus efeitos sob intensidades distintas, representadas por <b>marcadores</b>; desse modo, quanto mais marcadores de
-            uma condição gradativa um ente tiver, maior o grau com que ele é afetado por ela.
-          </p>
-          <p class="text-block">
-            Toda condição de um ente é completamente removida tão logo ele seja inativado, assim como, quando existente, após o tempo especificado pela condição
-            ou pelo efeito que a aplica. Em adição, condições binárias e marcadores <b>intransitivos</b> – o padrão – de condições gradativas também são
-            removidos ao fim do turno em que foram ganhos, ao passo que marcadores <b>transitivos</b> de condições gradativas também são removidos ao fim do
-            mesmo segmento do mesmo período do turno da batalha seguinte ao em que foram ganhos.
-          </p>
         </div>
       </section>
       <section id="being-differences">
