@@ -1238,7 +1238,7 @@
             das capacidades de combate de um ente.
           </p>
           <p class="text-block">
-            Neste manual, o <a href="conditions-appendix">apêndice de condições</a> descreve todas as condições do jogo.
+            Neste manual, o <a href="conditions-appendix">Apêndice de Condições</a> descreve todas as condições do jogo.
           </p>
           <hr>
           <p class="text-block">
@@ -1617,24 +1617,21 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Ações de entes que se relacionam com combates são controladas por suas estatísticas de <b>combatividade</b>. Essas estatísticas, por sua vez, são
-            discriminadas em estatísticas de luta e de canalização, e seus valores são também chamados de <b>níveis</b>.
+            As estatísticas de entes que se relacionam diretamente com combates formam sua <b>combatividade</b>, e são discriminadas em 2 grupos: as de luta e
+            as de canalização. Nesse contexto, chama-se de <b>combatente</b> qualquer ente que tenha ao menos 1 desses grupos de estatísticas. Em adição, os
+            valores dessas estatísticas são também chamados de <b>níveis</b>.
           </p>
           <p class="text-block">
-            Chama-se de <b>luta</b> qualquer tipo de combate que não se relacione com magias, em contraste com a canalização. Similarmente, dentro do contexto
-            deste jogo, chama-se de:
+            Em contraste com as de canalização, as estatísticas de <b>luta</b> abarcam todas as que não se relacionam com magias. Nesse contexto, chama-se de
+            <b>lutador</b> todo combatente que combata, sobretudo, através de suas estatísticas de luta.
           </p>
-          <ul id="beings-combat-terminology-list">
-            <li class="text-block">
-              <b>Combatente</b> qualquer ente que não seja um <b>civil</b> – que, por sua vez, é uma designação especial, reservada apenas a alguns comandantes.
-            </li>
-            <li class="text-block">
-              <b>Tropa</b> qualquer ente de baralho ativo, em contraste com fichas ativas.
-            </li>
-            <li class="text-block">
-              <b>Lutador</b> qualquer combatente que não seja um canalizador.
-            </li>
-          </ul>
+          <p class="text-block">
+            Enquanto por padrão apenas alguns humanoides têm estatísticas de canalização, todos os entes que não anjos e tulpas têm estatísticas de luta. A fim
+            de se diferenciar combatentes ativos humanoides dos que sejam fichas, os primeiros são também chamados de <b>tropas</b>.
+          </p>
+          <p class="text-block">
+            As seções abaixo contêm os dados relacionados à combatividade de entes, em que primeiro são descritos os de luta e, então, os de canalização.
+          </p>
           <section id="fighting-stats">
             <header class="content-header">
               <h5 class="title">
@@ -1643,19 +1640,21 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Quase todos os entes têm estatísticas de luta, cujo valor varia de 1 a 10. O valor de uma estatística de luta define a quantidade de pontos que
-                seu ente pode usar em ações de luta que se relacionem com essa estatística.
+                O valor de toda estatística de luta varia de 1 a 10, e equivale à quantidade máxima de pontos que seu ente pode usar em ações de luta que se
+                relacionem com sua estatística.
+              </p>
+              <hr>
+              <p class="text-block">
+                Humanoides têm 1 estatística de luta para cada atuação de armas, em que o nome de uma estatística é igual ao plural do nome da atuação de arma
+                lhe atinente. Essas estatísticas são, pois, as usadas em ações de luta concedidas pelas armas que aludem. Como exemplo, um humanoide com uma
+                arma cuja atuação seja <q>machado</q> usa, ao cometer ações de luta concedidas por ela, sua estatística de luta <q>machados</q>.
               </p>
               <p class="text-block">
-                Humanoides têm uma estatística de luta para cada atuação de armas, em que o nome da estatística é igual ao plural do nome da atuação da arma.
-                Essas estatísticas são, pois, as usadas em ações de luta concedidas por suas respectivas armas. Como exemplo, um humanoide que esteja com uma
-                arma em uso cuja atuação seja machado usará, ao cometer ações de luta concedidas por essa arma, sua estatística de luta <q>machados</q>.
+                Adicionalmente, todo humanoide também tem a estatística de luta <q>desarmado</q>, usada em ações de luta oriundas de sua própria carta.
               </p>
+              <hr>
               <p class="text-block">
-                Adicionalmente, todo humanoide também tem a estatística de luta <q>desarmado</q>, usada para ações de luta não concedidas por equipamentos. Por
-                outro lado, as estatísticas de luta de fichas variam entre elas. Como exemplo, ursos têm as estatísticas de luta <q>arranhar</q> e
-                <q>morder</q>, cujos valores são sempre, respectivamente, 7 e 5; desse modo, eles apenas podem cometer ações de luta relacionadas a essas
-                estatísticas, e podem gastar nessas ações: até 7 pontos, se relacionadas a <q>arranhar</q>; até 5 pontos, se relacionadas a <q>morder</q>.
+                As estatísticas de luta de fichas variam por raça, e são descritas em <a href="#token-base-stats">Estatísticas base de fichas</a>.
               </p>
             </div>
           </section>
@@ -1668,61 +1667,83 @@
             <div class="content-body">
               <p class="text-block">
                 As ações de luta agrupam subações chamadas de <b>manobras</b>, que são discriminadas em <b>manobras ofensivas</b> – também chamadas de
-                <b>ataques</b> – e <b>manobras defensivas</b> – também chamadas de <b>defesas</b>. Todo ataque e defesa pertence, respectivamente, às superações
-                <q><a href="">atacar</a></q> e <q><a href="">defender</a></q>.
+                <b>ataques</b> – e <b>manobras defensivas</b> – também chamadas de <b>defesas</b>.
               </p>
               <p class="text-block">
-                No jogo, existem várias manobras ofensivas e defensivas, com nome – como <q>bater</q>, <q>cortar</q> e <q>repelir</q> – e estatísticas próprias.
-                Todavia, cada ente apenas tem acesso a uma parcela do total de manobras. Por padrão, as manobras de um ente equivalem às concedidas por sua raça
-                – chamadas de <b>naturais</b> – e às concedidas por suas armas em uso; em adição, powthes – isso é, canalizadores de Powth – têm acesso a uma
-                manobra especial, chamada de <q><a href="#maneuver-mana-bolt">raio de mana</a></q>.
+                Todo ataque e defesa pertence, respectivamente, às superações <q><a href="#action-attack">atacar</a></q> e
+                <q><a href="#action-defend">defender</a></q>.
+              </p>
+              <hr>
+              <p class="text-block">
+                Existem várias manobras ofensivas e defensivas, com nome – como <q>bater</q>, <q>cortar</q> e <q>repelir</q> – e estatísticas próprias. Contudo,
+                cada ente apenas tem acesso a uma parcela do total de manobras, que por padrão equivale às concedidas por sua raça – qualificadas como
+                <b>naturais</b> – e às concedidas por suas armas em uso.
               </p>
               <p class="text-block">
-                As manobras ofensivas, por padrão ações plenas, consistem em um ente atacante desferindo um ataque contra um ente defensor, normalmente com o
-                propósito de o remover da batalha. Por sua vez, as manobras defensivas são ações reativas em resposta a esses ataques, cometidas por seu
-                defensor. Cada defesa, porém, apenas é válida para uma parcela de ataques, pelo que um ente apenas pode se defender de ataques para os que tenha
-                1 ou mais defesas válidas. Neste manual, o <a href="#maneuvers-appendix">apêndice de manobras</a> lista todas as manobras do jogo, assim como
-                que defesas são válidas para que ataques.
+                Em adição, powthes – isso é, canalizadores de Powth – têm acesso a uma manobra exclusiva, chamada de
+                <q><a href="#maneuver-mana-bolt">raio de mana</a></q>.
+              </p>
+              <hr>
+              <p class="text-block">
+                As manobras ofensivas são por padrão ações plenas, e consistem em um ente desferindo um ataque contra outro, normalmente com o propósito de o
+                remover. Já as manobras defensivas são ações reativas em resposta a esses ataques, cometidas por seu defensor. Porém, cada defesa é válida
+                apenas para uma parcela de ataques, pelo que um ente apenas pode se defender de ataques para os quais tenha alguma defesa válida.
               </p>
               <p class="text-block">
-                A perícia com que uma manobra é feita é representada por pontos. Ao início de cada combate, cada fonte de manobras de um ente – como cada
-                manobra natural sua, ou as manobras de uma arma em uso – tem de 1 a 10 pontos, em que a quantidade inicial de pontos é igual ao valor da
-                estatística de luta do ente relativa à fonte de manobras. Quando um ente aciona uma manobra de uma de suas fontes de manobras, seu jogador
-                <b>atribui</b> a ela uma quantidade de seus pontos a sua escolha, que, ao fim da manobra, são por padrão perdidos durante o resto do combate em
-                que se estiver – isso é, não podem mais ser atribuídos a outras manobras da mesma fonte durante esse período. Ao início de um novo turno da
-                batalha, todos esses pontos perdidos são restaurados, de modo que os pontos de cada fonte de manobras voltam a seu valor inicial.
+                Neste manual, o <a href="#maneuvers-appendix">Apêndice de Manobras</a> lista todas as manobras do jogo, assim como os [ataques/defesas] para as
+                que são válidas.
+              </p>
+              <hr>
+              <p class="text-block">
+                Cada fonte de manobras de um ente – como cada manobra natural sua, ou as manobras de uma arma em uso – tem de 1 a 10 pontos, em que a quantidade
+                inicial de pontos é igual ao valor da estatística de luta do ente relativa à fonte de manobras. Como exemplo, um humanoide cujo valor da
+                estatística de luta <q>espadas</q> seja 7 tem, por arma de atuação <q>espada</q> em uso, 7 pontos disponíveis para suas manobras.
               </p>
               <p class="text-block">
-                Como exemplo, um ente que tenha 7 pontos iniciais disponíveis para a arma em uso <q>espada bastarda</q> e atribua, em resposta a um ataque, 4
-                pontos para a defesa dessa arma <q>bloquear</q> terá, ao fim de seu cometimento e até o próximo turno da batalha, apenas 3 pontos disponíveis
-                para usar em outras manobras com essa arma.
+                Quando um ente aciona uma manobra, seu jogador escolhe e lhe <b>atribui</b> pontos de sua fonte, que, quando essa manobra é concluída, são por
+                padrão perdidos durante o resto do turno em que se estiver – isso é, não podem mais ser atribuídos a outras manobras da mesma fonte. Ao início
+                de um novo turno da batalha, os pontos de cada fonte de manobras voltam a seu valor inicial. Como exemplo, caso o humanoide do exemplo acima
+                atribua 4 pontos para o ataque <q>cortar</q> de uma espada, ao seu fim ele por padrão terá apenas 3 pontos disponíveis para usar em outras
+                manobras com a mesma arma durante o resto do turno.
               </p>
               <p class="text-block">
-                Entes podem ter até 3 fontes de manobras distintas ao mesmo tempo, em que 2 podem provir de ataques naturais ou de armas – sendo discriminadas
-                em fonte de manobras <b>primária</b> e <b>secundária</b> – e 1 é reservada para a defesa natural <q>esquivar</q>, quando existente. Quando uma
-                fonte de manobras é alterada – através, normalmente, da ação <q>manejar</q> –, os pontos perdidos via a antiga fonte persistem na nova fonte, de
-                modo a serem subtraídos dos pontos iniciais desta; o resultado dessa operação é convertido para 0 caso seja menor que esse valor.
+                Entes podem ter até 3 fontes de manobras ao mesmo tempo, em que 2 podem provir de ataques naturais ou de armas – sendo discriminadas em fonte de
+                manobras <b>primária</b> e <b>secundária</b> – e 1 é reservada para a defesa natural <q>esquivar</q>, quando existente.
               </p>
               <p class="text-block">
-                Todos os entes que cometem manobras têm um <b>quadro de combatividade</b>, que indica seus pontos base e ainda disponíveis para suas fontes de
+                Quando uma fonte de manobras é alterada – normalmente, através da ação <q>manejar</q> –, os pontos perdidos via a antiga fonte persistem na
+                nova, de modo a serem subtraídos dos pontos iniciais desta. O resultado dessa subtração é convertido para 0 caso seja menor que esse valor.
+              </p>
+              <p class="text-block">
+                Em adição, todos os lutadores têm um <b>quadro de combatividade</b>, que indica seus pontos iniciais e ainda disponíveis de suas fontes de
                 manobras atuais.
               </p>
+              <hr>
               <p class="text-block">
                 Os pontos de ataques e de defesas podem ser complementados por pontos de 1 ou mais <b>modificadores</b> de, respectivamente, ataque e defesa,
-                oriundos de diversas mecânicas e cartas. Alguns desses modificadores, chamados de <b>estáticos</b>, são sempre aplicados, ao passo que os
-                demais, chamados de <b>dinâmicos</b>, são aplicados ao juízo de seu jogador. Os pontos de um modificador estático são sempre preservados, sendo,
-                com isso, integralmente reutilizados em outras manobras com esse modificador; por sua vez, os pontos de um modificador dinâmico são, como o
-                padrão para pontos de fontes de manobras, sempre perdidos durante o resto do combate em que se estiver.
+                oriundos de diversas mecânicas e dados.
               </p>
               <p class="text-block">
-                É possível que os pontos de um modificador estático sejam negativos. Com isso, modificadores com pontos positivos são também chamados de
-                <b>bônus</b>, e os com pontos negativos são também chamados de <b>penalidades</b>. A quantidade de pontos de cada modificador varia de -5 a 5,
-                e o total de pontos de modificadores a complementarem um ataque ou defesa é de -10 e 10. Assim, se a soma de todos os pontos de modificadores de
-                uma manobra ultrapassar essa delimitação, o resultado dessa soma é convertido para -10 se menor que este valor ou para 10 se maior que este
-                valor.
+                Alguns desses modificadores, qualificados como <b>estáticos</b>, são sempre aplicados, ao passo que os demais, qualificados como
+                <b>dinâmicos</b>, são aplicados ao juízo de seu jogador.
               </p>
               <p class="text-block">
-                A interação entre um ataque e uma defesa é resolvida em uma <b>parada de combate</b>, que procede de acordo com as etapas abaixo:
+                Pontos usados de modificadores estáticos são sempre preservados, sendo, com isso, integralmente reutilizados em outras manobras com esse
+                modificador. Por sua vez, pontos usados de modificadores dinâmicos são sempre perdidos durante o resto do turno em que se estiver, mas por
+                padrão são completamente restaurados a cada novo turno da batalha.
+              </p>
+              <p class="text-block">
+                Em adição, é possível que os pontos de um modificador estático sejam negativos. Desse modo, modificadores com pontos positivos são também
+                chamados de <b>bônus</b>, e os com pontos negativos são também chamados de <b>penalidades</b>.
+              </p>
+              <p class="text-block">
+                A quantidade de pontos oriundos de um mesmo modificador não pode ultrapassar -5 ou 5, e o total de pontos de modificadores a complementarem uma
+                manobra deve estar entre -10 e 10. Assim, para casos que resultem em valores acima dessas delimitações, esses valores são convertidos para o
+                respectivo limite que lhes for mais próximo.
+              </p>
+              <hr>
+              <p class="text-block">
+                Toda manobra ofensiva é resolvida em uma <b>parada de combate</b>, que procede de acordo com as etapas abaixo:
               </p>
               <ol id="combat-break-steps-list">
                 <li class="text-block">
@@ -1746,8 +1767,8 @@
                   caso deseje.
                 </li>
                 <li class="text-block">
-                  O total de modificadores de defesa é subtraído do total de modificadores de ataque – o resultado dessa operação é chamado de <b>modificador do
-                  combate</b>, que é, pois, o modificador final da parada. O valor desse modificador pode ser negativo.
+                  O total de modificadores de defesa é subtraído do total de modificadores de ataque. O resultado dessa operação é chamado de <b>modificador do
+                  combate</b>, que é, pois, o modificador final da parada, cujo valor pode ser negativo.
                 </li>
                 <li class="text-block">
                   O modificador do combate é subtraído dos pontos de defesa. O resultado dessa operação é convertido para 0 ou 10 caso seja, respectivamente,
@@ -1764,30 +1785,39 @@
                 </li>
               </ol>
               <p class="text-block">
-                Ao fim de uma parada de combate, os pontos de ataque efetivos são infligidos ao defensor. Se, porém, eles forem 0, isso implica que o defensor
-                conseguiu evitar o ataque por completo.
+                Ao fim de uma parada de combate, seus pontos de ataque efetivos são <b>infligidos</b> ao defensor. Se, porém, eles forem 0, isso implica que o
+                defensor conseguiu evitar o ataque por completo.
+              </p>
+              <hr>
+              <p class="text-block">
+                Nos parágrafos abaixo, a dinâmica de uma parada de combate é exemplificada:
               </p>
               <p class="text-block">
-                No parágrafo abaixo, a dinâmica de uma parada de combate é exemplificada:
+                Um ente de um jogador aciona o ataque <q>cortar</q> contra um ente do oponente, o que lança uma parada de combate. Nessa parada, o jogador do
+                atacante atribui 7 pontos ao ataque e, então, o jogador do defensor atribui 5 pontos à defesa <q>bloquear</q>.
               </p>
               <p class="text-block">
-                Um ente de um jogador aciona o ataque <q>cortar</q> contra um ente do oponente, o que lança uma parada de combate. Nesta parada, o jogador do
-                atacante atribui 7 pontos ao ataque e, então, o jogador do defensor atribui 5 pontos à defesa <q>bloquear</q>. A manobra do atacante possui um
-                bônus estático de 1 ponto, e o jogador do atacante acrescenta a esse ponto 3 pontos de um modificador dinâmico, de modo que o modificador de
-                ataque final dessa parada seja 4. O defensor não tem nenhum modificador estático para sua manobra, mas seu jogador inclui 5 pontos de um
-                modificador dinâmico, que equivalem, pois, ao modificador de defesa dessa parada. O modificador de defesa é, então, subtraído do modificador de
-                ataque, de modo que o modificador do combate dessa parada seja -1. Esse modificador é, então, subtraído dos pontos de defesa da parada, o que os
-                aumenta para 6. Por fim, os pontos ajustados de defesa são subtraídos dos pontos de ataque, e, assim, a parada é encerrada com o ente atacante
-                desferindo apenas 1 ponto de ataque contra o ente defensor.
+                A manobra do atacante possui um bônus estático de 1 ponto, e o jogador do atacante acrescenta a esse ponto 3 pontos de um modificador dinâmico,
+                de modo que o modificador de ataque final dessa parada seja 4. O defensor não tem nenhum modificador estático para sua manobra, mas seu jogador
+                adiciona 5 pontos de um modificador dinâmico, que equivalem, pois, ao modificador de defesa dessa parada.
               </p>
               <p class="text-block">
-                Nos casos em que o defensor não tenha nenhuma defesa válida para a manobra ofensiva desferida, uma parada de combate ainda é lançada, mas seus
-                pontos de defesa e modificador de defesa são sempre 0, pelo que apenas eventuais penalidades de ataque afetam os pontos de ataque atribuídos.
+                O modificador de defesa é, então, subtraído do modificador de ataque, de modo que o modificador do combate dessa parada seja -1. Esse
+                modificador é, então, subtraído dos pontos de defesa da parada, o que os aumenta para 6.
               </p>
               <p class="text-block">
-                Ao invés de por ações de entes, alguns ataques são provocados por efeitos de cartas – em especial, de magias. Nesses casos, eles não são
-                manobras, por padrão não têm uma defesa válida, e tampouco lançam paradas de combate, sendo todos os seus pontos automaticamente infligidos ao
-                ente que sofre seu efeito.
+                Por fim, os pontos ajustados de defesa são subtraídos dos pontos de ataque, e, assim, a parada é encerrada com o atacante infligindo apenas 1
+                ponto de ataque ao defensor.
+              </p>
+              <hr>
+              <p class="text-block">
+                Nos casos em que um defensor não tenha nenhuma defesa válida para a manobra ofensiva desferida, uma parada de combate ainda é lançada, mas seus
+                pontos de defesa e modificador de defesa são sempre 0, pelo que apenas eventuais penalidades de ataque afetam os pontos de ataque dessa parada.
+              </p>
+              <p class="text-block">
+                Por fim, ao invés de por ações diretas, alguns ataques são provocados por efeitos de cartas – em especial, de magias. Nesses casos, eles não são
+                manobras, por padrão não têm uma defesa válida, e tampouco lançam paradas de combate, sendo todos seus pontos automaticamente infligidos ao alvo
+                de seu efeito.
               </p>
             </div>
           </section>
@@ -1799,9 +1829,17 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Enquanto um equipamento dinâmico é usado, na maioria dos casos ele precisa ocupar <b>mãos</b> de seu dono. Todo humanoide tem a princípio 2 mãos
-                disponíveis, discriminadas em <b>hábil</b> – que equivale a sua fonte de manobras primária – e <b>inábil</b> – que equivale a sua fonte de
-                manobras secundária. A quantidade de mãos que um equipamento em uso ocupa é definida por sua <b>empunhadura</b>, em que equipamentos:
+                Enquanto um equipamento dinâmico é usado, na maioria dos casos ele precisa ocupar <b>mãos</b> de seu dono.
+              </p>
+              <p class="text-block">
+                Todo humanoide tem a princípio 2 mãos disponíveis, discriminadas em <b>hábil</b> e <b>inábil</b>. Os equipamentos a ocuparem essas mãos se
+                tornam, respectivamente, a fonte de manobras primária e a fonte de manobras secundária de seu dono. Contudo, enquanto armas podem com isso
+                acionar manobras, apetrechos em uma mão apenas conferem ao dono seus efeitos, embora também sejam, enquanto lá, considerados uma fonte de
+                manobras.
+              </p>
+              <hr>
+              <p class="text-block">
+                A quantidade de mãos que um equipamento em uso ocupa é definida por sua <b>empunhadura</b>, em que equipamentos:
               </p>
               <ul id="hands-occupied-by-wielding-list">
                 <li class="text-block">
@@ -1814,25 +1852,35 @@
                   <b>Bimanuais</b> ocupam 2 mãos.
                 </li>
               </ul>
-              <hr>
               <p class="text-block">
-                Quando as 2 mãos de um humanoide estão disponíveis, armas ocupam primeiro sua mão habil, e apetrechos, sua mão inábil. Quando apenas 1 mão está
+                Quando as 2 mãos de um humanoide estão disponíveis, armas ocupam primeiro sua mão hábil, e apetrechos, sua mão inábil. Quando apenas 1 mão está
                 disponível, a mão ocupada primeiro por qualquer equipamento é a que estiver vacante.
               </p>
               <p class="text-block">
                 Caso as mãos requeridas por um equipamento excedam as mãos disponíveis de seu dono, os equipamentos já em uso por ele são desusados até que haja
                 mãos disponíveis suficientes para o uso desse equipamento. Nesses casos, o equipamento em sua mão inábil é desusado primeiro, quando existente.
               </p>
+              <p class="text-block">
+                A fonte de manobras de um equipamento em uso equivale à da mão que ele ocupa primeiro. Em adição, enquanto fontes de manobras de humanoides não
+                forem iguais a equipamentos, elas são iguais, nesta preferência e quando existente, à manobra
+                <q><a href="#maneuver-mana-bolt">raio de mana</a></q> e à manobra <q><a href="#maneuver-unarmed">desarmado</a></q>.
+              </p>
               <hr>
               <p class="text-block">
-                Por padrão, as mãos de um humanoide não cometem manobras de equipamentos com a mesma eficácia. Com isso, um equipamento que seja a fonte de
-                manobras secundária de um humanoide lhe concede 2 pontos de penalidade durante o cometimento de suas manobras.
+                Existem 2 penalidades relativas à empunhadura: a da mão inábil e a da arma multimanual.
               </p>
               <p class="text-block">
-                Adicionalmente, embora tanto equipamentos unimanuais quanto multimanuais ocupem apenas 1 mão, as manobras das últimas também recebem 2 pontos de
-                penalidade enquanto nenhuma mão de seu dono estiver disponível. Nessa situação, enquanto uma arma multimanual que ocupe sua mão hábil tem
-                uma penalidade de 2 pontos, uma arma multimanual que ocupe sua mão inábil soma a essa penalidade a penalidade de estar na mão inábil, de modo
-                que a penalidade final seja de 4 pontos.
+                Por padrão, as mãos de humanoides não cometem manobras de equipamentos com a mesma eficácia. Com isso, por efeito da penalidade da mão inábil,
+                um equipamento que seja a fonte de manobras secundária de um humanoide lhe concede 2 pontos de penalidade durante o cometimento de suas
+                manobras.
+              </p>
+              <p class="text-block">
+                Adicionalmente, embora tanto equipamentos unimanuais quanto multimanuais ocupem apenas 1 mão, as manobras dos últimos, por efeito da penalidade
+                da arma multimanual, também recebem 2 pontos de penalidade enquanto nenhuma mão de seu dono estiver disponível.
+              </p>
+              <p class="text-block">
+                Na situação acima, enquanto uma arma multimanual que ocupe uma mão hábil tem uma penalidade de 2 pontos, uma arma multimanual que ocupe uma mão
+                inábil soma a essa penalidade a da mão inábil, de modo que sua penalidade de empunhadura final seja de 4 pontos.
               </p>
             </div>
           </section>
@@ -1844,14 +1892,13 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Embora normalmente ataques sejam ações plenas – pelo que, por padrão, cada ente apenas pode cometer 1 por combate –, algumas ações provocam um
-                <b>ataque reativo</b> contra seu acionante. Esses ataques são ações reativas, e podem ser desferidos por qualquer ente válido do jogador que não
-                os provocou. Por sua vez, os entes válidos para desferir um ataque reativo variam segundo a ação ou mecânica que o provocou, e são por ela
-                especificados.
+                Embora normalmente ataques sejam ações plenas, algumas ações provocam um <b>ataque reativo</b> contra seu acionante. Esses ataques são ações
+                reativas, e podem ser desferidos por qualquer ente válido do jogador que não os provocou. Por sua vez, os entes válidos para desferir um ataque
+                reativo variam segundo a ação ou mecânica que o provocou, e são por ela especificados.
               </p>
               <p class="text-block">
                 Ainda que não haja limites para a quantidade de ataques reativos que um ente pode desferir por combate, para que um o seja, é preciso que seu
-                ente tenha 1 ou mais pontos de ataque para atribuir.
+                acionante tenha 1 ou mais pontos de ataque para atribuir.
               </p>
             </div>
           </section>
@@ -1863,14 +1910,17 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                A <b>recuperação</b> é uma estatística que indica a capacidade de sua manobra preservar pontos lhe atribuídos, para que possam ser atribuídos
-                novamente em um mesmo combate. Seu valor varia de 0 a 6, e equivale ao máximo de pontos atribuídos a sua manobra que ao seu fim são preservados.
-                Como exemplo, quando 4 pontos são atribuídos a um ataque cuja recuperação atual seja 3, ao seu fim 1 ponto atribuído a ele é perdido e os outros
-                3 pontos são preservados.
+                A <b>recuperação</b> é uma estatística de manobras que indica a capacidade de elas preservarem pontos lhe atribuídos, para que possam ser
+                atribuídos novamente em um mesmo turno. Seu valor varia de 0 a 6, e equivale à quantidade de pontos atribuídos a sua manobra que ao seu fim são
+                preservados.
+              </p>
+              <p class="text-block">
+                Como exemplo, quando 4 pontos são atribuídos a um ataque cuja recuperação seja 3, ao seu fim 1 ponto atribuído a ele é perdido e os outros 3 são
+                preservados.
               </p>
               <p class="text-block">
                 Cada vez que uma manobra é concluída, o valor da recuperação de todas as manobras de sua fonte diminui em 2 pontos, sendo convertido para 0
-                quando menor que este valor. Ao início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
+                quando menor que esse valor. Ao início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
               </p>
             </div>
           </section>
