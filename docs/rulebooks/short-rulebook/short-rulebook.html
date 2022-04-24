@@ -162,6 +162,9 @@
                   <a href="#garments-coverage">Cobertura de trajes</a>
                 </li>
                 <li>
+                  <a href="#conductivity">Condutividade</a>
+                </li>
+                <li>
                   <a href="#attacks-and-magics-range">Alcance de ataques e magias</a>
                 </li>
                 <li>
@@ -197,7 +200,7 @@
                   <a href="#token-base-stats">Estatísticas base de fichas</a>
                 </li>
                 <li>
-                  <a href="#physical-beings-size">Tamanho de entes físicos</a>
+                  <a href="#size">Tamanho</a>
                 </li>
               </ol>
             </li>
@@ -206,9 +209,6 @@
               <ol>
                 <li>
                   <a href="#weight-and-weight-score">Peso e contagem de peso</a>
-                </li>
-                <li>
-                  <a href="#conductivity">Condutividade</a>
                 </li>
                 <li>
                   <a href="#equipments-grade">Categoria de equipamentos</a>
@@ -269,7 +269,7 @@
           <a href="#maneuvers-appendix">Apêndice de Manobras</a>
         </li>
         <li>
-          <a href="#damage-types-appendix">Apêndice de Tipos de Danos</a>
+          <a href="#damage-types-appendix">Apêndice de Tipos de Dano</a>
         </li>
         <li>
           <a href="#conditions-appendix">Apêndice de Condições</a>
@@ -1654,7 +1654,7 @@
               </p>
               <hr>
               <p class="text-block">
-                As estatísticas de luta de fichas variam por raça, e são descritas em <a href="#token-base-stats">Estatísticas base de fichas</a>.
+                As estatísticas de luta de fichas variam por raça, e são descritas na seção <a href="#token-base-stats">Estatísticas base de fichas</a>.
               </p>
             </div>
           </section>
@@ -1676,8 +1676,8 @@
               <hr>
               <p class="text-block">
                 Existem várias manobras ofensivas e defensivas, com nome – como <q>bater</q>, <q>cortar</q> e <q>repelir</q> – e estatísticas próprias. Contudo,
-                cada ente apenas tem acesso a uma parcela do total de manobras, que por padrão equivale às concedidas por sua raça – qualificadas como
-                <b>naturais</b> – e às concedidas por suas armas em uso.
+                cada ente apenas tem acesso a uma parcela do total de manobras, que por padrão equivale às concedidas por sua raça – qualificadas como naturais
+                – e às concedidas por suas armas em uso.
               </p>
               <p class="text-block">
                 Em adição, powthes – isso é, canalizadores de Powth – têm acesso a uma manobra exclusiva, chamada de
@@ -1700,11 +1700,11 @@
                 estatística de luta <q>espadas</q> seja 7 tem, por arma de atuação <q>espada</q> em uso, 7 pontos disponíveis para suas manobras.
               </p>
               <p class="text-block">
-                Quando um ente aciona uma manobra, seu jogador escolhe e lhe <b>atribui</b> pontos de sua fonte, que, quando essa manobra é concluída, são por
-                padrão perdidos durante o resto do turno em que se estiver – isso é, não podem mais ser atribuídos a outras manobras da mesma fonte. Ao início
-                de um novo turno da batalha, os pontos de cada fonte de manobras voltam a seu valor inicial. Como exemplo, caso o humanoide do exemplo acima
-                atribua 4 pontos para o ataque <q>cortar</q> de uma espada, ao seu fim ele por padrão terá apenas 3 pontos disponíveis para usar em outras
-                manobras com a mesma arma durante o resto do turno.
+                Quando um ente aciona uma manobra, seu jogador escolhe e lhe atribui pontos de sua fonte, que, quando essa manobra é concluída, são por padrão
+                perdidos durante o resto do turno em que se estiver – isso é, não podem mais ser atribuídos a outras manobras da mesma fonte. Ao início de um
+                novo turno da batalha, os pontos de cada fonte de manobras voltam a seu valor inicial. Como exemplo, caso o humanoide do exemplo acima atribua
+                4 pontos para o ataque <q>cortar</q> de uma espada, ao seu fim ele por padrão terá apenas 3 pontos disponíveis para usar em outras manobras com
+                a mesma arma durante o resto do turno.
               </p>
               <p class="text-block">
                 Entes podem ter até 3 fontes de manobras ao mesmo tempo, em que 2 podem provir de ataques naturais ou de armas – sendo discriminadas em fonte de
@@ -1776,11 +1776,11 @@
                 </li>
                 <li class="text-block">
                   O novo valor dos pontos de defesa é subtraído dos pontos de ataque. O resultado dessa operação também é convertido para 0 ou 10 caso seja,
-                  respectivamente, menor ou maior que esses valores, e equivale aos pontos <b>efetivos</b> do ataque da parada.
+                  respectivamente, menor ou maior que esses valores, e equivale aos pontos efetivos do ataque da parada.
                 </li>
                 <li class="text-block">
                   Caso haja ao menos 1 ponto de ataque efetivo e ao menos 1 dos jogadores tenha 1 ou mais pontos de destino, a parada de combate é concluída
-                  após sua <b>delonga</b> – neste manual, essa etapa é explicada na seção <a href="#damage-types">tipos de dano</a>. Do contrário, ela é
+                  após sua <b>delonga</b> – neste manual, essa etapa é explicada na seção <a href="#damage-types">Tipos de dano</a>. Do contrário, ela é
                   concluída imediatamente.
                 </li>
               </ol>
@@ -1932,48 +1932,60 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Cada ponto de ataque agrupa uma quantidade de pontos de <b>dano</b>. Dessa forma, quando um ponto de ataque é infligido a um ente, seus pontos
-                de dano por extensão também o são.
+                Cada ponto de ataque agrupa pontos de <b>dano</b>. Dessa forma, quando um ponto de ataque é infligido a um ente, seus pontos de dano por
+                extensão também o são.
               </p>
+              <p class="text-block">
+                Pontos de dano são, sobretudo, meios para remover os entes a que são infligidos. Para isso, eles interagem com uma estatística de seu alvo
+                chamada de vida – para entes físicos – ou de energia – para entes astrais. Essas estatísticas, assim como sua interação com pontos de dano, são
+                descritas na seção <a href="#being-attributes">Atributos de entes</a>.
+              </p>
+              <hr>
               <p class="text-block">
                 Todo dano pertence a 1 de 7 tipos, em que:
               </p>
               <ul id="damage-types-list">
                 <li class="text-block">
-                  Há os danos de <b>concussão</b>, de <b>corte</b> e de <b>perfuração</b>, que são também chamados de <b>danos físicos</b>.
+                  Há os danos de <b>concussão</b>, <b>corte</b> e <b>perfuração</b>, também chamados de <b>danos físicos</b>.
                 </li>
                 <li class="text-block">
-                  Há os danos de <b>fogo</b>, de <b>choque</b> e de <b>mana</b>, que são também chamados de <b>danos elementais</b>.
+                  Há os danos de <b>fogo</b>, <b>choque</b> e <b>mana</b>, também chamados de <b>danos elementais</b>.
                 </li>
                 <li class="text-block">
-                  Há o dano de <b>éter</b>, que é também chamado de <b>dano astral</b>.
+                  Há o dano de <b>éter</b>, também chamado de <b>dano astral</b>.
                 </li>
               </ul>
               <p class="text-block">
-                A maior parte desses tipos de dano também têm mecânicas próprias, que influenciam como afetam o ente a que seus pontos são infligidos. Neste
-                manual, o <a href="#damage-types-appendix">apêndice de tipos de dano</a> descreve as particularidades de cada um.
+                A maior parte desses tipos de dano tem mecânicas próprias, passíveis de afetar o ente a que seus pontos são infligidos. Neste manual, as
+                mecânicas de cada um são descritas no <a href="#damage-types-appendix">Apêndice de Tipos de Dano</a>.
               </p>
               <hr>
               <p class="text-block">
-                Ataques geralmente são descritos através de expressões como <q>1 ataque de 3 pontos e 5 pontos de dano de corte</q>, que, em uma paráfrase mais
+                Ataques geralmente são referidos através de expressões como <q>1 ataque de 3 pontos e 5 pontos de dano de corte</q>, que, em uma paráfrase mais
                 extensa, equivale a <q>1 ataque em que cada um de seus 3 pontos contém 5 pontos de dano de corte</q>, de modo que, nesse exemplo, o total de
                 pontos de dano do ataque seja 15.
               </p>
               <p class="text-block">
-                É possível que um ataque tenha mais de um tipo de dano, como em <q>1 ataque de 4 pontos e 4 pontos de dano de concussão mais 2 pontos de dano de
+                É possível que um ataque tenha mais de 1 tipo de dano, como em <q>1 ataque de 4 pontos e 4 pontos de dano de concussão mais 2 pontos de dano de
                 perfuração</q>. Nesses ataques, o primeiro tipo de dano expresso, que por padrão é o com mais pontos, é chamado de <b>principal</b>, e os outros
                 são chamados de <b>colaterais</b>.
               </p>
               <hr>
               <p class="text-block">
-                Na delonga de uma parada de combate, o total de pontos de dano a serem infligidos ao defensor – já definido – pode ser ajustado por jogadores
-                que gastem 1 ponto de destino incontestável. Caso o jogador do atacante gaste esse ponto, o dano total é dobrado; caso o jogador do defensor o
-                gaste, o dano total é reduzido pela metade. Os jogadores resolvem a delonga ao mesmo tempo, e não têm conhecimento da decisão do outro jogador
-                até o seu fim. Caso ambos os jogadores gastem pontos de destino lá, o dano total primeiro é dobrado, e então é reduzido pela metade.
+                Na delonga de uma parada de combate, o total de pontos de dano a serem infligidos ao defensor é mostrado, e pode ser ajustado por jogadores que
+                gastem 1 ponto de destino incontestável.
               </p>
               <p class="text-block">
-                Após a delonga de uma parada de combate, seu dano final é considerado um <b>crítico</b> caso ele tenha sido dobrado em relação a seu valor
-                inicial, e uma <b>escoriação</b> caso ele tenha sido reduzido pela metade em relação a seu valor inicial.
+                Caso o jogador do atacante gaste lá 1 ponto de destino, o dano total é dobrado; caso o jogador do defensor o gaste, o dano total é reduzido pela
+                metade. Caso ambos o gastem, o dano total primeiro é dobrado e, então, é reduzido pela metade, retornando, pois, a seu valor original.
+              </p>
+              <p class="text-block">
+                Excepcionalmente durante delongas, o controle do fluxo é passado para ambos os jogadores. Desse modo, eles as resolvem ao mesmo tempo, e sem
+                conhecimento sobre a decisão do outro jogador até o seu fim.
+              </p>
+              <p class="text-block">
+                Após uma delonga, o dano total de sua parada de combate é considerado um <b>crítico</b> caso ele tenha sido dobrado em relação a seu valor
+                original, e uma <b>escoriação</b> caso ele tenha sido reduzido pela metade em relação a seu valor original.
               </p>
             </div>
           </section>
@@ -1985,21 +1997,27 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Existentes em alguns entes e trajes, <b>resistências</b> são estatísticas que reduzem danos infligidos a um ente. Para cada tipo de dano há um
-                tipo de resistência de mesmo nome, que interage apenas com o tipo de dano homônimo. Quando um ente tem a resistência que interage com um dano a
-                lhe ser infligido, por ponto de ataque infligido a primeira subtrai seus pontos desses pontos de dano. Caso os pontos de resistência sejam
-                maiores que os pontos do dano atinente de um ponto de ataque, estes são reduzidos para 0.
+                Existentes em alguns entes e trajes, <b>resistências</b> são estatísticas que reduzem danos infligidos.
+              </p>
+              <p class="text-block">
+                Para cada tipo de dano há um tipo de resistência de mesmo nome, que interage apenas com o tipo de dano homônimo. Quando um ente tem a
+                resistência que interage com um dano a lhe ser infligido, por ponto de ataque infligido a primeira subtrai seus pontos desses pontos de dano. Em
+                adição, caso os pontos de resistência sejam maiores que os pontos do dano atinente de um ponto de ataque, estes são reduzidos para 0.
               </p>
               <p class="text-block">
                 Como exemplo, um ente que sofre 1 ataque de 5 pontos e 4 pontos de dano de mana: sem nenhuma resistência contra mana, sofre 20 pontos de dano;
-                com uma resistência contra mana de 3, sofre apenas 5 pontos de dano; com uma resistência contra mana igual ou maior que 4, não sofre nenhum
+                com 3 pontos de resistência contra mana, sofre apenas 5 pontos de dano; com uma resistência contra mana igual ou maior que 4, não sofre nenhum
                 ponto de dano.
               </p>
+              <hr>
               <p class="text-block">
-                Tal como no caso de ataques e de defesas, chama-se de <b>natural</b> toda resistência que provenha diretamente de um ente. Em adição a essa
-                fonte de resistência, as resistências de um ente também podem provir de trajes em uso e de efeitos aplicados a ele. Independentemente da origem,
-                os pontos de um mesmo tipo de resistência que afetem uma mesma carta são por padrão somados, pelo que um ente que, como exemplo, tenha 3 pontos
-                de resistência natural contra mana e 2 pontos de resistência contra mana provindos de um traje tem ao todo 5 pontos de resistência contra mana.
+                Tal como no caso de ataques e defesas, chama-se de natural toda resistência que provenha diretamente de um ente. Em adição a ela, as fontes de
+                resistência de um ente também podem provir de efeitos que o afetem e de seus trajes em uso.
+              </p>
+              <p class="text-block">
+                Independentemente da origem, os pontos de um mesmo tipo de resistência que afetem um mesmo alvo são por padrão somados. Como exemplo, um ente
+                que tenha 3 pontos de resistência natural contra mana e 2 pontos de resistência contra mana provindos de um traje tem ao todo 5 pontos de
+                resistência contra mana.
               </p>
             </div>
           </section>
@@ -2011,14 +2029,16 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Presente em alguns ataques, a <b>penetração</b> é uma estatística que reduz a eficácia de resistências. Quando um ataque é desferido com sucesso,
-                antes que os pontos de seu dano principal interajam com a resistência homônima do defensor o valor da penetração desse ataque é subtraído dos
-                pontos dessa resistência. O resultado dessa operação, convertido para 0 caso seja menor que esse valor, é, pois, o valor que é então subtraído
-                dos pontos do dano principal desse ataque.
+                Existente em alguns ataques, a <b>penetração</b> é uma estatística que reduz pontos de resistência.
               </p>
               <p class="text-block">
-                Como exemplo, um ataque de 3 pontos efetivos e 7 pontos de dano de corte cuja penetração seja 2 reduz para 4 uma resistência contra corte de 6
-                do ente que o sofre, de modo que os pontos de dano infligidos a esse ente sejam 9, ao invés de 3.
+                Quando um ataque é desferido com sucesso, antes que os pontos de seu dano principal interajam com a resistência homônima do defensor o valor da
+                penetração desse ataque é subtraído dos pontos dessa resistência. O resultado dessa operação – convertido para 0 caso seja menor que esse valor
+                – é, pois, o valor que é então subtraído dos pontos do dano principal desse ataque.
+              </p>
+              <p class="text-block">
+                Como exemplo, um ataque de 3 pontos efetivos e 7 pontos de dano de corte cuja penetração seja 2 reduz a resistência contra corte de seu alvo de
+                6 para 4, de modo que os pontos de dano infligidos a ele sejam 9, ao invés de 3.
               </p>
             </div>
           </section>
@@ -2031,20 +2051,54 @@
             <div class="content-body">
               <p class="text-block">
                 A <b>cobertura</b> de um traje limita a quantos pontos efetivos de um ataque suas resistências são aplicáveis. Seu valor varia de 0 a 10, e
-                equivale, pois, à quantidade de pontos de ataque efetivos cujos pontos de dano serão reduzidos pelos pontos da resistência homônima do traje.
+                equivale, pois, à quantidade de pontos de ataque efetivos cujos pontos de dano são reduzidos pelos pontos da resistência homônima do traje.
               </p>
               <p class="text-block">
-                Trajes cujo valor da cobertura seja 0 são considerados sem cobertura e não têm estatísticas de resistências, pelo que são usados apenas por seus
-                efeitos. Em adição, resistências naturais também não têm cobertura; em seu caso, seus pontos afetam todos os pontos efetivos de um ataque.
+                Trajes cuja cobertura seja 0 são considerados sem cobertura e não têm estatísticas de resistências, pelo que são usados apenas por seus efeitos.
+                Em adição, resistências naturais também não têm cobertura; em seu caso, seus pontos afetam todos os pontos efetivos de um ataque.
+              </p>
+              <hr>
+              <p class="text-block">
+                Como exemplo da mecânica de coberturas:
               </p>
               <p class="text-block">
-                Como exemplo, 1 ataque de 5 pontos efetivos e 10 pontos de dano de concussão que é desferido contra um ente sem resistências naturais e com um
-                traje cuja resistência contra concussão seja 6 e a cobertura seja 4 inflige a esse ente 26 pontos de dano, em que os pontos de dano dos
-                primeiros 4 pontos de ataque são reduzidos pela resistência contra concussão do traje – de modo que se tornam 4 – e os pontos de dano do último
-                ponto de ataque, já acima da cobertura desse traje, são infligidos por completo. Nessa mesma situação, se o ente defensor tivesse também 3
-                pontos de resistência natural contra concussão, os pontos de dano infligidos a ele seriam 11, em que, nos 4 primeiros pontos de ataque, os
-                pontos da resistência natural se somariam aos pontos da resistência do traje para reduzir para 1 o dano de cada ponto de ataque, e, no último
-                ponto de ataque, a resistência natural reduziria o dano para 7.
+                1 ataque de 5 pontos efetivos e 10 pontos de dano de concussão que é desferido contra um ente sem resistências naturais e com um traje cuja
+                resistência contra concussão seja 6 e a cobertura seja 4 inflige a esse ente 26 pontos de dano, em que os pontos de dano dos primeiros 4 pontos
+                de ataque são reduzidos pela resistência contra concussão do traje – de modo que se tornam 4 – e os pontos de dano do último ponto de ataque, já
+                acima da cobertura desse traje, são infligidos por completo.
+              </p>
+              <p class="text-block">
+               Na situação acima, se o ente defensor tivesse também 3 pontos de resistência natural contra concussão, os pontos de dano infligidos a ele seriam
+               11, em que, nos 4 primeiros pontos de ataque, os pontos da resistência natural se somariam aos pontos da resistência do traje para reduzir para 1
+               o dano de cada ponto de ataque, e, no último ponto de ataque, a resistência natural reduziria o dano para 7.
+              </p>
+            </div>
+          </section>
+          <section id="conductivity">
+            <header class="content-header">
+              <h5 class="title">
+                Condutividade
+              </h5>
+            </header>
+            <div class="content-body">
+              <p class="text-block">
+                Existente em entes físicos e trajes, a <b>condutividade</b> é uma estatística que interage com alguns efeitos que envolvam eletricidade. Seu
+                valor varia de 0 a 3, em que quanto maior for, mais propensa sua carta é de ser afetada por efeitos que interajam com ela.
+              </p>
+              <p class="text-block">
+                Cartas cuja condutividade seja 0 são consideradas sem condutividade.
+              </p>
+              <hr>
+              <p class="text-block">
+                Qualificada como natural, a condutividade oriunda de entes físicos é: para enxames e salamandras, 0; para golens, 3; para as demais raças, 1.
+              </p>
+              <p class="text-block">
+                Em adição à natural, entes também têm uma condutividade efetiva, que é a considerada em interações com efeitos. Para fichas, ela é sempre igual
+                à natural. Já para humanoides, ela é igual ao maior valor entre o de sua condutividade natural e o da condutividade de seus trajes em uso. Como
+                exemplo, a condutividade efetiva de um humanoide com trajes em uso cujas condutividades sejam 1 e 2 é de 2.
+              </p>
+              <p class="text-block">
+                Excepcionalmente, se a cobertura de um traje for 10, a condutividade efetiva de seu dono é sempre igual à condutividade desse traje.
               </p>
             </div>
           </section>
@@ -2056,8 +2110,8 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                O <b>alcance</b> é uma estatística que: em engajamentos próximos, possibilita ataques reativos; em outros casos, determina a distância máxima
-                até a que seu ataque ou efeito pode mirar.
+                Existente em ataques e magias, o <b>alcance</b> é uma estatística que: em engajamentos próximos, possibilita ataques reativos; em outros casos,
+                determina a distância máxima até a que seu ataque ou efeito pode mirar.
               </p>
               <p class="text-block">
                 Todo alcance é formado por um <b>escopo</b> – expresso por uma letra – seguido de uma <b>extensão</b> – expressa por um dígito. Essencialmente,
@@ -2070,31 +2124,41 @@
               </p>
               <hr>
               <p class="text-block">
-                O escopo próximo varia de M0 a M8, e é usado apenas para ataques próximos, como os comumente desferidos por ataques naturais e armas próximas,
-                como clavas e espadas. Um ataque de escopo <q>M</q> apenas pode ser desferido contra um ente que esteja na mesma casa do atacante; por
-                consequência, essa casa precisa ser uma zona de engajamento. Em adição, esse alcance possibilita ataques reativos, destas formas:
+                O escopo próximo varia de M0 a M8, e é usado apenas para ataques próximos, como os comumente desferidos por ataques naturais e por armas cuja
+                atuação seja <q>clava</q>, <q>espada</q>, <q>machado</q>, <q>lança</q> ou <q>escudo</q>.
+              </p>
+              <p class="text-block">
+                Um ataque de escopo <q>M</q> apenas pode ser desferido contra um ente que esteja na mesma casa do atacante. Por consequência, essa casa precisa
+                ser uma zona de engajamento.
+              </p>
+              <p class="text-block">
+                Em adição, esse escopo possibilita ataques reativos, destas formas:
               </p>
               <ul id="melee-range-first-attack-cases-list">
                 <li class="text-block">
-                  Quando um ataque de escopo <q>M</q> esteja para ser desferido, se seu defensor tiver disponível um ataque de escopo <q>M</q> cuja extensão
-                  seja maior, ele pode cometer um ataque reativo contra seu atacante antes que este lance sua parada de combate. Esse ataque reativo deve ter
-                  o escopo <q>M</q>, e uma extensão maior que a que o provocou; ao seu fim, o ataque do atacante original procede caso ele ainda o possa
-                  desferir.
+                  Quando um ataque de escopo <q>M</q> está para ser desferido, se seu defensor puder cometer um ataque de mesmo escopo mas extensão maior, ele
+                  pode o desferir enquanto um ataque reativo contra seu atacante, antes que este lance sua parada de combate. Ao fim desse ataque reativo, o
+                  ataque original procede caso seu atacante ainda o possa desferir.
                 </li>
                 <li class="text-block">
-                  Quando um ataque de escopo <q>R</q> esteja para ser desferido ou uma magia esteja para ser canalizada, se o oponente tiver na mesma casa
-                  desse acionante 1 ou mais entes com um ataque de escopo <q>M</q> disponível, ele pode escolher um desses entes para desferir um ataque reativo
-                  contra o acionante. Esse ataque reativo deve ter um alcance de escopo <q>M</q>, e, ao seu fim, o acionante prossegue com seu ataque ou
-                  canalização, caso ele ainda possa.
+                  Quando um ataque de escopo <q>R</q> está para ser desferido ou uma magia está para ser canalizada, se o oponente tiver na mesma casa desse
+                  acionante 1 ou mais entes que possam cometer um ataque de escopo <q>M</q>, ele pode escolher um desses entes para o desferir enquanto um
+                  ataque reativo contra o acionante. Ao fim desse ataque reativo, o acionante prossegue com sua ação, caso ainda o possa.
                 </li>
               </ul>
               <hr>
               <p class="text-block">
-                O escopo distante varia de R0 a R5, e é usado para algumas magias e para os ataques <q>disparar</q> – presente em fundas, arcos e bestas – e
-                <q>arremessar</q> – presente em algumas lanças. Um ataque ou efeito de escopo <q>R</q> pode mirar apenas o que estiver a <var>n</var> casas –
-                incluindo zonas de engajamento – de seu acionante, em que <var>n</var> é igual à extensão do alcance. A distância entre o acionante e uma casa é
-                calculada sempre horizontal ou verticalmente, pelo que casas em uma linha não reta até ele são computadas enquanto uma combinação da distância
-                horizontal e vertical até elas.
+                O escopo distante varia de R0 a R5, e é usado por algumas magias e pelos ataques <q><a href="#maneuver-shoot">disparar</a></q> – presente em
+                armas de atuação <q>funda</q>, <q>arco</q> ou <q>besta</q> –, <q><a href="#maneuver-throw">arremessar</a></q> – presente em algumas armas de
+                atuação <q>lança</q> – e <q><a href="#maneuver-mana-bolt">raio de mana</a></q>.
+              </p>
+              <p class="text-block">
+                Uma magia ou ataque de escopo <q>R</q> pode mirar apenas o que estiver a <var>n</var> casas – incluindo zonas de engajamento – de seu acionante,
+                em que <var>n</var> é igual à extensão de seu alcance.
+              </p>
+              <p class="text-block">
+                A distância entre o acionante e uma casa é calculada sempre horizontal ou verticalmente, pelo que casas em uma linha não reta até ele são
+                computadas enquanto uma combinação da distância horizontal e vertical até elas.
               </p>
               <p class="text-block">
                 Com isso, o alcance: R0 abarca apenas o que estiver na mesma casa que o acionante, tal como os alcances de escopo próximo; R1 abarca o que
@@ -2131,55 +2195,66 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                As estatísticas de canalização representam a capacidade de um ente canalizar magias. Seus valores variam de 1 a 5, e para cada senda há uma
-                estatística de canalização de mesmo nome, que é a usada para a canalização de magias da senda homônima.
+                As estatísticas de canalização representam a capacidade de um ente canalizar magias. A maior parte dos entes não tem nenhuma dessas
+                estatísticas, e, entre os que têm, seus valores variam de 1 a 5.
               </p>
               <p class="text-block">
-                Magias apenas podem ser ativadas por entes que tenham algum nível na estatística de canalização de sua senda. Em adição, quase todas as magias
-                requerem um <b>custo de mana</b> para serem canalizadas. O nível de uma estatística de canalização, pois, define o mana base que seu ente possui
-                para a canalização de magias da senda atinente, em que o mana concedido por uma estatística é igual a 4 vezes seu nível.
-              </p>
-              <p class="text-block">
-                Em muitos casos, o custo de mana de uma magia não é fixo, mas, sim, uma extensão entre um custo mínimo e um custo máximo, de modo que seja
-                possível escolher quantos pontos de mana serão gastos para a canalização da magia. Os benefícios de se gastar um mana superior ao custo mínimo
-                variam de acordo com a magia, mas, em geral, quanto maior a quantidade de mana gasto em uma canalização, melhor ela é.
-              </p>
-              <p class="text-block">
-                Para que a canalização de uma magia se inicie, seu jogador escolhe seu alvo – quando aplicável – e então atribui a ela o mana a ser usado. Com
-                isso, uma magia apenas pode ser canalizada caso seu custo de mana mínimo seja igual ou menor que o mana de sua senda ainda disponível a seu
-                canalizador. Contudo, esse mana apenas é gasto quando a canalização da magia for concluída, pelo que, caso ela seja interrompida, o mana lhe
-                atribuído é preservado por seu canalizador.
+                Para cada senda há uma estatística de canalização de mesmo nome, que é a usada para magias da senda homônima. Com isso, uma magia apenas pode
+                ser ativada por entes que tenham algum nível na estatística de canalização de sua senda.
               </p>
               <hr>
               <p class="text-block">
-                O mana total de um canalizador <em>não é</em> igual à soma dos manas concedidos por suas estatísticas de canalização, mas sim igual ao mana de
+                O nível de uma estatística de canalização define o mana base de seu ente para a senda lhe atinente, em que o mana concedido por uma estatística
+                é igual a 4 vezes seu nível. Como exemplo, um ente que tenha 2 níveis em Enoth tem, para magias dessa senda, inicialmente 8 pontos de mana
+                disponíveis.
+              </p>
+              <p class="text-block">
+                Quase todas as magias têm um <b>custo de mana</b> para canalização. Quando uma magia é <em>usada</em>, seu custo de mana é subtraído do mana
+                ainda disponível de seu canalizador para sua senda. Com isso, uma magia apenas pode ser canalizada caso seu custo de mana não seja maior que
+                esse mana disponível.
+              </p>
+              <p class="text-block">
+                Em muitos casos, o custo de mana de uma magia não é fixo, mas, sim, uma extensão entre um custo mínimo e um custo máximo, de modo que seja
+                possível escolher quantos pontos de mana serão gastos para a canalização de sua magia. Os benefícios de se gastar um mana superior ao custo
+                mínimo variam de acordo com os dados e efeitos de cada magia, e, neste manual, podem, de modo geral, ser entendidos, sobretudo, nas seções
+                <a href="#magics-potency">Potência de magias</a> e <a href="#magics-duration">Duração de magias</a>.
+              </p>
+              <p class="text-block">
+                O mana a ser gasto para a canalização de uma magia é atribuído ao início da ação <q>canalizar</q>. Porém, caso essa ação seja interrompida, esse
+                mana é preservado por seu canalizador.
+              </p>
+              <hr>
+              <p class="text-block">
+                O mana total de um canalizador <em>não é</em> igual à soma dos manas concedidos por suas estatísticas de canalização, mas, sim, igual ao mana de
                 sua estatística de canalização com o maior valor. Isso implica que o mana gasto para a canalização de uma magia de certa senda afeta o mana
-                disponível para a canalização de magias de todas as outras sendas das que esse canalizador tem níveis. No parágrafo abaixo, essa dinâmica é
-                exemplificada:
+                disponível para a canalização de magias de todas as outras sendas das que esse canalizador tem níveis.
               </p>
               <p class="text-block">
-                O mana total de um canalizador que tenha 3 níveis em Powth e 2 níveis em Metoth é igual a 12, ao passo que seu mana inicialmente disponível para
-                essas sendas é de, respectivamente, 12 e 8. Caso ele gaste 3 pontos de mana para canalizar uma magia de Powth, seu mana total passará a ser 9,
-                seu mana para Powth também passará a ser 9, e seu mana para Metoth continuará a ser 8. Caso ele, então, gaste 5 pontos de mana para canalizar
-                uma magia de Metoth, seu mana total passará a ser 4, assim como seu mana para Powth e para Metoth. Caso, por fim, ele use 4 pontos de mana para
-                canalizar uma magia de qualquer uma dessas sendas, seu mana total passará a ser 0, pelo que ele não poderá mais canalizar nenhuma magia com
-                custo de mana.
+                No parágrafo abaixo, a dinâmica acima é exemplificada:
               </p>
               <p class="text-block">
-                O mana atual de um canalizador para uma senda nunca pode ser maior que o mana base dessa senda.
+                O mana total de um canalizador que tenha 3 níveis em Voth e 2 níveis em Faoth é igual a 12, ao passo que seu mana inicialmente disponível para
+                essas sendas é, respectivamente, 12 e 8. Caso ele gaste 3 pontos de mana para canalizar uma magia de Voth, seu mana total e de Voth passam a
+                ser 9, e seu mana de Faoth continua a ser 8. Caso ele, então, gaste 5 pontos de mana para canalizar uma magia de Faoth, seu mana total e de Voth
+                passam a ser 4, e o de Faoth, 3. Caso, por fim, ele gaste 4 pontos de mana para canalizar uma magia de Voth, seu mana em todos os casos passa a
+                ser 0, pelo que ele não pode mais canalizar magias com custo de mana.
               </p>
               <hr>
               <p class="text-block">
                 De modo complementar aos custos de mana mínimo e máximo, chama-se de <b>custo de uso</b> o mana que é efetivamente gasto com uma magia durante
-                um uso seu. O custo de uso de toda magia é limitado por um <b>custo máximo de uso</b>, que, quando não indicado o contrário, é igual a 20.
+                um uso seu.
+              </p>
+              <p class="text-block">
+                O custo de uso de toda magia é limitado por um <b>custo máximo de uso</b>, que, quando não explicitado o contrário, por padrão é igual a 20.
+              </p>
+              <p class="text-block">
                 Durante um uso de uma magia, não é possível gastar mais mana com ela do que o valor de seu custo máximo de uso, pelo que magias cujo custo de
                 mana mínimo atual seja maior que seu custo máximo de uso não são canalizáveis.
               </p>
               <hr>
               <p class="text-block">
-                Por fim, de modo a controlarem melhor o mana, metothes – isso é, canalizadores de Metoth – têm acesso às ações
-                <q><a href="#action-expel">expelir</a></q> e <q><a href="#action-absorb">absorver</a></q>, que, respectivamente, transferem parte de seu mana de
-                Metoth para a casa em que estão e transferem até todo o mana da casa em que estão para seu mana de Metoth, enquanto o restaurando.
+                Por fim, metothes – isso é, canalizadores de Metoth – têm acesso a 2 ações relacionadas à manipulação de mana:
+                <q><a href="#action-expel">expelir</a></q> e <q><a href="#action-absorb">absorver</a></q>.
               </p>
             </div>
           </section>
@@ -2191,14 +2266,16 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                A <b>potência</b> de uma magia representa sua energia mágica, que viabiliza sua manifestação. A potência de toda magia em desuso é sempre 0, e,
-                ao ser usada, durante esse tempo de uso a potência base de uma magia passa a, por padrão, ser igual ao mana gasto em sua canalização. Desse
-                modo, a princípio a potência de uma magia é igual a seu custo de uso, embora esses valores possam divergir por força de efeitos ou do tempo de
-                uso de uma magia.
+                A <b>potência</b> de uma magia representa sua energia mágica, que viabiliza seu uso.
+              </p>
+              <p class="text-block">
+                A potência de toda magia em desuso é sempre 0, e, quando uma é usada, durante seu tempo de uso por padrão sua potência passa a ser igual ao mana
+                gasto em sua canalização. Com isso, a princípio a potência de uma magia em uso é igual a seu custo de uso, embora esses valores possam divergir
+                por força de efeitos ou do tempo de uso de uma magia, descrito na seção <a href="#magics-duration">Duração de magias</a>.
               </p>
               <p class="text-block">
                 Em geral, a potência interage com mecânicas que, sobretudo, buscam suprimir os efeitos de sua magia, ou interromper seu uso. Nesses casos,
-                quanto maior a potência de uma magia, mais difícil é a suprimir e a interromper.
+                quanto maior a potência de uma magia, mais difícil é para a suprimir e a interromper.
               </p>
             </div>
           </section>
@@ -2210,14 +2287,10 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Em alguns casos, o efeito de uma magia não pode estar habilitado ao mesmo tempo que o efeito de outra. Nessas situações, diz-se que entre elas
-                há uma <b>disputa mágica</b>, em que 1 das magias da disputa – qualificada como <b>dominante</b> – vence-a e, com isso, habilita seu efeito, ao
-                passo que as outras magias da disputa – qualificadas como <b>suprimidas</b> – perdem-na e, com isso, têm seus efeitos desabilitados, embora
-                continuem em uso.
-              </p>
-              <p class="text-block">
-                Por padrão, disputas mágicas ocorrem entre magias de mesmo título que tenham um alvo direto igual. Em adição, algumas magias – indicadas por seu
-                efeito – também disputam com magias distintas ou com magias de mesmo título mas sem alvos diretos.
+                Em alguns casos, o efeito de uma magia não pode estar habilitado ao mesmo tempo que o efeito de outra(s). Nessas situações, diz-se que entre
+                essas magias há uma <b>disputa mágica</b>, em que 1 das magias da disputa – qualificada como <b>dominante</b> – vence-a e, com isso, habilita
+                seu efeito, ao passo que as outras magias da disputa – qualificadas como <b>suprimidas</b> – perdem-na e, com isso, têm seus efeitos
+                desabilitados, embora continuem em uso.
               </p>
               <p class="text-block">
                 A magia que vence uma disputa mágica é aquela com a maior potência atual. Se as potências de magias disputantes forem iguais, a magia que tiver
@@ -2225,6 +2298,21 @@
               </p>
               <p class="text-block">
                 Tão logo a potência de uma das magias de uma disputa mágica seja alterada, uma nova disputa é automaticamente resolvida.
+              </p>
+              <hr>
+              <p class="text-block">
+                Por padrão, disputas mágicas ocorrem entre:
+              </p>
+              <ul id="magic-clashes-default-occurrence-list">
+                <li class="text-block">
+                  Magias de mesmo título que tenham um alvo direto igual.
+                </li>
+                <li class="text-block">
+                  Magias de mesmo título que sejam de um mesmo jogador e que não tenham um alvo direto.
+                </li>
+              </ul>
+              <p class="text-block">
+                Em adição, algumas magias também disputam em outras situações, descritas em seu efeito.
               </p>
             </div>
           </section>
@@ -2640,10 +2728,10 @@
               </section>
             </div>
           </section>
-          <section id="physical-beings-size">
+          <section id="size">
             <header class="content-header">
               <h5 class="title">
-                Tamanho de entes físicos
+                Tamanho
               </h5>
             </header>
             <div class="content-body">
@@ -2720,29 +2808,6 @@
               </p>
               <p class="text-block">
                 Por fim, o peso afeta a vinculatividade de trajes, em que um humanoide apenas pode ser o vinculante de trajes de pesos diferentes.
-              </p>
-            </div>
-          </section>
-          <section id="conductivity">
-            <header class="content-header">
-              <h5 class="title">
-                Condutividade
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                A <b>condutividade</b> é uma estatística que afeta alguns efeitos que envolvam eletricidade, de modo que, quanto maior a condutividade de um
-                ente, mais propenso ele é de ser afetado por esses efeitos.
-              </p>
-              <p class="text-block">
-                À exceção de enxames e salamandras – que não têm condutividade –, todos os entes físicos têm uma condutividade natural, cujo valor base é 3 para
-                golens e 1 para as demais raças. Contudo, no caso de humanoides, sua condutividade efetiva é igual ao maior valor entre o de sua condutividade
-                natural e o da condutividade de seus trajes em uso. Como exemplo, a condutividade efetiva de um humanoide que tenha ativado uma brigantina, cuja
-                condutividade é 2, é por padrão também 2.
-              </p>
-              <p class="text-block">
-                Excepcionalmente, se a cobertura de um traje for 10, a condutividade de seu dono é igual à condutividade desse traje, mesmo que ela seja
-                inferior a outras fontes de condutividade do dono.
               </p>
             </div>
           </section>
@@ -3107,9 +3172,9 @@
               </p>
               <ul id="break-period-extra-process-list">
                 <li class="text-block">
-                  Antes de os efeitos do bloco dos entes serem resolvidos, os atributos de entes são ajustados, de modo que a iniciativa, o vigor, a vontade e
-                  o poder de todos sejam redefinidos para o valor base, e a agilidade de todos seja redefinida para o maior valor entre 1 e seu valor base menos
-                  a <a href="#weight-and-weight-score">contagem de peso</a> atual de seu ente.
+                  Antes de os efeitos do bloco dos entes serem resolvidos, os atributos de todos os entes que não a vida e a energia são redefinidos para seu
+                  valor base – no caso da agilidade, sofrendo, então, o ajuste da <a href="#weight-and-weight-score">contagem de peso</a> de seu ente –, assim
+                  como os pontos de suas fontes de manobras e a recuperação de todas as manobras.
                 </li>
                 <li class="text-block">
                   Depois de os efeitos do bloco das magias serem resolvidos, <a href="#adjustment-placements">posicionamentos de ajuste</a> são feitos.
@@ -4513,9 +4578,6 @@
                 <dd><a href="#maneuver-cover">cobrir</a>.</dd>
               </div>
             </dl>
-            <p class="text-block">
-              Este ataque tem uma penalidade igual à extensão de seu alcance efetivo.
-            </p>
           </dd>
         </div>
         <div id="maneuver-throw" class="maneuver-container">
@@ -4649,10 +4711,10 @@
               </div>
             </dl>
             <p class="text-block">
-              Este ataque é um disparo mágico com custo de mana. Seus pontos são iguais aos pontos de mana gastos, e têm 5 pontos de dano de mana.
+              O alcance deste ataque é sempre R1.
             </p>
             <p class="text-block">
-              Em adição, este ataque tem uma penalidade igual à extensão de seu alcance efetivo.
+              Este ataque é um disparo mágico com custo de mana. Seus pontos são iguais aos pontos de mana gastos, e têm 5 pontos de dano de mana.
             </p>
           </dd>
         </div>
@@ -4808,7 +4870,7 @@
   <section id="damage-types-appendix">
     <header class="content-header">
       <h3 class="title">
-        Apêndice de Tipos de Danos
+        Apêndice de Tipos de Dano
       </h3>
     </header>
     <div class="content-body">

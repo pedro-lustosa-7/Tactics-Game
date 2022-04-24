@@ -87,7 +87,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Durante o uso desta magia, todos os entes físicos no campo que não estejam levitados se tornam indefesos.\n\n' +
-      'Esta magia disputa com qualquer magia igual.';
+      'Esta magia disputa com qualquer magia de mesmo título.';
   }
 
   // Ordem inicial das variações desta carta na grade

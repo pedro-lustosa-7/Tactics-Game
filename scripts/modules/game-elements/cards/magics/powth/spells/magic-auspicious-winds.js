@@ -87,7 +87,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Durante o uso desta magia: o alcance dos ataques "disparar" de tuas tropas aumenta em 1, até R5; as tropas do oponente não podem atacar com "disparar" e "arremessar".\n\n' +
-      'Esta magia disputa com qualquer magia igual, e afasta cartas "Miasma" em uso do oponente assim que a potência atual destas for igual ou menor que o custo de uso desta magia.';
+      'Esta magia disputa com qualquer magia de mesmo título, e afasta cartas "Miasma" em uso do oponente assim que a potência atual destas for igual ou menor que o custo de uso desta magia.';
   }
 
   // Ordem inicial das variações desta carta na grade

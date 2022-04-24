@@ -88,7 +88,7 @@ defineProperties: {
     effects.description =
       'Ao ser usada, 1 ataque de 6 pontos e 1 ponto de dano de fogo é por 5 segmentos disparado contra todos os entes físicos no campo.\n\n' +
       'Cada sustentação estende o efeito desta magia por 1 segmento.\n\n' +
-      'Esta magia disputa com qualquer magia igual.';
+      'Esta magia disputa com qualquer magia de mesmo título.';
   }
 
   // Ordem inicial das variações desta carta na grade
