@@ -51,8 +51,11 @@ export const channeling = function () {
         // Não executa função caso mana já esteja em seu limite
         if( formerValue >= defaultLimit ) return formerValue;
 
+        // Não executa função caso valor da mudança seja 0
+        if( !amount ) return formerValue;
+
         // Sinaliza início da mudança de mana
-        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'restore', path: path, newValue: amount } );
+        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'restore', path: path, amount: amount } );
 
         // Restaura valor do mana da senda
         this.current[ path ] = Math.min( formerValue + amount, defaultLimit );
@@ -83,8 +86,11 @@ export const channeling = function () {
         // Não executa função caso mana já esteja em seu limite
         if( formerValue <= defaultLimit ) return formerValue;
 
+        // Não executa função caso valor da mudança seja 0
+        if( !amount ) return formerValue;
+
         // Sinaliza início da mudança de mana
-        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'reduce', path: path, newValue: amount } );
+        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'reduce', path: path, amount: amount } );
 
         // Reduz valor do mana da senda
         this.current[ path ] = Math.max( formerValue - amount, defaultLimit );

@@ -325,14 +325,14 @@ defineProperties: {
       // Não executa função caso equipamento alvo não tenha pontuação de peso
       if( !weightModifier ) return;
 
-      // Caso evento seja um de entrada de equipamento, desconta da agilidade atual peso do novo equipamento, até o valor mínimo de 1
-      if( eventType == 'equipment-in' ) return humanoidAttributes.decrease( weightModifier, 'agility' );
+      // Caso evento seja um de entrada de equipamento, desconta da agilidade atual peso do novo equipamento, até o valor mínimo de 0
+      if( eventType == 'equipment-in' ) return humanoidAttributes.reduce( weightModifier, 'agility' );
 
       // Não continua função caso contagem de peso atual leve agilidade base para seu valor mínimo
-      if( baseAgility - this.current <= 1 ) return;
+      if( baseAgility - this.current <= 0 ) return;
 
       // Caso evento seja um de saída de equipamento, aumenta agilidade atual por até toda pontuação de peso retirada, até o valor máximo de 10
-      return humanoidAttributes.increase( Math.min( baseAgility - this.current - 1, weightModifier ), 'agility' );
+      return humanoidAttributes.increase( Math.min( baseAgility - this.current, weightModifier ), 'agility' );
     }
 
     // Atribuição de propriedades de 'garments'

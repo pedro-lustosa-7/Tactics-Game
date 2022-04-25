@@ -30,8 +30,11 @@ export const attributes = function () {
       // Não executa função caso atributo já esteja em seu limite
       if( attribute != 'health' && formerValue >= defaultLimit ) return formerValue;
 
+      // Não executa função caso valor da mudança seja 0
+      if( !amount ) return formerValue;
+
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'increase', attribute: attribute, newValue: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'increase', attribute: attribute, amount: amount } );
 
       // Define novo valor do atributo
       this.current[ attribute ] = attribute != 'health' ?
@@ -59,8 +62,11 @@ export const attributes = function () {
       // Não executa função caso atributo já esteja em seu limite
       if( formerValue <= defaultLimit ) return formerValue;
 
+      // Não executa função caso valor da mudança seja 0
+      if( !amount ) return formerValue;
+
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'decrease', attribute: attribute, newValue: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'decrease', attribute: attribute, amount: amount } );
 
       // Define novo valor do atributo
       this.current[ attribute ] = attribute != 'health' ?
@@ -88,8 +94,11 @@ export const attributes = function () {
       // Não executa função caso atributo já esteja em seu limite
       if( formerValue >= defaultLimit ) return formerValue;
 
+      // Não executa função caso valor da mudança seja 0
+      if( !amount ) return formerValue;
+
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'restore', attribute: attribute, newValue: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'restore', attribute: attribute, amount: amount } );
 
       // Restaura valor do atributo
       this.current[ attribute ] = Math.min( formerValue + amount, defaultLimit );
@@ -116,8 +125,11 @@ export const attributes = function () {
       // Não executa função caso atributo já esteja em seu limite
       if( formerValue <= defaultLimit ) return formerValue;
 
+      // Não executa função caso valor da mudança seja 0
+      if( !amount ) return formerValue;
+
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'reduce', attribute: attribute, newValue: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'reduce', attribute: attribute, amount: amount } );
 
       // Reduz valor do atributo
       this.current[ attribute ] = Math.max( formerValue - amount, defaultLimit );

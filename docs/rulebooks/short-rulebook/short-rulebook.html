@@ -106,9 +106,6 @@
               </ol>
             </li>
             <li>
-              <a href="#conditions">Condições</a>
-            </li>
-            <li>
               <a href="#component-relationships">Relações entre componentes</a>
               <ol>
                 <li>
@@ -185,6 +182,9 @@
               </ol>
             </li>
             <li>
+              <a href="#conditions">Condições</a>
+            </li>
+            <li>
               <a href="#being-differences">Diferenças entre entes</a>
               <ol>
                 <li>
@@ -199,24 +199,16 @@
                 <li>
                   <a href="#token-base-stats">Estatísticas base de fichas</a>
                 </li>
-                <li>
-                  <a href="#size">Tamanho</a>
-                </li>
               </ol>
             </li>
             <li>
-              <a href="#misc-card-data">Outros dados de cartas</a>
-              <ol>
-                <li>
-                  <a href="#weight-and-weight-score">Peso e contagem de peso</a>
-                </li>
-                <li>
-                  <a href="#equipments-grade">Categoria de equipamentos</a>
-                </li>
-                <li>
-                  <a href="#availability">Disponibilidade</a>
-                </li>
-              </ol>
+              <a href="#size">Tamanho</a>
+            </li>
+            <li>
+              <a href="#weight-and-weight-score">Peso e contagem de peso</a>
+            </li>
+            <li>
+              <a href="#equipments-grade">Categoria de equipamentos</a>
             </li>
           </ol>
         </li>
@@ -228,6 +220,9 @@
             </li>
             <li>
               <a href="#cards-price">Preço de cartas</a>
+            </li>
+            <li>
+              <a href="#cards-availability">Disponibilidade de cartas</a>
             </li>
             <li>
               <a href="#extra-validations">Validações adicionais</a>
@@ -1226,51 +1221,6 @@
           </section>
         </div>
       </section>
-      <section id="conditions">
-        <header class="content-header">
-          <h4 class="title">
-            Condições
-          </h4>
-        </header>
-        <div class="content-body">
-          <p class="text-block">
-            Ao longo de um turno da batalha, entes podem ser afetados por várias <b>condições</b>. Uma condição é, essencialmente, um conjunto de modificações
-            das capacidades de combate de um ente.
-          </p>
-          <p class="text-block">
-            Neste manual, o <a href="conditions-appendix">Apêndice de Condições</a> descreve todas as condições do jogo.
-          </p>
-          <hr>
-          <p class="text-block">
-            As condições são discriminadas em binárias e gradativas.
-          </p>
-          <p class="text-block">
-            Uma condição <b>binária</b> não varia a intensidade de seus efeitos. Em contraste, uma condição <b>gradativa</b> aplica seus efeitos sob
-            intensidades distintas, representadas por <b>marcadores</b>. Desse modo, quanto mais marcadores de uma condição gradativa um ente tiver, maior o
-            grau sob que ela o afeta.
-          </p>
-          <hr>
-          <p class="text-block">
-            Toda condição de um ente é completamente removida tão logo ele seja inativado, assim como, quando existente, após o tempo especificado pela condição
-            ou pelo efeito que a aplica.
-          </p>
-          <p class="text-block">
-            Em adição:
-          </p>
-          <ul id="conditions-removal-list">
-            <li class="text-block">
-              Condições binárias e marcadores <b>intransitivos</b> de condições gradativas também são removidos ao fim do turno em que foram ganhos.
-            </li>
-            <li class="text-block">
-              Marcadores <b>transitivos</b> de condições gradativas também são removidos ao fim do mesmo segmento do mesmo período do turno da batalha seguinte
-              ao em que foram ganhos.
-            </li>
-          </ul>
-          <p class="text-block">
-            Quando não explicitado o contrário, todo marcador ganho de uma condição gradativa é intransitivo.
-          </p>
-        </div>
-      </section>
       <section id="component-relationships">
         <header class="content-header">
           <h4 class="title">
@@ -1738,8 +1688,8 @@
               </p>
               <p class="text-block">
                 A quantidade de pontos oriundos de um mesmo modificador não pode ultrapassar -5 ou 5, e o total de pontos de modificadores a complementarem uma
-                manobra deve estar entre -10 e 10. Assim, para casos que resultem em valores acima dessas delimitações, esses valores são convertidos para o
-                respectivo limite que lhes for mais próximo.
+                manobra deve estar entre -10 e 10. Assim, para casos que resultem em valores acima dessas delimitações, esses valores são convertidos para a
+                respectiva delimitação que lhes for mais próxima.
               </p>
               <hr>
               <p class="text-block">
@@ -2083,7 +2033,7 @@
             <div class="content-body">
               <p class="text-block">
                 Existente em entes físicos e trajes, a <b>condutividade</b> é uma estatística que interage com alguns efeitos que envolvam eletricidade. Seu
-                valor varia de 0 a 3, em que quanto maior for, mais propensa sua carta é de ser afetada por efeitos que interajam com ela.
+                valor varia de 0 a 3, e quanto maior for, mais propensa sua carta é de ser afetada por efeitos que interajam com ela.
               </p>
               <p class="text-block">
                 Cartas cuja condutividade seja 0 são consideradas sem condutividade.
@@ -2093,9 +2043,9 @@
                 Qualificada como natural, a condutividade oriunda de entes físicos é: para enxames e salamandras, 0; para golens, 3; para as demais raças, 1.
               </p>
               <p class="text-block">
-                Em adição à natural, entes também têm uma condutividade efetiva, que é a considerada em interações com efeitos. Para fichas, ela é sempre igual
-                à natural. Já para humanoides, ela é igual ao maior valor entre o de sua condutividade natural e o da condutividade de seus trajes em uso. Como
-                exemplo, a condutividade efetiva de um humanoide com trajes em uso cujas condutividades sejam 1 e 2 é de 2.
+                Em adição à natural, entes físicos também têm uma condutividade efetiva, que é a considerada em interações com efeitos. Para fichas, ela é
+                sempre igual à natural. Já para humanoides, ela é igual ao maior valor entre o de sua condutividade natural e o da condutividade de seus trajes
+                em uso. Como exemplo, a condutividade efetiva de um humanoide com trajes em uso cujas condutividades sejam 1 e 2 é 2.
               </p>
               <p class="text-block">
                 Excepcionalmente, se a cobertura de um traje for 10, a condutividade efetiva de seu dono é sempre igual à condutividade desse traje.
@@ -2287,17 +2237,8 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Em alguns casos, o efeito de uma magia não pode estar habilitado ao mesmo tempo que o efeito de outra(s). Nessas situações, diz-se que entre
-                essas magias há uma <b>disputa mágica</b>, em que 1 das magias da disputa – qualificada como <b>dominante</b> – vence-a e, com isso, habilita
-                seu efeito, ao passo que as outras magias da disputa – qualificadas como <b>suprimidas</b> – perdem-na e, com isso, têm seus efeitos
-                desabilitados, embora continuem em uso.
-              </p>
-              <p class="text-block">
-                A magia que vence uma disputa mágica é aquela com a maior potência atual. Se as potências de magias disputantes forem iguais, a magia que tiver
-                entrado em uso primeiro é a vencedora.
-              </p>
-              <p class="text-block">
-                Tão logo a potência de uma das magias de uma disputa mágica seja alterada, uma nova disputa é automaticamente resolvida.
+                Em alguns casos, magias entram em conflito entre si, de modo que seus efeitos não possam estar habilitados ao mesmo tempo. Nessas situações,
+                diz-se que entre as magias conflitantes há uma <b>disputa mágica</b>.
               </p>
               <hr>
               <p class="text-block">
@@ -2313,6 +2254,20 @@
               </ul>
               <p class="text-block">
                 Em adição, algumas magias também disputam em outras situações, descritas em seu efeito.
+              </p>
+              <hr>
+              <p class="text-block">
+                Disputas mágicas são resolvidas tão logo ocorrem. Nessa resolução, 1 das magias – qualificada como <b>dominante</b> – vence a disputa e, com
+                isso, seu efeito [é/continua] habilitado. Por outro lado, as outras magias da disputa – qualificadas como <b>suprimidas</b> – perdem-na e, com
+                isso, elas ainda continuam em uso, mas seus efeitos são desabilitados.
+              </p>
+              <p class="text-block">
+                A magia que vence uma disputa mágica é aquela com a maior potência atual. Se as potências de magias disputantes forem iguais, a magia que tiver
+                entrado em uso primeiro é a vencedora.
+              </p>
+              <p class="text-block">
+                Tão logo a potência de uma das magias que esteve em uma disputa mágica seja alterada, uma nova disputa com ela ocorre, sendo isso ainda
+                exequível.
               </p>
             </div>
           </section>
@@ -2338,16 +2293,17 @@
               </p>
               <p class="text-block">
                 Quando uma magia apolar ou de mesma polaridade que a da estatística atinente de seu canalizador é canalizada, seu custo de mana não sofre
-                alterações; quando, porém, uma magia de polaridade oposta à da estatística atinente do canalizador é canalizada, seu custo de mana aumenta em
-                20% vezes o nível dessa estatística. Como exemplo, uma magia positiva cujo custo de mana seja 4 e que pertença a um ente com nível negativo 2 em
-                sua senda necessita de 6 pontos de mana para ser canalizada – isso é, o resultado arredondado de 4 vezes 1.4. Esse acréscimo ao custo padrão de
-                mana de uma magia é chamado de <b>ônus de polaridade</b>.
+                alterações. Porém, quando uma magia de polaridade oposta à da estatística atinente do canalizador é canalizada, seu custo de mana aumenta em
+                20% vezes o nível dessa estatística. Como exemplo, uma magia positiva cujo custo de mana seja 4 e que pertença a um ente com nível negativo 2 na
+                estatística de sua senda necessita de 6 pontos de mana para ser canalizada por ele – isso é, o resultado arredondado de 4 vezes 40%.
               </p>
               <p class="text-block">
-                O ônus de polaridade não é relevado na determinação [do custo de uso/da potência] de magias.
+                Esse acréscimo ao custo de mana padrão de uma magia é chamado de <b>ônus de polaridade</b>, e não é relevado na determinação do custo de uso e
+                da potência de magias.
               </p>
               <p class="text-block">
-                Por fim, para cada magia polar, existe uma magia correspondente com a polaridade oposta, chamada de <b>magia oposta</b>.
+                Por fim, para cada magia polar, existe uma magia com polaridade oposta, cujo efeito, geralmente, contrasta com o seu. Essa magia é chamada de
+                <b>magia oposta</b>.
               </p>
             </div>
           </section>
@@ -2369,20 +2325,24 @@
               <hr>
               <p class="text-block">
                 Quando uma magia <b>sustentada</b> entra em uso, seu efeito é provocado de modo parcial [e/ou] extensível, e, embora a ação <q>canalizar</q>
-                seja concluída, seu canalizador em sequência comete a ação reativa <q><a href="">sustentar</a></q>, de modo que ele continue ocupado e que sua
-                magia permaneça em uso enquanto essa ação estiver em andamento.
+                seja concluída, seu canalizador em sequência comete a ação reativa <q><a href="#action-sustain">sustentar</a></q>, de modo que ele continue
+                ocupado e que sua magia permaneça em uso enquanto essa ação estiver em andamento.
               </p>
               <p class="text-block">
                 A ação <q>sustentar</q> sempre tem um custo de fluxo – que varia segundo a magia alvo –, e, ao seu fim, ocorre uma <b>sustentação</b> de sua
-                magia, que provoca um efeito expresso na descrição do efeito dessa magia. Por padrão, mesmo após uma sustentação, a ação <q>sustentar</q>
-                continua em andamento, pelo que seu custo de fluxo é aplicado a uma nova sustentação. Apesar disso, essa ação, como as demais, pode ser
-                interrompida a qualquer momento, através, por exemplo, da ação <q>abortar</q>.
+                magia, que provoca um efeito expresso na descrição do efeito dessa magia.
+              </p>
+              <p class="text-block">
+                Por padrão, mesmo após uma sustentação, a ação <q>sustentar</q> continua em andamento, pelo que seu custo de fluxo é aplicado a uma nova
+                sustentação. Apesar disso, essa ação, como as demais, pode ser interrompida a qualquer momento, através, por exemplo, da ação <q>abortar</q>.
               </p>
               <p class="text-block">
                 A maioria das magias sustentadas também tem um custo de mana para sustentação. Esse, pois, é o mana que precisa ser gasto pelo canalizador de
-                uma magia sustentada ao fim de cada custo de fluxo seu para sustentação, do contrário sua sustentação é impedida. O mana gasto em sustentações
-                também precisa provir da senda de sua magia, também é afetável pelo ônus de polaridade e também contribui para o custo de uso dessa magia; ele,
-                porém, não afeta sua potência.
+                uma magia sustentada ao fim de cada custo de fluxo seu para sustentação, do contrário sua sustentação é impedida.
+              </p>
+              <p class="text-block">
+                O mana gasto em sustentações também precisa provir da senda de sua magia, também é afetável pelo ônus de polaridade e também contribui para o
+                custo de uso de sua magia; ele, porém, não afeta sua potência.
               </p>
               <p class="text-block">
                 Caso não seja abortada e o mana de seu canalizador seja suficiente, por padrão uma ação <q>sustentar</q> continua em andamento até que o custo
@@ -2395,8 +2355,9 @@
               </p>
               <ul id="persistent-magic-steps-list">
                 <li class="text-block">
-                  O <b>custo de persistência</b> é por padrão igual ao custo de mana mínimo de sua magia. Em adição, ele é qualificado como <b>estático</b>
-                  quando seu valor não varia em função do efeito de sua carta; do contrário, ele é qualificado como <b>dinâmico</b>.
+                  O <b>custo de persistência</b> é uma estatística existente apenas para magias persistentes, e por padrão é igual ao custo de mana mínimo de
+                  sua magia. Em adição, ele é qualificado como <b>estático</b> quando seu valor não varia em função do efeito de sua carta; do contrário, ele é
+                  qualificado como <b>dinâmico</b>.
                 </li>
                 <li class="text-block">
                   O <b>segmento de uso</b> de uma magia é, em cada período do combate, igual ao segmento a partir do qual ela entrou em seu uso atual.
@@ -2407,7 +2368,15 @@
                 </li>
               </ul>
               <p class="text-block">
-                O mana a ser atribuído para canalização de magias com custo de persistência por padrão precisa ser um múltiplo desse custo.
+                Em adição, o mana a ser atribuído para a canalização de magias persistentes por padrão precisa ser um múltiplo de seu custo de persistência.
+              </p>
+              <p class="text-block">
+                Como exemplo do funcionamento da duração de magias persistentes:
+              </p>
+              <p class="text-block">
+                Caso, no combate do turno da batalha 2, uma magia persistente entre em uso no segmento 6 do bloco 1 com uma potência base de 8 pontos e um custo
+                de persistência de 2 pontos, sua potência atual passa a ser 6 ao fim do segmento 6 do bloco 1 do turno da batalha 3, e continua, nesse mesmo
+                segmento, sendo reduzida em 2 pontos a cada novo turno da batalha, até entrar em desuso ao fim desse segmento no turno da batalha 6.
               </p>
               <hr>
               <p class="text-block">
@@ -2416,12 +2385,60 @@
               </p>
               <hr>
               <p class="text-block">
-                Qualquer magia com dono continua ativa caso ele seja suspenso; em adição, as que estejam em uso também não são afetadas por outras mudanças na
-                atividade de seu dono. Por outro lado, magias ajustam sua atividade para a do dono tão logo elas estejam em desuso e ele tenha sido removido, e,
-                após isso, essas magias voltam a estar livres.
+                Qualquer magia com dono continua ativa caso ele seja suspenso. Em adição, as que estejam em uso também não são afetadas por outras mudanças na
+                atividade de seu dono.
+              </p>
+              <p class="text-block">
+                Por outro lado, magias ajustam sua atividade para a do dono tão logo elas estejam em desuso e ele tenha sido removido, e, após isso, essas
+                magias voltam a estar livres.
               </p>
             </div>
           </section>
+        </div>
+      </section>
+      <section id="conditions">
+        <header class="content-header">
+          <h4 class="title">
+            Condições
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Ao longo de um turno da batalha, entes podem ser afetados por várias <b>condições</b>. Uma condição é, essencialmente, um conjunto de modificações
+            das capacidades de combate de um ente.
+          </p>
+          <p class="text-block">
+            Neste manual, o <a href="conditions-appendix">Apêndice de Condições</a> descreve todas as condições do jogo.
+          </p>
+          <hr>
+          <p class="text-block">
+            As condições são discriminadas em binárias e gradativas.
+          </p>
+          <p class="text-block">
+            Uma condição <b>binária</b> não varia a intensidade de seus efeitos. Em contraste, uma condição <b>gradativa</b> aplica seus efeitos sob
+            intensidades distintas, representadas por <b>marcadores</b>. Desse modo, quanto mais marcadores de uma condição gradativa um ente tiver, maior o
+            grau sob que ela o afeta.
+          </p>
+          <hr>
+          <p class="text-block">
+            Toda condição de um ente é completamente removida tão logo ele seja inativado, assim como, quando existente, após o tempo especificado pela condição
+            ou pelo efeito que a aplica.
+          </p>
+          <p class="text-block">
+            Em adição:
+          </p>
+          <ul id="conditions-removal-list">
+            <li class="text-block">
+              Condições binárias e marcadores <b>intransitivos</b> de condições gradativas também são removidos ao fim do turno em que foram ganhos.
+            </li>
+            <li class="text-block">
+              Marcadores <b>transitivos</b> de condições gradativas também são removidos ao fim do mesmo segmento do mesmo período do turno da batalha seguinte
+              ao em que foram ganhos.
+            </li>
+          </ul>
+          <p class="text-block">
+            Quando não explicitado o contrário, todo marcador ganho de uma condição gradativa é intransitivo.
+          </p>
         </div>
       </section>
       <section id="being-differences">
@@ -2439,47 +2456,54 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                Os <b>atributos</b> são as estatísticas básicas de entes, e são definidos, sobretudo, segundo sua raça. Exceto quando explicitado o contrário,
-                os valores de atributos variam de 0 a 10.
+                Os <b>atributos</b> são as estatísticas básicas de entes, sendo definidos, sobretudo, segundo sua raça.
               </p>
+              <p class="text-block">
+                Ao longo de uma batalha, é comum que os valores dos atributos sofram diversas modificações. Contudo, exceto quando explicitado o contrário, por
+                padrão eles sempre variam de 0 a 10. Assim, para casos que resultem em valores acima dessas delimitações, esses valores são convertidos para a
+                delimitação que lhes for mais próxima.
+              </p>
+              <hr>
               <p class="text-block">
                 Os atributos de entes bióticos são sempre:
               </p>
               <ul id="biotic-beings-attributes-list">
                 <li class="text-block">
-                  A <b>vida</b>, que, variando para além de 10, define quantos pontos de dano podem ser infligidos a seu ente. Todo ponto de dano infligido a um
-                  ente é subtraído de seus pontos de vida, e quando estes chegam a 0, o ente é removido da batalha. Não há restrições para a quantidade de
+                  A <b>vida</b>. Variando para além de 10, ela define quantos pontos de dano podem ser infligidos a seu ente, em que todo ponto de dano lhe
+                  infligido é subtraído de seus pontos de vida, e quando estes chegam a 0, ele é removido da batalha. Não há restrições para a quantidade de
                   pontos de vida que entes podem ter.
                 </li>
                 <li class="text-block">
-                  A <b>iniciativa</b>, que define o segmento de preparo de seu ente, enquanto sendo, no bloco 3 – para comandantes – ou no bloco 2 – para
+                  A <b>iniciativa</b>. Ela define o segmento de preparo de seu ente, enquanto sendo, no bloco 3 – para comandantes – ou no bloco 2 – para
                   criaturas –, aquele cujo número é igual ao valor de sua iniciativa. Como exemplo, o segmento de preparo de uma criatura cuja iniciativa seja 4
                   é o segmento 4 do bloco 2. Entes cuja iniciativa base seja 0 não geram jogadas em combates, pelo que lá nunca cometem ações proativas; entes
-                  cuja iniciativa <em>chegue</em> a 0 também não podem cometer ações proativas, mas apenas enquanto ela continuar nesse valor.
+                  cuja iniciativa <em>chegue</em> a 0 também não podem cometer ações proativas, mas apenas enquanto ela continuar em 0.
                 </li>
                 <li class="text-block">
-                  O <b>vigor</b>, que interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou prejudicam entes com
-                  poucos pontos nesse atributo. Caso os pontos de vigor cheguem a 0, seu ente é removido da batalha.
+                  O <b>vigor</b>. Ele interage com alguns efeitos que, geralmente, beneficiam os com muitos pontos nesse atributo ou prejudicam os com poucos
+                  pontos nesse atributo. Caso os pontos de vigor cheguem a 0, seu ente é removido da batalha.
                 </li>
                 <li class="text-block">
-                  A <b>agilidade</b>, que confere a seu ente a defesa natural <q><a href="#maneuver-dodge">esquivar</a></q> e cujos pontos podem ser, em paradas
-                  de combate próximo, gastos como modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente.
+                  A <b>agilidade</b>. Ela confere a seu ente a defesa natural <q><a href="#maneuver-dodge">esquivar</a></q>. Em adição, em paradas de combate
+                  próximo seus pontos podem ser gastos como modificadores dinâmicos de qualquer manobra [ofensiva/defensiva] de seu ente.
                 </li>
                 <li class="text-block">
-                  A <b>vontade</b>, que, como o vigor, interage com alguns efeitos que, geralmente, beneficiam entes com muitos pontos nesse atributo ou
-                  prejudicam entes com poucos pontos nesse atributo. Caso os pontos de vontade cheguem a 0, seu ente é removido da batalha.
+                  A <b>vontade</b>. Como o vigor, ela interage com alguns efeitos que, geralmente, beneficiam os com muitos pontos nesse atributo ou prejudicam
+                  os com poucos pontos nesse atributo. Caso os pontos de vontade cheguem a 0, seu ente é removido da batalha.
                 </li>
               </ul>
               <p class="text-block">
-                Os atributos de constructos são como os de entes bióticos, exceto que eles não têm nem vigor nem vontade. Já entes astrais têm iniciativa,
-                vontade e 2 atributos exclusivos:
+                Os atributos de constructos são como os de entes bióticos, exceto que eles não têm nem vigor nem vontade.
+              </p>
+              <p class="text-block">
+                Os atributos de entes astrais são a iniciativa, a vontade e 2 exclusivos:
               </p>
               <ul id="astral-beings-exclusive-attributes-list">
                 <li class="text-block">
-                  A <b>energia</b>, que é similar à vida de entes físicos, com a diferença de que seus pontos não podem ser maiores que 20.
+                  A <b>energia</b>. Ela é similar à vida de entes físicos, com a diferença de que seus pontos não podem ser maiores que 20.
                 </li>
                 <li class="text-block">
-                  O <b>poder</b>, que, variando de 0 a 5, equivale aos pontos de dano de cada ponto de ataque desferido por seu ente. Com isso, entes cujo poder
+                  O <b>poder</b>. Variando de 0 a 5, ele equivale aos pontos de dano de cada ponto de ataque desferido por seu ente. Com isso, entes cujo poder
                   seja 0 não são capazes de infligir dano, e, por extensão, não têm ataques.
                 </li>
               </ul>
@@ -2487,10 +2511,13 @@
                 Ao início de turnos da batalha, todos os valores dos atributos de entes são por padrão redefinidos para seus valores base, exceto a vida e a
                 energia, que preservam seus valores atuais.
               </p>
+              <hr>
               <p class="text-block">
-                Por fim, infligir 1 ou mais pontos de dano por padrão impede uma eventual ação em andamento do ente afetado. Contudo, caso o dano total
-                infligido seja igual a até 1/5 da [vida/energia] base desse ente, sua ação em andamento não é impedida caso seu jogador gaste 1 ponto de destino
-                contestável.
+                Por fim, infligir 1 ou mais pontos de dano por padrão impede uma eventual ação em andamento do ente afetado.
+              </p>
+              <p class="text-block">
+                Contudo, caso o dano total infligido seja igual a até a quinta parte da [vida/energia] base desse ente, sua ação em andamento não é impedida
+                caso seu jogador gaste 1 ponto de destino contestável.
               </p>
             </div>
           </section>
@@ -2528,6 +2555,7 @@
                   agilidade abaixo do valor base. Em adição, em geral eles não têm equipamentos embutidos.
                 </li>
               </ul>
+              <hr>
               <p class="text-block">
                 É comum que lutadores tenham valores acima do base para sua raça em mais de uma estatística de luta, mas, salvo raras exceções, sua estatística
                 de luta acima do valor base por mais pontos é a associada ao seu nome de atuação. Como exemplo, a melhor estatística de luta de besteiros por
@@ -2728,147 +2756,113 @@
               </section>
             </div>
           </section>
-          <section id="size">
-            <header class="content-header">
-              <h5 class="title">
-                Tamanho
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                O <b>tamanho</b> é um tipo existente para quase todos os entes físicos e equipamentos. Discriminado em <b>pequeno</b>, <b>médio</b> e
-                <b>grande</b>, ele, sobretudo, limita os equipamentos ativáveis por um humanoide para apenas os com um tamanho igual ao seu, ou os sem tamanho.
-                Como exemplo, um humanoide cujo tamanho seja pequeno apenas pode ativar equipamentos sem tamanho ou cujo tamanho também seja pequeno.
-              </p>
-              <p class="text-block">
-                O tamanho de entes físicos é definido por sua raça, em que: enxames e salamandras não têm tamanho; halfings, gnomos, goblines e lobos são
-                pequenos; humanos, orques, elfos, anões e ursos são médios; ogros e golens são grandes; o tamanho de mortos-vivos é igual ao tamanho de seu ente
-                modelo.
-              </p>
-              <p class="text-block">
-                Quanto a equipamentos, apenas alguns apetrechos não têm tamanho; nesses casos, seu tamanho é apontado como <b>nulo</b>. Por padrão, os demais
-                equipamentos têm uma versão de sua carta para cada tipo de tamanho. Contudo, armas cuja atuação seja espada, arco ou besta não têm uma versão
-                sua no tamanho grande.
-              </p>
-              <p class="text-block">
-                Além de restringir a ativação de equipamentos, o tamanho também contribui para:
-              </p>
-              <ul id="size-extra-effects-list">
-                <li class="text-block">
-                  A vida de entes bióticos, em que, desrelevando a influência de dados como a raça e a experiência, a vida base de um ente pequeno corresponde
-                  à metade da de um ente médio e à terça parte da de um ente grande. Desse modo, para, como exemplo, um ente grande com 54 pontos de vida base,
-                  essa vida no tamanho pequeno teria 18 pontos, e no tamanho médio, 36 pontos.
-                </li>
-                <li class="text-block">
-                  O alcance de ataques naturais e de armas. Nesses casos, o valor dessa estatística é igual a seu valor em um tamanho pequeno somado a 1 por
-                  aumento de tamanho. Como exemplo, uma arma pequena que tenha um ataque de alcance M2 ajusta esse alcance para M3 em sua versão média e para M4
-                  em sua versão grande.
-                </li>
-                <li class="text-block">
-                  O dano e a penetração de ataques naturais e de armas, assim como as resistências de trajes. Nesses casos, os valores dessas estatísticas são
-                  iguais a seus valores em um tamanho pequeno vezes: 2 para tamanhos médios; 3 para tamanhos grandes. Como exemplo, uma arma pequena que tenha
-                  um ataque de penetração 2 ajusta essa penetração para 4 em sua versão média e para 6 em sua versão grande.
-                </li>
-                <li class="text-block">
-                  A eficácia de alguns efeitos de equipamentos; nesses casos, em geral quanto maior um equipamento, melhor seu efeito é.
-                </li>
-              </ul>
-            </div>
-          </section>
         </div>
       </section>
-      <section id="misc-card-data">
+      <section id="size">
         <header class="content-header">
           <h4 class="title">
-            Outros dados de cartas
+            Tamanho
           </h4>
         </header>
         <div class="content-body">
-          <section id="weight-and-weight-score">
-            <header class="content-header">
-              <h5 class="title">
-                Peso e contagem de peso
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                Todos os equipamentos têm um tipo de <b>peso</b>, discriminado em <b>leve</b>, <b>médio</b> e <b>pesado</b>. O peso de um equipamento não é
-                relevante para ele em si, mas sim para seu vinculante, pois a quantidade de equipamentos vinculáveis a ele é limitada por sua <b>contagem de
-                peso</b>, definida desta forma:
-              </p>
-              <p class="text-block">
-                Cada peso tem uma <b>pontuação de peso</b> equivalente, que é: 0 para o peso leve; 1 para o peso médio; 2 para o peso pesado. A soma das
-                pontuações de peso dos equipamentos vinculados a um humanoide resulta em sua contagem de peso, que não pode ser maior que 5. Desse modo, um
-                humanoide não pode ser o dono de equipamentos que fariam com que sua contagem de peso atual ultrapassasse 5.
-              </p>
-              <p class="text-block">
-                A contagem de peso também influencia a agilidade atual de seu dono, em que, desconsiderando outros ajustes de agilidade – como seus pontos
-                gastos durante um combate –, o valor atual da agilidade de um humanoide é igual ao maior valor entre 1 e o valor base de sua agilidade menos o
-                valor de sua contagem de peso. Esse valor é ajustado tão logo a contagem de peso de seu humanoide seja alterada.
-              </p>
-              <p class="text-block">
-                Por fim, o peso afeta a vinculatividade de trajes, em que um humanoide apenas pode ser o vinculante de trajes de pesos diferentes.
-              </p>
-            </div>
-          </section>
-          <section id="equipments-grade">
-            <header class="content-header">
-              <h5 class="title">
-                Categoria de equipamentos
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                O tipo de <b>categoria</b> de equipamentos os discrimina em <b>ordinários</b>, <b>obras-primas</b>, <b>artefatos</b> e <b>relíquias</b>.
-                Ordinários e obras-primas são também chamados de <b>equipamentos mundanos</b>, e artefatos e relíquias são também chamados de
-                <b>equipamentos mágicos</b>.
-              </p>
-              <p class="text-block">
-                A categoria de obras-primas abarca apenas armas, e suas cartas consistem em uma versão melhorada de cada arma mundana, em que a recuperação de
-                suas manobras e os danos físicos de seus ataques são aumentados em 1. As demais categorias abarcam todas as equipagens.
-              </p>
-            </div>
-          </section>
-          <section id="availability">
-            <header class="content-header">
-              <h5 class="title">
-                Disponibilidade
-              </h5>
-            </header>
-            <div class="content-body">
-              <p class="text-block">
-                Em <cite class="game-name">Tactics</cite>, há um limite para quantas vezes uma carta pode integrar um conjunto de baralhos. Esse limite varia
-                entre cartas, sendo igual ao valor da <b>disponibilidade</b> de cada uma. Como exemplo, uma carta cuja disponibilidade seja 3 pode integrar um
-                conjunto de baralhos até 3 vezes, em qualquer combinação de inclusão em seu baralho principal e em seu baralho coadjuvante.
-              </p>
-              <p class="text-block">
-                A disponibilidade de:
-              </p>
-              <ul id="availability-by-card-type-list">
-                <li class="text-block">
-                  Comandantes é sempre 1.
-                </li>
-                <li class="text-block">
-                  Criaturas que sejam humanoides é determinada por seu nível de experiência, em que ela é: 1 para humanoides de nível 4; 2 para humanoides de
-                  nível 3; 3 para humanoides de nível 2; 4 para humanoides de nível 1.
-                </li>
-                <li class="text-block">
-                  Equipamentos é determinada por sua categoria, em que ela é: 1 para relíquias; 2 para artefatos; 3 para obras-primas; 4 para ordinários.
-                </li>
-                <li class="text-block">
-                  Magias varia entre 1 e 3.
-                </li>
-                <li class="text-block">
-                  Fichas é 0, visto que elas não integram baralhos.
-                </li>
-              </ul>
-              <p class="text-block">
-                Equipamentos que tenham um mesmo título e categoria mas tamanhos diferentes compartilham seu limite de disponibilidade. Como exemplo, caso seja
-                incluída em um conjunto de baralhos uma arma ordinária pequena – cuja disponibilidade é 4 –, apenas será possível incluir a esse conjunto mais 3
-                armas ordinárias com esse título, quer sejam pequenas, médias ou grandes.
-              </p>
-            </div>
-          </section>
+          <p class="text-block">
+            O <b>tamanho</b> é um tipo existente para quase todos os entes físicos e equipamentos.
+          </p>
+          <p class="text-block">
+            Discriminado em <b>pequeno</b>, <b>médio</b> e <b>grande</b>, o tamanho, sobretudo, limita os equipamentos ativáveis por um humanoide para apenas os
+            com um tamanho igual ao seu ou os sem tamanho. Como exemplo, um humanoide cujo tamanho seja pequeno apenas pode ativar equipamentos sem tamanho ou
+            cujo tamanho também seja pequeno.
+          </p>
+          <hr>
+          <p class="text-block">
+            O tamanho de entes físicos é definido por sua raça, em que: enxames e salamandras não têm tamanho; halfings, gnomos, goblines e lobos são pequenos;
+            humanos, orques, elfos, anões e ursos são médios; ogros e golens são grandes; o tamanho de mortos-vivos é igual ao tamanho de seu ente modelo.
+          </p>
+          <p class="text-block">
+            Por padrão, equipamentos têm uma versão de sua carta para cada tipo de tamanho. Contudo, armas cuja atuação seja espada, arco ou besta não têm uma
+            versão sua no tamanho grande. Em adição, alguns apetrechos não têm tamanho; nesses casos, seu tamanho é apontado como <b>nulo</b>.
+          </p>
+          <hr>
+          <p class="text-block">
+            Além de restringir a ativação de equipamentos, o tamanho também contribui para:
+          </p>
+          <ul id="size-extra-effects-list">
+            <li class="text-block">
+              A vida de entes bióticos. Desrelevando fatores como a raça e a experiência, a vida base de um ente pequeno equivale à metade da de um médio e à
+              terça parte da de um grande, e a vida base de entes de outros tamanhos segue essa proporção. Como exemplo, para um ente grande com 54 pontos de
+              vida base, essa vida no tamanho pequeno teria 18 pontos, e no tamanho médio, 36 pontos.
+            </li>
+            <li class="text-block">
+              O alcance de manobras ofensivas. A extensão dessa estatística aumenta e diminui em 1 ponto por, respectivamente, aumento ou diminuição de tamanho.
+              Como exemplo, uma arma pequena que tenha um ataque de alcance M2 o ajusta para M3 em sua versão média e para M4 em sua versão grande.
+            </li>
+            <li class="text-block">
+              O dano e penetração de manobras ofensivas, assim como as resistências de trajes. Em um equipamento pequeno, os valores dessas estatísticas
+              equivalem à metade dos da versão média desse equipamento, e à terça parte dos da versão grande desse equipamento. Como exemplo, uma arma pequena
+              que tenha um ataque com 2 pontos de penetração a ajusta para 4 pontos em sua versão média e para 6 pontos em sua versão grande.
+            </li>
+            <li class="text-block">
+              A eficácia de alguns efeitos de equipamentos. Em geral, quanto maior um equipamento, melhor seu efeito é.
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section id="weight-and-weight-score">
+        <header class="content-header">
+          <h4 class="title">
+            Peso e contagem de peso
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Todo equipamento tem um tipo de <b>peso</b>, discriminado em <b>leve</b>, <b>médio</b> e <b>pesado</b>. Em adição, cada peso tem uma <b>pontuação de
+            peso</b> equivalente, que é: 0 para o leve; 1 para o médio; 2 para o pesado.
+          </p>
+          <p class="text-block">
+            De modo complementar, todo humanoide tem uma <b>contagem de peso</b>. O valor dessa estatística é igual à soma das pontuações de peso dos
+            equipamentos vinculados a seu humanoide, e sempre deve estar entre 0 e 5.
+          </p>
+          <p class="text-block">
+            Desse modo, um humanoide não pode ser o dono de equipamentos que fariam com que sua contagem de peso atual ultrapassasse 5.
+          </p>
+          <hr>
+          <p class="text-block">
+            Além de restringir os equipamentos vinculáveis a seu humanoide, a contagem de peso também influencia o valor de sua agilidade.
+          </p>
+          <p class="text-block">
+            Desconsiderando outros ajustes de agilidade – como seus pontos gastos em manobras –, o valor atual da agilidade de um humanoide é igual ao maior
+            valor entre 0 e o valor base de sua agilidade menos o valor de sua contagem de peso, sendo esse valor ajustado tão logo a contagem de peso de seu
+            humanoide mude.
+          </p>
+          <hr>
+          <p class="text-block">
+            Por fim, o peso também afeta a vinculatividade de trajes, em que um humanoide apenas pode ser o vinculante de trajes de pesos diferentes.
+          </p>
+        </div>
+      </section>
+      <section id="equipments-grade">
+        <header class="content-header">
+          <h4 class="title">
+            Categoria de equipamentos
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            O tipo de <b>categoria</b> de equipamentos os discrimina em <b>ordinários</b>, <b>obras-primas</b>, <b>artefatos</b> e <b>relíquias</b>.
+          </p>
+          <p class="text-block">
+            Adicionalmente, ordinários e obras-primas são também chamados de <b>equipamentos mundanos</b>, e artefatos e relíquias são também chamados de
+            <b>equipamentos mágicos</b>.
+          </p>
+          <p class="text-block">
+            O propósito da categoria de um equipamento é, sobretudo, interagir com outras mecânicas. Em particular, com o
+            <a href="#commanders-command">comando</a> e a <a href="#cards-availability">disponibilidade</a>, ambas descritas ao longo do capítulo
+            <a href="#decks-building">Montando Baralhos</a>.
+          </p>
+          <p class="text-block">
+            Em adição, a categoria de obras-primas excepcionalmente abarca apenas armas, e suas cartas consistem em uma versão melhorada de cada arma mundana,
+            em que a recuperação e os danos físicos de suas manobras são aumentados em 1.
+          </p>
         </div>
       </section>
     </div>
@@ -2965,6 +2959,46 @@
           <p class="text-block">
             A soma do preço de todas as cartas de um baralho é igual ao preço desse baralho, que, pois, no máximo pode ser igual a sua quantidade inicial de
             moedas disponíveis.
+          </p>
+        </div>
+      </section>
+      <section id="cards-availability">
+        <header class="content-header">
+          <h4 class="title">
+            Disponibilidade de cartas
+          </h4>
+        </header>
+        <div class="content-body">
+          <p class="text-block">
+            Em <cite class="game-name">Tactics</cite>, há um limite para quantas vezes uma carta pode integrar um conjunto de baralhos. Esse limite varia
+            entre cartas, sendo igual ao valor da <b>disponibilidade</b> de cada uma. Como exemplo, uma carta cuja disponibilidade seja 3 pode integrar um
+            conjunto de baralhos até 3 vezes, em qualquer combinação de inclusão em seu baralho principal e em seu baralho coadjuvante.
+          </p>
+          <p class="text-block">
+            A disponibilidade de:
+          </p>
+          <ul id="availability-by-card-type-list">
+            <li class="text-block">
+              Comandantes é sempre 1.
+            </li>
+            <li class="text-block">
+              Criaturas que sejam humanoides é determinada por seu nível de experiência, em que ela é: 1 para humanoides de nível 4; 2 para humanoides de
+              nível 3; 3 para humanoides de nível 2; 4 para humanoides de nível 1.
+            </li>
+            <li class="text-block">
+              Equipamentos é determinada por sua categoria, em que ela é: 1 para relíquias; 2 para artefatos; 3 para obras-primas; 4 para ordinários.
+            </li>
+            <li class="text-block">
+              Magias varia entre 1 e 3.
+            </li>
+            <li class="text-block">
+              Fichas é 0, visto que elas não integram baralhos.
+            </li>
+          </ul>
+          <p class="text-block">
+            Equipamentos que tenham um mesmo título e categoria mas tamanhos diferentes compartilham seu limite de disponibilidade. Como exemplo, caso seja
+            incluída em um conjunto de baralhos uma arma ordinária pequena – cuja disponibilidade é 4 –, apenas será possível incluir a esse conjunto mais 3
+            armas ordinárias com esse título, quer sejam pequenas, médias ou grandes.
           </p>
         </div>
       </section>
@@ -3173,8 +3207,8 @@
               <ul id="break-period-extra-process-list">
                 <li class="text-block">
                   Antes de os efeitos do bloco dos entes serem resolvidos, os atributos de todos os entes que não a vida e a energia são redefinidos para seu
-                  valor base – no caso da agilidade, sofrendo, então, o ajuste da <a href="#weight-and-weight-score">contagem de peso</a> de seu ente –, assim
-                  como os pontos de suas fontes de manobras e a recuperação de todas as manobras.
+                  valor base – sendo a agilidade, então, ajustada segundo a <a href="#weight-and-weight-score">contagem de peso</a> de seu ente –, assim como os
+                  pontos de suas fontes de manobras e a recuperação de todas as manobras.
                 </li>
                 <li class="text-block">
                   Depois de os efeitos do bloco das magias serem resolvidos, <a href="#adjustment-placements">posicionamentos de ajuste</a> são feitos.
