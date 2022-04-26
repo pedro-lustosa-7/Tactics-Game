@@ -9,9 +9,9 @@ Tipos de Dano:
     Este tipo de dano não tem efeitos especiais.
 
   Fogo:
-    Caso o dano total de fogo a ser infligido por um ataque seja maior que o dobro da agilidade atual de seu alvo, este se torna incendiado, e, ao invés de ser
-    infligido imediatamente, esse dano de fogo é infligido via os marcadores de incendiado, cuja quantidade em alvo é redefinida para: 2, se seu tamanho for
-    igual a pequeno; 3, se seu tamanho for igual a médio; 4, se seu tamanho for igual a grande.
+    Caso o dano total de fogo a ser infligido por um ataque seja maior que o dobro da agilidade atual de seu alvo, este se torna incendiado, e esse dano de fogo,
+    ao invés de ser infligido imediatamente, é infligido via os marcadores de incendiado, cuja quantidade em alvo é redefinida para: 1, se seu tamanho for o
+    pequeno; 2, se seu tamanho for o médio; 3, se seu tamanho for o grande.
 
     Todo dano de fogo a ser infligido via a condição incendiado é somado a outros ainda a serem infligidos ao mesmo alvo via essa condição.
 
@@ -22,7 +22,7 @@ Tipos de Dano:
     Este tipo de dano não tem efeitos especiais.
 
   Éter:
-    Contra entes físicos, o dano de éter apenas é infligido caso ele reduza para 0 a vida de seu alvo.
+    Contra entes físicos, o dano de éter a ser infligido por um ataque apenas o é caso ele reduza para 0 a vida de seu alvo.
 
 -------------------------------------------------------------------------
 
@@ -36,7 +36,7 @@ Tipos de Condições:
     Esta condição apenas afeta entes bióticos. Seu alvo:
 
     1. Torna-se indefeso.
-    2. Torna-se esgotado.
+    2. Torna-se esgotado, sendo todas suas jogadas atuais concluídas.
 
   Levitado:
     O alvo desta condição:
@@ -131,19 +131,25 @@ Tipos de Condições:
       4.3 Se quantidade de marcadores for menor que seu vigor por 1 ponto, oponente pode gastar 1 ponto de destino contestável para o afastar.
 
   Admirável ( Até 10 marcadores ):
-    1. O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino incontestável para que qualquer humanoide seu com vontade igual ou menor que seus marcadores desta condição:
-      1.1 Possa o mirar em "atacar".
-      1.2 Possa o mirar em "canalizar".
+    O alvo desta condição afeta todos os entes bióticos que sejam do oponente de seu jogador e tenham vontade [menor que/igual a] seus marcadores desta condição.
 
-    Em adição:
-      1. Bestas do oponente do jogador do alvo desta condição são inevitavelmente afetadas por ela, de modo a nunca atacarem o alvo desta condição.
-      2. Os demais entes do oponente do jogador do alvo desta condição não são afetados por ela.
+    O jogador de humanoides afetados pelo alvo desta condição deve gastar 1 ponto de destino incontestável para que eles:
+
+    1. Possam mirar o alvo desta condição em uma ação "atacar".
+    2. Possam mirar o alvo desta condição em um efeito de magia.
+
+    Esse ponto de destino é gasto por ação atinente a ser cometida.
+
+    Em adição, as bestas afetadas pelo alvo desta condição nunca o atacam.
 
   Temível ( Até 10 marcadores ):
-    1. O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino contestável para que qualquer humanoide seu com vontade igual ou menor que seus marcadores desta condição:
-      1.1 Possa o mirar em "engajar".
-      1.2 Em pré-combates e quando em uma zona de engajamento com esse alvo, não se torne incontrolável durante o combate atual enquanto continuar na mesma zona de engajamento que a desse alvo.
+    O alvo desta condição afeta todos os entes bióticos que sejam do oponente de seu jogador e tenham vontade [menor que/igual a] seus marcadores desta condição.
 
-    Em adição:
-      1. Bestas do oponente do jogador do alvo desta condição são inevitavelmente afetadas por ela, de modo a nunca atacarem o alvo desta condição.
-      2. Os demais entes do oponente do jogador do alvo desta condição não são afetados por ela.
+    O jogador de humanoides afetados pelo alvo desta condição deve gastar 1 ponto de destino contestável para que eles:
+
+    1. Possam mirar o alvo desta condição em uma ação "atacar" que desfira contra ele um ataque próximo.
+    2. Possam mirar a casa do alvo desta condição em uma ação "engajar".
+
+    Esse ponto de destino é gasto por ação atinente a ser cometida.
+
+    Em adição, as bestas afetadas pelo alvo desta condição nunca o atacam.

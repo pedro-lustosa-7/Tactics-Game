@@ -219,13 +219,13 @@
               <a href="#commanders-command">Comando de comandantes</a>
             </li>
             <li>
-              <a href="#cards-price">Preço de cartas</a>
+              <a href="#cards-amount">Quantidade de cartas</a>
             </li>
             <li>
               <a href="#cards-availability">Disponibilidade de cartas</a>
             </li>
             <li>
-              <a href="#extra-validations">Validações adicionais</a>
+              <a href="#cards-price">Preço de cartas</a>
             </li>
           </ol>
         </li>
@@ -2356,15 +2356,15 @@
               <ul id="persistent-magic-steps-list">
                 <li class="text-block">
                   O <b>custo de persistência</b> é uma estatística existente apenas para magias persistentes, e por padrão é igual ao custo de mana mínimo de
-                  sua magia. Em adição, ele é qualificado como <b>estático</b> quando seu valor não varia em função do efeito de sua carta; do contrário, ele é
-                  qualificado como <b>dinâmico</b>.
+                  sua magia. Em adição, ele é qualificado como <b>estático</b> quando seu valor não varia em função do efeito de sua carta, e como
+                  <b>dinâmico</b> quando ele varia.
                 </li>
                 <li class="text-block">
                   O <b>segmento de uso</b> de uma magia é, em cada período do combate, igual ao segmento a partir do qual ela entrou em seu uso atual.
                 </li>
                 <li class="text-block">
-                  Ao fim de cada segmento de uso de uma magia persistente, seu custo de persistência é subtraído de sua potência atual. Quando a potência atual
-                  dessa magia chega a zero, ela é desusada.
+                  Após o turno em que uma magia persistente é canalizada, ao fim de cada novo segmento de uso seu, seu custo de persistência é subtraído de sua
+                  potência atual. Quando a potência atual dessa magia chega a zero, ela é desusada.
                 </li>
               </ul>
               <p class="text-block">
@@ -2875,10 +2875,11 @@
     </header>
     <div class="content-body">
       <p class="text-block">
-        Para que se inicie uma partida do formato construído, é necessário que cada jogador escolha o conjunto de baralhos que usará lá, dentre os que
-        previamente montou ou dentre os pelo jogo montados e disponibilizados a qualquer jogador. Embora escolher um dos baralhos montados pelo jogo seja o modo
-        mais rápido de iniciar uma partida – e torne opcional a montagem de baralhos –, todas as cartas de <cite class="game-name">Tactics</cite> estão
-        disponíveis para todos os jogadores, e o processo de montar baralhos é a melhor forma de as conhecer.
+        Embora baralhos pré-montados estejam disponíveis a todos os jogadores para o uso em partidas, também é possível que qualquer um monte seus próprios
+        baralhos, tendo para isso acesso completo a todas as cartas de <cite class="game-name">Tactics</cite>.
+      </p>
+      <p class="text-block">
+        As seções abaixo descrevem as etapas e validações a serem seguidas para a montagem de um conjunto de baralhos.
       </p>
       <section id="commanders-command">
         <header class="content-header">
@@ -2889,7 +2890,7 @@
         <div class="content-body">
           <p class="text-block">
             Na montagem de um conjunto de baralhos, o primeiro passo é a escolha de seu comandante. Só é possível escolher 1 comandante por conjunto de
-            baralhos, a integrar obrigatoriamente seu baralho principal.
+            baralhos, que obrigatoriamente integra seu baralho principal.
           </p>
           <p class="text-block">
             Após a escolha do comandante, as demais cartas do conjunto de baralhos são escolhidas. Contudo, de todas as disponíveis no jogo, apenas podem
@@ -2901,65 +2902,63 @@
           </p>
           <ol id="command-structure-list">
             <li class="text-block">
-              Uma seção de <b>tipo primitivo</b>, em que cada componente equivale a um tipo primitivo de cartas.
+              Uma seção de <b>tipo primitivo</b>, formada por componentes que representam um tipo primitivo de cartas.
             </li>
             <li class="text-block">
-              Uma seção de <b>raça</b>, em que cada componente equivale a uma raça de humanoides.
+              Uma seção de <b>raça</b>, formada por componentes que representam uma raça de humanoides.
             </li>
             <li class="text-block">
-              Uma seção de <b>tipo de atuação</b>, em que cada componente equivale a um tipo de atuação de humanoides.
+              Uma seção de <b>tipo de atuação</b>, formada por componentes que representam um tipo de atuação de humanoides.
             </li>
             <li class="text-block">
-              Uma seção de <b>nível de experiência</b>, em que cada componente equivale a um nível de experiência de humanoides.
+              Uma seção de <b>nível de experiência</b>, formada por componentes que representam um nível de experiência de humanoides.
             </li>
             <li class="text-block">
-              Uma seção de <b>categoria</b>, em que cada componente equivale a uma categoria de equipamentos.
+              Uma seção de <b>categoria</b>, formada por componentes que representam uma categoria de equipamentos.
             </li>
           </ol>
           <p class="text-block">
-            Cada componente de uma seção exibe a quantidade mínima e máxima das cartas lhe atinentes que podem integrar o baralho principal de seu comandante,
-            não o incluindo. Como exemplo, se, na seção de atuações, o componente de combatentes próximos indica uma quantidade mínima de 2 e uma quantidade
-            máxima de 6, isso significa que um dos requisitos de um conjunto de baralhos com seu comandante é que no baralho principal haja entre 2 e 6
-            criaturas cujo tipo de atuação seja o combate próximo.
+            Cada componente de uma seção exibe a quantidade mínima e máxima das cartas representadas que podem integrar o baralho principal de seu comandante,
+            não o incluindo. Como exemplo, se, na seção de tipo de atuação, o componente de combatentes próximos indica uma quantidade mínima de 2 e máxima de
+            6, isso significa que um dos requisitos de um conjunto de baralhos com seu comandante é que no baralho principal haja entre 2 e 6 criaturas cujo
+            tipo de atuação seja o combate próximo.
           </p>
           <p class="text-block">
-            A falta de um componente relacionado a uma seção indica que nenhuma carta atinente a ele pode integrar o baralho principal de seu comandante – isso
-            é, equivale a um mínimo e a um máximo de 0 cartas lhe atinentes.
+            A falta de um componente relacionado a uma seção indica que nenhuma carta representada por ele pode integrar o baralho principal de seu comandante –
+            isso é, equivale a um mínimo e a um máximo de 0 cartas lhe atinentes.
           </p>
           <p class="text-block">
             Adicionalmente, alguns comandos também têm 1 ou mais <b>restrições especiais</b>, que abarcam qualquer restrição que não pode ser expressa pelas
-            restrições quantitativas de um componente do comando. Caso um comando tenha restrições especiais, elas são descritas em seu componente de criaturas.
+            restrições quantitativas de um único componente do comando. Caso um comando tenha restrições especiais, elas são descritas em seu componente de
+            criaturas.
           </p>
           <p class="text-block">
-            Embora as restrições de um comando não se apliquem a baralhos coadjuvantes, em partidas uma troca de cartas entre um baralho coadjuvante e seu
-            baralho principal apenas é válida se após ela o baralho principal continuaria a atender todos os requisitos do comando de seu comandante.
+            Por fim, embora as restrições de um comando não se apliquem a baralhos coadjuvantes, em partidas uma troca de cartas entre um baralho coadjuvante e
+            seu baralho principal apenas é válida se após ela o baralho principal continuaria a atender todos os requisitos do comando de seu comandante.
           </p>
         </div>
       </section>
-      <section id="cards-price">
+      <section id="cards-amount">
         <header class="content-header">
           <h4 class="title">
-            Preço de cartas
+            Quantidade de cartas
           </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            Além do comando, <b>moedas</b> são outro elemento presente em montagens de baralhos, com o propósito principal de balancear as cartas de
-            <cite class="game-name">Tactics</cite>.
+            Para que um conjunto de baralhos seja válido, é preciso que a quantidade de cartas de seus baralhos esteja dentro de seus limites mínimo e máximo.
           </p>
           <p class="text-block">
-            Todo comandante é gratuito. Em adição, eles definem a quantidade inicial de moedas disponíveis para cada baralho de seu conjunto de baralhos. As
-            demais cartas são <b>apreçadas</b> a um valor em moedas, que representa sua utilidade estimada em partidas em relação a outras cartas. Com isso, em
-            tese, quanto maior o preço de uma carta, mais ela é estimada pelo jogo como útil em partidas.
+            Tal como descrito na seção <a href="#decks">Baralhos</a>:
           </p>
-          <p class="text-block">
-            Quando uma carta é adicionada a um baralho, suas moedas são subtraídas da quantidade de moedas ainda disponíveis para esse baralho, de modo que um
-            baralho seja válido apenas enquanto sua quantidade de moedas disponíveis não for reduzida para um valor abaixo de 0.
-          </p>
-          <p class="text-block">
-            A soma do preço de todas as cartas de um baralho é igual ao preço desse baralho, que, pois, no máximo pode ser igual a sua quantidade inicial de
-            moedas disponíveis.
-          </p>
+          <ul id="cards-amount-by-deck-type-list">
+            <li class="text-block">
+              As quantidades mínima e máxima de cartas em um baralho principal são, respectivamente, 15 e 30.
+            </li>
+            <li class="text-block">
+              Caso se escolha montar um baralho coadjuvante, suas quantidades mínima e máxima de cartas são, respectivamente, 1 e 10.
+            </li>
+          </ul>
         </div>
       </section>
       <section id="cards-availability">
@@ -2970,9 +2969,9 @@
         </header>
         <div class="content-body">
           <p class="text-block">
-            Em <cite class="game-name">Tactics</cite>, há um limite para quantas vezes uma carta pode integrar um conjunto de baralhos. Esse limite varia
-            entre cartas, sendo igual ao valor da <b>disponibilidade</b> de cada uma. Como exemplo, uma carta cuja disponibilidade seja 3 pode integrar um
-            conjunto de baralhos até 3 vezes, em qualquer combinação de inclusão em seu baralho principal e em seu baralho coadjuvante.
+            Há um limite para quantas vezes uma mesma carta pode integrar um conjunto de baralhos. Esse limite varia entre cartas, e é igual ao valor de sua
+            <b>disponibilidade</b>. Como exemplo, uma carta cuja disponibilidade seja 3 pode integrar um conjunto de baralhos até 3 vezes, em qualquer
+            combinação de inclusão em seu baralho principal e em seu baralho coadjuvante.
           </p>
           <p class="text-block">
             A disponibilidade de:
@@ -2982,8 +2981,8 @@
               Comandantes é sempre 1.
             </li>
             <li class="text-block">
-              Criaturas que sejam humanoides é determinada por seu nível de experiência, em que ela é: 1 para humanoides de nível 4; 2 para humanoides de
-              nível 3; 3 para humanoides de nível 2; 4 para humanoides de nível 1.
+              Criaturas que sejam humanoides é determinada por seu nível de experiência, em que ela é: 1 para os de nível 4; 2 para os de nível 3; 3 para os de
+              nível 2; 4 para os de nível 1.
             </li>
             <li class="text-block">
               Equipamentos é determinada por sua categoria, em que ela é: 1 para relíquias; 2 para artefatos; 3 para obras-primas; 4 para ordinários.
@@ -2996,25 +2995,34 @@
             </li>
           </ul>
           <p class="text-block">
-            Equipamentos que tenham um mesmo título e categoria mas tamanhos diferentes compartilham seu limite de disponibilidade. Como exemplo, caso seja
-            incluída em um conjunto de baralhos uma arma ordinária pequena – cuja disponibilidade é 4 –, apenas será possível incluir a esse conjunto mais 3
-            armas ordinárias com esse título, quer sejam pequenas, médias ou grandes.
+            Em adição, equipamentos que tenham um mesmo título e categoria mas tamanhos diferentes compartilham seu limite de disponibilidade. Como exemplo,
+            caso seja incluída em um conjunto de baralhos uma arma ordinária – cuja disponibilidade é 4 – de qualquer tamanho, apenas será possível incluir a
+            esse conjunto mais 3 armas ordinárias com esse título, quer sejam pequenas, médias ou grandes.
           </p>
         </div>
       </section>
-      <section id="extra-validations">
+      <section id="cards-price">
         <header class="content-header">
           <h4 class="title">
-            Validações adicionais
+            Preço de cartas
           </h4>
         </header>
         <div class="content-body">
           <p class="text-block">
-            Além da conformidade com o comando de seu comandante e com seus limites de moedas, para que um conjunto de baralhos seja válido também é preciso que
-            a quantidade de cartas em seus baralhos esteja dentro de seus limites mínimo e máximo, e que a disponibilidade de suas cartas tenha sido respeitada.
+            Todas as cartas que não comandantes são vinculadas a um <b>preço</b>, expresso em uma quantidade de <b>moedas</b>. De modo complementar, todo
+            baralho tem uma quantidade inicial de moedas disponíveis, que é definida por seu comandante.
           </p>
           <p class="text-block">
-            Após um conjunto de baralhos estar válido, é possível o salvar e, então, escolhê-lo para ser usado em novas partidas.
+            Quando uma carta é adicionada a um baralho, suas moedas são subtraídas da quantidade de moedas ainda disponíveis desse baralho, de modo que um
+            baralho seja válido apenas enquanto sua quantidade de moedas disponíveis não for reduzida para um valor abaixo de 0.
+          </p>
+          <p class="text-block">
+            Em adição, a soma do preço de todas as cartas de um baralho é igual ao preço desse baralho, que, pois, pode ser no máximo igual a sua quantidade
+            inicial de moedas disponíveis.
+          </p>
+          <p class="text-block">
+            O propósito principal do preço de cartas é as balancear, visto que, em sua ausência, algumas seriam sempre melhores que outras. Com isso, em tese,
+            quanto maior o preço de uma carta, mais ela é estimada pelo jogo como útil em partidas.
           </p>
         </div>
       </section>
@@ -3133,15 +3141,22 @@
           <p class="text-block">
             Em etapas da alocação, o custo de fluxo de uma ação cometida é registrado e somado ao custo de fluxo de outras ações cometidas pelo mesmo acionante,
             de modo que durante uma etapa da alocação um acionante apenas possa cometer ações cujo custo de fluxo combinado não resulte em um valor maior que 5.
+          </p>
+          <p class="text-block">
             Como exemplo, se em um turno da alocação um ente canaliza uma magia cujo custo de fluxo seja 3, durante o resto de sua etapa da alocação apenas é
             possível que ele cometa ações cujo custo de fluxo não ultrapasse 2, e, após cometida uma ação cujo custo de fluxo seja 2, esse ente não pode mais
             cometer lá ações que tenham custo de fluxo.
           </p>
+          <hr>
           <p class="text-block">
             Durante etapas da alocação, o alvo de <q>canalizar</q> apenas pode ser uma magia persistente ou uma que mire outra magia. Em adição, magias
-            canalizadas lá não podem mirar componentes do oponente de seu jogador, como suas cartas ou casas. Por fim, para propósitos do controle da potência
-            de magias persistentes, o segmento de uso de magias canalizadas lá fica excepcionalmente em um período chamado de
-            <a href="#break-periods">pós-combate</a>, sendo, no bloco das magias, o segmento cujo número seja igual ao valor de sua potência atual.
+            canalizadas lá não podem mirar componentes do oponente de seu jogador, como suas cartas ou casas.
+          </p>
+          <p class="text-block">
+            Para propósito do controle da potência de magias persistentes canalizadas em etapas da alocação, seu segmento de uso fica excepcionalmente em um
+            período chamado de <a href="#break-periods">pós-combate</a>, sendo, no bloco das magias de lá, o segmento cujo número seja igual ao valor de sua
+            potência atual. Em adição, nesses casos a potência de magias persistentes começa a ser reduzida ao fim de seu segmento de uso no primeiro turno da
+            batalha.
           </p>
           <hr>
           <p class="text-block">
@@ -3224,8 +3239,10 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                A estrutura do período do combate já é descrita ao longo da seção <a href="#flow">Fluxo</a>. Com relação às ações deste período, elas são
-                basicamente:
+                A estrutura do período do combate já é descrita ao longo da seção <a href="#flow">Fluxo</a>.
+              </p>
+              <p class="text-block">
+                Com relação às ações deste período, elas são basicamente:
               </p>
               <ul id="combat-period-default-actions-list">
                 <li class="text-block">
@@ -3280,7 +3297,7 @@
                 remobilização, ainda tenham ao menos 1 ponto de destino ganham 1 jogada adicional, de modo que sua paridade tenha 3 jogadas.
               </p>
               <p class="text-block">
-                As jogadas de períodos da remobilização apenas podem ser desenvolvidas por entes que estejam em grades do campo, e via:
+                As jogadas de períodos da remobilização apenas podem ser desenvolvidas por entes que não estejam em zonas de engajamento, e via:
               </p>
               <ul id="redeployment-period-default-actions-list">
                 <li class="text-block">
@@ -4946,9 +4963,9 @@
           <dd>
             <p class="text-block">
               Caso o dano total de fogo a ser infligido por um ataque seja maior que o dobro da agilidade atual de seu alvo, este se torna
-              <a href="#condition-burning">incendiado</a>, e, ao invés de ser infligido imediatamente, esse dano de fogo é infligido via os marcadores de
-              incendiado, cuja quantidade em alvo é redefinida para: 2, se seu tamanho for igual a pequeno; 3, se seu tamanho for igual a médio; 4, se seu
-              tamanho for igual a grande.
+              <a href="#condition-burning">incendiado</a>, e esse dano de fogo, ao invés de ser infligido imediatamente, é infligido via os marcadores de
+              incendiado, cuja quantidade em alvo é redefinida para: 1, se seu tamanho for o pequeno; 2, se seu tamanho for o médio; 3, se seu tamanho for o
+              grande.
             </p>
             <p class="text-block">
               Todo dano de fogo a ser infligido via a condição incendiado é somado a outros ainda a serem infligidos ao mesmo alvo via essa condição.
@@ -4961,7 +4978,8 @@
           </div>
           <dd>
             <p class="text-block">
-              Caso se inflija um dano total de choque [igual a/maior que] 1/4 da vida base de seu alvo, ele se torna atordoado durante o resto do segmento em que se estiver.
+              Caso se inflija um dano total de choque [igual a/maior que] 1/4 da vida base de seu alvo, ele se torna atordoado durante o resto do segmento em
+              que se estiver.
             </p>
           </dd>
         </div>
@@ -4981,7 +4999,7 @@
           </div>
           <dd>
             <p class="text-block">
-              Contra entes físicos, o dano de éter apenas é infligido caso ele reduza para 0 a vida de seu alvo.
+              Contra entes físicos, o dano de éter a ser infligido por um ataque apenas o é caso ele reduza para 0 a vida de seu alvo.
             </p>
           </dd>
         </div>
@@ -5024,7 +5042,7 @@
                 Torna-se indefeso.
               </li>
               <li>
-                Torna-se esgotado.
+                Torna-se esgotado, sendo todas suas jogadas atuais concluídas.
               </li>
             </ul>
           </dd>
@@ -5321,28 +5339,26 @@
           </div>
           <dd>
             <p class="text-block">
-              O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino incontestável para que qualquer humanoide seu com vontade igual ou
-              menor que seus marcadores desta condição:
+              O alvo desta condição afeta todos os entes bióticos que sejam do oponente de seu jogador e tenham vontade [menor que/igual a] seus marcadores
+              desta condição.
+            </p>
+            <p class="text-block">
+              O jogador de humanoides afetados pelo alvo desta condição deve gastar 1 ponto de destino incontestável para que eles:
             </p>
             <ul class="condition-effects-list">
-              <li>
-                Possa o mirar em <q>atacar</q>.
+              <li class="text-block">
+                Possam mirar o alvo desta condição em uma ação <q>atacar</q>.
               </li>
-              <li>
-                Possa o mirar em <q>canalizar</q>.
+              <li class="text-block">
+                Possam mirar o alvo desta condição em um efeito de magia.
               </li>
             </ul>
             <p class="text-block">
-              Em adição:
+              Esse ponto de destino é gasto por ação atinente a ser cometida.
             </p>
-            <ul class="condition-effects-list">
-              <li>
-                Bestas do oponente do jogador do alvo desta condição são inevitavelmente afetadas por ela, de modo a nunca atacarem o alvo desta condição.
-              </li>
-              <li>
-                Os demais entes do oponente do jogador do alvo desta condição não são afetados por ela.
-              </li>
-            </ul>
+            <p class="text-block">
+              Em adição, as bestas afetadas pelo alvo desta condição nunca o atacam.
+            </p>
           </dd>
         </div>
         <div id="condition-feared" class="condition-container">
@@ -5351,29 +5367,26 @@
           </div>
           <dd>
             <p class="text-block">
-              O oponente do jogador do alvo desta condição deve gastar 1 ponto de destino contestável para que qualquer humanoide seu com vontade igual ou menor
-              que seus marcadores desta condição:
+              O alvo desta condição afeta todos os entes bióticos que sejam do oponente de seu jogador e tenham vontade [menor que/igual a] seus marcadores
+              desta condição.
+            </p>
+            <p class="text-block">
+              O jogador de humanoides afetados pelo alvo desta condição deve gastar 1 ponto de destino contestável para que eles:
             </p>
             <ul class="condition-effects-list">
-              <li>
-                Possa o mirar em <q>engajar</q>.
+              <li class="text-block">
+                Possam mirar o alvo desta condição em uma ação <q>atacar</q> que desfira contra ele um ataque próximo.
               </li>
-              <li>
-                Em pré-combates e quando em uma zona de engajamento com esse alvo, não se torne incontrolável durante o combate atual enquanto continuar na
-                mesma zona de engajamento que a desse alvo.
+              <li class="text-block">
+                Possam mirar a casa do alvo desta condição em uma ação <q>engajar</q>.
               </li>
             </ul>
             <p class="text-block">
-              Em adição:
+              Esse ponto de destino é gasto por ação atinente a ser cometida.
             </p>
-            <ul class="condition-effects-list">
-              <li>
-                Bestas do oponente do jogador do alvo desta condição são inevitavelmente afetadas por ela, de modo a nunca atacarem o alvo desta condição.
-              </li>
-              <li>
-                Os demais entes do oponente do jogador do alvo desta condição não são afetados por ela.
-              </li>
-            </ul>
+            <p class="text-block">
+              Em adição, as bestas afetadas pelo alvo desta condição nunca o atacam.
+            </p>
           </dd>
         </div>
       </dl>
