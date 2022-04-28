@@ -1875,7 +1875,7 @@
                 <figcaption class="image-caption">
                   <p class="caption-text">
                     Em molduras, as manobras que uma arma confere a seu dono são mostradas por seu componente de estatísticas. Cada ícone lá representa uma
-                    estatística da manobra de sua seção, e ao pairar o cursor sobre um ícone o nome de sua estatística é exibido.
+                    estatística da manobra de sua seção, e ao pairar o cursor sobre um o nome de sua estatística é exibido.
                   </p>
                 </figcaption>
               </figure>
@@ -1910,17 +1910,16 @@
                 Quando uma fonte de manobras é alterada – normalmente, através da ação <q>manejar</q> –, os pontos perdidos via a antiga fonte persistem na
                 nova, de modo a serem subtraídos dos pontos iniciais desta. O resultado dessa subtração é convertido para 0 caso seja menor que esse valor.
               </p>
-              <p class="text-block">
-                Em adição, todos os lutadores têm um <b>quadro de combatividade</b>, que indica seus pontos iniciais e ainda disponíveis de suas fontes de
-                manobras atuais.
-              </p>
               <figure class="image-block">
                 <picture class="image-container">
-                  <img src="/game/assets/images/source/rulebooks/standard/portuguese/combativeness-chart.webp" alt="">
+                  <img src="/game/assets/images/source/rulebooks/standard/portuguese/maneuvers-effectivity.webp" alt="">
                 </picture>
                 <figcaption class="image-caption">
                   <p class="caption-text">
-                    Em combates, o quadro de combatividade de um combatente é exibido ao pressionar <kbd>7</kbd> com o cursor pairando sobre sua carta.
+                    Em molduras e para combatentes, a seção de efetividade mostra, dentre outros dados e nesta ordem, as fontes de manobras primária e
+                    secundária de sua carta, enquanto representadas por ícones das estatísticas de luta das que derivam seus pontos. Lá, estatísticas de ataques
+                    naturais são exibidas ao pairar o cursor sobre seu ícone, e, para armas, é possível acessar o conteúdo de sua carta ao clicar em seus
+                    ícones.
                   </p>
                 </figcaption>
               </figure>
@@ -1944,7 +1943,7 @@
               </p>
               <p class="text-block">
                 A quantidade de pontos oriundos de um mesmo modificador não pode ultrapassar -5 ou 5, e o total de pontos de modificadores a complementarem uma
-                manobra deve estar entre -10 e 10. Assim, para casos que resultem em valores acima dessas delimitações, esses valores são convertidos para a
+                manobra deve estar entre -10 e 10. Assim, para casos que resultem em valores além dessas delimitações, esses valores são convertidos para a
                 respectiva delimitação que lhes for mais próxima.
               </p>
               <hr>
@@ -2408,26 +2407,37 @@
                 Para cada senda há uma estatística de canalização de mesmo nome, que é a usada para magias da senda homônima. Com isso, uma magia apenas pode
                 ser ativada por entes que tenham algum nível na estatística de canalização de sua senda.
               </p>
-              <hr>
               <p class="text-block">
                 O nível de uma estatística de canalização define o mana base de seu ente para a senda lhe atinente, em que o mana concedido por uma estatística
-                é igual a 4 vezes seu nível. Como exemplo, um ente que tenha 2 níveis em Enoth tem, para magias dessa senda, inicialmente 8 pontos de mana
-                disponíveis.
+                é igual a 4 vezes seu nível. Como exemplo, um ente que tenha 2 níveis em Enoth tem inicialmente 8 pontos de mana disponíveis para magias dessa
+                senda.
               </p>
+              <hr>
               <p class="text-block">
                 Quase todas as magias têm um <b>custo de mana</b> para canalização. Quando uma magia é <em>usada</em>, seu custo de mana é subtraído do mana
                 ainda disponível de seu canalizador para sua senda. Com isso, uma magia apenas pode ser canalizada caso seu custo de mana não seja maior que
                 esse mana disponível.
               </p>
               <p class="text-block">
-                Em muitos casos, o custo de mana de uma magia não é fixo, mas, sim, uma extensão entre um custo mínimo e um custo máximo, de modo que seja
-                possível escolher quantos pontos de mana serão gastos para a canalização de sua magia. Os benefícios de se gastar um mana superior ao custo
-                mínimo variam de acordo com os dados e efeitos de cada magia, e, neste manual, podem, de modo geral, ser entendidos, sobretudo, nas seções
-                <a href="#magics-potency">Potência de magias</a> e <a href="#magics-duration">Duração de magias</a>.
-              </p>
-              <p class="text-block">
                 O mana a ser gasto para a canalização de uma magia é atribuído ao início da ação <q>canalizar</q>. Porém, caso essa ação seja interrompida, esse
                 mana é preservado por seu canalizador.
+              </p>
+              <p class="text-block">
+                Em adição, em muitos casos, o custo de mana de magias não é fixo, mas, sim, uma extensão entre um custo mínimo e um custo máximo, de modo que
+                seja possível escolher quantos pontos de mana atribuir à canalização da magia alvo. Os benefícios de se gastar um mana superior ao custo mínimo
+                variam de acordo com os dados e efeitos de cada magia; neste manual, eles podem ser entendidos de modo geral, sobretudo, nas seções
+                <a href="#magics-potency">Potência de magias</a> e <a href="#magics-duration">Duração de magias</a>.
+              </p>
+              <hr>
+              <p class="text-block">
+                De modo complementar aos custos de mana mínimo e máximo, chama-se de <b>custo de uso</b> o mana que é gasto com uma magia durante um uso seu.
+                Com isso, esse custo é por padrão igual ao mana atribuído para a canalização de sua magia, embora ele possa ser maior em situações descritas na
+                seção <a href="#magics-duration">Duração de magias</a>.
+              </p>
+              <p class="text-block">
+                O custo de uso de toda magia é limitado por um <b>custo máximo de uso</b>, que, quando não explicitado o contrário, por padrão é igual a 20.
+                Durante um uso de uma magia, não é possível gastar com ela mais mana que o valor de seu custo máximo de uso, pelo que magias cujo custo de mana
+                mínimo atual seja maior que seu custo máximo de uso não são canalizáveis.
               </p>
               <hr>
               <p class="text-block">
@@ -2444,18 +2454,6 @@
                 ser 9, e seu mana de Faoth continua a ser 8. Caso ele, então, gaste 5 pontos de mana para canalizar uma magia de Faoth, seu mana total e de Voth
                 passam a ser 4, e o de Faoth, 3. Caso, por fim, ele gaste 4 pontos de mana para canalizar uma magia de Voth, seu mana em todos os casos passa a
                 ser 0, pelo que ele não pode mais canalizar magias com custo de mana.
-              </p>
-              <hr>
-              <p class="text-block">
-                De modo complementar aos custos de mana mínimo e máximo, chama-se de <b>custo de uso</b> o mana que é efetivamente gasto com uma magia durante
-                um uso seu.
-              </p>
-              <p class="text-block">
-                O custo de uso de toda magia é limitado por um <b>custo máximo de uso</b>, que, quando não explicitado o contrário, por padrão é igual a 20.
-              </p>
-              <p class="text-block">
-                Durante um uso de uma magia, não é possível gastar mais mana com ela do que o valor de seu custo máximo de uso, pelo que magias cujo custo de
-                mana mínimo atual seja maior que seu custo máximo de uso não são canalizáveis.
               </p>
               <hr>
               <p class="text-block">
@@ -2715,8 +2713,8 @@
                 Os <b>atributos</b> são as estatísticas básicas de entes, sendo definidos, sobretudo, segundo sua raça.
               </p>
               <p class="text-block">
-                Ao longo de uma batalha, é comum que os valores dos atributos sofram diversas modificações. Contudo, exceto quando explicitado o contrário, por
-                padrão eles sempre variam de 0 a 10. Assim, para casos que resultem em valores acima dessas delimitações, esses valores são convertidos para a
+                Ao longo de uma batalha, é comum que valores de atributos sofram diversas modificações. Contudo, exceto quando explicitado o contrário, por
+                padrão eles sempre variam de 0 a 10. Assim, para casos que resultem em valores além dessas delimitações, esses valores são convertidos para a
                 delimitação que lhes for mais próxima.
               </p>
               <hr>
@@ -3086,9 +3084,8 @@
             Além de restringir os equipamentos vinculáveis a seu humanoide, a contagem de peso também influencia o valor de sua agilidade.
           </p>
           <p class="text-block">
-            Desconsiderando outros ajustes de agilidade – como seus pontos gastos em manobras –, o valor atual da agilidade de um humanoide é igual ao maior
-            valor entre 0 e o valor base de sua agilidade menos o valor de sua contagem de peso, sendo esse valor ajustado tão logo a contagem de peso de seu
-            humanoide mude.
+            Desconsiderando outros ajustes de agilidade – como seus pontos gastos em manobras –, o valor atual da agilidade de um humanoide é igual a seu valor
+            base menos o valor atual de sua contagem de peso, sendo reajustado tão logo a contagem de peso de seu humanoide mude.
           </p>
           <hr>
           <p class="text-block">
