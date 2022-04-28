@@ -92,7 +92,7 @@ defineProperties: {
         // Título
         title: 'Destino Agraciado',
         // Descrição
-        description: 'Em turnos da batalha, o primeiro ponto de destino usado via cada halfing é gratuito, e pode ser usado mesmo quando seu jogador não tiver pontos de destino.'
+        description: 'Em turnos da batalha, o primeiro ponto de destino usado via cada halfing é gratuito, e pode o ser mesmo quando seu jogador não tiver pontos de destino.'
       }
     } );
 
