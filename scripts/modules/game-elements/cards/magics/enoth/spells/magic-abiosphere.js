@@ -80,7 +80,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, entes bióticos na grade do oponente ganham 1 marcador de enfermo por turno decorrido desde a ativação desta magia, até o limite desses marcadores.';
+      'Em pré-combates, entes bióticos na grade do oponente ganham 1 marcador de enfermo por turno da batalha concluído desde a ativação desta magia.';
   }
 
   // Ordem inicial das variações desta carta na grade

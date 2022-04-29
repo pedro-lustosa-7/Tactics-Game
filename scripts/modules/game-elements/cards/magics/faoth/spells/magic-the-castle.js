@@ -80,7 +80,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      '1 vez por parada de combate defensiva tua, podes gastar 1 ponto de destino incontestável para conceder ao defensor 3 pontos de bônus de defesa.\n\n' +
+      '1 vez por parada de combate defensiva tua, podes gastar 1 ponto de destino incontestável para que o defensor ganhe 3 pontos de bônus de defesa.\n\n' +
       'O custo de mana mínimo desta magia diminui em 2 por parada de combate lançada pelo oponente, até ser igual a 4.';
   }
 
