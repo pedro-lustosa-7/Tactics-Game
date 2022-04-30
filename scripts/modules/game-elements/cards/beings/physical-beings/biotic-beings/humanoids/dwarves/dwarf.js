@@ -83,7 +83,7 @@ defineProperties: {
         // Título
         title: 'Produção Engenhosa',
         // Descrição
-        description: 'Ao montar baralhos, o preço de equipamentos é reduzido em 10 moedas por anão no baralho alvo, até uma redução máxima de 60 moedas ou um preço mínimo de 5 moedas.'
+        description: 'Ao montar baralhos, o preço de equipamentos é reduzido em 5 moedas por nível de experiência detido por anões no baralho alvo, até uma redução máxima de 60 moedas ou um preço mínimo de 5 moedas.'
       },
       // Essência Antimágica
       antimagicEssence: {
@@ -148,8 +148,8 @@ defineProperties: {
   // Ativação do efeito da característica 'ingeniousCraftsmanship'
   Dwarf.triggerIngeniousCraftsmanship = function ( deck, equipments = deck.cards.equipments ) {
     // Identificadores
-    var dwarvesAmount = deck.cards.beings.filter( being => being.content.typeset.race == 'dwarf' ).length,
-        coinsToReduce = Math.min( dwarvesAmount * 10, 60 );
+    var dwarvesArray = deck.cards.beings.filter( being => being.content.typeset.race == 'dwarf' ),
+        coinsToReduce = Math.min( dwarvesArray.reduce( ( accumulator, current ) => accumulator += current.content.typeset.experience.level * 5, 0 ), 60 );
 
     // Validação
     if( m.app.isInDevelopment ) {

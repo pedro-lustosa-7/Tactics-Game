@@ -1327,8 +1327,7 @@
                 </picture>
                 <figcaption class="image-caption">
                   <p class="caption-text">
-                    Em molduras, quando existentes as características de uma raça são exibidas ao pairar o cursor sobre o ícone que ladeia o título de sua
-                    carta.
+                    Em molduras e para humanoides, suas características são exibidas ao pairar o cursor sobre o valor de sua seção de raça.
                   </p>
                 </figcaption>
               </figure>
@@ -1836,7 +1835,7 @@
                 <figcaption class="image-caption">
                   <p class="caption-text">
                     Em molduras, as estatísticas de luta de humanoides são exibidas em seu componente de estatísticas. Ao pairar o cursor sobre um de seus
-                    ícones, é exibido o nome da estatística lhe atinente. Em adição, níveis de luta acima do base para a raça de seu humanoide são mostrados em
+                    ícones, é mostrado o nome da estatística lhe atinente. Em adição, níveis de luta acima do base para a raça de seu humanoide aparecem em
                     verde.
                   </p>
                 </figcaption>
@@ -2501,8 +2500,8 @@
                 </picture>
                 <figcaption class="image-caption">
                   <p class="caption-text">
-                    Em molduras, as estatísticas de canalização de humanoides são exibidas em seu componente de estatísticas. Ao pairar o cursor sobre um de
-                    seus ícones, é exibido o nome da senda lhe atinente.
+                    Em molduras, as estatísticas de canalização são exibidas no componente de estatísticas. Ao pairar o cursor sobre um de seus ícones, é
+                    mostrado o nome da senda lhe atinente.
                   </p>
                 </figcaption>
               </figure>
@@ -2528,8 +2527,8 @@
                 </picture>
                 <figcaption class="image-caption">
                   <p class="caption-text">
-                    Em molduras, o custo de mana para canalização de uma magia é mostrado via um único valor quando é fixo e via seu valor mínimo seguido de seu
-                    valor máximo quando varia. Ao pairar o cursor lá, essas delimitações são explicitadas.
+                    Em molduras, o custo de mana para canalização de uma magia é mostrado: quando fixo, via seu valor único; quando varia, via, nesta ordem, seu
+                    valor mínimo, um separador e seu valor máximo.
                   </p>
                 </figcaption>
               </figure>
@@ -2586,17 +2585,34 @@
             </header>
             <div class="content-body">
               <p class="text-block">
-                A <b>potência</b> de uma magia representa sua energia mágica, que viabiliza seu uso.
+                A <b>potência</b> de uma magia representa o mana que viabiliza um uso seu.
               </p>
+              <p class="text-block">
+                Em geral, ela interage com mecânicas que, sobretudo, buscam suprimir os efeitos de sua magia, ou interromper seu uso. Nesses casos, quanto maior
+                a potência de uma magia, mais difícil é para a suprimir e a interromper.
+              </p>
+              <hr>
               <p class="text-block">
                 A potência de toda magia em desuso é sempre 0, e, quando uma é usada, durante seu tempo de uso por padrão sua potência passa a ser igual ao mana
                 gasto em sua canalização. Com isso, a princípio a potência de uma magia em uso é igual a seu custo de uso, embora esses valores possam divergir
                 por força de efeitos ou do tempo de uso de uma magia, descrito na seção <a href="#magics-duration">Duração de magias</a>.
               </p>
               <p class="text-block">
-                Em geral, a potência interage com mecânicas que, sobretudo, buscam suprimir os efeitos de sua magia, ou interromper seu uso. Nesses casos,
-                quanto maior a potência de uma magia, mais difícil é para a suprimir e a interromper.
+                Em adição, a potência base de uma magia é igual: enquanto ela estiver em desuso, a 0; enquanto ela estiver em uso, à potência definida ao início
+                de seu uso atual.
               </p>
+              <figure class="image-block">
+                <picture class="image-container">
+                  <img src="/game/assets/images/source/rulebooks/standard/portuguese/potency.webp" alt="">
+                </picture>
+                <figcaption class="image-caption">
+                  <p class="caption-text">
+                    Em molduras e para magias, a seção de potência aparece apenas na tela de partidas. Seu valor equivale à potência atual de sua magia, pelo
+                    que apenas é diferente de 0 enquanto ela estiver em uso. Em adição, esse valor aparece em verde caso seja maior que a potência base de sua
+                    magia e em vermelho caso seja menor; nesses casos, a potência base é exibida ao pairar o cursor sobre a atual.
+                  </p>
+                </figcaption>
+              </figure>
             </div>
           </section>
           <section id="magic-clashes">
@@ -2667,9 +2683,9 @@
                 </picture>
                 <figcaption class="image-caption">
                   <p class="caption-text">
-                    Em molduras, os níveis das estatísticas de canalização de magias polares aparecem em verde quando forem positivos, e em vermelho quando
-                    forem negativos. Em adição, ao pairar o cursor no ícone de uma estatística de magia polar, a polaridade de seu canalizador para sua senda
-                    é explicitada.
+                    Em molduras, os níveis das estatísticas de canalização de magias polares aparecem em verde quando forem positivos e em vermelho quando forem
+                    negativos. Em adição, ao pairar o cursor no ícone de uma estatística de magia polar, a polaridade de seu canalizador para sua senda é
+                    explicitada.
                   </p>
                 </figcaption>
               </figure>
@@ -2724,6 +2740,17 @@
                 A ação <q>sustentar</q> sempre tem um custo de fluxo – que varia segundo a magia alvo –, e, ao seu fim, ocorre uma <b>sustentação</b> de sua
                 magia, que provoca um efeito expresso na descrição do efeito dessa magia.
               </p>
+              <figure class="image-block">
+                <picture class="image-container">
+                  <img src="/game/assets/images/source/rulebooks/standard/portuguese/sustained-flow-cost.webp" alt="">
+                </picture>
+                <figcaption class="image-caption">
+                  <p class="caption-text">
+                    Em molduras e para magias sustentadas, seu custo de fluxo para sustentação é mostrado após o para canalização, na seção de custo de fluxo.
+                    Ao pairar o cursor sobre os valores dessa seção, é explicitado o custo de fluxo indicado por cada um.
+                  </p>
+                </figcaption>
+              </figure>
               <p class="text-block">
                 Por padrão, mesmo após uma sustentação, a ação <q>sustentar</q> continua em andamento, pelo que seu custo de fluxo é aplicado a uma nova
                 sustentação. Apesar disso, essa ação, como as demais, pode ser interrompida a qualquer momento, através, por exemplo, da ação <q>abortar</q>.
@@ -2736,6 +2763,18 @@
                 O mana gasto em sustentações também precisa provir da senda de sua magia, também é afetável pelo ônus de polaridade e também contribui para o
                 custo de uso de sua magia; ele, porém, não afeta sua potência.
               </p>
+              <figure class="image-block">
+                <picture class="image-container">
+                  <img src="/game/assets/images/source/rulebooks/standard/portuguese/sustained-mana-cost.webp" alt="">
+                </picture>
+                <figcaption class="image-caption">
+                  <p class="caption-text">
+                    Em molduras e para magias sustentadas, seu custo de mana para sustentação, quando existente, é mostrado após o para canalização, na seção de
+                    custo de mana. Em adição, se o custo máximo de uso de sua magia não for 20, ele também é mostrado, após o custo de mana para sustentação. Ao
+                    pairar o cursor sobre os valores da seção de custo de mana, é explicitado o que cada um indica.
+                  </p>
+                </figcaption>
+              </figure>
               <p class="text-block">
                 Caso não seja abortada e o mana de seu canalizador seja suficiente, por padrão uma ação <q>sustentar</q> continua em andamento até que o custo
                 de uso de sua magia alcance seu custo máximo de uso, após o que essa ação é concluída.
@@ -2762,6 +2801,17 @@
               <p class="text-block">
                 Em adição, o mana a ser atribuído para a canalização de magias persistentes por padrão precisa ser um múltiplo de seu custo de persistência.
               </p>
+              <figure class="image-block">
+                <picture class="image-container">
+                  <img src="/game/assets/images/source/rulebooks/standard/portuguese/persistence-mana-cost.webp" alt="">
+                </picture>
+                <figcaption class="image-caption">
+                  <p class="caption-text">
+                    Em molduras e para magias persistentes, seu custo de persistência é exibido ao pairar o cursor sobre o valor de sua potência. Contudo,
+                    quando ele ainda não tiver sido definido, apenas é apontado como dinâmico.
+                  </p>
+                </figcaption>
+              </figure>
               <p class="text-block">
                 Como exemplo do funcionamento da duração de magias persistentes:
               </p>
@@ -2811,6 +2861,17 @@
             intensidades distintas, representadas por <b>marcadores</b>. Desse modo, quanto mais marcadores de uma condição gradativa um ente tiver, maior o
             grau sob que ela o afeta.
           </p>
+          <figure class="image-block">
+            <picture class="image-container">
+              <img src="/game/assets/images/source/rulebooks/standard/portuguese/conditions.webp" alt="">
+            </picture>
+            <figcaption class="image-caption">
+              <p class="caption-text">
+                Em molduras, quando existentes as condições de um ente são exibidas ao pairar o cursor sobre o ícone que ladeia o título de sua carta. Em
+                adição, lá a quantidade de marcadores atuais de uma condição gradativa é indicada ao lado de seu nome.
+              </p>
+            </figcaption>
+          </figure>
           <hr>
           <p class="text-block">
             Toda condição de um ente é completamente removida tão logo ele seja inativado, assim como, quando existente, após o tempo especificado pela condição
@@ -2855,6 +2916,19 @@
                 padrão eles sempre variam de 0 a 10. Assim, para casos que resultem em valores além dessas delimitações, esses valores são convertidos para a
                 delimitação que lhes for mais próxima.
               </p>
+              <figure class="image-block">
+                <picture class="image-container">
+                  <img src="/game/assets/images/source/rulebooks/standard/portuguese/attributes.webp" alt="">
+                </picture>
+                <figcaption class="image-caption">
+                  <p class="caption-text">
+                    Em molduras, a seção de atributos fica no componente de estatísticas para humanoides e no de dados para fichas. Ao pairar o cursor sobre um
+                    de seus ícones, é mostrado o nome do atributo lhe atinente. Em adição, lá os valores exibidos são os atuais de seu ente, e aparecem em verde
+                    caso sejam maiores que seu respectivo valor base e em vermelho caso sejam menores; nesses casos, o valor base é exibido ao pairar o cursor
+                    sobre o atual.
+                  </p>
+                </figcaption>
+              </figure>
               <hr>
               <p class="text-block">
                 Os atributos de entes bióticos são sempre:
@@ -2884,6 +2958,16 @@
                   os com poucos pontos nesse atributo. Caso os pontos de vontade cheguem a 0, seu ente é removido da batalha.
                 </li>
               </ul>
+              <figure class="image-block">
+                <picture class="image-container">
+                  <img src="/game/assets/images/source/rulebooks/standard/portuguese/humanoid-base-attributes.webp" alt="">
+                </picture>
+                <figcaption class="image-caption">
+                  <p class="caption-text">
+                    A imagem acima exibe os atributos base das raças humanoides.
+                  </p>
+                </figcaption>
+              </figure>
               <p class="text-block">
                 Os atributos de constructos são como os de entes bióticos, exceto que eles não têm nem vigor nem vontade.
               </p>
@@ -3197,6 +3281,17 @@
               A eficácia de alguns efeitos de equipamentos. Em geral, quanto maior um equipamento, melhor seu efeito é.
             </li>
           </ul>
+          <figure class="image-block">
+            <picture class="image-container">
+              <img src="/game/assets/images/source/rulebooks/standard/portuguese/stats-by-size.webp" alt="">
+            </picture>
+            <figcaption class="image-caption">
+              <p class="caption-text">
+                A imagem acima mostra as diferenças das estatísticas de manobras entre uma arma pequena – na moldura de cima – e sua versão média – na moldura
+                de baixo.
+              </p>
+            </figcaption>
+          </figure>
         </div>
       </section>
       <section id="weight-and-weight-score">
@@ -3217,6 +3312,17 @@
           <p class="text-block">
             Desse modo, um humanoide não pode ser o dono de equipamentos que fariam com que sua contagem de peso atual ultrapassasse 5.
           </p>
+          <figure class="image-block">
+            <picture class="image-container">
+              <img src="/game/assets/images/source/rulebooks/standard/portuguese/weight-score.webp" alt="">
+            </picture>
+            <figcaption class="image-caption">
+              <p class="caption-text">
+                Em molduras, ao pairar o cursor sobre o valor da contagem de peso de um humanoide, são exibidos os equipamentos que contribuem para ele e suas
+                respectivas pontuações de peso.
+              </p>
+            </figcaption>
+          </figure>
           <hr>
           <p class="text-block">
             Além de restringir os equipamentos vinculáveis a seu humanoide, a contagem de peso também influencia o valor de sua agilidade.
@@ -5156,7 +5262,7 @@
               O alcance deste ataque é sempre R1.
             </p>
             <p class="text-block">
-              Este ataque é um disparo mágico com custo de mana. Seus pontos são iguais aos pontos de mana gastos, e têm 5 pontos de dano de mana.
+              Este ataque é um disparo mágico com custo de mana de Powth. Seus pontos são iguais aos pontos de mana gastos, e têm 5 pontos de dano de mana.
             </p>
           </dd>
         </div>

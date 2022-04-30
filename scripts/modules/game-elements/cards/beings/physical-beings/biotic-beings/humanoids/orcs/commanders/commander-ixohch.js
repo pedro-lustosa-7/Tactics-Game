@@ -147,7 +147,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Para cada humanoide do oponente que removeres, ganhas 1 ponto de destino: intransitivo, se esse humanoide for um orque, goblin ou ogro; transitivo, do contrário.\n\n' +
-      'Magias de Faoth do oponente têm seus efeitos desabilitados enquanto sua potência atual for [menor que/igual ao] dobro de teus pontos de destino.';
+      'Paradas de combate ofensivas tuas têm um modificador de ataque estático igual à diferença entre os pontos de destino atuais teus e do oponente.';
   }
 
   // Ordem inicial das variações desta carta na grade

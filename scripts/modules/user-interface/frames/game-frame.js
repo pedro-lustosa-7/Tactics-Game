@@ -539,8 +539,7 @@ defineProperties: {
 
               // Retorna ícone do título
               return new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconPath.super ][ iconPath.sub ] ] );
-            } )(),
-            cardTraits = Object.values( sourceCard.content.traits ?? {} );
+            } )();
 
         // Inserção dos elementos
         titleContainer.addChild( titleText, titleIcon );
@@ -550,34 +549,6 @@ defineProperties: {
 
         // Posicionamento do texto
         titleText.position.set( titleIcon.width + 10, titleContainer.height * .5 - titleText.height * .5 );
-
-        // Definição do texto suspenso sobre características, se aplicável
-        if( cardTraits.length ) {
-          // Montagem do texto suspenso
-
-          /// Cabeçalho
-          titleIcon.hoverText = `Características de ${ m.displayTexts.getRace( sourceCard.content.typeset.race, { plural: true } ) }\n\n`;
-
-          /// Corpo
-          for( let trait of cardTraits ) titleIcon.hoverText += `${ trait.title }\n  ${ trait.description }\n\n`;
-
-          /// Remoção da quebra de linha final
-          titleIcon.hoverText = titleIcon.hoverText.trimEnd();
-
-          // Configurações do ícone com texto suspenso
-
-          /// Interatividade
-          titleIcon.interactive = true;
-
-          /// Nome do texto suspenso
-          titleIcon.hoverTextName = `${ frame.name }-fixedContent-hover-text`;
-
-          /// Tamanho da fonte do texto suspenso
-          titleIcon.hoverTextFontSize = -12;
-
-          /// Adição do evento para exibição do texto suspenso
-          titleIcon.addListener( 'mouseover', m.app.showHoverText );
-        }
 
         // Retorna contedor do título
         return titleContainer;
@@ -598,7 +569,26 @@ defineProperties: {
           // Raça
           cardDataSections.race = buildSingleComponentSection( {
             caption: m.displayTexts.getTypeset( 'race' ) + ':',
-            text: { value: m.displayTexts.getRace( cardTypeset.race ) }
+            text: {
+              value: m.displayTexts.getRace( cardTypeset.race ),
+              hoverText: ( function () {
+                // Identificadores
+                var hoverText = '',
+                    cardTraits = Object.values( sourceCard.content.traits );
+
+                // Montagem do texto suspenso
+
+                /// Cabeçalho
+                hoverText += `Características de ${ m.displayTexts.getRace( sourceCard.content.typeset.race, { plural: true } ) }\n\n`;
+
+                /// Corpo
+                for( let trait of cardTraits ) hoverText += `${ trait.title }\n  ${ trait.description }\n\n`;
+
+                // Retorna texto suspenso
+                return hoverText;
+              } )().trimEnd(),
+              hoverTextFontSize: -12
+            }
           } ),
           // Ambiente
           cardDataSections.environment = buildSingleComponentSection( {
@@ -1212,29 +1202,23 @@ defineProperties: {
                 value: cardStats.current.potency.toString(),
                 hoverText: ( function () {
                   // Identificadores
-                  var [ hoverText, potencyText ] = [ '', '' ],
+                  var hoverText = '',
                       [ currentPotency, basePotency ] = [ cardStats.current.potency, cardStats.base.potency ];
 
                   // Exibição do custo para persistência, se aplicável
                   if( cardTypeset.duration == 'persistent' ) hoverText += 'Custo para persistência: ' + (
-                    sourceCard.isDynamicPersistence && !cardStats.current.manaCost.toPersist ? 'Indefinido' : cardStats.current.manaCost.toPersist.toString()
+                    sourceCard.isDynamicPersistence && !cardStats.current.manaCost.toPersist ? 'Dinâmico' : cardStats.current.manaCost.toPersist.toString()
                   );
 
-                  // Encerra função caso não haja potência atual
-                  if( !currentPotency ) return hoverText;
+                  // Encerra função caso potência atual seja igual à base
+                  if( currentPotency == basePotency ) return hoverText;
 
-                  // Exibição da potência atual
-                  potencyText += `Potência atual: ${ currentPotency }`;
-
-                  // Acrescenta potência base, se diferente
-                  if( currentPotency != basePotency ) potencyText += ` (Base: ${ basePotency })`;
-
-                  // Une texto sobre potência com texto suspenso
-                  hoverText = potencyText + '\n' + hoverText;
+                  // Adiciona a texto suspenso potência base
+                  hoverText = `Base: ${ basePotency }\n` + hoverText;
 
                   // Retorna texto suspenso
                   return hoverText;
-                } )()
+                } )().trimEnd()
               }
             } ) :
             // Disponibilidade
@@ -1743,6 +1727,9 @@ defineProperties: {
           // Define nome para o texto suspenso
           sectionContainer[ elementName ].hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
 
+          // Define tamanho da fonte do texto suspenso
+          sectionContainer[ elementName ].hoverTextFontSize = config[ elementName ].hoverTextFontSize ?? -11;
+
           // Adiciona evento para exibição do texto suspenso
           sectionContainer[ elementName ].addListener( 'mouseover', m.app.showHoverText );
         }
@@ -1813,6 +1800,9 @@ defineProperties: {
 
             // Definição do nome de textos suspensos
             element.hoverTextName = `${ frame.name }-toggleableContent-hover-text`;
+
+            // Definição do tamanho da fonte de textos suspensos
+            element.hoverTextFontSize = -11;
 
             // Adição de evento para exibição de texto suspenso
             element.addListener( 'mouseover', m.app.showHoverText );
