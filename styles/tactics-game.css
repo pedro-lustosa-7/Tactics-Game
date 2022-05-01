@@ -1,24 +1,31 @@
 @charset "UTF-8";
 
-#tactics-game
-  { font: 14px/1.2 'Source Sans Pro', sans-serif; color: black; width: 100vw; height: 100vh; padding: 0; overflow: hidden; margin: 0 }
+#tactics-game {
+  font: 14px/1.2 'Source Sans Pro', sans-serif; color: black; width: 100vw; height: 100vh; padding: 0; overflow: hidden; margin: 0;
+}
 
-#tactics-game .game-container
-  { display: flex; justify-content: center; align-items: center; width: inherit; height: inherit; background-color: black }
+#tactics-game .game-container {
+  display: flex; justify-content: center; align-items: center; width: inherit; height: inherit; background-color: black;
+}
 
-#notice-bar
-  { box-sizing: border-box; opacity: 0; color: white; text-align: center; min-width: 320px; max-width: 800px; padding: 5px 10px; border-radius: 6px;
-    position: absolute; top: 70px; left: 50%; transform: translateX( -50% ); cursor: default; user-select: none }
+#notice-bar {
+  box-sizing: border-box; opacity: 0; color: white; text-align: center; min-width: 320px; max-width: 800px; padding: 5px 10px; border-radius: 6px;
+  position: absolute; top: 70px; left: 50%; transform: translateX( -50% ); cursor: default; user-select: none;
+}
 
-#notice-bar.fade-in
- { animation: fade-in 1s ease-out forwards running }
+#notice-bar.fade-in {
+  animation: fade-in 1s ease-out forwards running;
+}
 
-#notice-bar.warning
-  { background-color: hsl( 0deg, 90%, 25% ) }
+#notice-bar.warning {
+  background-color: hsl( 0deg, 90%, 25% );
+}
 
 @keyframes fade-in {
-  from
-    { opacity: 0 }
-  to
-    { opacity: 1 }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }

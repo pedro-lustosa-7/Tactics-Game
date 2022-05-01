@@ -84,7 +84,7 @@ defineProperties: {
         // Título
         title: 'Integração Social',
         // Descrição
-        description: 'Em escopos de comando, o máximo de humanos comandáveis, quando não [nulo/infinito], aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho esteja acima da mínima por 1, 3 e 5.'
+        description: 'Em escopos de comando, o máximo de humanos comandáveis, quando acima de 0, aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho principal esteja acima da mínima por 1, 3 e 5.'
       },
       // Flexibilidade Tática
       tacticalFlexibility: {

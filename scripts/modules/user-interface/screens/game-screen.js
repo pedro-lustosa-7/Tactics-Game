@@ -123,7 +123,7 @@ defineProperties: {
     gameScreen.showScreenShortcuts = function ( event ) {
       // Valida execução da função se via evento de teclado
       if( event?.type == 'keydown' ) {
-        // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+        // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
         if( event.repeat ) return;
 
         // Apenas executa função caso teclas pressionadas sejam válidas

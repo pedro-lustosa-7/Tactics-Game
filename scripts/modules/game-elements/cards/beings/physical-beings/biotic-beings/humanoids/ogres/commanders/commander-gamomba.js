@@ -124,7 +124,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Este comandante desreleva o efeito de "Caminhada Lenta" ao [entrar/sair] de zonas de engajamento com ao menos 1 tropa tua.\n\n' +
+      'Este comandante desconsidera o efeito de "Caminhada Lenta" ao [entrar/sair] de zonas de engajamento com ao menos 1 tropa tua.\n\n' +
       'Enquanto este comandante ocupar casas com: halfings teus, atos contra ele para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "engajar" se torna livre, e também pode mirar qualquer zona de engajamento ocupada.';
   }
 

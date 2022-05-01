@@ -69,7 +69,7 @@ defineProperties: {
           // Título
           caption: 'Manual',
           // Ação ao se clicar
-          action: () => false
+          action: () => window.open( '/rulebook/', 'tactics-rulebook' )
         },
         // Vídeos
         videos: {

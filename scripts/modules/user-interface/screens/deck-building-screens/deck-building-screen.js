@@ -1602,7 +1602,7 @@ Object.defineProperties( DeckBuildingScreen, {
   // Define moldura em foco
   setFocusedFrame: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -1626,7 +1626,7 @@ Object.defineProperties( DeckBuildingScreen, {
   // Altera componente visível do conteúdo em molduras
   changeFrameContentComponent: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -1669,7 +1669,7 @@ Object.defineProperties( DeckBuildingScreen, {
   // Inativa todos os filtros de dadas seções
   inactivateSectionFilters: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -1709,7 +1709,7 @@ Object.defineProperties( DeckBuildingScreen, {
   // Alterna exibição das seções de cartas
   toggleCardSections: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -1756,7 +1756,7 @@ Object.defineProperties( DeckBuildingScreen, {
   // Alterna modo de layout
   changeLayoutMode: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas

@@ -181,7 +181,7 @@ defineProperties: {
     // Atualiza estado do uso de teclas de controle
     updateKeysPressed: {
       value: function ( event ) {
-        // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+        // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
         if( event.repeat ) return;
 
         // Identifica tecla de controle alvo – se alguma –, e retorna seu estado de uso

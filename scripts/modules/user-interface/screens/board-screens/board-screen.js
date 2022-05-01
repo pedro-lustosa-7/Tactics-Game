@@ -864,7 +864,7 @@ Object.defineProperties( BoardScreen, {
   // Define moldura em foco
   setFocusedFrame: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -880,7 +880,7 @@ Object.defineProperties( BoardScreen, {
   // Controla exibição das molduras da tela
   toggleFrame: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -899,7 +899,7 @@ Object.defineProperties( BoardScreen, {
   // Altera componente visível do conteúdo em molduras
   changeFrameContentComponent: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -922,7 +922,7 @@ Object.defineProperties( BoardScreen, {
   // Filtra exibição de cartas segundo sua atividade
   showCardsByActivity: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -955,7 +955,7 @@ Object.defineProperties( BoardScreen, {
   // Filtra exibição de cartas segundo propriedades da carta alvo
   showCardsByTargetCardProperties: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -1083,7 +1083,7 @@ Object.defineProperties( BoardScreen, {
   // Desfaz filtros de exibição de cartas, de modo a mostrar todas
   showAllCards: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -1110,7 +1110,7 @@ Object.defineProperties( BoardScreen, {
   // Alterna exibição das seções de cartas
   toggleCardSections: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas

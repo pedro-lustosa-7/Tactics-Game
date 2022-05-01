@@ -2660,7 +2660,7 @@ defineProperties: {
           coinsIcon.hoverText = 'Moedas disponíveis';
 
           /// Do texto
-          coinsText.hoverText = `Valor máximo: ${ deckCoins.max }\n` + `Valor usado: ${ deckCoins.spent }`;
+          coinsText.hoverText = `Moedas totais: ${ deckCoins.max }\n` + `Moedas gastas: ${ deckCoins.spent }`;
 
           // Itera por componentes do indicador de moedas
           for( let component of [ 'bitmap', 'icon' ] ) {
@@ -2966,7 +2966,7 @@ defineProperties: {
       coinsContainer.bitmap.tint = coinsContainer.bitmap.text < 0 ? m.data.colors.red : m.data.colors.white;
 
       /// Texto suspenso
-      coinsContainer.bitmap.hoverText = `Valor máximo: ${ targetCoins.max }\n` + `Valor usado: ${ targetCoins.spent }`;
+      coinsContainer.bitmap.hoverText = `Moedas totais: ${ targetCoins.max }\n` + `Moedas gastas: ${ targetCoins.spent }`;
 
       /// Posicionamento horizontal do ícone
       coinsContainer.icon.x = coinsContainer.bitmap.x + coinsContainer.bitmap.width + 2;

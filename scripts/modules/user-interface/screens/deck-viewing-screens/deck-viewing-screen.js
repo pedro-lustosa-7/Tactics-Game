@@ -746,7 +746,7 @@ Object.defineProperties( DeckViewingScreen, {
   // Altera componente visível do conteúdo em molduras
   changeFrameContentComponent: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
@@ -787,7 +787,7 @@ Object.defineProperties( DeckViewingScreen, {
   // Alterna exibição das seções de cartas
   toggleCardSections: {
     value: function ( event ) {
-      // Desreleva eventos decorrentes de teclas a continuarem a ser pressionadas
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
