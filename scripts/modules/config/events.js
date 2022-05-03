@@ -46,10 +46,10 @@ defineProperties: {
   // Para fim de mudanças na atividade de cartas
   events.cardActivityEnd = {};
 
-  // Para início de mudanças no vinculamento de cartas
+  // Para início de mudanças na vinculação de cartas
   events.cardAttachabilityStart = {};
 
-  // Para fim de mudanças no vinculamento de cartas
+  // Para fim de mudanças na vinculação de cartas
   events.cardAttachabilityEnd = {};
 
   // Para início de mudanças no uso de cartas
@@ -1092,7 +1092,7 @@ defineProperties: {
     // Identificadores
     let cardAttachabilityStart = events.cardAttachabilityStart;
 
-    // Qualquer mudança de vinculamento
+    // Qualquer mudança de vinculação
     cardAttachabilityStart.any = {
       // Adiciona evento
       add: ( target, handler, config ) => events.addEvent( 'card-attachability-start-any', target, handler, config ),
@@ -1174,7 +1174,7 @@ defineProperties: {
     // Identificadores
     let cardAttachabilityEnd = events.cardAttachabilityEnd;
 
-    // Qualquer mudança de vinculamento
+    // Qualquer mudança de vinculação
     cardAttachabilityEnd.any = {
       // Adiciona evento
       add: ( target, handler, config ) => events.addEvent( 'card-attachability-end-any', target, handler, config ),

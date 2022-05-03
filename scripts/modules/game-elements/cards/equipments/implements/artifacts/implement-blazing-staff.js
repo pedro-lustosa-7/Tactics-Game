@@ -58,7 +58,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Vinculamento
+    /// Vinculação
     typeset.attachability = m.Humanoid;
 
     /// Uso
@@ -79,7 +79,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Em combates, habilita para dono ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
-      '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já decorridos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
+      '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já concluídos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
       '2. O dano é de [fire-damage] pontos de fogo.';
   }
 

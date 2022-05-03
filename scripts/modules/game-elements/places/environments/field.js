@@ -37,7 +37,7 @@ export const Field = function ( config = {} ) {
   grids.odd.position.set( this.width * .5 - grids.odd.width * .5, Field.paddingY );
   grids.even.position.set( this.width * .5 - grids.even.width * .5, this.height - ( grids.even.height + Field.paddingY ) );
 
-  //// Vinculamentos
+  //// Vinculações
   for( let parity in grids ) {
     // Vincula grade com seu dono
     owners[ parity ].fieldGrid = grids[ parity ];

@@ -58,7 +58,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Vinculamento
+    /// Vinculação
     typeset.attachability = m.Humanoid;
 
     /// Uso
@@ -78,7 +78,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono transfere o mana para este apetrecho, sob o limite total de [mana-limit] pontos.\n\n' +
+      'Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de [mana-limit] pontos.\n\n' +
       'Em combates, habilita para dono ações plenas "raio de mana" – cujo efeito é como o da manobra homônima – e "rasgar" – cujo efeito é como o da magia homônima –, em que o mana usável por elas é o neste apetrecho.';
   }
 

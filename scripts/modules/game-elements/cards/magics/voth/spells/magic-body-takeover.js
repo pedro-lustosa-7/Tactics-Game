@@ -48,7 +48,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Vinculamento
+    /// Vinculação
     typeset.attachability = m.Humanoid;
 
     /// Disponibilidade
@@ -86,8 +86,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Alvo deve ser uma criatura adversária; dono deve estar projetado e, até o uso desta magia, não deve ter menos vontade que alvo.\n\n' +
-      'Ao ser usada e em pré-combates, alvo se torna apossado. Em adição, ao ser usada move alvo para a casa de dono, que é suspenso e não pode ser ativado durante o uso desta magia.\n\n' +
+      'Dono deve estar projetado.\n\n' +
+      'Esta magia é como a ação "possuir", com estas diferenças: a energia gasta para a usar é igual ao mana atribuído; ao ser usada, alvo ocupa a casa de dono, que é suspenso e inativável durante seu uso; alvo se torna apossado também em pré-combates.\n\n' +
       'O custo de mana mínimo desta magia é igual ao vigor de alvo.';
   }
 

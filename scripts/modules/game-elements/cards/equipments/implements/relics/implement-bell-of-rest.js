@@ -42,7 +42,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Vinculamento
+    /// Vinculação
     typeset.attachability = m.Humanoid;
 
     /// Uso
@@ -65,7 +65,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita para dono ação parcial "encerrar", que impede a ação de entes ocupados e desabilita suspensões do fluxo durante o resto do combate atual.';
+      'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita para dono ação parcial "encerrar", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.';
   }
 
   // Ordem inicial das variações desta carta na grade

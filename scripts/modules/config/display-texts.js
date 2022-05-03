@@ -80,7 +80,7 @@ defineProperties: {
       case 'environment':
         return config.plural ? 'Ambientes' : 'Ambiente';
       case 'attachability':
-        return config.plural ? 'Vinculamentos' : 'Vinculamento';
+        return config.plural ? 'Vinculações' : 'Vinculação';
       case 'race':
         return config.plural ? 'Raças' : 'Raça';
       case 'equipage':
@@ -178,7 +178,7 @@ defineProperties: {
     }
   }
 
-  // Para vinculamentos
+  // Para vinculações
   displayTexts.getAttachability = function ( string, config = {} ) {
     // Retorna texto equivalente a 'string'
     switch( string ) {

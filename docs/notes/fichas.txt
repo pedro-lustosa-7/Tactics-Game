@@ -13,7 +13,7 @@ Convocações
         3. Poder: De 1 a 10, representa o dano de ataques etéreos do ente.
         4. Vontade: Como a vontade de entes físicos.
 
-    Vinculamento:
+    Vinculação:
       À exceção de anjos, o acionante de "convocar" se torna o dono do ente astral convocado. Caso esse acionante seja inativado, suas fichas são imediatamente removidas.
 
     Ações:
@@ -121,7 +121,7 @@ Convocações
         2. Iniciativa: Como a iniciativa de outros entes físicos.
         3. Agilidade: Como a agilidade de outros entes físicos.
 
-    Vinculamento:
+    Vinculação:
       Constructos não são pertences de seu convocante.
 
     Ações:

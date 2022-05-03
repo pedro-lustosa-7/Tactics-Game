@@ -76,7 +76,7 @@ defineProperties: {
     effects.description =
       'Converte para transitivos teus pontos de destino intransitivos atuais e futuros.\n\n' +
       'O custo de mana mínimo desta magia diminui em 2 por ponto de destino atual teu, até ser igual a 4.\n\n' +
-      'A canalização desta magia é impedida caso em seu decorrer seu custo de mana mínimo ultrapasse o mana a ser gasto.';
+      'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.';
   }
 
   // Ordem inicial das variações desta carta na grade

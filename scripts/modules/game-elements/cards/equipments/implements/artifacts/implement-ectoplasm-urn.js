@@ -58,7 +58,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Vinculamento
+    /// Vinculação
     typeset.attachability = m.Humanoid;
 
     /// Uso
@@ -78,8 +78,8 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono transfere o mana para este apetrecho, sob o limite total de [mana-limit] pontos.\n\n' +
-      'Em combates, habilita para dono ação parcial "energizar", em que removes deste apetrecho até todo o mana lhe transferido e escolhes um [espírito/demônio] teu para ganhar a quantidade removida, enquanto convertida em pontos de energia.';
+      'Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de [mana-limit] pontos.\n\n' +
+      'Em combates, habilita para dono ação parcial "energizar", em que removes deste apetrecho até todo o mana lhe vinculado e escolhes um [espírito/demônio] teu para ganhar a quantidade removida, enquanto convertida em pontos de energia.';
   }
 
   // Ordem inicial das variações desta carta na grade

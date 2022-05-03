@@ -82,7 +82,7 @@ defineProperties: {
     effects.description =
       '1 vez por pós-combate, afastas 1 ente suspenso. O oponente pode gastar 1 ponto de destino contestável para negar esse ato.\n\n' +
       'O custo de mana mínimo desta magia diminui em 2 por ente do oponente que esteja atualmente suspenso, até ser igual a 2.\n\n' +
-      'A canalização desta magia é impedida caso em seu decorrer seu custo de mana mínimo ultrapasse o mana a ser gasto.';
+      'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.';
   }
 
   // Ordem inicial das variações desta carta na grade

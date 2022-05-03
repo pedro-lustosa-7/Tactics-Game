@@ -370,7 +370,7 @@
           <item>Tamanho.</item>
           <item>Equipagem.</item>
           <item>Peso.</item>
-          <item>Vinculamento.</item>
+          <item>Vinculação.</item>
           <item>Uso.</item>
           <item>Empunhadura.</item>
           <item>Arcano.</item>
@@ -622,14 +622,14 @@
       </topic>
       <topic name="attachment-type">
         <title>
-          Vinculamento
+          Vinculação
         </title>
         <description>
           <sentence>
-            O tipo de <keyword>vinculamento</keyword> é aplicável a cartas de equipamento e magia.
+            O tipo de <keyword>vinculação</keyword> é aplicável a cartas de equipamento e magia.
           </sentence>
           <sentence>
-            O vinculamento de uma carta determina seu vinculante.
+            O vinculação de uma carta determina seu vinculante.
           </sentence>
           <sentence>
             Suas opções são formadas por um escopo ou pela combinação de um escopo seguido de uma extensão, ambos representados por palavras.
@@ -681,10 +681,10 @@
             <item>Se aloico, o que não for o convocante e não for uma de suas vinculadas e não for por ele posteriormente canalizado.</item>
           </list>
           <sentence>
-            As opções de vinculamento válidas por tipo são: Para equipamentos, biovinculável egoico, equipovinculável egoico e, para apetrechos, topovinculável; para magias, todas.
+            As opções de vinculação válidas por tipo são: Para equipamentos, biovinculável egoico, equipovinculável egoico e, para apetrechos, topovinculável; para magias, todas.
           </sentence>
           <sentence>
-            Na omissão do escopo do vinculamento de uma carta de:
+            Na omissão do escopo do vinculação de uma carta de:
           </sentence>
           <list name="implicit-attachment-scope-by-card-list">
             <item>Equipamento, é implicitado o biovinculável.</item>
@@ -736,7 +736,7 @@
             <item>Dinâmicas estão inativos se sua carta estiver inativa, mas se ela estiver ativa seu jogador pode ilimitadamente alternar sua atividade.</item>
           </list>
           <sentence>
-            Efeitos de cartas ativas dinâmicas estão a princípio inativos, mas podem ser livremente ativados no momento do vinculamento, exceto se explicitado o contrário.
+            Efeitos de cartas ativas dinâmicas estão a princípio inativos, mas podem ser livremente ativados no momento do vinculação, exceto se explicitado o contrário.
           </sentence>
           <sentence>
             As opções de uso válidas por tipo são:
@@ -757,7 +757,7 @@
         </title>
         <description>
           <sentence>
-            O tipo de <keyword>empunhadura</keyword> é aplicável a cartas de equipamento de vinculamento biovinculável e uso arma ou apetrecho.
+            O tipo de <keyword>empunhadura</keyword> é aplicável a cartas de equipamento de vinculação biovinculável e uso arma ou apetrecho.
           </sentence>
           <sentence>
             Há <data name="wielding-type-options-amount">4</data> opções:

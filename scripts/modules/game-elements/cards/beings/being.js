@@ -164,7 +164,7 @@ defineProperties: {
       // Identifica que ente não está mais sendo usado
       this.isInUse = false;
 
-      // Itera por tipos de vinculamento do ente
+      // Itera por tipos de vinculação do ente
       for( let attachmentType in this.attachments ) {
         // Cria arranjo de cartas atualmente vinculadas a ente
         let attachments = this.attachments[ attachmentType ].slice();
@@ -225,7 +225,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Vinculamento
+    /// Vinculação
     typeset.attachability = m.CardSlot;
 
     /// Uso

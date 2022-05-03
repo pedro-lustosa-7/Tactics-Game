@@ -47,7 +47,7 @@ export const Pool = function ( config = {} ) {
   //// Posicionamento
   reserve.position.set( this.width * .5 - reserve.width * .5, this.height - ( reserve.height + Pool.paddingY ) );
 
-  // Vinculamento de ambiente com dono
+  // Vinculação de ambiente com dono
   owner.pool = this;
 
   // Inclusão dos ambientes no rol

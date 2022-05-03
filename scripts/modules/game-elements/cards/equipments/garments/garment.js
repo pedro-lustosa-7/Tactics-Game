@@ -150,7 +150,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = garment.content.typeset;
 
-    /// Vinculamento
+    /// Vinculação
     typeset.attachability = m.Humanoid;
 
     /// Uso

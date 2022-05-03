@@ -150,7 +150,7 @@ defineProperties: {
       // Altera atividade
       this.activity = newActivity;
 
-      // Itera por tipos de vinculamento do equipamento
+      // Itera por tipos de vinculação do equipamento
       for( let attachmentType in this.attachments ) {
         // Cria arranjo de cartas atualmente vinculadas a equipamento
         let attachments = this.attachments[ attachmentType ].slice();
