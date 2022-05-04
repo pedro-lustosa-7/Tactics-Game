@@ -85,7 +85,7 @@ defineProperties: {
         // Título
         title: 'Adrenalina Feroz',
         // Descrição
-        description: 'Marcadores de enfurecido de orques são transitivos. Em adição, eles ganham 1 marcador de enfurecido por 6 pontos de dano que sofrerem via um mesmo ataque.'
+        description: 'Marcadores de enfurecido de orques são transitivos. Em adição, eles ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem via um mesmo ataque.'
       },
       // Disparos Poderosos
       powerfulShots: {
