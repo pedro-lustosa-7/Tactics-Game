@@ -54,7 +54,7 @@ export const GameUser = function ( config = {} ) {
         new m.MagicHeartstop(),
         new m.MagicAbiosphere(),
         new m.MagicHypogravity(),
-        new m.MagicPoke(),
+        new m.MagicAbiosphere(),
         new m.MagicTear(),
         new m.MagicAstralProjection(),
         new m.MagicRage(),
