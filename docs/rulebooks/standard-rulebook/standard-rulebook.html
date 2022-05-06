@@ -1601,7 +1601,7 @@
                     Entes ativam magias, em que os primeiros são donos das últimas.
                   </li>
                   <li class="text-block">
-                    Cartas de baralho ativam fichas, em que as primeiras geralmente são donas das últimas.
+                    Cartas de baralho ativam algumas fichas, em que as primeiras são donas das últimas.
                   </li>
                 </ul>
                 <p class="text-block">
@@ -1665,8 +1665,8 @@
                     vinculada, e o alvo de seu efeito, de vinculante.
                   </li>
                   <li class="text-block">
-                    Pontos de mana são transferidos para um apetrecho ou para uma casa do campo. Nesses casos, o mana transferido assume a condição de
-                    vinculado, e o apetrecho ou casa para o qual foi transferido, de vinculante.
+                    Pontos de mana são transferidos para certos apetrechos ou para uma casa do campo. Nesses casos, o mana transferido assume a condição de
+                    vinculado, e o componente para o qual foi transferido, de vinculante.
                   </li>
                 </ul>
                 <details class="game-ui">
@@ -1697,21 +1697,36 @@
                     Cada arma pode ser a vinculante de até 1 apetrecho e 1 magia.
                   </li>
                   <li class="text-block">
-                    Cada apetrecho pode ser o vinculante de até 20 pontos de mana.
-                  </li>
-                  <li class="text-block">
                     Cada magia pode ser a vinculante de até 1 magia.
                   </li>
                   <li class="text-block">
                     Cada casa do campo pode ser a vinculante de até 1 magia e 20 pontos de mana.
                   </li>
                   <li class="text-block">
-                    Os demais componentes não podem ser vinculantes.
+                    Por padrão, apetrechos não podem ser vinculantes, mas alguns, excepcionalmente, podem ser o vinculante de uma quantidade variável de pontos
+                    de mana.
+                  </li>
+                  <li class="text-block">
+                    Os demais componentes nunca podem ser vinculantes.
                   </li>
                 </ul>
                 <p class="text-block">
                   Desse modo, um componente apenas pode se vincular a outro caso este não tenha alcançado o limite de vinculados atinente àquele.
                 </p>
+                <details class="game-ui">
+                  <summary>Interface do Usuário</summary>
+                  <figure class="image-block">
+                    <picture class="image-container">
+                      <img src="/game/assets/images/source/rulebooks/standard/portuguese/attachments.webp" alt="">
+                    </picture>
+                    <figcaption class="image-caption">
+                      <p class="caption-text">
+                        Em molduras, vinculantes têm uma seção de vinculados, que indica, nesta ordem, a quantidade atual e máxima de componentes vinculados a
+                        eles, separados por tipo. Ao pairar o cursor sobre uma dessas quantidades, são exibidos o nome e a localização de seus vinculados.
+                      </p>
+                    </figcaption>
+                  </figure>
+                </details>
                 <p class="text-block">
                   Em adição, enquanto um humanoide é sempre o dono de equipamentos que ativa, ele apenas é o vinculante de equipamentos diretamente vinculados a
                   ele. Com isso, um apetrecho vinculado a uma arma vinculada a um humanoide apenas afeta o limite de vinculados de sua arma.
@@ -1732,12 +1747,12 @@
                   <summary>Interface do Usuário</summary>
                   <figure class="image-block">
                     <picture class="image-container">
-                      <img src="/game/assets/images/source/rulebooks/standard/portuguese/attachments.webp" alt="">
+                      <img src="/game/assets/images/source/rulebooks/standard/portuguese/embedded-attachments.webp" alt="">
                     </picture>
                     <figcaption class="image-caption">
                       <p class="caption-text">
-                        Em molduras, vinculantes têm uma seção de vinculados, que indica, nesta ordem, a quantidade atual e máxima de componentes vinculados a
-                        eles, separados por tipo. Ao pairar o cursor sobre uma dessas quantidades, são exibidos o nome e a localização de seus vinculados.
+                        Em molduras e ao pairar o cursor sobre uma quantidade de vinculados, lá equipamentos embutidos são apontados como tais, ao invés de
+                        terem sua localização exibida.
                       </p>
                     </figcaption>
                   </figure>
@@ -1767,13 +1782,20 @@
               </header>
               <div class="content-body">
                 <p class="text-block">
-                  Quando um ativo é ativado, suas mecânicas – como seus efeitos, ou as [ações/estatísticas] que concede a seu dono – não necessariamente também
-                  o são, ou persistem durante todo seu tempo de ativação. Em muitos casos, para ativar as mecânicas de um ativo – ou, em outras palavras, para
-                  as <b>usar</b> – é necessário que seu dono cometa uma ação distinta da que cometeu para o ativar.
+                  Quando uma carta é ativada, suas mecânicas – como seus efeitos, ou ações – não necessariamente também o são, ou persistem por todo seu tempo
+                  de ativação. Em alguns casos, para ativar as mecânicas de uma carta – ou, em outras palavras, para as <b>usar</b> – é necessário que se cometa
+                  uma ação distinta da cometida para a ativar.
                 </p>
                 <p class="text-block">
-                  Com isso, o tipo de <b>uso</b> de um ativo indica se enquanto ele estiver ativo suas mecânicas necessariamente também estão ou podem ser
+                  Com isso, o tipo de <b>uso</b> de uma carta indica se enquanto ela estiver ativa suas mecânicas necessariamente também estão ou podem ser
                   usadas de modo alternável. Para o primeiro caso, diz-se que seu uso é <b>estático</b>; para o segundo, <b>dinâmico</b>.
+                </p>
+                <hr>
+                <p class="text-block">
+                  O uso de entes é sempre estático. Desse modo, ao serem ativados, suas mecânicas necessariamente também o são.
+                </p>
+                <p class="text-block">
+                  Excepcionalmente para comandantes, durante uma partida seus efeitos estão sempre ativos, independentemente da atividade de sua carta.
                 </p>
                 <hr>
                 <p class="text-block">
@@ -1812,9 +1834,11 @@
                 </ul>
                 <hr>
                 <p class="text-block">
-                  O uso de magias é sempre dinâmico. Por padrão, elas são tanto ativadas quanto usadas através da ação
-                  <q><a href="#action-channel">canalizar</a></q>, cujo alvo deve ser ou uma magia suspensa do jogador do acionante – para a ativar e, então,
-                  usá-la 1 vez – ou uma magia já ativa do acionante – para a usar outras vezes.
+                  O uso de magias é sempre dinâmico.
+                </p>
+                <p class="text-block">
+                  Por padrão, elas são tanto ativadas quanto usadas através da ação <q><a href="#action-channel">canalizar</a></q>, cujo alvo deve ser ou uma
+                  magia suspensa do jogador do acionante – para a ativar e, então, usá-la 1 vez – ou uma magia já ativa do acionante – para a usar outras vezes.
                 </p>
                 <p class="text-block">
                   Uma magia apenas é usada quando a ação <q>canalizar</q> que a mirou é concluída. O custo de fluxo base dessa ação varia por magia, de 0 a 5;
@@ -1932,7 +1956,7 @@
                   arma cuja atuação seja <q>machado</q> usa, ao cometer ações de luta concedidas por ela, sua estatística de luta <q>machados</q>.
                 </p>
                 <p class="text-block">
-                  Adicionalmente, todo humanoide também tem a estatística de luta <q>desarmado</q>, usada em ações de luta oriundas de sua própria carta.
+                  Adicionalmente, todo humanoide também tem a estatística de luta <q>desarmado</q>, usada em ações de luta que não sejam oriundas de armas.
                 </p>
                 <details class="game-ui">
                   <summary>Interface do Usuário</summary>
@@ -2012,18 +2036,20 @@
                 </p>
                 <p class="text-block">
                   Quando um ente aciona uma manobra, seu jogador escolhe e lhe atribui pontos de sua fonte, que, quando essa manobra é concluída, são por padrão
-                  perdidos durante o resto do turno em que se estiver – isso é, não podem mais ser atribuídos a outras manobras da mesma fonte. Ao início de um
-                  novo turno da batalha, os pontos de cada fonte de manobras voltam a seu valor inicial. Como exemplo, caso o humanoide do exemplo acima atribua
-                  4 pontos para o ataque <q>cortar</q> de uma espada, ao seu fim ele por padrão terá apenas 3 pontos disponíveis para usar em outras manobras
-                  com a mesma arma durante o resto do turno.
+                  perdidos durante o resto do turno em que se estiver – isso é, não podem mais ser atribuídos a outras manobras da mesma fonte. Como exemplo,
+                  caso o humanoide do exemplo acima atribua 4 pontos para o ataque <q>cortar</q> de uma espada, ao seu fim ele por padrão terá apenas 3 pontos
+                  disponíveis para usar em outras manobras com a mesma arma durante o resto do turno. Ao início de um novo turno da batalha, os pontos de cada
+                  fonte de manobras voltam a seu valor inicial.
                 </p>
                 <p class="text-block">
                   Entes podem ter até 3 fontes de manobras ao mesmo tempo, em que 2 podem provir de ataques naturais ou de armas – sendo discriminadas em fonte
-                  de manobras <b>primária</b> e <b>secundária</b> – e 1 é reservada para a defesa natural <q>esquivar</q>, quando existente.
+                  de manobras <b>primária</b> e <b>secundária</b> – e 1 é reservada para a defesa natural <q><a href="#maneuver-dodge">esquivar</a></q>, quando
+                  existente.
                 </p>
                 <p class="text-block">
-                  Quando uma fonte de manobras é alterada – normalmente, através da ação <q>manejar</q> –, os pontos perdidos via a antiga fonte persistem na
-                  nova, de modo a serem subtraídos dos pontos iniciais desta. O resultado dessa subtração é convertido para 0 caso seja menor que esse valor.
+                  Quando uma fonte de manobras é alterada – normalmente, através da ação <q><a href="#action-handle">manejar</a></q> –, os pontos perdidos via a
+                  antiga fonte persistem na nova, de modo a serem subtraídos dos pontos iniciais desta. O resultado dessa subtração é convertido para 0 caso
+                  seja menor que esse valor.
                 </p>
                 <details class="game-ui">
                   <summary>Interface do Usuário</summary>
@@ -2034,9 +2060,9 @@
                     <figcaption class="image-caption">
                       <p class="caption-text">
                         Em molduras e para combatentes, a seção de efetividade mostra, dentre outros dados e nesta ordem, as fontes de manobras primária e
-                        secundária de sua carta, enquanto representadas por ícones das estatísticas de luta das que derivam seus pontos. Lá, estatísticas de
-                        ataques naturais são exibidas ao pairar o cursor sobre seu ícone. Em adição, para armas, é possível acessar o conteúdo de suas cartas ao
-                        clicar em seus ícones.
+                        secundária de sua carta, enquanto representadas por ícones das estatísticas de luta das que derivam seus pontos. Ao pairar o cursor
+                        sobre seus ícones, para equipamentos o título da carta é exibido, e para ataques naturais as estatísticas da manobra são exibidas. Em
+                        adição, para equipamentos, é possível acessar seu conteúdo ao clicar em seus ícones.
                       </p>
                     </figcaption>
                   </figure>
@@ -2259,7 +2285,10 @@
                 </p>
                 <p class="text-block">
                   Cada vez que uma manobra é concluída, o valor da recuperação de todas as manobras de sua fonte diminui em 2 pontos, sendo convertido para 0
-                  quando menor que esse valor. Ao início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
+                  quando menor que esse valor.
+                </p>
+                <p class="text-block">
+                  Ao início de turnos da batalha, a recuperação de cada manobra é restaurada para seu valor inicial.
                 </p>
               </div>
             </section>
@@ -2375,8 +2404,8 @@
                     </picture>
                     <figcaption class="image-caption">
                       <p class="caption-text">
-                        Em molduras e para combatentes, trajes em uso são mostrados na seção de efetividade. Tal como no caso de armas, é possível acessar o
-                        conteúdo da carta de um traje em uso ao clicar em seu ícone lá.
+                        Em molduras e para combatentes, trajes em uso são mostrados na seção de efetividade. Tal como no caso de outros equipamentos, é possível
+                        acessar o conteúdo de um traje em uso ao clicar em seu ícone lá.
                       </p>
                     </figcaption>
                   </figure>
@@ -2394,7 +2423,7 @@
                     </picture>
                     <figcaption class="image-caption">
                       <p class="caption-text">
-                        Em molduras, as resistências das quais um ente têm pontos são mostradas em sua seção de resistências. Lá, os pontos de uma resistência
+                        Em molduras, as resistências das quais um ente tem pontos são mostradas em sua seção de resistências. Lá, os pontos de uma resistência
                         aparecem na cor branca caso sejam oriundos apenas das resistências naturais base de seu ente; do contrário, aparecem na cor verde, e, ao
                         pairar o cursor sobre eles, são mostradas as fontes de resistências de que são oriundos. Em adição, o valor de resistências – e outras
                         estatísticas – com pontos infinitos é mostrado via <kbd>∞</kbd>.
@@ -2420,8 +2449,8 @@
                   valor – é, pois, o valor que é então subtraído dos pontos do dano principal desse ataque.
                 </p>
                 <p class="text-block">
-                  Como exemplo, um ataque de 3 pontos efetivos e 7 pontos de dano de corte cuja penetração seja 2 reduz a resistência contra corte de seu alvo
-                  de 6 para 4, de modo que os pontos de dano infligidos a ele sejam 9, ao invés de 3.
+                  Como exemplo, um ataque de 3 pontos efetivos, 7 pontos de dano de corte e 2 pontos de penetração que seja desferido contra um alvo cuja
+                  resistência contra corte seja 6 a reduz para 4, de modo a infligir a ele 9 pontos de dano, ao invés de 3.
                 </p>
               </div>
             </section>
@@ -2655,8 +2684,8 @@
                   esse mana disponível.
                 </p>
                 <p class="text-block">
-                  O mana a ser gasto para a canalização de uma magia é atribuído ao início da ação <q>canalizar</q>. Porém, caso essa ação seja interrompida,
-                  esse mana é preservado por seu canalizador.
+                  O mana a ser gasto para a canalização de uma magia é atribuído ao início da ação <q><a href="#action-channel">canalizar</a></q>. Porém, caso
+                  essa ação seja interrompida, esse mana é preservado por seu canalizador.
                 </p>
                 <p class="text-block">
                   Em adição, em muitos casos, o custo de mana de magias não é fixo, mas, sim, uma extensão entre um custo mínimo e um custo máximo, de modo que
@@ -3165,11 +3194,9 @@
                 </p>
                 <hr>
                 <p class="text-block">
-                  Por fim, infligir 1 ou mais pontos de dano por padrão impede uma eventual ação em andamento do ente afetado.
-                </p>
-                <p class="text-block">
-                  Contudo, caso o dano total infligido seja igual a até a quinta parte da [vida/energia] base desse ente, sua ação em andamento não é impedida
-                  caso seu jogador gaste 1 ponto de destino contestável.
+                  Por fim, infligir 1 ou mais pontos de dano a um ente por padrão impede uma eventual ação em andamento sua. Contudo, se o dano total infligido
+                  não for maior que 1/5 da [vida/energia] base desse ente, sua ação em andamento não é impedida caso seu jogador gaste 1 ponto de destino
+                  contestável.
                 </p>
               </div>
             </section>
@@ -3365,9 +3392,9 @@
                       Todo morto-vivo é gerado tendo como referência um ente afastado, chamado de <b>ente modelo</b>.
                     </p>
                     <p class="text-block">
-                      A vida e os ataques de um morto-vivo são iguais, respectivamente, à vida base e aos ataques naturais de seu ente modelo. Em adição, todos
-                      os mortos-vivos têm 1 ponto de iniciativa, 1 ponto de agilidade, 2 pontos na estatística de luta <q>desarmado</q>, 2 pontos de resistência
-                      contra perfuração e resistência infinita contra choque e éter.
+                      A vida e os ataques de um morto-vivo são iguais, respectivamente, à vida base e aos ataques naturais de seu ente modelo. Em adição, eles
+                      têm 1 ponto de iniciativa, 1 ponto de agilidade, 2 pontos na estatística de luta <q>desarmado</q>, 2 pontos de resistência contra
+                      perfuração e resistência infinita contra choque e éter.
                     </p>
                   </div>
                 </section>
@@ -3387,8 +3414,8 @@
                         mas sua energia inicial é de 2 pontos. Todavia, via seu efeito elas restauram 2 pontos de energia ao fim de cada combate.
                       </li>
                       <li class="text-block">
-                        Espíritos têm uma energia base de 20 pontos, uma energia inicial de 10 pontos, 4 pontos de iniciativa, vontade igual à vontade base de
-                        seu convocante, e poder igual ao nível de Voth de seu convocante. Ademais, eles têm acesso às manobras
+                        Espíritos têm uma energia base de 20 pontos, uma energia inicial de 10 pontos, 4 pontos de iniciativa, poder igual ao nível de Voth de
+                        seu convocante e vontade igual à vontade base de seu convocante. Ademais, eles têm acesso às manobras
                         <q><a href="#maneuver-rapture">arrebatar</a></q> e <q><a href="#maneuver-repress">reprimir</a></q>, e às ações
                         <q><a href="#action-vampirize">vampirizar</a></q> e <q><a href="#action-possess">possuir</a></q>.
                       </li>
@@ -3400,8 +3427,8 @@
                       </li>
                       <li class="text-block">
                         Anjos têm 10 pontos de iniciativa e vontade, e, excepcionalmente, energia e poder infinitos, além de resistência infinita contra tudo.
-                        Porém, eles não têm manobras, sendo convocados, pois, apenas por suas ações especiais, que são <q><a href="#action-banish">banir</a></q>
-                        e <q><a href="#action-protect">amparar</a></q>.
+                        Porém, eles não têm manobras, sendo convocados, pois, apenas por suas ações, que são <q><a href="#action-banish">banir</a></q> e
+                        <q><a href="#action-protect">amparar</a></q>.
                       </li>
                     </ul>
                   </div>
@@ -3442,8 +3469,8 @@
             <ul id="size-extra-effects-list" class="markers">
               <li class="text-block">
                 A vida de entes bióticos. Desconsiderando fatores como a raça e a experiência, a vida base de um ente pequeno equivale à metade da de um médio e
-                à terça parte da de um grande, e a vida base de entes de outros tamanhos segue essa proporção. Como exemplo, para um ente grande com 54 pontos
-                de vida base, essa vida no tamanho pequeno teria 18 pontos, e no tamanho médio, 36 pontos.
+                a 1/3 da de um grande, e a vida base de entes de outros tamanhos segue essa proporção. Como exemplo, para um ente grande com 54 pontos de vida
+                base, essa vida no tamanho pequeno teria 18 pontos, e no tamanho médio, 36 pontos.
               </li>
               <li class="text-block">
                 O alcance de manobras ofensivas. A extensão dessa estatística aumenta e diminui em 1 ponto por, respectivamente, aumento ou diminuição de
@@ -3451,8 +3478,8 @@
               </li>
               <li class="text-block">
                 O dano e penetração de manobras ofensivas, assim como as resistências de trajes. Em um equipamento pequeno, os valores dessas estatísticas
-                equivalem à metade dos da versão média desse equipamento, e à terça parte dos da versão grande desse equipamento. Como exemplo, uma arma pequena
-                que tenha um ataque com 2 pontos de penetração a ajusta para 4 pontos em sua versão média e para 6 pontos em sua versão grande.
+                equivalem à metade dos da versão média desse equipamento, e a 1/3 dos da versão grande desse equipamento. Como exemplo, uma arma pequena que
+                tenha um ataque com 2 pontos de penetração a ajusta para 4 pontos em sua versão média e para 6 pontos em sua versão grande.
               </li>
               <li class="text-block">
                 A eficácia de alguns efeitos de equipamentos. Em geral, quanto maior um equipamento, melhor seu efeito é.
@@ -3490,7 +3517,7 @@
               equipamentos vinculados a seu humanoide, e sempre deve estar entre 0 e 5.
             </p>
             <p class="text-block">
-              Desse modo, um humanoide não pode ser o dono de equipamentos que fariam com que sua contagem de peso atual ultrapassasse 5.
+              Desse modo, um humanoide não pode ser o dono de equipamentos que fariam com que sua contagem de peso atual ultrapasse 5.
             </p>
             <details class="game-ui">
               <summary>Interface do Usuário</summary>
@@ -3791,7 +3818,7 @@
           </header>
           <div class="content-body">
             <p class="text-block">
-              Todas as cartas que não comandantes são vinculadas a um <b>preço</b>, expresso em uma quantidade de <b>moedas</b>. De modo complementar, todo
+              Todas as cartas que não comandantes são vinculadas a um <b>preço</b>, expresso por uma quantidade de <b>moedas</b>. De modo complementar, todo
               baralho tem uma quantidade inicial de moedas disponíveis, que é definida por seu comandante.
             </p>
             <details class="game-ui">

@@ -1205,8 +1205,8 @@ defineProperties: {
                   var hoverText = '',
                       [ currentPotency, basePotency ] = [ cardStats.current.potency, cardStats.base.potency ];
 
-                  // Exibição do custo para persistência, se aplicável
-                  if( cardTypeset.duration == 'persistent' ) hoverText += 'Custo para persistência: ' + (
+                  // Exibição do custo de persistência, se aplicável
+                  if( cardTypeset.duration == 'persistent' ) hoverText += 'Custo de persistência: ' + (
                     sourceCard.isDynamicPersistence && !cardStats.current.manaCost.toPersist ? 'Dinâmico' : cardStats.current.manaCost.toPersist.toString()
                   );
 
@@ -2006,7 +2006,7 @@ defineProperties: {
           //// Do texto
           conductivityText.hoverText = cardConductivity.current == cardConductivity.natural.base ? '' : (
             `Fonte: ${ cardConductivity.source.content.title }\n` +
-            `Condutividade base: ${ cardConductivity.natural.base }`
+            `Base: ${ cardConductivity.natural.base }`
           );
         }
 
