@@ -25,41 +25,7 @@
     <script src='scripts/libs/pixi/pixi.js'></script>
     <script src='scripts/tactics-game.js' type='module'></script>
 
-    <?
-      # Para caso ambiente seja o de produção
-      if( !DEVELOPMENT_ENV ):
-        # Registra usuários que acessaram site
-        ( function () {
-          # Não executa função caso não haja um nome de usuário
-          if( empty( $_SERVER[ 'PHP_AUTH_USER' ] ) ) return;
-
-          # Arquivo de logs
-          $log_file = dirname( __FILE__ ) . '/users-log.txt';
-
-          # Nome do usuário
-          $user_name = $_SERVER[ 'PHP_AUTH_USER' ];
-
-          # IP padrão do usuário
-          $user_ip = $_SERVER[ 'REMOTE_ADDR' ];
-
-          # Eventual IP do usuário via proxy
-          $proxy_ip = $_SERVER[ 'HTTP_CLIENT_IP' ] ?? $_SERVER[ 'HTTP_X_FORWARDED_FOR' ] ?? 'Nenhum';
-
-          # Data atual
-          $current_date = date( 'd/m/Y H:i:s' );
-
-          # Coleta de dados do navegador do usuário
-          extract( get_browser( null, true ), EXTR_SKIP );
-
-          # Texto a inserir no arquivo
-          $log_text =
-            "Usuário: $user_name\n  IP: $user_ip ( Proxy: $proxy_ip )\n  Dispositivo: $platform – $device_type – $browser $version\n  Data: $current_date\n\n";
-
-          # Inseri texto no arquivo
-          file_put_contents( $log_file, $log_text, FILE_APPEND );
-        } )();
-      endif;
-    ?>
+    <? require_once( dirname( __FILE__, 2 ) . '/config/actions/track-users.php' ) ?>
   </head>
   <body id='tactics-game'>
     <!-- Jogo -->
