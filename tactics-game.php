@@ -1,15 +1,25 @@
 <?
   # Inclusões
   require_once( dirname( __FILE__, 2 ) . '/config/main.php' );
+
+  # Definição dos textos da página segundo a língua
+  $lang_data = ( function() {
+    switch( $_SESSION[ 'lang' ] ):
+      case 'en':
+        return [ 'title' => 'Tactics – Game' ];
+      case 'pt':
+        return [ 'title' => 'Tactics – Jogo' ];
+    endswitch;
+  } )();
 ?>
 <!DOCTYPE html>
-<html lang='pt-BR'>
+<html lang='<?= $_SESSION[ 'lang' ] ?>'>
   <head>
     <!-- Dados Gerais -->
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no'>
 
-    <title>Tactics – Jogo</title>
+    <title><?= $lang_data[ 'title' ] ?></title>
 
     <!-- Favicons -->
     <link rel='apple-touch-icon' href='/assets/images/icons/favicons/favicon-256.jpg' type='image/jpeg' sizes='256x256'>
