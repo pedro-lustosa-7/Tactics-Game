@@ -63,7 +63,7 @@ defineProperties: {
     let content = beast.content;
 
     /// Subtítulo
-    content.subtitle = m.displayTexts.getAttachability( 'Beast' );
+    content.subtitle = m.languages.keywords.getAttachability( 'Beast' );
   }
 }
 

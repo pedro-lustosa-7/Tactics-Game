@@ -30,9 +30,10 @@ export const CommanderDofro = function ( config = {} ) {
             ( card.content.typeset.race != 'halfing' || card.content.typeset.role.type != 'magical' ) && card.content.typeset.experience.grade != 'elite'
           ),
           description:
-            'Sem ' + m.displayTexts.getRace( 'halfing', { plural: true } ).toLowerCase() + ' ' +
-            m.displayTexts.getRoleType( 'magical', { person: true, plural: true } ).toLowerCase() + '; obrigatório ' +
-            m.displayTexts.getRoleType( 'magical', { person: true } ).toLowerCase() + ' de ' + m.displayTexts.getExperienceLevel( 4 ).toLowerCase() + '.'
+            'Sem ' + m.languages.keywords.getRace( 'halfing', { plural: true } ).toLowerCase() + ' ' +
+            m.languages.keywords.getRoleType( 'magical', { person: true, plural: true } ).toLowerCase() + '; obrigatório ' +
+            m.languages.keywords.getRoleType( 'magical', { person: true } ).toLowerCase() + ' de ' +
+            m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + '.'
         } },
         race: {
           human: { max: 1 },

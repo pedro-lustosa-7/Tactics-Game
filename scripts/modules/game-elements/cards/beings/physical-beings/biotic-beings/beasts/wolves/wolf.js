@@ -31,7 +31,7 @@ defineProperties: {
     let content = wolf.content;
 
     /// Título
-    content.title = m.displayTexts.getRace( 'wolf' );
+    content.title = m.languages.keywords.getRace( 'wolf' );
 
     /// Imagem
     content.image = 'card-front';

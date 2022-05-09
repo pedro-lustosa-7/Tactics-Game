@@ -54,7 +54,7 @@ defineProperties: {
     let content = golem.content;
 
     /// Título
-    content.title = m.displayTexts.getRace( 'golem' );
+    content.title = m.languages.keywords.getRace( 'golem' );
 
     /// Imagem
     content.image = 'card-front';

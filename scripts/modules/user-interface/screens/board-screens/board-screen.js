@@ -591,8 +591,8 @@ Object.defineProperties( BoardScreen, {
 
                 /// Definição
                 activityIcon.hoverText =
-                  'Cartas ' + m.displayTexts.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usageText +
-                  m.displayTexts.getParity( parity, { plural: true } ).toLowerCase();
+                  'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usageText +
+                  m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
 
                 /// Nomeação
                 activityIcon.hoverTextName = `info-bar-hover-text`;
@@ -624,7 +624,7 @@ Object.defineProperties( BoardScreen, {
 
               /// Do ícone
               fateIcon.hoverText =
-                m.displayTexts.getMisc( 'fatePoints', { plural: true } ) + ' ' + m.displayTexts.getParity( parity, { plural: true } ).toLowerCase();
+                m.languages.keywords.getMisc( 'fatePoints', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
 
               /// Do texto
               fateText.hoverText =

@@ -22,7 +22,7 @@ export const Equipment = function ( config = {} ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = m.displayTexts.getEquipage( typeset.equipage );
+  content.subtitle = m.languages.keywords.getEquipage( typeset.equipage );
 
   //// Tipagem
 

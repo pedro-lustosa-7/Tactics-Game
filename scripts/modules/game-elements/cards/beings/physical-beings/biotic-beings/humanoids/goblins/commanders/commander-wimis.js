@@ -31,9 +31,10 @@ export const CommanderWimis = function ( config = {} ) {
             ( card.content.typeset.race == 'orc' ? [ 2, 3 ] : [ 1, 2 ] ).includes( card.content.typeset.experience.level )
           ),
           description:
-            'Sem ' + m.displayTexts.getRace( 'orc', { plural: true } ).toLowerCase() + ' de ' + m.displayTexts.getExperienceLevel( 1 ).toLowerCase() + '; ' +
-            'sem criaturas de ' + m.displayTexts.getExperienceLevel( 3 ).toLowerCase() + ' outras que ' +
-            m.displayTexts.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
+            'Sem ' + m.languages.keywords.getRace( 'orc', { plural: true } ).toLowerCase() + ' de ' +
+            m.languages.keywords.getExperienceLevel( 1 ).toLowerCase() + '; ' +
+            'sem criaturas de ' + m.languages.keywords.getExperienceLevel( 3 ).toLowerCase() + ' outras que ' +
+            m.languages.keywords.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
         } },
         race: {
           human: { max: 2 },

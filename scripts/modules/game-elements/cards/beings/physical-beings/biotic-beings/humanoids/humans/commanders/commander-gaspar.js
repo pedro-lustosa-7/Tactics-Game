@@ -33,9 +33,10 @@ export const CommanderGaspar = function ( config = {} ) {
             ) )
           ),
           description:
-            'Obrigatórios ' + m.displayTexts.getRoleType( 'melee', { person: true } ).toLowerCase() + ' ' + m.displayTexts.getRace( 'dwarf' ).toLowerCase() +
-            ' de ' + m.displayTexts.getExperienceLevel( 4 ).toLowerCase() + ' e ' + m.displayTexts.getRoleType( 'magical', { person: true } ).toLowerCase() +
-            ' ' + m.displayTexts.getRace( 'elf' ).toLowerCase() + ' de ' + m.displayTexts.getExperienceLevel( 4 ).toLowerCase() + '.'
+            'Obrigatórios ' + m.languages.keywords.getRoleType( 'melee', { person: true } ).toLowerCase() + ' ' +
+            m.languages.keywords.getRace( 'dwarf' ).toLowerCase() + ' de ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' e ' +
+            m.languages.keywords.getRoleType( 'magical', { person: true } ).toLowerCase() + ' ' + m.languages.keywords.getRace( 'elf' ).toLowerCase() + ' de ' +
+            m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + '.'
         } },
         race: {
           human: { min: 1, max: 3 },

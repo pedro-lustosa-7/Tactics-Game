@@ -35,7 +35,7 @@ export const HalfingCrossbowman = function ( config = {} ) {
   /// Conteúdo
 
   //// Título
-  content.title = `${ m.displayTexts.getRoleName( typeset.role.name ) } ${ m.displayTexts.getExperienceGrade( grade ) }`;
+  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
 
   //// Tipagem
 

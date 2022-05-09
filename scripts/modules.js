@@ -21,8 +21,12 @@ export { app } from './modules/config/app.js';
 export { data } from './modules/config/data.js';
 export { uri } from './modules/config/uri.js';
 export { assets } from './modules/config/assets.js';
-export { displayTexts } from './modules/config/display-texts.js';
 export { events } from './modules/config/events.js';
+export { languages } from './modules/config/languages/languages.js';
+
+//// Do idioma
+import './modules/config/languages/en/keywords.js';
+import './modules/config/languages/pt/keywords.js';
 
 /// Interface do usuário
 

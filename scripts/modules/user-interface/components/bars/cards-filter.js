@@ -32,7 +32,8 @@ export const CardsFilter = function ( config = {} ) {
   //// Cabeçalho
   configHeading: {
     // Identificadores
-    let headingCaption = type == 'command' ? m.displayTexts.getFrameComponent( 'cardCommand' ) : m.displayTexts.getPrimitiveType( type, { plural: true } ),
+    let headingCaption = type == 'command' ?
+          m.languages.keywords.getFrameComponent( 'cardCommand' ) : m.languages.keywords.getPrimitiveType( type, { plural: true } ),
         headingText = new PIXI.BitmapText( headingCaption, {
           fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22
         } ),
@@ -408,7 +409,7 @@ Object.defineProperties( CardsFilter, {
         filter.targetCards = [];
 
         // Adiciona texto suspenso ao filtro
-        filter.hoverText = m.displayTexts[ hoverTextMethod ]( component, hoverTextConfig ?? { plural: true } );
+        filter.hoverText = m.languages.keywords[ hoverTextMethod ]( component, hoverTextConfig ?? { plural: true } );
 
         // Nomeia texto suspenso
         filter.hoverTextName = `cards-filter-hover-text`;

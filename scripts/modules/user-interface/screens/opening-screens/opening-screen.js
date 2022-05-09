@@ -132,6 +132,32 @@ defineProperties: {
       caption: 'Configurações',
       // Submenus
       sections: {
+        // Idioma do jogo
+        gameLanguage: {
+          // Título
+          caption: 'Idioma',
+          sections: {
+            // Inglês
+            english: {
+              // Título
+              caption: 'Inglês',
+              // Ação ao se clicar
+              action: () => m.languages.change( 'en' )
+            },
+            // Português
+            portuguese: {
+              // Título
+              caption: 'Português',
+              // Ação ao se clicar
+              action: () => m.languages.change( 'pt' )
+            },
+            // Voltar
+            previous: {
+              // Título
+              caption: 'Voltar'
+            }
+          }
+        },
         // Atalho de telas
         keyboardShortcuts: {
           // Título

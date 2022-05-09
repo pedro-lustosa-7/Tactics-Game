@@ -40,7 +40,7 @@ defineProperties: {
     let content = swarm.content;
 
     /// Título
-    content.title = m.displayTexts.getRace( 'swarm' );
+    content.title = m.languages.keywords.getRace( 'swarm' );
 
     /// Imagem
     content.image = 'card-front';

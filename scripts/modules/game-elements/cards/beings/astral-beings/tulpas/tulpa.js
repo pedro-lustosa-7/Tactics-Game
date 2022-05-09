@@ -56,7 +56,7 @@ defineProperties: {
     let content = astralBeing.content;
 
     /// Título
-    content.title = m.displayTexts.getRace( 'tulpa' );
+    content.title = m.languages.keywords.getRace( 'tulpa' );
 
     /// Imagem
     content.image = 'card-front';

@@ -37,7 +37,7 @@ defineProperties: {
     let content = construct.content;
 
     /// Subtítulo
-    content.subtitle = m.displayTexts.getAttachability( 'Construct' );
+    content.subtitle = m.languages.keywords.getAttachability( 'Construct' );
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = content.stats.attributes.current;

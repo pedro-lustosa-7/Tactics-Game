@@ -37,7 +37,7 @@ export const Magic = function ( config = {} ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle = m.displayTexts.getPath( typeset.path );
+  content.subtitle = m.languages.keywords.getPath( typeset.path );
 
   //// Estatísticas
   stats: {

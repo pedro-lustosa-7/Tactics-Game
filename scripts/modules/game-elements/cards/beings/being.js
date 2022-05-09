@@ -22,7 +22,7 @@ export const Being = function ( config = {} ) {
   /// Conteúdo
 
   //// Subtítulo
-  content.subtitle ||= m.displayTexts.getRace( typeset.race );
+  content.subtitle ||= m.languages.keywords.getRace( typeset.race );
 
   //// Tipagem
 

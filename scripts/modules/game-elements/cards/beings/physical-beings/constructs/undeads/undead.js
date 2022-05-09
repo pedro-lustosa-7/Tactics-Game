@@ -36,7 +36,7 @@ export const Undead = function ( config = {} ) {
   /// Conteúdo
 
   //// Título
-  content.title = `${ m.displayTexts.getRace( being.content.typeset.race ) } ${ m.displayTexts.getRace( 'undead' ) }`;
+  content.title = `${ m.languages.keywords.getRace( being.content.typeset.race ) } ${ m.languages.keywords.getRace( 'undead' ) }`;
 
   //// Tipagem
   typeset: {

@@ -1,0 +1,696 @@
+// Módulos
+import * as m from '../../../../modules.js';
+
+( function () {
+  // Apenas executa módulo caso sua língua seja a do jogo
+  if( m.languages.current != 'en' ) return;
+
+  // Identificadores
+  const defaultFallback = '?',
+        keywords = m.languages.keywords = {};
+
+  // Propriedades iniciais
+  defineProperties: {
+    // Para paridades
+    keywords.getParity = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'odd':
+          return 'Odd';
+        case 'even':
+          return 'Even';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para atividades
+    keywords.getActivity = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'inUse':
+        case 'in-use':
+        case 'active':
+          return 'Active';
+        case 'inactive':
+          return 'Inactive';
+        case 'suspended':
+          return 'Suspended';
+        case 'withdrawn':
+          return 'Withdrawn';
+        case 'ended':
+          return 'Ended';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para tipos primitivos
+    keywords.getPrimitiveType = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'creature':
+        case 'creatures':
+          return config.plural ? 'Creatures' : 'Creature';
+        case 'equipment':
+        case 'equipments':
+          return config.plural ? 'Equipments' : 'Equipment';
+        case 'magic':
+        case 'magics':
+          return config.plural ? 'Magics' : 'Magic';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para tipos acrescidos
+    keywords.getTypeset = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'environment':
+          return config.plural ? 'Environments' : 'Environment';
+        case 'attachability':
+          return config.plural ? 'Attachabilities' : 'Attachability';
+        case 'race':
+          return config.plural ? 'Races' : 'Race';
+        case 'equipage':
+          return config.plural ? 'Equipages' : 'Equipage';
+        case 'path':
+          return config.plural ? 'Paths' : 'Path';
+        case 'size':
+          return config.plural ? 'Sizes' : 'Size';
+        case 'weight':
+          return config.plural ? 'Weights' : 'Weight';
+        case 'polarity':
+          return config.plural ? 'Polarities' : 'Polarity';
+        case 'role':
+          return config.plural ? 'Roles' : 'Role';
+        case 'roleType':
+          return config.plural ? 'Role Types' : 'Role Type';
+        case 'experience':
+          return config.plural ? 'Experiences' : 'Experience';
+        case 'experienceLevel':
+          return config.plural ? 'Experience Levels' : 'Experience Level';
+        case 'grade':
+          return config.plural ? 'Grades' : 'Grade';
+        case 'wielding':
+          return config.plural ? 'Wieldings' : 'Wielding';
+        case 'usage':
+          return config.plural ? 'Usages' : 'Usage';
+        case 'duration':
+          return config.plural ? 'Durations' : 'Duration';
+        case 'availability':
+          return config.plural ? 'Availabilities' : 'Availability';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para estatísticas diversas
+    keywords.getStat = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'attributes':
+          return config.plural ? 'Attributes' : 'Attribute';
+        case 'fighting':
+          return config.plural ? 'Fightings' : 'Fighting';
+        case 'channeling':
+          return config.plural ? 'Channelings' : 'Channeling';
+        case 'effectivity':
+          return config.plural ? 'Effectivities' : 'Effectivity';
+        case 'resistances':
+          return config.plural ? 'Resistances' : 'Resistance';
+        case 'modifier':
+          return config.plural ? 'Modifiers' : 'Modifier';
+        case 'staticModifier':
+          return config.plural ? 'Static Modifiers' : 'Static Modifier';
+        case 'penetration':
+          return config.plural ? 'Penetrations' : 'Penetration';
+        case 'recovery':
+          return config.plural ? 'Recoveries' : 'Recovery';
+        case 'range':
+          return config.plural ? 'Ranges' : 'Range';
+        case 'coverage':
+          return config.plural ? 'Coverages' : 'Coverage';
+        case 'conductivity':
+          return config.plural ? 'Conductivities' : 'Conductivity';
+        case 'flowCost':
+          return config.plural ? 'Flow Costs' : 'Flow Cost';
+        case 'manaCost':
+          return config.plural ? 'Mana Costs' : 'Mana Cost';
+        case 'potency':
+          return config.plural ? 'Potencies' : 'Potency';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para atributos
+    keywords.getAttribute = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'health':
+          return 'Health';
+        case 'initiative':
+          return 'Initiative';
+        case 'stamina':
+          return 'Stamina';
+        case 'agility':
+          return 'Agility';
+        case 'will':
+          return 'Will';
+        case 'energy':
+          return 'Energy';
+        case 'power':
+          return 'Power';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para vinculações
+    keywords.getAttachability = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case undefined:
+          return 'Unattachable';
+        case 'Being':
+          return config.plural ? 'Beings' : 'Being';
+        case 'PhysicalBeing':
+          return config.plural ? 'Physical Beings' : 'Physical Being';
+        case 'BioticBeing':
+          return config.plural ? 'Biotic Beings' : 'Biotic Being';
+        case 'Humanoid':
+          return config.plural ? 'Humanoids' : 'Humanoid';
+        case 'Beast':
+          return config.plural ? 'Beasts' : 'Beast';
+        case 'Construct':
+          return config.plural ? 'Constructs' : 'Construct';
+        case 'AstralBeing':
+          return config.plural ? 'Astral Beings' : 'Astral Being';
+        case 'Equipment':
+          return config.plural ? 'Equipments' : 'Equipment';
+        case 'Weapon':
+          return config.plural ? 'Weapons' : 'Weapon';
+        case 'Garment':
+          return config.plural ? 'Garments' : 'Garment';
+        case 'Implement':
+          return config.plural ? 'Implements' : 'Implement';
+        case 'Magic':
+          return config.plural ? 'Magics' : 'Magic';
+        case 'CardSlot':
+          return config.plural ? 'Card Slots' : 'Card Slot';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para usos
+    keywords.getUsage = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'static':
+          return 'Static';
+        case 'dynamic':
+          return 'Dynamic';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para raças
+    keywords.getRace = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'human':
+          return config.plural ? 'Humans' : 'Human';
+        case 'orc':
+          return config.plural ? 'Orcs' : 'Orc';
+        case 'elf':
+          return config.plural ? 'Elves' : 'Elf';
+        case 'dwarf':
+          return config.plural ? 'Dwarves' : 'Dwarf';
+        case 'halfing':
+          return config.plural ? 'Halfings' : 'Halfing';
+        case 'gnome':
+          return config.plural ? 'Gnomes' : 'Gnome';
+        case 'goblin':
+          return config.plural ? 'Goblins' : 'Goblin';
+        case 'ogre':
+          return config.plural ? 'Ogres' : 'Ogre';
+        case 'bear':
+          return config.plural ? 'Bears' : 'Bear';
+        case 'wolf':
+          return config.plural ? 'Wolves' : 'Wolf';
+        case 'swarm':
+          return config.plural ? 'Swarms' : 'Swarm';
+        case 'undead':
+          return config.plural ? 'Undeads' : 'Undead';
+        case 'salamander':
+          return config.plural ? 'Salamanders' : 'Salamander';
+        case 'golem':
+          return config.plural ? 'Golems' : 'Golem';
+        case 'tulpa':
+          return config.plural ? 'Tulpas' : 'Tulpa';
+        case 'spirit':
+          return config.plural ? 'Spirits' : 'Spirit';
+        case 'demon':
+          return config.plural ? 'Demons' : 'Demon';
+        case 'angel':
+          return config.plural ? 'Angels' : 'Angel';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para ambientes
+    keywords.getEnvironment = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'physical':
+          return 'Physical';
+        case 'astral':
+          return 'Astral';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para nomes de atuação
+    keywords.getRoleName = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'civilian':
+          return config.plural ? 'Civilians' : 'Civilian';
+        case 'maceman':
+          return config.plural ? 'Macemem' : 'Maceman';
+        case 'swordman':
+          return config.plural ? 'Swordmen' : 'Swordman';
+        case 'axeman':
+          return config.plural ? 'Axemen' : 'Axeman';
+        case 'spearman':
+          return config.plural ? 'Spearmen' : 'Spearman';
+        case 'slinger':
+          return config.plural ? 'Slingers' : 'Slinger';
+        case 'bowman':
+          return config.plural ? 'Bowmen' : 'Bowman';
+        case 'crossbowman':
+          return config.plural ? 'Crossbowmen' : 'Crossbowman';
+        case 'theurgist':
+          return config.plural ? 'Theurgists' : 'Theurgist';
+        case 'warlock':
+          return config.plural ? 'Warlocks' : 'Warlock';
+        case 'wizard':
+          return config.plural ? 'Wizards' : 'Wizard';
+        case 'sorcerer':
+          return config.plural ? 'Sorcerers' : 'Sorcerer';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para tipos de atuação
+    keywords.getRoleType = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'melee':
+          return config.person && config.plural  ? 'Melee Warriors' :
+                 config.person                   ? 'Melee Warrior' :
+                 config.plural                   ? 'Melee Combats' :
+                                                   'Melee Combat';
+        case 'ranged':
+          return config.person && config.plural  ? 'Ranged Warriors' :
+                 config.person                   ? 'Ranged Warrior' :
+                 config.plural                   ? 'Ranged Combats' :
+                                                   'Ranged Combat';
+        case 'magical':
+          return config.person && config.plural  ? 'Magical Warriors' :
+                 config.person                   ? 'Magical Warrior' :
+                 config.plural                   ? 'Magical Combats' :
+                                                   'Magical Combat';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para categorias de experiência
+    keywords.getExperienceGrade = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'commander':
+          return config.plural ? 'Commanders' : 'Commander';
+        case 'rookie':
+          return config.plural ? 'Rookies' : 'Rookie';
+        case 'regular':
+          return config.plural ? 'Regulars' : 'Regular';
+        case 'veteran':
+          return config.plural ? 'Veterans' : 'Veteran';
+        case 'elite':
+          return config.plural ? 'Elites' : 'Elite';
+        case 'novice':
+          return config.plural ? 'Novices' : 'Novice';
+        case 'disciple':
+          return config.plural ? 'Disciples' : 'Disciple';
+        case 'adept':
+          return config.plural ? 'Adepts' : 'Adept';
+        case 'master':
+          return config.plural ? 'Masters' : 'Master';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para níveis de experiência
+    keywords.getExperienceLevel = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 0:
+        case '0':
+          return 'Level 0';
+        case 1:
+        case '1':
+          return 'Level 1';
+        case 2:
+        case '2':
+          return 'Level 2';
+        case 3:
+        case '3':
+          return 'Level 3';
+        case 4:
+        case '4':
+          return 'Level 4';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para equipagens
+    keywords.getEquipage = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'weapon':
+          return config.plural ? 'Weapons' : 'Weapon';
+        case 'garment':
+          return config.plural ? 'Garments' : 'Garment';
+        case 'implement':
+          return config.plural ? 'Implements' : 'Implement';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para tamanhos
+    keywords.getSize = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case null:
+        case 'null':
+          return 'Null';
+        case 'small':
+          return 'Small';
+        case 'medium':
+          return 'Medium';
+        case 'large':
+          return 'Large';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para pesos
+    keywords.getWeight = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'light':
+          return 'Light';
+        case 'medium':
+          return 'Medium';
+        case 'heavy':
+          return 'Heavy';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para categorias de equipamentos
+    keywords.getEquipmentGrade = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'ordinary':
+          return config.plural ? 'Ordinaries' : 'Ordinary';
+        case 'masterpiece':
+          return config.plural ? 'Masterpieces' : 'Masterpiece';
+        case 'artifact':
+          return config.plural ? 'Artifacts' : 'Artifact';
+        case 'relic':
+          return config.plural ? 'Relics' : 'Relic';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para empunhaduras
+    keywords.getWielding = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'no-handed':
+          return 'No-Handed';
+        case 'one-handed':
+          return 'One-Handed';
+        case 'two-handed':
+          return 'Two-Handed';
+        case 'multi-handed':
+          return 'Multi-Handed';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para armas
+    keywords.getWeapon = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'unarmed':
+          return 'Unarmed';
+        case 'bludgeon':
+          return config.plural ? 'Bludgeons' : 'Bludgeon';
+        case 'sword':
+          return config.plural ? 'Swords' : 'Sword';
+        case 'axe':
+          return config.plural ? 'Axes' : 'Axe';
+        case 'spear':
+          return config.plural ? 'Spears' : 'Spear';
+        case 'shield':
+          return config.plural ? 'Shields' : 'Shield';
+        case 'sling':
+          return config.plural ? 'Slings' : 'Sling';
+        case 'bow':
+          return config.plural ? 'Bows' : 'Bow';
+        case 'crossbow':
+          return config.plural ? 'Crossbows' : 'Crossbow';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para manobras
+    keywords.getManeuver = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'unarmed':
+          return 'Unarmed';
+        case 'bash':
+          return 'Bash';
+        case 'cut':
+          return 'Cut';
+        case 'thrust':
+          return 'Thrust';
+        case 'shoot':
+          return 'Shoot';
+        case 'throw':
+          return 'Throw';
+        case 'scratch':
+          return 'Scratch';
+        case 'bite':
+          return 'Bite';
+        case 'swarm':
+          return 'Swarm';
+        case 'burn':
+          return 'Burn';
+        case 'rapture':
+          return 'Rapture';
+        case 'repress':
+          return 'Repress';
+        case 'dodge':
+          return 'Dodge';
+        case 'block':
+          return 'Block';
+        case 'repel':
+          return 'Repel';
+        case 'cover':
+          return 'Cover';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para danos
+    keywords.getDamage = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'blunt':
+          return 'Blunt';
+        case 'slash':
+          return 'Slash';
+        case 'pierce':
+          return 'Pierce';
+        case 'fire':
+          return 'Fire';
+        case 'shock':
+          return 'Shock';
+        case 'mana':
+          return 'Mana';
+        case 'ether':
+          return 'Ether';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para sendas
+    keywords.getPath = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'metoth':
+          return 'Metoth';
+        case 'enoth':
+          return 'Enoth';
+        case 'powth':
+          return 'Powth';
+        case 'voth':
+          return 'Voth';
+        case 'faoth':
+          return 'Faoth';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para polaridades
+    keywords.getPolarity = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'positive':
+          return 'Positive';
+        case 'apolar':
+          return 'Apolar';
+        case 'negative':
+          return 'Negative';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para durações
+    keywords.getDuration = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'immediate':
+          return 'Immediate';
+        case 'sustained':
+          return 'Sustained';
+        case 'persistent':
+          return 'Persistent';
+        case 'permanent':
+          return 'Permanent';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para telas
+    keywords.getScreen = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'loading-screen':
+        case 'LoadingScreen':
+          return 'Loading Screen';
+        case 'opening-screen':
+        case 'OpeningScreen':
+          return 'Opening Screen';
+        case 'board-screen':
+        case 'BoardScreen':
+          return 'Board Screen';
+        case 'deck-viewing-screen':
+        case 'DeckViewingScreen':
+          return 'Deck Viewing Screen';
+        case 'deck-building-screen':
+        case 'DeckBuildingScreen':
+          return 'Deck Building Screen';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para componentes de molduras
+    keywords.getFrameComponent = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'cardData':
+          return 'Data';
+        case 'cardStats':
+          return 'Stats';
+        case 'cardCommand':
+          return 'Command';
+        case 'cardEffects':
+          return 'Effects';
+        case 'cardFlavor':
+          return 'Flavor';
+        case 'mainDeck':
+          return 'Main Deck';
+        case 'sideDeck':
+          return 'Side Deck';
+        case 'validation':
+          return 'Validation';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para baralhos
+    keywords.getDeck = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'mainDeck':
+        case 'main-deck':
+          return 'Main Deck';
+        case 'sideDeck':
+        case 'side-deck':
+          return 'Side Deck';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para valores não categorizados
+    keywords.getMisc = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'primitiveType':
+          return config.plural ? 'Primitive Types' : 'Primitive Type';
+        case 'attachments':
+          return config.plural ? 'Attachments' : 'Attachment';
+        case 'weightScore':
+          return 'Weight Score';
+        case 'hands':
+          return 'Hands';
+        case 'target':
+          return config.plural ? 'Targets' : 'Target';
+        case 'fatePoints':
+          return config.plural ? 'Fate Points' : 'Fate Point';
+        default:
+          return defaultFallback;
+      }
+    }
+  }
+} )();

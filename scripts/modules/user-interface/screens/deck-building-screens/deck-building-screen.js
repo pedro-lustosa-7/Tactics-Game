@@ -472,7 +472,7 @@ defineProperties: {
           // Ajusta texto de confirmação
           confirmationText +=
             `${ coinsAmount } moedas para gastar com ${ ( cardsAmount == 1 ? '' : 'até ' ) + cardsAmount + ( cardsAmount == 1 ? ' carta' : ' cartas' ) } no ` +
-            `${ m.displayTexts.getDeck( deck.type ).toLowerCase() } e `;
+            `${ m.languages.keywords.getDeck( deck.type ).toLowerCase() } e `;
         }
 
         // Ajusta final do texto de confirmação
@@ -954,17 +954,17 @@ Object.defineProperties( DeckBuildingScreen, {
               triggers: menuBarHeadings,
               options: {
                 creatures: {
-                  text: m.displayTexts.getPrimitiveType( 'creature', { plural: true } ),
+                  text: m.languages.keywords.getPrimitiveType( 'creature', { plural: true } ),
                   action: this.changeSection.bind( this, 'creatures' ),
                   keepAfterAction: true
                 },
                 equipments: {
-                  text: m.displayTexts.getPrimitiveType( 'equipment', { plural: true } ),
+                  text: m.languages.keywords.getPrimitiveType( 'equipment', { plural: true } ),
                   action: this.changeSection.bind( this, 'equipments' ),
                   keepAfterAction: true
                 },
                 magics: {
-                  text: m.displayTexts.getPrimitiveType( 'magic', { plural: true } ),
+                  text: m.languages.keywords.getPrimitiveType( 'magic', { plural: true } ),
                   action: this.changeSection.bind( this, 'magics' ),
                   keepAfterAction: true
                 }

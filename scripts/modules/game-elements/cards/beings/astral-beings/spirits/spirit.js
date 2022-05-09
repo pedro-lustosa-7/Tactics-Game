@@ -74,7 +74,7 @@ defineProperties: {
     let content = astralBeing.content;
 
     /// Título
-    content.title = m.displayTexts.getRace( 'spirit' );
+    content.title = m.languages.keywords.getRace( 'spirit' );
 
     /// Imagem
     content.image = 'card-front';

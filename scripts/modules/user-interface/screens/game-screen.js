@@ -179,7 +179,7 @@ defineProperties: {
     // Geração e retorno da tabela de atalhos
     return new m.GameTable( {
       name: `screen-shortcuts`,
-      captionText: `Atalhos da ${ m.displayTexts.getScreen( screenConstructor.name ) }`,
+      captionText: `Atalhos da ${ m.languages.keywords.getScreen( screenConstructor.name ) }`,
       dataFeed: screenConstructor.shortcuts ?? [],
       columns: {
         operation: {

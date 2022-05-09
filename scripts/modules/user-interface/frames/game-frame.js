@@ -568,9 +568,9 @@ defineProperties: {
         cardDataRows[0].addChild(
           // Raça
           cardDataSections.race = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'race' ) + ':',
+            caption: m.languages.keywords.getTypeset( 'race' ) + ':',
             text: {
-              value: m.displayTexts.getRace( cardTypeset.race ),
+              value: m.languages.keywords.getRace( cardTypeset.race ),
               hoverText: ( function () {
                 // Identificadores
                 var hoverText = '',
@@ -579,7 +579,7 @@ defineProperties: {
                 // Montagem do texto suspenso
 
                 /// Cabeçalho
-                hoverText += `Características de ${ m.displayTexts.getRace( sourceCard.content.typeset.race, { plural: true } ) }\n\n`;
+                hoverText += `Características de ${ m.languages.keywords.getRace( sourceCard.content.typeset.race, { plural: true } ) }\n\n`;
 
                 /// Corpo
                 for( let trait of cardTraits ) hoverText += `${ trait.title }\n  ${ trait.description }\n\n`;
@@ -592,9 +592,9 @@ defineProperties: {
           } ),
           // Ambiente
           cardDataSections.environment = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'environment' ) + ':',
+            caption: m.languages.keywords.getTypeset( 'environment' ) + ':',
             text: {
-              value: m.displayTexts.getEnvironment( cardTypeset.environment ),
+              value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
               hoverText: sourceCard.caller ?
                 `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
                 ( sourceCard.isOwned ? ' (Pertence)' : '' ) : ''
@@ -606,12 +606,12 @@ defineProperties: {
         cardDataRows[1].addChild(
           // Tamanho
           cardDataSections.size = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'size' ) + ':',
-            text: { value: m.displayTexts.getSize( cardTypeset.size ) }
+            caption: m.languages.keywords.getTypeset( 'size' ) + ':',
+            text: { value: m.languages.keywords.getSize( cardTypeset.size ) }
           } ),
           // Contagem de peso
           cardDataSections.weightScore = buildSingleComponentSection( {
-            caption: m.displayTexts.getMisc( 'weightScore' ) + ':',
+            caption: m.languages.keywords.getMisc( 'weightScore' ) + ':',
             text: {
               value: sourceCard.weightScore.current.toString(),
               hoverText:
@@ -636,17 +636,17 @@ defineProperties: {
         cardDataRows[2].addChild(
           // Atuação
           cardDataSections.role = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'role' ) + ':',
-            text: { value: m.displayTexts.getRoleName( cardTypeset.role.name ) },
+            caption: m.languages.keywords.getTypeset( 'role' ) + ':',
+            text: { value: m.languages.keywords.getRoleName( cardTypeset.role.name ) },
             icon: {
               super: 'roleTypes',
               sub: cardTypeset.role.type,
-              hoverText: m.displayTexts.getRoleType( cardTypeset.role.type, { person: true } )
+              hoverText: m.languages.keywords.getRoleType( cardTypeset.role.type, { person: true } )
             }
           } ),
           // Mãos
           cardDataSections.hands = buildSingleComponentSection( {
-            caption: m.displayTexts.getMisc( 'hands' ) + ':',
+            caption: m.languages.keywords.getMisc( 'hands' ) + ':',
             text: { value: sourceCard.hands.available.toString() }
           } )
         );
@@ -655,17 +655,17 @@ defineProperties: {
         cardDataRows[3].addChild(
           // Experiência
           cardDataSections.experience = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'experience' ) + ':',
-            text: { value: m.displayTexts.getExperienceGrade( cardTypeset.experience.grade ) },
+            caption: m.languages.keywords.getTypeset( 'experience' ) + ':',
+            text: { value: m.languages.keywords.getExperienceGrade( cardTypeset.experience.grade ) },
             icon: {
               super: 'experienceLevels',
               sub: cardTypeset.experience.level,
-              hoverText: m.displayTexts.getExperienceLevel( cardTypeset.experience.level.toString() )
+              hoverText: m.languages.keywords.getExperienceLevel( cardTypeset.experience.level.toString() )
             }
           } ),
           // Disponibilidade
           cardDataSections.availability = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'availability' ) + ':',
+            caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
             text: { value: cardTypeset.availability.toString() }
           } )
         );
@@ -693,14 +693,14 @@ defineProperties: {
         cardDataRows[0].addChild(
           // Raça
           cardDataSections.race = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'race' ) + ':',
-            text: { value: m.displayTexts.getRace( cardTypeset.race ) }
+            caption: m.languages.keywords.getTypeset( 'race' ) + ':',
+            text: { value: m.languages.keywords.getRace( cardTypeset.race ) }
           } ),
           // Ambiente
           cardDataSections.environment = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'environment' ) + ':',
+            caption: m.languages.keywords.getTypeset( 'environment' ) + ':',
             text: {
-              value: m.displayTexts.getEnvironment( cardTypeset.environment ),
+              value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
               hoverText: sourceCard.caller ?
                 `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
                 ( sourceCard.isOwned ? ' (Pertence)' : '' ) : ''
@@ -716,7 +716,7 @@ defineProperties: {
         /// Montagem da seção de atributos
         cardDataRows[1].addChild(
           cardDataSections.attributes = buildMultiComponentSection( {
-            caption: m.displayTexts.getStat( 'attributes', { plural: true } ) + ':',
+            caption: m.languages.keywords.getStat( 'attributes', { plural: true } ) + ':',
             components: cardAttributes.current,
             iconsKey: 'attributes',
             textsCallback: ( name ) => cardAttributes.current[ name ] != Infinity ? cardAttributes.current[ name ].toString() : '∞'
@@ -738,7 +738,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone alvo
-          icon.hoverText = m.displayTexts.getAttribute( name );
+          icon.hoverText = m.languages.keywords.getAttribute( name );
 
           /// Do texto alvo
           text.hoverText = ( function () {
@@ -795,14 +795,14 @@ defineProperties: {
         cardDataRows[0].addChild(
           // Equipagem
           cardDataSections.equipage = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'equipage' ) + ':',
-            text: { value: m.displayTexts.getEquipage( cardTypeset.equipage ) }
+            caption: m.languages.keywords.getTypeset( 'equipage' ) + ':',
+            text: { value: m.languages.keywords.getEquipage( cardTypeset.equipage ) }
           } ),
           // Alvo
           cardDataSections.target = buildSingleComponentSection( {
-            caption: m.displayTexts.getMisc( 'target' ) + ':',
+            caption: m.languages.keywords.getMisc( 'target' ) + ':',
             text: {
-              value: m.displayTexts.getAttachability( cardTypeset.attachability.name ),
+              value: m.languages.keywords.getAttachability( cardTypeset.attachability.name ),
               hoverText: !sourceAttacher ? '' : sourceAttacher == sourceOwner ?
                 `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }` : (
                   `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }\n` +
@@ -816,13 +816,13 @@ defineProperties: {
         cardDataRows[1].addChild(
           // Tamanho
           cardDataSections.size = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'size' ) + ':',
-            text: { value: m.displayTexts.getSize( cardTypeset.size ) }
+            caption: m.languages.keywords.getTypeset( 'size' ) + ':',
+            text: { value: m.languages.keywords.getSize( cardTypeset.size ) }
           } ),
           // Peso
           cardDataSections.weight = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'weight' ) + ':',
-            text: { value: m.displayTexts.getWeight( cardTypeset.weight ) }
+            caption: m.languages.keywords.getTypeset( 'weight' ) + ':',
+            text: { value: m.languages.keywords.getWeight( cardTypeset.weight ) }
           } )
         );
 
@@ -834,36 +834,36 @@ defineProperties: {
           let firstSection = sourceCard instanceof m.Weapon ?
             // Atuação
             cardDataSections.role = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'role' ) + ':',
-              text: { value: m.displayTexts.getWeapon( cardTypeset.role.name ) },
+              caption: m.languages.keywords.getTypeset( 'role' ) + ':',
+              text: { value: m.languages.keywords.getWeapon( cardTypeset.role.name ) },
               icon: {
                 super: 'roleTypes',
                 sub: cardTypeset.role.type,
-                hoverText: m.displayTexts.getRoleType( cardTypeset.role.type )
+                hoverText: m.languages.keywords.getRoleType( cardTypeset.role.type )
               }
             } ) : sourceCard instanceof m.Garment ?
             // Cobertura
             cardDataSections.coverage = buildSingleComponentSection( {
-              caption: m.displayTexts.getStat( 'coverage' ) + ':',
+              caption: m.languages.keywords.getStat( 'coverage' ) + ':',
               text: { value: cardStats.effectivity.current.coverage.toString() }
             } ) :
             // Uso
             cardDataSections.usage = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'usage' ) + ':',
-              text: { value: m.displayTexts.getUsage( cardTypeset.usage ) }
+              caption: m.languages.keywords.getTypeset( 'usage' ) + ':',
+              text: { value: m.languages.keywords.getUsage( cardTypeset.usage ) }
             } );
 
           /// Segunda
           let secondSection = sourceCard instanceof m.Garment ?
             // Condutividade
             cardDataSections.conductivity = buildSingleComponentSection( {
-              caption: m.displayTexts.getStat( 'conductivity' ) + ':',
+              caption: m.languages.keywords.getStat( 'conductivity' ) + ':',
               text: { value: cardStats.effectivity.current.conductivity.toString() }
             } ) :
             // Empunhadura
             cardDataSections.wielding = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'wielding' ) + ':',
-              text: { value: m.displayTexts.getWielding( cardTypeset.wielding ) }
+              caption: m.languages.keywords.getTypeset( 'wielding' ) + ':',
+              text: { value: m.languages.keywords.getWielding( cardTypeset.wielding ) }
             } );
 
           // Inserção dos componentes da fileira
@@ -874,12 +874,12 @@ defineProperties: {
         cardDataRows[3].addChild(
           // Categoria
           cardDataSections.grade = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'grade' ) + ':',
-            text: { value: m.displayTexts.getEquipmentGrade( cardTypeset.grade ) }
+            caption: m.languages.keywords.getTypeset( 'grade' ) + ':',
+            text: { value: m.languages.keywords.getEquipmentGrade( cardTypeset.grade ) }
           } ),
           // Disponibilidade
           cardDataSections.availability = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'availability' ) + ':',
+            caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
             text: { value: cardTypeset.availability.toString() }
           } )
         );
@@ -901,7 +901,7 @@ defineProperties: {
           // Montagem da seção renderizável
           cardDataSections.resistances = Object.values( cardResistances ).some( value => value ) ?
             buildMultiComponentSection( {
-              caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
+              caption: m.languages.keywords.getStat( 'resistances', { plural: true } ) + ':',
               components: cardResistances,
               componentsFilter: ( name ) => cardResistances[ name ],
               iconsKey: 'damages',
@@ -928,7 +928,7 @@ defineProperties: {
               // Textos suspensos
 
               /// Do ícone alvo
-              icon.hoverText = 'Contra ' + m.displayTexts.getDamage( name );
+              icon.hoverText = 'Contra ' + m.languages.keywords.getDamage( name );
 
               /// Do texto alvo
               text.hoverText = ( function () {
@@ -960,14 +960,14 @@ defineProperties: {
         cardDataRows[0].addChild(
           // Senda
           cardDataSections.path = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'path' ) + ':',
-            text: { value: m.displayTexts.getPath( cardTypeset.path ) }
+            caption: m.languages.keywords.getTypeset( 'path' ) + ':',
+            text: { value: m.languages.keywords.getPath( cardTypeset.path ) }
           } ),
           // Alvo
           cardDataSections.target = buildSingleComponentSection( {
-            caption: m.displayTexts.getMisc( 'target' ) + ':',
+            caption: m.languages.keywords.getMisc( 'target' ) + ':',
             text: {
-              value: m.displayTexts.getAttachability( cardTypeset.attachability?.name ),
+              value: m.languages.keywords.getAttachability( cardTypeset.attachability?.name ),
               hoverText: ( (
                 sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.title } em ${ sourceCard.channeler.slot.name }` : ''
               ) + (
@@ -982,15 +982,15 @@ defineProperties: {
         cardDataRows[1].addChild(
           // Polaridade
           cardDataSections.polarity = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'polarity' ) + ':',
+            caption: m.languages.keywords.getTypeset( 'polarity' ) + ':',
             text: {
-              value: m.displayTexts.getPolarity( cardTypeset.polarity ),
+              value: m.languages.keywords.getPolarity( cardTypeset.polarity ),
               hoverText: sourceCard.oppositeMagic ? `Magia oposta: ${ new sourceCard.oppositeMagic().content.title }` : ''
             }
           } ),
           // Alcance
           cardDataSections.range = buildSingleComponentSection( {
-            caption: m.displayTexts.getStat( 'range' ) + ':',
+            caption: m.languages.keywords.getStat( 'range' ) + ':',
             text: {
               value: cardStats.current.range,
               hoverText: cardStats.current.range != cardStats.base.range ? `Base: ${ cardStats.base.range }` : ''
@@ -1012,7 +1012,7 @@ defineProperties: {
         cardDataRows[2].addChild(
           // Custo de fluxo
           cardDataSections.flowCost = buildSingleComponentSection( {
-            caption: m.displayTexts.getStat( 'flowCost' ) + ':',
+            caption: m.languages.keywords.getStat( 'flowCost' ) + ':',
             text: {
               value: ( function () {
                 // Identificadores
@@ -1059,7 +1059,7 @@ defineProperties: {
           } ),
           // Custo de mana
           cardDataSections.manaCost = buildSingleComponentSection( {
-            caption: m.displayTexts.getStat( 'manaCost' ) + ':',
+            caption: m.languages.keywords.getStat( 'manaCost' ) + ':',
             text: {
               value: ( function () {
                 // Identificadores
@@ -1190,14 +1190,14 @@ defineProperties: {
         cardDataRows[3].addChild(
           // Duração
           cardDataSections.duration = buildSingleComponentSection( {
-            caption: m.displayTexts.getTypeset( 'duration' ) + ':',
-            text: { value: m.displayTexts.getDuration( cardTypeset.duration ) }
+            caption: m.languages.keywords.getTypeset( 'duration' ) + ':',
+            text: { value: m.languages.keywords.getDuration( cardTypeset.duration ) }
           } ),
           // Varia seção em função da tela
           m.GameScreen.current instanceof m.BoardScreen ?
             // Potência
             cardDataSections.potency = buildSingleComponentSection( {
-              caption: m.displayTexts.getStat( 'potency' ) + ':',
+              caption: m.languages.keywords.getStat( 'potency' ) + ':',
               text: {
                 value: cardStats.current.potency.toString(),
                 hoverText: ( function () {
@@ -1223,7 +1223,7 @@ defineProperties: {
             } ) :
             // Disponibilidade
             cardDataSections.availability = buildSingleComponentSection( {
-              caption: m.displayTexts.getTypeset( 'availability' ) + ':',
+              caption: m.languages.keywords.getTypeset( 'availability' ) + ':',
               text: { value: cardTypeset.availability.toString() }
             } )
         );
@@ -1251,7 +1251,7 @@ defineProperties: {
 
         /// Montagem da seção renderizável
         cardStatsSections.attributes = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-          caption: m.displayTexts.getStat( 'attributes', { plural: true } ) + ':',
+          caption: m.languages.keywords.getStat( 'attributes', { plural: true } ) + ':',
           components: cardAttributes.current,
           iconsKey: 'attributes',
           textsCallback: ( name ) => cardAttributes.current[ name ] != Infinity ? cardAttributes.current[ name ].toString() : '∞'
@@ -1272,7 +1272,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone alvo
-          icon.hoverText = m.displayTexts.getAttribute( name );
+          icon.hoverText = m.languages.keywords.getAttribute( name );
 
           /// Do texto alvo
           text.hoverText = ( function () {
@@ -1291,7 +1291,7 @@ defineProperties: {
         if( cardFighting ) {
           // Montagem da seção renderizável
           cardStatsSections.fighting = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-            caption: m.displayTexts.getStat( 'fighting' ) + ':',
+            caption: m.languages.keywords.getStat( 'fighting' ) + ':',
             components: cardFighting.weapons,
             iconsKey: 'weapons',
             textsCallback: ( name ) => cardFighting.weapons[ name ].skill.toString()
@@ -1310,7 +1310,7 @@ defineProperties: {
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = m.displayTexts.getWeapon( name, { plural: true } );
+            icon.hoverText = m.languages.keywords.getWeapon( name, { plural: true } );
 
             /// Do texto alvo
             text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
@@ -1321,7 +1321,7 @@ defineProperties: {
         if( cardChanneling ) {
           // Montagem da seção renderizável
           cardStatsSections.channeling = displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-            caption: m.displayTexts.getStat( 'channeling' ) + ':',
+            caption: m.languages.keywords.getStat( 'channeling' ) + ':',
             components: cardChanneling.paths,
             componentsFilter: ( name ) => cardChanneling.paths[ name ].skill,
             iconsKey: 'paths',
@@ -1338,7 +1338,7 @@ defineProperties: {
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = m.displayTexts.getPath( name );
+            icon.hoverText = m.languages.keywords.getPath( name );
 
             /// Do texto alvo
             text.hoverText =
@@ -1360,7 +1360,7 @@ defineProperties: {
               text.tint = pathPolarity == 'positive' ? m.data.colors.green : m.data.colors.red;
 
               // Acrescenta polaridade em texto suspenso do ícone
-              icon.hoverText += ` (${ m.displayTexts.getPolarity( pathPolarity ) })`;
+              icon.hoverText += ` (${ m.languages.keywords.getPolarity( pathPolarity ) })`;
             }
           }
         }
@@ -1391,7 +1391,7 @@ defineProperties: {
         cardAttacks.forEach( function ( attack, index ) {
           // Montagem de estatísticas gerais da seção renderizável
           attacksArray.push( displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-            caption: m.displayTexts.getManeuver( attack.name ) + ':',
+            caption: m.languages.keywords.getManeuver( attack.name ) + ':',
             components: attack,
             componentsFilter: ( name ) => ![ 'name', 'damage' ].includes( name ),
             iconsKey: 'stats',
@@ -1415,7 +1415,7 @@ defineProperties: {
                 icon = attackSection.icons[i],
                 text = attackSection.texts[i],
                 baseStat = name in attack.damage ? cardEffectivity.base.attacks[ index ].damage[ name ] : cardEffectivity.base.attacks[ index ][ name ],
-                iconHoverText = name in attack.damage ? 'Dano de ' + m.displayTexts.getDamage( name ) : m.displayTexts.getStat( name );
+                iconHoverText = name in attack.damage ? 'Dano de ' + m.languages.keywords.getDamage( name ) : m.languages.keywords.getStat( name );
 
             // Ajuste de cor do texto
             if( text.text > baseStat ) text.tint = m.data.colors.green
@@ -1436,7 +1436,7 @@ defineProperties: {
         cardDefenses.forEach( function ( defense, index ) {
           // Montagem da seção renderizável
           defensesArray.push( displayCard.info.cardStats.addChild( buildMultiComponentSection( {
-            caption: m.displayTexts.getManeuver( defense.name ) + ':',
+            caption: m.languages.keywords.getManeuver( defense.name ) + ':',
             components: defense,
             componentsFilter: ( name ) => name != 'name',
             iconsKey: 'stats',
@@ -1461,7 +1461,7 @@ defineProperties: {
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = m.displayTexts.getStat( name );
+            icon.hoverText = m.languages.keywords.getStat( name );
 
             /// Do texto alvo
             text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
@@ -1480,7 +1480,7 @@ defineProperties: {
 
         /// Montagem
         commandSections.primitiveType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
-          caption: m.displayTexts.getMisc( 'primitiveType' ) + ':',
+          caption: m.languages.keywords.getMisc( 'primitiveType' ) + ':',
           components: { creature: null, equipment: null, magic: null },
           componentsFilter: ( name ) => scopes[ name ].total.max > 0,
           iconsKey: 'primitiveTypes',
@@ -1501,7 +1501,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone alvo
-          icon.hoverText = m.displayTexts.getPrimitiveType( name, { plural: true } );
+          icon.hoverText = m.languages.keywords.getPrimitiveType( name, { plural: true } );
 
           /// Do texto alvo
           text.hoverText = getTextsHoverText( scopes[ name ].total );
@@ -1511,7 +1511,7 @@ defineProperties: {
 
         /// Montagem
         commandSections.race = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
-          caption: m.displayTexts.getTypeset( 'race' ) + ':',
+          caption: m.languages.keywords.getTypeset( 'race' ) + ':',
           components: scopes.creature.race,
           componentsFilter: ( name ) => scopes.creature.race[ name ].max > 0,
           iconsKey: 'races',
@@ -1532,7 +1532,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone alvo
-          icon.hoverText = m.displayTexts.getRace( name, { plural: true } );
+          icon.hoverText = m.languages.keywords.getRace( name, { plural: true } );
 
           /// Do texto alvo
           text.hoverText = getTextsHoverText( scopes.creature.race[ name ] );
@@ -1542,7 +1542,7 @@ defineProperties: {
 
         /// Montagem
         commandSections.roleType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
-          caption: m.displayTexts.getTypeset( 'roleType' ) + ':',
+          caption: m.languages.keywords.getTypeset( 'roleType' ) + ':',
           components: scopes.creature.roleType,
           componentsFilter: ( name ) => scopes.creature.roleType[ name ].max > 0,
           iconsKey: 'roleTypes',
@@ -1563,7 +1563,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone alvo
-          icon.hoverText = m.displayTexts.getRoleType( name, { person: true, plural: true } );
+          icon.hoverText = m.languages.keywords.getRoleType( name, { person: true, plural: true } );
 
           /// Do texto alvo
           text.hoverText = getTextsHoverText( scopes.creature.roleType[ name ] );
@@ -1573,7 +1573,7 @@ defineProperties: {
 
         /// Montagem
         commandSections.experienceLevel = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
-          caption: m.displayTexts.getTypeset( 'experienceLevel' ) + ':',
+          caption: m.languages.keywords.getTypeset( 'experienceLevel' ) + ':',
           components: scopes.creature.experienceLevel,
           componentsFilter: ( name ) => scopes.creature.experienceLevel[ name ].max > 0,
           iconsKey: 'experienceLevels',
@@ -1594,7 +1594,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone alvo
-          icon.hoverText = m.displayTexts.getExperienceLevel( name );
+          icon.hoverText = m.languages.keywords.getExperienceLevel( name );
 
           /// Do texto alvo
           text.hoverText = getTextsHoverText( scopes.creature.experienceLevel[ name ] );
@@ -1604,7 +1604,7 @@ defineProperties: {
         if( Object.values( scopes.equipment.grade ).some( amount => amount.max > 0 ) ) {
           // Montagem
           commandSections.grade = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
-            caption: m.displayTexts.getTypeset( 'grade' ) + ':',
+            caption: m.languages.keywords.getTypeset( 'grade' ) + ':',
             components: scopes.equipment.grade,
             componentsFilter: ( name ) => scopes.equipment.grade[ name ].max > 0,
             iconsKey: 'equipmentsGrade',
@@ -1625,7 +1625,7 @@ defineProperties: {
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = m.displayTexts.getEquipmentGrade( name );
+            icon.hoverText = m.languages.keywords.getEquipmentGrade( name );
 
             /// Do texto alvo
             text.hoverText = getTextsHoverText( scopes.equipment.grade[ name ] );
@@ -1855,7 +1855,7 @@ defineProperties: {
       function buildEffectivitySection() {
         // Identificadores
         var effectivitySection = buildMultiComponentSection( {
-              caption: m.displayTexts.getStat( 'effectivity' ) + ':',
+              caption: m.languages.keywords.getStat( 'effectivity' ) + ':',
               components: {},
               iconsKey: '',
               textsCallback: () => ''
@@ -2001,7 +2001,7 @@ defineProperties: {
           /// Textos suspensos
 
           //// Do ícone
-          conductivityIcon.hoverText = m.displayTexts.getStat( 'conductivity' );
+          conductivityIcon.hoverText = m.languages.keywords.getStat( 'conductivity' );
 
           //// Do texto
           conductivityText.hoverText = cardConductivity.current == cardConductivity.natural.base ? '' : (
@@ -2036,13 +2036,14 @@ defineProperties: {
             var hoverText = '';
 
             // Adiciona nome da manobra ao texto suspenso
-            hoverText += m.displayTexts.getManeuver( target.name ) + ':';
+            hoverText += m.languages.keywords.getManeuver( target.name ) + ':';
 
             // Adiciona modificador ao texto suspenso, se existente
             if( target.staticModifier ) hoverText += `\n  Modificador estático: ${ target.staticModifier }`;
 
             // Adiciona danos ao texto suspenso
-            for( let damageType in target.damage ) hoverText += `\n  Dano de ${ m.displayTexts.getDamage( damageType ) }: ${ target.damage[ damageType ] }`;
+            for( let damageType in target.damage )
+              hoverText += `\n  Dano de ${ m.languages.keywords.getDamage( damageType ) }: ${ target.damage[ damageType ] }`;
 
             // Adiciona recuperação ao texto suspenso, se existente
             if( target.recovery ) hoverText += `\n  Recuperação: ${ target.recovery }`;
@@ -2069,7 +2070,7 @@ defineProperties: {
 
         // Montagem da seção renderizável
         resistancesSection = buildMultiComponentSection( {
-          caption: m.displayTexts.getStat( 'resistances', { plural: true } ) + ':',
+          caption: m.languages.keywords.getStat( 'resistances', { plural: true } ) + ':',
           components: cardResistances.current,
           componentsFilter: ( name ) => cardResistances.current[ name ] || cardResistances.natural.base[ name ],
           iconsKey: 'damages',
@@ -2091,7 +2092,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone alvo
-          icon.hoverText = 'Contra ' + m.displayTexts.getDamage( name );
+          icon.hoverText = 'Contra ' + m.languages.keywords.getDamage( name );
 
           /// Do texto alvo
           text.hoverText = ( function () {
@@ -2141,7 +2142,7 @@ defineProperties: {
 
         // Montagem da seção renderizável
         attachmentsSection = buildMultiComponentSection( {
-          caption: m.displayTexts.getMisc( 'attachments', { plural: true } ) + ':',
+          caption: m.languages.keywords.getMisc( 'attachments', { plural: true } ) + ':',
           components: equipmentAttachments,
           componentsFilter: ( name ) => sourceCard.maxAttachments[ name ],
           iconsKey: 'equipages',
@@ -2157,7 +2158,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone alvo
-          icon.hoverText = m.displayTexts.getEquipage( name, { plural: true } );
+          icon.hoverText = m.languages.keywords.getEquipage( name, { plural: true } );
 
           /// Do texto alvo
           text.hoverText = attachmentsArray.filter( attachment => attachment.content.typeset.equipage == name ).reduce( function ( accumulator, current ) {
@@ -2168,7 +2169,7 @@ defineProperties: {
             accumulator += current.content.title;
 
             // Adiciona descritor de obra-prima, se aplicável
-            if( current.content.typeset.grade == 'masterpiece' ) accumulator += ` ${ m.displayTexts.getEquipmentGrade( 'masterpiece' ) }`;
+            if( current.content.typeset.grade == 'masterpiece' ) accumulator += ` ${ m.languages.keywords.getEquipmentGrade( 'masterpiece' ) }`;
 
             // Inclui adendo sobre origem de alvo
             accumulator += current.isEmbedded ? ` (Embutido` : ` (Em ${ current.slot.name.slice( current.slot.name.indexOf( '-' ) + 1 ) }`;
@@ -2205,7 +2206,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone
-          attachmentsSection.icons[ magicIndex ].hoverText = m.displayTexts.getPrimitiveType( 'magic', { plural: true } );
+          attachmentsSection.icons[ magicIndex ].hoverText = m.languages.keywords.getPrimitiveType( 'magic', { plural: true } );
 
           /// Do texto
           attachmentsSection.texts[ magicIndex ].hoverText = attachmentsArray.filter( attachment => attachment instanceof m.Magic ).reduce(
@@ -2570,7 +2571,7 @@ defineProperties: {
           // Identificadores
           var headingContainer = new PIXI.Container(),
               sectionCaption = headingContainer.caption = headingContainer.addChild( new PIXI.BitmapText(
-                m.displayTexts.getFrameComponent( 'validation' ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
+                m.languages.keywords.getFrameComponent( 'validation' ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
               ) );
 
           // Posicionamento do contedor do título
@@ -2609,7 +2610,7 @@ defineProperties: {
 
           // Geração do título
           sectionCaption.main = sectionCaption.addChild( new PIXI.BitmapText(
-            m.displayTexts.getDeck( targetDeck.type ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
+            m.languages.keywords.getDeck( targetDeck.type ), { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
           ) );
 
           // Para caso se esteja na tela de montagem de baralhos
@@ -2785,7 +2786,7 @@ defineProperties: {
               let [ deckType, amount ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ amount == 1 ? 'carta' : 'cartas' } no ${ m.displayTexts.getDeck( deckType ).toLowerCase() } e `;
+              validationText += `${ amount } ${ amount == 1 ? 'carta' : 'cartas' } no ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
             }
 
             // Remoção da conjunção final
@@ -2808,7 +2809,7 @@ defineProperties: {
 
               // Ajusta texto de validação
               validationText +=
-                `${ amount } ${ amount == 1 ? 'carta excedente' : 'cartas excedentes' } no ${ m.displayTexts.getDeck( deckType ).toLowerCase() } e `;
+                `${ amount } ${ amount == 1 ? 'carta excedente' : 'cartas excedentes' } no ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
             }
 
             // Remoção da conjunção final
@@ -2830,7 +2831,7 @@ defineProperties: {
               let deckType = key;
 
               // Ajusta texto de validação
-              validationText += `no ${ m.displayTexts.getDeck( deckType ).toLowerCase() } e `;
+              validationText += `no ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
             }
 
             // Remoção da conjunção final
@@ -2867,7 +2868,7 @@ defineProperties: {
               if( !amount ) continue;
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ m.displayTexts.getPrimitiveType( primitiveType, { plural: amount != 1 } ).toLowerCase() }; `;
+              validationText += `${ amount } ${ m.languages.keywords.getPrimitiveType( primitiveType, { plural: amount != 1 } ).toLowerCase() }; `;
             }
 
             // Itera por entradas de raças inválidas
@@ -2876,7 +2877,7 @@ defineProperties: {
               let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ m.displayTexts.getRace( target, { plural: amount != 1 } ).toLowerCase() }; `;
+              validationText += `${ amount } ${ m.languages.keywords.getRace( target, { plural: amount != 1 } ).toLowerCase() }; `;
             }
 
             // Itera por entradas de tipos de atuação inválidas
@@ -2885,7 +2886,7 @@ defineProperties: {
               let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ m.displayTexts.getRoleType( target, { person: true, plural: amount != 1 } ).toLowerCase() }; `;
+              validationText += `${ amount } ${ m.languages.keywords.getRoleType( target, { person: true, plural: amount != 1 } ).toLowerCase() }; `;
             }
 
             // Itera por entradas de níveis de experiência inválidos
@@ -2894,7 +2895,8 @@ defineProperties: {
               let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ amount == 1 ? 'criatura' : 'criaturas' } de ${ m.displayTexts.getExperienceLevel( target ).toLowerCase() }; `;
+              validationText +=
+                `${ amount } ${ amount == 1 ? 'criatura' : 'criaturas' } de ${ m.languages.keywords.getExperienceLevel( target ).toLowerCase() }; `;
             }
 
             // Itera por entradas de categorias de equipamento inválidas
@@ -2903,14 +2905,14 @@ defineProperties: {
               let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ m.displayTexts.getEquipmentGrade( target, { plural: amount != 1 } ).toLowerCase() }; `;
+              validationText += `${ amount } ${ m.languages.keywords.getEquipmentGrade( target, { plural: amount != 1 } ).toLowerCase() }; `;
             }
 
             // Itera por superescopos com restrições especiais inválidas
             for( let superScope of constraints ) {
               // Ajusta texto de validação
               validationText +=
-                `cartas de ${ m.displayTexts.getPrimitiveType( superScope, { plural: true } ).toLowerCase() } que transgridem restrições especiais; `;
+                `cartas de ${ m.languages.keywords.getPrimitiveType( superScope, { plural: true } ).toLowerCase() } que transgridem restrições especiais; `;
             }
 
             // Remoção da pontuação final
@@ -3001,7 +3003,7 @@ defineProperties: {
         option.buttonMode = option.interactive = true;
 
         // Define texto suspenso da opção alvo
-        option.hoverText = m.displayTexts.getFrameComponent( component.name );
+        option.hoverText = m.languages.keywords.getFrameComponent( component.name );
 
         // Define nome para o texto suspenso
         option.hoverTextName = `${ frame.name }-fixedContent-hover-text`;

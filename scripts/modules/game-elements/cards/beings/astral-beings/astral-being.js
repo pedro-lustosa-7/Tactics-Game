@@ -50,7 +50,7 @@ defineProperties: {
     let content = astralBeing.content;
 
     /// Subtítulo
-    content.subtitle = m.displayTexts.getAttachability( 'AstralBeing' );
+    content.subtitle = m.languages.keywords.getAttachability( 'AstralBeing' );
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
