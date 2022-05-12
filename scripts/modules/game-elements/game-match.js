@@ -79,6 +79,10 @@ export const GameMatch = function ( config = {} ) {
   /// Para limpar pontos de destino
   for( let flowEvent of [ 'round', 'battleTurn', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
+
+  /// Adição de ações
+  for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
+    m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.setActions, { context: this.flow } );
 }
 
 /// Propriedades do construtor
@@ -280,6 +284,24 @@ defineProperties: {
 
     /// Lista de jogadas no palco do fluxo atual
     flow.moves = [];
+
+    /// Atribui a cartas ações possíveis segundo palco do fluxo atual
+    flow.setActions = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio alvo
+      if( eventData.method != 'start' ) return false;
+
+      // Captura estágio que controla ações geradas
+      let targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage;
+
+      // Identifica estágio alvo, e executa função lhe atinente
+      // switch( targetStage ) {
+      //   case :
+      //
+      //     break;
+      //   default:
+      //
+      // }
+    }
 
     // Atribuição de propriedades de 'flow.moves'
     let moves = flow.moves;

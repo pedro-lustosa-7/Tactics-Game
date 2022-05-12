@@ -35,7 +35,7 @@ export { noticeBar } from './modules/user-interface/components/bars/notice-bar.j
 export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
 export { CardsList } from './modules/user-interface/components/lists/cards-list.js';
 export { OptionsMenu } from './modules/user-interface/components/menus/options-menu.js';
-export { GameContextMenu } from './modules/user-interface/components/menus/game-context-menu.js';
+export { ActionsMenu } from './modules/user-interface/components/menus/actions-menu.js';
 export { GameTable } from './modules/user-interface/components/tables/game-table.js';
 
 //// Molduras
@@ -547,9 +547,7 @@ export { FlowMove } from './modules/game-elements/flow-units/flow-moves/flow-mov
 
 //// Ações
 export { GameAction } from './modules/game-elements/actions/game-action.js';
-
-///// Não relacionadas ao combate
-export { NonCombatAction } from './modules/game-elements/actions/non-combat-actions/non-combat-action.js';
+export { ActionSwap } from './modules/game-elements/actions/instances/action-swap.js';
 
 //// Misturas
 

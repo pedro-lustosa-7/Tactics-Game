@@ -124,9 +124,6 @@ defineProperties: {
     /// Partida
     boardScreen.match = null;
 
-    /// Menu de contexto
-    boardScreen.contextMenu = null;
-
     /// Sai da tela atual
     boardScreen.exit = function ( event ) {
       // Valida execução da função se via evento de teclado
@@ -708,8 +705,7 @@ Object.defineProperties( BoardScreen, {
               styleData: {
                 optionsText: { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
               }
-            } ) ),
-            contextMenu = this.contextMenu = this.addChild( new m.GameContextMenu() );
+            } ) );
 
         // Posicionamento do menu de configurações
         configMenu.position.set( configIcon.getBounds().x - configMenu.width * .5, infoBar.y + infoBar.height );
@@ -839,7 +835,7 @@ Object.defineProperties( BoardScreen, {
         [ gameMatch, gamePlayers, gameDecks, gameFlow, field, pools ];
 
         // Outras variáveis
-        [ window.infoBar, window.contextMenu ] = [ this.infoBar, this.contextMenu ];
+        window.infoBar = this.infoBar;
       }
     }
   },
@@ -858,7 +854,7 @@ Object.defineProperties( BoardScreen, {
 
       // Remove variáveis globais, se em ambiente de desenvolvimento
       if( m.app.isInDevelopment )
-        for( let key of [ 'gameMatch', 'gamePlayers', 'gameDecks', 'gameFlow', 'field', 'pools', 'infoBar', 'contextMenu' ] ) window[ key ] = null;
+        for( let key of [ 'gameMatch', 'gamePlayers', 'gameDecks', 'gameFlow', 'field', 'pools', 'infoBar' ] ) window[ key ] = null;
     }
   },
   // Define moldura em foco

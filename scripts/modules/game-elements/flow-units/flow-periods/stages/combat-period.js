@@ -78,7 +78,7 @@ defineProperties: {
             // Gera jogada por ente válido
             for( let being of fieldBeings ) {
               // Gera jogada
-              let move = new m.FlowMove( { parent: parity, source: being, isPostponable: true } );
+              let move = new m.FlowMove( { parent: parity, source: being } );
 
               // Inseri jogada em arranjos pertinentes
               for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( move );

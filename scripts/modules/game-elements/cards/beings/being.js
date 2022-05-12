@@ -315,9 +315,6 @@ defineProperties: {
     /// Indica estado de prontidão do ente
     readiness.status = '';
 
-    /// Indica o quanto ente ainda pode cometer ações
-    readiness.degree = 0;
-
     /// Indica se ente pode ou não cometer ações
     readiness.isReady = false;
   }

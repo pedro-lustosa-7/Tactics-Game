@@ -79,8 +79,8 @@ defineProperties: {
       // Na partida, atualiza unidade de fluxo correspondente ao estágio
       m.GameMatch.current.flow[ this.flowType ] = this;
 
-      // Se estágio for uma jogada, indica que já é jogável
-      if( this instanceof m.FlowMove ) this.isReady = true;
+      // Se estágio for uma jogada, indica que ela está aberta
+      if( this instanceof m.FlowMove ) this.isOpen = true;
 
       // Ativa primeiro de seus estágios descendentes, se aplicável
       if( this.children.length ) this.children.active = this.children[0].start();
@@ -158,9 +158,6 @@ defineProperties: {
 
       // Se estágio for um palco do fluxo, remove suas jogadas
       else if( this.isFlowStaging ) this.unsetMoves()
-
-      // Se estágio for uma jogada não feita, indica que está adiada
-      else if( this instanceof m.FlowMove && !this.isDone ) this.isPostponed = true;
 
       // Sinaliza fim da mudança de fluxo
       if( this.flowEvent ) m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );

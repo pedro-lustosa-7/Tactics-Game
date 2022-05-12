@@ -20,7 +20,7 @@ export const FlowMove = function ( config = {} ) {
   // Definição de propriedades pós-superconstrutor
 
   /// Origem, obrigatoriedade
-  for( let property of [ 'source', 'isPostponable' ] ) this[ property ] = config[ property ] || this[ property ];
+  for( let property of [ 'source', 'isRequired' ] ) this[ property ] = config[ property ] || this[ property ];
 }
 
 /// Propriedades do construtor
@@ -47,20 +47,14 @@ defineProperties: {
     /// Origem
     move.source = null;
 
-    /// Indica se jogada pode ser feita
-    move.isReady = false;
+    /// Indica se jogada está aberta
+    move.isOpen = false;
 
-    /// Indica se jogada foi feita
-    move.isDone = false;
+    /// Indica grau de desenvolvimento da jogada
+    move.development = 0;
 
-    /// Indica se jogada está adiantada
-    move.isPreponed = false;
-
-    /// Indica se jogada pode ser adiada
-    move.isPostponable = false;
-
-    /// Indica se jogada está adiada
-    move.isPostponed = false;
+    /// Indica se jogada é obrigatória
+    move.isRequired = false;
   }
 }
 

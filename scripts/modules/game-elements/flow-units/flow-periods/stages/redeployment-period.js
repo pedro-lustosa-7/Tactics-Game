@@ -51,8 +51,8 @@ defineProperties: {
       for( let parity of parities ) {
         // Gera jogadas
         let moves = [
-          new m.FlowMove( { parent: parity, source: m.GameMatch.current.players[ parity.parity ], isPostponable: true } ),
-          new m.FlowMove( { parent: parity, source: m.GameMatch.current.players[ parity.parity ], isPostponable: true } )
+          new m.FlowMove( { parent: parity, source: m.GameMatch.current.players[ parity.parity ] } ),
+          new m.FlowMove( { parent: parity, source: m.GameMatch.current.players[ parity.parity ] } )
         ];
 
         // Inseri jogadas em arranjos pertinentes
