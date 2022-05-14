@@ -157,11 +157,11 @@ defineProperties: {
       // Não executa função caso carta já esteja alheia
       if( this.activity == 'unlinked' ) return false;
 
-      // Caso carta esteja ativa ou suspensa, finda-a antes de a alhear
-      if( [ 'suspended', 'active' ].includes( this.activity ) ) this.inactivate( 'ended' );
-
       // Identificadores
       var formerActivity = this.activity;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.isToken || formerActivity != 'active' );
 
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart.unlinked.emit( this );

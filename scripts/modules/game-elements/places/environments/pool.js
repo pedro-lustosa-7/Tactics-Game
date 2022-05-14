@@ -87,7 +87,8 @@ defineProperties: {
     /// Coloca carta em seu ambiente
     pool.put = function ( card ) {
       // Identificadores
-      var environment = card.deck instanceof m.MainDeck ? this.table : this.reserve;
+      var environment = card.deck instanceof m.MainDeck ? this.table : this.reserve,
+          targetSlot = environment.grid.slots.find( slot => slot.card == card ) ?? environment.grid.slots.find( slot => !slot.card );
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -96,35 +97,32 @@ defineProperties: {
         m.oAssert( this.owner == card.deck.owner );
       }
 
-      // Colocação da carta
-      for( let slot of environment.grid.slots ) {
-        // Encontra casa vazia, ou uma a que carta pertence
-        if( slot.card && slot.card != card ) continue;
+      // Não executa função caso não haja nenhuma casa disponível
+      if( !targetSlot ) return false;
 
-        // Retira carta do ambiente em que estiver, se aplicável
-        if( card.slot ) card.slot.environment instanceof m.Field ? m.GameMatch.current.environments.field.remove( card ) : this.remove( card, true );
+      // Não executa função caso carta já esteja na casa alvo
+      if( card.slot == targetSlot ) return false;
 
-        // Adapta o tamanho da carta para o da casa
-        card.toSize( 'poolSlot' );
+      // Retira carta do ambiente em que estiver, se aplicável
+      if( card.slot ) card.slot.environment instanceof m.Field ? m.GameMatch.current.environments.field.remove( card ) : this.remove( card, true );
 
-        // Captura relação entre carta e sua nova casa
-        [ card.slot, slot.card ] = [ slot, card ];
+      // Adapta o tamanho da carta para o da casa
+      card.toSize( 'poolSlot' );
 
-        // Adiciona carta à lista de cartas em sua grade
-        environment.grid.cards.push( card );
+      // Captura relação entre carta e sua nova casa
+      [ card.slot, targetSlot.card ] = [ targetSlot, card ];
 
-        // Se ambiente for a reserva, altera estilo de casa para indicar que está ocupada
-        if( environment instanceof m.Reserve ) slot.toStyle( 'withdrawn' );
+      // Adiciona carta à lista de cartas em sua grade
+      environment.grid.cards.push( card );
 
-        // Inseri carta na casa
-        slot.addChild( card );
+      // Se ambiente for a reserva, altera estilo de casa para indicar que está ocupada
+      if( environment instanceof m.Reserve ) targetSlot.toStyle( 'withdrawn' );
 
-        // Retorna carta
-        return card;
-      }
+      // Inseri carta na casa
+      targetSlot.addChild( card );
 
-      // Indica que carta não pôde ser colocada no ambiente
-      return false;
+      // Retorna carta
+      return card;
     }
 
     /// Remove carta de seu ambiente

@@ -9,7 +9,7 @@ export const ActionSwap = function ( config = {} ) {
   ActionSwap.init( this );
 
   // Superconstrutor
-  m.GameAction.call( this );
+  m.GameAction.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -35,14 +35,27 @@ defineProperties: {
       // Identificadores
       var mainDeckCard = this.trigger;
 
-      // Adiciona esta ação como uma das atuais
+      // Adiciona esta ação ao arranjo de ações atuais
       m.GameAction.currents.unshift( this );
+
+      // Monta barra sobre notificação de seleção de alvo
+      new m.RemovableBar( {
+        name: this.name,
+        barText: 'Escolhe o alvo da ação, com um duplo clique.',
+        cancelAction: this.finish.bind( this )
+      } );
 
       // Interrompe execução da função para seleção de seu alvo
       let target = yield;
 
-      // Indica que execução atual da ação foi concluída
-      this.currentExecution = null;
+      // Redispõe cartas em seus ambientes
+      for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ this.trigger.deck.owner.parity ] );
+
+      // Desenvolve jogada da ação, quando aplicável
+      this.developMove();
+
+      // Encerra execução da ação
+      return this.finish();
     }
 
     /// Valida alvo da ação
@@ -59,11 +72,14 @@ defineProperties: {
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo precisa ser uma carta de baralho tua.', 'warning' );
+        return m.noticeBar.show( 'O alvo precisa ser uma carta de baralho tua.', 'warning', 'lowered' );
 
       // Validação do baralho
-      if( triggerDeck.sideDeck == targetDeck )
-        return m.noticeBar.show( 'O alvo precisa ser uma carta de teu baralho coadjuvante.', 'warning' );
+      if( triggerDeck.sideDeck != targetDeck )
+        return m.noticeBar.show( 'O alvo precisa ser uma carta de teu baralho coadjuvante.', 'warning', 'lowered' );
+
+      // Alheia acionante
+      this.trigger.unlink();
 
       // Valida baralhos, e captura objeto de validação
       let validation = triggerDeck.swap( { old: [ this.trigger ], new: [ target ] } ).shift(),
@@ -71,6 +87,9 @@ defineProperties: {
 
       // Para caso conjunto de baralhos esteja inválido
       if( !validation.isValid ) {
+        // Suspende acionante
+        this.trigger.inactivate( 'suspended' );
+
         // Para caso preço de um baralho esteja inválido
         if( validation.maxCoinsSpent === false ) {
           // Identificadores
@@ -86,11 +105,11 @@ defineProperties: {
             noticeText += `do ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
           }
 
-          // Remoção da conjunção final
+          // Remove conjunção final
           noticeText = noticeText.replace( / e $/, '.' );
 
           // Notifica usuário sobre invalidação do preço
-          return m.noticeBar.show( noticeText, 'warning' );
+          return m.noticeBar.show( noticeText, 'warning', 'lowered' );
         }
 
         // Itera por validações de comando
@@ -99,11 +118,11 @@ defineProperties: {
           if( validation[ validationType ] !== false ) continue;
 
           // Notifica usuário sobre invalidação do comando
-          return m.noticeBar.show( 'Essa troca tornaria o comando do baralho principal inválido.', 'warning' );
+          return m.noticeBar.show( 'Essa troca tornaria o comando do baralho principal inválido.', 'warning', 'lowered' );
         }
 
         // Notificação de invalidação genérica
-        return m.noticeBar.show( 'Essa troca tornaria o conjunto de baralhos inválido.', 'warning' );
+        return m.noticeBar.show( 'Essa troca tornaria o conjunto de baralhos inválido.', 'warning', 'lowered' );
       }
 
       // Prossegue com execução da ação

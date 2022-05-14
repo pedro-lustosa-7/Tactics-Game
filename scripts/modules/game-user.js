@@ -47,20 +47,20 @@ export const GameUser = function ( config = {} ) {
         new m.WeaponGada( { size: 'large' } ),
         new m.WeaponBardiche( { grade: 'masterpiece' } ),
         new m.ImplementWolfmancyFlute(),
-        new m.GarmentBoneMail( { size: 'large' } ),
+        new m.GarmentBoneMail(),
         new m.MagicDecay(),
         new m.MagicShrinkage(),
         new m.MagicRuination(),
         new m.MagicHeartstop(),
         new m.MagicAbiosphere(),
         new m.MagicHypogravity(),
-        new m.MagicAbiosphere(),
+        new m.MagicPoke(),
         new m.MagicTear(),
         new m.MagicAstralProjection(),
         new m.MagicRage(),
         new m.MagicThunderStrike(),
         new m.MagicFireball(),
-        new m.ImplementShadowWand(),
+        new m.MagicFierceShot(),
         new m.MagicThePlot(),
         new m.MagicTheHoard()
       ], true );
@@ -124,6 +124,7 @@ export const GameUser = function ( config = {} ) {
         new m.MagicTheChampion(),
         new m.MagicStoneskin(),
         new m.MagicOrchestrate(),
+        //new m.MagicHypergravity(),
         new m.MagicWeave()
       ], true );
 
@@ -140,7 +141,8 @@ export const GameUser = function ( config = {} ) {
         new m.ImplementPoison(),
         new m.WeaponLongbow(),
         new m.MagicBarkskin(),
-        new m.MagicConsume()
+        new m.MagicConsume(),
+        //new m.MagicTheWinter()
       ], true );
 
       // Nome de exibição

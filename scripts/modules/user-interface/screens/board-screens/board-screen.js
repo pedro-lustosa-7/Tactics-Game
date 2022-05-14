@@ -276,7 +276,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( player instanceof m.Player );
 
       // Atualiza texto sobre pontos de destino do jogador alvo
-      fateData.bitmap.text = `${ currentFate.intransitive + currentFate.transitive }`;
+      fateData.bitmap.text = `${ currentFate.get() }`;
 
       // Atualiza texto suspenso do texto sobre pontos de destino do jogador alvo
       fateData.bitmap.hoverText =
@@ -604,7 +604,7 @@ Object.defineProperties( BoardScreen, {
               // Identificadores
               let currentFate = gamePlayers[ parity ].fatePoints.current,
                   fateIcon = fateData.icon = fateData.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.fatePoints ] ) ),
-                  fateText = fateData.bitmap = fateData.addChild( new PIXI.BitmapText( `${ currentFate.intransitive + currentFate.transitive }`, textStyle ) );
+                  fateText = fateData.bitmap = fateData.addChild( new PIXI.BitmapText( `${ currentFate.get() }`, textStyle ) );
 
               // Redimensionamento do ícone
               fateIcon.oScaleByGreaterSize( 28 );

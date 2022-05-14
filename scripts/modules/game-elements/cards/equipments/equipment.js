@@ -144,6 +144,12 @@ defineProperties: {
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
 
+      // Para caso equipamento seja do baralho
+      if( this.deck ) {
+        // Quando fora da banca, coloca equipamento na banca, ou encerra função caso isso não tenha sido possível
+        if( !( this.slot?.environment instanceof m.Table ) && !deck.owner.pool.put( this ) ) return false;
+      }
+
       // Para equipamentos ativos: desequipa equipamento, ou, se ele for um vinculado embutido, apenas o desusa
       if( this.activity == 'active' ) this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
 

@@ -149,13 +149,13 @@ defineProperties: {
 
       // Para caso ente seja do baralho
       if( this.deck ) {
-        // Se ativo, coloca ente no rol, ou encerra função caso isso não tenha sido possível
-        if( this.activity == 'active' && !deck.owner.pool.put( this ) ) return false;
+        // Quando fora da banca, coloca ente na banca, ou encerra função caso isso não tenha sido possível
+        if( !( this.slot?.environment instanceof m.Table ) && !deck.owner.pool.put( this ) ) return false;
       }
       // Do contrário
       else {
-        // Se ativo, retira ente do campo, ou encerra função caso isso não tenha sido possível
-        if( this.activity == 'active' && !m.GameMatch.current.environments.field.remove( this ) ) return false;
+        // Quando no campo, retira ente do campo, ou encerra função caso isso não tenha sido possível
+        if( this.slot?.environment instanceof m.Field && !m.GameMatch.current.environments.field.remove( this ) ) return false;
       }
 
       // Altera atividade

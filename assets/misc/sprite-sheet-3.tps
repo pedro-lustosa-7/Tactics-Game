@@ -208,6 +208,7 @@
             <key type="filename">../images/source/icons/beings/tulpa.png</key>
             <key type="filename">../images/source/icons/beings/undead.png</key>
             <key type="filename">../images/source/icons/beings/wolf.png</key>
+            <key type="filename">../images/source/icons/buttons/cancel-button.png</key>
             <key type="filename">../images/source/icons/equipments/garment.png</key>
             <key type="filename">../images/source/icons/equipments/implement.png</key>
             <key type="filename">../images/source/icons/equipments/weapon.png</key>
@@ -674,6 +675,7 @@
             <filename>../images/source/icons/activities/suspended.png</filename>
             <filename>../images/source/icons/activities/withdrawn.png</filename>
             <filename>../images/source/icons/activities/in-use.png</filename>
+            <filename>../images/source/icons/buttons/cancel-button.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

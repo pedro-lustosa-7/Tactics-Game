@@ -217,7 +217,8 @@ defineProperties: {
       // De botões
       buttons: {
         roundGray: 'round-button-gray',
-        roundRed: 'round-button-red'
+        roundRed: 'round-button-red',
+        cancelButton: 'cancel-button'
       },
       // Miscelânia
       misc: {

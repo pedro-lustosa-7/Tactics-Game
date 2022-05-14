@@ -135,6 +135,12 @@ defineProperties: {
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
 
+      // Para caso magia seja do baralho
+      if( this.deck ) {
+        // Quando fora da banca, coloca magia na banca, ou encerra função caso isso não tenha sido possível
+        if( !( this.slot?.environment instanceof m.Table ) && !deck.owner.pool.put( this ) ) return false;
+      }
+
       // Procedimentos para magias com um dono
       if( this.channeler ) {
         // Desrelaciona canalizador de magia

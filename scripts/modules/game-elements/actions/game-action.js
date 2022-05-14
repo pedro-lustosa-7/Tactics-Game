@@ -15,14 +15,13 @@ export const GameAction = function ( config = {} ) {
     m.oAssert(
       commitment.type == 'proactive' && [ 'full', 'parcial', 'free' ].includes( commitment.subtype ) || commitment.type == 'reactive' && !commitment.subtype
     );
-    m.oAssert( commitment.type == 'proactive' && config.move instanceof m.FlowMove || commitment.type == 'reactive' && !config.move );
     m.oAssert( !this.iterativity || [ 'singular', 'iterative' ].includes( this.iterativity ) );
   }
 
   // Atribuição de propriedades
 
-  /// Acionante, jogada, superação
-  for( let property of [ 'trigger', 'move', 'superAction' ] ) this[ property ] = config[ property ] ?? this[ property ];
+  /// Acionante, superação
+  for( let property of [ 'trigger', 'superAction' ] ) this[ property ] = config[ property ] ?? this[ property ];
 
   /// Grau de cometimento
   commitment.degree = commitment.subtype == 'full' ? 1 : commitment.subtype == 'parcial' ? .5 : 0;
@@ -52,9 +51,6 @@ defineProperties: {
     /// Alvo
     action.target = null;
 
-    /// Jogada
-    action.move = null;
-
     /// Cometimento
     action.commitment = {};
 
@@ -69,6 +65,50 @@ defineProperties: {
 
     /// Superação desta ação
     action.superAction = null;
+
+    /// Desenvolve jogada relativa à ação
+    action.developMove = function () {
+      // Apenas executa função caso jogada seja uma proativa
+      if( this.commitment.type == 'reactive' ) return false;
+
+      // Identificadores
+      var gameMatch = m.GameMatch.current,
+          { commitment } = this,
+          targetMove = gameMatch.flow.period instanceof m.CombatPeriod ?
+            gameMatch.flow.moves.find( move => move.source == this.trigger && move.isOpen ) :
+            gameMatch.flow.moves.find( move => move.source == ( this.trigger.deck?.owner ?? this.trigger.caller.deck.owner ) && move.isOpen );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetMove instanceof m.FlowMove );
+
+      // Desenvolve jogada
+      targetMove.development += Math.min( targetMove.development + commitment.degree, 1 );
+
+      // Caso desenvolvimento da jogada seja [igual a/maior que] 1, indica que ela está fechada
+      if( targetMove.development >= 1 ) targetMove.isOpen = false;
+
+      // Retorna jogada desenvolvida
+      return targetMove;
+    }
+
+    // Encerra ação atual
+    action.finish = function ( eventData = {} ) {
+      // Identificadores
+      var actionIndex = GameAction.currents.indexOf( this ),
+          targetBar = m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' );
+
+      // Remove barra de alvo, caso exista
+      targetBar?.remove();
+
+      // Remove ação do arranjo de ações atuais, se existente
+      if( actionIndex != -1 ) GameAction.currents.splice( actionIndex, 1 );
+
+      // Indica que execução atual da ação foi encerrada
+      this.currentExecution = null;
+
+      // Retorna ação
+      return this;
+    }
 
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
@@ -91,7 +131,7 @@ defineProperties: {
     // Não executa função caso não haja ações atuais
     if( !GameAction.currents.length ) return;
 
-    // Valida alvo da ação atual mais posterior
-    return GameAction.currents[ 0 ].validateTarget( card );
+    // Valida alvo da ação atual mais posterior, e emite som de ação negada caso ele seja inválido
+    if( !GameAction.currents[ 0 ].validateTarget( card ) ) m.assets.audios.soundEffects[ 'click-deny' ].play();
   }
 }

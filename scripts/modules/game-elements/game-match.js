@@ -83,6 +83,9 @@ export const GameMatch = function ( config = {} ) {
   /// Adição de ações
   for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.setActions, { context: this.flow } );
+
+  /// Abertura de jogadas
+  m.events.flowChangeEnd.parity.add( this, this.flow.openMoves, { context: this.flow } );
 }
 
 /// Propriedades do construtor
@@ -117,11 +120,26 @@ defineProperties: {
       // Dispõe ambientes
       this.environments.arrange();
 
+      // Configura baralhos
+      this.decks.config();
+
       // Dispõe baralhos
       this.decks.arrange();
 
       // Inicia rodada
       this.flow.round.start();
+    }
+
+    /// Encerra uma partida
+    match.end = function () {
+      // Encerra rodada
+      this.flow.round.end();
+
+      // Limpa baralhos
+      this.decks.clear();
+
+      // Desconfigura cartas
+      this.decks.unconfig();
     }
 
     // Atribuição de propriedades de 'players'
@@ -160,15 +178,17 @@ defineProperties: {
     /// Par
     decks.even = undefined;
 
-    /// Dispõe baralhos em seus róis
-    decks.arrange = function () {
-      // Disposição dos baralhos em seus respectivos ambientes
-      for( let parity of [ 'odd', 'even' ] ) {
+    /// Configura cartas de baralhos
+    decks.config = function ( parities = [ 'odd', 'even' ] ) {
+      // Itera por paridades
+      for( let parity of parities ) {
         // Captura baralhos do jogador alvo
         let playerGameDeck = this[ parity ],
             playerDecks = [ playerGameDeck ].concat( playerGameDeck.sideDeck || [] );
 
+        // Itera por baralhos do jogador alvo
         for( let deck of playerDecks ) {
+          // Itera por cartas do baralho alvo
           for( let card of deck.cards ) {
             // Adiciona evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
             m.events.cardActivityEnd.any.add( card, playerGameDeck.updateActivityLists, { context: playerGameDeck } );
@@ -187,7 +207,23 @@ defineProperties: {
 
             // Adiciona evento para atualizar estilo de casa de uma carta conforme uso desta
             if( !( card instanceof m.Being ) ) m.events.cardUseEnd.any.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
+          }
+        }
+      }
+    }
 
+    /// Dispõe baralhos em seus róis
+    decks.arrange = function ( parities = [ 'odd', 'even' ] ) {
+      // Itera por paridades
+      for( let parity of parities ) {
+        // Captura baralhos do jogador alvo
+        let playerGameDeck = this[ parity ],
+            playerDecks = [ playerGameDeck ].concat( playerGameDeck.sideDeck || [] );
+
+        // Itera por baralhos do jogador alvo
+        for( let deck of playerDecks ) {
+          // Itera por cartas do baralho alvo
+          for( let card of deck.cards ) {
             // Coloca carta em seu respectivo ambiente
             match.environments.pools[ parity ].put( card );
 
@@ -198,37 +234,47 @@ defineProperties: {
       }
     }
 
-    /// Remove dos ambientes da partida todas as cartas de baralhos
-    decks.clear = function () {
-      // Remoção das cartas do campo
-      match.environments.field.clear();
+    /// Desconfigura cartas de baralhos
+    decks.unconfig = function ( parities = [ 'odd', 'even' ] ) {
+      // Itera por paridades
+      for( let parity of parities ) {
+        // Captura baralhos do jogador alvo
+        let playerGameDeck = this[ parity ],
+            playerDecks = [ playerGameDeck ].concat( playerGameDeck.sideDeck || [] );
 
-      // Iteração por paridades
-      for( let parity of [ 'odd', 'even' ] ) {
-        // Remoção das cartas dos róis
-        match.environments.pools[ parity ].clear();
+        // Itera por baralhos do jogador alvo
+        for( let deck of playerDecks ) {
+          // Itera por cartas do baralho alvo
+          for( let card of deck.cards ) {
+            // Remove evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
+            m.events.cardActivityEnd.any.remove( card, playerGameDeck.updateActivityLists, { context: playerGameDeck } );
 
-        // Remoção de eventos das cartas
-        this[ parity ].cards.concat( this[ parity ].sideDeck?.cards ?? [] ).forEach( function ( card ) {
-          // Remove evento para atualizar arranjos de atividade do baralho do jogo em função de mudança de atividade da carta
-          m.events.cardActivityEnd.any.remove( card, decks[ parity ].updateActivityLists, { context: decks[ parity ] } );
+            // Remove evento para atualizar arranjo de uso do baralho do jogo em função de mudança de uso da carta
+            m.events.cardUseEnd.any.remove( card, playerGameDeck.updateUseList, { context: playerGameDeck } );
 
-          // Remove evento para atualizar arranjo de uso do baralho do jogo em função de mudança de uso da carta
-          m.events.cardUseEnd.any.remove( card, decks[ parity ].updateUseList, { context: decks[ parity ] } );
+            // Remove evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de atividade
+            m.events.cardActivityEnd.any.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
 
-          // Remove evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de atividade
-          m.events.cardActivityEnd.any.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
+            // Remove evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de uso
+            m.events.cardUseEnd.any.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
 
-          // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de uso
-          m.events.cardUseEnd.any.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
+            // Remove evento para atualizar estilo de casa de uma carta conforme atividade desta
+            m.events.cardActivityEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
 
-          // Remove evento para atualizar estilo de casa de uma carta conforme atividade desta
-          m.events.cardActivityEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
-
-          // Remove evento para atualizar estilo de casa de uma carta conforme uso desta
-          m.events.cardUseEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
-        } );
+            // Remove evento para atualizar estilo de casa de uma carta conforme uso desta
+            if( !( card instanceof m.Being ) ) m.events.cardUseEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
+          }
+        }
       }
+    }
+
+    /// Remove dos ambientes da partida todas as cartas de baralhos
+    decks.clear = function ( parities = [ 'odd', 'even' ] ) {
+      // Remoção das cartas do campo
+      match.environments.field.clear( ...parities );
+
+      // Remoção das cartas dos róis
+      for( let parity of parities ) match.environments.pools[ parity ].clear();
     }
 
     // Atribuição de propriedades de 'environments'
@@ -290,17 +336,78 @@ defineProperties: {
       // Apenas executa função ao início do estágio alvo
       if( eventData.method != 'start' ) return false;
 
-      // Captura estágio que controla ações geradas
-      let targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage;
+      // Identificadores
+      var targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage,
+          { players: matchPlayers, decks: matchDecks, environments: matchEnvironments } = match;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ 'arrangement-step', 'deployment-step', 'allocation-step', 'combat-period', 'redeployment-period' ].includes( targetStage.name ) );
+      }
 
       // Identifica estágio alvo, e executa função lhe atinente
-      // switch( targetStage ) {
-      //   case :
-      //
-      //     break;
-      //   default:
-      //
-      // }
+      switch( targetStage.name ) {
+        case 'arrangement-step':
+          return setArrangementStepActions();
+        case 'deployment-step':
+          return setDeploymentStepActions();
+        case 'allocation-step':
+          return setAllocationStepActions();
+        case 'combat-period':
+          return setCombatPeriodActions();
+        case 'redeployment-period':
+          return setRedeploymentPeriodActions();
+      }
+
+      // Gera ações da etapa do arranjo
+      function setArrangementStepActions() {
+        // Identificadores
+        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+
+        // Itera por cartas a se conferir ações
+        for( let card of targetCards ) {
+          // Filtra comandantes
+          if( card.content.stats.command ) continue;
+
+          // Habilita à carta alvo ação "Trocar"
+          card.actions.push( new m.ActionSwap( { trigger: card } ) );
+        }
+      }
+
+      // Gera ações da etapa da mobilização
+      function setDeploymentStepActions() {
+
+      }
+
+      // Gera ações da etapa da alocação
+      function setAllocationStepActions() {
+
+      }
+
+      // Gera ações do período do combate
+      function setCombatPeriodActions() {
+
+      }
+
+      // Gera ações do período da remobilização
+      function setRedeploymentPeriodActions() {
+
+      }
+    }
+
+    /// Abre jogadas, para que possam ser desenvolvidas
+    flow.openMoves = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio alvo
+      if( eventData.method != 'start' ) return false;
+
+      // Identificadores
+      var { stage: targetStage } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetStage instanceof m.FlowParity );
+
+      // Abre jogadas do estágio alvo
+      for( let move of targetStage.children ) move.isOpen = true;
     }
 
     // Atribuição de propriedades de 'flow.moves'

@@ -21,6 +21,10 @@
   background-color: hsl( 0deg, 90%, 25% );
 }
 
+#notice-bar.lowered {
+  top: 120px;
+}
+
 @keyframes fade-in {
   from {
     opacity: 0;

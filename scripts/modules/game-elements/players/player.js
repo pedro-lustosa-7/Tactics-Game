@@ -68,12 +68,12 @@ defineProperties: {
     /// Confere ao jogador pontos de destino
     fatePoints.increase = function ( amount, type = 'intransitive' ) {
       // Identificadores
-      var currentFatePoints = Object.values( this.current ).reduce( ( accumulator, current ) => accumulator + current );
+      var currentFatePoints = this.current.get();
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( amount >= 0 );
-        m.oAssert( Object.keys( this.current ).includes( type ) );
+        m.oAssert( [ 'intransitive', 'transitive' ].includes( type ) );
       }
 
       // Não executa função caso não haja pontos de destino adicionáveis
@@ -101,12 +101,12 @@ defineProperties: {
     /// Reduz do jogador pontos de destino
     fatePoints.decrease = function ( amount = Infinity, type = 'intransitive' ) {
       // Identificadores
-      var targetTypes = type == 'all' ? Object.keys( this.current ) : [ type ];
+      var targetTypes = type == 'all' ? [ 'intransitive', 'transitive' ] : [ type ];
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( amount >= 0 );
-        m.oAssert( [ 'all' ].concat( Object.keys( this.current ) ).includes( type ) );
+        m.oAssert( [ 'all', 'intransitive', 'transitive' ].includes( type ) );
       }
 
       // Não executa função caso não haja pontos de destino reduzíveis
@@ -142,6 +142,11 @@ defineProperties: {
 
     /// Pontos de destino transitivos
     currentFatePoints.transitive = 0;
+
+    /// Pontos de destino totais
+    currentFatePoints.get = function () {
+      return [ this.intransitive, this.transitive ].reduce( ( accumulator, current ) => accumulator + current );
+    }
   }
 }
 

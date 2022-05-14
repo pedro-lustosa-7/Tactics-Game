@@ -50,10 +50,14 @@ defineProperties: {
       // Geração e captura das jogadas
       for( let parity of parities ) {
         // Gera jogadas
-        let moves = [
-          new m.FlowMove( { parent: parity, source: m.GameMatch.current.players[ parity.parity ] } ),
-          new m.FlowMove( { parent: parity, source: m.GameMatch.current.players[ parity.parity ] } )
-        ];
+        let currentPlayer = m.GameMatch.current.players[ parity.parity ],
+            moves = [
+              new m.FlowMove( { parent: parity, source: currentPlayer } ),
+              new m.FlowMove( { parent: parity, source: currentPlayer } )
+            ];
+
+        // Caso jogador atual tenha ao menos 1 ponto de destino, gera 1 jogada adicional
+        if( currentPlayer.fatePoints.current.get() ) moves.push( new m.FlowMove( { parent: parity, source: currentPlayer } ) );
 
         // Inseri jogadas em arranjos pertinentes
         for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( ...moves );

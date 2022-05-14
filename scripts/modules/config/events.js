@@ -1548,38 +1548,6 @@ defineProperties: {
       }
     };
 
-    // Para paridades
-    flowChangeStart.parity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-parity', target, handler, config )
-    };
-
-    // Para paridades ímpares
-    flowChangeStart.oddParity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-odd-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-odd-parity', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-odd-parity', 'flow-change-start-parity', 'flow-change-start-any' );
-      }
-    };
-
-    // Para paridades pares
-    flowChangeStart.evenParity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-even-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-even-parity', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-start-even-parity', 'flow-change-start-parity', 'flow-change-start-any' );
-      }
-    };
-
     // Para períodos
     flowChangeStart.period = {
       // Adiciona evento
@@ -1709,6 +1677,38 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'flow-change-start-combat-segment', 'flow-change-start-segment', 'flow-change-start-any' );
+      }
+    };
+
+    // Para paridades
+    flowChangeStart.parity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-parity', target, handler, config )
+    };
+
+    // Para paridades ímpares
+    flowChangeStart.oddParity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-odd-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-odd-parity', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'flow-change-start-odd-parity', 'flow-change-start-parity', 'flow-change-start-any' );
+      }
+    };
+
+    // Para paridades pares
+    flowChangeStart.evenParity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-even-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-even-parity', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'flow-change-start-even-parity', 'flow-change-start-parity', 'flow-change-start-any' );
       }
     };
   }
@@ -1858,38 +1858,6 @@ defineProperties: {
       }
     };
 
-    // Para paridades
-    flowChangeEnd.parity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-parity', target, handler, config )
-    };
-
-    // Para paridades ímpares
-    flowChangeEnd.oddParity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-odd-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-odd-parity', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-odd-parity', 'flow-change-end-parity', 'flow-change-end-any' );
-      }
-    };
-
-    // Para paridades pares
-    flowChangeEnd.evenParity = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-even-parity', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-even-parity', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'flow-change-end-even-parity', 'flow-change-end-parity', 'flow-change-end-any' );
-      }
-    };
-
     // Para períodos
     flowChangeEnd.period = {
       // Adiciona evento
@@ -2019,6 +1987,38 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'flow-change-end-combat-segment', 'flow-change-end-segment', 'flow-change-end-any' );
+      }
+    };
+
+    // Para paridades
+    flowChangeEnd.parity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-parity', target, handler, config )
+    };
+
+    // Para paridades ímpares
+    flowChangeEnd.oddParity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-odd-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-odd-parity', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'flow-change-end-odd-parity', 'flow-change-end-parity', 'flow-change-end-any' );
+      }
+    };
+
+    // Para paridades pares
+    flowChangeEnd.evenParity = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-even-parity', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-even-parity', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'flow-change-end-even-parity', 'flow-change-end-parity', 'flow-change-end-any' );
       }
     };
   }

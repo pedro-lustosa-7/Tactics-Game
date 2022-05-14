@@ -32,6 +32,7 @@ import './modules/config/languages/pt/keywords.js';
 
 //// Componentes
 export { noticeBar } from './modules/user-interface/components/bars/notice-bar.js';
+export { RemovableBar } from './modules/user-interface/components/bars/removable-bar.js';
 export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
 export { CardsList } from './modules/user-interface/components/lists/cards-list.js';
 export { OptionsMenu } from './modules/user-interface/components/menus/options-menu.js';
