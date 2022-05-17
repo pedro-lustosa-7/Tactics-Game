@@ -29,7 +29,7 @@ export const RemovableBar = function ( config = {} ) {
   barBuilding: {
     // Identificadores
     let barTextStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 },
-        bitmap = this.bitmap = new PIXI.BitmapText( 'Escolhe o alvo da operação', barTextStyle ),
+        bitmap = this.bitmap = new PIXI.BitmapText( barText, barTextStyle ),
         cancelButton = this.cancelButton = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.buttons.cancelButton ] );
 
     // Inserção dos componentes

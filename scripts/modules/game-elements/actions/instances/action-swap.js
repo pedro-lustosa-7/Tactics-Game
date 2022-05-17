@@ -8,6 +8,15 @@ export const ActionSwap = function ( config = {} ) {
   // Iniciação de propriedades
   ActionSwap.init( this );
 
+  // Identificadores
+  var { trigger } = config;
+
+  // Validação
+  if( m.app.isInDevelopment ) {
+    m.oAssert( trigger instanceof m.Card );
+    m.oAssert( trigger.deck instanceof m.MainDeck );
+  }
+
   // Superconstrutor
   m.GameAction.call( this, config );
 }
@@ -27,9 +36,6 @@ defineProperties: {
     /// Nome
     action.name = 'action-swap';
 
-    /// Execução atual da ação
-    action.currentExecution = null;
-
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
@@ -41,7 +47,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       new m.RemovableBar( {
         name: this.name,
-        barText: 'Escolhe o alvo da ação, com um duplo clique.',
+        barText: 'Escolhe a carta alvo, com um duplo clique.',
         cancelAction: this.finish.bind( this )
       } );
 
@@ -69,6 +75,10 @@ defineProperties: {
         m.oAssert( triggerDeck instanceof m.MainDeck );
         m.oAssert( triggerOwner instanceof m.Player );
       }
+
+      // Validação do componente
+      if( target instanceof m.CardSlot )
+        return target.card ? false : m.noticeBar.show( 'O alvo precisa ser uma carta.', 'warning', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )

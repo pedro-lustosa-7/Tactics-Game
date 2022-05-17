@@ -20,8 +20,8 @@ export const GameAction = function ( config = {} ) {
 
   // Atribuição de propriedades
 
-  /// Acionante, superação
-  for( let property of [ 'trigger', 'superAction' ] ) this[ property ] = config[ property ] ?? this[ property ];
+  /// Acionante
+  this.trigger = config.trigger ?? this.trigger;
 
   /// Grau de cometimento
   commitment.degree = commitment.subtype == 'full' ? 1 : commitment.subtype == 'parcial' ? .5 : 0;
@@ -51,6 +51,9 @@ defineProperties: {
     /// Alvo
     action.target = null;
 
+    /// Execução atual da ação
+    action.currentExecution = null;
+
     /// Cometimento
     action.commitment = {};
 
@@ -60,11 +63,8 @@ defineProperties: {
     /// Custo de fluxo
     action.flowCost = 0;
 
-    /// Identifica se esta ação é uma superação
-    action.isSuperAction = false;
-
-    /// Superação desta ação
-    action.superAction = null;
+    /// Identifica nome da superação
+    action.superActionName = '';
 
     /// Desenvolve jogada relativa à ação
     action.developMove = function () {
@@ -86,6 +86,9 @@ defineProperties: {
 
       // Caso desenvolvimento da jogada seja [igual a/maior que] 1, indica que ela está fechada
       if( targetMove.development >= 1 ) targetMove.isOpen = false;
+
+      // Caso não haja mais jogadas abertas do jogador da paridade alvo, avança fluxo
+      if( gameMatch.flow.moves[ gameMatch.flow.parity.parity ].every( move => !move.isOpen ) ) gameMatch.flow.parity.progress();
 
       // Retorna jogada desenvolvida
       return targetMove;
@@ -126,12 +129,12 @@ defineProperties: {
   // Seleciona alvo para a ação atual mais anterior
   GameAction.selectTarget = function ( eventData ) {
     // Identificadores
-    var { target: card } = eventData;
+    var { currentTarget } = eventData;
 
     // Não executa função caso não haja ações atuais
     if( !GameAction.currents.length ) return;
 
     // Valida alvo da ação atual mais posterior, e emite som de ação negada caso ele seja inválido
-    if( !GameAction.currents[ 0 ].validateTarget( card ) ) m.assets.audios.soundEffects[ 'click-deny' ].play();
+    if( !GameAction.currents[ 0 ].validateTarget( currentTarget ) ) m.assets.audios.soundEffects[ 'click-deny' ].play();
   }
 }

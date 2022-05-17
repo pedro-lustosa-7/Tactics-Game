@@ -117,7 +117,7 @@ defineProperties: {
         // Desativa a si mesmo
         this.end();
 
-        // Se aplicável, progride estágio ascendente
+        // Se existente, progride estágio ascendente
         this.parent?.progress();
       }
       // Para caso exista um estágio descendente ativo
@@ -153,14 +153,14 @@ defineProperties: {
       // Na partida, caso estágio não seja uma rodada, deixa de o apontar como o ativo de sua unidade de fluxo
       if( !( this instanceof m.FlowRound ) ) m.GameMatch.current.flow[ this.flowType ] = null;
 
-      // Se estágio for um turno, redefine-o
-      if( this instanceof m.FlowTurn ) this.reset()
-
       // Se estágio for um palco do fluxo, remove suas jogadas
-      else if( this.isFlowStaging ) this.unsetMoves()
+      if( this.isFlowStaging ) this.unsetMoves();
 
       // Sinaliza fim da mudança de fluxo
       if( this.flowEvent ) m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
+
+      // Se estágio for um turno, redefine seu contador
+      if( this instanceof m.FlowTurn ) this.resetCounter();
 
       // Retorna estágio
       return this;

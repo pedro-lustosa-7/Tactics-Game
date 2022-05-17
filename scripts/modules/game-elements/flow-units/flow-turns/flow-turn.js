@@ -35,7 +35,19 @@ defineProperties: {
       // Apenas executa função se turno estiver ativo
       if( !this.isActive ) return false;
 
-      // Incrementa contador do turno e atualiza seu nome de exibição
+      // Sinaliza início da mudança de fluxo
+      m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
+
+      // Se turno for um palco do fluxo, remove suas jogadas
+      if( this.isFlowStaging ) this.unsetMoves();
+
+      // Sinaliza fim da mudança de fluxo
+      m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
+
+      // Sinaliza início da mudança de fluxo
+      m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
+
+      // Incrementa contador do turno, e atualiza seu nome de exibição
       this.displayName = `Turno ${ ++this.counter }`;
 
       // Para caso turno seja um da batalha
@@ -50,18 +62,18 @@ defineProperties: {
       // Redefine estágio descendente ativo do turno
       this.children.active = this.children[0];
 
-      // Se turno for um palco do fluxo, controla suas jogadas
-      if( this.isFlowStaging ) this.unsetMoves().setMoves();
+      // Se turno for um palco do fluxo, gera suas jogadas
+      if( this.isFlowStaging ) this.setMoves();
+
+      // Sinaliza fim da mudança de fluxo
+      m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
 
       // Retorna turno
       return this;
     }
 
     /// Redefine contador do turno
-    turn.reset = function () {
-      // Se turno for um palco do fluxo, remove suas jogadas
-      if( this.isFlowStaging ) this.unsetMoves();
-
+    turn.resetCounter = function () {
       // Se turno for um da batalha e contador for um número par, redefine ordem das paridades
       if( this instanceof m.BattleTurn && this.counter % 2 == 0 ) {
         // Captura paridades do turno

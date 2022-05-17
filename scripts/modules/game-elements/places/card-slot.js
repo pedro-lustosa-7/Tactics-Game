@@ -42,8 +42,17 @@ export const CardSlot = function ( config = {} ) {
   /// Aparência
   style ? this.toStyle( style ) : this.hide();
 
-  /// Vinculatividade
-  if( environment instanceof m.Field ) Object.oAssignByCopy( this, m.attachable.call( this ) );
+  /// Para caso casa esteja no campo
+  if( environment instanceof m.Field ) {
+    // Vinculatividade
+    Object.oAssignByCopy( this, m.attachable.call( this ) );
+
+    // Interatividade
+    this.interactive = true;
+
+    // Evento para ser mirada
+    this.addListener( 'dblclick', m.GameAction.selectTarget );
+  }
 }
 
 /// Propriedades do construtor

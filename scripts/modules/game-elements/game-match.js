@@ -77,12 +77,16 @@ export const GameMatch = function ( config = {} ) {
   m.events.flowChangeEnd.precombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
 
   /// Para limpar pontos de destino
-  for( let flowEvent of [ 'round', 'battleTurn', 'redeploymentPeriod' ] )
+  for( let flowEvent of [ 'round', 'battleTurn' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
 
   /// Adição de ações
   for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.setActions, { context: this.flow } );
+
+  /// Remoção de ações
+  for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
+    m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.unsetActions, { context: this.flow } );
 
   /// Abertura de jogadas
   m.events.flowChangeEnd.parity.add( this, this.flow.openMoves, { context: this.flow } );
@@ -337,8 +341,8 @@ defineProperties: {
       if( eventData.method != 'start' ) return false;
 
       // Identificadores
-      var targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage,
-          { players: matchPlayers, decks: matchDecks, environments: matchEnvironments } = match;
+      var { players: matchPlayers, decks: matchDecks, environments: matchEnvironments } = match,
+          targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -376,7 +380,25 @@ defineProperties: {
 
       // Gera ações da etapa da mobilização
       function setDeploymentStepActions() {
+        // Identificadores
+        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
+        // Itera por cartas a se conferir ações
+        for( let card of targetCards ) {
+          // Filtra ativos
+          if( !( card instanceof m.Being ) ) continue;
+
+          // Ações para cartas suspensas
+          if( card.activity == 'suspended' ) {
+            // Habilita à carta alvo ação "Mobilizar"
+            card.actions.push( new m.ActionDeploy( { trigger: card } ) );
+          }
+
+          // Ações para cartas ativas
+          else if( card.activity == 'active' ) {
+
+          }
+        }
       }
 
       // Gera ações da etapa da alocação
@@ -393,6 +415,29 @@ defineProperties: {
       function setRedeploymentPeriodActions() {
 
       }
+    }
+
+    /// Remove de cartas ações possíveis com a saída de seu palco do fluxo
+    flow.unsetActions = function ( eventData = {} ) {
+      // Apenas executa função ao fim do estágio alvo
+      if( eventData.method != 'end' ) return false;
+
+      // Identificadores
+      var { decks: matchDecks } = match,
+          targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage,
+          targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+
+      // Caso estágio alvo seja a etapa do arranjo, adiciona cartas do baralho coadjuvante ao arranjo de cartas alvo
+      if( targetStage.name == 'arrangement-step' )
+        targetCards = targetCards.concat( matchDecks.odd.sideDeck?.cards ?? [] ).concat( matchDecks.even.sideDeck?.cards ?? [] ).flat()
+
+      // Caso estágio alvo seja o período do combate ou da remobilização, adiciona fichas ao arranjo de cartas alvo
+      else if( [ 'combat-period', 'redeployment-period' ].includes( targetStage.name ) )
+        targetCards = targetCards.concat( targetCards.flatMap( card => card.callings ?? [] ) );
+
+      // Remove ações das cartas alvo
+      for( let card of targetCards )
+        while( card.actions.length ) card.actions.shift();
     }
 
     /// Abre jogadas, para que possam ser desenvolvidas

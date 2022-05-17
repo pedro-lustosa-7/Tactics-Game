@@ -107,7 +107,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( card instanceof m.Being );
-        m.oAssert( typeof slotName == 'string' && slotName.length == 2 );
+        m.oAssert( typeof slotName == 'string' && [ 2, 5 ].includes( slotName.length ) );
       }
 
       // Não coloca carta caso outra já exista na casa alvo
