@@ -50,13 +50,16 @@ export const equipable = function () {
       }
 
       // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
-      if( this.attachments[ attachmentType ].includes( equipment ) ) return false;
+      if( this.attachments[ attachmentType ].includes( equipment ) )
+        return m.noticeBar.show( 'O alvo não pode ser um pertence de acionante.', 'warning', 'lowered' );
 
       // Apenas equipa vinculante se seu tamanho corresponder ao do equipamento
-      if( equipmentSize && this.content.typeset.size != equipmentSize ) return false;
+      if( equipmentSize && this.content.typeset.size != equipmentSize )
+        return m.noticeBar.show( 'O alvo precisa ter o mesmo tamanho de acionante, ou não ter tamanho.', 'warning', 'lowered' );
 
       // Apenas equipa vinculante se sua contagem de peso permitir
-      if( this.weightScore && this.weightScore.current + weightModifier > this.weightScore.max ) return false;
+      if( this.weightScore && this.weightScore.current + weightModifier > this.weightScore.max )
+        return m.noticeBar.show( 'A pontuação de peso do alvo não pode fazer com que a contagem de peso de acionante ultrapasse 5.', 'warning', 'lowered' );
 
       // Validação segundo equipagem
       equipageValidation: {
@@ -70,7 +73,8 @@ export const equipable = function () {
           ) );
 
         // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
-        if( currentEquipments.length >= this.maxAttachments[ equipage ] ) return false;
+        if( currentEquipments.length >= this.maxAttachments[ equipage ] )
+          return m.noticeBar.show( 'Acionante já alcançou o limite de vinculados para a equipagem desse alvo.', 'warning', 'lowered' );
 
         // Filtra equipamentos outros que trajes
         if( equipage != 'garment' ) break equipageValidation;
@@ -81,7 +85,8 @@ export const equipable = function () {
           let currentGarment = currentEquipments[0];
 
           // Impede que novo traje seja equipado caso seu peso seja igual ao de já equipado
-          if( currentGarment.content.typeset.weight == equipmentWeight ) return false;
+          if( currentGarment.content.typeset.weight == equipmentWeight )
+            return m.noticeBar.show( 'Sendo um traje, o alvo precisa ter um peso distinto do traje já vinculado a acionante.', 'warning', 'lowered' );
         }
       }
 

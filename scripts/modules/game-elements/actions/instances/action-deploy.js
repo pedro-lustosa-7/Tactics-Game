@@ -36,6 +36,9 @@ defineProperties: {
     /// Nome
     action.name = 'action-deploy';
 
+    /// Palcos do fluxo
+    action.targetStages = [ m.DeploymentStep, m.RedeploymentPeriod ];
+
     /// Identifica nome da superação
     action.superActionName = 'activate';
 
@@ -93,6 +96,31 @@ defineProperties: {
 
     /// Subtipo de cometimento
     commitment.subtype = 'full';
+  }
+
+  // Controla disponibilidade de ação para a carta alvo
+  ActionDeploy.controlAvailability = function ( eventData = {} ) {
+    // Identificadores
+    var { eventTarget: card, eventCategory } = eventData,
+        actionIndex = card.actions.findIndex( action => action.name == 'action-deploy' );
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( card instanceof m.Being );
+      m.oAssert( !card.isToken );
+      m.oAssert( !eventCategory || eventCategory == 'card-activity' );
+    }
+
+    // Para caso carta esteja suspensa
+    if( card.activity == 'suspended' ) {
+      // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
+      if( actionIndex == -1 ) card.actions.push( new ActionDeploy( { trigger: card } ) );
+    }
+    // Do contrário
+    else {
+      // Remove ação, caso ela exista no arranjo de ações da carta
+      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
+    }
   }
 }
 

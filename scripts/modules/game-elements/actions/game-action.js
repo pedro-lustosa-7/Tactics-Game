@@ -12,6 +12,8 @@ export const GameAction = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( this.name );
     m.oAssert( config.trigger instanceof m.Card );
+    m.oAssert( this.targetStages.length );
+    m.oAssert( this.targetStages.every( stage => [ m.FlowStep, m.FlowPeriod ].some( constructor => stage.prototype instanceof constructor ) ) );
     m.oAssert(
       commitment.type == 'proactive' && [ 'full', 'parcial', 'free' ].includes( commitment.subtype ) || commitment.type == 'reactive' && !commitment.subtype
     );
@@ -50,6 +52,9 @@ defineProperties: {
 
     /// Alvo
     action.target = null;
+
+    /// Estágios alvos
+    action.targetStages = [];
 
     /// Execução atual da ação
     action.currentExecution = null;

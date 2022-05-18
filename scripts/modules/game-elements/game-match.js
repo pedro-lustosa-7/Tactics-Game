@@ -365,22 +365,29 @@ defineProperties: {
 
       // Gera ações da etapa do arranjo
       function setArrangementStepActions() {
-        // Identificadores
+        // Define cartas alvo como as nos baralhos principais
         var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+
+        // Adiciona cartas do baralho coadjuvante ao arranjo de cartas alvo
+        targetCards = targetCards.concat( matchDecks.odd.sideDeck?.cards ?? [] ).concat( matchDecks.even.sideDeck?.cards ?? [] ).flat();
 
         // Itera por cartas a se conferir ações
         for( let card of targetCards ) {
           // Filtra comandantes
           if( card.content.stats.command ) continue;
 
-          // Habilita à carta alvo ação "Trocar"
-          card.actions.push( new m.ActionSwap( { trigger: card } ) );
+          // Executa controle das ações do estágio alvo
+          for( let action of [ m.ActionSwap ] )
+            action.controlAvailability( { eventTarget: card } );
+
+          // Adiciona evento para o controle da disponibilidade de ação "Trocar"
+          m.events.deckChangeEnd.any.add( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
         }
       }
 
       // Gera ações da etapa da mobilização
       function setDeploymentStepActions() {
-        // Identificadores
+        // Define cartas alvo como as nos baralhos principais
         var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
         // Itera por cartas a se conferir ações
@@ -388,32 +395,50 @@ defineProperties: {
           // Filtra ativos
           if( !( card instanceof m.Being ) ) continue;
 
-          // Ações para cartas suspensas
-          if( card.activity == 'suspended' ) {
-            // Habilita à carta alvo ação "Mobilizar"
-            card.actions.push( new m.ActionDeploy( { trigger: card } ) );
-          }
+          // Executa controle das ações do estágio alvo
+          for( let action of [ m.ActionDeploy ] )
+            action.controlAvailability( { eventTarget: card } );
 
-          // Ações para cartas ativas
-          else if( card.activity == 'active' ) {
-
-          }
+          // Adiciona evento para o controle da disponibilidade de ação "Mobilizar"
+          m.events.cardActivityEnd.any.add( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
         }
       }
 
       // Gera ações da etapa da alocação
       function setAllocationStepActions() {
+        // Define cartas alvo como as nos baralhos principais
+        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
+        // Itera por cartas a se conferir ações
+        for( let card of targetCards ) {
+          // Filtra ativos
+          if( !( card instanceof m.Being ) ) continue;
+
+          // Executa controle das ações do estágio alvo
+          for( let action of [ m.ActionEquip ] )
+            action.controlAvailability( { eventTarget: card } );
+
+          // Adiciona evento para o controle da disponibilidade de ação "Equipar"
+          m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
+        }
       }
 
       // Gera ações do período do combate
       function setCombatPeriodActions() {
+        // Define cartas alvo como as nos baralhos principais
+        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
+        // Adiciona fichas ao arranjo de cartas alvo
+        targetCards = targetCards.concat( targetCards.flatMap( card => card.callings ?? [] ) );
       }
 
       // Gera ações do período da remobilização
       function setRedeploymentPeriodActions() {
+        // Define cartas alvo como as nos baralhos principais
+        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
+        // Adiciona fichas ao arranjo de cartas alvo
+        targetCards = targetCards.concat( targetCards.flatMap( card => card.callings ?? [] ) );
       }
     }
 
@@ -423,21 +448,102 @@ defineProperties: {
       if( eventData.method != 'end' ) return false;
 
       // Identificadores
-      var { decks: matchDecks } = match,
-          targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage,
-          targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+      var { players: matchPlayers, decks: matchDecks, environments: matchEnvironments } = match,
+          targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage;
 
-      // Caso estágio alvo seja a etapa do arranjo, adiciona cartas do baralho coadjuvante ao arranjo de cartas alvo
-      if( targetStage.name == 'arrangement-step' )
-        targetCards = targetCards.concat( matchDecks.odd.sideDeck?.cards ?? [] ).concat( matchDecks.even.sideDeck?.cards ?? [] ).flat()
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ 'arrangement-step', 'deployment-step', 'allocation-step', 'combat-period', 'redeployment-period' ].includes( targetStage.name ) );
+      }
 
-      // Caso estágio alvo seja o período do combate ou da remobilização, adiciona fichas ao arranjo de cartas alvo
-      else if( [ 'combat-period', 'redeployment-period' ].includes( targetStage.name ) )
+      // Identifica estágio alvo, e executa função lhe atinente
+      switch( targetStage.name ) {
+        case 'arrangement-step':
+          return unsetArrangementStepActions();
+        case 'deployment-step':
+          return unsetDeploymentStepActions();
+        case 'allocation-step':
+          return unsetAllocationStepActions();
+        case 'combat-period':
+          return unsetCombatPeriodActions();
+        case 'redeployment-period':
+          return unsetRedeploymentPeriodActions();
+      }
+
+      // Remove ações da etapa do arranjo
+      function unsetArrangementStepActions() {
+        // Define cartas alvo como as nos baralhos principais
+        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+
+        // Adiciona cartas do baralho coadjuvante ao arranjo de cartas alvo
+        targetCards = targetCards.concat( matchDecks.odd.sideDeck?.cards ?? [] ).concat( matchDecks.even.sideDeck?.cards ?? [] ).flat();
+
+        // Itera por cartas a se remover ações
+        for( let card of targetCards ) {
+          // Filtra comandantes
+          if( card.content.stats.command ) continue;
+
+          // Remove ações da carta alvo
+          while( card.actions.length ) card.actions.shift();
+
+          // Remove evento para o controle da disponibilidade de ação "Trocar"
+          m.events.deckChangeEnd.any.remove( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
+        }
+      }
+
+      // Remove ações da etapa da mobilização
+      function unsetDeploymentStepActions() {
+        // Define cartas alvo como as nos baralhos principais
+        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+
+        // Itera por cartas a se remover ações
+        for( let card of targetCards ) {
+          // Filtra ativos
+          if( !( card instanceof m.Being ) ) continue;
+
+          // Remove ações da carta alvo
+          while( card.actions.length ) card.actions.shift();
+
+          // Remove evento para o controle da disponibilidade de ação "Mobilizar"
+          m.events.cardActivityEnd.any.remove( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+        }
+      }
+
+      // Remove ações da etapa da alocação
+      function unsetAllocationStepActions() {
+        // Define cartas alvo como as nos baralhos principais
+        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+
+        // Itera por cartas a se remover ações
+        for( let card of targetCards ) {
+          // Filtra ativos
+          if( !( card instanceof m.Being ) ) continue;
+
+          // Remove ações da carta alvo
+          while( card.actions.length ) card.actions.shift();
+
+          // Remove evento para o controle da disponibilidade de ação "Equipar"
+          m.events.cardActivityEnd.any.remove( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
+        }
+      }
+
+      // Remove ações do período do combate
+      function unsetCombatPeriodActions() {
+        // Define cartas alvo como as nos baralhos principais
+        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+
+        // Adiciona fichas ao arranjo de cartas alvo
         targetCards = targetCards.concat( targetCards.flatMap( card => card.callings ?? [] ) );
+      }
 
-      // Remove ações das cartas alvo
-      for( let card of targetCards )
-        while( card.actions.length ) card.actions.shift();
+      // Remove ações do período da remobilização
+      function unsetRedeploymentPeriodActions() {
+        // Define cartas alvo como as nos baralhos principais
+        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+
+        // Adiciona fichas ao arranjo de cartas alvo
+        targetCards = targetCards.concat( targetCards.flatMap( card => card.callings ?? [] ) );
+      }
     }
 
     /// Abre jogadas, para que possam ser desenvolvidas

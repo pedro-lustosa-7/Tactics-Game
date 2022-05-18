@@ -36,6 +36,9 @@ defineProperties: {
     /// Nome
     action.name = 'action-swap';
 
+    /// Palcos do fluxo
+    action.targetStages = [ m.ArrangementStep ];
+
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
@@ -147,6 +150,32 @@ defineProperties: {
 
     /// Subtipo de cometimento
     commitment.subtype = 'full';
+  }
+
+  // Controla disponibilidade de ação para a carta alvo
+  ActionSwap.controlAvailability = function ( eventData = {} ) {
+    // Identificadores
+    var { eventTarget: card, eventCategory } = eventData,
+        actionIndex = card.actions.findIndex( action => action.name == 'action-swap' );
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( card instanceof m.Card );
+      m.oAssert( !card.isToken );
+      m.oAssert( !card.content.stats.command );
+      m.oAssert( !eventCategory || eventCategory == 'deck-change' );
+    }
+
+    // Para caso carta esteja no baralho principal
+    if( card.deck instanceof m.MainDeck ) {
+      // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
+      if( actionIndex == -1 ) card.actions.push( new ActionSwap( { trigger: card } ) );
+    }
+    // Do contrário
+    else {
+      // Remove ação, caso ela exista no arranjo de ações da carta
+      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
+    }
   }
 }
 
