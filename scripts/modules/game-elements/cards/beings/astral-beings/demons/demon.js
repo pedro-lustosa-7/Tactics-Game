@@ -9,14 +9,14 @@ export const Demon = function ( config = {} ) {
   Demon.init( this );
 
   // Identificadores
-  var { caller } = config,
+  var { summoner } = config,
       { attributes, combativeness } = this.content.stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller?.callings );
-    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
-    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
+    m.oAssert( summoner?.summons );
+    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'negative' );
+    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -28,7 +28,7 @@ export const Demon = function ( config = {} ) {
     // Ajuste nos valores atuais dos atributos
 
     /// Vontade
-    attributes.current.will = caller.content.stats.attributes.base.will;
+    attributes.current.will = summoner.content.stats.attributes.base.will;
   }
 
   // Superconstrutor

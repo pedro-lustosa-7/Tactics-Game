@@ -9,17 +9,17 @@ export const Undead = function ( config = {} ) {
   Undead.init( this );
 
   // Identificadores
-  var { caller, being } = config,
+  var { summoner, being } = config,
       { content, content: { typeset }, content: { stats } } = this,
       { attributes, effectivity: { maneuvers } } = stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller?.deck instanceof m.MainDeck );
+    m.oAssert( summoner?.deck instanceof m.MainDeck );
     m.oAssert( being instanceof m.Being );
     m.oAssert( being.activity == 'withdrawn' );
     m.oAssert( being.content.stats.attributes.base.stamina && !being.isToken );
-    m.oAssert( being.deck == caller.deck );
+    m.oAssert( being.deck == summoner.deck );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -28,7 +28,7 @@ export const Undead = function ( config = {} ) {
   this.name = `undead-${ being.content.typeset.race }`;
 
   /// Indica convocante de ente
-  this.caller = caller;
+  this.summoner = summoner;
 
   /// Indica ente moldador do morto-vivo
   this.sourceBeing = being;

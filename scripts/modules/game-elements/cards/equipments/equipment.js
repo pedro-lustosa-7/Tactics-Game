@@ -73,7 +73,7 @@ defineProperties: {
     equipment.activate = function ( attacher ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ];
+          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.summoner.deck ];
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -127,7 +127,7 @@ defineProperties: {
     equipment.inactivate = function ( newActivity ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.caller.deck ];
+          [ formerActivity, deck ] = [ this.activity, this.deck ?? this.summoner.deck ];
 
       // Validação
       if( m.app.isInDevelopment ) {

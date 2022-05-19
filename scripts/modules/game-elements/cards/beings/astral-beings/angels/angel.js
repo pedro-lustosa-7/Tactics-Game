@@ -9,14 +9,14 @@ export const Angel = function ( config = {} ) {
   Angel.init( this );
 
   // Identificadores
-  var { caller } = config,
+  var { summoner } = config,
       { attributes } = this.content.stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller?.callings );
-    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.voth.polarity == 'positive' );
-    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.voth.skill >= 3 );
+    m.oAssert( summoner?.summons );
+    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.polarity == 'positive' );
+    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 3 );
   }
 
   // Superconstrutor

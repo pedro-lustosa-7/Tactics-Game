@@ -88,6 +88,10 @@ export const GameMatch = function ( config = {} ) {
   for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.unsetActions, { context: this.flow } );
 
+  /// Limpeza do registro de ações singulares cometidas
+  for( let flowEvent of [ 'step', 'combatPeriod', 'redeploymentPeriod' ] )
+    m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.clearSingleCommitments, { context: this.flow } );
+
   /// Abertura de jogadas
   m.events.flowChangeEnd.parity.add( this, this.flow.openMoves, { context: this.flow } );
 }
@@ -396,11 +400,15 @@ defineProperties: {
           if( !( card instanceof m.Being ) ) continue;
 
           // Executa controle das ações do estágio alvo
-          for( let action of [ m.ActionDeploy ] )
+          for( let action of [ m.ActionDeploy, m.ActionSummon ] )
             action.controlAvailability( { eventTarget: card } );
 
           // Adiciona evento para o controle da disponibilidade de ação "Mobilizar"
           m.events.cardActivityEnd.any.add( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação "Convocar"
+          for( let eventName of [ 'cardActivityEnd', 'cardUseEnd' ] )
+            m.events[ eventName ].any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
         }
       }
 
@@ -429,7 +437,7 @@ defineProperties: {
         var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
         // Adiciona fichas ao arranjo de cartas alvo
-        targetCards = targetCards.concat( targetCards.flatMap( card => card.callings ?? [] ) );
+        targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
       }
 
       // Gera ações do período da remobilização
@@ -438,7 +446,7 @@ defineProperties: {
         var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
         // Adiciona fichas ao arranjo de cartas alvo
-        targetCards = targetCards.concat( targetCards.flatMap( card => card.callings ?? [] ) );
+        targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
       }
     }
 
@@ -506,6 +514,10 @@ defineProperties: {
 
           // Remove evento para o controle da disponibilidade de ação "Mobilizar"
           m.events.cardActivityEnd.any.remove( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+
+          // Remove eventos para o controle da disponibilidade de ação "Convocar"
+          for( let eventName of [ 'cardActivityEnd', 'cardUseEnd' ] )
+            m.events[ eventName ].any.remove( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
         }
       }
 
@@ -533,7 +545,7 @@ defineProperties: {
         var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
         // Adiciona fichas ao arranjo de cartas alvo
-        targetCards = targetCards.concat( targetCards.flatMap( card => card.callings ?? [] ) );
+        targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
       }
 
       // Remove ações do período da remobilização
@@ -542,7 +554,29 @@ defineProperties: {
         var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
         // Adiciona fichas ao arranjo de cartas alvo
-        targetCards = targetCards.concat( targetCards.flatMap( card => card.callings ?? [] ) );
+        targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
+      }
+    }
+
+    /// Limpa registro de ações singulares cometidas
+    flow.clearSingleCommitments = function ( eventData = {} ) {
+      // Apenas executa função ao fim do estágio alvo
+      if( eventData.method != 'end' ) return false;
+
+      // Identificadores
+      var { decks: matchDecks } = match,
+          targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+
+      // Adiciona cartas do baralho coadjuvante ao arranjo de cartas alvo
+      targetCards = targetCards.concat( matchDecks.odd.sideDeck?.cards ?? [] ).concat( matchDecks.even.sideDeck?.cards ?? [] ).flat();
+
+      // Adiciona fichas ao arranjo de cartas alvo
+      targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
+
+      // Itera por cartas a se remover registro de ações singulares
+      for( let card of targetCards ) {
+        // Remove registro de ações singulares da carta alvo
+        while( card.actions.singleCommitments.length ) card.actions.singleCommitments.shift();
       }
     }
 

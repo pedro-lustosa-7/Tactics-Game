@@ -17,7 +17,7 @@ export const Card = function ( config = {} ) {
     m.oAssert( !deck || deck instanceof m.Deck );
     m.oAssert( this.name && content.title && content.subtitle && content.image && content.epigraph );
     m.oAssert( this.isToken || this.gridOrder );
-    m.oAssert( !this.isToken || this.caller );
+    m.oAssert( !this.isToken || this.summoner );
     m.oAssert( ( ( stats.command || this.isToken ) && !this.coins.current ) || ( this.coins.current >= 5 && this.coins.current <= 200 ) );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( ( typeset.availability >= 1 && typeset.availability <= 4 ) || ( this.isToken && !typeset.availability ) );
@@ -141,7 +141,7 @@ defineProperties: {
     card.isToken = false;
 
     /// Indica convocante da carta
-    card.caller = null;
+    card.summoner = null;
 
     /// Atividade
     card.activity = 'unlinked';
@@ -402,6 +402,12 @@ defineProperties: {
 
     /// Atual
     coins.current = 0;
+
+    // Atribuição de propriedades de 'actions'
+    let actions = card.actions;
+
+    /// Arranjo de ações singulares cometidas
+    actions.singleCommitments = [];
   }
 }
 

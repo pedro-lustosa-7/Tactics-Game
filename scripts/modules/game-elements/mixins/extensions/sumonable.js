@@ -4,39 +4,39 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const callable = function () {
+export const sumonable = function () {
   // Captura carta alvo
   var sourceCard = this;
 
   // Objeto da mistura
   return {
     // Convocações
-    callings: [],
+    summons: [],
     // Convoca criatura
-    call: function ( creature, slotName ) {
+    summon: function ( creature, slotName ) {
       // Identificadores
-      var [ callings, creatureRace ] = [ this.callings, creature.content.typeset.race ];
+      var [ summons, creatureRace ] = [ this.summons, creature.content.typeset.race ];
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( creature instanceof m.Being );
         m.oAssert( creature.isToken );
-        m.oAssert( this == creature.caller );
+        m.oAssert( this == creature.summoner );
         m.oAssert( this.activity == 'active' && creature.activity == 'unlinked' );
-        m.oAssert( !callings[ creatureRace ]?.includes( creature ) );
+        m.oAssert( !summons[ creatureRace ]?.includes( creature ) );
       }
 
       // Ativa criatura, ou encerra função caso isso não tenha sido possível
       if( !creature.activate( slotName ) ) return false;
 
       // Adiciona criatura às convocadas de seu convocante
-      callings.push( creature );
+      summons.push( creature );
 
       // Cria arranjo de convocações para raça da criatura, se ainda não existente
-      callings[ creatureRace ] ??= [];
+      summons[ creatureRace ] ??= [];
 
       // Adiciona criatura ao arranjo de convocações para sua raça
-      callings[ creatureRace ].push( creature );
+      summons[ creatureRace ].push( creature );
 
       // Se criatura for um pertence, adiciona evento para a inativar quando seu convocante for inativado
       if( creature.isOwned )
@@ -45,32 +45,32 @@ export const callable = function () {
         }, { once: true } );
 
       // Adiciona evento para desconvocar criatura ao ser alheada
-      m.events.cardActivityEnd.unlinked.add( creature, this.uncall, { context: this, once: true } );
+      m.events.cardActivityEnd.unlinked.add( creature, this.unsummon, { context: this, once: true } );
 
       // Retorna convocações do convocante
-      return callings;
+      return summons;
     },
     // Remove criatura convocada
-    uncall: function ( eventData ) {
+    unsummon: function ( eventData = {} ) {
       // Identificadores
       var creature = eventData.eventTarget,
-          [ callings, creatureRace ] = [ this.callings, creature.content.typeset.race ];
+          [ summons, creatureRace ] = [ this.summons, creature.content.typeset.race ];
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( creature instanceof m.Being );
         m.oAssert( creature.isToken );
-        m.oAssert( callings[ creatureRace ].includes( creature ) );
+        m.oAssert( summons[ creatureRace ].includes( creature ) );
       }
 
       // Remove criatura das convocações de seu convocante
-      callings.splice( callings.indexOf( creature ), 1 );
+      summons.splice( summons.indexOf( creature ), 1 );
 
       // Remove criatura das convocações de seu convocante para sua raça
-      callings[ creatureRace ].splice( callings[ creatureRace ].indexOf( creature ), 1 );
+      summons[ creatureRace ].splice( summons[ creatureRace ].indexOf( creature ), 1 );
 
       // Retorna convocações do convocante
-      return callings;
+      return summons;
     }
   }
 };

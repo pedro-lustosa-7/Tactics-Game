@@ -173,7 +173,7 @@ export const channeling = function () {
       mana.base.total = mana.current.total = totalMana;
 
       // Atribuição da capacidade de convocar, se aplicável
-      if( paths.voth.skill ) Object.oAssignByCopy( sourceCard, m.callable.call( sourceCard ) );
+      if( paths.voth.skill ) Object.oAssignByCopy( sourceCard, m.sumonable.call( sourceCard ) );
     }
   }
 };

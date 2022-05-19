@@ -764,25 +764,25 @@ Object.defineProperties( BoardScreen, {
           wolfmancyFlute.activate( orcWarlock );
 
           // Convoca espírito
-          orcWarlock.call( new m.Spirit( { caller: orcWarlock } ) , 'B1' );
+          orcWarlock.summon( new m.Spirit( { summoner: orcWarlock } ), 'B1' );
 
           // Convoca demônio
-          orcWarlock.call( new m.Demon( { caller: orcWarlock } ) , 'B2' );
+          orcWarlock.summon( new m.Demon( { summoner: orcWarlock } ), 'B2' );
 
           // Convoca morto-vivo
-          new m.Undead( { caller: orcWarlock, being: orcAxeman } ).activate( 'B3' );
+          new m.Undead( { summoner: orcWarlock, being: orcAxeman } ).activate( 'B3' );
 
           // Convoca golem
-          new m.Golem( { caller: orcWarlock } ).activate( 'B4' );
+          new m.Golem( { summoner: orcWarlock } ).activate( 'B4' );
 
           // Convoca urso
-          new m.Bear( { caller: orcWarlock } ).activate( 'A2' );
+          new m.Bear( { summoner: orcWarlock } ).activate( 'A2' );
 
           // Convoca lobo
-          wolfmancyFlute.call( new m.Wolf( { caller: wolfmancyFlute } ), 'A3' );
+          wolfmancyFlute.summon( new m.Wolf( { summoner: wolfmancyFlute } ), 'A3' );
 
           // Convoca enxame
-          new m.Swarm( { caller: orcWarlock } ).activate( 'A4' );
+          new m.Swarm( { summoner: orcWarlock } ).activate( 'A4' );
 
           // Finda carta aleatória
           sampleDeck1.cards[ 22 ].inactivate( 'ended' );
@@ -809,19 +809,19 @@ Object.defineProperties( BoardScreen, {
           mediumGarment.activate( humanWarlock );
 
           // Convoca salamandra dourada
-          humanWarlock.call( new m.GoldenSalamander( { caller: humanWarlock } ) , 'B1' );
+          humanWarlock.summon( new m.GoldenSalamander( { summoner: humanWarlock } ), 'B1' );
 
           // Convoca salamandra anilada
-          humanWarlock.call( new m.IndigoSalamander( { caller: humanWarlock } ) , 'B2' );
+          humanWarlock.summon( new m.IndigoSalamander( { summoner: humanWarlock } ), 'B2' );
 
           // Ativa gnomo teurgo
           gnomeTheurgist.activate( 'A4' );
 
           // Convoca tulpa
-          gnomeTheurgist.call( new m.Tulpa( { caller: gnomeTheurgist } ) , 'B3' );
+          gnomeTheurgist.summon( new m.Tulpa( { summoner: gnomeTheurgist } ), 'B3' );
 
           // Convoca anjo
-          gnomeTheurgist.call( new m.Angel( { caller: gnomeTheurgist } ) , 'B4' );
+          gnomeTheurgist.summon( new m.Angel( { summoner: gnomeTheurgist } ), 'B4' );
 
           // Ativa comandante
           commanderDofro.activate( 'A3' );
@@ -1007,7 +1007,7 @@ Object.defineProperties( BoardScreen, {
             // Define visibilidade de cartas outras que 'targetCard'
             if( card != targetCard ) card.visible = ( function () {
               // Para entes, oculta 'card' caso não seja um pertence ou não tenha como convocante 'targetCard'
-              if( card instanceof m.Being ) return card.isOwned && card.caller == targetCard;
+              if( card instanceof m.Being ) return card.isOwned && card.summoner == targetCard;
 
               // Para equipamentos
               if( card instanceof m.Equipment ) {
@@ -1049,7 +1049,7 @@ Object.defineProperties( BoardScreen, {
             // Define visibilidade de cartas outras que 'targetCard'
             if( card != targetCard ) card.visible = ( function () {
               // Para entes, oculta 'card' caso não tenha como convocante 'targetCard'
-              if( card instanceof m.Being ) return card.caller == targetCard;
+              if( card instanceof m.Being ) return card.summoner == targetCard;
 
               // Para outros tipos primitivos, sempre oculta cartas em desuso
               if( !card.isInUse ) return false;

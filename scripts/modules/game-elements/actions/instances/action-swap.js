@@ -60,11 +60,8 @@ defineProperties: {
       // Redispõe cartas em seus ambientes
       for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ this.trigger.deck.owner.parity ] );
 
-      // Desenvolve jogada da ação, quando aplicável
-      this.developMove();
-
-      // Encerra execução da ação
-      return this.finish();
+      // Comete ação
+      return this.commit();
     }
 
     /// Valida alvo da ação

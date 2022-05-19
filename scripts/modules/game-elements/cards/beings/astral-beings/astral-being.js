@@ -6,20 +6,20 @@ import * as m from '../../../../../modules.js';
 /// Base do módulo
 export const AstralBeing = function ( config = {} ) {
   // Identificadores
-  var { caller } = config,
+  var { summoner } = config,
       { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller?.deck instanceof m.MainDeck );
-    m.oAssert( caller.content.stats.combativeness.channeling.paths.voth.skill );
+    m.oAssert( summoner?.deck instanceof m.MainDeck );
+    m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
     m.oAssert( AstralBeing.raceNames.includes( typeset.race ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Indica convocante de ente
-  this.caller = caller;
+  this.summoner = summoner;
 
   // Superconstrutor
   m.Being.call( this, config );

@@ -60,11 +60,8 @@ defineProperties: {
       // Interrompe execução da função para seleção de seu alvo
       let target = yield;
 
-      // Desenvolve jogada da ação, quando aplicável
-      this.developMove();
-
-      // Encerra execução da ação
-      return this.finish();
+      // Comete ação
+      return this.commit();
     }
 
     /// Valida alvo da ação

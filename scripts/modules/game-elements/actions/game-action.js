@@ -17,7 +17,7 @@ export const GameAction = function ( config = {} ) {
     m.oAssert(
       commitment.type == 'proactive' && [ 'full', 'parcial', 'free' ].includes( commitment.subtype ) || commitment.type == 'reactive' && !commitment.subtype
     );
-    m.oAssert( !this.iterativity || [ 'singular', 'iterative' ].includes( this.iterativity ) );
+    m.oAssert( !this.iterativity || [ 'single', 'iterative' ].includes( this.iterativity ) );
   }
 
   // Atribuição de propriedades
@@ -29,7 +29,7 @@ export const GameAction = function ( config = {} ) {
   commitment.degree = commitment.subtype == 'full' ? 1 : commitment.subtype == 'parcial' ? .5 : 0;
 
   /// Iteratividade
-  this.iterativity ??= commitment.subtype == 'free' ? 'singular' : 'iterative';
+  this.iterativity ??= commitment.subtype == 'free' ? 'single' : 'iterative';
 }
 
 /// Propriedades do construtor
@@ -71,7 +71,31 @@ defineProperties: {
     /// Identifica nome da superação
     action.superActionName = '';
 
-    /// Desenvolve jogada relativa à ação
+    /// Comete ação
+    action.commit = function () {
+      // Encerra execução da ação
+      this.finish();
+
+      // Para caso ação seja singular
+      if( this.iterativity == 'single' ) {
+        // Captura índice da ação alvo no arranjo de ações do acionante
+        let actionIndex = this.trigger.actions.indexOf( this );
+
+        // Caso ação ainda exista no arranjo de ações do acionante, remove-a de lá
+        if( actionIndex != -1 ) this.trigger.actions.splice( actionIndex, 1 );
+
+        // Inclui construtor da ação no arranjo de ações singulares cometidas de seu acionante
+        this.trigger.actions.singleCommitments.push( this.constructor );
+      }
+
+      // Desenvolve jogada da ação, quando aplicável
+      this.developMove();
+
+      // Retorna ação
+      return this;
+    }
+
+    /// Desenvolve jogada relativa à ação, quando aplicável
     action.developMove = function () {
       // Apenas executa função caso jogada seja uma proativa
       if( this.commitment.type == 'reactive' ) return false;
@@ -81,7 +105,7 @@ defineProperties: {
           { commitment } = this,
           targetMove = gameMatch.flow.period instanceof m.CombatPeriod ?
             gameMatch.flow.moves.find( move => move.source == this.trigger && move.isOpen ) :
-            gameMatch.flow.moves.find( move => move.source == ( this.trigger.deck?.owner ?? this.trigger.caller.deck.owner ) && move.isOpen );
+            gameMatch.flow.moves.find( move => move.source == ( this.trigger.deck?.owner ?? this.trigger.summoner.deck.owner ) && move.isOpen );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( targetMove instanceof m.FlowMove );
@@ -99,7 +123,7 @@ defineProperties: {
       return targetMove;
     }
 
-    // Encerra ação atual
+    /// Encerra execução da ação
     action.finish = function ( eventData = {} ) {
       // Identificadores
       var actionIndex = GameAction.currents.indexOf( this ),

@@ -9,12 +9,12 @@ export const Spirit = function ( config = {} ) {
   Spirit.init( this );
 
   // Identificadores
-  var { caller, power } = config,
+  var { summoner, power } = config,
       { attributes, combativeness } = this.content.stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller?.callings );
+    m.oAssert( summoner?.summons );
     m.oAssert( !power || ( power >= 1 && power <= 5 ) );
   }
 
@@ -30,7 +30,7 @@ export const Spirit = function ( config = {} ) {
     attributes.current.power = power ?? 3;
 
     /// Vontade
-    attributes.current.will = caller.content.stats.attributes.base.will;
+    attributes.current.will = summoner.content.stats.attributes.base.will;
   }
 
   // Superconstrutor

@@ -9,17 +9,17 @@ export const Golem = function ( config = {} ) {
   Golem.init( this );
 
   // Identificadores
-  var { caller } = config,
+  var { summoner } = config,
       { content, content: { typeset }, content: { stats } } = this,
       { attributes } = stats;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( caller?.deck instanceof m.MainDeck );
+  if( m.app.isInDevelopment ) m.oAssert( summoner?.deck instanceof m.MainDeck );
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Indica convocante de ente
-  this.caller = caller;
+  this.summoner = summoner;
 
   // Superconstrutor
   m.Construct.call( this, config );

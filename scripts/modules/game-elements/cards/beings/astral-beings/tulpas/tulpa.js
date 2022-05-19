@@ -9,13 +9,13 @@ export const Tulpa = function ( config = {} ) {
   Tulpa.init( this );
 
   // Identificadores
-  var { caller } = config,
+  var { summoner } = config,
       { attributes } = this.content.stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller?.callings );
-    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.metoth.skill );
+    m.oAssert( summoner?.summons );
+    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.metoth.skill );
   }
 
   // Superconstrutor
@@ -30,7 +30,7 @@ export const Tulpa = function ( config = {} ) {
     // Definição dos valores originais dos atributos
 
     /// Energia
-    attributes.base.energy = caller.content.stats.combativeness.channeling.mana.base.metoth;
+    attributes.base.energy = summoner.content.stats.combativeness.channeling.mana.base.metoth;
 
     /// Outros atributos
     for( let attribute of [ 'initiative', 'power', 'will' ] ) attributes.base[ attribute ] = attributes.current[ attribute ];

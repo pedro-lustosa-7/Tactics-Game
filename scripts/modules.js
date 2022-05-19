@@ -550,6 +550,7 @@ export { FlowMove } from './modules/game-elements/flow-units/flow-moves/flow-mov
 export { GameAction } from './modules/game-elements/actions/game-action.js';
 export { ActionSwap } from './modules/game-elements/actions/instances/action-swap.js';
 export { ActionDeploy } from './modules/game-elements/actions/instances/action-deploy.js';
+export { ActionSummon } from './modules/game-elements/actions/instances/action-summon.js';
 export { ActionEquip } from './modules/game-elements/actions/instances/action-equip.js';
 
 //// Misturas
@@ -566,4 +567,4 @@ export { resistances } from './modules/game-elements/mixins/card-stats/resistanc
 export { attachable } from './modules/game-elements/mixins/extensions/attachable.js';
 export { equipable } from './modules/game-elements/mixins/extensions/equipable.js';
 export { channable } from './modules/game-elements/mixins/extensions/channable.js';
-export { callable } from './modules/game-elements/mixins/extensions/callable.js';
+export { sumonable } from './modules/game-elements/mixins/extensions/sumonable.js';

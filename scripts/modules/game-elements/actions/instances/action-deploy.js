@@ -14,7 +14,7 @@ export const ActionDeploy = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( trigger instanceof m.Being );
-    m.oAssert( trigger.activity != 'active' );
+    m.oAssert( trigger.activity == 'suspended' );
   }
 
   // Superconstrutor
@@ -63,11 +63,8 @@ defineProperties: {
       // Ativa acionante em casa alvo
       trigger.activate( target.name );
 
-      // Desenvolve jogada da ação, quando aplicável
-      this.developMove();
-
-      // Encerra execução da ação
-      return this.finish();
+      // Comete ação
+      return this.commit();
     }
 
     /// Valida alvo da ação

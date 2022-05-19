@@ -6,21 +6,21 @@ import * as m from '../../../../../../../modules.js';
 /// Base do módulo
 export const Salamander = function ( config = {} ) {
   // Identificadores
-  var { caller } = config,
+  var { summoner } = config,
       { content, content: { typeset }, content: { stats } } = this,
       { attributes, combativeness } = stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller?.deck instanceof m.MainDeck );
-    m.oAssert( caller.content.stats.combativeness.channeling.paths.voth.skill );
-    m.oAssert( caller.content.stats.combativeness.channeling.paths.powth.skill );
+    m.oAssert( summoner?.deck instanceof m.MainDeck );
+    m.oAssert( summoner.content.stats.combativeness.channeling.paths.voth.skill );
+    m.oAssert( summoner.content.stats.combativeness.channeling.paths.powth.skill );
   }
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Indica convocante de ente
-  this.caller = caller;
+  this.summoner = summoner;
 
   // Superconstrutor
   m.Construct.call( this, config );
@@ -35,7 +35,7 @@ export const Salamander = function ( config = {} ) {
     Object.oAssignByCopy( attributes.base, attributes.current );
 
     // Ajuste na habilidade de luta
-    combativeness.fighting.increase( caller.content.stats.combativeness.channeling.paths.powth.skill, 'burn' );
+    combativeness.fighting.increase( summoner.content.stats.combativeness.channeling.paths.powth.skill, 'burn' );
   }
 }
 

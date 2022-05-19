@@ -100,7 +100,7 @@ defineProperties: {
       while( gameFlow.moves.length ) {
         // Remove jogada da lista de jogadas do palco, e captura a paridade de seu dono
         let move = gameFlow.moves.shift(),
-            moveParity = move.source.deck?.owner.parity ?? move.source.caller.deck.owner.parity;
+            moveParity = move.source.deck?.owner.parity ?? move.source.summoner.deck.owner.parity;
 
         // Remove jogada da lista de jogadas de seu jogador
         gameFlow.moves[ moveParity ].splice( gameFlow.moves[ moveParity ].indexOf( move ), 1 );

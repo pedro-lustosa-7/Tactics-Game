@@ -595,8 +595,8 @@ defineProperties: {
             caption: m.languages.keywords.getTypeset( 'environment' ) + ':',
             text: {
               value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
-              hoverText: sourceCard.caller ?
-                `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
+              hoverText: sourceCard.summoner ?
+                `Convocado por ${ sourceCard.summoner.content.title } em ${ sourceCard.summoner.slot.name }` +
                 ( sourceCard.isOwned ? ' (Pertence)' : '' ) : ''
             }
           } )
@@ -701,8 +701,8 @@ defineProperties: {
             caption: m.languages.keywords.getTypeset( 'environment' ) + ':',
             text: {
               value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
-              hoverText: sourceCard.caller ?
-                `Convocado por ${ sourceCard.caller.content.title } em ${ sourceCard.caller.slot.name }` +
+              hoverText: sourceCard.summoner ?
+                `Convocado por ${ sourceCard.summoner.content.title } em ${ sourceCard.summoner.slot.name }` +
                 ( sourceCard.isOwned ? ' (Pertence)' : '' ) : ''
             }
           } )
@@ -972,7 +972,7 @@ defineProperties: {
                 sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.title } em ${ sourceCard.channeler.slot.name }` : ''
               ) + (
                 sourceCard.attacher ?
-                  `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.caller.slot.name }` : ''
+                  `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` : ''
               ) ).trimStart()
             }
           } )
@@ -2441,7 +2441,7 @@ defineProperties: {
               sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.title } em ${ sourceCard.channeler.slot.name }` : ''
             ) + (
               sourceCard.attacher ?
-                `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.caller.slot.name }` : ''
+                `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` : ''
             ) ).trimStart();
           }
         } )();
@@ -3218,7 +3218,7 @@ defineProperties: {
       // Tela de partidas
       case 'board-screen': {
         // Identificadores
-        let deck = this.deck ?? this.caller.deck;
+        let deck = this.deck ?? this.summoner.deck;
 
         // Identifica paridade do jogador, e delega exibição da carta em função dela e da etapa atual do fluxo
         switch( deck.owner.parity ) {

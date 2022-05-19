@@ -6,20 +6,20 @@ import * as m from '../../../../../../../modules.js';
 /// Base do módulo
 export const Beast = function ( config = {} ) {
   // Identificadores
-  var { caller } = config,
+  var { summoner } = config,
       { content, content: { typeset }, content: { stats } } = this,
       { attributes } = stats;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller?.deck instanceof m.MainDeck );
+    m.oAssert( summoner?.deck instanceof m.MainDeck );
     m.oAssert( Beast.raceNames.includes( typeset.race ) );
   }
 
   // Atribuição de propriedades pré-superconstrutor
 
   /// Indica convocante de ente
-  this.caller = caller;
+  this.summoner = summoner;
 
   // Superconstrutor
   m.BioticBeing.call( this, config );

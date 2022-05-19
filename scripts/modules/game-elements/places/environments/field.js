@@ -101,7 +101,7 @@ defineProperties: {
     /// Coloca carta no ambiente
     field.put = function ( card, slotName ) {
       // Identificadores
-      var deck = card.deck ?? card.caller.deck,
+      var deck = card.deck ?? card.summoner.deck,
           slot = this.grids[ deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
 
       // Validação
@@ -141,7 +141,7 @@ defineProperties: {
     /// Remove carta no ambiente
     field.remove = function ( card ) {
       // Identificadores
-      var deck = card.deck ?? card.caller.deck,
+      var deck = card.deck ?? card.summoner.deck,
           fieldGridCards = this.grids[ deck.owner.parity ].cards;
 
       // Validação

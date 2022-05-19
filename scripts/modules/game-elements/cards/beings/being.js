@@ -87,7 +87,7 @@ defineProperties: {
     being.activate = function ( slotName ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.caller.deck ];
+          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ];
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( deck instanceof m.MainDeck );
@@ -127,7 +127,7 @@ defineProperties: {
     being.inactivate = function ( newActivity ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.caller.deck ];
+          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ];
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -198,13 +198,13 @@ defineProperties: {
       if( this instanceof m.Humanoid ) return new this.constructor( { level: this.content.typeset.experience.level } );
 
       // Para espíritos
-      if( this instanceof m.Spirit ) return new this.constructor( { caller: this.caller, power: this.content.stats.attributes.base.power } );
+      if( this instanceof m.Spirit ) return new this.constructor( { summoner: this.summoner, power: this.content.stats.attributes.base.power } );
 
       // Para mortos-vivos
-      if( this instanceof m.Undead ) return new this.constructor( { caller: this.caller, being: this.sourceBeing } );
+      if( this instanceof m.Undead ) return new this.constructor( { summoner: this.summoner, being: this.sourceBeing } );
 
       // Para outros entes convocáveis
-      if( this.isToken ) return new this.constructor( { caller: this.caller } );
+      if( this.isToken ) return new this.constructor( { summoner: this.summoner } );
 
       // Lança erro, para casos não previstos
       throw new Error( 'Unpredicted being to copy.' );

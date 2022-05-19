@@ -9,13 +9,13 @@ export const GoldenSalamander = function ( config = {} ) {
   GoldenSalamander.init( this );
 
   // Identificadores
-  var { caller } = config,
+  var { summoner } = config,
       { content, content: { typeset }, content: { stats } } = this;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( caller?.callings );
-    m.oAssert( caller.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
+    m.oAssert( summoner?.summons );
+    m.oAssert( summoner.content.stats.combativeness?.channeling?.paths.voth.skill >= 2 );
   }
 
   // Superconstrutor

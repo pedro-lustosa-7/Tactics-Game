@@ -23,7 +23,7 @@ export const equipable = function () {
             while( targetBeing && !( targetBeing instanceof m.Being ) ) targetBeing = targetBeing.attacher;
 
             // Caso ente vinculante atual tenha um convocante, altera seu alvo para esse convocante
-            targetBeing &&= targetBeing.caller ?? targetBeing;
+            targetBeing &&= targetBeing.summoner ?? targetBeing;
 
             // Retorna convocante
             return targetBeing;
@@ -39,7 +39,7 @@ export const equipable = function () {
         // Para vinculados externos
         if( attachmentType == 'external' ) {
           m.oAssert( this.activity == 'active' );
-          m.oAssert( ( this.deck ?? this.caller.deck ) == equipment.deck );
+          m.oAssert( ( this.deck ?? this.summoner.deck ) == equipment.deck );
         }
 
         // Para vinculados embutidos
@@ -109,7 +109,7 @@ export const equipable = function () {
         equipment.isEmbedded = true;
 
         // Define convocante enquanto ente a que equipamento se vincula
-        equipment.caller = targetBeing;
+        equipment.summoner = targetBeing;
       }
 
       // Sinaliza fim da mudança de equipamento
@@ -125,7 +125,7 @@ export const equipable = function () {
       if( m.app.isInDevelopment ) {
         m.oAssert( equipment instanceof m.Equipment );
         m.oAssert( !equipment.isEmbedded );
-        m.oAssert( ( this.deck ?? this.caller.deck ) == equipment.deck );
+        m.oAssert( ( this.deck ?? this.summoner.deck ) == equipment.deck );
       }
 
       // Encerra função caso equipamento não esteja em vinculante alvo
