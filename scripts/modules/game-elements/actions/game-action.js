@@ -74,7 +74,7 @@ defineProperties: {
     /// Comete ação
     action.commit = function () {
       // Encerra execução da ação
-      this.finish();
+      this.dispose();
 
       // Para caso ação seja singular
       if( this.iterativity == 'single' ) {
@@ -98,7 +98,7 @@ defineProperties: {
     /// Desenvolve jogada relativa à ação, quando aplicável
     action.developMove = function () {
       // Apenas executa função caso jogada seja uma proativa
-      if( this.commitment.type == 'reactive' ) return false;
+      if( this.commitment.type != 'proactive' ) return false;
 
       // Identificadores
       var gameMatch = m.GameMatch.current,
@@ -117,14 +117,14 @@ defineProperties: {
       if( targetMove.development >= 1 ) targetMove.isOpen = false;
 
       // Caso não haja mais jogadas abertas do jogador da paridade alvo, avança fluxo
-      if( gameMatch.flow.moves[ gameMatch.flow.parity.parity ].every( move => !move.isOpen ) ) gameMatch.flow.parity.progress();
+      if( gameMatch.flow.moves[ gameMatch.flow.parity.parity ].every( move => !move.isOpen ) ) gameMatch.flow.progress();
 
       // Retorna jogada desenvolvida
       return targetMove;
     }
 
     /// Encerra execução da ação
-    action.finish = function ( eventData = {} ) {
+    action.dispose = function ( eventData = {} ) {
       // Identificadores
       var actionIndex = GameAction.currents.indexOf( this ),
           targetBar = m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' );

@@ -94,6 +94,9 @@ export const GameMatch = function ( config = {} ) {
 
   /// Abertura de jogadas
   m.events.flowChangeEnd.parity.add( this, this.flow.openMoves, { context: this.flow } );
+
+  /// Avanço do fluxo
+  m.events.flowChangeEnd.parity.add( this, this.flow.advance, { context: this.flow } );
 }
 
 /// Propriedades do construtor
@@ -339,6 +342,12 @@ defineProperties: {
     /// Lista de jogadas no palco do fluxo atual
     flow.moves = [];
 
+    /// Indica se existe alguma operação programada para avançar o fluxo
+    flow.advanceTimeout = null;
+
+    /// Cronômetro para o avanço padrão do fluxo
+    flow.moveTimer = 0;
+
     /// Atribui a cartas ações possíveis segundo palco do fluxo atual
     flow.setActions = function ( eventData = {} ) {
       // Apenas executa função ao início do estágio alvo
@@ -582,17 +591,59 @@ defineProperties: {
 
     /// Abre jogadas, para que possam ser desenvolvidas
     flow.openMoves = function ( eventData = {} ) {
-      // Apenas executa função ao início do estágio alvo
-      if( eventData.method != 'start' ) return false;
+      // Se chamada via evento, apenas executa função ao início do estágio alvo
+      if( eventData.method && eventData.method != 'start' ) return false;
 
       // Identificadores
-      var { stage: targetStage } = eventData;
+      var { players: matchPlayers, decks: matchDecks } = match,
+          { stage: targetStage = this.parity } = eventData;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( targetStage instanceof m.FlowParity );
 
+      // Identifica se jogadas do estágio alvo devem ser abertas segundo a etapa
+      switch( this.step.name ) {
+        case 'arrangement-step':
+          // Não abre jogadas do estágio alvo caso seu controlador não tenha um baralho coadjuvante válido
+          if( !matchDecks[ targetStage.parity ].sideDeck?.cards.some( card => !card.content.stats?.command ) ) return false;
+          break;
+      }
+
       // Abre jogadas do estágio alvo
       for( let move of targetStage.children ) move.isOpen = true;
+    }
+
+    /// Avança fluxo, em alguns casos após certo intervalo
+    flow.advance = function ( eventData = {} ) {
+      // Se chamada via evento, apenas executa função ao início do estágio alvo
+      if( eventData.method && eventData.method != 'start' ) return false;
+
+      // Não executa função caso fluxo já esteja programado para ser avançado
+      if( this.advanceTimeout ) return false;
+
+      // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo, avança o fluxo quase imediatamente
+      if( !this.moves[ this.parity.parity ].some( move => move.isOpen ) ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 5 );
+
+      // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo no palco de jogadas atual, avança o fluxo após pequeno intervalo
+      if( !this.parity.children.some( move => move.isOpen ) ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 500 );
+
+      // Caso cronômetro para avanço do fluxo esteja habilitado, avança-o após chegar ao fim
+      if( this.moveTimer ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), this.moveTimer );
+
+      // Desconsidera avanço do fluxo
+      return false;
+    }
+
+    /// Avança fluxo, imediatamente
+    flow.progress = function () {
+      // Limpa programação para avanço do fluxo, caso exista
+      this.advanceTimeout &&= clearTimeout( this.advanceTimeout ) ?? null;
+
+      // Não avança o fluxo caso ele não seja mais o da partida atual
+      if( GameMatch.current?.flow.round != this.round ) return false;
+
+      // Avança fluxo para próximo palco de jogadas
+      return this.parity.parent.progress();
     }
 
     // Atribuição de propriedades de 'flow.moves'

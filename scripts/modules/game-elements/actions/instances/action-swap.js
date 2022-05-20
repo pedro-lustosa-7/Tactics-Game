@@ -51,7 +51,7 @@ defineProperties: {
       new m.RemovableBar( {
         name: this.name,
         barText: 'Escolhe a carta alvo, com um duplo clique.',
-        cancelAction: this.finish.bind( this )
+        cancelAction: this.dispose.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu alvo
@@ -87,6 +87,10 @@ defineProperties: {
       // Validação do baralho
       if( triggerDeck.sideDeck != targetDeck )
         return m.noticeBar.show( 'O alvo precisa ser uma carta de teu baralho coadjuvante.', 'warning', 'lowered' );
+
+      // Validação de comandante
+      if( target.content.stats?.command )
+        return m.noticeBar.show( 'O alvo não pode ser um comandante.', 'warning', 'lowered' );
 
       // Alheia acionante
       this.trigger.unlink();

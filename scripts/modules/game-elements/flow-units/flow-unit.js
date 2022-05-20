@@ -79,9 +79,6 @@ defineProperties: {
       // Na partida, atualiza unidade de fluxo correspondente ao estágio
       m.GameMatch.current.flow[ this.flowType ] = this;
 
-      // Se estágio for uma jogada, indica que ela está aberta
-      if( this instanceof m.FlowMove ) this.isOpen = true;
-
       // Ativa primeiro de seus estágios descendentes, se aplicável
       if( this.children.length ) this.children.active = this.children[0].start();
 

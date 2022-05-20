@@ -54,7 +54,7 @@ defineProperties: {
       new m.RemovableBar( {
         name: this.name,
         barText: 'Escolhe o equipamento alvo, com um duplo clique.',
-        cancelAction: this.finish.bind( this )
+        cancelAction: this.dispose.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu alvo
