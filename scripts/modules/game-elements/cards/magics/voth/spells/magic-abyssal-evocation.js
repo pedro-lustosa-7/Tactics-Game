@@ -78,10 +78,46 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Descrição
+    /// Descrição – Efeito implementado via métodos em 'Action.Summon'
     effects.description =
       'Dono deve ter polaridade negativa em Voth.\n\n' +
       'Em remobilizações, a teus canalizadores com ao menos 2 níveis negativos em Voth é habilitada a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.';
+
+    /// Valida convocante
+    effects.validateSummoner = function ( summoner ) {
+      // Identificadores
+      var summonerPaths = summoner?.content?.stats?.combativeness?.channeling?.paths;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( magic.isInUse );
+        m.oAssert( summoner instanceof m.Being );
+        m.oAssert( summonerPaths );
+        m.oAssert( summoner.deck == magic.deck );
+        m.oAssert( summoner.activity == 'active' );
+      }
+
+      // Invalida convocante caso tenha um nível em Voth menor que 2
+      if( summonerPaths.voth.skill < 2 )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'O nível em Voth de convocante deve ser [igual a/maior que] 2.', 'warning', 'lowered' ) :
+          false;
+
+      // Invalida convocante caso não tenha polaridade negativa em Voth
+      if( summonerPaths.voth.polarity != 'negative' )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'Convocante deve ter polaridade negativa em Voth.', 'warning', 'lowered' ) :
+          false;
+
+      // Invalida convocante caso já tenha 1 demônio ativo por 2 níveis seus em Voth
+      if( summonerPaths.voth.skill - 2 < ( summoner.summons.demon?.length ?? 0 ) * 2 )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'Convocante não deve exceder o limite de seus demônios atualmente ativos.', 'warning', 'lowered' ) :
+          false;
+
+      // Indica que convocante é válido
+      return true;
+    }
   }
 
   // Ordem inicial das variações desta carta na grade

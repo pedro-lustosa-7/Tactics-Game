@@ -63,10 +63,10 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Descrição
+    /// Descrição – Efeito implementado via métodos em 'Action.Summon'
     effects.description =
       'Em remobilizações: habilita para dono ação "convocar", quando aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
-      'Para que dono convoque um golem, deves findar uma tropa tua que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.';
+      'Para que dono convoque um golem, deves findar uma tropa em tua grade do campo que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.';
   }
 
   // Ordem inicial das variações desta carta na grade

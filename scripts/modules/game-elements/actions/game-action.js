@@ -15,7 +15,7 @@ export const GameAction = function ( config = {} ) {
     m.oAssert( this.targetStages.length );
     m.oAssert( this.targetStages.every( stage => [ m.FlowStep, m.FlowPeriod ].some( constructor => stage.prototype instanceof constructor ) ) );
     m.oAssert(
-      commitment.type == 'proactive' && [ 'full', 'parcial', 'free' ].includes( commitment.subtype ) || commitment.type == 'reactive' && !commitment.subtype
+      commitment.type == 'proactive' && [ 'full', 'partial', 'free' ].includes( commitment.subtype ) || commitment.type == 'reactive' && !commitment.subtype
     );
     m.oAssert( !this.iterativity || [ 'single', 'iterative' ].includes( this.iterativity ) );
   }
@@ -26,7 +26,7 @@ export const GameAction = function ( config = {} ) {
   this.trigger = config.trigger ?? this.trigger;
 
   /// Grau de cometimento
-  commitment.degree = commitment.subtype == 'full' ? 1 : commitment.subtype == 'parcial' ? .5 : 0;
+  commitment.degree = commitment.subtype == 'full' ? 1 : commitment.subtype == 'partial' ? .5 : 0;
 
   /// Iteratividade
   this.iterativity ??= commitment.subtype == 'free' ? 'single' : 'iterative';

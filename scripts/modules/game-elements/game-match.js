@@ -389,11 +389,13 @@ defineProperties: {
           // Filtra comandantes
           if( card.content.stats.command ) continue;
 
-          // Executa controle das ações do estágio alvo
+          // Ações gerais
+
+          /// Executa controle das ações gerais do estágio alvo
           for( let action of [ m.ActionSwap ] )
             action.controlAvailability( { eventTarget: card } );
 
-          // Adiciona evento para o controle da disponibilidade de ação "Trocar"
+          /// Adiciona evento para o controle da disponibilidade de ação 'Trocar'
           m.events.deckChangeEnd.any.add( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
         }
       }
@@ -408,16 +410,27 @@ defineProperties: {
           // Filtra ativos
           if( !( card instanceof m.Being ) ) continue;
 
-          // Executa controle das ações do estágio alvo
+          // Ações gerais
+
+          /// Executa controle das ações gerais do estágio alvo
           for( let action of [ m.ActionDeploy, m.ActionSummon ] )
             action.controlAvailability( { eventTarget: card } );
 
-          // Adiciona evento para o controle da disponibilidade de ação "Mobilizar"
+          /// Adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
           m.events.cardActivityEnd.any.add( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
 
-          // Adiciona eventos para o controle da disponibilidade de ação "Convocar"
+          /// Adiciona eventos para o controle da disponibilidade de ação 'Convocar'
           for( let eventName of [ 'cardActivityEnd', 'cardUseEnd' ] )
             m.events[ eventName ].any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+
+          // Para caso carta alvo seja um halfing
+          if( card instanceof m.Halfing ) {
+            // Executa controle de 'Posicionar'
+            m.ActionRelocate.controlAvailability( { eventTarget: card } );
+
+            // Adiciona evento para o controle da disponibilidade de ação 'Posicionar'
+            m.events.cardActivityEnd.any.add( card, m.ActionRelocate.controlAvailability, { context: m.ActionRelocate } );
+          }
         }
       }
 
@@ -431,12 +444,14 @@ defineProperties: {
           // Filtra ativos
           if( !( card instanceof m.Being ) ) continue;
 
-          // Executa controle das ações do estágio alvo
-          for( let action of [ m.ActionEquip ] )
-            action.controlAvailability( { eventTarget: card } );
+          // Para caso carta alvo seja um humanoide
+          if( card instanceof m.Humanoid ) {
+            // Executa controle de 'Equipar'
+            m.ActionEquip.controlAvailability( { eventTarget: card } );
 
-          // Adiciona evento para o controle da disponibilidade de ação "Equipar"
-          m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
+            // Adiciona evento para o controle da disponibilidade de ação 'Equipar'
+            m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
+          }
         }
       }
 
@@ -503,7 +518,7 @@ defineProperties: {
           // Remove ações da carta alvo
           while( card.actions.length ) card.actions.shift();
 
-          // Remove evento para o controle da disponibilidade de ação "Trocar"
+          // Remove evento para o controle da disponibilidade de ação 'Trocar'
           m.events.deckChangeEnd.any.remove( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
         }
       }
@@ -521,12 +536,13 @@ defineProperties: {
           // Remove ações da carta alvo
           while( card.actions.length ) card.actions.shift();
 
-          // Remove evento para o controle da disponibilidade de ação "Mobilizar"
-          m.events.cardActivityEnd.any.remove( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+          // Quando existentes, remove eventos de atividade para o controle de ações
+          for( let action of [ m.ActionDeploy, m.ActionSummon, m.ActionRelocate ] )
+            m.events.cardActivityEnd.any.remove( card, action.controlAvailability, { context: action } );
 
-          // Remove eventos para o controle da disponibilidade de ação "Convocar"
-          for( let eventName of [ 'cardActivityEnd', 'cardUseEnd' ] )
-            m.events[ eventName ].any.remove( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+          // Quando existentes, remove eventos de uso para o controle de ações
+          for( let action of [ m.ActionSummon ] )
+            m.events.cardUseEnd.any.remove( card, action.controlAvailability, { context: action } );
         }
       }
 
@@ -543,8 +559,9 @@ defineProperties: {
           // Remove ações da carta alvo
           while( card.actions.length ) card.actions.shift();
 
-          // Remove evento para o controle da disponibilidade de ação "Equipar"
-          m.events.cardActivityEnd.any.remove( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
+          // Quando existentes, remove eventos de atividade para o controle de ações
+          for( let action of [ m.ActionEquip ] )
+            m.events.cardActivityEnd.any.remove( card, action.controlAvailability, { context: action } );
         }
       }
 

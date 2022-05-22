@@ -13,7 +13,7 @@ export const ActionEquip = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Being );
+    m.oAssert( trigger instanceof m.Humanoid );
     m.oAssert( trigger.activity == 'active' );
   }
 
@@ -72,23 +72,23 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? false : m.noticeBar.show( 'O alvo precisa ser uma carta.', 'warning', 'lowered' );
+        return target.card ? false : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo precisa ser uma carta tua.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Equipment ) )
-        return m.noticeBar.show( 'O alvo precisa ser um equipamento.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser um equipamento.', 'warning', 'lowered' );
 
       // Validação do tipo de vinculamento
       if( target.isEmbedded )
-        return m.noticeBar.show( 'O alvo precisa ser um equipamento externo.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'warning', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'suspended' )
-        return m.noticeBar.show( 'O alvo precisa estar suspenso.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve estar suspenso.', 'warning', 'lowered' );
 
       // Tenta equipar alvo a acionante, e, havendo sucesso, prossegue com execução da ação
       if( target.activate( this.trigger ) ) return this.currentExecution.next( target );
@@ -112,7 +112,7 @@ defineProperties: {
 
     // Validação
     if( m.app.isInDevelopment ) {
-      m.oAssert( card instanceof m.Being );
+      m.oAssert( card instanceof m.Humanoid );
       m.oAssert( !card.isToken );
       m.oAssert( !eventCategory || eventCategory == 'card-activity' );
     }

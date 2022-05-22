@@ -78,19 +78,19 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? false : m.noticeBar.show( 'O alvo precisa ser uma carta.', 'warning', 'lowered' );
+        return target.card ? false : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo precisa ser uma carta de baralho tua.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma carta de baralho tua.', 'warning', 'lowered' );
 
       // Validação do baralho
       if( triggerDeck.sideDeck != targetDeck )
-        return m.noticeBar.show( 'O alvo precisa ser uma carta de teu baralho coadjuvante.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma carta de teu baralho coadjuvante.', 'warning', 'lowered' );
 
       // Validação de comandante
       if( target.content.stats?.command )
-        return m.noticeBar.show( 'O alvo não pode ser um comandante.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo não deve ser um comandante.', 'warning', 'lowered' );
 
       // Alheia acionante
       this.trigger.unlink();

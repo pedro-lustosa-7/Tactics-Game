@@ -9,13 +9,20 @@ export const ActionDeploy = function ( config = {} ) {
   ActionDeploy.init( this );
 
   // Identificadores
-  var { trigger } = config;
+  var { trigger } = config,
+      matchFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( trigger instanceof m.Being );
+    m.oAssert( !( matchFlow?.period instanceof m.CombatPeriod ) || trigger instanceof m.Goblin );
     m.oAssert( trigger.activity == 'suspended' );
   }
+
+  // Configurações pré-superconstrutor
+
+  /// Em períodos do combate, ajusta subtipo de cometimento para livre
+  if( matchFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'free';
 
   // Superconstrutor
   m.GameAction.call( this, config );
@@ -37,7 +44,7 @@ defineProperties: {
     action.name = 'action-deploy';
 
     /// Palcos do fluxo
-    action.targetStages = [ m.DeploymentStep, m.RedeploymentPeriod ];
+    action.targetStages = [ m.DeploymentStep, m.CombatPeriod, m.RedeploymentPeriod ];
 
     /// Identifica nome da superação
     action.superActionName = 'activate';
@@ -75,11 +82,11 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.Card || target.card instanceof m.Card )
-        return m.noticeBar.show( 'O alvo precisa ser uma casa do campo desocupada.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma casa do campo desocupada.', 'warning', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != target.owner )
-        return m.noticeBar.show( 'O alvo precisa ser uma casa de tua grade.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma casa de tua grade.', 'warning', 'lowered' );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
@@ -105,6 +112,7 @@ defineProperties: {
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Being );
       m.oAssert( !card.isToken );
+      m.oAssert( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) || card instanceof m.Goblin );
       m.oAssert( !eventCategory || eventCategory == 'card-activity' );
     }
 

@@ -72,11 +72,54 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Descrição
+    /// Descrição – Efeito implementado via métodos em 'Action.Summon'
     effects.description =
       'Dono deve ter ao menos 1 nível em Powth.\n\n' +
       'Em remobilizações, a teus canalizadores powthes com ao menos 2 níveis em Voth é habilitada a opção "salamandra dourada" na ação "convocar". Aos com também polaridade negativa em Voth, é em adição habilitada a opção "salamandra anilada". ' +
       'As opções dessa magia são desabilitadas a um enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.';
+
+    /// Valida convocante
+    effects.validateSummoner = function ( summoner, salamanderName ) {
+      // Identificadores
+      var summonerPaths = summoner?.content?.stats?.combativeness?.channeling?.paths;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( magic.isInUse );
+        m.oAssert( summoner instanceof m.Being );
+        m.oAssert( summonerPaths );
+        m.oAssert( summoner.deck == magic.deck );
+        m.oAssert( summoner.activity == 'active' );
+        m.oAssert( [ 'golden', 'indigo' ].includes( salamanderName ) );
+      }
+
+      // Invalida convocante caso não tenha algum nível em Powth
+      if( !summonerPaths.powth.skill )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'Convocante deve ser um powthe.', 'warning', 'lowered' ) :
+          false;
+
+      // Invalida convocante caso tenha um nível em Voth menor que 2
+      if( summonerPaths.voth.skill < 2 )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'O nível em Voth de convocante deve ser [igual a/maior que] 2.', 'warning', 'lowered' ) :
+          false;
+
+      // Invalida convocante caso não tenha polaridade negativa em Voth e salamandra alvo seja a anilada
+      if( salamanderName == 'indigo' && summonerPaths.voth.polarity != 'negative' )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'Convocante deve ter polaridade negativa em Voth.', 'warning', 'lowered' ) :
+          false;
+
+      // Invalida convocante caso já tenha 1 salamandra ativa por 2 níveis seus em Voth
+      if( summonerPaths.voth.skill - 2 < ( summoner.summons.salamander?.length ?? 0 ) * 2 )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'Convocante não deve exceder o limite de suas salamandras atualmente ativas.', 'warning', 'lowered' ) :
+          false;
+
+      // Indica que convocante é válido
+      return true;
+    }
   }
 
   // Ordem inicial das variações desta carta na grade
