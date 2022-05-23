@@ -14,6 +14,7 @@ export const ActionSummon = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( trigger instanceof m.Being );
+    m.oAssert( !trigger.isToken );
     m.oAssert( trigger.activity == 'active' );
   }
 

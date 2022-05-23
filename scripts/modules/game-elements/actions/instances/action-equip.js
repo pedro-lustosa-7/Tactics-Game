@@ -14,6 +14,7 @@ export const ActionEquip = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( trigger instanceof m.Humanoid );
+    m.oAssert( !trigger.isToken );
     m.oAssert( trigger.activity == 'active' );
   }
 

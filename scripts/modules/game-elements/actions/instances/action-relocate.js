@@ -80,8 +80,8 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var triggerDeck = this.trigger.deck,
-          triggerOwner = triggerDeck?.owner;
+      var triggerDeck = this.trigger.deck ?? this.trigger.summoner.deck,
+          triggerOwner = triggerDeck.owner;
 
       // Encerra função caso alvo seja uma casa com uma carta
       if( target.card instanceof m.Card ) return false;

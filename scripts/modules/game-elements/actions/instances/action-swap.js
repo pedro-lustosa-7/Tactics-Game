@@ -15,6 +15,7 @@ export const ActionSwap = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( trigger instanceof m.Card );
     m.oAssert( trigger.deck instanceof m.MainDeck );
+    m.oAssert( !trigger.content.stats.command );
   }
 
   // Superconstrutor

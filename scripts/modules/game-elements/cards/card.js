@@ -166,8 +166,8 @@ defineProperties: {
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart.unlinked.emit( this );
 
-      // Se carta estiver em seu rol, retira-a de lá
-      if( card.slot ) card.deck.owner.pool.remove( card, true );
+      // Se carta estiver em um ambiente, retira-a de lá
+      this.slot?.environment.remove( this, true );
 
       // Alheia carta
       this.activity = 'unlinked';

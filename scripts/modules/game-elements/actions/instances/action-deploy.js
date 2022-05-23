@@ -15,6 +15,7 @@ export const ActionDeploy = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( trigger instanceof m.Being );
+    m.oAssert( !trigger.isToken );
     m.oAssert( !( matchFlow?.period instanceof m.CombatPeriod ) || trigger instanceof m.Goblin );
     m.oAssert( trigger.activity == 'suspended' );
   }
