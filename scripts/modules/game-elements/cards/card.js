@@ -54,13 +54,13 @@ export const Card = function ( config = {} ) {
 
   // Eventos
 
-  /// Exibe conteúdo da carta na moldura ativa
+  /// Para exibir conteúdo da carta na moldura ativa
   this.addListener( 'click', m.GameFrame.showCard );
 
-  /// Mostra menu de ações da carta, quando aplicável
+  /// Para mostrar menu de ações da carta, quando aplicável
   this.addListener( 'rightclick', m.ActionsMenu.build );
 
-  /// Seleciona alvo de uma ação, quando aplicável
+  /// Para selecionar alvo de uma ação, quando aplicável
   this.addListener( 'dblclick', m.GameAction.selectTarget );
 
   // Executa efeitos a serem ativados com a criação da carta, quando existentes
@@ -154,26 +154,50 @@ defineProperties: {
 
     /// Alheia carta
     card.unlink = function () {
-      // Não executa função caso carta já esteja alheia
-      if( this.activity == 'unlinked' ) return false;
-
       // Identificadores
-      var formerActivity = this.activity;
+      var [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ];
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.isToken || formerActivity != 'active' );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.isToken || formerActivity != 'active' );
+        m.oAssert( !this.attachments.external.some( attachment => attachment instanceof m.Equipment ) );
+      }
+
+      // Encerra função caso carta já esteja alheia
+      if( formerActivity == 'unlinked' ) return this;
 
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart.unlinked.emit( this );
 
+      // Sinaliza início da mudança de uso, se aplicável
+      if( formerUsage ) m.events.cardUseStart.useOut.emit( this, { useTarget: this } );
+
       // Se carta estiver em um ambiente, retira-a de lá
-      this.slot?.environment.remove( this, true );
+      if( this.slot ) this.slot.environment instanceof m.Field ? this.slot.environment.remove( this ) : deck.owner.pool.remove( this, true );
 
       // Alheia carta
       this.activity = 'unlinked';
 
-      // Alheia vinculados embutidos de carta
-      for( let attachment of this.attachments.embedded ) attachment.unlink();
+      // Identifica que carta não está mais sendo usada
+      this.isInUse = false;
+
+      // Itera por tipos de vinculação do ente
+      for( let attachmentType in this.attachments ) {
+        // Cria arranjo de cartas atualmente vinculadas a ente
+        let attachments = this.attachments[ attachmentType ].slice();
+
+        // Itera por vinculados
+        for( let attachment of attachments ) {
+          // Alheia equipamentos
+          if( attachment instanceof m.Equipment ) attachment.unlink()
+
+          // Desusa magias
+          else if( attachment instanceof m.Magic ) attachment.disuse();
+        }
+      }
+
+      // Sinaliza fim da mudança de uso, se aplicável
+      if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
 
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd.unlinked.emit( this, { formerActivity: formerActivity } );

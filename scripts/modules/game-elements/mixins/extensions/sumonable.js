@@ -38,11 +38,8 @@ export const sumonable = function () {
       // Adiciona criatura ao arranjo de convocações para sua raça
       summons[ creatureRace ].push( creature );
 
-      // Se criatura for um pertence, adiciona evento para a inativar quando seu convocante for inativado
-      if( creature.isOwned )
-        m.events.cardActivityEnd.inactive.add( this, function () {
-          if( creature.activity != 'unlinked' ) creature.inactivate( 'withdrawn' );
-        }, { once: true } );
+      // Se criatura for um pertence, adiciona evento para a remover quando seu convocante for inativado
+      if( creature.isOwned ) m.events.cardActivityEnd.inactive.add( this, () => creature.unlink(), { once: true } );
 
       // Adiciona evento para desconvocar criatura ao ser alheada
       m.events.cardActivityEnd.unlinked.add( creature, this.unsummon, { context: this, once: true } );

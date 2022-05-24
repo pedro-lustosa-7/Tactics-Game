@@ -68,7 +68,7 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var [ triggerDeck, targetDeck ] = [ this.trigger.deck, target.deck ],
+      var [ triggerDeck, targetDeck ] = [ this.trigger.deck, target.deck ?? target.summoner?.deck ],
           [ triggerOwner, targetOwner ] = [ triggerDeck?.owner, targetDeck?.owner ];
 
       // Validação do componente

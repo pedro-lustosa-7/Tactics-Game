@@ -55,6 +55,13 @@ export const Magic = function ( config = {} ) {
 
   // Superconstrutor
   m.Card.call( this, config );
+
+  // Eventos
+
+  /// Para inativar magias que entrem em desuso e cujo dono tenha sido removido
+  m.events.cardUseEnd.useOut.add( this, function () {
+    if( [ 'withdrawn', 'ended' ].includes( this.channeler.activity ) ) this.inactivate( this.channeler.activity );
+  }, { context: this } );
 }
 
 /// Propriedades do construtor
@@ -91,7 +98,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( deck instanceof m.MainDeck );
-        m.oAssert( [ 'suspended', 'withdrawn' ].includes( this.activity ) );
+        m.oAssert( this.activity == 'suspended' );
         m.oAssert( !this.channeler );
         m.oAssert( !channelerMagics.includes( this ) );
       }
@@ -130,7 +137,7 @@ defineProperties: {
       }
 
       // Encerra função caso magia já esteja com atividade alvo
-      if( formerActivity == newActivity ) return false;
+      if( formerActivity == newActivity ) return this;
 
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
@@ -153,8 +160,9 @@ defineProperties: {
       // Altera atividade
       this.activity = newActivity;
 
-      // Inativa vinculados da magia
-      for( let attachment of this.attachments.external ) attachment.inactivate( newActivity );
+      // Desusa magias vinculadas à magia, se nova atividade da vinculante não for a suspensa ou se a magia alvo não for permanente
+      for( let attachment of this.attachments.external )
+        if( newActivity != 'suspended' || attachment.content.typeset.duration != 'permanent' ) attachment.disuse();
 
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );

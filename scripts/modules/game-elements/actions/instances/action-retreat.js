@@ -1,0 +1,98 @@
+// Módulos
+import * as m from '../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const ActionRetreat = function ( config = {} ) {
+  // Iniciação de propriedades
+  ActionRetreat.init( this );
+
+  // Identificadores
+  var { trigger } = config;
+
+  // Validação
+  if( m.app.isInDevelopment ) {
+    m.oAssert( trigger instanceof m.Being );
+    m.oAssert( !trigger.isToken );
+    m.oAssert( trigger.activity == 'active' );
+  }
+
+  // Superconstrutor
+  m.GameAction.call( this, config );
+}
+
+/// Propriedades do construtor
+defineProperties: {
+  // Iniciação de propriedades
+  ActionRetreat.init = function ( action ) {
+    // Chama 'init' ascendente
+    m.GameAction.init( action );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( action instanceof ActionRetreat );
+
+    // Atribuição de propriedades de propriedades iniciais
+
+    /// Nome
+    action.name = 'action-retreat';
+
+    /// Palcos do fluxo
+    action.targetStages = [ m.RedeploymentPeriod ];
+
+    /// Identifica nome da superação
+    action.superActionName = 'suspend';
+
+    /// Executa operação da ação
+    action.execute = function * () {
+      // Identificadores
+      var { trigger } = this;
+
+      // Suspende acionante
+      trigger.inactivate( 'suspended' );
+
+      // Comete ação
+      return this.commit();
+    }
+
+    // Atribuição de propriedades de 'commitment'
+    let commitment = action.commitment;
+
+    /// Tipo de cometimento
+    commitment.type = 'proactive';
+
+    /// Subtipo de cometimento
+    commitment.subtype = 'full';
+  }
+
+  // Controla disponibilidade de ação para a carta alvo
+  ActionRetreat.controlAvailability = function ( eventData = {} ) {
+    // Identificadores
+    var { eventTarget: card, eventCategory } = eventData,
+        actionIndex = card.actions.findIndex( action => action.name == 'action-retreat' );
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( card instanceof m.Being );
+      m.oAssert( !card.isToken );
+      m.oAssert( !eventCategory || eventCategory == 'card-activity' );
+    }
+
+    // Para caso carta esteja ativa
+    if( card.activity == 'active' ) {
+      // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
+      if( actionIndex == -1 ) card.actions.push( new ActionRetreat( { trigger: card } ) );
+    }
+    // Do contrário
+    else {
+      // Remove ação, caso ela exista no arranjo de ações da carta
+      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
+    }
+  }
+}
+
+/// Propriedades do protótipo
+ActionRetreat.prototype = Object.create( m.GameAction.prototype, {
+  // Construtor
+  constructor: { value: ActionRetreat }
+} );

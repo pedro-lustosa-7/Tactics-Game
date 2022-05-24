@@ -550,10 +550,12 @@ export { FlowMove } from './modules/game-elements/flow-units/flow-moves/flow-mov
 export { GameAction } from './modules/game-elements/actions/game-action.js';
 export { ActionSwap } from './modules/game-elements/actions/instances/action-swap.js';
 export { ActionDeploy } from './modules/game-elements/actions/instances/action-deploy.js';
+export { ActionRetreat } from './modules/game-elements/actions/instances/action-retreat.js';
 export { ActionSummon } from './modules/game-elements/actions/instances/action-summon.js';
 export { ActionUnsummon } from './modules/game-elements/actions/instances/action-unsummon.js';
-export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
 export { ActionEquip } from './modules/game-elements/actions/instances/action-equip.js';
+export { ActionUnequip } from './modules/game-elements/actions/instances/action-unequip.js';
+export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
 
 //// Misturas
 

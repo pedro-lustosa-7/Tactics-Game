@@ -68,14 +68,8 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var [ triggerDeck, targetDeck ] = [ this.trigger.deck, target.deck ],
+      var [ triggerDeck, targetDeck ] = [ this.trigger.deck, target.deck ?? target.summoner?.deck ],
           [ triggerOwner, targetOwner ] = [ triggerDeck?.owner, targetDeck?.owner ];
-
-      // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( triggerDeck instanceof m.MainDeck );
-        m.oAssert( triggerOwner instanceof m.Player );
-      }
 
       // Validação do componente
       if( target instanceof m.CardSlot )
@@ -83,7 +77,7 @@ defineProperties: {
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo deve ser uma carta de baralho tua.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
 
       // Validação do baralho
       if( triggerDeck.sideDeck != targetDeck )

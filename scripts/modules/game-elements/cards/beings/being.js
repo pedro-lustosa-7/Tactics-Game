@@ -127,7 +127,8 @@ defineProperties: {
     being.inactivate = function ( newActivity ) {
       // Identificadores
       var match = m.GameMatch.current,
-          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ];
+          [ formerActivity, formerUsage, deck ] = [ this.activity, this.isInUse, this.deck ?? this.summoner.deck ],
+          channeling = this.content.stats?.combativeness?.channeling;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -135,11 +136,11 @@ defineProperties: {
         m.oAssert( [ 'suspended', 'withdrawn', 'ended' ].includes( newActivity ) );
       }
 
-      // Caso ente não seja um de baralho e nova atividade seja suspensa, ajusta-a para afastada
-      if( !this.deck && newActivity == 'suspended' ) newActivity = 'withdrawn';
+      // Caso ente não seja um de baralho, alheia-o
+      if( !this.deck ) return this.unlink();
 
       // Encerra função caso ente já esteja com atividade alvo
-      if( formerActivity == newActivity ) return false;
+      if( formerActivity == newActivity ) return this;
 
       // Sinaliza início da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseStart.useOut.emit( this, { useTarget: this } );
@@ -147,21 +148,13 @@ defineProperties: {
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
 
-      // Para caso ente seja do baralho
-      if( this.deck ) {
-        // Quando fora da banca, coloca ente na banca, ou encerra função caso isso não tenha sido possível
-        if( !( this.slot?.environment instanceof m.Table ) && !deck.owner.pool.put( this ) ) return false;
-      }
-      // Do contrário
-      else {
-        // Quando no campo, retira ente do campo, ou encerra função caso isso não tenha sido possível
-        if( this.slot?.environment instanceof m.Field && !m.GameMatch.current.environments.field.remove( this ) ) return false;
-      }
+      // Quando fora da banca, coloca ente na banca, ou encerra função caso isso não tenha sido possível
+      if( !( this.slot?.environment instanceof m.Table ) && !deck.owner.pool.put( this ) ) return false;
 
       // Altera atividade
       this.activity = newActivity;
 
-      // Identifica que ente não está mais sendo usado
+      // Identifica que ente não está sendo usado
       this.isInUse = false;
 
       // Itera por tipos de vinculação do ente
@@ -172,18 +165,22 @@ defineProperties: {
         // Itera por vinculados
         for( let attachment of attachments ) {
           // Inativação de equipamentos
-          if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity );
+          if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity )
+
+          // Desuso de magias, se nova atividade não for a suspensa ou se não permanentes
+          else if( attachment instanceof m.Magic && ( newActivity != 'suspended' || attachment.content.typeset.duration != 'permanent' ) ) attachment.disuse();
         }
       }
+
+      // Para caso nova atividade seja afastada ou findada e ente a ser inativado seja um canalizador, também inativa suas magias em desuso
+      if( [ 'withdrawn', 'ended' ].includes( newActivity ) && channeling )
+        Object.values( channeling.paths ).flatMap( path => path.magics ).filter( magic => !magic.isInUse ).forEach( magic => magic.inactivate( newActivity ) );
 
       // Sinaliza fim da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
 
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
-
-      // Caso ente não seja de baralho, alheia-o
-      if( !this.deck ) this.unlink();
 
       // Retorna ente
       return this;

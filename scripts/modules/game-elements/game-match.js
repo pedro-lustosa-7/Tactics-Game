@@ -495,11 +495,14 @@ defineProperties: {
           // Ações gerais
 
           /// Executa controle das ações gerais do estágio alvo
-          for( let action of [ m.ActionDeploy, m.ActionSummon ] )
+          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon ] )
             action.controlAvailability( { eventTarget: card } );
 
           /// Adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
           m.events.cardActivityEnd.any.add( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+
+          /// Adiciona evento para o controle da disponibilidade de ação 'Recuar'
+          m.events.cardActivityEnd.any.add( card, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
 
           /// Adiciona eventos para o controle da disponibilidade de ação 'Convocar'
           for( let eventName of [ 'cardActivityEnd', 'cardUseEnd' ] )
@@ -507,11 +510,15 @@ defineProperties: {
 
           // Para caso carta alvo seja um humanoide
           if( card instanceof m.Humanoid ) {
-            // Executa controle de 'Equipar'
-            m.ActionEquip.controlAvailability( { eventTarget: card } );
+            // Executa controle das ações gerais de humanoides do estágio alvo
+            for( let action of [ m.ActionEquip, m.ActionUnequip ] )
+              action.controlAvailability( { eventTarget: card } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Equipar'
             m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
+
+            // Adiciona evento para o controle da disponibilidade de ação 'Desequipar'
+            m.events.cardActivityEnd.any.add( card, m.ActionUnequip.controlAvailability, { context: m.ActionUnequip } );
           }
         }
       }
@@ -634,7 +641,7 @@ defineProperties: {
           while( card.actions.length ) card.actions.shift();
 
           // Quando existentes, remove eventos de atividade para o controle de ações
-          for( let action of [ m.ActionDeploy, m.ActionSummon, m.ActionRelocate, m.ActionEquip ] )
+          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon, m.ActionEquip, m.ActionUnequip, m.ActionRelocate ] )
             m.events.cardActivityEnd.any.remove( card, action.controlAvailability, { context: action } );
 
           // Quando existentes, remove eventos de uso para o controle de ações

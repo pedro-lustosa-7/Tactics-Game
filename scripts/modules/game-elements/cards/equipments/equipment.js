@@ -83,8 +83,8 @@ defineProperties: {
         if( this.isEmbedded ) m.oAssert( this.attacher.activity == 'active' );
       }
 
-      // Sinaliza início da mudança de atividade
-      m.events.cardActivityStart.active.emit( this );
+      // Sinaliza início da mudança de atividade, se aplicável
+      if( formerActivity != 'active' ) m.events.cardActivityStart.active.emit( this );
 
       // Equipa vinculados externos, ou encerra função caso isso não tenha sido possível
       if( !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
@@ -98,8 +98,8 @@ defineProperties: {
         for( let attachment of this.attachments.embedded ) attachment.activate( this );
       }
 
-      // Sinaliza fim da mudança de atividade
-      m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
+      // Sinaliza fim da mudança de atividade, se aplicável
+      if( formerActivity != 'active' ) m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
 
       // Usa equipamento, se estático
       if( this.content.typeset.usage == 'static' ) this.use()
@@ -139,7 +139,7 @@ defineProperties: {
       }
 
       // Encerra função caso equipamento já esteja com atividade alvo
-      if( this.activity == newActivity ) return false;
+      if( this.activity == newActivity ) return this;
 
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
@@ -164,7 +164,10 @@ defineProperties: {
         // Itera por vinculados
         for( let attachment of attachments ) {
           // Inativação de equipamentos
-          if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity );
+          if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity )
+
+          // Desuso de magias, se nova atividade não for a suspensa ou se não permanentes
+          else if( attachment instanceof m.Magic && ( newActivity != 'suspended' || attachment.content.typeset.duration != 'permanent' ) ) attachment.disuse();
         }
       }
 

@@ -96,8 +96,8 @@ defineProperties: {
           return target.card ? false : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
 
         // Validação do jogador
-        if( triggerOwner != target.deck?.owner )
-          return m.noticeBar.show( 'O alvo deve ser uma carta de baralho tua.', 'warning', 'lowered' );
+        if( triggerOwner != ( target.deck?.owner ?? target.summoner?.deck.owner ) )
+          return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
 
         // Validação da raça
         if( !( target instanceof m.Humanoid ) )
