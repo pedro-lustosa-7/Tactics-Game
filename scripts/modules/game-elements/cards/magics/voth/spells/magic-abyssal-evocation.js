@@ -78,7 +78,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Descrição – Efeito implementado via métodos em 'Action.Summon'
+    /// Descrição – Efeito implementado via 'Action.Summon'
     effects.description =
       'Dono deve ter polaridade negativa em Voth.\n\n' +
       'Em remobilizações, a teus canalizadores com ao menos 2 níveis negativos em Voth é habilitada a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.';

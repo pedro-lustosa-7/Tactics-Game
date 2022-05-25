@@ -511,7 +511,7 @@ defineProperties: {
           // Para caso carta alvo seja um humanoide
           if( card instanceof m.Humanoid ) {
             // Executa controle das ações gerais de humanoides do estágio alvo
-            for( let action of [ m.ActionEquip, m.ActionUnequip ] )
+            for( let action of [ m.ActionEquip, m.ActionUnequip, m.ActionTransfer ] )
               action.controlAvailability( { eventTarget: card } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Equipar'
@@ -519,6 +519,9 @@ defineProperties: {
 
             // Adiciona evento para o controle da disponibilidade de ação 'Desequipar'
             m.events.cardActivityEnd.any.add( card, m.ActionUnequip.controlAvailability, { context: m.ActionUnequip } );
+
+            // Adiciona evento para o controle da disponibilidade de ação 'Transferir'
+            m.events.cardActivityEnd.any.add( card, m.ActionTransfer.controlAvailability, { context: m.ActionTransfer } );
           }
         }
       }
@@ -641,7 +644,7 @@ defineProperties: {
           while( card.actions.length ) card.actions.shift();
 
           // Quando existentes, remove eventos de atividade para o controle de ações
-          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon, m.ActionEquip, m.ActionUnequip, m.ActionRelocate ] )
+          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon, m.ActionEquip, m.ActionUnequip, m.ActionRelocate, m.ActionTransfer ] )
             m.events.cardActivityEnd.any.remove( card, action.controlAvailability, { context: action } );
 
           // Quando existentes, remove eventos de uso para o controle de ações

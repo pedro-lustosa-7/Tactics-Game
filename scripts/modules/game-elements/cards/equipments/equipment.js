@@ -94,8 +94,8 @@ defineProperties: {
         // Altera atividade
         this.activity = 'active';
 
-        // Ativa vinculados embutidos do equipamento
-        for( let attachment of this.attachments.embedded ) attachment.activate( this );
+        // Atualiza estado de vinculados do equipamento
+        this.updateAttachments();
       }
 
       // Sinaliza fim da mudança de atividade, se aplicável
@@ -146,8 +146,8 @@ defineProperties: {
 
       // Para caso equipamento seja do baralho
       if( this.deck ) {
-        // Quando fora da banca, coloca equipamento na banca, ou encerra função caso isso não tenha sido possível
-        if( !( this.slot?.environment instanceof m.Table ) && !deck.owner.pool.put( this ) ) return false;
+        // Quando fora da banca, coloca equipamento na banca
+        if( !( this.slot?.environment instanceof m.Table ) ) deck.owner.pool.put( this );
       }
 
       // Para equipamentos ativos: desequipa equipamento, ou, se ele for um vinculado embutido, apenas o desusa
@@ -156,20 +156,8 @@ defineProperties: {
       // Altera atividade
       this.activity = newActivity;
 
-      // Itera por tipos de vinculação do equipamento
-      for( let attachmentType in this.attachments ) {
-        // Cria arranjo de cartas atualmente vinculadas a equipamento
-        let attachments = this.attachments[ attachmentType ].slice();
-
-        // Itera por vinculados
-        for( let attachment of attachments ) {
-          // Inativação de equipamentos
-          if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity )
-
-          // Desuso de magias, se nova atividade não for a suspensa ou se não permanentes
-          else if( attachment instanceof m.Magic && ( newActivity != 'suspended' || attachment.content.typeset.duration != 'permanent' ) ) attachment.disuse();
-        }
-      }
+      // Atualiza estado de vinculados do equipamento
+      this.updateAttachments();
 
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );

@@ -52,19 +52,19 @@ export const equipable = function () {
       // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
       if( this.attachments[ attachmentType ].includes( equipment ) )
         return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo não deve ser um pertence de acionante.', 'warning', 'lowered' ) :
+          m.noticeBar.show( 'O equipamento não deve pertencer ao humanoide.', 'warning', 'lowered' ) :
           false;
 
       // Apenas equipa vinculante se seu tamanho corresponder ao do equipamento
       if( equipmentSize && this.content.typeset.size != equipmentSize )
         return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ter o mesmo tamanho de acionante, ou não ter tamanho.', 'warning', 'lowered' ) :
+          m.noticeBar.show( 'O equipamento deve ter o mesmo tamanho do humanoide, ou não ter tamanho.', 'warning', 'lowered' ) :
           false;
 
       // Apenas equipa vinculante se sua contagem de peso permitir
       if( this.weightScore && this.weightScore.current + weightModifier > this.weightScore.max )
         return m.app.isVerbose ?
-          m.noticeBar.show( 'A pontuação de peso do alvo não deve fazer com que a contagem de peso de acionante ultrapasse 5.', 'warning', 'lowered' ) :
+          m.noticeBar.show( 'A pontuação de peso do equipamento não deve fazer com que a contagem de peso do humanoide ultrapasse 5.', 'warning', 'lowered' ) :
           false;
 
       // Validação segundo equipagem
@@ -81,7 +81,7 @@ export const equipable = function () {
         // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
         if( currentEquipments.length >= this.maxAttachments[ equipage ] )
           return m.app.isVerbose ?
-            m.noticeBar.show( 'O acionante já alcançou o limite de vinculados para a equipagem desse alvo.', 'warning', 'lowered' ) :
+            m.noticeBar.show( 'O humanoide já alcançou o limite de vinculados para a equipagem do equipamento.', 'warning', 'lowered' ) :
             false;
 
         // Filtra equipamentos outros que trajes
@@ -95,7 +95,7 @@ export const equipable = function () {
           // Impede que novo traje seja equipado caso seu peso seja igual ao de já equipado
           if( currentGarment.content.typeset.weight == equipmentWeight )
             return m.app.isVerbose ?
-              m.noticeBar.show( 'Sendo um traje, o alvo deve ter um peso distinto do traje já vinculado a acionante.', 'warning', 'lowered' ) :
+              m.noticeBar.show( 'Sendo um traje, o equipamento deve ter um peso distinto do traje já vinculado ao humanoide.', 'warning', 'lowered' ) :
               false;
         }
       }

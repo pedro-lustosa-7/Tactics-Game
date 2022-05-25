@@ -181,20 +181,8 @@ defineProperties: {
       // Identifica que carta não está mais sendo usada
       this.isInUse = false;
 
-      // Itera por tipos de vinculação do ente
-      for( let attachmentType in this.attachments ) {
-        // Cria arranjo de cartas atualmente vinculadas a ente
-        let attachments = this.attachments[ attachmentType ].slice();
-
-        // Itera por vinculados
-        for( let attachment of attachments ) {
-          // Alheia equipamentos
-          if( attachment instanceof m.Equipment ) attachment.unlink()
-
-          // Desusa magias
-          else if( attachment instanceof m.Magic ) attachment.disuse();
-        }
-      }
+      // Atualiza estado de vinculados da carta
+      this.updateAttachments();
 
       // Sinaliza fim da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );

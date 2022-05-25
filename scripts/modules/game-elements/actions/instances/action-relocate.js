@@ -50,7 +50,7 @@ defineProperties: {
     action.targetStages = [ m.DeploymentStep, m.CombatPeriod, m.RedeploymentPeriod ];
 
     /// Identifica nome da superação
-    action.superActionName = 'move';
+    action.superActionName = 'action-move';
 
     /// Executa operação da ação
     action.execute = function * () {
@@ -68,7 +68,7 @@ defineProperties: {
       } );
 
       // Interrompe execução da função para seleção de seu alvo
-      let target = yield;
+      let target = this.target = yield;
 
       // Posiciona acionante em casa alvo
       trigger.activate( target.name );

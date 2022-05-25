@@ -56,7 +56,7 @@ defineProperties: {
       } );
 
       // Interrompe execução da função para seleção de seu alvo
-      let target = yield;
+      let target = this.target = yield;
 
       // Redispõe cartas em seus ambientes
       for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ this.trigger.deck.owner.parity ] );

@@ -423,7 +423,7 @@ defineProperties: {
       displayCard.body.front.addListener( 'mouseover', this.toggleCardFlavor, this );
 
       //// Adiciona eventos de atualização de dados da carta
-      for( let scopeName of [ 'cardContentEnd', 'cardAttachabilityEnd', 'cardUseEnd' ] )
+      for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd' ] )
         m.events[ scopeName ].any.add( displayCard.source, this.updateCard, { context: this } );
 
       /// Inserção de elementos
@@ -3045,7 +3045,7 @@ defineProperties: {
       // Para caso tipo de conteúdo seja uma carta
       if( this.type == 'card' ) {
         // Remove eventos de atualização de dados da carta
-        for( let scopeName of [ 'cardContentEnd', 'cardAttachabilityEnd', 'cardUseEnd' ] )
+        for( let scopeName of [ 'cardContentEnd', 'attachabilityChangeEnd', 'cardUseEnd' ] )
           m.events[ scopeName ].any.remove( this.container.source, this.updateCard, { context: this } );
       }
 

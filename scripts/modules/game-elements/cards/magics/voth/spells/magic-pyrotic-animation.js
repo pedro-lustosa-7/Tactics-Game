@@ -72,7 +72,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Descrição – Efeito implementado via métodos em 'Action.Summon'
+    /// Descrição – Efeito implementado via 'Action.Summon'
     effects.description =
       'Dono deve ter ao menos 1 nível em Powth.\n\n' +
       'Em remobilizações, a teus canalizadores powthes com ao menos 2 níveis em Voth é habilitada a opção "salamandra dourada" na ação "convocar". Aos com também polaridade negativa em Voth, é em adição habilitada a opção "salamandra anilada". ' +

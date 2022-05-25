@@ -41,7 +41,7 @@ defineProperties: {
     action.targetStages = [ m.AllocationStep, m.RedeploymentPeriod ];
 
     /// Identifica nome da superação
-    action.superActionName = 'activate';
+    action.superActionName = 'action-activate';
 
     /// Executa operação da ação
     action.execute = function * () {
@@ -59,7 +59,7 @@ defineProperties: {
       } );
 
       // Interrompe execução da função para seleção de seu alvo
-      let target = yield;
+      let target = this.target = yield;
 
       // Comete ação
       return this.commit();

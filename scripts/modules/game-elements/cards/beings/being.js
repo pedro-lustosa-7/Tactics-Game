@@ -110,8 +110,8 @@ defineProperties: {
       // Identifica que ente está sendo usado
       this.isInUse = true;
 
-      // Ativa vinculados embutidos do ente
-      for( let attachment of this.attachments.embedded ) attachment.activate( this );
+      // Atualiza estado de vinculados do ente
+      this.updateAttachments();
 
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
@@ -148,8 +148,8 @@ defineProperties: {
       // Sinaliza início da mudança de atividade
       m.events.cardActivityStart[ newActivity ].emit( this, { newActivity: newActivity } );
 
-      // Quando fora da banca, coloca ente na banca, ou encerra função caso isso não tenha sido possível
-      if( !( this.slot?.environment instanceof m.Table ) && !deck.owner.pool.put( this ) ) return false;
+      // Quando fora da banca, coloca ente na banca
+      if( !( this.slot?.environment instanceof m.Table ) ) deck.owner.pool.put( this );
 
       // Altera atividade
       this.activity = newActivity;
@@ -157,20 +157,8 @@ defineProperties: {
       // Identifica que ente não está sendo usado
       this.isInUse = false;
 
-      // Itera por tipos de vinculação do ente
-      for( let attachmentType in this.attachments ) {
-        // Cria arranjo de cartas atualmente vinculadas a ente
-        let attachments = this.attachments[ attachmentType ].slice();
-
-        // Itera por vinculados
-        for( let attachment of attachments ) {
-          // Inativação de equipamentos
-          if( attachment instanceof m.Equipment ) attachment.inactivate( newActivity )
-
-          // Desuso de magias, se nova atividade não for a suspensa ou se não permanentes
-          else if( attachment instanceof m.Magic && ( newActivity != 'suspended' || attachment.content.typeset.duration != 'permanent' ) ) attachment.disuse();
-        }
-      }
+      // Atualiza estado de vinculados do ente
+      this.updateAttachments();
 
       // Para caso nova atividade seja afastada ou findada e ente a ser inativado seja um canalizador, também inativa suas magias em desuso
       if( [ 'withdrawn', 'ended' ].includes( newActivity ) && channeling )

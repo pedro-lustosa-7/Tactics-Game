@@ -78,7 +78,7 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Descrição – Efeito implementado via métodos em 'Action.Summon'
+    /// Descrição – Efeito implementado via 'Action.Summon'
     effects.description =
       'Dono deve ter polaridade positiva em Voth.\n\n' +
       'Em remobilizações, a teus canalizadores com ao menos 3 níveis positivos em Voth e sem 1 anjo ativo é habilitada a opção "anjo" na ação "convocar".\n\n' +

@@ -160,9 +160,8 @@ defineProperties: {
       // Altera atividade
       this.activity = newActivity;
 
-      // Desusa magias vinculadas à magia, se nova atividade da vinculante não for a suspensa ou se a magia alvo não for permanente
-      for( let attachment of this.attachments.external )
-        if( newActivity != 'suspended' || attachment.content.typeset.duration != 'permanent' ) attachment.disuse();
+      // Atualiza estado de vinculados da magia
+      this.updateAttachments();
 
       // Sinaliza fim da mudança de atividade
       m.events.cardActivityEnd[ newActivity ].emit( this, { formerActivity: formerActivity } );
@@ -206,6 +205,9 @@ defineProperties: {
 
       // Identifica que magia não está mais sendo usada
       this.isInUse = false;
+
+      // Desvincula magia de vinculante, quando existente
+      this.attacher?.detach( this );
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.channeler ] )

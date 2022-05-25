@@ -135,8 +135,8 @@ defineProperties: {
       // Remove ação do arranjo de ações atuais, se existente
       if( actionIndex != -1 ) GameAction.currents.splice( actionIndex, 1 );
 
-      // Indica que execução atual da ação foi encerrada
-      this.currentExecution = null;
+      // Indica que execução atual da ação foi encerrada, e nulifica seu alvo
+      this.currentExecution = this.target = null;
 
       // Retorna ação
       return this;
@@ -163,7 +163,8 @@ defineProperties: {
     // Não executa função caso não haja ações atuais
     if( !GameAction.currents.length ) return;
 
-    // Valida alvo da ação atual mais posterior, e emite som de ação negada caso ele seja inválido
-    if( !GameAction.currents[ 0 ].validateTarget( currentTarget ) ) m.assets.audios.soundEffects[ 'click-deny' ].play();
+    // Valida alvo da ação atual mais posterior, e emite som de desfecho da validação
+    GameAction.currents[ 0 ].validateTarget( currentTarget ) ?
+      m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
   }
 }

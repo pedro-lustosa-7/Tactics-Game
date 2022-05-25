@@ -41,7 +41,7 @@ defineProperties: {
     action.targetStages = [ m.RedeploymentPeriod ];
 
     /// Identifica nome da superação
-    action.superActionName = 'suspend';
+    action.superActionName = 'action-suspend';
 
     /// Executa operação da ação
     action.execute = function * () {

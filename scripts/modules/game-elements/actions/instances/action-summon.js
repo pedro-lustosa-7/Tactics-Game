@@ -70,13 +70,16 @@ defineProperties: {
       } );
 
       // Interrompe execução da função para seleção de seu alvo
-      let target = yield;
+      let target = this.target = yield;
 
       // Caso ficha a ser convocada seja uma de golem, finda o ente na casa alvo
       if( token instanceof m.Golem ) target.card.inactivate( 'ended' );
 
       // Ativa convocação em casa alvo
       trigger.summon( token, target.name );
+
+      // Nulifica ficha da ação
+      this.token = null;
 
       // Comete ação
       return this.commit();

@@ -556,6 +556,7 @@ export { ActionUnsummon } from './modules/game-elements/actions/instances/action
 export { ActionEquip } from './modules/game-elements/actions/instances/action-equip.js';
 export { ActionUnequip } from './modules/game-elements/actions/instances/action-unequip.js';
 export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
+export { ActionTransfer } from './modules/game-elements/actions/instances/action-transfer.js';
 
 //// Misturas
 
