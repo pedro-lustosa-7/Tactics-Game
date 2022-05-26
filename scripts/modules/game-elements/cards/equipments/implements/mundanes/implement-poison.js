@@ -64,6 +64,33 @@ defineProperties: {
     effects.description =
       'Vinculante deve ter um ataque com dano de corte ou de perfuração.\n\n' +
       'Ataques de vinculante com dano de corte ou de perfuração adicionam a entes bióticos que sejam seu alvo 1 marcador de enfermo por ponto de ataque que infligiu ao menos 1 ponto de um desses tipos de dano.';
+
+    /// Valida vinculante
+    effects.validateAttacher = function ( attacher ) {
+      // Identificadores
+      var attacherAttacks = attacher?.content?.stats?.effectivity?.current?.attacks;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( attacher.activity == 'active' );
+        m.oAssert( ( attacher.deck ?? attacher.summoner.deck ) == implement.deck );
+      }
+
+      // Invalida vinculante caso não seja uma arma
+      if( !( attacher instanceof m.Weapon ) )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'Vinculante deve ser uma arma.', 'warning', 'lowered' ) :
+          false;
+
+      // Invalida vinculante caso não tenha um ataque com dano de corte ou de perfuração
+      if( !attacherAttacks.some( attack => Object.keys( attack.damage ).some( damage => [ 'slash', 'pierce' ].includes( damage ) ) ) )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'Vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.', 'warning', 'lowered' ) :
+          false;
+
+      // Indica que vinculante é válido
+      return true;
+    }
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -44,11 +44,12 @@ export const GameUser = function ( config = {} ) {
         new m.GoblinSorcerer( { level: 3 } ),
         new m.OrcWarlock( { level: 4 } ),
         new m.OrcBowman( { level: 2 } ),
-        new m.WeaponGada( { size: 'large' } ),
+        new m.WeaponShortbow(),
         new m.WeaponBardiche( { grade: 'masterpiece' } ),
         new m.ImplementWolfmancyFlute(),
-        new m.GarmentBoneMail(),
-        new m.MagicDecay(),
+        new m.WeaponGada(),
+        new m.ImplementPoison(),
+        new m.ImplementPitch(),
         new m.MagicShrinkage(),
         new m.MagicRuination(),
         new m.MagicHeartstop(),
@@ -61,8 +62,7 @@ export const GameUser = function ( config = {} ) {
         new m.MagicThunderStrike(),
         new m.MagicFireball(),
         new m.MagicFierceShot(),
-        new m.MagicThePlot(),
-        new m.MagicTheHoard()
+        new m.MagicThePlot()
       ], true );
 
       // Baralho coadjuvante

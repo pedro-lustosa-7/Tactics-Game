@@ -200,8 +200,9 @@ defineProperties: {
     /// Coloca equipamento em mãos
     hands.put = function ( equipment, rank ) {
       // Identificadores
-      var [ humanoidManeuvers, equipmentEffectivity ] = [ humanoid.content.stats.effectivity.maneuvers, equipment.content.stats.effectivity?.current ],
-          wielding = equipment.content.typeset.wielding,
+      var humanoidManeuvers = humanoid.content.stats.effectivity.maneuvers,
+          equipmentEffectivity = equipment.content.stats.effectivity?.current,
+          { wielding } = equipment.content.typeset,
           wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
 
       // Validação
@@ -220,17 +221,8 @@ defineProperties: {
       // Libera mão da categoria alvo
       humanoidManeuvers[ rank ].source?.disuse();
 
-      // Libera mão da categoria primária, caso mãos livres atuais ainda não sejam suficientes para colocar em mãos equipamento alvo
-      if( this.available - wieldingModifier < 0 ) humanoidManeuvers.primary.source.disuse();
-
-      // Ajustes para armas
-      if( equipment instanceof m.Weapon ) {
-        // Reajusta manobras alvo para primária caso não exista nenhum equipamento lá
-        if( !humanoidManeuvers.primary.source ) rank = 'primary';
-
-        // Reajusta posição de arma ainda usada por humanoide para que ela não seja sobrescrita pela nova
-        if( rank == 'primary' && humanoidManeuvers.primary.source ) humanoidManeuvers.secondary = humanoidManeuvers.primary;
-      }
+      // Libera mão da outra categoria, caso mãos livres atuais ainda não sejam suficientes para colocar em mãos equipamento alvo
+      if( this.available - wieldingModifier < 0 ) humanoidManeuvers[ rank == 'primary' ? 'secondary' : 'primary' ].source.disuse();
 
       // Adiciona efetividade do equipamento às manobras de humanoide
       humanoidManeuvers[ rank ] = Object.assign( {}, equipmentEffectivity ?? {} );
@@ -261,8 +253,8 @@ defineProperties: {
     /// Remove equipamento de mãos
     hands.release = function ( equipment ) {
       // Identificadores
-      var maneuvers = humanoid.content.stats.effectivity.maneuvers,
-          wielding = equipment.content.typeset.wielding,
+      var { maneuvers } = humanoid.content.stats.effectivity,
+          { wielding } = equipment.content.typeset,
           wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
           rank = Object.keys( maneuvers ).find( rank => maneuvers[ rank ].source == equipment );
 

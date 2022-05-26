@@ -16,6 +16,7 @@ export const ActionTransfer = function ( config = {} ) {
     m.oAssert( trigger instanceof m.Humanoid );
     m.oAssert( !trigger.isToken );
     m.oAssert( trigger.activity == 'active' );
+    m.oAssert( trigger.attachments.external.some( attachment => attachment instanceof m.Equipment ) );
   }
 
   // Superconstrutor
@@ -172,11 +173,11 @@ defineProperties: {
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Humanoid );
       m.oAssert( !card.isToken );
-      m.oAssert( !eventCategory || eventCategory == 'card-activity' );
+      m.oAssert( !eventCategory || eventCategory == 'attachability-change' );
     }
 
-    // Para caso carta esteja ativa
-    if( card.activity == 'active' ) {
+    // Para caso carta tenha ao menos 1 equipamento externo lhe vinculado
+    if( card.attachments.external.some( attachment => attachment instanceof m.Equipment ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionTransfer( { trigger: card } ) );
     }

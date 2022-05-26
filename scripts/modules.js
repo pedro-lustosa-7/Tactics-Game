@@ -55,6 +55,7 @@ export { GameModal } from './modules/user-interface/modals/game-modal.js';
 export { AlertModal } from './modules/user-interface/modals/alert-modals/alert-modal.js';
 export { ConfirmationModal } from './modules/user-interface/modals/confirmation-modals/confirmation-modal.js';
 export { PromptModal } from './modules/user-interface/modals/prompt-modals/prompt-modal.js';
+export { SelectModal } from './modules/user-interface/modals/select-modals/select-modal.js';
 
 /// Elementos do jogo
 

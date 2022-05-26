@@ -103,7 +103,10 @@ defineProperties: {
       var rank = !this.attacher.content.stats.effectivity.maneuvers.primary.source ? 'primary' : 'secondary';
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.activity == 'active' );
+        m.oAssert( this.attacher.isInUse );
+      }
 
       // Encerra função caso equipamento já esteja sendo usado
       if( this.isInUse ) return false;
@@ -117,11 +120,11 @@ defineProperties: {
       // Identifica que equipamento está sendo usado
       this.isInUse = true;
 
-      // Usa equipamentos vinculados
+      // Itera por tipos de vinculação do equipamento
       for( let attachmentType in this.attachments ) {
-        for( let attachment of this.attachments[ attachmentType ] ) {
+        // Usa equipamentos vinculados
+        for( let attachment of this.attachments[ attachmentType ] )
           if( attachment instanceof m.Equipment ) attachment.use();
-        }
       }
 
       // Sinaliza fim da mudança de uso

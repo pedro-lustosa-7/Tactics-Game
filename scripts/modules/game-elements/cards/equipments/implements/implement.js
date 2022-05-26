@@ -11,9 +11,10 @@ export const Implement = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( !this.isConsumable || typeset.usage == 'static' );
-    m.oAssert( typeset.usage != 'static' || typeset.wielding == 'no-handed' );
     m.oAssert( [ 'no-handed', 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
+    m.oAssert( typeset.usage == 'static' || !this.isConsumable );
+    m.oAssert( typeset.usage == 'dynamic' || typeset.attachability == m.Humanoid );
+    m.oAssert( typeset.usage == 'dynamic' || typeset.wielding == 'no-handed' );
     m.oAssert( typeset.wielding == 'no-handed' || typeset.attachability == m.Humanoid );
   }
 
@@ -48,7 +49,10 @@ defineProperties: {
           wielding = this.content.typeset.wielding;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.activity == 'active' );
+        m.oAssert( this.attacher.isInUse );
+      }
 
       // Encerra função caso equipamento já esteja sendo usado
       if( this.isInUse ) return false;

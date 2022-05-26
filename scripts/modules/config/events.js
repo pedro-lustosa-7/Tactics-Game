@@ -34,12 +34,6 @@ defineProperties: {
   // Para fim de mudanças em pontos de destino
   events.fatePointsChangeEnd = {};
 
-  // Para início de mudanças na vinculação de componentes
-  events.attachabilityChangeStart = {};
-
-  // Para fim de mudanças na vinculação de componentes
-  events.attachabilityChangeEnd = {};
-
   // Para início de mudanças no conteúdo de cartas
   events.cardContentStart = {};
 
@@ -51,6 +45,12 @@ defineProperties: {
 
   // Para fim de mudanças na atividade de cartas
   events.cardActivityEnd = {};
+
+  // Para início de mudanças na vinculação de componentes
+  events.attachabilityChangeStart = {};
+
+  // Para fim de mudanças na vinculação de componentes
+  events.attachabilityChangeEnd = {};
 
   // Para início de mudanças no uso de cartas
   events.cardUseStart = {};
@@ -395,178 +395,6 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'fate-points-change-end-decrease', 'fate-points-change-end-any' );
-      }
-    };
-  }
-
-  // Atribuição de propriedades de 'attachabilityChangeStart'
-  attachabilityChangeStart: {
-    // Identificadores
-    let attachabilityChangeStart = events.attachabilityChangeStart;
-
-    // Qualquer mudança de vinculação
-    attachabilityChangeStart.any = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-any', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-any', target, handler, config )
-    };
-
-    // Mudança de vinculante
-    attachabilityChangeStart.attacher = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attacher', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attacher', target, handler, config )
-    };
-
-    // Mudança para entrada em vinculante
-    attachabilityChangeStart.attacherIn = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attacher-in', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attacher-in', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'attachability-change-start-attacher-in', 'attachability-change-start-attacher', 'attachability-change-start-any'
-        );
-      }
-    };
-
-    // Mudança para saída de vinculante
-    attachabilityChangeStart.attacherOut = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attacher-out', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attacher-out', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'attachability-change-start-attacher-out', 'attachability-change-start-attacher', 'attachability-change-start-any'
-        );
-      }
-    };
-
-    // Mudança de vinculado
-    attachabilityChangeStart.attachment = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attachment', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attachment', target, handler, config )
-    };
-
-    // Mudança para entrada de vinculado
-    attachabilityChangeStart.attachmentIn = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attachment-in', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attachment-in', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'attachability-change-start-attachment-in', 'attachability-change-start-attachment', 'attachability-change-start-any'
-        );
-      }
-    };
-
-    // Mudança para saída de vinculado
-    attachabilityChangeStart.attachmentOut = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attachment-out', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attachment-out', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'attachability-change-start-attachment-out', 'attachability-change-start-attachment', 'attachability-change-start-any'
-        );
-      }
-    };
-  }
-
-  // Atribuição de propriedades de 'attachabilityChangeEnd'
-  attachabilityChangeEnd: {
-    // Identificadores
-    let attachabilityChangeEnd = events.attachabilityChangeEnd;
-
-    // Qualquer mudança de vinculação
-    attachabilityChangeEnd.any = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-any', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-any', target, handler, config )
-    };
-
-    // Mudança de vinculante
-    attachabilityChangeEnd.attacher = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attacher', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attacher', target, handler, config )
-    };
-
-    // Mudança para entrada em vinculante
-    attachabilityChangeEnd.attacherIn = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attacher-in', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attacher-in', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'attachability-change-end-attacher-in', 'attachability-change-end-attacher', 'attachability-change-end-any'
-        );
-      }
-    };
-
-    // Mudança para saída de vinculante
-    attachabilityChangeEnd.attacherOut = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attacher-out', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attacher-out', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'attachability-change-end-attacher-out', 'attachability-change-end-attacher', 'attachability-change-end-any'
-        );
-      }
-    };
-
-    // Mudança de vinculado
-    attachabilityChangeEnd.attachment = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attachment', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attachment', target, handler, config )
-    };
-
-    // Mudança para entrada de vinculado
-    attachabilityChangeEnd.attachmentIn = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attachment-in', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attachment-in', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'attachability-change-end-attachment-in', 'attachability-change-end-attachment', 'attachability-change-end-any'
-        );
-      }
-    };
-
-    // Mudança para saída de vinculado
-    attachabilityChangeEnd.attachmentOut = {
-      // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attachment-out', target, handler, config ),
-      // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attachment-out', target, handler, config ),
-      // Emite evento
-      emit: function ( target, eventData = {} ) {
-        return events.emitEvents(
-          target, eventData, 'attachability-change-end-attachment-out', 'attachability-change-end-attachment', 'attachability-change-end-any'
-        );
       }
     };
   }
@@ -1255,6 +1083,178 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-activity-end-unlinked', 'card-activity-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'attachabilityChangeStart'
+  attachabilityChangeStart: {
+    // Identificadores
+    let attachabilityChangeStart = events.attachabilityChangeStart;
+
+    // Qualquer mudança de vinculação
+    attachabilityChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-any', target, handler, config )
+    };
+
+    // Mudança de vinculante
+    attachabilityChangeStart.attacher = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attacher', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attacher', target, handler, config )
+    };
+
+    // Mudança para entrada em vinculante
+    attachabilityChangeStart.attacherIn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attacher-in', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attacher-in', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'attachability-change-start-attacher-in', 'attachability-change-start-attacher', 'attachability-change-start-any'
+        );
+      }
+    };
+
+    // Mudança para saída de vinculante
+    attachabilityChangeStart.attacherOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attacher-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attacher-out', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'attachability-change-start-attacher-out', 'attachability-change-start-attacher', 'attachability-change-start-any'
+        );
+      }
+    };
+
+    // Mudança de vinculado
+    attachabilityChangeStart.attachment = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attachment', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attachment', target, handler, config )
+    };
+
+    // Mudança para entrada de vinculado
+    attachabilityChangeStart.attachmentIn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attachment-in', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attachment-in', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'attachability-change-start-attachment-in', 'attachability-change-start-attachment', 'attachability-change-start-any'
+        );
+      }
+    };
+
+    // Mudança para saída de vinculado
+    attachabilityChangeStart.attachmentOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-start-attachment-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-start-attachment-out', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'attachability-change-start-attachment-out', 'attachability-change-start-attachment', 'attachability-change-start-any'
+        );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'attachabilityChangeEnd'
+  attachabilityChangeEnd: {
+    // Identificadores
+    let attachabilityChangeEnd = events.attachabilityChangeEnd;
+
+    // Qualquer mudança de vinculação
+    attachabilityChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-any', target, handler, config )
+    };
+
+    // Mudança de vinculante
+    attachabilityChangeEnd.attacher = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attacher', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attacher', target, handler, config )
+    };
+
+    // Mudança para entrada em vinculante
+    attachabilityChangeEnd.attacherIn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attacher-in', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attacher-in', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'attachability-change-end-attacher-in', 'attachability-change-end-attacher', 'attachability-change-end-any'
+        );
+      }
+    };
+
+    // Mudança para saída de vinculante
+    attachabilityChangeEnd.attacherOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attacher-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attacher-out', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'attachability-change-end-attacher-out', 'attachability-change-end-attacher', 'attachability-change-end-any'
+        );
+      }
+    };
+
+    // Mudança de vinculado
+    attachabilityChangeEnd.attachment = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attachment', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attachment', target, handler, config )
+    };
+
+    // Mudança para entrada de vinculado
+    attachabilityChangeEnd.attachmentIn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attachment-in', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attachment-in', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'attachability-change-end-attachment-in', 'attachability-change-end-attachment', 'attachability-change-end-any'
+        );
+      }
+    };
+
+    // Mudança para saída de vinculado
+    attachabilityChangeEnd.attachmentOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'attachability-change-end-attachment-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'attachability-change-end-attachment-out', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'attachability-change-end-attachment-out', 'attachability-change-end-attachment', 'attachability-change-end-any'
+        );
       }
     };
   }

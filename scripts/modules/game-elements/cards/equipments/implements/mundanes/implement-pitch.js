@@ -64,6 +64,39 @@ defineProperties: {
     effects.description =
       'Vinculante deve ser capaz de atacar com "disparar", cujo dano principal deve ser de perfuração.\n\n' +
       'Ataques "disparar" de vinculante ganham 2 pontos de dano de fogo, mas dobram a penalidade de ataque por alcance efetivo e diminuem este em 1.';
+
+    /// Valida vinculante
+    effects.validateAttacher = function ( attacher ) {
+      // Identificadores
+      var attacherAttacks = attacher?.content?.stats?.effectivity?.current?.attacks;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( attacher.activity == 'active' );
+        m.oAssert( ( attacher.deck ?? attacher.summoner.deck ) == implement.deck );
+      }
+
+      // Invalida vinculante caso não seja uma arma
+      if( !( attacher instanceof m.Weapon ) )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'Vinculante deve ser uma arma.', 'warning', 'lowered' ) :
+          false;
+
+      // Invalida vinculante caso não tenha ataque 'disparar'
+      if( !attacherAttacks.some( attack => attack.name == 'shoot' ) )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'Vinculante deve ter o ataque "disparar".', 'warning', 'lowered' ) :
+          false;
+
+      // Invalida vinculante caso dano principal de seu ataque 'disparar' não seja de perfuração
+      if( Object.keys( attacherAttacks.find( attack => attack.name == 'shoot' ).damage )[0] != 'pierce' )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'Ataque "disparar" de vinculante deve ter um dano principal de perfuração.', 'warning', 'lowered' ) :
+          false;
+
+      // Indica que vinculante é válido
+      return true;
+    }
   }
 
   // Ordem inicial das variações desta carta na grade

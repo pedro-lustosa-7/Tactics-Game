@@ -446,6 +446,9 @@ defineProperties: {
 
           // Para caso carta alvo seja um humanoide
           if( card instanceof m.Humanoid ) {
+            // Filtra cartas de baralhos sem equipamentos
+            if( !matchDecks[ card.deck.owner.parity ].cards.equipments.length ) continue;
+
             // Executa controle de 'Equipar'
             m.ActionEquip.controlAvailability( { eventTarget: card } );
 
@@ -510,6 +513,9 @@ defineProperties: {
 
           // Para caso carta alvo seja um humanoide
           if( card instanceof m.Humanoid ) {
+            // Filtra cartas de baralhos sem equipamentos
+            if( !matchDecks[ card.deck.owner.parity ].cards.equipments.length ) continue;
+
             // Executa controle das ações gerais de humanoides do estágio alvo
             for( let action of [ m.ActionEquip, m.ActionUnequip, m.ActionTransfer ] )
               action.controlAvailability( { eventTarget: card } );
@@ -518,10 +524,10 @@ defineProperties: {
             m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Desequipar'
-            m.events.cardActivityEnd.any.add( card, m.ActionUnequip.controlAvailability, { context: m.ActionUnequip } );
+            m.events.attachabilityChangeEnd.attachment.add( card, m.ActionUnequip.controlAvailability, { context: m.ActionUnequip } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Transferir'
-            m.events.cardActivityEnd.any.add( card, m.ActionTransfer.controlAvailability, { context: m.ActionTransfer } );
+            m.events.attachabilityChangeEnd.attachment.add( card, m.ActionTransfer.controlAvailability, { context: m.ActionTransfer } );
           }
         }
       }
@@ -644,8 +650,12 @@ defineProperties: {
           while( card.actions.length ) card.actions.shift();
 
           // Quando existentes, remove eventos de atividade para o controle de ações
-          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon, m.ActionEquip, m.ActionUnequip, m.ActionRelocate, m.ActionTransfer ] )
+          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon, m.ActionEquip, m.ActionRelocate ] )
             m.events.cardActivityEnd.any.remove( card, action.controlAvailability, { context: action } );
+
+          // Quando existentes, remove eventos de vinculação para o controle de ações
+          for( let action of [ m.ActionUnequip, m.ActionTransfer ] )
+            m.events.attachabilityChangeEnd.any.remove( card, action.controlAvailability, { context: action } );
 
           // Quando existentes, remove eventos de uso para o controle de ações
           for( let action of [ m.ActionSummon ] )

@@ -91,8 +91,30 @@ defineProperties: {
       if( target.activity != 'suspended' )
         return m.noticeBar.show( 'O alvo deve estar suspenso.', 'warning', 'lowered' );
 
-      // Tenta equipar alvo a acionante, e, havendo sucesso, prossegue com execução da ação
-      if( target.activate( this.trigger ) ) return this.currentExecution.next( target );
+      // Caso o alvo do equipamento seja um humanoide, tenta o equipar em acionante, e, havendo sucesso, prossegue com execução da ação
+      if( target.content.typeset.attachability == m.Humanoid ) return target.activate( this.trigger ) ? this.currentExecution.next( target ) : false;
+
+      // Captura vinculados que podem ser o vinculante do alvo passado
+      let validAttachers = this.trigger.getValidAttachments( target.content.effects.validateAttacher );
+
+      // Validação de vinculantes válidos para o alvo
+      if( !validAttachers.length )
+        return m.noticeBar.show( 'O acionante não tem vinculantes possíveis para o equipamento alvo.', 'warning', 'lowered' );
+
+      // Caso haja apenas 1 vinculante válido, tenta vincular a ele equipamento alvo, e, havendo sucesso, prossegue com execução da ação
+      if( validAttachers.length == 1 ) return target.activate( validAttachers[ 0 ] ) ? this.currentExecution.next( target ) : false;
+
+      // Inseri modal de seleção do vinculante para o equipamento alvo
+      return new m.SelectModal( {
+        text: 'Seleciona o vinculante para o equipamento alvo.',
+        inputsArray: validAttachers.map( function ( attacher ) {
+          return {
+            text: `${attacher.content.title} (${attacher.isEmbedded ? 'Embutido' : 'Em ' + attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 )})`,
+            action: () => target.activate( attacher ) ? action.currentExecution.next( target ) : false
+          }
+        } ),
+        removeAfterAction: true
+      } ).insert();
     }
 
     // Atribuição de propriedades de 'commitment'

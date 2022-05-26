@@ -57,7 +57,10 @@ defineProperties: {
           [ garmentWeight, garmentEffectivity ] = [ this.content.typeset.weight, this.content.stats.effectivity.current ];
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( this.activity == 'active' );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.activity == 'active' );
+        m.oAssert( this.attacher.isInUse );
+      }
 
       // Encerra função caso equipamento já esteja sendo usado
       if( this.isInUse ) return false;

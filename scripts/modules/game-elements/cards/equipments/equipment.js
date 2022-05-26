@@ -78,9 +78,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( deck instanceof m.MainDeck );
-
-        // Para vinculados embutidos
-        if( this.isEmbedded ) m.oAssert( this.attacher.activity == 'active' );
+        m.oAssert( attacher.activity == 'active' );
       }
 
       // Sinaliza início da mudança de atividade, se aplicável
@@ -104,8 +102,8 @@ defineProperties: {
       // Usa equipamento, se estático
       if( this.content.typeset.usage == 'static' ) this.use()
 
-      // Usa equipamento, se seu vinculante for um equipamento ativo
-      else if( attacher instanceof Equipment && attacher.activity == 'active' ) this.use()
+      // Usa equipamento, se seu vinculante for um equipamento em uso
+      else if( attacher instanceof Equipment && attacher.isInUse ) this.use()
 
       // Do contrário, avalia se equipamento deve ser usado automaticamente
       else {
