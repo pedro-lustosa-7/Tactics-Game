@@ -83,11 +83,15 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.Card || target.card instanceof m.Card )
-        return m.noticeBar.show( 'O alvo deve ser uma casa do campo desocupada.', 'warning', 'lowered' );
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'O alvo deve ser uma casa do campo desocupada.', 'warning', 'lowered' ) :
+          false;
 
       // Validação do jogador
       if( triggerOwner != target.owner )
-        return m.noticeBar.show( 'O alvo deve ser uma casa de tua grade.', 'warning', 'lowered' );
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'O alvo deve ser uma casa de tua grade.', 'warning', 'lowered' ) :
+          false;
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );

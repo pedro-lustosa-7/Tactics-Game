@@ -79,7 +79,7 @@ defineProperties: {
       description: 'Mostrar apenas cartas relacionadas a em que cursor pairar',
       trigger: 'Tecla "6" (Somente enquanto pressionada)',
       combinations: [
-        { description: 'Possuídas' },
+        { description: 'Pertencidas' },
         { description: 'Vinculadas', ctrlKey: true },
         { description: 'Em uso', shiftKey: true }
       ]
@@ -1009,20 +1009,8 @@ Object.defineProperties( BoardScreen, {
               // Para entes, oculta 'card' caso não seja um pertence ou não tenha como convocante 'targetCard'
               if( card instanceof m.Being ) return card.isOwned && card.summoner == targetCard;
 
-              // Para equipamentos
-              if( card instanceof m.Equipment ) {
-                // Itera por vinculados externos de 'targetCard'
-                for( let attachment of targetCard.attachments.external ) {
-                  // Mostra 'card' caso seja um vinculado direto de 'targetCard'
-                  if( attachment == card ) return true;
-
-                  // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
-                  if( attachment.attachments.external.includes( card ) ) return true;
-                }
-
-                // Sinaliza que 'card' pode ser omitido
-                return false;
-              }
+              // Para equipamentos, oculta 'card' caso não esteja vinculada a 'targetCard', de forma direta ou não
+              if( card instanceof m.Equipment ) return targetCard.getAllAttachments( 'external' ).includes( card );
 
               // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
               if( card instanceof m.Magic ) return card.channeler == targetCard;
@@ -1033,11 +1021,9 @@ Object.defineProperties( BoardScreen, {
           return matchCards.forEach( function ( card ) {
             // Define visibilidade de cartas outras que 'targetCard'
             if( card != targetCard ) card.visible = ( function () {
-              // Itera por vinculados externos de 'targetCard'
-              for( let attachment of targetCard.attachments.external ) {
-                // Mostra 'card' caso seja um vinculado direto de 'targetCard'
+              // Mostra 'card' caso seja um vinculado direto de 'targetCard'
+              for( let attachment of targetCard.attachments.external )
                 if( attachment == card ) return true;
-              }
 
               // Sinaliza que 'card' pode ser omitido
               return false;
@@ -1054,20 +1040,8 @@ Object.defineProperties( BoardScreen, {
               // Para outros tipos primitivos, sempre oculta cartas em desuso
               if( !card.isInUse ) return false;
 
-              // Para equipamentos
-              if( card instanceof m.Equipment ) {
-                // Itera por vinculados externos de 'targetCard'
-                for( let attachment of targetCard.attachments.external ) {
-                  // Mostra 'card' caso seja um vinculado direto de 'targetCard'
-                  if( attachment == card ) return true;
-
-                  // Mostra 'card' caso seja um vinculado indireto de 'targetCard'
-                  if( attachment.attachments.external.includes( card ) ) return true;
-                }
-
-                // Sinaliza que 'card' pode ser omitido
-                return false;
-              }
+              // Para equipamentos, oculta 'card' caso não esteja vinculada a 'targetCard', de forma direta ou não
+              if( card instanceof m.Equipment ) return targetCard.getAllAttachments( 'external' ).includes( card );
 
               // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
               if( card instanceof m.Magic ) return card.channeler == targetCard;

@@ -9,7 +9,7 @@ export const AlertModal = function ( config = {} ) {
   AlertModal.init( this );
 
   // Identificadores
-  var { action, removeAfterAction } = config,
+  var { action, isToRemoveAfterAction = false, isSilent = false } = config,
       { modalButton } = this.content.inputsSet;
 
   // Validação
@@ -27,14 +27,14 @@ export const AlertModal = function ( config = {} ) {
 
     // Eventos
 
-    /// Emissão do som do botão
-    modalButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+    /// Emissão do som do botão, se não explicitado o contrário
+    if( !isSilent ) modalButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
     /// Ação do botão
     modalButton.addListener( 'click', action ?? this.remove.bind( this ) );
 
     /// Para caso modal deva ser removida após a ação passada
-    if( action && removeAfterAction ) modalButton.addListener( 'click', this.remove.bind( this ) );
+    if( action && isToRemoveAfterAction ) modalButton.addListener( 'click', this.remove.bind( this ) );
   }
 }
 

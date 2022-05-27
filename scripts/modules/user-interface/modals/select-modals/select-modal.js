@@ -9,7 +9,7 @@ export const SelectModal = function ( config = {} ) {
   SelectModal.init( this );
 
   // Identificadores
-  var { inputsArray, removeAfterAction } = config,
+  var { inputsArray, isToRemoveAfterAction = false, isSilent = false } = config,
       { inputsSet } = this.content;
 
   // Validação
@@ -28,14 +28,14 @@ export const SelectModal = function ( config = {} ) {
       // Monta botão alvo, e o captura
       let inputButton = inputsSet.buildButton( input.text, m.data.colors.darkBlue );
 
-      // Emissão do som de clique no botão
-      inputButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+      // Emissão do som de clique no botão, se não explicitado o contrário
+      if( !isSilent ) inputButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
       // Adiciona ação relativa ao botão alvo
       inputButton.addListener( 'click', input.action );
 
       // Para caso modal deva ser removida após execução da ação de qualquer botão
-      if( removeAfterAction ) inputButton.addListener( 'click', this.remove.bind( this ) );
+      if( isToRemoveAfterAction ) inputButton.addListener( 'click', this.remove.bind( this ) );
     }
   }
 
@@ -59,8 +59,24 @@ export const SelectModal = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Posicionamento horizontal do contedor de botões
-  inputsSet.x = this.width * .5 - inputsSet.width * .5;
+  /// Ajustes de formatação
+  styleButtons: {
+    // Identificadores
+    let buttons = inputsSet.children,
+        largestTextWidth = buttons.reduce( ( accumulator, current ) => accumulator.bitmap.width >= current.bitmap.width ? accumulator : current ).bitmap.width;
+
+    // Itera por botões da modal
+    for( let button of buttons ) {
+      // Filtra botões cuja largura do texto já seja a maior
+      if( button.bitmap.width == largestTextWidth ) continue;
+
+      // Renderiza novamente botão alvo, com sua largura uniformizada
+      button.draw( m.data.colors.darkBlue, largestTextWidth );
+    }
+
+    // Posiciona horizontalmente o contedor de botões
+    inputsSet.x = this.width * .5 - inputsSet.width * .5;
+  }
 }
 
 /// Propriedades do construtor

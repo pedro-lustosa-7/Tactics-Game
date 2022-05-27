@@ -163,8 +163,11 @@ defineProperties: {
     // Não executa função caso não haja ações atuais
     if( !GameAction.currents.length ) return;
 
-    // Valida alvo da ação atual mais posterior, e emite som de desfecho da validação
-    GameAction.currents[ 0 ].validateTarget( currentTarget ) ?
-      m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
+    // Valida alvo da ação atual mais posterior, e captura resultado
+    let validationResult = GameAction.currents[ 0 ].validateTarget( currentTarget );
+
+    // Caso resultado da validação não seja nulo, emite som de desfecho da validação
+    if( validationResult !== null )
+      validationResult ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
   }
 }

@@ -655,7 +655,7 @@ defineProperties: {
 
           // Quando existentes, remove eventos de vinculação para o controle de ações
           for( let action of [ m.ActionUnequip, m.ActionTransfer ] )
-            m.events.attachabilityChangeEnd.any.remove( card, action.controlAvailability, { context: action } );
+            m.events.attachabilityChangeEnd.attachment.remove( card, action.controlAvailability, { context: action } );
 
           // Quando existentes, remove eventos de uso para o controle de ações
           for( let action of [ m.ActionSummon ] )

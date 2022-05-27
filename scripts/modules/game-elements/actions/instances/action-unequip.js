@@ -16,7 +16,7 @@ export const ActionUnequip = function ( config = {} ) {
     m.oAssert( trigger instanceof m.Humanoid );
     m.oAssert( !trigger.isToken );
     m.oAssert( trigger.activity == 'active' );
-    m.oAssert( trigger.attachments.external.some( attachment => attachment instanceof m.Equipment ) );
+    m.oAssert( trigger.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Equipment ) );
   }
 
   // Superconstrutor
@@ -77,27 +77,39 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? false : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
+        return target.card ? null : m.app.isVerbose ?
+          m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' ) :
+          false;
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' ) :
+          false;
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Equipment ) )
-        return m.noticeBar.show( 'O alvo deve ser um equipamento.', 'warning', 'lowered' );
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'O alvo deve ser um equipamento.', 'warning', 'lowered' ) :
+          false;
 
       // Validação do tipo de vinculamento
       if( target.isEmbedded )
-        return m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'warning', 'lowered' );
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'warning', 'lowered' ) :
+          false;
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' );
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' ) :
+          false;
 
       // Validação do dono
-      if( !this.trigger.attachments.external.includes( target ) )
-        return m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'warning', 'lowered' );
+      if( !this.trigger.getAllAttachments( 'external' ).includes( target ) )
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'warning', 'lowered' ) :
+          false;
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
@@ -127,7 +139,7 @@ defineProperties: {
     }
 
     // Para caso carta tenha ao menos 1 equipamento externo lhe vinculado
-    if( card.attachments.external.some( attachment => attachment instanceof m.Equipment ) ) {
+    if( card.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Equipment ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionUnequip( { trigger: card } ) );
     }

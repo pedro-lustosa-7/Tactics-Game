@@ -123,6 +123,9 @@ defineProperties: {
 
       // Adiciona ao canvas modal
       m.app.pixi.stage.addChild( this );
+
+      // Retorna modal
+      return this;
     }
 
     /// Remove modal do canvas
@@ -156,15 +159,21 @@ defineProperties: {
     let inputsSet = content.inputsSet;
 
     /// Monta botão para conjunto de operadores
-    inputsSet.buildButton = function ( buttonText, buttonColor ) {
+    inputsSet.buildButton = function ( buttonText, buttonColor, buttonWidth = 0 ) {
       // Identificadores
       var button = new PIXI.Graphics(),
-          buttonsData = m.data.sizes.buttons,
-          textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize },
+          textStyle = {
+            fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19, maxWidth: buttonWidth || 516
+          },
           buttonBitmap = button.bitmap = button.addChild( new PIXI.BitmapText( buttonText, textStyle ) );
 
-      // Método para renderização o botão
-      button.draw = function ( color = buttonColor ) {
+      // Configurações do botão
+
+      /// Medidas
+      [ button.paddingX, button.paddingY, button.roundedCorners ] = [ 30, 4, 10 ];
+
+      /// Método para renderização
+      button.draw = function ( color = buttonColor, width = buttonWidth ) {
         // Renderiza o botão
 
         /// Limpa renderização atual
@@ -174,7 +183,7 @@ defineProperties: {
         button.beginFill( color );
 
         /// Confecção
-        button.drawRoundedRect( 0, 0, button.width + 30, button.height + buttonsData.paddingY, buttonsData.roundedCorners );
+        button.drawRoundedRect( 0, 0, ( width || button.width ) + button.paddingX, button.height + button.paddingY, button.roundedCorners );
 
         /// Finalização
         button.endFill();

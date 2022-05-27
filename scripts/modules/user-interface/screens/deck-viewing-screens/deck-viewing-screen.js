@@ -665,7 +665,7 @@ Object.defineProperties( DeckViewingScreen, {
       removeButton.addListener( 'click', () => new m.ConfirmationModal( {
         text: `Realmente desejas remover de teus baralhos montados esse baralho?`,
         acceptAction: () => targetTableBody.removeRowDeck(),
-        removeAfterAction: true
+        isToRemoveAfterAction: true
       } ).insert() );
 
       // Retorna botão
@@ -738,7 +738,7 @@ Object.defineProperties( DeckViewingScreen, {
           return new m.ConfirmationModal( {
             text: `Realmente desejas remover de teus baralhos montados esse baralho?`,
             acceptAction: () => tableBody.removeRowDeck(),
-            removeAfterAction: true
+            isToRemoveAfterAction: true
           } ).insert();
       }
     }

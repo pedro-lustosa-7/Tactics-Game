@@ -9,7 +9,7 @@ export const ConfirmationModal = function ( config = {} ) {
   ConfirmationModal.init( this );
 
   // Identificadores
-  var { acceptAction, declineAction, removeAfterAction, padding: modalPadding = 12 } = config,
+  var { acceptAction, declineAction, padding: modalPadding = 12, isToRemoveAfterAction = false, isSilent = false } = config,
       { acceptButton, declineButton } = this.content.inputsSet;
 
   // Validação
@@ -30,14 +30,14 @@ export const ConfirmationModal = function ( config = {} ) {
 
     // Eventos
 
-    /// Emissão do som de confirmação
-    acceptButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+    /// Emissão do som de confirmação, se não explicitado o contrário
+    if( !isSilent ) acceptButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
     /// Ação do botão
     acceptButton.addListener( 'click', acceptAction ?? this.remove.bind( this ) );
 
     /// Para caso modal deva ser removida após a ação passada
-    if( acceptAction && removeAfterAction ) acceptButton.addListener( 'click', this.remove.bind( this ) );
+    if( acceptAction && isToRemoveAfterAction ) acceptButton.addListener( 'click', this.remove.bind( this ) );
   }
 
   /// Botão de recusa
@@ -47,14 +47,14 @@ export const ConfirmationModal = function ( config = {} ) {
 
     // Eventos
 
-    /// Emissão do som de recusa
-    declineButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
+    /// Emissão do som de recusa, se não explicitado o contrário
+    if( !isSilent ) declineButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-previous' ].play() );
 
     /// Ação do botão
     declineButton.addListener( 'click', declineAction ?? this.remove.bind( this ) );
 
     /// Para caso modal deva ser removida após a ação passada
-    if( declineAction && removeAfterAction ) declineButton.addListener( 'click', this.remove.bind( this ) );
+    if( declineAction && isToRemoveAfterAction ) declineButton.addListener( 'click', this.remove.bind( this ) );
   }
 }
 

@@ -84,11 +84,13 @@ defineProperties: {
           triggerOwner = triggerDeck.owner;
 
       // Encerra função caso alvo seja uma casa com uma carta
-      if( target.card instanceof m.Card ) return false;
+      if( target.card instanceof m.Card ) return null;
 
       // Validação do jogador
       if( triggerOwner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
-        return m.noticeBar.show( 'O alvo deve ser um componente teu.', 'warning', 'lowered' );
+        return m.app.isVerbose ?
+          m.noticeBar.show( 'O alvo deve ser um componente teu.', 'warning', 'lowered' ) :
+          false;
 
       // Validação para cartas
       if( target instanceof m.Card ) {
@@ -98,23 +100,33 @@ defineProperties: {
 
         // Validação da distinção de alvo
         if( this.trigger == target )
-          return m.noticeBar.show( 'O alvo não deve ser o acionante.', 'warning', 'lowered' );
+          return m.app.isVerbose ?
+            m.noticeBar.show( 'O alvo não deve ser o acionante.', 'warning', 'lowered' ) :
+            false;
 
         // Validação da atividade
         if( target.activity != 'active' )
-          return m.noticeBar.show( 'Sendo uma carta, o alvo deve estar ativo.', 'warning', 'lowered' );
+          return m.app.isVerbose ?
+            m.noticeBar.show( 'Sendo uma carta, o alvo deve estar ativo.', 'warning', 'lowered' ) :
+            false;
 
         // Validação da localização
         if( !this.trigger.slot.environment.grids[ triggerOwner.parity ].cards.includes( target ) )
-          return m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'warning', 'lowered' );
+          return m.app.isVerbose ?
+            m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'warning', 'lowered' ) :
+            false;
 
         // Validação da ação
         if( !target.actions.some( action => action instanceof ActionRelocate ) )
-          return m.noticeBar.show( 'Sendo uma carta, o alvo deve ser capaz de acionar "pocisionar".', 'warning', 'lowered' );
+          return m.app.isVerbose ?
+            m.noticeBar.show( 'Sendo uma carta, o alvo deve ser capaz de acionar "pocisionar".', 'warning', 'lowered' ) :
+            false;
 
         // Validação da jogada
         if( m.GameMatch.current.flow.moves[ triggerOwner.parity ].filter( move => move.isOpen ).length < 2 )
-          return m.noticeBar.show( 'Sendo uma carta, o alvo deve ser capaz de desenvolver uma jogada distinta da de acionante.', 'warning', 'lowered' );
+          return m.app.isVerbose ?
+            m.noticeBar.show( 'Sendo uma carta, o alvo deve ser capaz de desenvolver uma jogada distinta da de acionante.', 'warning', 'lowered' ) :
+            false;
 
         // Remove do campo alvo e acionante
         for( let card of [ this.trigger, target ] ) m.GameMatch.current.environments.field.remove( card );
