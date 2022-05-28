@@ -73,27 +73,19 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' ) :
-          false;
+        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
 
       // Validação do baralho
       if( triggerDeck.sideDeck != targetDeck )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser uma carta de teu baralho coadjuvante.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser uma carta de teu baralho coadjuvante.', 'warning', 'lowered' );
 
       // Validação de comandante
       if( target.content.stats?.command )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo não deve ser um comandante.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo não deve ser um comandante.', 'warning', 'lowered' );
 
       // Alheia acionante
       this.trigger.unlink();
@@ -126,9 +118,7 @@ defineProperties: {
           noticeText = noticeText.replace( / e $/, '.' );
 
           // Notifica usuário sobre invalidação do preço, quando aplicável
-          return m.app.isVerbose ?
-            m.noticeBar.show( noticeText, 'warning', 'lowered' ) :
-            false;
+          return m.noticeBar.show( noticeText, 'warning', 'lowered' );
         }
 
         // Itera por validações de comando
@@ -137,15 +127,11 @@ defineProperties: {
           if( validation[ validationType ] !== false ) continue;
 
           // Notifica usuário sobre invalidação do comando, quando aplicável
-          return m.app.isVerbose ?
-            m.noticeBar.show( 'Essa troca tornaria o comando do baralho principal inválido.', 'warning', 'lowered' ) :
-            false;
+          return m.noticeBar.show( 'Essa troca tornaria o comando do baralho principal inválido.', 'warning', 'lowered' );
         }
 
         // Notificação de invalidação genérica, quando aplicável
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'Essa troca tornaria o conjunto de baralhos inválido.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'Essa troca tornaria o conjunto de baralhos inválido.', 'warning', 'lowered' );
       }
 
       // Prossegue com execução da ação

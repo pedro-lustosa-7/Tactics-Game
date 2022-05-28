@@ -78,15 +78,11 @@ defineProperties: {
 
       // Invalida vinculante caso não seja uma arma
       if( !( attacher instanceof m.Weapon ) )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'Vinculante deve ser uma arma.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'Vinculante deve ser uma arma.', 'warning', 'lowered' );
 
       // Invalida vinculante caso não tenha um ataque com dano de corte ou de perfuração
       if( !attacherAttacks.some( attack => Object.keys( attack.damage ).some( damage => [ 'slash', 'pierce' ].includes( damage ) ) ) )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'Vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'Vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.', 'warning', 'lowered' );
 
       // Indica que vinculante é válido
       return true;

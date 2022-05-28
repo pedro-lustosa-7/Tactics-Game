@@ -93,39 +93,27 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' ) :
-          false;
+        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Equipment ) )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser um equipamento.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser um equipamento.', 'warning', 'lowered' );
 
       // Validação do tipo de vinculamento
       if( target.isEmbedded )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'warning', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' );
 
       // Validação do dono
       if( !this.trigger.getAllAttachments( 'external' ).includes( target ) )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'warning', 'lowered' );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
@@ -139,41 +127,29 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' ) :
-          false;
+        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Humanoid ) )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser um humanoide.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser um humanoide.', 'warning', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' );
 
       // Validação da localização
       if( !this.trigger.slot.environment.grids[ triggerOwner.parity ].cards.includes( target ) )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'warning', 'lowered' );
 
       // Para caso o alvo do equipamento seja um humanoide
       if( this.target.content.typeset.attachability == m.Humanoid ) {
         // Validação da distinção de alvo
         if( this.trigger == target )
-          return m.app.isVerbose ?
-            m.noticeBar.show( 'O alvo não deve ser o acionante.', 'warning', 'lowered' ) :
-            false;
+          return m.noticeBar.show( 'O alvo não deve ser o acionante.', 'warning', 'lowered' );
 
         // Tenta equipar alvo a novo dono, e, havendo sucesso, prossegue com execução da ação
         return this.target.activate( target ) ? this.currentExecution.next( target ) : false;
@@ -184,9 +160,7 @@ defineProperties: {
 
       // Validação de vinculantes válidos para o alvo
       if( !validAttachers.length )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O humanoide alvo não tem vinculantes possíveis para o equipamento alvo.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O humanoide alvo não tem vinculantes possíveis para o equipamento alvo.', 'warning', 'lowered' );
 
       // Caso haja apenas 1 vinculante válido, tenta vincular a ele equipamento alvo, e, havendo sucesso, prossegue com execução da ação
       if( validAttachers.length == 1 ) return this.target.activate( validAttachers[ 0 ] ) ? this.currentExecution.next( target ) : false;
@@ -234,7 +208,7 @@ defineProperties: {
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Humanoid );
       m.oAssert( !card.isToken );
-      m.oAssert( !eventCategory || eventCategory == 'attachability-change' );
+      m.oAssert( !eventCategory || eventCategory == 'card-content' );
     }
 
     // Para caso carta tenha ao menos 1 equipamento externo lhe vinculado

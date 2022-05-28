@@ -95,27 +95,19 @@ defineProperties: {
 
       // Invalida convocante caso não tenha algum nível em Powth
       if( !summonerPaths.powth.skill )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'Convocante deve ser um powthe.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'Convocante deve ser um powthe.', 'warning', 'lowered' );
 
       // Invalida convocante caso tenha um nível em Voth menor que 2
       if( summonerPaths.voth.skill < 2 )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O nível em Voth de convocante deve ser [igual a/maior que] 2.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O nível em Voth de convocante deve ser [igual a/maior que] 2.', 'warning', 'lowered' );
 
       // Invalida convocante caso não tenha polaridade negativa em Voth e salamandra alvo seja a anilada
       if( salamanderName == 'indigo' && summonerPaths.voth.polarity != 'negative' )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'Convocante deve ter polaridade negativa em Voth.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'Convocante deve ter polaridade negativa em Voth.', 'warning', 'lowered' );
 
       // Invalida convocante caso já tenha 1 salamandra ativa por 2 níveis seus em Voth
       if( summonerPaths.voth.skill - 2 < ( summoner.summons.salamander?.length ?? 0 ) * 2 )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'Convocante não deve exceder o limite de suas salamandras atualmente ativas.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'Convocante não deve exceder o limite de suas salamandras atualmente ativas.', 'warning', 'lowered' );
 
       // Indica que convocante é válido
       return true;

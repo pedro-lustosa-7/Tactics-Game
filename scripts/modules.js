@@ -558,6 +558,7 @@ export { ActionEquip } from './modules/game-elements/actions/instances/action-eq
 export { ActionUnequip } from './modules/game-elements/actions/instances/action-unequip.js';
 export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
 export { ActionTransfer } from './modules/game-elements/actions/instances/action-transfer.js';
+export { ActionHandle } from './modules/game-elements/actions/instances/action-handle.js';
 
 //// Misturas
 

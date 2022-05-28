@@ -99,21 +99,15 @@ defineProperties: {
 
       // Invalida convocante caso tenha um nível em Voth menor que 2
       if( summonerPaths.voth.skill < 2 )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O nível em Voth de convocante deve ser [igual a/maior que] 2.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O nível em Voth de convocante deve ser [igual a/maior que] 2.', 'warning', 'lowered' );
 
       // Invalida convocante caso não tenha polaridade negativa em Voth
       if( summonerPaths.voth.polarity != 'negative' )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'Convocante deve ter polaridade negativa em Voth.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'Convocante deve ter polaridade negativa em Voth.', 'warning', 'lowered' );
 
       // Invalida convocante caso já tenha 1 demônio ativo por 2 níveis seus em Voth
       if( summonerPaths.voth.skill - 2 < ( summoner.summons.demon?.length ?? 0 ) * 2 )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'Convocante não deve exceder o limite de seus demônios atualmente ativos.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'Convocante não deve exceder o limite de seus demônios atualmente ativos.', 'warning', 'lowered' );
 
       // Indica que convocante é válido
       return true;

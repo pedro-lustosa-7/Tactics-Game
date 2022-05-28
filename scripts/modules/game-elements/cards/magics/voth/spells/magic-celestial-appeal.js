@@ -100,21 +100,15 @@ defineProperties: {
 
       // Invalida convocante caso tenha um nível em Voth menor que 3
       if( summonerPaths.voth.skill < 3 )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O nível em Voth de convocante deve ser [igual a/maior que] 3.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O nível em Voth de convocante deve ser [igual a/maior que] 3.', 'warning', 'lowered' );
 
       // Invalida convocante caso não tenha polaridade positiva em Voth
       if( summonerPaths.voth.polarity != 'positive' )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'Convocante deve ter polaridade positiva em Voth.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'Convocante deve ter polaridade positiva em Voth.', 'warning', 'lowered' );
 
       // Invalida convocante caso já tenha 1 anjo ativo
       if( summoner.summons.angel?.length )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'Convocante não deve exceder o limite de seus anjos atualmente ativos.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'Convocante não deve exceder o limite de seus anjos atualmente ativos.', 'warning', 'lowered' );
 
       // Indica que convocante é válido
       return true;

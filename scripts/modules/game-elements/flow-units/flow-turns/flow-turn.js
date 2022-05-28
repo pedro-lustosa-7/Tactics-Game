@@ -44,6 +44,9 @@ defineProperties: {
       // Sinaliza fim da mudança de fluxo
       m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
 
+      // Encerra função caso turno não esteja mais ativo
+      if( !this.isActive ) this;
+
       // Sinaliza início da mudança de fluxo
       m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
 

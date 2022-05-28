@@ -82,7 +82,7 @@ export const GameMatch = function ( config = {} ) {
 
   /// Adição de ações
   for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
-    m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.setActions, { context: this.flow } );
+    m.events.flowChangeStart[ flowEvent ].add( this, this.flow.setActions, { context: this.flow } );
 
   /// Remoção de ações
   for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
@@ -91,6 +91,10 @@ export const GameMatch = function ( config = {} ) {
   /// Limpeza do registro de ações singulares cometidas
   for( let flowEvent of [ 'step', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.clearSingleCommitments, { context: this.flow } );
+
+  /// Aplicação de condições para o fim da etapa atual
+  for( let flowEvent of [ 'turn', 'postcombatBreakPeriod' ] )
+    m.events.flowChangeStart[ flowEvent ].add( this, this.flow.applyStepEndConditions, { context: this.flow } );
 
   /// Abertura de jogadas
   m.events.flowChangeEnd.parity.add( this, this.flow.openMoves, { context: this.flow } );
@@ -358,9 +362,8 @@ defineProperties: {
           targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage;
 
       // Validação
-      if( m.app.isInDevelopment ) {
+      if( m.app.isInDevelopment )
         m.oAssert( [ 'arrangement-step', 'deployment-step', 'allocation-step', 'combat-period', 'redeployment-period' ].includes( targetStage.name ) );
-      }
 
       // Identifica estágio alvo, e executa função lhe atinente
       switch( targetStage.name ) {
@@ -446,6 +449,17 @@ defineProperties: {
 
           // Para caso carta alvo seja um humanoide
           if( card instanceof m.Humanoid ) {
+            // Executa controle de 'Manejar'
+            m.ActionHandle.controlAvailability( { eventTarget: card } );
+
+            // Adiciona eventos para o controle da disponibilidade de ação 'Manejar'
+
+            /// De mudança de atividade
+            m.events.cardActivityEnd.any.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+
+            /// De mudança de equipamento
+            m.events.cardContentEnd.equipment.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+
             // Filtra cartas de baralhos sem equipamentos
             if( !matchDecks[ card.deck.owner.parity ].cards.equipments.length ) continue;
 
@@ -513,6 +527,17 @@ defineProperties: {
 
           // Para caso carta alvo seja um humanoide
           if( card instanceof m.Humanoid ) {
+            // Executa controle de 'Manejar'
+            m.ActionHandle.controlAvailability( { eventTarget: card } );
+
+            // Adiciona eventos para o controle da disponibilidade de ação 'Manejar'
+
+            /// De mudança de atividade
+            m.events.cardActivityEnd.any.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+
+            /// De mudança de equipamento
+            m.events.cardContentEnd.equipment.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+
             // Filtra cartas de baralhos sem equipamentos
             if( !matchDecks[ card.deck.owner.parity ].cards.equipments.length ) continue;
 
@@ -524,10 +549,10 @@ defineProperties: {
             m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Desequipar'
-            m.events.attachabilityChangeEnd.attachment.add( card, m.ActionUnequip.controlAvailability, { context: m.ActionUnequip } );
+            m.events.cardContentEnd.equipment.add( card, m.ActionUnequip.controlAvailability, { context: m.ActionUnequip } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Transferir'
-            m.events.attachabilityChangeEnd.attachment.add( card, m.ActionTransfer.controlAvailability, { context: m.ActionTransfer } );
+            m.events.cardContentEnd.equipment.add( card, m.ActionTransfer.controlAvailability, { context: m.ActionTransfer } );
           }
         }
       }
@@ -543,9 +568,8 @@ defineProperties: {
           targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage;
 
       // Validação
-      if( m.app.isInDevelopment ) {
+      if( m.app.isInDevelopment )
         m.oAssert( [ 'arrangement-step', 'deployment-step', 'allocation-step', 'combat-period', 'redeployment-period' ].includes( targetStage.name ) );
-      }
 
       // Identifica estágio alvo, e executa função lhe atinente
       switch( targetStage.name ) {
@@ -619,8 +643,12 @@ defineProperties: {
           while( card.actions.length ) card.actions.shift();
 
           // Quando existentes, remove eventos de atividade para o controle de ações
-          for( let action of [ m.ActionEquip ] )
+          for( let action of [ m.ActionEquip, m.ActionHandle ] )
             m.events.cardActivityEnd.any.remove( card, action.controlAvailability, { context: action } );
+
+          // Quando existentes, remove eventos de mudança de equipamentos para o controle de ações
+          for( let action of [ m.ActionHandle ] )
+            m.events.cardContentEnd.equipment.remove( card, action.controlAvailability, { context: action } );
         }
       }
 
@@ -650,12 +678,12 @@ defineProperties: {
           while( card.actions.length ) card.actions.shift();
 
           // Quando existentes, remove eventos de atividade para o controle de ações
-          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon, m.ActionEquip, m.ActionRelocate ] )
+          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon, m.ActionEquip, m.ActionRelocate, m.ActionHandle ] )
             m.events.cardActivityEnd.any.remove( card, action.controlAvailability, { context: action } );
 
-          // Quando existentes, remove eventos de vinculação para o controle de ações
-          for( let action of [ m.ActionUnequip, m.ActionTransfer ] )
-            m.events.attachabilityChangeEnd.attachment.remove( card, action.controlAvailability, { context: action } );
+          // Quando existentes, remove eventos de mudança de equipamentos para o controle de ações
+          for( let action of [ m.ActionUnequip, m.ActionTransfer, m.ActionHandle ] )
+            m.events.cardContentEnd.equipment.remove( card, action.controlAvailability, { context: action } );
 
           // Quando existentes, remove eventos de uso para o controle de ações
           for( let action of [ m.ActionSummon ] )
@@ -686,13 +714,51 @@ defineProperties: {
       }
     }
 
+    /// Aplica condições para o fim da etapa atual
+    flow.applyStepEndConditions = function ( eventData = {} ) {
+      // Apenas executa função ao fim do estágio alvo
+      if( eventData.method != 'end' ) return false;
+
+      // Identificadores
+      var { players: matchPlayers, decks: matchDecks, environments: matchEnvironments } = match,
+          targetStep = eventData.stage.getParentStage( m.FlowStep );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 'arrangement-step', 'deployment-step', 'allocation-step', 'battle-step' ].includes( targetStep.name ) );
+
+      // Identifica etapa alvo, e executa função lhe atinente
+      switch( targetStep.name ) {
+        case 'battle-step':
+          return applyBattleStepConditions();
+        default:
+          return applySetupStepConditions();
+      }
+
+      // Aplica condições para fim das etapas na fase do preparo
+      function applySetupStepConditions() {
+        // Identificadores
+        var finishStep = () => m.events.flowChangeEnd.turn.add( match, flow.step.progress, { context: flow.step, once: true } );
+
+        // Para todas as etapas, avança fluxo caso seu turno tenha se encerrado sem que ao menos 1 de suas jogadas tenha sido concluída
+        if( flow.moves.every( move => move.development < 1 ) ) return finishStep();
+
+        // Para a etapa do arranjo, avança fluxo caso turno concluído tenha sido o 5
+        if( targetStep.name == 'arrangement-step' && flow.turn.counter >= 5 ) return finishStep();
+      }
+
+      // Aplica condições para fim da etapa da batalha
+      function applyBattleStepConditions() {
+
+      }
+    }
+
     /// Abre jogadas, para que possam ser desenvolvidas
     flow.openMoves = function ( eventData = {} ) {
       // Se chamada via evento, apenas executa função ao início do estágio alvo
       if( eventData.method && eventData.method != 'start' ) return false;
 
       // Identificadores
-      var { players: matchPlayers, decks: matchDecks } = match,
+      var { players: matchPlayers, decks: matchDecks, environments: matchEnvironments } = match,
           { stage: targetStage = this.parity } = eventData;
 
       // Validação
@@ -700,10 +766,29 @@ defineProperties: {
 
       // Identifica se jogadas do estágio alvo devem ser abertas segundo a etapa
       switch( this.step.name ) {
-        case 'arrangement-step':
-          // Não abre jogadas do estágio alvo caso seu controlador não tenha um baralho coadjuvante válido
-          if( !matchDecks[ targetStage.parity ].sideDeck?.cards.some( card => !card.content.stats?.command ) ) return false;
+        case 'arrangement-step': {
+          // Identificadores
+          let isWithValidSideDeck = Boolean( matchDecks[ targetStage.parity ].sideDeck?.cards.some( card => !card.content.stats?.command ) );
+
+          // Não abre jogadas da etapa do arranjo caso seu controlador não tenha um baralho coadjuvante válido
+          if( !isWithValidSideDeck ) return false;
+
+          // Encerra operação
           break;
+        }
+        case 'deployment-step': {
+          // Identificadores
+          let isWithFullFieldGrid = matchEnvironments.field.grids[ targetStage.parity ].slots.every( slot => slot.card ),
+              isWithoutFullTriggers = matchDecks[ targetStage.parity ].cards.beings.every(
+                being => !being.actions.some( action => action.commitment.subtype == 'full' )
+              );
+
+          // Não abre jogadas da etapa da mobilização caso a grade do campo do controlador esteja completamente ocupada ou ele não possa cometer ações plenas
+          if( isWithFullFieldGrid || isWithoutFullTriggers ) return false;
+
+          // Encerra operação
+          break;
+        }
       }
 
       // Abre jogadas do estágio alvo

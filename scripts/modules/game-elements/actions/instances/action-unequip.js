@@ -77,39 +77,27 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' ) :
-          false;
+        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Equipment ) )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser um equipamento.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser um equipamento.', 'warning', 'lowered' );
 
       // Validação do tipo de vinculamento
       if( target.isEmbedded )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'warning', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' );
 
       // Validação do dono
       if( !this.trigger.getAllAttachments( 'external' ).includes( target ) )
-        return m.app.isVerbose ?
-          m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'warning', 'lowered' ) :
-          false;
+        return m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'warning', 'lowered' );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
@@ -135,7 +123,7 @@ defineProperties: {
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Humanoid );
       m.oAssert( !card.isToken );
-      m.oAssert( !eventCategory || eventCategory == 'attachability-change' );
+      m.oAssert( !eventCategory || eventCategory == 'card-content' );
     }
 
     // Para caso carta tenha ao menos 1 equipamento externo lhe vinculado

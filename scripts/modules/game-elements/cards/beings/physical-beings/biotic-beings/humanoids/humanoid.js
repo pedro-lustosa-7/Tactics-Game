@@ -148,8 +148,7 @@ export const Humanoid = function ( config = {} ) {
   // Eventos
 
   /// Ajusta agilidade do humanoide em função de sua contagem de peso
-  for( let equipEvent of [ 'equipmentIn', 'equipmentOut' ] )
-    m.events.cardContentEnd[ equipEvent ].add( this, this.weightScore.adjustAgility, { context: this.weightScore } );
+  m.events.cardContentEnd.equipment.add( this, this.weightScore.adjustAgility, { context: this.weightScore } );
 }
 
 /// Propriedades do construtor
@@ -223,6 +222,15 @@ defineProperties: {
 
       // Libera mão da outra categoria, caso mãos livres atuais ainda não sejam suficientes para colocar em mãos equipamento alvo
       if( this.available - wieldingModifier < 0 ) humanoidManeuvers[ rank == 'primary' ? 'secondary' : 'primary' ].source.disuse();
+
+      // Ajustes para armas
+      if( equipment instanceof m.Weapon ) {
+        // Reajusta manobras alvo para primária caso não exista nenhum equipamento lá
+        if( !humanoidManeuvers.primary.source ) rank = 'primary';
+
+        // Reajusta posição de arma ainda usada por humanoide para que ela não seja sobrescrita pela nova
+        if( rank == 'primary' && humanoidManeuvers.primary.source ) humanoidManeuvers.secondary = humanoidManeuvers.primary;
+      }
 
       // Adiciona efetividade do equipamento às manobras de humanoide
       humanoidManeuvers[ rank ] = Object.assign( {}, equipmentEffectivity ?? {} );

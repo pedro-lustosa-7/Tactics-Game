@@ -26,10 +26,21 @@ export const GameAction = function ( config = {} ) {
   this.trigger = config.trigger ?? this.trigger;
 
   /// Grau de cometimento
-  commitment.degree = commitment.subtype == 'full' ? 1 : commitment.subtype == 'partial' ? .5 : 0;
+  commitment.degree = ( function () {
+    switch( commitment.subtype ) {
+      case 'full':
+        return 1;
+      case 'partial':
+        return .5;
+      case 'free':
+        return .01;
+      default:
+        return 0;
+    }
+  } )();
 
   /// Iteratividade
-  this.iterativity ??= commitment.subtype == 'free' ? 'single' : 'iterative';
+  this.iterativity ||= commitment.subtype == 'free' ? 'single' : 'iterative';
 }
 
 /// Propriedades do construtor

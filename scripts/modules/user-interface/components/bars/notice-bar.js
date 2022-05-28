@@ -37,6 +37,9 @@ defineProperties: {
       m.oAssert( classNames.every( className => noticeBar.allowedClasses.includes( className ) ) );
     }
 
+    // Não executa função se configuração 'isVerbose' estiver desativada
+    if( !m.app.isVerbose ) return false;
+
     // Redefine barra de notificações
     noticeBar.reset();
 

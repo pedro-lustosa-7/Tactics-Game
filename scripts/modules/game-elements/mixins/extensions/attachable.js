@@ -103,17 +103,26 @@ export const attachable = function () {
         // Itera por vinculados do tipo de vinculação alvo
         for( let attachment of this.attachments[ type ] ) {
           // Adiciona vinculado ao arranjo de vinculados, quando aplicável
-          if( attachmentType != 'external' || !attachment.isEmbedded ) attachmentsArray.push( attachment );
+          switch( attachmentType ) {
+            case 'embedded':
+              if( attachment.isEmbedded ) attachmentsArray.push( attachment );
+              break;
+            case 'external':
+              if( !attachment.isEmbedded ) attachmentsArray.push( attachment );
+              break;
+            default:
+              attachmentsArray.push( attachment );
+          }
 
-          // Adiciona ao arranjo de vinculados os vinculados do vinculado alvo
-          attachmentsArray = attachmentsArray.concat( attachment.getAllAttachments( attachmentType ) );
+          // Adiciona ao arranjo de vinculados os vinculados do vinculado alvo, quando aplicável
+          attachmentsArray = attachmentsArray.concat( attachment.getAllAttachments?.( attachmentType ) ?? [] );
         }
       }
 
       // Retorna arranjo de vinculados
       return attachmentsArray;
     },
-    // Identifica vinculados diretos válidos para a função de validação passada
+    // Identifica vinculados válidos para a função de validação passada
     getValidAttachments: function ( validate ) {
       // Identificadores
       var formerIsVerbose = m.app.isVerbose,
@@ -126,7 +135,7 @@ export const attachable = function () {
       m.app.isVerbose = false;
 
       // Define vinculados válidos como os que se validaram na função de validação passada
-      validAttachments = Object.values( this.attachments ).flat().filter( attachment => validate( attachment ) );
+      validAttachments = this.getAllAttachments().filter( attachment => validate( attachment ) );
 
       // Restaura configuração 'isVerbose' para seu valor original
       m.app.isVerbose = formerIsVerbose;
