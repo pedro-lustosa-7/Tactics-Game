@@ -124,19 +124,11 @@ export const Humanoid = function ( config = {} ) {
 
     // Combatividade
 
-    /// De lutador
-
-    //// Adiciona armas de equipamentos à propriedade 'weapons'
+    /// Para lutadores, adiciona armas de equipamentos à propriedade 'weapons'
     combativeness.fighting.addEquipmentWeapons();
 
-    /// De canalizador
-    if( combativeness.channeling ) {
-      // Habilidades de canalização
-      Object.oAssignByCopy( combativeness.channeling, m.channeling.call( this ) );
-
-      // Capacidade de canalizar
-      Object.oAssignByCopy( this, m.channable.call( this ) );
-    }
+    /// Para canalizadores, adiciona estatísticas de canalização
+    if( combativeness.channeling ) Object.oAssignByCopy( combativeness.channeling, m.channeling.call( this ) );
   }
 
   /// Ordem da carta em grades para não comandantes

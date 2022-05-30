@@ -559,6 +559,7 @@ export { ActionUnequip } from './modules/game-elements/actions/instances/action-
 export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
 export { ActionTransfer } from './modules/game-elements/actions/instances/action-transfer.js';
 export { ActionHandle } from './modules/game-elements/actions/instances/action-handle.js';
+export { ActionChannel } from './modules/game-elements/actions/instances/action-channel.js';
 
 //// Misturas
 
@@ -573,5 +574,4 @@ export { resistances } from './modules/game-elements/mixins/card-stats/resistanc
 ///// Extensões
 export { attachable } from './modules/game-elements/mixins/extensions/attachable.js';
 export { equipable } from './modules/game-elements/mixins/extensions/equipable.js';
-export { channable } from './modules/game-elements/mixins/extensions/channable.js';
 export { sumonable } from './modules/game-elements/mixins/extensions/sumonable.js';

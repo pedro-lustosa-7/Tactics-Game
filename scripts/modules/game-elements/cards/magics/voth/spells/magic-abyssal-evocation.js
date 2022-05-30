@@ -83,6 +83,24 @@ defineProperties: {
       'Dono deve ter polaridade negativa em Voth.\n\n' +
       'Em remobilizações, a teus canalizadores com ao menos 2 níveis negativos em Voth é habilitada a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.';
 
+    /// Valida dono
+    effects.validateOwner = function ( owner ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !magic.isInUse );
+        m.oAssert( owner instanceof m.Being );
+        m.oAssert( owner.content.stats.combativeness?.channeling );
+        m.oAssert( !magic.channeler || magic.channeler == owner );
+      }
+
+      // Validação da polaridade
+      if( owner.content.stats.combativeness.channeling.paths[ magic.content.typeset.path ].polarity != 'negative' )
+        return m.noticeBar.show( 'Dono deve ter polaridade negativa em Voth.', 'warning', 'lowered' );
+
+      // Indica que dono é válido
+      return true;
+    }
+
     /// Valida convocante
     effects.validateSummoner = function ( summoner ) {
       // Identificadores
@@ -96,6 +114,10 @@ defineProperties: {
         m.oAssert( summoner.deck == magic.deck );
         m.oAssert( summoner.activity == 'active' );
       }
+
+      // Invalida convocante caso não se esteja no período da remobilização
+      if( m.GameMatch.current?.flow.period?.name != 'redeployment-period' )
+        return m.noticeBar.show( 'O fluxo deve estar no período da remobilização.', 'warning', 'lowered' );
 
       // Invalida convocante caso tenha um nível em Voth menor que 2
       if( summonerPaths.voth.skill < 2 )

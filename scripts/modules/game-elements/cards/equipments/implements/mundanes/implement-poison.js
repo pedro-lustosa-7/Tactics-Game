@@ -68,7 +68,8 @@ defineProperties: {
     /// Valida vinculante
     effects.validateAttacher = function ( attacher ) {
       // Identificadores
-      var attacherAttacks = attacher?.content?.stats?.effectivity?.current?.attacks;
+      var attacherAttacks = attacher?.content?.stats?.effectivity?.current?.attacks,
+          targetType = implement.content.typeset.attachability;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -76,9 +77,11 @@ defineProperties: {
         m.oAssert( ( attacher.deck ?? attacher.summoner.deck ) == implement.deck );
       }
 
-      // Invalida vinculante caso não seja uma arma
-      if( !( attacher instanceof m.Weapon ) )
-        return m.noticeBar.show( 'Vinculante deve ser uma arma.', 'warning', 'lowered' );
+      // Invalida vinculante caso equipamento não possa ser vinculado a ele
+      if( !( attacher instanceof targetType ) )
+        return m.noticeBar.show(
+          `Esse equipamento apenas pode mirar ${m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase()}.`, 'warning','lowered'
+        );
 
       // Invalida vinculante caso não tenha um ataque com dano de corte ou de perfuração
       if( !attacherAttacks.some( attack => Object.keys( attack.damage ).some( damage => [ 'slash', 'pierce' ].includes( damage ) ) ) )

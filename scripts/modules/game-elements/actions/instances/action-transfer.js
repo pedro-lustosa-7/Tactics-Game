@@ -62,7 +62,7 @@ defineProperties: {
       // Interrompe execução da função para seleção de seu equipamento
       let target = this.target = yield;
 
-      // Remove barra sobre escolha do equipamento
+      // Remove barra sobre seleção do equipamento
       equipmentBar.remove();
 
       // Monta barra sobre notificação de seleção de novo dono do equipamento

@@ -78,6 +78,24 @@ defineProperties: {
       'Em remobilizações, a teus canalizadores powthes com ao menos 2 níveis em Voth é habilitada a opção "salamandra dourada" na ação "convocar". Aos com também polaridade negativa em Voth, é em adição habilitada a opção "salamandra anilada". ' +
       'As opções dessa magia são desabilitadas a um enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.';
 
+    /// Valida dono
+    effects.validateOwner = function ( owner ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !magic.isInUse );
+        m.oAssert( owner instanceof m.Being );
+        m.oAssert( owner.content.stats.combativeness?.channeling );
+        m.oAssert( !magic.channeler || magic.channeler == owner );
+      }
+
+      // Validação do nível em Powth
+      if( !owner.content.stats.combativeness.channeling.paths.powth.skill )
+        return m.noticeBar.show( 'Dono deve ter ao menos 1 nível em Powth.', 'warning', 'lowered' );
+
+      // Indica que dono é válido
+      return true;
+    }
+
     /// Valida convocante
     effects.validateSummoner = function ( summoner, salamanderName ) {
       // Identificadores
@@ -93,9 +111,13 @@ defineProperties: {
         m.oAssert( [ 'golden', 'indigo' ].includes( salamanderName ) );
       }
 
+      // Invalida convocante caso não se esteja no período da remobilização
+      if( m.GameMatch.current?.flow.period?.name != 'redeployment-period' )
+        return m.noticeBar.show( 'O fluxo deve estar no período da remobilização.', 'warning', 'lowered' );
+
       // Invalida convocante caso não tenha algum nível em Powth
       if( !summonerPaths.powth.skill )
-        return m.noticeBar.show( 'Convocante deve ser um powthe.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'Convocante deve ter ao menos 1 nível em Powth.', 'warning', 'lowered' );
 
       // Invalida convocante caso tenha um nível em Voth menor que 2
       if( summonerPaths.voth.skill < 2 )

@@ -84,6 +84,24 @@ defineProperties: {
       'Em remobilizações, a teus canalizadores com ao menos 3 níveis positivos em Voth e sem 1 anjo ativo é habilitada a opção "anjo" na ação "convocar".\n\n' +
       'Esta magia, quer esteja em uso ou não, é findada após usares uma magia negativa.';
 
+    /// Valida dono
+    effects.validateOwner = function ( owner ) {
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !magic.isInUse );
+        m.oAssert( owner instanceof m.Being );
+        m.oAssert( owner.content.stats.combativeness?.channeling );
+        m.oAssert( !magic.channeler || magic.channeler == owner );
+      }
+
+      // Validação da polaridade
+      if( owner.content.stats.combativeness.channeling.paths[ magic.content.typeset.path ].polarity != 'positive' )
+        return m.noticeBar.show( 'Dono deve ter polaridade positiva em Voth.', 'warning', 'lowered' );
+
+      // Indica que dono é válido
+      return true;
+    }
+
     /// Valida convocante
     effects.validateSummoner = function ( summoner ) {
       // Identificadores
@@ -97,6 +115,10 @@ defineProperties: {
         m.oAssert( summoner.deck == magic.deck );
         m.oAssert( summoner.activity == 'active' );
       }
+
+      // Invalida convocante caso não se esteja no período da remobilização
+      if( m.GameMatch.current?.flow.period?.name != 'redeployment-period' )
+        return m.noticeBar.show( 'O fluxo deve estar no período da remobilização.', 'warning', 'lowered' );
 
       // Invalida convocante caso tenha um nível em Voth menor que 3
       if( summonerPaths.voth.skill < 3 )

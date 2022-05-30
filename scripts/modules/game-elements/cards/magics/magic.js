@@ -10,6 +10,8 @@ export const Magic = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
+    m.oAssert( !this.isToAttach || typeset.attachability );
+    m.oAssert( !this.isToAttach || typeset.duration != 'immediate' );
     m.oAssert( !this.isDynamicPersistence || !stats.current.manaCost.toPersist );
     m.oAssert( [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ].includes( typeset.path ) );
     m.oAssert( [ 'positive', 'apolar', 'negative' ].includes( typeset.polarity ) );
@@ -33,6 +35,9 @@ export const Magic = function ( config = {} ) {
   }
 
   // Atribuição de propriedades pré-superconstrutor
+
+  /// Para magias persistentes e permanentes com alvo direto, sempre as define como vinculáveis
+  if( typeset.attachability && [ 'persistent', 'permanent' ].includes( typeset.duration ) ) this.isToAttach = true;
 
   /// Conteúdo
 
@@ -79,8 +84,14 @@ defineProperties: {
     /// Indica canalizador dono da magia
     magic.channeler = null;
 
+    /// Indica alvos da magia
+    magic.targets = [];
+
     /// Indica magia que se opõe a atual
     magic.oppositeMagic = null;
+
+    /// Indica se magia deve ser vinculada ao alvo
+    magic.isToAttach = false;
 
     /// Indica se magia tem custo de persistência dinâmico
     magic.isDynamicPersistence = false;
@@ -176,6 +187,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( this.activity == 'active' );
         m.oAssert( this.channeler );
+        m.oAssert( !this.isToAttach || this.targets.length == 1 );
       }
 
       // Encerra função caso magia já esteja sendo usada
@@ -186,6 +198,9 @@ defineProperties: {
 
       // Identifica que magia está sendo usada
       this.isInUse = true;
+
+      // Caso magia deva ser vinculada ao alvo, realiza esse processo
+      if( this.isToAttach ) this.targets[0].attach( this );
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
@@ -208,6 +223,9 @@ defineProperties: {
 
       // Desvincula magia de vinculante, quando existente
       this.attacher?.detach( this );
+
+      // Limpa alvos da magia
+      while( this.targets.length ) this.targets.shift();
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.channeler ] )

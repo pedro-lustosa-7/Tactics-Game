@@ -469,6 +469,15 @@ defineProperties: {
             // Adiciona evento para o controle da disponibilidade de ação 'Equipar'
             m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
           }
+
+          // Para caso carta alvo seja um canalizador
+          if( card.content.stats.combativeness.channeling ) {
+            // Executa controle de 'Canalizar'
+            m.ActionChannel.controlAvailability( { eventTarget: card } );
+
+            // Adiciona evento para o controle da disponibilidade de ação 'Canalizar'
+            m.events.cardActivityEnd.any.add( card, m.ActionChannel.controlAvailability, { context: m.ActionChannel } );
+          }
         }
       }
 
@@ -643,7 +652,7 @@ defineProperties: {
           while( card.actions.length ) card.actions.shift();
 
           // Quando existentes, remove eventos de atividade para o controle de ações
-          for( let action of [ m.ActionEquip, m.ActionHandle ] )
+          for( let action of [ m.ActionEquip, m.ActionHandle, m.ActionChannel ] )
             m.events.cardActivityEnd.any.remove( card, action.controlAvailability, { context: action } );
 
           // Quando existentes, remove eventos de mudança de equipamentos para o controle de ações
