@@ -49,7 +49,7 @@ defineProperties: {
     typeset.availability = 2;
 
     /// Duração
-    typeset.duration = 'immediate';
+    typeset.duration = 'persistent';
 
     // Atribuição de propriedades de 'content.stats.current'
     let currentStats = content.stats.current;
@@ -78,8 +78,8 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser capaz de atacar com "cortar".\n\n' +
-      'No combate atual, caso o próximo ataque "cortar" de alvo inflija dano, o ente mirado é afastado ou, se esse ataque já o removeria, findado.\n\n' +
-      'O oponente pode gastar 1 ponto de destino incontestável para que, ao invés disso, esse ataque seja automaticamente um crítico.';
+      'Tendo alvo infligido dano com "cortar": o defensor é afastado ou, se esse ataque já o removeria, findado; esta magia é desusada.\n\n' +
+      'O oponente pode gastar 1 ponto de destino incontestável para que, ao invés de remover seu defensor, o ataque "cortar" de alvo seja automaticamente um crítico.';
   }
 
   // Ordem inicial das variações desta carta na grade

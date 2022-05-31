@@ -11,6 +11,8 @@ export const Equipment = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
+    m.oAssert( this.isToAttach || typeset.usage == 'static' );
+    m.oAssert( this.isToAttach || !this.isEmbedded );
     m.oAssert( [ m.Humanoid, m.Weapon ].includes( typeset.attachability ) );
     m.oAssert( [ 'weapon', 'garment', 'implement' ].includes( typeset.equipage ) );
     m.oAssert( [ 'light', 'medium', 'heavy' ].includes( typeset.weight ) );
@@ -66,6 +68,9 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Indica se equipamento deve ser vinculado ao alvo
+    equipment.isToAttach = true;
+
     /// Indica se equipamento é um vinculado embutido
     equipment.isEmbedded = false;
 
@@ -84,20 +89,20 @@ defineProperties: {
       // Sinaliza início da mudança de atividade, se aplicável
       if( formerActivity != 'active' ) m.events.cardActivityStart.active.emit( this );
 
-      // Equipa vinculados externos, ou encerra função caso isso não tenha sido possível
-      if( !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
+      // Equipa equipamentos vinculáveis e externos, ou encerra função caso isso não tenha sido possível
+      if( this.isToAttach && !this.isEmbedded && !attacher.equip( this, 'external' ) ) return false;
 
-      // Procedimentos para caso equipamento ainda não esteja ativo
+      // Para caso equipamento ainda não esteja ativo
       if( formerActivity != 'active' ) {
         // Altera atividade
         this.activity = 'active';
 
         // Atualiza estado de vinculados do equipamento
         this.updateAttachments();
-      }
 
-      // Sinaliza fim da mudança de atividade, se aplicável
-      if( formerActivity != 'active' ) m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
+        // Sinaliza fim da mudança de atividade
+        m.events.cardActivityEnd.active.emit( this, { formerActivity: formerActivity } );
+      }
 
       // Usa equipamento, se estático
       if( this.content.typeset.usage == 'static' ) this.use()
@@ -106,16 +111,19 @@ defineProperties: {
       else if( attacher instanceof Equipment && attacher.isInUse ) this.use()
 
       // Do contrário, avalia se equipamento deve ser usado automaticamente
-      else {
-        // Encerra função caso seu vinculante não tenha mãos disponíveis para o uso do equipamento
-        if( !attacher.hands?.available ) return this;
+      else usageCheck: {
+        // Encerra avaliação de uso caso seu vinculante não tenha mãos disponíveis para o uso do equipamento
+        if( !attacher.hands?.available ) break usageCheck;
 
-        // Encerra função caso caso haja apenas 1 mão disponível e o equipamento seja bimanual
-        if( attacher.hands.available == 1 && this.content.typeset.wielding == 'two-handed' ) return this;
+        // Encerra avaliação de uso caso caso haja apenas 1 mão disponível e o equipamento seja bimanual
+        if( attacher.hands.available == 1 && this.content.typeset.wielding == 'two-handed' ) break usageCheck;
 
         // Usa equipamento
         this.use();
       }
+
+      // Caso equipamento não seja vinculável, afasta-o
+      if( !this.isToAttach ) this.inactivate( 'withdrawn' );
 
       // Retorna equipamento
       return this;
@@ -148,8 +156,8 @@ defineProperties: {
         if( !( this.slot?.environment instanceof m.Table ) ) deck.owner.pool.put( this );
       }
 
-      // Para equipamentos ativos: desequipa equipamento, ou, se ele for um vinculado embutido, apenas o desusa
-      if( this.activity == 'active' ) this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
+      // Para equipamentos ativos, desequipa equipamento, ou, se ele for invinculável ou embutido, apenas o desusa
+      if( this.activity == 'active' ) !this.isToAttach || this.isEmbedded ? this.disuse() : this.attacher.unequip( this );
 
       // Altera atividade
       this.activity = newActivity;

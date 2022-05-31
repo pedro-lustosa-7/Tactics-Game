@@ -27,6 +27,9 @@ defineProperties: {
     /// Nome
     magic.name = 'magic-astral-projection';
 
+    /// Indica se magia deve ser vinculada ao alvo
+    magic.isToAttach = true;
+
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 

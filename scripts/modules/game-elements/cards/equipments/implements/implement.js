@@ -12,7 +12,6 @@ export const Implement = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( [ 'no-handed', 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
-    m.oAssert( typeset.usage == 'static' || !this.isConsumable );
     m.oAssert( typeset.usage == 'dynamic' || typeset.attachability == m.Humanoid );
     m.oAssert( typeset.usage == 'dynamic' || typeset.wielding == 'no-handed' );
     m.oAssert( typeset.wielding == 'no-handed' || typeset.attachability == m.Humanoid );
@@ -38,9 +37,6 @@ defineProperties: {
     if( m.app.isInDevelopment ) m.oAssert( implement instanceof Implement );
 
     // Atribuição de propriedades iniciais
-
-    /// Indica se apetrecho é consumível
-    implement.isConsumable = false;
 
     /// Usa apetrecho
     implement.use = function() {

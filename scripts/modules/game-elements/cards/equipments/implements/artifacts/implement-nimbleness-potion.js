@@ -30,7 +30,7 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Indica se apetrecho é consumível
-    implement.isConsumable = true;
+    implement.isToAttach = false;
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;

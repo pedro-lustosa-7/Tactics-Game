@@ -48,10 +48,10 @@ export const GameUser = function ( config = {} ) {
         new m.WeaponBardiche( { grade: 'masterpiece' } ),
         new m.ImplementWolfmancyFlute(),
         new m.WeaponGada(),
-        new m.ImplementPoison(),
+        new m.ImplementFrenzyFragrance(),
         new m.ImplementPitch(),
         new m.MagicShrinkage(),
-        new m.MagicRuination(),
+        new m.MagicWitheringSlash(),
         new m.MagicHeartstop(),
         new m.MagicAbiosphere(),
         new m.MagicHypogravity(),
@@ -124,7 +124,6 @@ export const GameUser = function ( config = {} ) {
         new m.MagicTheChampion(),
         new m.MagicStoneskin(),
         new m.MagicOrchestrate(),
-        //new m.MagicHypergravity(),
         new m.MagicWeave()
       ], true );
 
@@ -138,11 +137,10 @@ export const GameUser = function ( config = {} ) {
         new m.DwarfCrossbowman( { level: 1 } ),
         new m.GnomeWarlock( { level: 3 } ),
         new m.WeaponFlail(),
-        new m.ImplementPoison(),
+        new m.ImplementHolyWater(),
         new m.WeaponLongbow(),
         new m.MagicBarkskin(),
-        new m.MagicConsume(),
-        //new m.MagicTheWinter()
+        new m.MagicConsume()
       ], true );
 
       // Nome de exibição

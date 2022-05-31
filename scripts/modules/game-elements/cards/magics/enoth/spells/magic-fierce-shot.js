@@ -49,7 +49,7 @@ defineProperties: {
     typeset.availability = 2;
 
     /// Duração
-    typeset.duration = 'immediate';
+    typeset.duration = 'persistent';
 
     // Atribuição de propriedades de 'content.stats.current'
     let currentStats = content.stats.current;
@@ -78,8 +78,8 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser capaz de atacar com "disparar".\n\n' +
-      'No combate atual, o próximo ataque "disparar" de alvo adiciona a seus pontos de penetração a extensão de seu alcance efetivo.\n\n' +
-      'Em adição, esse ataque é automaticamente um crítico se seu alcance efetivo for maior que R2.';
+      'O próximo ataque "disparar" de alvo: adiciona a seus pontos de penetração a extensão de seu alcance efetivo; é automaticamente um crítico se seu alcance efetivo for maior que R2.\n\n' +
+      'Esta magia é desusada após alvo ter atacado com "disparar".';
   }
 
   // Ordem inicial das variações desta carta na grade

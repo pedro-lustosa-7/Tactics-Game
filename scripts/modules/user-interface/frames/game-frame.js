@@ -803,7 +803,7 @@ defineProperties: {
             caption: m.languages.keywords.getMisc( 'target' ) + ':',
             text: {
               value: m.languages.keywords.getAttachability( cardTypeset.attachability.name ),
-              hoverText: !sourceAttacher ? '' : sourceAttacher == sourceOwner ?
+              hoverText: !sourceCard.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
                 `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }` : (
                   `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }\n` +
                   `Vinculado a ${ sourceAttacher.content.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
@@ -972,7 +972,8 @@ defineProperties: {
                 sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.title } em ${ sourceCard.channeler.slot.name }` : ''
               ) + (
                 sourceCard.attacher ?
-                  `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` : ''
+                  `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` :
+                sourceCard.isToAttach ? 'Vinculável' : 'Invinculável'
               ) ).trimStart()
             }
           } )
@@ -2427,7 +2428,7 @@ defineProperties: {
             } )();
 
             // Retorna texto suspenso atualizado
-            return !sourceAttacher ? '' : sourceAttacher == sourceOwner ?
+            return !sourceCard.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
               `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }` : (
                 `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }\n` +
                 `Vinculado a ${ sourceAttacher.content.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
@@ -2441,7 +2442,8 @@ defineProperties: {
               sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.title } em ${ sourceCard.channeler.slot.name }` : ''
             ) + (
               sourceCard.attacher ?
-                `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` : ''
+                `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` :
+              sourceCard.isToAttach ? '\nVinculável' : '\nInvinculável'
             ) ).trimStart();
           }
         } )();
