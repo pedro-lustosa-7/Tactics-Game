@@ -572,6 +572,18 @@ defineProperties: {
       }
     };
 
+    // Mudança de potência
+    cardContentStart.potency = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-potency', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-potency', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-start-potency', 'card-content-start-any' );
+      }
+    };
+
     // Mudança de efetividade
     cardContentStart.effectivity = {
       // Adiciona evento
@@ -819,6 +831,18 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-content-end-mana-faoth', 'card-content-end-mana', 'card-content-end-any' );
+      }
+    };
+
+    // Mudança de potência
+    cardContentEnd.potency = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-potency', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-potency', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-content-end-potency', 'card-content-end-any' );
       }
     };
 

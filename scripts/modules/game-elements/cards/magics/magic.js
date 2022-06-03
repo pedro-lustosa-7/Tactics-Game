@@ -183,6 +183,10 @@ defineProperties: {
 
     /// Usa magia
     magic.use = function () {
+      // Identificadores
+      var magicPath = this.content.typeset.path,
+          channelerMana = this.channeler.content.stats.combativeness.channeling.mana;
+
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.activity == 'active' );
@@ -198,6 +202,27 @@ defineProperties: {
 
       // Identifica que magia está sendo usada
       this.isInUse = true;
+
+      // Para caso haja mana atribuído para a magia
+      if( channelerMana.assigned ) {
+        // Gasta o mana para a canalização da magia
+        channelerMana.reduce( this.applyPolarityTax( channelerMana.assigned ), magicPath );
+
+        // Define custo de uso inicial da magia
+        this.content.stats.current.manaCost.usage = channelerMana.assigned;
+
+        // Sinaliza início da mudança de potência
+        m.events.cardContentStart.potency.emit( this );
+
+        // Define potência da magia
+        this.content.stats.current.potency = this.content.stats.base.potency = channelerMana.assigned;
+
+        // Sinaliza fim da mudança de potência
+        m.events.cardContentEnd.potency.emit( this );
+
+        // Limpa registro de mana atribuído para a magia
+        channelerMana.assigned = 0;
+      }
 
       // Caso magia deva ser vinculada ao alvo, realiza esse processo
       if( this.isToAttach ) this.targets[0].attach( this );
@@ -221,6 +246,21 @@ defineProperties: {
       // Identifica que magia não está mais sendo usada
       this.isInUse = false;
 
+      // Zera custo de uso da magia
+      this.content.stats.current.manaCost.usage = 0;
+
+      // Para caso potência da magia não seja 0
+      if( this.content.stats.current.potency ) {
+        // Sinaliza início da mudança de potência
+        m.events.cardContentStart.potency.emit( this );
+
+        // Zera potência da magia
+        this.content.stats.current.potency = this.content.stats.base.potency = 0;
+
+        // Sinaliza fim da mudança de potência
+        m.events.cardContentEnd.potency.emit( this );
+      }
+
       // Desvincula magia de vinculante, quando existente
       this.attacher?.detach( this );
 
@@ -239,6 +279,29 @@ defineProperties: {
     magic.copy = function () {
       // Retorna cópia da carta
       return new this.constructor();
+    }
+
+    /// Retorna mana passado com ônus de polaridade, quando aplicável
+    magic.applyPolarityTax = function ( amount, channeler = this.channeler ) {
+      // Identificadores
+      var magicPolarity = this.content.typeset.polarity,
+          channelerPath = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ];
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( amount >= 0 );
+        m.oAssert( Number.isInteger( amount ) );
+        m.oAssert( !this.channeler || this.channeler == channeler );
+      }
+
+      // Não altera o mana se magia for apolar
+      if( magicPolarity == 'apolar' ) return amount;
+
+      // Quando necessário, ajusta o mana para que considere o ônus de polaridade
+      if( magicPolarity != channelerPath.polarity ) amount = Math.round( amount * ( 1 + .2 * channelerPath.skill ) );
+
+      // Retorna mana ajustado
+      return amount;
     }
 
     // Atribuição de propriedades de 'maxAttachments'
@@ -310,7 +373,10 @@ defineProperties: {
     /// Custo de mana para persistência
     currentManaCost.toPersist = 0;
 
-    /// Custo de mana máximo para uso da magia
+    // Custo de mana durante um uso da magia
+    currentManaCost.usage = 0;
+
+    /// Custo de mana máximo por uso da magia
     currentManaCost.maxUsage = 20;
 
     // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'

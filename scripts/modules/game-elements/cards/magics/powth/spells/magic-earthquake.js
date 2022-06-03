@@ -69,7 +69,7 @@ defineProperties: {
     /// Custo de mana para sustentação
     currentManaCost.toSustain = 3;
 
-    /// Custo de mana máximo para uso da magia
+    /// Custo de mana máximo por uso da magia
     currentManaCost.maxUsage = 12;
 
     // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'

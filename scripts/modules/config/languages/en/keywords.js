@@ -173,7 +173,7 @@ import * as m from '../../../../modules.js';
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case undefined:
-          return 'Unattachable';
+          return 'Null';
         case 'Being':
           return config.plural ? 'Beings' : 'Being';
         case 'PhysicalBeing':

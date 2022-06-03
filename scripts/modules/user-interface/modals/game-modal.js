@@ -23,7 +23,7 @@ export const GameModal = function ( config = {} ) {
   // Configurações pós-superconstrutor
 
   /// Atribuição do nome da modal
-  this.name = name || this.name;
+  if( name ) this.name = name.endsWith( '-modal' ) ? name : name + '-modal';
 
   /// Atribuição do texto de bitmap, se existente
   if( modalText )

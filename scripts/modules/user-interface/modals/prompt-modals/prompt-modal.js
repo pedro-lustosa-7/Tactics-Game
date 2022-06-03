@@ -64,7 +64,7 @@ export const PromptModal = function ( config = {} ) {
     submitButton.addListener( 'click', action );
 
     /// Para caso modal deva ser removida após a ação passada
-    if( isToRemoveAfterAction ) submitButton.addListener( 'click', this.remove.bind( this ) );
+    if( isToRemoveAfterAction ) submitButton.addListener( 'click', () => this.content.inputsSet.textInput.isValid ? this.remove() : null, this );
   }
 }
 
@@ -89,7 +89,7 @@ defineProperties: {
     /// Campo de texto
     inputsSet.textInput = inputsSet.addChild( new PIXI.TextInput( {
       input: {
-        font: '15px Source Sans Pro, sans-serif', padding: '4px', width: '210px', color: PIXI.utils.hex2string( m.data.colors.white ),
+        font: '15px Source Sans Pro, sans-serif', padding: '4px', width: '250px', color: PIXI.utils.hex2string( m.data.colors.white ),
         borderBottom: 'solid 1px ' + PIXI.utils.hex2string( m.data.colors.darkBlue )
       }
     } ) );

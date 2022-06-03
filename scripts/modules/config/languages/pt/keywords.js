@@ -183,7 +183,7 @@ import * as m from '../../../../modules.js';
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case undefined:
-          return 'Invinculável';
+          return 'Nulo';
         case 'Being':
           return config.plural ? 'Entes' : 'Ente';
         case 'PhysicalBeing':

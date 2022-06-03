@@ -80,6 +80,28 @@ defineProperties: {
         magicTargetsBar.remove();
       }
 
+      // Para caso magia tenha custo de mana para canalização
+      if( target.content.stats.current.manaCost.toChannel.min ) {
+        // Identificadores
+        let magicPath = target.content.typeset.path,
+            manaCost = target.content.stats.current.manaCost.toChannel,
+            channelerMana = trigger.content.stats.combativeness.channeling.mana;
+
+        // Atribui custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
+        [ target.applyPolarityTax( manaCost.max, trigger ), channelerMana.current[ magicPath ] ].includes( target.applyPolarityTax( manaCost.min, trigger ) ) ?
+          channelerMana.assigned = manaCost.min :
+          new m.PromptModal( {
+            name: 'mana-cost-modal',
+            text: 'Define o mana a ser gasto na canalização da magia, desconsiderando o eventual ônus de polaridade.',
+            inputConfig: configManaCostModal.bind( this ),
+            action: assignMana.bind( this ),
+            isToRemoveAfterAction: true
+          } ).insert();
+
+        // Caso mana ainda não tenha sido atribuído, interrompe execução da função para sua atribuição
+        if( !channelerMana.assigned ) yield;
+      }
+
       // Ativa magia, caso ela ainda não o tenha sido
       if( target.activity != 'active' ) target.activate( trigger );
 
@@ -88,6 +110,67 @@ defineProperties: {
 
       // Comete ação
       return this.commit();
+
+      // Atribui o mana para canalização da magia
+      function assignMana () {
+        // Identificadores
+        var promptModal = m.app.pixi.stage.children.find( child => child.name == 'mana-cost-modal' ),
+            manaCostInput = promptModal?.content.inputsSet.textInput,
+            { htmlInput } = manaCostInput ?? {};
+
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( htmlInput );
+
+        // Encerra função caso campo de inserção esteja inválido
+        if( !manaCostInput.isValid ) return false;
+
+        // Atribuição do mana
+        this.trigger.content.stats.combativeness.channeling.mana.assigned = Number( htmlInput.value );
+
+        // Prossegue com execução da ação
+        return this.currentExecution.next();
+      }
+
+      // Configura custo de mana
+      function configManaCostModal( targetModal, targetInput ) {
+        // Identificadores
+        var { htmlInput } = targetInput,
+            placeholderText = 'Apenas dígitos, ',
+            { path: magicPath, duration: magicDuration } = this.target.content.typeset,
+            manaCost = this.target.content.stats.current.manaCost.toChannel,
+            channelerMana = this.trigger.content.stats.combativeness.channeling.mana.current[ magicPath ],
+            adjustedMaxMana = Math.min( channelerMana, manaCost.max );
+
+        // Validação
+        if( m.app.isInDevelopment ) {
+          m.oAssert( targetModal instanceof m.PromptModal );
+          m.oAssert( targetInput instanceof PIXI.TextInput );
+          m.oAssert( targetInput.name == 'mana-cost-modal-input' );
+        }
+
+        // Ajusta mana máximo para canalização de modo que considere o ônus de polaridade
+        while( channelerMana < this.target.applyPolarityTax( adjustedMaxMana, this.trigger ) ) adjustedMaxMana--;
+
+        // Ajusta texto de aviso do campo de inserção
+        placeholderText += magicDuration == 'persistent' ?
+          `múltiplos de ${ manaCost.min } e até ${ adjustedMaxMana }` : `entre ${ manaCost.min } e ${ adjustedMaxMana }`;
+
+        // Configura propriedades do campo de inserção
+
+        /// Texto de aviso
+        targetInput.placeholder = placeholderText;
+
+        /// Quantidade máxima de caracteres
+        targetInput.maxLength = 2;
+
+        // Evento para limitar caracteres usáveis para dígitos
+        targetInput.addListener( 'input', () => htmlInput.value = htmlInput.value.replace( /\D/g, '' ) );
+
+        // Evento para definir validade do campo de inserção
+        targetInput.addListener( 'input', () => targetInput.isValid =
+          htmlInput.value >= manaCost.min && htmlInput.value <= adjustedMaxMana && ( magicDuration != 'persistent' || htmlInput.value % manaCost.min == 0 )
+        );
+      }
     }
 
     /// Valida alvos da ação
@@ -101,8 +184,7 @@ defineProperties: {
       // Identificadores
       var [ triggerDeck, targetDeck ] = [ this.trigger.deck, target.deck ?? target.summoner?.deck ],
           [ triggerOwner, targetOwner ] = [ triggerDeck?.owner, targetDeck?.owner ],
-          { channeling } = this.trigger.content.stats.combativeness,
-          { paths: channelerPaths } = channeling;
+          channelerPaths = this.trigger.content.stats.combativeness.channeling.paths;
 
       // Validação do componente
       if( target instanceof m.CardSlot )
@@ -131,13 +213,11 @@ defineProperties: {
       // Para magias com custo de mana para canalização
       if( target.content.stats.current.manaCost.toChannel.min ) {
         // Identificadores
-        let magicPolarity = target.content.typeset.polarity,
-            magicMinMana = target.content.stats.current.manaCost.toChannel.min,
-            channelerPolarity = channelerPaths[ target.content.typeset.path ].polarity,
-            channelerMana = channeling.mana.current[ target.content.typeset.path ];
+        let magicMinMana = target.content.stats.current.manaCost.toChannel.min,
+            channelerMana = this.trigger.content.stats.combativeness.channeling.mana.current[ target.content.typeset.path ];
 
-        // Para magias polares, ajusta custo de mana mínimo da magia para que considere ônus de polaridade
-        if( ![ 'apolar', channelerPolarity ].includes( magicPolarity ) ) magicMinMana *= 1 + .2 * channelerPaths[ target.content.typeset.path ].skill;
+        // Ajusta custo de mana mínimo da magia para que considere ônus de polaridade, quando existente
+        magicMinMana = target.applyPolarityTax( magicMinMana, this.trigger );
 
         // Validação do custo de mana
         if( channelerMana < magicMinMana )

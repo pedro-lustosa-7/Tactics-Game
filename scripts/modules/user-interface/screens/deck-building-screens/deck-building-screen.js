@@ -400,7 +400,8 @@ defineProperties: {
       // Se ainda não feito, caso conjunto de baralhos ainda possa receber cartas retorna uma modal de confirmação da operação de salvar
       if( !gameModal && decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) )
         return new m.ConfirmationModal( {
-          text: buildConfirmationText(), acceptAction: decks.saveDecksSet.bind( decks )
+          text: buildConfirmationText(),
+          acceptAction: decks.saveDecksSet.bind( decks )
         } ).insert();
 
       // Remove do canvas modal de confirmação, caso exista
@@ -415,8 +416,10 @@ defineProperties: {
       // Caso modal de submissão do nome do conjunto de baralhos ainda não tenha sido mostrada, mostra-a
       if( !gameModal )
         return new m.PromptModal( {
-          name: 'decks-name-modal', action: setDecksName.bind( decks ), inputConfig: configDecksNameInput.bind( decks ),
-          text: `Define o nome deste ${ this.main.sideDeck?.cards.length ? 'conjunto de baralhos' : 'baralho' }.`
+          name: 'decks-name-modal',
+          text: `Define o nome deste ${ this.main.sideDeck?.cards.length ? 'conjunto de baralhos' : 'baralho' }.`,
+          inputConfig: configDecksNameInput.bind( decks ),
+          action: setDecksName.bind( decks )
         } ).insert();
 
       // Remove do canvas modal de inserção do nome do baralho, caso exista
@@ -482,34 +485,6 @@ defineProperties: {
         return confirmationText;
       }
 
-      /// Atribui nomes aos baralhos
-      function setDecksName() {
-        // Identificadores
-        var userDecks = m.GameUser.current.decks,
-            promptModal = m.app.pixi.stage.children.find( child => child.name == 'decks-name-modal' ),
-            decksNameInput = promptModal?.content.inputsSet.textInput,
-            { htmlInput } = decksNameInput ?? {};
-
-        // Validação
-        if( m.app.isInDevelopment ) m.oAssert( htmlInput );
-
-        // Encerra função caso campo de inserção esteja inválido
-        if( !decksNameInput.isValid ) return false;
-
-        // Define nome dos baralhos principal e coadjuvante
-        for( let deckType of [ 'main', 'side' ] ) this[ deckType ].name = htmlInput.value.trim().toLowerCase().replace( /\s/g, '-' ) + `-${ deckType }-deck`;
-
-        // Define nome de exibição do baralho principal
-        this.main.displayName = htmlInput.value.trim();
-
-        // Caso nome do baralho principal alvo seja igual ao de outro do mesmo usuário, ajusta seu nome e o de seu baralho coadjuvante
-        for( let i = 2, mainName = this.main.name, sideName = this.side.name; userDecks.some( deck => deck.name == this.main.name && deck != this.base ); i++ )
-          [ this.main.name, this.side.name ] = [ mainName + '-' + i, sideName + '-' + i ];
-
-        // Torna a executar operação de salvar conjunto de baralhos
-        return this.saveDecksSet();
-      }
-
       /// Configura campo de inserção do nome dos baralhos
       function configDecksNameInput( targetModal, targetInput ) {
         // Identificadores
@@ -543,6 +518,34 @@ defineProperties: {
 
         // Evento para definir validade do campo de inserção
         targetInput.addListener( 'input', () => targetInput.isValid = htmlInput.value.length > 0 && htmlInput.value.length <= targetInput.maxLength );
+      }
+
+      /// Atribui nomes aos baralhos
+      function setDecksName() {
+        // Identificadores
+        var userDecks = m.GameUser.current.decks,
+            promptModal = m.app.pixi.stage.children.find( child => child.name == 'decks-name-modal' ),
+            decksNameInput = promptModal?.content.inputsSet.textInput,
+            { htmlInput } = decksNameInput ?? {};
+
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( htmlInput );
+
+        // Encerra função caso campo de inserção esteja inválido
+        if( !decksNameInput.isValid ) return false;
+
+        // Define nome dos baralhos principal e coadjuvante
+        for( let deckType of [ 'main', 'side' ] ) this[ deckType ].name = htmlInput.value.trim().toLowerCase().replace( /\s/g, '-' ) + `-${ deckType }-deck`;
+
+        // Define nome de exibição do baralho principal
+        this.main.displayName = htmlInput.value.trim();
+
+        // Caso nome do baralho principal alvo seja igual ao de outro do mesmo usuário, ajusta seu nome e o de seu baralho coadjuvante
+        for( let i = 2, mainName = this.main.name, sideName = this.side.name; userDecks.some( deck => deck.name == this.main.name && deck != this.base ); i++ )
+          [ this.main.name, this.side.name ] = [ mainName + '-' + i, sideName + '-' + i ];
+
+        // Torna a executar operação de salvar conjunto de baralhos
+        return this.saveDecksSet();
       }
     }
 

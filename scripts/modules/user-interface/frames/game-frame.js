@@ -2359,6 +2359,42 @@ defineProperties: {
         );
       }
 
+      // Para potência
+      else if( eventType == 'potency' && cardData.sections.potency ) {
+        // Identificadores
+        let potencyText = cardData.sections.potency.text;
+
+        // Atualiza valor do texto
+        potencyText.text = sourceStats.current.potency.toString();
+
+        // Atualiza cor do texto
+        potencyText.tint =
+          sourceStats.current.potency > sourceStats.base.potency ? m.data.colors.green :
+          sourceStats.current.potency < sourceStats.base.potency ? m.data.colors.red :
+          m.data.colors.white;
+
+        // Atualiza texto suspenso do texto
+        potencyText.hoverText = ( function () {
+          // Identificadores
+          var hoverText = '',
+              [ currentPotency, basePotency ] = [ sourceStats.current.potency, sourceStats.base.potency ];
+
+          // Exibição do custo de persistência, se aplicável
+          if( sourceTypeset.duration == 'persistent' ) hoverText += 'Custo de persistência: ' + (
+            sourceCard.isDynamicPersistence && !sourceStats.current.manaCost.toPersist ? 'Dinâmico' : sourceStats.current.manaCost.toPersist.toString()
+          );
+
+          // Encerra função caso potência atual seja igual à base
+          if( currentPotency == basePotency ) return hoverText;
+
+          // Adiciona a texto suspenso potência base
+          hoverText = `Base: ${ basePotency }\n` + hoverText;
+
+          // Retorna texto suspenso
+          return hoverText;
+        } )().trimEnd();
+      }
+
       // Para manobras
       else if( eventType == 'maneuver' ) {
         // Remonta seção de efetividade
