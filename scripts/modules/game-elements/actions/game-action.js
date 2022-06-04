@@ -153,6 +153,27 @@ defineProperties: {
       return this;
     }
 
+    /// Cancela execução da ação
+    action.cancel = function () {
+      // Não executa função caso ação não esteja sendo executada
+      if( !this.currentExecution ) return false;
+
+      // Identificadores
+      var eventTargets = [ this ].concat( this.trigger ?? [], this.target ?? [] );
+
+      // Sinaliza início do cancelamento da ação
+      for( let eventTarget of eventTargets ) m.events.actionChangeStart.cancel.emit( eventTarget, { action: this } );
+
+      // Encerra execução da ação
+      this.dispose();
+
+      // Sinaliza fim do cancelamento da ação
+      for( let eventTarget of eventTargets ) m.events.actionChangeEnd.cancel.emit( eventTarget, { action: this } );
+
+      // Retorna ação
+      return this;
+    }
+
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 

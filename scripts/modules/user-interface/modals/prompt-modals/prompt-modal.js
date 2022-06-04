@@ -89,7 +89,7 @@ defineProperties: {
     /// Campo de texto
     inputsSet.textInput = inputsSet.addChild( new PIXI.TextInput( {
       input: {
-        font: '15px Source Sans Pro, sans-serif', padding: '4px', width: '250px', color: PIXI.utils.hex2string( m.data.colors.white ),
+        font: '15px Source Sans Pro, sans-serif', padding: '4px', width: '240px', color: PIXI.utils.hex2string( m.data.colors.white ),
         borderBottom: 'solid 1px ' + PIXI.utils.hex2string( m.data.colors.darkBlue )
       }
     } ) );

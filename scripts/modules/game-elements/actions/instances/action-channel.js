@@ -52,7 +52,7 @@ defineProperties: {
       let actionTargetBar = new m.RemovableBar( {
         name: this.name,
         barText: 'Escolhe a magia alvo, com um duplo clique.',
-        cancelAction: this.dispose.bind( this )
+        cancelAction: this.cancel.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu alvo
@@ -66,8 +66,8 @@ defineProperties: {
         // Monta barra sobre notificação de seleção do alvo da magia
         let magicTargetsBar = new m.RemovableBar( {
           name: this.name,
-          barText: 'Escolhe o alvo dessa magia.',
-          cancelAction: this.dispose.bind( this )
+          barText: 'Escolhe o alvo da magia, com um duplo clique.',
+          cancelAction: this.cancel.bind( this )
         } );
 
         // Interrompe execução da função para seleção do alvo de sua magia
@@ -85,21 +85,28 @@ defineProperties: {
         // Identificadores
         let magicPath = target.content.typeset.path,
             manaCost = target.content.stats.current.manaCost.toChannel,
-            channelerMana = trigger.content.stats.combativeness.channeling.mana;
+            channelerMana = trigger.content.stats.combativeness.channeling.mana,
+            adjustedMana = {
+              min: target.applyPolarityTax( manaCost.min, trigger ), max: target.applyPolarityTax( manaCost.max, trigger )
+            },
+            modalText = 'Atribui o mana para a canalização da magia';
+
+        // Caso ônus de polaridade seja aplicável, acrescenta ao texto da modal de atribuição do mana observação sobre ele
+        if( manaCost.max != adjustedMana.max ) modalText += ', desconsiderando o ônus de polaridade';
+
+        // Ajuste final do texto da modal de atribuição do mana
+        modalText += '.';
 
         // Atribui custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
-        [ target.applyPolarityTax( manaCost.max, trigger ), channelerMana.current[ magicPath ] ].includes( target.applyPolarityTax( manaCost.min, trigger ) ) ?
+        [ adjustedMana.max, channelerMana.current[ magicPath ] ].includes( adjustedMana.min ) ?
           channelerMana.assigned = manaCost.min :
-          new m.PromptModal( {
+          yield new m.PromptModal( {
             name: 'mana-cost-modal',
-            text: 'Define o mana a ser gasto na canalização da magia, desconsiderando o eventual ônus de polaridade.',
+            text: modalText,
             inputConfig: configManaCostModal.bind( this ),
             action: assignMana.bind( this ),
             isToRemoveAfterAction: true
           } ).insert();
-
-        // Caso mana ainda não tenha sido atribuído, interrompe execução da função para sua atribuição
-        if( !channelerMana.assigned ) yield;
       }
 
       // Ativa magia, caso ela ainda não o tenha sido
@@ -135,30 +142,31 @@ defineProperties: {
       function configManaCostModal( targetModal, targetInput ) {
         // Identificadores
         var { htmlInput } = targetInput,
-            placeholderText = 'Apenas dígitos, ',
             { path: magicPath, duration: magicDuration } = this.target.content.typeset,
-            manaCost = this.target.content.stats.current.manaCost.toChannel,
+            { manaCost } = this.target.content.stats.current,
             channelerMana = this.trigger.content.stats.combativeness.channeling.mana.current[ magicPath ],
-            adjustedMaxMana = Math.min( channelerMana, manaCost.max );
+            adjustedMaxMana = Math.min( channelerMana, manaCost.toChannel.max );
 
         // Validação
         if( m.app.isInDevelopment ) {
           m.oAssert( targetModal instanceof m.PromptModal );
           m.oAssert( targetInput instanceof PIXI.TextInput );
           m.oAssert( targetInput.name == 'mana-cost-modal-input' );
+          m.oAssert( magicDuration != 'persistent' || manaCost.toPersist );
         }
 
         // Ajusta mana máximo para canalização de modo que considere o ônus de polaridade
         while( channelerMana < this.target.applyPolarityTax( adjustedMaxMana, this.trigger ) ) adjustedMaxMana--;
 
-        // Ajusta texto de aviso do campo de inserção
-        placeholderText += magicDuration == 'persistent' ?
-          `múltiplos de ${ manaCost.min } e até ${ adjustedMaxMana }` : `entre ${ manaCost.min } e ${ adjustedMaxMana }`;
+        // Caso magia seja uma persistente, ajusta mana máximo para que seja um múltiplo do custo de persistência
+        if( magicDuration == 'persistent' )
+          while( adjustedMaxMana % manaCost.toPersist ) adjustedMaxMana--;
 
         // Configura propriedades do campo de inserção
 
         /// Texto de aviso
-        targetInput.placeholder = placeholderText;
+        targetInput.placeholder = magicDuration == 'persistent' ?
+          `Apenas múltiplos de ${ manaCost.toPersist }, até ${ adjustedMaxMana }` : `Apenas dígitos, entre ${ manaCost.toChannel.min } e ${ adjustedMaxMana }`;
 
         /// Quantidade máxima de caracteres
         targetInput.maxLength = 2;
@@ -168,7 +176,8 @@ defineProperties: {
 
         // Evento para definir validade do campo de inserção
         targetInput.addListener( 'input', () => targetInput.isValid =
-          htmlInput.value >= manaCost.min && htmlInput.value <= adjustedMaxMana && ( magicDuration != 'persistent' || htmlInput.value % manaCost.min == 0 )
+          htmlInput.value >= manaCost.toChannel.min && htmlInput.value <= adjustedMaxMana &&
+          ( magicDuration != 'persistent' || htmlInput.value % manaCost.toPersist == 0 )
         );
       }
     }
@@ -236,11 +245,20 @@ defineProperties: {
       // Identificadores
       var targetType = this.target.content.typeset.attachability;
 
-      // Validação do vinculamento
-      if( !( target instanceof targetType ) )
+      // Validação da vinculação
+      if( !( target instanceof targetType ) ) {
+        // Notificação de validação para caso alvo escolhido seja uma casa
+        if( target instanceof m.CardSlot )
+          return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
+
+        // Notificação de validação para caso alvo da magia deva ser uma casa
+        if( targetType == m.CardSlot ) return null;
+
+        // Notificação de validação padrão
         return m.noticeBar.show(
           `Essa magia apenas pode mirar ${ m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }.`, 'warning', 'lowered'
         );
+      }
 
       // Validação do alvo da magia segundo seu efeito, se aplicável
       if( this.target.content.effects.validateTarget && !this.target.content.effects.validateTarget( target ) ) return false;

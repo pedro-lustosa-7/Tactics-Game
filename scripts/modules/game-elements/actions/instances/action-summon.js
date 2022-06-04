@@ -66,7 +66,7 @@ defineProperties: {
       new m.RemovableBar( {
         name: this.name,
         barText: barText,
-        cancelAction: this.dispose.bind( this )
+        cancelAction: this.cancel.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu alvo

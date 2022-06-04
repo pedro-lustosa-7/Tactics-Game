@@ -70,6 +70,12 @@ defineProperties: {
   // Para fim de mudanças em fluxo
   events.flowChangeEnd = {};
 
+  // Para início de mudanças em ações
+  events.actionChangeStart = {};
+
+  // Para fim de mudanças em ações
+  events.actionChangeEnd = {};
+
   // Métodos não configuráveis de 'events'
   Object.defineProperties( events, {
     // Adiciona evento
@@ -2051,6 +2057,74 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'flow-change-end-even-parity', 'flow-change-end-parity', 'flow-change-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'actionChangeStart'
+  actionChangeStart: {
+    // Identificadores
+    let actionChangeStart = events.actionChangeStart;
+
+    // Qualquer mudança de ação
+    actionChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-any', target, handler, config )
+    };
+
+    // Término da ação
+    actionChangeStart.finish = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-finish', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-finish', target, handler, config )
+    };
+
+    // Cancelamento da ação
+    actionChangeStart.cancel = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-cancel', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-cancel', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-start-cancel', 'action-change-start-finish', 'action-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'actionChangeEnd'
+  actionChangeEnd: {
+    // Identificadores
+    let actionChangeEnd = events.actionChangeEnd;
+
+    // Qualquer mudança de ação
+    actionChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-any', target, handler, config )
+    };
+
+    // Término da ação
+    actionChangeEnd.finish = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-finish', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-finish', target, handler, config )
+    };
+
+    // Cancelamento da ação
+    actionChangeEnd.cancel = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-cancel', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-cancel', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-end-cancel', 'action-change-end-finish', 'action-change-end-any' );
       }
     };
   }

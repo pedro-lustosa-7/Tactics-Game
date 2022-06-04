@@ -56,7 +56,7 @@ defineProperties: {
       let equipmentBar = new m.RemovableBar( {
         name: this.name,
         barText: 'Escolhe o equipamento alvo, com um duplo clique.',
-        cancelAction: this.dispose.bind( this )
+        cancelAction: this.cancel.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu equipamento
@@ -69,7 +69,7 @@ defineProperties: {
       let ownerBar = new m.RemovableBar( {
         name: this.name,
         barText: 'Escolhe o novo dono do equipamento alvo, com um duplo clique.',
-        cancelAction: this.dispose.bind( this )
+        cancelAction: this.cancel.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu novo dono
@@ -103,7 +103,7 @@ defineProperties: {
       if( !( target instanceof m.Equipment ) )
         return m.noticeBar.show( 'O alvo deve ser um equipamento.', 'warning', 'lowered' );
 
-      // Validação do tipo de vinculamento
+      // Validação do tipo de vinculação
       if( target.isEmbedded )
         return m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'warning', 'lowered' );
 

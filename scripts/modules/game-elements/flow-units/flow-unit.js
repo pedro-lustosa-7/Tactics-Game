@@ -183,6 +183,30 @@ defineProperties: {
       return false;
     }
 
+    /// Retorna estágio descendente
+    flowUnit.getChild = function ( childName ) {
+      // Identificadores
+      var targetChild = null;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( childName && typeof childName == 'string' );
+
+      // Itera por descendentes diretos
+      for( let child of this.children ) {
+        // Caso descendente tenha sido encontrado, retorna-o
+        if( childName == child.name ) return child;
+
+        // Tenta encontrar estágio alvo de modo recursivo
+        targetChild = child.getChild( childName ) || targetChild;
+
+        // Caso estágio alvo tenha sido encontrado, encerra iteração
+        if( targetChild ) break;
+      }
+
+      // Retorna estágio alvo
+      return targetChild;
+    }
+
     // Atribuição de propriedades de 'children'
     let children = flowUnit.children;
 

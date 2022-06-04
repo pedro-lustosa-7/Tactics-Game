@@ -67,6 +67,9 @@ export const Magic = function ( config = {} ) {
   m.events.cardUseEnd.useOut.add( this, function () {
     if( [ 'withdrawn', 'ended' ].includes( this.channeler.activity ) ) this.inactivate( this.channeler.activity );
   }, { context: this } );
+
+  /// Para limpar dados de magias cuja execução foi encerrada antes do uso
+  m.events.actionChangeEnd.cancel.add( this, this.clearExecution, { context: this } );
 }
 
 /// Propriedades do construtor
@@ -230,6 +233,23 @@ defineProperties: {
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
 
+      // Caso magia seja imediata, desusa-a
+      if( this.content.typeset.duration == 'immediate' ) return this.disuse();
+
+      // Para caso magia seja persistente
+      if( this.content.typeset.duration == 'persistent' ) {
+        // Captura estágio alvo
+        let gameFlow = m.GameMatch.current.flow,
+            eventStage = gameFlow.step instanceof m.AllocationStep ? 'breakSegment' : 'combatSegment',
+            stageOfUse = eventStage == 'combatSegment' ?
+              gameFlow.segment : gameFlow.round.getChild( 'postcombat-break-period' ).getChild( 'magics-block' ).children.find(
+                segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
+              );
+
+        // Adiciona evento para redução da potência da magia via seu custo de persistência
+        m.events.flowChangeEnd[ eventStage ].add( this, this.applyToPersistCost.bind( this, stageOfUse ), { once: true } );
+      }
+
       // Retorna magia
       return this;
     }
@@ -245,6 +265,9 @@ defineProperties: {
 
       // Identifica que magia não está mais sendo usada
       this.isInUse = false;
+
+      // Para magias persistentes, redefine seu custo de persistência
+      if( this.content.typeset.duration == 'persistent' ) this.content.stats.current.manaCost.toPersist = this.content.stats.base.manaCost.toPersist;
 
       // Zera custo de uso da magia
       this.content.stats.current.manaCost.usage = 0;
@@ -302,6 +325,70 @@ defineProperties: {
 
       // Retorna mana ajustado
       return amount;
+    }
+
+    /// Aplica custo de persistência a magias persistentes
+    magic.applyToPersistCost = function ( stageOfUse, eventData = {} ) {
+      debugger;
+
+      // Apenas executa função caso segmento alvo seja o de uso da magia
+      if( m.GameMatch.current.flow.segment != stageOfUse ) return false;
+
+      // Apenas executa função ao fim do segmento alvo
+      if( eventData.method != 'end' ) return false;
+
+      // Identificadores
+      var magicStats = this.content.stats,
+          gameFlow = m.GameMatch.current?.flow,
+          eventStage = gameFlow.period instanceof m.CombatPeriod ? 'combatSegment' : 'breakSegment',
+          updatedStageOfUse = eventStage == 'combatSegment' ?
+            stageOfUse :
+            gameFlow.block.children.find( segment => segment.name.endsWith( '-' + ( magicStats.current.potency - magicStats.current.manaCost.toPersist ) ) );
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.content.typeset.duration == 'persistent' );
+
+      // Para caso exista potência atual
+      if( magicStats.current.potency ) {
+        // Sinaliza início da mudança de potência
+        m.events.cardContentStart.potency.emit( this );
+
+        // Aplica redução da potência da magia
+        magicStats.current.potency = Math.max( magicStats.current.potency - magicStats.current.manaCost.toPersist, 0 );
+
+        // Sinaliza fim da mudança de potência
+        m.events.cardContentEnd.potency.emit( this );
+      }
+
+      // Caso potência atual da magia tenha chegado a 0, desusa-a, do contrário, adiciona novo evento de redução de potência
+      !magicStats.current.potency ?
+        this.disuse() : m.events.flowChangeEnd[ eventStage ].add( this, this.applyToPersistCost.bind( this, updatedStageOfUse ), { once: true } );
+    }
+
+    /// Limpa informações sobre execução da magia
+    magic.clearExecution = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory, eventType, action } = eventData,
+          channelerMana = this.channeler?.content.stats.combativeness.channeling.mana;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'action-change' );
+        m.oAssert( eventType == 'cancel' );
+        m.oAssert( action instanceof m.GameAction );
+      }
+
+      // Apenas executa função caso ação alvo seja 'canalizar'
+      if( action.name != 'action-channel' ) return;
+
+      // Limpa alvos da magia
+      while( this.targets.length ) this.targets.shift();
+
+      // Limpa mana atribuído para magia, quando aplicável
+      if( channelerMana ) channelerMana.assigned = 0;
+
+      // Para magias persistentes, redefine seu custo de persistência
+      if( this.content.typeset.duration == 'persistent' ) this.content.stats.current.manaCost.toPersist = this.content.stats.base.manaCost.toPersist;
     }
 
     // Atribuição de propriedades de 'maxAttachments'
