@@ -23,7 +23,7 @@ export const FlowSegment = function ( config = {} ) {
   this.displayName = config.displayName;
 
   /// Evento relacionado
-  this.flowEvent = config.parent.parent instanceof m.CombatPeriod ? 'combatSegment' : 'breakSegment';
+  this.flowEvent = config.parent.getParentStage( m.FlowPeriod ) instanceof m.CombatPeriod ? 'combatSegment' : 'breakSegment';
 
   // Superconstrutor
   m.FlowUnit.call( this, config );

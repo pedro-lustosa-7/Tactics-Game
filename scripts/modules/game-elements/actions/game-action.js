@@ -20,7 +20,10 @@ export const GameAction = function ( config = {} ) {
     m.oAssert( !this.iterativity || [ 'single', 'iterative' ].includes( this.iterativity ) );
   }
 
-  // Atribuição de propriedades
+  // Superconstrutor
+  PIXI.utils.EventEmitter.call( this );
+
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Acionante
   this.trigger = config.trigger ?? this.trigger;
@@ -98,6 +101,9 @@ defineProperties: {
         // Inclui construtor da ação no arranjo de ações singulares cometidas de seu acionante
         this.trigger.actions.singleCommitments.push( this.constructor );
       }
+
+      // Para caso etapa atual seja a da alocação, atualiza o custo de fluxo já gasto de seu acionante
+      if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) this.trigger.actions.spentFlowCost += this.flowCost;
 
       // Desenvolve jogada da ação, quando aplicável
       this.developMove();
@@ -203,3 +209,9 @@ defineProperties: {
       validationResult ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
   }
 }
+
+/// Propriedades do protótipo
+GameAction.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
+  // Construtor
+  constructor: { value: GameAction }
+} );

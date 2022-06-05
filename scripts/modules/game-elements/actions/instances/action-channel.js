@@ -61,6 +61,9 @@ defineProperties: {
       // Remove barra sobre seleção do alvo da ação
       actionTargetBar.remove();
 
+      // Define custo de fluxo da ação como igual ao do para canalização da magia alvo
+      this.flowCost = target.content.stats.current.flowCost.toChannel;
+
       // Para caso magia tenha um alvo
       if( target.content.typeset.attachability ) {
         // Monta barra sobre notificação de seleção do alvo da magia
@@ -112,11 +115,17 @@ defineProperties: {
       // Ativa magia, caso ela ainda não o tenha sido
       if( target.activity != 'active' ) target.activate( trigger );
 
+      // Comete ação
+      this.commit();
+
+      // Zera custo de fluxo da ação
+      this.flowCost = 0;
+
       // Usa magia
       target.use();
 
-      // Comete ação
-      return this.commit();
+      // Retorna ação
+      return this;
 
       // Atribui o mana para canalização da magia
       function assignMana () {
@@ -219,18 +228,40 @@ defineProperties: {
       if( !channelerPaths[ target.content.typeset.path ].skill )
         return m.noticeBar.show( 'O alvo deve ser de uma senda da que o acionante tenha ao menos 1 nível.', 'warning', 'lowered' );
 
+      // Para caso etapa atual seja a da alocação
+      if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
+        // Validação do tipo de magia
+        if( target.content.typeset.duration != 'persistent' && target.content.typeset.attachability != m.Magic )
+          return m.noticeBar.show( 'O alvo deve ser uma magia persistente, ou deve mirar magias.', 'warning', 'lowered' );
+      }
+
       // Para magias com custo de mana para canalização
       if( target.content.stats.current.manaCost.toChannel.min ) {
         // Identificadores
-        let magicMinMana = target.content.stats.current.manaCost.toChannel.min,
+        let minMana = target.content.stats.current.manaCost.toChannel.min,
+            adjustedMinMana = target.applyPolarityTax( minMana, this.trigger ),
             channelerMana = this.trigger.content.stats.combativeness.channeling.mana.current[ target.content.typeset.path ];
 
-        // Ajusta custo de mana mínimo da magia para que considere ônus de polaridade, quando existente
-        magicMinMana = target.applyPolarityTax( magicMinMana, this.trigger );
-
         // Validação do custo de mana
-        if( channelerMana < magicMinMana )
-          return m.noticeBar.show( 'O acionante deve ter mana suficiente para pagar ao menos o custo de mana mínimo do alvo, com seu eventual ônus de polaridade.', 'warning', 'lowered' );
+        if( channelerMana < adjustedMinMana )
+          return minMana == adjustedMinMana ?
+            m.noticeBar.show( 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo do alvo.', 'warning', 'lowered' ) :
+            m.noticeBar.show( 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo do alvo, com seu ônus de polaridade.', 'warning', 'lowered' );
+      }
+
+      // Para magias com custo de fluxo para canalização
+      if( target.content.stats.current.flowCost.toChannel ) {
+        // Identificadores
+        let matchFlow = m.GameMatch.current.flow,
+            targetFlowCost = target.content.stats.current.flowCost.toChannel;
+
+        // Validação do custo de fluxo para a etapa da alocação
+        if( matchFlow.step instanceof m.AllocationStep && this.trigger.actions.spentFlowCost + targetFlowCost > 5 )
+          return m.noticeBar.show( 'O custo de fluxo do alvo somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.', 'warning', 'lowered' )
+
+        // Validação do custo de fluxo para a etapa da batalha
+        else if( matchFlow.block?.name == 'block-1' && +matchFlow.segment.name.slice( matchFlow.segment.name.search( /\d/ ) ) - targetFlowCost <= 0 )
+          return m.noticeBar.show( 'O custo de fluxo do alvo deve ser menor que os segmentos restantes deste período.', 'warning', 'lowered' );
       }
 
       // Validação do dono da magia segundo seu efeito, se aplicável
@@ -258,6 +289,13 @@ defineProperties: {
         return m.noticeBar.show(
           `Essa magia apenas pode mirar ${ m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }.`, 'warning', 'lowered'
         );
+      }
+
+      // Para caso etapa atual seja a da alocação
+      if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
+        // Validação do jogador
+        if( this.trigger.deck.owner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
+          return m.noticeBar.show( 'O alvo deve ser um componente teu.', 'warning', 'lowered' );
       }
 
       // Validação do alvo da magia segundo seu efeito, se aplicável

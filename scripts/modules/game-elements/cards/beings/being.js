@@ -294,6 +294,12 @@ defineProperties: {
     /// Defesas
     currentNaturalManeuvers.defenses = [];
 
+    // Atribuição de propriedades de 'actions'
+    let actions = being.actions;
+
+    /// Para etapas da alocação, custo de fluxo gasto com o cometimento de ações lá
+    actions.spentFlowCost = 0;
+
     // Atribuição de propriedades de 'readiness'
     let readiness = being.readiness;
 

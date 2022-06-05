@@ -42,9 +42,6 @@ defineProperties: {
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
-    /// Vinculação
-    typeset.attachability = m.Magic;
-
     /// Disponibilidade
     typeset.availability = 2;
 
@@ -55,7 +52,7 @@ defineProperties: {
     let currentStats = content.stats.current;
 
     /// Alcance
-    currentStats.range = 'G2';
+    currentStats.range = 'G0';
 
     // Atribuição de propriedades de 'content.stats.current.flowCost'
     let currentFlowCost = currentStats.flowCost;

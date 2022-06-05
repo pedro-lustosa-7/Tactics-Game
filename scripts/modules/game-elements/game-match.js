@@ -92,6 +92,9 @@ export const GameMatch = function ( config = {} ) {
   for( let flowEvent of [ 'step', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.clearSingleCommitments, { context: this.flow } );
 
+  /// Limpeza do custo de fluxo gasto na etapa da alocação
+  m.events.flowChangeEnd.allocationStep.add( this, this.flow.clearSpentFlowCost, { context: this.flow } );
+
   /// Aplicação de condições para o fim da etapa atual
   for( let flowEvent of [ 'turn', 'postcombatBreakPeriod' ] )
     m.events.flowChangeStart[ flowEvent ].add( this, this.flow.applyStepEndConditions, { context: this.flow } );
@@ -472,6 +475,9 @@ defineProperties: {
 
           // Para caso carta alvo seja um canalizador
           if( card.content.stats.combativeness.channeling ) {
+            // Filtra cartas de baralhos sem magias persistentes
+            if( !matchDecks[ card.deck.owner.parity ].cards.magics.some( card => card.content.typeset.duration == 'persistent' ) ) continue;
+
             // Executa controle de 'Canalizar'
             m.ActionChannel.controlAvailability( { eventTarget: card } );
 
@@ -723,6 +729,19 @@ defineProperties: {
       }
     }
 
+    /// Limpa custo de fluxo gasto na etapa da alocação
+    flow.clearSpentFlowCost = function ( eventData = {} ) {
+      // Apenas executa função ao fim do estágio alvo
+      if( eventData.method != 'end' ) return false;
+
+      // Identificadores
+      var { decks: matchDecks } = match,
+          targetCards = [ matchDecks.odd.cards.beings, matchDecks.even.cards.beings ].flat();
+
+      // Zera custo de fluxo gasto de cartas alvo
+      for( let card of targetCards ) card.actions.spentFlowCost = 0;
+    }
+
     /// Aplica condições para o fim da etapa atual
     flow.applyStepEndConditions = function ( eventData = {} ) {
       // Apenas executa função ao fim do estágio alvo
@@ -794,6 +813,23 @@ defineProperties: {
 
           // Não abre jogadas da etapa da mobilização caso a grade do campo do controlador esteja completamente ocupada ou ele não possa cometer ações plenas
           if( isWithFullFieldGrid || isWithoutFullTriggers ) return false;
+
+          // Encerra operação
+          break;
+        }
+        case 'allocation-step': {
+          // Identificadores
+          let { beings: deckBeings, equipments: deckEquipments, magics: deckMagics } = matchDecks[ targetStage.parity ].cards,
+              isEquipDoable =
+                deckBeings.some( card => card.actions.some( action => action instanceof m.ActionEquip ) ) &&
+                deckEquipments.some( card => card.activity == 'suspended' ),
+              isChannelDoable =
+                deckBeings.some( card => card.actions.some( action => action instanceof m.ActionChannel ) ) && deckMagics.some( card =>
+                  [ 'suspended', 'active' ].includes( card.activity ) && !card.isInUse && card.content.typeset.duration == 'persistent'
+                );
+
+          // Não abre jogadas da etapa da alocação caso não seja possível ao controlador cometer nem ação 'equipar' nem ação 'canalizar'
+          if( !isEquipDoable && !isChannelDoable ) return false;
 
           // Encerra operação
           break;
