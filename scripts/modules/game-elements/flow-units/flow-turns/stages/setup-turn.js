@@ -51,12 +51,13 @@ defineProperties: {
     /// Gera as jogadas do palco
     turn.setMoves = function () {
       // Identificadores
-      var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ];
+      var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ],
+          isRequired = this.parent instanceof m.DeploymentStep && this.counter == 1;
 
       // Geração e captura das jogadas
       for( let parity of parities ) {
         // Gera jogada
-        let move = new m.FlowMove( { parent: parity, source: m.GameMatch.current.players[ parity.parity ] } );
+        let move = new m.FlowMove( { parent: parity, source: m.GameMatch.current.players[ parity.parity ], isRequired: isRequired } );
 
         // Inseri jogada em arranjos pertinentes
         for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( move );

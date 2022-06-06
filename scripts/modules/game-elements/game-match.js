@@ -73,10 +73,10 @@ export const GameMatch = function ( config = {} ) {
 
   // Eventos
 
-  /// Para adicionar pontos de destino intransitivos pré-definidos
+  /// Adição dos pontos de destino intransitivos pré-definidos
   m.events.flowChangeEnd.precombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
 
-  /// Para limpar pontos de destino
+  /// Limpeza dos pontos de destino
   for( let flowEvent of [ 'round', 'battleTurn' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
 
@@ -135,6 +135,15 @@ defineProperties: {
 
     /// Inicia uma partida
     match.begin = function () {
+      // Não executa função caso rodada da partida já esteja ativa
+      if( this.flow.round.isActive ) return false;
+
+      // Caso exista uma partida atual que seja diferente desta, encerra-a
+      if( GameMatch.current && GameMatch.current != this ) GameMatch.current.end();
+
+      // Define esta partida como a atual
+      GameMatch.current = this;
+
       // Dispõe ambientes
       this.environments.arrange();
 
@@ -146,18 +155,38 @@ defineProperties: {
 
       // Inicia rodada
       this.flow.round.start();
+
+      // Eventos
+
+      /// Para controlar avanço do fluxo
+      window.addEventListener( 'keydown', this.flow.controlProgress );
+
+      // Retorna partida
+      return this;
     }
 
     /// Encerra uma partida
     match.end = function () {
+      // Não executa função caso esta partida não seja a atual
+      if( GameMatch.current != this ) return false;
+
       // Encerra rodada
       this.flow.round.end();
 
       // Limpa baralhos
       this.decks.clear();
 
-      // Desconfigura cartas
+      // Desconfigura baralhos
       this.decks.unconfig();
+
+      // Remove eventos 'keydown'
+      for( let handler of [ this.flow.controlProgress ] ) window.removeEventListener( 'keydown', handler );
+
+      // Desrelaciona esta partida da atual
+      GameMatch.current = null;
+
+      // Retorna partida
+      return this;
     }
 
     // Atribuição de propriedades de 'players'
@@ -371,15 +400,15 @@ defineProperties: {
       // Identifica estágio alvo, e executa função lhe atinente
       switch( targetStage.name ) {
         case 'arrangement-step':
-          return setArrangementStepActions();
+          return setArrangementStepActions.call( this );
         case 'deployment-step':
-          return setDeploymentStepActions();
+          return setDeploymentStepActions.call( this );
         case 'allocation-step':
-          return setAllocationStepActions();
+          return setAllocationStepActions.call( this );
         case 'combat-period':
-          return setCombatPeriodActions();
+          return setCombatPeriodActions.call( this );
         case 'redeployment-period':
-          return setRedeploymentPeriodActions();
+          return setRedeploymentPeriodActions.call( this );
       }
 
       // Gera ações da etapa do arranjo
@@ -415,6 +444,9 @@ defineProperties: {
         for( let card of targetCards ) {
           // Filtra ativos
           if( !( card instanceof m.Being ) ) continue;
+
+          // Caso turno da mobilização seja o primeiro, filtra todos os entes que não comandantes
+          if( !( this.turn instanceof m.SetupTurn ) && !card.content.stats.command ) continue;
 
           // Ações gerais
 
@@ -589,15 +621,15 @@ defineProperties: {
       // Identifica estágio alvo, e executa função lhe atinente
       switch( targetStage.name ) {
         case 'arrangement-step':
-          return unsetArrangementStepActions();
+          return unsetArrangementStepActions.call( this );
         case 'deployment-step':
-          return unsetDeploymentStepActions();
+          return unsetDeploymentStepActions.call( this );
         case 'allocation-step':
-          return unsetAllocationStepActions();
+          return unsetAllocationStepActions.call( this );
         case 'combat-period':
-          return unsetCombatPeriodActions();
+          return unsetCombatPeriodActions.call( this );
         case 'redeployment-period':
-          return unsetRedeploymentPeriodActions();
+          return unsetRedeploymentPeriodActions.call( this );
       }
 
       // Remove ações da etapa do arranjo
@@ -863,14 +895,33 @@ defineProperties: {
 
     /// Avança fluxo, imediatamente
     flow.progress = function () {
+      // Identificadores
+      var gameFlow = GameMatch.current?.flow;
+
       // Limpa programação para avanço do fluxo, caso exista
       this.advanceTimeout &&= clearTimeout( this.advanceTimeout ) ?? null;
 
       // Não avança o fluxo caso ele não seja mais o da partida atual
-      if( GameMatch.current?.flow.round != this.round ) return false;
+      if( gameFlow?.round != this.round ) return false;
+
+      // Não avança o fluxo caso existam jogadas obrigatórias para o controlador atual
+      if( gameFlow.moves[ this.parity.parity ].some( move => move.isRequired && move.isOpen ) )
+        return m.noticeBar.show( 'Tens 1 ou mais jogadas obrigatórias para concluir.', 'warning', 'lowered' );
 
       // Avança fluxo para próximo palco de jogadas
       return this.parity.parent.progress();
+    }
+
+    /// Controla avanço do fluxo
+    flow.controlProgress = function ( event ) {
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
+
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.key != 'Enter' ) return;
+
+      // Tenta liberar o fluxo, e emite som de desfecho dessa tentativa
+      flow.progress() ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
     }
 
     // Atribuição de propriedades de 'flow.moves'

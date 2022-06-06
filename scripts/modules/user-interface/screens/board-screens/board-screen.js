@@ -776,7 +776,7 @@ Object.defineProperties( BoardScreen, {
           new m.Golem( { summoner: orcWarlock } ).activate( 'B4' );
 
           // Convoca urso
-          new m.Bear( { summoner: orcWarlock } ).activate( 'A2' );
+          // new m.Bear( { summoner: orcWarlock } ).activate( 'A2' );
 
           // Convoca lobo
           wolfmancyFlute.summon( new m.Wolf( { summoner: wolfmancyFlute } ), 'A3' );
@@ -824,7 +824,7 @@ Object.defineProperties( BoardScreen, {
           gnomeTheurgist.summon( new m.Angel( { summoner: gnomeTheurgist } ), 'B4' );
 
           // Ativa comandante
-          commanderDofro.activate( 'A3' );
+          // commanderDofro.activate( 'A3' );
         }
       }
 
@@ -855,6 +855,9 @@ Object.defineProperties( BoardScreen, {
       // Remove variáveis globais, se em ambiente de desenvolvimento
       if( m.app.isInDevelopment )
         for( let key of [ 'gameMatch', 'gamePlayers', 'gameDecks', 'gameFlow', 'field', 'pools', 'infoBar' ] ) window[ key ] = null;
+
+      // Encerra partida atual, caso exista
+      this.match?.end();
     }
   },
   // Define moldura em foco
