@@ -953,23 +953,23 @@ Object.defineProperties( DeckBuildingScreen, {
       // Configurações do menu das barras de filtros
       configFilterMenu: {
         // Gera menu
-        let sectionsMenu = cardFilters.menu = this.addChild( new m.OptionsMenu( {
+        let sectionsMenu = cardFilters.menu = this.addChild( new m.ToggleableMenu( {
               triggers: menuBarHeadings,
               options: {
                 creatures: {
                   text: m.languages.keywords.getPrimitiveType( 'creature', { plural: true } ),
                   action: this.changeSection.bind( this, 'creatures' ),
-                  keepAfterAction: true
+                  isToKeepAfterAction: true
                 },
                 equipments: {
                   text: m.languages.keywords.getPrimitiveType( 'equipment', { plural: true } ),
                   action: this.changeSection.bind( this, 'equipments' ),
-                  keepAfterAction: true
+                  isToKeepAfterAction: true
                 },
                 magics: {
                   text: m.languages.keywords.getPrimitiveType( 'magic', { plural: true } ),
                   action: this.changeSection.bind( this, 'magics' ),
-                  keepAfterAction: true
+                  isToKeepAfterAction: true
                 }
               },
               styleData: {

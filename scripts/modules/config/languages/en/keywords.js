@@ -608,6 +608,74 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Para baralhos
+    keywords.getDeck = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'mainDeck':
+        case 'main-deck':
+          return 'Main Deck';
+        case 'sideDeck':
+        case 'side-deck':
+          return 'Side Deck';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para ações
+    keywords.getAction = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'action-swap':
+          return 'Swap';
+        case 'action-attack':
+          return 'Attack';
+        case 'action-defend':
+          return 'Defend';
+        case 'action-engage':
+          return 'Engage';
+        case 'action-intercept':
+          return 'Intercept';
+        case 'action-disengage':
+          return 'Disengage';
+        case 'action-channel':
+          return 'Channel';
+        case 'action-sustain':
+          return 'Sustain';
+        case 'action-activate':
+          return 'Activate';
+        case 'action-deploy':
+          return 'Deploy';
+        case 'action-equip':
+          return 'Equip';
+        case 'action-suspend':
+          return 'Suspend';
+        case 'action-retreat':
+          return 'Retreat';
+        case 'action-unequip':
+          return 'Unequip';
+        case 'action-move':
+          return 'Move';
+        case 'action-relocate':
+          return 'Relocate';
+        case 'action-transfer':
+          return 'Transfer';
+        case 'action-summon':
+          return 'Summon';
+        case 'action-unsummon':
+          return 'Unsummon';
+        case 'action-handle':
+          return 'Handle';
+        case 'action-expel':
+          return 'Expel';
+        case 'action-absorb':
+          return 'Absorb';
+        case 'action-abort':
+          return 'Abort';
+      }
+    }
+
     // Para telas
     keywords.getScreen = function ( string ) {
       // Retorna texto equivalente a 'string'
@@ -652,21 +720,6 @@ import * as m from '../../../../modules.js';
           return 'Side Deck';
         case 'validation':
           return 'Validation';
-        default:
-          return defaultFallback;
-      }
-    }
-
-    // Para baralhos
-    keywords.getDeck = function ( string ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'mainDeck':
-        case 'main-deck':
-          return 'Main Deck';
-        case 'sideDeck':
-        case 'side-deck':
-          return 'Side Deck';
         default:
           return defaultFallback;
       }

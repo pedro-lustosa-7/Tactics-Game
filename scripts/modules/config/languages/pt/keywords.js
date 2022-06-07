@@ -618,6 +618,74 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Para baralhos
+    keywords.getDeck = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'mainDeck':
+        case 'main-deck':
+          return 'Baralho Principal';
+        case 'sideDeck':
+        case 'side-deck':
+          return 'Baralho Coadjuvante';
+        default:
+          return defaultFallback;
+      }
+    }
+
+    // Para ações
+    keywords.getAction = function ( string ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'action-swap':
+          return 'Trocar';
+        case 'action-attack':
+          return 'Atacar';
+        case 'action-defend':
+          return 'Defender';
+        case 'action-engage':
+          return 'Engajar';
+        case 'action-intercept':
+          return 'Interceptar';
+        case 'action-disengage':
+          return 'Desengajar';
+        case 'action-channel':
+          return 'Canalizar';
+        case 'action-sustain':
+          return 'Sustentar';
+        case 'action-activate':
+          return 'Ativar';
+        case 'action-deploy':
+          return 'Mobilizar';
+        case 'action-equip':
+          return 'Equipar';
+        case 'action-suspend':
+          return 'Suspender';
+        case 'action-retreat':
+          return 'Recuar';
+        case 'action-unequip':
+          return 'Desequipar';
+        case 'action-move':
+          return 'Mover';
+        case 'action-relocate':
+          return 'Posicionar';
+        case 'action-transfer':
+          return 'Transferir';
+        case 'action-summon':
+          return 'Convocar';
+        case 'action-unsummon':
+          return 'Desconvocar';
+        case 'action-handle':
+          return 'Manejar';
+        case 'action-expel':
+          return 'Expelir';
+        case 'action-absorb':
+          return 'Absorver';
+        case 'action-abort':
+          return 'Abortar';
+      }
+    }
+
     // Para telas
     keywords.getScreen = function ( string ) {
       // Retorna texto equivalente a 'string'
@@ -662,21 +730,6 @@ import * as m from '../../../../modules.js';
           return 'Baralho Coadjuvante';
         case 'validation':
           return 'Validação';
-        default:
-          return defaultFallback;
-      }
-    }
-
-    // Para baralhos
-    keywords.getDeck = function ( string ) {
-      // Retorna texto equivalente a 'string'
-      switch( string ) {
-        case 'mainDeck':
-        case 'main-deck':
-          return 'Baralho Principal';
-        case 'sideDeck':
-        case 'side-deck':
-          return 'Baralho Coadjuvante';
         default:
           return defaultFallback;
       }

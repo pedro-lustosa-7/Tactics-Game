@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -18,7 +18,7 @@ export const ActionsMenu = function ( config = {} ) {
   }
 
   // Superconstrutor
-  PIXI.Container.call( this );
+  m.GameMenu.call( this, config );
 
   // Configurações pós-superconstrutor
 
@@ -27,12 +27,40 @@ export const ActionsMenu = function ( config = {} ) {
 
   /// Conteúdo do menu
   menuContent: {
+    // Identificadores
+    let textStyle = {
+      fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -11
+    };
 
+    // Iteração pelas ações do menu
+    for( let action of actions ) {
+      // Atribuição da ação alvo
+      let currentAction = this.actions[ action.name.slice( action.name.indexOf( '-' ) + 1 ) ] = this.addChild( new PIXI.Graphics() );
+
+      // Atribuição do texto da ação
+      currentAction.bitmap = currentAction.addChild( new PIXI.BitmapText( m.languages.keywords.getAction( action.name ), textStyle ) );
+
+      // Captura da referência à ação alvo
+      currentAction.source = action;
+
+      // Identifica se ação está destacada
+      currentAction.isHighlighted = false;
+    }
   }
 
   /// Formatação do menu
   menuStyle: {
+    // Identificadores
+    let actions = Object.values( this.actions );
 
+    // Itera por ações do menu
+    for( let i = 0, previousAction; i < actions.length; i++, previousAction = actions[ i - 1 ] ) {
+      // Renderiza opção alvo
+      this.drawOption( options[ i ], false, menuContentWidth );
+
+      // Posiciona verticalmente ação alvo
+      actions[ i ].y = previousAction ? previousAction.y + previousAction.height : 0;
+    }
   }
 
   /// Interatividade do menu
@@ -51,20 +79,23 @@ export const ActionsMenu = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ActionsMenu.init = function ( component ) {
+  ActionsMenu.init = function ( menu ) {
+    // Chama 'init' ascendente
+    m.GameMenu.init( menu );
+
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( component instanceof ActionsMenu );
+    if( m.app.isInDevelopment ) m.oAssert( menu instanceof ActionsMenu );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    component.name = 'actions-menu';
+    menu.name = 'actions-menu';
 
     // Ações do menu
-    component.actions = {};
+    menu.actions = {};
 
     /// Exibe menu de ações
-    component.show = function ( position ) {
+    menu.show = function ( position ) {
       // Posiciona menu
 
       /// Horizontalmente
@@ -80,7 +111,7 @@ defineProperties: {
     }
 
     /// Oculta menu de ações
-    component.hide = function () {
+    menu.hide = function () {
       // Não executa função caso menu de ações já esteja oculto
       if( !this.visible ) return;
 
@@ -90,7 +121,7 @@ defineProperties: {
   }
 
   // Monta menu de ações
-  ActionsMenu.build = function ( eventData ) {
+  ActionsMenu.build = function ( eventData = {} ) {
     // Identificadores
     var { target: card, type: eventType } = eventData;
 
@@ -118,7 +149,7 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-ActionsMenu.prototype = Object.create( PIXI.Container.prototype, {
+ActionsMenu.prototype = Object.create( m.GameMenu.prototype, {
   // Construtor
   constructor: { value: ActionsMenu }
 } );

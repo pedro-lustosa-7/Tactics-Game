@@ -541,6 +541,9 @@ defineProperties: {
           // Filtra ativos
           if( !( card instanceof m.Being ) ) continue;
 
+          // Filtra cartas incontroláveis
+          if( card.isUncontrollable ) continue;
+
           // Executa controle de 'Posicionar'
           m.ActionRelocate.controlAvailability( { eventTarget: card } );
 

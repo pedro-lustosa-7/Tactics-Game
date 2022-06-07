@@ -15,6 +15,7 @@ export const ActionUnsummon = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( trigger instanceof m.Being );
     m.oAssert( trigger.isToken );
+    m.oAssert( !trigger.isUncontrollable );
     m.oAssert( trigger.activity == 'active' );
   }
 
@@ -75,6 +76,7 @@ defineProperties: {
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Being );
       m.oAssert( card.isToken );
+      m.oAssert( !card.isUncontrollable );
       m.oAssert( card.activity == 'active' );
     }
 

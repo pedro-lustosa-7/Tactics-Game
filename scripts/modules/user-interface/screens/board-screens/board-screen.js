@@ -319,14 +319,14 @@ defineProperties: {
       // Identificadores
       var generalSection = this.sections.general,
           flowContainer = generalSection.flow,
-          flowMenu = boardScreen.children.find( child => child.name == 'flow-options-menu' );
+          flowMenu = boardScreen.children.find( child => child.name == 'flow-toggleable-menu' );
 
       // Caso já exista um menu de fluxo, remove-o da tela
       if( flowMenu ) boardScreen.removeChild( flowMenu ).destroy( { children: true } );
 
       // Adiciona à tela novo menu de fluxo
-      flowMenu = boardScreen.addChild( new m.OptionsMenu( {
-        name: 'flow-options-menu',
+      flowMenu = boardScreen.addChild( new m.ToggleableMenu( {
+        name: 'flow-toggleable-menu',
         triggers: [ flowContainer ],
         options: setMenuOptions(),
         styleData: {
@@ -352,7 +352,7 @@ defineProperties: {
           options[ currentStage.name ] = {
             text: currentStage.displayName,
             action: changeDisplayedStage.bind( infoBar, currentStage ),
-            keepAfterAction: true
+            isToKeepAfterAction: true
           }
 
           // Atualiza estágio atual
@@ -694,7 +694,7 @@ Object.defineProperties( BoardScreen, {
       buildScreenMenus: {
         // Identificadores
         let configIcon = infoBar.sections.general.config,
-            configMenu = configIcon.menu = this.addChild( new m.OptionsMenu( {
+            configMenu = configIcon.menu = this.addChild( new m.ToggleableMenu( {
               triggers: [ configIcon ],
               options: {
                 exit: {

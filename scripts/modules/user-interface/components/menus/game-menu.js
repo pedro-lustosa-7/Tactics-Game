@@ -4,18 +4,18 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const OptionsMenu = function ( config = {} ) {
-  // Iniciação de propriedades
-  OptionsMenu.init( this );
-
+export const GameMenu = function ( config = {} ) {
   // Identificadores
-  var { name, triggers = [], options = {}, styleData = {} } = config;
+  var { name, options = {}, styleData = {} } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( triggers.length && triggers.every( trigger => trigger instanceof PIXI.DisplayObject ) );
+    m.oAssert( name || this.name );
     m.oAssert( Object.values( options ).length );
-    m.oAssert( Object.values( options ).every( option => typeof option.text == 'string' && typeof option.action == 'function' ) );
+    m.oAssert( Object.values( options ).every( option => typeof option.text == 'string' ) );
+    m.oAssert( Object.values( options ).every( option =>
+      typeof option.action == 'function' || !option.action && !option.isToKeepAfterAction && option.subMenu instanceof m.GameMenu
+    ) );
   }
 
   // Superconstrutor
@@ -23,11 +23,8 @@ export const OptionsMenu = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Atribuição do nome
-  if( name ) this.name = name.endsWith( '-' + this.name ) ? name : name + '-' + this.name;
-
-  /// Atribuição dos gatilhos de exibição do menu
-  this.triggers = triggers;
+  /// Atribuição do nome da modal
+  if( name ) this.name = name.endsWith( '-menu' ) ? name : name + '-menu';
 
   /// Ajusta configurações gerais do estilo do menu, se aplicável
   for( let key in styleData ) this.styleData[ key ] &&= styleData[ key ];
@@ -80,21 +77,24 @@ export const OptionsMenu = function ( config = {} ) {
 
       // Eventos
 
-      /// Executa ação passada
-      currentOption.addListener( 'click', options[ option ].action );
+      /// Para caso opção tenha uma ação vinculada
+      if( options[ option ].action ) {
+        // Executa ação passada
+        currentOption.addListener( 'click', options[ option ].action );
 
-      /// Se não explicitado o contrário, oculta menu após execução de sua ação
-      if( !options[ option ].keepAfterAction )
-        currentOption.addListener( 'click', function () {
-          // Oculta menu
-          this.visible = false;
+        // Se não explicitado o contrário, oculta menu após execução de sua ação
+        if( !options[ option ].isToKeepAfterAction )
+          currentOption.addListener( 'click', function () {
+            // Oculta menu
+            this.visible = false;
 
-          // Desfaz destaque de sua opção
-          this.drawOption( currentOption );
-        }, this );
+            // Desfaz destaque de sua opção
+            this.drawOption( currentOption );
+          }, this );
 
-      // Para emissão de som ao clicar na opção alvo
-      currentOption.addListener( 'click', OptionsMenu.playOptionClickSound, this );
+        // Para emissão de som ao clicar na opção alvo
+        currentOption.addListener( 'click', GameMenu.playOptionClickSound, this );
+      }
 
       /// Para destacar opção alvo, ao pairar cursor sobre ela
       currentOption.addListener( 'mouseover', () => this.drawOption( currentOption, true ), this );
@@ -102,47 +102,35 @@ export const OptionsMenu = function ( config = {} ) {
       /// Para retirar destaque da opção alvo
       currentOption.addListener( 'mouseout', () => this.drawOption( currentOption ), this );
     }
-
-    // Alterna exibição do menu, ao se clicar em seus gatilhos
-    for( let trigger of this.triggers ) trigger.addListener( 'click', this.toggle, this );
-
-    // Adiciona evento para ocultar menu, caso se tenha clicado em um objeto fora de si
-    m.GameScreen.current.addListener( 'click', OptionsMenu.hideFilterMenuOnBlur, this );
   }
-
-  // Por padrão, deixa menu oculto
-  this.visible = false;
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  OptionsMenu.init = function ( component ) {
+  GameMenu.init = function ( menu ) {
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( component instanceof OptionsMenu );
+    if( m.app.isInDevelopment ) m.oAssert( menu instanceof GameMenu );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    component.name = 'options-menu';
-
-    /// Gatilhos para alternar visibilidade do menu
-    component.triggers = [];
+    menu.name = '';
 
     /// Opções
-    component.options = {};
+    menu.options = {};
 
     /// Dados de estilo
-    component.styleData = {};
+    menu.styleData = {};
 
     /// Renderiza todo o menu
-    component.draw = function () {
+    menu.draw = function () {
       // Renderiza opções do menu
       for( let option in this.options ) this.drawOption( options[ option ] );
     }
 
     /// Renderiza uma opção do menu
-    component.drawOption = function ( targetOption, toHighlight = false, contentWidth = this.styleData.menuContentWidth ) {
+    menu.drawOption = function ( targetOption, toHighlight = false, contentWidth = this.styleData.menuContentWidth ) {
       // Identificadores
       var { optionPaddingX, optionPaddingY, optionDefaultBackgroundColor, optionHighlightedBackgroundColor } = this.styleData,
           backgroundColor = toHighlight ? optionHighlightedBackgroundColor : optionDefaultBackgroundColor,
@@ -180,67 +168,17 @@ defineProperties: {
       // Retorna opção
       return targetOption;
     }
-
-    /// Alterna exibição do menu
-    component.toggle = function () {
-      // Alternação da exibição
-      return this.visible = !this.visible;
-    }
-
-    // Atribuição de propriedades de 'styleData'
-    let styleData = component.styleData;
-
-    /// Largura do conteúdo do menu
-    styleData.menuContentWidth = 0;
-
-    /// Preenchimento horizontal de opções
-    styleData.optionPaddingX = 12;
-
-    /// Preenchimento vertical de opções
-    styleData.optionPaddingY = 8;
-
-    /// Cor padrão do plano de fundo de opções do menu
-    styleData.optionDefaultBackgroundColor = m.data.colors.semiblack3;
-
-    /// Cor de destaque do plano de fundo de opções do menu
-    styleData.optionHighlightedBackgroundColor = m.data.colors.semiwhite1;
-
-    /// Textos das opções
-    styleData.optionsText = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 };
   }
 }
 
 /// Propriedades do protótipo
-OptionsMenu.prototype = Object.create( PIXI.Container.prototype, {
+GameMenu.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
-  constructor: { value: OptionsMenu }
+  constructor: { value: GameMenu }
 } );
 
-// Métodos não configuráveis de 'OptionsMenu'
-Object.defineProperties( OptionsMenu, {
-  // Oculta menu caso tenha se clicado fora de si e de seus gatilhos
-  hideFilterMenuOnBlur: {
-    value: function () {
-      // Apenas executa função se menu estiver visível
-      if( !this.visible ) return;
-
-      // Identificadores
-      var { triggers } = this,
-          currentTarget = m.app.pixi.renderer.plugins.interaction.eventData.target;
-
-      // Itera por alvos clicados
-      while( currentTarget ) {
-        // Caso objeto clicado esteja no menu ou seja um de seus gatilhos, encerra função
-        if( currentTarget == this || triggers.includes( currentTarget ) ) return;
-
-        // Atualiza alvo atual
-        currentTarget = currentTarget.parent;
-      }
-
-      // Oculta menu
-      this.visible = false;
-    }
-  },
+// Métodos não configuráveis de 'GameMenu'
+Object.defineProperties( GameMenu, {
   // Emite som ao clicar em uma opção do menu
   playOptionClickSound: {
     value: function () {
