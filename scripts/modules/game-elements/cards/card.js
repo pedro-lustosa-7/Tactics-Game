@@ -57,11 +57,14 @@ export const Card = function ( config = {} ) {
   /// Para exibir conteúdo da carta na moldura ativa
   this.addListener( 'click', m.GameFrame.showCard );
 
+  /// Para selecionar alvo de uma ação, quando aplicável
+  this.addListener( 'dblclick', m.GameAction.selectTarget );
+
   /// Para mostrar menu de ações da carta, quando aplicável
   this.addListener( 'rightclick', m.ActionsMenu.build );
 
-  /// Para selecionar alvo de uma ação, quando aplicável
-  this.addListener( 'dblclick', m.GameAction.selectTarget );
+  /// Para controlar menu de contexto do navegador de modo a não conflitar com o do jogo
+  for( let eventName of [ 'mouseover', 'mouseout' ] ) this.addListener( eventName, m.app.controlBrowserContextMenu );
 
   // Executa efeitos a serem ativados com a criação da carta, quando existentes
   content.effects.actions.filter( action => action.executeOn == 'creation' ).forEach( action => action.execute( this ) );

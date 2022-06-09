@@ -164,7 +164,7 @@ defineProperties: {
 
         // Habilita tulpas caso acionante tenha menos de 3 e ao menos 2 pontos de mana em Metoth
         if( ( !trigger.summons.tulpa || trigger.summons.tulpa.length < 3 ) && trigger.content.stats.combativeness.channeling.mana.current.metoth >= 2 )
-          enabledSummons.spirit = m.Tulpa;
+          enabledSummons.tulpa = m.Tulpa;
 
         // Habilita anjos caso magia 'Apelo Celestial' esteja em uso e acionante atenda seus requisitos
         if( triggerDeck.cards.inUse.some( card => card instanceof m.MagicCelestialAppeal && card.content.effects.validateSummoner( trigger ) ) )

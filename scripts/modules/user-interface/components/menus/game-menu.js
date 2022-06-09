@@ -6,7 +6,7 @@ import * as m from '../../../../modules.js';
 /// Base do módulo
 export const GameMenu = function ( config = {} ) {
   // Identificadores
-  var { name, options = {}, styleData = {} } = config;
+  var { name, options = {}, styleData = {}, isSubMenu = false } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -14,7 +14,7 @@ export const GameMenu = function ( config = {} ) {
     m.oAssert( Object.values( options ).length );
     m.oAssert( Object.values( options ).every( option => typeof option.text == 'string' ) );
     m.oAssert( Object.values( options ).every( option =>
-      typeof option.action == 'function' || !option.action && !option.isToKeepAfterAction && option.subMenu instanceof m.GameMenu
+      typeof option.action == 'function' || !option.action && option.subMenu instanceof GameMenu
     ) );
   }
 
@@ -32,6 +32,9 @@ export const GameMenu = function ( config = {} ) {
   /// Ajusta configuração de estilo de largura do conteúdo do menu, se aplicável
   if( styleData.menuContentWidth ) this.styleData.menuContentWidth = styleData.menuContentWidth;
 
+  /// Atribuição da identificação de se alvo é um submenu
+  this.isSubMenu = Boolean( isSubMenu );
+
   /// Conteúdo do menu
   menuContent: {
     // Iteração pelas opções do menu
@@ -41,6 +44,30 @@ export const GameMenu = function ( config = {} ) {
 
       // Atribuição do texto da opção
       currentOption.bitmap = currentOption.addChild( new PIXI.BitmapText( options[ option ].text, this.styleData.optionsText ) );
+
+      // Para caso opção alvo tenha um submenu
+      if( options[ option ].subMenu ) {
+        // Identificadores
+        let optionSubmenu = currentOption.subMenu = options[ option ].subMenu,
+            optionArrow = currentOption.arrow = currentOption.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) );
+
+        // Vincula ao submenu opção que o revela
+        optionSubmenu.triggerOption = currentOption;
+
+        // Configurações da seta indicadora do submenu
+
+        /// Medidas
+        optionArrow.oScaleByGreaterSize( Math.round( this.styleData.optionsText * .75 ) );
+
+        /// Âncoras
+        optionArrow.anchor.set( .5 );
+
+        /// Rotação
+        optionArrow.angle = 180;
+
+        /// Inicia arranjo de filtros
+        optionArrow.filters = [];
+      }
 
       // Identifica se opção está destacada
       currentOption.isHighlighted = false;
@@ -63,6 +90,9 @@ export const GameMenu = function ( config = {} ) {
       // Posiciona verticalmente opção alvo
       options[ i ].y = previousOption ? previousOption.y + previousOption.height : 0;
     }
+
+    // Por padrão, deixa menu oculto
+    this.visible = false;
   }
 
   /// Interatividade do menu
@@ -73,13 +103,13 @@ export const GameMenu = function ( config = {} ) {
       let currentOption = this.options[ option ];
 
       // Define opção como interativa
-      currentOption.buttonMode = currentOption.interactive = true;
+      currentOption.interactive = true;
 
       // Eventos
 
-      /// Para caso opção tenha uma ação vinculada
+      /// Para caso opção tenha uma ação de clique vinculada
       if( options[ option ].action ) {
-        // Executa ação passada
+        // Atribui ação passada
         currentOption.addListener( 'click', options[ option ].action );
 
         // Se não explicitado o contrário, oculta menu após execução de sua ação
@@ -96,12 +126,27 @@ export const GameMenu = function ( config = {} ) {
         currentOption.addListener( 'click', GameMenu.playOptionClickSound, this );
       }
 
+      /// Para caso opção esteja vinculada a um submenu
+      if( currentOption.subMenu ) {
+        // Identificadores
+        let subMenuOptions = Object.values( currentOption.subMenu.options );
+
+        // Adiciona evento para mostrar o submenu
+        currentOption.addListener( 'mouseover', this.showSubmenu.bind( this, currentOption ) );
+
+        // Adiciona evento para ocultar o submenu
+        for( let element of [ currentOption, ...subMenuOptions ] ) element.addListener( 'mouseout', this.hideSubmenu.bind( this, currentOption ) );
+      }
+
       /// Para destacar opção alvo, ao pairar cursor sobre ela
       currentOption.addListener( 'mouseover', () => this.drawOption( currentOption, true ), this );
 
       /// Para retirar destaque da opção alvo
       currentOption.addListener( 'mouseout', () => this.drawOption( currentOption ), this );
     }
+
+    // No caso de supermenus, adiciona evento para remoção ou ocultamento do menu e de seus submenus, caso se tenha clicado em um objeto não lhe pertinente
+    if( !isSubMenu ) m.GameScreen.current.addListener( 'click', this.disposeOnBlur, this );
   }
 }
 
@@ -123,6 +168,12 @@ defineProperties: {
     /// Dados de estilo
     menu.styleData = {};
 
+    /// Indica se menu é um submenu
+    menu.isSubMenu = false;
+
+    /// Para submenus, opção do supermenu que o revela
+    menu.triggerOption = null;
+
     /// Renderiza todo o menu
     menu.draw = function () {
       // Renderiza opções do menu
@@ -132,9 +183,10 @@ defineProperties: {
     /// Renderiza uma opção do menu
     menu.drawOption = function ( targetOption, toHighlight = false, contentWidth = this.styleData.menuContentWidth ) {
       // Identificadores
-      var { optionPaddingX, optionPaddingY, optionDefaultBackgroundColor, optionHighlightedBackgroundColor } = this.styleData,
+      var { optionPaddingX, optionPaddingY, optionDefaultBackgroundColor, optionHighlightedBackgroundColor, isToCenterTexts } = this.styleData,
           backgroundColor = toHighlight ? optionHighlightedBackgroundColor : optionDefaultBackgroundColor,
-          optionText = targetOption.bitmap;
+          [ optionText, optionArrow ] = [ targetOption.bitmap, targetOption.arrow ],
+          tintColor = m.data.colors.contrastWith( backgroundColor );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( Object.values( this.options ).includes( targetOption ) );
@@ -160,13 +212,84 @@ defineProperties: {
       targetOption.isHighlighted = toHighlight;
 
       // Ajusta cor de seu texto
-      optionText.tint = m.data.colors.contrastWith( backgroundColor );
+      optionText.tint = tintColor;
 
       // Posiciona seu texto
-      optionText.position.set( targetOption.width * .5 - optionText.width * .5, targetOption.height * .5 - optionText.height * .5 );
+      optionText.position.set(
+        isToCenterTexts ? targetOption.width * .5 - optionText.width * .5 : optionPaddingX * .5,
+        targetOption.height * .5 - optionText.height * .5
+      );
+
+      // Para caso opção contenha uma seta
+      if( optionArrow ) {
+        // Limpa filtros atuais da seta
+        while( optionArrow.filters.length ) optionArrow.filters.shift().destroy( { children: true } );
+
+        // // Para caso cor de contraste com plano de fundo seja preta
+        // if( tintColor == m.data.colors.black ) {
+        //   // Cria um filtro a ser aplicado à seta
+        //   let colorFilter = new PIXI.filters.ColorMatrixFilter();
+        //
+        //   // Aplicação da cor preta ao filtro de cor
+        //   colorFilter.brightness( 0 );
+        //
+        //   // Adiciona filtro de cor aos filtros da seta
+        //   optionArrow.filters.push( colorFilter );
+        // }
+
+        // Posiciona seta
+        optionArrow.position.set( optionText.x + optionText.width + optionArrow.width * .5 + 4, targetOption.height );
+      }
 
       // Retorna opção
       return targetOption;
+    }
+
+    /// Mostra submenu da opção passada
+    menu.showSubmenu = function ( triggerOption, eventData = {} ) {
+      // Identificadores
+      var { subMenu } = triggerOption,
+          optionPosition = triggerOption.getGlobalPosition();
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.visible );
+        m.oAssert( subMenu instanceof GameMenu );
+      }
+
+      // Posiciona submenu
+
+      /// Horizontalmente
+      subMenu.position.x = ( subMenu.width < m.GameScreen.current.width - ( optionPosition.x + triggerOption.width ) ) ?
+        optionPosition.x + triggerOption.width : optionPosition.x - subMenu.width;
+
+      /// Verticalmente
+      subMenu.position.y = ( subMenu.height < m.GameScreen.current.height - optionPosition.y ) ?
+        optionPosition.y : m.GameScreen.current.height - ( subMenu.height + ( m.GameScreen.current.height - optionPosition.y ) );
+
+      // Exibe submenu
+      subMenu.visible = true;
+
+      // Retorna submenu
+      return subMenu;
+    }
+
+    /// Oculta submenu da opção passada
+    menu.hideSubmenu = function ( triggerOption, eventData = {} ) {
+      // Identificadores
+      var { subMenu } = triggerOption;
+
+      // Apenas executa função se submenu estiver visível
+      if( !subMenu.visible ) return subMenu;
+
+      // Apenas executa função caso cursor não esteja em uma posição na tela relevante para o submenu
+      if( [ triggerOption, subMenu ].some( element => element.oCheckCursorOver() ) ) return false;
+
+      // Oculta submenu
+      subMenu.visible = false;
+
+      // Retorna submenu
+      return subMenu;
     }
   }
 }

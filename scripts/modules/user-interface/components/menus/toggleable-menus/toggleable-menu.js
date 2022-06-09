@@ -27,15 +27,12 @@ export const ToggleableMenu = function ( config = {} ) {
 
   /// Interatividade do menu
   menuInteraction: {
+    // Habilita cursor de botão para opções do menu
+    for( let option in this.options ) this.options[ option ].buttonMode = true;
+
     // Alterna exibição do menu, ao se clicar em seus gatilhos
     for( let trigger of this.triggers ) trigger.addListener( 'click', this.toggle, this );
-
-    // Adiciona evento para ocultar menu, caso se tenha clicado em um objeto fora de si
-    m.GameScreen.current.addListener( 'click', ToggleableMenu.hideOnBlur, this );
   }
-
-  // Por padrão, deixa menu oculto
-  this.visible = false;
 }
 
 /// Propriedades do construtor
@@ -62,6 +59,28 @@ defineProperties: {
       return this.visible = !this.visible;
     }
 
+    // Oculta menu caso tenha se clicado fora de si e de seus gatilhos
+    menu.disposeOnBlur = function ( eventData = {} ) {
+      // Apenas executa função se menu estiver visível
+      if( !this.visible ) return;
+
+      // Identificadores
+      var { target: currentTarget } = eventData,
+          { triggers } = this;
+
+      // Itera por alvos clicados
+      while( currentTarget ) {
+        // Caso objeto clicado esteja no menu ou seja um de seus gatilhos, encerra função
+        if( currentTarget == this || triggers.includes( currentTarget ) ) return;
+
+        // Atualiza alvo atual
+        currentTarget = currentTarget.parent;
+      }
+
+      // Oculta menu
+      this.visible = false;
+    }
+
     // Atribuição de propriedades de 'styleData'
     let styleData = menu.styleData;
 
@@ -82,6 +101,9 @@ defineProperties: {
 
     /// Textos das opções
     styleData.optionsText = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 };
+
+    /// Alinhamento horizontal dos textos do menu
+    styleData.isToCenterTexts = true;
   }
 }
 
@@ -89,31 +111,4 @@ defineProperties: {
 ToggleableMenu.prototype = Object.create( m.GameMenu.prototype, {
   // Construtor
   constructor: { value: ToggleableMenu }
-} );
-
-// Métodos não configuráveis de 'ToggleableMenu'
-Object.defineProperties( ToggleableMenu, {
-  // Oculta menu caso tenha se clicado fora de si e de seus gatilhos
-  hideOnBlur: {
-    value: function () {
-      // Apenas executa função se menu estiver visível
-      if( !this.visible ) return;
-
-      // Identificadores
-      var { triggers } = this,
-          currentTarget = m.app.pixi.renderer.plugins.interaction.eventData.target;
-
-      // Itera por alvos clicados
-      while( currentTarget ) {
-        // Caso objeto clicado esteja no menu ou seja um de seus gatilhos, encerra função
-        if( currentTarget == this || triggers.includes( currentTarget ) ) return;
-
-        // Atualiza alvo atual
-        currentTarget = currentTarget.parent;
-      }
-
-      // Oculta menu
-      this.visible = false;
-    }
-  }
 } );

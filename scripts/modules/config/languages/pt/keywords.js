@@ -258,6 +258,12 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Mortos-vivos' : 'Morto-vivo';
         case 'salamander':
           return config.plural ? 'Salamandras' : 'Salamandra';
+        case 'golden-salamander':
+        case 'goldenSalamander':
+          return config.plural ? 'Salamandras Douradas' : 'Salamandra Dourada';
+        case 'indigo-salamander':
+        case 'indigoSalamander':
+          return config.plural ? 'Salamandras Aniladas' : 'Salamandra Anilada';
         case 'golem':
           return config.plural ? 'Golens' : 'Golem';
         case 'tulpa':

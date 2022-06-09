@@ -321,8 +321,14 @@ defineProperties: {
           flowContainer = generalSection.flow,
           flowMenu = boardScreen.children.find( child => child.name == 'flow-toggleable-menu' );
 
-      // Caso já exista um menu de fluxo, remove-o da tela
-      if( flowMenu ) boardScreen.removeChild( flowMenu ).destroy( { children: true } );
+      // Para caso já exista um menu de fluxo
+      if( flowMenu ) {
+        // Retira o evento de ocultamento do menu de fluxo atual
+        boardScreen.removeListener( 'click', flowMenu.disposeOnBlur, flowMenu );
+
+        // Remove da tela menu de fluxo atual
+        boardScreen.removeChild( flowMenu ).destroy( { children: true } );
+      }
 
       // Adiciona à tela novo menu de fluxo
       flowMenu = boardScreen.addChild( new m.ToggleableMenu( {
@@ -775,14 +781,11 @@ Object.defineProperties( BoardScreen, {
           // Convoca golem
           new m.Golem( { summoner: orcWarlock } ).activate( 'B4' );
 
-          // Convoca urso
-          // new m.Bear( { summoner: orcWarlock } ).activate( 'A2' );
-
           // Convoca lobo
           wolfmancyFlute.summon( new m.Wolf( { summoner: wolfmancyFlute } ), 'A3' );
 
           // Convoca enxame
-          new m.Swarm( { summoner: orcWarlock } ).activate( 'A4' );
+          // new m.Swarm( { summoner: orcWarlock } ).activate( 'A4' );
 
           // Finda carta aleatória
           sampleDeck1.cards[ 22 ].inactivate( 'ended' );
@@ -808,6 +811,9 @@ Object.defineProperties( BoardScreen, {
           /// Traje
           mediumGarment.activate( humanWarlock );
 
+          // Convoca urso
+          //new m.Bear( { summoner: humanWarlock } ).activate( 'A2' );
+
           // Convoca salamandra dourada
           humanWarlock.summon( new m.GoldenSalamander( { summoner: humanWarlock } ), 'B1' );
 
@@ -821,10 +827,10 @@ Object.defineProperties( BoardScreen, {
           gnomeTheurgist.summon( new m.Tulpa( { summoner: gnomeTheurgist } ), 'B3' );
 
           // Convoca anjo
-          gnomeTheurgist.summon( new m.Angel( { summoner: gnomeTheurgist } ), 'B4' );
+          //gnomeTheurgist.summon( new m.Angel( { summoner: gnomeTheurgist } ), 'B4' );
 
           // Ativa comandante
-          // commanderDofro.activate( 'A3' );
+          commanderDofro.activate( 'A3' );
         }
       }
 
@@ -975,21 +981,7 @@ Object.defineProperties( BoardScreen, {
             // Retorna cartas na partida
             return matchCards;
           } )(),
-          targetCard = ( function () {
-            // Identificadores
-            var mousePositions = m.app.pixi.renderer.plugins.interaction.mouse.global,
-                targetCard = matchCards.find( function ( card ) {
-                  // Captura medidas da carta
-                  var cardBounds = card.getBounds();
-
-                  // Identifica se mouse está sobre carta
-                  return ( mousePositions.x >= cardBounds.x && mousePositions.x <= cardBounds.x + cardBounds.width ) &&
-                         ( mousePositions.y >= cardBounds.y && mousePositions.y <= cardBounds.y + cardBounds.height );
-                } );
-
-            // Retorna carta alvo, se existente
-            return targetCard;
-          } )();
+          targetCard = matchCards.find( card => card.oCheckCursorOver() );
 
       // Encerra função caso não haja uma carta alvo
       if( !targetCard ) return;

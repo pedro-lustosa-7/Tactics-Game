@@ -1,3 +1,6 @@
+// Módulos
+import * as m from '../../../../modules.js';
+
 // Adição de método 'oScaleByGreaterSize' a 'DisplayObject.prototype'
 Object.defineProperty( PIXI.DisplayObject.prototype, 'oScaleByGreaterSize', {
   // Proporcionalmente redimensiona objeto para uma medida fixa, ao passar o valor para o qual a maior medida se redimensionará

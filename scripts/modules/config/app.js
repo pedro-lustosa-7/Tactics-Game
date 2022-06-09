@@ -204,6 +204,36 @@ defineProperties: {
         // Bloqueio de eventos
         if( app.pixi.stage.children.some( child => child instanceof m.GameModal ) ) return event.stopImmediatePropagation();
       }
+    },
+    // Controla exibição do menu de contexto do navegador, para que não conflite com a exibição de menus de contexto do jogo
+    controlBrowserContextMenu: {
+      value: function ( eventData = {} ) {
+        // Identificadores
+        var { type: eventType } = eventData;
+
+        // Validação
+        if( m.app.isInDevelopment ) m.oAssert( [ 'mouseover', 'mouseout' ].includes( eventType ) );
+
+        // Identifica tipo do evento
+        switch( eventType ) {
+          case 'mouseover':
+            // Havendo uma partida, impede exibição do menu de contexto do navegador
+            if( m.GameMatch.current ) window.addEventListener( 'contextmenu', app.blockBrowserEvents );
+
+            // Encerra operação
+            break;
+          case 'mouseout':
+            // Remove evento para bloqueio do menu de contexto
+            window.removeEventListener( 'contextmenu', app.blockBrowserEvents );
+        }
+      }
+    },
+    // Bloqueia eventos padrão do navegador
+    blockBrowserEvents: {
+      value: function ( event ) {
+        // Bloqueio dos eventos padrão do navegador
+        return event.preventDefault();
+      }
     }
   } );
 }
