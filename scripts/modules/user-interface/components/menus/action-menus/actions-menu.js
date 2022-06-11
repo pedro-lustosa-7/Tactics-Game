@@ -27,6 +27,9 @@ export const ActionsMenu = function ( config = {} ) {
     // Cria objeto de opções de 'config', caso ainda não exista
     config.options ??= {};
 
+    // Alfabeta ações
+    actions.sort( ( a, b ) => m.languages.keywords.getAction( a.name ).localeCompare( m.languages.keywords.getAction( b.name ), m.languages.current ) );
+
     // Iteração pelas ações
     for( let action of actions ) {
       // Atribui ação atual ao objeto de opções
@@ -37,13 +40,27 @@ export const ActionsMenu = function ( config = {} ) {
 
       // Interação da ação
 
-      /// Para 'convocar', monta submenu de convocações habilitadas para acionante
-      if( action instanceof m.ActionSummon )
+      /// Para 'convocar'
+      if( action instanceof m.ActionSummon ) {
+        // Identificadores
+        let enabledSummons = action.getEnabledSummons();
+
+        // Para caso não haja convocações disponíveis
+        if( !Object.keys( enabledSummons ).length ) {
+          // Remove ação alvo das opções de configuração
+          delete config.options.summon;
+
+          // Filtra ação alvo
+          continue;
+        }
+
+        // Monta submenu de convocações habilitadas para acionante
         actionObject.subMenu = new ActionsMenu( {
           name: 'summons',
-          options: ActionsMenu.setSummonOptions( action ),
+          options: ActionsMenu.setSummonOptions( action, enabledSummons ),
           isSubMenu: true
-        } )
+        } );
+      }
 
       /// Para outras ações, atribui função a ser executada
       else
@@ -135,6 +152,9 @@ defineProperties: {
     /// Preenchimento vertical de opções
     styleData.optionPaddingY = 8;
 
+    /// Margem para seta indicadora de submenu, para quando largura do menu for dinâmica e houver submenus
+    styleData.optionArrowMarginX = 2;
+
     /// Cor padrão do plano de fundo de opções do menu
     styleData.optionDefaultBackgroundColor = m.data.colors.semiwhite1;
 
@@ -191,10 +211,9 @@ ActionsMenu.prototype = Object.create( m.GameMenu.prototype, {
 Object.defineProperties( ActionsMenu, {
   // Define opções do submenu da ação 'convocar'
   setSummonOptions: {
-    value: function ( action ) {
+    value: function ( action, enabledSummons ) {
       // Identificadores
-      var menuOptions = {},
-          enabledSummons = action.getEnabledSummons();
+      var menuOptions = {};
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( action instanceof m.ActionSummon );

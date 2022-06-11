@@ -559,17 +559,23 @@ defineProperties: {
             continue;
           }
 
+          // Para caso carta alvo não seja um comandante
+          if( !card.content.stats.command ) {
+            // Executa controle de 'Recuar'
+            m.ActionRetreat.controlAvailability( { eventTarget: card } );
+
+            /// Adiciona evento para o controle da disponibilidade de ação 'Recuar'
+            m.events.cardActivityEnd.any.add( card, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
+          }
+
           // Ações gerais
 
           /// Executa controle das ações gerais do estágio alvo
-          for( let action of [ m.ActionDeploy, m.ActionRetreat, m.ActionSummon ] )
+          for( let action of [ m.ActionDeploy, m.ActionSummon ] )
             action.controlAvailability( { eventTarget: card } );
 
           /// Adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
           m.events.cardActivityEnd.any.add( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
-
-          /// Adiciona evento para o controle da disponibilidade de ação 'Recuar'
-          m.events.cardActivityEnd.any.add( card, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
 
           /// Adiciona eventos para o controle da disponibilidade de ação 'Convocar'
           for( let eventName of [ 'cardActivityEnd', 'cardUseEnd' ] )

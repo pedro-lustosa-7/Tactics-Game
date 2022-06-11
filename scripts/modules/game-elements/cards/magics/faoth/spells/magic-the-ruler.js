@@ -78,7 +78,7 @@ defineProperties: {
     /// Descrição
     effects.description =
       'Alvo deve ser uma criatura tua.\n\n' +
-      'Enquanto alvo estiver ativo, teu comandante: pode ser suspenso; não te derrota se inativo. Enquanto teu comandante estiver inativo, alvo não pode ser suspenso.\n\n' +
+      'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; em remobilizações, pode acionar "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +
       'O custo de mana mínimo desta magia diminui em 2 por combate durante o que alvo esteve sempre ativo, até ser igual a 2.';
   }
 

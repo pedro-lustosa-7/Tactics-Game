@@ -49,24 +49,31 @@ export const GameMenu = function ( config = {} ) {
       if( options[ option ].subMenu ) {
         // Identificadores
         let optionSubmenu = currentOption.subMenu = options[ option ].subMenu,
-            optionArrow = currentOption.arrow = currentOption.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) );
+            optionArrow = currentOption.arrow = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ),
+            colorFilter = new PIXI.filters.ColorMatrixFilter();
 
         // Vincula ao submenu opção que o revela
         optionSubmenu.triggerOption = currentOption;
 
+        // Aplicação da cor preta ao filtro de cor
+        colorFilter.brightness( 0 );
+
         // Configurações da seta indicadora do submenu
 
         /// Medidas
-        optionArrow.oScaleByGreaterSize( Math.round( this.styleData.optionsText * .75 ) );
+        optionArrow.oScaleByGreaterSize( Math.round( this.styleData.optionsText.fontSize * .6 ) );
 
-        /// Âncoras
-        optionArrow.anchor.set( .5 );
-
-        /// Rotação
-        optionArrow.angle = 180;
-
-        /// Inicia arranjo de filtros
+        /// Iniciação do arranjo de filtros
         optionArrow.filters = [];
+
+        // Adição do filtro de cor ao arranjo de filtros da seta
+        optionArrow.filters.push( colorFilter );
+
+        /// Ajuste da posição vertical da seta, para que não aumente tamanho de sua opção
+        optionArrow.y = optionArrow.height;
+
+        /// Inserção da seta na opção alvo
+        currentOption.addChild( optionArrow );
       }
 
       // Identifica se opção está destacada
@@ -78,7 +85,8 @@ export const GameMenu = function ( config = {} ) {
   menuStyle: {
     // Identificadores
     let options = Object.values( this.options ),
-        menuContentWidth = this.styleData.menuContentWidth ||= options.reduce(
+        arrowMarginX = options.some( option => option.arrow ) ? this.styleData.optionArrowMarginX : 0,
+        menuContentWidth = this.styleData.menuContentWidth ||= arrowMarginX + options.reduce(
           ( accumulator, current ) => accumulator.width < current.width ? current : accumulator
         ).width;
 
@@ -222,23 +230,14 @@ defineProperties: {
 
       // Para caso opção contenha uma seta
       if( optionArrow ) {
-        // Limpa filtros atuais da seta
-        while( optionArrow.filters.length ) optionArrow.filters.shift().destroy( { children: true } );
-
-        // // Para caso cor de contraste com plano de fundo seja preta
-        // if( tintColor == m.data.colors.black ) {
-        //   // Cria um filtro a ser aplicado à seta
-        //   let colorFilter = new PIXI.filters.ColorMatrixFilter();
-        //
-        //   // Aplicação da cor preta ao filtro de cor
-        //   colorFilter.brightness( 0 );
-        //
-        //   // Adiciona filtro de cor aos filtros da seta
-        //   optionArrow.filters.push( colorFilter );
-        // }
+        // Define ativação do filtro de cor da seta segundo cor de contraste com plano de fundo
+        optionArrow.filters[0].enabled = tintColor == m.data.colors.black;
 
         // Posiciona seta
-        optionArrow.position.set( optionText.x + optionText.width + optionArrow.width * .5 + 4, targetOption.height );
+        optionArrow.position.set(
+          optionText.x + optionText.width + optionArrow.width + this.styleData.optionArrowMarginX,
+          targetOption.height * .5 + optionArrow.height * .5
+        );
       }
 
       // Retorna opção

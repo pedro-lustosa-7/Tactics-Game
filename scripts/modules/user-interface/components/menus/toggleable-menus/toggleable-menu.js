@@ -93,6 +93,9 @@ defineProperties: {
     /// Preenchimento vertical de opções
     styleData.optionPaddingY = 8;
 
+    /// Margem para seta indicadora de submenu, para quando largura do menu for dinâmica e houver submenus
+    styleData.optionArrowMarginX = 2;
+
     /// Cor padrão do plano de fundo de opções do menu
     styleData.optionDefaultBackgroundColor = m.data.colors.semiblack3;
 

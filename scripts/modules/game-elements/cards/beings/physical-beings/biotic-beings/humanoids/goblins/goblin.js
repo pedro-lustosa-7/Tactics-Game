@@ -96,7 +96,7 @@ defineProperties: {
         // Título
         title: 'Recuo Matreiro',
         // Descrição
-        description: 'A ação "desengajar" de goblines: é livre; pode mirar a banca do acionante, para o suspender.'
+        description: 'A ação "desengajar" de goblines: é livre; para criaturas, pode mirar a banca do acionante, para o suspender.'
       }
     } );
 
