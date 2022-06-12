@@ -36,7 +36,7 @@ defineProperties: {
     round.name = 'round';
 
     /// Nome de exibição
-    round.displayName = 'Rodada';
+    round.displayName = m.languages.keywords.getFlow( round.name );
 
     /// Tipo de fluxo
     round.flowType = 'round';

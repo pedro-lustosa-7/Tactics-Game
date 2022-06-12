@@ -10,22 +10,22 @@ export const ActionRelocate = function ( config = {} ) {
 
   // Identificadores
   var { trigger } = config,
-      matchFlow = m.GameMatch.current?.flow;
+      gameFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( trigger instanceof m.Being );
-    m.oAssert( !( matchFlow?.step instanceof m.DeploymentStep ) || trigger instanceof m.Halfing );
+    m.oAssert( !( gameFlow?.step instanceof m.DeploymentStep ) || trigger instanceof m.Halfing );
     m.oAssert( trigger.activity == 'active' );
   }
 
   // Configurações pré-superconstrutor
 
   /// Em períodos do combate, ajusta subtipo de cometimento para parcial
-  if( matchFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'partial'
+  if( gameFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'partial'
 
   /// Em etapas da mobilização, ajusta tipo de iteratividade para singular
-  else if( matchFlow?.step instanceof m.DeploymentStep ) this.iterativity = 'single';
+  else if( gameFlow?.step instanceof m.DeploymentStep ) this.iterativity = 'single';
 
   // Superconstrutor
   m.GameAction.call( this, config );

@@ -31,7 +31,7 @@ defineProperties: {
     step.name = 'arrangement-step';
 
     /// Nome de exibição
-    step.displayName = 'Etapa do Arranjo';
+    step.displayName = m.languages.keywords.getFlow( step.name );
 
     /// Evento relacionado
     step.flowEvent = 'arrangementStep';

@@ -10,7 +10,7 @@ export const FlowBlock = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( config.name && config.displayName );
+    m.oAssert( config.name );
     m.oAssert( config.parent instanceof m.FlowPeriod );
   }
 
@@ -20,7 +20,9 @@ export const FlowBlock = function ( config = {} ) {
   this.name = config.name;
 
   /// Nome de exibição
-  this.displayName = config.displayName;
+  this.displayName = config.parent instanceof m.CombatPeriod ?
+    `${ m.languages.keywords.getFlow( this.flowType ) } ${ this.name.replace( /\D/g, '' ) }` :
+    m.languages.keywords.getFlow( this.name );
 
   /// Evento relacionado
   this.flowEvent = config.parent instanceof m.CombatPeriod ? 'combatBlock' : 'breakBlock';
@@ -31,7 +33,10 @@ export const FlowBlock = function ( config = {} ) {
   // Definição de propriedades pós-superconstrutor
 
   /// Estágios descendentes
-  for( let i = config.segments; i; i-- ) this.children.push( new m.FlowSegment( { name: `segment-${i}`, displayName: `Segmento ${i}`, parent: this } ) );
+  for( let i = config.segments; i; i-- )
+    this.children.push( new m.FlowSegment( {
+      name: `segment-${i}`, displayName: `${ m.languages.keywords.getFlow( 'segment' ) } ${i}`, parent: this
+    } ) );
 }
 
 /// Propriedades do construtor

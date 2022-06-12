@@ -629,6 +629,69 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Para unidades de fluxo e estágios
+    keywords.getFlow = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'round':
+          return config.plural ? 'Rounds' : 'Round';
+        case 'setup-phase':
+          return config.plural ? 'Setup Phases' : 'Setup Phase';
+        case 'battle-phase':
+          return config.plural ? 'Battle Phases' : 'Battle Phase';
+        case 'step':
+          return config.plural ? 'Steps' : 'Step';
+        case 'arrangement-step':
+          return config.plural ? 'Arrangement Steps' : 'Arrangement Step';
+        case 'deployment-step':
+          return config.plural ? 'Deployment Steps' : 'Deployment Step';
+        case 'allocation-step':
+          return config.plural ? 'Allocation Steps' : 'Allocation Step';
+        case 'battle-step':
+          return config.plural ? 'Battle Steps' : 'Battle Step';
+        case 'turn':
+          return config.plural ? 'Turns' : 'Turn';
+        case 'arrangement-setup-turn':
+          return config.plural ? 'Arrangement Setup Turns' : 'Arrangement Setup Turn';
+        case 'deployment-setup-turn':
+          return config.plural ? 'Deployment Setup Turns' : 'Deployment Setup Turn';
+        case 'allocation-setup-turn':
+          return config.plural ? 'Allocation Setup Turns' : 'Allocation Setup Turn';
+        case 'battle-turn':
+          return config.plural ? 'Battle Turns' : 'Battle Turn';
+        case 'period':
+          return config.plural ? 'Periods' : 'Period';
+        case 'precombat-break-period':
+          return config.plural ? 'Precombat Periods' : 'Precombat Period';
+        case 'combat-period':
+          return config.plural ? 'Combat Periods' : 'Combat Period';
+        case 'postcombat-break-period':
+          return config.plural ? 'Postcombat Periods' : 'Postcombat Period';
+        case 'redeployment-period':
+          return config.plural ? 'Redeployment Periods' : 'Redeployment Period';
+        case 'block':
+          return config.plural ? 'Blocks' : 'Block';
+        case 'beings-block':
+          return config.plural ? 'Being Blocks' : 'Beings Block';
+        case 'equipments-block':
+          return config.plural ? 'Equipment Blocks' : 'Equipments Block';
+        case 'magics-block':
+          return config.plural ? 'Magic Blocks' : 'Magics Block';
+        case 'segment':
+          return config.plural ? 'Segments' : 'Segment';
+        case 'parity':
+          return config.plural ? 'Parities' : 'Parity';
+        case 'odd-parity':
+          return config.plural ? 'Odd Parities' : 'Odd Parity';
+        case 'even-parity':
+          return config.plural ? 'Even Parities' : 'Even Parity';
+        case 'move':
+          return config.plural ? 'Moves' : 'Move';
+        default:
+          return defaultFallback;
+      }
+    }
+
     // Para ações
     keywords.getAction = function ( string ) {
       // Retorna texto equivalente a 'string'
@@ -679,6 +742,8 @@ import * as m from '../../../../modules.js';
           return 'Absorb';
         case 'action-abort':
           return 'Abort';
+        default:
+          return defaultFallback;
       }
     }
 

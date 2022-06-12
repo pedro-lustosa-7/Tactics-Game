@@ -31,7 +31,7 @@ defineProperties: {
     step.name = 'battle-step';
 
     /// Nome de exibição
-    step.displayName = 'Etapa da Batalha';
+    step.displayName = m.languages.keywords.getFlow( step.name );
 
     /// Evento relacionado
     step.flowEvent = 'battleStep';

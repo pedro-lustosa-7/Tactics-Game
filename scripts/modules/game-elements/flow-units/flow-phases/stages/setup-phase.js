@@ -31,7 +31,7 @@ defineProperties: {
     phase.name = 'setup-phase';
 
     /// Nome de exibição
-    phase.displayName = 'Fase do Preparo';
+    phase.displayName = m.languages.keywords.getFlow( phase.name );
 
     /// Evento relacionado
     phase.flowEvent = 'setupPhase';

@@ -210,110 +210,6 @@ defineProperties: {
       this.height = barHeight;
     }
 
-    /// Atualiza seção de dados dos baralhos do jogo
-    infoBar.updateDeckData = function ( eventData ) {
-      // Identificadores
-      var { eventCategory, eventTarget: card, formerActivity, useTarget } = eventData,
-          { deckData } = this.sections[ card.deck.owner.parity ].sections,
-          targetSections = deckData.sections,
-          formerKeyword = eventCategory == 'card-activity' ? formerActivity : card.isInUse ? 'active' : 'inUse',
-          newKeyword = card.isInUse ? 'inUse' : card.activity,
-          [ formerSection, newSection ] = [ targetSections[ formerKeyword ], targetSections[ newKeyword ] ],
-          componentsArray = card.deck.owner.parity == 'odd' ? deckData.children.slice().reverse() : deckData.children;
-
-      // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( card instanceof m.Card );
-        m.oAssert( [ 'card-activity', 'card-use' ].includes( eventCategory ) );
-
-        // Para caso evento seja de mudança de atividade
-        if( eventCategory == 'card-activity' ) {
-          m.oAssert( formerActivity == 'unlinked' || formerSection );
-          m.oAssert( card.activity == 'unlinked' || newSection );
-        }
-      }
-
-      // Para eventos mudança de uso, apenas executa função caso alvo do evento seja igual ao alvo do uso
-      if( eventCategory == 'card-use' && card != useTarget ) return;
-
-      // Para caso haja uma antiga seção
-      if( formerSection ) {
-        // Captura quantidade de cartas da antiga seção
-        let cardsArray = card.deck.cards[ formerKeyword ];
-
-        // Ajusta quantidade de cartas da antiga seção, caso ela seja a de cartas ativas
-        if( formerKeyword == 'active' ) cardsArray = cardsArray.filter( card => !card.isInUse );
-
-        // Atualiza quantidade de cartas da antiga seção da carta alvo
-        formerSection.bitmap.text = cardsArray.length.toString();
-      }
-
-      // Para caso haja uma nova seção
-      if( newSection ) {
-        // Captura quantidade de cartas da nova seção
-        let cardsArray = card.deck.cards[ newKeyword ];
-
-        // Ajusta quantidade de cartas da nova seção, para caso carta alvo esteja ativa mas em desuso
-        if( newKeyword == 'active' ) cardsArray = cardsArray.filter( card => !card.isInUse );
-
-        // Atualiza quantidade de cartas da nova seção da carta alvo
-        newSection.bitmap.text = cardsArray.length.toString();
-      }
-
-      // Atualiza posicionamento horizontal dos contedores na seção de atividade
-      for( let i = 0, previousComponent; i < componentsArray.length; i++, previousComponent = componentsArray[ i - 1 ] )
-        componentsArray[ i ].x = previousComponent ? previousComponent.x + previousComponent.width + 8 : 0;
-    }
-
-    /// Atualiza seção de pontos de destino
-    infoBar.updateFateData = function ( eventData ) {
-      // Identificadores
-      var { eventTarget: player } = eventData,
-          currentFate = player.fatePoints.current,
-          { fateData } = this.sections[ player.parity ].sections;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( player instanceof m.Player );
-
-      // Atualiza texto sobre pontos de destino do jogador alvo
-      fateData.bitmap.text = `${ currentFate.get() }`;
-
-      // Atualiza texto suspenso do texto sobre pontos de destino do jogador alvo
-      fateData.bitmap.hoverText =
-        `Pontos intransitivos: ${ currentFate.intransitive }\n` +
-        `Pontos transitivos: ${ currentFate.transitive }`;
-    }
-
-    /// Atualiza exibidor do estágio atual
-    infoBar.updateDisplayedStage = function ( eventData = {} ) {
-      // Apenas executa função ao início de estágios
-      if( eventData.method != 'start' ) return false;
-
-      // Identificadores
-      var gameMatch = boardScreen.match,
-          generalSection = this.sections.general,
-          flowContainer = generalSection.flow,
-          { bitmap: flowText, arrow: flowArrow } = flowContainer,
-          currentStage = gameMatch.flow[ flowText.flowType ] ?? gameMatch.flow.period ?? gameMatch.flow.step ?? gameMatch.flow.round;
-
-      // Não executa função caso texto e tipo de fluxo do exibidor do estágio ainda seja igual ao do estágio ativo
-      if( flowText.text == currentStage.displayName && flowText.flowType == currentStage.flowType ) return false;
-
-      // Atualiza texto sobre fluxo
-      flowText.text = currentStage.displayName;
-
-      // Atualiza tipo de fluxo
-      flowText.flowType = currentStage.flowType;
-
-      // Posicionamentos horizontais
-
-      /// Da seta de escolha da exibição do estágio atual
-      flowArrow.x = flowText.x + flowText.width + flowArrow.width * .5 + 4;
-
-      /// Do contedor da seção geral
-      generalSection.x = this.width * .5 - generalSection.width * .5;
-    }
-
     /// Monta menu de fluxo
     infoBar.buildFlowMenu = function ( eventData ) {
       // Identificadores
@@ -397,6 +293,140 @@ defineProperties: {
       }
     }
 
+    /// Atualiza exibidor do estágio atual
+    infoBar.updateDisplayedStage = function ( eventData = {} ) {
+      // Apenas executa função ao início de estágios
+      if( eventData.method != 'start' ) return false;
+
+      // Identificadores
+      var gameMatch = boardScreen.match,
+          generalSection = this.sections.general,
+          flowContainer = generalSection.flow,
+          { bitmap: flowText, arrow: flowArrow } = flowContainer,
+          currentStage = gameMatch.flow[ flowText.flowType ] ?? gameMatch.flow.period ?? gameMatch.flow.step ?? gameMatch.flow.round;
+
+      // Não executa função caso texto e tipo de fluxo do exibidor do estágio ainda seja igual ao do estágio ativo
+      if( flowText.text == currentStage.displayName && flowText.flowType == currentStage.flowType ) return false;
+
+      // Atualiza texto sobre fluxo
+      flowText.text = currentStage.displayName;
+
+      // Atualiza tipo de fluxo
+      flowText.flowType = currentStage.flowType;
+
+      // Posicionamentos horizontais
+
+      /// Da seta de escolha da exibição do estágio atual
+      flowArrow.x = flowText.x + flowText.width + flowArrow.width * .5 + 4;
+
+      /// Do contedor da seção geral
+      generalSection.x = this.width * .5 - generalSection.width * .5;
+    }
+
+    /// Atualiza seção de jogadas
+    infoBar.updateMovesData = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio, ou quando jogadas forem desenvolvidas
+      if( eventData.method != 'start' && !( eventData.stage instanceof m.FlowMove ) ) return false;
+
+      // Identificadores
+      var gameFlow = boardScreen.match.flow,
+          { stage } = eventData,
+          targetParities = [];
+
+      // Caso função tenha sido acionada via uma jogada, adiciona ao arranjo de paridades a do jogador dessa jogada
+      if( stage instanceof m.FlowMove )
+        targetParities.push( stage.source instanceof m.Player ? stage.source.parity : ( stage.source.deck?.owner ?? stage.source.summoner.deck.owner ).parity )
+
+      // Do contrário, adiciona ambas as paridades ao arranjo de paridades
+      else
+        targetParities.push( 'odd', 'even' );
+
+      // Itera por paridades alvo
+      for( let parity of targetParities ) {
+        // Identificadores
+        let { movesData } = this.sections[ parity ].sections,
+            currentMoves = gameFlow.moves[ parity ],
+            finishedMoves = currentMoves.filter( move => move.development >= 1 );
+
+        // Atualiza texto sobre jogadas do jogador alvo
+        movesData.bitmap.text = `${ finishedMoves.length }/${ currentMoves.length }`;
+      }
+    }
+
+    /// Atualiza seção de dados dos baralhos do jogo
+    infoBar.updateDeckData = function ( eventData ) {
+      // Identificadores
+      var { eventCategory, eventTarget: card, formerActivity, useTarget } = eventData,
+          { deckData } = this.sections[ card.deck.owner.parity ].sections,
+          targetSections = deckData.sections,
+          formerKeyword = eventCategory == 'card-activity' ? formerActivity : card.isInUse ? 'active' : 'inUse',
+          newKeyword = card.isInUse ? 'inUse' : card.activity,
+          [ formerSection, newSection ] = [ targetSections[ formerKeyword ], targetSections[ newKeyword ] ],
+          componentsArray = card.deck.owner.parity == 'odd' ? deckData.children.slice().reverse() : deckData.children;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( card instanceof m.Card );
+        m.oAssert( [ 'card-activity', 'card-use' ].includes( eventCategory ) );
+
+        // Para caso evento seja de mudança de atividade
+        if( eventCategory == 'card-activity' ) {
+          m.oAssert( formerActivity == 'unlinked' || formerSection );
+          m.oAssert( card.activity == 'unlinked' || newSection );
+        }
+      }
+
+      // Para eventos mudança de uso, apenas executa função caso alvo do evento seja igual ao alvo do uso
+      if( eventCategory == 'card-use' && card != useTarget ) return;
+
+      // Para caso haja uma antiga seção
+      if( formerSection ) {
+        // Captura quantidade de cartas da antiga seção
+        let cardsArray = card.deck.cards[ formerKeyword ];
+
+        // Ajusta quantidade de cartas da antiga seção, caso ela seja a de cartas ativas
+        if( formerKeyword == 'active' ) cardsArray = cardsArray.filter( card => !card.isInUse );
+
+        // Atualiza quantidade de cartas da antiga seção da carta alvo
+        formerSection.bitmap.text = cardsArray.length.toString();
+      }
+
+      // Para caso haja uma nova seção
+      if( newSection ) {
+        // Captura quantidade de cartas da nova seção
+        let cardsArray = card.deck.cards[ newKeyword ];
+
+        // Ajusta quantidade de cartas da nova seção, para caso carta alvo esteja ativa mas em desuso
+        if( newKeyword == 'active' ) cardsArray = cardsArray.filter( card => !card.isInUse );
+
+        // Atualiza quantidade de cartas da nova seção da carta alvo
+        newSection.bitmap.text = cardsArray.length.toString();
+      }
+
+      // Atualiza posicionamento horizontal dos contedores na seção de atividade
+      for( let i = 0, previousComponent; i < componentsArray.length; i++, previousComponent = componentsArray[ i - 1 ] )
+        componentsArray[ i ].x = previousComponent ? previousComponent.x + previousComponent.width + 8 : 0;
+    }
+
+    /// Atualiza seção de pontos de destino
+    infoBar.updateFateData = function ( eventData ) {
+      // Identificadores
+      var { eventTarget: player } = eventData,
+          currentFate = player.fatePoints.current,
+          { fateData } = this.sections[ player.parity ].sections;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( player instanceof m.Player );
+
+      // Atualiza texto sobre pontos de destino do jogador alvo
+      fateData.bitmap.text = `${ currentFate.get() }`;
+
+      // Atualiza texto suspenso do texto sobre pontos de destino do jogador alvo
+      fateData.bitmap.hoverText =
+        `Pontos intransitivos: ${ currentFate.intransitive }\n` +
+        `Pontos transitivos: ${ currentFate.transitive }`;
+    }
+
     // Atribuição de propriedades de 'infoBar.sections'
     let infoBarSections = infoBar.sections;
 
@@ -466,7 +496,7 @@ Object.defineProperties( BoardScreen, {
         let { general: generalSection, odd: oddSection, even: evenSection } = infoBar.sections,
             { displayName: userName, image: userImage } = m.GameUser.current.account,
             textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 },
-            [ barHeight, outerMarginX ] = [ 40, 40 ];
+            [ barHeight, outerMarginX ] = [ 40, 50 ];
 
         // Montagem dos contedores
 
@@ -543,26 +573,85 @@ Object.defineProperties( BoardScreen, {
             let barSection = infoBar.sections[ parity ],
                 componentSections = barSection.sections = {},
                 accountData = componentSections.accountData = barSection.addChild( new PIXI.Container() ),
+                movesData = componentSections.movesData = barSection.addChild( new PIXI.Container() ),
                 deckData = componentSections.deckData = barSection.addChild( new PIXI.Container() ),
-                deckSections = deckData.sections = {},
                 fateData = componentSections.fateData = barSection.addChild( new PIXI.Container() ),
-                componentSectionsArray = parity == 'odd' ? [ accountData, deckData, fateData ] : [ fateData, deckData, accountData ],
+                componentSectionsArray = parity == 'odd' ? [ accountData, movesData, deckData, fateData ] : [ fateData, deckData, movesData, accountData ],
                 marginX = 4;
 
             // Conteúdo da subseção de dados da conta
             accountDataContent: {
-              // Geração do nome do jogador
-              accountData.playerName = accountData.addChild( new PIXI.BitmapText( userName, textStyle ) );
-
               // Geração da imagem do jogador
-              accountData.playerImage = accountData.addChild( new PIXI.Sprite.from( userImage ) );
+              let playerImage = accountData.playerImage = accountData.addChild( new PIXI.Sprite.from( userImage ) );
 
-              // Redimensionamento da imagem
-              [ accountData.playerImage.width, accountData.playerImage.height ] =  [ barHeight, barHeight ];
+              // Configurações da imagem
+
+              /// Redimensionamento
+              [ playerImage.width, playerImage.height ] =  [ barHeight, barHeight ];
+
+              /// Interatividade
+              playerImage.interactive = true;
+
+              /// Texto suspenso
+              playerImage.hoverText = userName;
+
+              /// Nome do texto suspenso
+              playerImage.hoverTextName = `info-bar-hover-text`;
+
+              /// Adiciona evento para exibição do texto suspenso
+              playerImage.addListener( 'mouseover', m.app.showHoverText );
+            }
+
+            // Conteúdo da subseção de jogadas
+            movesData: {
+              // Identificadores
+              let movesIcon = movesData.icon = movesData.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.moves ] ) ),
+                  movesText = movesData.bitmap = movesData.addChild( new PIXI.BitmapText( '', textStyle ) );
+
+              // Redimensionamento do ícone
+              movesIcon.oScaleByGreaterSize( 28 );
+
+              // Posicionamento dos componentes
+
+              /// Ícone
+              movesIcon.position.set( 0, barHeight * .5 - movesIcon.height * .5 );
+
+              /// Texto
+              movesText.position.set( movesIcon.width + marginX, barHeight * .5 - movesText.height * .5 );
+
+              // Definição do texto suspenso
+
+              /// Do ícone
+              movesIcon.hoverText =
+                m.languages.keywords.getFlow( 'move', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
+
+              /// Do texto
+              movesText.hoverText = '';
+
+              // Configurações em comum entre componentes
+              for( let component of [ movesIcon, movesText ] ) {
+                // Interatividade
+                component.interactive = true;
+
+                // Nomeação do texto suspenso
+                component.hoverTextName = `info-bar-hover-text`;
+
+                // Adição de evento para exibição de texto suspenso
+                component.addListener( 'mouseover', m.app.showHoverText );
+              }
+
+              // Eventos
+
+              /// Para, na barra de informações, atualizar jogadas do jogador alvo
+              for( let flowEvent of [ 'setupTurn', 'period', 'move' ] )
+                m.events.flowChangeEnd[ flowEvent ].add( gameMatch, infoBar.updateMovesData, { context: infoBar } );
             }
 
             // Conteúdo da subseção de dados do baralho
             deckDataContent: {
+              // Identificadores
+              let deckSections = deckData.sections = {};
+
               // Itera por atividades
               for( let activity of [ 'inUse', 'active', 'suspended', 'withdrawn', 'ended' ] ) {
                 // Identificadores
@@ -657,17 +746,16 @@ Object.defineProperties( BoardScreen, {
               // Identificadores
               let subSection = componentSectionsArray[ x ],
                   previousSection = componentSectionsArray[ x - 1 ],
-                  componentsArray = parity == 'odd' ? subSection.children.slice().reverse() : subSection.children,
-                  innerMarginX = subSection == deckData ? 16 : 8;
+                  componentsArray = parity == 'odd' ? subSection.children.slice().reverse() : subSection.children;
 
               // Posicionamento da subseção
               if( previousSection ) subSection.x = previousSection.x + previousSection.width + outerMarginX;
 
-              // Avança para próximo componente caso o atual seja o sobre pontos de destino
-              if( subSection == fateData ) continue;
+              // Avança para próximo componente caso o atual não seja o sobre dados do baralho
+              if( subSection != deckData ) continue;
 
               // Iteração por componentes
-              for( let y = 0; y < componentsArray.length; y++ ) {
+              for( let y = 0, innerMarginX = 16; y < componentsArray.length; y++ ) {
                 // Identificadores
                 let [ currentComponent, previousComponent ] = [ componentsArray[ y ], componentsArray[ y - 1 ] ];
 
@@ -695,6 +783,9 @@ Object.defineProperties( BoardScreen, {
 
       // Inicia partida
       gameMatch.begin();
+
+      // Atualiza seção de jogadas
+      // for( let parity of [ 'odd', 'even' ] ) infoBar.updateMovesData( { stage: gameFlow.moves[ parity ][ 0 ] } );
 
       // Monta menus da tela
       buildScreenMenus: {

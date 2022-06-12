@@ -31,7 +31,7 @@ defineProperties: {
     phase.name = 'battle-phase';
 
     /// Nome de exibição
-    phase.displayName = 'Fase da Batalha';
+    phase.displayName = m.languages.keywords.getFlow( phase.name );
 
     /// Evento relacionado
     phase.flowEvent = 'battlePhase';

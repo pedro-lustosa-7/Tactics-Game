@@ -20,10 +20,7 @@ export const GameAction = function ( config = {} ) {
     m.oAssert( !this.iterativity || [ 'single', 'iterative' ].includes( this.iterativity ) );
   }
 
-  // Superconstrutor
-  PIXI.utils.EventEmitter.call( this );
-
-  // Atribuição de propriedades pós-superconstrutor
+  // Atribuição de propriedades
 
   /// Acionante
   this.trigger = config.trigger ?? this.trigger;
@@ -87,6 +84,9 @@ defineProperties: {
 
     /// Comete ação
     action.commit = function () {
+      // Identificadores
+      var gameMatch = m.GameMatch.current;
+
       // Encerra execução da ação
       this.dispose();
 
@@ -103,41 +103,21 @@ defineProperties: {
       }
 
       // Para caso etapa atual seja a da alocação, atualiza o custo de fluxo já gasto de seu acionante
-      if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) this.trigger.actions.spentFlowCost += this.flowCost;
+      if( gameMatch.flow.step instanceof m.AllocationStep ) this.trigger.actions.spentFlowCost += this.flowCost;
 
-      // Desenvolve jogada da ação, quando aplicável
-      this.developMove();
+      // Para caso ação seja proativa
+      if( this.commitment.type == 'proactive' ) {
+        // Captura jogada aberta do controlador do fluxo
+        let targetMove = gameMatch.flow.period instanceof m.CombatPeriod ?
+          gameMatch.flow.moves.find( move => move.source == this.trigger && move.isOpen ) :
+          gameMatch.flow.moves.find( move => move.source == ( this.trigger.deck?.owner ?? this.trigger.summoner.deck.owner ) && move.isOpen );
+
+        // Desenvolve jogada alvo
+        targetMove.develop( this );
+      }
 
       // Retorna ação
       return this;
-    }
-
-    /// Desenvolve jogada relativa à ação, quando aplicável
-    action.developMove = function () {
-      // Apenas executa função caso jogada seja uma proativa
-      if( this.commitment.type != 'proactive' ) return false;
-
-      // Identificadores
-      var gameMatch = m.GameMatch.current,
-          { commitment } = this,
-          targetMove = gameMatch.flow.period instanceof m.CombatPeriod ?
-            gameMatch.flow.moves.find( move => move.source == this.trigger && move.isOpen ) :
-            gameMatch.flow.moves.find( move => move.source == ( this.trigger.deck?.owner ?? this.trigger.summoner.deck.owner ) && move.isOpen );
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( targetMove instanceof m.FlowMove );
-
-      // Desenvolve jogada
-      targetMove.development += Math.min( targetMove.development + commitment.degree, 1 );
-
-      // Caso desenvolvimento da jogada seja [igual a/maior que] 1, indica que ela está fechada
-      if( targetMove.development >= 1 ) targetMove.isOpen = false;
-
-      // Caso não haja mais jogadas abertas do jogador da paridade alvo, avança fluxo
-      if( gameMatch.flow.moves[ gameMatch.flow.parity.parity ].every( move => !move.isOpen ) ) gameMatch.flow.progress();
-
-      // Retorna jogada desenvolvida
-      return targetMove;
     }
 
     /// Encerra execução da ação
@@ -165,7 +145,7 @@ defineProperties: {
       if( !this.currentExecution ) return false;
 
       // Identificadores
-      var eventTargets = [ this ].concat( this.trigger ?? [], this.target ?? [] );
+      var eventTargets = [].concat( this.trigger ?? [], this.target ?? [] );
 
       // Sinaliza início do cancelamento da ação
       for( let eventTarget of eventTargets ) m.events.actionChangeStart.cancel.emit( eventTarget, { action: this } );
@@ -209,9 +189,3 @@ defineProperties: {
       validationResult ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
   }
 }
-
-/// Propriedades do protótipo
-GameAction.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
-  // Construtor
-  constructor: { value: GameAction }
-} );

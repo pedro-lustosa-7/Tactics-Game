@@ -6,15 +6,9 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const FlowUnit = function ( config = {} ) {
   // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( this.name && this.displayName && this.flowType );
-    m.oAssert( this.flowEvent || this instanceof m.FlowMove );
-  }
+  if( m.app.isInDevelopment ) m.oAssert( this.name && this.displayName && this.flowType && this.flowEvent );
 
-  // Superconstrutor
-  PIXI.utils.EventEmitter.call( this );
-
-  // Atribuição de propriedades pós-superconstrutor
+  // Atribuição de propriedades
 
   /// Estágio ascendente
   if( config.parent ) this.parent = config.parent;
@@ -67,8 +61,8 @@ defineProperties: {
       // Apenas executa função caso não exista uma mesma unidade de fluxo ativa
       if( m.GameMatch.current.flow[ this.flowType ]?.isActive ) return false;
 
-      // Sinaliza início da mudança de fluxo
-      if( this.flowEvent ) m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
+      // Para estágios outros que jogadas, sinaliza início da mudança de fluxo
+      if( !( this instanceof m.FlowMove ) ) m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
 
       // Ativa estágio
       this.isActive = true;
@@ -83,10 +77,10 @@ defineProperties: {
       if( this.children.length ) this.children.active = this.children[0].start();
 
       // Caso estágio seja uma rodada, incrementa seu contador e atualiza seu nome de exibição
-      if( this instanceof m.FlowRound ) this.displayName = `Rodada ${ ++this.counter }`;
+      if( this instanceof m.FlowRound ) this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ ++this.counter }`;
 
-      // Sinaliza fim da mudança de fluxo
-      if( this.flowEvent ) m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
+      // Para estágios outros que jogadas, sinaliza fim da mudança de fluxo
+      if( !( this instanceof m.FlowMove ) ) m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
 
       // Retorna estágio
       return this;
@@ -132,8 +126,8 @@ defineProperties: {
       // Apenas executa função se estágio estiver ativo
       if( !this.isActive ) return false;
 
-      // Sinaliza início da mudança de fluxo
-      if( this.flowEvent ) m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
+      // Para estágios outros que jogadas, sinaliza início da mudança de fluxo
+      if( !( this instanceof m.FlowMove ) ) m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
 
       // Para caso haja um estágio descendente ativo
       if( this.children.active ) {
@@ -153,8 +147,8 @@ defineProperties: {
       // Se estágio for um palco do fluxo, remove suas jogadas
       if( this.isFlowStaging ) this.unsetMoves();
 
-      // Sinaliza fim da mudança de fluxo
-      if( this.flowEvent ) m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
+      // Para estágios outros que jogadas, sinaliza fim da mudança de fluxo
+      if( !( this instanceof m.FlowMove ) ) m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
 
       // Se estágio for um turno, redefine seu contador
       if( this instanceof m.FlowTurn ) this.resetCounter();
@@ -214,9 +208,3 @@ defineProperties: {
     children.active = null;
   }
 }
-
-/// Propriedades do protótipo
-FlowUnit.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
-  // Construtor
-  constructor: { value: FlowUnit }
-} );

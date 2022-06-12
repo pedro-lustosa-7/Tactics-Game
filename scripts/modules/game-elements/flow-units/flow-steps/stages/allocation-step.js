@@ -31,7 +31,7 @@ defineProperties: {
     step.name = 'allocation-step';
 
     /// Nome de exibição
-    step.displayName = 'Etapa da Alocação';
+    step.displayName = m.languages.keywords.getFlow( step.name );
 
     /// Evento relacionado
     step.flowEvent = 'allocationStep';

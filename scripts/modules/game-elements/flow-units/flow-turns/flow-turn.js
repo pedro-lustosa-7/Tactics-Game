@@ -5,6 +5,11 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const FlowTurn = function ( config = {} ) {
+  // Definição de propriedades pré-superconstrutor
+
+  /// Nome de exibição
+  this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ this.counter }`;
+
   // Superconstrutor
   m.FlowUnit.call( this, config );
 }
@@ -20,9 +25,6 @@ defineProperties: {
     if( m.app.isInDevelopment ) m.oAssert( turn instanceof FlowTurn );
 
     // Atribuição de propriedades iniciais
-
-    /// Nome de exibição
-    turn.displayName = 'Turno 1';
 
     /// Tipo de fluxo
     turn.flowType = 'turn';
@@ -51,7 +53,7 @@ defineProperties: {
       m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );
 
       // Incrementa contador do turno, e atualiza seu nome de exibição
-      this.displayName = `Turno ${ ++this.counter }`;
+      this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ ++this.counter }`;
 
       // Para caso turno seja um da batalha
       if( this instanceof m.BattleTurn ) {
@@ -90,7 +92,7 @@ defineProperties: {
       this.counter = 1;
 
       // Ajusta nome de exibição
-      this.displayName = `Turno ${ this.counter }`;
+      this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ this.counter }`;
 
       // Retorna turno
       return this;

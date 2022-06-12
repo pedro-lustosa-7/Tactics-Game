@@ -639,6 +639,69 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Para unidades de fluxo e estágios
+    keywords.getFlow = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'round':
+          return config.plural ? 'Rodadas' : 'Rodada';
+        case 'setup-phase':
+          return config.plural ? 'Fases do Preparo' : 'Fase do Preparo';
+        case 'battle-phase':
+          return config.plural ? 'Fases da Batalha' : 'Fase da Batalha';
+        case 'step':
+          return config.plural ? 'Etapas' : 'Etapa';
+        case 'arrangement-step':
+          return config.plural ? 'Etapas do Arranjo' : 'Etapa do Arranjo';
+        case 'deployment-step':
+          return config.plural ? 'Etapas da Mobilização' : 'Etapa da Mobilização';
+        case 'allocation-step':
+          return config.plural ? 'Etapas da Alocação' : 'Etapa da Alocação';
+        case 'battle-step':
+          return config.plural ? 'Etapas da Batalha' : 'Etapa da Batalha';
+        case 'turn':
+          return config.plural ? 'Turnos' : 'Turno';
+        case 'arrangement-setup-turn':
+          return config.plural ? 'Turnos do Arranjo' : 'Turno do Arranjo';
+        case 'deployment-setup-turn':
+          return config.plural ? 'Turnos da Mobilização' : 'Turno da Mobilização';
+        case 'allocation-setup-turn':
+          return config.plural ? 'Turnos da Alocação' : 'Turno da Alocação';
+        case 'battle-turn':
+          return config.plural ? 'Turnos da Batalha' : 'Turno da Batalha';
+        case 'period':
+          return config.plural ? 'Períodos' : 'Período';
+        case 'precombat-break-period':
+          return config.plural ? 'Períodos do Pré-combate' : 'Período do Pré-combate';
+        case 'combat-period':
+          return config.plural ? 'Períodos do Combate' : 'Período do Combate';
+        case 'postcombat-break-period':
+          return config.plural ? 'Períodos do Pós-combate' : 'Período do Pós-combate';
+        case 'redeployment-period':
+          return config.plural ? 'Períodos da Remobilização' : 'Período da Remobilização';
+        case 'block':
+          return config.plural ? 'Blocos' : 'Bloco';
+        case 'beings-block':
+          return config.plural ? 'Blocos dos Entes' : 'Bloco dos Entes';
+        case 'equipments-block':
+          return config.plural ? 'Blocos dos Equipamentos' : 'Bloco dos Equipamentos';
+        case 'magics-block':
+          return config.plural ? 'Blocos das Magias' : 'Bloco das Magias';
+        case 'segment':
+          return config.plural ? 'Segmentos' : 'Segmento';
+        case 'parity':
+          return config.plural ? 'Paridades' : 'Paridade';
+        case 'odd-parity':
+          return config.plural ? 'Paridades Ímpares' : 'Paridade Ímpar';
+        case 'even-parity':
+          return config.plural ? 'Paridades Pares' : 'Paridade Par';
+        case 'move':
+          return config.plural ? 'Jogadas' : 'Jogada';
+        default:
+          return defaultFallback;
+      }
+    }
+
     // Para ações
     keywords.getAction = function ( string ) {
       // Retorna texto equivalente a 'string'
@@ -689,6 +752,8 @@ import * as m from '../../../../modules.js';
           return 'Absorver';
         case 'action-abort':
           return 'Abortar';
+        default:
+          return defaultFallback;
       }
     }
 

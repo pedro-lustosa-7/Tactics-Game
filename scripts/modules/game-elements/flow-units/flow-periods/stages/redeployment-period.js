@@ -31,7 +31,7 @@ defineProperties: {
     period.name = 'redeployment-period';
 
     /// Nome de exibição
-    period.displayName = 'Período da Remobilização';
+    period.displayName = m.languages.keywords.getFlow( period.name );
 
     /// Evento relacionado
     period.flowEvent = 'redeploymentPeriod';

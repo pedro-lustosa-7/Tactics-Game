@@ -11,6 +11,11 @@ export const SetupTurn = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( [ m.ArrangementStep, m.DeploymentStep, m.AllocationStep ].some( flowUnit => config.parent instanceof flowUnit ) );
 
+  // Definição de propriedades pré-superconstrutor
+
+  /// Nome
+  this.name = config.parent.name.replace( /-.+/g, '' ) + '-' + this.name;
+
   // Superconstrutor
   m.FlowTurn.call( this, config );
 }

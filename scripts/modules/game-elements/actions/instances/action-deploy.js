@@ -10,20 +10,20 @@ export const ActionDeploy = function ( config = {} ) {
 
   // Identificadores
   var { trigger } = config,
-      matchFlow = m.GameMatch.current?.flow;
+      gameFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( trigger instanceof m.Being );
     m.oAssert( !trigger.isToken );
-    m.oAssert( !( matchFlow?.period instanceof m.CombatPeriod ) || trigger instanceof m.Goblin );
+    m.oAssert( !( gameFlow?.period instanceof m.CombatPeriod ) || trigger instanceof m.Goblin );
     m.oAssert( trigger.activity == 'suspended' );
   }
 
   // Configurações pré-superconstrutor
 
   /// Em períodos do combate, ajusta subtipo de cometimento para livre
-  if( matchFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'free';
+  if( gameFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'free';
 
   // Superconstrutor
   m.GameAction.call( this, config );

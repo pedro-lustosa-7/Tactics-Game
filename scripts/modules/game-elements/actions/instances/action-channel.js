@@ -252,15 +252,15 @@ defineProperties: {
       // Para magias com custo de fluxo para canalização
       if( target.content.stats.current.flowCost.toChannel ) {
         // Identificadores
-        let matchFlow = m.GameMatch.current.flow,
+        let gameFlow = m.GameMatch.current.flow,
             targetFlowCost = target.content.stats.current.flowCost.toChannel;
 
         // Validação do custo de fluxo para a etapa da alocação
-        if( matchFlow.step instanceof m.AllocationStep && this.trigger.actions.spentFlowCost + targetFlowCost > 5 )
+        if( gameFlow.step instanceof m.AllocationStep && this.trigger.actions.spentFlowCost + targetFlowCost > 5 )
           return m.noticeBar.show( 'O custo de fluxo do alvo somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.', 'warning', 'lowered' )
 
         // Validação do custo de fluxo para a etapa da batalha
-        else if( matchFlow.block?.name == 'block-1' && +matchFlow.segment.name.slice( matchFlow.segment.name.search( /\d/ ) ) - targetFlowCost <= 0 )
+        else if( gameFlow.block?.name == 'block-1' && +gameFlow.segment.name.slice( gameFlow.segment.name.search( /\d/ ) ) - targetFlowCost <= 0 )
           return m.noticeBar.show( 'O custo de fluxo do alvo deve ser menor que os segmentos restantes deste período.', 'warning', 'lowered' );
       }
 

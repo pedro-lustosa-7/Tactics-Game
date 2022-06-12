@@ -10,7 +10,7 @@ export const BreakPeriod = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( config.name && config.displayName );
+    m.oAssert( config.name );
     m.oAssert( config.parent instanceof m.BattleTurn );
   }
 
@@ -20,7 +20,7 @@ export const BreakPeriod = function ( config = {} ) {
   this.name = `${ config.name }-${ this.name }`;
 
   /// Nome de exibição
-  this.displayName = config.displayName;
+  this.displayName = m.languages.keywords.getFlow( this.name );
 
   /// Evento relacionado
   this.flowEvent = config.name + 'BreakPeriod';
@@ -46,9 +46,9 @@ defineProperties: {
 
     /// Estágios descendentes
     period.children.push(
-      new m.FlowBlock( { name: 'beings-block', displayName: 'Bloco dos Entes', parent: period, segments: 10 } ),
-      new m.FlowBlock( { name: 'equipments-block', displayName: 'Bloco dos Equipamentos', parent: period, segments: 10 } ),
-      new m.FlowBlock( { name: 'magics-block', displayName: 'Bloco das Magias', parent: period, segments: 20 } )
+      new m.FlowBlock( { name: 'beings-block', parent: period, segments: 10 } ),
+      new m.FlowBlock( { name: 'equipments-block', parent: period, segments: 10 } ),
+      new m.FlowBlock( { name: 'magics-block', parent: period, segments: 20 } )
     );
 
     /// Gera as jogadas do palco

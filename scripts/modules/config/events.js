@@ -1749,6 +1749,18 @@ defineProperties: {
         return events.emitEvents( target, eventData, 'flow-change-start-even-parity', 'flow-change-start-parity', 'flow-change-start-any' );
       }
     };
+
+    // Para jogadas
+    flowChangeStart.move = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-move', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-move', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'flow-change-start-move', 'flow-change-start-any' );
+      }
+    };
   }
 
   // Atribuição de propriedades de 'flowChangeEnd'
@@ -2057,6 +2069,18 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'flow-change-end-even-parity', 'flow-change-end-parity', 'flow-change-end-any' );
+      }
+    };
+
+    // Para jogadas
+    flowChangeEnd.move = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-move', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-move', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'flow-change-end-move', 'flow-change-end-any' );
       }
     };
   }

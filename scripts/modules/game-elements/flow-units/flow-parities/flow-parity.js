@@ -20,7 +20,7 @@ export const FlowParity = function ( config = {} ) {
   this.name = `${config.parity}-${this.name}`;
 
   /// Nome de exibição
-  this.displayName = config.parity == 'odd' ? 'Paridade Ímpar' : 'Paridade Par';
+  this.displayName = m.languages.keywords.getFlow( this.name );
 
   /// Evento relacionado
   this.flowEvent = config.parity + 'Parity';
