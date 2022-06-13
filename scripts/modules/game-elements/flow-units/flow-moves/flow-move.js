@@ -8,19 +8,35 @@ export const FlowMove = function ( config = {} ) {
   // Iniciação de propriedades
   FlowMove.init( this );
 
+  // Identificadores
+  var { parent, source } = config;
+
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( config.parent instanceof m.FlowParity );
+    m.oAssert( parent instanceof m.FlowParity );
+    m.oAssert( [ m.Player, m.Being ].some( constructor => source instanceof constructor ) );
     m.oAssert( !this.children.length );
   }
 
-  // Superconstrutor
-  m.FlowUnit.call( this, config );
+  // Definição de propriedades pré-superconstrutor
 
-  // Definição de propriedades pós-superconstrutor
+  /// Nome e nome de exibição
+  assignNames: {
+    // Identificadores
+    let moveParity = parent.parity;
+
+    // Atribuição do nome
+    this.name = moveParity + '-' + this.name;
+
+    // Atribuição do nome de exibição
+    this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ m.languages.keywords.getParity( moveParity ) }`;
+  }
 
   /// Origem, obrigatoriedade
   for( let property of [ 'source', 'isRequired' ] ) this[ property ] = config[ property ] || this[ property ];
+
+  // Superconstrutor
+  m.FlowUnit.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -37,9 +53,6 @@ defineProperties: {
 
     /// Nome
     move.name = 'move';
-
-    /// Nome de exibição
-    move.displayName = m.languages.keywords.getFlow( move.name );
 
     /// Tipo de fluxo
     move.flowType = 'move';

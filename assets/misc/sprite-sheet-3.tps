@@ -4,7 +4,7 @@
         <key>fileFormatVersion</key>
         <int>5</int>
         <key>texturePackerVersion</key>
-        <string>6.0.0</string>
+        <string>6.0.2</string>
         <key>autoSDSettings</key>
         <array>
             <struct type="AutoSDSettings">
@@ -26,7 +26,7 @@
             </struct>
         </array>
         <key>allowRotation</key>
-        <false/>
+        <true/>
         <key>shapeDebug</key>
         <false/>
         <key>dpi</key>
@@ -43,22 +43,12 @@
         <uint>2</uint>
         <key>basisUniversalQualityLevel</key>
         <uint>2</uint>
-        <key>atfCompressData</key>
-        <false/>
-        <key>mipMapMinSize</key>
-        <uint>32768</uint>
         <key>etc1QualityLevel</key>
         <uint>70</uint>
         <key>etc2QualityLevel</key>
         <uint>70</uint>
         <key>dxtCompressionMode</key>
         <enum type="SettingsBase::DxtCompressionMode">DXT_PERCEPTUAL</enum>
-        <key>jxrColorFormat</key>
-        <enum type="SettingsBase::JpegXrColorMode">JXR_YUV444</enum>
-        <key>jxrTrimFlexBits</key>
-        <uint>0</uint>
-        <key>jxrCompressionLevel</key>
-        <uint>0</uint>
         <key>ditherType</key>
         <enum type="SettingsBase::DitherType">NearestNeighbour</enum>
         <key>backgroundColor</key>
@@ -82,8 +72,6 @@
         <key>webpQualityLevel</key>
         <uint>101</uint>
         <key>textureSubPath</key>
-        <string></string>
-        <key>atfFormats</key>
         <string></string>
         <key>textureFormat</key>
         <enum type="SettingsBase::TextureFormat">png</enum>
@@ -234,6 +222,7 @@
             <key type="filename">../images/source/icons/magics/sustained.png</key>
             <key type="filename">../images/source/icons/magics/voth.png</key>
             <key type="filename">../images/source/icons/misc/fate-points.png</key>
+            <key type="filename">../images/source/icons/misc/moves.png</key>
             <key type="filename">../images/source/icons/primitive-types/creature.png</key>
             <key type="filename">../images/source/icons/primitive-types/equipment.png</key>
             <key type="filename">../images/source/icons/primitive-types/magic.png</key>
@@ -676,6 +665,7 @@
             <filename>../images/source/icons/activities/withdrawn.png</filename>
             <filename>../images/source/icons/activities/in-use.png</filename>
             <filename>../images/source/icons/buttons/cancel-button.png</filename>
+            <filename>../images/source/icons/misc/moves.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

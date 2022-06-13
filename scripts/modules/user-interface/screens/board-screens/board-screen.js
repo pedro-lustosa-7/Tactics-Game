@@ -179,7 +179,7 @@ defineProperties: {
     infoBar.draw = function () {
       // Identificadores
       var { general: generalSection, odd: oddSection, even: evenSection } = this.sections,
-          [ barHeight, sectionsMarginX ] = [ this.height, 32 ];
+          barHeight = this.height;
 
       // Limpa renderização atual
       this.clear();
@@ -201,10 +201,10 @@ defineProperties: {
       generalSection.position.set( this.width * .5 - generalSection.width * .5, barHeight * .5 - generalSection.height * .5 );
 
       /// Contedor da seção ímpar
-      oddSection.position.set( sectionsMarginX, 0 );
+      oddSection.position.set( 0 );
 
       /// Contedor da seção par
-      evenSection.position.set( this.width - evenSection.width - sectionsMarginX, 0 );
+      evenSection.position.set( this.width - evenSection.width, 0 );
 
       // Força altura da barra de informações a continuar igual ao valor original
       this.height = barHeight;
@@ -346,10 +346,41 @@ defineProperties: {
         // Identificadores
         let { movesData } = this.sections[ parity ].sections,
             currentMoves = gameFlow.moves[ parity ],
+            unfinishedMoves = currentMoves.filter( move => move.development < 1 ),
             finishedMoves = currentMoves.filter( move => move.development >= 1 );
 
         // Atualiza texto sobre jogadas do jogador alvo
         movesData.bitmap.text = `${ finishedMoves.length }/${ currentMoves.length }`;
+
+        // Atualiza texto suspenso sobre jogadas do jogador alvo
+        movesData.bitmap.hoverText = ( function () {
+          // Identificadores
+          var hoverText = '';
+
+          // Para caso haja jogadas abertas
+          if( unfinishedMoves.length ) {
+            // Adiciona ao texto suspenso indicador de jogadas abertas
+            hoverText += 'Jogadas não concluídas:\n';
+
+            // Adiciona ao texto suspenso nome de exibição das jogadas abertas
+            hoverText += unfinishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
+
+            // Adiciona ao texto suspenso quebra de linha
+            hoverText += '\n';
+          }
+
+          // Para caso haja jogadas concluídas
+          if( finishedMoves.length ) {
+            // Adiciona ao texto suspenso indicador de jogadas concluídas
+            hoverText += 'Jogadas concluídas:\n';
+
+            // Adiciona ao texto suspenso nome de exibição das jogadas concluídas
+            hoverText += finishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
+          }
+
+          // Retorna texto suspenso
+          return hoverText;
+        } )().trimEnd();
       }
     }
 
@@ -419,12 +450,13 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( player instanceof m.Player );
 
       // Atualiza texto sobre pontos de destino do jogador alvo
-      fateData.bitmap.text = `${ currentFate.get() }`;
+      fateData.bitmap.text = currentFate.intransitive && currentFate.transitive ?
+        `${ currentFate.transitive } + ${ currentFate.intransitive }` : `${ currentFate.get() }`;
 
       // Atualiza texto suspenso do texto sobre pontos de destino do jogador alvo
       fateData.bitmap.hoverText =
-        `Pontos intransitivos: ${ currentFate.intransitive }\n` +
-        `Pontos transitivos: ${ currentFate.transitive }`;
+        `Pontos transitivos: ${ currentFate.transitive }\n` +
+        `Pontos intransitivos: ${ currentFate.intransitive }`;
     }
 
     // Atribuição de propriedades de 'infoBar.sections'
@@ -606,7 +638,7 @@ Object.defineProperties( BoardScreen, {
             movesData: {
               // Identificadores
               let movesIcon = movesData.icon = movesData.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.moves ] ) ),
-                  movesText = movesData.bitmap = movesData.addChild( new PIXI.BitmapText( '', textStyle ) );
+                  movesText = movesData.bitmap = movesData.addChild( new PIXI.BitmapText( '0/0', textStyle ) );
 
               // Redimensionamento do ícone
               movesIcon.oScaleByGreaterSize( 28 );
@@ -699,7 +731,7 @@ Object.defineProperties( BoardScreen, {
               // Identificadores
               let currentFate = gamePlayers[ parity ].fatePoints.current,
                   fateIcon = fateData.icon = fateData.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.fatePoints ] ) ),
-                  fateText = fateData.bitmap = fateData.addChild( new PIXI.BitmapText( `${ currentFate.get() }`, textStyle ) );
+                  fateText = fateData.bitmap = fateData.addChild( new PIXI.BitmapText( '0', textStyle ) );
 
               // Redimensionamento do ícone
               fateIcon.oScaleByGreaterSize( 28 );
@@ -720,8 +752,8 @@ Object.defineProperties( BoardScreen, {
 
               /// Do texto
               fateText.hoverText =
-                `Pontos intransitivos: ${ currentFate.intransitive }\n` +
-                `Pontos transitivos: ${ currentFate.transitive }`;
+                `Pontos transitivos: ${ currentFate.transitive }\n` +
+                `Pontos intransitivos: ${ currentFate.intransitive }`;
 
               // Configurações em comum entre componentes
               for( let component of [ fateIcon, fateText ] ) {
@@ -783,9 +815,6 @@ Object.defineProperties( BoardScreen, {
 
       // Inicia partida
       gameMatch.begin();
-
-      // Atualiza seção de jogadas
-      // for( let parity of [ 'odd', 'even' ] ) infoBar.updateMovesData( { stage: gameFlow.moves[ parity ][ 0 ] } );
 
       // Monta menus da tela
       buildScreenMenus: {

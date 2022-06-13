@@ -88,6 +88,9 @@ export const GameMatch = function ( config = {} ) {
   for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.unsetActions, { context: this.flow } );
 
+  /// Ajuste aos nomes de jogadas
+  for( let flowEvent of [ 'setupTurn', 'period' ] ) m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.adjustMoveNames, { context: this.flow } );
+
   /// Limpeza do registro de ações singulares cometidas
   for( let flowEvent of [ 'step', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.clearSingleCommitments, { context: this.flow } );
@@ -745,6 +748,26 @@ defineProperties: {
           for( let action of [ m.ActionSummon ] )
             m.events.cardUseEnd.any.remove( card, action.controlAvailability, { context: action } );
         }
+      }
+    }
+
+    /// Ajusta nomes de jogadas
+    flow.adjustMoveNames = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio alvo
+      if( eventData.method != 'start' ) return false;
+
+      // Itera por jogadas do palco do fluxo
+      for( let move of this.moves ) {
+        // Captura contagem da jogada alvo em relação a outras jogadas do mesmo jogador
+        let moveCount = this.moves[ move.getParentStage( m.FlowParity ).parity ].indexOf( move ) + 1;
+
+        // Adiciona contagem da jogada a seus nomes
+
+        /// Nome
+        move.name += '-' + moveCount;
+
+        /// Nome de exibição
+        move.displayName += ' ' + moveCount;
       }
     }
 

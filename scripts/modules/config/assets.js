@@ -225,7 +225,7 @@ defineProperties: {
         arrow: 'arrow',
         coin: 'coin',
         config: 'config',
-        moves: 'dummy-icon',
+        moves: 'moves',
         fatePoints: 'fate-points'
       }
     }
