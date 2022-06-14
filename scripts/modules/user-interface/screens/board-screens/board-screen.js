@@ -325,8 +325,8 @@ defineProperties: {
 
     /// Atualiza seção de jogadas
     infoBar.updateMovesData = function ( eventData = {} ) {
-      // Apenas executa função ao início do estágio, ou quando jogadas forem desenvolvidas
-      if( eventData.method != 'start' && !( eventData.stage instanceof m.FlowMove ) ) return false;
+      // Apenas executa função ao início do estágio, ou quando jogadas de fontes controláveis forem desenvolvidas
+      if( eventData.method != 'start' && ( !( eventData.stage instanceof m.FlowMove ) || eventData.stage.source.isUncontrollable ) ) return false;
 
       // Identificadores
       var gameFlow = boardScreen.match.flow,
@@ -345,9 +345,9 @@ defineProperties: {
       for( let parity of targetParities ) {
         // Identificadores
         let { movesData } = this.sections[ parity ].sections,
-            currentMoves = gameFlow.moves[ parity ],
-            unfinishedMoves = currentMoves.filter( move => move.development < 1 ),
-            finishedMoves = currentMoves.filter( move => move.development >= 1 );
+            currentMoves = gameFlow.moves[ parity ].filter( move => !move.source.isUncontrollable ),
+            finishedMoves = currentMoves.filter( move => move.development >= 1 ),
+            unfinishedMoves = currentMoves.filter( move => move.development < 1 );
 
         // Atualiza texto sobre jogadas do jogador alvo
         movesData.bitmap.text = `${ finishedMoves.length }/${ currentMoves.length }`;
@@ -357,18 +357,6 @@ defineProperties: {
           // Identificadores
           var hoverText = '';
 
-          // Para caso haja jogadas abertas
-          if( unfinishedMoves.length ) {
-            // Adiciona ao texto suspenso indicador de jogadas abertas
-            hoverText += 'Jogadas não concluídas:\n';
-
-            // Adiciona ao texto suspenso nome de exibição das jogadas abertas
-            hoverText += unfinishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
-
-            // Adiciona ao texto suspenso quebra de linha
-            hoverText += '\n';
-          }
-
           // Para caso haja jogadas concluídas
           if( finishedMoves.length ) {
             // Adiciona ao texto suspenso indicador de jogadas concluídas
@@ -376,6 +364,18 @@ defineProperties: {
 
             // Adiciona ao texto suspenso nome de exibição das jogadas concluídas
             hoverText += finishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
+
+            // Adiciona ao texto suspenso quebra de linha
+            hoverText += '\n';
+          }
+
+          // Para caso haja jogadas abertas
+          if( unfinishedMoves.length ) {
+            // Adiciona ao texto suspenso indicador de jogadas abertas
+            hoverText += 'Jogadas não concluídas:\n';
+
+            // Adiciona ao texto suspenso nome de exibição das jogadas abertas
+            hoverText += unfinishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
           }
 
           // Retorna texto suspenso
@@ -655,7 +655,8 @@ Object.defineProperties( BoardScreen, {
 
               /// Do ícone
               movesIcon.hoverText =
-                m.languages.keywords.getFlow( 'move', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
+                m.languages.keywords.getFlow( 'move', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase() +
+                ' de fontes controláveis';
 
               /// Do texto
               movesText.hoverText = '';

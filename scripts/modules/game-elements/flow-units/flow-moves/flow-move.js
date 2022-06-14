@@ -25,11 +25,41 @@ export const FlowMove = function ( config = {} ) {
     // Identificadores
     let moveParity = parent.parity;
 
-    // Atribuição do nome
-    this.name = moveParity + '-' + this.name;
+    // Para caso jogada esteja vinculada a um jogador
+    if( source instanceof m.Player ) {
+      // Atribuição do nome
+      this.name = moveParity + '-' + this.name;
 
-    // Atribuição do nome de exibição
-    this.displayName = `${ m.languages.keywords.getFlow( this.flowType ) } ${ m.languages.keywords.getParity( moveParity ) }`;
+      // Atribuição do nome de exibição
+      this.displayName = m.languages.keywords.getFlow( this.flowType );
+    }
+    // Para caso jogada esteja vinculada a um ente
+    else {
+      // Identificadores
+      let gameFlow = m.GameMatch.current.flow,
+          [ sourceTitle, sourceSubtitle, sourceRace ] = [ source.content.title, source.content.subtitle, source.content.typeset.race ],
+          moveId = gameFlow.moves[ moveParity ].filter( move => move.source == source ).length + 1,
+          cardId = ( function () {
+            // Identificadores
+            var sourceDeck = ( source.deck ?? source.summoner.deck ),
+                sameDesignationBeings = !source.isToken ?
+                  sourceDeck.cards.beings.filter( being => sourceTitle == being.content.title && sourceSubtitle == being.content.subtitle ) :
+                  sourceDeck.cards.reduce( ( accumulator, current ) =>
+                    accumulator.concat( current.summons?.[ sourceRace ]?.filter( token => sourceTitle == token.content.title ) ?? [] ), []
+                  );
+
+            // Retorna posição do ente a que jogada pertence ante os demais de mesma designação
+            return sameDesignationBeings.indexOf( source ) + 1;
+          } )();
+
+      // Atribuição do nome
+      this.name = `${ moveParity }-${ source.name }-${ cardId }-${ this.name }-${ moveId }`;
+
+      // Atribuição do nome de exibição
+      this.displayName =
+        m.languages.keywords.getFlow( this.flowType ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' de ' +
+        ( source.isToken || source.content.stats.command ? '' : sourceSubtitle + ' ' ) + sourceTitle + ' ' + ( cardId == 1 ? '' : cardId );
+    }
   }
 
   /// Origem, obrigatoriedade

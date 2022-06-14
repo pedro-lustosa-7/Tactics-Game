@@ -88,8 +88,9 @@ export const GameMatch = function ( config = {} ) {
   for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.unsetActions, { context: this.flow } );
 
-  /// Ajuste aos nomes de jogadas
-  for( let flowEvent of [ 'setupTurn', 'period' ] ) m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.adjustMoveNames, { context: this.flow } );
+  /// Ajuste aos nomes de jogadas vinculadas a jogadores
+  for( let flowEvent of [ 'setupTurn', 'redeploymentPeriod' ] )
+    m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.adjustPlayerMoveNames, { context: this.flow } );
 
   /// Limpeza do registro de ações singulares cometidas
   for( let flowEvent of [ 'step', 'combatPeriod', 'redeploymentPeriod' ] )
@@ -751,12 +752,15 @@ defineProperties: {
       }
     }
 
-    /// Ajusta nomes de jogadas
-    flow.adjustMoveNames = function ( eventData = {} ) {
+    /// Ajusta nomes de jogadas vinculadas a jogadores
+    flow.adjustPlayerMoveNames = function ( eventData = {} ) {
       // Apenas executa função ao início do estágio alvo
       if( eventData.method != 'start' ) return false;
 
-      // Itera por jogadas do palco do fluxo
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( this.moves.every( move => move.source instanceof m.Player ) );
+
+      // Itera por jogadas do palco do fluxo atual
       for( let move of this.moves ) {
         // Captura contagem da jogada alvo em relação a outras jogadas do mesmo jogador
         let moveCount = this.moves[ move.getParentStage( m.FlowParity ).parity ].indexOf( move ) + 1;
