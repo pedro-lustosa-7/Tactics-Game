@@ -38,7 +38,8 @@ export const GameTable = function ( config = {} ) {
   };
 
   /// Ajusta configurações do estilo da tabela, se aplicável
-  for( let key in styleData ) this.styleData[ key ] &&= styleData[ key ];
+  for( let key in styleData )
+    if( key in this.styleData ) this.styleData[ key ] = styleData[ key ];
 
   /// Inserção de elementos
   this.addChild( tableHeading, tableBody );
@@ -514,7 +515,7 @@ defineProperties: {
     styleData.borderWidth = 1;
 
     /// Cor da borda
-    styleData.borderColor = m.data.colors.white;
+    styleData.borderColor = m.data.colors.black;
 
     /// Preenchimento horizontal de células
     styleData.cellPaddingX = 12;
@@ -523,16 +524,16 @@ defineProperties: {
     styleData.cellPaddingY = 8;
 
     /// Cor do plano de fundo de células de título
-    styleData.captionBackgroundColor = m.data.colors.semiblack1;
+    styleData.captionBackgroundColor = m.data.colors.black;
 
     /// Cor do plano de fundo de células do cabeçalho
-    styleData.headingBackgroundColor = m.data.colors.semiblack2;
+    styleData.headingBackgroundColor = m.data.colors.semiblack5;
 
     /// Cor do plano de fundo de fileiras ímpares do corpo
-    styleData.bodyOddRowsColor = m.data.colors.semiwhite3;
+    styleData.bodyOddRowsColor = m.data.colors.semiwhite2;
 
     /// Cor do plano de fundo de fileiras pares do corpo
-    styleData.bodyEvenRowsColor = m.data.colors.gray;
+    styleData.bodyEvenRowsColor = m.data.colors.semiwhite4;
 
     /// Cor do plano de fundo de fileiras ímpares selecionadas
     styleData.bodySelectedOddRowsColor = m.data.colors.fadedBeige;

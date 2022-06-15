@@ -77,7 +77,7 @@ defineProperties: {
         { description: 'Alternar componente de baralho coadjuvante', ctrlKey: true }
       ]
     }, {
-      description: 'Alternar visibilidade de seções de cartas',
+      description: 'Alternar visibilidade da designação de cartas',
       trigger: 'Tecla "9"',
       combinations: [
         { description: 'Nas molduras', shiftKey: true }

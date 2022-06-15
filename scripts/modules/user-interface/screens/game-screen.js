@@ -121,7 +121,7 @@ defineProperties: {
 
     /// Mostra atalhos da tela
     gameScreen.showScreenShortcuts = function ( event ) {
-      // Valida execução da função se via evento de teclado
+      // Valida execução da função, se via evento de teclado
       if( event?.type == 'keydown' ) {
         // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
         if( event.repeat ) return;
@@ -223,6 +223,12 @@ defineProperties: {
             return combinationsText;
           }
         }
+      },
+      styleData: {
+        borderColor: m.data.colors.white,
+        headingBackgroundColor: m.data.colors.semiblack2,
+        bodyOddRowsColor: m.data.colors.semiwhite3,
+        bodyEvenRowsColor: m.data.colors.gray
       }
     } );
   }

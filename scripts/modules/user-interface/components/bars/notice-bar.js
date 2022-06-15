@@ -79,11 +79,8 @@ defineProperties: {
     // Encerra animação que possa estar em curso
     noticeBar.classList.remove( 'fade-in' );
 
-    // Redefine opacidade da barra
-    noticeBar.style.opacity = '';
-
-    // Redefine direção da próxima animação
-    noticeBar.style.animationDirection = '';
+    // Redefine propriedades de estilo da barra
+    for( let property of [ 'opacity', 'animationDirection', 'zIndex' ] ) noticeBar.style[ property ] = '';
 
     // Remove classes aplicáveis à barra
     noticeBar.classList.remove( ...noticeBar.allowedClasses );
@@ -112,8 +109,8 @@ defineProperties: {
 
   // Remove animação da barra de notificações
   noticeBar.removeAnimation = function () {
-    // Salva opacidade acarretada pela animação
-    noticeBar.style.opacity = window.getComputedStyle( noticeBar ).opacity;
+    // Salva opacidade e índice Z acarretados pela animação
+    for( let property of [ 'opacity', 'zIndex' ] ) noticeBar.style[ property ] = window.getComputedStyle( noticeBar )[ property ];
 
     // Remove classe de animação
     noticeBar.classList.remove( 'fade-in' );

@@ -27,10 +27,8 @@ export const GameMenu = function ( config = {} ) {
   if( name ) this.name = name.endsWith( '-menu' ) ? name : name + '-menu';
 
   /// Ajusta configurações gerais do estilo do menu, se aplicável
-  for( let key in styleData ) this.styleData[ key ] &&= styleData[ key ];
-
-  /// Ajusta configuração de estilo de largura do conteúdo do menu, se aplicável
-  if( styleData.menuContentWidth ) this.styleData.menuContentWidth = styleData.menuContentWidth;
+  for( let key in styleData )
+    if( key in this.styleData ) this.styleData[ key ] = styleData[ key ];
 
   /// Atribuição da identificação de se alvo é um submenu
   this.isSubMenu = Boolean( isSubMenu );
@@ -290,6 +288,33 @@ defineProperties: {
       // Retorna submenu
       return subMenu;
     }
+
+    // Atribuição de propriedades de 'styleData'
+    let styleData = menu.styleData;
+
+    /// Largura do conteúdo do menu
+    styleData.menuContentWidth = 0;
+
+    /// Preenchimento horizontal de opções
+    styleData.optionPaddingX = 12;
+
+    /// Preenchimento vertical de opções
+    styleData.optionPaddingY = 8;
+
+    /// Margem para seta indicadora de submenu, para quando largura do menu for dinâmica e houver submenus
+    styleData.optionArrowMarginX = 2;
+
+    /// Cor padrão do plano de fundo de opções do menu
+    styleData.optionDefaultBackgroundColor = m.data.colors.semiblack3;
+
+    /// Cor de destaque do plano de fundo de opções do menu
+    styleData.optionHighlightedBackgroundColor = m.data.colors.semiwhite1;
+
+    /// Textos das opções
+    styleData.optionsText = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 };
+
+    /// Alinhamento horizontal dos textos do menu
+    styleData.isToCenterTexts = true;
   }
 }
 

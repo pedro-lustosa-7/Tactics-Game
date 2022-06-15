@@ -57,6 +57,8 @@ defineProperties: {
     semiwhite2: 0xcccccc, // hsl( 0deg, 0%, 80% )
     // Semibranco 3
     semiwhite3: 0xb2b2b2, // hsl( 0deg, 0%, 70% )
+    // Semibranco 4
+    semiwhite4: 0x999999, // hsl( 0deg, 0%, 60% )
     // Vermelho
     red: 0xff0000, // hsl( 0deg, 100%, 50% )
     // Vermelho claro

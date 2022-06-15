@@ -27,6 +27,21 @@ defineProperties: {
   // Atalhos da tela
   BoardScreen.shortcuts = [
     {
+      description: '[Liberar/Suspender] fluxo',
+      trigger: 'Tecla "Enter"',
+      combinations: []
+    },
+    {
+      description: 'Subir estágio no visor do fluxo',
+      trigger: 'Tecla "Seta para cima"',
+      combinations: []
+    },
+    {
+      description: 'Descer estágio no visor do fluxo',
+      trigger: 'Tecla "Seta para baixo"',
+      combinations: []
+    },
+    {
       description: 'Manipular moldura na reserva ímpar',
       trigger: 'Tecla "1"',
       combinations: [
@@ -68,7 +83,7 @@ defineProperties: {
       ]
     }, {
       description: 'Mostrar apenas cartas na atividade alvo',
-      trigger: 'Tecla "5" (Somente enquanto pressionada)',
+      trigger: 'Tecla "5" (Enquanto pressionada)',
       combinations: [
         { description: 'Suspensas' },
         { description: 'Ativas', ctrlKey: true },
@@ -77,14 +92,14 @@ defineProperties: {
       ]
     }, {
       description: 'Mostrar apenas cartas relacionadas a em que cursor pairar',
-      trigger: 'Tecla "6" (Somente enquanto pressionada)',
+      trigger: 'Tecla "6" (Enquanto pressionada)',
       combinations: [
         { description: 'Pertencidas' },
         { description: 'Vinculadas', ctrlKey: true },
         { description: 'Em uso', shiftKey: true }
       ]
     }, {
-      description: 'Alternar visibilidade de seções de cartas',
+      description: 'Alternar visibilidade da designação de cartas',
       trigger: 'Tecla "9"',
       combinations: [
         { description: 'Nos róis' },
@@ -213,8 +228,7 @@ defineProperties: {
     /// Monta menu de fluxo
     infoBar.buildFlowMenu = function ( eventData ) {
       // Identificadores
-      var generalSection = this.sections.general,
-          flowContainer = generalSection.flow,
+      var flowContainer = this.sections.general.flow,
           flowMenu = boardScreen.children.find( child => child.name == 'flow-toggleable-menu' );
 
       // Para caso já exista um menu de fluxo
@@ -230,7 +244,7 @@ defineProperties: {
       flowMenu = boardScreen.addChild( new m.ToggleableMenu( {
         name: 'flow-toggleable-menu',
         triggers: [ flowContainer ],
-        options: setMenuOptions(),
+        options: setMenuOptions.call( this ),
         styleData: {
           optionsText: { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
         }
@@ -239,7 +253,7 @@ defineProperties: {
       // Posiciona menu de fluxo
       flowMenu.position.set( flowContainer.getBounds().x, this.y + this.height );
 
-      // Torna menu visível
+      // Torna menu de fluxo visível
       flowMenu.visible = true;
 
       // Monta opções do menu de fluxo
@@ -253,7 +267,7 @@ defineProperties: {
           // Define opção para o estágio atual
           options[ currentStage.name ] = {
             text: currentStage.displayName,
-            action: changeDisplayedStage.bind( infoBar, currentStage ),
+            action: this.changeDisplayedStage.bind( this, currentStage ),
             isToKeepAfterAction: true
           }
 
@@ -265,54 +279,31 @@ defineProperties: {
         // Retorna opções do menu de fluxo
         return options;
       }
-
-      // Altera estágio a ser exibido no contedor de fluxo para o passado
-      function changeDisplayedStage( stage ) {
-        // Identificadores
-        var { bitmap: flowText, arrow: flowArrow } = flowContainer;
-
-        // Não executa função caso texto do estágio sendo exibido seja igual ao da opção do menu clicada
-        if( flowText.text == stage.displayName ) return false;
-
-        // Oculta menu de seleção de fluxo
-        flowMenu.visible = false;
-
-        // Atualiza texto sobre fluxo
-        flowText.text = stage.displayName;
-
-        // Atualiza tipo de fluxo a que texto é relativo
-        flowText.flowType = stage.flowType;
-
-        // Posicionamentos horizontais
-
-        /// Da seta de escolha da exibição do estágio atual
-        flowArrow.x = flowText.x + flowText.width + flowArrow.width * .5 + 4;
-
-        /// Do contedor da seção geral
-        generalSection.x = this.width * .5 - generalSection.width * .5;
-      }
     }
 
-    /// Atualiza exibidor do estágio atual
-    infoBar.updateDisplayedStage = function ( eventData = {} ) {
-      // Apenas executa função ao início de estágios
-      if( eventData.method != 'start' ) return false;
-
+    // Altera estágio a ser exibido no contedor de fluxo para o passado
+    infoBar.changeDisplayedStage = function ( stage ) {
       // Identificadores
-      var gameMatch = boardScreen.match,
-          generalSection = this.sections.general,
-          flowContainer = generalSection.flow,
+      var generalSection = this.sections.general,
+          { flow: flowContainer, config: configIcon } = generalSection,
           { bitmap: flowText, arrow: flowArrow } = flowContainer,
-          currentStage = gameMatch.flow[ flowText.flowType ] ?? gameMatch.flow.period ?? gameMatch.flow.step ?? gameMatch.flow.round;
+          flowMenu = boardScreen.children.find( child => child.name == 'flow-toggleable-menu' ),
+          configMenu = boardScreen.children.find( child => child.name == 'config-toggleable-menu' );
 
-      // Não executa função caso texto e tipo de fluxo do exibidor do estágio ainda seja igual ao do estágio ativo
-      if( flowText.text == currentStage.displayName && flowText.flowType == currentStage.flowType ) return false;
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( stage instanceof m.FlowUnit );
+
+      // Não executa função caso texto do estágio sendo exibido seja igual ao do estágio passado
+      if( flowText.text == stage.displayName ) return this;
+
+      // Oculta menu de seleção de fluxo, quando existente
+      if( flowMenu ) flowMenu.visible = false;
 
       // Atualiza texto sobre fluxo
-      flowText.text = currentStage.displayName;
+      flowText.text = stage.displayName;
 
-      // Atualiza tipo de fluxo
-      flowText.flowType = currentStage.flowType;
+      // Atualiza nome da unidade de fluxo a que texto é relativo
+      flowText.flowType = stage.flowType;
 
       // Posicionamentos horizontais
 
@@ -321,6 +312,29 @@ defineProperties: {
 
       /// Do contedor da seção geral
       generalSection.x = this.width * .5 - generalSection.width * .5;
+
+      /// Do menu de configurações, quando existente
+      if( configMenu ) configMenu.x = configIcon.getBounds().x - configMenu.width * .5;
+
+      // Retorna menu de informações
+      return this;
+    }
+
+    /// Atualiza exibidor do estágio atual
+    infoBar.updateDisplayedStage = function ( eventData = {} ) {
+      // Apenas executa função ao início de estágios
+      if( eventData.method != 'start' ) return false;
+
+      // Identificadores
+      var gameFlow = boardScreen.match.flow,
+          flowText = this.sections.general.flow.bitmap,
+          currentStage = gameFlow[ flowText.flowType ] ?? gameFlow.period ?? gameFlow.step ?? gameFlow.round;
+
+      // Não executa função caso texto do estágio sendo exibido seja igual ao do estágio mais recente de sua unidade do fluxo
+      if( flowText.text == currentStage.displayName ) return this;
+
+      // Altera estágio sendo exibido para o atual
+      return this.changeDisplayedStage( currentStage );
     }
 
     /// Atualiza seção de jogadas
@@ -822,6 +836,7 @@ Object.defineProperties( BoardScreen, {
         // Identificadores
         let configIcon = infoBar.sections.general.config,
             configMenu = configIcon.menu = this.addChild( new m.ToggleableMenu( {
+              name: 'config-toggleable-menu',
               triggers: [ configIcon ],
               options: {
                 exit: {
@@ -839,6 +854,9 @@ Object.defineProperties( BoardScreen, {
       }
 
       // Eventos
+
+      /// Adiciona evento para o controle do estágio sendo exibido no contedor do fluxo
+      window.addEventListener( 'keydown', BoardScreen.controlDisplayedStage );
 
       /// Adiciona evento de definição da moldura em foco
       window.addEventListener( 'keydown', BoardScreen.setFocusedFrame );
@@ -971,8 +989,8 @@ Object.defineProperties( BoardScreen, {
     value: function () {
       // Remove eventos 'keydown'
       for( let handler of [
-        BoardScreen.setFocusedFrame, BoardScreen.toggleFrame, BoardScreen.changeFrameContentComponent, BoardScreen.showCardsByActivity,
-        BoardScreen.showCardsByTargetCardProperties, BoardScreen.toggleCardSections, this.showScreenShortcuts, this.exit
+        BoardScreen.controlDisplayedStage, BoardScreen.setFocusedFrame, BoardScreen.toggleFrame, BoardScreen.changeFrameContentComponent,
+        BoardScreen.showCardsByActivity, BoardScreen.showCardsByTargetCardProperties, BoardScreen.toggleCardSections, this.showScreenShortcuts, this.exit
       ] )
         window.removeEventListener( 'keydown', handler );
 
@@ -985,6 +1003,25 @@ Object.defineProperties( BoardScreen, {
 
       // Encerra partida atual, caso exista
       this.match?.end();
+    }
+  },
+  // Controla estágio sendo exibido no contedor do fluxo
+  controlDisplayedStage: {
+    value: function ( event ) {
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( ![ 'ArrowUp', 'ArrowDown' ].includes( event.code ) ) return;
+
+      // Identificadores
+      var boardScreen = m.GameScreen.current,
+          currentFlowType = boardScreen.infoBar.sections.general.flow.bitmap.flowType,
+          currentStage = boardScreen.match.flow[ currentFlowType ],
+          targetStage = event.code == 'ArrowUp' ? currentStage?.parent : currentStage?.children.active;
+
+      // Caso um alvo que não uma jogada exista, altera para ele o estágio sendo atualmente exibido no contedor do fluxo
+      if( targetStage && !( targetStage instanceof m.FlowMove ) ) boardScreen.infoBar.changeDisplayedStage( targetStage );
+
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
     }
   },
   // Define moldura em foco

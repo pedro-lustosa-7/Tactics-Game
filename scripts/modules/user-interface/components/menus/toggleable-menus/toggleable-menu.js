@@ -80,33 +80,6 @@ defineProperties: {
       // Oculta menu
       this.visible = false;
     }
-
-    // Atribuição de propriedades de 'styleData'
-    let styleData = menu.styleData;
-
-    /// Largura do conteúdo do menu
-    styleData.menuContentWidth = 0;
-
-    /// Preenchimento horizontal de opções
-    styleData.optionPaddingX = 12;
-
-    /// Preenchimento vertical de opções
-    styleData.optionPaddingY = 8;
-
-    /// Margem para seta indicadora de submenu, para quando largura do menu for dinâmica e houver submenus
-    styleData.optionArrowMarginX = 2;
-
-    /// Cor padrão do plano de fundo de opções do menu
-    styleData.optionDefaultBackgroundColor = m.data.colors.semiblack3;
-
-    /// Cor de destaque do plano de fundo de opções do menu
-    styleData.optionHighlightedBackgroundColor = m.data.colors.semiwhite1;
-
-    /// Textos das opções
-    styleData.optionsText = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -19 };
-
-    /// Alinhamento horizontal dos textos do menu
-    styleData.isToCenterTexts = true;
   }
 }
 
