@@ -229,7 +229,8 @@ defineProperties: {
     infoBar.buildFlowMenu = function ( eventData ) {
       // Identificadores
       var flowContainer = this.sections.general.flow,
-          flowMenu = boardScreen.children.find( child => child.name == 'flow-toggleable-menu' );
+          flowMenu = boardScreen.children.find( child => child.name == 'flow-toggleable-menu' ),
+          isOnlyToRemoveMenu = flowMenu?.visible;
 
       // Para caso já exista um menu de fluxo
       if( flowMenu ) {
@@ -238,6 +239,9 @@ defineProperties: {
 
         // Remove da tela menu de fluxo atual
         boardScreen.removeChild( flowMenu ).destroy( { children: true } );
+
+        // Caso execução da função seja apenas para remover o menu de fluxo atual, encerra-a
+        if( isOnlyToRemoveMenu ) return;
       }
 
       // Adiciona à tela novo menu de fluxo
@@ -247,7 +251,8 @@ defineProperties: {
         options: setMenuOptions.call( this ),
         styleData: {
           optionsText: { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
-        }
+        },
+        isSilent: true
       } ) );
 
       // Posiciona menu de fluxo
@@ -328,10 +333,11 @@ defineProperties: {
       // Identificadores
       var gameFlow = boardScreen.match.flow,
           flowText = this.sections.general.flow.bitmap,
-          currentStage = gameFlow[ flowText.flowType ] ?? gameFlow.period ?? gameFlow.step ?? gameFlow.round;
+          currentStage = gameFlow[ flowText.flowType ] ?? gameFlow.period ?? gameFlow.step ?? gameFlow.round,
+          flowMenu = boardScreen.children.find( child => child.name == 'flow-toggleable-menu' );
 
-      // Não executa função caso texto do estágio sendo exibido seja igual ao do estágio mais recente de sua unidade do fluxo
-      if( flowText.text == currentStage.displayName ) return this;
+      // Oculta menu de seleção de fluxo, quando existente
+      if( flowMenu ) flowMenu.visible = false;
 
       // Altera estágio sendo exibido para o atual
       return this.changeDisplayedStage( currentStage );
@@ -598,14 +604,16 @@ Object.defineProperties( BoardScreen, {
 
           // Eventos
 
-          /// Para emissão de som ao clicar em ícone de configurações e em contedor do fluxo
-          for( let component of [ configIcon, flowContainer ] ) component.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
-
           /// Para exibição de texto suspenso do ícone de configurações
           configIcon.addListener( 'mouseover', m.app.showHoverText );
 
-          /// Para montagem de menus do fluxo atualizados quando contedor do fluxo for clicado
+          /// Para montagem de um menu do fluxo atualizado quando contedor do fluxo for clicado
           flowContainer.addListener( 'click', infoBar.buildFlowMenu, infoBar );
+
+          /// Para emissão de som ao clicar em contedor do fluxo
+          flowContainer.addListener( 'click', () =>
+            m.assets.audios.soundEffects[ this.children.find(child => child.name == 'flow-toggleable-menu')?.visible ? 'click-next' : 'click-previous' ].play(),
+          this );
 
           /// Para atualizar indicador do estágio atual
           m.events.flowChangeEnd.any.add( gameMatch, this.infoBar.updateDisplayedStage, { context: this.infoBar } );
@@ -918,13 +926,13 @@ Object.defineProperties( BoardScreen, {
           new m.Undead( { summoner: orcWarlock, being: orcAxeman } ).activate( 'B3' );
 
           // Convoca golem
-          new m.Golem( { summoner: orcWarlock } ).activate( 'B4' );
+          // new m.Golem( { summoner: orcWarlock } ).activate( 'B4' );
 
           // Convoca lobo
           wolfmancyFlute.summon( new m.Wolf( { summoner: wolfmancyFlute } ), 'A3' );
 
           // Convoca enxame
-          // new m.Swarm( { summoner: orcWarlock } ).activate( 'A4' );
+          new m.Swarm( { summoner: orcWarlock } ).activate( 'A4' );
 
           // Finda carta aleatória
           sampleDeck1.cards[ 22 ].inactivate( 'ended' );

@@ -149,11 +149,11 @@ defineProperties: {
       // Validação de convocações
       validateSummons: {
         // Habilita golens caso relíquia 'Bigorna da Animação' esteja em uso e haja ao menos 1 tropa na grade de acionante
-        if( isUsingAnvil && fieldGrid.cards.some( card => !card.isToken ) )
+        if( isUsingAnvil && fieldGrid.cards.some( card => card instanceof m.Humanoid && card != trigger ) )
           enabledSummons.golem = m.Golem;
 
         // Encerra validação caso acionante não seja um vothe
-        if( !triggerPaths.voth.skill ) break validateSummons;
+        if( !triggerPaths?.voth.skill ) break validateSummons;
 
         // Encerra validação caso todas as cartas da grade alvo do campo estejam ocupadas
         if( fieldGrid.slots.every( slot => slot.card ) ) break validateSummons;

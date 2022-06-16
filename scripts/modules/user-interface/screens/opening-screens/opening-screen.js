@@ -299,26 +299,24 @@ Object.defineProperties( OpeningScreen, {
   showScreensShortcuts: {
     value: function () {
       // Identificadores
-      var screensSet = [ m.BoardScreen, m.DeckViewingScreen, m.DeckBuildingScreen ],
-          modalsSet = [];
+      var tablesSet = [ m.BoardScreen, m.DeckViewingScreen, m.DeckBuildingScreen ].map( constructor => m.GameScreen.getScreenShortcuts( constructor ) ),
+          largestTable = tablesSet.reduce( ( accumulator, current ) => accumulator = accumulator.width >= current.width ? accumulator : current ),
+          tallestTable = tablesSet.reduce( ( accumulator, current ) => accumulator = accumulator.height >= current.height ? accumulator : current ),
+          alertModal = new m.AlertModal( {
+            contentWidth: largestTable.width,
+            component: tallestTable,
+            action: removeTablesSet
+          } ),
+          { inputsSet: modalInputsSet } = alertModal.content,
+          navigationArrows = {
+            previous: new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ),
+            next: new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] )
+          },
+          arrowsMarginX = 12;
 
-      // Itera por construtores de tela aplicáveis
-      for( let constructor of screensSet ) {
-        // Captura tabela de atalhos do construtor alvo
-        let shortcutsTable = m.GameScreen.getScreenShortcuts( constructor ),
-            tableCaption = shortcutsTable.sections.heading.caption,
-            navigationArrows = {
-              previous: new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ),
-              next: new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] )
-            },
-            alertModal = new m.AlertModal( {
-              contentWidth: shortcutsTable.width,
-              component: shortcutsTable,
-              action: removeModalsSet
-            } ),
-            arrowsMarginX = 12;
-
-        // Configurações das setas de navegação
+      // Configurações das setas de navegação
+      configArrows: {
+        // Itera por setas de navegação
         for( let type in navigationArrows ) {
           // Identificadores
           let arrow = navigationArrows[ type ];
@@ -333,25 +331,22 @@ Object.defineProperties( OpeningScreen, {
           arrow.buttonMode = arrow.interactive = true;
 
           // Inserção na célula de título da tabela de atalhos alvo
-          tableCaption.addChild( arrow );
+          modalInputsSet.addChild( arrow );
 
           // Posicionamento vertical
-          arrow.y = tableCaption.bitmap.y + tableCaption.bitmap.height * .5;
+          arrow.y = modalInputsSet.modalButton.y + modalInputsSet.modalButton.height * .5;
         }
 
         // Rotaciona seta de navegação posterior
-        navigationArrows.next.angle = 180;
+          navigationArrows.next.angle = 180;
 
         // Posiciona horizontalmente setas de navegação
 
         /// Anterior
-        navigationArrows.previous.x = tableCaption.bitmap.x - navigationArrows.previous.width * .5 - arrowsMarginX;
+        navigationArrows.previous.x = modalInputsSet.modalButton.x - navigationArrows.previous.width * .5 - arrowsMarginX;
 
         /// Posterior
-        navigationArrows.next.x = tableCaption.bitmap.x + tableCaption.bitmap.width + arrowsMarginX;
-
-        // Captura modal com tabela de atalhos
-        modalsSet.push( alertModal );
+        navigationArrows.next.x = modalInputsSet.modalButton.x + modalInputsSet.modalButton.width + navigationArrows.next.width * .5 + arrowsMarginX;
 
         // Eventos
 
@@ -361,51 +356,68 @@ Object.defineProperties( OpeningScreen, {
         /// Para emissão do som de avançar
         navigationArrows.next.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
-        /// Para navegação para modal anterior do conjunto de modais
-        navigationArrows.previous.addListener( 'click', () => changeInsertedModal( -1 ) );
+        /// Para navegação para tabela anterior a atualmente exibida
+        navigationArrows.previous.addListener( 'click', () => changeDisplayedTable( -1 ) );
 
-        /// Para navegação para modal posterior do conjunto de modais
-        navigationArrows.next.addListener( 'click', () => changeInsertedModal( 1 ) );
+        /// Para navegação para tabela posterior a atualmente exibida
+        navigationArrows.next.addListener( 'click', () => changeDisplayedTable( 1 ) );
       }
 
-      // Mostra primeira modal com tabela de atalhos
-      modalsSet[ 0 ].insert();
+      // Inseri na tela modal com tabela inicial
+      alertModal.insert();
+
+      // Configurações das tabelas de atalho
+      configShortcutTables: {
+        // Identificadores
+        let modalTableBounds = tallestTable.getBounds();
+
+        // Itera por tabelas de atalho
+        for( let table of tablesSet ) {
+          // Filtra tabela inserida na modal
+          if( table == tallestTable ) continue;
+
+          // Oculta tabela alvo
+          table.visible = false;
+
+          // Adiciona ao canvas tabela alvo
+          m.app.pixi.stage.addChild( table );
+
+          // Posiciona tabela alvo
+          table.position.set(
+            modalTableBounds.x + modalTableBounds.width * .5 - table.width * .5,
+            modalTableBounds.y + modalTableBounds.height * .5 - table.height * .5
+          );
+        }
+      }
 
       // Funções
 
-      /// Altera modal inserida na tela
-      function changeInsertedModal( amount ) {
+      /// Altera tabela exibida na modal
+      function changeDisplayedTable( amount ) {
         // Identificadores
-        var insertedModal = modalsSet.find( modal => m.app.pixi.stage.children.includes( modal ) ),
-            targetModal = modalsSet.oCycle( modalsSet.indexOf( insertedModal ) + amount );
+        var displayedTable = tablesSet.find( table => table.visible ),
+            targetTable = tablesSet.oCycle( tablesSet.indexOf( displayedTable ) + amount );
 
         // Validação
-        if( m.app.isInDevelopment ) m.oAssert( insertedModal );
+        if( m.app.isInDevelopment ) m.oAssert( displayedTable );
 
-        // Remove da tela modal atualmente inserida
-        m.app.pixi.stage.removeChild( insertedModal );
-
-        // Adiciona à tela modal alvo
-        m.app.pixi.stage.addChild( targetModal );
+        // Oculta tabela atualmente visível, e exibe a tabela alvo
+        [ displayedTable.visible, targetTable.visible ] = [ false, true ];
       }
 
-      /// Remove conjunto de modais com tabelas de atalhos
-      function removeModalsSet() {
+      /// Remove arranjo de tabelas de atalho
+      function removeTablesSet() {
         // Identificadores
-        var insertedModal = modalsSet.find( modal => m.app.pixi.stage.children.includes( modal ) );
+        var tablesOutsideModal = tablesSet.filter( table => m.app.pixi.stage.children.includes( table ) );
 
-        // Validação
-        if( m.app.isInDevelopment ) m.oAssert( insertedModal );
+        // Remoção das tabelas fora da modal
+        for( let table of tablesOutsideModal ) m.app.pixi.stage.removeChild( table ).destroy( { children: true } );
 
-        // Destrói modais que não a atualmente na tela
-        for( let modal of modalsSet )
-          if( modal != insertedModal ) modal.destroy( { children: true } );
+        // Remoção da modal
+        alertModal.remove();
 
-        // Remove da tela modal lá inserida
-        insertedModal.remove();
-
-        // Limpa arranjo de modais
-        modalsSet = [];
+        // Limpeza do arranjo de tabelas
+        tablesSet = [];
       }
     }
   }

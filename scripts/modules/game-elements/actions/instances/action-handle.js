@@ -104,17 +104,23 @@ defineProperties: {
         if( !this.trigger.getAllAttachments( 'external' ).includes( target ) )
           return m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'warning', 'lowered' );
 
+        // Validação do uso do vinculante
+        if( !target.isInUse && !target.attacher.isInUse )
+          return m.noticeBar.show( 'O vinculante do alvo deve estar em uso.', 'warning', 'lowered' );
+
         // Prossegue com execução da ação
         return this.currentExecution.next( target );
       }
 
       // Captura equipamentos embutidos dinâmicos do acionante
       let validEquipments =
-        this.trigger.getAllAttachments( 'embedded' ).filter( attachment => attachment instanceof m.Equipment && attachment.content.typeset.usage == 'dynamic' );
+        this.trigger.getAllAttachments( 'embedded' ).filter( attachment =>
+          attachment instanceof m.Equipment && attachment.content.typeset.usage == 'dynamic' && ( attachment.isInUse || attachment.attacher.isInUse )
+        );
 
       // Validação de equipamentos válidos para a ação
       if( !validEquipments.length )
-        return m.noticeBar.show( 'O acionante não tem equipamentos embutidos dinâmicos.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O acionante não tem equipamentos embutidos válidos.', 'warning', 'lowered' );
 
       // Caso haja apenas 1 equipamento válido, escolhe-o para prosseguir execução da ação
       if( validEquipments.length == 1 ) return this.currentExecution.next( validEquipments[ 0 ] );

@@ -15,6 +15,9 @@ export const ImplementAnvilOfSouls = function ( config = {} ) {
 
   // Superconstrutor
   m.Implement.call( this, config );
+
+  // Habilita capacidade de convocação a quem usar apetrecho, caso ele ainda não a tenha
+  m.events.cardUseEnd.useIn.add( this, this.content.effects.enableSummons, this.content.effects );
 }
 
 /// Propriedades do construtor
@@ -63,10 +66,23 @@ defineProperties: {
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
-    /// Descrição – Efeito implementado via métodos em 'Action.Summon'
+    /// Descrição – Efeito implementado via este arquivo e o 'Action.Summon'
     effects.description =
       'Em remobilizações: habilita para dono ação "convocar", quando aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
       'Para que dono convoque um golem, deves findar uma tropa em tua grade do campo que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.';
+
+    /// Habilita capacidade de convocação a dono, caso ele ainda não a tenha
+    effects.enableSummons = function ( eventData = {} ) {
+      // Identificadores
+      var { eventTarget: implement, eventCategory, eventType } = eventData,
+          attacher = implement.attacher;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' );
+
+      // Habilitação da capacidade de convocação, quando aplicável
+      if( !attacher.summon ) Object.oAssignByCopy( attacher, m.sumonable.call( attacher ) );
+    }
   }
 
   // Ordem inicial das variações desta carta na grade

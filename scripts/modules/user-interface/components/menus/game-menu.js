@@ -129,7 +129,7 @@ export const GameMenu = function ( config = {} ) {
           }, this );
 
         // Para emissão de som ao clicar na opção alvo
-        currentOption.addListener( 'click', GameMenu.playOptionClickSound, this );
+        currentOption.addListener( 'click', () => m.assets.audios.soundEffects[ this.visible ? 'click-deny' : 'click-next' ].play(), this );
       }
 
       /// Para caso opção esteja vinculada a um submenu
@@ -322,15 +322,4 @@ defineProperties: {
 GameMenu.prototype = Object.create( PIXI.Container.prototype, {
   // Construtor
   constructor: { value: GameMenu }
-} );
-
-// Métodos não configuráveis de 'GameMenu'
-Object.defineProperties( GameMenu, {
-  // Emite som ao clicar em uma opção do menu
-  playOptionClickSound: {
-    value: function () {
-      // Emite som em função da visibilidade do menu
-      return this.visible ? m.assets.audios.soundEffects[ 'click-deny' ].play() : m.assets.audios.soundEffects[ 'click-next' ].play();
-    }
-  }
 } );

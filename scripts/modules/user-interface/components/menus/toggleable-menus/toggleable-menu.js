@@ -9,7 +9,7 @@ export const ToggleableMenu = function ( config = {} ) {
   ToggleableMenu.init( this );
 
   // Identificadores
-  var { triggers = [] } = config;
+  var { triggers = [], isSilent = false } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -30,8 +30,14 @@ export const ToggleableMenu = function ( config = {} ) {
     // Habilita cursor de botão para opções do menu
     for( let option in this.options ) this.options[ option ].buttonMode = true;
 
-    // Alterna exibição do menu, ao se clicar em seus gatilhos
-    for( let trigger of this.triggers ) trigger.addListener( 'click', this.toggle, this );
+    // Itera por gatilhos do menu
+    for( let trigger of this.triggers ) {
+      // Ao se clicar no gatilho alvo, alterna exibição do menu
+      trigger.addListener( 'click', this.toggle, this );
+
+      // Se não explicitado o contrário, emite som de clique ao se clicar no gatilho alvo
+      if( !isSilent ) trigger.addListener( 'click', () => m.assets.audios.soundEffects[ this.visible ? 'click-next' : 'click-previous' ].play(), this );
+    }
   }
 }
 
