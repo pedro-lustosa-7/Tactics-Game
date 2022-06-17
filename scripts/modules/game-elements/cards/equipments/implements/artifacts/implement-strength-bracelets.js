@@ -73,7 +73,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, dono ganha 3 marcadores de fortalecido.';
+      'Em pré-combates, dono ganha 2 marcadores de fortalecido.';
   }
 
   // Ordem inicial das variações desta carta na grade

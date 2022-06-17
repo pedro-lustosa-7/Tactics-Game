@@ -73,7 +73,7 @@ defineProperties: {
 
     /// Descrição
     effects.description =
-      'Em pré-combates, dono ganha 3 marcadores de alentado.';
+      'Em pré-combates, dono ganha 2 marcadores de alentado.';
   }
 
   // Ordem inicial das variações desta carta na grade

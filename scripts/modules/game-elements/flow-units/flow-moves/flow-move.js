@@ -58,7 +58,7 @@ export const FlowMove = function ( config = {} ) {
       // Atribuição do nome de exibição
       this.displayName =
         m.languages.keywords.getFlow( this.flowType ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' de ' +
-        ( source.isToken || source.content.stats.command ? '' : sourceSubtitle + ' ' ) + sourceTitle + ' ' + ( cardId == 1 ? '' : cardId );
+        ( source.isToken || source.content.stats.command ? '' : sourceSubtitle + ' ' ) + sourceTitle + ( cardId == 1 ? '' : ' ' + cardId );
     }
   }
 

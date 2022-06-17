@@ -27,6 +27,9 @@ defineProperties: {
     /// Nome
     magic.name = 'magic-telepathy';
 
+    /// Indica se magia deve ser vinculada ao alvo
+    magic.isToAttach = true;
+
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
@@ -49,7 +52,7 @@ defineProperties: {
     typeset.availability = 3;
 
     /// Duração
-    typeset.duration = 'immediate';
+    typeset.duration = 'sustained';
 
     // Atribuição de propriedades de 'content.stats.current'
     let currentStats = content.stats.current;
@@ -60,25 +63,34 @@ defineProperties: {
     // Atribuição de propriedades de 'content.stats.current.flowCost'
     let currentFlowCost = currentStats.flowCost;
 
-    /// Custo de fluxo para canalização
-    currentFlowCost.toChannel = 1;
+    /// Custo de fluxo para sustentação
+    currentFlowCost.toSustain = 5;
+
+    // Atribuição de propriedades de 'content.stats.current.manaCost'
+    let currentManaCost = currentStats.manaCost;
+
+    /// Custo de mana para sustentação
+    currentManaCost.toSustain = 1;
+
+    /// Custo de mana máximo por uso da magia
+    currentManaCost.maxUsage = 4;
 
     // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
-    let currentManaCostToChannel = currentStats.manaCost.toChannel;
+    let currentManaCostToChannel = currentManaCost.toChannel;
 
     /// Custo de mana mínimo para canalização
     currentManaCostToChannel.min = 1;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 4;
+    currentManaCostToChannel.max = 1;
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
 
     /// Descrição
     effects.description =
-      'Durante o resto do combate atual, toda nova ação proativa de alvo apenas é iniciada 2 segmentos após ser declarada.\n\n' +
-      'Esta magia não surte efeito se a vontade de alvo for maior que o dobro de sua potência.\n\n' +
+      'Esta magia não surte efeito enquanto a vontade de alvo for maior que a de dono.\n\n' +
+      'Durante o uso desta magia, toda nova ação proativa de alvo apenas é iniciada 2 segmentos após ser declarada.\n\n' +
       'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.';
   }
 
