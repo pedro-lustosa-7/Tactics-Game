@@ -285,23 +285,23 @@ defineProperties: {
 
         // Notifica usuário sobre necessidade de definir o baralho ativo
         if( !validation )
-          m.noticeBar.show( 'Muda o componente visível na moldura de baralhos para o do baralho em que desejas adicionar essa carta.', 'warning' );
+          m.noticeBar.show( 'Muda o componente visível na moldura de baralhos para o do baralho em que desejas adicionar essa carta.', 'red' );
 
         // Notifica usuário sobre quantidade máxima de cartas alcançada
         else if( validation.maxDeckCards === false )
-          m.noticeBar.show( 'O baralho alvo já alcançou a quantidade máxima de cartas.', 'warning' );
+          m.noticeBar.show( 'O baralho alvo já alcançou a quantidade máxima de cartas.', 'red' );
 
         // Notifica usuário sobre quantidade insuficiente de moedas
         else if( validation.maxCoinsSpent === false )
-          m.noticeBar.show( 'O preço dessa carta está acima da quantidade de moedas ainda disponível para uso no baralho alvo.', 'warning' );
+          m.noticeBar.show( 'O preço dessa carta está acima da quantidade de moedas ainda disponível para uso no baralho alvo.', 'red' );
 
         // Notifica usuário sobre quantidade máxima de cartas iguais alcançada
         else if( validation.maxSameCards === false )
-          m.noticeBar.show( 'Essa carta já atingiu seu limite de disponibilidade.', 'warning' );
+          m.noticeBar.show( 'Essa carta já atingiu seu limite de disponibilidade.', 'red' );
 
         // Notifica usuário sobre quantidade máxima de cartas comandadas alcançada
         else if( validation.maxCommandCards === false )
-          m.noticeBar.show( 'O comando do baralho principal já alcançou a quantidade máxima de cartas afins a essa.', 'warning' );
+          m.noticeBar.show( 'O comando do baralho principal já alcançou a quantidade máxima de cartas afins a essa.', 'red' );
 
         // Encerra função
         return false;
@@ -345,7 +345,7 @@ defineProperties: {
         m.assets.audios.soundEffects[ 'click-deny' ].play();
 
         // Notifica usuário sobre ação negada
-        m.noticeBar.show( denyMessage, 'warning' );
+        m.noticeBar.show( denyMessage, 'red' );
 
         // Encerra função
         return false;
@@ -663,7 +663,7 @@ defineProperties: {
       if( !targetFilter.isBlocked || targetFilter.targetCards.length ) return false;
 
       // Notificação para usuário
-      m.noticeBar.show( 'Não há cartas abarcadas pelo filtro alvo que sejam usáveis com o comandante escolhido.', 'warning' );
+      m.noticeBar.show( 'Não há cartas abarcadas pelo filtro alvo que sejam usáveis com o comandante escolhido.', 'red' );
     }
 
     // Atribuição de propriedades de 'cardFilters.bars'

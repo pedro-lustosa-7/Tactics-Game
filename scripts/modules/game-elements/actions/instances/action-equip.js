@@ -73,23 +73,23 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
+        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Equipment ) )
-        return m.noticeBar.show( 'O alvo deve ser um equipamento.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser um equipamento.', 'red', 'lowered' );
 
       // Validação do tipo de vinculação
       if( target.isEmbedded )
-        return m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'red', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'suspended' )
-        return m.noticeBar.show( 'O alvo deve estar suspenso.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve estar suspenso.', 'red', 'lowered' );
 
       // Caso o alvo do equipamento seja um humanoide, tenta o equipar em acionante, e, havendo sucesso, prossegue com execução da ação
       if( target.content.typeset.attachability == m.Humanoid ) return target.activate( this.trigger ) ? this.currentExecution.next( target ) : false;
@@ -99,7 +99,7 @@ defineProperties: {
 
       // Validação de vinculantes válidos para o alvo
       if( !validAttachers.length )
-        return m.noticeBar.show( 'O acionante não tem vinculantes possíveis para o equipamento alvo.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O acionante não tem vinculantes possíveis para o equipamento alvo.', 'red', 'lowered' );
 
       // Caso haja apenas 1 vinculante válido, tenta vincular a ele equipamento alvo, e, havendo sucesso, prossegue com execução da ação
       if( validAttachers.length == 1 ) return target.activate( validAttachers[ 0 ] ) ? this.currentExecution.next( target ) : false;

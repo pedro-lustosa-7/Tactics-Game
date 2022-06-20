@@ -932,7 +932,8 @@ defineProperties: {
     /// Avança fluxo, imediatamente
     flow.progress = function () {
       // Identificadores
-      var gameFlow = GameMatch.current?.flow;
+      var gameFlow = GameMatch.current?.flow,
+          requiredMove = this.moves[ this.parity.parity ].find( move => move.isRequired && move.isOpen );
 
       // Limpa programação para avanço do fluxo, caso exista
       this.advanceTimeout &&= clearTimeout( this.advanceTimeout ) ?? null;
@@ -940,9 +941,12 @@ defineProperties: {
       // Não avança o fluxo caso ele não seja mais o da partida atual
       if( gameFlow?.round != this.round ) return false;
 
-      // Não avança o fluxo caso existam jogadas obrigatórias para o controlador atual
-      if( gameFlow.moves[ this.parity.parity ].some( move => move.isRequired && move.isOpen ) )
-        return m.noticeBar.show( 'Tens 1 ou mais jogadas obrigatórias para concluir.', 'warning', 'lowered' );
+      // Não avança o fluxo caso exista 1 ou mais jogadas obrigatórias para o controlador atual
+      if( requiredMove )
+        return m.noticeBar.show(
+          requiredMove.requiredMessage || 'Tens 1 ou mais jogadas obrigatórias para concluir.',
+          'red', 'lowered'
+        );
 
       // Avança fluxo para próximo palco de jogadas
       return this.parity.parent.progress();
@@ -956,8 +960,25 @@ defineProperties: {
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( event.key != 'Enter' ) return;
 
-      // Tenta liberar o fluxo, e emite som de desfecho dessa tentativa
-      flow.progress() ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
+      // Tenta liberar o fluxo, e captura resultado da tentativa
+      let flowResult = flow.progress();
+
+      // Para caso fluxo tenha sido liberado
+      if( flowResult ) {
+        // Emite som de ação concluída
+        m.assets.audios.soundEffects[ 'click-next' ].play();
+
+        // Notifica usuário que fluxo foi liberado
+        m.noticeBar.show( 'Fluxo liberado.', 'green', 'lowered', 'fast' );
+      }
+      // Para caso fluxo não tenha sido liberado
+      else {
+        // Emite som de ação negada
+        m.assets.audios.soundEffects[ 'click-deny' ].play();
+
+        // Caso uma mensagem ainda não tenha sido enviada ao usuário sobre impedimento do avanço do fluxo, lança mensagem genérica
+        if( flowResult === false ) m.noticeBar.show( 'O fluxo não pôde ser liberado.', 'red', 'lowered' );
+      }
     }
 
     // Atribuição de propriedades de 'flow.moves'

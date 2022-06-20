@@ -80,12 +80,12 @@ defineProperties: {
       // Invalida vinculante caso equipamento não possa ser vinculado a ele
       if( !( attacher instanceof targetType ) )
         return m.noticeBar.show(
-          `Esse equipamento apenas pode mirar ${m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase()}.`, 'warning','lowered'
+          `Esse equipamento apenas pode mirar ${m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase()}.`, 'red','lowered'
         );
 
       // Invalida vinculante caso não tenha um ataque com dano de corte ou de perfuração
       if( !attacherAttacks.some( attack => Object.keys( attack.damage ).some( damage => [ 'slash', 'pierce' ].includes( damage ) ) ) )
-        return m.noticeBar.show( 'Vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'Vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.', 'red', 'lowered' );
 
       // Indica que vinculante é válido
       return true;

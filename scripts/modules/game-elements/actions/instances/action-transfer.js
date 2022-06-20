@@ -93,27 +93,27 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
+        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Equipment ) )
-        return m.noticeBar.show( 'O alvo deve ser um equipamento.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser um equipamento.', 'red', 'lowered' );
 
       // Validação do tipo de vinculação
       if( target.isEmbedded )
-        return m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser um equipamento externo.', 'red', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve estar ativo.', 'red', 'lowered' );
 
       // Validação do dono
       if( !this.trigger.getAllAttachments( 'external' ).includes( target ) )
-        return m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'red', 'lowered' );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
@@ -127,29 +127,29 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
+        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Humanoid ) )
-        return m.noticeBar.show( 'O alvo deve ser um humanoide.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser um humanoide.', 'red', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve estar ativo.', 'red', 'lowered' );
 
       // Validação da localização
       if( !this.trigger.slot.environment.grids[ triggerOwner.parity ].cards.includes( target ) )
-        return m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'red', 'lowered' );
 
       // Para caso o alvo do equipamento seja um humanoide
       if( this.target.content.typeset.attachability == m.Humanoid ) {
         // Validação da distinção de alvo
         if( this.trigger == target )
-          return m.noticeBar.show( 'O alvo não deve ser o acionante.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo não deve ser o acionante.', 'red', 'lowered' );
 
         // Tenta equipar alvo a novo dono, e, havendo sucesso, prossegue com execução da ação
         return this.target.activate( target ) ? this.currentExecution.next( target ) : false;
@@ -160,7 +160,7 @@ defineProperties: {
 
       // Validação de vinculantes válidos para o alvo
       if( !validAttachers.length )
-        return m.noticeBar.show( 'O humanoide alvo não tem vinculantes possíveis para o equipamento alvo.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O humanoide alvo não tem vinculantes possíveis para o equipamento alvo.', 'red', 'lowered' );
 
       // Caso haja apenas 1 vinculante válido, tenta vincular a ele equipamento alvo, e, havendo sucesso, prossegue com execução da ação
       if( validAttachers.length == 1 ) return this.target.activate( validAttachers[ 0 ] ) ? this.currentExecution.next( target ) : false;

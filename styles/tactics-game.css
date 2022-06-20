@@ -17,12 +17,24 @@
   animation: fade-in 1s ease-out forwards running;
 }
 
-#notice-bar.warning {
+#notice-bar.lowered {
+  top: 120px;
+}
+
+#notice-bar.green {
+  background-color: hsl( 140deg, 75%, 20% );
+}
+
+#notice-bar.ocher {
+  background-color: hsl( 45deg, 100%, 30% );
+}
+
+#notice-bar.red {
   background-color: hsl( 0deg, 90%, 25% );
 }
 
-#notice-bar.lowered {
-  top: 120px;
+#notice-bar.fast {
+  animation-duration: .5s;
 }
 
 @keyframes fade-in {

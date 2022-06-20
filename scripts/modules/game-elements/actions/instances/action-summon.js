@@ -96,27 +96,27 @@ defineProperties: {
       if( token instanceof m.Golem ) {
         // Validação do componente
         if( target instanceof m.CardSlot )
-          return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
+          return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
         // Validação do jogador
         if( triggerOwner != ( target.deck?.owner ?? target.summoner?.deck.owner ) )
-          return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
         // Validação da raça
         if( !( target instanceof m.Humanoid ) )
-          return m.noticeBar.show( 'O alvo deve ser um humanoide.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo deve ser um humanoide.', 'red', 'lowered' );
 
         // Validação da atividade
         if( target.activity != 'active' )
-          return m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo deve estar ativo.', 'red', 'lowered' );
 
         // Validação da localização
         if( !this.trigger.slot.environment.grids[ triggerOwner.parity ].cards.includes( target ) )
-          return m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'red', 'lowered' );
 
         // Validação da distinção de alvo
         if( this.trigger == target )
-          return m.noticeBar.show( 'O alvo não deve ser o acionante.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo não deve ser o acionante.', 'red', 'lowered' );
 
         // Reajusta alvo para a sua casa
         target = target.slot;
@@ -125,11 +125,11 @@ defineProperties: {
       else {
         // Validação do componente
         if( target instanceof m.Card || target.card instanceof m.Card )
-          return m.noticeBar.show( 'O alvo deve ser uma casa do campo desocupada.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo deve ser uma casa do campo desocupada.', 'red', 'lowered' );
 
         // Validação do jogador
         if( triggerOwner != target.owner )
-          return m.noticeBar.show( 'O alvo deve ser uma casa de tua grade.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo deve ser uma casa de tua grade.', 'red', 'lowered' );
       }
 
       // Prossegue com execução da ação

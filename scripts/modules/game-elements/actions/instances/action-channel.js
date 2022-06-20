@@ -206,33 +206,33 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
+        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Magic ) )
-        return m.noticeBar.show( 'O alvo deve ser uma magia.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma magia.', 'red', 'lowered' );
 
       // Validação [da atividade/do dono]
       if( target.activity != 'suspended' && target.channeler != this.trigger )
-        return m.noticeBar.show( 'O alvo deve estar suspenso, ou deve ser uma magia do acionante.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve estar suspenso, ou deve ser uma magia do acionante.', 'red', 'lowered' );
 
       // Validação do uso
       if( target.isInUse )
-        return m.noticeBar.show( 'O alvo não deve estar em uso.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo não deve estar em uso.', 'red', 'lowered' );
 
       // Validação da senda
       if( !channelerPaths[ target.content.typeset.path ].skill )
-        return m.noticeBar.show( 'O alvo deve ser de uma senda da que o acionante tenha ao menos 1 nível.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser de uma senda da que o acionante tenha ao menos 1 nível.', 'red', 'lowered' );
 
       // Para caso etapa atual seja a da alocação
       if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
         // Validação do tipo de magia
         if( target.content.typeset.duration != 'persistent' && target.content.typeset.attachability != m.Magic )
-          return m.noticeBar.show( 'O alvo deve ser uma magia persistente, ou deve mirar magias.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo deve ser uma magia persistente, ou deve mirar magias.', 'red', 'lowered' );
       }
 
       // Para magias com custo de mana para canalização
@@ -245,8 +245,8 @@ defineProperties: {
         // Validação do custo de mana
         if( channelerMana < adjustedMinMana )
           return minMana == adjustedMinMana ?
-            m.noticeBar.show( 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo do alvo.', 'warning', 'lowered' ) :
-            m.noticeBar.show( 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo do alvo, com seu ônus de polaridade.', 'warning', 'lowered' );
+            m.noticeBar.show( 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo do alvo.', 'red', 'lowered' ) :
+            m.noticeBar.show( 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo do alvo, com seu ônus de polaridade.', 'red', 'lowered' );
       }
 
       // Para magias com custo de fluxo para canalização
@@ -257,11 +257,11 @@ defineProperties: {
 
         // Validação do custo de fluxo para a etapa da alocação
         if( gameFlow.step instanceof m.AllocationStep && this.trigger.actions.spentFlowCost + targetFlowCost > 5 )
-          return m.noticeBar.show( 'O custo de fluxo do alvo somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.', 'warning', 'lowered' )
+          return m.noticeBar.show( 'O custo de fluxo do alvo somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.', 'red', 'lowered' )
 
         // Validação do custo de fluxo para a etapa da batalha
         else if( gameFlow.block?.name == 'block-1' && +gameFlow.segment.name.slice( gameFlow.segment.name.search( /\d/ ) ) - targetFlowCost <= 0 )
-          return m.noticeBar.show( 'O custo de fluxo do alvo deve ser menor que os segmentos restantes deste período.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O custo de fluxo do alvo deve ser menor que os segmentos restantes deste período.', 'red', 'lowered' );
       }
 
       // Validação do dono da magia segundo seu efeito, se aplicável
@@ -280,14 +280,14 @@ defineProperties: {
       if( !( target instanceof targetType ) ) {
         // Notificação de validação para caso alvo escolhido seja uma casa
         if( target instanceof m.CardSlot )
-          return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
+          return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
         // Notificação de validação para caso alvo da magia deva ser uma casa
         if( targetType == m.CardSlot ) return null;
 
         // Notificação de validação padrão
         return m.noticeBar.show(
-          `Essa magia apenas pode mirar ${ m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }.`, 'warning', 'lowered'
+          `Essa magia apenas pode mirar ${ m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }.`, 'red', 'lowered'
         );
       }
 
@@ -295,7 +295,7 @@ defineProperties: {
       if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
         // Validação do jogador
         if( this.trigger.deck.owner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
-          return m.noticeBar.show( 'O alvo deve ser um componente teu.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo deve ser um componente teu.', 'red', 'lowered' );
       }
 
       // Validação do alvo da magia segundo seu efeito, se aplicável

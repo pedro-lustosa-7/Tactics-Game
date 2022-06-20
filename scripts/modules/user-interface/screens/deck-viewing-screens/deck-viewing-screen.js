@@ -274,7 +274,7 @@ defineProperties: {
       // Para caso não haja uma fileira alvo
       if( !targetRow ) {
         // Notifica sobre necessidade de escolher uma fileira
-        m.noticeBar.show( 'Não há uma fileira selecionada para sofrer essa operação.', 'warning' );
+        m.noticeBar.show( 'Não há uma fileira selecionada para sofrer essa operação.', 'red' );
 
         // Encerra função
         return false;

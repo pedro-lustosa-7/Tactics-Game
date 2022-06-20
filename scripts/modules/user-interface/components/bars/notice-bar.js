@@ -15,7 +15,7 @@ defineProperties: {
   noticeBar.hidingTimeout = null;
 
   // Indica classes aplicáveis para adição à barra de notificações
-  noticeBar.allowedClasses = [ 'warning', 'lowered' ];
+  noticeBar.allowedClasses = [ 'lowered', 'green', 'ocher', 'red', 'fast' ];
 
   // Configurações iniciais da barra de notificações
   noticeBar.init = function () {
@@ -88,11 +88,14 @@ defineProperties: {
 
   // Após certo período, oculta barra de notificações
   noticeBar.scheduleHidingAnimation = function () {
+    // Identificadores
+    var timer = noticeBar.classList.contains( 'fast' ) ? 500 : 3000;
+
     // Não executa função caso barra já esteja oculta
     if( window.getComputedStyle( noticeBar ).opacity == 0 ) return false;
 
     // Programa ocultamento da barra
-    return noticeBar.hidingTimeout = setTimeout( noticeBar.hide, 3000, true );
+    return noticeBar.hidingTimeout = setTimeout( noticeBar.hide, timer, true );
   }
 
   // Cancela operação programada para ocultar barra de notificações

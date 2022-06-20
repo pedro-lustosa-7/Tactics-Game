@@ -80,33 +80,33 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'warning', 'lowered' );
+        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
       // Validação do jogador
       if( triggerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Equipment ) && this.trigger != target )
-        return m.noticeBar.show( 'O alvo deve ser um equipamento ou o acionante.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve ser um equipamento ou o acionante.', 'red', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.noticeBar.show( 'O alvo deve estar ativo.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O alvo deve estar ativo.', 'red', 'lowered' );
 
       // Para caso o alvo seja um equipamento
       if( target instanceof m.Equipment ) {
         // Validação do uso
         if( target.content.typeset.usage != 'dynamic' )
-          return m.noticeBar.show( 'O uso do alvo deve ser dinâmico.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O uso do alvo deve ser dinâmico.', 'red', 'lowered' );
 
         // Validação do dono
         if( !this.trigger.getAllAttachments( 'external' ).includes( target ) )
-          return m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'red', 'lowered' );
 
         // Validação do uso do vinculante
         if( !target.isInUse && !target.attacher.isInUse )
-          return m.noticeBar.show( 'O vinculante do alvo deve estar em uso.', 'warning', 'lowered' );
+          return m.noticeBar.show( 'O vinculante do alvo deve estar em uso.', 'red', 'lowered' );
 
         // Prossegue com execução da ação
         return this.currentExecution.next( target );
@@ -120,7 +120,7 @@ defineProperties: {
 
       // Validação de equipamentos válidos para a ação
       if( !validEquipments.length )
-        return m.noticeBar.show( 'O acionante não tem equipamentos embutidos válidos.', 'warning', 'lowered' );
+        return m.noticeBar.show( 'O acionante não tem equipamentos embutidos válidos.', 'red', 'lowered' );
 
       // Caso haja apenas 1 equipamento válido, escolhe-o para prosseguir execução da ação
       if( validEquipments.length == 1 ) return this.currentExecution.next( validEquipments[ 0 ] );

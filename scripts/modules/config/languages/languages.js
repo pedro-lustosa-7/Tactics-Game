@@ -37,7 +37,7 @@ defineProperties: {
 
         // Notifica usuário caso um erro tenha ocorrido na requisição
         request.addEventListener( 'error', () => m.noticeBar.show(
-          'Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.', 'warning'
+          'Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.', 'red'
         ) );
 
         // Após conclusão da requisição, recarrega página

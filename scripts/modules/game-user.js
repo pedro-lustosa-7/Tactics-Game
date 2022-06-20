@@ -33,36 +33,36 @@ export const GameUser = function ( config = {} ) {
 
       /// Adição das cartas
       firstMainDeck.add( [
-        new m.CommanderIxohch(),
-        new m.OrcMaceman( { level: 1 } ),
-        new m.OrcAxeman( { level: 4 } ),
-        new m.OrcAxeman( { level: 2 } ),
-        new m.GoblinMaceman( { level: 2 } ),
-        new m.GoblinAxeman( { level: 3 } ),
-        new m.OgreMaceman( { level: 3 } ),
-        new m.OgreWizard( { level: 1 } ),
-        new m.GoblinSorcerer( { level: 3 } ),
-        new m.OrcWarlock( { level: 4 } ),
-        new m.OrcBowman( { level: 2 } ),
-        new m.WeaponShortbow(),
-        new m.WeaponBardiche( { grade: 'masterpiece' } ),
-        new m.ImplementWolfmancyFlute(),
-        new m.WeaponGada(),
-        new m.ImplementFrenzyFragrance(),
-        new m.ImplementPitch(),
-        new m.MagicShrinkage(),
-        new m.MagicAwe(),
-        new m.MagicHeartstop(),
-        new m.MagicSanctuary(),
-        new m.MagicHypogravity(),
+        new m.CommanderGaspar(),
+        new m.HumanAxeman( { level: 3 } ),
+        new m.HumanWarlock( { level: 3 } ),
+        new m.ElfSlinger( { level: 3 } ),
+        new m.ElfWarlock( { level: 3 } ),
+        new m.ElfWarlock( { level: 3 } ),
+        new m.ElfWizard( { level: 4 } ),
+        new m.DwarfMaceman( { level: 3 } ),
+        new m.DwarfSwordman( { level: 3 } ),
+        new m.DwarfSwordman( { level: 4 } ),
+        new m.GarmentArmorOfTheHeroes(),
+        new m.ImplementScepterOfCommand(),
+        new m.ImplementEctoplasmUrn(),
+        new m.ImplementAwarenessPotion(),
+        new m.ImplementAwarenessPotion(),
+        new m.MagicWeave(),
+        new m.MagicBurn(),
         new m.MagicPoke(),
-        new m.MagicTear(),
-        new m.MagicAstralProjection(),
-        new m.MagicRage(),
-        new m.MagicThunderStrike(),
+        new m.MagicFreeze(),
+        new m.MagicMagicMissile(),
         new m.MagicFireball(),
-        new m.MagicTheRuler(),
-        new m.MagicThePlot()
+        new m.MagicUnliveliness(),
+        new m.MagicSubmission(),
+        new m.MagicAstralProjection(),
+        new m.MagicAstralProjection(),
+        new m.MagicAkashicBorrowing(),
+        new m.MagicAbyssalEvocation(),
+        new m.MagicPyroticAnimation(),
+        new m.MagicTheWinter(),
+        new m.MagicTheVoid()
       ], true );
 
       // Baralho coadjuvante
@@ -70,20 +70,20 @@ export const GameUser = function ( config = {} ) {
 
       /// Adição das cartas
       firstSideDeck.add( [
-        new m.OgreAxeman( { level: 3 } ),
-        new m.GoblinCrossbowman( { level: 2 } ),
-        new m.WeaponScutum(),
-        new m.WeaponBattleAxe(),
-        new m.MagicFieryRain(),
-        new m.MagicIronskin(),
-        new m.MagicTheSpring(),
-        new m.MagicTheLure(),
-        new m.MagicAbyssalEvocation(),
-        new m.MagicFissure()
+        new m.WeaponDesolator(),
+        new m.ImplementBlazingStaff(),
+        new m.ImplementRingOfProtection(),
+        new m.ImplementNonCombustibleOil(),
+        new m.ImplementNonCombustibleOil(),
+        new m.MagicMageArmor(),
+        new m.MagicMageArmor(),
+        new m.MagicEnergyWall(),
+        new m.MagicLiveliness(),
+        new m.MagicTheEnd()
       ], true );
 
       // Nome de exibição
-      firstMainDeck.displayName = 'Primeiro Baralho de Amostra';
+      firstMainDeck.displayName = 'Baralho de Amostra 1';
 
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( firstMainDeck );
@@ -96,35 +96,36 @@ export const GameUser = function ( config = {} ) {
 
       /// Adição das cartas
       secondMainDeck.add( [
-        new m.CommanderDofro(),
-        new m.HalfingSpearman( { level: 1 } ),
-        new m.GnomeTheurgist( { level: 4 } ),
-        new m.DwarfAxeman( { level: 3 } ),
-        new m.HalfingSlinger( { level: 3 } ),
-        new m.HumanWarlock( { level: 3 } ),
-        new m.HalfingCrossbowman( { level: 1 } ),
-        new m.ElfSpearman( { level: 2 } ),
-        new m.OrcSpearman( { level: 1 } ),
-        new m.ImplementHorn( { size: 'small' } ),
-        new m.WeaponSpikedClub(),
-        new m.WeaponWarHammer(),
-        new m.GarmentChainMail( { size: 'small' } ),
-        new m.GarmentBrigandine(),
-        new m.MagicMageArmor(),
-        new m.GarmentMartyrShroud(),
-        new m.ImplementMaskOfConcealment(),
-        new m.MagicSubmission(),
-        new m.ImplementPoison(),
-        new m.MagicTheSeeker(),
-        new m.WeaponSmasherMaul(),
-        new m.MagicTelepathy(),
-        new m.MagicInspiration(),
-        new m.MagicEarthDen(),
-        new m.MagicAuspiciousWinds(),
-        new m.MagicTheChampion(),
-        new m.MagicStoneskin(),
-        new m.MagicOrchestrate(),
-        new m.MagicWeave()
+        new m.CommanderIxohch(),
+        new m.OrcMaceman( { level: 1 } ),
+        new m.OrcSpearman( { level: 2 } ),
+        new m.OrcBowman( { level: 3 } ),
+        new m.OrcBowman( { level: 3 } ),
+        new m.OrcSorcerer( { level: 3 } ),
+        new m.OrcSorcerer( { level: 4 } ),
+        new m.GoblinMaceman( { level: 2 } ),
+        new m.GoblinSorcerer( { level: 2 } ),
+        new m.OgreAxeman( { level: 3 } ),
+        new m.OgreAxeman( { level: 3 } ),
+        new m.OgreWizard( { level: 3 } ),
+        new m.GarmentGambeson( { size: 'large' } ),
+        new m.GarmentPlateArmor( { size: 'large' } ),
+        new m.GarmentPlateArmor( { size: 'large' } ),
+        new m.ImplementOrichalcumPendant(),
+        new m.ImplementResolveDiadem(),
+        new m.ImplementAnvilOfSouls(),
+        new m.MagicPoke(),
+        new m.MagicSuppress(),
+        new m.MagicConsume(),
+        new m.MagicRegeneration(),
+        new m.MagicRegeneration(),
+        new m.MagicBodyCleansing(),
+        new m.MagicBodyCleansing(),
+        new m.MagicGrowth(),
+        new m.MagicMagicMissile(),
+        new m.MagicMiasma(),
+        new m.MagicTheHoard(),
+        new m.MagicTheTruce()
       ], true );
 
       // Baralho coadjuvante
@@ -132,19 +133,20 @@ export const GameUser = function ( config = {} ) {
 
       /// Adição das cartas
       secondSideDeck.add( [
-        new m.HumanMaceman( { level: 3 } ),
-        new m.HumanAxeman( { level: 2 } ),
-        new m.DwarfCrossbowman( { level: 1 } ),
-        new m.GnomeWarlock( { level: 3 } ),
-        new m.WeaponFlail(),
-        new m.ImplementHolyWater(),
-        new m.WeaponLongbow(),
-        new m.MagicBarkskin(),
-        new m.MagicConsume()
+        new m.OrcBowman( { level: 4 } ),
+        new m.GarmentBoneMail( { size: 'large' } ),
+        new m.ImplementFlyingCarpet(),
+        new m.ImplementAwarenessPotion(),
+        new m.ImplementAwarenessPotion(),
+        new m.MagicBodyCleansing(),
+        new m.MagicMageArmor(),
+        new m.MagicMageArmor(),
+        new m.MagicWhirlwind(),
+        new m.MagicTheWinter()
       ], true );
 
       // Nome de exibição
-      secondMainDeck.displayName = 'Segundo Baralho de Amostra';
+      secondMainDeck.displayName = 'Baralho de Amostra 2';
 
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( secondMainDeck );
