@@ -12,7 +12,7 @@ import * as m from '../../../../modules.js';
   // Propriedades iniciais
   defineProperties: {
     // Para paridades
-    keywords.getParity = function ( string, config = {} ) {
+    keywords.getParity = function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'odd':
@@ -25,7 +25,7 @@ import * as m from '../../../../modules.js';
     }
 
     // Para atividades
-    keywords.getActivity = function ( string, config = {} ) {
+    keywords.getActivity = function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'inUse':
@@ -289,7 +289,7 @@ import * as m from '../../../../modules.js';
         case 'civilian':
           return config.plural ? 'Civilians' : 'Civilian';
         case 'maceman':
-          return config.plural ? 'Macemem' : 'Maceman';
+          return config.plural ? 'Macemen' : 'Maceman';
         case 'swordman':
           return config.plural ? 'Swordmen' : 'Swordman';
         case 'axeman':
@@ -320,18 +320,18 @@ import * as m from '../../../../modules.js';
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'melee':
-          return config.person && config.plural  ? 'Melee Warriors' :
-                 config.person                   ? 'Melee Warrior' :
+          return config.person && config.plural  ? 'Melee Combatants' :
+                 config.person                   ? 'Melee Combatant' :
                  config.plural                   ? 'Melee Combats' :
                                                    'Melee Combat';
         case 'ranged':
-          return config.person && config.plural  ? 'Ranged Warriors' :
-                 config.person                   ? 'Ranged Warrior' :
+          return config.person && config.plural  ? 'Ranged Combatants' :
+                 config.person                   ? 'Ranged Combatant' :
                  config.plural                   ? 'Ranged Combats' :
                                                    'Ranged Combat';
         case 'magical':
-          return config.person && config.plural  ? 'Magical Warriors' :
-                 config.person                   ? 'Magical Warrior' :
+          return config.person && config.plural  ? 'Magical Combatants' :
+                 config.person                   ? 'Magical Combatant' :
                  config.plural                   ? 'Magical Combats' :
                                                    'Magical Combat';
         default:
@@ -459,8 +459,8 @@ import * as m from '../../../../modules.js';
     keywords.getWielding = function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
-        case 'no-handed':
-          return 'No-Handed';
+        case 'non-handed':
+          return 'Non-Handed';
         case 'one-handed':
           return 'One-Handed';
         case 'two-handed':
@@ -615,15 +615,15 @@ import * as m from '../../../../modules.js';
     }
 
     // Para baralhos
-    keywords.getDeck = function ( string ) {
+    keywords.getDeck = function ( string, config = {} ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'mainDeck':
         case 'main-deck':
-          return 'Main Deck';
+          return config.plural ? 'Main Decks' : 'Main Deck';
         case 'sideDeck':
         case 'side-deck':
-          return 'Side Deck';
+          return config.plural ? 'Side Decks' : 'Side Deck';
         default:
           return defaultFallback;
       }
@@ -652,11 +652,11 @@ import * as m from '../../../../modules.js';
         case 'turn':
           return config.plural ? 'Turns' : 'Turn';
         case 'arrangement-setup-turn':
-          return config.plural ? 'Arrangement Setup Turns' : 'Arrangement Setup Turn';
+          return config.plural ? 'Arrangement Turns' : 'Arrangement Turn';
         case 'deployment-setup-turn':
-          return config.plural ? 'Deployment Setup Turns' : 'Deployment Setup Turn';
+          return config.plural ? 'Deployment Turns' : 'Deployment Turn';
         case 'allocation-setup-turn':
-          return config.plural ? 'Allocation Setup Turns' : 'Allocation Setup Turn';
+          return config.plural ? 'Allocation Turns' : 'Allocation Turn';
         case 'battle-turn':
           return config.plural ? 'Battle Turns' : 'Battle Turn';
         case 'period':
@@ -811,7 +811,7 @@ import * as m from '../../../../modules.js';
         case 'target':
           return config.plural ? 'Targets' : 'Target';
         case 'fatePoints':
-          return config.plural ? 'Fate Points' : 'Fate Point';
+          return config.plural ? 'Fate points' : 'Fate point';
         default:
           return defaultFallback;
       }

@@ -11,10 +11,10 @@ export const Implement = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( [ 'no-handed', 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
+    m.oAssert( [ 'non-handed', 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
     m.oAssert( typeset.usage == 'dynamic' || typeset.attachability == m.Humanoid );
-    m.oAssert( typeset.usage == 'dynamic' || typeset.wielding == 'no-handed' );
-    m.oAssert( typeset.wielding == 'no-handed' || typeset.attachability == m.Humanoid );
+    m.oAssert( typeset.usage == 'dynamic' || typeset.wielding == 'non-handed' );
+    m.oAssert( typeset.wielding == 'non-handed' || typeset.attachability == m.Humanoid );
   }
 
   // Atribuição de propriedades pré-superconstrutor
@@ -57,7 +57,7 @@ defineProperties: {
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
 
       // Colocação do equipamento em mãos do vinculante, se aplicável
-      if( wielding != 'no-handed' ) {
+      if( wielding != 'non-handed' ) {
         // Identificadores
         let attacherManeuvers = this.attacher.content.stats.effectivity.maneuvers,
             rank = !attacherManeuvers.primary.source && attacherManeuvers.secondary.source ? 'primary' : 'secondary';
@@ -89,7 +89,7 @@ defineProperties: {
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher ) m.events.cardUseStart.useOut.emit( eventTarget, { useTarget: this } );
 
       // Remoção do equipamento de mãos do vinculante, se aplicável
-      if( wielding != 'no-handed' ) {
+      if( wielding != 'non-handed' ) {
         // Remove equipamento de mãos do vinculante, ou encerra função caso isso não tenha sido possível
         if( !attacher.hands.release( this ) ) return false;
       }

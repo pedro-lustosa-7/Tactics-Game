@@ -66,7 +66,7 @@ defineProperties: {
     typeset.grade = 'artifact';
 
     /// Empunhadura
-    typeset.wielding = 'no-handed';
+    typeset.wielding = 'non-handed';
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;

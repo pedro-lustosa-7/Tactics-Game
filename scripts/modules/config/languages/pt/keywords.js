@@ -469,7 +469,7 @@ import * as m from '../../../../modules.js';
     keywords.getWielding = function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
-        case 'no-handed':
+        case 'non-handed':
           return 'Amanual';
         case 'one-handed':
           return 'Unimanual';
@@ -625,15 +625,15 @@ import * as m from '../../../../modules.js';
     }
 
     // Para baralhos
-    keywords.getDeck = function ( string ) {
+    keywords.getDeck = function ( string, config = {} ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'mainDeck':
         case 'main-deck':
-          return 'Baralho Principal';
+          return config.plural ? 'Baralhos Principais' : 'Baralho Principal';
         case 'sideDeck':
         case 'side-deck':
-          return 'Baralho Coadjuvante';
+          return config.plural ? 'Baralhos Coadjuvantes' : 'Baralho Coadjuvante';
         default:
           return defaultFallback;
       }

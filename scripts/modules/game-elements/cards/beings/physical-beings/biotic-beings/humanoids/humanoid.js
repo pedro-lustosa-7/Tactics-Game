@@ -194,7 +194,7 @@ defineProperties: {
       var humanoidManeuvers = humanoid.content.stats.effectivity.maneuvers,
           equipmentEffectivity = equipment.content.stats.effectivity?.current,
           { wielding } = equipment.content.typeset,
-          wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1;
+          wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'non-handed' ? 0 : 1;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -255,7 +255,7 @@ defineProperties: {
       // Identificadores
       var { maneuvers } = humanoid.content.stats.effectivity,
           { wielding } = equipment.content.typeset,
-          wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'no-handed' ? 0 : 1,
+          wieldingModifier = wielding == 'two-handed' ? 2 : wielding == 'non-handed' ? 0 : 1,
           rank = Object.keys( maneuvers ).find( rank => maneuvers[ rank ].source == equipment );
 
       // Validação
