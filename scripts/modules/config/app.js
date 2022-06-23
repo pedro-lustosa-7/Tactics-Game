@@ -93,7 +93,7 @@ defineProperties: {
     // Programa montagem do texto suspenso
     var buildHoverTextTimeout = setTimeout( buildHoverText, 500, this );
 
-    // Cancela montagem do texto suspenso caso mouse tenha saído do elemento alvo
+    // Caso cursor tenha saído do elemento alvo, cancela montagem do texto suspenso
     this.once( 'mouseout', () => clearTimeout( buildHoverTextTimeout ) );
 
     // Monta texto suspenso de elemento alvo

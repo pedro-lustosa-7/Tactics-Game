@@ -25,12 +25,12 @@ export const CommanderGaspar = function ( config = {} ) {
         total: { min: 8, max: 10, constraint: {
           check: ( ...cards ) => cards.every( card =>
             card.content.typeset.experience.level != 4 ||
-            ( card.content.typeset.race == 'dwarf' && card.content.typeset.role.type == 'melee' && !commander.deck?.cards.some(
-              deckCard => deckCard.content.typeset.experience?.level == 4 && deckCard.content.typeset.race == 'dwarf' && deckCard != card
-            ) ) ||
-            ( card.content.typeset.race == 'elf' && card.content.typeset.role.type == 'magical' && !commander.deck?.cards.some(
-              deckCard => deckCard.content.typeset.experience?.level == 4 && deckCard.content.typeset.race == 'elf' && deckCard != card
-            ) )
+            ( card.content.typeset.race == 'dwarf' && card.content.typeset.role.type == 'melee' && ( !card.deck || !commander.deck?.cards.some(
+              deckCard => deckCard != card && deckCard.content.typeset.race == 'dwarf' && deckCard.content.typeset.experience.level == 4
+            ) ) ) ||
+            ( card.content.typeset.race == 'elf' && card.content.typeset.role.type == 'magical' && ( !card.deck || !commander.deck?.cards.some(
+              deckCard => deckCard != card && deckCard.content.typeset.race == 'elf' && deckCard.content.typeset.experience.level == 4
+            ) ) )
           ),
           description:
             'Obrigatórios ' + m.languages.keywords.getRoleType( 'melee', { person: true } ).toLowerCase() + ' ' +

@@ -419,7 +419,7 @@ defineProperties: {
 
       /// Adição de eventos
 
-      //// Para exibição de seção temática da carta quando mouse pairar em sua imagem
+      //// Para exibição de seção temática da carta, quando cursor pairar em sua imagem
       displayCard.body.front.addListener( 'mouseover', this.toggleCardFlavor, this );
 
       //// Adiciona eventos de atualização de dados da carta
@@ -2771,10 +2771,10 @@ defineProperties: {
           /// Interatividade
           entryTitle.buttonMode = entryTitle.interactive = true;
 
-          /// Mudança de cor, ao pairar mouse sobre si
+          /// Mudança de cor, ao pairar cursor sobre si
           entryTitle.addListener( 'mouseover', () => entryTitle.tint = m.data.colors.fadedRed );
 
-          /// Retorno a cor original, à saída do mouse de si
+          /// Retorno a cor original, à saída do cursor de si
           entryTitle.addListener( 'mouseout', () => entryTitle.tint = m.data.colors.white );
 
           /// Mostra em uma moldura carta vinculada ao nome
@@ -3180,7 +3180,7 @@ defineProperties: {
       return this.changeVisibleComponent( component == visibleComponent ? firstComponent : component );
     }
 
-    /// Altera conteúdo visível na área de informações de cartas para o de sua temática durante tempo em que ponteiro do mouse pairar em sua imagem
+    /// Altera conteúdo visível na área de informações de cartas para o de sua temática durante tempo em que cursor pairar em sua imagem
     content.toggleCardFlavor = function() {
       // Apenas executa função se em moldura existir uma carta
       if( this.type != 'card' ) return false;
@@ -3240,56 +3240,67 @@ defineProperties: {
   }
 
   // Exibe o conteúdo da carta alvo em dada moldura
-  GameFrame.showCard = function () {
+  GameFrame.showCard = function ( eventData = {} ) {
     // Identificadores
-    var screenFrames = m.GameScreen.current.frames,
-        focusedFrame = screenFrames.find( frame => frame.isInFocus );
+    var card = this,
+        screenFrames = m.GameScreen.current.frames,
+        focusedFrame = screenFrames.find( frame => frame.isInFocus ),
+        targetDisplayFrame = focusedFrame ?? ( function () {
+          // Identifica moldura a exibir conteúdo da carta em função da tela em que jogo está
+          switch( m.GameScreen.current.name ) {
+            // Tela de partidas
+            case 'board-screen': {
+              // Identificadores
+              let deck = card.deck ?? card.summoner.deck;
+
+              // Atribui moldura em função da paridade do jogador da carta
+              switch( deck.owner.parity ) {
+                case 'odd':
+                  return m.GameMatch.current.flow.step instanceof m.ArrangementStep ? screenFrames[2] : screenFrames[0];
+                case 'even':
+                  return m.GameMatch.current.flow.step instanceof m.ArrangementStep ? screenFrames[3] : screenFrames[1];
+              }
+            }
+            // Tela de montagem de baralhos
+            case 'deck-building-screen':
+              return m.GameScreen.current.infoContainer.nextDisplayFrame;
+            // Tela de visualização de baralhos
+            case 'deck-viewing-screen':
+              return m.GameScreen.current.infoContainer.sections.cardsFrame;
+            default:
+              return;
+          }
+        } )(),
+        formerComponent = targetDisplayFrame?.content.container?.info?.bodyComponents?.find( component => component.visible );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( this instanceof m.Card );
+    if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
 
-    // Se aplicável, delega exibição da carta para moldura em foco
-    if( focusedFrame ) return focusedFrame.content.init( this );
+    // Não continua função caso não tenha sido encontrada uma moldura para exibir conteúdo da carta
+    if( !targetDisplayFrame ) return;
 
-    // Identifica tela em que jogo está
-    switch( m.GameScreen.current.name ) {
-      // Tela de partidas
-      case 'board-screen': {
-        // Identificadores
-        let deck = this.deck ?? this.summoner.deck;
+    // Para caso tela atual seja a de montagem de baralhos
+    if( m.GameScreen.current.name == 'deck-building-screen' ) {
+      // Identificadores
+      let infoContainer = m.GameScreen.current.infoContainer,
+          { sections } = infoContainer;
 
-        // Identifica paridade do jogador, e delega exibição da carta em função dela e da etapa atual do fluxo
-        switch( deck.owner.parity ) {
-          case 'odd':
-            return m.GameMatch.current.flow.step.name == 'arrangement-step' ? screenFrames[2].content.init( this ) : screenFrames[0].content.init( this );
-          case 'even':
-            return m.GameMatch.current.flow.step.name == 'arrangement-step' ? screenFrames[3].content.init( this ) : screenFrames[1].content.init( this );
-        }
-      }
-      // Tela de montagem de baralhos
-      case 'deck-building-screen': {
-        // Identificadores
-        let infoContainer = m.GameScreen.current.infoContainer,
-            { sections, nextDisplayFrame: targetDisplayFrame } = infoContainer;
+      // Encerra função caso carta alvo tenha o mesmo nome de uma que já esteja sendo exibida por alguma moldura
+      for( let frame of [ 'leftFrame', 'rightFrame' ] )
+        if( sections[ frame ]?.content.container?.source.name == card.name ) return false;
 
-        // Encerra função caso carta alvo tenha o mesmo nome de uma que já esteja sendo exibida por alguma moldura
-        for( let frame of [ 'leftFrame', 'rightFrame' ] )
-          if( sections[ frame ]?.content.container?.source.name == this.name ) return false;
-
-        // Define próxima moldura a exibir o conteúdo de uma carta
-        infoContainer.nextDisplayFrame = !sections.rightFrame || targetDisplayFrame == sections.rightFrame ? sections.leftFrame : sections.rightFrame;
-
-        // Delega exibição de carta para a moldura alvo
-        return targetDisplayFrame.content.init( this );
-      }
-      // Tela de visualização de baralhos
-      case 'deck-viewing-screen': {
-        // Delega exibição de carta para a moldura de cartas
-        return m.GameScreen.current.infoContainer.sections.cardsFrame.content.init( this );
-      }
-      default:
-        return;
+      // Define próxima moldura a exibir o conteúdo de uma carta
+      infoContainer.nextDisplayFrame = !sections.rightFrame || targetDisplayFrame == sections.rightFrame ? sections.leftFrame : sections.rightFrame;
     }
+
+    // Delega exibição da carta para moldura alvo
+    targetDisplayFrame.content.init( card );
+
+    // Caso tenha existido um elemento sendo exibido antes do atual, altera componente visível da moldura para o que era anteriormente visível, quando aplicável
+    if( formerComponent )
+      targetDisplayFrame.content.changeVisibleComponent( targetDisplayFrame.content.container.info.bodyComponents.find(
+        component => component.name == formerComponent.name
+      ) );
   }
 }
 
