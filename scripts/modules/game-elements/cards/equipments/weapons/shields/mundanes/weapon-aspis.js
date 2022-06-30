@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Áspide';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Áspides são escudos redondos de madeira revestida em bronze. Oferecem boa proteção, mas à custa de uma mobilidade muito reduzida.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

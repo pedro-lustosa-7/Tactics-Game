@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Trovoada';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Investiram contra o canalizador, que sozinho contemplava o céu, em transe. Então, um raio atingiu o grupo. E outro, e outro, e outro. Antes de chegarem perto dele, os que restaram bateram em retirada.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -83,14 +77,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ao ser usada, dono dispara contra alvo 1 ataque de 5 pontos e 6 pontos de dano de choque. Cada sustentação dispara um ataque igual, mas dono pode diferir seu alvo.\n\n' +
-      'Os ataques desta magia seguem as mesmas regras do ataque de "Relâmpago".';
   }
 
   // Ordem inicial das variações desta carta na grade

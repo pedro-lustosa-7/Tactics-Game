@@ -24,11 +24,6 @@ export const ImplementBootsOfLevitation = function ( config = {} ) {
   ///// Tamanho
   typeset.size = size;
 
-  //// Efeitos
-
-  ///// Descrição
-  content.effects.description = content.effects.description.replace( '[weight-score]', size == 'large' ? 0 : size == 'medium' ? 1 : 2 );
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -46,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Botas da Levitação';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Ao calçar as botas, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima minhas flechas abateram os inimigos sem que eles nada pudessem fazer a respeito.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -72,14 +61,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Dono se torna levitado.\n\n' +
-      'Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de [weight-score].';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -34,9 +34,6 @@ export const GoblinCrossbowman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -109,9 +106,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Goblines têm uma visão ruim, pelo que evitam usar armas de disparo. Contudo, para contingências, maltas comumente estocam um punhado das bestas que encontram em seus saques.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

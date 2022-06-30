@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Montante';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Um montante habilmente manejado desmembra facilmente qualquer um sem proteção adequada.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

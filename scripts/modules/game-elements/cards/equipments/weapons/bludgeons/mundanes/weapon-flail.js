@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Mangual';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Manguais não são muito precisos, mas, por desferirem ataques em rápida sucessão, eventualmente acertam alguém.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -90,13 +84,6 @@ defineProperties: {
         recovery: 0
       } ]
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ataque "bater" não pode ser defendido com "bloquear".';
   }
 
   // Ordem inicial das variações desta carta na grade

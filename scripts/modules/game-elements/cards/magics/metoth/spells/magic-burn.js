@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Queimar';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Embora alguns canalizadores consigam usar o mana bruto como complemento direto do lapidado, esse é um processo que os desgastaria fatalmente se repetido com frequência.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -65,15 +59,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 20;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de uma senda de dono que não Metoth.\n\n' +
-      'Inicia uma canalização de alvo em que, tendo acabado o mana de sua senda, dono pode atribuir ao custo de canalização seu mana de Metoth, sob um valor final de até seu mana base de Metoth.\n\n' +
-      'Concluída a canalização de alvo, esta magia é findada.';
   }
 
   // Ordem inicial das variações desta carta na grade

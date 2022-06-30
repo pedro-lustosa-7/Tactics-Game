@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Anel Ígneo';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. Recebi as chamas com hospitalidade, pois elas dissuadiram aquela corja de me atacar.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -86,14 +80,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 1;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Para alvo, se ele não estiver levitado desabilita as ações “engajar”, "interceptar" e "desengajar". Entre alvo e outros entes físicos, se ambos não estiverem levitados desabilita a ação “atacar”.\n\n' +
-      'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem cometer essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.';
   }
 
   // Ordem inicial das variações desta carta na grade

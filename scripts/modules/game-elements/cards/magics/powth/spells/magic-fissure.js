@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Fissura';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Onde até pouco o solo era liso e hirto, uma rachadura de grandes proporções o engoliu, e o sepultou nas profundezas da terra.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,15 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 5;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
-      'Se puder, alvo gasta 2 pontos de agilidade; do contrário, é afastado.\n\n' +
-      'Podes gastar 1 ponto de destino contestável para, ao invés disso, afastares alvo caso ele esteja esgotado.';
   }
 
   // Ordem inicial das variações desta carta na grade

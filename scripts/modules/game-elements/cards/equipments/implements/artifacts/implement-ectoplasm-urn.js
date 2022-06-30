@@ -24,11 +24,6 @@ export const ImplementEctoplasmUrn = function ( config = {} ) {
   ///// Tamanho
   typeset.size = size;
 
-  //// Efeitos
-
-  ///// Descrição
-  content.effects.description = content.effects.description.replace( '[mana-limit]', size == 'large' ? 15 : size == 'medium' ? 10 : 5 );
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -46,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Urna de Ectoplasma';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O acólito passara o dia com a urna, coletando resquícios de mana cidade adentro. À noite, retornou-a para o templo, e ao ser aberta seu ectoplasma saciou os espíritos que lá buscavam cuidados.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -72,14 +61,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'two-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de [mana-limit] pontos.\n\n' +
-      'Em combates, habilita para dono ação parcial "energizar", em que removes deste apetrecho até todo o mana lhe vinculado e escolhes um [espírito/demônio] teu para ganhar a quantidade removida, enquanto convertida em pontos de energia.';
   }
 
   // Ordem inicial das variações desta carta na grade

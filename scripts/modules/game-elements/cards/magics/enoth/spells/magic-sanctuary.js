@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Santuário';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Enquanto estivermos neste forte, nossas feridas serão curadas pela energia mágica que nosso canalizador projetou.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,13 +68,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 12;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pré-combates, entes bióticos em tua grade restauram sua vida para o valor base.';
   }
 
   // Ordem inicial das variações desta carta na grade

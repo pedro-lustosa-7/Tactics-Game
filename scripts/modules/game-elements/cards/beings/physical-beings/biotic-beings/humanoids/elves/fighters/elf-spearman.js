@@ -34,9 +34,6 @@ export const ElfSpearman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -120,9 +117,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Elfos usam lanceiros apenas para guerras. Ainda que, com isso, lanceiros dedicados sejam raros, a destreza dos elfos lhes permite dominar o manejo de lanças em pouco tempo.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'A Hóstia';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O sacrifício de nossos servos é um catalisador para bênçãos sombrias.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,14 +68,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 16;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ganhas 1 ponto de destino transitivo assim que um ente de baralho teu for afastado, de modo também retroativo.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por ente de baralho teu que tenha sido afastado, até ser igual a 4.';
   }
 
   // Ordem inicial das variações desta carta na grade

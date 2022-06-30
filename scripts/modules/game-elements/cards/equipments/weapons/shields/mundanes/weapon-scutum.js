@@ -30,11 +30,6 @@ export const WeaponScutum = function ( config = {} ) {
   ///// Categoria
   typeset.grade = grade;
 
-  //// Efeitos
-
-  ///// Descrição
-  content.effects.description = content.effects.description.replace( '[damage-limit]', size == 'large' ? 150 : size == 'medium' ? 100 : 50 );
-
   // Superconstrutor
   m.WeaponShield.call( this, config );
 }
@@ -52,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Escutum';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Oferecem ótima proteção, mas são frágeis, e tendem a quebrar ante constantes colisões.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -98,13 +87,6 @@ defineProperties: {
         recovery: 0
       } ]
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais cometimentos, um total de [damage-limit] pontos de dano.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -34,9 +34,6 @@ export const OrcSpearman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -117,9 +114,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte a habitarem as redondezas de seu lar, mas também rastreiam e apresam humanoides inconvenientemente por perto.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

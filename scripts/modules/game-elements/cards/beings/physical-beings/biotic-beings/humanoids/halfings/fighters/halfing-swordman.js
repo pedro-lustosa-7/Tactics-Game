@@ -34,9 +34,6 @@ export const HalfingSwordman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -132,9 +129,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Halfings costumam praticar o uso de espadas somente com intento esportivo. Nas vilas em que são treinados para combates reais, em geral atuam apenas como guardas.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

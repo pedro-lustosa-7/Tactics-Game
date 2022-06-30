@@ -35,14 +35,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Comunhão Macabra';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Quem controla a matéria e a mente tem pouca dificuldade em angariar o serviço dos mortos. Os que pavimentam campos de batalha costumam ser uma mão de obra barata e apreciada.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -73,14 +67,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 10;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Dono deve ter ao menos 1 nível em Enoth.\n\n' +
-      'Em pré-combates, por humanoide teu afastado, esta magia convoca 1 ficha de zumbi vezes metade do nível em Enoth de dono, que então distribuis em zonas de engajamento.';
   }
 
   // Ordem inicial das variações desta carta na grade

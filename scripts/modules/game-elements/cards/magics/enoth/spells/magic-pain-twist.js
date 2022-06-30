@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Dor Encaminhada';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Em combates, é comum que alguns enothes ladeiem escravos e prisioneiros de guerra, para os quais transferem os ferimentos de combatentes na vanguarda. Ao menos quando tudo dá certo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,15 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 2;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Dono escolhe 2 alvos distintos, inclusivamente.\n\n' +
-      'O primeiro alvo transfere seus marcadores de ensanguentado e o dano físico que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
-      'Ao ser usada, caso dono não seja o segundo alvo, o oponente pode gastar 1 ponto de destino contestável para que ele o seja.';
   }
 
   // Ordem inicial das variações desta carta na grade

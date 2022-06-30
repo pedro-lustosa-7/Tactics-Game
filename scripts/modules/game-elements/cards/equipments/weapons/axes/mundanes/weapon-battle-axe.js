@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Machado de Guerra';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Apesar de seu curto alcance, não é preciso muita destreza para que machados de guerra causem ferimentos fatais em quem atingem.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

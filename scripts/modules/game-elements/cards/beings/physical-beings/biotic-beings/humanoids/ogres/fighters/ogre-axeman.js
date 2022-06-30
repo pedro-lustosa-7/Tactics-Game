@@ -34,9 +34,6 @@ export const OgreAxeman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -122,9 +119,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Os ogros mais robustos de uma aldeia costumam ser escolhidos para – geralmente, enquanto machadeiros – serem seus guerreiros de primeira classe, a lidarem com guerras e com a administração da aldeia.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

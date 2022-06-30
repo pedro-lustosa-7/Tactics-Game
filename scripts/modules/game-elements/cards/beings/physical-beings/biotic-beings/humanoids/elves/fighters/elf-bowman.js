@@ -34,9 +34,6 @@ export const ElfBowman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -130,9 +127,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Elfos têm facilidade para disparar flechas em rápida sucessão, e sem que isso afete sua pontaria. Contudo, por em geral terem pouca força física, o uso de arcos longos é raro entre eles.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

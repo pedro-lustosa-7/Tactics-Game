@@ -34,9 +34,6 @@ export const HumanSorcerer = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -103,9 +100,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Quando sem lugar no clero ou em academias arcanas, humanos a desenvolverem sua canalização geralmente precisam o fazer de modo oculto, mas muitos são tolerados enquanto adivinhos ou mercenários.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

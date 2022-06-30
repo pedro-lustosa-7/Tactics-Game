@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Armadura Arcana';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Fui envolvido por uma aura de energia azul e cintilante. Embora muito sutil para afetar a arremetida de uma espada, sabia que ela interromperia bem qualquer energia mânica que tentasse a atravessar.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,13 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Concede a alvo 4 pontos de resistência natural contra mana.';
   }
 
   // Ordem inicial das variações desta carta na grade

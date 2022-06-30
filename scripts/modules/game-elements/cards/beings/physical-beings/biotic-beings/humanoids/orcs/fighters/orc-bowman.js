@@ -34,9 +34,6 @@ export const OrcBowman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -112,9 +109,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Embora careçam de destreza para terem arqueiros tão exímios quanto os de outras raças, a força dos orques lhes permite usar arcos mais potentes do que os de humanoides de tamanho similar.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

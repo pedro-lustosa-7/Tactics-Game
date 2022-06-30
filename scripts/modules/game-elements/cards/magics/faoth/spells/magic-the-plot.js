@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'O Enredo';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Personagens fictícios são movidos pelos eventos de um narrador; personagens reais, pelos de um canalizador.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -68,15 +62,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 30;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Quando maior, a potência desta magia substitui a potência de tuas magias permanentes em uso atuais e futuras.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 5 por magia permanente atualmente em uso por ti, até ser igual a 5.\n\n' +
-      'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.';
   }
 
   // Ordem inicial das variações desta carta na grade

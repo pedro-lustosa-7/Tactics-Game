@@ -8,11 +8,6 @@ export const ImplementNimblenessPotion = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementNimblenessPotion.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = 'nimbleness-potion';
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -29,20 +24,17 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Nome
+    implement.name = 'nimbleness-potion';
+
     /// Indica se apetrecho é consumível
     implement.isToAttach = false;
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Poção da Ligeireza';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Os que tomam esta poção tornam-se irrequietos, e não se cansam ante um ritmo motor frenético. Porém, apenas os com ótimo vigor conseguem resistir à exaustão corporal que marca o fim de seu efeito.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -61,15 +53,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Este apetrecho é um consumível.\n\n' +
-      'No combate seguinte a seu uso, a agilidade de alvo tem 5 pontos de recuperação, aplicáveis tanto para manobras quanto para os demais casos de uso.\n\n' +
-      'No pós-combate seguinte a seu uso, se o vigor de alvo for inferior a 8 ele é afastado caso não gastes 1 ponto de destino contestável.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Parada Cardíaca';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Após minha infiltração no acampamento, o capitão, pouco tempo depois que o avistei, foi acometido por uma parada cardíaca fatal. Seus subalternos acharam que foi uma morte de causas naturais.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -77,14 +71,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 10;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Afasta alvo.\n\n' +
-      'O custo de mana desta magia é igual ao dobro do vigor de alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

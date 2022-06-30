@@ -34,9 +34,6 @@ export const HumanSlinger = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -115,9 +112,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Ante a difusão de armas de disparo mais fáceis de usar, as sociedades humanas que treinam fundeiros vêm diminuindo. Alguns, porém, ainda encontram lugar nos campos de batalha.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

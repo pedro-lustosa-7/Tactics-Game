@@ -26,8 +26,14 @@ export { events } from './modules/config/events.js';
 export { languages } from './modules/config/languages/languages.js';
 
 //// Do idioma
+
+///// Inglês
 import './modules/config/languages/en/keywords.js';
+import './modules/config/languages/en/cards.js';
+
+///// Português
 import './modules/config/languages/pt/keywords.js';
+import './modules/config/languages/pt/cards.js';
 
 /// Interface do usuário
 

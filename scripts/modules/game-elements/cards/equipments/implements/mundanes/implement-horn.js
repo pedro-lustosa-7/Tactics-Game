@@ -24,13 +24,6 @@ export const ImplementHorn = function ( config = {} ) {
   ///// Tamanho
   typeset.size = size;
 
-  //// Efeitos
-
-  ///// Descrição
-  content.effects.description = content.effects.description.replace(
-    '[segments-amount]', size == 'large' ? '3 segmentos' : size == 'medium' ? '2 segmentos' : '1 segmento'
-  );
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -48,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Berrante';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,13 +61,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'one-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em combates, habilita para dono ação parcial "preparar", em que tropas tuas a se tornarem preparadas em até [segments-amount] após ao dessa ação o são concluída essa ação.';
   }
 
   // Ordem inicial das variações desta carta na grade

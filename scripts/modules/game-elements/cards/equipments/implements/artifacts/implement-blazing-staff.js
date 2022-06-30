@@ -24,11 +24,6 @@ export const ImplementBlazingStaff = function ( config = {} ) {
   ///// Tamanho
   typeset.size = size;
 
-  //// Efeitos
-
-  ///// Descrição
-  content.effects.description = content.effects.description.replace( '[fire-damage]', size == 'large' ? 4 : size == 'medium' ? 3 : 2 );
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -46,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Cajado Chamejante';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Este cajado armazena uma quantidade oscilante de energia, convertida em um disparo de fogo ao ser ejetada por sua boca. Ele atinge seu pico de energia quando fica quase quente demais ao toque.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -72,15 +61,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'one-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em combates, habilita para dono ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
-      '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já concluídos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
-      '2. O dano é de [fire-damage] pontos de fogo.';
   }
 
   // Ordem inicial das variações desta carta na grade

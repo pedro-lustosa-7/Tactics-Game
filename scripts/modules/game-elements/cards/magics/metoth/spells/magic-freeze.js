@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Congelar';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Mesmo quando um canalizador tem poder suficiente para confrontar grandes magias, às vezes ele apenas precisa que elas se silenciem durante um tempo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,15 +68,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 20;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
-      'Desabilita os efeitos de alvo, mas impede que sua potência atual seja reduzida por seu custo de persistência, se existente.\n\n' +
-      'O custo de mana mínimo desta magia é igual a 1/3 da potência atual de alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

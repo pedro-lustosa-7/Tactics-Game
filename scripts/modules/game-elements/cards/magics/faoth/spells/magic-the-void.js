@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'O Vácuo';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Onde há vácuo, não há nada mais.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,14 +68,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 25;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'O oponente deve gastar 1 ponto de destino incontestável para usar cada magia sua, do contrário sua canalização é impedida ao fim de seu custo de fluxo.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por magia que o oponente use – repetidamente ou não –, até ser igual a 5.';
   }
 
   // Ordem inicial das variações desta carta na grade

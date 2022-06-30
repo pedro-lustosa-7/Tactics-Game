@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Porrete Cravado';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Quando em dúvida se um simples porrete resolverá um engajamento, povos rústicos costumam adicionar cravas a ele.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

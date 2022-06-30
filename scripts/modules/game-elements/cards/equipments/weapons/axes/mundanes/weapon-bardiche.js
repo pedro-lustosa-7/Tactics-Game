@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Bardiche';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Poucos são os que desprovidos de proteção enfrentariam bardicheiros. Ainda menos vivem para arriscar uma segunda vez.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

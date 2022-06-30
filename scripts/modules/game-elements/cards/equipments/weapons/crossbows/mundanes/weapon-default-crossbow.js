@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Besta';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus tiros costumam ser mais potentes, e elas podem ser facilmente usadas por leigos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -98,13 +92,6 @@ defineProperties: {
         recovery: 0
       } ]
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ataque "disparar": tem custo de fluxo, de 1 segmento; não desfere ataques reativos.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -34,9 +34,6 @@ export const HumanBowman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -121,9 +118,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Desde tempos remotos, arqueiros encabeçam muitos dos exércitos humanos. Os capazes de usar arcos longos costumam desfrutar de uma posição social particularmente prestigiosa.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = wolf.content;
 
-    /// Título
-    content.title = m.languages.keywords.getRace( 'wolf' );
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Um único lobo não costuma ser uma ameaça grande para combatentes armados, mas, em números, matam com facilidade os que estiverem desprotegidos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

@@ -8,11 +8,6 @@ export const ImplementPitch = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementPitch.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = 'pitch';
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -27,17 +22,16 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementPitch );
 
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    implement.name = 'pitch';
+
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Piche';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Projéteis banhados em piche tornam-se incendiários, trocando precisão por poder de fogo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -59,11 +53,6 @@ defineProperties: {
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Vinculante deve ser capaz de atacar com "disparar", cujo dano principal deve ser de perfuração.\n\n' +
-      'Ataques "disparar" de vinculante ganham 2 pontos de dano de fogo, mas dobram a penalidade de ataque por alcance efetivo e diminuem este em 1.';
 
     /// Valida vinculante
     effects.validateAttacher = function ( attacher ) {

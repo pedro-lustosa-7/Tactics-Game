@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Deterioração';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Gloriosamente equipado, nosso campeão vencia todas suas batalhas, até a em que na plateia estava um vil canalizador. Naquela noite, seu corpo inteiro necrosou, e nos deixou com um moribundo agonizado.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -77,14 +71,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pós-combates, alvo perde um percentual de sua vida base, igual a 55% menos 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
-      'O percentual de vida a ser perdida é ajustado para 90% caso ultrapasse esse valor.';
   }
 
   // Ordem inicial das variações desta carta na grade

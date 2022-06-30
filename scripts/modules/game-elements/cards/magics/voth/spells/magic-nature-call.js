@@ -35,14 +35,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Chamado Silvestre';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O santuário fora encantado para ser reverenciado pela fauna de sua floresta. Os animais regularmente o visitavam, e lá enxergavam os demais como iguais, apenas agredindo quem ameaçasse a estrutura.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -73,13 +67,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 12;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pré-combates, escolhes 1 de 3 opções: 1 urso, 3 lobos ou 1 enxame. Esta magia convoca a opção escolhida para uma zona de engajamento também a tua escolha.';
   }
 
   // Ordem inicial das variações desta carta na grade

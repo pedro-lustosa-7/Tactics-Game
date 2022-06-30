@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = garment.content;
 
-    /// Título
-    content.title = 'Couraça de Absorção';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Se realmente enfrentarei um powthe, sinto-me mais protegido com esta couraça mágica do que com qualquer armadura de placas que tenhas para oferecer.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -75,14 +69,6 @@ defineProperties: {
         ether: 0
       }
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'A dono e aos em sua casa são desabilitados atos que acarretem em disparos com dano de mana.\n\n' +
-      'Em adição, todo disparo com dano de mana que mire diretamente um ente na casa de dono outro que ele altera seu alvo para dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

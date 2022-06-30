@@ -34,9 +34,6 @@ export const HumanWarlock = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -100,9 +97,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Expectativas de poder e prosperidade seduzem muitos humanos a pactos com entidades abissais, ainda que sua sociedade costume executar quem encontra praticando bruxaria.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

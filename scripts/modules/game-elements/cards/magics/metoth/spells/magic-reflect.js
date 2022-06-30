@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Refletir';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Polos de magias são como faces de moedas: ambos podem ser vistos se alternada a perspectiva.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -65,15 +59,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 20;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ser polar e de uma senda de dono.\n\n' +
-      'Dono inicia a canalização da magia oposta à sendo canalizada por alvo, via seu mana de Metoth e sob um custo de canalização igual à potência prevista para a magia de alvo.\n\n' +
-      'Concluída a canalização de dono, esta magia é findada.';
   }
 
   // Ordem inicial das variações desta carta na grade

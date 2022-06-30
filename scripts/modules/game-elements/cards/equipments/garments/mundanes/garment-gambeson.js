@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = garment.content;
 
-    /// Título
-    content.title = 'Jaquetão';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Jaquetões são vestimentas estofadas com muitas camadas de linho, lã e afins. Isso os torna particularmente bons em mitigar a força de impactos concussivos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

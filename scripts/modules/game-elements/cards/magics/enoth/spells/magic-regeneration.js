@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Regeneração';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Provido de capacidade regenerativa por sua xamã, o orque sabia que os ferimentos lhe infligidos na batalha apenas o deixariam mais determinado a lutar.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -77,14 +71,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pós-combates, alvo restaura um percentual de sua vida base, igual a 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
-      'O percentual de vida a ser restaurada é ajustado para 90% caso ultrapasse esse valor.';
   }
 
   // Ordem inicial das variações desta carta na grade

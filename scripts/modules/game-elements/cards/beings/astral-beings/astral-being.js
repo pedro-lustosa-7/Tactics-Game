@@ -46,20 +46,14 @@ defineProperties: {
     /// Indica se ente precisa de seu convocante para permanecer ativo
     astralBeing.isOwned = true;
 
-    // Atribuição de propriedades de 'content'
-    let content = astralBeing.content;
-
-    /// Subtítulo
-    content.subtitle = m.languages.keywords.getAttachability( 'AstralBeing' );
-
     // Atribuição de propriedades de 'content.typeset'
-    let typeset = content.typeset;
+    let typeset = astralBeing.content.typeset;
 
     /// Ambiente
     typeset.environment = 'astral';
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
-    let currentAttributes = content.stats.attributes.current;
+    let currentAttributes = astralBeing.content.stats.attributes.current;
 
     /// Energia
     currentAttributes.energy = 0;
@@ -74,7 +68,7 @@ defineProperties: {
     currentAttributes.will = 0;
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-    let currentResistances = content.stats.effectivity.resistances.current;
+    let currentResistances = astralBeing.content.stats.effectivity.resistances.current;
 
     /// Resistências
     Object.assign( currentResistances, {

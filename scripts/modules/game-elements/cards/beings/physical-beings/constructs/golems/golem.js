@@ -53,14 +53,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = golem.content;
 
-    /// Título
-    content.title = m.languages.keywords.getRace( 'golem' );
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Moldados com ferro, golens são animados através da transferência de uma alma humanoide para seu corpo. Essa alma, sem mais memórias e volição, é incapaz de outro intento senão o de servir a seu dono.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

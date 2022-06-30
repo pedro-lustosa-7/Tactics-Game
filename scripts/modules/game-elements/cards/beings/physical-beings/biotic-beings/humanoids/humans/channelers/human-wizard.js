@@ -34,9 +34,6 @@ export const HumanWizard = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -101,9 +98,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Poucos são suficientemente inteligentes e benquistos para ingressarem em academias arcanas humanas, por padrão regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem seu mana.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

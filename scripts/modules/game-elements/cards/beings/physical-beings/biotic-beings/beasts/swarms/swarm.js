@@ -39,14 +39,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = swarm.content;
 
-    /// Título
-    content.title = m.languages.keywords.getRace( 'swarm' );
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Um enxame de abelhas não pode ser disperso através de armas tradicionais, e ataca incessantemente seu alvo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -111,15 +105,6 @@ defineProperties: {
       // Físicas
       blunt: Infinity, slash: Infinity, pierce: Infinity
     } );
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Não pode ser o alvo direto de ataques e magias.\n\n' +
-      'Seu ataque: dura 5 segmentos, em que são desferidos 2 pontos por segmento; enquanto em andamento, torna seu alvo indefeso; esgota seu alvo se lhe infligir ao menos 5 pontos de dano; ao ser concluído, remove esta criatura.\n\n' +
-      'Esta criatura sempre levita.';
   }
 
   // Ordem inicial das variações desta carta na grade

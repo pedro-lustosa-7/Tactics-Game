@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = garment.content;
 
-    /// Título
-    content.title = 'Armadura Escamada';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Armaduras escamadas consistem em pequenas placas metálicas sobrepostas, em um suporte de tecido ou couro. Oferecem tanto uma proteção quanto uma cobertura razoáveis.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

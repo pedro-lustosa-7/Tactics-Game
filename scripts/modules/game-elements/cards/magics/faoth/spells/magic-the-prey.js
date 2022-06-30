@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'A Caça';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Ah, esse teu cheiro de medo...';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -77,14 +71,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 9;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Para atos contra alvo ou contra seus pertences, seu jogador não pode gastar pontos de destino.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 3.';
   }
 
   // Ordem inicial das variações desta carta na grade

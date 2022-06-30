@@ -8,11 +8,6 @@ export const WeaponDesolator = function ( config = {} ) {
   // Iniciação de propriedades
   WeaponDesolator.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = `desolator`;
-
   // Superconstrutor
   m.WeaponAxe.call( this, config );
 }
@@ -27,17 +22,16 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponDesolator );
 
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    weapon.name = 'desolator';
+
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Desoladora';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Aos montes fogem os inimigos que avistam a Foice que Desola; todos já ouviram histórias sobre como ela ultraja A Morte. Tão cruel, não se contenta só com a carne: também reclama a alma de quem degola.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -78,14 +72,6 @@ defineProperties: {
         recovery: 0
       } ]
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pré-combates ou tão logo seja usada, dono ganha 5 marcadores de temível.\n\n' +
-      'Finda alvos que remover.';
   }
 
   // Ordem inicial das variações desta carta na grade

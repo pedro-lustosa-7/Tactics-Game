@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'O Gênio';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Para que limitares teus desejos quando podes desejar mais desejos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,14 +68,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 25;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      '1 vez por pré-combate, podes gastar 1 ponto de destino incontestável para ou desusares 1 magia tua em uso ou suspenderes 1 magia tua afastada.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por magia que uses – repetidamente ou não –, até ser igual a 5.';
   }
 
   // Ordem inicial das variações desta carta na grade

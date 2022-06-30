@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Lança';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Fáceis de massificar e de – até por civis – usar, poucos são os povos que nos campos de batalha não fazem de lanceiros seu combatente próximo nuclear.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -107,13 +101,6 @@ defineProperties: {
         recovery: 0
       } ]
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'O Portão';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Ninguém passa pelos portões da vida sem a aprovação do destino.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -68,14 +62,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 20;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino como custo para acionar "mobilizar". Esse ponto é: sendo a ação viável a apenas 1 ente, incontestável; do contrário, contestável, em que, caso contestes, escolhes seu acionante.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por ações "mobilizar" e "recuar" do oponente em combates e remobilizações, até ser igual a 4.';
   }
 
   // Ordem inicial das variações desta carta na grade

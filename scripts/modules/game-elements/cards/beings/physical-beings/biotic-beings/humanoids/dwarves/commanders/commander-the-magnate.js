@@ -83,17 +83,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
-    /// Título
-    content.title = 'O Magnata';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph =
-      'O ditado é que o Magnata foi um dos primeiros a impulsionar relações comerciais entre a superfície e o subterrâneo, e disso fez sua fortuna. ' +
-      'Poucos conhecem seu nome, mas ainda menos conhecem outro referido como magnata.\n\n' +
-      'Afamado como o anão mais rico que já existiu, o Magnata financia guerras por capricho, e pode contratar levas de mercenários ao estalar dos dedos.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;
@@ -112,14 +103,6 @@ defineProperties: {
 
     /// Comando
     stats.command = {};
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Não podes usar um baralho coadjuvante.\n\n' +
-      'Ao início de arranjos: este comandante é colocado em tua reserva, irreversivelmente alheado; defines, então, um ente teu como o novo comandante de teu baralho na rodada atual.';
   }
 
   // Ordem inicial das variações desta carta na grade

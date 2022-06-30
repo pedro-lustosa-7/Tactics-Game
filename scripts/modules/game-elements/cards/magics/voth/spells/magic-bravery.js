@@ -36,14 +36,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Bravura';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O melhor recurso motivacional a fazer soldados ficarem afoitos para lutarem até a morte costuma ser o mana de vothes.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -92,15 +86,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 1;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo não deve ter o máximo de marcadores de encorajado, e esta magia é desusada tão logo isso ocorra.\n\n' +
-      'Ao ser [usada/sustentada], alvo ganha 1 marcador de encorajado.\n\n' +
-      'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.';
   }
 
   // Ordem inicial das variações desta carta na grade

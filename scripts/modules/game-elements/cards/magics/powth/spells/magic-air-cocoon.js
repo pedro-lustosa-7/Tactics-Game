@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Casulo Eólico';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Correntes de ar fortes o cercaram, envolvendo-o em uma bolha quase palpável. Esse vento acompanhava seus passos – como se orbitando seu corpo –, e defletia com facilidade as flechas que o miravam.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -83,13 +77,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 1;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".';
   }
 
   // Ordem inicial das variações desta carta na grade

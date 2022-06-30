@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Alfange';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Em batalhas, alfanges costumam ser usadas como armas de contingência, geralmente por os que preferem não estar em engajamentos próximos se puderem evitar.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Arruinamento';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Ao modificar a estrutura molecular de objetos – deixando-os, por exemplo, mais quebradiços ou maleáveis –, enothes conseguem facilmente os arruinar.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -77,15 +71,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 6;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser um equipamento mundano.\n\n' +
-      'Afasta alvo.\n\n' +
-      'O custo de mana desta magia é igual à equipagem de alvo – enquanto convertida em 1 para apetrecho, 2 para arma e 3 para traje – somada a seu tamanho – enquanto convertido em 0 para nulo, 1 para pequeno, 2 para médio e 3 para grande.';
   }
 
   // Ordem inicial das variações desta carta na grade

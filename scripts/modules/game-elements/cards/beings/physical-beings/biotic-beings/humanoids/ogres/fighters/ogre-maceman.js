@@ -34,9 +34,6 @@ export const OgreMaceman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -124,9 +121,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Em aldeias ogras, claveiros são por padrão guerreiros de segunda classe: homens de porte físico mediano, que constituem a maior parte [dos lutadores/da população masculina] de sua aldeia.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

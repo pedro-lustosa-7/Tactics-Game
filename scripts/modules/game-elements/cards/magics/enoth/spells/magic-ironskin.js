@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Pele Ferrosa';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Aos poucos, sua pele adquiriu uma coloração cinza prateado, e uma textura lisa. Ao fim da transformação, seu corpo parecia ter sido moldado por uma chapa de ferro.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,15 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Sendo menores, alvo muda as resistências naturais para: 2 contra concussão; 8 contra corte; 5 contra perfuração.\n\n' +
-      'Em adição, a condutividade natural de alvo se torna 3, e as resistências contra fogo de seus trajes são reduzidas pela metade, arredondada para baixo.\n\n' +
-      'Esta magia disputa com "Pele Cascosa" e "Pele Rochosa".';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Corte Fulminante';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Após o enothe me devolver a espada, senti que emanava uma energia sinistra. Ao encostar seu gume em uma tora, a região tocada se corroeu até, em poucos segundos, formar um profundo sulco.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,15 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 2;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser capaz de atacar com "cortar".\n\n' +
-      'Tendo alvo infligido dano com "cortar": o defensor é afastado ou, se esse ataque já o removeria, findado; esta magia é desusada.\n\n' +
-      'O oponente pode gastar 1 ponto de destino incontestável para que, ao invés de remover seu defensor, o ataque "cortar" de alvo seja automaticamente um crítico.';
   }
 
   // Ordem inicial das variações desta carta na grade

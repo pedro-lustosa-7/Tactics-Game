@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Mísseis Mágicos';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Projéteis compridos, estalantes com o mana, tomaram forma em torno do canalizador, e, impulsionados por sua vontade, dispararam acima do campo de batalha até colidirem contra seus alvos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,14 +68,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Por mana gasto, gera 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
-      'Dono, então, dispara cada ataque contra um alvo, que pode ser ilimitadamente escolhido.';
   }
 
   // Ordem inicial das variações desta carta na grade

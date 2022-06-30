@@ -34,9 +34,6 @@ export const GnomeSpearman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -124,9 +121,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Lanceiros costumam ser os únicos lutadores próximos da linha de defesa de sociedades gnomas. Como lá, porém, guerras são raras, normalmente apenas uma ínfima parcela desses combatentes é experiente.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

@@ -34,9 +34,6 @@ export const HalfingSlinger = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -123,9 +120,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Geralmente, conflitos ofensivos empregados por halfings enfocam táticas de guerrilha, que evitam engajamentos próximos. Nessas ocasiões, fundeiros costumam ser seus principais lutadores.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

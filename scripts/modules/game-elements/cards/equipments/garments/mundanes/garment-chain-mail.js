@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = garment.content;
 
-    /// Título
-    content.title = 'Cota de Malhas';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Cotas de malhas são formadas por argolas metálicas entrelaçadas. Eficazes mormente contra cortes, também protegem contra pequenas correntes elétricas quando com elos em um circuito até o chão.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

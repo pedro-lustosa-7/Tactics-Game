@@ -73,14 +73,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = astralBeing.content;
 
-    /// Título
-    content.title = m.languages.keywords.getRace( 'spirit' );
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Espíritos são consciências de [desacordados/falecidos], que ambulam o plano etéreo. Ainda que em um corpo de energia não visível à maioria dos entes físicos, interações mentais entre ambos são comuns.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -96,14 +90,6 @@ defineProperties: {
 
     /// Iniciativa
     currentAttributes.initiative = 4;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que metade da base.\n\n' +
-      'Na delonga de ataque "arrebatar", o ponto de destino usável pelo oponente reduz o dano desse ataque para 0.';
   }
 
   // Ordem inicial das variações desta carta na grade

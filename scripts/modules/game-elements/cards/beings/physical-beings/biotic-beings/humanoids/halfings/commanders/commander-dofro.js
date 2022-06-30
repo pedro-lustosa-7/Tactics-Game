@@ -110,17 +110,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
-    /// Título
-    content.title = 'Dofro';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph =
-      'Originalmente um pastor, Dofro foi impelido às armas por um canalizador que, passando-se por um viajante, raptara-o ao visitar sua vila. ' +
-      'Segundo ele, os anais cósmicos predestinam Dofro a destruir uma relíquia que obterá via um combate, ou, do contrário, uma força maligna a usará para conquistar o mundo.\n\n' +
-      'Desde então, Dofro conseguiu recrutar alguns combatentes para sua causa, e, alerta, treina para o dia do encontro com a relíquia.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;
@@ -142,15 +133,6 @@ defineProperties: {
 
     /// Comando
     stats.command = {};
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ao fim de arranjos, deves trocar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de preço igual ou menor que o da relíquia. ' +
-      'Se o tamanho da relíquia trocada não for igual ao de nenhum ente de seu novo baralho, ele muda para o de seu comandante.\n\n' +
-      'Em batalhas, derrotas o oponente caso a relíquia trocada não esteja ativa.';
   }
 
   // Ordem inicial das variações desta carta na grade

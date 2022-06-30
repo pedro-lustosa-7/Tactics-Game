@@ -529,7 +529,7 @@ defineProperties: {
             textStyle = {
               fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22
             },
-            titleText = new PIXI.BitmapText( sourceCard.content.title, textStyle ),
+            titleText = new PIXI.BitmapText( sourceCard.content.designation.title, textStyle ),
             titleIcon = ( function () {
               // Identificadores
               var iconPath =
@@ -596,7 +596,7 @@ defineProperties: {
             text: {
               value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
               hoverText: sourceCard.summoner ?
-                `Convocado por ${ sourceCard.summoner.content.title } em ${ sourceCard.summoner.slot.name }` +
+                `Convocado por ${ sourceCard.summoner.content.designation.title } em ${ sourceCard.summoner.slot.name }` +
                 ( sourceCard.isOwned ? ' (Pertence)' : '' ) : ''
             }
           } )
@@ -623,7 +623,7 @@ defineProperties: {
                   var weightModifier = m.Equipment.getWeightScoreModifier( current );
 
                   // Retorna pontuação de peso do equipamento
-                  return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.title }\n`: '';
+                  return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.designation.title }\n`: '';
                 }, '' ).trimEnd()
             }
           } )
@@ -702,7 +702,7 @@ defineProperties: {
             text: {
               value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
               hoverText: sourceCard.summoner ?
-                `Convocado por ${ sourceCard.summoner.content.title } em ${ sourceCard.summoner.slot.name }` +
+                `Convocado por ${ sourceCard.summoner.content.designation.title } em ${ sourceCard.summoner.slot.name }` +
                 ( sourceCard.isOwned ? ' (Pertence)' : '' ) : ''
             }
           } )
@@ -804,9 +804,9 @@ defineProperties: {
             text: {
               value: m.languages.keywords.getAttachability( cardTypeset.attachability.name ),
               hoverText: !sourceCard.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
-                `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }` : (
-                  `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }\n` +
-                  `Vinculado a ${ sourceAttacher.content.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
+                `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : (
+                  `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }\n` +
+                  `Vinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
                 )
             }
           } )
@@ -969,11 +969,11 @@ defineProperties: {
             text: {
               value: m.languages.keywords.getAttachability( cardTypeset.attachability?.name ),
               hoverText: ( (
-                sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.title } em ${ sourceCard.channeler.slot.name }` : ''
+                sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.designation.title } em ${ sourceCard.channeler.slot.name }` : ''
               ) + (
                 sourceCard.attacher ?
-                  `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` :
-                sourceCard.isToAttach ? 'Vinculável' : 'Invinculável'
+                  `\nVinculado a ${ sourceCard.attacher.content.designation.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` :
+                sourceCard.isToAttach ? '\nVinculável' : '\nInvinculável'
               ) ).trimStart()
             }
           } )
@@ -986,7 +986,7 @@ defineProperties: {
             caption: m.languages.keywords.getTypeset( 'polarity' ) + ':',
             text: {
               value: m.languages.keywords.getPolarity( cardTypeset.polarity ),
-              hoverText: sourceCard.oppositeMagic ? `Magia oposta: ${ new sourceCard.oppositeMagic().content.title }` : ''
+              hoverText: sourceCard.oppositeMagic ? `Magia oposta: ${ new sourceCard.oppositeMagic().content.designation.title }` : ''
             }
           } ),
           // Alcance
@@ -2006,7 +2006,7 @@ defineProperties: {
 
           //// Do texto
           conductivityText.hoverText = cardConductivity.current == cardConductivity.natural.base ? '' : (
-            `Fonte: ${ cardConductivity.source.content.title }\n` +
+            `Fonte: ${ cardConductivity.source.content.designation.title }\n` +
             `Base: ${ cardConductivity.natural.base }`
           );
         }
@@ -2023,7 +2023,7 @@ defineProperties: {
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = isEquipment ? target.content.title : buildManeuverHoverText( target );
+            icon.hoverText = isEquipment ? target.content.designation.title : buildManeuverHoverText( target );
 
             // Eventos
 
@@ -2109,7 +2109,7 @@ defineProperties: {
               if( current.value[ name ] == Infinity ) current.value[ name ] = '∞';
 
               // Monta texto inicial para valor alvo
-              accumulator += `\n${ current.value[ name ] } de ${ current.source?.content.title ?? 'Base' }`;
+              accumulator += `\n${ current.value[ name ] } de ${ current.source?.content.designation.title ?? 'Base' }`;
 
               // Caso fonte da resistência seja um traje, inclui valor de sua cobertura
               if( current.source instanceof m.Garment ) accumulator += ` (Cobertura: ${ current.source.content.stats.effectivity.current.coverage })`;
@@ -2167,7 +2167,7 @@ defineProperties: {
             let attachmentsArray = Object.values( current.attachments ).flat().filter( attachment => attachment instanceof m.Card );
 
             // Inicia linha de texto suspenso com título de alvo
-            accumulator += current.content.title;
+            accumulator += current.content.designation.title;
 
             // Adiciona descritor de obra-prima, se aplicável
             if( current.content.typeset.grade == 'masterpiece' ) accumulator += ` ${ m.languages.keywords.getEquipmentGrade( 'masterpiece' ) }`;
@@ -2181,7 +2181,7 @@ defineProperties: {
               accumulator += '; com ';
 
               // Acrescenta nome de vinculados
-              accumulator += attachmentsArray.map( attachment => attachment.content.title.toLowerCase() +
+              accumulator += attachmentsArray.map( attachment => attachment.content.designation.title.toLowerCase() +
                 ( attachment.isEmbedded ? ' embutido' : ` em ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }` )
               ).join( ', ' );
             }
@@ -2216,7 +2216,7 @@ defineProperties: {
               let attachmentsArray = Object.values( current.attachments ).flat().filter( attachment => attachment instanceof m.Card );
 
               // Inicia linha de texto suspenso com título de alvo
-              accumulator += current.content.title;
+              accumulator += current.content.designation.title;
 
               // Inclui adendo sobre origem de alvo
               accumulator += ` (Em ${ current.slot.name.slice( current.slot.name.indexOf( '-' ) + 1 ) }`;
@@ -2227,7 +2227,7 @@ defineProperties: {
                 accumulator += '; com ';
 
                 // Acrescenta nome de vinculados
-                accumulator += attachmentsArray.map( attachment => attachment.content.title.toLowerCase() +
+                accumulator += attachmentsArray.map( attachment => attachment.content.designation.title.toLowerCase() +
                   ` em ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`
                 ).join( ', ' );
               }
@@ -2430,7 +2430,7 @@ defineProperties: {
             var weightModifier = m.Equipment.getWeightScoreModifier( current );
 
             // Retorna pontuação de peso do equipamento
-            return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.title }\n`: '';
+            return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.designation.title }\n`: '';
           }, '' );
 
           // Atualiza cor do texto
@@ -2465,9 +2465,9 @@ defineProperties: {
 
             // Retorna texto suspenso atualizado
             return !sourceCard.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
-              `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }` : (
-                `Pertencido por ${ sourceOwner.content.title } em ${ sourceOwner.slot.name }\n` +
-                `Vinculado a ${ sourceAttacher.content.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
+              `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : (
+                `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }\n` +
+                `Vinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
               );
           }
 
@@ -2475,10 +2475,10 @@ defineProperties: {
           else if( sourceCard instanceof m.Magic ) {
             // Retorna texto suspenso atualizado
             return ( (
-              sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.title } em ${ sourceCard.channeler.slot.name }` : ''
+              sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.designation.title } em ${ sourceCard.channeler.slot.name }` : ''
             ) + (
               sourceCard.attacher ?
-                `\nVinculado a ${ sourceCard.attacher.content.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` :
+                `\nVinculado a ${ sourceCard.attacher.content.designation.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` :
               sourceCard.isToAttach ? '\nVinculável' : '\nInvinculável'
             ) ).trimStart();
           }
@@ -2745,7 +2745,7 @@ defineProperties: {
               listEntry = cardsList.addChild( new PIXI.Container() ),
               textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 },
               entryIndex = listEntry.index = listEntry.addChild( new PIXI.BitmapText( i + '. ', textStyle ) ),
-              entryTitle = listEntry.title = targetCard ? listEntry.addChild( new PIXI.BitmapText( targetCard.content.title, textStyle ) ) : null;
+              entryTitle = listEntry.title = targetCard ? listEntry.addChild( new PIXI.BitmapText( targetCard.content.designation.title, textStyle ) ) : null;
 
           // Posicionamentos
 

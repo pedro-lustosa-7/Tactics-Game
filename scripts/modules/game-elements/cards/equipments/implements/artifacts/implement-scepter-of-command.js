@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Cetro da Autarquia';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Supremo soberano, de o que estiver na terra a no céu, de o que estiver no físico a no astral, que este cetro assegure que nada fuja de teu poder.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -67,14 +61,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'one-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Impede que tuas fichas pertencidas sejam removidas após inativação do convocante.\n\n' +
-      'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado são imediatamente removidas, à exceção de as cujo convocante esteja novamente ativo.';
   }
 
   // Ordem inicial das variações desta carta na grade

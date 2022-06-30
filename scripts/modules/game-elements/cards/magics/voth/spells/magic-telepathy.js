@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Telepatia';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O pensamento de outrem chega até mim como uma forte intuição, para qual concebo um significado.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -83,15 +77,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 1;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Esta magia não surte efeito enquanto a vontade de alvo for maior que a de dono.\n\n' +
-      'Durante o uso desta magia, toda nova ação proativa de alvo apenas é iniciada 2 segmentos após ser declarada.\n\n' +
-      'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.';
   }
 
   // Ordem inicial das variações desta carta na grade

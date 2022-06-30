@@ -8,11 +8,6 @@ export const ImplementAwarenessPotion = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementAwarenessPotion.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = 'awareness-potion';
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -29,20 +24,17 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Nome
+    implement.name = 'awareness-potion';
+
     /// Indica se apetrecho é consumível
     implement.isToAttach = false;
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Poção da Clareza';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Quando bebo esta poção, fico mais atento, e imediatamente sinto saber o melhor curso de ação a seguir ante a situação em que estiver.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -61,14 +53,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Este apetrecho é um consumível.\n\n' +
-      'No combate seguinte a seu uso: caso alvo seja uma criatura que não esteja adiantada, ele se torna adiantado; do contrário, sua iniciativa se torna 10.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -82,15 +82,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
-    //// Título
-    content.title = 'Comandante de Testes';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph =
-      'Comandante de testes, a aparecer apenas na versão de desenvolvimento deste jogo.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

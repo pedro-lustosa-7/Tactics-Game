@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Pele Rochosa';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Aos poucos, sua pele adquiriu uma coloração cinza crômio, e uma textura granulada. Ao fim da transformação, seu corpo mais parecia uma escultura de granito.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,15 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Sendo menores, alvo muda as resistências naturais para: 4 contra concussão; 5 contra corte; 8 contra perfuração; 3 contra fogo.\n\n' +
-      'Em adição, alvo ganha 2 pontos de penalidade em manobras próximas, e é afastado ao, em um ataque, sofrer um dano físico maior que metade de sua vida base.\n\n' +
-      'Esta magia disputa com "Pele Cascosa" e "Pele Ferrosa".';
   }
 
   // Ordem inicial das variações desta carta na grade

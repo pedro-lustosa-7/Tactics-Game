@@ -21,8 +21,8 @@ export const Being = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Subtítulo
-  content.subtitle ||= m.languages.keywords.getRace( typeset.race );
+  //// Atribuição dos dados de localização
+  m.languages.cards.setData( this );
 
   //// Tipagem
 

@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Malho Esmagador';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Destemido, o anão investiu rumo ao inimigo com seu malho encantado, e com facilidade acertou seu busto. Após o impacto, de seu corpo, de pedra, não restou nada senão ruína e pó.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -86,14 +80,6 @@ defineProperties: {
         recovery: 0
       } ]
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.\n\n' +
-      'Ataque "bater" afasta alvos vinculados a "Pele Rochosa" ao lhes infligir um dano crítico.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -36,14 +36,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Submissão';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'A maioria, pouco capaz de pensar por si mesma, busca uma vida de subserviência a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -92,15 +86,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 2;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve estar ocupável, e se ocupa durante o uso desta magia.\n\n' +
-      'Alvo se torna apossado. Esse efeito apenas afeta alvos cuja vontade seja 1 mais o número de sustentações desta magia em seu uso atual, e após ser provocado esta magia é desusada.\n\n' +
-      'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.';
   }
 
   // Ordem inicial das variações desta carta na grade

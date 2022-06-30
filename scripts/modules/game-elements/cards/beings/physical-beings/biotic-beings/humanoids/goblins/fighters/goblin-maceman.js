@@ -34,9 +34,6 @@ export const GoblinMaceman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -124,9 +121,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Goblines buscam lutas em que possam desabilitar rapidamente seus alvos, geralmente muito maiores. Maltas com acesso a venenos paralisantes costumam os untar a armas como manguais.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

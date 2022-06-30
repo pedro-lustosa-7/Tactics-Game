@@ -34,9 +34,6 @@ export const DwarfCrossbowman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -132,9 +129,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Oriundas da superfície, bestas são malquistas por a maioria dos anões do subterrâneo, visto que abalam as formas de guerra lá vigentes.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

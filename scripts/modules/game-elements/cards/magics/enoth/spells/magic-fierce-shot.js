@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Disparo Penetrante';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'À medida que percorria o ar, a flecha ganhava velocidade, ao invés de perder. Quando atingiu o soldado, atravessou sua armadura, seu corpo, e apenas perdeu força centenas de metros depois.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,15 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 2;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser capaz de atacar com "disparar".\n\n' +
-      'O próximo ataque "disparar" de alvo: adiciona a seus pontos de penetração a extensão de seu alcance efetivo; é automaticamente um crítico se seu alcance efetivo for maior que R2.\n\n' +
-      'Esta magia é desusada após alvo ter atacado com "disparar".';
   }
 
   // Ordem inicial das variações desta carta na grade

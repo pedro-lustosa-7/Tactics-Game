@@ -34,9 +34,6 @@ export const ElfSwordman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -122,9 +119,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Elfos espadeiros costumam ser os patrulheiros e vigias da floresta de sua comunidade. Quando preciso, também são enviados em tarefas locais de escolta, emboscada e afins.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

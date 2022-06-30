@@ -34,9 +34,6 @@ export const HumanTheurgist = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -102,9 +99,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Humanos costumam se agrupar em templos para escutarem sermões de seus teurgos, que os educam acerca de sua responsabilidade social e espiritual.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

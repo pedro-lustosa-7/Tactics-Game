@@ -24,11 +24,6 @@ export const ImplementRodOfAbsorption = function ( config = {} ) {
   ///// Tamanho
   typeset.size = size;
 
-  //// Efeitos
-
-  ///// Descrição
-  content.effects.description = content.effects.description.replace( '[mana-limit]', size == 'large' ? 15 : size == 'medium' ? 10 : 5 );
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -46,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Bastão de Absorção';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Caminhei com o bastão pela campina, até o sentir vibrar levemente em minha mão. Ergui-o e sua gema, que começou a brilhar, indicou-me o início da absorção do mana que detectara.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -72,14 +61,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'one-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de [mana-limit] pontos.\n\n' +
-      'Em combates, habilita para dono ações plenas "raio de mana" – cujo efeito é como o da manobra homônima – e "rasgar" – cujo efeito é como o da magia homônima –, em que o mana usável por elas é o neste apetrecho.';
   }
 
   // Ordem inicial das variações desta carta na grade

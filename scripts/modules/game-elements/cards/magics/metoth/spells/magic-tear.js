@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Rasgar';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que junta os fios.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,15 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 20;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
-      'Afasta alvo. Podes gastar 1 ponto de destino incontestável para que, ao invés disso, alvo seja findado.\n\n' +
-      'O custo de mana desta magia é igual à potência atual de alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

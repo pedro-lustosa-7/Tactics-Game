@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = garment.content;
 
-    /// Título
-    content.title = 'Manto Sublime';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Este manto muda de cor segundo o humor de quem o veste. Todas, porém, irradiam uma aura intensa de magnificência.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -75,14 +69,6 @@ defineProperties: {
         ether: 0
       }
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pré-combates, dono ganha 5 marcadores de admirável.\n\n' +
-      'Este traje apenas surte efeito enquanto for o único usado por dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

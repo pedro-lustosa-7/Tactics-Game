@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Apelo Celestial';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja causa é pura, e o poder mágico, notável.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -77,12 +71,6 @@ defineProperties: {
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
-
-    /// Descrição – Efeito implementado via 'Action.Summon'
-    effects.description =
-      'Dono deve ter polaridade positiva em Voth.\n\n' +
-      'Em remobilizações, a teus canalizadores com ao menos 3 níveis positivos em Voth e sem 1 anjo ativo é habilitada a opção "anjo" na ação "convocar".\n\n' +
-      'Esta magia, quer esteja em uso ou não, é findada após usares uma magia negativa.';
 
     /// Valida dono
     effects.validateOwner = function ( owner ) {

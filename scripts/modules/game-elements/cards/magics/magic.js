@@ -41,8 +41,8 @@ export const Magic = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Subtítulo
-  content.subtitle = m.languages.keywords.getPath( typeset.path );
+  //// Atribuição dos dados de localização
+  m.languages.cards.setData( this );
 
   //// Estatísticas
   stats: {

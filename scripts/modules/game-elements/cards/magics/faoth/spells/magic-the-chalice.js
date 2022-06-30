@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'O Cálice';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Deste cálice transborda mana divino; quem o beber será abençoado em suas mais primorosas magias.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -68,14 +62,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 25;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Imediatamente ganhas 1 ponto de destino intransitivo a cada 2 pontos de mana gastos para uma mesma canalização ou sustentação.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 1 a cada 2 pontos de mana gastos para uma mesma canalização ou sustentação, até ser igual a 5.';
   }
 
   // Ordem inicial das variações desta carta na grade

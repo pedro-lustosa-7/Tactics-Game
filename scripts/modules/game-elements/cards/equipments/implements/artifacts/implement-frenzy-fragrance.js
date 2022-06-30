@@ -8,11 +8,6 @@ export const ImplementFrenzyFragrance = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementFrenzyFragrance.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = 'frenzy-fragrance';
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -29,20 +24,17 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Nome
+    implement.name = 'frenzy-fragrance';
+
     /// Indica se apetrecho é consumível
     implement.isToAttach = false;
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Perfume Frenesiante';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O soldado que se aproximou exalava um aroma como o de framboesa, mas que, de algum modo, ferveu meu sangue, e anuviou minha mente. Sob um estado bestial, logo tudo que pensava era em trucidá-lo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -61,14 +53,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Este apetrecho é um consumível.\n\n' +
-      'No combate seguinte a seu uso, enquanto ocuparem a mesma casa de alvo e estiverem com vontade abaixo de 8, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, assim que possível sempre acionando "atacar" contra alvo. Por tropa afetada sua, o oponente pode gastar 1 ponto de destino contestável para a manter sob seu controle.';
   }
 
   // Ordem inicial das variações desta carta na grade

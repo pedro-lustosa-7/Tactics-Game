@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Suprimir';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'A magia do inimigo mais inócua é aquela que nunca é usada.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -65,15 +59,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 20;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ter mana lhe atribuído.\n\n' +
-      'Impede a ação de alvo e afasta – ou finda, caso gastes 1 ponto de destino contestável – a magia mirada por essa ação.\n\n' +
-      'O custo de mana desta magia é igual à metade da potência prevista para a magia sendo canalizada por alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

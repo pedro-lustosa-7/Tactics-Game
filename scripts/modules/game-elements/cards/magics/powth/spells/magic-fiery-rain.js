@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Chuva Incandescente';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Nuvens do inferno se assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, o qual nenhum dos gritos pôde abafar. E então, não sobrou ninguém.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -80,15 +74,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 10;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ao ser usada, 1 ataque de 6 pontos e 1 ponto de dano de fogo é por 5 segmentos disparado contra todos os entes físicos no campo.\n\n' +
-      'Cada sustentação estende o efeito desta magia por 1 segmento.\n\n' +
-      'Esta magia disputa com qualquer magia de mesmo título.';
   }
 
   // Ordem inicial das variações desta carta na grade

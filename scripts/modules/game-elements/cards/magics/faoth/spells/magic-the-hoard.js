@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'A Riqueza';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Não existe excesso de riqueza para quem pode enriquecer.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -68,15 +62,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 16;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Converte para transitivos teus pontos de destino intransitivos atuais e futuros.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por ponto de destino atual teu, até ser igual a 4.\n\n' +
-      'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -34,9 +34,6 @@ export const OgreSlinger = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -109,9 +106,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Ogros varões franzinos costumam ocupar posições desprestigiadas em sua aldeia. Os que, porém, desejam participar de embates geralmente são aceitos enquanto fundeiros.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

@@ -130,7 +130,7 @@ defineProperties: {
         text: 'Seleciona o equipamento embutido alvo.',
         inputsArray: validEquipments.map( function ( equipment ) {
           return {
-            text: equipment.content.title,
+            text: equipment.content.designation.title,
             action: () => action.currentExecution.next( equipment )
           }
         } ),

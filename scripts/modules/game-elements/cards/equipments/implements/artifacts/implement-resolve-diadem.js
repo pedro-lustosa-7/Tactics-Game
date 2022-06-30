@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Diadema do Aferro';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Este diadema apura a mente de quem o usa. Mesmo que antes de cingido imperem relutância ou languidez, estas perdem lugar para uma intensa presteza.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -67,13 +61,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pré-combates, dono ganha 2 marcadores de alentado.';
   }
 
   // Ordem inicial das variações desta carta na grade

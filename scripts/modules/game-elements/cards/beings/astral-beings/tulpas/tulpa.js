@@ -55,14 +55,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = astralBeing.content;
 
-    /// Título
-    content.title = m.languages.keywords.getRace( 'tulpa' );
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas ideativamente, costumam servir de alimento mânico a canalizadores.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -78,13 +72,6 @@ defineProperties: {
 
     /// Vontade
     currentAttributes.will = 1;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pós-combates, restaura 2 pontos de energia.';
   }
 
   // Ordem inicial das variações desta carta na grade

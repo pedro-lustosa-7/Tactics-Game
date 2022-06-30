@@ -34,9 +34,6 @@ export const OrcAxeman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -116,9 +113,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Orques machadeiros balançam seus machados de guerra com energia descomedida. Muitos também usam escudos, ainda que não sejam avessos a colecionarem cicatrizes de luta.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

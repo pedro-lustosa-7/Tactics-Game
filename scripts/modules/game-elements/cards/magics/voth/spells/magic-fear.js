@@ -36,14 +36,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Temor';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Por onde o velho andarilho passava, um senso de perdição e desespero o seguiam. Em sua jornada, ele raramente precisava de outra companhia para convencer arruaceiros a saírem de seu caminho.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -80,15 +74,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 5;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo não deve ter o máximo de marcadores de temível.\n\n' +
-      'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por potência atual desta magia, ajustados com ela.\n\n' +
-      'Esta magia disputa com "Admiração". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.';
   }
 
   // Ordem inicial das variações desta carta na grade

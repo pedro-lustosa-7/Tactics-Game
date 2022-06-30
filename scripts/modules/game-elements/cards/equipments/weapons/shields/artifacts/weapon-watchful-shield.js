@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Escudo Vigilante';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Com sua lança, ele desferiu contra mim várias estocadas em rápida sucessão, mas meu escudo, magicamente animado, propeliu-se em minha defesa mais rápido que o que meu instinto pôde acompanhar.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Atrair';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem reproduzir tal fenômeno, de modo a deixar lugares com uma atração mágica irresistível.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,14 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 8;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Havendo alcance, todo disparo mágico cuja potência não seja maior que o dobro da desta magia e contra um alvo que [seja/esteja em] uma casa adjacente à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
-      'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes lhe é irreversivelmente transferido.';
   }
 
   // Ordem inicial das variações desta carta na grade

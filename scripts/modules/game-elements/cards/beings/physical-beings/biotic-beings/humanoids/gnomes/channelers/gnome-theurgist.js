@@ -34,9 +34,6 @@ export const GnomeTheurgist = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -103,9 +100,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Reza a lenda que a energia mágica de gnomos é uma dádiva de Celéstia. Assim, a seus teurgos cabe intermediar relações com entes celestiais, na expectativa de que ela nunca deixe de verter.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

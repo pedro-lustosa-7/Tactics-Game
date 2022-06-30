@@ -34,9 +34,6 @@ export const HumanMaceman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -126,9 +123,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Claveiros humanos enfrentam preferencialmente oponentes que estejam trajando armaduras pesadas, ante as que maças são usadas de forma mais eficaz.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

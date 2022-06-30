@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'O Regente';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'É mais fácil ser reputado como líder ao, primeiro, portar-se como um.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,15 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 8;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser uma criatura tua.\n\n' +
-      'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; em remobilizações, pode acionar "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por combate durante o que alvo esteve sempre ativo, até ser igual a 2.';
   }
 
   // Ordem inicial das variações desta carta na grade

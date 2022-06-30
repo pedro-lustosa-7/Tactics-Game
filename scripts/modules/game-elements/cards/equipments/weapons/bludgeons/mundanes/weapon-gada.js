@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Gada';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Gadas, empregados por muitas civilizações desde suas origens, continuam sendo armas eficazes, mas apenas os mais fortes dos combatentes conseguem os manejar adequadamente.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -89,13 +83,6 @@ defineProperties: {
         recovery: 0
       } ]
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.';
   }
 
   // Ordem inicial das variações desta carta na grade

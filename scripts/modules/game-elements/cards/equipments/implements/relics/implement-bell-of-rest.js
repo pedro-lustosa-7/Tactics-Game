@@ -8,11 +8,6 @@ export const ImplementBellOfRest = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementBellOfRest.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = `bell-of-rest`;
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -27,17 +22,16 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementBellOfRest );
 
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    implement.name = 'bell-of-rest';
+
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Sino do Descanso';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -59,13 +53,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'one-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita para dono ação parcial "encerrar", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.';
   }
 
   // Ordem inicial das variações desta carta na grade

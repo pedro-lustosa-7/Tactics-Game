@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Disrupção Mânica';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'É possível limpar o resíduo mânico de locais o ajuntando em uma esfera de energia. Dificilmente se encontra mana suficiente para um disparo letal, mas isso impede seu uso para outros propósitos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -86,15 +80,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 1;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
-      'Ao ser usada, gera 1 ataque de 1 ponto e 4 pontos de dano de mana. Cada sustentação adiciona ao ataque 1 ponto.\n\n' +
-      'Ao ser desusada, o ataque é disparado contra ocupantes: de alvo, se esta magia não foi impedida; da casa de dono, do contrário.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -34,9 +34,6 @@ export const DwarfAxeman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -128,9 +125,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Em clãs do subterrâneo, machados são as armas de gladiadores. Anões de baixa casta lutam entre si com machados de guerra, ao passo que achas são usadas em lutas entre campeões de Casas.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

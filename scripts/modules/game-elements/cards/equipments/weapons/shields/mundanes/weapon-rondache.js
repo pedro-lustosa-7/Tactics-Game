@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Rodela';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Rodelas são escudos metálicos redondos e de médio porte, que balanceam proteção e mobilidade.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

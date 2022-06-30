@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Rawcon';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Rawcones são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de possivelmente desarmar o adversário.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -89,13 +83,6 @@ defineProperties: {
         recovery: 0
       } ]
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em paradas de combate de defesa "repelir" contra um ataque de uma arma, esta é afastada se seus pontos de ataque forem menores que os pontos finais de defesa por uma diferença de ao menos 3 pontos.';
   }
 
   // Ordem inicial das variações desta carta na grade

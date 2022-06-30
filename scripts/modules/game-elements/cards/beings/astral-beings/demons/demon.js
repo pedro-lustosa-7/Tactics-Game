@@ -71,14 +71,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = astralBeing.content;
 
-    /// Título
-    content.title = m.languages.keywords.getRace( 'demon' );
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Demônios são nativos do Abismo, um plano onde escravizam espíritos para mormente desfrutarem de sua energia e os usarem em operações no plano etéreo ou em conflitos hierárquicos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -106,13 +100,6 @@ defineProperties: {
       // Astrais
       ether: 2
     } );
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que 3/4 da base.';
   }
 
   // Ordem inicial das variações desta carta na grade

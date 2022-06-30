@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Dardos Flamejantes';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Projéteis feitos de puro fogo desceram contra o soldado, e chamuscaram seu corpo. Ele não conseguiu apagar as chamas antes que um inimigo aproveitasse a distração para o lancear fatalmente.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,14 +68,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Por mana gasto, gera 1 ataque de 1 ponto e 3 pontos de dano de fogo.\n\n' +
-      'Dono, então, dispara cada ataque contra um alvo, que pode ser ilimitadamente escolhido.';
   }
 
   // Ordem inicial das variações desta carta na grade

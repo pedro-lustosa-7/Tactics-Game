@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Empréstimo Akáshico';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'É dito que, nos ermos do astral, uma biblioteca armazena a história de cada partícula do universo. A cada visita, é possível vivenciar um pouco do passado e futuro, e alugar parte das experiências.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -59,14 +53,6 @@ defineProperties: {
 
     /// Custo de fluxo para canalização
     currentFlowCost.toChannel = 5;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Dono deve estar projetado.\n\n' +
-      'Dono escolhe qualquer magia alheia que no momento lhe seja canalizável, e inicia sua canalização.';
   }
 
   // Ordem inicial das variações desta carta na grade

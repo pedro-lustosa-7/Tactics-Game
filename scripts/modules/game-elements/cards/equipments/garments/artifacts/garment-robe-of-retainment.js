@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = garment.content;
 
-    /// Título
-    content.title = 'Manto da Retenção';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Embutido com propriedades de conservação mânica, este manto é particularmente apropriado para a canalização de magias demandantes.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -75,14 +69,6 @@ defineProperties: {
         ether: 0
       }
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em suas [canalizações/sustentações], dono imediatamente restaura 1/3 – arredondado para baixo – do mana que gastar.\n\n' +
-      'Este traje apenas surte efeito enquanto for o único usado por dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

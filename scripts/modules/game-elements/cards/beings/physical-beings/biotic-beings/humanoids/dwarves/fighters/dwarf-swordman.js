@@ -34,9 +34,6 @@ export const DwarfSwordman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -125,9 +122,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Outrora, no subterrâneo legionários eram o núcleo de exércitos anões. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas de suas Casas e da Lei.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

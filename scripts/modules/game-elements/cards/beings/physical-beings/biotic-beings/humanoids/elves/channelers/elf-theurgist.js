@@ -34,9 +34,6 @@ export const ElfTheurgist = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -143,9 +140,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Elfos teurgos comungam, sobretudo, com a natureza, e zelam por seu ambiente comunitário. Para manterem sua harmonia, tendem a repelir qualquer intrusão, muitas vezes letalmente.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

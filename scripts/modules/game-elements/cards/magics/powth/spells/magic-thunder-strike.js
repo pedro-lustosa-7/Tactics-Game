@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Relâmpago';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O capitão nos motivava do palanque, sob um céu sem nuvens. E eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, encontramos lá seu corpo, torrado.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,15 +68,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 5;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo, se ele tiver condutividade.\n\n' +
-      'Se lá houver mais ocupantes, o ataque mira o com maior condutividade ou, dentre estes, o primeiro a ter ocupado alvo.\n\n' +
-      'Caso o alvo do ataque tenha condutividade 1, seu jogador pode gastar 1 ponto de destino incontestável para negá-lo.';
   }
 
   // Ordem inicial das variações desta carta na grade

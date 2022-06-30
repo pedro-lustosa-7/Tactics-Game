@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Pique';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'A vantagem dos piques está na formação enfileirada de seus combatentes, em que um piqueiro resguarda de ataques seu ladeado.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -89,14 +83,6 @@ defineProperties: {
         recovery: 0
       } ]
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Dono ganha 1 ataque reativo para cada ataque próximo do oponente em sua zona de engajamento que mire outro ente teu. ' +
-      'Esse ataque reativo usa a manobra "perfurar" desta arma, mira quem o provocou, e é desferido antes do ataque de seu alvo.';
   }
 
   // Ordem inicial das variações desta carta na grade

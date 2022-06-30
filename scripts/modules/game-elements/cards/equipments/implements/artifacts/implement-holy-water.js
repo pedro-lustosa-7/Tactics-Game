@@ -8,11 +8,6 @@ export const ImplementHolyWater = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementHolyWater.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = 'holy-water';
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -29,20 +24,17 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Nome
+    implement.name = 'holy-water';
+
     /// Indica se apetrecho é consumível
     implement.isToAttach = false;
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Água Benta';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Soldado, não temas o mal extrafísico: foste aspergido por uma água abençoada por um Alto Sacerdote. Enquanto seu efeito durar, nenhuma entidade astral terá poder sobre ti.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -61,14 +53,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Este apetrecho é um consumível.\n\n' +
-      'No combate seguinte a seu uso, alvo não pode ser diretamente mirado por entes astrais.';
   }
 
   // Ordem inicial das variações desta carta na grade

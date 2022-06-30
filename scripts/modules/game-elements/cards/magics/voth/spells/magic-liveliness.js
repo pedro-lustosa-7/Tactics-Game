@@ -36,14 +36,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Alento';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'A vivacidade de espírito se reflete em um forte aterramento mental, e em uma disposição para realizar cada ação com presteza.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -92,15 +86,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 1;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo não deve ter o máximo de marcadores de alentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
-      'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de desalentado; do contrário, ganha 1 marcador de alentado.\n\n' +
-      'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.';
   }
 
   // Ordem inicial das variações desta carta na grade

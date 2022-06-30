@@ -8,11 +8,6 @@ export const ImplementMaskOfConcealment = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementMaskOfConcealment.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = `mask-of-concealment`;
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -27,17 +22,16 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementMaskOfConcealment );
 
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    implement.name = 'mask-of-concealment';
+
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Máscara da Ocultação';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Após certo tempo imóvel, quem estiver com esta máscara deixará de ser detectável por sentidos físicos: ao olharem para seu portador, será visto apenas o que estiver além de si.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -59,14 +53,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em combates e após 5 segmentos sem estar ocupado, enquanto continuar inocupado dono não pode ser o alvo direto de atos de entes físicos.\n\n' +
-      'O efeito deste apetrecho é relevado tanto antes quanto depois de dono se ocupar.';
   }
 
   // Ordem inicial das variações desta carta na grade

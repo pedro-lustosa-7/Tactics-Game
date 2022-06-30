@@ -40,14 +40,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = salamander.content;
 
-    /// Título
-    content.title = 'Salamandra Dourada';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O fogo mágico, quando imbuído com intento, comumente se afigura como uma salamandra agigantada. Suas chamas são domadas de modo a sempre se direcionarem rumo aos inimigos de seu mestre.';
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = content.stats.attributes.current;
@@ -68,13 +62,6 @@ defineProperties: {
       recovery: 4,
       range: 'M0'
     } );
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pós-combates, perde 8 pontos de vida.';
   }
 
   // Ordem inicial das variações desta carta na grade

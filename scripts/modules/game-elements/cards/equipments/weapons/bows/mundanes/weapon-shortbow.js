@@ -47,14 +47,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Arco Curto';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Arcos curtos são armas de confecção relativamente simples, mas demandam força e muita prática para serem usados com eficácia.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = bear.content;
 
-    /// Título
-    content.title = m.languages.keywords.getRace( 'bear' );
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Ursos-pardos têm um porte formidável, e, quando em confrontos, lutam com suas garras e presas.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

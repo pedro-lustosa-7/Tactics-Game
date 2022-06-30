@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Ventos Auspiciosos';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O vento em si marcha conosco em direção à batalha, e impulsiona nossas tropas e flechas para a vitória.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -80,14 +74,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 3;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Durante o uso desta magia: o alcance dos ataques "disparar" de tuas tropas aumenta em 1, até R5; as tropas do oponente não podem atacar com "disparar" e "arremessar".\n\n' +
-      'Esta magia disputa com qualquer magia de mesmo título, e afasta cartas "Miasma" em uso do oponente assim que a potência atual destas for igual ou menor que o custo de uso desta magia.';
   }
 
   // Ordem inicial das variações desta carta na grade

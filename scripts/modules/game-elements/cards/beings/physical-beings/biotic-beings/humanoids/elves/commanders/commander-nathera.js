@@ -79,15 +79,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
-    /// Título
-    content.title = 'Nathera';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph =
-      'Ainda que tão vasta quanto grandes civilizações, na floresta onde vive Nathera, tudo a conhece. Sem assentamento – mas sempre acaudatada por animais e seguidores –, ela transita pelas comunidades élficas de lá há mais tempo do que qualquer outro se lembra, curando feridas e enfermidades, e apregoando sobre o pertencimento de todos nessa floresta a uma única comunidade, que deve lutar para a preservar do expansionismo de povos desmatadores.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;
@@ -115,15 +108,6 @@ defineProperties: {
 
     /// Habilidade de canalização
     combativeness.channeling = {};
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Tão logo um ente do oponente ocupe uma zona de engajamento desocupada, este comandante convoca 1 urso para lá.\n\n' +
-      'Tão logo o oponente afaste uma tropa tua, este comandante convoca 1 enxame para uma zona de engajamento a tua escolha.\n\n' +
-      'Em pré-combates, este comandante convoca 1 lobo por – e para cada – zona de engajamento disputada ou controlada por ti.';
   }
 
   // Ordem inicial das variações desta carta na grade

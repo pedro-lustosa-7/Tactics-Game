@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Abiosfera';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Aos poucos, a energia de todos naquele acantonamento foi sendo sugada. Os que não saíram a tempo encontraram lá seu leito de morte, já adoecidos demais para se importarem.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -74,13 +68,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 12;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pré-combates, entes bióticos na grade do oponente ganham 1 marcador de enfermo por turno da batalha concluído desde que esta magia entrou em seu uso atual.';
   }
 
   // Ordem inicial das variações desta carta na grade

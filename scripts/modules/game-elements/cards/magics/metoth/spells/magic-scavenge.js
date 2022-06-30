@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Reciclar';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Magias interrompidas imperfeitamente deixam resíduos mânicos, que podem ser absorvidos por os que souberem como os procurar.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -62,15 +56,6 @@ defineProperties: {
 
     /// Custo de fluxo para sustentação
     currentFlowCost.toSustain = 2;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
-      'Ao ser usada e a cada sustentação, restaura 4 pontos do mana de Metoth de dono.\n\n' +
-      'Esta magia é desusada tão logo o mana de Metoth atual de dono seja igual a seu mana base.';
   }
 
   // Ordem inicial das variações desta carta na grade

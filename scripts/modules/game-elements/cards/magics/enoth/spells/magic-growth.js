@@ -36,14 +36,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Crescimento';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Antigamente, era comum que gladiadores enfrentassem na arena ursos atrozes. Esses eram ursos com tamanho magicamente aumentado; sobre quatro patas, sua altura equivalia a de 2 humanos adultos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -80,15 +74,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 20;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'O tamanho de alvo deve ser menor que grande.\n\n' +
-      'Alvo e seus vinculados com tamanho o mudam para o imediatamente maior ao atual, sofrendo no processo os ajustes relativos às diferenças entre tamanhos.\n\n' +
-      'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.';
   }
 
   // Ordem inicial das variações desta carta na grade

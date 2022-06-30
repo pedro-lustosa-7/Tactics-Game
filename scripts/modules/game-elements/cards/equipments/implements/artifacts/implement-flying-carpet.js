@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Tapete Voador';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Mais velozes do que qualquer animal terrestre, tapetes voadores são eficientes meios de locomoção. Contudo, não suportam muito peso, e para se estabilizarem precisam ser controlados com duas mãos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -67,15 +61,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'two-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Dono se torna levitado.\n\n' +
-      'Em combates, habilita a dono ação parcial "posicionar", cujo efeito é como o em remobilizações, com a diferença de que podes colocar o acionante em zonas de engajamento ocupadas.\n\n' +
-      'Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de 3.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = garment.content;
 
-    /// Título
-    content.title = 'Malha de Ossos';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Devido à facilidade que têm em conservar vitalidade, os ossos de malhas costumam ser encantados de modo a capturarem parte da energia vital dispersa com a morte, para então a liberarem enquanto éter.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -75,14 +69,6 @@ defineProperties: {
         ether: 1
       }
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pós-combates, dono e os em sua casa sofrem 1 ataque de 5 pontos e 1 ponto de dano de éter. A esse dano é, até que tenha 5 pontos, adicionado 1 ponto por tropa que for afastada enquanto este traje estiver em uso.\n\n' +
-      'O dano do ataque deste traje: volta a ser de 1 ponto, caso o traje seja inativado; quando maior que 1, em pré-combates é reduzido em 1 ponto.';
   }
 
   // Ordem inicial das variações desta carta na grade

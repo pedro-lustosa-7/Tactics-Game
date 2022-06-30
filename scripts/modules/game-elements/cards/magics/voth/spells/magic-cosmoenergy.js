@@ -36,14 +36,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Cosmoenergia';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Os que se alinham com as vibrações do universo são sempre saciados por sua energia.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,15 +65,6 @@ defineProperties: {
 
     /// Custo de fluxo para sustentação
     currentFlowCost.toSustain = 1;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser dono, estar projetado e ter polaridade positiva em Voth.\n\n' +
-      'Ao ser [usada/sustentada], alvo restaura 4 pontos de energia.\n\n' +
-      'Esta magia é uma ação parcial. Em adição, ela é desusada ao prover uma energia total igual ao mana base de Voth de dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

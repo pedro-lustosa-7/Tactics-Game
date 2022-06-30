@@ -41,14 +41,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Anel da Proteção';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O capitão nunca era visto sem aquele anel. E, afinal, por que deveria? Após sobreviver a terceira tentativa de assassinato, começamos a acreditar que ele era de fato uma espécie de talismã protetor.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -67,13 +61,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em combates, na primeira vez em que dono for alvo de um ato do oponente que permita que gastes 1 ponto de destino, este é usado automática e gratuitamente.';
   }
 
   // Ordem inicial das variações desta carta na grade

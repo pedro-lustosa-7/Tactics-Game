@@ -102,17 +102,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
-    /// Título
-    content.title = 'Ixohch';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph =
-      'Ao [dormir/meditar], Ixohch, via o que reputa como visões de Mllk – o deus local da purificação –, vê um futuro em que todos os orques, acuados pelo imperialismo de povos citadinos, uniram-se para reivindicar suas terras e vidas. ' +
-      'Anos proferindo tais visões a sua tribo o transitaram de guerreiro a profeta.\n\n' +
-      'Ele, então, conseguiu alistar tribos vizinhas para uma marcha às terras civilizadas, sob um exército alcunhado de A Grande Horda.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;
@@ -140,14 +131,6 @@ defineProperties: {
 
     /// Habilidade de canalização
     combativeness.channeling = {};
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Para cada humanoide do oponente que removeres, ganhas 1 ponto de destino: intransitivo, se esse humanoide for um orque, goblin ou ogro; transitivo, do contrário.\n\n' +
-      'Paradas de combate ofensivas tuas têm um modificador de ataque estático igual à diferença entre os pontos de destino atuais teus e do oponente.';
   }
 
   // Ordem inicial das variações desta carta na grade

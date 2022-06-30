@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Orquestrar';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Embora sentir, expelir e absorver o mana sejam habilidades elementares de metothes, eles costumam levar anos até que consigam o usar em seu estado livre.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -56,14 +50,6 @@ defineProperties: {
 
     /// Alcance
     currentStats.range = 'G2';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de Metoth. Em adição, a casa de dono deve conter mana.\n\n' +
-      'Inicia uma canalização de alvo em que dono pode atribuir ao custo de canalização o mana da casa em que estiver, exclusiva ou inclusivamente e sob um valor final de até seu mana base de Metoth.';
   }
 
   // Ordem inicial das variações desta carta na grade

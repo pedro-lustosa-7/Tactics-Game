@@ -8,11 +8,6 @@ export const ImplementPoison = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementPoison.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = 'poison';
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -27,17 +22,16 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementPoison );
 
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    implement.name = 'poison';
+
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Veneno';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Uma boa dose de qualquer dos venenos mais potentes é suficiente para tombar até as maiores criaturas.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -59,11 +53,6 @@ defineProperties: {
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Vinculante deve ter um ataque com dano de corte ou de perfuração.\n\n' +
-      'Ataques de vinculante com dano de corte ou de perfuração adicionam a entes bióticos que sejam seu alvo 1 marcador de enfermo por ponto de ataque que infligiu ao menos 1 ponto de um desses tipos de dano.';
 
     /// Valida vinculante
     effects.validateAttacher = function ( attacher ) {

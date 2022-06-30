@@ -8,11 +8,6 @@ export const ImplementOrichalcumPendant = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementOrichalcumPendant.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = `orichalcum-pendant`;
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -27,17 +22,16 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementOrichalcumPendant );
 
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    implement.name = 'orichalcum-pendant';
+
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Pingente de Oricalco';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas conferiam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -56,13 +50,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] do oponente cujo alvo direto seja dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

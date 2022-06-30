@@ -15,7 +15,7 @@
 <!DOCTYPE html>
 <html lang='<?= $_SESSION[ 'lang' ] ?>'>
   <head>
-    <!-- Dados Gerais -->
+    <!-- Metadados Gerais -->
     <meta charset='utf-8'>
     <meta name='viewport' content='width=device-width, height=device-height, initial-scale=1, maximum-scale=1, user-scalable=no'>
 
@@ -34,6 +34,9 @@
     <!-- Scripts Internos -->
     <script src='scripts/libs/pixi/pixi.js'></script>
     <script src='scripts/tactics-game.js' type='module'></script>
+
+    <!-- Miscelânia -->
+    <link rel="prefetch" href="/assets/images/backgrounds/parchment.webp">
 
     <? require_once( dirname( __FILE__, 2 ) . '/config/actions/track-users.php' ) ?>
   </head>

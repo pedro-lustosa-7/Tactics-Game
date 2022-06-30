@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Miasma';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas nota que há algo de errado com o ar que respira quando é tarde demais.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,13 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 8;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em combates, ao fim de cada 5 segmentos durante os que entes bióticos estiverem em alvo, estes ganham 1 marcador de enfermo.';
   }
 
   // Ordem inicial das variações desta carta na grade

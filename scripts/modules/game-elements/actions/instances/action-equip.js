@@ -109,7 +109,7 @@ defineProperties: {
         text: 'Seleciona o vinculante para o equipamento alvo.',
         inputsArray: validAttachers.map( function ( attacher ) {
           return {
-            text: `${attacher.content.title} (${attacher.isEmbedded ? 'Embutido' : 'Em ' + attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 )})`,
+            text: `${attacher.content.designation.title} (${attacher.isEmbedded ? 'Embutido' : 'Em ' + attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 )})`,
             action: function () {
               // Tenta vincular equipamento ao vinculante escolhido, e, caso isso não tenha sido possível, emite som de ação negada
               if( !target.activate( attacher ) ) return m.assets.audios.soundEffects[ 'click-deny' ].play();

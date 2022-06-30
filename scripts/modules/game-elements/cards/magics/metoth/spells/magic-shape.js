@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Esculpir';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'O mana empregado por outras sendas não é mais que uma derivação do usado por metothes, que está em seu estado bruto.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -86,14 +80,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 1;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser dono.\n\n' +
-      'Dono escolhe uma de suas sendas que não Metoth, e restaura 1 ponto de mana da senda escolhida por ponto de mana que gastar com esta magia.';
   }
 
   // Ordem inicial das variações desta carta na grade

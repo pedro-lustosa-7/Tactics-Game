@@ -108,15 +108,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = commander.content;
 
-    //// Título
-    content.title = 'Gaspar';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph =
-      'A serviço de uma civilização humana, Gaspar é um general de ampla experiência que, em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, foi escolhido para cocomandar um regimento fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;
@@ -138,13 +131,6 @@ defineProperties: {
 
     /// Comando
     stats.command = {};
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'A remoção deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.';
   }
 
   // Ordem inicial das variações desta carta na grade

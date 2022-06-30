@@ -8,11 +8,6 @@ export const ImplementAlertnessPotion = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementAlertnessPotion.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = 'alertness-potion';
-
   // Superconstrutor
   m.Implement.call( this, config );
 }
@@ -29,20 +24,17 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Nome
+    implement.name = 'alertness-potion';
+
     /// Indica se apetrecho é consumível
     implement.isToAttach = false;
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Poção do Alerta';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Usada em situações de risco, quem toma esta poção torna-se capaz de vislumbrar, pouco antes que aconteça, um futuro onde sua vida chega ao fim, mas contra o qual geralmente há tempo para se precaver.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -61,15 +53,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'non-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Este apetrecho é um consumível.\n\n' +
-      'No combate seguinte a seu uso, tão logo o oponente remova alvo pela primeira vez, retrocede 5 segmentos, ou, na falta dessa quantidade, até o início do combate.\n\n' +
-      'Na nova resolução dos segmentos retrocedidos, são: suprimidos outros efeitos deste apetrecho; desabilitados usos de "A Visão".';
   }
 
   // Ordem inicial das variações desta carta na grade

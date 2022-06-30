@@ -33,14 +33,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Projeção Astral';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Quando não mais presa à carne, os limites do que a consciência pode fazer são delineados apenas por sua energia e imaginação.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -65,14 +59,6 @@ defineProperties: {
 
     /// Custo de fluxo para sustentação
     currentFlowCost.toSustain = 10;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser dono.\n\n' +
-      'Ao ser sustentada, esta magia é desusada, e dono se torna repreparado e projetado.';
   }
 
   // Ordem inicial das variações desta carta na grade

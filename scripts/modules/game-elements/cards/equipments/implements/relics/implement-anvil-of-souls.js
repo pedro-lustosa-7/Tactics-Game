@@ -8,11 +8,6 @@ export const ImplementAnvilOfSouls = function ( config = {} ) {
   // Iniciação de propriedades
   ImplementAnvilOfSouls.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = `anvil-of-souls`;
-
   // Superconstrutor
   m.Implement.call( this, config );
 
@@ -30,17 +25,16 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementAnvilOfSouls );
 
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    implement.name = 'anvil-of-souls';
+
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Bigorna da Animação';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Usada comumente para fabricar golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -65,11 +59,6 @@ defineProperties: {
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
-
-    /// Descrição – Efeito implementado via este arquivo e o 'Action.Summon'
-    effects.description =
-      'Em remobilizações: habilita para dono ação "convocar", quando aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
-      'Para que dono convoque um golem, deves findar uma tropa em tua grade do campo que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.';
 
     /// Habilita capacidade de convocação a dono, caso ele ainda não a tenha
     effects.enableSummons = function ( eventData = {} ) {

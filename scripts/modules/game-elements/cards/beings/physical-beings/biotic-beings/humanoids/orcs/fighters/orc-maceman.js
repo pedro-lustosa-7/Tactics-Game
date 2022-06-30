@@ -34,9 +34,6 @@ export const OrcMaceman = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -112,9 +109,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Orques claveiros são reconhecidos pela facilidade com que manuseiam gadas de, geralmente, peso superior a 15 quilos. Os ainda sem musculatura suficiente, porém, costumam ser batedores e sinaleiros.'
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

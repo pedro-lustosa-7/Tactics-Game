@@ -1,0 +1,2091 @@
+// Módulos
+import * as m from '../../../../modules.js';
+
+( function () {
+  // Apenas executa módulo caso sua língua seja a do jogo
+  if( m.languages.current != 'en' ) return;
+
+  // Identificadores
+  const defaultFallback = '?',
+        cards = m.languages.cards = {};
+
+  // Propriedades iniciais
+  defineProperties: {
+    // Retorna dados de localização de carta passada
+    cards.getData = function ( card ) {
+      // Identificadores
+      var cardData = {},
+          getCardData = card.content.stats?.command ? getCommanderData :
+                        card instanceof m.Humanoid ? getHumanoidData :
+                        card instanceof m.Equipment ? getEquipmentData :
+                        card instanceof m.Magic ? getMagicData :
+                        card.isToken ? getTokenData : null;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Card );
+
+      // Popula dados da carta
+      getCardData();
+
+      // Retorna dados da carta
+      return cardData;
+
+      // Retorna dados de comandantes
+      function getCommanderData() {
+        // Identificadores
+        var cardName = card.name.slice( card.name.search( '-' ) + 1 );
+
+        // Define subtítulo da carta
+        cardData.subtitle = m.languages.keywords.getRace( card.content.typeset.race );
+
+        // Atribui à carta dados diversos em função de seu nome, sem o prefixo 'commander'
+        Object.assign( cardData, ( function () {
+          // Identificação da carta
+          switch( cardName ) {
+            case 'dummy-commander':
+              return {
+                title: 'Dummy Commander',
+                epigraph:
+                  'Comandante de testes, a aparecer apenas na versão de desenvolvimento deste jogo.'
+              };
+            case 'gaspar':
+              return {
+                title: 'Gaspar',
+                epigraph:
+                  'A serviço de uma civilização humana, Gaspar é um general de ampla experiência. ' +
+                  'Em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, ele foi escolhido para cocomandar um regimento fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
+                effects:
+                  'A remoção deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.'
+              };
+            case 'ixohch':
+              return {
+                title: 'Ixohch',
+                epigraph:
+                  'Ao [dormir/meditar], Ixohch, via o que reputa como visões de Mllk – o deus local da purificação –, vê um futuro em que todos os orques, acuados pelo imperialismo de povos citadinos, uniram-se para reivindicar suas terras e vidas. ' +
+                  'Anos proferindo tais visões a sua tribo o transitaram de guerreiro a profeta.\n\n' +
+                  'Ele, então, conseguiu alistar tribos vizinhas para uma marcha às terras civilizadas, sob um exército alcunhado de A Grande Horda.',
+                effects:
+                  'Para cada humanoide do oponente que removeres, ganhas 1 ponto de destino: intransitivo, se esse humanoide for um orque, goblin ou ogro; transitivo, do contrário.\n\n' +
+                  'Paradas de combate ofensivas tuas têm um modificador de ataque estático igual à diferença entre os pontos de destino atuais teus e do oponente.'
+              };
+            case 'nathera':
+              return {
+                title: 'Nathera',
+                epigraph:
+                  'Ainda que tão vasta quanto grandes civilizações, na floresta onde vive Nathera, tudo a conhece. ' +
+                  'Sem assentamento – mas sempre acaudatada por animais e seguidores –, ela transita pelas comunidades élficas de lá há mais tempo do que qualquer outro se lembra, curando feridas e enfermidades, e apregoando sobre o pertencimento de todos nessa floresta a uma única comunidade, que deve lutar para a preservar do expansionismo de povos desmatadores.',
+                effects:
+                  'Tão logo um ente do oponente ocupe uma zona de engajamento desocupada, este comandante convoca 1 urso para lá.\n\n' +
+                  'Tão logo o oponente afaste uma tropa tua, este comandante convoca 1 enxame para uma zona de engajamento a tua escolha.\n\n' +
+                  'Em pré-combates, este comandante convoca 1 lobo por – e para cada – zona de engajamento disputada ou controlada por ti.'
+              };
+            case 'the-magnate':
+              return {
+                title: 'The Magnate',
+                epigraph:
+                  'O ditado é que o Magnata foi um dos primeiros a impulsionar relações comerciais entre a superfície e o subterrâneo, e disso fez sua fortuna. ' +
+                  'Poucos conhecem seu nome, mas ainda menos conhecem outro referido como magnata.\n\n' +
+                  'Afamado como o anão mais rico que já existiu, o Magnata financia guerras por capricho, e pode contratar levas de mercenários ao estalar dos dedos.',
+                effects:
+                  'Não podes usar um baralho coadjuvante.\n\n' +
+                  'Ao início de arranjos: este comandante é colocado em tua reserva, irreversivelmente alheado; defines, então, um ente teu como o novo comandante de teu baralho na rodada atual.'
+              };
+            case 'dofro':
+              return {
+                title: 'Dofro',
+                epigraph:
+                  'Originalmente um pastor, Dofro foi impelido às armas por um canalizador que, passando-se por um viajante, raptara-o ao visitar sua vila. ' +
+                  'Segundo ele, os anais cósmicos predestinam Dofro a destruir uma relíquia que obterá via um combate, ou, do contrário, uma força maligna a usará para conquistar o mundo.\n\n' +
+                  'Desde então, Dofro conseguiu recrutar alguns combatentes para sua causa, e, alerta, treina para o dia do encontro com a relíquia.',
+                effects:
+                  'Ao fim de arranjos, deves trocar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de preço igual ou menor que o da relíquia. ' +
+                  'Se o tamanho da relíquia trocada não for igual ao de nenhum ente de seu novo baralho, ele muda para o de seu comandante.\n\n' +
+                  'Em batalhas, derrotas o oponente caso a relíquia trocada não esteja ativa.'
+              };
+            case 'finnael':
+              return {
+                title: 'Finnael',
+                epigraph:
+                  'Finnael integra uma próspera civilização, cujos assentamentos ponteiam uma cordilheira com diversas jazidas de minerais preciosos. ' +
+                  'Lá, anões e gnomos convivem de modo igualitário e simbiótico, em que os primeiros se encarregam de ofícios que demandam rigor, e os últimos, dos que demandam inventividade.\n\n' +
+                  'No comando de um batalhão fronteiriço, cabe a Finnael repelir invasores que cobiçam as riquezas de assentamentos próximos.',
+                effects:
+                  'Em batalhas, és derrotado caso estejas sem [anões/gnomos] ativos.'
+              };
+            case 'wimis':
+              return {
+                title: 'Wimis',
+                epigraph:
+                  'Criado na malta de um déspota implacável, lá Wimis sempre simulou subserviência para ser poupado de torturas e execuções. ' +
+                  'Desejando, porém, uma posição de poder, ele pactuou com um demônio, que, então, prometeu-lhe o comando de um povo mais submisso caso ele, quando oportuno, exterminasse sua malta.\n\n' +
+                  'Feito isso, Wimis foi levado até uma tribo orque escravista, cujo espírito guia predissera a chegada de um venerável bruxo goblin.',
+                effects:
+                  'Humanoides de nível 1 teus a serem afastados pelo oponente são, ao invés disso, suspensos, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.'
+              };
+            case 'gamomba':
+              return {
+                title: 'Gamomba',
+                epigraph:
+                  'Marginalizada por desejar se tornar uma guerreira a despeito de seu sexo, ainda jovem Gamomba abandonou sua aldeia ogra em busca de maior acolhimento.\n\n' +
+                  'Seus deambulos acabaram quando encontrou moradia em uma vila halfing já habituada a abrigar goblines desertores de maltas próximas. Com o tempo, Gamomba se tornou a principal protetora e matriarca da vila, sendo lá alcunhada de Grande Mãe.',
+                effects:
+                  'Este comandante desconsidera o efeito de "Caminhada Lenta" ao [entrar/sair] de zonas de engajamento com ao menos 1 tropa tua.\n\n' +
+                  'Enquanto este comandante ocupar casas com: halfings teus, atos contra ele para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "engajar" se torna livre, e também pode mirar qualquer zona de engajamento ocupada.'
+              };
+          }
+        } )() );
+
+        // Define designação completa da carta
+        cardData.fullDesignation = cardData.title;
+      }
+
+      // Retorna dados de humanoides
+      function getHumanoidData() {
+        // Identificadores
+        var cardRace = card.content.typeset.race,
+            cardRole = card.content.typeset.role.name,
+            cardExperience = card.content.typeset.experience.grade;
+
+        // Define título da carta
+        cardData.title = `${ m.languages.keywords.getExperienceGrade( cardExperience ) } ${ m.languages.keywords.getRoleName( cardRole ) }`;
+
+        // Define subtítulo da carta
+        cardData.subtitle = m.languages.keywords.getRace( cardRace );
+
+        // Define designação completa da carta
+        cardData.fullDesignation = `${ cardData.subtitle } ${ cardData.title }`;
+
+        // Define epígrafe da carta
+        Object.assign( cardData, ( function () {
+          // Identificação da carta
+          switch( `${ cardRace }-${ cardRole }` ) {
+            case 'human-maceman':
+              return {
+                epigraph:
+                  'Claveiros humanos enfrentam preferencialmente oponentes que estejam trajando armaduras pesadas, ante as que maças são usadas de forma mais eficaz.'
+              };
+            case 'human-swordman':
+              return {
+                epigraph:
+                  'Espadeiros humanos costumam se dedicar, sobretudo, a duelos. Manuais de duelo, ancorados por uma tradição milenar, ensinam-nos a manejar espadas com apuro.'
+              };
+            case 'human-axeman':
+              return {
+                epigraph:
+                  'Machadeiros humanos geralmente são nobres versados no manejo da acha. Usam-na comumente em duelos, mas por vezes também a levam para guerras.'
+              };
+            case 'human-spearman':
+              return {
+                epigraph:
+                  'Em tempos de guerra, humanos tendem a angariar levas de lanceiros, muitos dos quais sem experiência de luta. Recrutas a se profissionalizarem costumam o fazer manejando alabardas.'
+              };
+            case 'human-slinger':
+              return {
+                epigraph:
+                  'Ante a difusão de armas de disparo mais fáceis de usar, as sociedades humanas que treinam fundeiros vêm diminuindo. Alguns, porém, ainda encontram lugar nos campos de batalha.'
+              };
+            case 'human-bowman':
+              return {
+                epigraph:
+                  'Desde tempos remotos, arqueiros encabeçam muitos dos exércitos humanos. Os capazes de usar arcos longos costumam desfrutar de uma posição social particularmente prestigiosa.'
+              };
+            case 'human-crossbowman':
+              return {
+                epigraph:
+                  'Pela facilidade de treinamento, besteiros costumam representar a maior parte dos disparadores de exércitos humanos contemporâneos.'
+              };
+            case 'human-theurgist':
+              return {
+                epigraph:
+                  'Humanos costumam se agrupar em templos para escutarem sermões de seus teurgos, que os educam acerca de sua responsabilidade social e espiritual.'
+              };
+            case 'human-warlock':
+              return {
+                epigraph:
+                  'Expectativas de poder e prosperidade seduzem muitos humanos a pactos com entidades abissais, ainda que sua sociedade costume executar quem encontra praticando bruxaria.'
+              };
+            case 'human-wizard':
+              return {
+                epigraph:
+                  'Poucos são suficientemente inteligentes e benquistos para ingressarem em academias arcanas humanas, por padrão regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem seu mana.'
+              };
+            case 'human-sorcerer':
+              return {
+                epigraph:
+                  'Quando sem lugar no clero ou em academias arcanas, humanos a desenvolverem sua canalização geralmente precisam o fazer de modo oculto, mas muitos são tolerados enquanto adivinhos ou mercenários.'
+              };
+            case 'orc-maceman':
+              return {
+                epigraph:
+                  'Orques claveiros são reconhecidos pela facilidade com que manuseiam gadas de, geralmente, peso superior a 15 quilos. Os ainda sem musculatura suficiente, porém, costumam ser batedores e sinaleiros.'
+              };
+            case 'orc-axeman':
+              return {
+                epigraph:
+                  'Orques machadeiros balançam seus machados de guerra com energia descomedida. Muitos também usam escudos, ainda que não sejam avessos a colecionarem cicatrizes de luta.'
+              };
+            case 'orc-spearman':
+              return {
+                epigraph:
+                  'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte a habitarem as redondezas de seu lar, mas também rastreiam e apresam humanoides inconvenientemente por perto.'
+              };
+            case 'orc-bowman':
+              return {
+                epigraph:
+                  'Embora careçam de destreza para terem arqueiros tão exímios quanto os de outras raças, a força dos orques lhes permite usar arcos mais potentes do que os de humanoides de tamanho similar.'
+              };
+            case 'orc-warlock':
+              return {
+                epigraph:
+                  'São raros orques com conhecimento e ousadia para pactuarem com as trevas, mas os que o fazem costumam ser privilegiados por seus congêneres, infundindo fascínio e temor.'
+              };
+            case 'orc-sorcerer':
+              return {
+                epigraph:
+                  'Orcas são tradicionalmente servis aos orques. As com mana, porém, são promovidas para xamãs de sua tribo, atuando, por extensão, como seu alicerce moral e espiritual.'
+              };
+            case 'elf-swordman':
+              return {
+                epigraph:
+                  'Elfos espadeiros costumam ser os patrulheiros e vigias da floresta de sua comunidade. Quando preciso, também são enviados em tarefas locais de escolta, emboscada e afins.'
+              };
+            case 'elf-spearman':
+              return {
+                epigraph:
+                  'Elfos usam lanceiros apenas para guerras. Ainda que, com isso, lanceiros dedicados sejam raros, a destreza dos elfos lhes permite dominar o manejo de lanças em pouco tempo.'
+              };
+            case 'elf-slinger':
+              return {
+                epigraph:
+                  'É comum que, desde pequenos, elfos usem a funda como passatempo. Embora arqueiros sejam preferidos para embates, os com pontaria particularmente boa com a funda às vezes também são recrutados.'
+              };
+            case 'elf-bowman':
+              return {
+                epigraph:
+                  'Elfos têm facilidade para disparar flechas em rápida sucessão, e sem que isso afete sua pontaria. Contudo, por em geral terem pouca força física, o uso de arcos longos é raro entre eles.'
+              };
+            case 'elf-theurgist':
+              return {
+                epigraph:
+                  'Elfos teurgos comungam, sobretudo, com a natureza, e zelam por seu ambiente comunitário. Para manterem sua harmonia, tendem a repelir qualquer intrusão, muitas vezes letalmente.'
+              };
+            case 'elf-warlock':
+              return {
+                epigraph:
+                  'Elfos entregues à bruxaria geralmente buscam melhor estudar e experienciar o astral. Por estigma ou alvedrio, muitos se tornam eremitas, vivendo em sintonia cada vez maior com o Abismo.'
+              };
+            case 'elf-wizard':
+              return {
+                epigraph:
+                  'Para elfos, o sucesso de um mago está no uso da magia em todas suas aplicações: da ostensividade à sutileza; do poder sobre a matéria ao poder sobre a mente.'
+              };
+            case 'dwarf-maceman':
+              return {
+                epigraph:
+                  'Claveiros de sociedades anãs costumam formar um pelotão especial de ordem civil, sendo acionados mormente para conter infratores que trajem armaduras metálicas.'
+              };
+            case 'dwarf-swordman':
+              return {
+                epigraph:
+                  'Outrora, no subterrâneo legionários eram o núcleo de exércitos anões. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas de suas Casas e da Lei.'
+              };
+            case 'dwarf-axeman':
+              return {
+                epigraph:
+                  'Em clãs do subterrâneo, machados são as armas de gladiadores. Anões de baixa casta lutam entre si com machados de guerra, ao passo que achas são usadas em lutas entre campeões de Casas.'
+              };
+            case 'dwarf-spearman':
+              return {
+                epigraph:
+                  'Anões guerreiam entre si comumente via batalhas programadas entre fileiras de piqueiros. Quem abandona sua formação é punido com rigor, mas, após certo número de baixas, rendições são permitidas.'
+              };
+            case 'dwarf-crossbowman':
+              return {
+                epigraph:
+                  'Oriundas da superfície, bestas são malquistas por a maioria dos anões do subterrâneo, visto que abalam as formas de guerra lá vigentes.'
+              };
+            case 'halfing-swordman':
+              return {
+                epigraph:
+                  'Halfings costumam praticar o uso de espadas somente com intento esportivo. Nas vilas em que são treinados para combates reais, em geral atuam apenas como guardas.'
+              };
+            case 'halfing-spearman':
+              return {
+                epigraph:
+                  'Lanceiros halfings previnem conflitos em suas vilas, e as guardam contra ameaças externas amenas. Os mais experientes são treinados para enfrentar e desarmar raças maiores, se em condições favoráveis.'
+              };
+            case 'halfing-slinger':
+              return {
+                epigraph:
+                  'Geralmente, conflitos ofensivos empregados por halfings enfocam táticas de guerrilha, que evitam engajamentos próximos. Nessas ocasiões, fundeiros costumam ser seus principais lutadores.'
+              };
+            case 'halfing-bowman':
+              return {
+                epigraph:
+                  'Embora seja incomun vilas halfings treinarem arqueiros dedicados, muitas incentivam a prática da arquearia organizando competições de tiro com arco.'
+              };
+            case 'halfing-crossbowman':
+              return {
+                epigraph:
+                  'Ante ataques a uma vila halfing, espera-se que todos seus moradores contribuam para defendê-la. Eles, pois, costumam aprender a usar bestas quando jovens, progredindo segundo sua vontade e aptidão.'
+              };
+            case 'halfing-theurgist':
+              return {
+                epigraph:
+                  'Em vilas halfings, teurgos atuam como sábios e oráculos. Encarregam-se de lançar votos de prosperidade, e de aconselhar seu povo ante a presença de maus augúrios.'
+              };
+            case 'halfing-sorcerer':
+              return {
+                epigraph:
+                  'A fragilidade de halfings leva muitas de suas vilas a integrarem seus canalizadores a um pelotão de powthes, prontos para protegê-la em embates arriscados demais para lanças e fundas.'
+              };
+            case 'gnome-spearman':
+              return {
+                epigraph:
+                  'Lanceiros costumam ser os únicos lutadores próximos da linha de defesa de sociedades gnomas. Como lá, porém, guerras são raras, normalmente apenas uma ínfima parcela desses combatentes é experiente.'
+              };
+            case 'gnome-slinger':
+              return {
+                epigraph:
+                  'É comum que em suas sociedades muitos gnomos manejem fundas, embora isso seja derivado de motivações antes culturais do que bélicas.'
+              };
+            case 'gnome-crossbowman':
+              return {
+                epigraph:
+                  'Em geral, gnomos preferem lidar com combates subjugando mentalmente seus confrontantes, mas, para casos em que a neutralização destes demande rapidez, besteiros costumam ser a melhor resposta.'
+              };
+            case 'gnome-theurgist':
+              return {
+                epigraph:
+                  'Reza a lenda que a energia mágica de gnomos é uma dádiva de Celéstia. Assim, a seus teurgos cabe intermediar relações com entes celestiais, na expectativa de que ela nunca deixe de verter.'
+              };
+            case 'gnome-warlock':
+              return {
+                epigraph:
+                  'Nenhum gnomo precisa de pactos para canalizar. Seus bruxos, pois, são os com aval para submissão de entes abissais, a fim de usá-los para o bem comum de sua sociedade.'
+              };
+            case 'gnome-wizard':
+              return {
+                epigraph:
+                  'Gnomos magos costumam ser polímatas. Muitos atuam como educadores, ensinando novas gerações a controlar e a usar responsavelmente sua capacidade mágica.'
+              };
+            case 'goblin-maceman':
+              return {
+                epigraph:
+                  'Goblines buscam lutas em que possam desabilitar rapidamente seus alvos, geralmente muito maiores. Maltas com acesso a venenos paralisantes costumam os untar a armas como manguais.'
+              };
+            case 'goblin-axeman':
+              return {
+                epigraph:
+                  'Quando um alvo é capturado vivo, ele costuma entreter uma malta até seu sucumbimento. Muitas das brincadeiras envolvem decepamentos, via os que os filhotes ganham prática com o uso de armas de corte.'
+              };
+            case 'goblin-crossbowman':
+              return {
+                epigraph:
+                  'Goblines têm uma visão ruim, pelo que evitam usar armas de disparo. Contudo, para contingências, maltas comumente estocam um punhado das bestas que encontram em seus saques.'
+              };
+            case 'goblin-sorcerer':
+              return {
+                epigraph:
+                  'Goblines canalizadores costumam liderar sua malta. A mortalidade entre eles, porém, é elevada, visto que apenas um punhado abosca uma posição de comando.'
+              };
+            case 'ogre-maceman':
+              return {
+                epigraph:
+                  'Em aldeias ogras, claveiros são por padrão guerreiros de segunda classe: homens de porte físico mediano, que constituem a maior parte [dos lutadores/da população masculina] de sua aldeia.'
+              };
+            case 'ogre-axeman':
+              return {
+                epigraph:
+                  'Os ogros mais robustos de uma aldeia costumam ser escolhidos para – geralmente, enquanto machadeiros – serem seus guerreiros de primeira classe, a lidarem com guerras e com a administração da aldeia.'
+              };
+            case 'ogre-slinger':
+              return {
+                epigraph:
+                  'Ogros varões franzinos costumam ocupar posições desprestigiadas em sua aldeia. Os que, porém, desejam participar de embates geralmente são aceitos enquanto fundeiros.'
+              };
+            case 'ogre-wizard':
+              return {
+                epigraph:
+                  'Por superstição, ogros costumam proibir a prática de magia em suas aldeias. Todavia, eles permitem que alguns desenvolvam sua energia mágica a fim de que atuem como um antídoto para esse veneno.'
+              };
+          }
+        } )() );
+      }
+
+      // Retorna dados de fichas
+      function getTokenData() {
+        // Identificadores
+        var cardRace = card.content.typeset.race,
+            cardName = card.name;
+
+        // Se ficha for de um morto-vivo, ajusta seu nome para que desconsidere seu sufixo
+        if( card instanceof m.Undead ) cardName = cardName.slice( 0, cardName.search( '-' ) );
+
+        // Atribui à carta dados diversos em função de seu nome
+        Object.assign( cardData, ( function () {
+          // Identificação da carta
+          switch( cardName ) {
+            case 'bear':
+              return {
+                title: m.languages.keywords.getRace( cardRace ),
+                subtitle: m.languages.keywords.getAttachability( 'Beast' ),
+                epigraph:
+                  'Ursos-pardos têm um porte formidável, e, quando em confrontos, lutam com suas garras e presas.'
+              };
+            case 'wolf':
+              return {
+                title: m.languages.keywords.getRace( cardRace ),
+                subtitle: m.languages.keywords.getAttachability( 'Beast' ),
+                epigraph:
+                  'Um único lobo não costuma ser uma ameaça grande para combatentes armados, mas, em números, matam com facilidade os que estiverem desprotegidos.'
+              };
+            case 'swarm':
+              return {
+                title: m.languages.keywords.getRace( cardRace ),
+                subtitle: m.languages.keywords.getAttachability( 'Beast' ),
+                epigraph:
+                  'Um enxame de abelhas não pode ser disperso através de armas tradicionais, e ataca incessantemente seu alvo.',
+                effects:
+                  'Não pode ser o alvo direto de ataques e magias.\n\n' +
+                  'Seu ataque: dura 5 segmentos, em que são desferidos 2 pontos por segmento; enquanto em andamento, torna seu alvo indefeso; esgota seu alvo se lhe infligir ao menos 5 pontos de dano; ao ser concluído, remove esta criatura.\n\n' +
+                  'Esta criatura sempre levita.'
+              };
+            case 'golem':
+              return {
+                title: m.languages.keywords.getRace( cardRace ),
+                subtitle: m.languages.keywords.getAttachability( 'Construct' ),
+                epigraph:
+                  'Moldados com ferro, golens são animados através da transferência de uma alma humanoide para seu corpo. Essa alma, sem mais memórias e volição, é incapaz de outro intento senão o de servir a seu dono.'
+              };
+            case 'golden-salamander':
+              return {
+                title: m.languages.keywords.getRace( 'goldenSalamander' ),
+                subtitle: m.languages.keywords.getAttachability( 'Construct' ),
+                epigraph:
+                  'O fogo mágico, quando imbuído com intento, comumente se afigura como uma salamandra agigantada. Suas chamas são domadas de modo a sempre se direcionarem rumo aos inimigos de seu mestre.',
+                effects:
+                  'Em pós-combates, perde 8 pontos de vida.'
+              };
+            case 'indigo-salamander':
+              return {
+                title: m.languages.keywords.getRace( 'indigoSalamander' ),
+                subtitle: m.languages.keywords.getAttachability( 'Construct' ),
+                epigraph:
+                  'Um fogo imbuído com perversidade emite mais calor, mas se torna mais bravio. Alcunhado de fogo maldito, fortalece-se ante a agonia de quem consome, e é embevecido pela vontade de extinguir.',
+                effects:
+                  'Em pós-combates, perde 8 pontos de vida; em combates, restaura 1 ponto de vida para cada 2 pontos de dano que infligir.\n\n' +
+                  'Torna-se caótica e permanentemente incontrolável tão logo o convocante seja inativado, ou no pós-combate de um turno em cujo combate não acionou "atacar".\n\n' +
+                  'Finda alvos que remover.'
+              };
+            case 'undead':
+              return {
+                title: `${ m.languages.keywords.getRace( card.sourceBeing.content.typeset.race ) } ${ m.languages.keywords.getRace( cardRace ) }`,
+                subtitle: m.languages.keywords.getAttachability( 'Construct' ),
+                epigraph:
+                  'Corpos de mortos são animados via o mesmo princípio que rege outras animações. A facilidade para, em batalhas, massificá-los e os empregar em combate os torna uma escolha comum lá.'
+              };
+            case 'tulpa':
+              return {
+                title: m.languages.keywords.getRace( cardRace ),
+                subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
+                epigraph:
+                  'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas ideativamente, costumam servir de alimento mânico a canalizadores.',
+                effects:
+                  'Em pós-combates, restaura 2 pontos de energia.'
+              };
+            case 'spirit':
+              return {
+                title: m.languages.keywords.getRace( cardRace ),
+                subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
+                epigraph:
+                  'Espíritos são consciências de [desacordados/falecidos], que ambulam o plano etéreo. Ainda que em um corpo de energia não visível à maioria dos entes físicos, interações mentais entre ambos são comuns.',
+                effects:
+                  'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que metade da base.\n\n' +
+                  'Na delonga de ataque "arrebatar", o ponto de destino usável pelo oponente reduz o dano desse ataque para 0.'
+              };
+            case 'demon':
+              return {
+                title: m.languages.keywords.getRace( cardRace ),
+                subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
+                epigraph:
+                  'Demônios são nativos do Abismo, um plano onde escravizam espíritos para mormente desfrutarem de sua energia e os usarem em operações no plano etéreo ou em conflitos hierárquicos.',
+                effects:
+                  'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que 3/4 da base.'
+              };
+            case 'angel':
+              return {
+                title: m.languages.keywords.getRace( cardRace ),
+                subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
+                epigraph:
+                  'Anjos habitam Celéstia, um plano tão sutil que não se sabe de espíritos para lá atraídos que tenham voltado. Detêm extremo poder e positividade, mas, sempre impassíveis e distantes, são inescrutáveis.',
+                effects:
+                  'Não pode ser o alvo direto de ataques e magias.\n\n' +
+                  'É removido tão logo uses uma magia negativa.'
+              };
+          }
+        } )() );
+
+        // Define designação completa da carta
+        cardData.fullDesignation = cardData.title;
+      }
+
+      // Retorna dados de equipamentos
+      function getEquipmentData() {
+        // Identificadores
+        var { equipage: cardEquipage, size: cardSize, grade: cardGrade } = card.content.typeset,
+            cardName = card.name,
+            sizeIndex = cardName.match( new RegExp( '(?<=^|-)' + cardSize + '-' ) )?.index;
+
+        // Quando aplicável, ajusta nome da carta para que apenas leve em consideração o que vier após seu tamanho
+        if( typeof sizeIndex == 'number' ) cardName = cardName.slice( sizeIndex + cardSize.length + 1 );
+
+        // Define subtítulo da carta
+        cardData.subtitle = m.languages.keywords.getEquipage( cardEquipage );
+
+        // Atribui à carta dados diversos em função de seu nome
+        Object.assign( cardData, ( function () {
+          // Identificação da carta
+          switch( cardName ) {
+            case 'smooth-club':
+              return {
+                title: 'Porrete Liso',
+                epigraph:
+                  'Ainda que haja armas mais sofisticadas para cada situação de luta, em muitas um simples porrete basta.'
+              };
+            case 'spiked-club':
+              return {
+                title: 'Porrete Cravado',
+                epigraph:
+                  'Quando em dúvida se um simples porrete resolverá um engajamento, povos rústicos costumam adicionar cravas a ele.'
+              };
+            case 'flanged-mace':
+              return {
+                title: 'Maça Flangeada',
+                epigraph:
+                  'Maças flangeadas contrapõem, sobretudo, armaduras pesadas, pois suas flanges minimizam o risco de colisões contra elas serem defletidas.',
+                effects:
+                  'Penetração de ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".'
+              };
+            case 'war-hammer':
+              return {
+                title: 'Martelo de Guerra',
+                epigraph:
+                  'Martelos de guerra foram projetados para destruir armaduras pesadas – e quem quer que as esteja trajando.',
+                effects:
+                  'Penetração de ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".\n\n' +
+                  'Esta arma é afastada se ataque "perfurar" infligir a seu alvo ao menos 1 ponto de ataque mas não o remover.'
+              };
+            case 'gada':
+              return {
+                title: 'Gada',
+                epigraph:
+                  'Gadas, empregados por muitas civilizações desde suas origens, continuam sendo armas eficazes, mas apenas os mais fortes dos combatentes conseguem os manejar adequadamente.',
+                effects:
+                  'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.'
+              };
+            case 'flail':
+              return {
+                title: 'Mangual',
+                epigraph:
+                  'Manguais não são muito precisos, mas, por desferirem ataques em rápida sucessão, eventualmente acertam alguém.',
+                effects:
+                  'Ataque "bater" não pode ser defendido com "bloquear".'
+              };
+            case 'smasher-maul':
+              return {
+                title: 'Malho Esmagador',
+                epigraph:
+                  'Destemido, o anão investiu rumo ao inimigo com seu malho encantado, e com facilidade acertou seu busto. Após o impacto, de seu corpo, de pedra, não restou nada senão ruína e pó.',
+                effects:
+                  'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.\n\n' +
+                  'Ataque "bater" afasta alvos vinculados a "Pele Rochosa" ao lhes infligir um dano crítico.'
+              };
+            case 'gladius':
+              return {
+                title: 'Gládio',
+                epigraph:
+                  'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram a arma padrão de espadeiros. Na atualidade, eles mormente são uma arma de defesa pessoal.'
+              };
+            case 'falchion':
+              return {
+                title: 'Alfange',
+                epigraph:
+                  'Em batalhas, alfanges costumam ser usadas como armas de contingência, geralmente por os que preferem não estar em engajamentos próximos se puderem evitar.'
+              };
+            case 'bastard-sword':
+              return {
+                title: 'Espada Bastarda',
+                epigraph:
+                  'Chama-se de bastarda qualquer espada pequena o suficiente para o uso com uma mão, mas grande o suficiente para aumentar seu desempenho quando usada com duas mãos.'
+              };
+            case 'longsword':
+              return {
+                title: 'Montante',
+                epigraph:
+                  'Um montante habilmente manejado desmembra facilmente qualquer um sem proteção adequada.'
+              };
+            case 'radiance':
+              return {
+                title: 'Resplendor',
+                epigraph:
+                  'Quando desembainhada, da Espada que Resplandece irradia uma luminância como a de um brilhante sol. De toque suave e ardor penetrante, quem fita essa luz tem o coração aquecido, e a alma iluminada.',
+                effects:
+                  'Em pré-combates ou tão logo seja usada, dono e outros entes bióticos teus em sua casa ganham 3 marcadores de encorajado.\n\n' +
+                  'Remove de dono e dos em sua casa a condição "apossado", e impede que eles a ganhem.\n\n' +
+                  'Fichas na casa de dono: sendo pertences, são removidas; do contrário, tornam-se caótica e permanentemente incontroláveis.'
+              };
+            case 'battle-axe':
+              return {
+                title: 'Machado de Guerra',
+                epigraph:
+                  'Apesar de seu curto alcance, não é preciso muita destreza para que machados de guerra causem ferimentos fatais em quem atingem.'
+              };
+            case 'bardiche':
+              return {
+                title: 'Bardiche',
+                epigraph:
+                  'Poucos são os que desprovidos de proteção enfrentariam bardicheiros. Ainda menos vivem para arriscar uma segunda vez.'
+              };
+            case 'pollaxe':
+              return {
+                title: 'Acha',
+                epigraph:
+                  'Achas costumam ser as armas de haste mais estimadas pela nobreza. Abundam manuais que ensinam seu uso em duelos, e é comum que os campeões destes tenham desde pequenos praticado o manejo de uma.'
+              };
+            case 'desolator':
+              return {
+                title: 'Desoladora',
+                epigraph:
+                  'Aos montes fogem os inimigos que avistam a Foice que Desola; todos já ouviram histórias sobre como ela ultraja A Morte. Tão cruel, não se contenta só com a carne: também reclama a alma de quem degola.',
+                effects:
+                  'Em pré-combates ou tão logo seja usada, dono ganha 5 marcadores de temível.\n\n' +
+                  'Finda alvos que remover.'
+              };
+            case 'spear':
+              return {
+                title: 'Lança',
+                epigraph:
+                  'Fáceis de massificar e de – até por civis – usar, poucos são os povos que nos campos de batalha não fazem de lanceiros seu combatente próximo nuclear.',
+                effects:
+                  'Ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
+              };
+            case 'ranseur':
+              return {
+                title: 'Rawcon',
+                epigraph:
+                  'Rawcones são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de possivelmente desarmar o adversário.',
+                effects:
+                  'Em paradas de combate de defesa "repelir" contra um ataque de uma arma, esta é afastada se seus pontos de ataque forem menores que os pontos finais de defesa por uma diferença de ao menos 3 pontos.'
+              };
+            case 'halberd':
+              return {
+                title: 'Alabarda',
+                epigraph:
+                  'Alabardas costumam ser portadas por lanceiros experientes, e são temidas tanto por sua capacidade de corte quanto por sua capacidade de perfuração.'
+              };
+            case 'pike':
+              return {
+                title: 'Pique',
+                epigraph:
+                  'A vantagem dos piques está na formação enfileirada de seus combatentes, em que um piqueiro resguarda de ataques seu ladeado.',
+                effects:
+                  'Dono ganha 1 ataque reativo para cada ataque próximo do oponente em sua zona de engajamento que mire outro ente teu. ' +
+                  'Esse ataque reativo usa a manobra "perfurar" desta arma, mira quem o provocou, e é desferido antes do ataque de seu alvo.'
+              };
+            case 'drill-spear':
+              return {
+                title: 'Lança-Furadeira',
+                epigraph:
+                  'Com o devido impulso, esta lança pode abrir caminho até teus inimigos mesmo quando protegidos por armaduras pesadas.',
+                effects:
+                  'Ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
+              };
+            case 'buckler':
+              return {
+                title: 'Broquel',
+                epigraph:
+                  'Broquéis são pequenos escudos redondos e, geralmente, metálicos, usados por os que desejam proteção básica no combate próximo sem uma perda de mobilidade.'
+              };
+            case 'rondache':
+              return {
+                title: 'Rodela',
+                epigraph:
+                  'Rodelas são escudos metálicos redondos e de médio porte, que balanceam proteção e mobilidade.'
+              };
+            case 'scutum': {
+              // Define variável para texto sobre efeito
+              let damageLimit = cardSize == 'large' ? 150 : cardSize == 'medium' ? 100 : 50;
+
+              return {
+                title: 'Escutum',
+                epigraph:
+                  'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Oferecem ótima proteção, mas são frágeis, e tendem a quebrar ante constantes colisões.',
+                effects:
+                  `Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais cometimentos, um total de ${ damageLimit } pontos de dano.`
+              };
+            }
+            case 'aspis':
+              return {
+                title: 'Áspide',
+                epigraph:
+                  'Áspides são escudos redondos de madeira revestida em bronze. Oferecem boa proteção, mas à custa de uma mobilidade muito reduzida.'
+              };
+            case 'watchful-shield':
+              return {
+                title: 'Escudo Vigilante',
+                epigraph:
+                  'Com sua lança, ele desferiu contra mim várias estocadas em rápida sucessão, mas meu escudo, magicamente animado, propeliu-se em minha defesa mais rápido que o que meu instinto pôde acompanhar.'
+              };
+            case 'sling':
+              return {
+                title: 'Funda',
+                epigraph:
+                  'Comumente, atiradores precisam praticar o uso da funda durante anos até estarem aptos a usá-la com eficácia no combate. Seus seixos, porém, em muitos casos são mais letais do que flechas.'
+              };
+            case 'shortbow':
+              return {
+                title: 'Arco Curto',
+                epigraph:
+                  'Arcos curtos são armas de confecção relativamente simples, mas demandam força e muita prática para serem usados com eficácia.'
+              };
+            case 'longbow':
+              return {
+                title: 'Arco Longo',
+                epigraph:
+                  'Ainda que sejam os arcos mundanos mais letais já feitos, o uso de arcos longos demanda substancial força física.'
+              };
+            case 'crossbow':
+              return {
+                title: 'Besta',
+                epigraph:
+                  'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus tiros costumam ser mais potentes, e elas podem ser facilmente usadas por leigos.',
+                effects:
+                  'Ataque "disparar": tem custo de fluxo, de 1 segmento; não desfere ataques reativos.'
+              };
+            case 'gambeson':
+              return {
+                title: 'Jaquetão',
+                epigraph:
+                  'Jaquetões são vestimentas estofadas com muitas camadas de linho, lã e afins. Isso os torna particularmente bons em mitigar a força de impactos concussivos.'
+              };
+            case 'chain-mail':
+              return {
+                title: 'Cota de Malhas',
+                epigraph:
+                  'Cotas de malhas são formadas por argolas metálicas entrelaçadas. Eficazes mormente contra cortes, também protegem contra pequenas correntes elétricas quando com elos em um circuito até o chão.'
+              };
+            case 'scale-armor':
+              return {
+                title: 'Armadura Escamada',
+                epigraph:
+                  'Armaduras escamadas consistem em pequenas placas metálicas sobrepostas, em um suporte de tecido ou couro. Oferecem tanto uma proteção quanto uma cobertura razoáveis.'
+              };
+            case 'brigandine':
+              return {
+                title: 'Brigantina',
+                epigraph:
+                  'Brigantinas são vestimentas têxteis com placas de metal internas. Usadas, sobretudo, para proteção contra cortes e perfurações, sua maior desvantagem é a cobertura, relativamente pequena.'
+              };
+            case 'plate-armor':
+              return {
+                title: 'Armadura de Placas',
+                epigraph:
+                  'Entre armaduras mundanas, as de placas oferecem a melhor proteção geral, com ótima cobertura. Porém, seu alto custo de produção restringe seu uso apenas aos combatentes mais valiosos.'
+              };
+            case 'sublime-robe':
+              return {
+                title: 'Manto Sublime',
+                epigraph:
+                  'Este manto muda de cor segundo o humor de quem o veste. Todas, porém, irradiam uma aura intensa de magnificência.',
+                effects:
+                  'Em pré-combates, dono ganha 5 marcadores de admirável.\n\n' +
+                  'Este traje apenas surte efeito enquanto for o único usado por dono.'
+              };
+            case 'robe-of-retainment':
+              return {
+                title: 'Manto da Retenção',
+                epigraph:
+                  'Embutido com propriedades de conservação mânica, este manto é particularmente apropriado para a canalização de magias demandantes.',
+                effects:
+                  'Em suas [canalizações/sustentações], dono imediatamente restaura 1/3 – arredondado para baixo – do mana que gastar.\n\n' +
+                  'Este traje apenas surte efeito enquanto for o único usado por dono.'
+              };
+            case 'martyr-shroud':
+              return {
+                title: 'Mortalha do Martírio',
+                epigraph:
+                  'Louvados serão os que com a alma de mártir dedicarem a vida nesta guerra; o sangue a tingir sua mortalha será, pois, um testemunho aos anais de sua fé inquebrantável na nobreza de nossa causa.',
+                effects:
+                  'Tão logo dono seja afastado pelo oponente, ganhas 1 ponto de destino transitivo.\n\n' +
+                  'Este traje apenas surte efeito enquanto for o único usado por dono.'
+              };
+            case 'absorption-cuirass':
+              return {
+                title: 'Couraça de Absorção',
+                epigraph:
+                  'Se realmente enfrentarei um powthe, sinto-me mais protegido com esta couraça mágica do que com qualquer armadura de placas que tenhas para oferecer.',
+                effects:
+                  'A dono e aos em sua casa são desabilitados atos que acarretem em disparos com dano de mana.\n\n' +
+                  'Em adição, todo disparo com dano de mana que mire diretamente um ente na casa de dono outro que ele altera seu alvo para dono.'
+              };
+            case 'bone-mail':
+              return {
+                title: 'Malha de Ossos',
+                epigraph:
+                  'Devido à facilidade que têm em conservar vitalidade, os ossos de malhas costumam ser encantados de modo a capturarem parte da energia vital dispersa com a morte, para então a liberarem enquanto éter.',
+                effects:
+                  'Em pós-combates, dono e os em sua casa sofrem 1 ataque de 5 pontos e 1 ponto de dano de éter. A esse dano é, até que tenha 5 pontos, adicionado 1 ponto por tropa que for afastada enquanto este traje estiver em uso.\n\n' +
+                  'O dano do ataque deste traje: volta a ser de 1 ponto, caso o traje seja inativado; quando maior que 1, em pré-combates é reduzido em 1 ponto.'
+              };
+            case 'robe-of-the-magi':
+              return {
+                title: 'Manto dos Arcanistas',
+                epigraph:
+                  'É dito que, em tempos imemoriais, um ancião transferiu parte de sua alma para este manto, almejando eternizar seus atos. Fato é que, com ele, mesmo a magia de noviços se confunde com a de arquimagos.',
+                effects:
+                  'Canalizações de dono ganham automática e gratuitamente os efeitos de "Acelerar", "Estender" e "Potencializar", magias cuja canalização, pois, torna-se desabilitada a ele.\n\n' +
+                  'Este traje apenas surte efeito enquanto for o único usado por dono.'
+              };
+            case 'armor-of-the-heroes':
+              return {
+                title: 'Armadura dos Heróis',
+                epigraph:
+                  'Abundam lendas sobre heróis que, em defesa de seu povo, venceram lutas contra monstros primordiais. Atualmente, esta armadura parece ser a única possível reminiscência das trajadas por esses heróis.'
+              };
+            case 'horn': {
+              // Define variável para texto sobre efeito
+              let segmentsAmount = cardSize == 'large' ? '3 segmentos' : cardSize == 'medium' ? '2 segmentos' : '1 segmento';
+
+              return {
+                title: 'Berrante',
+                epigraph:
+                  'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.',
+                effects:
+                  `Em combates, habilita para dono ação parcial "preparar", em que tropas tuas a se tornarem preparadas em até ${ segmentsAmount } após ao dessa ação o são concluída essa ação.`
+              };
+            }
+            case 'pavise':
+              return {
+                title: 'Pavês',
+                epigraph:
+                  'O pavês é um escudo retangular que, comumente de tamanho similar ao de seu carregador, é firmado ao terreno em frente a este para lhe fornecer cobertura contra projéteis.',
+                effects:
+                  'Impede que dono seja alvo de manobras ofensivas distantes.\n\n' +
+                  'Este apetrecho não surte efeito enquanto dono estiver levitado, ou em uma zona de engajamento, ou ocupado com a ação "atacar" ou com um ato que quando concluído resulte em um disparo mágico.'
+              };
+            case 'poison':
+              return {
+                title: 'Veneno',
+                epigraph:
+                  'Uma boa dose de qualquer dos venenos mais potentes é suficiente para tombar até as maiores criaturas.',
+                effects:
+                  'Vinculante deve ter um ataque com dano de corte ou de perfuração.\n\n' +
+                  'Ataques de vinculante com dano de corte ou de perfuração adicionam a entes bióticos que sejam seu alvo 1 marcador de enfermo por ponto de ataque que infligiu ao menos 1 ponto de um desses tipos de dano.'
+              };
+            case 'pitch':
+              return {
+                title: 'Piche',
+                epigraph:
+                  'Projéteis banhados em piche tornam-se incendiários, trocando precisão por poder de fogo.',
+                effects:
+                  'Vinculante deve ser capaz de atacar com "disparar", cujo dano principal deve ser de perfuração.\n\n' +
+                  'Ataques "disparar" de vinculante ganham 2 pontos de dano de fogo, mas dobram a penalidade de ataque por alcance efetivo e diminuem este em 1.'
+              };
+            case 'scepter-of-command':
+              return {
+                title: 'Cetro da Autarquia',
+                epigraph:
+                  'Supremo soberano, de o que estiver na terra a no céu, de o que estiver no físico a no astral, que este cetro assegure que nada fuja de teu poder.',
+                effects:
+                  'Impede que tuas fichas pertencidas sejam removidas após inativação do convocante.\n\n' +
+                  'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado são imediatamente removidas, à exceção de as cujo convocante esteja novamente ativo.'
+              };
+            case 'rod-of-absorption': {
+              // Define variável para texto sobre efeito
+              let manaLimit = cardSize == 'large' ? 15 : cardSize == 'medium' ? 10 : 5;
+
+              return {
+                title: 'Bastão de Absorção',
+                epigraph:
+                  'Caminhei com o bastão pela campina, até o sentir vibrar levemente em minha mão. Ergui-o e sua gema, que começou a brilhar, indicou-me o início da absorção do mana que detectara.',
+                effects:
+                  `Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de ${ manaLimit } pontos.\n\n` +
+                  'Em combates, habilita para dono ações plenas "raio de mana" – cujo efeito é como o da manobra homônima – e "rasgar" – cujo efeito é como o da magia homônima –, em que o mana usável por elas é o neste apetrecho.'
+              };
+            }
+            case 'blazing-staff': {
+              // Define variável para texto sobre efeito
+              let damageAmount = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
+
+              return {
+                title: 'Cajado Chamejante',
+                epigraph:
+                  'Este cajado armazena uma quantidade oscilante de energia, convertida em um disparo de fogo ao ser ejetada por sua boca. Ele atinge seu pico de energia quando fica quase quente demais ao toque.',
+                effects:
+                  'Em combates, habilita para dono ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
+                  '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já concluídos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
+                  `2. O dano é de ${ damageAmount } pontos de fogo.`
+              };
+            }
+            case 'shadow-wand': {
+              // Define variável para texto sobre efeito
+              let maxEnergy = cardSize == 'large' ? 8 : cardSize == 'medium' ? 6 : 4;
+
+              return {
+                title: 'Báculo do Umbral',
+                epigraph:
+                  'Este báculo, nomeado em alusão ao povo das sombras, é capaz de devorar espíritos. Ele também pode liberar o éter drenado, via o disparo de uma esfera explosiva.',
+                effects:
+                  `Em combates, habilita para dono ações plenas: "consumir", cujo efeito é como o da magia homônima, com a diferença de que mira alvos cuja energia máxima – vinculada a este apetrecho enquanto pontos de mana – seja ${ maxEnergy } e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e desfere contra seus ocupantes 1 ataque de até 10 pontos e 3 pontos de dano de éter, em que por ponto de ataque removes 1 ponto do mana vinculado a este apetrecho.`
+              };
+            }
+            case 'shock-gauntlets': {
+              // Define variável para texto sobre efeito
+              let damageAmount = cardSize == 'large' ? '3 pontos' : cardSize == 'medium' ? '2 pontos' : '1 ponto';
+
+              return {
+                title: 'Manoplas de Choque',
+                epigraph:
+                  'Algumas manoplas são magicamente carregadas, de modo a lançarem uma descarga elétrica ante fortes colisões. O choque que geram, raramente letal, é, sobretudo, um meio para atordoar seu receptor.',
+                effects:
+                  `Ataques "desarmado" de dono ganham um dano colateral de ${ damageAmount } de choque.\n\n` +
+                  'O dano colateral deste apetrecho também é aplicado contra dono.'
+              };
+            }
+            case 'strength-bracelets':
+              return {
+                title: 'Braceletes da Força',
+                epigraph:
+                  'Estes braceletes não apenas aumentam a força de seu portador, mas também o deixam mais resistente a doenças e outras enfermidades físicas.',
+                effects:
+                  'Em pré-combates, dono ganha 2 marcadores de fortalecido.'
+              };
+            case 'resolve-diadem':
+              return {
+                title: 'Diadema do Aferro',
+                epigraph:
+                  'Este diadema apura a mente de quem o usa. Mesmo que antes de cingido em seu portador imperem relutância ou languidez, estas perdem lugar para uma intensa presteza.',
+                effects:
+                  'Em pré-combates, dono ganha 2 marcadores de alentado.'
+              };
+            case 'vigil-amulet':
+              return {
+                title: 'Amuleto da Presença',
+                epigraph:
+                  'A morte dos com este amuleto não os deixará muito distantes dos vivos. Se comprometidos com seus deveres, ainda conseguirão os exercer.',
+                effects:
+                  'Reativa dono no pré-combate do turno seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa vacante de tua grade, à tua escolha.\n\n' +
+                  'Este apetrecho não surte efeito caso no pré-combate em que ocorreria não haja nenhuma casa vacante em tua grade.'
+              };
+            case 'orichalcum-pendant':
+              return {
+                title: 'Pingente de Oricalco',
+                epigraph:
+                  'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas conferiam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.',
+                effects:
+                  'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] do oponente cujo alvo direto seja dono.'
+              };
+            case 'ring-of-protection':
+              return {
+                title: 'Anel da Proteção',
+                epigraph:
+                  'O capitão nunca era visto sem aquele anel. E, afinal, por que deveria? Após sobreviver a terceira tentativa de assassinato, começamos a acreditar que ele era de fato uma espécie de talismã protetor.',
+                effects:
+                  'Em combates, na primeira vez em que dono for alvo de um ato do oponente que permita que gastes 1 ponto de destino, este é usado automática e gratuitamente.'
+              };
+            case 'wolfmancy-flute':
+              return {
+                title: 'Flauta da Lupimancia',
+                epigraph:
+                  'Quando tocada sob certa melodia, esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Ao se aproximarem de seu emissor, a melodia lhes induz obediência.',
+                effects:
+                  'Em pré-combates, este apetrecho convoca 1 lobo, que posicionas em uma zona de engajamento.'
+              };
+            case 'ectoplasm-urn': {
+              // Define variável para texto sobre efeito
+              let manaLimit = cardSize == 'large' ? 15 : cardSize == 'medium' ? 10 : 5;
+
+              return {
+                title: 'Urna de Ectoplasma',
+                epigraph:
+                  'O acólito passara o dia com a urna, coletando resquícios de mana cidade adentro. À noite, retornou-a para o templo, e ao ser aberta seu ectoplasma saciou os espíritos que lá buscavam cuidados.',
+                effects:
+                  `Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de ${ manaLimit } pontos.\n\n` +
+                  'Em combates, habilita para dono ação parcial "energizar", em que removes deste apetrecho até todo o mana lhe vinculado e escolhes um [espírito/demônio] teu para ganhar a quantidade removida, enquanto convertida em pontos de energia.'
+              };
+            }
+            case 'flying-carpet':
+              return {
+                title: 'Tapete Voador',
+                epigraph:
+                  'Mais velozes do que qualquer animal terrestre, tapetes voadores são eficientes meios de locomoção. Contudo, não suportam muito peso, e para se estabilizarem precisam ser controlados com duas mãos.',
+                effects:
+                  'Dono se torna levitado.\n\n' +
+                  'Em combates, habilita a dono ação parcial "posicionar", cujo efeito é como o em remobilizações, com a diferença de que podes colocar o acionante em zonas de engajamento ocupadas.\n\n' +
+                  'Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de 3.'
+              };
+            case 'boots-of-levitation': {
+              // Define variável para texto sobre efeito
+              let weightScore = cardSize == 'large' ? 0 : cardSize == 'medium' ? 1 : 2;
+
+              return {
+                title: 'Botas da Levitação',
+                epigraph:
+                  'Ao calçar as botas, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima minhas flechas abateram os inimigos sem que eles nada pudessem fazer a respeito.',
+                effects:
+                  'Dono se torna levitado.\n\n' +
+                  `Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de ${ weightScore }.`
+              };
+            }
+            case 'awareness-potion':
+              return {
+                title: 'Poção da Clareza',
+                epigraph:
+                  'Quando bebo esta poção, fico mais atento, e imediatamente sinto saber o melhor curso de ação a seguir ante a situação em que estiver.',
+                effects:
+                  'Este apetrecho é um consumível.\n\n' +
+                  'No combate seguinte a seu uso: caso alvo seja uma criatura que não esteja adiantada, ele se torna adiantado; do contrário, sua iniciativa se torna 10.'
+              };
+            case 'nimbleness-potion':
+              return {
+                title: 'Poção da Ligeireza',
+                epigraph:
+                  'Os que tomam esta poção tornam-se irrequietos, e não se cansam ante um ritmo motor frenético. Porém, apenas os com ótimo vigor conseguem resistir à exaustão corporal que marca o fim de seu efeito.',
+                effects:
+                  'Este apetrecho é um consumível.\n\n' +
+                  'No combate seguinte a seu uso, a agilidade de alvo tem 5 pontos de recuperação, aplicáveis tanto para manobras quanto para os demais casos de uso.\n\n' +
+                  'No pós-combate seguinte a seu uso, se o vigor de alvo for inferior a 8 ele é afastado caso não gastes 1 ponto de destino contestável.'
+              };
+            case 'alertness-potion':
+              return {
+                title: 'Poção do Alerta',
+                epigraph:
+                  'Usada em situações de risco, quem toma esta poção torna-se capaz de vislumbrar, pouco antes que aconteça, um futuro onde sua vida chega ao fim, mas contra o qual geralmente há tempo para se precaver.',
+                effects:
+                  'Este apetrecho é um consumível.\n\n' +
+                  'No combate seguinte a seu uso, tão logo o oponente remova alvo pela primeira vez, retrocede 5 segmentos, ou, na falta dessa quantidade, até o início do combate.\n\n' +
+                  'Na nova resolução dos segmentos retrocedidos, são: suprimidos outros efeitos deste apetrecho; desabilitados usos de "A Visão".'
+              };
+            case 'non-combustible-oil':
+              return {
+                title: 'Óleo Anticombustivo',
+                epigraph:
+                  'Passado por todo corpo, este óleo inibe a combustão, rapidamente apagando quaisquer chamas ateadas sobre si.',
+                effects:
+                  'Este apetrecho é um consumível.\n\n' +
+                  'No combate seguinte a seu uso, por ataque com dano de fogo contra alvo apenas lhe é aplicado o 1º marcador de incendiado.\n\n' +
+                  'Este apetrecho não é ativável por alvos vinculados a "Pele Cascosa", "Pele Ferrosa" ou "Pele Rochosa", e não surte efeito enquanto alvo estiver vinculado a uma dessas magias.'
+              };
+            case 'frenzy-fragrance':
+              return {
+                title: 'Perfume Frenesiante',
+                epigraph:
+                  'O soldado que se aproximou exalava um aroma como o de framboesa, mas que, de algum modo, ferveu meu sangue, e anuviou minha mente. Sob um estado bestial, logo tudo que pensava era em trucidá-lo.',
+                effects:
+                  'Este apetrecho é um consumível.\n\n' +
+                  'No combate seguinte a seu uso, enquanto ocuparem a mesma casa de alvo e estiverem com vontade abaixo de 8, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, assim que possível sempre acionando "atacar" contra alvo. Por tropa afetada sua, o oponente pode gastar 1 ponto de destino contestável para a manter sob seu controle.'
+              };
+            case 'holy-water':
+              return {
+                title: 'Água Benta',
+                epigraph:
+                  'Soldado, não temas o mal extrafísico: foste aspergido por uma água abençoada por um Alto Sacerdote. Enquanto seu efeito durar, nenhuma entidade astral terá poder sobre ti.',
+                effects:
+                  'Este apetrecho é um consumível.\n\n' +
+                  'No combate seguinte a seu uso, alvo não pode ser diretamente mirado por entes astrais.'
+              };
+            case 'mask-of-concealment':
+              return {
+                title: 'Máscara da Ocultação',
+                epigraph:
+                  'Após certo tempo imóvel, quem estiver com esta máscara deixará de ser detectável por sentidos físicos: ao olharem para seu portador, será visto apenas o que estiver além de si.',
+                effects:
+                  'Em combates e após 5 segmentos sem estar ocupado, enquanto continuar inocupado dono não pode ser o alvo direto de atos de entes físicos.\n\n' +
+                  'O efeito deste apetrecho é relevado tanto antes quanto depois de dono se ocupar.'
+              };
+            case 'mirror-of-mutuality':
+              return {
+                title: 'Espelho da Sintonia',
+                epigraph:
+                  'Ao concentrar os pensamentos em um ente vivo enquanto se fita este espelho, após certo tempo ele passa a o mostrar. À medida que se observa a nova reflexão, um elo emocional se estabelece entre ambos.',
+                effects:
+                  'Em pré-combates, escolhes 1 tropa, a ser o alvo do efeito deste apetrecho durante o turno atual.\n\n' +
+                  'Marcadores de "alentado", "desalentado", "encorajado" e "enfurecido" aplicados a dono ou a alvo são também aplicados ao outro. A inativação de um ou o desuso deste apetrecho não afeta as condições atuais do outro, e, em seu reuso, este apetrecho não surte mais efeito no turno atual.'
+              };
+            case 'bell-of-rest':
+              return {
+                title: 'Sino do Descanso',
+                epigraph:
+                  'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.',
+                effects:
+                  'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita para dono ação parcial "encerrar", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
+              };
+            case 'anvil-of-souls':
+              return {
+                title: 'Bigorna da Animação',
+                epigraph:
+                  'Usada comumente para fabricar golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.',
+                effects:
+                  'Em remobilizações: habilita para dono ação "convocar", quando aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
+                  'Para que dono convoque um golem, deves findar uma tropa em tua grade do campo que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.'
+              };
+          }
+        } )() );
+
+        // Define designação completa da carta
+        cardData.fullDesignation =
+          ( cardSize && cardGrade != 'relic' ? `${ m.languages.keywords.getSize( cardSize ) } ` : '' ) + cardData.title +
+          ( cardGrade == 'masterpiece' ? ' (M)' : '' );
+      }
+
+      // Retorna dados de magias
+      function getMagicData() {
+        // Identificadores
+        var cardName = card.name.slice( card.name.search( '-' ) + 1 );
+
+        // Define subtítulo da carta
+        cardData.subtitle = m.languages.keywords.getPath( card.content.typeset.path );
+
+        // Atribui à carta dados diversos em função de seu nome
+        Object.assign( cardData, ( function () {
+          // Identificação da carta
+          switch( cardName ) {
+            case 'shape':
+              return {
+                title: 'Esculpir',
+                epigraph:
+                  'O mana empregado por outras sendas não é mais que uma derivação do usado por metothes, que está em seu estado bruto.',
+                effects:
+                  'Alvo deve ser dono.\n\n' +
+                  'Dono escolhe uma de suas sendas que não Metoth, e restaura 1 ponto de mana da senda escolhida por ponto de mana que gastar com esta magia.'
+              };
+            case 'orchestrate':
+              return {
+                title: 'Orquestrar',
+                epigraph:
+                  'Embora sentir, expelir e absorver o mana sejam habilidades elementares de metothes, eles costumam levar anos até que consigam o usar em seu estado livre.',
+                effects:
+                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de Metoth. Em adição, a casa de dono deve conter mana.\n\n' +
+                  'Inicia uma canalização de alvo em que dono pode atribuir ao custo de canalização o mana da casa em que estiver, exclusiva ou inclusivamente e sob um valor final de até seu mana base de Metoth.'
+              };
+            case 'weave':
+              return {
+                title: 'Entrelaçar',
+                epigraph:
+                  'Laços mágicos entre dois canalizadores costumam ser criados para que eles executem magias de um modo que sozinhos não teriam o mana necessário para o fazer.',
+                effects:
+                  'Ao definir [ganhos/custos] de mana de dono ou de alvo, se ao outro for aplicável até metade do processo, o máximo dessa parcela – arredondada para baixo – lhe é transferido.\n\n' +
+                  'Para magias a que o efeito é aplicado, seu mana gasto ao todo é o usado por outras mecânicas, como potência ou custo de uso.\n\n' +
+                  'Esta magia é desusada com [dono/alvo] suspenso ou projetado.'
+              };
+            case 'burn':
+              return {
+                title: 'Queimar',
+                epigraph:
+                  'Embora alguns canalizadores consigam usar o mana bruto como complemento direto do lapidado, esse é um processo que os desgastaria fatalmente se repetido com frequência.',
+                effects:
+                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de uma senda de dono que não Metoth.\n\n' +
+                  'Inicia uma canalização de alvo em que, tendo acabado o mana de sua senda, dono pode atribuir ao custo de canalização seu mana de Metoth, sob um valor final de até seu mana base de Metoth.\n\n' +
+                  'Concluída a canalização de alvo, esta magia é findada.'
+              };
+            case 'attract':
+              return {
+                title: 'Atrair',
+                epigraph:
+                  'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem reproduzir tal fenômeno, de modo a deixar lugares com uma atração mágica irresistível.',
+                effects:
+                  'Havendo alcance, todo disparo mágico cuja potência não seja maior que o dobro da desta magia e contra um alvo que [seja/esteja em] uma casa adjacente à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
+                  'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes lhe é irreversivelmente transferido.'
+              };
+            case 'wither':
+              return {
+                title: 'Murchar',
+                epigraph:
+                  'Lugares podem ser magicamente esterelizados a ponto de canalizadores lá não conseguirem sentir seu próprio mana.',
+                effects:
+                  'Em alvo: ações “canalizar” e "sustentar” são desabilitadas e, se em andamento, impedidas; todo mana vinculado a si é removido.\n\n' +
+                  'Em adição, esta magia desabilita o efeito de magias que atendam todas estas condições: não sejam disparos; não tenham uma potência maior que o dobro da desta magia; mirem alvo ou seus vinculados, diretos ou não.'
+              };
+            case 'poke':
+              return {
+                title: 'Cutucar',
+                epigraph:
+                  'Embora normalmente isto seja apenas uma forma incômoda de chamar a atenção, uma cutucada mental costuma bastar para quebrar a concentração para canalizações.',
+                effects:
+                  'Alvo deve estar ocupado com "canalizar" ou "sustentar".\n\n' +
+                  'Impede a ação de alvo.\n\n' +
+                  'Ao ser usada, o oponente pode gastar 1 ponto de destino incontestável para negar o efeito desta magia.'
+              };
+            case 'tear':
+              return {
+                title: 'Rasgar',
+                epigraph:
+                  'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que junta os fios.',
+                effects:
+                  'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
+                  'Afasta alvo. Podes gastar 1 ponto de destino incontestável para que, ao invés disso, alvo seja findado.\n\n' +
+                  'O custo de mana desta magia é igual à potência atual de alvo.'
+              };
+            case 'freeze':
+              return {
+                title: 'Congelar',
+                epigraph:
+                  'Mesmo quando um canalizador tem poder suficiente para confrontar grandes magias, às vezes ele apenas precisa que elas se silenciem durante um tempo.',
+                effects:
+                  'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
+                  'Desabilita os efeitos de alvo, mas impede que sua potência atual seja reduzida por seu custo de persistência, se existente.\n\n' +
+                  'O custo de mana mínimo desta magia é igual a 1/3 da potência atual de alvo.'
+              };
+            case 'suppress':
+              return {
+                title: 'Suprimir',
+                epigraph:
+                  'A magia do inimigo mais inócua é aquela que nunca é usada.',
+                effects:
+                  'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ter mana lhe atribuído.\n\n' +
+                  'Impede a ação de alvo e afasta – ou finda, caso gastes 1 ponto de destino contestável – a magia mirada por essa ação.\n\n' +
+                  'O custo de mana desta magia é igual à metade da potência prevista para a magia sendo canalizada por alvo.'
+              };
+            case 'consume':
+              return {
+                title: 'Consumir',
+                epigraph:
+                  'A energia espiritual é convertível em mana, à custa da absorção de seu ente pelo canalizador. Este, porém, pode sofrer dissociação da personalidade até que o ser astral seja completamente dissolvido.',
+                effects:
+                  'Alvo deve ser um espírito ou tulpa, e sua energia deve ser [menor que/igual ao] mana base de Metoth de dono.\n\n' +
+                  'Dono restaura 1 ponto de mana de Metoth por ponto da energia de alvo, que é então findado.\n\n' +
+                  'Sendo alvo um espírito, o oponente então pode gastar 1 ponto de destino contestável para tornar dono repreparado e apossado.'
+              };
+            case 'scavenge':
+              return {
+                title: 'Reciclar',
+                epigraph:
+                  'Magias interrompidas imperfeitamente deixam resíduos mânicos, que podem ser absorvidos por os que souberem como os procurar.',
+                effects:
+                  'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
+                  'Ao ser usada e a cada sustentação, restaura 4 pontos do mana de Metoth de dono.\n\n' +
+                  'Esta magia é desusada tão logo o mana de Metoth atual de dono seja igual a seu mana base.'
+              };
+            case 'quicken':
+              return {
+                title: 'Acelerar',
+                epigraph:
+                  'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias de forma mais rápida do que o usual.',
+                effects:
+                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e com custo de fluxo para canalização.\n\n' +
+                  'Inicia uma canalização de alvo em que seu custo de fluxo para canalização é reduzido em 1.\n\n' +
+                  'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.'
+              };
+            case 'extend':
+              return {
+                title: 'Estender',
+                epigraph:
+                  'Quando se domina a manipulação mânica em sua forma mais pura, é possível projetar o efeito de magias para uma distância superior a usual.',
+                effects:
+                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana, e com alcance entre R1 e R4.\n\n' +
+                  'Inicia uma canalização de alvo em que seu alcance aumenta em 1.\n\n' +
+                  'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.'
+              };
+            case 'empower':
+              return {
+                title: 'Potencializar',
+                epigraph:
+                  'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias potentes usando menos mana do que o usual.',
+                effects:
+                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso e com custo de mana.\n\n' +
+                  'Inicia uma canalização de alvo em que sua potência, após aferida, é dobrada, assim como seu custo de persistência, se existente.\n\n' +
+                  'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.'
+              };
+            case 'reflect':
+              return {
+                title: 'Refletir',
+                epigraph:
+                  'Polos de magias são como faces de moedas: ambos podem ser vistos se alternada a perspectiva.',
+                effects:
+                  'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ser polar e de uma senda de dono.\n\n' +
+                  'Dono inicia a canalização da magia oposta à sendo canalizada por alvo, via seu mana de Metoth e sob um custo de canalização igual à potência prevista para a magia de alvo.\n\n' +
+                  'Concluída a canalização de dono, esta magia é findada.'
+              };
+            case 'strengthness':
+              return {
+                title: 'Fortalecimento',
+                epigraph:
+                  'Com sua força ampliada, o golpe de seu gada produziu um impacto forte o suficiente para nocautear aquele cavaleiro, mesmo em sua armadura.',
+                effects:
+                  'Alvo não deve ter o máximo de marcadores de fortalecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
+                  'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de enfraquecido; do contrário, ganha 1 marcador de fortalecido.'
+              };
+            case 'regeneration':
+              return {
+                title: 'Regeneração',
+                epigraph:
+                  'Provido de capacidade regenerativa por sua xamã, o orque sabia que os ferimentos lhe infligidos na batalha apenas o deixariam mais determinado a lutar.',
+                effects:
+                  'Em pós-combates, alvo restaura um percentual de sua vida base, igual a 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
+                  'O percentual de vida a ser restaurada é ajustado para 90% caso ultrapasse esse valor.'
+              };
+            case 'body-cleansing':
+              return {
+                title: 'Purificação Corporal',
+                epigraph:
+                  'Curandeiros mágicos costumam acompanhar exércitos em longas operações, garantindo a saúde de seus oficiais ante doenças e outras mazelas, de origem mágica ou não.',
+                effects:
+                  'Remove de alvo as condições "enfraquecido", "desalentado", "enfermo" e "apossado", e impede que ele as ganhe.'
+              };
+            case 'growth':
+              return {
+                title: 'Crescimento',
+                epigraph:
+                  'Antigamente, era comum que gladiadores enfrentassem na arena ursos atrozes. Esses eram ursos com tamanho magicamente aumentado; sobre quatro patas, sua altura equivalia a de 2 humanos adultos.',
+                effects:
+                  'O tamanho de alvo deve ser menor que grande.\n\n' +
+                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente maior ao atual, sofrendo no processo os ajustes relativos às diferenças entre tamanhos.\n\n' +
+                  'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
+              };
+            case 'pain-twist':
+              return {
+                title: 'Dor Encaminhada',
+                epigraph:
+                  'Em combates, é comum que alguns enothes ladeiem escravos e prisioneiros de guerra, para os quais transferem os ferimentos de combatentes na vanguarda. Ao menos quando tudo dá certo.',
+                effects:
+                  'Dono escolhe 2 alvos distintos, inclusivamente.\n\n' +
+                  'O primeiro alvo transfere seus marcadores de ensanguentado e o dano físico que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
+                  'Ao ser usada, caso dono não seja o segundo alvo, o oponente pode gastar 1 ponto de destino contestável para que ele o seja.'
+              };
+            case 'weakness':
+              return {
+                title: 'Enfraquecimento',
+                epigraph:
+                  'Debilitado pelo canalizador, o guerreiro não conseguiu resistir ao veneno da flecha em seu peito, que o asfixiou em pouco tempo.',
+                effects:
+                  'Alvo não deve ter o máximo de marcadores de enfraquecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
+                  'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de fortalecido; do contrário, ganha 1 marcador de enfraquecido.'
+              };
+            case 'decay':
+              return {
+                title: 'Deterioração',
+                epigraph:
+                  'Gloriosamente equipado, nosso campeão vencia todas suas batalhas, até a em que na plateia estava um vil canalizador. Naquela noite, seu corpo inteiro necrosou, e nos deixou com um moribundo agonizado.',
+                effects:
+                  'Em pós-combates, alvo perde um percentual de sua vida base, igual a 55% menos 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
+                  'O percentual de vida a ser perdida é ajustado para 90% caso ultrapasse esse valor.'
+              };
+            case 'heartstop':
+              return {
+                title: 'Parada Cardíaca',
+                epigraph:
+                  'Após minha infiltração no acampamento, o capitão, pouco tempo depois que o avistei, foi acometido por uma parada cardíaca fatal. Seus subalternos acharam que foi uma morte de causas naturais.',
+                effects:
+                  'Afasta alvo.\n\n' +
+                  'O custo de mana desta magia é igual ao dobro do vigor de alvo.'
+              };
+            case 'shrinkage':
+              return {
+                title: 'Encolhimento',
+                epigraph:
+                  'Encolhido para o tamanho de uma criança, aquele guerreiro não representava mais uma grande ameaça.',
+                effects:
+                  'O tamanho de alvo deve ser maior que pequeno.\n\n' +
+                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente menor ao atual, sofrendo no processo os ajustes relativos às diferenças entre tamanhos.\n\n' +
+                  'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
+              };
+            case 'barkskin':
+              return {
+                title: 'Pele Cascosa',
+                epigraph:
+                  'Aos poucos, sua pele adquiriu uma coloração amarronzada, e uma textura rugosa. Ao fim da transformação, ela lembrava a casca de uma árvore.',
+                effects:
+                  'Sendo menores, alvo muda as resistências naturais para: 3 contra concussão; 3 contra corte; 3 contra perfuração.\n\n' +
+                  'Em adição, a condutividade natural de alvo se torna 0, e o valor total de danos de fogo que sofrer é dobrado antes de ser infligido.\n\n' +
+                  'Esta magia disputa com "Pele Ferrosa" e "Pele Rochosa".'
+              };
+            case 'ironskin':
+              return {
+                title: 'Pele Ferrosa',
+                epigraph:
+                  'Aos poucos, sua pele adquiriu uma coloração cinza prateado, e uma textura lisa. Ao fim da transformação, seu corpo parecia ter sido moldado por uma chapa de ferro.',
+                effects:
+                  'Sendo menores, alvo muda as resistências naturais para: 2 contra concussão; 8 contra corte; 5 contra perfuração.\n\n' +
+                  'Em adição, a condutividade natural de alvo se torna 3, e as resistências contra fogo de seus trajes são reduzidas pela metade, arredondada para baixo.\n\n' +
+                  'Esta magia disputa com "Pele Cascosa" e "Pele Rochosa".'
+              };
+            case 'stoneskin':
+              return {
+                title: 'Pele Rochosa',
+                epigraph:
+                  'Aos poucos, sua pele adquiriu uma coloração cinza crômio, e uma textura granulada. Ao fim da transformação, seu corpo mais parecia uma escultura de granito.',
+                effects:
+                  'Sendo menores, alvo muda as resistências naturais para: 4 contra concussão; 5 contra corte; 8 contra perfuração; 3 contra fogo.\n\n' +
+                  'Em adição, alvo ganha 2 pontos de penalidade em manobras próximas, e é afastado ao, em um ataque, sofrer um dano físico maior que metade de sua vida base.\n\n' +
+                  'Esta magia disputa com "Pele Cascosa" e "Pele Ferrosa".'
+              };
+            case 'restoration':
+              return {
+                title: 'Restauração',
+                epigraph:
+                  'Se com mana suficiente, um enothe é a panaceia para avarias.',
+                effects:
+                  'Alvo deve ser um equipamento teu, mundano e afastado.\n\n' +
+                  'Suspende alvo.\n\n' +
+                  'O custo de mana desta magia é igual à equipagem de alvo – enquanto convertida em 1 para apetrecho, 2 para arma e 3 para traje – somada a seu tamanho – enquanto convertido em 0 para nulo, 1 para pequeno, 2 para médio e 3 para grande.'
+              };
+            case 'ruination':
+              return {
+                title: 'Arruinamento',
+                epigraph:
+                  'Ao modificar a estrutura molecular de objetos – deixando-os, por exemplo, mais quebradiços ou maleáveis –, enothes conseguem facilmente os arruinar.',
+                effects:
+                  'Alvo deve ser um equipamento mundano.\n\n' +
+                  'Afasta alvo.\n\n' +
+                  'O custo de mana desta magia é igual à equipagem de alvo – enquanto convertida em 1 para apetrecho, 2 para arma e 3 para traje – somada a seu tamanho – enquanto convertido em 0 para nulo, 1 para pequeno, 2 para médio e 3 para grande.'
+              };
+            case 'withering-slash':
+              return {
+                title: 'Corte Fulminante',
+                epigraph:
+                  'Após o enothe me devolver a espada, senti que emanava uma energia sinistra. Ao encostar seu gume em uma tora, a região tocada se corroeu até, em poucos segundos, formar um profundo sulco.',
+                effects:
+                  'Alvo deve ser capaz de atacar com "cortar".\n\n' +
+                  'Tendo alvo infligido dano com "cortar": o defensor é afastado ou, se esse ataque já o removeria, findado; esta magia é desusada.\n\n' +
+                  'O oponente pode gastar 1 ponto de destino incontestável para que, ao invés de remover seu defensor, o ataque "cortar" de alvo seja automaticamente um crítico.'
+              };
+            case 'fierce-shot':
+              return {
+                title: 'Disparo Penetrante',
+                epigraph:
+                  'À medida que percorria o ar, a flecha ganhava velocidade, ao invés de perder. Quando atingiu o soldado, atravessou sua armadura, seu corpo, e apenas perdeu força centenas de metros depois.',
+                effects:
+                  'Alvo deve ser capaz de atacar com "disparar".\n\n' +
+                  'O próximo ataque "disparar" de alvo: adiciona a seus pontos de penetração a extensão de seu alcance efetivo; é automaticamente um crítico se seu alcance efetivo for maior que R2.\n\n' +
+                  'Esta magia é desusada após alvo ter atacado com "disparar".'
+              };
+            case 'sanctuary':
+              return {
+                title: 'Santuário',
+                epigraph:
+                  'Enquanto estivermos neste forte, nossas feridas serão curadas pela energia mágica que nosso canalizador projetou.',
+                effects:
+                  'Em pré-combates, entes bióticos em tua grade restauram sua vida para o valor base.'
+              };
+            case 'abiosphere':
+              return {
+                title: 'Abiosfera',
+                epigraph:
+                  'Aos poucos, a energia de todos naquele acantonamento foi sendo sugada. Os que não saíram a tempo encontraram lá seu leito de morte, já adoecidos demais para se importarem.',
+                effects:
+                  'Em pré-combates, entes bióticos na grade do oponente ganham 1 marcador de enfermo por turno da batalha concluído desde que esta magia entrou em seu uso atual.'
+              };
+            case 'hypergravity':
+              return {
+                title: 'Hipergravidade',
+                epigraph:
+                  'Senti uma forte pressão contra meu corpo, e cada novo passo passou a demandar mais esforço. Ao meu redor, muitos colegas de armaduras, com dificuldade para se manterem de pé, achoavam-se.',
+                effects:
+                  'Para todos no campo: remove condição "levitado", e impede sua aquisição; quando acima deste valor, ajusta agilidade para 3; dobra a pontuação de peso de equipamentos.\n\n' +
+                  'Ante contagens de peso ajustadas para além do limite, remove equipamentos embutidos e suspende os externos, sob esta precedência: externo, embutido; pesado, médio; apetrecho, traje, arma. Esta magia disputa com "Hipogravidade".'
+              };
+            case 'hypogravity':
+              return {
+                title: 'Hipogravidade',
+                epigraph:
+                  'Ao correr, percebi quão fácil era saltar; ao saltar, percebi quão fácil era voar. Logo parte da luta estava sendo travada acima do solo, sobre os menos afortunados em peso.',
+                effects:
+                  'No campo, tornam-se levitados todos os mortos-vivos e bestas, assim como os humanoides cuja contagem de peso atual for de até: 2, para os de tamanho pequeno; 1, para os de tamanho médio; 0, para os de tamanho grande.\n\n' +
+                  'Esta magia disputa com "Hipergravidade".'
+              };
+            case 'magic-missile':
+              return {
+                title: 'Mísseis Mágicos',
+                epigraph:
+                  'Projéteis compridos, estalantes com o mana, tomaram forma em torno do canalizador, e, impulsionados por sua vontade, dispararam acima do campo de batalha até colidirem contra seus alvos.',
+                effects:
+                  'Por mana gasto, gera 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
+                  'Dono, então, dispara cada ataque contra um alvo, que pode ser ilimitadamente escolhido.'
+              };
+            case 'mage-armor':
+              return {
+                title: 'Armadura Arcana',
+                epigraph:
+                  'Fui envolvido por uma aura de energia azul e cintilante. Embora muito sutil para afetar a arremetida de uma espada, sabia que ela interromperia bem qualquer energia mânica que tentasse a atravessar.',
+                effects:
+                  'Concede a alvo 4 pontos de resistência natural contra mana.'
+              };
+            case 'mana-disruption':
+              return {
+                title: 'Disrupção Mânica',
+                epigraph:
+                  'É possível limpar o resíduo mânico de locais o ajuntando em uma esfera de energia. Dificilmente se encontra mana suficiente para um disparo letal, mas isso impede seu uso para outros propósitos.',
+                effects:
+                  'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
+                  'Ao ser usada, gera 1 ataque de 1 ponto e 4 pontos de dano de mana. Cada sustentação adiciona ao ataque 1 ponto.\n\n' +
+                  'Ao ser desusada, o ataque é disparado contra ocupantes: de alvo, se esta magia não foi impedida; da casa de dono, do contrário.'
+              };
+            case 'energy-wall':
+              return {
+                title: 'Muralha de Energia',
+                epigraph:
+                  'Vi-o circundar nosso acampamento, e converter sua energia mágica em uma barreira de mana sólido. Ela levou uma tarde para ser feita, mas garantiu nossa proteção durante a noite.',
+                effects:
+                  'Dono deve estar em sua grade do campo. Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
+                  'Entre casas afetadas e não afetadas, para entes físicos que não estejam levitados se desabilitam: disparos mágicos; as ações "atacar", "mover", "engajar", "interceptar" e "desengajar"; posicionamentos de ajuste.'
+              }
+            case 'voltaic-outburst':
+              return {
+                title: 'Erupção Voltaica',
+                epigraph:
+                  'Uma corrente elétrica ganhou força circulando por minha armadura, até subitamente se projetar para meus agressores, através de raios distintos.',
+                effects:
+                  'Alvo deve compartilhar sua casa com ao menos 1 ocupante, e ambos devem ter condutividade.\n\n' +
+                  'Ao ser usada, gera 1 ataque de 10 pontos e 1 ponto de dano de choque. Cada sustentação adiciona ao ataque 1 ponto de dano.\n\n' +
+                  'Ao ser desusada, se esta magia não foi impedida seu ataque mira alvo e todos em sua casa com a maior condutividade.'
+              }
+            case 'charged-aura':
+              return {
+                title: 'Aura Eletrificante',
+                epigraph:
+                  'Os companheiros do feiticeiro sabiam que não era uma boa ideia se aproximar demais dele enquanto combatia na vanguarda. Os inimigos que ele matou também descobriram isso, de uma forma mais chocante.',
+                effects:
+                  'Em paradas de combate próximo com alvo lançadas por armas de alcance inferior a M4, seu outro participante sofre 1 ponto de dano de choque por ponto de ataque da parada, após a atribuição destes.\n\n' +
+                  'Caso o dano desta magia atordoe seu alvo, a parada de combate é encerrada e: se esse alvo tiver a iniciado, o ataque é impedido; do contrário, todos seus pontos de ataque são infligidos.'
+              }
+            case 'thunder-strike':
+              return {
+                title: 'Relâmpago',
+                epigraph:
+                  'O capitão nos motivava do palanque, sob um céu sem nuvens. E eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, encontramos lá seu corpo, torrado.',
+                effects:
+                  '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo, se ele tiver condutividade.\n\n' +
+                  'Se lá houver mais ocupantes, o ataque mira o com maior condutividade ou, dentre estes, o primeiro a ter ocupado alvo.\n\n' +
+                  'Caso o alvo do ataque tenha condutividade 1, seu jogador pode gastar 1 ponto de destino incontestável para negá-lo.'
+              }
+            case 'thunderstorm':
+              return {
+                title: 'Trovoada',
+                epigraph:
+                  'Investiram contra o canalizador, que sozinho contemplava o céu, em transe. Então, um raio atingiu o grupo. E outro, e outro, e outro. Antes de chegarem perto dele, os que restaram bateram em retirada.',
+                effects:
+                  'Ao ser usada, dono dispara contra alvo 1 ataque de 5 pontos e 6 pontos de dano de choque. Cada sustentação dispara um ataque igual, mas dono pode diferir seu alvo.\n\n' +
+                  'Os ataques desta magia seguem as mesmas regras do ataque de "Relâmpago".'
+              }
+            case 'whirlwind':
+              return {
+                title: 'Redemoinho',
+                epigraph:
+                  'Bem, fiz um redemoinho próximo ao local da batalha, e o conduzi para seu centro. E ele encerrou a luta, conforme me pediram; não tenho culpa de para onde seus ventos também levaram alguns dos nossos.',
+                effects:
+                  'Alvo deve ser uma zona de engajamento.\n\n' +
+                  'Os ocupantes de alvo esgotam-se, e podes mover cada um para zonas de engajamento ou casas desocupadas de seu jogador, sob um alcance distante máximo igual ao mana gasto menos 1.\n\n' +
+                  'Para cada um que moveres, o oponente pode gastar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.'
+              }
+            case 'air-cocoon':
+              return {
+                title: 'Casulo Eólico',
+                epigraph:
+                  'Correntes de ar fortes o cercaram, envolvendo-o em uma bolha quase palpável. Esse vento acompanhava seus passos – como se orbitando seu corpo –, e defletia com facilidade as flechas que o miravam.',
+                effects:
+                  'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".'
+              }
+            case 'miasma':
+              return {
+                title: 'Miasma',
+                epigraph:
+                  'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas nota que há algo de errado com o ar que respira quando é tarde demais.',
+                effects:
+                  'Em combates, ao fim de cada 5 segmentos durante os que entes bióticos estiverem em alvo, estes ganham 1 marcador de enfermo.'
+              }
+            case 'auspicious-winds':
+              return {
+                title: 'Ventos Auspiciosos',
+                epigraph:
+                  'O vento em si marcha conosco em direção à batalha, e impulsiona nossas tropas e flechas para a vitória.',
+                effects:
+                  'Durante o uso desta magia: o alcance dos ataques "disparar" de tuas tropas aumenta em 1, até R5; as tropas do oponente não podem atacar com "disparar" e "arremessar".\n\n' +
+                  'Esta magia disputa com qualquer magia de mesmo título, e afasta cartas "Miasma" em uso do oponente assim que a potência atual destas for igual ou menor que o custo de uso desta magia.'
+              }
+            case 'flaming-darts':
+              return {
+                title: 'Dardos Flamejantes',
+                epigraph:
+                  'Projéteis feitos de puro fogo desceram contra o soldado, e chamuscaram seu corpo. Ele não conseguiu apagar as chamas antes que um inimigo aproveitasse a distração para o lancear fatalmente.',
+                effects:
+                  'Por mana gasto, gera 1 ataque de 1 ponto e 3 pontos de dano de fogo.\n\n' +
+                  'Dono, então, dispara cada ataque contra um alvo, que pode ser ilimitadamente escolhido.'
+              }
+            case 'fire-ring':
+              return {
+                title: 'Anel Ígneo',
+                epigraph:
+                  'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. Recebi as chamas com hospitalidade, pois elas dissuadiram aquela corja de me atacar.',
+                effects:
+                  'Para alvo, se ele não estiver levitado desabilita as ações “engajar”, "interceptar" e "desengajar". Entre alvo e outros entes físicos, se ambos não estiverem levitados desabilita a ação “atacar”.\n\n' +
+                  'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem cometer essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.'
+              }
+            case 'fireball':
+              return {
+                title: 'Bola de Fogo',
+                epigraph:
+                  'O ar se ignizou em um fogo anatural, que combustava oxigênio, e crescia como uma bola giratória. Difícil de conduzir, ela explodiu antes de acertar o alvo, mas propagou seu calor para todos por perto.',
+                effects:
+                  '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, ao disparo é adicionado a extensão do alcance efetivo desta magia.\n\n' +
+                  'Podes gastar 1 ponto de destino contestável para que esta magia altere seu alvo para um ente físico e seus pontos de dano para 8.'
+              }
+            case 'fiery-rain':
+              return {
+                title: 'Chuva Incandescente',
+                epigraph:
+                  'Nuvens do inferno se assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, o qual nenhum dos gritos pôde abafar. E então, não sobrou ninguém.',
+                effects:
+                  'Ao ser usada, 1 ataque de 6 pontos e 1 ponto de dano de fogo é por 5 segmentos disparado contra todos os entes físicos no campo.\n\n' +
+                  'Cada sustentação estende o efeito desta magia por 1 segmento.\n\n' +
+                  'Esta magia disputa com qualquer magia de mesmo título.'
+              }
+            case 'earth-grip':
+              return {
+                title: 'Aperto da Terra',
+                epigraph:
+                  'O ogro pensou que o encurralara, mas, ao avançar contra o canalizador, seus pés afundaram na terra. Enquanto ele tentava os libertar, o powthe, sorrindo, desejou-lhe boa sorte antes de ir embora.',
+                effects:
+                  'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
+                  'Alvo não pode: gastar sua agilidade; tornar-se levitado; acionar "engajar", "interceptar", "desengajar", "posicionar", "recuar" e – para ataques próximos – "atacar".'
+              }
+            case 'earth-den':
+              return {
+                title: 'Reduto Telúrico',
+                epigraph:
+                  'Abaixo de nossos pés, o inimigo se esconde. O covarde moldou a terra para lhe tunelar um abrigo, mas sua magia não pode sustentar essa estrutura indefinidamente. Em algum momento, ele terá de subir.',
+                effects:
+                  'Alvo deve ser dono e estar na retaguarda. Esta magia é desusada caso ele se desloque da casa em que a usou.\n\n' +
+                  'Em combates, alvo: inicia o período esgotado; não pode ser o alvo direto de ações; não é afetado por ataques e disparos mágicos.'
+              }
+            case 'fissure':
+              return {
+                title: 'Fissura',
+                epigraph:
+                  'Onde até pouco o solo era liso e hirto, uma rachadura de grandes proporções o engoliu, e o sepultou nas profundezas da terra.',
+                effects:
+                  'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
+                  'Se puder, alvo gasta 2 pontos de agilidade; do contrário, é afastado.\n\n' +
+                  'Podes gastar 1 ponto de destino contestável para, ao invés disso, afastares alvo caso ele esteja esgotado.'
+              }
+            case 'earthquake':
+              return {
+                title: 'Terremoto',
+                epigraph:
+                  'E eis que um terremoto irrompeu no campo de batalha. Por um longo momento, todos precisaram parar de se gladiar para lhe dar a devida atenção, de boa vontade ou não.',
+                effects:
+                  'Durante o uso desta magia, todos os entes físicos no campo que não estejam levitados se tornam indefesos.\n\n' +
+                  'Esta magia disputa com qualquer magia de mesmo título.'
+              }
+            case 'telepathy':
+              return {
+                title: 'Telepatia',
+                epigraph:
+                  'O pensamento de outrem chega até mim como uma forte intuição, para qual concebo um significado.',
+                effects:
+                  'Esta magia não surte efeito enquanto a vontade de alvo for maior que a de dono.\n\n' +
+                  'Durante o uso desta magia, toda nova ação proativa de alvo apenas é iniciada 2 segmentos após ser declarada.\n\n' +
+                  'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
+              }
+            case 'liveliness':
+              return {
+                title: 'Alento',
+                epigraph:
+                  'A vivacidade de espírito se reflete em um forte aterramento mental, e em uma disposição para realizar cada ação com presteza.',
+                effects:
+                  'Alvo não deve ter o máximo de marcadores de alentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
+                  'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de desalentado; do contrário, ganha 1 marcador de alentado.\n\n' +
+                  'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
+              }
+            case 'bravery':
+              return {
+                title: 'Bravura',
+                epigraph:
+                  'O melhor recurso motivacional a fazer soldados ficarem afoitos para lutarem até a morte costuma ser o mana de vothes.',
+                effects:
+                  'Alvo não deve ter o máximo de marcadores de encorajado, e esta magia é desusada tão logo isso ocorra.\n\n' +
+                  'Ao ser [usada/sustentada], alvo ganha 1 marcador de encorajado.\n\n' +
+                  'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
+              }
+            case 'awe':
+              return {
+                title: 'Admiração',
+                epigraph:
+                  'Vothes podem imbuir até o mais torpe dos goblines com uma forte aura de sublimidade, de modo a torná-lo tão admirável que o machucar é concebível apenas à mais obstinada das mentes.',
+                effects:
+                  'Alvo não deve ter o máximo de marcadores de admirável.\n\n' +
+                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por potência atual desta magia, ajustados com ela.\n\n' +
+                  'Esta magia disputa com "Temor". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.'
+              }
+            case 'inspiration':
+              return {
+                title: 'Inspiração',
+                epigraph:
+                  'Alguém suficientemente devotado a uma atividade encontra em si mesma toda motivação necessária para continuar a fazê-la.',
+                effects:
+                  'Alvo deve estar esgotado.\n\n' +
+                  'Alvo se torna repreparado. Esse efeito apenas afeta alvos cuja vontade seja 10 menos o número de sustentações desta magia em seu uso atual, e após ser provocado esta magia é desusada.\n\n' +
+                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+              }
+            case 'unliveliness':
+              return {
+                title: 'Desalento',
+                epigraph:
+                  'Percebeste quão fútil a vida é, e sentes em teus ombros seu fardo? Não continues, então, a inutilmente arrastar a tua; é tempo de ires atrás de teu descanso, e eu posso te ajudar a encontrá-lo.',
+                effects:
+                  'Alvo não deve ter o máximo de marcadores de desalentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
+                  'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de alentado; do contrário, ganha 1 marcador de desalentado.\n\n' +
+                  'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
+              }
+            case 'rage':
+              return {
+                title: 'Fúria',
+                epigraph:
+                  'Amor e piedade não fazem nenhum bem quando teu objetivo é eliminar o inimigo. Se teu corpo não estiver borbulhando de vontade de o aniquilar, estás trabalhando de modo aquém ao ideal.',
+                effects:
+                  'Alvo não deve ter o máximo de marcadores de enfurecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
+                  'Ao ser [usada/sustentada], alvo ganha 1 marcador de enfurecido.\n\n' +
+                  'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
+              }
+            case 'fear':
+              return {
+                title: 'Temor',
+                epigraph:
+                  'Por onde o velho andarilho passava, um senso de perdição e desespero o seguiam. Em sua jornada, ele raramente precisava de outra companhia para convencer arruaceiros a saírem de seu caminho.',
+                effects:
+                  'Alvo não deve ter o máximo de marcadores de temível.\n\n' +
+                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por potência atual desta magia, ajustados com ela.\n\n' +
+                  'Esta magia disputa com "Admiração". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.'
+              }
+            case 'submission':
+              return {
+                title: 'Submissão',
+                epigraph:
+                  'A maioria, pouco capaz de pensar por si mesma, busca uma vida de subserviência a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.',
+                effects:
+                  'Alvo deve estar ocupável, e se ocupa durante o uso desta magia.\n\n' +
+                  'Alvo se torna apossado. Esse efeito apenas afeta alvos cuja vontade seja 1 mais o número de sustentações desta magia em seu uso atual, e após ser provocado esta magia é desusada.\n\n' +
+                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+              }
+            case 'astral-projection':
+              return {
+                title: 'Projeção Astral',
+                epigraph:
+                  'Quando não mais presa à carne, os limites do que a consciência pode fazer são delineados apenas por sua energia e imaginação.',
+                effects:
+                  'Alvo deve ser dono.\n\n' +
+                  'Ao ser sustentada, esta magia é desusada, e dono se torna repreparado e projetado.'
+              }
+            case 'akashic-borrowing':
+              return {
+                title: 'Empréstimo Akáshico',
+                epigraph:
+                  'É dito que, nos ermos do astral, uma biblioteca armazena a história de cada partícula do universo. A cada visita, é possível vivenciar um pouco do passado e futuro, e alugar parte das experiências.',
+                effects:
+                  'Dono deve estar projetado.\n\n' +
+                  'Dono escolhe qualquer magia alheia que no momento lhe seja canalizável, e inicia sua canalização.'
+              }
+            case 'cosmoenergy':
+              return {
+                title: 'Cosmoenergia',
+                epigraph:
+                  'Os que se alinham com as vibrações do universo são sempre saciados por sua energia.',
+                effects:
+                  'Alvo deve ser dono, estar projetado e ter polaridade positiva em Voth.\n\n' +
+                  'Ao ser [usada/sustentada], alvo restaura 4 pontos de energia.\n\n' +
+                  'Esta magia é uma ação parcial. Em adição, ela é desusada ao prover uma energia total igual ao mana base de Voth de dono.'
+              }
+            case 'body-takeover':
+              return {
+                title: 'Usurpação Corporal',
+                epigraph:
+                  'O corpo físico é um veículo para interação com a densidade de seu plano, e os sem escrúpulos para alijarem motoristas desestimulados a lutar pelo seu dispõem de muitos para conduzir.',
+                effects:
+                  'Dono deve estar projetado.\n\n' +
+                  'Esta magia é como a ação "possuir", com estas diferenças: a energia gasta para a usar é igual ao mana atribuído; ao ser usada, alvo ocupa a casa de dono, que é suspenso e inativável durante seu uso; alvo se torna apossado também em pré-combates.\n\n' +
+                  'O custo de mana mínimo desta magia é igual ao vigor de alvo.'
+              }
+            case 'nature-call':
+              return {
+                title: 'Chamado Silvestre',
+                epigraph:
+                  'O santuário fora encantado para ser reverenciado pela fauna de sua floresta. Os animais regularmente o visitavam, e lá enxergavam os demais como iguais, apenas agredindo quem ameaçasse a estrutura.',
+                effects:
+                  'Em pré-combates, escolhes 1 de 3 opções: 1 urso, 3 lobos ou 1 enxame. Esta magia convoca a opção escolhida para uma zona de engajamento também a tua escolha.'
+              }
+            case 'celestial-appeal':
+              return {
+                title: 'Apelo Celestial',
+                epigraph:
+                  'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja causa é pura, e o poder mágico, notável.',
+                effects:
+                  'Dono deve ter polaridade positiva em Voth.\n\n' +
+                  'Em remobilizações, a teus canalizadores com ao menos 3 níveis positivos em Voth e sem 1 anjo ativo é habilitada a opção "anjo" na ação "convocar".\n\n' +
+                  'Esta magia, quer esteja em uso ou não, é findada após usares uma magia negativa.'
+              }
+            case 'abyssal-evocation':
+              return {
+                title: 'Evocação Abissal',
+                epigraph:
+                  'Após atraídos via rituais sombrios, demônios costumam atender aos vivos com solicitude, pois tal subordinação por interesse mútuo se mantém no pós-vida, embora então tenham poder para invertê-la.',
+                effects:
+                  'Dono deve ter polaridade negativa em Voth.\n\n' +
+                  'Em remobilizações, a teus canalizadores com ao menos 2 níveis negativos em Voth é habilitada a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.'
+              }
+            case 'macabre-communion':
+              return {
+                title: 'Comunhão Macabra',
+                epigraph:
+                  'Quem controla a matéria e a mente tem pouca dificuldade em angariar o serviço dos mortos. Os que pavimentam campos de batalha costumam ser uma mão de obra barata e apreciada.',
+                effects:
+                  'Dono deve ter ao menos 1 nível em Enoth.\n\n' +
+                  'Em pré-combates, por humanoide teu afastado, esta magia convoca 1 ficha de zumbi vezes metade do nível em Enoth de dono, que então distribuis em zonas de engajamento.'
+              }
+            case 'pyrotic-animation':
+              return {
+                title: 'Animação Pirótica',
+                epigraph:
+                  'O fogo é uma energia destrutiva desnorteada. Vothes, entretanto, podem conferir um pouco de sua vontade a ele, no intuito de que seja orientado quanto ao que destruir.',
+                effects:
+                  'Dono deve ter ao menos 1 nível em Powth.\n\n' +
+                  'Em remobilizações, a teus canalizadores powthes com ao menos 2 níveis em Voth é habilitada a opção "salamandra dourada" na ação "convocar". Aos com também polaridade negativa em Voth, é em adição habilitada a opção "salamandra anilada". ' +
+                  'As opções dessa magia são desabilitadas a um enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.'
+              }
+            case 'the-champion':
+              return {
+                title: 'O Campeão',
+                epigraph:
+                  'Foi-lhe dada uma coroa, e ele saiu vencendo, e para vencer.',
+                effects:
+                  'Alvo deve ser uma criatura tua.\n\n' +
+                  'Se feitos por ou contra alvo, atos para os quais possas gastar pontos de destino os usam automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção te derrota.\n\n' +
+                  'O custo de mana mínimo desta magia aumenta em 2 por combate após o primeiro, até ser igual a seu custo máximo.'
+              }
+            case 'the-seeker':
+              return {
+                title: 'O Aspirante',
+                epigraph:
+                  'Nossas aspirações nos movem, e o destino eventualmente favorece os que continuam em seu encalço.',
+                effects:
+                  'Em pré-combates, se alvo estiver ativo e sem um aspirado, ele escolhe 1 ente ativo adversário para o ser, até a inativação deste.\n\n' +
+                  'Quando aplicável, atos de alvo contra o aspirado ou contra seus pertences usam automática e gratuitamente pontos de destino.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 3.'
+              }
+            case 'the-prey':
+              return {
+                title: 'A Caça',
+                epigraph:
+                  'Ah, esse teu cheiro de medo...',
+                effects:
+                  'Para atos contra alvo ou contra seus pertences, seu jogador não pode gastar pontos de destino.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 3.'
+              }
+            case 'the-ruler':
+              return {
+                title: 'O Regente',
+                epigraph:
+                  'É mais fácil ser reputado como líder ao, primeiro, portar-se como um.',
+                effects:
+                  'Alvo deve ser uma criatura tua.\n\n' +
+                  'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; em remobilizações, pode acionar "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por combate durante o que alvo esteve sempre ativo, até ser igual a 2.'
+              }
+            case 'the-hoard':
+              return {
+                title: 'A Riqueza',
+                epigraph:
+                  'Não existe excesso de riqueza para quem pode enriquecer.',
+                effects:
+                  'Converte para transitivos teus pontos de destino intransitivos atuais e futuros.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por ponto de destino atual teu, até ser igual a 4.\n\n' +
+                  'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.'
+              }
+            case 'the-idol':
+              return {
+                title: 'O Ídolo',
+                epigraph:
+                  'Quem não vê um criador diretamente o encontra em suas obras.',
+                effects:
+                  'Em pré-combates, ganhas 1 ponto de destino transitivo por relíquia tua que estiver suspensa.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 4 por combate durante o que ao menos 1 relíquia tua esteve sempre suspensa, até ser igual a 4.'
+              }
+            case 'the-host':
+              return {
+                title: 'A Hóstia',
+                epigraph:
+                  'O sacrifício de nossos servos é um catalisador para bênçãos sombrias.',
+                effects:
+                  'Ganhas 1 ponto de destino transitivo assim que um ente de baralho teu for afastado, de modo também retroativo.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por ente de baralho teu que tenha sido afastado, até ser igual a 4.'
+              }
+            case 'the-spring':
+              return {
+                title: 'A Primavera',
+                epigraph:
+                  'Um tempo é bom quando o passamos com sorrisos e alento.',
+                effects:
+                  'Em pré-combates, ganhas 2 pontos de destino intransitivos.\n\n' +
+                  'Esta magia disputa com "O Inverno", enquanto em uso pelo oponente.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que gastes no combate atual, até ser igual a 3.'
+              }
+            case 'the-winter':
+              return {
+                title: 'O Inverno',
+                epigraph:
+                  'Os que não tomam providências para a chegada do inverno morrem de frio e fome.',
+                effects:
+                  'O oponente não ganha mais pontos de destino.\n\n' +
+                  'Esta magia disputa com "A Primavera", enquanto em uso pelo oponente.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o oponente gaste no combate atual, até ser igual a 3.'
+              }
+            case 'the-chalice':
+              return {
+                title: 'O Cálice',
+                epigraph:
+                  'Deste cálice transborda mana divino; quem o beber será abençoado em suas mais primorosas magias.',
+                effects:
+                  'Imediatamente ganhas 1 ponto de destino intransitivo a cada 2 pontos de mana gastos para uma mesma canalização ou sustentação.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 1 a cada 2 pontos de mana gastos para uma mesma canalização ou sustentação, até ser igual a 5.'
+              }
+            case 'the-genie':
+              return {
+                title: 'O Gênio',
+                epigraph:
+                  'Para que limitares teus desejos quando podes desejar mais desejos.',
+                effects:
+                  '1 vez por pré-combate, podes gastar 1 ponto de destino incontestável para ou desusares 1 magia tua em uso ou suspenderes 1 magia tua afastada.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por magia que uses – repetidamente ou não –, até ser igual a 5.'
+              }
+            case 'the-void':
+              return {
+                title: 'O Vácuo',
+                epigraph:
+                  'Onde há vácuo, não há nada mais.',
+                effects:
+                  'O oponente deve gastar 1 ponto de destino incontestável para usar cada magia sua, do contrário sua canalização é impedida ao fim de seu custo de fluxo.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por magia que o oponente use – repetidamente ou não –, até ser igual a 5.'
+              }
+            case 'the-feast':
+              return {
+                title: 'O Festim',
+                epigraph:
+                  'A fortuna sorri para nós, e nos abarrota de fartura. Aproveitemos todo meu vinho, pois hoje ele não há de acabar.',
+                effects:
+                  'Em paradas de destino, podes gastar 1 ponto de destino extra para negar uma contestação, em resposta a ela.\n\n' +
+                  'Porém, se o oponente tiver uma magia de mesmo título em uso, ele pode, então, recontestar a parada, via outro ponto de destino.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por parada de destino resolvida em teu favor, até ser igual a 2.'
+              }
+            case 'the-beast':
+              return {
+                title: 'A Fera',
+                epigraph:
+                  'Há uma fera no escuro, à espreita. Ninguém nunca quer a encontrar, mas otimismo é inútil: ela está sempre faminta.',
+                effects:
+                  '1 vez por pós-combate, afastas 1 ente suspenso. O oponente pode gastar 1 ponto de destino contestável para negar esse ato.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por ente do oponente que esteja atualmente suspenso, até ser igual a 2.\n\n' +
+                  'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.'
+              }
+            case 'the-gate':
+              return {
+                title: 'O Portão',
+                epigraph:
+                  'Ninguém passa pelos portões da vida sem a aprovação do destino.',
+                effects:
+                  'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino como custo para acionar "mobilizar". Esse ponto é: sendo a ação viável a apenas 1 ente, incontestável; do contrário, contestável, em que, caso contestes, escolhes seu acionante.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por ações "mobilizar" e "recuar" do oponente em combates e remobilizações, até ser igual a 4.'
+              }
+            case 'the-castle':
+              return {
+                title: 'O Castelo',
+                epigraph:
+                  'Em minha fortaleza os justos encontram abrigo, e os vis, a muralha.',
+                effects:
+                  '1 vez por parada de combate defensiva tua, podes gastar 1 ponto de destino incontestável para que o defensor ganhe 3 pontos de bônus de defesa.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por parada de combate lançada pelo oponente, até ser igual a 4.'
+              }
+            case 'the-dungeon':
+              return {
+                title: 'A Masmorra',
+                epigraph:
+                  'Todo guerreiro é um prisioneiro, a transitar por celas enquanto cumpre a pena da guerra.',
+                effects:
+                  'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino como custo para acionar "posicionar". Esse ponto é: se com apenas 1 alvo possível à ação, incontestável; do contrário, contestável, em que, caso contestes, escolhes o alvo da ação.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por ações "posicionar" do oponente em combates e remobilizações, até ser igual a 4.'
+              }
+            case 'the-plot':
+              return {
+                title: 'O Enredo',
+                epigraph:
+                  'Personagens fictícios são movidos pelos eventos de um narrador; personagens reais, pelos de um canalizador.',
+                effects:
+                  'Quando maior, a potência desta magia substitui a potência de tuas magias permanentes em uso atuais e futuras.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 5 por magia permanente atualmente em uso por ti, até ser igual a 5.\n\n' +
+                  'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.'
+              }
+            case 'the-vision':
+              return {
+                title: 'A Visão',
+                epigraph:
+                  'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o captor foi o tempo.',
+                effects:
+                  'Retrocede o combate atual em 5 segmentos, ou, na falta dessa quantidade, até seu início.\n\n' +
+                  'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos de "Poção do Alerta"; desabilitados outros usos desta magia.\n\n' +
+                  'Após usada, esta magia é findada.'
+              }
+            case 'the-truce':
+              return {
+                title: 'A Trégua',
+                epigraph:
+                  'Na paz encontramos tempo para planejar novas operações de guerra.',
+                effects:
+                  'No pós-combate posterior ao uso, encerra seu turno e: suspende tropas; remove fichas, e manas vinculados a casas e ativos; restaura para o valor base estatísticas de cartas não removidas. ' +
+                  'Então, em ordem lança: uma mobilização; uma alocação; o próximo turno da batalha. Após usada, esta magia é findada.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2.'
+              }
+            case 'the-lure':
+              return {
+                title: 'O Engodo',
+                epigraph:
+                  'Os que se apressam em sua investida são os mais suscetíveis a tropeçarem de encontro ao inimigo.',
+                effects:
+                  'Enquanto ocorrido durante os últimos 5 segmentos do combate atual: suspende teus entes e equipamentos afastados, e restaura para o valor base suas estatísticas; reativa tuas magias afastadas. ' +
+                  'Após usada, esta magia é findada, e outros usos de si são desabilitados durante os próximos 5 segmentos.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por tropa que o oponente tenha a mais que ti, até ser igual a 2.'
+              }
+            case 'the-end':
+              return {
+                title: 'O Fim',
+                epigraph:
+                  'Quando as preces são feitas por um faothe, a vitória chega por meios que o destino foi coagido a trazer.',
+                effects:
+                  'Encerra a rodada, e define seu vencedor como o jogador que tiver mais pontos de destino no momento de seu uso.\n\n' +
+                  'Se ambos os jogadores tiverem a mesma quantidade de pontos de destino, a rodada se encerra empatada.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por combate após o primeiro, até ser igual a 2.'
+              }
+          }
+        } )() );
+
+        // Define designação completa da carta
+        cardData.fullDesignation = cardData.title;
+      }
+    }
+
+    // Atribui à carta passada seus dados de localização
+    cards.setData = function ( card ) {
+      // Identificadores
+      var cardData = this.getData( card );
+
+      // Atribuição do título e do subtítulo
+      for( let property of [ 'title', 'subtitle' ] ) card.content.designation[ property ] = cardData[ property ];
+
+      // Atribuição da designação completa
+      card.content.designation.full = cardData.fullDesignation;
+
+      // Atribuição da epígrafe
+      card.content.epigraph = cardData.epigraph;
+
+      // Atribuição da descrição do efeito, quando existente
+      card.content.effects.description = cardData.effects ?? '';
+    }
+  }
+} )();

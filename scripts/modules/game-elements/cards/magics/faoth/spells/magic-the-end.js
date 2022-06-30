@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'O Fim';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Quando as preces são feitas por um faothe, a vitória chega por meios que o destino foi coagido a trazer.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -68,15 +62,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 30;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Encerra a rodada, e define seu vencedor como o jogador que tiver mais pontos de destino no momento de seu uso.\n\n' +
-      'Se ambos os jogadores tiverem a mesma quantidade de pontos de destino, a rodada se encerra empatada.\n\n' +
-      'O custo de mana mínimo desta magia diminui em 2 por combate após o primeiro, até ser igual a 2.';
   }
 
   // Ordem inicial das variações desta carta na grade

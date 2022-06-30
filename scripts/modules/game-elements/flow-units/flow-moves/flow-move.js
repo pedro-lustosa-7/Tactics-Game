@@ -38,15 +38,15 @@ export const FlowMove = function ( config = {} ) {
     else {
       // Identificadores
       let gameFlow = m.GameMatch.current.flow,
-          [ sourceTitle, sourceSubtitle, sourceRace ] = [ source.content.title, source.content.subtitle, source.content.typeset.race ],
+          [ sourceTitle, sourceSubtitle, sourceRace ] = [ source.content.designation.title, source.content.designation.subtitle, source.content.typeset.race ],
           moveId = gameFlow.moves[ moveParity ].filter( move => move.source == source ).length + 1,
           cardId = ( function () {
             // Identificadores
             var sourceDeck = ( source.deck ?? source.summoner.deck ),
                 sameDesignationBeings = !source.isToken ?
-                  sourceDeck.cards.beings.filter( being => sourceTitle == being.content.title && sourceSubtitle == being.content.subtitle ) :
+                  sourceDeck.cards.beings.filter( being => source.content.designation.full == being.content.designation.full ) :
                   sourceDeck.cards.reduce( ( accumulator, current ) =>
-                    accumulator.concat( current.summons?.[ sourceRace ]?.filter( token => sourceTitle == token.content.title ) ?? [] ), []
+                    accumulator.concat( current.summons?.[ sourceRace ]?.filter( token => sourceTitle == token.content.designation.title ) ?? [] ), []
                   );
 
             // Retorna posição do ente a que jogada pertence ante os demais de mesma designação

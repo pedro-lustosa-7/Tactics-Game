@@ -33,14 +33,8 @@ defineProperties: {
     /// Indica se carta é uma ficha
     construct.isToken = true;
 
-    // Atribuição de propriedades de 'content'
-    let content = construct.content;
-
-    /// Subtítulo
-    content.subtitle = m.languages.keywords.getAttachability( 'Construct' );
-
     // Atribuição de propriedades de 'content.stats.attributes.current'
-    let currentAttributes = content.stats.attributes.current;
+    let currentAttributes = construct.content.stats.attributes.current;
 
     /// Vida
     currentAttributes.health = 0;
@@ -52,7 +46,7 @@ defineProperties: {
     currentAttributes.agility = 0;
 
     // Atribuição de propriedades de 'content.stats.effectivity.resistances.current'
-    let currentResistances = content.stats.effectivity.resistances.current;
+    let currentResistances = construct.content.stats.effectivity.resistances.current;
 
     /// Resistências
     Object.assign( currentResistances, {

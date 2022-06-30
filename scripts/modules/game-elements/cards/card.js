@@ -7,7 +7,7 @@ import * as m from '../../../modules.js';
 export const Card = function ( config = {} ) {
   // Identificadores
   var deck = config.deck,
-      { content, content: { typeset }, content: { stats } } = this;
+      { content, content: { designation }, content: { typeset }, content: { stats } } = this;
 
   // Até que quantidade de moedas de uma carta seja definida, torna-a 100
   if( !stats.command && !this.isToken ) this.coins.current ||= 100;
@@ -15,24 +15,20 @@ export const Card = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( !deck || deck instanceof m.Deck );
-    m.oAssert( this.name && content.title && content.subtitle && content.image && content.epigraph );
+    m.oAssert( [ this.name, designation.full, designation.title, designation.subtitle, content.image, content.epigraph ].every(
+      value => value && typeof value == 'string'
+    ) );
     m.oAssert( this.isToken || this.gridOrder );
     m.oAssert( !this.isToken || this.summoner );
     m.oAssert( ( ( stats.command || this.isToken ) && !this.coins.current ) || ( this.coins.current >= 5 && this.coins.current <= 200 ) );
     m.oAssert( [ 'static', 'dynamic' ].includes( typeset.usage ) );
     m.oAssert( ( typeset.availability >= 1 && typeset.availability <= 4 ) || ( this.isToken && !typeset.availability ) );
-    m.oAssert( content.effects.actions.every(
-      action => typeof action.execute == 'function' && [ 'creation' ].includes( action.executeOn )
-    ) );
   }
 
   // Superconstrutor
   PIXI.Container.call( this );
 
   // Configurações pós-superconstrutor
-
-  /// Ajusta nome de fichas
-  if( this.isToken ) this.name += '-token';
 
   /// Define moedas originais
   this.coins.base = this.coins.current;
@@ -65,9 +61,6 @@ export const Card = function ( config = {} ) {
 
   /// Para controlar menu de contexto do navegador de modo a não conflitar com o do jogo
   for( let eventName of [ 'mouseover', 'mouseout' ] ) this.addListener( eventName, m.app.controlBrowserContextMenu );
-
-  // Executa efeitos a serem ativados com a criação da carta, quando existentes
-  content.effects.actions.filter( action => action.executeOn == 'creation' ).forEach( action => action.execute( this ) );
 }
 
 /// Propriedades do construtor
@@ -312,7 +305,7 @@ defineProperties: {
         // Configurações do cabeçalho e do rodapé
         for( let section of [ heading, footer ] ) {
           // Geração do texto
-          section.content = new PIXI.BitmapText( section == heading ? card.content.title : card.content.subtitle, textStyle );
+          section.content = new PIXI.BitmapText( section == heading ? card.content.designation.title : card.content.designation.subtitle, textStyle );
 
           // Inserção do texto
           section.addChild( section.content );
@@ -367,11 +360,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = card.content;
 
-    /// Título
-    content.title = '';
-
-    /// Subtítulo
-    content.subtitle = '';
+    /// Designação
+    content.designation = {};
 
     /// Imagem
     content.image = '';
@@ -388,6 +378,18 @@ defineProperties: {
     /// Epígrafe
     content.epigraph = '';
 
+    // Atribuição de propriedades de 'content.designation'
+    let designation = content.designation;
+
+    /// Título
+    designation.title = '';
+
+    /// Subtítulo
+    designation.subtitle = '';
+
+    /// Designação completa
+    designation.full = '';
+
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
 
@@ -402,9 +404,6 @@ defineProperties: {
 
     // Atribuição de propriedades de 'content.effects'
     let effects = content.effects;
-
-    /// Ações
-    effects.actions = [];
 
     /// Descrição
     effects.description = '';

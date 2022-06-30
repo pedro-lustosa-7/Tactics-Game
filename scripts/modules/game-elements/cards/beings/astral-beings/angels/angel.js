@@ -60,14 +60,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = astralBeing.content;
 
-    /// Título
-    content.title = m.languages.keywords.getRace( 'angel' );
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Anjos habitam Celéstia, um plano tão sutil que não se sabe de espíritos para lá atraídos que tenham voltado. Detêm extremo poder e positividade, mas, sempre impassíveis e distantes, são inescrutáveis.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -100,14 +94,6 @@ defineProperties: {
       // Astrais
       ether: Infinity
     } );
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Não pode ser o alvo direto de ataques e magias.\n\n' +
-      'É removido tão logo uses uma magia negativa.';
   }
 
   // Ordem inicial das variações desta carta na grade

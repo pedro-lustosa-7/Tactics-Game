@@ -8,11 +8,6 @@ export const GarmentArmorOfTheHeroes = function ( config = {} ) {
   // Iniciação de propriedades
   GarmentArmorOfTheHeroes.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = 'armor-of-the-heroes';
-
   // Superconstrutor
   m.Garment.call( this, config );
 }
@@ -27,17 +22,16 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( garment instanceof GarmentArmorOfTheHeroes );
 
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    garment.name = 'armor-of-the-heroes';
+
     // Atribuição de propriedades de 'content'
     let content = garment.content;
 
-    /// Título
-    content.title = 'Armadura dos Heróis';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Abundam lendas sobre heróis que, em defesa de seu povo, venceram lutas contra monstros primordiais. Atualmente, esta armadura parece ser a única possível reminiscência das trajadas por esses heróis.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Redemoinho';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Bem, fiz um redemoinho próximo ao local da batalha, e o conduzi para seu centro. E ele encerrou a luta, conforme me pediram; não tenho culpa de para onde seus ventos também levaram alguns dos nossos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -71,15 +65,6 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 4;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser uma zona de engajamento.\n\n' +
-      'Os ocupantes de alvo esgotam-se, e podes mover cada um para zonas de engajamento ou casas desocupadas de seu jogador, sob um alcance distante máximo igual ao mana gasto menos 1.\n\n' +
-      'Para cada um que moveres, o oponente pode gastar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.';
   }
 
   // Ordem inicial das variações desta carta na grade

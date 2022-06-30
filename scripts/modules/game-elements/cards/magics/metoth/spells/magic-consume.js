@@ -30,14 +30,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = magic.content;
 
-    /// Título
-    content.title = 'Consumir';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'A energia espiritual é convertível em mana, à custa da absorção de seu ente pelo canalizador. Este, porém, pode sofrer dissociação da personalidade até que o ser astral seja completamente dissolvido.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -62,15 +56,6 @@ defineProperties: {
 
     /// Custo de fluxo para canalização
     currentFlowCost.toChannel = 1;
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Alvo deve ser um espírito ou tulpa, e sua energia deve ser [menor que/igual ao] mana base de Metoth de dono.\n\n' +
-      'Dono restaura 1 ponto de mana de Metoth por ponto da energia de alvo, que é então findado.\n\n' +
-      'Sendo alvo um espírito, o oponente então pode gastar 1 ponto de destino contestável para tornar dono repreparado e apossado.';
   }
 
   // Ordem inicial das variações desta carta na grade

@@ -25,18 +25,13 @@ export const Undead = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `undead-${ being.content.typeset.race }`;
+  this.name = `${ being.content.typeset.race }-undead`;
 
   /// Indica convocante de ente
   this.summoner = summoner;
 
   /// Indica ente moldador do morto-vivo
   this.sourceBeing = being;
-
-  /// Conteúdo
-
-  //// Título
-  content.title = `${ m.languages.keywords.getRace( being.content.typeset.race ) } ${ m.languages.keywords.getRace( 'undead' ) }`;
 
   //// Tipagem
   typeset: {
@@ -93,9 +88,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Corpos de mortos são animados via o mesmo princípio que rege outras animações. A facilidade para, em batalhas, massificá-los e os empregar em combate os torna uma escolha comum lá.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;

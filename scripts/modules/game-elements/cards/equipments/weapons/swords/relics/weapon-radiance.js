@@ -8,11 +8,6 @@ export const WeaponRadiance = function ( config = {} ) {
   // Iniciação de propriedades
   WeaponRadiance.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = `radiance`;
-
   // Superconstrutor
   m.WeaponSword.call( this, config );
 }
@@ -27,17 +22,16 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponRadiance );
 
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    weapon.name = 'radiance';
+
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
 
-    /// Título
-    content.title = 'Resplendor';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Quando desembainhada, da Espada que Resplandece irradia uma luminância como a de um brilhante sol. De toque suave e ardor penetrante, quem fita essa luz tem o coração aquecido, e a alma iluminada.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -78,15 +72,6 @@ defineProperties: {
         recovery: 0
       } ]
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pré-combates ou tão logo seja usada, dono e outros entes bióticos teus em sua casa ganham 3 marcadores de encorajado.\n\n' +
-      'Remove de dono e dos em sua casa a condição "apossado", e impede que eles a ganhem.\n\n' +
-      'Fichas na casa de dono: sendo pertences, são removidas; do contrário, tornam-se caótica e permanentemente incontroláveis.';
   }
 
   // Ordem inicial das variações desta carta na grade

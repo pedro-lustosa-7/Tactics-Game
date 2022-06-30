@@ -58,12 +58,6 @@ defineProperties: {
 
     /// Indica se ente não é controlável por seu jogador
     beast.isUncontrollable = true;
-
-    // Atribuição de propriedades de 'content'
-    let content = beast.content;
-
-    /// Subtítulo
-    content.subtitle = m.languages.keywords.getAttachability( 'Beast' );
   }
 }
 

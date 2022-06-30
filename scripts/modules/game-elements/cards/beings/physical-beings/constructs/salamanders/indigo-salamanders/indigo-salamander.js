@@ -55,14 +55,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = salamander.content;
 
-    /// Título
-    content.title = 'Salamandra Anilada';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Um fogo imbuído com perversidade emite mais calor, mas se torna mais bravio. Alcunhado de fogo maldito, fortalece-se ante a agonia de quem consome, e é embevecido pela vontade de extinguir.';
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
     let currentAttributes = content.stats.attributes.current;
@@ -92,15 +86,6 @@ defineProperties: {
       // Elementais
       mana: 1
     } );
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pós-combates, perde 8 pontos de vida; em combates, restaura 1 ponto de vida para cada 2 pontos de dano que infligir.\n\n' +
-      'Torna-se caótica e permanentemente incontrolável tão logo o convocante seja inativado, ou no pós-combate de um turno em cujo combate não acionou "atacar".\n\n' +
-      'Finda alvos que remover.';
   }
 
   // Ordem inicial das variações desta carta na grade

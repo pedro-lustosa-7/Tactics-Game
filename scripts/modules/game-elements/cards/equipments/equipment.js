@@ -23,8 +23,8 @@ export const Equipment = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Subtítulo
-  content.subtitle = m.languages.keywords.getEquipage( typeset.equipage );
+  //// Atribuição dos dados de localização
+  m.languages.cards.setData( this );
 
   //// Tipagem
 

@@ -8,11 +8,6 @@ export const GarmentRobeOfTheMagi = function ( config = {} ) {
   // Iniciação de propriedades
   GarmentRobeOfTheMagi.init( this );
 
-  // Atribuição de propriedades pré-superconstrutor
-
-  /// Nome
-  this.name = 'robe-of-the-magi';
-
   // Superconstrutor
   m.Garment.call( this, config );
 }
@@ -27,17 +22,16 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( garment instanceof GarmentRobeOfTheMagi );
 
+    // Atribuição de propriedades iniciais
+
+    /// Nome
+    garment.name = 'robe-of-the-magi';
+
     // Atribuição de propriedades de 'content'
     let content = garment.content;
 
-    /// Título
-    content.title = 'Manto dos Arcanistas';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'É dito que, em tempos imemoriais, um ancião transferiu parte de sua alma para este manto, almejando eternizar seus atos. Fato é que, com ele, mesmo a magia de noviços se confunde com a de arquimagos.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -67,14 +61,6 @@ defineProperties: {
         ether: 0
       }
     }
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Canalizações de dono ganham automática e gratuitamente os efeitos de "Acelerar", "Estender" e "Potencializar", magias cuja canalização, pois, torna-se desabilitada a ele.\n\n' +
-      'Este traje apenas surte efeito enquanto for o único usado por dono.';
   }
 
   // Ordem inicial das variações desta carta na grade

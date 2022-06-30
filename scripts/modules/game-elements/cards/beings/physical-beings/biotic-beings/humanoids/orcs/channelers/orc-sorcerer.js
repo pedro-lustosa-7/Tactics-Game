@@ -34,9 +34,6 @@ export const OrcSorcerer = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Título
-  content.title = `${ m.languages.keywords.getRoleName( typeset.role.name ) } ${ m.languages.keywords.getExperienceGrade( grade ) }`;
-
   //// Tipagem
 
   ///// Experiência
@@ -104,9 +101,6 @@ defineProperties: {
 
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Orcas são tradicionalmente servis aos orques. As com mana, porém, são promovidas para xamãs de sua tribo, atuando, por extensão, como seu alicerce moral e espiritual.';
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = content.typeset.role;

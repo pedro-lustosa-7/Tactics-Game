@@ -46,14 +46,8 @@ defineProperties: {
     // Atribuição de propriedades de 'content'
     let content = implement.content;
 
-    /// Título
-    content.title = 'Flauta da Lupimancia';
-
     /// Imagem
     content.image = 'card-front';
-
-    /// Epígrafe
-    content.epigraph = 'Quando tocada sob certa melodia, esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Ao se aproximarem de seu emissor, a melodia lhes induz obediência.';
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
@@ -72,13 +66,6 @@ defineProperties: {
 
     /// Empunhadura
     typeset.wielding = 'two-handed';
-
-    // Atribuição de propriedades de 'content.effects'
-    let effects = content.effects;
-
-    /// Descrição
-    effects.description =
-      'Em pré-combates, este apetrecho convoca 1 lobo, que posicionas em uma zona de engajamento.';
   }
 
   // Ordem inicial das variações desta carta na grade
