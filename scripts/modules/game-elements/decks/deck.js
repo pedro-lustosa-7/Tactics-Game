@@ -536,7 +536,7 @@ defineProperties: {
           // Validação de restrições especiais
 
           /// Filtra superescopos sem restrições especiais
-          if( !commandScopes[ superScope ].total.constraint ) continue;
+          if( !commandScopes[ superScope ].total.constraint.description ) continue;
 
           /// Verifica se existem cartas no conjunto de baralhos que não atendem às restrições especiais
           if( !commandScopes[ superScope ].total.constraint.check( ...( cards[ superScope + 's' ].concat( sideDeck?.cards[ superScope + 's' ] ?? [] ) ) ) ) {

@@ -70,7 +70,9 @@ export const command = function () {
         scopes[ superScope ].total = scopeStats;
 
         // Adiciona a estatísticas de escopo de superescopos propriedade para restrições especiais
-        scopes[ superScope ].total.constraint = null;
+        scopes[ superScope ].total.constraint = {
+          check: ( ...cards ) => true, description: ''
+        };
       }
 
       // Salva valor original do escopo de quantidade máxima de humanos
@@ -117,7 +119,16 @@ export const command = function () {
       // Itera por escopos passados
       for( let superScope in scopes ) {
         // Atribuição de propriedades de superescopos
-        if( scopes[ superScope ].total ) Object.assign( this.scopes[ superScope ].total, scopes[ superScope ].total );
+        if( scopes[ superScope ].total ) {
+          // Identificadores
+          let scopeTotal = this.scopes[ superScope ].total;
+
+          // Valores mínimo e máximo
+          for( let property of [ 'min', 'max' ] ) scopeTotal[ property ] = scopes[ superScope ].total[ property ] ?? scopeTotal[ property ];
+
+          // Validação da restrição especial, quando existente
+          scopeTotal.constraint.check = scopes[ superScope ].total.constraint?.check ?? scopeTotal.constraint.check;
+        }
 
         // Itera por subescopos
         for( let subScope in scopes[ superScope ] ) {

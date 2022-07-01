@@ -1637,7 +1637,7 @@ defineProperties: {
         function getTextsHoverText( scope ) {
           return `Mínimo: ${ scope.min.toString() }\n` +
                  `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }` +
-                 ( scope.constraint ? '\n' + scope.constraint.description : '' );
+                 ( scope.constraint.description ? '\n' + scope.constraint.description : '' );
         }
       }
 

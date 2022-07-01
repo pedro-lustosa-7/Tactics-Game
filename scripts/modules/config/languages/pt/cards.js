@@ -55,7 +55,11 @@ import * as m from '../../../../modules.js';
                   'A serviço de uma civilização humana, Gaspar é um general de ampla experiência. ' +
                   'Em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, ele foi escolhido para cocomandar um regimento fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
                 effects:
-                  'A remoção deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.'
+                  'A remoção deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.',
+                creaturesConstraint:
+                  'Obrigatórios ' + ( m.languages.keywords.getRoleType( 'melee', { person: true } ) + ' ' + m.languages.keywords.getRace( 'dwarf' ) + ' de ' +
+                  m.languages.keywords.getExperienceLevel( 4 ) + ' e ' + m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' ' +
+                  m.languages.keywords.getRace( 'elf' ) + ' de ' + m.languages.keywords.getExperienceLevel( 4 ) ).toLowerCase() + '.'
               };
             case 'ixohch':
               return {
@@ -66,7 +70,10 @@ import * as m from '../../../../modules.js';
                   'Ele, então, conseguiu alistar tribos vizinhas para uma marcha às terras civilizadas, sob um exército alcunhado de A Grande Horda.',
                 effects:
                   'Para cada humanoide do oponente que removeres, ganhas 1 ponto de destino: intransitivo, se esse humanoide for um orque, goblin ou ogro; transitivo, do contrário.\n\n' +
-                  'Paradas de combate ofensivas tuas têm um modificador de ataque estático igual à diferença entre os pontos de destino atuais teus e do oponente.'
+                  'Paradas de combate ofensivas tuas têm um modificador de ataque estático igual à diferença entre os pontos de destino atuais teus e do oponente.',
+                creaturesConstraint:
+                  'Sem criaturas de ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' outras que ' +
+                  m.languages.keywords.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
               };
             case 'nathera':
               return {
@@ -100,7 +107,11 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Ao fim de arranjos, deves trocar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de preço igual ou menor que o da relíquia. ' +
                   'Se o tamanho da relíquia trocada não for igual ao de nenhum ente de seu novo baralho, ele muda para o de seu comandante.\n\n' +
-                  'Em batalhas, derrotas o oponente caso a relíquia trocada não esteja ativa.'
+                  'Em batalhas, derrotas o oponente caso a relíquia trocada não esteja ativa.',
+                creaturesConstraint:
+                  'Sem ' + ( m.languages.keywords.getRoleType( 'magical', { person: true, plural: true } ) + ' ' +
+                  m.languages.keywords.getRace( 'halfing', { plural: true } ) + '; obrigatório ' +
+                  m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' de ' + m.languages.keywords.getExperienceLevel( 4 ) ).toLowerCase() + '.'
               };
             case 'finnael':
               return {
@@ -120,7 +131,11 @@ import * as m from '../../../../modules.js';
                   'Desejando, porém, uma posição de poder, ele pactuou com um demônio, que, então, prometeu-lhe o comando de um povo mais submisso caso ele, quando oportuno, exterminasse sua malta.\n\n' +
                   'Feito isso, Wimis foi levado até uma tribo orque escravista, cujo espírito guia predissera a chegada de um venerável bruxo goblin.',
                 effects:
-                  'Humanoides de nível 1 teus a serem afastados pelo oponente são, ao invés disso, suspensos, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.'
+                  'Humanoides de nível 1 teus a serem afastados pelo oponente são, ao invés disso, suspensos, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.',
+                creaturesConstraint:
+                  'Sem ' + ( m.languages.keywords.getRace( 'orc', { plural: true } ) + ' de ' + m.languages.keywords.getExperienceLevel( 1 ) +
+                  '; sem criaturas de ' + m.languages.keywords.getExperienceLevel( 3 ) + ' outras que ' +
+                  m.languages.keywords.getRace( 'orc', { plural: true } ) ).toLowerCase() + '.'
               };
             case 'gamomba':
               return {
@@ -2085,6 +2100,9 @@ import * as m from '../../../../modules.js';
 
       // Atribuição da descrição do efeito, quando existente
       card.content.effects.description = cardData.effects ?? '';
+
+      // Para comandantes, caso existam restrições especiais, atribui sua descrição
+      if( cardData.creaturesConstraint ) card.content.stats.command.scopes.creature.total.constraint.description = cardData.creaturesConstraint;
     }
   }
 } )();

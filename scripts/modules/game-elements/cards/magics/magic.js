@@ -41,9 +41,6 @@ export const Magic = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Atribuição dos dados de localização
-  m.languages.cards.setData( this );
-
   //// Estatísticas
   stats: {
     let currentManaCost = stats.current.manaCost;

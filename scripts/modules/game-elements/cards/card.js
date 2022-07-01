@@ -9,6 +9,9 @@ export const Card = function ( config = {} ) {
   var deck = config.deck,
       { content, content: { designation }, content: { typeset }, content: { stats } } = this;
 
+  // Atribuição dos dados de localização
+  m.languages.cards.setData( this );
+
   // Até que quantidade de moedas de uma carta seja definida, torna-a 100
   if( !stats.command && !this.isToken ) this.coins.current ||= 100;
 

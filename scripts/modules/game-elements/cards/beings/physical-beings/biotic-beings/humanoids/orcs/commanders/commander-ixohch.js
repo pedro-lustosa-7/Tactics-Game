@@ -27,10 +27,7 @@ export const CommanderIxohch = function ( config = {} ) {
     command.setScopes( {
       creature: {
         total: { min: 9, max: 11, constraint: {
-          check: ( ...cards ) => cards.every( card => card.content.typeset.experience.level != 4 || card.content.typeset.race == 'orc' ),
-          description:
-            'Sem criaturas de ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' outras que ' +
-            m.languages.keywords.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
+          check: ( ...cards ) => cards.every( card => card.content.typeset.experience.level != 4 || card.content.typeset.race == 'orc' )
         } },
         race: {
           orc: { min: 4, max: 8 },

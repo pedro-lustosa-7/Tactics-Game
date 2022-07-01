@@ -31,12 +31,7 @@ export const CommanderGaspar = function ( config = {} ) {
             ( card.content.typeset.race == 'elf' && card.content.typeset.role.type == 'magical' && ( !card.deck || !commander.deck?.cards.some(
               deckCard => deckCard != card && deckCard.content.typeset.race == 'elf' && deckCard.content.typeset.experience.level == 4
             ) ) )
-          ),
-          description:
-            'Obrigatórios ' + m.languages.keywords.getRoleType( 'melee', { person: true } ).toLowerCase() + ' ' +
-            m.languages.keywords.getRace( 'dwarf' ).toLowerCase() + ' de ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' e ' +
-            m.languages.keywords.getRoleType( 'magical', { person: true } ).toLowerCase() + ' ' + m.languages.keywords.getRace( 'elf' ).toLowerCase() + ' de ' +
-            m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + '.'
+          )
         } },
         race: {
           human: { min: 1, max: 3 },

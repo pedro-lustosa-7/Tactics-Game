@@ -55,7 +55,11 @@ import * as m from '../../../../modules.js';
                   'A serviço de uma civilização humana, Gaspar é um general de ampla experiência. ' +
                   'Em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, ele foi escolhido para cocomandar um regimento fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
                 effects:
-                  'A remoção deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.'
+                  'A remoção deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.',
+                creaturesConstraint:
+                  'Required ' + ( m.languages.keywords.getExperienceLevel( 4 ) + ' ' + m.languages.keywords.getRoleType( 'melee', { person: true } ) + ' ' +
+                  m.languages.keywords.getRace( 'dwarf' ) + ' and ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
+                  m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' ' + m.languages.keywords.getRace( 'elf' ) ).toLowerCase() + '.'
               };
             case 'ixohch':
               return {
@@ -66,7 +70,10 @@ import * as m from '../../../../modules.js';
                   'Ele, então, conseguiu alistar tribos vizinhas para uma marcha às terras civilizadas, sob um exército alcunhado de A Grande Horda.',
                 effects:
                   'Para cada humanoide do oponente que removeres, ganhas 1 ponto de destino: intransitivo, se esse humanoide for um orque, goblin ou ogro; transitivo, do contrário.\n\n' +
-                  'Paradas de combate ofensivas tuas têm um modificador de ataque estático igual à diferença entre os pontos de destino atuais teus e do oponente.'
+                  'Paradas de combate ofensivas tuas têm um modificador de ataque estático igual à diferença entre os pontos de destino atuais teus e do oponente.',
+                creaturesConstraint:
+                  'No creatures of ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' aside from ' +
+                  m.languages.keywords.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
               };
             case 'nathera':
               return {
@@ -100,7 +107,11 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Ao fim de arranjos, deves trocar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de preço igual ou menor que o da relíquia. ' +
                   'Se o tamanho da relíquia trocada não for igual ao de nenhum ente de seu novo baralho, ele muda para o de seu comandante.\n\n' +
-                  'Em batalhas, derrotas o oponente caso a relíquia trocada não esteja ativa.'
+                  'Em batalhas, derrotas o oponente caso a relíquia trocada não esteja ativa.',
+                creaturesConstraint:
+                  'No ' + ( m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' ' +
+                  m.languages.keywords.getRace( 'halfing', { plural: true } ) + '; required ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
+                  m.languages.keywords.getRoleType( 'magical', { person: true } ) ).toLowerCase() + '.'
               };
             case 'finnael':
               return {
@@ -120,7 +131,11 @@ import * as m from '../../../../modules.js';
                   'Desejando, porém, uma posição de poder, ele pactuou com um demônio, que, então, prometeu-lhe o comando de um povo mais submisso caso ele, quando oportuno, exterminasse sua malta.\n\n' +
                   'Feito isso, Wimis foi levado até uma tribo orque escravista, cujo espírito guia predissera a chegada de um venerável bruxo goblin.',
                 effects:
-                  'Humanoides de nível 1 teus a serem afastados pelo oponente são, ao invés disso, suspensos, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.'
+                  'Humanoides de nível 1 teus a serem afastados pelo oponente são, ao invés disso, suspensos, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.',
+                creaturesConstraint:
+                  'No ' + ( m.languages.keywords.getExperienceLevel( 1 ) + ' ' + m.languages.keywords.getRace( 'orc', { plural: true } ) +
+                  '; no creatures of ' + m.languages.keywords.getExperienceLevel( 3 ) + ' aside from ' +
+                  m.languages.keywords.getRace( 'orc', { plural: true } ) ).toLowerCase() + '.'
               };
             case 'gamomba':
               return {
@@ -549,19 +564,19 @@ import * as m from '../../../../modules.js';
           switch( cardName ) {
             case 'smooth-club':
               return {
-                title: 'Porrete Liso',
+                title: 'Smooth Club',
                 epigraph:
                   'Ainda que haja armas mais sofisticadas para cada situação de luta, em muitas um simples porrete basta.'
               };
             case 'spiked-club':
               return {
-                title: 'Porrete Cravado',
+                title: 'Spiked Club',
                 epigraph:
                   'Quando em dúvida se um simples porrete resolverá um engajamento, povos rústicos costumam adicionar cravas a ele.'
               };
             case 'flanged-mace':
               return {
-                title: 'Maça Flangeada',
+                title: 'Flanged Mace',
                 epigraph:
                   'Maças flangeadas contrapõem, sobretudo, armaduras pesadas, pois suas flanges minimizam o risco de colisões contra elas serem defletidas.',
                 effects:
@@ -569,7 +584,7 @@ import * as m from '../../../../modules.js';
               };
             case 'war-hammer':
               return {
-                title: 'Martelo de Guerra',
+                title: 'War Hammer',
                 epigraph:
                   'Martelos de guerra foram projetados para destruir armaduras pesadas – e quem quer que as esteja trajando.',
                 effects:
@@ -586,7 +601,7 @@ import * as m from '../../../../modules.js';
               };
             case 'flail':
               return {
-                title: 'Mangual',
+                title: 'Flail',
                 epigraph:
                   'Manguais não são muito precisos, mas, por desferirem ataques em rápida sucessão, eventualmente acertam alguém.',
                 effects:
@@ -594,7 +609,7 @@ import * as m from '../../../../modules.js';
               };
             case 'smasher-maul':
               return {
-                title: 'Malho Esmagador',
+                title: 'Smasher Maul',
                 epigraph:
                   'Destemido, o anão investiu rumo ao inimigo com seu malho encantado, e com facilidade acertou seu busto. Após o impacto, de seu corpo, de pedra, não restou nada senão ruína e pó.',
                 effects:
@@ -603,31 +618,31 @@ import * as m from '../../../../modules.js';
               };
             case 'gladius':
               return {
-                title: 'Gládio',
+                title: 'Gladius',
                 epigraph:
                   'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram a arma padrão de espadeiros. Na atualidade, eles mormente são uma arma de defesa pessoal.'
               };
             case 'falchion':
               return {
-                title: 'Alfange',
+                title: 'Falchion',
                 epigraph:
                   'Em batalhas, alfanges costumam ser usadas como armas de contingência, geralmente por os que preferem não estar em engajamentos próximos se puderem evitar.'
               };
             case 'bastard-sword':
               return {
-                title: 'Espada Bastarda',
+                title: 'Bastard Sword',
                 epigraph:
                   'Chama-se de bastarda qualquer espada pequena o suficiente para o uso com uma mão, mas grande o suficiente para aumentar seu desempenho quando usada com duas mãos.'
               };
             case 'longsword':
               return {
-                title: 'Montante',
+                title: 'Longsword',
                 epigraph:
                   'Um montante habilmente manejado desmembra facilmente qualquer um sem proteção adequada.'
               };
             case 'radiance':
               return {
-                title: 'Resplendor',
+                title: 'Radiance',
                 epigraph:
                   'Quando desembainhada, da Espada que Resplandece irradia uma luminância como a de um brilhante sol. De toque suave e ardor penetrante, quem fita essa luz tem o coração aquecido, e a alma iluminada.',
                 effects:
@@ -637,7 +652,7 @@ import * as m from '../../../../modules.js';
               };
             case 'battle-axe':
               return {
-                title: 'Machado de Guerra',
+                title: 'Battle Axe',
                 epigraph:
                   'Apesar de seu curto alcance, não é preciso muita destreza para que machados de guerra causem ferimentos fatais em quem atingem.'
               };
@@ -649,13 +664,13 @@ import * as m from '../../../../modules.js';
               };
             case 'pollaxe':
               return {
-                title: 'Acha',
+                title: 'Pollaxe',
                 epigraph:
                   'Achas costumam ser as armas de haste mais estimadas pela nobreza. Abundam manuais que ensinam seu uso em duelos, e é comum que os campeões destes tenham desde pequenos praticado o manejo de uma.'
               };
             case 'desolator':
               return {
-                title: 'Desoladora',
+                title: 'Desolator',
                 epigraph:
                   'Aos montes fogem os inimigos que avistam a Foice que Desola; todos já ouviram histórias sobre como ela ultraja A Morte. Tão cruel, não se contenta só com a carne: também reclama a alma de quem degola.',
                 effects:
@@ -664,7 +679,7 @@ import * as m from '../../../../modules.js';
               };
             case 'spear':
               return {
-                title: 'Lança',
+                title: 'Spear',
                 epigraph:
                   'Fáceis de massificar e de – até por civis – usar, poucos são os povos que nos campos de batalha não fazem de lanceiros seu combatente próximo nuclear.',
                 effects:
@@ -672,7 +687,7 @@ import * as m from '../../../../modules.js';
               };
             case 'ranseur':
               return {
-                title: 'Rawcon',
+                title: 'Ranseur',
                 epigraph:
                   'Rawcones são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de possivelmente desarmar o adversário.',
                 effects:
@@ -680,13 +695,13 @@ import * as m from '../../../../modules.js';
               };
             case 'halberd':
               return {
-                title: 'Alabarda',
+                title: 'Halberd',
                 epigraph:
                   'Alabardas costumam ser portadas por lanceiros experientes, e são temidas tanto por sua capacidade de corte quanto por sua capacidade de perfuração.'
               };
             case 'pike':
               return {
-                title: 'Pique',
+                title: 'Pike',
                 epigraph:
                   'A vantagem dos piques está na formação enfileirada de seus combatentes, em que um piqueiro resguarda de ataques seu ladeado.',
                 effects:
@@ -695,7 +710,7 @@ import * as m from '../../../../modules.js';
               };
             case 'drill-spear':
               return {
-                title: 'Lança-Furadeira',
+                title: 'Drill Spear',
                 epigraph:
                   'Com o devido impulso, esta lança pode abrir caminho até teus inimigos mesmo quando protegidos por armaduras pesadas.',
                 effects:
@@ -703,13 +718,13 @@ import * as m from '../../../../modules.js';
               };
             case 'buckler':
               return {
-                title: 'Broquel',
+                title: 'Buckler',
                 epigraph:
                   'Broquéis são pequenos escudos redondos e, geralmente, metálicos, usados por os que desejam proteção básica no combate próximo sem uma perda de mobilidade.'
               };
             case 'rondache':
               return {
-                title: 'Rodela',
+                title: 'Rondache',
                 epigraph:
                   'Rodelas são escudos metálicos redondos e de médio porte, que balanceam proteção e mobilidade.'
               };
@@ -718,7 +733,7 @@ import * as m from '../../../../modules.js';
               let damageLimit = cardSize == 'large' ? 150 : cardSize == 'medium' ? 100 : 50;
 
               return {
-                title: 'Escutum',
+                title: 'Scutum',
                 epigraph:
                   'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Oferecem ótima proteção, mas são frágeis, e tendem a quebrar ante constantes colisões.',
                 effects:
@@ -727,37 +742,37 @@ import * as m from '../../../../modules.js';
             }
             case 'aspis':
               return {
-                title: 'Áspide',
+                title: 'Aspis',
                 epigraph:
                   'Áspides são escudos redondos de madeira revestida em bronze. Oferecem boa proteção, mas à custa de uma mobilidade muito reduzida.'
               };
             case 'watchful-shield':
               return {
-                title: 'Escudo Vigilante',
+                title: 'Watchful Shield',
                 epigraph:
                   'Com sua lança, ele desferiu contra mim várias estocadas em rápida sucessão, mas meu escudo, magicamente animado, propeliu-se em minha defesa mais rápido que o que meu instinto pôde acompanhar.'
               };
             case 'sling':
               return {
-                title: 'Funda',
+                title: 'Sling',
                 epigraph:
                   'Comumente, atiradores precisam praticar o uso da funda durante anos até estarem aptos a usá-la com eficácia no combate. Seus seixos, porém, em muitos casos são mais letais do que flechas.'
               };
             case 'shortbow':
               return {
-                title: 'Arco Curto',
+                title: 'Shortbow',
                 epigraph:
                   'Arcos curtos são armas de confecção relativamente simples, mas demandam força e muita prática para serem usados com eficácia.'
               };
             case 'longbow':
               return {
-                title: 'Arco Longo',
+                title: 'Longbow',
                 epigraph:
                   'Ainda que sejam os arcos mundanos mais letais já feitos, o uso de arcos longos demanda substancial força física.'
               };
             case 'crossbow':
               return {
-                title: 'Besta',
+                title: 'Crossbow',
                 epigraph:
                   'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus tiros costumam ser mais potentes, e elas podem ser facilmente usadas por leigos.',
                 effects:
@@ -765,37 +780,37 @@ import * as m from '../../../../modules.js';
               };
             case 'gambeson':
               return {
-                title: 'Jaquetão',
+                title: 'Gambeson',
                 epigraph:
                   'Jaquetões são vestimentas estofadas com muitas camadas de linho, lã e afins. Isso os torna particularmente bons em mitigar a força de impactos concussivos.'
               };
             case 'chain-mail':
               return {
-                title: 'Cota de Malhas',
+                title: 'Chain Mail',
                 epigraph:
                   'Cotas de malhas são formadas por argolas metálicas entrelaçadas. Eficazes mormente contra cortes, também protegem contra pequenas correntes elétricas quando com elos em um circuito até o chão.'
               };
             case 'scale-armor':
               return {
-                title: 'Armadura Escamada',
+                title: 'Scale Armor',
                 epigraph:
                   'Armaduras escamadas consistem em pequenas placas metálicas sobrepostas, em um suporte de tecido ou couro. Oferecem tanto uma proteção quanto uma cobertura razoáveis.'
               };
             case 'brigandine':
               return {
-                title: 'Brigantina',
+                title: 'Brigandine',
                 epigraph:
                   'Brigantinas são vestimentas têxteis com placas de metal internas. Usadas, sobretudo, para proteção contra cortes e perfurações, sua maior desvantagem é a cobertura, relativamente pequena.'
               };
             case 'plate-armor':
               return {
-                title: 'Armadura de Placas',
+                title: 'Plate Armor',
                 epigraph:
                   'Entre armaduras mundanas, as de placas oferecem a melhor proteção geral, com ótima cobertura. Porém, seu alto custo de produção restringe seu uso apenas aos combatentes mais valiosos.'
               };
             case 'sublime-robe':
               return {
-                title: 'Manto Sublime',
+                title: 'Sublime Robe',
                 epigraph:
                   'Este manto muda de cor segundo o humor de quem o veste. Todas, porém, irradiam uma aura intensa de magnificência.',
                 effects:
@@ -804,7 +819,7 @@ import * as m from '../../../../modules.js';
               };
             case 'robe-of-retainment':
               return {
-                title: 'Manto da Retenção',
+                title: 'Robe of Retainment',
                 epigraph:
                   'Embutido com propriedades de conservação mânica, este manto é particularmente apropriado para a canalização de magias demandantes.',
                 effects:
@@ -813,7 +828,7 @@ import * as m from '../../../../modules.js';
               };
             case 'martyr-shroud':
               return {
-                title: 'Mortalha do Martírio',
+                title: 'Martyr Shroud',
                 epigraph:
                   'Louvados serão os que com a alma de mártir dedicarem a vida nesta guerra; o sangue a tingir sua mortalha será, pois, um testemunho aos anais de sua fé inquebrantável na nobreza de nossa causa.',
                 effects:
@@ -822,7 +837,7 @@ import * as m from '../../../../modules.js';
               };
             case 'absorption-cuirass':
               return {
-                title: 'Couraça de Absorção',
+                title: 'Absorption Cuirass',
                 epigraph:
                   'Se realmente enfrentarei um powthe, sinto-me mais protegido com esta couraça mágica do que com qualquer armadura de placas que tenhas para oferecer.',
                 effects:
@@ -831,7 +846,7 @@ import * as m from '../../../../modules.js';
               };
             case 'bone-mail':
               return {
-                title: 'Malha de Ossos',
+                title: 'Bone Mail',
                 epigraph:
                   'Devido à facilidade que têm em conservar vitalidade, os ossos de malhas costumam ser encantados de modo a capturarem parte da energia vital dispersa com a morte, para então a liberarem enquanto éter.',
                 effects:
@@ -840,7 +855,7 @@ import * as m from '../../../../modules.js';
               };
             case 'robe-of-the-magi':
               return {
-                title: 'Manto dos Arcanistas',
+                title: 'Robe of the Magi',
                 epigraph:
                   'É dito que, em tempos imemoriais, um ancião transferiu parte de sua alma para este manto, almejando eternizar seus atos. Fato é que, com ele, mesmo a magia de noviços se confunde com a de arquimagos.',
                 effects:
@@ -849,7 +864,7 @@ import * as m from '../../../../modules.js';
               };
             case 'armor-of-the-heroes':
               return {
-                title: 'Armadura dos Heróis',
+                title: 'Armor of the Heroes',
                 epigraph:
                   'Abundam lendas sobre heróis que, em defesa de seu povo, venceram lutas contra monstros primordiais. Atualmente, esta armadura parece ser a única possível reminiscência das trajadas por esses heróis.'
               };
@@ -858,7 +873,7 @@ import * as m from '../../../../modules.js';
               let segmentsAmount = cardSize == 'large' ? '3 segmentos' : cardSize == 'medium' ? '2 segmentos' : '1 segmento';
 
               return {
-                title: 'Berrante',
+                title: 'Horn',
                 epigraph:
                   'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.',
                 effects:
@@ -867,7 +882,7 @@ import * as m from '../../../../modules.js';
             }
             case 'pavise':
               return {
-                title: 'Pavês',
+                title: 'Pavise',
                 epigraph:
                   'O pavês é um escudo retangular que, comumente de tamanho similar ao de seu carregador, é firmado ao terreno em frente a este para lhe fornecer cobertura contra projéteis.',
                 effects:
@@ -876,7 +891,7 @@ import * as m from '../../../../modules.js';
               };
             case 'poison':
               return {
-                title: 'Veneno',
+                title: 'Poison',
                 epigraph:
                   'Uma boa dose de qualquer dos venenos mais potentes é suficiente para tombar até as maiores criaturas.',
                 effects:
@@ -885,7 +900,7 @@ import * as m from '../../../../modules.js';
               };
             case 'pitch':
               return {
-                title: 'Piche',
+                title: 'Pitch',
                 epigraph:
                   'Projéteis banhados em piche tornam-se incendiários, trocando precisão por poder de fogo.',
                 effects:
@@ -894,7 +909,7 @@ import * as m from '../../../../modules.js';
               };
             case 'scepter-of-command':
               return {
-                title: 'Cetro da Autarquia',
+                title: 'Scepter of Command',
                 epigraph:
                   'Supremo soberano, de o que estiver na terra a no céu, de o que estiver no físico a no astral, que este cetro assegure que nada fuja de teu poder.',
                 effects:
@@ -906,7 +921,7 @@ import * as m from '../../../../modules.js';
               let manaLimit = cardSize == 'large' ? 15 : cardSize == 'medium' ? 10 : 5;
 
               return {
-                title: 'Bastão de Absorção',
+                title: 'Rod of Absorption',
                 epigraph:
                   'Caminhei com o bastão pela campina, até o sentir vibrar levemente em minha mão. Ergui-o e sua gema, que começou a brilhar, indicou-me o início da absorção do mana que detectara.',
                 effects:
@@ -919,7 +934,7 @@ import * as m from '../../../../modules.js';
               let damageAmount = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
 
               return {
-                title: 'Cajado Chamejante',
+                title: 'Blazing Staff',
                 epigraph:
                   'Este cajado armazena uma quantidade oscilante de energia, convertida em um disparo de fogo ao ser ejetada por sua boca. Ele atinge seu pico de energia quando fica quase quente demais ao toque.',
                 effects:
@@ -933,7 +948,7 @@ import * as m from '../../../../modules.js';
               let maxEnergy = cardSize == 'large' ? 8 : cardSize == 'medium' ? 6 : 4;
 
               return {
-                title: 'Báculo do Umbral',
+                title: 'Shadow Wand',
                 epigraph:
                   'Este báculo, nomeado em alusão ao povo das sombras, é capaz de devorar espíritos. Ele também pode liberar o éter drenado, via o disparo de uma esfera explosiva.',
                 effects:
@@ -945,7 +960,7 @@ import * as m from '../../../../modules.js';
               let damageAmount = cardSize == 'large' ? '3 pontos' : cardSize == 'medium' ? '2 pontos' : '1 ponto';
 
               return {
-                title: 'Manoplas de Choque',
+                title: 'Shock Gauntlets',
                 epigraph:
                   'Algumas manoplas são magicamente carregadas, de modo a lançarem uma descarga elétrica ante fortes colisões. O choque que geram, raramente letal, é, sobretudo, um meio para atordoar seu receptor.',
                 effects:
@@ -955,7 +970,7 @@ import * as m from '../../../../modules.js';
             }
             case 'strength-bracelets':
               return {
-                title: 'Braceletes da Força',
+                title: 'Strength Bracelets',
                 epigraph:
                   'Estes braceletes não apenas aumentam a força de seu portador, mas também o deixam mais resistente a doenças e outras enfermidades físicas.',
                 effects:
@@ -963,7 +978,7 @@ import * as m from '../../../../modules.js';
               };
             case 'resolve-diadem':
               return {
-                title: 'Diadema do Aferro',
+                title: 'Resolve Diadem',
                 epigraph:
                   'Este diadema apura a mente de quem o usa. Mesmo que antes de cingido em seu portador imperem relutância ou languidez, estas perdem lugar para uma intensa presteza.',
                 effects:
@@ -971,7 +986,7 @@ import * as m from '../../../../modules.js';
               };
             case 'vigil-amulet':
               return {
-                title: 'Amuleto da Presença',
+                title: 'Vigil Amulet',
                 epigraph:
                   'A morte dos com este amuleto não os deixará muito distantes dos vivos. Se comprometidos com seus deveres, ainda conseguirão os exercer.',
                 effects:
@@ -980,7 +995,7 @@ import * as m from '../../../../modules.js';
               };
             case 'orichalcum-pendant':
               return {
-                title: 'Pingente de Oricalco',
+                title: 'Orichalcum Pendant',
                 epigraph:
                   'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas conferiam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.',
                 effects:
@@ -988,7 +1003,7 @@ import * as m from '../../../../modules.js';
               };
             case 'ring-of-protection':
               return {
-                title: 'Anel da Proteção',
+                title: 'Ring of Protection',
                 epigraph:
                   'O capitão nunca era visto sem aquele anel. E, afinal, por que deveria? Após sobreviver a terceira tentativa de assassinato, começamos a acreditar que ele era de fato uma espécie de talismã protetor.',
                 effects:
@@ -996,7 +1011,7 @@ import * as m from '../../../../modules.js';
               };
             case 'wolfmancy-flute':
               return {
-                title: 'Flauta da Lupimancia',
+                title: 'Wolfmancy Flute',
                 epigraph:
                   'Quando tocada sob certa melodia, esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Ao se aproximarem de seu emissor, a melodia lhes induz obediência.',
                 effects:
@@ -1007,7 +1022,7 @@ import * as m from '../../../../modules.js';
               let manaLimit = cardSize == 'large' ? 15 : cardSize == 'medium' ? 10 : 5;
 
               return {
-                title: 'Urna de Ectoplasma',
+                title: 'Ectoplasm Urn',
                 epigraph:
                   'O acólito passara o dia com a urna, coletando resquícios de mana cidade adentro. À noite, retornou-a para o templo, e ao ser aberta seu ectoplasma saciou os espíritos que lá buscavam cuidados.',
                 effects:
@@ -1017,7 +1032,7 @@ import * as m from '../../../../modules.js';
             }
             case 'flying-carpet':
               return {
-                title: 'Tapete Voador',
+                title: 'Flying Carpet',
                 epigraph:
                   'Mais velozes do que qualquer animal terrestre, tapetes voadores são eficientes meios de locomoção. Contudo, não suportam muito peso, e para se estabilizarem precisam ser controlados com duas mãos.',
                 effects:
@@ -1030,7 +1045,7 @@ import * as m from '../../../../modules.js';
               let weightScore = cardSize == 'large' ? 0 : cardSize == 'medium' ? 1 : 2;
 
               return {
-                title: 'Botas da Levitação',
+                title: 'Boots of Levitation',
                 epigraph:
                   'Ao calçar as botas, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima minhas flechas abateram os inimigos sem que eles nada pudessem fazer a respeito.',
                 effects:
@@ -1040,7 +1055,7 @@ import * as m from '../../../../modules.js';
             }
             case 'awareness-potion':
               return {
-                title: 'Poção da Clareza',
+                title: 'Awareness Potion',
                 epigraph:
                   'Quando bebo esta poção, fico mais atento, e imediatamente sinto saber o melhor curso de ação a seguir ante a situação em que estiver.',
                 effects:
@@ -1049,7 +1064,7 @@ import * as m from '../../../../modules.js';
               };
             case 'nimbleness-potion':
               return {
-                title: 'Poção da Ligeireza',
+                title: 'Nimbleness Potion',
                 epigraph:
                   'Os que tomam esta poção tornam-se irrequietos, e não se cansam ante um ritmo motor frenético. Porém, apenas os com ótimo vigor conseguem resistir à exaustão corporal que marca o fim de seu efeito.',
                 effects:
@@ -1059,7 +1074,7 @@ import * as m from '../../../../modules.js';
               };
             case 'alertness-potion':
               return {
-                title: 'Poção do Alerta',
+                title: 'Alertness Potion',
                 epigraph:
                   'Usada em situações de risco, quem toma esta poção torna-se capaz de vislumbrar, pouco antes que aconteça, um futuro onde sua vida chega ao fim, mas contra o qual geralmente há tempo para se precaver.',
                 effects:
@@ -1069,7 +1084,7 @@ import * as m from '../../../../modules.js';
               };
             case 'non-combustible-oil':
               return {
-                title: 'Óleo Anticombustivo',
+                title: 'Non Combustible Oil',
                 epigraph:
                   'Passado por todo corpo, este óleo inibe a combustão, rapidamente apagando quaisquer chamas ateadas sobre si.',
                 effects:
@@ -1079,7 +1094,7 @@ import * as m from '../../../../modules.js';
               };
             case 'frenzy-fragrance':
               return {
-                title: 'Perfume Frenesiante',
+                title: 'Frenzy Fragrance',
                 epigraph:
                   'O soldado que se aproximou exalava um aroma como o de framboesa, mas que, de algum modo, ferveu meu sangue, e anuviou minha mente. Sob um estado bestial, logo tudo que pensava era em trucidá-lo.',
                 effects:
@@ -1088,7 +1103,7 @@ import * as m from '../../../../modules.js';
               };
             case 'holy-water':
               return {
-                title: 'Água Benta',
+                title: 'Holy Water',
                 epigraph:
                   'Soldado, não temas o mal extrafísico: foste aspergido por uma água abençoada por um Alto Sacerdote. Enquanto seu efeito durar, nenhuma entidade astral terá poder sobre ti.',
                 effects:
@@ -1097,7 +1112,7 @@ import * as m from '../../../../modules.js';
               };
             case 'mask-of-concealment':
               return {
-                title: 'Máscara da Ocultação',
+                title: 'Mask of Concealment',
                 epigraph:
                   'Após certo tempo imóvel, quem estiver com esta máscara deixará de ser detectável por sentidos físicos: ao olharem para seu portador, será visto apenas o que estiver além de si.',
                 effects:
@@ -1106,7 +1121,7 @@ import * as m from '../../../../modules.js';
               };
             case 'mirror-of-mutuality':
               return {
-                title: 'Espelho da Sintonia',
+                title: 'Mirror of Mutuality',
                 epigraph:
                   'Ao concentrar os pensamentos em um ente vivo enquanto se fita este espelho, após certo tempo ele passa a o mostrar. À medida que se observa a nova reflexão, um elo emocional se estabelece entre ambos.',
                 effects:
@@ -1115,7 +1130,7 @@ import * as m from '../../../../modules.js';
               };
             case 'bell-of-rest':
               return {
-                title: 'Sino do Descanso',
+                title: 'Bell of Rest',
                 epigraph:
                   'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.',
                 effects:
@@ -1123,7 +1138,7 @@ import * as m from '../../../../modules.js';
               };
             case 'anvil-of-souls':
               return {
-                title: 'Bigorna da Animação',
+                title: 'Anvil of Souls',
                 epigraph:
                   'Usada comumente para fabricar golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.',
                 effects:
@@ -1153,7 +1168,7 @@ import * as m from '../../../../modules.js';
           switch( cardName ) {
             case 'shape':
               return {
-                title: 'Esculpir',
+                title: 'Shape',
                 epigraph:
                   'O mana empregado por outras sendas não é mais que uma derivação do usado por metothes, que está em seu estado bruto.',
                 effects:
@@ -1162,7 +1177,7 @@ import * as m from '../../../../modules.js';
               };
             case 'orchestrate':
               return {
-                title: 'Orquestrar',
+                title: 'Orchestrate',
                 epigraph:
                   'Embora sentir, expelir e absorver o mana sejam habilidades elementares de metothes, eles costumam levar anos até que consigam o usar em seu estado livre.',
                 effects:
@@ -1171,7 +1186,7 @@ import * as m from '../../../../modules.js';
               };
             case 'weave':
               return {
-                title: 'Entrelaçar',
+                title: 'Weave',
                 epigraph:
                   'Laços mágicos entre dois canalizadores costumam ser criados para que eles executem magias de um modo que sozinhos não teriam o mana necessário para o fazer.',
                 effects:
@@ -1181,7 +1196,7 @@ import * as m from '../../../../modules.js';
               };
             case 'burn':
               return {
-                title: 'Queimar',
+                title: 'Burn',
                 epigraph:
                   'Embora alguns canalizadores consigam usar o mana bruto como complemento direto do lapidado, esse é um processo que os desgastaria fatalmente se repetido com frequência.',
                 effects:
@@ -1191,7 +1206,7 @@ import * as m from '../../../../modules.js';
               };
             case 'attract':
               return {
-                title: 'Atrair',
+                title: 'Attract',
                 epigraph:
                   'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem reproduzir tal fenômeno, de modo a deixar lugares com uma atração mágica irresistível.',
                 effects:
@@ -1200,7 +1215,7 @@ import * as m from '../../../../modules.js';
               };
             case 'wither':
               return {
-                title: 'Murchar',
+                title: 'Wither',
                 epigraph:
                   'Lugares podem ser magicamente esterelizados a ponto de canalizadores lá não conseguirem sentir seu próprio mana.',
                 effects:
@@ -1209,7 +1224,7 @@ import * as m from '../../../../modules.js';
               };
             case 'poke':
               return {
-                title: 'Cutucar',
+                title: 'Poke',
                 epigraph:
                   'Embora normalmente isto seja apenas uma forma incômoda de chamar a atenção, uma cutucada mental costuma bastar para quebrar a concentração para canalizações.',
                 effects:
@@ -1219,7 +1234,7 @@ import * as m from '../../../../modules.js';
               };
             case 'tear':
               return {
-                title: 'Rasgar',
+                title: 'Tear',
                 epigraph:
                   'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que junta os fios.',
                 effects:
@@ -1229,7 +1244,7 @@ import * as m from '../../../../modules.js';
               };
             case 'freeze':
               return {
-                title: 'Congelar',
+                title: 'Freeze',
                 epigraph:
                   'Mesmo quando um canalizador tem poder suficiente para confrontar grandes magias, às vezes ele apenas precisa que elas se silenciem durante um tempo.',
                 effects:
@@ -1239,7 +1254,7 @@ import * as m from '../../../../modules.js';
               };
             case 'suppress':
               return {
-                title: 'Suprimir',
+                title: 'Suppress',
                 epigraph:
                   'A magia do inimigo mais inócua é aquela que nunca é usada.',
                 effects:
@@ -1249,7 +1264,7 @@ import * as m from '../../../../modules.js';
               };
             case 'consume':
               return {
-                title: 'Consumir',
+                title: 'Consume',
                 epigraph:
                   'A energia espiritual é convertível em mana, à custa da absorção de seu ente pelo canalizador. Este, porém, pode sofrer dissociação da personalidade até que o ser astral seja completamente dissolvido.',
                 effects:
@@ -1259,7 +1274,7 @@ import * as m from '../../../../modules.js';
               };
             case 'scavenge':
               return {
-                title: 'Reciclar',
+                title: 'Scavenge',
                 epigraph:
                   'Magias interrompidas imperfeitamente deixam resíduos mânicos, que podem ser absorvidos por os que souberem como os procurar.',
                 effects:
@@ -1269,7 +1284,7 @@ import * as m from '../../../../modules.js';
               };
             case 'quicken':
               return {
-                title: 'Acelerar',
+                title: 'Quicken',
                 epigraph:
                   'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias de forma mais rápida do que o usual.',
                 effects:
@@ -1279,7 +1294,7 @@ import * as m from '../../../../modules.js';
               };
             case 'extend':
               return {
-                title: 'Estender',
+                title: 'Extend',
                 epigraph:
                   'Quando se domina a manipulação mânica em sua forma mais pura, é possível projetar o efeito de magias para uma distância superior a usual.',
                 effects:
@@ -1289,7 +1304,7 @@ import * as m from '../../../../modules.js';
               };
             case 'empower':
               return {
-                title: 'Potencializar',
+                title: 'Empower',
                 epigraph:
                   'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias potentes usando menos mana do que o usual.',
                 effects:
@@ -1299,7 +1314,7 @@ import * as m from '../../../../modules.js';
               };
             case 'reflect':
               return {
-                title: 'Refletir',
+                title: 'Reflect',
                 epigraph:
                   'Polos de magias são como faces de moedas: ambos podem ser vistos se alternada a perspectiva.',
                 effects:
@@ -1309,7 +1324,7 @@ import * as m from '../../../../modules.js';
               };
             case 'strengthness':
               return {
-                title: 'Fortalecimento',
+                title: 'Strengthness',
                 epigraph:
                   'Com sua força ampliada, o golpe de seu gada produziu um impacto forte o suficiente para nocautear aquele cavaleiro, mesmo em sua armadura.',
                 effects:
@@ -1318,7 +1333,7 @@ import * as m from '../../../../modules.js';
               };
             case 'regeneration':
               return {
-                title: 'Regeneração',
+                title: 'Regeneration',
                 epigraph:
                   'Provido de capacidade regenerativa por sua xamã, o orque sabia que os ferimentos lhe infligidos na batalha apenas o deixariam mais determinado a lutar.',
                 effects:
@@ -1327,7 +1342,7 @@ import * as m from '../../../../modules.js';
               };
             case 'body-cleansing':
               return {
-                title: 'Purificação Corporal',
+                title: 'Body Cleansing',
                 epigraph:
                   'Curandeiros mágicos costumam acompanhar exércitos em longas operações, garantindo a saúde de seus oficiais ante doenças e outras mazelas, de origem mágica ou não.',
                 effects:
@@ -1335,7 +1350,7 @@ import * as m from '../../../../modules.js';
               };
             case 'growth':
               return {
-                title: 'Crescimento',
+                title: 'Growth',
                 epigraph:
                   'Antigamente, era comum que gladiadores enfrentassem na arena ursos atrozes. Esses eram ursos com tamanho magicamente aumentado; sobre quatro patas, sua altura equivalia a de 2 humanos adultos.',
                 effects:
@@ -1345,7 +1360,7 @@ import * as m from '../../../../modules.js';
               };
             case 'pain-twist':
               return {
-                title: 'Dor Encaminhada',
+                title: 'Pain Twist',
                 epigraph:
                   'Em combates, é comum que alguns enothes ladeiem escravos e prisioneiros de guerra, para os quais transferem os ferimentos de combatentes na vanguarda. Ao menos quando tudo dá certo.',
                 effects:
@@ -1355,7 +1370,7 @@ import * as m from '../../../../modules.js';
               };
             case 'weakness':
               return {
-                title: 'Enfraquecimento',
+                title: 'Weakness',
                 epigraph:
                   'Debilitado pelo canalizador, o guerreiro não conseguiu resistir ao veneno da flecha em seu peito, que o asfixiou em pouco tempo.',
                 effects:
@@ -1364,7 +1379,7 @@ import * as m from '../../../../modules.js';
               };
             case 'decay':
               return {
-                title: 'Deterioração',
+                title: 'Decay',
                 epigraph:
                   'Gloriosamente equipado, nosso campeão vencia todas suas batalhas, até a em que na plateia estava um vil canalizador. Naquela noite, seu corpo inteiro necrosou, e nos deixou com um moribundo agonizado.',
                 effects:
@@ -1373,7 +1388,7 @@ import * as m from '../../../../modules.js';
               };
             case 'heartstop':
               return {
-                title: 'Parada Cardíaca',
+                title: 'Heartstop',
                 epigraph:
                   'Após minha infiltração no acampamento, o capitão, pouco tempo depois que o avistei, foi acometido por uma parada cardíaca fatal. Seus subalternos acharam que foi uma morte de causas naturais.',
                 effects:
@@ -1382,7 +1397,7 @@ import * as m from '../../../../modules.js';
               };
             case 'shrinkage':
               return {
-                title: 'Encolhimento',
+                title: 'Shrinkage',
                 epigraph:
                   'Encolhido para o tamanho de uma criança, aquele guerreiro não representava mais uma grande ameaça.',
                 effects:
@@ -1392,7 +1407,7 @@ import * as m from '../../../../modules.js';
               };
             case 'barkskin':
               return {
-                title: 'Pele Cascosa',
+                title: 'Barkskin',
                 epigraph:
                   'Aos poucos, sua pele adquiriu uma coloração amarronzada, e uma textura rugosa. Ao fim da transformação, ela lembrava a casca de uma árvore.',
                 effects:
@@ -1402,7 +1417,7 @@ import * as m from '../../../../modules.js';
               };
             case 'ironskin':
               return {
-                title: 'Pele Ferrosa',
+                title: 'Ironskin',
                 epigraph:
                   'Aos poucos, sua pele adquiriu uma coloração cinza prateado, e uma textura lisa. Ao fim da transformação, seu corpo parecia ter sido moldado por uma chapa de ferro.',
                 effects:
@@ -1412,7 +1427,7 @@ import * as m from '../../../../modules.js';
               };
             case 'stoneskin':
               return {
-                title: 'Pele Rochosa',
+                title: 'Stoneskin',
                 epigraph:
                   'Aos poucos, sua pele adquiriu uma coloração cinza crômio, e uma textura granulada. Ao fim da transformação, seu corpo mais parecia uma escultura de granito.',
                 effects:
@@ -1422,7 +1437,7 @@ import * as m from '../../../../modules.js';
               };
             case 'restoration':
               return {
-                title: 'Restauração',
+                title: 'Restoration',
                 epigraph:
                   'Se com mana suficiente, um enothe é a panaceia para avarias.',
                 effects:
@@ -1432,7 +1447,7 @@ import * as m from '../../../../modules.js';
               };
             case 'ruination':
               return {
-                title: 'Arruinamento',
+                title: 'Ruination',
                 epigraph:
                   'Ao modificar a estrutura molecular de objetos – deixando-os, por exemplo, mais quebradiços ou maleáveis –, enothes conseguem facilmente os arruinar.',
                 effects:
@@ -1442,7 +1457,7 @@ import * as m from '../../../../modules.js';
               };
             case 'withering-slash':
               return {
-                title: 'Corte Fulminante',
+                title: 'Withering Slash',
                 epigraph:
                   'Após o enothe me devolver a espada, senti que emanava uma energia sinistra. Ao encostar seu gume em uma tora, a região tocada se corroeu até, em poucos segundos, formar um profundo sulco.',
                 effects:
@@ -1452,7 +1467,7 @@ import * as m from '../../../../modules.js';
               };
             case 'fierce-shot':
               return {
-                title: 'Disparo Penetrante',
+                title: 'Fierce Shot',
                 epigraph:
                   'À medida que percorria o ar, a flecha ganhava velocidade, ao invés de perder. Quando atingiu o soldado, atravessou sua armadura, seu corpo, e apenas perdeu força centenas de metros depois.',
                 effects:
@@ -1462,7 +1477,7 @@ import * as m from '../../../../modules.js';
               };
             case 'sanctuary':
               return {
-                title: 'Santuário',
+                title: 'Sanctuary',
                 epigraph:
                   'Enquanto estivermos neste forte, nossas feridas serão curadas pela energia mágica que nosso canalizador projetou.',
                 effects:
@@ -1470,7 +1485,7 @@ import * as m from '../../../../modules.js';
               };
             case 'abiosphere':
               return {
-                title: 'Abiosfera',
+                title: 'Abiosphere',
                 epigraph:
                   'Aos poucos, a energia de todos naquele acantonamento foi sendo sugada. Os que não saíram a tempo encontraram lá seu leito de morte, já adoecidos demais para se importarem.',
                 effects:
@@ -1478,7 +1493,7 @@ import * as m from '../../../../modules.js';
               };
             case 'hypergravity':
               return {
-                title: 'Hipergravidade',
+                title: 'Hypergravity',
                 epigraph:
                   'Senti uma forte pressão contra meu corpo, e cada novo passo passou a demandar mais esforço. Ao meu redor, muitos colegas de armaduras, com dificuldade para se manterem de pé, achoavam-se.',
                 effects:
@@ -1487,7 +1502,7 @@ import * as m from '../../../../modules.js';
               };
             case 'hypogravity':
               return {
-                title: 'Hipogravidade',
+                title: 'Hypogravity',
                 epigraph:
                   'Ao correr, percebi quão fácil era saltar; ao saltar, percebi quão fácil era voar. Logo parte da luta estava sendo travada acima do solo, sobre os menos afortunados em peso.',
                 effects:
@@ -1496,7 +1511,7 @@ import * as m from '../../../../modules.js';
               };
             case 'magic-missile':
               return {
-                title: 'Mísseis Mágicos',
+                title: 'Magic Missile',
                 epigraph:
                   'Projéteis compridos, estalantes com o mana, tomaram forma em torno do canalizador, e, impulsionados por sua vontade, dispararam acima do campo de batalha até colidirem contra seus alvos.',
                 effects:
@@ -1505,7 +1520,7 @@ import * as m from '../../../../modules.js';
               };
             case 'mage-armor':
               return {
-                title: 'Armadura Arcana',
+                title: 'Mage Armor',
                 epigraph:
                   'Fui envolvido por uma aura de energia azul e cintilante. Embora muito sutil para afetar a arremetida de uma espada, sabia que ela interromperia bem qualquer energia mânica que tentasse a atravessar.',
                 effects:
@@ -1513,7 +1528,7 @@ import * as m from '../../../../modules.js';
               };
             case 'mana-disruption':
               return {
-                title: 'Disrupção Mânica',
+                title: 'Mana Disruption',
                 epigraph:
                   'É possível limpar o resíduo mânico de locais o ajuntando em uma esfera de energia. Dificilmente se encontra mana suficiente para um disparo letal, mas isso impede seu uso para outros propósitos.',
                 effects:
@@ -1523,7 +1538,7 @@ import * as m from '../../../../modules.js';
               };
             case 'energy-wall':
               return {
-                title: 'Muralha de Energia',
+                title: 'Energy Wall',
                 epigraph:
                   'Vi-o circundar nosso acampamento, e converter sua energia mágica em uma barreira de mana sólido. Ela levou uma tarde para ser feita, mas garantiu nossa proteção durante a noite.',
                 effects:
@@ -1532,7 +1547,7 @@ import * as m from '../../../../modules.js';
               }
             case 'voltaic-outburst':
               return {
-                title: 'Erupção Voltaica',
+                title: 'Voltaic Outburst',
                 epigraph:
                   'Uma corrente elétrica ganhou força circulando por minha armadura, até subitamente se projetar para meus agressores, através de raios distintos.',
                 effects:
@@ -1542,7 +1557,7 @@ import * as m from '../../../../modules.js';
               }
             case 'charged-aura':
               return {
-                title: 'Aura Eletrificante',
+                title: 'Charged Aura',
                 epigraph:
                   'Os companheiros do feiticeiro sabiam que não era uma boa ideia se aproximar demais dele enquanto combatia na vanguarda. Os inimigos que ele matou também descobriram isso, de uma forma mais chocante.',
                 effects:
@@ -1551,7 +1566,7 @@ import * as m from '../../../../modules.js';
               }
             case 'thunder-strike':
               return {
-                title: 'Relâmpago',
+                title: 'Thunder Strike',
                 epigraph:
                   'O capitão nos motivava do palanque, sob um céu sem nuvens. E eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, encontramos lá seu corpo, torrado.',
                 effects:
@@ -1561,7 +1576,7 @@ import * as m from '../../../../modules.js';
               }
             case 'thunderstorm':
               return {
-                title: 'Trovoada',
+                title: 'Thunderstorm',
                 epigraph:
                   'Investiram contra o canalizador, que sozinho contemplava o céu, em transe. Então, um raio atingiu o grupo. E outro, e outro, e outro. Antes de chegarem perto dele, os que restaram bateram em retirada.',
                 effects:
@@ -1570,7 +1585,7 @@ import * as m from '../../../../modules.js';
               }
             case 'whirlwind':
               return {
-                title: 'Redemoinho',
+                title: 'Whirlwind',
                 epigraph:
                   'Bem, fiz um redemoinho próximo ao local da batalha, e o conduzi para seu centro. E ele encerrou a luta, conforme me pediram; não tenho culpa de para onde seus ventos também levaram alguns dos nossos.',
                 effects:
@@ -1580,7 +1595,7 @@ import * as m from '../../../../modules.js';
               }
             case 'air-cocoon':
               return {
-                title: 'Casulo Eólico',
+                title: 'Air Cocoon',
                 epigraph:
                   'Correntes de ar fortes o cercaram, envolvendo-o em uma bolha quase palpável. Esse vento acompanhava seus passos – como se orbitando seu corpo –, e defletia com facilidade as flechas que o miravam.',
                 effects:
@@ -1596,7 +1611,7 @@ import * as m from '../../../../modules.js';
               }
             case 'auspicious-winds':
               return {
-                title: 'Ventos Auspiciosos',
+                title: 'Auspicious Winds',
                 epigraph:
                   'O vento em si marcha conosco em direção à batalha, e impulsiona nossas tropas e flechas para a vitória.',
                 effects:
@@ -1605,7 +1620,7 @@ import * as m from '../../../../modules.js';
               }
             case 'flaming-darts':
               return {
-                title: 'Dardos Flamejantes',
+                title: 'Flaming Darts',
                 epigraph:
                   'Projéteis feitos de puro fogo desceram contra o soldado, e chamuscaram seu corpo. Ele não conseguiu apagar as chamas antes que um inimigo aproveitasse a distração para o lancear fatalmente.',
                 effects:
@@ -1614,7 +1629,7 @@ import * as m from '../../../../modules.js';
               }
             case 'fire-ring':
               return {
-                title: 'Anel Ígneo',
+                title: 'Fire Ring',
                 epigraph:
                   'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. Recebi as chamas com hospitalidade, pois elas dissuadiram aquela corja de me atacar.',
                 effects:
@@ -1623,7 +1638,7 @@ import * as m from '../../../../modules.js';
               }
             case 'fireball':
               return {
-                title: 'Bola de Fogo',
+                title: 'Fireball',
                 epigraph:
                   'O ar se ignizou em um fogo anatural, que combustava oxigênio, e crescia como uma bola giratória. Difícil de conduzir, ela explodiu antes de acertar o alvo, mas propagou seu calor para todos por perto.',
                 effects:
@@ -1632,7 +1647,7 @@ import * as m from '../../../../modules.js';
               }
             case 'fiery-rain':
               return {
-                title: 'Chuva Incandescente',
+                title: 'Fiery Rain',
                 epigraph:
                   'Nuvens do inferno se assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, o qual nenhum dos gritos pôde abafar. E então, não sobrou ninguém.',
                 effects:
@@ -1642,7 +1657,7 @@ import * as m from '../../../../modules.js';
               }
             case 'earth-grip':
               return {
-                title: 'Aperto da Terra',
+                title: 'Earth Grip',
                 epigraph:
                   'O ogro pensou que o encurralara, mas, ao avançar contra o canalizador, seus pés afundaram na terra. Enquanto ele tentava os libertar, o powthe, sorrindo, desejou-lhe boa sorte antes de ir embora.',
                 effects:
@@ -1651,7 +1666,7 @@ import * as m from '../../../../modules.js';
               }
             case 'earth-den':
               return {
-                title: 'Reduto Telúrico',
+                title: 'Earth Den',
                 epigraph:
                   'Abaixo de nossos pés, o inimigo se esconde. O covarde moldou a terra para lhe tunelar um abrigo, mas sua magia não pode sustentar essa estrutura indefinidamente. Em algum momento, ele terá de subir.',
                 effects:
@@ -1660,7 +1675,7 @@ import * as m from '../../../../modules.js';
               }
             case 'fissure':
               return {
-                title: 'Fissura',
+                title: 'Fissure',
                 epigraph:
                   'Onde até pouco o solo era liso e hirto, uma rachadura de grandes proporções o engoliu, e o sepultou nas profundezas da terra.',
                 effects:
@@ -1670,7 +1685,7 @@ import * as m from '../../../../modules.js';
               }
             case 'earthquake':
               return {
-                title: 'Terremoto',
+                title: 'Earthquake',
                 epigraph:
                   'E eis que um terremoto irrompeu no campo de batalha. Por um longo momento, todos precisaram parar de se gladiar para lhe dar a devida atenção, de boa vontade ou não.',
                 effects:
@@ -1679,7 +1694,7 @@ import * as m from '../../../../modules.js';
               }
             case 'telepathy':
               return {
-                title: 'Telepatia',
+                title: 'Telepathy',
                 epigraph:
                   'O pensamento de outrem chega até mim como uma forte intuição, para qual concebo um significado.',
                 effects:
@@ -1689,7 +1704,7 @@ import * as m from '../../../../modules.js';
               }
             case 'liveliness':
               return {
-                title: 'Alento',
+                title: 'Liveliness',
                 epigraph:
                   'A vivacidade de espírito se reflete em um forte aterramento mental, e em uma disposição para realizar cada ação com presteza.',
                 effects:
@@ -1699,7 +1714,7 @@ import * as m from '../../../../modules.js';
               }
             case 'bravery':
               return {
-                title: 'Bravura',
+                title: 'Bravery',
                 epigraph:
                   'O melhor recurso motivacional a fazer soldados ficarem afoitos para lutarem até a morte costuma ser o mana de vothes.',
                 effects:
@@ -1709,7 +1724,7 @@ import * as m from '../../../../modules.js';
               }
             case 'awe':
               return {
-                title: 'Admiração',
+                title: 'Awe',
                 epigraph:
                   'Vothes podem imbuir até o mais torpe dos goblines com uma forte aura de sublimidade, de modo a torná-lo tão admirável que o machucar é concebível apenas à mais obstinada das mentes.',
                 effects:
@@ -1719,7 +1734,7 @@ import * as m from '../../../../modules.js';
               }
             case 'inspiration':
               return {
-                title: 'Inspiração',
+                title: 'Inspiration',
                 epigraph:
                   'Alguém suficientemente devotado a uma atividade encontra em si mesma toda motivação necessária para continuar a fazê-la.',
                 effects:
@@ -1729,7 +1744,7 @@ import * as m from '../../../../modules.js';
               }
             case 'unliveliness':
               return {
-                title: 'Desalento',
+                title: 'Unliveliness',
                 epigraph:
                   'Percebeste quão fútil a vida é, e sentes em teus ombros seu fardo? Não continues, então, a inutilmente arrastar a tua; é tempo de ires atrás de teu descanso, e eu posso te ajudar a encontrá-lo.',
                 effects:
@@ -1739,7 +1754,7 @@ import * as m from '../../../../modules.js';
               }
             case 'rage':
               return {
-                title: 'Fúria',
+                title: 'Rage',
                 epigraph:
                   'Amor e piedade não fazem nenhum bem quando teu objetivo é eliminar o inimigo. Se teu corpo não estiver borbulhando de vontade de o aniquilar, estás trabalhando de modo aquém ao ideal.',
                 effects:
@@ -1749,7 +1764,7 @@ import * as m from '../../../../modules.js';
               }
             case 'fear':
               return {
-                title: 'Temor',
+                title: 'Fear',
                 epigraph:
                   'Por onde o velho andarilho passava, um senso de perdição e desespero o seguiam. Em sua jornada, ele raramente precisava de outra companhia para convencer arruaceiros a saírem de seu caminho.',
                 effects:
@@ -1759,7 +1774,7 @@ import * as m from '../../../../modules.js';
               }
             case 'submission':
               return {
-                title: 'Submissão',
+                title: 'Submission',
                 epigraph:
                   'A maioria, pouco capaz de pensar por si mesma, busca uma vida de subserviência a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.',
                 effects:
@@ -1769,7 +1784,7 @@ import * as m from '../../../../modules.js';
               }
             case 'astral-projection':
               return {
-                title: 'Projeção Astral',
+                title: 'Astral Projection',
                 epigraph:
                   'Quando não mais presa à carne, os limites do que a consciência pode fazer são delineados apenas por sua energia e imaginação.',
                 effects:
@@ -1778,7 +1793,7 @@ import * as m from '../../../../modules.js';
               }
             case 'akashic-borrowing':
               return {
-                title: 'Empréstimo Akáshico',
+                title: 'Akashic Borrowing',
                 epigraph:
                   'É dito que, nos ermos do astral, uma biblioteca armazena a história de cada partícula do universo. A cada visita, é possível vivenciar um pouco do passado e futuro, e alugar parte das experiências.',
                 effects:
@@ -1787,7 +1802,7 @@ import * as m from '../../../../modules.js';
               }
             case 'cosmoenergy':
               return {
-                title: 'Cosmoenergia',
+                title: 'Cosmoenergy',
                 epigraph:
                   'Os que se alinham com as vibrações do universo são sempre saciados por sua energia.',
                 effects:
@@ -1797,7 +1812,7 @@ import * as m from '../../../../modules.js';
               }
             case 'body-takeover':
               return {
-                title: 'Usurpação Corporal',
+                title: 'Body Takeover',
                 epigraph:
                   'O corpo físico é um veículo para interação com a densidade de seu plano, e os sem escrúpulos para alijarem motoristas desestimulados a lutar pelo seu dispõem de muitos para conduzir.',
                 effects:
@@ -1807,7 +1822,7 @@ import * as m from '../../../../modules.js';
               }
             case 'nature-call':
               return {
-                title: 'Chamado Silvestre',
+                title: 'Nature Call',
                 epigraph:
                   'O santuário fora encantado para ser reverenciado pela fauna de sua floresta. Os animais regularmente o visitavam, e lá enxergavam os demais como iguais, apenas agredindo quem ameaçasse a estrutura.',
                 effects:
@@ -1815,7 +1830,7 @@ import * as m from '../../../../modules.js';
               }
             case 'celestial-appeal':
               return {
-                title: 'Apelo Celestial',
+                title: 'Celestial Appeal',
                 epigraph:
                   'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja causa é pura, e o poder mágico, notável.',
                 effects:
@@ -1825,7 +1840,7 @@ import * as m from '../../../../modules.js';
               }
             case 'abyssal-evocation':
               return {
-                title: 'Evocação Abissal',
+                title: 'Abyssal Evocation',
                 epigraph:
                   'Após atraídos via rituais sombrios, demônios costumam atender aos vivos com solicitude, pois tal subordinação por interesse mútuo se mantém no pós-vida, embora então tenham poder para invertê-la.',
                 effects:
@@ -1834,7 +1849,7 @@ import * as m from '../../../../modules.js';
               }
             case 'macabre-communion':
               return {
-                title: 'Comunhão Macabra',
+                title: 'Macabre Communion',
                 epigraph:
                   'Quem controla a matéria e a mente tem pouca dificuldade em angariar o serviço dos mortos. Os que pavimentam campos de batalha costumam ser uma mão de obra barata e apreciada.',
                 effects:
@@ -1843,7 +1858,7 @@ import * as m from '../../../../modules.js';
               }
             case 'pyrotic-animation':
               return {
-                title: 'Animação Pirótica',
+                title: 'Pyrotic Animation',
                 epigraph:
                   'O fogo é uma energia destrutiva desnorteada. Vothes, entretanto, podem conferir um pouco de sua vontade a ele, no intuito de que seja orientado quanto ao que destruir.',
                 effects:
@@ -1853,7 +1868,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-champion':
               return {
-                title: 'O Campeão',
+                title: 'The Champion',
                 epigraph:
                   'Foi-lhe dada uma coroa, e ele saiu vencendo, e para vencer.',
                 effects:
@@ -1863,7 +1878,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-seeker':
               return {
-                title: 'O Aspirante',
+                title: 'The Seeker',
                 epigraph:
                   'Nossas aspirações nos movem, e o destino eventualmente favorece os que continuam em seu encalço.',
                 effects:
@@ -1873,7 +1888,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-prey':
               return {
-                title: 'A Caça',
+                title: 'The Prey',
                 epigraph:
                   'Ah, esse teu cheiro de medo...',
                 effects:
@@ -1882,7 +1897,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-ruler':
               return {
-                title: 'O Regente',
+                title: 'The Ruler',
                 epigraph:
                   'É mais fácil ser reputado como líder ao, primeiro, portar-se como um.',
                 effects:
@@ -1892,7 +1907,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-hoard':
               return {
-                title: 'A Riqueza',
+                title: 'The Hoard',
                 epigraph:
                   'Não existe excesso de riqueza para quem pode enriquecer.',
                 effects:
@@ -1902,7 +1917,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-idol':
               return {
-                title: 'O Ídolo',
+                title: 'The Idol',
                 epigraph:
                   'Quem não vê um criador diretamente o encontra em suas obras.',
                 effects:
@@ -1911,7 +1926,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-host':
               return {
-                title: 'A Hóstia',
+                title: 'The Host',
                 epigraph:
                   'O sacrifício de nossos servos é um catalisador para bênçãos sombrias.',
                 effects:
@@ -1920,7 +1935,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-spring':
               return {
-                title: 'A Primavera',
+                title: 'The Spring',
                 epigraph:
                   'Um tempo é bom quando o passamos com sorrisos e alento.',
                 effects:
@@ -1930,7 +1945,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-winter':
               return {
-                title: 'O Inverno',
+                title: 'The Winter',
                 epigraph:
                   'Os que não tomam providências para a chegada do inverno morrem de frio e fome.',
                 effects:
@@ -1940,7 +1955,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-chalice':
               return {
-                title: 'O Cálice',
+                title: 'The Chalice',
                 epigraph:
                   'Deste cálice transborda mana divino; quem o beber será abençoado em suas mais primorosas magias.',
                 effects:
@@ -1949,7 +1964,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-genie':
               return {
-                title: 'O Gênio',
+                title: 'The Genie',
                 epigraph:
                   'Para que limitares teus desejos quando podes desejar mais desejos.',
                 effects:
@@ -1958,7 +1973,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-void':
               return {
-                title: 'O Vácuo',
+                title: 'The Void',
                 epigraph:
                   'Onde há vácuo, não há nada mais.',
                 effects:
@@ -1967,7 +1982,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-feast':
               return {
-                title: 'O Festim',
+                title: 'The Feast',
                 epigraph:
                   'A fortuna sorri para nós, e nos abarrota de fartura. Aproveitemos todo meu vinho, pois hoje ele não há de acabar.',
                 effects:
@@ -1977,7 +1992,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-beast':
               return {
-                title: 'A Fera',
+                title: 'The Beast',
                 epigraph:
                   'Há uma fera no escuro, à espreita. Ninguém nunca quer a encontrar, mas otimismo é inútil: ela está sempre faminta.',
                 effects:
@@ -1987,7 +2002,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-gate':
               return {
-                title: 'O Portão',
+                title: 'The Gate',
                 epigraph:
                   'Ninguém passa pelos portões da vida sem a aprovação do destino.',
                 effects:
@@ -1996,7 +2011,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-castle':
               return {
-                title: 'O Castelo',
+                title: 'The Castle',
                 epigraph:
                   'Em minha fortaleza os justos encontram abrigo, e os vis, a muralha.',
                 effects:
@@ -2005,7 +2020,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-dungeon':
               return {
-                title: 'A Masmorra',
+                title: 'The Dungeon',
                 epigraph:
                   'Todo guerreiro é um prisioneiro, a transitar por celas enquanto cumpre a pena da guerra.',
                 effects:
@@ -2014,7 +2029,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-plot':
               return {
-                title: 'O Enredo',
+                title: 'The Plot',
                 epigraph:
                   'Personagens fictícios são movidos pelos eventos de um narrador; personagens reais, pelos de um canalizador.',
                 effects:
@@ -2024,7 +2039,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-vision':
               return {
-                title: 'A Visão',
+                title: 'The Vision',
                 epigraph:
                   'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o captor foi o tempo.',
                 effects:
@@ -2034,7 +2049,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-truce':
               return {
-                title: 'A Trégua',
+                title: 'The Truce',
                 epigraph:
                   'Na paz encontramos tempo para planejar novas operações de guerra.',
                 effects:
@@ -2044,7 +2059,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-lure':
               return {
-                title: 'O Engodo',
+                title: 'The Lure',
                 epigraph:
                   'Os que se apressam em sua investida são os mais suscetíveis a tropeçarem de encontro ao inimigo.',
                 effects:
@@ -2054,7 +2069,7 @@ import * as m from '../../../../modules.js';
               }
             case 'the-end':
               return {
-                title: 'O Fim',
+                title: 'The End',
                 epigraph:
                   'Quando as preces são feitas por um faothe, a vitória chega por meios que o destino foi coagido a trazer.',
                 effects:
@@ -2086,6 +2101,9 @@ import * as m from '../../../../modules.js';
 
       // Atribuição da descrição do efeito, quando existente
       card.content.effects.description = cardData.effects ?? '';
+
+      // Para comandantes, caso existam restrições especiais, atribui sua descrição
+      if( cardData.creaturesConstraint ) card.content.stats.command.scopes.creature.total.constraint.description = cardData.creaturesConstraint;
     }
   }
 } )();

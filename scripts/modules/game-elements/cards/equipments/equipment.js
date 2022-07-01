@@ -23,9 +23,6 @@ export const Equipment = function ( config = {} ) {
 
   /// Conteúdo
 
-  //// Atribuição dos dados de localização
-  m.languages.cards.setData( this );
-
   //// Tipagem
 
   ///// Disponibilidade

@@ -28,12 +28,7 @@ export const CommanderDofro = function ( config = {} ) {
         total: { min: 8, max: 8, constraint: {
           check: ( ...cards ) => cards.every( card =>
             ( card.content.typeset.race != 'halfing' || card.content.typeset.role.type != 'magical' ) && card.content.typeset.experience.grade != 'elite'
-          ),
-          description:
-            'Sem ' + m.languages.keywords.getRace( 'halfing', { plural: true } ).toLowerCase() + ' ' +
-            m.languages.keywords.getRoleType( 'magical', { person: true, plural: true } ).toLowerCase() + '; obrigatório ' +
-            m.languages.keywords.getRoleType( 'magical', { person: true } ).toLowerCase() + ' de ' +
-            m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + '.'
+          )
         } },
         race: {
           human: { max: 1 },

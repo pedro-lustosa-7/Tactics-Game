@@ -72,7 +72,7 @@ export const CardsList = function ( config = {} ) {
             let currentCard = new cardConstructor( { level: level } );
 
             // Filtra cartas que não atendem restrições especiais, se existentes
-            if( scopes.creature.total.constraint && !scopes.creature.total.constraint.check( currentCard ) ) continue;
+            if( scopes.creature.total.constraint.description && !scopes.creature.total.constraint.check( currentCard ) ) continue;
 
             // Adiciona carta à lista
             this.cards.push( currentCard );
@@ -122,7 +122,7 @@ export const CardsList = function ( config = {} ) {
           // Para equipamentos sem tamanho
           if( !cardSize ) {
             // Filtra cartas que não atendem restrições especiais, se existentes
-            if( scopes.equipment.total.constraint && !scopes.equipment.total.constraint.check( sampleCard ) ) continue;
+            if( scopes.equipment.total.constraint.description && !scopes.equipment.total.constraint.check( sampleCard ) ) continue;
 
             // Adiciona carta à lista
             this.cards.push( sampleCard );
@@ -135,7 +135,7 @@ export const CardsList = function ( config = {} ) {
               if( !scopeSizes.includes( cardSize ) ) continue;
 
               // Filtra cartas que não atendem restrições especiais, se existentes
-              if( scopes.equipment.total.constraint && !scopes.equipment.total.constraint.check( sampleCard ) ) continue;
+              if( scopes.equipment.total.constraint.description && !scopes.equipment.total.constraint.check( sampleCard ) ) continue;
 
               // Adiciona carta à lista
               this.cards.push( sampleCard );
@@ -156,7 +156,7 @@ export const CardsList = function ( config = {} ) {
                   let currentCard = new cardConstructor( { size: size, grade: grade } );
 
                   // Filtra cartas que não atendem restrições especiais, se existentes
-                  if( scopes.equipment.total.constraint && !scopes.equipment.total.constraint.check( currentCard ) ) continue;
+                  if( scopes.equipment.total.constraint.description && !scopes.equipment.total.constraint.check( currentCard ) ) continue;
 
                   // Adiciona carta à lista
                   this.cards.push( currentCard );
@@ -174,7 +174,7 @@ export const CardsList = function ( config = {} ) {
                 let currentCard = new cardConstructor( { size: size } );
 
                 // Filtra cartas que não atendem restrições especiais, se existentes
-                if( scopes.equipment.total.constraint && !scopes.equipment.total.constraint.check( currentCard ) ) continue;
+                if( scopes.equipment.total.constraint.description && !scopes.equipment.total.constraint.check( currentCard ) ) continue;
 
                 // Adiciona carta à lista
                 this.cards.push( currentCard );
@@ -233,7 +233,7 @@ export const CardsList = function ( config = {} ) {
           if( !scopePaths.includes( sampleCard.content.typeset.path ) ) continue;
 
           // Filtra cartas que não atendem restrições especiais, se existentes
-          if( scopes.magic.total.constraint && !scopes.magic.total.constraint.check( sampleCard ) ) continue;
+          if( scopes.magic.total.constraint.description && !scopes.magic.total.constraint.check( sampleCard ) ) continue;
 
           // Adiciona carta à lista
           this.cards.push( sampleCard );
