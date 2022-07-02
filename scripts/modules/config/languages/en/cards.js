@@ -2105,5 +2105,111 @@ import * as m from '../../../../modules.js';
       // Para comandantes, caso existam restrições especiais, atribui sua descrição
       if( cardData.creaturesConstraint ) card.content.stats.command.scopes.creature.total.constraint.description = cardData.creaturesConstraint;
     }
+
+    // Retorna dados de localização da característica passada
+    cards.getTrait = function ( traitName ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( typeof traitName == 'string' );
+
+      // Identifica característica alvo
+      switch( traitName ) {
+        case 'social-mixing':
+          return {
+            title: 'Social Mixing',
+            description:
+              'In command scopes, the maximum commandable humans, when above 0, increases by 1 for each other commandable race whose current amount of creatures in the main deck is above the minimum by 1, 3, and 5.'
+          };
+        case 'tactical-flexibility':
+          return {
+            title: 'Tactical Flexibility',
+            description:
+              'In redeployments and by parity, the first 2 full actions committed through humans are converted to free.'
+          };
+        case 'fierce-adrenaline':
+          return {
+            title: 'Fierce Adrenaline',
+            description:
+              'Enraged markers of orcs are transitive. In addition, they gain 1 enraged marker per 5 damage points they take from a single attack.'
+          };
+        case 'powerful-shots':
+          return {
+            title: 'Powerful Shots',
+            description:
+              'The range of "shoot" attacks from bows and slings in use by orcs is increased by 1, up to R5.'
+          };
+        case 'arcane-mastery':
+          return {
+            title: 'Arcane Mastery',
+            description:
+              'When building decks, the price of magics is reduced by 5 coins per level of their path held by elves in the target deck, up to a maximum reduction of 60 coins per path or a minimum price of 5 coins.'
+          };
+        case 'dexterous-wielding':
+          return {
+            title: 'Dexterous Wielding',
+            description:
+              'Elves do not suffer any wielding penalties.'
+          };
+        case 'ingenious-craftsmanship':
+          return {
+            title: 'Ingenious Craftsmanship',
+            description:
+              'When building decks, the price of equipments is reduced by 5 coins per experience level held by dwarves in the target deck, up to a maximum reduction of 60 coins or a minimum price of 5 coins.'
+          };
+        case 'antimagic-essence':
+          return {
+            title: 'Antimagic Essence',
+            description:
+              'Dwarves cannot be directly targeted by [Enoth/Voth] magics whose potency is less than 6.'
+          };
+        case 'restless-scouting':
+          return {
+            title: 'Restless Scouting',
+            description:
+              'In deployments, each active halfing gets the full and single action "relocate", whose effect is the same as in redeployments.'
+          };
+        case 'blessed-fate':
+          return {
+            title: 'Blessed Fate',
+            description:
+              'In battle turns, the first fate point used through each halfing is free, and can be used even when their player has no fate points.'
+          };
+        case 'inbreed-magic':
+          return {
+            title: 'Inbreed Magic',
+            description:
+              'Magics activated by gnomes become suspended and free after they are disused, or after their channeling is interrupted.'
+          };
+        case 'voth-aptitude':
+          return {
+            title: 'Voth Aptitude',
+            description:
+              'Voth magics channeled by gnomes automatic and freely gain the effect of "Empower", a magic that therefore does not affect them.'
+          };
+        case 'timely-ambush':
+          return {
+            title: 'Timely Ambush',
+            description:
+              'In combats, each suspended goblin also gets 1 move. While suspended, they can only commit the free action "deploy", whose effect is as the one in deployments, with the difference that its target must be an occupied engagement zone.'
+          };
+        case 'slippery-retreat':
+          return {
+            title: 'Slippery Retreat',
+            description:
+              'The "disengage" action of goblins: is free; for creatures, can target the trigger\'s table, to suspend they.'
+          };
+        case 'slow-pace':
+          return {
+            title: 'Slow Pace',
+            description:
+              'The "engage" and "disengage" actions of ogres are full.'
+          };
+        case 'fighting-readiness':
+          return {
+            title: 'Fighting Readiness',
+            description:
+              '1 ogre on the same card slot as an opposing being that triggers "engage" or "disengage" can make 1 reactive melee attack against they, before the reactive ranged attack provoked by those actions.'
+          };
+      }
+    }
   }
 } )();

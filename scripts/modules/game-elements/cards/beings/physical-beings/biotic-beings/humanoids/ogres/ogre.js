@@ -75,25 +75,15 @@ defineProperties: {
     // Atribuição de propriedades de 'content.traits'
     let traits = ogre.content.traits;
 
-    /// Inserção de características
+    /// Inserção inicial das características
     Object.assign( traits, {
       // Caminhada Lenta
       slowPace: {
-        // Nome
-        name: 'slow-pace',
-        // Título
-        title: 'Caminhada Lenta',
-        // Descrição
-        description: 'As ações "engajar" e "desengajar" de ogros são plenas.'
+        name: 'slow-pace'
       },
       // Afã Combativo
       fightingEagerness: {
-        // Nome
-        name: 'fighting-readiness',
-        // Título
-        title: 'Prontidão Combativa',
-        // Descrição
-        description: '1 ogro na mesma casa de um ente adversário que acione "engajar" ou "desengajar" pode desferir contra ele 1 ataque próximo reativo, antes do ataque distante reativo provocado por essas ações.'
+       name: 'fighting-readiness'
       }
     } );
 

@@ -93,25 +93,15 @@ defineProperties: {
     // Atribuição de propriedades de 'content.traits'
     let traits = gnome.content.traits;
 
-    /// Inserção de características
+    /// Inserção inicial das características
     Object.assign( traits, {
       // Mágica Compartilhada
       sharedMagic: {
-        // Nome
-        name: 'inbreed-magic',
-        // Título
-        title: 'Mágica Consanguínea',
-        // Descrição
-        description: 'Magias ativadas por gnomos voltam a estar suspensas e livres após seu desuso ou após sua canalização ser interrompida.'
+        name: 'inbreed-magic'
       },
       // Aptidão Vôthica
       vothAptitude: {
-        // Nome
-        name: 'voth-aptitude',
-        // Título
-        title: 'Aptidão Vôthica',
-        // Descrição
-        description: 'Magias de Voth canalizadas por gnomos ganham automática e gratuitamente o efeito de "Potencializar", magia que, pois, não as afeta.'
+       name: 'voth-aptitude'
       }
     } );
 

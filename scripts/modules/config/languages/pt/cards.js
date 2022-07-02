@@ -2104,5 +2104,111 @@ import * as m from '../../../../modules.js';
       // Para comandantes, caso existam restrições especiais, atribui sua descrição
       if( cardData.creaturesConstraint ) card.content.stats.command.scopes.creature.total.constraint.description = cardData.creaturesConstraint;
     }
+
+    // Retorna dados de localização da característica passada
+    cards.getTrait = function ( traitName ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( typeof traitName == 'string' );
+
+      // Identifica característica alvo
+      switch( traitName ) {
+        case 'social-mixing':
+          return {
+            title: 'Integração Social',
+            description:
+              'Em escopos de comando, o máximo de humanos comandáveis, quando acima de 0, aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho principal esteja acima da mínima por 1, 3 e 5.'
+          };
+        case 'tactical-flexibility':
+          return {
+            title: 'Flexibilidade Tática',
+            description:
+              'Em remobilizações e por paridade, as 2 primeiras ações plenas cometidas via humanos são convertidas para livres.'
+          };
+        case 'fierce-adrenaline':
+          return {
+            title: 'Adrenalina Feroz',
+            description:
+              'Marcadores de enfurecido de orques são transitivos. Em adição, eles ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem via um mesmo ataque.'
+          };
+        case 'powerful-shots':
+          return {
+            title: 'Disparos Poderosos',
+            description:
+              'O alcance dos ataques "disparar" de arcos e fundas em uso por orques aumenta em 1, até R5.'
+          };
+        case 'arcane-mastery':
+          return {
+            title: 'Maestria Arcana',
+            description:
+              'Ao montar baralhos, o preço de magias é reduzido em 5 moedas por nível de sua senda detido por elfos no baralho alvo, até uma redução máxima de 60 moedas por senda ou um preço mínimo de 5 moedas.'
+          };
+        case 'dexterous-wielding':
+          return {
+            title: 'Empunhadura Exímia',
+            description:
+              'Elfos não sofrem nenhuma penalidade de empunhadura.'
+          };
+        case 'ingenious-craftsmanship':
+          return {
+            title: 'Produção Engenhosa',
+            description:
+              'Ao montar baralhos, o preço de equipamentos é reduzido em 5 moedas por nível de experiência detido por anões no baralho alvo, até uma redução máxima de 60 moedas ou um preço mínimo de 5 moedas.'
+          };
+        case 'antimagic-essence':
+          return {
+            title: 'Essência Antimágica',
+            description:
+              'Anões não podem ser o alvo direto de magias de [Enoth/Voth] cuja potência seja menor que 6.'
+          };
+        case 'restless-scouting':
+          return {
+            title: 'Batedores Irrequietos',
+            description:
+              'Em mobilizações, a cada halfing ativo é habilitada a ação plena e singular "posicionar", cujo efeito é igual ao em remobilizações.'
+          };
+        case 'blessed-fate':
+          return {
+            title: 'Destino Agraciado',
+            description:
+              'Em turnos da batalha, o primeiro ponto de destino usado via cada halfing é gratuito, e pode o ser mesmo quando seu jogador não tiver pontos de destino.'
+          };
+        case 'inbreed-magic':
+          return {
+            title: 'Mágica Consanguínea',
+            description:
+              'Magias ativadas por gnomos voltam a estar suspensas e livres após seu desuso ou após sua canalização ser interrompida.'
+          };
+        case 'voth-aptitude':
+          return {
+            title: 'Aptidão Vôthica',
+            description:
+              'Magias de Voth canalizadas por gnomos ganham automática e gratuitamente o efeito de "Potencializar", magia que, pois, não as afeta.'
+          };
+        case 'timely-ambush':
+          return {
+            title: 'Emboscada Oportuna',
+            description:
+              'Em combates, cada goblin suspenso também gera 1 jogada. Enquanto suspensos, eles podem cometer apenas a ação livre "mobilizar", cujo efeito é como o em mobilizações, com a diferença de que seu alvo deve ser uma zona de engajamento ocupada.'
+          };
+        case 'slippery-retreat':
+          return {
+            title: 'Recuo Matreiro',
+            description:
+              'A ação "desengajar" de goblines: é livre; para criaturas, pode mirar a banca do acionante, para o suspender.'
+          };
+        case 'slow-pace':
+          return {
+            title: 'Caminhada Lenta',
+            description:
+              'As ações "engajar" e "desengajar" de ogros são plenas.'
+          };
+        case 'fighting-readiness':
+          return {
+            title: 'Prontidão Combativa',
+            description:
+              '1 ogro na mesma casa de um ente adversário que acione "engajar" ou "desengajar" pode desferir contra ele 1 ataque próximo reativo, antes do ataque distante reativo provocado por essas ações.'
+          };
+      }
+    }
   }
 } )();

@@ -74,25 +74,15 @@ defineProperties: {
     // Atribuição de propriedades de 'content.traits'
     let traits = dwarf.content.traits;
 
-    /// Inserção de características
+    /// Inserção inicial das características
     Object.assign( traits, {
       // Produção Engenhosa – Implementado via 'triggerIngeniousCraftsmanship'
       ingeniousCraftsmanship: {
-        // Nome
-        name: 'ingenious-craftsmanship',
-        // Título
-        title: 'Produção Engenhosa',
-        // Descrição
-        description: 'Ao montar baralhos, o preço de equipamentos é reduzido em 5 moedas por nível de experiência detido por anões no baralho alvo, até uma redução máxima de 60 moedas ou um preço mínimo de 5 moedas.'
+        name: 'ingenious-craftsmanship'
       },
       // Essência Antimágica
       antimagicEssence: {
-        // Nome
-        name: 'antimagic-essence',
-        // Título
-        title: 'Essência Antimágica',
-        // Descrição
-        description: 'Anões não podem ser o alvo direto de magias de [Enoth/Voth] com potência menor que 6.'
+       name: 'antimagic-essence'
       }
     } );
 

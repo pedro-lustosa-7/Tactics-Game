@@ -76,25 +76,15 @@ defineProperties: {
     // Atribuição de propriedades de 'content.traits'
     let traits = orc.content.traits;
 
-    /// Inserção de características
+    /// Inserção inicial das características
     Object.assign( traits, {
       // Adrenalina Feroz
       fierceAdrenaline: {
-        // Nome
-        name: 'fierce-adrenaline',
-        // Título
-        title: 'Adrenalina Feroz',
-        // Descrição
-        description: 'Marcadores de enfurecido de orques são transitivos. Em adição, eles ganham 1 marcador de enfurecido por 5 pontos de dano que sofrerem via um mesmo ataque.'
+        name: 'fierce-adrenaline'
       },
       // Disparos Poderosos
       powerfulShots: {
-        // Nome
-        name: 'powerful-shots',
-        // Título
-        title: 'Disparos Poderosos',
-        // Descrição
-        description: 'O alcance dos ataques "disparar" de arcos e fundas usados por orques aumenta em 1, até R5.'
+       name: 'powerful-shots'
       }
     } );
 

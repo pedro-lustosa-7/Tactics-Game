@@ -78,25 +78,15 @@ defineProperties: {
     // Atribuição de propriedades de 'content.traits'
     let traits = goblin.content.traits;
 
-    /// Inserção de características
+    /// Inserção inicial das características
     Object.assign( traits, {
       // Emboscada Oportuna
       timelyAmbush: {
-        // Nome
-        name: 'timely-ambush',
-        // Título
-        title: 'Emboscada Oportuna',
-        // Descrição
-        description: 'Em combates, cada goblin suspenso também gera 1 jogada. Enquanto suspensos, eles podem cometer apenas a ação livre "mobilizar", cujo efeito é como o em mobilizações, com a diferença de que seu alvo deve ser uma zona de engajamento ocupada.'
+        name: 'timely-ambush'
       },
       // Recuo Matreiro
       slipperyRetreat: {
-        // Nome
-        name: 'slippery-retreat',
-        // Título
-        title: 'Recuo Matreiro',
-        // Descrição
-        description: 'A ação "desengajar" de goblines: é livre; para criaturas, pode mirar a banca do acionante, para o suspender.'
+       name: 'slippery-retreat'
       }
     } );
 

@@ -74,25 +74,15 @@ defineProperties: {
     // Atribuição de propriedades de 'content.traits'
     let traits = halfing.content.traits;
 
-    /// Inserção de características
+    /// Inserção inicial das características
     Object.assign( traits, {
       // Batedores Irrequietos – Implementado via 'Action.Relocate'
       restlessScouting: {
-        // Nome
-        name: 'restless-scouting',
-        // Título
-        title: 'Batedores Irrequietos',
-        // Descrição
-        description: 'Em mobilizações, a cada halfing ativo é habilitada a ação plena e singular "posicionar", cujo efeito é igual ao em remobilizações.'
+        name: 'restless-scouting'
       },
       // Destino Agraciado
       blessedFate: {
-        // Nome
-        name: 'blessed-fate',
-        // Título
-        title: 'Destino Agraciado',
-        // Descrição
-        description: 'Em turnos da batalha, o primeiro ponto de destino usado via cada halfing é gratuito, e pode o ser mesmo quando seu jogador não tiver pontos de destino.'
+       name: 'blessed-fate'
       }
     } );
 

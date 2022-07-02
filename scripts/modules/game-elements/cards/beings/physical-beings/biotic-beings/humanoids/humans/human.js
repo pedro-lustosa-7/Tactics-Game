@@ -75,25 +75,15 @@ defineProperties: {
     // Atribuição de propriedades de 'content.traits'
     let traits = human.content.traits;
 
-    /// Inserção de características
+    /// Inserção inicial das características
     Object.assign( traits, {
-      // Integração Social – Implementado via 'triggerSocialIntegration'
-      socialIntegration: {
-        // Nome
-        name: 'social-mixing',
-        // Título
-        title: 'Integração Social',
-        // Descrição
-        description: 'Em escopos de comando, o máximo de humanos comandáveis, quando acima de 0, aumenta em 1 para cada outra raça comandável cuja quantidade atual de criaturas no baralho principal esteja acima da mínima por 1, 3 e 5.'
+      // Integração Social – Implementado via 'triggerSocialMixin'
+      socialMixing: {
+        name: 'social-mixing'
       },
       // Flexibilidade Tática
       tacticalFlexibility: {
-        // Nome
-        name: 'tactical-flexibility',
-        // Título
-        title: 'Flexibilidade Tática',
-        // Descrição
-        description: 'Em remobilizações e por paridade, as 2 primeiras ações plenas cometidas via humanos são convertidas para livres.'
+       name: 'tactical-flexibility'
       }
     } );
 
@@ -137,8 +127,8 @@ defineProperties: {
     } );
   }
 
-  // Ativação do efeito da característica 'socialIntegration'
-  Human.triggerSocialIntegration = function ( commander, eventData = {} ) {
+  // Ativação do efeito da característica 'socialMixing'
+  Human.triggerSocialMixin = function ( commander, eventData = {} ) {
     // Identificadores
     var { command } = commander.content.stats,
         { race: raceScope } = command.scopes.creature,

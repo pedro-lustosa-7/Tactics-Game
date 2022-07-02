@@ -75,25 +75,15 @@ defineProperties: {
     // Atribuição de propriedades de 'content.traits'
     let traits = elf.content.traits;
 
-    /// Inserção de características
+    /// Inserção inicial das características
     Object.assign( traits, {
       // Maestria Arcana – Implementado via 'triggerArcaneMastery'
       arcaneMastery: {
-        // Nome
-        name: 'arcane-mastery',
-        // Título
-        title: 'Maestria Arcana',
-        // Descrição
-        description: 'Ao montar baralhos, o preço de magias é reduzido em 5 moedas por nível de sua senda detido por elfos no baralho alvo, até uma redução máxima de 60 moedas por senda ou um preço mínimo de 5 moedas.'
+        name: 'arcane-mastery'
       },
       // Empunhadura Exímia
       dexterousWielding: {
-        // Nome
-        name: 'dexterous-wielding',
-        // Título
-        title: 'Empunhadura Exímia',
-        // Descrição
-        description: 'Elfos não sofrem nenhuma penalidade de empunhadura.'
+       name: 'dexterous-wielding'
       }
     } );
 

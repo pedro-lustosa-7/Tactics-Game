@@ -131,6 +131,9 @@ export const Humanoid = function ( config = {} ) {
     if( combativeness.channeling ) Object.oAssignByCopy( combativeness.channeling, m.channeling.call( this ) );
   }
 
+  /// Características
+  for( let trait in content.traits ) Object.assign( content.traits[ trait ], m.languages.cards.getTrait( content.traits[ trait ].name ) );
+
   /// Ordem da carta em grades para não comandantes
   if( !stats.command ) this.gridOrder = this.constructor.gridOrder + typeset.experience.level - 1;
 
