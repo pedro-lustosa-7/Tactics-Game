@@ -14,6 +14,9 @@ defineProperties: {
   // Língua atual do jogo
   languages.current = languages.all.includes( document.documentElement.lang ) ? document.documentElement.lang : 'en';
 
+  // Texto padrão a ser exibido caso texto desejado não tenha sido encontrado
+  languages.defaultFallback = '?';
+
   // Métodos não configuráveis de 'languages'
   Object.defineProperties( languages, {
     // Altera língua do jogo

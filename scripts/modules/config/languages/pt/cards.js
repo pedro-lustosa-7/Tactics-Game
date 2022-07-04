@@ -6,8 +6,7 @@ import * as m from '../../../../modules.js';
   if( m.languages.current != 'pt' ) return;
 
   // Identificadores
-  const defaultFallback = '?',
-        cards = m.languages.cards = {};
+  const cards = m.languages.cards = {};
 
   // Propriedades iniciais
   defineProperties: {

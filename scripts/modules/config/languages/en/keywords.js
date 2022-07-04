@@ -6,8 +6,7 @@ import * as m from '../../../../modules.js';
   if( m.languages.current != 'en' ) return;
 
   // Identificadores
-  const defaultFallback = '?',
-        keywords = m.languages.keywords = {};
+  const keywords = m.languages.keywords = {};
 
   // Propriedades iniciais
   defineProperties: {
@@ -20,7 +19,7 @@ import * as m from '../../../../modules.js';
         case 'even':
           return 'Even';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -41,7 +40,7 @@ import * as m from '../../../../modules.js';
         case 'ended':
           return 'Ended';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -59,7 +58,7 @@ import * as m from '../../../../modules.js';
         case 'magics':
           return config.plural ? 'Magics' : 'Magic';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -102,7 +101,7 @@ import * as m from '../../../../modules.js';
         case 'availability':
           return config.plural ? 'Availabilities' : 'Availability';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -141,7 +140,7 @@ import * as m from '../../../../modules.js';
         case 'potency':
           return config.plural ? 'Potencies' : 'Potency';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -164,7 +163,7 @@ import * as m from '../../../../modules.js';
         case 'power':
           return 'Power';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -201,7 +200,7 @@ import * as m from '../../../../modules.js';
         case 'CardSlot':
           return config.plural ? 'Card Slots' : 'Card Slot';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -214,7 +213,7 @@ import * as m from '../../../../modules.js';
         case 'dynamic':
           return 'Dynamic';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -265,7 +264,7 @@ import * as m from '../../../../modules.js';
         case 'angel':
           return config.plural ? 'Angels' : 'Angel';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -278,7 +277,7 @@ import * as m from '../../../../modules.js';
         case 'astral':
           return 'Astral';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -311,7 +310,7 @@ import * as m from '../../../../modules.js';
         case 'sorcerer':
           return config.plural ? 'Sorcerers' : 'Sorcerer';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -335,7 +334,7 @@ import * as m from '../../../../modules.js';
                  config.plural                   ? 'Magical Combats' :
                                                    'Magical Combat';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -362,7 +361,7 @@ import * as m from '../../../../modules.js';
         case 'master':
           return config.plural ? 'Masters' : 'Master';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -386,7 +385,7 @@ import * as m from '../../../../modules.js';
         case '4':
           return 'Level 4';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -401,7 +400,7 @@ import * as m from '../../../../modules.js';
         case 'implement':
           return config.plural ? 'Implements' : 'Implement';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -419,7 +418,7 @@ import * as m from '../../../../modules.js';
         case 'large':
           return 'Large';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -434,7 +433,7 @@ import * as m from '../../../../modules.js';
         case 'heavy':
           return 'Heavy';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -451,7 +450,7 @@ import * as m from '../../../../modules.js';
         case 'relic':
           return config.plural ? 'Relics' : 'Relic';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -468,7 +467,7 @@ import * as m from '../../../../modules.js';
         case 'multi-handed':
           return 'Multi-Handed';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -495,7 +494,7 @@ import * as m from '../../../../modules.js';
         case 'crossbow':
           return config.plural ? 'Crossbows' : 'Crossbow';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -536,7 +535,7 @@ import * as m from '../../../../modules.js';
         case 'cover':
           return 'Cover';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -559,7 +558,7 @@ import * as m from '../../../../modules.js';
         case 'ether':
           return 'Ether';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -578,7 +577,7 @@ import * as m from '../../../../modules.js';
         case 'faoth':
           return 'Faoth';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -593,7 +592,7 @@ import * as m from '../../../../modules.js';
         case 'negative':
           return 'Negative';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -610,7 +609,7 @@ import * as m from '../../../../modules.js';
         case 'permanent':
           return 'Permanent';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -625,7 +624,7 @@ import * as m from '../../../../modules.js';
         case 'side-deck':
           return config.plural ? 'Side Decks' : 'Side Deck';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -688,7 +687,7 @@ import * as m from '../../../../modules.js';
         case 'move':
           return config.plural ? 'Moves' : 'Move';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -743,7 +742,7 @@ import * as m from '../../../../modules.js';
         case 'action-abort':
           return 'Abort';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -767,7 +766,7 @@ import * as m from '../../../../modules.js';
         case 'DeckBuildingScreen':
           return 'Deck Building Screen';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -792,7 +791,7 @@ import * as m from '../../../../modules.js';
         case 'validation':
           return 'Validation';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
 
@@ -802,6 +801,8 @@ import * as m from '../../../../modules.js';
       switch( string ) {
         case 'primitiveType':
           return config.plural ? 'Primitive Types' : 'Primitive Type';
+        case 'trait':
+          return config.plural ? 'Traits' : 'Trait';
         case 'attachments':
           return config.plural ? 'Attachments' : 'Attachment';
         case 'weightScore':
@@ -813,7 +814,7 @@ import * as m from '../../../../modules.js';
         case 'fatePoints':
           return config.plural ? 'Fate points' : 'Fate point';
         default:
-          return defaultFallback;
+          return m.languages.defaultFallback;
       }
     }
   }

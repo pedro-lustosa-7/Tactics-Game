@@ -103,6 +103,9 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( deckViewingScreen instanceof DeckViewingScreen );
 
+    // Carrega dados de localização do menu de abertura
+    let decksTableTexts = m.languages.components.builtDecksTable();
+
     // Atribuição de propriedades iniciais
 
     /// Nome
@@ -114,39 +117,39 @@ defineProperties: {
     /// Tabela de baralhos
     deckViewingScreen.decksTable = new m.GameTable( {
       name: 'decks',
-      captionText: 'Tabela de Baralhos Montados',
+      captionText: decksTableTexts.caption,
       dataFeed: m.GameUser.current.decks,
       columns: {
         deckName: {
-          displayName: 'Nome',
+          displayName: decksTableTexts.name,
           content: ( deck ) => deck.displayName
         },
         created: {
-          displayName: 'Data de Criação',
+          displayName: decksTableTexts.created,
           content: ( deck ) => new Date( deck.createdDate ).toLocaleString()
         },
         modified: {
-          displayName: 'Data de Modificação',
+          displayName: decksTableTexts.modified,
           content: ( deck ) => new Date( deck.modifiedDate ).toLocaleString()
         },
         matches: {
-          displayName: 'Partidas',
+          displayName: decksTableTexts.matches,
           content: ( deck ) => deck.matches.total > 9999 ? '> 9999' : deck.matches.total.toString()
         },
         wins: {
-          displayName: 'Vitórias',
+          displayName: decksTableTexts.wins,
           content: ( deck ) => deck.matches.wins > 9999 ? '> 9999' : deck.matches.wins.toString()
         },
         draws: {
-          displayName: 'Empates',
+          displayName: decksTableTexts.draws,
           content: ( deck ) => deck.matches.draws > 9999 ? '> 9999' : deck.matches.draws.toString()
         },
         losses: {
-          displayName: 'Derrotas',
+          displayName: decksTableTexts.losses,
           content: ( deck ) => deck.matches.losses > 9999 ? '> 9999' : deck.matches.losses.toString()
         },
         unfinished: {
-          displayName: 'Desconexões',
+          displayName: decksTableTexts.disconnects,
           content: ( deck ) => deck.matches.unfinished > 9999 ? '> 9999' : deck.matches.unfinished.toString()
         }
       },

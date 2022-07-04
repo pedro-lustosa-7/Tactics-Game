@@ -83,7 +83,7 @@ export const GameUser = function ( config = {} ) {
       ], true );
 
       // Nome de exibição
-      firstMainDeck.displayName = 'Baralho de Amostra 1';
+      firstMainDeck.displayName = m.languages.snippets.prebuiltDecks( firstMainDeck.name );
 
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( firstMainDeck );
@@ -146,7 +146,7 @@ export const GameUser = function ( config = {} ) {
       ], true );
 
       // Nome de exibição
-      secondMainDeck.displayName = 'Baralho de Amostra 2';
+      secondMainDeck.displayName = m.languages.snippets.prebuiltDecks( secondMainDeck.name );
 
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( secondMainDeck );

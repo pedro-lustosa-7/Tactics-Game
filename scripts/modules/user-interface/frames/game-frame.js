@@ -579,7 +579,7 @@ defineProperties: {
                 // Montagem do texto suspenso
 
                 /// Cabeçalho
-                hoverText += `Características de ${ m.languages.keywords.getRace( sourceCard.content.typeset.race, { plural: true } ) }\n\n`;
+                hoverText += m.languages.snippets.traitsCaption( sourceCard.content.typeset.race ) + '\n\n';
 
                 /// Corpo
                 for( let trait of cardTraits ) hoverText += `${ trait.title }\n  ${ trait.description }\n\n`;
@@ -1635,8 +1635,8 @@ defineProperties: {
 
         // Retorna texto suspenso de texto do escopo passado
         function getTextsHoverText( scope ) {
-          return `Mínimo: ${ scope.min.toString() }\n` +
-                 `Máximo: ${ scope.max == Infinity ? '∞' : scope.max.toString() }` +
+          return `${ m.languages.snippets.min() }: ${ scope.min.toString() }\n` +
+                 `${ m.languages.snippets.max() }: ${ scope.max == Infinity ? '∞' : scope.max.toString() }` +
                  ( scope.constraint.description ? '\n' + scope.constraint.description : '' );
         }
       }

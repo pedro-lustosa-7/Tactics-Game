@@ -30,10 +30,14 @@ export { languages } from './modules/config/languages/languages.js';
 ///// Inglês
 import './modules/config/languages/en/keywords.js';
 import './modules/config/languages/en/cards.js';
+import './modules/config/languages/en/components.js';
+import './modules/config/languages/en/snippets.js';
 
 ///// Português
 import './modules/config/languages/pt/keywords.js';
 import './modules/config/languages/pt/cards.js';
+import './modules/config/languages/pt/components.js';
+import './modules/config/languages/pt/snippets.js';
 
 /// Interface do usuário
 

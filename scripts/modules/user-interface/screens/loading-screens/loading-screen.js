@@ -29,6 +29,9 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( loadingScreen instanceof LoadingScreen );
 
+    // Carrega dados de localização da tela de carregamento
+    let loadingScreenTexts = m.languages.components.loadingScreen();
+
     // Atribuição de propriedades iniciais
 
     /// Nome
@@ -48,7 +51,7 @@ defineProperties: {
           } );
 
       // Definição do texto de carregamento
-      loadingScreen.loadingText = new PIXI.Text( 'Carregando...', loadingTextStyle );
+      loadingScreen.loadingText = new PIXI.Text( loadingScreenTexts.loading, loadingTextStyle );
 
       // Definição do texto de progresso
       loadingScreen.loadingProgress = new PIXI.Text( '0%', loadingTextStyle );
@@ -62,7 +65,7 @@ defineProperties: {
           } );
 
       // Retorna texto de iniciar
-      return new PIXI.Text( 'Iniciar', startTextStyle );
+      return new PIXI.Text( loadingScreenTexts.start, startTextStyle );
     } )();
   }
 }

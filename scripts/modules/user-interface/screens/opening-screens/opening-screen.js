@@ -29,6 +29,9 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( openingScreen instanceof OpeningScreen );
 
+    // Carrega dados de localização do menu de abertura
+    let openingMenuTexts = m.languages.components.openingMenu();
+
     // Atribuição de propriedades iniciais
 
     /// Nome
@@ -61,27 +64,27 @@ defineProperties: {
     /// Aprender
     menuSections.learn = {
       // Título
-      caption: 'Aprender',
+      caption: openingMenuTexts.learn,
       // Submenus
       sections: {
         // Manual
         manual: {
           // Título
-          caption: 'Manual',
+          caption: openingMenuTexts.rulebook,
           // Ação ao se clicar
           action: () => window.open( '/rulebook/', 'tactics-rulebook' )
         },
         // Vídeos
         videos: {
           // Título
-          caption: 'Vídeos',
+          caption: openingMenuTexts.videos,
           // Ação ao se clicar
           action: () => false
         },
         // Voltar
         previous: {
           // Título
-          caption: 'Voltar'
+          caption: openingMenuTexts.back
         }
       }
     };
@@ -89,7 +92,7 @@ defineProperties: {
     /// Jogar
     menuSections.play = {
       // Título
-      caption: 'Jogar',
+      caption: openingMenuTexts.play,
       // Ação ao se clicar
       action: () => m.GameScreen.change( new m.BoardScreen() )
     };
@@ -97,20 +100,20 @@ defineProperties: {
     /// Baralhos
     menuSections.decks = {
       // Título
-      caption: 'Baralhos',
+      caption: openingMenuTexts.decks,
       // Submenus
       sections: {
         // Visualizar
         view: {
           // Título
-          caption: 'Visualizar',
+          caption: openingMenuTexts.view,
           // Ação ao se clicar
           action: () => m.GameScreen.change( new m.DeckViewingScreen() )
         },
         // Montar
         build: {
           // Título
-          caption: 'Montar',
+          caption: openingMenuTexts.build,
           // Ação ao se clicar
           action: () => m.GameUser.current.decks.length < 16 ?
             m.GameScreen.change( new m.DeckBuildingScreen() ) :
@@ -121,7 +124,7 @@ defineProperties: {
         // Voltar
         previous: {
           // Título
-          caption: 'Voltar'
+          caption: openingMenuTexts.back
         }
       }
     };
@@ -129,18 +132,18 @@ defineProperties: {
     /// Configurações
     menuSections.config = {
       // Título
-      caption: 'Configurações',
+      caption: openingMenuTexts.config,
       // Submenus
       sections: {
         // Idioma do jogo
         gameLanguage: {
           // Título
-          caption: 'Idioma',
+          caption: openingMenuTexts.languages,
           sections: {
             // Inglês
             english: {
               // Título
-              caption: 'Inglês',
+              caption: 'English',
               // Ação ao se clicar
               action: () => m.languages.change( 'en' )
             },
@@ -154,21 +157,21 @@ defineProperties: {
             // Voltar
             previous: {
               // Título
-              caption: 'Voltar'
+              caption: openingMenuTexts.back
             }
           }
         },
         // Atalho de telas
         keyboardShortcuts: {
           // Título
-          caption: 'Atalhos',
+          caption: openingMenuTexts.shortcuts,
           // Ação ao se clicar
           action: () => OpeningScreen.showScreensShortcuts()
         },
         // Voltar
         previous: {
           // Título
-          caption: 'Voltar'
+          caption: openingMenuTexts.back
         }
       }
     };
