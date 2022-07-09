@@ -39,7 +39,7 @@ defineProperties: {
     turn.flowEvent = 'setupTurn';
 
     /// Indica que turno é um palco do fluxo
-    turn.isFlowStaging = true;
+    turn.isRostrum = true;
 
     /// Estágios descendentes
     turn.children.push(
@@ -57,8 +57,8 @@ defineProperties: {
     turn.setMoves = function () {
       // Identificadores
       var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ],
-          isRequired = this.parent instanceof m.DeploymentStep && this.counter == 1,
-          requiredMessage = isRequired ? 'Deves mobilizar teu comandante.' : '';
+          isMandatory = this.parent instanceof m.DeploymentStep && this.counter == 1,
+          mandatoryMessage = isMandatory ? 'Deves mobilizar teu comandante.' : '';
 
       // Geração e captura das jogadas
       for( let parity of parities ) {
@@ -66,8 +66,8 @@ defineProperties: {
         let move = new m.FlowMove( {
           parent: parity,
           source: m.GameMatch.current.players[ parity.parity ],
-          isRequired: isRequired,
-          requiredMessage: requiredMessage
+          isMandatory: isMandatory,
+          mandatoryMessage: mandatoryMessage
         } );
 
         // Inseri jogada em arranjos pertinentes

@@ -919,7 +919,7 @@ defineProperties: {
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo, avança o fluxo quase imediatamente
       if( !this.moves[ this.parity.parity ].some( move => move.isOpen ) ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 5 );
 
-      // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo no palco de jogadas atual, avança o fluxo após pequeno intervalo
+      // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo na paridade atual, avança o fluxo após pequeno intervalo
       if( !this.parity.children.some( move => move.isOpen ) ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 500 );
 
       // Caso cronômetro para avanço do fluxo esteja habilitado, avança-o após chegar ao fim
@@ -933,7 +933,7 @@ defineProperties: {
     flow.progress = function () {
       // Identificadores
       var gameFlow = GameMatch.current?.flow,
-          requiredMove = this.moves[ this.parity.parity ].find( move => move.isRequired && move.isOpen );
+          mandatoryMove = this.moves[ this.parity.parity ].find( move => move.isMandatory && move.isOpen );
 
       // Limpa programação para avanço do fluxo, caso exista
       this.advanceTimeout &&= clearTimeout( this.advanceTimeout ) ?? null;
@@ -942,13 +942,13 @@ defineProperties: {
       if( gameFlow?.round != this.round ) return false;
 
       // Não avança o fluxo caso exista 1 ou mais jogadas obrigatórias para o controlador atual
-      if( requiredMove )
+      if( mandatoryMove )
         return m.noticeBar.show(
-          requiredMove.requiredMessage || 'Tens 1 ou mais jogadas obrigatórias para concluir.',
+          mandatoryMove.mandatoryMessage || 'Tens 1 ou mais jogadas obrigatórias para concluir.',
           'red', 'lowered'
         );
 
-      // Avança fluxo para próximo palco de jogadas
+      // Avança fluxo para próxima paridade
       return this.parity.parent.progress();
     }
 

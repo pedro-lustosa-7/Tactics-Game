@@ -15,7 +15,7 @@ export const FlowMove = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( parent instanceof m.FlowParity );
     m.oAssert( [ m.Player, m.Being ].some( constructor => source instanceof constructor ) );
-    m.oAssert( !config.requiredMessage || config.isRequired );
+    m.oAssert( !config.mandatoryMessage || config.isMandatory );
     m.oAssert( !this.children.length );
   }
 
@@ -64,7 +64,7 @@ export const FlowMove = function ( config = {} ) {
   }
 
   /// Origem, obrigatoriedade, mensagem de obrigatoriedade
-  for( let property of [ 'source', 'isRequired', 'requiredMessage' ] ) this[ property ] = config[ property ] || this[ property ];
+  for( let property of [ 'source', 'isMandatory', 'mandatoryMessage' ] ) this[ property ] = config[ property ] || this[ property ];
 
   // Superconstrutor
   m.FlowUnit.call( this, config );
@@ -101,10 +101,10 @@ defineProperties: {
     move.development = 0;
 
     /// Indica se jogada é obrigatória
-    move.isRequired = false;
+    move.isMandatory = false;
 
     /// Para uma jogada obrigatória, indica mensagem a ser emitida caso se tente avançar o fluxo sem a concluir
-    move.requiredMessage = '';
+    move.mandatoryMessage = '';
 
     /// Desenvolve jogada
     move.develop = function ( action ) {

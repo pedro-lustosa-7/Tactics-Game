@@ -41,7 +41,7 @@ defineProperties: {
       m.events.flowChangeStart[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
 
       // Se turno for um palco do fluxo, remove suas jogadas
-      if( this.isFlowStaging ) this.unsetMoves();
+      if( this.isRostrum ) this.unsetMoves();
 
       // Sinaliza fim da mudança de fluxo
       m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
@@ -68,7 +68,7 @@ defineProperties: {
       this.children.active = this.children[0];
 
       // Se turno for um palco do fluxo, gera suas jogadas
-      if( this.isFlowStaging ) this.setMoves();
+      if( this.isRostrum ) this.setMoves();
 
       // Sinaliza fim da mudança de fluxo
       m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'start' } );

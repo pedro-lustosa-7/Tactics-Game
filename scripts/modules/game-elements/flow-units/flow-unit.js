@@ -45,7 +45,7 @@ defineProperties: {
     flowUnit.isActive = false;
 
     /// Indica se estágio é um palco do fluxo
-    flowUnit.isFlowStaging = false;
+    flowUnit.isRostrum = false;
 
     /// Ativa estágio
     flowUnit.start = function () {
@@ -68,7 +68,7 @@ defineProperties: {
       this.isActive = true;
 
       // Se estágio for um palco do fluxo, gera suas jogadas
-      if( this.isFlowStaging ) this.setMoves();
+      if( this.isRostrum ) this.setMoves();
 
       // Na partida, atualiza unidade de fluxo correspondente ao estágio
       m.GameMatch.current.flow[ this.flowType ] = this;
@@ -145,7 +145,7 @@ defineProperties: {
       if( !( this instanceof m.FlowRound ) ) m.GameMatch.current.flow[ this.flowType ] = null;
 
       // Se estágio for um palco do fluxo, remove suas jogadas
-      if( this.isFlowStaging ) this.unsetMoves();
+      if( this.isRostrum ) this.unsetMoves();
 
       // Para estágios outros que jogadas, sinaliza fim da mudança de fluxo
       if( !( this instanceof m.FlowMove ) ) m.events.flowChangeEnd[ this.flowEvent ].emit( m.GameMatch.current, { stage: this, method: 'end' } );
