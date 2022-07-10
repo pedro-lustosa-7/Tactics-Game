@@ -9,12 +9,14 @@ export const ActionRetreat = function ( config = {} ) {
   ActionRetreat.init( this );
 
   // Identificadores
-  var { trigger } = config;
+  var { trigger } = config,
+      gameFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( trigger instanceof m.Being );
     m.oAssert( !trigger.isToken );
+    m.oAssert( !( gameFlow?.period instanceof m.CombatPeriod ) || trigger instanceof m.Goblin );
     m.oAssert( trigger.activity == 'active' );
   }
 
@@ -38,7 +40,7 @@ defineProperties: {
     action.name = 'action-retreat';
 
     /// Palcos do fluxo
-    action.targetStages = [ m.RedeploymentPeriod ];
+    action.targetStages = [ m.CombatPeriod, m.RedeploymentPeriod ];
 
     /// Identifica nome da superação
     action.superActionName = 'action-suspend';
@@ -75,6 +77,7 @@ defineProperties: {
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Being );
       m.oAssert( !card.isToken );
+      m.oAssert( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) || card instanceof m.Goblin );
       m.oAssert( !eventCategory || eventCategory == 'card-activity' );
     }
 

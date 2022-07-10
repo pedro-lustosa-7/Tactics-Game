@@ -53,31 +53,32 @@ Ações por Estágios:
     Ações Plenas:
       Atacar
       Canalizar        ( Apenas para canalizadores )
-      Banir            ( Apenas anjos )
-      Amparar          ( Apenas anjos )
-      Vampirizar       ( Apenas espíritos e demônios )
-      Possuir          ( Apenas espíritos e demônios )
+      Recuar           ( Apenas para goblines )
+      Banir            ( Apenas para anjos )
+      Amparar          ( Apenas para anjos )
+      Vampirizar       ( Apenas para espíritos e demônios )
+      Possuir          ( Apenas para espíritos e demônios )
       Raio de Mana     ( Apenas via apetrecho "Bastão de Absorção" )
       Rasgar           ( Apenas via apetrecho "Bastão de Absorção" )
       Raio de Fogo     ( Apenas via apetrecho "Cajado Chamejante" )
       Consumir         ( Apenas via apetrecho "Báculo do Umbral" )
       Explosão de Éter ( Apenas via apetrecho "Báculo do Umbral" )
+      Concluir         ( Apenas via apetrecho "Sino do Descanso" )
     Ações Parciais:
       Engajar
+      Interceptar
       Desengajar
       Manejar
+      Mobilizar      ( Apenas para goblines )
       Expelir        ( Apenas para metothes )
       Preparar       ( Apenas via apetrecho "Berrante" )
       Energizar      ( Apenas via apetrecho "Urna de Ectoplasma" )
       Posicionar     ( Apenas via apetrecho "Tapete Voador" )
-      Encerrar       ( Apenas via apetrecho "Sino do Descanso" )
     Ações Livres:
       Abortar
-      Mobilizar      ( Apenas para goblines )
     Ações Reativas:
       Atacar
       Defender
-      Interceptar
       Sustentar      ( Apenas para canalizadores )
 
   Período da Remobilização:

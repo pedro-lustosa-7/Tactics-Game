@@ -54,7 +54,7 @@ import * as m from '../../../../modules.js';
                   'A serviço de uma civilização humana, Gaspar é um general de ampla experiência. ' +
                   'Em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, ele foi escolhido para cocomandar um regimento fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
                 effects:
-                  'A remoção deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.',
+                  'A inativação deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.',
                 creaturesConstraint:
                   'Required ' + ( m.languages.keywords.getExperienceLevel( 4 ) + ' ' + m.languages.keywords.getRoleType( 'melee', { person: true } ) + ' ' +
                   m.languages.keywords.getRace( 'dwarf' ) + ' and ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
@@ -143,7 +143,7 @@ import * as m from '../../../../modules.js';
                   'Marginalizada por desejar se tornar uma guerreira a despeito de seu sexo, ainda jovem Gamomba abandonou sua aldeia ogra em busca de maior acolhimento.\n\n' +
                   'Seus deambulos acabaram quando encontrou moradia em uma vila halfing já habituada a abrigar goblines desertores de maltas próximas. Com o tempo, Gamomba se tornou a principal protetora e matriarca da vila, sendo lá alcunhada de Grande Mãe.',
                 effects:
-                  'Este comandante desconsidera o efeito de "Caminhada Lenta" ao [entrar/sair] de zonas de engajamento com ao menos 1 tropa tua.\n\n' +
+                  'O efeito de "Prontidão Combativa" é aplicado a este comandante em qualquer zona de engajamento com ao menos 1 outra tropa tua.\n\n' +
                   'Enquanto este comandante ocupar casas com: halfings teus, atos contra ele para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "engajar" se torna livre, e também pode mirar qualquer zona de engajamento ocupada.'
               };
           }
@@ -1133,7 +1133,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.',
                 effects:
-                  'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita para dono ação parcial "encerrar", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
+                  'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita para dono ação plena "concluir", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
               };
             case 'anvil-of-souls':
               return {
@@ -1515,7 +1515,7 @@ import * as m from '../../../../modules.js';
                   'Projéteis compridos, estalantes com o mana, tomaram forma em torno do canalizador, e, impulsionados por sua vontade, dispararam acima do campo de batalha até colidirem contra seus alvos.',
                 effects:
                   'Por mana gasto, gera 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
-                  'Dono, então, dispara cada ataque contra um alvo, que pode ser ilimitadamente escolhido.'
+                  'Dono, então, dispara cada ataque contra um alvo discreto.'
               };
             case 'mage-armor':
               return {
@@ -1624,7 +1624,7 @@ import * as m from '../../../../modules.js';
                   'Projéteis feitos de puro fogo desceram contra o soldado, e chamuscaram seu corpo. Ele não conseguiu apagar as chamas antes que um inimigo aproveitasse a distração para o lancear fatalmente.',
                 effects:
                   'Por mana gasto, gera 1 ataque de 1 ponto e 3 pontos de dano de fogo.\n\n' +
-                  'Dono, então, dispara cada ataque contra um alvo, que pode ser ilimitadamente escolhido.'
+                  'Dono, então, dispara cada ataque contra um alvo discreto.'
               }
             case 'fire-ring':
               return {
@@ -1632,7 +1632,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. Recebi as chamas com hospitalidade, pois elas dissuadiram aquela corja de me atacar.',
                 effects:
-                  'Para alvo, se ele não estiver levitado desabilita as ações “engajar”, "interceptar" e "desengajar". Entre alvo e outros entes físicos, se ambos não estiverem levitados desabilita a ação “atacar”.\n\n' +
+                  'Não estando levitado, desabilita de alvo as ações “engajar”, "interceptar", "desengajar" e "recuar". Não estando levitados, entre alvo e outros entes físicos desabilita a ação “atacar”.\n\n' +
                   'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem cometer essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.'
               }
             case 'fireball':
@@ -1901,7 +1901,7 @@ import * as m from '../../../../modules.js';
                   'É mais fácil ser reputado como líder ao, primeiro, portar-se como um.',
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
-                  'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; em remobilizações, pode acionar "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +
+                  'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; é considerado criatura ante a ação "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por combate durante o que alvo esteve sempre ativo, até ser igual a 2.'
               }
             case 'the-hoard':
@@ -2052,7 +2052,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Na paz encontramos tempo para planejar novas operações de guerra.',
                 effects:
-                  'No pós-combate posterior ao uso, encerra seu turno e: suspende tropas; remove fichas, e manas vinculados a casas e ativos; restaura para o valor base estatísticas de cartas não removidas. ' +
+                  'No pós-combate posterior ao uso, conclui seu turno e: suspende tropas; remove fichas, e manas vinculados a casas e ativos; restaura para o valor base estatísticas de cartas não removidas. ' +
                   'Então, em ordem lança: uma mobilização; uma alocação; o próximo turno da batalha. Após usada, esta magia é findada.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2.'
               }
@@ -2072,8 +2072,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Quando as preces são feitas por um faothe, a vitória chega por meios que o destino foi coagido a trazer.',
                 effects:
-                  'Encerra a rodada, e define seu vencedor como o jogador que tiver mais pontos de destino no momento de seu uso.\n\n' +
-                  'Se ambos os jogadores tiverem a mesma quantidade de pontos de destino, a rodada se encerra empatada.\n\n' +
+                  'Conclui a rodada, e define seu vencedor como o jogador que tiver mais pontos de destino no momento da conclusão.\n\n' +
+                  'Se ambos os jogadores tiverem a mesma quantidade de pontos de destino, um empate é computado.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por combate após o primeiro, até ser igual a 2.'
               }
           }
@@ -2128,7 +2128,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Fierce Adrenaline',
             description:
-              'Enraged markers of orcs are transitive. In addition, they gain 1 enraged marker per 5 damage points they take from a single attack.'
+              'Orcs gain 1 enraged marker and 1 reactive attack per 8 damage points they take from a single attack. Reactive attacks gained in this way are made at the end of the attack that generated them and have a discrete target, chosen by the orc.'
           };
         case 'powerful-shots':
           return {
@@ -2188,25 +2188,25 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Timely Ambush',
             description:
-              'In combats, each suspended goblin also gets 1 move. While suspended, they can only commit the free action "deploy", whose effect is as the one in deployments, with the difference that its target must be an occupied engagement zone.'
+              'In combats, each suspended goblin also generates 1 move. While suspended, they can only commit the partial action "deploy", whose effect is as the one in deployments, with the difference that its target must be an occupied engagement zone.'
           };
         case 'slippery-retreat':
           return {
             title: 'Slippery Retreat',
             description:
-              'The "disengage" action of goblins: is free; for creatures, can target the trigger\'s table, to suspend they.'
+              'In combats, each active goblin creature gets the full action "retreat", whose effect is as the one in redeployments, with the difference that it can also be triggered in engagement zones controlled by the trigger\'s player.'
           };
         case 'slow-pace':
           return {
             title: 'Slow Pace',
             description:
-              'The "engage" and "disengage" actions of ogres are full.'
+              'Ogres cannot trigger "intercept", and the flow cost of their actions "engage" and "disengage" is 4.'
           };
         case 'fighting-readiness':
           return {
             title: 'Fighting Readiness',
             description:
-              '1 ogre on the same card slot as an opposing being that triggers "engage" or "disengage" can make 1 reactive melee attack against they, before the reactive ranged attack provoked by those actions.'
+              'The commitment of melee attacks through the proactive action "attack" from ogres is converted to partial while the trigger is in a disputed engagement zone.'
           };
       }
     }

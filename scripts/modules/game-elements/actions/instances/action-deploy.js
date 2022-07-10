@@ -22,8 +22,8 @@ export const ActionDeploy = function ( config = {} ) {
 
   // Configurações pré-superconstrutor
 
-  /// Em períodos do combate, ajusta subtipo de cometimento para livre
-  if( gameFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'free';
+  /// Em períodos do combate, ajusta subtipo de cometimento para parcial
+  if( gameFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'partial';
 
   // Superconstrutor
   m.GameAction.call( this, config );
