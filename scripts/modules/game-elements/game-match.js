@@ -933,7 +933,7 @@ defineProperties: {
     flow.progress = function () {
       // Identificadores
       var gameFlow = GameMatch.current?.flow,
-          mandatoryMove = this.moves[ this.parity.parity ].find( move => move.isMandatory && move.isOpen );
+          requiredMove = this.moves[ this.parity.parity ].find( move => move.isRequired && move.isOpen );
 
       // Limpa programação para avanço do fluxo, caso exista
       this.advanceTimeout &&= clearTimeout( this.advanceTimeout ) ?? null;
@@ -942,9 +942,9 @@ defineProperties: {
       if( gameFlow?.round != this.round ) return false;
 
       // Não avança o fluxo caso exista 1 ou mais jogadas obrigatórias para o controlador atual
-      if( mandatoryMove )
+      if( requiredMove )
         return m.noticeBar.show(
-          mandatoryMove.mandatoryMessage || 'Tens 1 ou mais jogadas obrigatórias para concluir.',
+          requiredMove.requiredMessage || 'Tens 1 ou mais jogadas obrigatórias para concluir.',
           'red', 'lowered'
         );
 

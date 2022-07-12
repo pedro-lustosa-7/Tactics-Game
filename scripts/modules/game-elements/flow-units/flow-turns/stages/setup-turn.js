@@ -57,8 +57,8 @@ defineProperties: {
     turn.setMoves = function () {
       // Identificadores
       var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ],
-          isMandatory = this.parent instanceof m.DeploymentStep && this.counter == 1,
-          mandatoryMessage = isMandatory ? 'Deves mobilizar teu comandante.' : '';
+          isRequired = this.parent instanceof m.DeploymentStep && this.counter == 1,
+          requiredMessage = isRequired ? 'Deves mobilizar teu comandante.' : '';
 
       // Geração e captura das jogadas
       for( let parity of parities ) {
@@ -66,8 +66,8 @@ defineProperties: {
         let move = new m.FlowMove( {
           parent: parity,
           source: m.GameMatch.current.players[ parity.parity ],
-          isMandatory: isMandatory,
-          mandatoryMessage: mandatoryMessage
+          isRequired: isRequired,
+          requiredMessage: requiredMessage
         } );
 
         // Inseri jogada em arranjos pertinentes
