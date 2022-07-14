@@ -9,15 +9,15 @@ export const ActionDeploy = function ( config = {} ) {
   ActionDeploy.init( this );
 
   // Identificadores
-  var { trigger } = config,
+  var { committer } = config,
       gameFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Being );
-    m.oAssert( !trigger.isToken );
-    m.oAssert( !( gameFlow?.period instanceof m.CombatPeriod ) || trigger instanceof m.Goblin );
-    m.oAssert( trigger.activity == 'suspended' );
+    m.oAssert( committer instanceof m.Being );
+    m.oAssert( !committer.isToken );
+    m.oAssert( !( gameFlow?.period instanceof m.CombatPeriod ) || committer instanceof m.Goblin );
+    m.oAssert( committer.activity == 'suspended' );
   }
 
   // Configurações pré-superconstrutor
@@ -53,7 +53,7 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { trigger } = this;
+      var { committer } = this;
 
       // Adiciona esta ação ao arranjo de ações atuais
       m.GameAction.currents.unshift( this );
@@ -69,7 +69,7 @@ defineProperties: {
       let target = this.target = yield;
 
       // Ativa acionante em casa alvo
-      trigger.activate( target.name );
+      committer.activate( target.name );
 
       // Comete ação
       return this.commit();
@@ -78,15 +78,15 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var triggerDeck = this.trigger.deck,
-          triggerOwner = triggerDeck?.owner;
+      var committerDeck = this.committer.deck,
+          committerOwner = committerDeck?.owner;
 
       // Validação do componente
       if( target instanceof m.Card || target.card instanceof m.Card )
         return m.noticeBar.show( 'O alvo deve ser uma casa do campo desocupada.', 'red', 'lowered' );
 
       // Validação do jogador
-      if( triggerOwner != target.owner )
+      if( committerOwner != target.owner )
         return m.noticeBar.show( 'O alvo deve ser uma casa de tua grade.', 'red', 'lowered' );
 
       // Prossegue com execução da ação
@@ -120,7 +120,7 @@ defineProperties: {
     // Para caso carta esteja suspensa
     if( card.activity == 'suspended' ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
-      if( actionIndex == -1 ) card.actions.push( new ActionDeploy( { trigger: card } ) );
+      if( actionIndex == -1 ) card.actions.push( new ActionDeploy( { committer: card } ) );
     }
     // Do contrário
     else {

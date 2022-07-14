@@ -9,14 +9,14 @@ export const ActionUnsummon = function ( config = {} ) {
   ActionUnsummon.init( this );
 
   // Identificadores
-  var { trigger } = config;
+  var { committer } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Being );
-    m.oAssert( trigger.isToken );
-    m.oAssert( !trigger.isUncontrollable );
-    m.oAssert( trigger.activity == 'active' );
+    m.oAssert( committer instanceof m.Being );
+    m.oAssert( committer.isToken );
+    m.oAssert( !committer.isUncontrollable );
+    m.oAssert( committer.activity == 'active' );
   }
 
   // Superconstrutor
@@ -44,10 +44,10 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { trigger } = this;
+      var { committer } = this;
 
       // Alheia acionante
-      trigger.unlink();
+      committer.unlink();
 
       // Comete ação
       return this.commit();
@@ -81,7 +81,7 @@ defineProperties: {
     }
 
     // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
-    if( actionIndex == -1 ) card.actions.push( new ActionUnsummon( { trigger: card } ) );
+    if( actionIndex == -1 ) card.actions.push( new ActionUnsummon( { committer: card } ) );
   }
 }
 

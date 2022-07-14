@@ -239,7 +239,7 @@ Object.defineProperties( ActionsMenu, {
       // Executa ação de convocação tendo como alvo construtor passado
       function summonTarget( summonConstructor ) {
         // Define ficha da ação 'convocar'
-        this.token = new summonConstructor( { summoner: this.trigger } );
+        this.token = new summonConstructor( { summoner: this.committer } );
 
         // Executa ação 'convocar'
         return ( this.currentExecution = this.execute() ).next();

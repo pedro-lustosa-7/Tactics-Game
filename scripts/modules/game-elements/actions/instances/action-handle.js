@@ -9,15 +9,15 @@ export const ActionHandle = function ( config = {} ) {
   ActionHandle.init( this );
 
   // Identificadores
-  var { trigger } = config,
+  var { committer } = config,
       gameFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Humanoid );
-    m.oAssert( !trigger.isToken );
-    m.oAssert( trigger.activity == 'active' );
-    m.oAssert( trigger.getAllAttachments().some( attachment => attachment instanceof m.Equipment && attachment.content.typeset.usage == 'dynamic' ) );
+    m.oAssert( committer instanceof m.Humanoid );
+    m.oAssert( !committer.isToken );
+    m.oAssert( committer.activity == 'active' );
+    m.oAssert( committer.getAllAttachments().some( attachment => attachment instanceof m.Equipment && attachment.content.typeset.usage == 'dynamic' ) );
   }
 
   // Configurações pré-superconstrutor
@@ -50,7 +50,7 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { trigger } = this;
+      var { committer } = this;
 
       // Adiciona esta ação ao arranjo de ações atuais
       m.GameAction.currents.unshift( this );
@@ -75,19 +75,19 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var [ triggerDeck, targetDeck ] = [ this.trigger.deck, target.deck ?? target.summoner?.deck ],
-          [ triggerOwner, targetOwner ] = [ triggerDeck?.owner, targetDeck?.owner ];
+      var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
+          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ];
 
       // Validação do componente
       if( target instanceof m.CardSlot )
         return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
       // Validação do jogador
-      if( triggerOwner != targetOwner )
+      if( committerOwner != targetOwner )
         return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
       // Validação do tipo primitivo
-      if( !( target instanceof m.Equipment ) && this.trigger != target )
+      if( !( target instanceof m.Equipment ) && this.committer != target )
         return m.noticeBar.show( 'O alvo deve ser um equipamento ou o acionante.', 'red', 'lowered' );
 
       // Validação da atividade
@@ -101,7 +101,7 @@ defineProperties: {
           return m.noticeBar.show( 'O uso do alvo deve ser dinâmico.', 'red', 'lowered' );
 
         // Validação do dono
-        if( !this.trigger.getAllAttachments( 'external' ).includes( target ) )
+        if( !this.committer.getAllAttachments( 'external' ).includes( target ) )
           return m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'red', 'lowered' );
 
         // Validação do uso do vinculante
@@ -114,7 +114,7 @@ defineProperties: {
 
       // Captura equipamentos embutidos dinâmicos do acionante
       let validEquipments =
-        this.trigger.getAllAttachments( 'embedded' ).filter( attachment =>
+        this.committer.getAllAttachments( 'embedded' ).filter( attachment =>
           attachment instanceof m.Equipment && attachment.content.typeset.usage == 'dynamic' && ( attachment.isInUse || attachment.attacher.isInUse )
         );
 
@@ -167,7 +167,7 @@ defineProperties: {
     // Para caso carta esteja ativa e tenha equipamentos dinâmicos
     if( card.activity == 'active' && card.getAllAttachments().some( card => card instanceof m.Equipment && card.content.typeset.usage == 'dynamic' ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
-      if( actionIndex == -1 ) card.actions.push( new ActionHandle( { trigger: card } ) );
+      if( actionIndex == -1 ) card.actions.push( new ActionHandle( { committer: card } ) );
     }
     // Do contrário
     else {

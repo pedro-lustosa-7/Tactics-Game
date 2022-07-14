@@ -9,14 +9,14 @@ export const ActionRelocate = function ( config = {} ) {
   ActionRelocate.init( this );
 
   // Identificadores
-  var { trigger } = config,
+  var { committer } = config,
       gameFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Being );
-    m.oAssert( !( gameFlow?.step instanceof m.DeploymentStep ) || trigger instanceof m.Halfing );
-    m.oAssert( trigger.activity == 'active' );
+    m.oAssert( committer instanceof m.Being );
+    m.oAssert( !( gameFlow?.step instanceof m.DeploymentStep ) || committer instanceof m.Halfing );
+    m.oAssert( committer.activity == 'active' );
   }
 
   // Configurações pré-superconstrutor
@@ -55,7 +55,7 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { trigger } = this;
+      var { committer } = this;
 
       // Adiciona esta ação ao arranjo de ações atuais
       m.GameAction.currents.unshift( this );
@@ -71,7 +71,7 @@ defineProperties: {
       let target = this.target = yield;
 
       // Posiciona acionante em casa alvo
-      trigger.activate( target.name );
+      committer.activate( target.name );
 
       // Comete ação
       return this.commit();
@@ -80,24 +80,24 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var triggerDeck = this.trigger.deck ?? this.trigger.summoner.deck,
-          triggerOwner = triggerDeck.owner;
+      var committerDeck = this.committer.deck ?? this.committer.summoner.deck,
+          committerOwner = committerDeck.owner;
 
       // Encerra função caso alvo seja uma casa com uma carta
       if( target.card instanceof m.Card ) return null;
 
       // Validação do jogador
-      if( triggerOwner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
+      if( committerOwner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
         return m.noticeBar.show( 'O alvo deve ser um componente teu.', 'red', 'lowered' );
 
       // Validação para cartas
       if( target instanceof m.Card ) {
         // Identificadores
-        let triggerSlot = this.trigger.slot,
+        let committerSlot = this.committer.slot,
             targetSlot = target.slot;
 
         // Validação da distinção de alvo
-        if( this.trigger == target )
+        if( this.committer == target )
           return m.noticeBar.show( 'O alvo não deve ser o acionante.', 'red', 'lowered' );
 
         // Validação da atividade
@@ -105,7 +105,7 @@ defineProperties: {
           return m.noticeBar.show( 'Sendo uma carta, o alvo deve estar ativo.', 'red', 'lowered' );
 
         // Validação da localização
-        if( !this.trigger.slot.environment.grids[ triggerOwner.parity ].cards.includes( target ) )
+        if( !this.committer.slot.environment.grids[ committerOwner.parity ].cards.includes( target ) )
           return m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'red', 'lowered' );
 
         // Validação da ação
@@ -113,14 +113,14 @@ defineProperties: {
           return m.noticeBar.show( 'Sendo uma carta, o alvo deve ser capaz de acionar "pocisionar".', 'red', 'lowered' );
 
         // Validação da jogada
-        if( m.GameMatch.current.flow.moves[ triggerOwner.parity ].filter( move => move.isOpen ).length < 2 )
+        if( m.GameMatch.current.flow.moves[ committerOwner.parity ].filter( move => move.isOpen ).length < 2 )
           return m.noticeBar.show( 'Sendo uma carta, o alvo deve ser capaz de desenvolver uma jogada distinta da de acionante.', 'red', 'lowered' );
 
         // Remove do campo alvo e acionante
-        for( let card of [ this.trigger, target ] ) m.GameMatch.current.environments.field.remove( card );
+        for( let card of [ this.committer, target ] ) m.GameMatch.current.environments.field.remove( card );
 
         // Posiciona alvo em casa original do acionante
-        target.activate( triggerSlot.name );
+        target.activate( committerSlot.name );
 
         // Comete ação de alvo
         target.actions.find( action => action instanceof ActionRelocate ).commit();
@@ -162,7 +162,7 @@ defineProperties: {
     // Para caso carta esteja ativa
     if( card.activity == 'active' ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
-      if( actionIndex == -1 ) card.actions.push( new ActionRelocate( { trigger: card } ) );
+      if( actionIndex == -1 ) card.actions.push( new ActionRelocate( { committer: card } ) );
     }
     // Do contrário
     else {

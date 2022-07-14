@@ -9,13 +9,13 @@ export const ActionSwap = function ( config = {} ) {
   ActionSwap.init( this );
 
   // Identificadores
-  var { trigger } = config;
+  var { committer } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Card );
-    m.oAssert( trigger.deck instanceof m.MainDeck );
-    m.oAssert( !trigger.content.stats.command );
+    m.oAssert( committer instanceof m.Card );
+    m.oAssert( committer.deck instanceof m.MainDeck );
+    m.oAssert( !committer.content.stats.command );
   }
 
   // Superconstrutor
@@ -43,7 +43,7 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var mainDeckCard = this.trigger;
+      var mainDeckCard = this.committer;
 
       // Adiciona esta ação ao arranjo de ações atuais
       m.GameAction.currents.unshift( this );
@@ -59,7 +59,7 @@ defineProperties: {
       let target = this.target = yield;
 
       // Redispõe cartas em seus ambientes
-      for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ this.trigger.deck.owner.parity ] );
+      for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ this.committer.deck.owner.parity ] );
 
       // Comete ação
       return this.commit();
@@ -68,19 +68,19 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var [ triggerDeck, targetDeck ] = [ this.trigger.deck, target.deck ?? target.summoner?.deck ],
-          [ triggerOwner, targetOwner ] = [ triggerDeck?.owner, targetDeck?.owner ];
+      var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
+          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ];
 
       // Validação do componente
       if( target instanceof m.CardSlot )
         return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
       // Validação do jogador
-      if( triggerOwner != targetOwner )
+      if( committerOwner != targetOwner )
         return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
       // Validação do baralho
-      if( triggerDeck.sideDeck != targetDeck )
+      if( committerDeck.sideDeck != targetDeck )
         return m.noticeBar.show( 'O alvo deve ser uma carta de teu baralho coadjuvante.', 'red', 'lowered' );
 
       // Validação de comandante
@@ -88,16 +88,16 @@ defineProperties: {
         return m.noticeBar.show( 'O alvo não deve ser um comandante.', 'red', 'lowered' );
 
       // Alheia acionante
-      this.trigger.unlink();
+      this.committer.unlink();
 
       // Valida baralhos, e captura objeto de validação
-      let validation = triggerDeck.swap( { old: [ this.trigger ], new: [ target ] } ).shift(),
+      let validation = committerDeck.swap( { old: [ this.committer ], new: [ target ] } ).shift(),
           { invalidData } = validation;
 
       // Para caso conjunto de baralhos esteja inválido
       if( !validation.isValid ) {
         // Suspende acionante
-        this.trigger.inactivate( 'suspended' );
+        this.committer.inactivate( 'suspended' );
 
         // Para caso preço de um baralho esteja inválido
         if( validation.maxCoinsSpent === false ) {
@@ -165,7 +165,7 @@ defineProperties: {
     // Para caso carta esteja no baralho principal
     if( card.deck instanceof m.MainDeck ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
-      if( actionIndex == -1 ) card.actions.push( new ActionSwap( { trigger: card } ) );
+      if( actionIndex == -1 ) card.actions.push( new ActionSwap( { committer: card } ) );
     }
     // Do contrário
     else {

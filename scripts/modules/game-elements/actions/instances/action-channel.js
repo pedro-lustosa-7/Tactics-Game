@@ -9,13 +9,13 @@ export const ActionChannel = function ( config = {} ) {
   ActionChannel.init( this );
 
   // Identificadores
-  var { trigger } = config;
+  var { committer } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Being );
-    m.oAssert( trigger.content.stats.combativeness.channeling );
-    m.oAssert( trigger.activity == 'active' );
+    m.oAssert( committer instanceof m.Being );
+    m.oAssert( committer.content.stats.combativeness.channeling );
+    m.oAssert( committer.activity == 'active' );
   }
 
   // Superconstrutor
@@ -43,7 +43,7 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { trigger } = this;
+      var { committer } = this;
 
       // Adiciona esta ação ao arranjo de ações atuais
       m.GameAction.currents.unshift( this );
@@ -88,9 +88,9 @@ defineProperties: {
         // Identificadores
         let magicPath = target.content.typeset.path,
             manaCost = target.content.stats.current.manaCost.toChannel,
-            channelerMana = trigger.content.stats.combativeness.channeling.mana,
+            channelerMana = committer.content.stats.combativeness.channeling.mana,
             adjustedMana = {
-              min: target.applyPolarityTax( manaCost.min, trigger ), max: target.applyPolarityTax( manaCost.max, trigger )
+              min: target.applyPolarityTax( manaCost.min, committer ), max: target.applyPolarityTax( manaCost.max, committer )
             },
             modalText = 'Atribui o mana para a canalização da magia';
 
@@ -113,7 +113,7 @@ defineProperties: {
       }
 
       // Ativa magia, caso ela ainda não o tenha sido
-      if( target.activity != 'active' ) target.activate( trigger );
+      if( target.activity != 'active' ) target.activate( committer );
 
       // Comete ação
       this.commit();
@@ -141,7 +141,7 @@ defineProperties: {
         if( !manaCostInput.isValid ) return false;
 
         // Atribuição do mana
-        this.trigger.content.stats.combativeness.channeling.mana.assigned = Number( htmlInput.value );
+        this.committer.content.stats.combativeness.channeling.mana.assigned = Number( htmlInput.value );
 
         // Prossegue com execução da ação
         return this.currentExecution.next();
@@ -153,7 +153,7 @@ defineProperties: {
         var { htmlInput } = targetInput,
             { path: magicPath, duration: magicDuration } = this.target.content.typeset,
             { manaCost } = this.target.content.stats.current,
-            channelerMana = this.trigger.content.stats.combativeness.channeling.mana.current[ magicPath ],
+            channelerMana = this.committer.content.stats.combativeness.channeling.mana.current[ magicPath ],
             adjustedMaxMana = Math.min( channelerMana, manaCost.toChannel.max );
 
         // Validação
@@ -165,7 +165,7 @@ defineProperties: {
         }
 
         // Ajusta mana máximo para canalização de modo que considere o ônus de polaridade
-        while( channelerMana < this.target.applyPolarityTax( adjustedMaxMana, this.trigger ) ) adjustedMaxMana--;
+        while( channelerMana < this.target.applyPolarityTax( adjustedMaxMana, this.committer ) ) adjustedMaxMana--;
 
         // Caso magia seja uma persistente, ajusta mana máximo para que seja um múltiplo do custo de persistência
         if( magicDuration == 'persistent' )
@@ -200,16 +200,16 @@ defineProperties: {
     /// Valida magia da ação
     action.validateMagic = function ( target ) {
       // Identificadores
-      var [ triggerDeck, targetDeck ] = [ this.trigger.deck, target.deck ?? target.summoner?.deck ],
-          [ triggerOwner, targetOwner ] = [ triggerDeck?.owner, targetDeck?.owner ],
-          channelerPaths = this.trigger.content.stats.combativeness.channeling.paths;
+      var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
+          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ],
+          channelerPaths = this.committer.content.stats.combativeness.channeling.paths;
 
       // Validação do componente
       if( target instanceof m.CardSlot )
         return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
       // Validação do jogador
-      if( triggerOwner != targetOwner )
+      if( committerOwner != targetOwner )
         return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
       // Validação do tipo primitivo
@@ -217,7 +217,7 @@ defineProperties: {
         return m.noticeBar.show( 'O alvo deve ser uma magia.', 'red', 'lowered' );
 
       // Validação [da atividade/do dono]
-      if( target.activity != 'suspended' && target.channeler != this.trigger )
+      if( target.activity != 'suspended' && target.channeler != this.committer )
         return m.noticeBar.show( 'O alvo deve estar suspenso, ou deve ser uma magia do acionante.', 'red', 'lowered' );
 
       // Validação do uso
@@ -239,8 +239,8 @@ defineProperties: {
       if( target.content.stats.current.manaCost.toChannel.min ) {
         // Identificadores
         let minMana = target.content.stats.current.manaCost.toChannel.min,
-            adjustedMinMana = target.applyPolarityTax( minMana, this.trigger ),
-            channelerMana = this.trigger.content.stats.combativeness.channeling.mana.current[ target.content.typeset.path ];
+            adjustedMinMana = target.applyPolarityTax( minMana, this.committer ),
+            channelerMana = this.committer.content.stats.combativeness.channeling.mana.current[ target.content.typeset.path ];
 
         // Validação do custo de mana
         if( channelerMana < adjustedMinMana )
@@ -256,7 +256,7 @@ defineProperties: {
             targetFlowCost = target.content.stats.current.flowCost.toChannel;
 
         // Validação do custo de fluxo para a etapa da alocação
-        if( gameFlow.step instanceof m.AllocationStep && this.trigger.actions.spentFlowCost + targetFlowCost > 5 )
+        if( gameFlow.step instanceof m.AllocationStep && this.committer.actions.spentFlowCost + targetFlowCost > 5 )
           return m.noticeBar.show( 'O custo de fluxo do alvo somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.', 'red', 'lowered' )
 
         // Validação do custo de fluxo para a etapa da batalha
@@ -265,7 +265,7 @@ defineProperties: {
       }
 
       // Validação do dono da magia segundo seu efeito, se aplicável
-      if( target.content.effects.validateOwner && !target.content.effects.validateOwner( this.trigger ) ) return false;
+      if( target.content.effects.validateOwner && !target.content.effects.validateOwner( this.committer ) ) return false;
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
@@ -294,7 +294,7 @@ defineProperties: {
       // Para caso etapa atual seja a da alocação
       if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
         // Validação do jogador
-        if( this.trigger.deck.owner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
+        if( this.committer.deck.owner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
           return m.noticeBar.show( 'O alvo deve ser um componente teu.', 'red', 'lowered' );
       }
 
@@ -331,7 +331,7 @@ defineProperties: {
     // Para caso carta esteja ativa
     if( card.activity == 'active' ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
-      if( actionIndex == -1 ) card.actions.push( new ActionChannel( { trigger: card } ) );
+      if( actionIndex == -1 ) card.actions.push( new ActionChannel( { committer: card } ) );
     }
     // Do contrário
     else {

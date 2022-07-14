@@ -2123,9 +2123,9 @@ import * as m from '../../../../modules.js';
             description:
               'Em remobilizações e por paridade, as 2 primeiras ações plenas cometidas via humanos são convertidas para livres.'
           };
-        case 'fierce-adrenaline':
+        case 'raging-surge':
           return {
-            title: 'Adrenalina Feroz',
+            title: 'Surto Raivoso',
             description:
               'Orques ganham 1 marcador de enfurecido e 1 ataque reativo por 8 pontos de dano que sofrerem via um mesmo ataque. Ataques reativos ganhos desse modo são desferidos ao fim do ataque que os gerou e têm um alvo discreto, à escolha do orque.'
           };
@@ -2187,7 +2187,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Emboscada Oportuna',
             description:
-              'Em combates, cada goblin suspenso também gera 1 jogada. Enquanto suspensos, eles podem cometer apenas a ação parcial "mobilizar", cujo efeito é como o em mobilizações, com a diferença de que seu alvo deve ser uma zona de engajamento ocupada.'
+              'Em combates, cada goblin suspenso também gera 1 jogada. Enquanto suspensos, eles podem cometer apenas a ação parcial "mobilizar", cujo efeito é como o em remobilizações, com a diferença de que seu alvo deve ser uma zona de engajamento ocupada.'
           };
         case 'slippery-retreat':
           return {

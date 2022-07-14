@@ -9,15 +9,15 @@ export const ActionRetreat = function ( config = {} ) {
   ActionRetreat.init( this );
 
   // Identificadores
-  var { trigger } = config,
+  var { committer } = config,
       gameFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Being );
-    m.oAssert( !trigger.isToken );
-    m.oAssert( !( gameFlow?.period instanceof m.CombatPeriod ) || trigger instanceof m.Goblin );
-    m.oAssert( trigger.activity == 'active' );
+    m.oAssert( committer instanceof m.Being );
+    m.oAssert( !committer.isToken );
+    m.oAssert( !( gameFlow?.period instanceof m.CombatPeriod ) || committer instanceof m.Goblin );
+    m.oAssert( committer.activity == 'active' );
   }
 
   // Superconstrutor
@@ -48,10 +48,10 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { trigger } = this;
+      var { committer } = this;
 
       // Suspende acionante
-      trigger.inactivate( 'suspended' );
+      committer.inactivate( 'suspended' );
 
       // Comete ação
       return this.commit();
@@ -84,7 +84,7 @@ defineProperties: {
     // Para caso carta esteja ativa
     if( card.activity == 'active' ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
-      if( actionIndex == -1 ) card.actions.push( new ActionRetreat( { trigger: card } ) );
+      if( actionIndex == -1 ) card.actions.push( new ActionRetreat( { committer: card } ) );
     }
     // Do contrário
     else {

@@ -80,7 +80,7 @@ defineProperties: {
     Object.assign( traits, {
       // Adrenalina Feroz
       fierceAdrenaline: {
-        name: 'fierce-adrenaline'
+        name: 'raging-surge'
       },
       // Disparos Poderosos
       powerfulShots: {

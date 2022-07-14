@@ -9,13 +9,13 @@ export const ActionSummon = function ( config = {} ) {
   ActionSummon.init( this );
 
   // Identificadores
-  var { trigger } = config;
+  var { committer } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Being );
-    m.oAssert( !trigger.isToken );
-    m.oAssert( trigger.activity == 'active' );
+    m.oAssert( committer instanceof m.Being );
+    m.oAssert( !committer.isToken );
+    m.oAssert( committer.activity == 'active' );
   }
 
   // Superconstrutor
@@ -49,7 +49,7 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { trigger, token } = this,
+      var { committer, token } = this,
           barText = token instanceof m.Golem ?
             'Escolhe a tropa a ser findada para a convocação, com um duplo clique.' : 'Escolhe a casa para a convocação, com um duplo clique.';
 
@@ -76,7 +76,7 @@ defineProperties: {
       if( token instanceof m.Golem ) target.card.inactivate( 'ended' );
 
       // Ativa convocação em casa alvo
-      trigger.summon( token, target.name );
+      committer.summon( token, target.name );
 
       // Nulifica ficha da ação
       this.token = null;
@@ -89,8 +89,8 @@ defineProperties: {
     action.validateTarget = function ( target ) {
       // Identificadores
       var { token } = this,
-          triggerDeck = this.trigger.deck,
-          triggerOwner = triggerDeck?.owner;
+          committerDeck = this.committer.deck,
+          committerOwner = committerDeck?.owner;
 
       // Validação para caso ficha a ser convocada seja um golem
       if( token instanceof m.Golem ) {
@@ -99,7 +99,7 @@ defineProperties: {
           return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
         // Validação do jogador
-        if( triggerOwner != ( target.deck?.owner ?? target.summoner?.deck.owner ) )
+        if( committerOwner != ( target.deck?.owner ?? target.summoner?.deck.owner ) )
           return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
         // Validação da raça
@@ -111,11 +111,11 @@ defineProperties: {
           return m.noticeBar.show( 'O alvo deve estar ativo.', 'red', 'lowered' );
 
         // Validação da localização
-        if( !this.trigger.slot.environment.grids[ triggerOwner.parity ].cards.includes( target ) )
+        if( !this.committer.slot.environment.grids[ committerOwner.parity ].cards.includes( target ) )
           return m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'red', 'lowered' );
 
         // Validação da distinção de alvo
-        if( this.trigger == target )
+        if( this.committer == target )
           return m.noticeBar.show( 'O alvo não deve ser o acionante.', 'red', 'lowered' );
 
         // Reajusta alvo para a sua casa
@@ -128,7 +128,7 @@ defineProperties: {
           return m.noticeBar.show( 'O alvo deve ser uma casa do campo desocupada.', 'red', 'lowered' );
 
         // Validação do jogador
-        if( triggerOwner != target.owner )
+        if( committerOwner != target.owner )
           return m.noticeBar.show( 'O alvo deve ser uma casa de tua grade.', 'red', 'lowered' );
       }
 
@@ -140,46 +140,46 @@ defineProperties: {
     action.getEnabledSummons = function () {
       // Identificadores
       var enabledSummons = {},
-          { trigger } = this,
-          triggerPaths = trigger.content.stats.combativeness?.channeling?.paths,
-          [ triggerDeck, triggerOwner ] = [ this.trigger.deck, this.trigger.deck.owner ],
-          fieldGrid = trigger.slot.environment.grids[ triggerOwner.parity ],
-          isUsingAnvil = Object.values( trigger.attachments ).flat().some( attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls );
+          { committer } = this,
+          committerPaths = committer.content.stats.combativeness?.channeling?.paths,
+          [ committerDeck, committerOwner ] = [ this.committer.deck, this.committer.deck.owner ],
+          fieldGrid = committer.slot.environment.grids[ committerOwner.parity ],
+          isUsingAnvil = Object.values( committer.attachments ).flat().some(attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls);
 
       // Validação de convocações
       validateSummons: {
         // Habilita golens caso relíquia 'Bigorna da Animação' esteja em uso e haja ao menos 1 tropa na grade de acionante
-        if( isUsingAnvil && fieldGrid.cards.some( card => card instanceof m.Humanoid && card != trigger ) )
+        if( isUsingAnvil && fieldGrid.cards.some( card => card instanceof m.Humanoid && card != committer ) )
           enabledSummons.golem = m.Golem;
 
         // Encerra validação caso acionante não seja um vothe
-        if( !triggerPaths?.voth.skill ) break validateSummons;
+        if( !committerPaths?.voth.skill ) break validateSummons;
 
         // Encerra validação caso todas as cartas da grade alvo do campo estejam ocupadas
         if( fieldGrid.slots.every( slot => slot.card ) ) break validateSummons;
 
         // Habilita espíritos caso acionante tenha menos de 3
-        if( !trigger.summons.spirit || trigger.summons.spirit.length < 3 )
+        if( !committer.summons.spirit || committer.summons.spirit.length < 3 )
           enabledSummons.spirit = m.Spirit;
 
         // Habilita tulpas caso acionante tenha menos de 3 e ao menos 2 pontos de mana em Metoth
-        if( ( !trigger.summons.tulpa || trigger.summons.tulpa.length < 3 ) && trigger.content.stats.combativeness.channeling.mana.current.metoth >= 2 )
+        if( ( !committer.summons.tulpa || committer.summons.tulpa.length < 3 ) && committer.content.stats.combativeness.channeling.mana.current.metoth >= 2 )
           enabledSummons.tulpa = m.Tulpa;
 
         // Habilita anjos caso magia 'Apelo Celestial' esteja em uso e acionante atenda seus requisitos
-        if( triggerDeck.cards.inUse.some( card => card instanceof m.MagicCelestialAppeal && card.content.effects.validateSummoner( trigger ) ) )
+        if( committerDeck.cards.inUse.some( card => card instanceof m.MagicCelestialAppeal && card.content.effects.validateSummoner( committer ) ) )
           enabledSummons.angel = m.Angel;
 
         // Habilita demônios caso magia 'Evocação Abissal' esteja em uso e acionante atenda seus requisitos
-        if( triggerDeck.cards.inUse.some( card => card instanceof m.MagicAbyssalEvocation && card.content.effects.validateSummoner( trigger ) ) )
+        if( committerDeck.cards.inUse.some( card => card instanceof m.MagicAbyssalEvocation && card.content.effects.validateSummoner( committer ) ) )
           enabledSummons.demon = m.Demon;
 
         // Habilita salamandras douradas caso magia 'Animação Pirótica' esteja em uso e acionante atenda seus requisitos
-        if( triggerDeck.cards.inUse.some( card => card instanceof m.MagicPyroticAnimation && card.content.effects.validateSummoner( trigger, 'golden' ) ) )
+        if( committerDeck.cards.inUse.some( card => card instanceof m.MagicPyroticAnimation && card.content.effects.validateSummoner( committer, 'golden' ) ) )
           enabledSummons.goldenSalamander = m.GoldenSalamander;
 
         // Habilita salamandras aniladas caso magia 'Animação Pirótica' esteja em uso e acionante atenda seus requisitos
-        if( triggerDeck.cards.inUse.some( card => card instanceof m.MagicPyroticAnimation && card.content.effects.validateSummoner( trigger, 'indigo' ) ) )
+        if( committerDeck.cards.inUse.some( card => card instanceof m.MagicPyroticAnimation && card.content.effects.validateSummoner( committer, 'indigo' ) ) )
           enabledSummons.indigoSalamander = m.IndigoSalamander;
       }
 
@@ -218,7 +218,7 @@ defineProperties: {
     // Para caso carta esteja ativa e seja um vothe ou esteja com a carta 'Bigorna da Animação' em uso
     if( card.activity == 'active' && ( isVothe || isUsingAnvil ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
-      if( actionIndex == -1 ) card.actions.push( new ActionSummon( { trigger: card } ) );
+      if( actionIndex == -1 ) card.actions.push( new ActionSummon( { committer: card } ) );
     }
     // Do contrário
     else {

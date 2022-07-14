@@ -9,14 +9,14 @@ export const ActionUnequip = function ( config = {} ) {
   ActionUnequip.init( this );
 
   // Identificadores
-  var { trigger } = config;
+  var { committer } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Humanoid );
-    m.oAssert( !trigger.isToken );
-    m.oAssert( trigger.activity == 'active' );
-    m.oAssert( trigger.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Equipment ) );
+    m.oAssert( committer instanceof m.Humanoid );
+    m.oAssert( !committer.isToken );
+    m.oAssert( committer.activity == 'active' );
+    m.oAssert( committer.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Equipment ) );
   }
 
   // Superconstrutor
@@ -47,7 +47,7 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { trigger } = this;
+      var { committer } = this;
 
       // Adiciona esta ação ao arranjo de ações atuais
       m.GameAction.currents.unshift( this );
@@ -72,15 +72,15 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var [ triggerDeck, targetDeck ] = [ this.trigger.deck, target.deck ?? target.summoner?.deck ],
-          [ triggerOwner, targetOwner ] = [ triggerDeck?.owner, targetDeck?.owner ];
+      var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
+          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ];
 
       // Validação do componente
       if( target instanceof m.CardSlot )
         return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
       // Validação do jogador
-      if( triggerOwner != targetOwner )
+      if( committerOwner != targetOwner )
         return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
       // Validação do tipo primitivo
@@ -96,7 +96,7 @@ defineProperties: {
         return m.noticeBar.show( 'O alvo deve estar ativo.', 'red', 'lowered' );
 
       // Validação do dono
-      if( !this.trigger.getAllAttachments( 'external' ).includes( target ) )
+      if( !this.committer.getAllAttachments( 'external' ).includes( target ) )
         return m.noticeBar.show( 'O alvo deve ser um pertence de acionante.', 'red', 'lowered' );
 
       // Prossegue com execução da ação
@@ -129,7 +129,7 @@ defineProperties: {
     // Para caso carta tenha ao menos 1 equipamento externo lhe vinculado
     if( card.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Equipment ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
-      if( actionIndex == -1 ) card.actions.push( new ActionUnequip( { trigger: card } ) );
+      if( actionIndex == -1 ) card.actions.push( new ActionUnequip( { committer: card } ) );
     }
     // Do contrário
     else {

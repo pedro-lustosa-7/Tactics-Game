@@ -9,13 +9,13 @@ export const ActionEquip = function ( config = {} ) {
   ActionEquip.init( this );
 
   // Identificadores
-  var { trigger } = config;
+  var { committer } = config;
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( trigger instanceof m.Humanoid );
-    m.oAssert( !trigger.isToken );
-    m.oAssert( trigger.activity == 'active' );
+    m.oAssert( committer instanceof m.Humanoid );
+    m.oAssert( !committer.isToken );
+    m.oAssert( committer.activity == 'active' );
   }
 
   // Superconstrutor
@@ -46,7 +46,7 @@ defineProperties: {
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
-      var { trigger } = this;
+      var { committer } = this;
 
       // Adiciona esta ação ao arranjo de ações atuais
       m.GameAction.currents.unshift( this );
@@ -68,15 +68,15 @@ defineProperties: {
     /// Valida alvo da ação
     action.validateTarget = function ( target ) {
       // Identificadores
-      var [ triggerDeck, targetDeck ] = [ this.trigger.deck, target.deck ?? target.summoner?.deck ],
-          [ triggerOwner, targetOwner ] = [ triggerDeck?.owner, targetDeck?.owner ];
+      var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
+          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ];
 
       // Validação do componente
       if( target instanceof m.CardSlot )
         return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
 
       // Validação do jogador
-      if( triggerOwner != targetOwner )
+      if( committerOwner != targetOwner )
         return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
 
       // Validação do tipo primitivo
@@ -92,10 +92,10 @@ defineProperties: {
         return m.noticeBar.show( 'O alvo deve estar suspenso.', 'red', 'lowered' );
 
       // Caso o alvo do equipamento seja um humanoide, tenta o equipar em acionante, e, havendo sucesso, prossegue com execução da ação
-      if( target.content.typeset.attachability == m.Humanoid ) return target.activate( this.trigger ) ? this.currentExecution.next( target ) : false;
+      if( target.content.typeset.attachability == m.Humanoid ) return target.activate( this.committer ) ? this.currentExecution.next( target ) : false;
 
       // Captura vinculados que podem ser o vinculante do alvo passado
-      let validAttachers = this.trigger.getValidAttachments( target.content.effects.validateAttacher );
+      let validAttachers = this.committer.getValidAttachments( target.content.effects.validateAttacher );
 
       // Validação de vinculantes válidos para o alvo
       if( !validAttachers.length )
@@ -153,7 +153,7 @@ defineProperties: {
     // Para caso carta esteja ativa
     if( card.activity == 'active' ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
-      if( actionIndex == -1 ) card.actions.push( new ActionEquip( { trigger: card } ) );
+      if( actionIndex == -1 ) card.actions.push( new ActionEquip( { committer: card } ) );
     }
     // Do contrário
     else {

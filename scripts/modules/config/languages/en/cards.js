@@ -2124,9 +2124,9 @@ import * as m from '../../../../modules.js';
             description:
               'In redeployments and by parity, the first 2 full actions committed through humans are converted to free.'
           };
-        case 'fierce-adrenaline':
+        case 'raging-surge':
           return {
-            title: 'Fierce Adrenaline',
+            title: 'Raging Surge',
             description:
               'Orcs gain 1 enraged marker and 1 reactive attack per 8 damage points they take from a single attack. Reactive attacks gained in this way are made at the end of the attack that generated them and have a discrete target, chosen by the orc.'
           };
@@ -2188,25 +2188,25 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Timely Ambush',
             description:
-              'In combats, each suspended goblin also generates 1 move. While suspended, they can only commit the partial action "deploy", whose effect is as the one in deployments, with the difference that its target must be an occupied engagement zone.'
+              'In combats, each suspended goblin also generates 1 move. While suspended, they can only commit the partial action "deploy", whose effect is as in redeployments, with the difference that its target must be an occupied engagement zone.'
           };
         case 'slippery-retreat':
           return {
             title: 'Slippery Retreat',
             description:
-              'In combats, each active goblin creature gets the full action "retreat", whose effect is as the one in redeployments, with the difference that it can also be triggered in engagement zones controlled by the trigger\'s player.'
+              'In combats, each active goblin creature gets the full action "retreat", whose effect is as in redeployments, with the difference that it can also be committed in engagement zones controlled by the committer\'s player.'
           };
         case 'slow-pace':
           return {
             title: 'Slow Pace',
             description:
-              'Ogres cannot trigger "intercept", and the flow cost of their actions "engage" and "disengage" is 4.'
+              'Ogres cannot commit "intercept", and the flow cost of their actions "engage" and "disengage" is equal to 4.'
           };
         case 'fighting-readiness':
           return {
             title: 'Fighting Readiness',
             description:
-              'The commitment of melee attacks through the proactive action "attack" from ogres is converted to partial while the trigger is in a disputed engagement zone.'
+              'The commitment of melee attacks through the proactive action "attack" from ogres is converted to partial while the committer is in a disputed engagement zone.'
           };
       }
     }

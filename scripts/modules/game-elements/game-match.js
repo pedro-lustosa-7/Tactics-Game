@@ -875,12 +875,12 @@ defineProperties: {
         case 'deployment-step': {
           // Identificadores
           let isWithFullFieldGrid = matchEnvironments.field.grids[ targetStage.parity ].slots.every( slot => slot.card ),
-              isWithoutFullTriggers = matchDecks[ targetStage.parity ].cards.beings.every(
+              isWithoutFullCommitters = matchDecks[ targetStage.parity ].cards.beings.every(
                 being => !being.actions.some( action => action.commitment.subtype == 'full' )
               );
 
           // Não abre jogadas da etapa da mobilização caso a grade do campo do controlador esteja completamente ocupada ou ele não possa cometer ações plenas
-          if( isWithFullFieldGrid || isWithoutFullTriggers ) return false;
+          if( isWithFullFieldGrid || isWithoutFullCommitters ) return false;
 
           // Encerra operação
           break;

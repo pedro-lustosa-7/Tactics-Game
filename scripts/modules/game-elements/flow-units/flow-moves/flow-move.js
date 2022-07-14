@@ -115,7 +115,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( action instanceof m.GameAction );
         m.oAssert( action.commitment.type == 'proactive' );
-        m.oAssert( [ action.trigger, ( action.trigger.deck?.owner ?? action.trigger.summoner.deck.owner ) ].includes( move.source ) );
+        m.oAssert( [ action.committer, ( action.committer.deck?.owner ?? action.committer.summoner.deck.owner ) ].includes( move.source ) );
       }
 
       // Sinaliza início da mudança de fluxo

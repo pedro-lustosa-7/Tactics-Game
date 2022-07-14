@@ -11,7 +11,7 @@ export const GameAction = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( this.name );
-    m.oAssert( config.trigger instanceof m.Card );
+    m.oAssert( config.committer instanceof m.Card );
     m.oAssert( this.targetStages.length );
     m.oAssert( this.targetStages.every( stage => [ m.FlowStep, m.FlowPeriod ].some( constructor => stage.prototype instanceof constructor ) ) );
     m.oAssert(
@@ -23,7 +23,7 @@ export const GameAction = function ( config = {} ) {
   // Atribuição de propriedades
 
   /// Acionante
-  this.trigger = config.trigger ?? this.trigger;
+  this.committer = config.committer ?? this.committer;
 
   /// Grau de cometimento
   commitment.degree = ( function () {
@@ -59,7 +59,7 @@ defineProperties: {
     action.name = '';
 
     /// Acionante
-    action.trigger = null;
+    action.committer = null;
 
     /// Alvo
     action.target = null;
@@ -93,24 +93,24 @@ defineProperties: {
       // Para caso ação seja singular
       if( this.iterativity == 'single' ) {
         // Captura índice da ação alvo no arranjo de ações do acionante
-        let actionIndex = this.trigger.actions.indexOf( this );
+        let actionIndex = this.committer.actions.indexOf( this );
 
         // Caso ação ainda exista no arranjo de ações do acionante, remove-a de lá
-        if( actionIndex != -1 ) this.trigger.actions.splice( actionIndex, 1 );
+        if( actionIndex != -1 ) this.committer.actions.splice( actionIndex, 1 );
 
         // Inclui construtor da ação no arranjo de ações singulares cometidas de seu acionante
-        this.trigger.actions.singleCommitments.push( this.constructor );
+        this.committer.actions.singleCommitments.push( this.constructor );
       }
 
       // Para caso etapa atual seja a da alocação, atualiza o custo de fluxo já gasto de seu acionante
-      if( gameMatch.flow.step instanceof m.AllocationStep ) this.trigger.actions.spentFlowCost += this.flowCost;
+      if( gameMatch.flow.step instanceof m.AllocationStep ) this.committer.actions.spentFlowCost += this.flowCost;
 
       // Para caso ação seja proativa
       if( this.commitment.type == 'proactive' ) {
         // Captura jogada aberta do controlador do fluxo
         let targetMove = gameMatch.flow.period instanceof m.CombatPeriod ?
-          gameMatch.flow.moves.find( move => move.source == this.trigger && move.isOpen ) :
-          gameMatch.flow.moves.find( move => move.source == ( this.trigger.deck?.owner ?? this.trigger.summoner.deck.owner ) && move.isOpen );
+          gameMatch.flow.moves.find( move => move.source == this.committer && move.isOpen ) :
+          gameMatch.flow.moves.find( move => move.source == ( this.committer.deck?.owner ?? this.committer.summoner.deck.owner ) && move.isOpen );
 
         // Desenvolve jogada alvo
         targetMove.develop( this );
@@ -145,7 +145,7 @@ defineProperties: {
       if( !this.currentExecution ) return false;
 
       // Identificadores
-      var eventTargets = [].concat( this.trigger ?? [], this.target ?? [] );
+      var eventTargets = [].concat( this.committer ?? [], this.target ?? [] );
 
       // Sinaliza início do cancelamento da ação
       for( let eventTarget of eventTargets ) m.events.actionChangeStart.cancel.emit( eventTarget, { action: this } );
