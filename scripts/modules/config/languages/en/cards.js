@@ -2176,7 +2176,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Inbreed Magic',
             description:
-              'Magics activated by gnomes become suspended and free after they are disused, or after their channeling is interrupted.'
+              'Magics activated by gnomes become suspended after they are disused, or after their channeling is interrupted.'
           };
         case 'voth-aptitude':
           return {

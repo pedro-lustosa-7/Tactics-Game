@@ -2175,7 +2175,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Mágica Consanguínea',
             description:
-              'Magias ativadas por gnomos voltam a estar suspensas e livres após seu desuso ou após sua canalização ser interrompida.'
+              'Magias ativadas por gnomos voltam a estar suspensas após seu desuso ou após sua canalização ser interrompida.'
           };
         case 'voth-aptitude':
           return {
