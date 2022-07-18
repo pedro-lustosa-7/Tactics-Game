@@ -996,7 +996,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Orichalcum Pendant',
                 epigraph:
-                  'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas conferiam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.',
+                  'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas concediam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.',
                 effects:
                   'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] do oponente cujo alvo direto seja dono.'
               };
@@ -1859,7 +1859,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Pyrotic Animation',
                 epigraph:
-                  'O fogo é uma energia destrutiva desnorteada. Vothes, entretanto, podem conferir um pouco de sua vontade a ele, no intuito de que seja orientado quanto ao que destruir.',
+                  'O fogo é uma energia destrutiva desnorteada. Vothes, entretanto, podem conceder um pouco de sua vontade a ele, no intuito de que seja orientado quanto ao que destruir.',
                 effects:
                   'Dono deve ter ao menos 1 nível em Powth.\n\n' +
                   'Em remobilizações, a teus canalizadores powthes com ao menos 2 níveis em Voth é habilitada a opção "salamandra dourada" na ação "convocar". Aos com também polaridade negativa em Voth, é em adição habilitada a opção "salamandra anilada". ' +

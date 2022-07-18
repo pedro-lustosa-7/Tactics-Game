@@ -207,7 +207,7 @@ defineProperties: {
       // Apenas executa função ao início do estágio alvo
       if( eventData.method != 'start' ) return false;
 
-      // Confere a jogadores pontos de destino intransitivos
+      // Concede a jogadores pontos de destino intransitivos
       for( let parity of [ 'odd', 'even' ] ) this[ parity ].fatePoints.increase( 2 );
     }
 
@@ -423,7 +423,7 @@ defineProperties: {
         // Adiciona cartas do baralho coadjuvante ao arranjo de cartas alvo
         targetCards = targetCards.concat( matchDecks.odd.sideDeck?.cards ?? [] ).concat( matchDecks.even.sideDeck?.cards ?? [] ).flat();
 
-        // Itera por cartas a se conferir ações
+        // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
           // Filtra comandantes
           if( card.content.stats.command ) continue;
@@ -444,7 +444,7 @@ defineProperties: {
         // Define cartas alvo como as nos baralhos principais
         var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
-        // Itera por cartas a se conferir ações
+        // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
           // Filtra ativos
           if( !( card instanceof m.Being ) ) continue;
@@ -481,7 +481,7 @@ defineProperties: {
         // Define cartas alvo como as nos baralhos principais
         var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
 
-        // Itera por cartas a se conferir ações
+        // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
           // Filtra ativos
           if( !( card instanceof m.Being ) ) continue;
@@ -540,7 +540,7 @@ defineProperties: {
         // Adiciona fichas ao arranjo de cartas alvo
         targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
 
-        // Itera por cartas a se conferir ações
+        // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
           // Filtra ativos
           if( !( card instanceof m.Being ) ) continue;

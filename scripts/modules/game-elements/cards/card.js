@@ -315,7 +315,7 @@ defineProperties: {
 
           // Plano de fundo
 
-          /// Confere-lhe um plano de fundo
+          /// Concede-lhe um plano de fundo
           section.beginFill( m.data.colors.white );
 
           /// Corporifica-o
