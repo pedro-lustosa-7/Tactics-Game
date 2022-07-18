@@ -989,8 +989,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A morte dos com este amuleto não os deixará muito distantes dos vivos. Se comprometidos com seus deveres, ainda conseguirão os exercer.',
                 effects:
-                  'Reativa dono no pré-combate do turno seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa vacante de tua grade, à tua escolha.\n\n' +
-                  'Este apetrecho não surte efeito caso no pré-combate em que ocorreria não haja nenhuma casa vacante em tua grade.'
+                  'Reativa dono no pré-combate do turno seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa desocupada de tua grade, à tua escolha.\n\n' +
+                  'Este apetrecho não surte efeito caso no pré-combate em que ocorreria não haja nenhuma casa desocupada em tua grade.'
               };
             case 'orichalcum-pendant':
               return {
@@ -1115,7 +1115,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Após certo tempo imóvel, quem estiver com esta máscara deixará de ser detectável por sentidos físicos: ao olharem para seu portador, será visto apenas o que estiver além de si.',
                 effects:
-                  'Em combates e após 5 segmentos sem estar ocupado, enquanto continuar inocupado dono não pode ser o alvo direto de atos de entes físicos.\n\n' +
+                  'Em combates e após 5 segmentos sem estar ocupado, enquanto continuar desocupado dono não pode ser o alvo direto de atos de entes físicos.\n\n' +
                   'O efeito deste apetrecho é relevado tanto antes quanto depois de dono se ocupar.'
               };
             case 'mirror-of-mutuality':
