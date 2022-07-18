@@ -414,7 +414,7 @@ Object.defineProperties( CardsFilter, {
         // Nomeia texto suspenso
         filter.hoverTextName = `cards-filter-hover-text`;
 
-        // Confere interatividade ao filtro
+        // Concede interatividade ao filtro
         filter.buttonMode = filter.interactive = true;
 
         // Inicia arranjo de filtros do filtro

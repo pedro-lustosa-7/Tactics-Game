@@ -65,7 +65,7 @@ defineProperties: {
     /// Pontos de destino máximos
     fatePoints.max = 9;
 
-    /// Confere ao jogador pontos de destino
+    /// Concede ao jogador pontos de destino
     fatePoints.increase = function ( amount, type = 'intransitive' ) {
       // Identificadores
       var currentFatePoints = this.current.get();

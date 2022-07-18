@@ -128,4 +128,4 @@ Apetrechos
 
 ---------------------------------------------------------------------------------------------------
 
-Apetrechos consumíveis, quando alvos da ação "equipar", são afastados ao invés de ativados, mas conferem ao convocante um efeito temporário, e desconsideram a quantidade de vinculados para a ação "equipar".
+Apetrechos consumíveis, quando alvos da ação "equipar", são afastados ao invés de ativados, mas concedem ao convocante um efeito temporário, e desconsideram a quantidade de vinculados para a ação "equipar".
