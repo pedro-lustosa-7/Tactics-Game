@@ -37,10 +37,10 @@ import * as m from '../../../../modules.js';
     snippets.max = () => 'Máximo';
 
     // Jogadas concluídas
-    snippets.completedMoves = () => 'Jogadas concluídas';
+    snippets.finishedMoves = () => 'Jogadas concluídas';
 
     // Jogadas não concluídas
-    snippets.uncompletedMoves = () => 'Jogadas não concluídas';
+    snippets.unfinishedMoves = () => 'Jogadas não concluídas';
 
     // Pontos transitivos
     snippets.transitivePoints = () => 'Pontos transitivos';

@@ -380,7 +380,7 @@ defineProperties: {
           // Para caso haja jogadas concluídas
           if( finishedMoves.length ) {
             // Adiciona ao texto suspenso indicador de jogadas concluídas
-            hoverText += m.languages.snippets.completedMoves() + ':\n';
+            hoverText += m.languages.snippets.finishedMoves() + ':\n';
 
             // Adiciona ao texto suspenso nome de exibição das jogadas concluídas
             hoverText += finishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
@@ -392,7 +392,7 @@ defineProperties: {
           // Para caso haja jogadas abertas
           if( unfinishedMoves.length ) {
             // Adiciona ao texto suspenso indicador de jogadas abertas
-            hoverText += m.languages.snippets.uncompletedMoves() + ':\n';
+            hoverText += m.languages.snippets.unfinishedMoves() + ':\n';
 
             // Adiciona ao texto suspenso nome de exibição das jogadas abertas
             hoverText += unfinishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
