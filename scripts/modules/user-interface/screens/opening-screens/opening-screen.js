@@ -70,9 +70,9 @@ defineProperties: {
         // Manual
         manual: {
           // Título
-          caption: openingMenuTexts.rulebook,
+          caption: openingMenuTexts.manual,
           // Ação ao se clicar
-          action: () => window.open( '/rulebook/', 'tactics-rulebook' )
+          action: () => window.open( '/manual/', 'tactics-manual' )
         },
         // Vídeos
         videos: {

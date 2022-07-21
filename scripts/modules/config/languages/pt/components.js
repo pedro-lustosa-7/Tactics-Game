@@ -22,7 +22,7 @@ import * as m from '../../../../modules.js';
     components.openingMenu = function () {
       return {
         learn: 'Aprender',
-        rulebook: 'Manual',
+        manual: 'Manual',
         videos: 'Vídeos',
         play: 'Jogar',
         decks: 'Baralhos',

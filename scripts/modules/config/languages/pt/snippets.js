@@ -35,5 +35,38 @@ import * as m from '../../../../modules.js';
 
     // Máximo
     snippets.max = () => 'Máximo';
+
+    // Jogadas concluídas
+    snippets.completedMoves = () => 'Jogadas concluídas';
+
+    // Jogadas não concluídas
+    snippets.uncompletedMoves = () => 'Jogadas não concluídas';
+
+    // Pontos transitivos
+    snippets.transitivePoints = () => 'Pontos transitivos';
+
+    // Pontos intransitivos
+    snippets.intransitivePoints = () => 'Pontos intransitivos';
+
+    // Configurações
+    snippets.config = () => 'Configurações';
+
+    // Usuário de testes
+    snippets.testUser = () => 'Usuário de Testes';
+
+    // Jogadas de um palco do fluxo
+    snippets.rostrumMoves = ( parity ) =>
+      m.languages.keywords.getFlow( 'move', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase() +
+      ' de fontes controláveis';
+
+    // Cartas de uma atividade
+    snippets.cardsFromActivity = ( activity, usage, parity ) =>
+      'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usage +
+      m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
+
+    // Pontos de destino de um jogador
+    snippets.playerFatePoints = ( parity ) =>
+      m.languages.keywords.getMisc( 'fatePoints' )[0] + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).slice( 1 ).toLowerCase() + ' ' +
+      m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
   }
 } )();

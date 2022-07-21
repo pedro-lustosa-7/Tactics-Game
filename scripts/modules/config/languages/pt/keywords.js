@@ -819,10 +819,14 @@ import * as m from '../../../../modules.js';
           return 'Contagem de Peso';
         case 'hands':
           return 'Mãos';
+        case 'inUse':
+          return 'Em Uso';
+        case 'inDisuse':
+          return 'Em Desuso';
         case 'target':
           return config.plural ? 'Alvos' : 'Alvo';
         case 'fatePoints':
-          return config.plural ? 'Pontos de destino' : 'Ponto de destino';
+          return config.plural ? 'Pontos de Destino' : 'Ponto de Destino';
         default:
           return m.languages.defaultFallback;
       }

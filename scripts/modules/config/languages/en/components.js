@@ -22,13 +22,13 @@ import * as m from '../../../../modules.js';
     components.openingMenu = function () {
       return {
         learn: 'Learn',
-        rulebook: 'Rulebook',
+        manual: 'Manual',
         videos: 'Videos',
         play: 'Play',
         decks: 'Decks',
         view: 'View',
         build: 'Build',
-        config: 'Config',
+        config: 'Configuration',
         languages: 'Languages',
         shortcuts: 'Shortcuts',
         back: 'Back'

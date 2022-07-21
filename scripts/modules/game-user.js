@@ -19,7 +19,7 @@ export const GameUser = function ( config = {} ) {
   /// Conta
 
   //// Nome de exibição
-  account.displayName = 'Usuário de Testes';
+  account.displayName = m.languages.snippets.testUser();
 
   //// Imagem
   account.image = '/assets/images/photos/user-placeholder.jpg';

@@ -380,7 +380,7 @@ defineProperties: {
           // Para caso haja jogadas concluídas
           if( finishedMoves.length ) {
             // Adiciona ao texto suspenso indicador de jogadas concluídas
-            hoverText += 'Jogadas concluídas:\n';
+            hoverText += m.languages.snippets.completedMoves() + ':\n';
 
             // Adiciona ao texto suspenso nome de exibição das jogadas concluídas
             hoverText += finishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
@@ -392,7 +392,7 @@ defineProperties: {
           // Para caso haja jogadas abertas
           if( unfinishedMoves.length ) {
             // Adiciona ao texto suspenso indicador de jogadas abertas
-            hoverText += 'Jogadas não concluídas:\n';
+            hoverText += m.languages.snippets.uncompletedMoves() + ':\n';
 
             // Adiciona ao texto suspenso nome de exibição das jogadas abertas
             hoverText += unfinishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
@@ -475,8 +475,8 @@ defineProperties: {
 
       // Atualiza texto suspenso do texto sobre pontos de destino do jogador alvo
       fateData.bitmap.hoverText =
-        `Pontos transitivos: ${ currentFate.transitive }\n` +
-        `Pontos intransitivos: ${ currentFate.intransitive }`;
+        `${ m.languages.snippets.transitivePoints() }: ${ currentFate.transitive }\n` +
+        `${ m.languages.snippets.intransitivePoints() }: ${ currentFate.intransitive }`;
     }
 
     // Atribuição de propriedades de 'infoBar.sections'
@@ -567,7 +567,7 @@ Object.defineProperties( BoardScreen, {
           configIcon.oScaleByGreaterSize( 15 );
 
           /// Definição do texto suspenso
-          configIcon.hoverText = 'Configurações';
+          configIcon.hoverText = m.languages.snippets.config();
 
           /// Nomeação do texto suspenso
           configIcon.hoverTextName = 'info-bar-hover-text';
@@ -676,9 +676,7 @@ Object.defineProperties( BoardScreen, {
               // Definição do texto suspenso
 
               /// Do ícone
-              movesIcon.hoverText =
-                m.languages.keywords.getFlow( 'move', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase() +
-                ' de fontes controláveis';
+              movesIcon.hoverText = m.languages.snippets.rostrumMoves( parity );
 
               /// Do texto
               movesText.hoverText = '';
@@ -718,7 +716,9 @@ Object.defineProperties( BoardScreen, {
                       activity != 'active' ? gameDecks[ parity ].cards[ activity ].length.toString() :
                                              gameDecks[ parity ].cards.active.filter( card => !card.isInUse ).length.toString(),
                       textStyle ) ),
-                    usageText = activity == 'inUse' ? 'em uso ' : activity == 'active' ? 'em desuso ' : '';
+                    usageText =
+                      activity == 'inUse' ? `${ m.languages.keywords.getMisc( 'inUse' ).toLowerCase() } ` :
+                      activity == 'active' ? `${ m.languages.keywords.getMisc( 'inDisuse' ).toLowerCase() } ` : '';
 
                 // Redimensiona ícone
                 activityIcon.oScaleByGreaterSize( 28 );
@@ -737,9 +737,7 @@ Object.defineProperties( BoardScreen, {
                 // Texto suspenso
 
                 /// Definição
-                activityIcon.hoverText =
-                  'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usageText +
-                  m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
+                activityIcon.hoverText = m.languages.snippets.cardsFromActivity( activity, usageText, parity ).trimEnd();
 
                 /// Nomeação
                 activityIcon.hoverTextName = `info-bar-hover-text`;
@@ -770,13 +768,12 @@ Object.defineProperties( BoardScreen, {
               // Definição do texto suspenso
 
               /// Do ícone
-              fateIcon.hoverText =
-                m.languages.keywords.getMisc( 'fatePoints', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
+              fateIcon.hoverText = m.languages.snippets.playerFatePoints( parity );
 
               /// Do texto
               fateText.hoverText =
-                `Pontos transitivos: ${ currentFate.transitive }\n` +
-                `Pontos intransitivos: ${ currentFate.intransitive }`;
+                `${ m.languages.snippets.transitivePoints() }: ${ currentFate.transitive }\n` +
+                `${ m.languages.snippets.intransitivePoints() }: ${ currentFate.intransitive }`;
 
               // Configurações em comum entre componentes
               for( let component of [ fateIcon, fateText ] ) {

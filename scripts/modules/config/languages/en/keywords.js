@@ -809,10 +809,14 @@ import * as m from '../../../../modules.js';
           return 'Weight Score';
         case 'hands':
           return 'Hands';
+        case 'inUse':
+          return 'In Use';
+        case 'inDisuse':
+          return 'In Disuse';
         case 'target':
           return config.plural ? 'Targets' : 'Target';
         case 'fatePoints':
-          return config.plural ? 'Fate points' : 'Fate point';
+          return config.plural ? 'Fate Points' : 'Fate Point';
         default:
           return m.languages.defaultFallback;
       }

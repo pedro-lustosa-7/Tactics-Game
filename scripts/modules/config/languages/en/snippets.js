@@ -31,9 +31,40 @@ import * as m from '../../../../modules.js';
     snippets.order = () => 'Order';
 
     // Mínimo
-    snippets.min = () => 'Min';
+    snippets.min = () => 'Minimum';
 
     // Máximo
-    snippets.max = () => 'Max';
+    snippets.max = () => 'Maximum';
+
+    // Jogadas concluídas
+    snippets.completedMoves = () => 'Completed Moves';
+
+    // Jogadas não concluídas
+    snippets.uncompletedMoves = () => 'Uncompleted Moves';
+
+    // Pontos transitivos
+    snippets.transitivePoints = () => 'Transitive points';
+
+    // Pontos intransitivos
+    snippets.intransitivePoints = () => 'Intransitive points';
+
+    // Configurações
+    snippets.config = () => 'Configuration';
+
+    // Usuário de testes
+    snippets.testUser = () => 'Test User';
+
+    // Jogadas de um palco do fluxo
+    snippets.rostrumMoves = ( parity ) =>
+      m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getFlow( 'move', { plural: true } ).toLowerCase() +
+      ' from controllable sources';
+
+    // Cartas de uma atividade
+    snippets.cardsFromActivity = ( activity, usage, parity ) =>
+      m.languages.keywords.getParity( parity ) + ' cards ' + m.languages.keywords.getActivity( activity ).toLowerCase() + ' ' + usage;
+
+    // Pontos de destino de um jogador
+    snippets.playerFatePoints = ( parity ) =>
+      m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).toLowerCase();
   }
 } )();
