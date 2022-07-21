@@ -2099,11 +2099,11 @@ defineProperties: {
     };
 
     // Término da ação
-    actionChangeStart.finish = {
+    actionChangeStart.complete = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'action-change-start-finish', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-complete', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-finish', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-complete', target, handler, config )
     };
 
     // Cancelamento da ação
@@ -2114,7 +2114,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-cancel', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-start-cancel', 'action-change-start-finish', 'action-change-start-any' );
+        return events.emitEvents( target, eventData, 'action-change-start-cancel', 'action-change-start-complete', 'action-change-start-any' );
       }
     };
   }
@@ -2133,11 +2133,11 @@ defineProperties: {
     };
 
     // Término da ação
-    actionChangeEnd.finish = {
+    actionChangeEnd.complete = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'action-change-end-finish', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-complete', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-finish', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-complete', target, handler, config )
     };
 
     // Cancelamento da ação
@@ -2148,7 +2148,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-cancel', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-end-cancel', 'action-change-end-finish', 'action-change-end-any' );
+        return events.emitEvents( target, eventData, 'action-change-end-cancel', 'action-change-end-complete', 'action-change-end-any' );
       }
     };
   }
