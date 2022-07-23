@@ -2140,7 +2140,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Arcane Mastery',
             description:
-              'When building decks, the price of magics is reduced by 5 coins per level of their path held by elves in the target deck, up to a maximum reduction of 60 coins per path or a minimum price of 5 coins.'
+              'When building decks, the price of magics is reduced by 5 coins per level in their path held by elves in the target deck, up to a maximum reduction of 60 coins per path or a minimum price of 5 coins.'
           };
         case 'dexterous-wielding':
           return {

@@ -2139,7 +2139,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Maestria Arcana',
             description:
-              'Ao montar baralhos, o preço de magias é reduzido em 5 moedas por nível de sua senda detido por elfos no baralho alvo, até uma redução máxima de 60 moedas por senda ou um preço mínimo de 5 moedas.'
+              'Ao montar baralhos, o preço de magias é reduzido em 5 moedas por nível em sua senda detido por elfos no baralho alvo, até uma redução máxima de 60 moedas por senda ou um preço mínimo de 5 moedas.'
           };
         case 'dexterous-wielding':
           return {
