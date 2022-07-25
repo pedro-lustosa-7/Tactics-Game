@@ -206,7 +206,7 @@ defineProperties: {
       // Para caso haja mana atribuído para a magia
       if( channelerMana.assigned ) {
         // Gasta o mana para a canalização da magia
-        channelerMana.reduce( this.applyPolarityTax( channelerMana.assigned ), magicPath );
+        channelerMana.reduce( this.applyPolarityBurden( channelerMana.assigned ), magicPath );
 
         // Define custo de uso inicial da magia
         this.content.stats.current.manaCost.usage = channelerMana.assigned;
@@ -367,7 +367,7 @@ defineProperties: {
     }
 
     /// Retorna mana passado com ônus de polaridade, quando aplicável
-    magic.applyPolarityTax = function ( amount, channeler = this.channeler ) {
+    magic.applyPolarityBurden = function ( amount, channeler = this.channeler ) {
       // Identificadores
       var magicPolarity = this.content.typeset.polarity,
           channelerPath = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ];

@@ -90,7 +90,7 @@ defineProperties: {
             manaCost = target.content.stats.current.manaCost.toChannel,
             channelerMana = committer.content.stats.combativeness.channeling.mana,
             adjustedMana = {
-              min: target.applyPolarityTax( manaCost.min, committer ), max: target.applyPolarityTax( manaCost.max, committer )
+              min: target.applyPolarityBurden( manaCost.min, committer ), max: target.applyPolarityBurden( manaCost.max, committer )
             },
             modalText = 'Atribui o mana para a canalização da magia';
 
@@ -165,7 +165,7 @@ defineProperties: {
         }
 
         // Ajusta mana máximo para canalização de modo que considere o ônus de polaridade
-        while( channelerMana < this.target.applyPolarityTax( adjustedMaxMana, this.committer ) ) adjustedMaxMana--;
+        while( channelerMana < this.target.applyPolarityBurden( adjustedMaxMana, this.committer ) ) adjustedMaxMana--;
 
         // Caso magia seja uma persistente, ajusta mana máximo para que seja um múltiplo do custo de persistência
         if( magicDuration == 'persistent' )
@@ -239,7 +239,7 @@ defineProperties: {
       if( target.content.stats.current.manaCost.toChannel.min ) {
         // Identificadores
         let minMana = target.content.stats.current.manaCost.toChannel.min,
-            adjustedMinMana = target.applyPolarityTax( minMana, this.committer ),
+            adjustedMinMana = target.applyPolarityBurden( minMana, this.committer ),
             channelerMana = this.committer.content.stats.combativeness.channeling.mana.current[ target.content.typeset.path ];
 
         // Validação do custo de mana

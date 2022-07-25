@@ -2127,7 +2127,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Surto Raivoso',
             description:
-              'Orques ganham 1 marcador de enfurecido e 1 ataque reativo por 8 pontos de dano que sofrerem via um mesmo ataque. Ataques reativos ganhos desse modo são desferidos ao fim do ataque que os gerou e têm um alvo discreto, à escolha do orque.'
+              'Orques ganham 1 marcador de enfurecido e 1 ataque reativo por 8 pontos de dano que sofrerem via um mesmo ataque. Ataques reativos ganhos desse modo são desferidos ao fim do ataque que os gerou e têm um alvo discreto, à escolha do jogador do orque.'
           };
         case 'powerful-shots':
           return {
@@ -2175,7 +2175,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Mágica Consanguínea',
             description:
-              'Magias ativadas por gnomos voltam a estar suspensas após seu desuso ou após sua canalização ser interrompida.'
+              'Magias ativadas por gnomos voltam a estar suspensas após seu desuso, ou após sua canalização ser interrompida.'
           };
         case 'voth-aptitude':
           return {
@@ -2205,7 +2205,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Prontidão Combativa',
             description:
-              'O cometimento de ataques próximos via a ação proativa "atacar" de ogros é convertido para parcial enquanto o acionante estiver em uma zona de engajamento disputada.'
+              'Enquanto um ogro estiver em uma zona de engajamento disputada, o cometimento de seus ataques próximos via a ação proativa "atacar" é convertido para parcial.'
           };
       }
     }

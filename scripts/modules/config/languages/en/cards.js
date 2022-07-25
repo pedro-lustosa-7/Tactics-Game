@@ -2128,13 +2128,13 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Raging Surge',
             description:
-              'Orcs gain 1 enraged marker and 1 reactive attack per 8 damage points they take from a single attack. Reactive attacks gained in this way are made at the end of the attack that generated them and have a discrete target, chosen by the orc.'
+              'Orcs gain 1 enraged marker and 1 reactive attack per 8 damage points they suffer from a single attack. Reactive attacks gained in this way are made at the end of the attack that generated them and have a discrete target, chosen by the orc\'s player.'
           };
         case 'powerful-shots':
           return {
             title: 'Powerful Shots',
             description:
-              'The range of "shoot" attacks from bows and slings in use by orcs is increased by 1, up to R5.'
+              'The range of "shoot" attacks from bows and slings in use by orcs increases by 1, up to R5.'
           };
         case 'arcane-mastery':
           return {
@@ -2164,7 +2164,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Restless Scouting',
             description:
-              'In deployments, each active halfing gets the full and single action "relocate", whose effect is the same as in redeployments.'
+              'In deployments, to each active halfing is enabled the full and single action "relocate", whose effect is the same as in redeployments.'
           };
         case 'blessed-fate':
           return {
@@ -2182,7 +2182,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Voth Aptitude',
             description:
-              'Voth magics channeled by gnomes automatic and freely gain the effect of "Empower", a magic that therefore does not affect them.'
+              'Voth magics channeled by gnomes gain automatic and freely the effect of "Empower", a magic that, thus, does not affect them.'
           };
         case 'timely-ambush':
           return {
@@ -2194,7 +2194,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Slippery Retreat',
             description:
-              'In combats, each active goblin creature gets the full action "retreat", whose effect is as in redeployments, with the difference that it can also be committed in engagement zones controlled by the committer\'s player.'
+              'In combats, to each active goblin creature is enabled the full action "retreat", whose effect is as in redeployments, with the difference that the action can also be committed in engagement zones controlled by the committer\'s player.'
           };
         case 'slow-pace':
           return {
@@ -2206,7 +2206,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Fighting Readiness',
             description:
-              'The commitment of melee attacks through the proactive action "attack" from ogres is converted to partial while the committer is in a disputed engagement zone.'
+              'While an ogre is in a disputed engagement zone, the commitment of their melee attacks through the proactive action "attack" is converted to partial.'
           };
       }
     }
