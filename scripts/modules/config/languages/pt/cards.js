@@ -208,7 +208,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Pela facilidade de treinamento, besteiros costumam representar a maior parte dos disparadores de exércitos humanos contemporâneos.'
               };
-            case 'human-theurgist':
+            case 'human-theurge':
               return {
                 epigraph:
                   'Humanos costumam se agrupar em templos para escutarem sermões de seus teurgos, que os educam acerca de sua responsabilidade social e espiritual.'
@@ -278,7 +278,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Elfos têm facilidade para disparar flechas em rápida sucessão, e sem que isso afete sua pontaria. Contudo, por em geral terem pouca força física, o uso de arcos longos é raro entre eles.'
               };
-            case 'elf-theurgist':
+            case 'elf-theurge':
               return {
                 epigraph:
                   'Elfos teurgos comungam, sobretudo, com a natureza, e zelam por seu ambiente comunitário. Para manterem sua harmonia, tendem a repelir qualquer intrusão, muitas vezes letalmente.'
@@ -343,7 +343,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Ante ataques a uma vila halfing, espera-se que todos seus moradores contribuam para defendê-la. Eles, pois, costumam aprender a usar bestas quando jovens, progredindo segundo sua vontade e aptidão.'
               };
-            case 'halfing-theurgist':
+            case 'halfing-theurge':
               return {
                 epigraph:
                   'Em vilas halfings, teurgos atuam como sábios e oráculos. Encarregam-se de lançar votos de prosperidade, e de aconselhar seu povo ante a presença de maus augúrios.'
@@ -368,7 +368,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Em geral, gnomos preferem lidar com combates subjugando mentalmente seus confrontantes, mas, para casos em que a neutralização destes demande rapidez, besteiros costumam ser a melhor resposta.'
               };
-            case 'gnome-theurgist':
+            case 'gnome-theurge':
               return {
                 epigraph:
                   'Reza a lenda que a energia mágica de gnomos é uma dádiva de Celéstia. Assim, a seus teurgos cabe intermediar relações com entes celestiais, na expectativa de que ela nunca deixe de verter.'

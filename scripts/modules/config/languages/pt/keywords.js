@@ -311,7 +311,7 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Arqueiros' : 'Arqueiro';
         case 'crossbowman':
           return config.plural ? 'Besteiros' : 'Besteiro';
-        case 'theurgist':
+        case 'theurge':
           return config.plural ? 'Teurgos' : 'Teurgo';
         case 'warlock':
           return config.plural ? 'Bruxos' : 'Bruxo';

@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ElfTheurgist = function ( config = {} ) {
+export const ElfTheurge = function ( config = {} ) {
   // Iniciação de propriedades
-  ElfTheurgist.init( this );
+  ElfTheurge.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -128,12 +128,12 @@ export const ElfTheurgist = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ElfTheurgist.init = function ( creature ) {
+  ElfTheurge.init = function ( creature ) {
     // Chama 'init' ascendente
     m.Elf.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof ElfTheurgist );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof ElfTheurge );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -145,7 +145,7 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'theurgist';
+    role.name = 'theurge';
 
     // Atribuição de propriedades de 'content.stats.combativeness'
     let combativeness = content.stats.combativeness;
@@ -155,11 +155,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  ElfTheurgist.gridOrder = m.data.cards.creatures.push( ElfTheurgist ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  ElfTheurge.gridOrder = m.data.cards.creatures.push( ElfTheurge ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-ElfTheurgist.prototype = Object.create( m.Elf.prototype, {
+ElfTheurge.prototype = Object.create( m.Elf.prototype, {
   // Construtor
-  constructor: { value: ElfTheurgist }
+  constructor: { value: ElfTheurge }
 } );

@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GnomeTheurgist = function ( config = {} ) {
+export const HumanTheurge = function ( config = {} ) {
   // Iniciação de propriedades
-  GnomeTheurgist.init( this );
+  HumanTheurge.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const GnomeTheurgist = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Gnome.call( this, config );
+  m.Human.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -61,23 +61,22 @@ export const GnomeTheurgist = function ( config = {} ) {
     // De canalizador
     switch( typeset.experience.level ) {
       case 1:
-        paths.metoth.skill = 1;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
-        break;
-      case 2:
-        paths.metoth.skill = 1;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 3 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 1 ];
         [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 1 ];
         break;
+      case 2:
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
+        break;
       case 3:
-        paths.metoth.skill = 2;
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 1 ];
         [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 3 ];
         [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
         break;
       case 4:
-        paths.metoth.skill = 2;
-        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 5 ];
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
+        [ paths.enoth.polarity, paths.enoth.skill ] = [ 'positive', 2 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 3 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 3 ];
     }
 
     // Definição de configurações finais de canalização
@@ -88,12 +87,12 @@ export const GnomeTheurgist = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  GnomeTheurgist.init = function ( creature ) {
+  HumanTheurge.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Gnome.init( creature );
+    m.Human.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeTheurgist );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanTheurge );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -105,15 +104,21 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'theurgist';
+    role.name = 'theurge';
+
+    // Atribuição de propriedades de 'content.stats.combativeness'
+    let combativeness = content.stats.combativeness;
+
+    /// Habilidade de canalização
+    combativeness.channeling = {};
   }
 
   // Ordem inicial das variações desta carta na grade
-  GnomeTheurgist.gridOrder = m.data.cards.creatures.push( GnomeTheurgist ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  HumanTheurge.gridOrder = m.data.cards.creatures.push( HumanTheurge ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-GnomeTheurgist.prototype = Object.create( m.Gnome.prototype, {
+HumanTheurge.prototype = Object.create( m.Human.prototype, {
   // Construtor
-  constructor: { value: GnomeTheurgist }
+  constructor: { value: HumanTheurge }
 } );

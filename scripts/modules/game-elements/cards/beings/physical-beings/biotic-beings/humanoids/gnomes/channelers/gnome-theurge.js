@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const HalfingTheurgist = function ( config = {} ) {
+export const GnomeTheurge = function ( config = {} ) {
   // Iniciação de propriedades
-  HalfingTheurgist.init( this );
+  GnomeTheurge.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const HalfingTheurgist = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Halfing.call( this, config );
+  m.Gnome.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -62,19 +62,22 @@ export const HalfingTheurgist = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         paths.metoth.skill = 1;
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 2 ];
         break;
       case 2:
-        paths.metoth.skill = 2;
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 3 ];
+        paths.metoth.skill = 1;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 3 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 1 ];
         break;
       case 3:
-        paths.metoth.skill = 3;
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 4 ];
+        paths.metoth.skill = 2;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 3 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
         break;
       case 4:
-        paths.metoth.skill = 4;
-        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 5 ];
+        paths.metoth.skill = 2;
+        [ paths.voth.polarity, paths.voth.skill ] = [ 'positive', 5 ];
+        [ paths.faoth.polarity, paths.faoth.skill ] = [ 'positive', 2 ];
     }
 
     // Definição de configurações finais de canalização
@@ -85,12 +88,12 @@ export const HalfingTheurgist = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  HalfingTheurgist.init = function ( creature ) {
+  GnomeTheurge.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Halfing.init( creature );
+    m.Gnome.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingTheurgist );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeTheurge );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -102,21 +105,15 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'theurgist';
-
-    // Atribuição de propriedades de 'content.stats.combativeness'
-    let combativeness = content.stats.combativeness;
-
-    /// Habilidade de canalização
-    combativeness.channeling = {};
+    role.name = 'theurge';
   }
 
   // Ordem inicial das variações desta carta na grade
-  HalfingTheurgist.gridOrder = m.data.cards.creatures.push( HalfingTheurgist ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  GnomeTheurge.gridOrder = m.data.cards.creatures.push( GnomeTheurge ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-HalfingTheurgist.prototype = Object.create( m.Halfing.prototype, {
+GnomeTheurge.prototype = Object.create( m.Gnome.prototype, {
   // Construtor
-  constructor: { value: HalfingTheurgist }
+  constructor: { value: GnomeTheurge }
 } );

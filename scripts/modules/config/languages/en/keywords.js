@@ -301,8 +301,8 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Bowmen' : 'Bowman';
         case 'crossbowman':
           return config.plural ? 'Crossbowmen' : 'Crossbowman';
-        case 'theurgist':
-          return config.plural ? 'Theurgists' : 'Theurgist';
+        case 'theurge':
+          return config.plural ? 'Theurges' : 'Theurge';
         case 'warlock':
           return config.plural ? 'Warlocks' : 'Warlock';
         case 'wizard':

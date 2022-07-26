@@ -119,7 +119,7 @@ export { HumanBowman } from './modules/game-elements/cards/beings/physical-being
 export { HumanCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/fighters/human-crossbowman.js';
 
 ////////// Canalizadores
-export { HumanTheurgist } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/channelers/human-theurgist.js';
+export { HumanTheurge } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/channelers/human-theurge.js';
 export { HumanWarlock } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/channelers/human-warlock.js';
 export { HumanWizard } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/channelers/human-wizard.js';
 export { HumanSorcerer } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/humans/channelers/human-sorcerer.js';
@@ -153,7 +153,7 @@ export { ElfSlinger } from './modules/game-elements/cards/beings/physical-beings
 export { ElfBowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elves/fighters/elf-bowman.js';
 
 ////////// Canalizadores
-export { ElfTheurgist } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elves/channelers/elf-theurgist.js';
+export { ElfTheurge } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elves/channelers/elf-theurge.js';
 export { ElfWarlock } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elves/channelers/elf-warlock.js';
 export { ElfWizard } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/elves/channelers/elf-wizard.js';
 
@@ -184,7 +184,7 @@ export { HalfingBowman } from './modules/game-elements/cards/beings/physical-bei
 export { HalfingCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-crossbowman.js';
 
 ////////// Canalizadores
-export { HalfingTheurgist } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/channelers/halfing-theurgist.js';
+export { HalfingTheurge } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/channelers/halfing-theurge.js';
 export { HalfingSorcerer } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/channelers/halfing-sorcerer.js';
 
 ///////// Gnomos
@@ -199,7 +199,7 @@ export { GnomeSlinger } from './modules/game-elements/cards/beings/physical-bein
 export { GnomeCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/fighters/gnome-crossbowman.js';
 
 ////////// Canalizadores
-export { GnomeTheurgist } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/channelers/gnome-theurgist.js';
+export { GnomeTheurge } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/channelers/gnome-theurge.js';
 export { GnomeWarlock } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/channelers/gnome-warlock.js';
 export { GnomeWizard } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/channelers/gnome-wizard.js';
 
