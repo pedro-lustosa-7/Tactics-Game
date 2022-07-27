@@ -30,7 +30,7 @@ export const Undead = function ( config = {} ) {
   /// Indica convocante de ente
   this.summoner = summoner;
 
-  /// Indica ente moldador do morto-vivo
+  /// Indica ente modelo do morto-vivo
   this.sourceBeing = being;
 
   //// Tipagem
@@ -80,7 +80,7 @@ defineProperties: {
     /// Indica se ente não é controlável por seu jogador
     undead.isUncontrollable = true;
 
-    /// Indica ente moldador do morto-vivo
+    /// Indica ente modelo do morto-vivo
     undead.sourceBeing = null;
 
     // Atribuição de propriedades de 'content'
