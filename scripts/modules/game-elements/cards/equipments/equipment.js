@@ -216,7 +216,7 @@ defineProperties: {
   }
 
   // Retorna pontuação de peso do equipamento passado
-  Equipment.getWeightScoreModifier = function ( equipment ) {
+  Equipment.getWeightScore = function ( equipment ) {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( equipment instanceof Equipment );
 

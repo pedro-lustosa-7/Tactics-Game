@@ -14,7 +14,7 @@ export const equipable = function () {
     equip: function ( equipment, attachmentType = 'embedded' ) {
       // Identificadores
       var [ equipmentSize, equipmentWeight ] = [ equipment.content.typeset.size, equipment.content.typeset.weight ],
-          weightModifier = m.Equipment.getWeightScoreModifier( equipment ),
+          weightScore = m.Equipment.getWeightScore( equipment ),
           targetBeing = ( function () {
             // Identificadores
             var targetBeing = this;
@@ -58,7 +58,7 @@ export const equipable = function () {
         return m.noticeBar.show( 'O equipamento deve ter o mesmo tamanho do vinculante, ou não ter tamanho.', 'red', 'lowered' );
 
       // Apenas equipa vinculante se sua contagem de peso permitir
-      if( this.weightScore && this.weightScore.current + weightModifier > this.weightScore.max )
+      if( this.weightCount && this.weightCount.current + weightScore > this.weightCount.max )
         return m.noticeBar.show( 'A pontuação de peso do equipamento não deve fazer com que a contagem de peso do vinculante ultrapasse 5.', 'red', 'lowered' );
 
       // Validação segundo equipagem
@@ -101,7 +101,7 @@ export const equipable = function () {
       this.attach( equipment, attachmentType );
 
       // Se aplicável, adiciona pontuação de peso do equipamento à contagem de peso de seu vinculante
-      if( this.weightScore ) this.weightScore.current += weightModifier;
+      if( this.weightCount ) this.weightCount.current += weightScore;
 
       // Para caso equipamento seja um vinculado embutido
       if( attachmentType == 'embedded' ) {
@@ -142,7 +142,7 @@ export const equipable = function () {
       this.detach( equipment );
 
       // Se aplicável, retira pontuação de peso do equipamento da contagem de peso de seu vinculante
-      if( this.weightScore ) this.weightScore.current -= m.Equipment.getWeightScoreModifier( equipment );
+      if( this.weightCount ) this.weightCount.current -= m.Equipment.getWeightScore( equipment );
 
       // Sinaliza fim da mudança de equipamento
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )

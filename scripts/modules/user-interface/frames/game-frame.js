@@ -610,27 +610,27 @@ defineProperties: {
             text: { value: m.languages.keywords.getSize( cardTypeset.size ) }
           } ),
           // Contagem de peso
-          cardDataSections.weightScore = buildSingleComponentSection( {
-            caption: m.languages.keywords.getMisc( 'weightScore' ) + ':',
+          cardDataSections.weightCount = buildSingleComponentSection( {
+            caption: m.languages.keywords.getMisc( 'weightCount' ) + ':',
             text: {
-              value: sourceCard.weightScore.current.toString(),
+              value: sourceCard.weightCount.current.toString(),
               hoverText:
                 Object.values( sourceCard.attachments ).flat().reduce( function( accumulator, current ) {
                   // Validação
                   if( !( current instanceof m.Equipment ) ) return accumulator += '';
 
                   // Identificadores
-                  var weightModifier = m.Equipment.getWeightScoreModifier( current );
+                  var weightScore = m.Equipment.getWeightScore( current );
 
                   // Retorna pontuação de peso do equipamento
-                  return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.designation.title }\n`: '';
+                  return accumulator += weightScore ? `${ weightScore } de ${ current.content.designation.title }\n`: '';
                 }, '' ).trimEnd()
             }
           } )
         );
 
         // Ajuste de cor do texto da contagem de peso
-        if( cardDataSections.weightScore.text.text >= sourceCard.weightScore.max ) cardDataSections.weightScore.text.tint = m.data.colors.red;
+        if( cardDataSections.weightCount.text.text >= sourceCard.weightCount.max ) cardDataSections.weightCount.text.tint = m.data.colors.red;
 
         // Terceira fileira
         cardDataRows[2].addChild(
@@ -2414,27 +2414,27 @@ defineProperties: {
       // Para equipamentos vinculados
       else if( eventType.startsWith( 'equipment-' ) ) {
         // Atualiza contagem de peso, se aplicável
-        if( sourceCard.weightScore ) {
+        if( sourceCard.weightCount ) {
           // Identificadores
-          let weightScoreSection = cardData.sections.weightScore;
+          let weightCountSection = cardData.sections.weightCount;
 
           // Atualiza valor do texto
-          weightScoreSection.text.text = sourceCard.weightScore.current.toString();
+          weightCountSection.text.text = sourceCard.weightCount.current.toString();
 
           // Atualiza texto suspenso
-          weightScoreSection.text.hoverText = Object.values( sourceCard.attachments ).flat().reduce( function( accumulator, current ) {
+          weightCountSection.text.hoverText = Object.values( sourceCard.attachments ).flat().reduce( function( accumulator, current ) {
             // Validação
             if( !( current instanceof m.Equipment ) ) return accumulator += '';
 
             // Identificadores
-            var weightModifier = m.Equipment.getWeightScoreModifier( current );
+            var weightScore = m.Equipment.getWeightScore( current );
 
             // Retorna pontuação de peso do equipamento
-            return accumulator += weightModifier ? `${ weightModifier } de ${ current.content.designation.title }\n`: '';
+            return accumulator += weightScore ? `${ weightScore } de ${ current.content.designation.title }\n`: '';
           }, '' );
 
           // Atualiza cor do texto
-          weightScoreSection.text.tint = weightScoreSection.text.text >= sourceCard.weightScore.max ? m.data.colors.red : m.data.colors.white;
+          weightCountSection.text.tint = weightCountSection.text.text >= sourceCard.weightCount.max ? m.data.colors.red : m.data.colors.white;
         }
       }
 

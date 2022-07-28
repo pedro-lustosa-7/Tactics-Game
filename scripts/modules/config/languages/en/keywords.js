@@ -805,8 +805,8 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Traits' : 'Trait';
         case 'attachments':
           return config.plural ? 'Attachments' : 'Attachment';
-        case 'weightScore':
-          return 'Weight Score';
+        case 'weightCount':
+          return 'Weight Count';
         case 'hands':
           return 'Hands';
         case 'inUse':

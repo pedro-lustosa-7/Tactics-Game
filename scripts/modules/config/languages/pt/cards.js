@@ -1041,7 +1041,7 @@ import * as m from '../../../../modules.js';
               };
             case 'boots-of-levitation': {
               // Define variável para texto sobre efeito
-              let weightScore = cardSize == 'large' ? 0 : cardSize == 'medium' ? 1 : 2;
+              let weightCount = cardSize == 'large' ? 0 : cardSize == 'medium' ? 1 : 2;
 
               return {
                 title: 'Botas da Levitação',
@@ -1049,7 +1049,7 @@ import * as m from '../../../../modules.js';
                   'Ao calçar as botas, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima minhas flechas abateram os inimigos sem que eles nada pudessem fazer a respeito.',
                 effects:
                   'Dono se torna levitado.\n\n' +
-                  `Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de ${ weightScore }.`
+                  `Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de ${ weightCount }.`
               };
             }
             case 'awareness-potion':

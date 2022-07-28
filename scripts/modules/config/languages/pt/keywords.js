@@ -815,7 +815,7 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Características' : 'Característica';
         case 'attachments':
           return config.plural ? 'Vinculados' : 'Vinculado';
-        case 'weightScore':
+        case 'weightCount':
           return 'Contagem de Peso';
         case 'hands':
           return 'Mãos';
