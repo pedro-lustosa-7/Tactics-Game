@@ -766,8 +766,8 @@ import * as m from '../../../../modules.js';
         case 'opening-screen':
         case 'OpeningScreen':
           return 'Tela de Abertura';
-        case 'board-screen':
-        case 'BoardScreen':
+        case 'match-screen':
+        case 'MatchScreen':
           return 'Tela de Partidas';
         case 'deck-viewing-screen':
         case 'DeckViewingScreen':

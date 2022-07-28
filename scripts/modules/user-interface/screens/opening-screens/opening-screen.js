@@ -94,7 +94,7 @@ defineProperties: {
       // Título
       caption: openingMenuTexts.play,
       // Ação ao se clicar
-      action: () => m.GameScreen.change( new m.BoardScreen() )
+      action: () => m.GameScreen.change( new m.MatchScreen() )
     };
 
     /// Baralhos
@@ -302,7 +302,7 @@ Object.defineProperties( OpeningScreen, {
   showScreensShortcuts: {
     value: function () {
       // Identificadores
-      var tablesSet = [ m.BoardScreen, m.DeckViewingScreen, m.DeckBuildingScreen ].map( constructor => m.GameScreen.getScreenShortcuts( constructor ) ),
+      var tablesSet = [ m.MatchScreen, m.DeckViewingScreen, m.DeckBuildingScreen ].map( constructor => m.GameScreen.getScreenShortcuts( constructor ) ),
           largestTable = tablesSet.reduce( ( accumulator, current ) => accumulator = accumulator.width >= current.width ? accumulator : current ),
           tallestTable = tablesSet.reduce( ( accumulator, current ) => accumulator = accumulator.height >= current.height ? accumulator : current ),
           alertModal = new m.AlertModal( {

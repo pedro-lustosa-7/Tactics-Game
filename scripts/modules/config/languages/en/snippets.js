@@ -36,6 +36,9 @@ import * as m from '../../../../modules.js';
     // Máximo
     snippets.max = () => 'Maximum';
 
+    // Usuário de testes
+    snippets.testUser = () => 'Test User';
+
     // Jogadas concluídas
     snippets.finishedMoves = () => 'Finished Moves';
 
@@ -50,9 +53,6 @@ import * as m from '../../../../modules.js';
 
     // Configurações
     snippets.config = () => 'Configuration';
-
-    // Usuário de testes
-    snippets.testUser = () => 'Test User';
 
     // Jogadas de um palco do fluxo
     snippets.rostrumMoves = ( parity ) =>

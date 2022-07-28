@@ -1195,7 +1195,7 @@ defineProperties: {
             text: { value: m.languages.keywords.getDuration( cardTypeset.duration ) }
           } ),
           // Varia seção em função da tela
-          m.GameScreen.current instanceof m.BoardScreen ?
+          m.GameScreen.current instanceof m.MatchScreen ?
             // Potência
             cardDataSections.potency = buildSingleComponentSection( {
               caption: m.languages.keywords.getStat( 'potency' ) + ':',
@@ -3249,7 +3249,7 @@ defineProperties: {
           // Identifica moldura a exibir conteúdo da carta em função da tela em que jogo está
           switch( m.GameScreen.current.name ) {
             // Tela de partidas
-            case 'board-screen': {
+            case 'match-screen': {
               // Identificadores
               let deck = card.deck ?? card.summoner.deck;
 

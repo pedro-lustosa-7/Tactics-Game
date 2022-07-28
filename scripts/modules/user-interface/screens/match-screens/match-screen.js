@@ -4,9 +4,9 @@ import * as m from '../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const BoardScreen = function ( config = {} ) {
+export const MatchScreen = function ( config = {} ) {
   // Iniciação de propriedades
-  BoardScreen.init( this );
+  MatchScreen.init( this );
 
   // Superconstrutor
   m.GameScreen.call( this, config );
@@ -16,16 +16,16 @@ export const BoardScreen = function ( config = {} ) {
   /// Eventos
 
   //// Para configurar entrada da tela
-  m.events.screenChangeEnd.enter.add( this, BoardScreen.setupScreenEntering );
+  m.events.screenChangeEnd.enter.add( this, MatchScreen.setupScreenEntering );
 
   //// Para configurar saída da tela
-  m.events.screenChangeStart.leave.add( this, BoardScreen.setupScreenLeaving );
+  m.events.screenChangeStart.leave.add( this, MatchScreen.setupScreenLeaving );
 };
 
 /// Propriedades do construtor
 defineProperties: {
   // Atalhos da tela
-  BoardScreen.shortcuts = [
+  MatchScreen.shortcuts = [
     {
       description: '[Liberar/Suspender] fluxo',
       trigger: 'Tecla "Enter"',
@@ -121,26 +121,26 @@ defineProperties: {
   ];
 
   // Iniciação de propriedades
-  BoardScreen.init = function ( boardScreen ) {
+  MatchScreen.init = function ( matchScreen ) {
     // Chama 'init' ascendente
-    m.GameScreen.init( boardScreen );
+    m.GameScreen.init( matchScreen );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( boardScreen instanceof BoardScreen );
+    if( m.app.isInDevelopment ) m.oAssert( matchScreen instanceof MatchScreen );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    boardScreen.name = 'board-screen';
+    matchScreen.name = 'match-screen';
 
     /// Barra de informações
-    boardScreen.infoBar = new PIXI.Graphics();
+    matchScreen.infoBar = new PIXI.Graphics();
 
     /// Partida
-    boardScreen.match = null;
+    matchScreen.match = null;
 
     /// Sai da tela atual
-    boardScreen.exit = function ( event ) {
+    matchScreen.exit = function ( event ) {
       // Valida execução da função se via evento de teclado
       if( event?.type == 'keydown' && event.key != 'Escape' ) return;
 
@@ -152,7 +152,7 @@ defineProperties: {
     }
 
     // Atribuição de propriedades de 'frames'
-    let frames = boardScreen.frames;
+    let frames = matchScreen.frames;
 
     /// Controla visibilidade de molduras
     frames.controlVisibility = function ( eventData = {} ) {
@@ -185,7 +185,7 @@ defineProperties: {
     }
 
     // Atribuição de propriedades de 'infoBar'
-    let infoBar = boardScreen.infoBar;
+    let infoBar = matchScreen.infoBar;
 
     /// Seções
     infoBar.sections = {};
@@ -229,23 +229,23 @@ defineProperties: {
     infoBar.buildFlowMenu = function ( eventData ) {
       // Identificadores
       var flowContainer = this.sections.general.flow,
-          flowMenu = boardScreen.children.find( child => child.name == 'flow-toggleable-menu' ),
+          flowMenu = matchScreen.children.find( child => child.name == 'flow-toggleable-menu' ),
           isOnlyToRemoveMenu = flowMenu?.visible;
 
       // Para caso já exista um menu de fluxo
       if( flowMenu ) {
         // Retira o evento de ocultamento do menu de fluxo atual
-        boardScreen.removeListener( 'click', flowMenu.disposeOnBlur, flowMenu );
+        matchScreen.removeListener( 'click', flowMenu.disposeOnBlur, flowMenu );
 
         // Remove da tela menu de fluxo atual
-        boardScreen.removeChild( flowMenu ).destroy( { children: true } );
+        matchScreen.removeChild( flowMenu ).destroy( { children: true } );
 
         // Caso execução da função seja apenas para remover o menu de fluxo atual, encerra-a
         if( isOnlyToRemoveMenu ) return;
       }
 
       // Adiciona à tela novo menu de fluxo
-      flowMenu = boardScreen.addChild( new m.ToggleableMenu( {
+      flowMenu = matchScreen.addChild( new m.ToggleableMenu( {
         name: 'flow-toggleable-menu',
         triggers: [ flowContainer ],
         options: setMenuOptions.call( this ),
@@ -264,7 +264,7 @@ defineProperties: {
       // Monta opções do menu de fluxo
       function setMenuOptions() {
         // Identificadores
-        var currentStage = boardScreen.match.flow.round,
+        var currentStage = matchScreen.match.flow.round,
             options = {};
 
         // Itera por estágios atuais da partida
@@ -292,8 +292,8 @@ defineProperties: {
       var generalSection = this.sections.general,
           { flow: flowContainer, config: configIcon } = generalSection,
           { bitmap: flowText, arrow: flowArrow } = flowContainer,
-          flowMenu = boardScreen.children.find( child => child.name == 'flow-toggleable-menu' ),
-          configMenu = boardScreen.children.find( child => child.name == 'config-toggleable-menu' );
+          flowMenu = matchScreen.children.find( child => child.name == 'flow-toggleable-menu' ),
+          configMenu = matchScreen.children.find( child => child.name == 'config-toggleable-menu' );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( stage instanceof m.FlowUnit );
@@ -331,10 +331,10 @@ defineProperties: {
       if( eventData.method != 'start' ) return false;
 
       // Identificadores
-      var gameFlow = boardScreen.match.flow,
+      var gameFlow = matchScreen.match.flow,
           flowText = this.sections.general.flow.bitmap,
           currentStage = gameFlow[ flowText.flowType ] ?? gameFlow.period ?? gameFlow.step ?? gameFlow.round,
-          flowMenu = boardScreen.children.find( child => child.name == 'flow-toggleable-menu' );
+          flowMenu = matchScreen.children.find( child => child.name == 'flow-toggleable-menu' );
 
       // Oculta menu de seleção de fluxo, quando existente
       if( flowMenu ) flowMenu.visible = false;
@@ -349,7 +349,7 @@ defineProperties: {
       if( eventData.method != 'start' && ( !( eventData.stage instanceof m.FlowMove ) || eventData.stage.source.isUncontrollable ) ) return false;
 
       // Identificadores
-      var gameFlow = boardScreen.match.flow,
+      var gameFlow = matchScreen.match.flow,
           { stage } = eventData,
           targetParities = [];
 
@@ -494,13 +494,13 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-BoardScreen.prototype = Object.create( m.GameScreen.prototype, {
+MatchScreen.prototype = Object.create( m.GameScreen.prototype, {
   // Construtor
-  constructor: { value: BoardScreen }
+  constructor: { value: MatchScreen }
 } );
 
-// Métodos não configuráveis de 'BoardScreen'
-Object.defineProperties( BoardScreen, {
+// Métodos não configuráveis de 'MatchScreen'
+Object.defineProperties( MatchScreen, {
   // Configura entrada da tela
   setupScreenEntering: {
     value: function () {
@@ -861,28 +861,28 @@ Object.defineProperties( BoardScreen, {
       // Eventos
 
       /// Adiciona evento para o controle do estágio sendo exibido no contedor do fluxo
-      window.addEventListener( 'keydown', BoardScreen.controlDisplayedStage );
+      window.addEventListener( 'keydown', MatchScreen.controlDisplayedStage );
 
       /// Adiciona evento de definição da moldura em foco
-      window.addEventListener( 'keydown', BoardScreen.setFocusedFrame );
+      window.addEventListener( 'keydown', MatchScreen.setFocusedFrame );
 
       /// Adiciona evento de exibição das molduras da tela
-      window.addEventListener( 'keydown', BoardScreen.toggleFrame );
+      window.addEventListener( 'keydown', MatchScreen.toggleFrame );
 
       /// Adiciona evento de mudança do componente visível do conteúdo em molduras
-      window.addEventListener( 'keydown', BoardScreen.changeFrameContentComponent );
+      window.addEventListener( 'keydown', MatchScreen.changeFrameContentComponent );
 
       /// Adiciona evento para filtrar exibição de cartas segundo sua atividade
-      window.addEventListener( 'keydown', BoardScreen.showCardsByActivity );
+      window.addEventListener( 'keydown', MatchScreen.showCardsByActivity );
 
       /// Adiciona evento para filtrar exibição de cartas segundo propriedades da carta alvo
-      window.addEventListener( 'keydown', BoardScreen.showCardsByTargetCardProperties );
+      window.addEventListener( 'keydown', MatchScreen.showCardsByTargetCardProperties );
 
       /// Adiciona evento para desfazer filtros de exibição de cartas
-      window.addEventListener( 'keyup', BoardScreen.showAllCards );
+      window.addEventListener( 'keyup', MatchScreen.showAllCards );
 
       /// Adiciona evento de alternamento da exibição das seções de cartas
-      window.addEventListener( 'keydown', BoardScreen.toggleCardSections );
+      window.addEventListener( 'keydown', MatchScreen.toggleCardSections );
 
       /// Adiciona evento para mostrar atalhos da tela
       window.addEventListener( 'keydown', this.showScreenShortcuts );
@@ -906,13 +906,13 @@ Object.defineProperties( BoardScreen, {
     value: function () {
       // Remove eventos 'keydown'
       for( let handler of [
-        BoardScreen.controlDisplayedStage, BoardScreen.setFocusedFrame, BoardScreen.toggleFrame, BoardScreen.changeFrameContentComponent,
-        BoardScreen.showCardsByActivity, BoardScreen.showCardsByTargetCardProperties, BoardScreen.toggleCardSections, this.showScreenShortcuts, this.exit
+        MatchScreen.controlDisplayedStage, MatchScreen.setFocusedFrame, MatchScreen.toggleFrame, MatchScreen.changeFrameContentComponent,
+        MatchScreen.showCardsByActivity, MatchScreen.showCardsByTargetCardProperties, MatchScreen.toggleCardSections, this.showScreenShortcuts, this.exit
       ] )
         window.removeEventListener( 'keydown', handler );
 
       // Remove eventos 'keyup'
-      for( let handler of [ BoardScreen.showAllCards ] ) window.removeEventListener( 'keyup', handler );
+      for( let handler of [ MatchScreen.showAllCards ] ) window.removeEventListener( 'keyup', handler );
 
       // Remove variáveis globais, se em ambiente de desenvolvimento
       if( m.app.isInDevelopment )
@@ -929,13 +929,13 @@ Object.defineProperties( BoardScreen, {
       if( ![ 'ArrowUp', 'ArrowDown' ].includes( event.code ) ) return;
 
       // Identificadores
-      var boardScreen = m.GameScreen.current,
-          currentFlowType = boardScreen.infoBar.sections.general.flow.bitmap.flowType,
-          currentStage = boardScreen.match.flow[ currentFlowType ],
+      var matchScreen = m.GameScreen.current,
+          currentFlowType = matchScreen.infoBar.sections.general.flow.bitmap.flowType,
+          currentStage = matchScreen.match.flow[ currentFlowType ],
           targetStage = event.code == 'ArrowUp' ? currentStage?.parent : currentStage?.children.active;
 
       // Caso um alvo que não uma jogada exista, altera para ele o estágio sendo atualmente exibido no contedor do fluxo
-      if( targetStage && !( targetStage instanceof m.FlowMove ) ) boardScreen.infoBar.changeDisplayedStage( targetStage );
+      if( targetStage && !( targetStage instanceof m.FlowMove ) ) matchScreen.infoBar.changeDisplayedStage( targetStage );
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       return event.preventDefault();

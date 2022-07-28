@@ -756,9 +756,9 @@ import * as m from '../../../../modules.js';
         case 'opening-screen':
         case 'OpeningScreen':
           return 'Opening Screen';
-        case 'board-screen':
-        case 'BoardScreen':
-          return 'Board Screen';
+        case 'match-screen':
+        case 'MatchScreen':
+          return 'Match Screen';
         case 'deck-viewing-screen':
         case 'DeckViewingScreen':
           return 'Deck Viewing Screen';
