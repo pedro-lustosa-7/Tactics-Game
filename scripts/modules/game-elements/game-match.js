@@ -74,7 +74,7 @@ export const GameMatch = function ( config = {} ) {
   // Eventos
 
   /// Adição dos pontos de destino intransitivos pré-definidos
-  m.events.flowChangeEnd.precombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
+  m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
 
   /// Limpeza dos pontos de destino
   for( let flowEvent of [ 'round', 'battleTurn' ] )
@@ -100,7 +100,7 @@ export const GameMatch = function ( config = {} ) {
   m.events.flowChangeEnd.allocationStep.add( this, this.flow.clearSpentFlowCost, { context: this.flow } );
 
   /// Aplicação de condições para o fim da etapa atual
-  for( let flowEvent of [ 'turn', 'postcombatBreakPeriod' ] )
+  for( let flowEvent of [ 'turn', 'postCombatBreakPeriod' ] )
     m.events.flowChangeStart[ flowEvent ].add( this, this.flow.applyStepEndConditions, { context: this.flow } );
 
   /// Abertura de jogadas

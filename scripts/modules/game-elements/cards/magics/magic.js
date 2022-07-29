@@ -232,7 +232,7 @@ defineProperties: {
         // Captura estágio alvo
         let gameFlow = m.GameMatch.current.flow,
             stageOfUse = gameFlow.step instanceof m.BattleStep ?
-              gameFlow.segment : gameFlow.round.getChild( 'postcombat-break-period' ).getChild( 'magics-block' ).children.find(
+              gameFlow.segment : gameFlow.round.getChild( 'post-combat-break-period' ).getChild( 'magic-block' ).children.find(
                 segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
               ),
             { flowEvent } = stageOfUse,

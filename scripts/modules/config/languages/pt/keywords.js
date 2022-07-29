@@ -670,21 +670,21 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Turnos da Batalha' : 'Turno da Batalha';
         case 'period':
           return config.plural ? 'Períodos' : 'Período';
-        case 'precombat-break-period':
+        case 'pre-combat-break-period':
           return config.plural ? 'Períodos do Pré-combate' : 'Período do Pré-combate';
         case 'combat-period':
           return config.plural ? 'Períodos do Combate' : 'Período do Combate';
-        case 'postcombat-break-period':
+        case 'post-combat-break-period':
           return config.plural ? 'Períodos do Pós-combate' : 'Período do Pós-combate';
         case 'redeployment-period':
           return config.plural ? 'Períodos da Remobilização' : 'Período da Remobilização';
         case 'block':
           return config.plural ? 'Blocos' : 'Bloco';
-        case 'beings-block':
+        case 'being-block':
           return config.plural ? 'Blocos dos Entes' : 'Bloco dos Entes';
-        case 'equipments-block':
+        case 'equipment-block':
           return config.plural ? 'Blocos dos Equipamentos' : 'Bloco dos Equipamentos';
-        case 'magics-block':
+        case 'magic-block':
           return config.plural ? 'Blocos das Magias' : 'Bloco das Magias';
         case 'segment':
           return config.plural ? 'Segmentos' : 'Segmento';

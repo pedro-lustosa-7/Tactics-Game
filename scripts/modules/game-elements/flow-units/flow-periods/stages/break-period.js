@@ -23,7 +23,7 @@ export const BreakPeriod = function ( config = {} ) {
   this.displayName = m.languages.keywords.getFlow( this.name );
 
   /// Evento relacionado
-  this.flowEvent = config.name + 'BreakPeriod';
+  this.flowEvent = config.name.split( '-' ).map( ( name, index ) => index ? name[0].toUpperCase() + name.slice( 1 ) : name ).join( '' ) + 'BreakPeriod';
 
   // Superconstrutor
   m.FlowPeriod.call( this, config );
@@ -46,9 +46,9 @@ defineProperties: {
 
     /// Estágios descendentes
     period.children.push(
-      new m.FlowBlock( { name: 'beings-block', parent: period, segments: 10 } ),
-      new m.FlowBlock( { name: 'equipments-block', parent: period, segments: 10 } ),
-      new m.FlowBlock( { name: 'magics-block', parent: period, segments: 20 } )
+      new m.FlowBlock( { name: 'being-block', parent: period, segments: 10 } ),
+      new m.FlowBlock( { name: 'equipment-block', parent: period, segments: 10 } ),
+      new m.FlowBlock( { name: 'magic-block', parent: period, segments: 20 } )
     );
 
     /// Gera as jogadas do palco

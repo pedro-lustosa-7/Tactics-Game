@@ -35,9 +35,9 @@ defineProperties: {
 
     /// Estágios descendentes
     turn.children.push(
-      new m.BreakPeriod( { name: 'precombat', parent: turn } ),
+      new m.BreakPeriod( { name: 'pre-combat', parent: turn } ),
       new m.CombatPeriod( { parent: turn } ),
-      new m.BreakPeriod( { name: 'postcombat', parent: turn } ),
+      new m.BreakPeriod( { name: 'post-combat', parent: turn } ),
       new m.RedeploymentPeriod( { parent: turn } )
     );
 

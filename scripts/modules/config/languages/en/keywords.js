@@ -660,22 +660,22 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Battle Turns' : 'Battle Turn';
         case 'period':
           return config.plural ? 'Periods' : 'Period';
-        case 'precombat-break-period':
-          return config.plural ? 'Precombat Periods' : 'Precombat Period';
+        case 'pre-combat-break-period':
+          return config.plural ? 'Pre-combat Periods' : 'Pre-combat Period';
         case 'combat-period':
           return config.plural ? 'Combat Periods' : 'Combat Period';
-        case 'postcombat-break-period':
-          return config.plural ? 'Postcombat Periods' : 'Postcombat Period';
+        case 'post-combat-break-period':
+          return config.plural ? 'Post-combat Periods' : 'Post-combat Period';
         case 'redeployment-period':
           return config.plural ? 'Redeployment Periods' : 'Redeployment Period';
         case 'block':
           return config.plural ? 'Blocks' : 'Block';
-        case 'beings-block':
-          return config.plural ? 'Being Blocks' : 'Beings Block';
-        case 'equipments-block':
-          return config.plural ? 'Equipment Blocks' : 'Equipments Block';
-        case 'magics-block':
-          return config.plural ? 'Magic Blocks' : 'Magics Block';
+        case 'being-block':
+          return config.plural ? 'Being Blocks' : 'Being Block';
+        case 'equipment-block':
+          return config.plural ? 'Equipment Blocks' : 'Equipment Block';
+        case 'magic-block':
+          return config.plural ? 'Magic Blocks' : 'Magic Block';
         case 'segment':
           return config.plural ? 'Segments' : 'Segment';
         case 'parity':

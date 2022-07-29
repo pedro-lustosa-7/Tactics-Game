@@ -123,7 +123,7 @@ defineProperties: {
         eventData.eventCategory = eventData.eventName.slice( 0, eventData.eventName.search( offset ) );
 
         // Adiciona aos dados de evento sua fase
-        eventData.eventPhase = offset.slice( 1, offset.length - 1 );
+        eventData.eventPhase = offset.slice( 1, -1 );
 
         // Adiciona aos dados de evento seu tipo
         eventData.eventType = eventData.eventName.slice( eventData.eventName.search( offset ) + offset.length );
@@ -1603,29 +1603,29 @@ defineProperties: {
     };
 
     // Para períodos de pré-combates
-    flowChangeStart.precombatBreakPeriod = {
+    flowChangeStart.preCombatBreakPeriod = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-precombat-break-period', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-pre-combat-break-period', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-precombat-break-period', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-pre-combat-break-period', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents(
-          target, eventData, 'flow-change-start-precombat-break-period', 'flow-change-start-break-period', 'flow-change-start-period', 'flow-change-start-any'
+          target, eventData, 'flow-change-start-pre-combat-break-period', 'flow-change-start-break-period', 'flow-change-start-period', 'flow-change-start-any'
         );
       }
     };
 
     // Para períodos de pós-combates
-    flowChangeStart.postcombatBreakPeriod = {
+    flowChangeStart.postCombatBreakPeriod = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-postcombat-break-period', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-start-post-combat-break-period', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-postcombat-break-period', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-start-post-combat-break-period', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents(
-          target, eventData, 'flow-change-start-postcombat-break-period', 'flow-change-start-break-period', 'flow-change-start-period', 'flow-change-start-any'
+          target, eventData, 'flow-change-start-post-combat-break-period', 'flow-change-start-break-period', 'flow-change-start-period', 'flow-change-start-any'
         );
       }
     };
@@ -1925,29 +1925,29 @@ defineProperties: {
     };
 
     // Para períodos de pré-combates
-    flowChangeEnd.precombatBreakPeriod = {
+    flowChangeEnd.preCombatBreakPeriod = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-precombat-break-period', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-pre-combat-break-period', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-precombat-break-period', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-pre-combat-break-period', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents(
-          target, eventData, 'flow-change-end-precombat-break-period', 'flow-change-end-break-period', 'flow-change-end-period', 'flow-change-end-any'
+          target, eventData, 'flow-change-end-pre-combat-break-period', 'flow-change-end-break-period', 'flow-change-end-period', 'flow-change-end-any'
         );
       }
     };
 
     // Para períodos de pós-combates
-    flowChangeEnd.postcombatBreakPeriod = {
+    flowChangeEnd.postCombatBreakPeriod = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-postcombat-break-period', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'flow-change-end-post-combat-break-period', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-postcombat-break-period', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'flow-change-end-post-combat-break-period', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents(
-          target, eventData, 'flow-change-end-postcombat-break-period', 'flow-change-end-break-period', 'flow-change-end-period', 'flow-change-end-any'
+          target, eventData, 'flow-change-end-post-combat-break-period', 'flow-change-end-break-period', 'flow-change-end-period', 'flow-change-end-any'
         );
       }
     };
