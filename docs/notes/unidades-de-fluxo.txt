@@ -61,7 +61,7 @@ Fluxo Completo de Tactics
 
 ---------------------------------------------------------------------------------------------------
 
-Pilha de Blocos do Período do Combate
+Blocos do Período do Combate
   Bloco 3: (
     Comandantes,
     Criaturas Adiantadas
@@ -75,29 +75,9 @@ Pilha de Blocos do Período do Combate
     Criaturas Adiadas
   )
 
-Pilha de Segmentos do Período do Combate
-  Bloco [3/2/1]:
-    Segmento 10
-    Segmento 9
-    Segmento 8
-    Segmento 7
-    Segmento 6
-    Segmento 5
-    Segmento 4
-    Segmento 3
-    Segmento 2
-    Segmento 1
+---------------------------------------------------------------------------------------------------
 
-Pilha de Paridades do Período do Combate
-  Paridade Ímpar
-  Paridade Par
-
-Pilha de Jogadas do Período do Combate
-  "Jogada de" + Nome do Jogador ou Título da Carta
-
-No período do combate, intermissão é como se chama o tempo durante o que o fluxo avança por palcos de jogadas sem jogadas.
-
-Por palco de jogadas de uma intermissão, cada jogador tem 1 segundo para suspender o fluxo.
+No período do combate, intermissão é como se chama o tempo durante o que o fluxo avança por paridades sem jogadas.
 
 Segmento 6 -------------------------- Segmento 5
                   Intermissão

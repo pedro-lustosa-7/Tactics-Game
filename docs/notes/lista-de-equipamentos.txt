@@ -125,7 +125,3 @@ Apetrechos
     Espelho da Sintonia         ( Mirror of Mutuality )
     Sino do Descanso            ( Bell of Rest )
     Bigorna da Animação         ( Anvil of Souls )
-
----------------------------------------------------------------------------------------------------
-
-Apetrechos consumíveis, quando alvos da ação "equipar", são afastados ao invés de ativados, mas concedem ao convocante um efeito temporário, e desconsideram a quantidade de vinculados para a ação "equipar".
