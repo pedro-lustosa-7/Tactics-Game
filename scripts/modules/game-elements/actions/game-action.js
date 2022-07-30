@@ -15,7 +15,7 @@ export const GameAction = function ( config = {} ) {
     m.oAssert( this.targetStages.length );
     m.oAssert( this.targetStages.every( stage => [ m.FlowStep, m.FlowPeriod ].some( constructor => stage.prototype instanceof constructor ) ) );
     m.oAssert(
-      commitment.type == 'proactive' && [ 'full', 'partial', 'free' ].includes( commitment.subtype ) || commitment.type == 'reactive' && !commitment.subtype
+      commitment.type == 'dedicated' && [ 'full', 'partial' ].includes( commitment.subtype ) || commitment.type == 'free' && !commitment.subtype
     );
     m.oAssert( !this.iterativity || [ 'single', 'iterative' ].includes( this.iterativity ) );
   }
@@ -32,15 +32,13 @@ export const GameAction = function ( config = {} ) {
         return 1;
       case 'partial':
         return .5;
-      case 'free':
-        return .01;
       default:
         return 0;
     }
   } )();
 
   /// Iteratividade
-  this.iterativity ||= commitment.subtype == 'free' ? 'single' : 'iterative';
+  this.iterativity ||= commitment.type == 'dedicated' ? 'iterative' : 'single';
 }
 
 /// Propriedades do construtor
@@ -105,8 +103,8 @@ defineProperties: {
       // Para caso etapa atual seja a da alocação, atualiza o custo de fluxo já gasto de seu acionante
       if( gameMatch.flow.step instanceof m.AllocationStep ) this.committer.actions.spentFlowCost += this.flowCost;
 
-      // Para caso ação seja proativa
-      if( this.commitment.type == 'proactive' ) {
+      // Para caso ação seja dedicada
+      if( this.commitment.type == 'dedicated' ) {
         // Captura jogada aberta do controlador do fluxo
         let targetMove = gameMatch.flow.period instanceof m.CombatPeriod ?
           gameMatch.flow.moves.find( move => move.source == this.committer && move.isOpen ) :

@@ -57,10 +57,7 @@ defineProperties: {
     let commitment = action.commitment;
 
     /// Tipo de cometimento
-    commitment.type = 'proactive';
-
-    /// Subtipo de cometimento
-    commitment.subtype = 'free';
+    commitment.type = 'free';
   }
 
   // Controla disponibilidade de ação para a carta alvo

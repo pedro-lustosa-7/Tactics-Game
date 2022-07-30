@@ -22,8 +22,8 @@ export const ActionHandle = function ( config = {} ) {
 
   // Configurações pré-superconstrutor
 
-  /// Em períodos do combate, ajusta subtipo de cometimento para parcial
-  if( gameFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'partial';
+  /// Em períodos do combate, ajusta tipo e subtipo de cometimento
+  if( gameFlow?.period instanceof m.CombatPeriod ) [ this.commitment.type, this.commitment.subtype ] = [ 'dedicated', 'partial' ];
 
   // Superconstrutor
   m.GameAction.call( this, config );
@@ -142,10 +142,7 @@ defineProperties: {
     let commitment = action.commitment;
 
     /// Tipo de cometimento
-    commitment.type = 'proactive';
-
-    /// Subtipo de cometimento
-    commitment.subtype = 'free';
+    commitment.type = 'free';
   }
 
   // Controla disponibilidade de ação para a carta alvo

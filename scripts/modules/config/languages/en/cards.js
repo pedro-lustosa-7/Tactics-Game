@@ -704,8 +704,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A vantagem dos piques está na formação enfileirada de seus combatentes, em que um piqueiro resguarda de ataques seu ladeado.',
                 effects:
-                  'Dono ganha 1 ataque reativo para cada ataque próximo do oponente em sua zona de engajamento que mire outro ente teu. ' +
-                  'Esse ataque reativo usa a manobra "perfurar" desta arma, mira quem o provocou, e é desferido antes do ataque de seu alvo.'
+                  'Dono ganha 1 ataque livre para cada ataque próximo do oponente em sua zona de engajamento que mire outro ente teu. ' +
+                  'Esse ataque livre usa a manobra "perfurar" desta arma, mira quem o provocou, e é desferido antes do ataque de seu alvo.'
               };
             case 'drill-spear':
               return {
@@ -775,7 +775,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus tiros costumam ser mais potentes, e elas podem ser facilmente usadas por leigos.',
                 effects:
-                  'Ataque "disparar": tem custo de fluxo, de 1 segmento; não desfere ataques reativos.'
+                  'Ataque "disparar": tem custo de fluxo, de 1 segmento; não desfere ataques livres.'
               };
             case 'gambeson':
               return {
@@ -1698,7 +1698,7 @@ import * as m from '../../../../modules.js';
                   'O pensamento de outrem chega até mim como uma forte intuição, para qual concebo um significado.',
                 effects:
                   'Esta magia não surte efeito enquanto a vontade de alvo for maior que a de dono.\n\n' +
-                  'Durante o uso desta magia, toda nova ação proativa de alvo apenas é iniciada 2 segmentos após ser declarada.\n\n' +
+                  'Durante o uso desta magia, toda nova ação dedicada de alvo apenas é iniciada 2 segmentos após ser declarada.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
               }
             case 'liveliness':
@@ -2128,7 +2128,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Raging Surge',
             description:
-              'Orcs gain 1 enraged marker and 1 reactive attack per 8 damage points they suffer from a single attack. Reactive attacks gained in this way are made at the end of the attack that generated them and have a discrete target, chosen by the orc\'s player.'
+              'Orcs gain 1 enraged marker and 1 free attack per 8 damage points they suffer from a single attack. Free attacks gained in this way are made at the end of the attack that generated them and have a discrete target, chosen by the orc\'s player.'
           };
         case 'powerful-shots':
           return {
@@ -2206,7 +2206,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Fighting Readiness',
             description:
-              'While an ogre is in a disputed engagement zone, the commitment of their melee attacks through the proactive action "attack" is converted to partial.'
+              'While an ogre is in a disputed engagement zone, the commitment of their melee attacks through the full action "attack" is converted to partial.'
           };
       }
     }

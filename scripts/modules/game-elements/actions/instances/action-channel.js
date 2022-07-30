@@ -309,7 +309,7 @@ defineProperties: {
     let commitment = action.commitment;
 
     /// Tipo de cometimento
-    commitment.type = 'proactive';
+    commitment.type = 'dedicated';
 
     /// Subtipo de cometimento
     commitment.subtype = 'full';

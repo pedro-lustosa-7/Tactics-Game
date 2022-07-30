@@ -114,7 +114,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( action instanceof m.GameAction );
-        m.oAssert( action.commitment.type == 'proactive' );
+        m.oAssert( action.commitment.type == 'dedicated' );
         m.oAssert( [ action.committer, ( action.committer.deck?.owner ?? action.committer.summoner.deck.owner ) ].includes( move.source ) );
       }
 

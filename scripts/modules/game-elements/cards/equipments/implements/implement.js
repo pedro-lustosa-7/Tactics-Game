@@ -47,7 +47,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.activity == 'active' );
-        m.oAssert( this.attacher.isInUse );
+        m.oAssert( !this.isToAttach || this.attacher.isInUse );
       }
 
       // Encerra função caso equipamento já esteja sendo usado
