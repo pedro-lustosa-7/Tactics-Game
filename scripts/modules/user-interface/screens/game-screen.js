@@ -134,7 +134,7 @@ defineProperties: {
       }
 
       // Obtém tabela com atalhos da tela atual
-      var shortcutsTable = m.GameScreen.getScreenShortcuts( gameScreen.constructor );
+      var shortcutsTable = m.GameScreen.getScreenShortcuts( gameScreen.name );
 
       // Inseri modal mostrando atalhos da tela atual
       new m.AlertModal( {
@@ -172,26 +172,29 @@ defineProperties: {
   }
 
   // Retorna tabela com atalhos da tela alvo
-  GameScreen.getScreenShortcuts = function ( screenConstructor = GameScreen.current.constructor ) {
+  GameScreen.getScreenShortcuts = function ( screenName ) {
+    // Identificadores
+    var tableTexts = m.languages.components.shortcutsTable( screenName );
+
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( screenConstructor.prototype instanceof GameScreen );
+    if( m.app.isInDevelopment ) m.oAssert( screenName && typeof screenName == 'string' );
 
     // Geração e retorno da tabela de atalhos
     return new m.GameTable( {
       name: `screen-shortcuts`,
-      captionText: `Atalhos da ${ m.languages.keywords.getScreen( screenConstructor.name ) }`,
-      dataFeed: screenConstructor.shortcuts ?? [],
+      captionText: tableTexts.caption,
+      dataFeed: tableTexts.body,
       columns: {
         operation: {
-          displayName: 'Operação',
+          displayName: tableTexts.operation,
           content: ( shortcut ) => shortcut.description
         },
         trigger: {
-          displayName: 'Gatilho',
+          displayName: tableTexts.trigger,
           content: ( shortcut ) => shortcut.trigger
         },
         combinations: {
-          displayName: 'Combinações',
+          displayName: tableTexts.combinations,
           content: function ( shortcut ) {
             // Identificadores
             var combinationsText = '',

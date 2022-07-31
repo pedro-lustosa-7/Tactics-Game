@@ -29,9 +29,6 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( openingScreen instanceof OpeningScreen );
 
-    // Carrega dados de localização do menu de abertura
-    let openingMenuTexts = m.languages.components.openingMenu();
-
     // Atribuição de propriedades iniciais
 
     /// Nome
@@ -59,7 +56,8 @@ defineProperties: {
     } );
 
     // Atribuição de propriedades de 'menu.sections'
-    let menuSections = menu.sections;
+    let menuSections = menu.sections,
+        openingMenuTexts = m.languages.components.openingMenu();
 
     /// Aprender
     menuSections.learn = {
@@ -302,7 +300,7 @@ Object.defineProperties( OpeningScreen, {
   showScreensShortcuts: {
     value: function () {
       // Identificadores
-      var tablesSet = [ m.MatchScreen, m.DeckViewingScreen, m.DeckBuildingScreen ].map( constructor => m.GameScreen.getScreenShortcuts( constructor ) ),
+      var tablesSet = [ 'match-screen', 'deck-viewing-screen', 'deck-building-screen' ].map( screenName => m.GameScreen.getScreenShortcuts( screenName ) ),
           largestTable = tablesSet.reduce( ( accumulator, current ) => accumulator = accumulator.width >= current.width ? accumulator : current ),
           tallestTable = tablesSet.reduce( ( accumulator, current ) => accumulator = accumulator.height >= current.height ? accumulator : current ),
           alertModal = new m.AlertModal( {

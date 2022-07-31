@@ -27,6 +27,12 @@ import * as m from '../../../../modules.js';
     snippets.traitsCaption = ( raceName ) =>
       `${ m.languages.keywords.getRace( raceName ) } ${ m.languages.keywords.getMisc( 'trait', { plural: true } ) }`;
 
+    // Nome de uma jogada
+    snippets.moveName = ( moveId, source, cardId ) =>
+      m.languages.keywords.getFlow( 'move' ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' of ' +
+      ( source.isToken || source.content.stats.command ? '' : source.content.designation.subtitle + ' ' ) + source.content.designation.title +
+      ( cardId == 1 ? '' : ' ' + cardId );
+
     // Ordem
     snippets.order = () => 'Order';
 
@@ -38,33 +44,5 @@ import * as m from '../../../../modules.js';
 
     // Usuário de testes
     snippets.testUser = () => 'Test User';
-
-    // Jogadas concluídas
-    snippets.finishedMoves = () => 'Finished Moves';
-
-    // Jogadas não concluídas
-    snippets.unfinishedMoves = () => 'Unfinished Moves';
-
-    // Pontos transitivos
-    snippets.transitivePoints = () => 'Transitive points';
-
-    // Pontos intransitivos
-    snippets.intransitivePoints = () => 'Intransitive points';
-
-    // Configurações
-    snippets.config = () => 'Configuration';
-
-    // Jogadas de um palco do fluxo
-    snippets.rostrumMoves = ( parity ) =>
-      m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getFlow( 'move', { plural: true } ).toLowerCase() +
-      ' from controllable sources';
-
-    // Cartas de uma atividade
-    snippets.cardsFromActivity = ( activity, usage, parity ) =>
-      m.languages.keywords.getParity( parity ) + ' cards ' + m.languages.keywords.getActivity( activity ).toLowerCase() + ' ' + usage;
-
-    // Pontos de destino de um jogador
-    snippets.playerFatePoints = ( parity ) =>
-      m.languages.keywords.getParity( parity ) + ' ' + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).toLowerCase();
   }
 } )();

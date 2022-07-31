@@ -38,7 +38,7 @@ export const FlowMove = function ( config = {} ) {
     else {
       // Identificadores
       let gameFlow = m.GameMatch.current.flow,
-          [ sourceTitle, sourceSubtitle, sourceRace ] = [ source.content.designation.title, source.content.designation.subtitle, source.content.typeset.race ],
+          [ sourceTitle, sourceRace ] = [ source.content.designation.title, source.content.typeset.race ],
           moveId = gameFlow.moves[ moveParity ].filter( move => move.source == source ).length + 1,
           cardId = ( function () {
             // Identificadores
@@ -54,12 +54,10 @@ export const FlowMove = function ( config = {} ) {
           } )();
 
       // Atribuição do nome
-      this.name = `${ moveParity }-${ source.name }-${ cardId }-${ this.name }-${ moveId }`;
+      this.name = `${ moveParity }-${ this.name }-${ moveId }-${ source.name }-${ cardId }`;
 
       // Atribuição do nome de exibição
-      this.displayName =
-        m.languages.keywords.getFlow( this.flowType ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' de ' +
-        ( source.isToken || source.content.stats.command ? '' : sourceSubtitle + ' ' ) + sourceTitle + ( cardId == 1 ? '' : ' ' + cardId );
+      this.displayName = m.languages.snippets.moveName( moveId, source, cardId );
     }
   }
 

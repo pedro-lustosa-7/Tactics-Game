@@ -27,6 +27,12 @@ import * as m from '../../../../modules.js';
     snippets.traitsCaption = ( raceName ) =>
       `${ m.languages.keywords.getMisc( 'trait', { plural: true } ) } de ${ m.languages.keywords.getRace( raceName, { plural: true } ) }`;
 
+    // Nome de uma jogada
+    snippets.moveName = ( moveId, source, cardId ) =>
+      m.languages.keywords.getFlow( 'move' ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' de ' +
+      ( source.isToken || source.content.stats.command ? '' : source.content.designation.subtitle + ' ' ) + source.content.designation.title +
+      ( cardId == 1 ? '' : ' ' + cardId );
+
     // Ordem
     snippets.order = () => 'Ordem';
 
@@ -39,34 +45,5 @@ import * as m from '../../../../modules.js';
     // Usuário de testes
     snippets.testUser = () => 'Usuário de Testes';
 
-    // Jogadas concluídas
-    snippets.finishedMoves = () => 'Jogadas concluídas';
-
-    // Jogadas não concluídas
-    snippets.unfinishedMoves = () => 'Jogadas não concluídas';
-
-    // Pontos transitivos
-    snippets.transitivePoints = () => 'Pontos transitivos';
-
-    // Pontos intransitivos
-    snippets.intransitivePoints = () => 'Pontos intransitivos';
-
-    // Configurações
-    snippets.config = () => 'Configurações';
-
-    // Jogadas de um palco do fluxo
-    snippets.rostrumMoves = ( parity ) =>
-      m.languages.keywords.getFlow( 'move', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase() +
-      ' de fontes controláveis';
-
-    // Cartas de uma atividade
-    snippets.cardsFromActivity = ( activity, usage, parity ) =>
-      'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usage +
-      m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
-
-    // Pontos de destino de um jogador
-    snippets.playerFatePoints = ( parity ) =>
-      m.languages.keywords.getMisc( 'fatePoints' )[0] + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).slice( 1 ).toLowerCase() + ' ' +
-      m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase();
   }
 } )();

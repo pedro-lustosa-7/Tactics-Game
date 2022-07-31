@@ -35,6 +35,43 @@ import * as m from '../../../../modules.js';
       };
     }
 
+    // Para a tela de partidas
+    components.matchScreen = function () {
+      return {
+        // Texto para ícone do menu de configurações
+        configIcon: 'Configurações',
+        // Texto para ícone de jogadas
+        getRostrumMoves: ( parity ) =>
+          m.languages.keywords.getFlow( 'move', { plural: true } ) + ' ' + m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase() +
+          ' de fontes controláveis',
+        // Texto sobre quantidade de jogadas concluídas
+        getFinishedMoves: ( moves ) =>
+          'Jogadas concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+        // Texto sobre quantidade de jogadas não concluídas
+        getUnfinishedMoves: ( moves ) =>
+          'Jogadas não concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+        // Texto sobre quantidade de cartas por atividade
+        getCardsFromActivity: ( activity, usage, parity ) =>
+          'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usage +
+          m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),
+        // Texto para ícone de pontos de destino
+        getFatePointsDescription: ( parity ) =>
+          m.languages.keywords.getMisc( 'fatePoints' )[0] + m.languages.keywords.getMisc( 'fatePoints', { plural: true } ).slice( 1 ).toLowerCase() + ' ' +
+          m.languages.keywords.getParity( parity, { plural: true } ).toLowerCase(),
+        // Texto sobre quantidade de pontos de destino de dado jogador
+        getFatePointsValue: ( currentFate ) =>
+          `Pontos transitivos: ${ currentFate.transitive }\n` +
+          `Pontos intransitivos: ${ currentFate.intransitive }`
+      };
+    }
+
+    // Para o menu de configurações da tela de partidas
+    components.matchConfigMenu = function () {
+      return {
+        exit: 'Sair'
+      };
+    }
+
     // Para a tabela de baralhos montados
     components.builtDecksTable = function () {
       return {
@@ -47,6 +84,263 @@ import * as m from '../../../../modules.js';
         draws: 'Empates',
         losses: 'Derrotas',
         disconnects: 'Desconexões'
+      };
+    }
+
+    // Tabela de atalhos de uma tela
+    components.shortcutsTable = function ( screenName ) {
+      return {
+        caption: `Atalhos da ${ m.languages.keywords.getScreen( screenName ) }`,
+        operation: 'Operação',
+        trigger: 'Gatilho',
+        combinations: 'Combinações',
+        body: this.screenShortcuts()[ screenName ] ?? []
+      };
+    }
+
+    // Descrição dos atalhos de telas
+    components.screenShortcuts = function () {
+      return {
+        // Atalhos da tela de partidas
+        'match-screen': [
+          {
+            description: '[Liberar/Suspender] fluxo',
+            trigger: 'Tecla "Enter"',
+            combinations: []
+          }, {
+            description: 'Subir o estágio no visor do fluxo',
+            trigger: 'Tecla "Seta para cima"',
+            combinations: []
+          }, {
+            description: 'Descer o estágio no visor do fluxo',
+            trigger: 'Tecla "Seta para baixo"',
+            combinations: []
+          }, {
+            description: 'Manipular moldura na reserva ímpar',
+            trigger: 'Tecla "1"',
+            combinations: [
+              { description: 'Alternar visibilidade' },
+              { description: 'Alternar foco', shiftKey: true, altKey: true },
+              { description: 'Alternar componente de estatísticas', ctrlKey: true },
+              { description: 'Alternar componente de efeitos', shiftKey: true },
+              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Manipular moldura na reserva par',
+            trigger: 'Tecla "2"',
+            combinations: [
+              { description: 'Alternar visibilidade' },
+              { description: 'Alternar foco', shiftKey: true, altKey: true },
+              { description: 'Alternar componente de estatísticas', ctrlKey: true },
+              { description: 'Alternar componente de efeitos', shiftKey: true },
+              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Manipular moldura na grade ímpar do campo',
+            trigger: 'Tecla "3"',
+            combinations: [
+              { description: 'Alternar visibilidade' },
+              { description: 'Alternar foco', shiftKey: true, altKey: true },
+              { description: 'Alternar componente de estatísticas', ctrlKey: true },
+              { description: 'Alternar componente de efeitos', shiftKey: true },
+              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Manipular moldura na grade par do campo',
+            trigger: 'Tecla "4"',
+            combinations: [
+              { description: 'Alternar visibilidade' },
+              { description: 'Alternar foco', shiftKey: true, altKey: true },
+              { description: 'Alternar componente de estatísticas', ctrlKey: true },
+              { description: 'Alternar componente de efeitos', shiftKey: true },
+              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Mostrar apenas cartas na atividade alvo',
+            trigger: 'Tecla "5" (Enquanto pressionada)',
+            combinations: [
+              { description: 'Suspensas' },
+              { description: 'Ativas', ctrlKey: true },
+              { description: 'Afastadas', shiftKey: true },
+              { description: 'Findadas', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Mostrar apenas cartas relacionadas a em que cursor pairar',
+            trigger: 'Tecla "6" (Enquanto pressionada)',
+            combinations: [
+              { description: 'Pertencidas' },
+              { description: 'Vinculadas', ctrlKey: true },
+              { description: 'Em uso', shiftKey: true }
+            ]
+          }, {
+            description: 'Alternar visibilidade da designação de cartas',
+            trigger: 'Tecla "9"',
+            combinations: [
+              { description: 'Nos róis' },
+              { description: 'No campo', ctrlKey: true },
+              { description: 'Nas molduras', shiftKey: true },
+              { description: 'Em todos os componentes', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Manipular configurações da tela',
+            trigger: 'Tecla "0"',
+            combinations: [
+              { description: 'Exibir atalhos' }
+            ]
+          }, {
+            description: 'Sair da tela',
+            trigger: 'Tecla "Esc"',
+            combinations: []
+          }
+        ],
+        // Atalhos da tela de montagem de baralhos
+        'deck-building-screen': [
+          {
+            description: 'Manipular filtros de cartas da barra visível',
+            trigger: 'Clique primário',
+            combinations: [
+              { description: 'Alternar filtro clicado' },
+              { description: 'Ativar filtros do conjunto do clicado que não este', ctrlKey: true }
+            ]
+          }, {
+            description: 'Navegar para cartas anteriores da lista visível',
+            trigger: 'Tecla "Seta para esquerda"',
+            combinations: [
+              { description: 'Mover 1 carta' },
+              { description: 'Mover 6 cartas', ctrlKey: true }
+            ]
+          }, {
+            description: 'Navegar para cartas posteriores da lista visível',
+            trigger: 'Tecla "Seta para direita"',
+            combinations: [
+              { description: 'Mover 1 carta' },
+              { description: 'Mover 6 cartas', ctrlKey: true }
+            ]
+          }, {
+            description: 'Manipular moldura esquerda de cartas',
+            trigger: 'Tecla "1"',
+            combinations: [
+              { description: 'Alternar foco', shiftKey: true, altKey: true },
+              { description: 'Alternar componente de estatísticas', ctrlKey: true },
+              { description: 'Alternar componente de efeitos', shiftKey: true },
+              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Manipular moldura de baralhos',
+            trigger: 'Tecla "2"',
+            combinations: [
+              { description: 'Alternar componente de baralho coadjuvante', ctrlKey: true },
+              { description: 'Alternar componente de validação', shiftKey: true }
+            ]
+          }, {
+            description: 'Manipular moldura direita de cartas',
+            trigger: 'Tecla "3"',
+            combinations: [
+              { description: 'Alternar foco', shiftKey: true, altKey: true },
+              { description: 'Alternar componente de estatísticas', ctrlKey: true },
+              { description: 'Alternar componente de efeitos', shiftKey: true },
+              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Limpar filtros de cartas da barra visível',
+            trigger: 'Tecla "4"',
+            combinations: [
+              { description: 'Todos' },
+              { description: 'Primeiro conjunto', ctrlKey: true },
+              { description: 'Segundo conjunto', shiftKey: true },
+              { description: 'Terceiro conjunto', altKey: true }
+            ]
+          }, {
+            description: 'Alternar visibilidade da designação de cartas',
+            trigger: 'Tecla "9"',
+            combinations: [
+              { description: 'Nas listas', ctrlKey: true },
+              { description: 'Nas molduras', shiftKey: true },
+              { description: 'Em todos os componentes', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Manipular configurações da tela',
+            trigger: 'Tecla "0"',
+            combinations: [
+              { description: 'Exibir atalhos' },
+              { description: 'Alternar layout', ctrlKey: true }
+            ]
+          }, {
+            description: 'Sair da tela',
+            trigger: 'Tecla "Esc"',
+            combinations: []
+          }
+        ],
+        // Atalhos da tela de visualização de baralhos
+        'deck-viewing-screen': [
+          {
+            description: 'Na tabela de baralhos, editar baralho selecionado',
+            trigger: 'Tecla "Enter"',
+            combinations: []
+          }, {
+            description: 'Na tabela de baralhos, remover baralho selecionado',
+            trigger: 'Tecla "Delete"',
+            combinations: []
+          }, {
+            description: 'Na tabela de baralhos, manipular fileira acima da selecionada',
+            trigger: 'Tecla "Seta para cima"',
+            combinations: [
+              { description: 'Selecionar fileira' },
+              { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
+            ]
+          }, {
+            description: 'Na tabela de baralhos, manipular fileira abaixo da selecionada',
+            trigger: 'Tecla "Seta para baixo"',
+            combinations: [
+              { description: 'Selecionar fileira' },
+              { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
+            ]
+          }, {
+            description: 'Na tabela de baralhos, manipular primeira fileira',
+            trigger: 'Tecla "Home"',
+            combinations: [
+              { description: 'Selecionar fileira' },
+              { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
+            ]
+          }, {
+            description: 'Na tabela de baralhos, manipular última fileira',
+            trigger: 'Tecla "End"',
+            combinations: [
+              { description: 'Selecionar fileira' },
+              { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
+            ]
+          }, {
+            description: 'Manipular moldura de cartas',
+            trigger: 'Tecla "1"',
+            combinations: [
+              { description: 'Alternar componente de estatísticas', ctrlKey: true },
+              { description: 'Alternar componente de efeitos', shiftKey: true },
+              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Manipular moldura de baralhos',
+            trigger: 'Tecla "2"',
+            combinations: [
+              { description: 'Alternar componente de baralho coadjuvante', ctrlKey: true }
+            ]
+          }, {
+            description: 'Alternar visibilidade da designação de cartas',
+            trigger: 'Tecla "9"',
+            combinations: [
+              { description: 'Nas molduras', shiftKey: true }
+            ]
+          }, {
+            description: 'Manipular configurações da tela',
+            trigger: 'Tecla "0"',
+            combinations: [
+              { description: 'Exibir atalhos' }
+            ]
+          }, {
+            description: 'Sair da tela',
+            trigger: 'Tecla "Esc"',
+            combinations: []
+          }
+        ]
       };
     }
   }

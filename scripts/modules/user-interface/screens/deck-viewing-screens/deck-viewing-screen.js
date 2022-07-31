@@ -24,77 +24,6 @@ export const DeckViewingScreen = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
-  // Atalhos da tela
-  DeckViewingScreen.shortcuts = [
-    {
-      description: 'Na tabela de baralhos, editar baralho selecionado',
-      trigger: 'Tecla "Enter"',
-      combinations: []
-    }, {
-      description: 'Na tabela de baralhos, remover baralho selecionado',
-      trigger: 'Tecla "Delete"',
-      combinations: []
-    }, {
-      description: 'Na tabela de baralhos, manipular fileira acima da selecionada',
-      trigger: 'Tecla "Seta para cima"',
-      combinations: [
-        { description: 'Selecionar fileira' },
-        { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
-      ]
-    }, {
-      description: 'Na tabela de baralhos, manipular fileira abaixo da selecionada',
-      trigger: 'Tecla "Seta para baixo"',
-      combinations: [
-        { description: 'Selecionar fileira' },
-        { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
-      ]
-    }, {
-      description: 'Na tabela de baralhos, manipular primeira fileira',
-      trigger: 'Tecla "Home"',
-      combinations: [
-        { description: 'Selecionar fileira' },
-        { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
-      ]
-    }, {
-      description: 'Na tabela de baralhos, manipular última fileira',
-      trigger: 'Tecla "End"',
-      combinations: [
-        { description: 'Selecionar fileira' },
-        { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
-      ]
-    }, {
-      description: 'Manipular moldura de cartas',
-      trigger: 'Tecla "1"',
-      combinations: [
-        { description: 'Alternar componente de estatísticas', ctrlKey: true },
-        { description: 'Alternar componente de efeitos', shiftKey: true },
-        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
-      ]
-    }, {
-      description: 'Manipular moldura de baralhos',
-      trigger: 'Tecla "2"',
-      combinations: [
-        { description: 'Alternar componente de baralho coadjuvante', ctrlKey: true }
-      ]
-    }, {
-      description: 'Alternar visibilidade da designação de cartas',
-      trigger: 'Tecla "9"',
-      combinations: [
-        { description: 'Nas molduras', shiftKey: true }
-      ]
-    }, {
-      description: 'Manipular configurações da tela',
-      trigger: 'Tecla "0"',
-      combinations: [
-        { description: 'Exibir atalhos' }
-      ]
-    }, {
-      description: 'Sair da tela',
-      trigger: 'Tecla "Esc"',
-      combinations: []
-    }
-  ];
-
   // Iniciação de propriedades
   DeckViewingScreen.init = function ( deckViewingScreen ) {
     // Chama 'init' ascendente
@@ -102,9 +31,6 @@ defineProperties: {
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( deckViewingScreen instanceof DeckViewingScreen );
-
-    // Carrega dados de localização do menu de abertura
-    let decksTableTexts = m.languages.components.builtDecksTable();
 
     // Atribuição de propriedades iniciais
 
@@ -115,50 +41,56 @@ defineProperties: {
     deckViewingScreen.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'dummy-background' ] );
 
     /// Tabela de baralhos
-    deckViewingScreen.decksTable = new m.GameTable( {
-      name: 'decks',
-      captionText: decksTableTexts.caption,
-      dataFeed: m.GameUser.current.decks,
-      columns: {
-        deckName: {
-          displayName: decksTableTexts.name,
-          content: ( deck ) => deck.displayName
+    deckViewingScreen.decksTable = ( function () {
+      // Carrega dados de localização da tabela de baralhos
+      var decksTableTexts = m.languages.components.builtDecksTable();
+
+      // Retorna tabela de baralhos
+      return new m.GameTable( {
+        name: 'decks',
+        captionText: decksTableTexts.caption,
+        dataFeed: m.GameUser.current.decks,
+        columns: {
+          deckName: {
+            displayName: decksTableTexts.name,
+            content: ( deck ) => deck.displayName
+          },
+          created: {
+            displayName: decksTableTexts.created,
+            content: ( deck ) => new Date( deck.createdDate ).toLocaleString()
+          },
+          modified: {
+            displayName: decksTableTexts.modified,
+            content: ( deck ) => new Date( deck.modifiedDate ).toLocaleString()
+          },
+          matches: {
+            displayName: decksTableTexts.matches,
+            content: ( deck ) => deck.matches.total > 9999 ? '> 9999' : deck.matches.total.toString()
+          },
+          wins: {
+            displayName: decksTableTexts.wins,
+            content: ( deck ) => deck.matches.wins > 9999 ? '> 9999' : deck.matches.wins.toString()
+          },
+          draws: {
+            displayName: decksTableTexts.draws,
+            content: ( deck ) => deck.matches.draws > 9999 ? '> 9999' : deck.matches.draws.toString()
+          },
+          losses: {
+            displayName: decksTableTexts.losses,
+            content: ( deck ) => deck.matches.losses > 9999 ? '> 9999' : deck.matches.losses.toString()
+          },
+          unfinished: {
+            displayName: decksTableTexts.disconnects,
+            content: ( deck ) => deck.matches.unfinished > 9999 ? '> 9999' : deck.matches.unfinished.toString()
+          }
         },
-        created: {
-          displayName: decksTableTexts.created,
-          content: ( deck ) => new Date( deck.createdDate ).toLocaleString()
-        },
-        modified: {
-          displayName: decksTableTexts.modified,
-          content: ( deck ) => new Date( deck.modifiedDate ).toLocaleString()
-        },
-        matches: {
-          displayName: decksTableTexts.matches,
-          content: ( deck ) => deck.matches.total > 9999 ? '> 9999' : deck.matches.total.toString()
-        },
-        wins: {
-          displayName: decksTableTexts.wins,
-          content: ( deck ) => deck.matches.wins > 9999 ? '> 9999' : deck.matches.wins.toString()
-        },
-        draws: {
-          displayName: decksTableTexts.draws,
-          content: ( deck ) => deck.matches.draws > 9999 ? '> 9999' : deck.matches.draws.toString()
-        },
-        losses: {
-          displayName: decksTableTexts.losses,
-          content: ( deck ) => deck.matches.losses > 9999 ? '> 9999' : deck.matches.losses.toString()
-        },
-        unfinished: {
-          displayName: decksTableTexts.disconnects,
-          content: ( deck ) => deck.matches.unfinished > 9999 ? '> 9999' : deck.matches.unfinished.toString()
+        selectableRows: true,
+        orderColumn: true,
+        styleData: {
+          borderCoverage: 'cell'
         }
-      },
-      selectableRows: true,
-      orderColumn: true,
-      styleData: {
-        borderCoverage: 'cell'
-      }
-    } );
+      } );
+    } )();
 
     /// Contedor de informações
     deckViewingScreen.infoContainer = new PIXI.Container();

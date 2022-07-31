@@ -24,102 +24,6 @@ export const MatchScreen = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
-  // Atalhos da tela
-  MatchScreen.shortcuts = [
-    {
-      description: '[Liberar/Suspender] fluxo',
-      trigger: 'Tecla "Enter"',
-      combinations: []
-    },
-    {
-      description: 'Subir estágio no visor do fluxo',
-      trigger: 'Tecla "Seta para cima"',
-      combinations: []
-    },
-    {
-      description: 'Descer estágio no visor do fluxo',
-      trigger: 'Tecla "Seta para baixo"',
-      combinations: []
-    },
-    {
-      description: 'Manipular moldura na reserva ímpar',
-      trigger: 'Tecla "1"',
-      combinations: [
-        { description: 'Alternar visibilidade' },
-        { description: 'Alternar foco', shiftKey: true, altKey: true },
-        { description: 'Alternar componente de estatísticas', ctrlKey: true },
-        { description: 'Alternar componente de efeitos', shiftKey: true },
-        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
-      ]
-    }, {
-      description: 'Manipular moldura na reserva par',
-      trigger: 'Tecla "2"',
-      combinations: [
-        { description: 'Alternar visibilidade' },
-        { description: 'Alternar foco', shiftKey: true, altKey: true },
-        { description: 'Alternar componente de estatísticas', ctrlKey: true },
-        { description: 'Alternar componente de efeitos', shiftKey: true },
-        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
-      ]
-    }, {
-      description: 'Manipular moldura na grade ímpar do campo',
-      trigger: 'Tecla "3"',
-      combinations: [
-        { description: 'Alternar visibilidade' },
-        { description: 'Alternar foco', shiftKey: true, altKey: true },
-        { description: 'Alternar componente de estatísticas', ctrlKey: true },
-        { description: 'Alternar componente de efeitos', shiftKey: true },
-        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
-      ]
-    }, {
-      description: 'Manipular moldura na grade par do campo',
-      trigger: 'Tecla "4"',
-      combinations: [
-        { description: 'Alternar visibilidade' },
-        { description: 'Alternar foco', shiftKey: true, altKey: true },
-        { description: 'Alternar componente de estatísticas', ctrlKey: true },
-        { description: 'Alternar componente de efeitos', shiftKey: true },
-        { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
-      ]
-    }, {
-      description: 'Mostrar apenas cartas na atividade alvo',
-      trigger: 'Tecla "5" (Enquanto pressionada)',
-      combinations: [
-        { description: 'Suspensas' },
-        { description: 'Ativas', ctrlKey: true },
-        { description: 'Afastadas', shiftKey: true },
-        { description: 'Findadas', ctrlKey: true, shiftKey: true }
-      ]
-    }, {
-      description: 'Mostrar apenas cartas relacionadas a em que cursor pairar',
-      trigger: 'Tecla "6" (Enquanto pressionada)',
-      combinations: [
-        { description: 'Pertencidas' },
-        { description: 'Vinculadas', ctrlKey: true },
-        { description: 'Em uso', shiftKey: true }
-      ]
-    }, {
-      description: 'Alternar visibilidade da designação de cartas',
-      trigger: 'Tecla "9"',
-      combinations: [
-        { description: 'Nos róis' },
-        { description: 'No campo', ctrlKey: true },
-        { description: 'Nas molduras', shiftKey: true },
-        { description: 'Em todos os ambientes', ctrlKey: true, shiftKey: true }
-      ]
-    }, {
-      description: 'Manipular configurações da tela',
-      trigger: 'Tecla "0"',
-      combinations: [
-        { description: 'Exibir atalhos' }
-      ]
-    }, {
-      description: 'Sair da tela',
-      trigger: 'Tecla "Esc"',
-      combinations: []
-    }
-  ];
-
   // Iniciação de propriedades
   MatchScreen.init = function ( matchScreen ) {
     // Chama 'init' ascendente
@@ -351,7 +255,8 @@ defineProperties: {
       // Identificadores
       var gameFlow = matchScreen.match.flow,
           { stage } = eventData,
-          targetParities = [];
+          targetParities = [],
+          matchScreenTexts = m.languages.components.matchScreen();
 
       // Caso função tenha sido acionada via uma jogada, adiciona ao arranjo de paridades a do jogador dessa jogada
       if( stage instanceof m.FlowMove )
@@ -378,25 +283,10 @@ defineProperties: {
           var hoverText = '';
 
           // Para caso haja jogadas concluídas
-          if( finishedMoves.length ) {
-            // Adiciona ao texto suspenso indicador de jogadas concluídas
-            hoverText += m.languages.snippets.finishedMoves() + ':\n';
+          if( finishedMoves.length ) hoverText += matchScreenTexts.getFinishedMoves( finishedMoves ) + '\n';
 
-            // Adiciona ao texto suspenso nome de exibição das jogadas concluídas
-            hoverText += finishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
-
-            // Adiciona ao texto suspenso quebra de linha
-            hoverText += '\n';
-          }
-
-          // Para caso haja jogadas abertas
-          if( unfinishedMoves.length ) {
-            // Adiciona ao texto suspenso indicador de jogadas abertas
-            hoverText += m.languages.snippets.unfinishedMoves() + ':\n';
-
-            // Adiciona ao texto suspenso nome de exibição das jogadas abertas
-            hoverText += unfinishedMoves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' );
-          }
+          // Para caso haja jogadas não concluídas
+          if( unfinishedMoves.length ) hoverText += matchScreenTexts.getUnfinishedMoves( unfinishedMoves );
 
           // Retorna texto suspenso
           return hoverText;
@@ -474,9 +364,7 @@ defineProperties: {
         `${ currentFate.transitive } + ${ currentFate.intransitive }` : `${ currentFate.get() }`;
 
       // Atualiza texto suspenso do texto sobre pontos de destino do jogador alvo
-      fateData.bitmap.hoverText =
-        `${ m.languages.snippets.transitivePoints() }: ${ currentFate.transitive }\n` +
-        `${ m.languages.snippets.intransitivePoints() }: ${ currentFate.intransitive }`;
+      fateData.bitmap.hoverText = m.languages.components.matchScreen().getFatePointsValue( currentFate );
     }
 
     // Atribuição de propriedades de 'infoBar.sections'
@@ -510,7 +398,8 @@ Object.defineProperties( MatchScreen, {
             decks: { odd: m.GameUser.current.decks[ 0 ], even: m.GameUser.current.decks[ 1 ] }
           } ),
           { players: gamePlayers, decks: gameDecks, flow: gameFlow } = gameMatch,
-          { field, pools } = gameMatch.environments;
+          { field, pools } = gameMatch.environments,
+          matchScreenTexts = m.languages.components.matchScreen();
 
       // Monta molduras da tela
       configScreenFrames: {
@@ -567,7 +456,7 @@ Object.defineProperties( MatchScreen, {
           configIcon.oScaleByGreaterSize( 15 );
 
           /// Definição do texto suspenso
-          configIcon.hoverText = m.languages.snippets.config();
+          configIcon.hoverText = matchScreenTexts.configIcon;
 
           /// Nomeação do texto suspenso
           configIcon.hoverTextName = 'info-bar-hover-text';
@@ -676,7 +565,7 @@ Object.defineProperties( MatchScreen, {
               // Definição do texto suspenso
 
               /// Do ícone
-              movesIcon.hoverText = m.languages.snippets.rostrumMoves( parity );
+              movesIcon.hoverText = matchScreenTexts.getRostrumMoves( parity );
 
               /// Do texto
               movesText.hoverText = '';
@@ -737,7 +626,7 @@ Object.defineProperties( MatchScreen, {
                 // Texto suspenso
 
                 /// Definição
-                activityIcon.hoverText = m.languages.snippets.cardsFromActivity( activity, usageText, parity ).trimEnd();
+                activityIcon.hoverText = matchScreenTexts.getCardsFromActivity( activity, usageText, parity ).trimEnd();
 
                 /// Nomeação
                 activityIcon.hoverTextName = `info-bar-hover-text`;
@@ -768,12 +657,10 @@ Object.defineProperties( MatchScreen, {
               // Definição do texto suspenso
 
               /// Do ícone
-              fateIcon.hoverText = m.languages.snippets.playerFatePoints( parity );
+              fateIcon.hoverText = matchScreenTexts.getFatePointsDescription( parity );
 
               /// Do texto
-              fateText.hoverText =
-                `${ m.languages.snippets.transitivePoints() }: ${ currentFate.transitive }\n` +
-                `${ m.languages.snippets.intransitivePoints() }: ${ currentFate.intransitive }`;
+              fateText.hoverText = matchScreenTexts.getFatePointsValue( currentFate );
 
               // Configurações em comum entre componentes
               for( let component of [ fateIcon, fateText ] ) {
@@ -840,12 +727,13 @@ Object.defineProperties( MatchScreen, {
       buildScreenMenus: {
         // Identificadores
         let configIcon = infoBar.sections.general.config,
+            configMenuTexts = m.languages.components.matchConfigMenu(),
             configMenu = configIcon.menu = this.addChild( new m.ToggleableMenu( {
               name: 'config-toggleable-menu',
               triggers: [ configIcon ],
               options: {
                 exit: {
-                  text: 'Sair',
+                  text: configMenuTexts.exit,
                   action: this.exit
                 }
               },

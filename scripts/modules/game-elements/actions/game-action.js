@@ -6,7 +6,8 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const GameAction = function ( config = {} ) {
   // Identificadores
-  var { commitment } = this;
+  var { commitment } = this,
+      gameFlow = m.GameMatch.current?.flow;
 
   // Validação
   if( m.app.isInDevelopment ) {
@@ -38,7 +39,7 @@ export const GameAction = function ( config = {} ) {
   } )();
 
   /// Iteratividade
-  this.iterativity ||= commitment.type == 'dedicated' ? 'iterative' : 'single';
+  this.iterativity ||= commitment.type == 'dedicated' || gameFlow?.period instanceof m.CombatPeriod ? 'iterative' : 'single';
 }
 
 /// Propriedades do construtor
