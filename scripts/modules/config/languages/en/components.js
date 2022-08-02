@@ -107,11 +107,11 @@ import * as m from '../../../../modules.js';
             combinations: []
           }, {
             description: 'Move up the stage in the flow display',
-            trigger: '"Arrow Up" key',
+            trigger: '"Up Arrow" key',
             combinations: []
           }, {
             description: 'Move down the stage in the flow display',
-            trigger: '"Arrow Down" key',
+            trigger: '"Down Arrow" key',
             combinations: []
           }, {
             description: 'Manipulate frame on the odd reserve',
@@ -202,14 +202,14 @@ import * as m from '../../../../modules.js';
             ]
           }, {
             description: 'Navigate to previous cards in the visible list',
-            trigger: '"Arrow Left" key',
+            trigger: '"Left Arrow" key',
             combinations: [
               { description: 'Move 1 card' },
               { description: 'Move 6 cards', ctrlKey: true }
             ]
           }, {
             description: 'Navigate to next cards in the visible list',
-            trigger: '"Arrow Right" key',
+            trigger: '"Right Arrow" key',
             combinations: [
               { description: 'Move 1 card' },
               { description: 'Move 6 cards', ctrlKey: true }
@@ -281,14 +281,14 @@ import * as m from '../../../../modules.js';
             combinations: []
           }, {
             description: 'In the deck table, manipulate row above the one selected',
-            trigger: '"Arrow Up" key',
+            trigger: '"Up Arrow" key',
             combinations: [
               { description: 'Select row' },
               { description: 'Move selected row to that position', ctrlKey: true }
             ]
           }, {
             description: 'In the deck table, manipulate row below the one selected',
-            trigger: '"Arrow Down" key',
+            trigger: '"Down Arrow" key',
             combinations: [
               { description: 'Select row' },
               { description: 'Move selected row to that position', ctrlKey: true }
