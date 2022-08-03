@@ -228,7 +228,8 @@ defineProperties: {
     content.buildCard = function ( sourceCard, isUpdate = false, updateTarget = null ) {
       // Identificadores
       var displayCard = this.container ??= new PIXI.Container(),
-          isFieldFrame = frame.type == 'fieldFrame';
+          isFieldFrame = frame.type == 'fieldFrame',
+          frameTexts = m.languages.components.cardFrame( sourceCard );
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -579,7 +580,7 @@ defineProperties: {
                 // Montagem do texto suspenso
 
                 /// Cabeçalho
-                hoverText += m.languages.snippets.traitsCaption( sourceCard.content.typeset.race ) + '\n\n';
+                hoverText += frameTexts.traitCaption + '\n\n';
 
                 /// Corpo
                 for( let trait of cardTraits ) hoverText += `${ trait.title }\n  ${ trait.description }\n\n`;
@@ -595,9 +596,7 @@ defineProperties: {
             caption: m.languages.keywords.getTypeset( 'environment' ) + ':',
             text: {
               value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
-              hoverText: sourceCard.summoner ?
-                `Convocado por ${ sourceCard.summoner.content.designation.title } em ${ sourceCard.summoner.slot.name }` +
-                ( sourceCard.isOwned ? ' (Pertence)' : '' ) : ''
+              hoverText: frameTexts.environment
             }
           } )
         );
@@ -623,7 +622,7 @@ defineProperties: {
                   var weightScore = m.Equipment.getWeightScore( current );
 
                   // Retorna pontuação de peso do equipamento
-                  return accumulator += weightScore ? `${ weightScore } de ${ current.content.designation.title }\n`: '';
+                  return accumulator += weightScore ? frameTexts.getWeightScore( weightScore, current.content.designation.title ) : '';
                 }, '' ).trimEnd()
             }
           } )
@@ -701,9 +700,7 @@ defineProperties: {
             caption: m.languages.keywords.getTypeset( 'environment' ) + ':',
             text: {
               value: m.languages.keywords.getEnvironment( cardTypeset.environment ),
-              hoverText: sourceCard.summoner ?
-                `Convocado por ${ sourceCard.summoner.content.designation.title } em ${ sourceCard.summoner.slot.name }` +
-                ( sourceCard.isOwned ? ' (Pertence)' : '' ) : ''
+              hoverText: frameTexts.environment
             }
           } )
         );
@@ -2305,7 +2302,8 @@ defineProperties: {
           [ sourceTypeset, sourceStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
           cardInfo = this.container.info,
           [ cardData, cardStats ] = [ cardInfo.cardData, cardInfo.cardStats ],
-          { eventTarget, eventCategory, eventType } = eventData;
+          { eventTarget, eventCategory, eventType } = eventData,
+          frameTexts = m.languages.components.cardFrame( sourceCard );
 
       // Para atributos
       if( eventType in ( sourceStats?.attributes?.current ?? {} ) ) {
@@ -2430,7 +2428,7 @@ defineProperties: {
             var weightScore = m.Equipment.getWeightScore( current );
 
             // Retorna pontuação de peso do equipamento
-            return accumulator += weightScore ? `${ weightScore } de ${ current.content.designation.title }\n`: '';
+            return accumulator += weightScore ? frameTexts.getWeightScore( weightScore, current.content.designation.title ) : '';
           }, '' );
 
           // Atualiza cor do texto

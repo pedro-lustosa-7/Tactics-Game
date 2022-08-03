@@ -85,6 +85,58 @@ import * as m from '../../../../modules.js';
       };
     }
 
+    // Para as molduras de cartas
+    components.cardFrame = function ( sourceCard ) {
+      // Identificadores
+      var frameData = {},
+          getFrameData = sourceCard instanceof m.Being ? getBeingData :
+                         sourceCard instanceof m.Equipment ? getEquipmentData :
+                         sourceCard instanceof m.Magic ? getMagicData : null;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.Card );
+
+      // Popula dados da moldura em função do tipo primitivo da carta alvo
+      getFrameData();
+
+      // Retorna dados da moldura
+      return frameData;
+
+      // Retorna dados de entes
+      function getBeingData() {
+        // Identificadores
+        var { typeset: cardTypeset, stats: cardStats } = sourceCard.content,
+            [ cardAttributes, cardFighting, cardChanneling ] = [ cardStats.attributes, cardStats.combativeness.fighting, cardStats.combativeness.channeling ],
+            cardEffectivity = cardStats.effectivity;
+
+        // Texto suspenso para seção de ambientes
+        frameData.environment = sourceCard.summoner ?
+          `Summoned by ${ sourceCard.summoner.content.designation.title } at ${ sourceCard.summoner.slot.name }` +
+          ( sourceCard.isOwned ? ' (Belonging)' : '' ) : '';
+
+        // Encerra execução da função caso ente não seja um humanoide
+        if( !( sourceCard instanceof m.Humanoid ) ) return;
+
+        // Texto suspenso para cabeçalho de raça
+        frameData.traitCaption =
+          `${ m.languages.keywords.getRace( cardTypeset.race ) } ${ m.languages.keywords.getMisc( 'trait', { plural: true } ) }`;
+
+        // Operação para definição do texto suspenso da seção de contagem de peso
+        frameData.getWeightScore = ( weightScore, sourceTitle ) => `${ weightScore } from ${ sourceTitle }\n`;
+
+      }
+
+      // Retorna dados de equipamentos
+      function getEquipmentData() {
+
+      }
+
+      // Retorna dados de magias
+      function getMagicData() {
+
+      }
+    }
+
     // Tabela de atalhos de uma tela
     components.shortcutsTable = function ( screenName ) {
       return {

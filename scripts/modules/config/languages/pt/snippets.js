@@ -23,10 +23,6 @@ import * as m from '../../../../modules.js';
       }
     }
 
-    // Título de características
-    snippets.traitsCaption = ( raceName ) =>
-      `${ m.languages.keywords.getMisc( 'trait', { plural: true } ) } de ${ m.languages.keywords.getRace( raceName, { plural: true } ) }`;
-
     // Nome de uma jogada
     snippets.moveName = ( moveId, source, cardId ) =>
       m.languages.keywords.getFlow( 'move' ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' de ' +
