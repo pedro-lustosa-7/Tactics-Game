@@ -29,6 +29,15 @@ import * as m from '../../../../modules.js';
       ( source.isToken || source.content.stats.command ? '' : source.content.designation.subtitle + ' ' ) + source.content.designation.title +
       ( cardId == 1 ? '' : ' ' + cardId );
 
+    // Tipo de Dano
+    snippets.damageType = ( damageType ) => `${ m.languages.keywords.getDamage( damageType ) } Damage`;
+
+    // Tipo de Resistência
+    snippets.resistanceType = ( resistanceType ) => `${ m.languages.keywords.getDamage( resistanceType ) } Resistance`;
+
+    // Algo de
+    snippets.somethingFrom = ( thing, source ) => `${ thing } from ${ source }`;
+
     // Ordem
     snippets.order = () => 'Order';
 
@@ -37,6 +46,15 @@ import * as m from '../../../../modules.js';
 
     // Máximo
     snippets.max = () => 'Maximum';
+
+    // Base
+    snippets.base = () => 'Base';
+
+    // Fonte
+    snippets.source = () => 'Source';
+
+    // Dinâmico
+    snippets.dynamic = () => 'Dynamic';
 
     // Usuário de testes
     snippets.testUser = () => 'Test User';

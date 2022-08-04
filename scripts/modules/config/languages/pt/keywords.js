@@ -147,6 +147,8 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Custos de Fluxo' : 'Custo de Fluxo';
         case 'manaCost':
           return config.plural ? 'Custos de Mana' : 'Custo de Mana';
+        case 'persistenceCost':
+          return config.plural ? 'Custos de Persistência' : 'Custo de Persistência';
         case 'potency':
           return config.plural ? 'Potências' : 'Potência';
         default:

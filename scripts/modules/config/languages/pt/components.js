@@ -101,15 +101,43 @@ import * as m from '../../../../modules.js';
       // Popula dados da moldura em função do tipo primitivo da carta alvo
       getFrameData();
 
+      // Adiciona à moldura operação para popular dados dos textos suspensos na seção de vinculados
+      frameData.getAttachment = function ( attachment ) {
+        // Identificadores
+        var attachmentText = '',
+            subAttachments = Object.values( attachment.attachments ).flat().filter( subAttachment => subAttachment instanceof m.Card );
+
+        // Inicia linha de texto suspenso com título de alvo
+        attachmentText += attachment.content.designation.title;
+
+        // Adiciona descritor de obra-prima, se aplicável
+        if( attachment.content.typeset.grade == 'masterpiece' ) attachmentText += ` ${ m.languages.keywords.getEquipmentGrade( 'masterpiece' ) }`;
+
+        // Inclui adendo sobre origem de alvo
+        attachmentText += attachment.isEmbedded ? ` (Embutido` : ` (Em ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`;
+
+        // Inclui vinculados de alvo, se existentes
+        if( subAttachments.length ) {
+          // Inicia frase sobre vinculados
+          attachmentText += '; com ';
+
+          // Acrescenta nome de vinculados
+          attachmentText += subAttachments.map( subAttachment => subAttachment.content.designation.title.toLowerCase() +
+            ( subAttachment.isEmbedded ? ' embutido' : ` em ${ subAttachment.slot.name.slice( subAttachment.slot.name.indexOf( '-' ) + 1 ) }` )
+          ).join( ', ' );
+        }
+
+        // Encerra adendo e texto sobre vinculado atual
+        return attachmentText += ')\n';
+      }
+
       // Retorna dados da moldura
       return frameData;
 
       // Retorna dados de entes
       function getBeingData() {
         // Identificadores
-        var { typeset: cardTypeset, stats: cardStats } = sourceCard.content,
-            [ cardAttributes, cardFighting, cardChanneling ] = [ cardStats.attributes, cardStats.combativeness.fighting, cardStats.combativeness.channeling ],
-            cardEffectivity = cardStats.effectivity;
+        var cardTypeset = sourceCard.content.typeset;
 
         // Texto suspenso para seção de ambientes
         frameData.environment = sourceCard.summoner ?
@@ -123,18 +151,63 @@ import * as m from '../../../../modules.js';
         frameData.traitCaption =
           `${ m.languages.keywords.getMisc( 'trait', { plural: true } ) } de ${ m.languages.keywords.getRace( cardTypeset.race, { plural: true } ) }`;
 
-        // Operação para definição do texto suspenso da seção de contagem de peso
-        frameData.getWeightScore = ( weightScore, sourceTitle ) => `${ weightScore } de ${ sourceTitle }\n`;
+        // Texto suspenso para valores do mana de sendas
+        frameData.manaAmount = {
+          path: 'Mana da Senda', total: 'Mana Total'
+        };
       }
 
       // Retorna dados de equipamentos
       function getEquipmentData() {
+        // Identificadores
+        var sourceAttacher = sourceCard.attacher,
+            sourceOwner = ( function () {
+              // Identificadores
+              let sourceOwner = sourceAttacher;
 
+              // Busca ente a que pertence o equipamento
+              while( sourceOwner && !( sourceOwner instanceof m.Being ) ) sourceOwner = sourceOwner.attacher;
+
+              // Retorna dono
+              return sourceOwner;
+            } )();
+
+        // Texto suspenso para seção de alvo
+        frameData.target =
+          !sourceCard.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
+            `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : (
+              `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }\n` +
+              `Vinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
+            );
       }
 
       // Retorna dados de magias
       function getMagicData() {
+        // Identificadores
+        var [ sourceAttacher, sourceOwner ] = [ sourceCard.attacher, sourceCard.channeler ];
 
+        // Texto suspenso para seção de alvo
+        frameData.target = (
+          ( sourceOwner ? `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : '' ) +
+          ( sourceAttacher ?
+              `\nVinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceAttacher.summoner.slot.name }` :
+              sourceCard.isToAttach ? '\nVinculável' : '\nInvinculável'
+          )
+        ).trimStart();
+
+        // Texto suspenso para seção de polaridade
+        frameData.oppositeMagic = sourceCard.oppositeMagic ? `Magia oposta: ${ new sourceCard.oppositeMagic().content.designation.title }` : '';
+
+        // Textos suspensos para seção do custo de fluxo
+        frameData.flowCosts = {
+          channeling: 'Segmentos para canalização', sustaining: 'Segmentos para sustentação'
+        };
+
+        // Textos suspensos para seção do custo de mana
+        frameData.manaCosts = {
+          minChanneling: 'Custo mínimo para canalização', maxChanneling: 'Custo máximo para canalização',
+          sustainingCost: 'Custo para sustentação', maxUsageCost: 'Custo máximo de uso'
+        };
       }
     }
 

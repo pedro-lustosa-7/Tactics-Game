@@ -622,7 +622,7 @@ defineProperties: {
                   var weightScore = m.Equipment.getWeightScore( current );
 
                   // Retorna pontuação de peso do equipamento
-                  return accumulator += weightScore ? frameTexts.getWeightScore( weightScore, current.content.designation.title ) : '';
+                  return accumulator += weightScore ? m.languages.snippets.somethingFrom( weightScore, current.content.designation.title ) + '\n' : '';
                 }, '' ).trimEnd()
             }
           } )
@@ -743,10 +743,10 @@ defineProperties: {
             if( currentValue == baseValue ) return '';
 
             // Para caso valor base seja infinito
-            if( baseValue == Infinity ) return 'Base: ∞';
+            if( baseValue == Infinity ) return `${ m.languages.snippets.base() }: ∞`;
 
             // Para os demais casos
-            return 'Base: ' + baseValue.toString();
+            return `${ m.languages.snippets.base() }: ${ baseValue }`;
           } )();
         }
 
@@ -772,18 +772,7 @@ defineProperties: {
         // Identificadores
         var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
             cardDataSections = displayCard.info.cardData.sections,
-            cardDataRows = displayCard.info.cardData.rows = [],
-            sourceAttacher = sourceCard.attacher,
-            sourceOwner = ( function () {
-              // Identificadores
-              let sourceOwner = sourceAttacher;
-
-              // Busca ente a que pertence o equipamento
-              while( sourceOwner && !( sourceOwner instanceof m.Being ) ) sourceOwner = sourceOwner.attacher;
-
-              // Retorna dono
-              return sourceOwner;
-            } )();
+            cardDataRows = displayCard.info.cardData.rows = [];
 
         // Geração das primeiras fileiras
         for( let i = 1; i <= 4; i++ ) cardDataRows.push( displayCard.info.cardData.addChild( new PIXI.Container() ) );
@@ -800,11 +789,7 @@ defineProperties: {
             caption: m.languages.keywords.getMisc( 'target' ) + ':',
             text: {
               value: m.languages.keywords.getAttachability( cardTypeset.attachability.name ),
-              hoverText: !sourceCard.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
-                `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : (
-                  `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }\n` +
-                  `Vinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
-                )
+              hoverText: frameTexts.target
             }
           } )
         );
@@ -925,7 +910,7 @@ defineProperties: {
               // Textos suspensos
 
               /// Do ícone alvo
-              icon.hoverText = 'Contra ' + m.languages.keywords.getDamage( name );
+              icon.hoverText = m.languages.snippets.resistanceType( name );
 
               /// Do texto alvo
               text.hoverText = ( function () {
@@ -933,10 +918,10 @@ defineProperties: {
                 if( currentValue == baseValue ) return '';
 
                 // Para caso valor base seja infinito
-                if( baseValue == Infinity ) return 'Base: ∞';
+                if( baseValue == Infinity ) return `${ m.languages.snippets.base() }: ∞`;
 
                 // Para os demais casos
-                return 'Base: ' + baseValue.toString();
+                return `${ m.languages.snippets.base() }: ${ baseValue }`;
               } )();
             }
           }
@@ -965,13 +950,7 @@ defineProperties: {
             caption: m.languages.keywords.getMisc( 'target' ) + ':',
             text: {
               value: m.languages.keywords.getAttachability( cardTypeset.attachability?.name ),
-              hoverText: ( (
-                sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.designation.title } em ${ sourceCard.channeler.slot.name }` : ''
-              ) + (
-                sourceCard.attacher ?
-                  `\nVinculado a ${ sourceCard.attacher.content.designation.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` :
-                sourceCard.isToAttach ? '\nVinculável' : '\nInvinculável'
-              ) ).trimStart()
+              hoverText: frameTexts.target
             }
           } )
         );
@@ -983,7 +962,7 @@ defineProperties: {
             caption: m.languages.keywords.getTypeset( 'polarity' ) + ':',
             text: {
               value: m.languages.keywords.getPolarity( cardTypeset.polarity ),
-              hoverText: sourceCard.oppositeMagic ? `Magia oposta: ${ new sourceCard.oppositeMagic().content.designation.title }` : ''
+              hoverText: frameTexts.oppositeMagic
             }
           } ),
           // Alcance
@@ -991,7 +970,7 @@ defineProperties: {
             caption: m.languages.keywords.getStat( 'range' ) + ':',
             text: {
               value: cardStats.current.range,
-              hoverText: cardStats.current.range != cardStats.base.range ? `Base: ${ cardStats.base.range }` : ''
+              hoverText: cardStats.current.range != cardStats.base.range ? `${ m.languages.snippets.base() }: ${ cardStats.base.range }` : ''
             }
           } )
         );
@@ -1036,18 +1015,18 @@ defineProperties: {
                 var [ text, currentFlowCost, baseFlowCost ] = [ '', cardStats.current.flowCost, cardStats.base.flowCost ];
 
                 // Texto a ser incondicionalmente exibido
-                text += `Segmentos para canalização: ${ currentFlowCost.toChannel }`;
+                text += `${ frameTexts.flowCosts.channeling }: ${ currentFlowCost.toChannel }`;
 
                 // Para caso valor atual de custo para canalização seja diferente do original
-                if( currentFlowCost.toChannel != baseFlowCost.toChannel ) text += ` (Base: ${ baseFlowCost.toChannel })`;
+                if( currentFlowCost.toChannel != baseFlowCost.toChannel ) text += ` (${ m.languages.snippets.base() }: ${ baseFlowCost.toChannel })`;
 
                 // Para caso haja custo para sustentação
                 if( baseFlowCost.toSustain ) {
                   // Acrescenta ao texto custo atual de sustentação
-                  text += `\nSegmentos para sustentação: ${ currentFlowCost.toSustain }`;
+                  text += `\n${ frameTexts.flowCosts.sustaining }: ${ currentFlowCost.toSustain }`;
 
                   // Para caso valor atual de custo para sustentação seja diferente do original
-                  if( currentFlowCost.toSustain != baseFlowCost.toSustain ) text += ` (Base: ${ baseFlowCost.toSustain })`;
+                  if( currentFlowCost.toSustain != baseFlowCost.toSustain ) text += ` (${ m.languages.snippets.base() }: ${ baseFlowCost.toSustain })`;
                 }
 
                 // Retorna texto
@@ -1104,31 +1083,35 @@ defineProperties: {
                 var [ text, currentManaCost, baseManaCost ] = [ '', cardStats.current.manaCost, cardStats.base.manaCost ];
 
                 // Exibição do custo de mana mínimo para canalização
-                text += `Custo mínimo para canalização: ${ currentManaCost.toChannel.min }`;
+                text += `${ frameTexts.manaCosts.minChanneling }: ${ currentManaCost.toChannel.min }`;
 
                 // Acrescenta custo de mana mínimo original, se diferente
-                if( currentManaCost.toChannel.min != baseManaCost.toChannel.min ) text += ` (Base: ${ baseManaCost.toChannel.min })`;
+                if( currentManaCost.toChannel.min != baseManaCost.toChannel.min )
+                  text += ` (${ m.languages.snippets.base() }: ${ baseManaCost.toChannel.min })`;
 
                 // Exibição do custo de mana máximo para canalização
-                text += `\nCusto máximo para canalização: ${ currentManaCost.toChannel.max }`;
+                text += `\n${ frameTexts.manaCosts.maxChanneling }: ${ currentManaCost.toChannel.max }`;
 
                 // Acrescenta custo de mana máximo original, se diferente
-                if( currentManaCost.toChannel.max != baseManaCost.toChannel.max ) text += ` (Base: ${ baseManaCost.toChannel.max })`;
+                if( currentManaCost.toChannel.max != baseManaCost.toChannel.max )
+                  text += ` (${ m.languages.snippets.base() }: ${ baseManaCost.toChannel.max })`;
 
                 // Se não houver custo de sustentação, retorna texto
                 if( !baseManaCost.toSustain ) return text;
 
                 // Exibição do custo de sustentação
-                text += `\nCusto para sustentação: ${ currentManaCost.toSustain }`;
+                text += `\n${ frameTexts.manaCosts.sustainingCost }: ${ currentManaCost.toSustain }`;
 
                 // Acrescenta custo de sustentação original, se diferente
-                if( currentManaCost.toSustain != baseManaCost.toSustain ) text += ` (Base: ${ baseManaCost.toSustain })`;
+                if( currentManaCost.toSustain != baseManaCost.toSustain )
+                  text += ` (${ m.languages.snippets.base() }: ${ baseManaCost.toSustain })`;
 
                 // Exibição do custo máximo de uso
-                text += `\nCusto máximo de uso: ${ currentManaCost.maxUsage }`;
+                text += `\n${ frameTexts.manaCosts.maxUsageCost }: ${ currentManaCost.maxUsage }`;
 
                 // Acrescenta custo máximo de uso original, se diferente
-                if( currentManaCost.maxUsage != baseManaCost.maxUsage ) text += ` (Base: ${ baseManaCost.maxUsage })`;
+                if( currentManaCost.maxUsage != baseManaCost.maxUsage )
+                  text += ` (${ m.languages.snippets.base() }: ${ baseManaCost.maxUsage })`;
 
                 // Retorna texto
                 return text;
@@ -1204,15 +1187,16 @@ defineProperties: {
                       [ currentPotency, basePotency ] = [ cardStats.current.potency, cardStats.base.potency ];
 
                   // Exibição do custo de persistência, se aplicável
-                  if( cardTypeset.duration == 'persistent' ) hoverText += 'Custo de persistência: ' + (
-                    sourceCard.isDynamicPersistence && !cardStats.current.manaCost.toPersist ? 'Dinâmico' : cardStats.current.manaCost.toPersist.toString()
+                  if( cardTypeset.duration == 'persistent' ) hoverText += `${ m.languages.keywords.getStat( 'persistenceCost' ) }: ` + (
+                    sourceCard.isDynamicPersistence && !cardStats.current.manaCost.toPersist ?
+                      m.languages.snippets.dynamic() : cardStats.current.manaCost.toPersist.toString()
                   );
 
                   // Encerra função caso potência atual seja igual à base
                   if( currentPotency == basePotency ) return hoverText;
 
                   // Adiciona a texto suspenso potência base
-                  hoverText = `Base: ${ basePotency }\n` + hoverText;
+                  hoverText = `${ m.languages.snippets.base() }: ${ basePotency }\n` + hoverText;
 
                   // Retorna texto suspenso
                   return hoverText;
@@ -1278,10 +1262,10 @@ defineProperties: {
             if( currentValue == baseValue ) return '';
 
             // Para caso valor base seja infinito
-            if( baseValue == Infinity ) return 'Base: ∞';
+            if( baseValue == Infinity ) return `${ m.languages.snippets.base() }: ∞`;
 
             // Para os demais casos
-            return 'Base: ' + baseValue.toString();
+            return `${ m.languages.snippets.base() }: ${ baseValue }`;
           } )();
         }
 
@@ -1311,7 +1295,7 @@ defineProperties: {
             icon.hoverText = m.languages.keywords.getWeapon( name, { plural: true } );
 
             /// Do texto alvo
-            text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
+            text.hoverText = text.text != baseStat ? `${ m.languages.snippets.base() }: ${ baseStat }` : '';
           }
         }
 
@@ -1341,16 +1325,20 @@ defineProperties: {
             /// Do texto alvo
             text.hoverText =
               //// Mana da senda atual
-              `Mana da senda: ${ cardChanneling.mana.current[ name ] }` +
+              `${ frameTexts.manaAmount.path }: ${ cardChanneling.mana.current[ name ] }` +
 
               //// Mana da senda base
-              ( cardChanneling.mana.current[ name ] == cardChanneling.mana.base[ name ] ? '' : ` (Base: ${ cardChanneling.mana.base[ name ] })` ) +
+              ( cardChanneling.mana.current[ name ] == cardChanneling.mana.base[ name ] ?
+                '' : ` (${ m.languages.snippets.base() }: ${ cardChanneling.mana.base[ name ] })`
+              ) +
 
               //// Mana total atual
-              `\nMana total: ${ cardChanneling.mana.current.total }` +
+              `\n${ frameTexts.manaAmount.total }: ${ cardChanneling.mana.current.total }` +
 
               //// Mana total base
-              ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ? '' : ` (Base: ${ cardChanneling.mana.base.total })` );
+              ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ?
+                '' : ` (${ m.languages.snippets.base() }: ${ cardChanneling.mana.base.total })`
+              );
 
             // Adendo para sendas polares
             if( [ 'positive', 'negative' ].includes( pathPolarity ) ) {
@@ -1426,7 +1414,7 @@ defineProperties: {
             icon.hoverText = iconHoverText;
 
             /// Do texto alvo
-            text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
+            text.hoverText = text.text != baseStat ? `${ m.languages.snippets.base() }: ${ baseStat }` : '';
           }
         } );
 
@@ -1462,7 +1450,7 @@ defineProperties: {
             icon.hoverText = m.languages.keywords.getStat( name );
 
             /// Do texto alvo
-            text.hoverText = text.text != baseStat ? 'Base: ' + baseStat.toString() : '';
+            text.hoverText = text.text != baseStat ? `${ m.languages.snippets.base() }: ${ baseStat }` : '';
           }
         } );
       }
@@ -2003,8 +1991,8 @@ defineProperties: {
 
           //// Do texto
           conductivityText.hoverText = cardConductivity.current == cardConductivity.natural.base ? '' : (
-            `Fonte: ${ cardConductivity.source.content.designation.title }\n` +
-            `Base: ${ cardConductivity.natural.base }`
+            `${ m.languages.snippets.source() }: ${ cardConductivity.source.content.designation.title }\n` +
+            `${ m.languages.snippets.base() }: ${ cardConductivity.natural.base }`
           );
         }
 
@@ -2012,7 +2000,7 @@ defineProperties: {
         return effectivitySection;
 
         // Configurações pós-montagem
-        function* configEffectivitySection() {
+        function * configEffectivitySection() {
           for( let i = 0, target = yield; true; i++, target = yield ) {
             let icon = effectivitySection.icons[i],
                 isEquipment = target instanceof m.Equipment;
@@ -2037,17 +2025,16 @@ defineProperties: {
             hoverText += m.languages.keywords.getManeuver( target.name ) + ':';
 
             // Adiciona modificador ao texto suspenso, se existente
-            if( target.staticModifier ) hoverText += `\n  Modificador estático: ${ target.staticModifier }`;
+            if( target.staticModifier ) hoverText += `\n  ${ m.languages.keywords.getStat( 'staticModifier' ) }: ${ target.staticModifier }`;
 
             // Adiciona danos ao texto suspenso
-            for( let damageType in target.damage )
-              hoverText += `\n  Dano de ${ m.languages.keywords.getDamage( damageType ) }: ${ target.damage[ damageType ] }`;
+            for( let damageType in target.damage ) hoverText += `\n  ${ m.languages.snippets.damageType( damageType ) }: ${ target.damage[ damageType ] }`;
 
             // Adiciona recuperação ao texto suspenso, se existente
-            if( target.recovery ) hoverText += `\n  Recuperação: ${ target.recovery }`;
+            if( target.recovery ) hoverText += `\n  ${ m.languages.keywords.getStat( 'recovery' ) }: ${ target.recovery }`;
 
             // Adiciona alcance ao texto suspenso
-            hoverText += `\n  Alcance: ${ target.range }`;
+            hoverText += `\n  ${ m.languages.keywords.getStat( 'range' ) }: ${ target.range }`;
 
             // Retorna texto suspenso
             return hoverText;
@@ -2090,7 +2077,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone alvo
-          icon.hoverText = 'Contra ' + m.languages.keywords.getDamage( name );
+          icon.hoverText = m.languages.snippets.resistanceType( name );
 
           /// Do texto alvo
           text.hoverText = ( function () {
@@ -2106,10 +2093,12 @@ defineProperties: {
               if( current.value[ name ] == Infinity ) current.value[ name ] = '∞';
 
               // Monta texto inicial para valor alvo
-              accumulator += `\n${ current.value[ name ] } de ${ current.source?.content.designation.title ?? 'Base' }`;
+              accumulator +=
+                `\n${ m.languages.snippets.somethingFrom( current.value[ name ], current.source?.content.designation.title ?? m.languages.snippets.base() ) }`;
 
               // Caso fonte da resistência seja um traje, inclui valor de sua cobertura
-              if( current.source instanceof m.Garment ) accumulator += ` (Cobertura: ${ current.source.content.stats.effectivity.current.coverage })`;
+              if( current.source instanceof m.Garment )
+                accumulator += ` (${ m.languages.keywords.getStat( 'coverage' ) }: ${ current.source.content.stats.effectivity.current.coverage })`;
 
               // Retorna texto atual
               return accumulator;
@@ -2159,33 +2148,9 @@ defineProperties: {
           icon.hoverText = m.languages.keywords.getEquipage( name, { plural: true } );
 
           /// Do texto alvo
-          text.hoverText = attachmentsArray.filter( attachment => attachment.content.typeset.equipage == name ).reduce( function ( accumulator, current ) {
-            // Captura vinculados de alvo
-            let attachmentsArray = Object.values( current.attachments ).flat().filter( attachment => attachment instanceof m.Card );
-
-            // Inicia linha de texto suspenso com título de alvo
-            accumulator += current.content.designation.title;
-
-            // Adiciona descritor de obra-prima, se aplicável
-            if( current.content.typeset.grade == 'masterpiece' ) accumulator += ` ${ m.languages.keywords.getEquipmentGrade( 'masterpiece' ) }`;
-
-            // Inclui adendo sobre origem de alvo
-            accumulator += current.isEmbedded ? ` (Embutido` : ` (Em ${ current.slot.name.slice( current.slot.name.indexOf( '-' ) + 1 ) }`;
-
-            // Inclui vinculados de alvo, se existentes
-            if( attachmentsArray.length ) {
-              // Inicia frase sobre vinculados
-              accumulator += '; com ';
-
-              // Acrescenta nome de vinculados
-              accumulator += attachmentsArray.map( attachment => attachment.content.designation.title.toLowerCase() +
-                ( attachment.isEmbedded ? ' embutido' : ` em ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }` )
-              ).join( ', ' );
-            }
-
-            // Encerra adendo e linha atual
-            return accumulator += ')\n';
-          }, '' ).trimEnd();
+          text.hoverText = attachmentsArray.filter( attachment => attachment.content.typeset.equipage == name ).reduce(
+            ( accumulator, current ) => accumulator += frameTexts.getAttachment( current ), ''
+          ).trimEnd();
         }
 
         // Adição das magias, se aplicável
@@ -2327,10 +2292,10 @@ defineProperties: {
           if( currentValue == baseValue ) return '';
 
           // Para caso valor base seja infinito
-          if( baseValue == Infinity ) return 'Base: ∞';
+          if( baseValue == Infinity ) return `${ m.languages.snippets.base() }: ∞`;
 
           // Para os demais casos
-          return 'Base: ' + baseValue.toString();
+          return `${ m.languages.snippets.base() }: ${ baseValue }`;
         } )();
       }
 
@@ -2344,16 +2309,20 @@ defineProperties: {
           // Atualiza textos suspensos
           text => text.hoverText =
             /// Mana da senda atual
-            `Mana da senda: ${ cardChanneling.mana.current[ text.name ] }` +
+            `${ frameTexts.manaAmount.path }: ${ cardChanneling.mana.current[ text.name ] }` +
 
             /// Mana da senda base
-            ( cardChanneling.mana.current[ text.name ] == cardChanneling.mana.base[ text.name ] ? '' : ` (Base: ${cardChanneling.mana.base[ text.name ]})` ) +
+            ( cardChanneling.mana.current[ text.name ] == cardChanneling.mana.base[ text.name ] ?
+              '' : ` (${ m.languages.snippets.base() }: ${cardChanneling.mana.base[ text.name ]})`
+            ) +
 
             /// Mana total atual
-            `\nMana total: ${ cardChanneling.mana.current.total }` +
+            `\n${ frameTexts.manaAmount.path }: ${ cardChanneling.mana.current.total }` +
 
             /// Mana total base
-            ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ? '' : ` (Base: ${ cardChanneling.mana.base.total })` )
+            ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ?
+              '' : ` (${ m.languages.snippets.base() }: ${ cardChanneling.mana.base.total })`
+            )
         );
       }
 
@@ -2378,15 +2347,16 @@ defineProperties: {
               [ currentPotency, basePotency ] = [ sourceStats.current.potency, sourceStats.base.potency ];
 
           // Exibição do custo de persistência, se aplicável
-          if( sourceTypeset.duration == 'persistent' ) hoverText += 'Custo de persistência: ' + (
-            sourceCard.isDynamicPersistence && !sourceStats.current.manaCost.toPersist ? 'Dinâmico' : sourceStats.current.manaCost.toPersist.toString()
+          if( sourceTypeset.duration == 'persistent' ) hoverText += `${ m.languages.keywords.getStat( 'persistenceCost' ) }: ` + (
+            sourceCard.isDynamicPersistence && !sourceStats.current.manaCost.toPersist ?
+              m.languages.snippets.dynamic() : sourceStats.current.manaCost.toPersist.toString()
           );
 
           // Encerra função caso potência atual seja igual à base
           if( currentPotency == basePotency ) return hoverText;
 
           // Adiciona a texto suspenso potência base
-          hoverText = `Base: ${ basePotency }\n` + hoverText;
+          hoverText = `${ m.languages.snippets.base() }: ${ basePotency }\n` + hoverText;
 
           // Retorna texto suspenso
           return hoverText;
@@ -2428,7 +2398,7 @@ defineProperties: {
             var weightScore = m.Equipment.getWeightScore( current );
 
             // Retorna pontuação de peso do equipamento
-            return accumulator += weightScore ? frameTexts.getWeightScore( weightScore, current.content.designation.title ) : '';
+            return accumulator += weightScore ? m.languages.snippets.somethingFrom( weightScore, current.content.designation.title ) + '\n' : '';
           }, '' );
 
           // Atualiza cor do texto
@@ -2445,42 +2415,7 @@ defineProperties: {
         if( !targetSection ) return this;
 
         // Atualiza texto suspenso da seção sobre alvo
-        targetSection.text.hoverText = ( function () {
-          // Para caso carta de referência seja um equipamento
-          if( sourceCard instanceof m.Equipment ) {
-            //  Identificadores
-            let sourceAttacher = sourceCard.attacher,
-                sourceOwner = ( function () {
-                  // Identificadores
-                  let sourceOwner = sourceAttacher;
-
-                  // Busca ente a que pertence o equipamento
-                  while( sourceOwner && !( sourceOwner instanceof m.Being ) ) sourceOwner = sourceOwner.attacher;
-
-                  // Retorna dono
-                  return sourceOwner;
-            } )();
-
-            // Retorna texto suspenso atualizado
-            return !sourceCard.isToAttach ? 'Invinculável' : !sourceAttacher ? 'Vinculável' : sourceAttacher == sourceOwner ?
-              `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : (
-                `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }\n` +
-                `Vinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
-              );
-          }
-
-          // Para caso carta alvo seja uma magia
-          else if( sourceCard instanceof m.Magic ) {
-            // Retorna texto suspenso atualizado
-            return ( (
-              sourceCard.channeler ? `Pertencido por ${ sourceCard.channeler.content.designation.title } em ${ sourceCard.channeler.slot.name }` : ''
-            ) + (
-              sourceCard.attacher ?
-                `\nVinculado a ${ sourceCard.attacher.content.designation.title } em ${ sourceCard.attacher.slot?.name ?? sourceCard.attacher.summoner.slot.name }` :
-              sourceCard.isToAttach ? '\nVinculável' : '\nInvinculável'
-            ) ).trimStart();
-          }
-        } )();
+        targetSection.text.hoverText = frameTexts.target;
       }
 
       // Para vinculados
