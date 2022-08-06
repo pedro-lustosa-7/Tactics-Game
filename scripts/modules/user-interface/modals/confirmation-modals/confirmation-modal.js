@@ -77,10 +77,10 @@ defineProperties: {
     let inputsSet = confirmationModal.content.inputsSet;
 
     /// Botão de aceitação
-    inputsSet.acceptButton = inputsSet.buildButton( 'Sim', m.data.colors.darkGreen );
+    inputsSet.acceptButton = inputsSet.buildButton( m.languages.snippets.getAction( 'agree' ), m.data.colors.darkGreen );
 
     /// Botão de recusa
-    inputsSet.declineButton = inputsSet.buildButton( 'Não', m.data.colors.darkRed );
+    inputsSet.declineButton = inputsSet.buildButton( m.languages.snippets.getAction( 'disagree' ), m.data.colors.darkRed );
   }
 }
 

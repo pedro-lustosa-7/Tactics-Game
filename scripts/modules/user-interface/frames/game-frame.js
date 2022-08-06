@@ -622,7 +622,7 @@ defineProperties: {
                   var weightScore = m.Equipment.getWeightScore( current );
 
                   // Retorna pontuação de peso do equipamento
-                  return accumulator += weightScore ? m.languages.snippets.somethingFrom( weightScore, current.content.designation.title ) + '\n' : '';
+                  return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( weightScore, current.content.designation.title ) + '\n' : '';
                 }, '' ).trimEnd()
             }
           } )
@@ -743,10 +743,10 @@ defineProperties: {
             if( currentValue == baseValue ) return '';
 
             // Para caso valor base seja infinito
-            if( baseValue == Infinity ) return `${ m.languages.snippets.base() }: ∞`;
+            if( baseValue == Infinity ) return `${ m.languages.snippets.base }: ∞`;
 
             // Para os demais casos
-            return `${ m.languages.snippets.base() }: ${ baseValue }`;
+            return `${ m.languages.snippets.base }: ${ baseValue }`;
           } )();
         }
 
@@ -910,7 +910,7 @@ defineProperties: {
               // Textos suspensos
 
               /// Do ícone alvo
-              icon.hoverText = m.languages.snippets.resistanceType( name );
+              icon.hoverText = m.languages.snippets.getResistanceType( name );
 
               /// Do texto alvo
               text.hoverText = ( function () {
@@ -918,10 +918,10 @@ defineProperties: {
                 if( currentValue == baseValue ) return '';
 
                 // Para caso valor base seja infinito
-                if( baseValue == Infinity ) return `${ m.languages.snippets.base() }: ∞`;
+                if( baseValue == Infinity ) return `${ m.languages.snippets.base }: ∞`;
 
                 // Para os demais casos
-                return `${ m.languages.snippets.base() }: ${ baseValue }`;
+                return `${ m.languages.snippets.base }: ${ baseValue }`;
               } )();
             }
           }
@@ -970,7 +970,7 @@ defineProperties: {
             caption: m.languages.keywords.getStat( 'range' ) + ':',
             text: {
               value: cardStats.current.range,
-              hoverText: cardStats.current.range != cardStats.base.range ? `${ m.languages.snippets.base() }: ${ cardStats.base.range }` : ''
+              hoverText: cardStats.current.range != cardStats.base.range ? `${ m.languages.snippets.base }: ${ cardStats.base.range }` : ''
             }
           } )
         );
@@ -1018,7 +1018,7 @@ defineProperties: {
                 text += `${ frameTexts.flowCosts.channeling }: ${ currentFlowCost.toChannel }`;
 
                 // Para caso valor atual de custo para canalização seja diferente do original
-                if( currentFlowCost.toChannel != baseFlowCost.toChannel ) text += ` (${ m.languages.snippets.base() }: ${ baseFlowCost.toChannel })`;
+                if( currentFlowCost.toChannel != baseFlowCost.toChannel ) text += ` (${ m.languages.snippets.base }: ${ baseFlowCost.toChannel })`;
 
                 // Para caso haja custo para sustentação
                 if( baseFlowCost.toSustain ) {
@@ -1026,7 +1026,7 @@ defineProperties: {
                   text += `\n${ frameTexts.flowCosts.sustaining }: ${ currentFlowCost.toSustain }`;
 
                   // Para caso valor atual de custo para sustentação seja diferente do original
-                  if( currentFlowCost.toSustain != baseFlowCost.toSustain ) text += ` (${ m.languages.snippets.base() }: ${ baseFlowCost.toSustain })`;
+                  if( currentFlowCost.toSustain != baseFlowCost.toSustain ) text += ` (${ m.languages.snippets.base }: ${ baseFlowCost.toSustain })`;
                 }
 
                 // Retorna texto
@@ -1087,14 +1087,14 @@ defineProperties: {
 
                 // Acrescenta custo de mana mínimo original, se diferente
                 if( currentManaCost.toChannel.min != baseManaCost.toChannel.min )
-                  text += ` (${ m.languages.snippets.base() }: ${ baseManaCost.toChannel.min })`;
+                  text += ` (${ m.languages.snippets.base }: ${ baseManaCost.toChannel.min })`;
 
                 // Exibição do custo de mana máximo para canalização
                 text += `\n${ frameTexts.manaCosts.maxChanneling }: ${ currentManaCost.toChannel.max }`;
 
                 // Acrescenta custo de mana máximo original, se diferente
                 if( currentManaCost.toChannel.max != baseManaCost.toChannel.max )
-                  text += ` (${ m.languages.snippets.base() }: ${ baseManaCost.toChannel.max })`;
+                  text += ` (${ m.languages.snippets.base }: ${ baseManaCost.toChannel.max })`;
 
                 // Se não houver custo de sustentação, retorna texto
                 if( !baseManaCost.toSustain ) return text;
@@ -1104,14 +1104,14 @@ defineProperties: {
 
                 // Acrescenta custo de sustentação original, se diferente
                 if( currentManaCost.toSustain != baseManaCost.toSustain )
-                  text += ` (${ m.languages.snippets.base() }: ${ baseManaCost.toSustain })`;
+                  text += ` (${ m.languages.snippets.base }: ${ baseManaCost.toSustain })`;
 
                 // Exibição do custo máximo de uso
                 text += `\n${ frameTexts.manaCosts.maxUsageCost }: ${ currentManaCost.maxUsage }`;
 
                 // Acrescenta custo máximo de uso original, se diferente
                 if( currentManaCost.maxUsage != baseManaCost.maxUsage )
-                  text += ` (${ m.languages.snippets.base() }: ${ baseManaCost.maxUsage })`;
+                  text += ` (${ m.languages.snippets.base }: ${ baseManaCost.maxUsage })`;
 
                 // Retorna texto
                 return text;
@@ -1189,14 +1189,14 @@ defineProperties: {
                   // Exibição do custo de persistência, se aplicável
                   if( cardTypeset.duration == 'persistent' ) hoverText += `${ m.languages.keywords.getStat( 'persistenceCost' ) }: ` + (
                     sourceCard.isDynamicPersistence && !cardStats.current.manaCost.toPersist ?
-                      m.languages.snippets.dynamic() : cardStats.current.manaCost.toPersist.toString()
+                      m.languages.snippets.dynamic : cardStats.current.manaCost.toPersist.toString()
                   );
 
                   // Encerra função caso potência atual seja igual à base
                   if( currentPotency == basePotency ) return hoverText;
 
                   // Adiciona a texto suspenso potência base
-                  hoverText = `${ m.languages.snippets.base() }: ${ basePotency }\n` + hoverText;
+                  hoverText = `${ m.languages.snippets.base }: ${ basePotency }\n` + hoverText;
 
                   // Retorna texto suspenso
                   return hoverText;
@@ -1262,10 +1262,10 @@ defineProperties: {
             if( currentValue == baseValue ) return '';
 
             // Para caso valor base seja infinito
-            if( baseValue == Infinity ) return `${ m.languages.snippets.base() }: ∞`;
+            if( baseValue == Infinity ) return `${ m.languages.snippets.base }: ∞`;
 
             // Para os demais casos
-            return `${ m.languages.snippets.base() }: ${ baseValue }`;
+            return `${ m.languages.snippets.base }: ${ baseValue }`;
           } )();
         }
 
@@ -1295,7 +1295,7 @@ defineProperties: {
             icon.hoverText = m.languages.keywords.getWeapon( name, { plural: true } );
 
             /// Do texto alvo
-            text.hoverText = text.text != baseStat ? `${ m.languages.snippets.base() }: ${ baseStat }` : '';
+            text.hoverText = text.text != baseStat ? `${ m.languages.snippets.base }: ${ baseStat }` : '';
           }
         }
 
@@ -1329,7 +1329,7 @@ defineProperties: {
 
               //// Mana da senda base
               ( cardChanneling.mana.current[ name ] == cardChanneling.mana.base[ name ] ?
-                '' : ` (${ m.languages.snippets.base() }: ${ cardChanneling.mana.base[ name ] })`
+                '' : ` (${ m.languages.snippets.base }: ${ cardChanneling.mana.base[ name ] })`
               ) +
 
               //// Mana total atual
@@ -1337,7 +1337,7 @@ defineProperties: {
 
               //// Mana total base
               ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ?
-                '' : ` (${ m.languages.snippets.base() }: ${ cardChanneling.mana.base.total })`
+                '' : ` (${ m.languages.snippets.base }: ${ cardChanneling.mana.base.total })`
               );
 
             // Adendo para sendas polares
@@ -1414,7 +1414,7 @@ defineProperties: {
             icon.hoverText = iconHoverText;
 
             /// Do texto alvo
-            text.hoverText = text.text != baseStat ? `${ m.languages.snippets.base() }: ${ baseStat }` : '';
+            text.hoverText = text.text != baseStat ? `${ m.languages.snippets.base }: ${ baseStat }` : '';
           }
         } );
 
@@ -1450,7 +1450,7 @@ defineProperties: {
             icon.hoverText = m.languages.keywords.getStat( name );
 
             /// Do texto alvo
-            text.hoverText = text.text != baseStat ? `${ m.languages.snippets.base() }: ${ baseStat }` : '';
+            text.hoverText = text.text != baseStat ? `${ m.languages.snippets.base }: ${ baseStat }` : '';
           }
         } );
       }
@@ -1620,8 +1620,8 @@ defineProperties: {
 
         // Retorna texto suspenso de texto do escopo passado
         function getTextsHoverText( scope ) {
-          return `${ m.languages.snippets.min() }: ${ scope.min.toString() }\n` +
-                 `${ m.languages.snippets.max() }: ${ scope.max == Infinity ? '∞' : scope.max.toString() }` +
+          return `${ m.languages.snippets.min }: ${ scope.min.toString() }\n` +
+                 `${ m.languages.snippets.max }: ${ scope.max == Infinity ? '∞' : scope.max.toString() }` +
                  ( scope.constraint.description ? '\n' + scope.constraint.description : '' );
         }
       }
@@ -1634,7 +1634,7 @@ defineProperties: {
               fontName: m.assets.fonts.sourceSansPro.default.name,
               fontSize: isFieldFrame ? -15 : -16
             },
-            artistText = new PIXI.BitmapText( `Imagem feita por ${ m.data.creators.getImageArtist( sourceCard.content.image ) }`, textStyle );
+            artistText = new PIXI.BitmapText( frameTexts.artist, textStyle );
 
         // Inserção do texto sobre artista da imagem
         artistContainer.addChild( artistText );
@@ -1991,8 +1991,8 @@ defineProperties: {
 
           //// Do texto
           conductivityText.hoverText = cardConductivity.current == cardConductivity.natural.base ? '' : (
-            `${ m.languages.snippets.source() }: ${ cardConductivity.source.content.designation.title }\n` +
-            `${ m.languages.snippets.base() }: ${ cardConductivity.natural.base }`
+            `${ m.languages.snippets.source }: ${ cardConductivity.source.content.designation.title }\n` +
+            `${ m.languages.snippets.base }: ${ cardConductivity.natural.base }`
           );
         }
 
@@ -2028,7 +2028,7 @@ defineProperties: {
             if( target.staticModifier ) hoverText += `\n  ${ m.languages.keywords.getStat( 'staticModifier' ) }: ${ target.staticModifier }`;
 
             // Adiciona danos ao texto suspenso
-            for( let damageType in target.damage ) hoverText += `\n  ${ m.languages.snippets.damageType( damageType ) }: ${ target.damage[ damageType ] }`;
+            for( let damageType in target.damage ) hoverText += `\n  ${ m.languages.snippets.getDamageType( damageType ) }: ${ target.damage[ damageType ] }`;
 
             // Adiciona recuperação ao texto suspenso, se existente
             if( target.recovery ) hoverText += `\n  ${ m.languages.keywords.getStat( 'recovery' ) }: ${ target.recovery }`;
@@ -2077,7 +2077,7 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone alvo
-          icon.hoverText = m.languages.snippets.resistanceType( name );
+          icon.hoverText = m.languages.snippets.getResistanceType( name );
 
           /// Do texto alvo
           text.hoverText = ( function () {
@@ -2094,7 +2094,7 @@ defineProperties: {
 
               // Monta texto inicial para valor alvo
               accumulator +=
-                `\n${ m.languages.snippets.somethingFrom( current.value[ name ], current.source?.content.designation.title ?? m.languages.snippets.base() ) }`;
+                `\n${ m.languages.snippets.getSomethingFrom( current.value[ name ], current.source?.content.designation.title ?? m.languages.snippets.base ) }`;
 
               // Caso fonte da resistência seja um traje, inclui valor de sua cobertura
               if( current.source instanceof m.Garment )
@@ -2292,10 +2292,10 @@ defineProperties: {
           if( currentValue == baseValue ) return '';
 
           // Para caso valor base seja infinito
-          if( baseValue == Infinity ) return `${ m.languages.snippets.base() }: ∞`;
+          if( baseValue == Infinity ) return `${ m.languages.snippets.base }: ∞`;
 
           // Para os demais casos
-          return `${ m.languages.snippets.base() }: ${ baseValue }`;
+          return `${ m.languages.snippets.base }: ${ baseValue }`;
         } )();
       }
 
@@ -2313,7 +2313,7 @@ defineProperties: {
 
             /// Mana da senda base
             ( cardChanneling.mana.current[ text.name ] == cardChanneling.mana.base[ text.name ] ?
-              '' : ` (${ m.languages.snippets.base() }: ${cardChanneling.mana.base[ text.name ]})`
+              '' : ` (${ m.languages.snippets.base }: ${cardChanneling.mana.base[ text.name ]})`
             ) +
 
             /// Mana total atual
@@ -2321,7 +2321,7 @@ defineProperties: {
 
             /// Mana total base
             ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ?
-              '' : ` (${ m.languages.snippets.base() }: ${ cardChanneling.mana.base.total })`
+              '' : ` (${ m.languages.snippets.base }: ${ cardChanneling.mana.base.total })`
             )
         );
       }
@@ -2349,14 +2349,14 @@ defineProperties: {
           // Exibição do custo de persistência, se aplicável
           if( sourceTypeset.duration == 'persistent' ) hoverText += `${ m.languages.keywords.getStat( 'persistenceCost' ) }: ` + (
             sourceCard.isDynamicPersistence && !sourceStats.current.manaCost.toPersist ?
-              m.languages.snippets.dynamic() : sourceStats.current.manaCost.toPersist.toString()
+              m.languages.snippets.dynamic : sourceStats.current.manaCost.toPersist.toString()
           );
 
           // Encerra função caso potência atual seja igual à base
           if( currentPotency == basePotency ) return hoverText;
 
           // Adiciona a texto suspenso potência base
-          hoverText = `${ m.languages.snippets.base() }: ${ basePotency }\n` + hoverText;
+          hoverText = `${ m.languages.snippets.base }: ${ basePotency }\n` + hoverText;
 
           // Retorna texto suspenso
           return hoverText;
@@ -2398,7 +2398,7 @@ defineProperties: {
             var weightScore = m.Equipment.getWeightScore( current );
 
             // Retorna pontuação de peso do equipamento
-            return accumulator += weightScore ? m.languages.snippets.somethingFrom( weightScore, current.content.designation.title ) + '\n' : '';
+            return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( weightScore, current.content.designation.title ) + '\n' : '';
           }, '' );
 
           // Atualiza cor do texto
@@ -2572,7 +2572,8 @@ defineProperties: {
         // Identificadores
         var headingContainer = new PIXI.Container(),
             marginY = 6,
-            [ deckMinCards, deckMaxCards ] = [ targetDeck.constructor.minCards, targetDeck.constructor.maxCards ];
+            [ deckMinCards, deckMaxCards ] = [ targetDeck.constructor.minCards, targetDeck.constructor.maxCards ],
+            deckTexts = m.languages.components.deckFrame();
 
         // Montagem do título
         buildCaption: {
@@ -2588,8 +2589,7 @@ defineProperties: {
           if( currentScreen instanceof m.DeckBuildingScreen ) {
             // Geração do subtítulo
             sectionCaption.sub = sectionCaption.addChild( new PIXI.BitmapText(
-              deckMinCards ? `escolhe entre ${ deckMinCards } e ${ deckMaxCards } cartas` : `escolhe até ${ deckMaxCards } cartas`,
-              { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+              deckTexts.getSubtitle( deckMinCards, deckMaxCards ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
             ) );
 
             // Posicionamento horizontal dos títulos
@@ -2629,10 +2629,10 @@ defineProperties: {
           // Textos suspensos
 
           /// Do ícone
-          coinsIcon.hoverText = 'Moedas disponíveis';
+          coinsIcon.hoverText = deckTexts.availableCoins;
 
           /// Do texto
-          coinsText.hoverText = `Moedas totais: ${ deckCoins.max }\n` + `Moedas gastas: ${ deckCoins.spent }`;
+          coinsText.hoverText = `${ deckTexts.totalCoins }: ${ deckCoins.max }\n` + `${ deckTexts.spentCoins }: ${ deckCoins.spent }`;
 
           // Itera por componentes do indicador de moedas
           for( let component of [ 'bitmap', 'icon' ] ) {
@@ -2735,162 +2735,40 @@ defineProperties: {
             textStyle = {
               fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16, maxWidth: frame.width - frame.width * .015 * 2,
               tint: validation.isValid ? m.data.colors.lightGreen : m.data.colors.lightRed
-            };
+            },
+            invalidationTexts = m.languages.components.deckFrame().validation;
 
         // Geração dos textos de validação
 
         /// Para conjunto de baralhos válido
         if( validation.isValid )
-          bodyContainer.addChild( new PIXI.BitmapText( ( sideDeck?.cards.length ? 'Conjunto de baralhos' : 'Baralho' ) + ' válido.', textStyle ) )
+          bodyContainer.addChild( new PIXI.BitmapText( invalidationTexts.getIsValidText( sideDeck?.cards.length ), textStyle ) )
 
         /// Para conjunto de baralhos inválido
         else {
           // Para invalidação na quantidade mínima de cartas
-          if( !validation.minDeckCards ) {
-            // Identificadores
-            let validationText = 'Falta incluir ao menos ',
-                invalidEntries = Object.entries( invalidData.minDeckCards );
-
-            // Itera por entradas inválidas
-            for( let entry of invalidEntries ) {
-              // Identificadores
-              let [ deckType, amount ] = [ entry[ 0 ], entry[ 1 ] ];
-
-              // Ajusta texto de validação
-              validationText += `${ amount } ${ amount == 1 ? 'carta' : 'cartas' } no ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
-            }
-
-            // Remoção da conjunção final
-            validationText = validationText.replace( / e $/, '.' );
-
-            // Geração do texto de validação
-            bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
-          }
+          if( !validation.minDeckCards )
+            bodyContainer.addChild( new PIXI.BitmapText( invalidationTexts.getMinDeckCards( Object.entries( invalidData.minDeckCards ) ), textStyle ) );
 
           // Para invalidação na quantidade máxima de cartas
-          if( !validation.maxDeckCards ) {
-            // Identificadores
-            let validationText = 'Há ',
-                invalidEntries = Object.entries( invalidData.maxDeckCards );
-
-            // Itera por entradas inválidas
-            for( let entry of invalidEntries ) {
-              // Identificadores
-              let [ deckType, amount ] = [ entry[ 0 ], entry[ 1 ] ];
-
-              // Ajusta texto de validação
-              validationText +=
-                `${ amount } ${ amount == 1 ? 'carta excedente' : 'cartas excedentes' } no ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
-            }
-
-            // Remoção da conjunção final
-            validationText = validationText.replace( / e $/, '.' );
-
-            // Geração do texto de validação
-            bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
-          }
+          if( !validation.maxDeckCards )
+            bodyContainer.addChild( new PIXI.BitmapText( invalidationTexts.getMaxDeckCards( Object.entries( invalidData.maxDeckCards ) ), textStyle ) );
 
           // Para invalidação na quantidade máxima de moedas gastas
-          if( !validation.maxCoinsSpent ) {
-            // Identificadores
-            let validationText = 'A quantidade de moedas gastas ',
-                invalidKeys = Object.keys( invalidData.maxCoinsSpent );
-
-            // Itera por entradas inválidas
-            for( let key of invalidKeys ) {
-              // Identificadores
-              let deckType = key;
-
-              // Ajusta texto de validação
-              validationText += `no ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
-            }
-
-            // Remoção da conjunção final
-            validationText = validationText.replace( / e $/, ' é maior que a máxima permitida.' );
-
-            // Geração do texto de validação
-            bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
-          }
+          if( !validation.maxCoinsSpent )
+            bodyContainer.addChild( new PIXI.BitmapText( invalidationTexts.getMaxCoinsSpent( Object.keys( invalidData.maxCoinsSpent ) ), textStyle ) );
 
           // Para invalidação na quantidade máxima de cartas iguais
-          if( !validation.maxSameCards ) {
-            // Geração do texto de validação
-            bodyContainer.addChild( new PIXI.BitmapText( 'Uma ou mais cartas excederam seu limite de disponibilidade.', textStyle ) );
-          }
+          if( !validation.maxSameCards )
+            bodyContainer.addChild( new PIXI.BitmapText( invalidationTexts.getMaxSameCards(), textStyle ) );
 
           // Para invalidação na quantidade [mínima/máxima] de cartas comandadas
           for( let validationType of [ 'minCommandCards', 'maxCommandCards' ] ) {
             // Filtra tipos de validação válidos
             if( validation[ validationType ] ) continue;
 
-            // Identificadores
-            let validationText = validationType == 'minCommandCards' ? 'Falta incluir no baralho principal ao menos: ' : 'Falta remover: ',
-                { race = {}, roleType = {}, experienceLevel = {}, grade = {}, constraints = [] } = invalidData[ validationType ],
-                [ raceEntries, roleEntries, experienceEntries, gradeEntries ] = [
-                  Object.entries( race ), Object.entries( roleType ), Object.entries( experienceLevel ), Object.entries( grade )
-                ];
-
-            // Itera por tipos primitivos inválidos
-            for( let primitiveType of [ 'creature', 'equipment', 'magic' ] ) {
-              // Identificadores
-              let amount = invalidData[ validationType ][ primitiveType ];
-
-              // Filtra tipos primitivos válidos
-              if( !amount ) continue;
-
-              // Ajusta texto de validação
-              validationText += `${ amount } ${ m.languages.keywords.getPrimitiveType( primitiveType, { plural: amount != 1 } ).toLowerCase() }; `;
-            }
-
-            // Itera por entradas de raças inválidas
-            for( let entry of raceEntries ) {
-              // Identificadores
-              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
-
-              // Ajusta texto de validação
-              validationText += `${ amount } ${ m.languages.keywords.getRace( target, { plural: amount != 1 } ).toLowerCase() }; `;
-            }
-
-            // Itera por entradas de tipos de atuação inválidas
-            for( let entry of roleEntries ) {
-              // Identificadores
-              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
-
-              // Ajusta texto de validação
-              validationText += `${ amount } ${ m.languages.keywords.getRoleType( target, { person: true, plural: amount != 1 } ).toLowerCase() }; `;
-            }
-
-            // Itera por entradas de níveis de experiência inválidos
-            for( let entry of experienceEntries ) {
-              // Identificadores
-              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
-
-              // Ajusta texto de validação
-              validationText +=
-                `${ amount } ${ amount == 1 ? 'criatura' : 'criaturas' } de ${ m.languages.keywords.getExperienceLevel( target ).toLowerCase() }; `;
-            }
-
-            // Itera por entradas de categorias de equipamento inválidas
-            for( let entry of gradeEntries ) {
-              // Identificadores
-              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
-
-              // Ajusta texto de validação
-              validationText += `${ amount } ${ m.languages.keywords.getEquipmentGrade( target, { plural: amount != 1 } ).toLowerCase() }; `;
-            }
-
-            // Itera por superescopos com restrições especiais inválidas
-            for( let superScope of constraints ) {
-              // Ajusta texto de validação
-              validationText +=
-                `cartas de ${ m.languages.keywords.getPrimitiveType( superScope, { plural: true } ).toLowerCase() } que transgridem restrições especiais; `;
-            }
-
-            // Remoção da pontuação final
-            validationText = validationText.replace( /; $/, '.' );
-
             // Geração do texto de validação
-            bodyContainer.addChild( new PIXI.BitmapText( validationText, textStyle ) );
+            bodyContainer.addChild( new PIXI.BitmapText( invalidationTexts.getCommandCards( validationType, invalidData ), textStyle ) );
           }
         }
 
@@ -2928,7 +2806,8 @@ defineProperties: {
       // Identificadores
       var [ targetCards, targetCoins ] = [ targetDeck.cards, targetDeck.coins ],
           targetComponent = targetDeck.type == 'main-deck' ? this.container.components.mainDeck : this.container.components.sideDeck,
-          coinsContainer = targetComponent.sections.heading.coins;
+          coinsContainer = targetComponent.sections.heading.coins,
+          deckTexts = m.languages.components.deckFrame();
 
       // Atualiza contedor de moedas
 
@@ -2939,7 +2818,7 @@ defineProperties: {
       coinsContainer.bitmap.tint = coinsContainer.bitmap.text < 0 ? m.data.colors.red : m.data.colors.white;
 
       /// Texto suspenso
-      coinsContainer.bitmap.hoverText = `Moedas totais: ${ targetCoins.max }\n` + `Moedas gastas: ${ targetCoins.spent }`;
+      coinsContainer.bitmap.hoverText = `${ deckTexts.totalCoins }: ${ targetCoins.max }\n` + `${ deckTexts.spentCoins }: ${ targetCoins.spent }`;
 
       /// Posicionamento horizontal do ícone
       coinsContainer.icon.x = coinsContainer.bitmap.x + coinsContainer.bitmap.width + 2;

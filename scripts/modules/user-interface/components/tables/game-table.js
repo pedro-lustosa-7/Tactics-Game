@@ -34,7 +34,7 @@ export const GameTable = function ( config = {} ) {
 
   /// Adiciona coluna de ordem às demais, se desejada
   if( config.orderColumn ) columns.order = {
-    displayName: m.languages.snippets.order(), content: () => '0', order: -10
+    displayName: m.languages.snippets.order, content: () => '0', order: -10
   };
 
   /// Ajusta configurações do estilo da tabela, se aplicável

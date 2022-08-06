@@ -56,7 +56,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'A inativação deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.',
                 creaturesConstraint:
-                  'Required ' + ( m.languages.keywords.getExperienceLevel( 4 ) + ' ' + m.languages.keywords.getRoleType( 'melee', { person: true } ) + ' ' +
+                  'Requires ' + ( m.languages.keywords.getExperienceLevel( 4 ) + ' ' + m.languages.keywords.getRoleType( 'melee', { person: true } ) + ' ' +
                   m.languages.keywords.getRace( 'dwarf' ) + ' and ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
                   m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' ' + m.languages.keywords.getRace( 'elf' ) ).toLowerCase() + '.'
               };
@@ -71,7 +71,7 @@ import * as m from '../../../../modules.js';
                   'Para cada humanoide do oponente que removeres, ganhas 1 ponto de destino: intransitivo, se esse humanoide for um orque, goblin ou ogro; transitivo, do contrário.\n\n' +
                   'Paradas de combate ofensivas tuas têm um modificador de ataque estático igual à diferença entre os pontos de destino atuais teus e do oponente.',
                 creaturesConstraint:
-                  'No creatures of ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' aside from ' +
+                  'No ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' creatures aside from ' +
                   m.languages.keywords.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
               };
             case 'nathera':
@@ -109,7 +109,7 @@ import * as m from '../../../../modules.js';
                   'Em batalhas, derrotas o oponente caso a relíquia trocada não esteja ativa.',
                 creaturesConstraint:
                   'No ' + ( m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' ' +
-                  m.languages.keywords.getRace( 'halfing', { plural: true } ) + '; required ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
+                  m.languages.keywords.getRace( 'halfing', { plural: true } ) + '; requires ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
                   m.languages.keywords.getRoleType( 'magical', { person: true } ) ).toLowerCase() + '.'
               };
             case 'finnael':
@@ -133,7 +133,7 @@ import * as m from '../../../../modules.js';
                   'Humanoides de nível 1 teus a serem afastados pelo oponente são, ao invés disso, suspensos, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.',
                 creaturesConstraint:
                   'No ' + ( m.languages.keywords.getExperienceLevel( 1 ) + ' ' + m.languages.keywords.getRace( 'orc', { plural: true } ) +
-                  '; no creatures of ' + m.languages.keywords.getExperienceLevel( 3 ) + ' aside from ' +
+                  '; no ' + m.languages.keywords.getExperienceLevel( 3 ) + ' creatures aside from ' +
                   m.languages.keywords.getRace( 'orc', { plural: true } ) ).toLowerCase() + '.'
               };
             case 'gamomba':

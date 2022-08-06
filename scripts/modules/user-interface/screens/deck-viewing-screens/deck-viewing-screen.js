@@ -520,7 +520,7 @@ Object.defineProperties( DeckViewingScreen, {
 
       // Geração do texto
       editButton.bitmap = editButton.addChild( new PIXI.BitmapText(
-        'Editar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+        m.languages.snippets.getAction( 'edit' ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
       ) );
 
       // Renderização do botão
@@ -568,7 +568,7 @@ Object.defineProperties( DeckViewingScreen, {
 
       // Geração do texto
       removeButton.bitmap = removeButton.addChild( new PIXI.BitmapText(
-        'Remover', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+        m.languages.snippets.getAction( 'remove' ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
       ) );
 
       // Renderização do botão

@@ -1379,16 +1379,17 @@ Object.defineProperties( DeckBuildingScreen, {
     value: function ( targetFrame ) {
       // Identificadores
       var frameContainer = targetFrame.content.container,
-          caption = frameContainer.caption = frameContainer.addChild( new PIXI.Container() );
+          caption = frameContainer.caption = frameContainer.addChild( new PIXI.Container() ),
+          frameTexts = m.languages.components.commanderFrame();
 
       // Geração do título
       caption.heading = caption.addChild( new PIXI.BitmapText(
-        'Escolhe o Comandante', { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
+        frameTexts.title, { fontName: m.assets.fonts.sourceSansPro.large.name, fontSize: -22 }
       ) );
 
       // Geração do subtítulo
       caption.subheading = caption.addChild( new PIXI.BitmapText(
-        'com um duplo clique', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
+        frameTexts.subtitle, { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 }
       ) );
 
       // Posicionamento horizontal dos componentes do título
@@ -1417,7 +1418,7 @@ Object.defineProperties( DeckBuildingScreen, {
 
       // Geração do texto
       backButton.bitmap = backButton.addChild( new PIXI.BitmapText(
-        'Voltar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+        m.languages.snippets.getAction( 'back' ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
       ) );
 
       // Renderização do botão
@@ -1483,7 +1484,7 @@ Object.defineProperties( DeckBuildingScreen, {
         // Texto suspenso
 
         /// Definição
-        this.hoverText = validationSection.body.isValidDeck ? '' : 'Baralho ainda inválido.';
+        this.hoverText = validationSection.body.isValidDeck ? '' : m.languages.components.deckFrame().invalidDeck;
 
         /// Nomeação
         this.hoverTextName = `${ targetFrame.name }-fixedContent-hover-text`;
@@ -1491,7 +1492,7 @@ Object.defineProperties( DeckBuildingScreen, {
 
       // Geração do texto
       saveButton.bitmap = saveButton.addChild( new PIXI.BitmapText(
-        'Salvar', { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+        m.languages.snippets.getAction( 'save' ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
       ) );
 
       // Configuração do botão

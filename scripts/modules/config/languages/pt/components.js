@@ -131,6 +131,9 @@ import * as m from '../../../../modules.js';
         return attachmentText += ')\n';
       }
 
+      // Adiciona à moldura trecho que indica autoria da ilustração do componente de temática
+      frameData.artist = `Ilustração feita por ${ m.data.creators.getImageArtist( sourceCard.content.image ) }`;
+
       // Retorna dados da moldura
       return frameData;
 
@@ -209,6 +212,146 @@ import * as m from '../../../../modules.js';
           sustainingCost: 'Custo para sustentação', maxUsageCost: 'Custo máximo de uso'
         };
       }
+    }
+
+    // Para as molduras de baralhos
+    components.deckFrame = function () {
+      return {
+        getSubtitle: ( minCards, maxCards ) => minCards ? `escolhe entre ${ minCards } e ${ maxCards } cartas` : `escolhe até ${ maxCards } cartas`,
+        availableCoins: 'Moedas disponíveis',
+        totalCoins: 'Moedas totais',
+        spentCoins: 'Moedas gastas',
+        invalidDeck: 'Baralho inválido',
+        validation: {
+          getIsValidText: ( isDeckSet ) => ( isDeckSet ? 'Conjunto de baralhos' : 'Baralho' ) + ' válido.',
+          getMinDeckCards: function ( invalidEntries ) {
+            // Identificadores
+            var validationText = 'Falta incluir ao menos ';
+
+            // Itera por entradas inválidas
+            for( let entry of invalidEntries ) {
+              // Identificadores
+              let [ deckType, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ amount == 1 ? 'carta' : 'cartas' } no ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
+            }
+
+            // Remove conjunção final, e retorna texto resultante
+            return validationText = validationText.replace( / e $/, '.' );
+          },
+          getMaxDeckCards: function ( invalidEntries ) {
+            // Identificadores
+            var validationText = 'Há ';
+
+            // Itera por entradas inválidas
+            for( let entry of invalidEntries ) {
+              // Identificadores
+              let [ deckType, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText +=
+                `${ amount } ${ amount == 1 ? 'carta excedente' : 'cartas excedentes' } no ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
+            }
+
+            // Remove conjunção final, e retorna texto resultante
+            return validationText = validationText.replace( / e $/, '.' );
+          },
+          getMaxCoinsSpent: function ( invalidKeys ) {
+            // Identificadores
+            var validationText = 'A quantidade de moedas gastas ';
+
+            // Itera por chaves inválidas
+            for( let key of invalidKeys ) {
+              // Identificadores
+              let deckType = key;
+
+              // Ajusta texto de validação
+              validationText += `no ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
+            }
+
+            // Remove conjunção final, e retorna texto resultante
+            return validationText = validationText.replace( / e $/, ' é maior que a máxima permitida.' );
+          },
+          getMaxSameCards: () => 'Uma ou mais cartas excederam seu limite de disponibilidade.',
+          getCommandCards: function ( validationType, invalidData ) {
+            // Identificadores
+            var validationText = validationType == 'minCommandCards' ? 'Falta incluir no baralho principal ao menos: ' : 'Falta remover: ',
+                { race = {}, roleType = {}, experienceLevel = {}, grade = {}, constraints = [] } = invalidData[ validationType ],
+                [ raceEntries, roleEntries, experienceEntries, gradeEntries ] = [
+                  Object.entries( race ), Object.entries( roleType ), Object.entries( experienceLevel ), Object.entries( grade )
+                ];
+
+            // Itera por tipos primitivos inválidos
+            for( let primitiveType of [ 'creature', 'equipment', 'magic' ] ) {
+              // Identificadores
+              let amount = invalidData[ validationType ][ primitiveType ];
+
+              // Filtra tipos primitivos válidos
+              if( !amount ) continue;
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ m.languages.keywords.getPrimitiveType( primitiveType, { plural: amount != 1 } ).toLowerCase() }; `;
+            }
+
+            // Itera por entradas de raças inválidas
+            for( let entry of raceEntries ) {
+              // Identificadores
+              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ m.languages.keywords.getRace( target, { plural: amount != 1 } ).toLowerCase() }; `;
+            }
+
+            // Itera por entradas de tipos de atuação inválidas
+            for( let entry of roleEntries ) {
+              // Identificadores
+              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ m.languages.keywords.getRoleType( target, { person: true, plural: amount != 1 } ).toLowerCase() }; `;
+            }
+
+            // Itera por entradas de níveis de experiência inválidos
+            for( let entry of experienceEntries ) {
+              // Identificadores
+              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText +=
+                `${ amount } ${ m.languages.keywords.getPrimitiveType( 'creature', { plural: amount != 1 } ).toLowerCase() } de ` +
+                `${ m.languages.keywords.getExperienceLevel( target ).toLowerCase() }; `;
+            }
+
+            // Itera por entradas de categorias de equipamento inválidas
+            for( let entry of gradeEntries ) {
+              // Identificadores
+              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+
+              // Ajusta texto de validação
+              validationText += `${ amount } ${ m.languages.keywords.getEquipmentGrade( target, { plural: amount != 1 } ).toLowerCase() }; `;
+            }
+
+            // Itera por superescopos com restrições especiais inválidas
+            for( let superScope of constraints ) {
+              // Ajusta texto de validação
+              validationText +=
+                `cartas de ${ m.languages.keywords.getPrimitiveType( superScope, { plural: true } ).toLowerCase() } que transgridem restrições especiais; `;
+            }
+
+            // Remove pontuação final, e retorna texto resultante
+            return validationText = validationText.replace( /; $/, '.' );
+          }
+        }
+      };
+    }
+
+    // Para a moldura de escolha do comandante
+    components.commanderFrame = function () {
+      return {
+        title: 'Escolhe o Comandante',
+        subtitle: 'com um duplo clique'
+      };
     }
 
     // Tabela de atalhos de uma tela

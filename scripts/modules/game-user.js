@@ -19,7 +19,7 @@ export const GameUser = function ( config = {} ) {
   /// Conta
 
   //// Nome de exibição
-  account.displayName = m.languages.snippets.testUser();
+  account.displayName = m.languages.snippets.testUser;
 
   //// Imagem
   account.image = '/assets/images/photos/user-placeholder.jpg';
@@ -83,7 +83,7 @@ export const GameUser = function ( config = {} ) {
       ], true );
 
       // Nome de exibição
-      firstMainDeck.displayName = m.languages.snippets.prebuiltDecks( firstMainDeck.name );
+      firstMainDeck.displayName = m.languages.snippets.getPrebuiltDeck( firstMainDeck.name );
 
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( firstMainDeck );
@@ -146,7 +146,7 @@ export const GameUser = function ( config = {} ) {
       ], true );
 
       // Nome de exibição
-      secondMainDeck.displayName = m.languages.snippets.prebuiltDecks( secondMainDeck.name );
+      secondMainDeck.displayName = m.languages.snippets.getPrebuiltDeck( secondMainDeck.name );
 
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( secondMainDeck );

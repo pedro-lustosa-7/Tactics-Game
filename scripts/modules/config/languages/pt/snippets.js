@@ -11,7 +11,7 @@ import * as m from '../../../../modules.js';
   // Propriedades iniciais
   defineProperties: {
     // Baralhos pré-montados
-    snippets.prebuiltDecks = function ( deckName ) {
+    snippets.getPrebuiltDeck = function ( deckName ) {
       // Identifica baralho a ser retornado a partir do nome passado
       switch( deckName ) {
         case 'first-sample-main-deck':
@@ -23,40 +23,69 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Ações
+    snippets.getAction = function ( actionName ) {
+      // Identifica ação a ser retornada a partir do nome passado
+      switch( actionName ) {
+        case 'acknowledge':
+          return 'OK';
+        case 'agree':
+          return 'Sim';
+        case 'disagree':
+          return 'Não';
+        case 'submit':
+          return 'Submeter';
+        case 'save':
+          return 'Salvar';
+        case 'edit':
+          return 'Editar';
+        case 'copy':
+          return 'Copiar';
+        case 'rename':
+          return 'Renomear';
+        case 'remove':
+          return 'Remover';
+        case 'back':
+          return 'Voltar';
+        default:
+          return m.languages.defaultFallback;
+      }
+    }
+
     // Nome de uma jogada
-    snippets.moveName = ( moveId, source, cardId ) =>
+    snippets.getMoveName = ( moveId, source, cardId ) =>
       m.languages.keywords.getFlow( 'move' ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' de ' +
       ( source.isToken || source.content.stats.command ? '' : source.content.designation.subtitle + ' ' ) + source.content.designation.title +
       ( cardId == 1 ? '' : ' ' + cardId );
 
     // Tipo de Dano
-    snippets.damageType = ( damageType ) => `Dano de ${ m.languages.keywords.getDamage( damageType ) }`;
+    snippets.getDamageType = ( damageType ) => `Dano de ${ m.languages.keywords.getDamage( damageType ) }`;
 
     // Tipo de Resistência
-    snippets.resistanceType = ( resistanceType ) => `Resistência contra ${ m.languages.keywords.getDamage( resistanceType ) }`;
+    snippets.getResistanceType = ( resistanceType ) => `Resistência contra ${ m.languages.keywords.getDamage( resistanceType ) }`;
 
     // Algo de
-    snippets.somethingFrom = ( thing, source ) => `${ thing } de ${ source }`;
+    snippets.getSomethingFrom = ( thing, source ) => `${ thing } de ${ source }`;
 
     // Ordem
-    snippets.order = () => 'Ordem';
+    snippets.order = 'Ordem';
 
     // Mínimo
-    snippets.min = () => 'Mínimo';
+    snippets.min = 'Mínimo';
 
     // Máximo
-    snippets.max = () => 'Máximo';
+    snippets.max = 'Máximo';
 
     // Base
-    snippets.base = () => 'Base';
+    snippets.base = 'Base';
 
     // Fonte
-    snippets.source = () => 'Fonte';
+    snippets.source = 'Fonte';
 
     // Dinâmico
-    snippets.dynamic = () => 'Dinâmico';
+    snippets.dynamic = 'Dinâmico';
 
     // Usuário de testes
-    snippets.testUser = () => 'Usuário de Testes';
+    snippets.testUser = 'Usuário de Testes';
   }
 } )();

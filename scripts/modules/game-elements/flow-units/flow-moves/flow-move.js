@@ -57,7 +57,7 @@ export const FlowMove = function ( config = {} ) {
       this.name = `${ moveParity }-${ this.name }-${ moveId }-${ source.name }-${ cardId }`;
 
       // Atribuição do nome de exibição
-      this.displayName = m.languages.snippets.moveName( moveId, source, cardId );
+      this.displayName = m.languages.snippets.getMoveName( moveId, source, cardId );
     }
   }
 
