@@ -1127,9 +1127,9 @@ import * as m from '../../../../modules.js';
                   'Em pré-combates, escolhes 1 tropa, a ser o alvo do efeito deste apetrecho durante o turno atual.\n\n' +
                   'Marcadores de "alentado", "desalentado", "encorajado" e "enfurecido" aplicados a dono ou a alvo são também aplicados ao outro. A inativação de um ou o desuso deste apetrecho não afeta as condições atuais do outro, e, em seu reuso, este apetrecho não surte mais efeito no turno atual.'
               };
-            case 'bell-of-rest':
+            case 'bell-of-resting':
               return {
-                title: 'Bell of Rest',
+                title: 'Bell of Resting',
                 epigraph:
                   'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.',
                 effects:

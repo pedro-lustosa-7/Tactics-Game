@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ImplementBellOfRest = function ( config = {} ) {
+export const ImplementBellOfResting = function ( config = {} ) {
   // Iniciação de propriedades
-  ImplementBellOfRest.init( this );
+  ImplementBellOfResting.init( this );
 
   // Superconstrutor
   m.Implement.call( this, config );
@@ -15,17 +15,17 @@ export const ImplementBellOfRest = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ImplementBellOfRest.init = function ( implement ) {
+  ImplementBellOfResting.init = function ( implement ) {
     // Chama 'init' ascendente
     m.Implement.init( implement );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementBellOfRest );
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementBellOfResting );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    implement.name = 'bell-of-rest';
+    implement.name = 'bell-of-resting';
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
@@ -56,11 +56,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  ImplementBellOfRest.gridOrder = m.data.cards.equipments.push( ImplementBellOfRest ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  ImplementBellOfResting.gridOrder = m.data.cards.equipments.push( ImplementBellOfResting ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-ImplementBellOfRest.prototype = Object.create( m.Implement.prototype, {
+ImplementBellOfResting.prototype = Object.create( m.Implement.prototype, {
   // Construtor
-  constructor: { value: ImplementBellOfRest }
+  constructor: { value: ImplementBellOfResting }
 } );
