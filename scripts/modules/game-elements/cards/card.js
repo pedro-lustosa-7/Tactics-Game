@@ -423,7 +423,7 @@ defineProperties: {
     // Atribuição de propriedades de 'actions'
     let actions = card.actions;
 
-    /// Arranjo de ações singulares cometidas
+    /// Arranjo de ações singulares acionadas
     actions.singleCommitments = [];
   }
 }

@@ -22,7 +22,7 @@ export const ActionDeploy = function ( config = {} ) {
 
   // Configurações pré-superconstrutor
 
-  /// Em períodos do combate, ajusta subtipo de cometimento para parcial
+  /// Em períodos do combate, ajusta subtipo de acionamento para parcial
   if( gameFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'partial';
 
   // Superconstrutor
@@ -71,7 +71,7 @@ defineProperties: {
       // Ativa acionante em casa alvo
       committer.activate( target.name );
 
-      // Comete ação
+      // Aciona ação
       return this.commit();
     }
 
@@ -96,10 +96,10 @@ defineProperties: {
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = 'dedicated';
 
-    /// Subtipo de cometimento
+    /// Subtipo de acionamento
     commitment.subtype = 'full';
   }
 

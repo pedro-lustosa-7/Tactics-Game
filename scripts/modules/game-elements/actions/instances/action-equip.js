@@ -61,7 +61,7 @@ defineProperties: {
       // Interrompe execução da função para seleção de seu alvo
       let target = this.target = yield;
 
-      // Comete ação
+      // Aciona ação
       return this.commit();
     }
 
@@ -130,10 +130,10 @@ defineProperties: {
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = 'dedicated';
 
-    /// Subtipo de cometimento
+    /// Subtipo de acionamento
     commitment.subtype = 'full';
   }
 

@@ -736,7 +736,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Oferecem ótima proteção, mas são frágeis, e tendem a quebrar ante constantes colisões.',
                 effects:
-                  `Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais cometimentos, um total de ${ damageLimit } pontos de dano.`
+                  `Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais acionamentos, um total de ${ damageLimit } pontos de dano.`
               };
             }
             case 'aspis':
@@ -1633,7 +1633,7 @@ import * as m from '../../../../modules.js';
                   'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. Recebi as chamas com hospitalidade, pois elas dissuadiram aquela corja de me atacar.',
                 effects:
                   'Não estando levitado, desabilita de alvo as ações “engajar”, "interceptar", "desengajar" e "recuar". Não estando levitados, entre alvo e outros entes físicos desabilita a ação “atacar”.\n\n' +
-                  'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem cometer essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.'
+                  'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem acionar essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.'
               }
             case 'fireball':
               return {

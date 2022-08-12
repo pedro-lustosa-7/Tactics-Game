@@ -65,7 +65,7 @@ defineProperties: {
       // Suspende equipamento alvo
       target.inactivate( 'suspended' );
 
-      // Comete ação
+      // Aciona ação
       return this.commit();
     }
 
@@ -106,10 +106,10 @@ defineProperties: {
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = 'dedicated';
 
-    /// Subtipo de cometimento
+    /// Subtipo de acionamento
     commitment.subtype = 'full';
   }
 

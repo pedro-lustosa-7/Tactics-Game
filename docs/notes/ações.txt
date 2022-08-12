@@ -1,10 +1,10 @@
 Propriedades de Ações:
 
-  Cometimento:
-    Ação Dedicada: Quando é cometida, ela desenvolve uma jogada.
-      Ação Plena: Quando é cometida, ela conclui sua jogada.
-      Ação Parcial: Quando é cometida, ela apenas conclui sua jogada caso tenha sido sua segunda ação parcial cometida.
-    Ação Livre: Quando é cometida, ela desenvolve o fluxo, mas sem desenvolver uma jogada.
+  Acionamento:
+    Ação Dedicada: Quando é acionada, ela desenvolve uma jogada.
+      Ação Plena: Quando é acionada, ela conclui sua jogada.
+      Ação Parcial: Quando é acionada, ela apenas conclui sua jogada caso tenha sido sua segunda ação parcial acionada.
+    Ação Livre: Quando é acionada, ela desenvolve o fluxo, mas sem desenvolver uma jogada.
 
   Iteratividade:
     Ação Iterativa: Acionante pode repetir a mesma ação em: para a fase do preparo, uma mesma etapa; para a fase da batalha, um mesmo período.
@@ -95,5 +95,5 @@ Disponibilidade de Entes Ativos em Combates:
     Preparado: Se sua jogada no combate atual estiver aberta.
   Indisponível:
     Despreparado: Se o fluxo ainda não chegou a sua jogada no combate atual.
-    Ocupado: Se estiver cometendo uma ação.
-    Esgotado: Se não puder mais cometer ações dedicadas durante o combate atual.
+    Ocupado: Se estiver acionando uma ação.
+    Esgotado: Se não puder mais acionar ações dedicadas durante o combate atual.

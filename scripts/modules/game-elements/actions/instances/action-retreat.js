@@ -53,17 +53,17 @@ defineProperties: {
       // Suspende acionante
       committer.inactivate( 'suspended' );
 
-      // Comete ação
+      // Aciona ação
       return this.commit();
     }
 
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = 'dedicated';
 
-    /// Subtipo de cometimento
+    /// Subtipo de acionamento
     commitment.subtype = 'full';
   }
 

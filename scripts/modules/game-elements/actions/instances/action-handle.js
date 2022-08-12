@@ -22,7 +22,7 @@ export const ActionHandle = function ( config = {} ) {
 
   // Configurações pré-superconstrutor
 
-  /// Em períodos do combate, ajusta tipo e subtipo de cometimento
+  /// Em períodos do combate, ajusta tipo e subtipo de acionamento
   if( gameFlow?.period instanceof m.CombatPeriod ) [ this.commitment.type, this.commitment.subtype ] = [ 'dedicated', 'partial' ];
 
   // Superconstrutor
@@ -68,7 +68,7 @@ defineProperties: {
       // Alterna uso do alvo
       target.isInUse ? target.disuse() : target.use();
 
-      // Comete ação
+      // Aciona ação
       return this.commit();
     }
 
@@ -141,13 +141,13 @@ defineProperties: {
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = 'free';
   }
 
   // Controla disponibilidade de ação para a carta alvo
   ActionHandle.controlAvailability = function ( eventData = {} ) {
-    // Não executa função caso esse construtor esteja no arranjo de ações cometidas da carta alvo
+    // Não executa função caso esse construtor esteja no arranjo de ações acionadas da carta alvo
     if( eventData.eventTarget.actions.singleCommitments.includes( ActionHandle ) ) return;
 
     // Identificadores

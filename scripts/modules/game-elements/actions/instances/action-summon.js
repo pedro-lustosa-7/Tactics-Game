@@ -81,7 +81,7 @@ defineProperties: {
       // Nulifica ficha da ação
       this.token = null;
 
-      // Comete ação
+      // Aciona ação
       return this.commit();
     }
 
@@ -190,16 +190,16 @@ defineProperties: {
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = 'dedicated';
 
-    /// Subtipo de cometimento
+    /// Subtipo de acionamento
     commitment.subtype = 'full';
   }
 
   // Controla disponibilidade de ação para a carta alvo
   ActionSummon.controlAvailability = function ( eventData = {} ) {
-    // Não executa função caso esse construtor esteja no arranjo de ações cometidas da carta alvo
+    // Não executa função caso esse construtor esteja no arranjo de ações acionadas da carta alvo
     if( eventData.eventTarget.actions.singleCommitments.includes( ActionSummon ) ) return;
 
     // Identificadores

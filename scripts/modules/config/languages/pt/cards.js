@@ -736,7 +736,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Oferecem ótima proteção, mas são frágeis, e tendem a quebrar ante constantes colisões.',
                 effects:
-                  `Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais cometimentos, um total de ${ damageLimit } pontos de dano.`
+                  `Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais acionamentos, um total de ${ damageLimit } pontos de dano.`
               };
             }
             case 'aspis':
@@ -1632,7 +1632,7 @@ import * as m from '../../../../modules.js';
                   'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. Recebi as chamas com hospitalidade, pois elas dissuadiram aquela corja de me atacar.',
                 effects:
                   'Não estando levitado, desabilita de alvo as ações “engajar”, "interceptar", "desengajar" e "recuar". Não estando levitados, entre alvo e outros entes físicos desabilita a ação “atacar”.\n\n' +
-                  'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem cometer essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.'
+                  'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem acionar essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.'
               }
             case 'fireball':
               return {
@@ -2121,7 +2121,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Flexibilidade Tática',
             description:
-              'Em remobilizações e por paridade, as 2 primeiras ações plenas cometidas via humanos são convertidas para livres.'
+              'Em remobilizações e por paridade, as 2 primeiras ações plenas acionadas via humanos são convertidas para livres.'
           };
         case 'raging-surge':
           return {
@@ -2187,7 +2187,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Emboscada Oportuna',
             description:
-              'Em combates, cada goblin suspenso também gera 1 jogada. Enquanto suspensos, eles podem cometer apenas a ação parcial "mobilizar", cujo efeito é como o em remobilizações, com a diferença de que seu alvo deve ser uma zona de engajamento ocupada.'
+              'Em combates, cada goblin suspenso também gera 1 jogada. Enquanto suspensos, eles podem acionar apenas a ação parcial "mobilizar", cujo efeito é como o em remobilizações, com a diferença de que seu alvo deve ser uma zona de engajamento ocupada.'
           };
         case 'slippery-retreat':
           return {
@@ -2205,7 +2205,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Prontidão Combativa',
             description:
-              'Enquanto um ogro estiver em uma zona de engajamento disputada, o cometimento de seus ataques próximos via a ação plena "atacar" é convertido para parcial.'
+              'Enquanto um ogro estiver em uma zona de engajamento disputada, o acionamento de seus ataques próximos via a ação plena "atacar" é convertido para parcial.'
           };
       }
     }

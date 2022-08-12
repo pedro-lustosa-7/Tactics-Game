@@ -77,7 +77,7 @@ defineProperties: {
     /// Indica se ente não é controlável por seu jogador
     being.isUncontrollable = false;
 
-    /// Indica prontidão de ente para cometer ações
+    /// Indica prontidão de ente para acionar ações
     being.readiness = {};
 
     /// Ativa ente
@@ -294,7 +294,7 @@ defineProperties: {
     // Atribuição de propriedades de 'actions'
     let actions = being.actions;
 
-    /// Para etapas da alocação, custo de fluxo gasto com o cometimento de ações lá
+    /// Para etapas da alocação, custo de fluxo gasto com o acionamento de ações lá
     actions.spentFlowCost = 0;
 
     // Atribuição de propriedades de 'readiness'
@@ -303,7 +303,7 @@ defineProperties: {
     /// Indica estado de prontidão do ente
     readiness.status = '';
 
-    /// Indica se ente pode ou não cometer ações
+    /// Indica se ente pode ou não acionar ações
     readiness.isReady = false;
   }
 }

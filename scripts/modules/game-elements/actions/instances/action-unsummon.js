@@ -49,20 +49,20 @@ defineProperties: {
       // Alheia acionante
       committer.unlink();
 
-      // Comete ação
+      // Aciona ação
       return this.commit();
     }
 
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = 'free';
   }
 
   // Controla disponibilidade de ação para a carta alvo
   ActionUnsummon.controlAvailability = function ( eventData = {} ) {
-    // Não executa função caso esse construtor esteja no arranjo de ações cometidas da carta alvo
+    // Não executa função caso esse construtor esteja no arranjo de ações acionadas da carta alvo
     if( eventData.eventTarget.actions.singleCommitments.includes( ActionUnsummon ) ) return;
 
     // Identificadores

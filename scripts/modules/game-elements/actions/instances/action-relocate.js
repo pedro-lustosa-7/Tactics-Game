@@ -21,7 +21,7 @@ export const ActionRelocate = function ( config = {} ) {
 
   // Configurações pré-superconstrutor
 
-  /// Em períodos do combate, ajusta subtipo de cometimento para parcial
+  /// Em períodos do combate, ajusta subtipo de acionamento para parcial
   if( gameFlow?.period instanceof m.CombatPeriod ) this.commitment.subtype = 'partial'
 
   /// Em etapas da mobilização, ajusta tipo de iteratividade para singular
@@ -73,7 +73,7 @@ defineProperties: {
       // Posiciona acionante em casa alvo
       committer.activate( target.name );
 
-      // Comete ação
+      // Aciona ação
       return this.commit();
     }
 
@@ -122,7 +122,7 @@ defineProperties: {
         // Posiciona alvo em casa original do acionante
         target.activate( committerSlot.name );
 
-        // Comete ação de alvo
+        // Aciona ação de alvo
         target.actions.find( action => action instanceof ActionRelocate ).commit();
 
         // Ajusta alvo para que seja a casa original da carta alvo
@@ -136,16 +136,16 @@ defineProperties: {
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = 'dedicated';
 
-    /// Subtipo de cometimento
+    /// Subtipo de acionamento
     commitment.subtype = 'full';
   }
 
   // Controla disponibilidade de ação para a carta alvo
   ActionRelocate.controlAvailability = function ( eventData = {} ) {
-    // Não executa função caso esse construtor esteja no arranjo de ações cometidas da carta alvo
+    // Não executa função caso esse construtor esteja no arranjo de ações acionadas da carta alvo
     if( eventData.eventTarget.actions.singleCommitments.includes( ActionRelocate ) ) return;
 
     // Identificadores

@@ -26,7 +26,7 @@ export const GameAction = function ( config = {} ) {
   /// Acionante
   this.committer = config.committer ?? this.committer;
 
-  /// Grau de cometimento
+  /// Grau de acionamento
   commitment.degree = ( function () {
     switch( commitment.subtype ) {
       case 'full':
@@ -69,7 +69,7 @@ defineProperties: {
     /// Execução atual da ação
     action.currentExecution = null;
 
-    /// Cometimento
+    /// Acionamento
     action.commitment = {};
 
     /// Iteratividade
@@ -81,7 +81,7 @@ defineProperties: {
     /// Identifica nome da superação
     action.superActionName = '';
 
-    /// Comete ação
+    /// Aciona ação
     action.commit = function () {
       // Identificadores
       var gameMatch = m.GameMatch.current;
@@ -97,7 +97,7 @@ defineProperties: {
         // Caso ação ainda exista no arranjo de ações do acionante, remove-a de lá
         if( actionIndex != -1 ) this.committer.actions.splice( actionIndex, 1 );
 
-        // Inclui construtor da ação no arranjo de ações singulares cometidas de seu acionante
+        // Inclui construtor da ação no arranjo de ações singulares acionadas de seu acionante
         this.committer.actions.singleCommitments.push( this.constructor );
       }
 
@@ -162,13 +162,13 @@ defineProperties: {
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = '';
 
-    /// Subtipo de cometimento
+    /// Subtipo de acionamento
     commitment.subtype = '';
 
-    /// Grau de cometimento
+    /// Grau de acionamento
     commitment.degree = 0;
   }
 

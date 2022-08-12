@@ -61,7 +61,7 @@ defineProperties: {
       // Redispõe cartas em seus ambientes
       for( let method of [ 'clear', 'arrange' ] ) m.GameMatch.current.decks[ method ]( [ this.committer.deck.owner.parity ] );
 
-      // Comete ação
+      // Aciona ação
       return this.commit();
     }
 
@@ -141,10 +141,10 @@ defineProperties: {
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = 'dedicated';
 
-    /// Subtipo de cometimento
+    /// Subtipo de acionamento
     commitment.subtype = 'full';
   }
 

@@ -115,7 +115,7 @@ defineProperties: {
       // Ativa magia, caso ela ainda não o tenha sido
       if( target.activity != 'active' ) target.activate( committer );
 
-      // Comete ação
+      // Aciona ação
       this.commit();
 
       // Zera custo de fluxo da ação
@@ -308,10 +308,10 @@ defineProperties: {
     // Atribuição de propriedades de 'commitment'
     let commitment = action.commitment;
 
-    /// Tipo de cometimento
+    /// Tipo de acionamento
     commitment.type = 'dedicated';
 
-    /// Subtipo de cometimento
+    /// Subtipo de acionamento
     commitment.subtype = 'full';
   }
 

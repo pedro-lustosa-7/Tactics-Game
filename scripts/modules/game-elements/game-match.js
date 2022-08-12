@@ -92,7 +92,7 @@ export const GameMatch = function ( config = {} ) {
   for( let flowEvent of [ 'setupTurn', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.adjustPlayerMoveNames, { context: this.flow } );
 
-  /// Limpeza do registro de ações singulares cometidas
+  /// Limpeza do registro de ações singulares acionadas
   for( let flowEvent of [ 'step', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.clearSingleCommitments, { context: this.flow } );
 
@@ -775,7 +775,7 @@ defineProperties: {
       }
     }
 
-    /// Limpa registro de ações singulares cometidas
+    /// Limpa registro de ações singulares acionadas
     flow.clearSingleCommitments = function ( eventData = {} ) {
       // Apenas executa função ao fim do estágio alvo
       if( eventData.method != 'end' ) return false;
@@ -879,7 +879,7 @@ defineProperties: {
                 being => !being.actions.some( action => action.commitment.subtype == 'full' )
               );
 
-          // Não abre jogadas da etapa da mobilização caso a grade do campo do controlador esteja completamente ocupada ou ele não possa cometer ações plenas
+          // Não abre jogadas da etapa da mobilização caso a grade do campo do controlador esteja completamente ocupada ou ele não possa acionar ações plenas
           if( isWithFullFieldGrid || isWithoutFullCommitters ) return false;
 
           // Encerra operação
@@ -896,7 +896,7 @@ defineProperties: {
                   [ 'suspended', 'active' ].includes( card.activity ) && !card.isInUse && card.content.typeset.duration == 'persistent'
                 );
 
-          // Não abre jogadas da etapa da alocação caso não seja possível ao controlador cometer nem ação 'equipar' nem ação 'canalizar'
+          // Não abre jogadas da etapa da alocação caso não seja possível ao controlador acionar nem a ação 'equipar', nem a ação 'canalizar'
           if( !isEquipDoable && !isChannelDoable ) return false;
 
           // Encerra operação
