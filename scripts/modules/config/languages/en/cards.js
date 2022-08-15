@@ -1699,7 +1699,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Esta magia não surte efeito enquanto a vontade de alvo for maior que a de dono.\n\n' +
                   'Durante o uso desta magia, toda nova ação dedicada de alvo apenas é iniciada 2 segmentos após ser declarada.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
+                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               }
             case 'liveliness':
               return {
@@ -1709,7 +1709,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve ter o máximo de marcadores de alentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de desalentado; do contrário, ganha 1 marcador de alentado.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
+                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               }
             case 'bravery':
               return {
@@ -1719,7 +1719,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve ter o máximo de marcadores de encorajado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo ganha 1 marcador de encorajado.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
+                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               }
             case 'awe':
               return {
@@ -1749,7 +1749,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve ter o máximo de marcadores de desalentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de alentado; do contrário, ganha 1 marcador de desalentado.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
+                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               }
             case 'rage':
               return {
@@ -1759,7 +1759,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo não deve ter o máximo de marcadores de enfurecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo ganha 1 marcador de enfurecido.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação livre, com alcance G1.'
+                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               }
             case 'fear':
               return {
