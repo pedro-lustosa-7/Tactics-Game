@@ -91,21 +91,14 @@ defineProperties: {
             channelerMana = committer.content.stats.combativeness.channeling.mana,
             adjustedMana = {
               min: target.applyPolarityBurden( manaCost.min, committer ), max: target.applyPolarityBurden( manaCost.max, committer )
-            },
-            modalText = 'Atribui o mana para a canalização da magia';
-
-        // Caso ônus de polaridade seja aplicável, acrescenta ao texto da modal de atribuição do mana observação sobre ele
-        if( manaCost.max != adjustedMana.max ) modalText += ', desconsiderando o ônus de polaridade';
-
-        // Ajuste final do texto da modal de atribuição do mana
-        modalText += '.';
+            };
 
         // Atribui custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
         [ adjustedMana.max, channelerMana.current[ magicPath ] ].includes( adjustedMana.min ) ?
           channelerMana.assigned = manaCost.min :
           yield new m.PromptModal( {
             name: 'mana-cost-modal',
-            text: modalText,
+            text: m.languages.notices.getModalText( 'assign-mana-cost', { polarityBurden: manaCost.max != adjustedMana.max } ),
             inputConfig: configManaCostModal.bind( this ),
             action: assignMana.bind( this ),
             isToRemoveAfterAction: true
@@ -174,8 +167,11 @@ defineProperties: {
         // Configura propriedades do campo de inserção
 
         /// Texto de aviso
-        targetInput.placeholder = magicDuration == 'persistent' ?
-          `Apenas múltiplos de ${ manaCost.toPersist }, até ${ adjustedMaxMana }` : `Apenas dígitos, entre ${ manaCost.toChannel.min } e ${ adjustedMaxMana }`;
+        targetInput.placeholder = m.languages.notices.getModalText( 'assign-mana-cost-placeholder', {
+          isPersistent: magicDuration == 'persistent',
+          minMana: magicDuration == 'persistent' ? manaCost.toPersist : manaCost.toChannel.min,
+          maxMana: adjustedMaxMana
+        } );
 
         /// Quantidade máxima de caracteres
         targetInput.maxLength = 2;

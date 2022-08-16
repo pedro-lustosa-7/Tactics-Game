@@ -127,7 +127,7 @@ defineProperties: {
 
       // Inseri modal de seleção do equipamento para a ação
       return new m.SelectModal( {
-        text: 'Seleciona o equipamento embutido alvo.',
+        text: m.languages.notices.getModalText( 'select-embedded-equipment' ),
         inputsArray: validEquipments.map( function ( equipment ) {
           return {
             text: equipment.content.designation.title,

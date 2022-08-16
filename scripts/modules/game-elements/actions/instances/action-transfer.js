@@ -167,10 +167,12 @@ defineProperties: {
 
       // Inseri modal de seleção do vinculante para o equipamento alvo
       return new m.SelectModal( {
-        text: 'Seleciona o vinculante para o equipamento alvo.',
+        text: m.languages.notices.getModalText( 'select-equipment-attacher' ),
         inputsArray: validAttachers.map( function ( attacher ) {
           return {
-            text: `${attacher.content.designation.title} (${attacher.isEmbedded ? 'Embutido' : 'Em ' + attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 )})`,
+            text: attacher.content.designation.title + ' (' + ( attacher.isEmbedded ?
+              m.languages.snippets.embedded : m.languages.snippets.getSomethingIn( attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 ) )
+            ) + ')',
             action: function () {
               // Tenta vincular equipamento ao vinculante escolhido, e, caso isso não tenha sido possível, emite som de ação negada
               if( !action.target.activate( attacher ) ) return m.assets.audios.soundEffects[ 'click-deny' ].play();

@@ -116,7 +116,7 @@ defineProperties: {
           action: () => m.GameUser.current.decks.length < 16 ?
             m.GameScreen.change( new m.DeckBuildingScreen() ) :
             new m.AlertModal( {
-              text: `Alcançaste o limite de baralhos montados. Para montares um novo, antes deves remover um antigo, através da tela de visualização de baralhos.`
+              text: m.languages.notices.getModalText( 'deck-set-limit-reached' )
             } ).insert()
         },
         // Voltar

@@ -65,7 +65,10 @@ import * as m from '../../../../modules.js';
     snippets.getResistanceType = ( resistanceType ) => `Resistência contra ${ m.languages.keywords.getDamage( resistanceType ) }`;
 
     // Algo de
-    snippets.getSomethingFrom = ( thing, source ) => `${ thing } de ${ source }`;
+    snippets.getSomethingFrom = ( source, thing = '' ) => thing ? `${ thing } de ${ source }` : `De ${ source }`;
+
+    // Algo em
+    snippets.getSomethingIn = ( location, thing = '' ) => thing ? `${ thing } em ${ location }` : `Em ${ location }`;
 
     // Ordem
     snippets.order = 'Ordem';
@@ -81,6 +84,9 @@ import * as m from '../../../../modules.js';
 
     // Fonte
     snippets.source = 'Fonte';
+
+    // Embutido
+    snippets.embedded = 'Embutido';
 
     // Dinâmico
     snippets.dynamic = 'Dinâmico';

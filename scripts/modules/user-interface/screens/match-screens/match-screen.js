@@ -50,7 +50,7 @@ defineProperties: {
 
       // Retorna modal confirmando sobre saída da partida
       return new m.ConfirmationModal( {
-        text: `Realmente desejas abandonar a partida atual?`,
+        text: m.languages.notices.getModalText( 'exit-match-screen' ),
         acceptAction: () => m.GameScreen.change( new m.OpeningScreen() )
       } ).insert();
     }

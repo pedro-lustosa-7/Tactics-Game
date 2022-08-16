@@ -622,7 +622,7 @@ defineProperties: {
                   var weightScore = m.Equipment.getWeightScore( current );
 
                   // Retorna pontuação de peso do equipamento
-                  return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( weightScore, current.content.designation.title ) + '\n' : '';
+                  return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( current.content.designation.title, weightScore ) + '\n' : '';
                 }, '' ).trimEnd()
             }
           } )
@@ -2094,7 +2094,7 @@ defineProperties: {
 
               // Monta texto inicial para valor alvo
               accumulator +=
-                `\n${ m.languages.snippets.getSomethingFrom( current.value[ name ], current.source?.content.designation.title ?? m.languages.snippets.base ) }`;
+                `\n${ m.languages.snippets.getSomethingFrom( current.source?.content.designation.title ?? m.languages.snippets.base, current.value[ name ] ) }`;
 
               // Caso fonte da resistência seja um traje, inclui valor de sua cobertura
               if( current.source instanceof m.Garment )
@@ -2398,7 +2398,7 @@ defineProperties: {
             var weightScore = m.Equipment.getWeightScore( current );
 
             // Retorna pontuação de peso do equipamento
-            return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( weightScore, current.content.designation.title ) + '\n' : '';
+            return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( current.content.designation.title, weightScore ) + '\n' : '';
           }, '' );
 
           // Atualiza cor do texto

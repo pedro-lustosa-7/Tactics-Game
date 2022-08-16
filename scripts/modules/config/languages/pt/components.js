@@ -72,18 +72,23 @@ import * as m from '../../../../modules.js';
       };
     }
 
-    // Para a tabela de baralhos montados
-    components.builtDecksTable = function () {
+    // Para a tela de visualização de baralhos
+    components.deckViewingScreen = function () {
       return {
-        caption: 'Tabela de Baralhos Montados',
-        name: 'Nome',
-        created: 'Data de Criação',
-        modified: 'Data de Modificação',
-        matches: 'Partidas',
-        wins: 'Vitórias',
-        draws: 'Empates',
-        losses: 'Derrotas',
-        disconnects: 'Desconexões'
+        deckTable: {
+          caption: 'Tabela de Baralhos Montados',
+          name: 'Nome',
+          created: 'Data de Criação',
+          modified: 'Data de Modificação',
+          matches: 'Partidas',
+          wins: 'Vitórias',
+          draws: 'Empates',
+          losses: 'Derrotas',
+          disconnects: 'Desconexões'
+        },
+        moveUpArrow: 'Subir fileira.',
+        moveDownArrow: 'Descer fileira.',
+        backArrow: 'Voltar à tela de abertura.'
       };
     }
 

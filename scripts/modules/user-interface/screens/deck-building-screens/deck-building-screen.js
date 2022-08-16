@@ -321,7 +321,7 @@ defineProperties: {
       // Se ainda não feito, caso conjunto de baralhos ainda possa receber cartas retorna uma modal de confirmação da operação de salvar
       if( !gameModal && decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) )
         return new m.ConfirmationModal( {
-          text: buildConfirmationText(),
+          text: m.languages.notices.getModalText( 'confirm-deck-set-saving', { decksSet: decksSet, isNewDeck: !deckBuildingScreen.isToEdit } ),
           acceptAction: decks.saveDecksSet.bind( decks )
         } ).insert();
 
@@ -338,7 +338,7 @@ defineProperties: {
       if( !gameModal )
         return new m.PromptModal( {
           name: 'decks-name-modal',
-          text: `Define o nome deste ${ this.main.sideDeck?.cards.length ? 'conjunto de baralhos' : 'baralho' }.`,
+          text: m.languages.notices.getModalText( 'name-deck-set', { isDeckSet: this.main.sideDeck?.cards.length } ),
           inputConfig: configDecksNameInput.bind( decks ),
           action: setDecksName.bind( decks )
         } ).insert();
@@ -372,39 +372,11 @@ defineProperties: {
 
       // Emite aviso informando que conjunto de baralhos foi salvo
       return new m.AlertModal( {
-        text: deckBuildingScreen.isToEdit ?
-          `${ this.main.sideDeck?.cards.length ? 'Conjunto de baralhos' : 'Baralho' } editado.` :
-          `${ this.main.sideDeck?.cards.length ? 'Conjunto de baralhos' : 'Baralho' } salvo. Doravante podes o encontrar na tela de definição de partidas e na tela de visualização de baralhos.`,
+        text: m.languages.notices.getModalText( 'deck-set-saved', { isDeckSet: this.main.sideDeck?.cards.length, isNewDeck: !deckBuildingScreen.isToEdit } ),
         action: () => m.GameScreen.change( new m.OpeningScreen() )
       } ).insert();
 
       // Funções
-
-      /// Monta texto de confirmação da operação de salvar
-      function buildConfirmationText() {
-        // Identificadores
-        var confirmationText = 'Ainda tens ';
-
-        // Itera por conjunto de baralhos
-        for( let deck of decksSet ) {
-          // Identificadores
-          let [ cardsAmount, coinsAmount ] = [ deck.constructor.maxCards - deck.cards.length, deck.coins.max - deck.coins.spent ];
-
-          // Filtra baralhos que não atendem aos critérios de confirmação
-          if( deck.cards.length >= deck.constructor.maxCards || coinsAmount < 50 ) continue;
-
-          // Ajusta texto de confirmação
-          confirmationText +=
-            `${ coinsAmount } moedas para gastar com ${ ( cardsAmount == 1 ? '' : 'até ' ) + cardsAmount + ( cardsAmount == 1 ? ' carta' : ' cartas' ) } no ` +
-            `${ m.languages.keywords.getDeck( deck.type ).toLowerCase() } e `;
-        }
-
-        // Ajusta final do texto de confirmação
-        confirmationText = confirmationText.replace( / e $/, `. Realmente desejas concluir a ${ deckBuildingScreen.isToEdit ? 'edição' : 'montagem' }?` );
-
-        // Retorna texto de confirmação
-        return confirmationText;
-      }
 
       /// Configura campo de inserção do nome dos baralhos
       function configDecksNameInput( targetModal, targetInput ) {
@@ -424,7 +396,7 @@ defineProperties: {
         htmlInput.value = this.main.displayName;
 
         /// Texto de aviso
-        targetInput.placeholder = 'Apenas dígitos e letras latinas';
+        targetInput.placeholder = m.languages.notices.getModalText( 'name-deck-set-placeholder' );
 
         /// Quantidade máxima de caracteres
         targetInput.maxLength = 30;

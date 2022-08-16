@@ -43,44 +43,44 @@ defineProperties: {
     /// Tabela de baralhos
     deckViewingScreen.decksTable = ( function () {
       // Carrega dados de localização da tabela de baralhos
-      var decksTableTexts = m.languages.components.builtDecksTable();
+      var deckTableTexts = m.languages.components.deckViewingScreen().deckTable;
 
       // Retorna tabela de baralhos
       return new m.GameTable( {
         name: 'decks',
-        captionText: decksTableTexts.caption,
+        captionText: deckTableTexts.caption,
         dataFeed: m.GameUser.current.decks,
         columns: {
           deckName: {
-            displayName: decksTableTexts.name,
+            displayName: deckTableTexts.name,
             content: ( deck ) => deck.displayName
           },
           created: {
-            displayName: decksTableTexts.created,
+            displayName: deckTableTexts.created,
             content: ( deck ) => new Date( deck.createdDate ).toLocaleString()
           },
           modified: {
-            displayName: decksTableTexts.modified,
+            displayName: deckTableTexts.modified,
             content: ( deck ) => new Date( deck.modifiedDate ).toLocaleString()
           },
           matches: {
-            displayName: decksTableTexts.matches,
+            displayName: deckTableTexts.matches,
             content: ( deck ) => deck.matches.total > 9999 ? '> 9999' : deck.matches.total.toString()
           },
           wins: {
-            displayName: decksTableTexts.wins,
+            displayName: deckTableTexts.wins,
             content: ( deck ) => deck.matches.wins > 9999 ? '> 9999' : deck.matches.wins.toString()
           },
           draws: {
-            displayName: decksTableTexts.draws,
+            displayName: deckTableTexts.draws,
             content: ( deck ) => deck.matches.draws > 9999 ? '> 9999' : deck.matches.draws.toString()
           },
           losses: {
-            displayName: decksTableTexts.losses,
+            displayName: deckTableTexts.losses,
             content: ( deck ) => deck.matches.losses > 9999 ? '> 9999' : deck.matches.losses.toString()
           },
           unfinished: {
-            displayName: decksTableTexts.disconnects,
+            displayName: deckTableTexts.disconnects,
             content: ( deck ) => deck.matches.unfinished > 9999 ? '> 9999' : deck.matches.unfinished.toString()
           }
         },
@@ -288,16 +288,16 @@ defineProperties: {
     // Atribuição de propriedades de 'utils.orderContainer'
     let orderContainer = utils.orderContainer;
 
-    /// Seta de decremento da ordem
-    orderContainer.decrementArrow = orderContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) );
+    /// Seta de subida de posição
+    orderContainer.moveUpArrow = orderContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) );
 
-    /// Seta de incremento da ordem
-    orderContainer.incrementArrow = orderContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) );
+    /// Seta de descida de posição
+    orderContainer.moveDownArrow = orderContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.arrow ] ) );
 
     /// Renderiza contedor
     orderContainer.draw = function () {
       // Identificadores
-      var { decrementArrow, incrementArrow } = this,
+      var { moveUpArrow, moveDownArrow } = this,
           [ paddingX, paddingY, arrowsMargin ] = [ 12, 8, 12 ];
 
       // Limpeza da renderização atual
@@ -316,11 +316,11 @@ defineProperties: {
 
       // Posicionamento das setas
 
-      /// De decremento
-      decrementArrow.position.set( this.width - decrementArrow.width - paddingX * .5, this.y + decrementArrow.height * .5 + paddingY * .5 );
+      /// De subida
+      moveUpArrow.position.set( this.width - moveUpArrow.width - paddingX * .5, this.y + moveUpArrow.height * .5 + paddingY * .5 );
 
-      /// De Incremento
-      incrementArrow.position.set( decrementArrow.x, decrementArrow.y + incrementArrow.height + arrowsMargin );
+      /// De descida
+      moveDownArrow.position.set( moveUpArrow.x, moveUpArrow.y + moveDownArrow.height + arrowsMargin );
     }
   }
 }
@@ -392,22 +392,23 @@ Object.defineProperties( DeckViewingScreen, {
       configUtils: {
         // Identificadores
         let { backContainer, orderContainer } = utils,
-            [ backArrow, decrementArrow, incrementArrow ] = [ backContainer.backArrow, orderContainer.decrementArrow, orderContainer.incrementArrow ],
+            [ backArrow, moveUpArrow, moveDownArrow ] = [ backContainer.backArrow, orderContainer.moveUpArrow, orderContainer.moveDownArrow ],
+            deckViewingScreenTexts = m.languages.components.deckViewingScreen(),
             marginX = 16;
 
         // Definição dos textos suspensos
 
         /// Seta de voltar
-        backArrow.hoverText = 'Voltar à tela de abertura.';
+        backArrow.hoverText = deckViewingScreenTexts.backArrow;
 
-        /// Seta de decremento
-        decrementArrow.hoverText = 'Subir fileira.';
+        /// Seta de subida
+        moveUpArrow.hoverText = deckViewingScreenTexts.moveUpArrow;
 
-        /// Seta de incremento
-        incrementArrow.hoverText = 'Descer fileira.';
+        /// Seta de descida
+        moveDownArrow.hoverText = deckViewingScreenTexts.moveDownArrow;
 
         // Configurações das setas
-        for( let arrow of [ backArrow, decrementArrow, incrementArrow ] ) {
+        for( let arrow of [ backArrow, moveUpArrow, moveDownArrow ] ) {
           // Tamanho
           arrow.scale.set( .35 );
 
@@ -419,15 +420,15 @@ Object.defineProperties( DeckViewingScreen, {
         }
 
         // Ajuste da âncora das setas de ordem
-        for( let arrow of [ decrementArrow, incrementArrow ] ) arrow.anchor.set( .5 );
+        for( let arrow of [ moveUpArrow, moveDownArrow ] ) arrow.anchor.set( .5 );
 
         // Rotação das setas
 
-        /// De decremento
-        decrementArrow.angle = 90;
+        /// De subida
+        moveUpArrow.angle = 90;
 
-        /// De incremento
-        incrementArrow.angle = 270;
+        /// De descida
+        moveDownArrow.angle = 270;
 
         // Renderização dos contedores das setas
         for( let container of [ backContainer, orderContainer ] ) container.draw();
@@ -453,25 +454,25 @@ Object.defineProperties( DeckViewingScreen, {
         //// Retorno à tela de abertura
         backArrow.addListener( 'click', this.exit );
 
-        /// Da seta de decremento
+        /// Da seta de descida
 
         //// Emissão do som de clique, em função da existência de uma fileira selecionada
-        decrementArrow.addListener(
+        moveUpArrow.addListener(
           'click', () => m.assets.audios.soundEffects[ decksTable.sections.body.selectedRow ? 'click-next' : 'click-deny' ].play()
         );
 
-        //// Decrementa ordem da fileira
-        decrementArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( -1 ) );
+        //// Desce posição da fileira
+        moveUpArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( -1 ) );
 
-        /// Da seta de incremento
+        /// Da seta de subida
 
         //// Emissão do som de clique, em função da existência de uma fileira selecionada
-        incrementArrow.addListener(
+        moveDownArrow.addListener(
           'click', () => m.assets.audios.soundEffects[ decksTable.sections.body.selectedRow ? 'click-previous' : 'click-deny' ].play()
         );
 
-        //// Incrementa ordem da fileira
-        incrementArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( 1 ) );
+        //// Sobe posição da fileira
+        moveDownArrow.addListener( 'click', () => decksTable.sections.body.changeRowOrder( 1 ) );
       }
 
       // Eventos
@@ -598,7 +599,7 @@ Object.defineProperties( DeckViewingScreen, {
 
       /// Inserção da modal de confirmação sobre operação de remoção do baralho
       removeButton.addListener( 'click', () => new m.ConfirmationModal( {
-        text: `Realmente desejas remover de teus baralhos montados esse baralho?`,
+        text: m.languages.notices.getModalText( 'confirm-deck-set-removal' ),
         acceptAction: () => targetTableBody.removeRowDeck(),
         isToRemoveAfterAction: true
       } ).insert() );
@@ -671,7 +672,7 @@ Object.defineProperties( DeckViewingScreen, {
         case 'Delete':
           // Remove baralho de fileira selecionada
           return new m.ConfirmationModal( {
-            text: `Realmente desejas remover de teus baralhos montados esse baralho?`,
+            text: m.languages.notices.getModalText( 'confirm-deck-set-removal' ),
             acceptAction: () => tableBody.removeRowDeck(),
             isToRemoveAfterAction: true
           } ).insert();

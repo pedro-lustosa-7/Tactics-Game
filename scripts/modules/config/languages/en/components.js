@@ -70,18 +70,23 @@ import * as m from '../../../../modules.js';
       };
     }
 
-    // Para a tabela de baralhos montados
-    components.builtDecksTable = function () {
+    // Para a tela de visualização de baralhos
+    components.deckViewingScreen = function () {
       return {
-        caption: 'Built Decks Table',
-        name: 'Name',
-        created: 'Created Date',
-        modified: 'Modified Date',
-        matches: 'Matches',
-        wins: 'Wins',
-        draws: 'Draws',
-        losses: 'Losses',
-        disconnects: 'Disconnects'
+        deckTable: {
+          caption: 'Table of Built Decks',
+          name: 'Name',
+          created: 'Created Date',
+          modified: 'Modified Date',
+          matches: 'Matches',
+          wins: 'Wins',
+          draws: 'Draws',
+          losses: 'Losses',
+          disconnects: 'Disconnects'
+        },
+        moveUpArrow: 'Move up row.',
+        moveDownArrow: 'Move down row.',
+        backArrow: 'Go back to opening screen.'
       };
     }
 
@@ -112,7 +117,7 @@ import * as m from '../../../../modules.js';
         attachmentText += attachment.content.designation.title;
 
         // Inclui adendo sobre origem de alvo
-        attachmentText += attachment.isEmbedded ? ` (Embedded` : ` (At ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`;
+        attachmentText += attachment.isEmbedded ? ` (Embedded` : ` (In ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`;
 
         // Inclui vinculados de alvo, se existentes
         if( subAttachments.length ) {
@@ -123,7 +128,7 @@ import * as m from '../../../../modules.js';
           attachmentText += subAttachments.map( subAttachment =>
             ( subAttachment.isEmbedded ? 'embedded ' : '' ) +
             subAttachment.content.designation.title.toLowerCase() +
-            ( subAttachment.isEmbedded ? '' : ` at ${ subAttachment.slot.name.slice( subAttachment.slot.name.indexOf( '-' ) + 1 ) }` )
+            ( subAttachment.isEmbedded ? '' : ` in ${ subAttachment.slot.name.slice( subAttachment.slot.name.indexOf( '-' ) + 1 ) }` )
           ).join( ', ' );
         }
 
@@ -144,7 +149,7 @@ import * as m from '../../../../modules.js';
 
         // Texto suspenso para seção de ambientes
         frameData.environment = sourceCard.summoner ?
-          `Summoned by ${ sourceCard.summoner.content.designation.title } at ${ sourceCard.summoner.slot.name }` +
+          `Summoned by ${ sourceCard.summoner.content.designation.title } in ${ sourceCard.summoner.slot.name }` +
           ( sourceCard.isOwned ? ' (Belonging)' : '' ) : '';
 
         // Encerra execução da função caso ente não seja um humanoide
@@ -178,9 +183,9 @@ import * as m from '../../../../modules.js';
         // Texto suspenso para seção de alvo
         frameData.target =
           !sourceCard.isToAttach ? 'Unattachable' : !sourceAttacher ? 'Attachable' : sourceAttacher == sourceOwner ?
-            `Owned by ${ sourceOwner.content.designation.title } at ${ sourceOwner.slot.name }` : (
-              `Owned by ${ sourceOwner.content.designation.title } at ${ sourceOwner.slot.name }\n` +
-              `Attached to ${ sourceAttacher.content.designation.title } at ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
+            `Owned by ${ sourceOwner.content.designation.title } in ${ sourceOwner.slot.name }` : (
+              `Owned by ${ sourceOwner.content.designation.title } in ${ sourceOwner.slot.name }\n` +
+              `Attached to ${ sourceAttacher.content.designation.title } in ${ sourceAttacher.slot?.name ?? sourceOwner.slot.name }`
             );
       }
 
@@ -191,9 +196,9 @@ import * as m from '../../../../modules.js';
 
         // Texto suspenso para seção de alvo
         frameData.target = (
-          ( sourceOwner ? `Owned by ${ sourceOwner.content.designation.title } at ${ sourceOwner.slot.name }` : '' ) +
+          ( sourceOwner ? `Owned by ${ sourceOwner.content.designation.title } in ${ sourceOwner.slot.name }` : '' ) +
           ( sourceAttacher ?
-              `\nAttached to ${ sourceAttacher.content.designation.title } at ${ sourceAttacher.slot?.name ?? sourceAttacher.summoner.slot.name }` :
+              `\nAttached to ${ sourceAttacher.content.designation.title } in ${ sourceAttacher.slot?.name ?? sourceAttacher.summoner.slot.name }` :
               sourceCard.isToAttach ? '\nAttachable' : '\nUnattachable'
           )
         ).trimStart();
