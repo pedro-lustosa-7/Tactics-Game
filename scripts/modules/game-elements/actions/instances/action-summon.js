@@ -96,27 +96,27 @@ defineProperties: {
       if( token instanceof m.Golem ) {
         // Validação do componente
         if( target instanceof m.CardSlot )
-          return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
+          return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
 
         // Validação do jogador
         if( committerOwner != ( target.deck?.owner ?? target.summoner?.deck.owner ) )
-          return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
 
         // Validação da raça
         if( !( target instanceof m.Humanoid ) )
-          return m.noticeBar.show( 'O alvo deve ser um humanoide.', 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-humanoid' ), 'red', 'lowered' );
 
         // Validação da atividade
         if( target.activity != 'active' )
-          return m.noticeBar.show( 'O alvo deve estar ativo.', 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-active' ), 'red', 'lowered' );
 
         // Validação da localização
         if( !this.committer.slot.environment.grids[ committerOwner.parity ].cards.includes( target ) )
-          return m.noticeBar.show( 'O alvo deve estar em tua grade do campo.', 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-in-player-grid' ), 'red', 'lowered' );
 
         // Validação da distinção de alvo
         if( this.committer == target )
-          return m.noticeBar.show( 'O alvo não deve ser o acionante.', 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-committer' ), 'red', 'lowered' );
 
         // Reajusta alvo para a sua casa
         target = target.slot;
@@ -125,11 +125,11 @@ defineProperties: {
       else {
         // Validação do componente
         if( target instanceof m.Card || target.card instanceof m.Card )
-          return m.noticeBar.show( 'O alvo deve ser uma casa do campo desocupada.', 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-unoccupied-card-slot' ), 'red', 'lowered' );
 
         // Validação do jogador
         if( committerOwner != target.owner )
-          return m.noticeBar.show( 'O alvo deve ser uma casa de tua grade.', 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card-slot' ), 'red', 'lowered' );
       }
 
       // Prossegue com execução da ação

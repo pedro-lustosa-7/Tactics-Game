@@ -944,7 +944,7 @@ defineProperties: {
       // Não avança o fluxo caso exista 1 ou mais jogadas obrigatórias para o controlador atual
       if( requiredMove )
         return m.noticeBar.show(
-          requiredMove.requiredMessage || 'Tens 1 ou mais jogadas obrigatórias para concluir.',
+          requiredMove.requiredMessage || m.languages.notices.getNoticeBarText( 'finish-required-move' ),
           'red', 'lowered'
         );
 
@@ -969,7 +969,7 @@ defineProperties: {
         m.assets.audios.soundEffects[ 'click-next' ].play();
 
         // Notifica usuário que fluxo foi liberado
-        m.noticeBar.show( 'Fluxo liberado.', 'green', 'lowered', 'fast' );
+        m.noticeBar.show( m.languages.notices.getNoticeBarText( 'flow-released' ), 'green', 'lowered', 'fast' );
       }
       // Para caso fluxo não tenha sido liberado
       else {
@@ -977,7 +977,7 @@ defineProperties: {
         m.assets.audios.soundEffects[ 'click-deny' ].play();
 
         // Caso uma mensagem ainda não tenha sido enviada ao usuário sobre impedimento do avanço do fluxo, lança mensagem genérica
-        if( flowResult === false ) m.noticeBar.show( 'O fluxo não pôde ser liberado.', 'red', 'lowered' );
+        if( flowResult === false ) m.noticeBar.show( m.languages.notices.getNoticeBarText( 'flow-release-failure' ), 'red', 'lowered' );
       }
     }
 

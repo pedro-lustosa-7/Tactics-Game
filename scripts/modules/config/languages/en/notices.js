@@ -93,4 +93,170 @@ import * as m from '../../../../modules.js';
         return m.languages.defaultFallback;
     }
   }
+
+  // Para textos na barra de notificações
+  notices.getNoticeBarText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'failed-request':
+        return 'Please, check your Internet connection or try again later.';
+      case 'finish-required-move':
+        return 'You have 1 or more required moves to finish.';
+      case 'must-deploy-commander':
+        return 'You must deploy your commander.';
+      case 'flow-released':
+        return 'Flow released.';
+      case 'flow-release-failure':
+        return 'The flow could not be released.';
+      case 'target-must-be-player-component':
+        return 'The target must be a component from you.';
+      case 'target-must-be-unoccupied-card-slot':
+        return 'The target must be an unoccupied card slot.';
+      case 'target-must-be-player-card-slot':
+        return 'The target must be a card slot from your grid.';
+      case 'target-must-be-card':
+        return 'The target must be a card.';
+      case 'target-must-be-player-card':
+        return 'The target must be a card from you.';
+      case 'target-must-be-suspended':
+        return 'The target must be suspended.';
+      case 'no-valid-attachers':
+        return 'There are no valid attachers for the target equipment.';
+      case 'target-must-be-equipment':
+        return 'The target must be an equipment.';
+      case 'target-must-be-external-equipment':
+        return 'The target must be an external equipment.';
+      case 'target-must-be-magic':
+        return 'The target must be a magic.';
+      case 'target-must-be-magic-suspended-or-active':
+        return 'The target must be suspended, or be a magic from the committer.';
+      case 'target-must-be-in-disuse':
+        return 'The target must not be in use.';
+      case 'target-must-be-in-channeler-paths':
+        return 'The target must be from a path in which the committer has at least 1 level.';
+      case 'allocation-step-magic-targets':
+        return 'The target must be a persistent magic, or must target magics.';
+      case 'target-mana-cost-must-be-paid': {
+        // Identificadores
+        let noticeText = 'The committer must have enough mana to pay at least the target\'s minimum cost';
+
+        // Adiciona adendo sobre ônus de polaridade, se aplicável
+        if( config.polarityBurden ) noticeText += ', including the polarity burden';
+
+        // Ajusta final do texto
+        noticeText += '.';
+
+        // Retorna texto
+        return noticeText;
+      };
+      case 'allocation-step-invalid-flow-cost':
+        return 'The magic flow cost added to the cost already spent in this step by the committer must not exceed 5.';
+      case 'combat-period-invalid-flow-cost':
+        return 'The action flow cost must be less than the remaining segments of this period.';
+      case 'magic-invalid-target-type':
+        return `This magic can only target ${ config.targetType }.`;
+      case 'target-must-be-equipment-or-committer':
+        return 'The target must be an equipment or the committer.';
+      case 'target-must-be-active':
+        return 'The target must be active.';
+      case 'target-usage-must-be-dynamic':
+        return 'The target usage must be dynamic.';
+      case 'target-must-be-owned-by-committer':
+        return 'The target must be owned by the committer.';
+      case 'target-attacher-must-be-in-use':
+        return 'The target\'s attacher must be in use.';
+      case 'no-valid-embedded-equipment':
+        return 'The committer has no valid embedded equipments.';
+      case 'target-must-not-be-committer':
+        return 'The target must not be the committer.';
+      case 'card-target-must-be-active':
+        return 'If a card, the target must be active.';
+      case 'target-in-player-grid':
+        return 'The target must be in your field grid.';
+      case 'target-able-to-commit-relocate':
+        return 'If a card, the target must be able to commit "relocate".';
+      case 'target-able-to-do-distinct-move':
+        return 'If a card, the target must be able to develop a move distinct from the committer\'s move.';
+      case 'target-must-be-humanoid':
+        return 'The target must be a humanoid.';
+      case 'target-must-be-from-side-deck':
+        return 'The target must be a card from your side deck.';
+      case 'target-must-not-be-commander':
+        return 'The target must not be a commander.';
+      case 'swap-over-max-coins': {
+        // Identificadores
+        let { invalidDeckTypes } = config,
+            noticeText = 'This swap is above the coin limit ';
+
+        // Ajusta texto de validação
+        for( let deckType of invalidDeckTypes ) noticeText += `of the ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } and `;
+
+        // Remove conjunção final
+        noticeText = noticeText.replace( / and $/, '.' );
+
+        // Retorna texto
+        return noticeText;
+      };
+      case 'swap-invalid-command':
+        return 'This swap would invalidate the main deck command.';
+      case 'swap-invalid':
+        return 'This swap would invalidate the deck set.';
+      case 'equipment-invalid-target-type':
+        return `This equipment can only target ${ config.targetType }.`;
+      case 'attacher-invalid-attack':
+        return `The attacher must have the attack "${ config.attack }".`;
+      case 'shoot-invalid-damage':
+        return 'The attacher\'s attack "shoot" must have pierce main damage.';
+      case 'attacher-must-have-slash-or-pierce-damage':
+        return 'The attacher must have at least one attack with slash or pierce damage.';
+      case 'magic-wrong-voth-polarity-owner':
+        return `The owner must have ${ config.polarity } polarity in Voth.`;
+      case 'flow-must-be-redeployment':
+        return 'The flow must be in the redeployment period.';
+      case 'voth-greater-min-level-summoner':
+        return `The summoner's Voth level must be [equal to/greater than] ${ config.level }.`;
+      case 'magic-wrong-voth-polarity-summoner':
+        return `The summoner must have ${ config.polarity } polarity in Voth.`;
+      case 'demons-above-summoner-max-amount':
+        return 'The summoner must not exceed the limit of their currently active demons.';
+      case 'angels-above-summoner-max-amount':
+        return 'The summoner must not exceed the limit of their currently active angels.';
+      case 'salamanders-above-summoner-max-amount':
+        return 'The summoner must not exceed the limit of their currently active salamanders.';
+      case 'must-be-powthe-owner':
+        return 'The owner must have at least 1 level in Powth.';
+      case 'must-be-powthe-summoner':
+        return 'The summoner must have at least 1 level in Powth.';
+      case 'equipment-already-attached':
+        return 'The equipment must not be already attached to the attacher.';
+      case 'equipment-size-must-match':
+        return 'The equipment must have the same size as the attacher\'s size, or not have a size.';
+      case 'equipment-over-weight-count':
+        return 'The equipment weight score must not do the attacher\'s weight count be over 5.';
+      case 'equipment-over-max-attachments':
+        return 'The attacher has already reached their attachment limit for the equipage of the equipment.';
+      case 'garment-weight-must-be-distinct':
+        return 'The garment must have a distinct weight from the one already attached to the attacher.';
+      case 'deck-building-no-card-to-filter':
+        return 'There are no cards covered by the target filter that are usable with the chosen commander.';
+      case 'deck-building-no-active-deck':
+        return 'Change the component visible in the deck frame to that of the deck you want to add this card to.';
+      case 'deck-building-over-max-cards':
+        return 'The target deck has already reached its maximum card amount.';
+      case 'deck-building-over-max-coins':
+        return 'The price of this card is above the amount of coins still available for use in the target deck.';
+      case 'deck-building-over-availability':
+        return 'This card has already reached its availability limit.';
+      case 'deck-building-command-invalid':
+        return 'The main deck command already reached the maximum amount of cards akin to this one.';
+      case 'deck-building-no-commander-removal':
+        return 'To remove the commander, you must restart the deck building, by clicking on the "Back" button.';
+      case 'deck-editing-no-commander-removal':
+        return 'You cannot remove the commander of a deck being edited.';
+      case 'deck-viewing-no-selected-row':
+        return 'There is no row selected for this operation.';
+      default:
+        return m.languages.defaultFallback;
+    }
+  }
 } )();

@@ -206,23 +206,23 @@ defineProperties: {
 
         // Notifica usuário sobre necessidade de definir o baralho ativo
         if( !validation )
-          m.noticeBar.show( 'Muda o componente visível na moldura de baralhos para o do baralho em que desejas adicionar essa carta.', 'red' );
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-no-active-deck' ), 'red' );
 
         // Notifica usuário sobre quantidade máxima de cartas alcançada
         else if( validation.maxDeckCards === false )
-          m.noticeBar.show( 'O baralho alvo já alcançou a quantidade máxima de cartas.', 'red' );
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-max-cards' ), 'red' );
 
         // Notifica usuário sobre quantidade insuficiente de moedas
         else if( validation.maxCoinsSpent === false )
-          m.noticeBar.show( 'O preço dessa carta está acima da quantidade de moedas ainda disponível para uso no baralho alvo.', 'red' );
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-max-coins' ), 'red' );
 
         // Notifica usuário sobre quantidade máxima de cartas iguais alcançada
         else if( validation.maxSameCards === false )
-          m.noticeBar.show( 'Essa carta já atingiu seu limite de disponibilidade.', 'red' );
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-availability' ), 'red' );
 
         // Notifica usuário sobre quantidade máxima de cartas comandadas alcançada
         else if( validation.maxCommandCards === false )
-          m.noticeBar.show( 'O comando do baralho principal já alcançou a quantidade máxima de cartas afins a essa.', 'red' );
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-command-invalid' ), 'red' );
 
         // Encerra função
         return false;
@@ -258,9 +258,9 @@ defineProperties: {
       // Para caso carta alvo seja a de comandante
       if( targetCard.content.stats.command ) {
         // Define mensagem sobre ação negada
-        let denyMessage = deckBuildingScreen.isToEdit ?
-          'Não podes remover o comandante de um baralho em edição.' :
-          'Para removeres o comandante, deves reiniciar a montagem do baralho, clicando no botão "Voltar".';
+        let denyMessage = m.languages.notices.getNoticeBarText(
+          deckBuildingScreen.isToEdit ? 'deck-editing-no-commander-removal' : 'deck-building-no-commander-removal'
+        );
 
         // Emite som de ação negada
         m.assets.audios.soundEffects[ 'click-deny' ].play();
@@ -556,7 +556,7 @@ defineProperties: {
       if( !targetFilter.isBlocked || targetFilter.targetCards.length ) return false;
 
       // Notificação para usuário
-      m.noticeBar.show( 'Não há cartas abarcadas pelo filtro alvo que sejam usáveis com o comandante escolhido.', 'red' );
+      m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-no-card-to-filter' ), 'red' );
     }
 
     // Atribuição de propriedades de 'cardFilters.bars'

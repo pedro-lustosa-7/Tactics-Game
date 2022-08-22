@@ -209,7 +209,7 @@ defineProperties: {
       // Para caso não haja uma fileira alvo
       if( !targetRow ) {
         // Notifica sobre necessidade de escolher uma fileira
-        m.noticeBar.show( 'Não há uma fileira selecionada para sofrer essa operação.', 'red' );
+        m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-viewing-no-selected-row' ), 'red' );
 
         // Encerra função
         return false;

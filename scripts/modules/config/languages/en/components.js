@@ -86,7 +86,7 @@ import * as m from '../../../../modules.js';
         },
         moveUpArrow: 'Move up row.',
         moveDownArrow: 'Move down row.',
-        backArrow: 'Go back to opening screen.'
+        backArrow: 'Go back to the opening screen.'
       };
     }
 

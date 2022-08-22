@@ -58,7 +58,7 @@ defineProperties: {
       // Identificadores
       var [ parities, gameFlow ] = [ this.children, m.GameMatch.current.flow ],
           isRequired = this.parent instanceof m.DeploymentStep && this.counter == 1,
-          requiredMessage = isRequired ? 'Deves mobilizar teu comandante.' : '';
+          requiredMessage = isRequired ? m.languages.notices.getNoticeBarText( 'must-deploy-commander' ) : '';
 
       // Geração e captura das jogadas
       for( let parity of parities ) {

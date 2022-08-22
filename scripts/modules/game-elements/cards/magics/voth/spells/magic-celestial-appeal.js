@@ -84,7 +84,9 @@ defineProperties: {
 
       // Validação da polaridade
       if( owner.content.stats.combativeness.channeling.paths[ magic.content.typeset.path ].polarity != 'positive' )
-        return m.noticeBar.show( 'Dono deve ter polaridade positiva em Voth.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText(
+          'magic-wrong-voth-polarity-owner', { polarity: m.languages.keywords.getPolarity( 'positive', { feminine: true } ).toLowerCase() }
+        ), 'red', 'lowered' );
 
       // Indica que dono é válido
       return true;
@@ -106,19 +108,21 @@ defineProperties: {
 
       // Invalida convocante caso não se esteja no período da remobilização
       if( m.GameMatch.current?.flow.period?.name != 'redeployment-period' )
-        return m.noticeBar.show( 'O fluxo deve estar no período da remobilização.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'flow-must-be-redeployment' ), 'red', 'lowered' );
 
       // Invalida convocante caso tenha um nível em Voth menor que 3
       if( summonerPaths.voth.skill < 3 )
-        return m.noticeBar.show( 'O nível em Voth de convocante deve ser [igual a/maior que] 3.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'voth-greater-min-level-summoner', { level: 3 } ), 'red', 'lowered' );
 
       // Invalida convocante caso não tenha polaridade positiva em Voth
       if( summonerPaths.voth.polarity != 'positive' )
-        return m.noticeBar.show( 'Convocante deve ter polaridade positiva em Voth.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText(
+          'magic-wrong-voth-polarity-summoner', { polarity: m.languages.keywords.getPolarity( 'positive', { feminine: true } ).toLowerCase() }
+        ), 'red', 'lowered' );
 
       // Invalida convocante caso já tenha 1 anjo ativo
       if( summoner.summons.angel?.length )
-        return m.noticeBar.show( 'Convocante não deve exceder o limite de seus anjos atualmente ativos.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'angels-above-summoner-max-amount' ), 'red', 'lowered' );
 
       // Indica que convocante é válido
       return true;

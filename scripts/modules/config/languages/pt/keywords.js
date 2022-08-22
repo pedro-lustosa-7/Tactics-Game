@@ -594,15 +594,15 @@ import * as m from '../../../../modules.js';
     }
 
     // Para polaridades
-    keywords.getPolarity = function ( string ) {
+    keywords.getPolarity = function ( string, config = {} ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'positive':
-          return 'Positivo';
+          return config.feminine ? 'Positiva' : 'Positivo';
         case 'apolar':
           return 'Apolar';
         case 'negative':
-          return 'Negativo';
+          return config.feminine ? 'Negativa' : 'Negativo';
         default:
           return m.languages.defaultFallback;
       }

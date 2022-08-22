@@ -73,19 +73,19 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( 'O alvo deve ser uma carta.', 'red', 'lowered' );
+        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( 'O alvo deve ser uma carta tua.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
 
       // Validação do baralho
       if( committerDeck.sideDeck != targetDeck )
-        return m.noticeBar.show( 'O alvo deve ser uma carta de teu baralho coadjuvante.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-from-side-deck' ), 'red', 'lowered' );
 
       // Validação de comandante
       if( target.content.stats?.command )
-        return m.noticeBar.show( 'O alvo não deve ser um comandante.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-commander' ), 'red', 'lowered' );
 
       // Alheia acionante
       this.committer.unlink();
@@ -100,26 +100,10 @@ defineProperties: {
         this.committer.inactivate( 'suspended' );
 
         // Para caso preço de um baralho esteja inválido
-        if( validation.maxCoinsSpent === false ) {
-          // Identificadores
-          let noticeText = 'Essa troca está acima do limite de moedas ',
-              invalidKeys = Object.keys( invalidData.maxCoinsSpent );
-
-          // Itera por entradas inválidas
-          for( let key of invalidKeys ) {
-            // Identificadores
-            let deckType = key;
-
-            // Ajusta texto de validação
-            noticeText += `do ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
-          }
-
-          // Remove conjunção final
-          noticeText = noticeText.replace( / e $/, '.' );
-
-          // Notifica usuário sobre invalidação do preço, quando aplicável
-          return m.noticeBar.show( noticeText, 'red', 'lowered' );
-        }
+        if( validation.maxCoinsSpent === false )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText(
+            'swap-over-max-coins', { invalidDeckTypes: Object.keys( invalidData.maxCoinsSpent ) }
+          ), 'red', 'lowered' );
 
         // Itera por validações de comando
         for( let validationType of [ 'minCommandCards', 'maxCommandCards' ] ) {
@@ -127,11 +111,11 @@ defineProperties: {
           if( validation[ validationType ] !== false ) continue;
 
           // Notifica usuário sobre invalidação do comando, quando aplicável
-          return m.noticeBar.show( 'Essa troca tornaria o comando do baralho principal inválido.', 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'swap-invalid-command' ), 'red', 'lowered' );
         }
 
         // Notificação de invalidação genérica, quando aplicável
-        return m.noticeBar.show( 'Essa troca tornaria o conjunto de baralhos inválido.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'swap-invalid' ), 'red', 'lowered' );
       }
 
       // Prossegue com execução da ação

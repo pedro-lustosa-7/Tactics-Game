@@ -12,10 +12,8 @@ import * as m from '../../../../modules.js';
   notices.getModalText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
-      // Modal para notificação de alcance do limite de conjuntos de baralhos montados
       case 'deck-set-limit-reached':
         return 'Alcançaste o limite de baralhos montados. Para montares um novo, antes deves remover um antigo, através da tela de visualização de baralhos.';
-      // Modal para atribuir custo de mana de canalizações
       case 'assign-mana-cost': {
         // Identificadores
         let modalText = 'Atribui o mana para a canalização da magia';
@@ -29,20 +27,15 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return modalText;
       };
-      // Texto do campo de inserção da modal para atribuir custo de mana de canalizações
       case 'assign-mana-cost-placeholder':
         return config.isPersistent ?
           `Apenas múltiplos de ${ config.minMana }, até ${ config.maxMana }` : `Apenas dígitos, entre ${ config.minMana } e ${ config.maxMana }`;
-      // Modal para seleção de um equipamento embutido
       case 'select-embedded-equipment':
         return 'Seleciona o equipamento embutido alvo.';
-      // Modal para seleção do vinculante de um equipamento
       case 'select-equipment-attacher':
         return 'Seleciona o vinculante para o equipamento alvo.';
-      // Modal para confirmação de saída da tela de partidas
       case 'exit-match-screen':
         return 'Realmente desejas abandonar a partida atual?';
-      // Modal para confirmação do [salvamento/edição] de um conjunto de baralhos
       case 'confirm-deck-set-saving': {
         // Identificadores
         let { decksSet, isNewDeck } = config,
@@ -68,13 +61,10 @@ import * as m from '../../../../modules.js';
         // Retorna texto de confirmação
         return confirmationText;
       };
-      // Modal para nomeação de um conjunto de baralhos
       case 'name-deck-set':
         return `Define o nome deste ${ config.isDeckSet ? 'conjunto de baralhos' : 'baralho' }.`;
-      // Texto do campo de inserção da modal para nomeação de um conjunto de baralhos
       case 'name-deck-set-placeholder':
         return `Apenas letras latinas e dígitos`;
-      // Modal notificando [salvamento/edição] de um conjunto de baralhos
       case 'deck-set-saved': {
         // Identificadores
         let modalText = config.isDeckSet ? 'Conjunto de baralhos ' : 'Baralho ';
@@ -86,9 +76,174 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return modalText;
       };
-      // Modal para confirmação de remoção de um conjunto de baralhos
       case 'confirm-deck-set-removal':
         return 'Realmente desejas remover de teus baralhos montados esse baralho?';
+      default:
+        return m.languages.defaultFallback;
+    }
+  }
+
+  // Para textos na barra de notificações
+  notices.getNoticeBarText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'failed-request':
+        return 'Por favor, verifique sua conexão com a Internet ou tente novamente mais tarde.';
+      case 'finish-required-move':
+        return 'Tens 1 ou mais jogadas obrigatórias para concluir.';
+      case 'must-deploy-commander':
+        return 'Deves mobilizar teu comandante.';
+      case 'flow-released':
+        return 'Fluxo liberado.';
+      case 'flow-release-failure':
+        return 'O fluxo não pôde ser liberado.';
+      case 'target-must-be-player-component':
+        return 'O alvo deve ser um componente teu.';
+      case 'target-must-be-unoccupied-card-slot':
+        return 'O alvo deve ser uma casa desocupada.';
+      case 'target-must-be-player-card-slot':
+        return 'O alvo deve ser uma casa de tua grade.';
+      case 'target-must-be-card':
+        return 'O alvo deve ser uma carta.';
+      case 'target-must-be-player-card':
+        return 'O alvo deve ser uma carta tua.';
+      case 'target-must-be-suspended':
+        return 'O alvo deve estar suspenso.';
+      case 'no-valid-attachers':
+        return 'Não há vinculantes válidos para o equipamento alvo.';
+      case 'target-must-be-equipment':
+        return 'O alvo deve ser um equipamento.';
+      case 'target-must-be-external-equipment':
+        return 'O alvo deve ser um equipamento externo.';
+      case 'target-must-be-magic':
+        return 'O alvo deve ser uma magia.';
+      case 'target-must-be-magic-suspended-or-active':
+        return 'O alvo deve estar suspenso, ou deve ser uma magia do acionante.';
+      case 'target-must-be-in-disuse':
+        return 'O alvo não deve estar em uso.';
+      case 'target-must-be-in-channeler-paths':
+        return 'O alvo deve ser de uma senda na que o acionante tenha ao menos 1 nível.';
+      case 'allocation-step-magic-targets':
+        return 'O alvo deve ser uma magia persistente, ou deve mirar magias.';
+      case 'target-mana-cost-must-be-paid': {
+        // Identificadores
+        let noticeText = 'O acionante deve ter mana suficiente para pagar ao menos o custo mínimo do alvo';
+
+        // Adiciona adendo sobre ônus de polaridade, se aplicável
+        if( config.polarityBurden ) noticeText += ', considerando o ônus de polaridade';
+
+        // Ajusta final do texto
+        noticeText += '.';
+
+        // Retorna texto
+        return noticeText;
+      };
+      case 'allocation-step-invalid-flow-cost':
+        return 'O custo de fluxo da magia somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.';
+      case 'combat-period-invalid-flow-cost':
+        return 'O custo de fluxo da ação deve ser menor que os segmentos restantes deste período.';
+      case 'magic-invalid-target-type':
+        return `Essa magia apenas pode mirar ${ config.targetType }.`;
+      case 'target-must-be-equipment-or-committer':
+        return 'O alvo deve ser um equipamento ou o acionante.';
+      case 'target-must-be-active':
+        return 'O alvo deve estar ativo.';
+      case 'target-usage-must-be-dynamic':
+        return 'O uso do alvo deve ser dinâmico.';
+      case 'target-must-be-owned-by-committer':
+        return 'O alvo deve ser um pertence do acionante.';
+      case 'target-attacher-must-be-in-use':
+        return 'O vinculante do alvo deve estar em uso.';
+      case 'no-valid-embedded-equipment':
+        return 'O acionante não tem equipamentos embutidos válidos.';
+      case 'target-must-not-be-committer':
+        return 'O alvo não deve ser o acionante.';
+      case 'card-target-must-be-active':
+        return 'Sendo uma carta, o alvo deve estar ativo.';
+      case 'target-in-player-grid':
+        return 'O alvo deve estar em tua grade do campo.';
+      case 'target-able-to-commit-relocate':
+        return 'Sendo uma carta, o alvo deve ser capaz de acionar "pocisionar".';
+      case 'target-able-to-do-distinct-move':
+        return 'Sendo uma carta, o alvo deve ser capaz de desenvolver uma jogada distinta da de acionante.';
+      case 'target-must-be-humanoid':
+        return 'O alvo deve ser um humanoide.';
+      case 'target-must-be-from-side-deck':
+        return 'O alvo deve ser uma carta de teu baralho coadjuvante.';
+      case 'target-must-not-be-commander':
+        return 'O alvo não deve ser um comandante.';
+      case 'swap-over-max-coins': {
+        // Identificadores
+        let { invalidDeckTypes } = config,
+            noticeText = 'Essa troca está acima do limite de moedas ';
+
+        // Ajusta texto de validação
+        for( let deckType of invalidDeckTypes ) noticeText += `do ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } e `;
+
+        // Remove conjunção final
+        noticeText = noticeText.replace( / e $/, '.' );
+
+        // Retorna texto
+        return noticeText;
+      };
+      case 'swap-invalid-command':
+        return 'Essa troca tornaria o comando do baralho principal inválido.';
+      case 'swap-invalid':
+        return 'Essa troca tornaria o conjunto de baralhos inválido.';
+      case 'equipment-invalid-target-type':
+        return `Esse equipamento apenas pode mirar ${ config.targetType }.`;
+      case 'attacher-invalid-attack':
+        return `Vinculante deve ter o ataque "${ config.attack }".`;
+      case 'shoot-invalid-damage':
+        return 'Ataque "disparar" de vinculante deve ter um dano principal de perfuração.';
+      case 'attacher-must-have-slash-or-pierce-damage':
+        return 'Vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.';
+      case 'magic-wrong-voth-polarity-owner':
+        return `Dono deve ter polaridade ${ config.polarity } em Voth.`;
+      case 'flow-must-be-redeployment':
+        return 'O fluxo deve estar no período da remobilização.';
+      case 'voth-greater-min-level-summoner':
+        return `O nível em Voth de convocante deve ser [igual a/maior que] ${ config.level }.`;
+      case 'magic-wrong-voth-polarity-summoner':
+        return `Convocante deve ter polaridade ${ config.polarity } em Voth.`;
+      case 'demons-above-summoner-max-amount':
+        return 'Convocante não deve exceder o limite de demônios seus atualmente ativos.';
+      case 'angels-above-summoner-max-amount':
+        return 'Convocante não deve exceder o limite de anjos seus atualmente ativos.';
+      case 'salamanders-above-summoner-max-amount':
+        return 'Convocante não deve exceder o limite de salamandras suas atualmente ativas.';
+      case 'must-be-powthe-owner':
+        return 'Dono deve ter ao menos 1 nível em Powth.';
+      case 'must-be-powthe-summoner':
+        return 'Convocante deve ter ao menos 1 nível em Powth.';
+      case 'equipment-already-attached':
+        return 'O equipamento não deve já estar vinculado ao vinculante.';
+      case 'equipment-size-must-match':
+        return 'O equipamento deve ter o mesmo tamanho do vinculante, ou não ter tamanho.';
+      case 'equipment-over-weight-count':
+        return 'A pontuação de peso do equipamento não deve fazer com que a contagem de peso do vinculante ultrapasse 5.';
+      case 'equipment-over-max-attachments':
+        return 'O vinculante já alcançou seu limite de vinculados para a equipagem do equipamento.';
+      case 'garment-weight-must-be-distinct':
+        return 'O traje deve ter um peso distinto do já vinculado ao vinculante.';
+      case 'deck-building-no-card-to-filter':
+        return 'Não há cartas abarcadas pelo filtro alvo que sejam usáveis com o comandante escolhido.';
+      case 'deck-building-no-active-deck':
+        return 'Muda o componente visível na moldura de baralhos para o do baralho em que desejas adicionar essa carta.';
+      case 'deck-building-over-max-cards':
+        return 'O baralho alvo já alcançou sua quantidade máxima de cartas.';
+      case 'deck-building-over-max-coins':
+        return 'O preço dessa carta está acima da quantidade de moedas ainda disponível para uso no baralho alvo.';
+      case 'deck-building-over-availability':
+        return 'Essa carta já atingiu seu limite de disponibilidade.';
+      case 'deck-building-command-invalid':
+        return 'O comando do baralho principal já alcançou a quantidade máxima de cartas afins a essa.';
+      case 'deck-building-no-commander-removal':
+        return 'Para removeres o comandante, deves reiniciar a montagem do baralho, clicando no botão "Voltar".';
+      case 'deck-editing-no-commander-removal':
+        return 'Não podes remover o comandante de um baralho em edição.';
+      case 'deck-viewing-no-selected-row':
+        return 'Não há uma fileira selecionada para sofrer essa operação.';
       default:
         return m.languages.defaultFallback;
     }

@@ -83,11 +83,11 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.Card || target.card instanceof m.Card )
-        return m.noticeBar.show( 'O alvo deve ser uma casa do campo desocupada.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-unoccupied-card-slot' ), 'red', 'lowered' );
 
       // Validação do jogador
       if( committerOwner != target.owner )
-        return m.noticeBar.show( 'O alvo deve ser uma casa de tua grade.', 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card-slot' ), 'red', 'lowered' );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
