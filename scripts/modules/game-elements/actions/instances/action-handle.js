@@ -58,7 +58,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       new m.RemovableBar( {
         name: this.name,
-        barText: 'Escolhe o equipamento alvo ou – para equipamentos embutidos – o acionante, com um duplo clique.',
+        barText: m.languages.notices.getMiscText( 'choose-target-equipment-or-committer' ),
         cancelAction: this.cancel.bind( this )
       } );
 

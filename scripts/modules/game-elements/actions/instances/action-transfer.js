@@ -55,7 +55,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       let equipmentBar = new m.RemovableBar( {
         name: this.name,
-        barText: 'Escolhe o equipamento alvo, com um duplo clique.',
+        barText: m.languages.notices.getMiscText( 'choose-target-equipment' ),
         cancelAction: this.cancel.bind( this )
       } );
 
@@ -68,7 +68,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de novo dono do equipamento
       let ownerBar = new m.RemovableBar( {
         name: this.name,
-        barText: 'Escolhe o novo dono do equipamento alvo, com um duplo clique.',
+        barText: m.languages.notices.getMiscText( 'choose-new-owner' ),
         cancelAction: this.cancel.bind( this )
       } );
 

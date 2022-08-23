@@ -51,7 +51,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       new m.RemovableBar( {
         name: this.name,
-        barText: 'Escolhe a carta alvo, com um duplo clique.',
+        barText: m.languages.notices.getMiscText( 'choose-target-card' ),
         cancelAction: this.cancel.bind( this )
       } );
 

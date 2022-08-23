@@ -259,4 +259,35 @@ import * as m from '../../../../modules.js';
         return m.languages.defaultFallback;
     }
   }
+
+  // Para notificações gerais
+  notices.getMiscText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'small-screen':
+        return 'This game requires a device that is at least 1280 pixels wide and 640 pixels tall.';
+      case 'no-webgl':
+        return 'This game requires a browser that supports WebGL.';
+      case 'choose-target-card':
+        return 'Choose the target card, with a double click.';
+      case 'choose-target-equipment':
+        return 'Choose the target equipment, with a double click.';
+      case 'choose-target-equipment-or-committer':
+        return 'Choose the target equipment or – for embedded equipments – the committer, with a double click.';
+      case 'choose-new-owner':
+        return 'Choose the new owner of the target equipment, with a double click.';
+      case 'choose-target-magic':
+        return 'Choose the target magic, with a double click.';
+      case 'choose-target-for-magic':
+        return 'Choose the magic target, with a double click.';
+      case 'choose-target-card-slot':
+        return 'Choose the target card slot, with a double click.';
+      case 'choose-target-card-slot-or-card':
+        return 'Choose the target card slot or card, with a double click.';
+      case 'choose-target-for-summon':
+        return 'Choose the card slot for the summoning, with a double click.';
+      case 'choose-target-for-golem':
+        return 'Choose the troop to be ended for the summoning, with a double click.';
+    }
+  }
 } )();

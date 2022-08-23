@@ -248,4 +248,35 @@ import * as m from '../../../../modules.js';
         return m.languages.defaultFallback;
     }
   }
+
+  // Para notificações gerais
+  notices.getMiscText = function ( textName, config = {} ) {
+    // Retorna texto relacionado ao nome passado
+    switch( textName ) {
+      case 'small-screen':
+        return 'Este jogo requer um dispositivo com ao menos 1280 píxeis de largura e 640 píxeis de altura disponíveis.';
+      case 'no-webgl':
+        return 'Este jogo requer um navegador que suporte WebGL.';
+      case 'choose-target-card':
+        return 'Escolhe a carta alvo, com um duplo clique.';
+      case 'choose-target-equipment':
+        return 'Escolhe o equipamento alvo, com um duplo clique.';
+      case 'choose-target-equipment-or-committer':
+        return 'Escolhe o equipamento alvo ou – para equipamentos embutidos – o acionante, com um duplo clique.';
+      case 'choose-new-owner':
+        return 'Escolhe o novo dono do equipamento alvo, com um duplo clique.';
+      case 'choose-target-magic':
+        return 'Escolhe a magia alvo, com um duplo clique.';
+      case 'choose-target-for-magic':
+        return 'Escolhe o alvo da magia, com um duplo clique.';
+      case 'choose-target-card-slot':
+        return 'Escolhe a casa alvo, com um duplo clique.';
+      case 'choose-target-card-slot-or-card':
+        return 'Escolhe a casa ou carta alvo, com um duplo clique.';
+      case 'choose-target-for-summon':
+        return 'Escolhe a casa para a convocação, com um duplo clique.';
+      case 'choose-target-for-golem':
+        return 'Escolhe a tropa a ser findada para a convocação, com um duplo clique.';
+    }
+  }
 } )();

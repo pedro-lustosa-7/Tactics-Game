@@ -50,8 +50,7 @@ defineProperties: {
     action.execute = function * () {
       // Identificadores
       var { committer, token } = this,
-          barText = token instanceof m.Golem ?
-            'Escolhe a tropa a ser findada para a convocação, com um duplo clique.' : 'Escolhe a casa para a convocação, com um duplo clique.';
+          barText = m.languages.notices.getMiscText( token instanceof m.Golem ? 'choose-target-for-golem' : 'choose-target-for-summon' );
 
       // Validação
       if( m.app.isInDevelopment ) {

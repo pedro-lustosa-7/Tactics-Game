@@ -33,13 +33,13 @@ defineProperties: {
 
     /// Verifica se tamanho de tela do dispositivo atende requisitos mínimos
     if( screen.availWidth < 1280 || screen.availHeight < 640 ) {
-      alert( 'Este jogo requer um dispositivo com ao menos 1280 píxeis de largura e 640 píxeis de altura disponíveis.' );
+      alert( m.languages.notices.getMiscText( 'small-screen' ) );
       throw new Error( 'User device does not have enough screen size.' );
     }
 
     /// Verifica se navegador suporta WebGL
     if( !PIXI.utils.isWebGLSupported() ) {
-      alert( 'Este jogo requer um navegador que suporte WebGL.' );
+      alert( m.languages.notices.getMiscText( 'no-webgl' ) );
       throw new Error( 'User-agent lacks support for WebGL.' );
     }
 

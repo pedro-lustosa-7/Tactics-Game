@@ -51,7 +51,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       let actionTargetBar = new m.RemovableBar( {
         name: this.name,
-        barText: 'Escolhe a magia alvo, com um duplo clique.',
+        barText: m.languages.notices.getMiscText( 'choose-target-magic' ),
         cancelAction: this.cancel.bind( this )
       } );
 
@@ -69,7 +69,7 @@ defineProperties: {
         // Monta barra sobre notificação de seleção do alvo da magia
         let magicTargetsBar = new m.RemovableBar( {
           name: this.name,
-          barText: 'Escolhe o alvo da magia, com um duplo clique.',
+          barText: m.languages.notices.getMiscText( 'choose-target-for-magic' ),
           cancelAction: this.cancel.bind( this )
         } );
 
