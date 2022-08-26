@@ -45,16 +45,16 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Dummy Commander',
                 epigraph:
-                  'Comandante de testes, a aparecer apenas na versão de desenvolvimento deste jogo.'
+                  'A commander for tests, visible only in the development version of this game.'
               };
             case 'gaspar':
               return {
                 title: 'Gaspar',
                 epigraph:
-                  'A serviço de uma civilização humana, Gaspar é um general de ampla experiência. ' +
-                  'Em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, ele foi escolhido para cocomandar um regimento fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
+                  'In service of a human civilization, Gaspar is a general with an extensive experience. ' +
+                  'Along with Balthasar – a champion of a dwarven clan – and Melchior – a wise elven channeler –, he was chosen to command a regiment resulting from a military alliance between an amalgamation of human, dwarven and elven nations.',
                 effects:
-                  'A inativação deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.',
+                  'The inactivation of this commander does not defeat you as long as you have at least 1 level 4 troop.',
                 creaturesConstraint:
                   'Requires ' + ( m.languages.keywords.getExperienceLevel( 4 ) + ' ' + m.languages.keywords.getRoleType( 'melee', { person: true } ) + ' ' +
                   m.languages.keywords.getRace( 'dwarf' ) + ' and ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
@@ -64,49 +64,49 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Ixohch',
                 epigraph:
-                  'Ao [dormir/meditar], Ixohch, via o que reputa como visões de Mllk – o deus local da purificação –, vê um futuro em que todos os orques, acuados pelo imperialismo de povos citadinos, uniram-se para reivindicar suas terras e vidas. ' +
-                  'Anos proferindo tais visões a sua tribo o transitaram de guerreiro a profeta.\n\n' +
-                  'Ele, então, conseguiu alistar tribos vizinhas para uma marcha às terras civilizadas, sob um exército alcunhado de A Grande Horda.',
+                  'When [asleep/meditating], Ixohch, through what he credits as visions of Mllk – the local god of renovation –, sees a future in which all orcs, cornered by the urban folk\'s imperialism, have united to claim their lands and lives. ' +
+                  'Years of professing such visions to his tribe have transitioned him from warrior to prophet.\n\n' +
+                  'He, then, managed to enlist neighboring tribes for a march to the civilized lands, under an army dubbed The Great Horde.',
                 effects:
-                  'Para cada humanoide do oponente que removeres, ganhas 1 ponto de destino: intransitivo, se esse humanoide for um orque, goblin ou ogro; transitivo, do contrário.\n\n' +
-                  'Paradas de combate ofensivas tuas têm um modificador de ataque estático igual à diferença entre os pontos de destino atuais teus e do oponente.',
+                  'For each opponent\'s humanoid you remove, you gain 1 fate point: intransitive, if that humanoid is an orc, goblin or ogre; transitive, otherwise.\n\n' +
+                  'Your offensive combat breaks have a static attack modifier equal to the difference between your and the opponent\'s current fate points.',
                 creaturesConstraint:
-                  'No ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' creatures aside from ' +
+                  'No ' + m.languages.keywords.getExperienceLevel( 4 ).toLowerCase() + ' creatures other than ' +
                   m.languages.keywords.getRace( 'orc', { plural: true } ).toLowerCase() + '.'
               };
             case 'nathera':
               return {
                 title: 'Nathera',
                 epigraph:
-                  'Ainda que tão vasta quanto grandes civilizações, na floresta onde vive Nathera, tudo a conhece. ' +
-                  'Sem assentamento – mas sempre acaudatada por animais e seguidores –, ela transita pelas comunidades élficas de lá há mais tempo do que qualquer outro se lembra, curando feridas e enfermidades, e apregoando sobre o pertencimento de todos nessa floresta a uma única comunidade, que deve lutar para a preservar do expansionismo de povos desmatadores.',
+                  'Despite being vast as a great civilization, in the forest where Nathera lives, everything knows her. ' +
+                  'Without a fixed settlement – but always in company of animals and followers –, she roams the elven communities there for longer than anyone can remember, with her youth magically preserved. Wherever she goes, she cures diseases, and proclaims that everyone in the forest belongs to a single community, which must fight against its deforestation by expansionist peoples.',
                 effects:
-                  'Tão logo um ente do oponente ocupe uma zona de engajamento desocupada, este comandante convoca 1 urso para lá.\n\n' +
-                  'Tão logo o oponente afaste uma tropa tua, este comandante convoca 1 enxame para uma zona de engajamento a tua escolha.\n\n' +
-                  'Em pré-combates, este comandante convoca 1 lobo por – e para cada – zona de engajamento disputada ou controlada por ti.'
+                  'As soon as an opponent\'s being occupies an unoccupied engagement zone, this commander summons 1 bear to there.\n\n' +
+                  'As soon as the opponent withdraws a troop from you, this commander summons 1 swarm to a chosen engagement zone.\n\n' +
+                  'In pre-combats, this commander summons 1 wolf to each engagement zone contested or controlled by you.',
               };
             case 'the-magnate':
               return {
                 title: 'The Magnate',
                 epigraph:
-                  'O ditado é que o Magnata foi um dos primeiros a impulsionar relações comerciais entre a superfície e o subterrâneo, e disso fez sua fortuna. ' +
-                  'Poucos conhecem seu nome, mas ainda menos conhecem outro referido como magnata.\n\n' +
-                  'Afamado como o anão mais rico que já existiu, o Magnata financia guerras por capricho, e pode contratar levas de mercenários ao estalar dos dedos.',
+                  'The saying is that the Magnate was one of the first to boost trade relations between the surface and the underground, and from that he made his fortune. ' +
+                  'Few know his name, but even fewer know another referred to as a magnate.\n\n' +
+                  'Renowned as the richest dwarf who ever lived, the Magnate funds wars on a whim, and can hire waves of mercenaries in the blink of an eye.',
                 effects:
-                  'Não podes usar um baralho coadjuvante.\n\n' +
-                  'Ao início de arranjos: este comandante é colocado em tua reserva, irreversivelmente alheado; defines, então, um ente teu como o novo comandante de teu baralho na rodada atual.'
+                  'You cannot have a side deck.\n\n' +
+                  'At the beginning of arrangements: this commander is placed in your reserve, irreversibly unlinked; you then define one of your beings as the new commander of your main deck for the current round.'
               };
             case 'dofro':
               return {
                 title: 'Dofro',
                 epigraph:
-                  'Originalmente um pastor, Dofro foi impelido às armas por um canalizador que, passando-se por um viajante, raptara-o ao visitar sua vila. ' +
-                  'Segundo ele, os anais cósmicos predestinam Dofro a destruir uma relíquia que obterá via um combate, ou, do contrário, uma força maligna a usará para conquistar o mundo.\n\n' +
-                  'Desde então, Dofro conseguiu recrutar alguns combatentes para sua causa, e, alerta, treina para o dia do encontro com a relíquia.',
+                  'Originally a shepherd, Dofro was driven to arms by a channeler who, posing as a traveler, had kidnapped him while visiting his town. ' +
+                  'According to the channeler, the cosmic annals predestinate Dofro to destroy a relic that he will obtain through combat, or else an evil force will use it to conquer the world.\n\n' +
+                  'Since then, Dofro managed to recruit some combatants for his cause, and, alert, trains for the day of the encounter with the relic.',
                 effects:
-                  'Ao fim de arranjos, deves trocar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de preço igual ou menor que o da relíquia. ' +
-                  'Se o tamanho da relíquia trocada não for igual ao de nenhum ente de seu novo baralho, ele muda para o de seu comandante.\n\n' +
-                  'Em batalhas, derrotas o oponente caso a relíquia trocada não esteja ativa.',
+                  'At the end of arrangements, you must swap your relic for a card from the opponent\'s main deck: other than [their commander/a relic]; whose price is not greater than the relic\'s price. ' +
+                  'If no being from the relic\'s new deck has a size equal to it, the relic changes its size to that of its new commander.\n\n' +
+                  'In battles, you defeat the opponent if the swapped relic is not active.',
                 creaturesConstraint:
                   'No ' + ( m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' ' +
                   m.languages.keywords.getRace( 'halfing', { plural: true } ) + '; requires ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
@@ -116,35 +116,35 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Finnael',
                 epigraph:
-                  'Finnael integra uma próspera civilização, cujos assentamentos ponteiam uma cordilheira com diversas jazidas de minerais preciosos. ' +
-                  'Lá, anões e gnomos convivem de modo igualitário e simbiótico, em que os primeiros se encarregam de ofícios que demandam rigor, e os últimos, dos que demandam inventividade.\n\n' +
-                  'No comando de um batalhão fronteiriço, cabe a Finnael repelir invasores que cobiçam as riquezas de assentamentos próximos.',
+                  'Finnael lives in a thriving civilization, whose settlements dot a mountain range with several deposits of precious minerals. ' +
+                  'There, dwarves and gnomes coexist in an egalitarian and symbiotic way, in which the former are in charge of activities that demand rigor, and the latter, of those that demand inventiveness.\n\n' +
+                  'In command of a frontier battalion, Finnael is responsible for repelling invaders who covet the riches of nearby settlements.',
                 effects:
-                  'Em batalhas, és derrotado caso estejas sem [anões/gnomos] ativos.'
+                  'In battles, you are defeated if you have no [dwarves/gnomes] active.'
               };
             case 'wimis':
               return {
                 title: 'Wimis',
                 epigraph:
-                  'Criado na malta de um déspota implacável, lá Wimis sempre simulou subserviência para ser poupado de torturas e execuções. ' +
-                  'Desejando, porém, uma posição de poder, ele pactuou com um demônio, que, então, prometeu-lhe o comando de um povo mais submisso caso ele, quando oportuno, exterminasse sua malta.\n\n' +
-                  'Feito isso, Wimis foi levado até uma tribo orque escravista, cujo espírito guia predissera a chegada de um venerável bruxo goblin.',
+                  'Raised in the pack of a ruthless despot, there Wimis feigned complete subservience to avoid torture and execution. ' +
+                  'However, seeking a position of power, he made a pact with a demon, who then promised him the command of a more submissive people if he, when opportune, exterminated his pack.\n\n' +
+                  'With that done, Wimis was guided to a slaver orcish tribe, whose spirit guide had foretold the arrival of a venerable goblin warlock.',
                 effects:
-                  'Humanoides de nível 1 teus a serem afastados pelo oponente são, ao invés disso, suspensos, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.',
+                  'Your level 1 humanoids to be withdrawn by the opponent are instead suspended, along with their belongings and restoring their stats to the base value.',
                 creaturesConstraint:
                   'No ' + ( m.languages.keywords.getExperienceLevel( 1 ) + ' ' + m.languages.keywords.getRace( 'orc', { plural: true } ) +
-                  '; no ' + m.languages.keywords.getExperienceLevel( 3 ) + ' creatures aside from ' +
+                  '; no ' + m.languages.keywords.getExperienceLevel( 3 ) + ' creatures other than ' +
                   m.languages.keywords.getRace( 'orc', { plural: true } ) ).toLowerCase() + '.'
               };
             case 'gamomba':
               return {
                 title: 'Gamomba',
                 epigraph:
-                  'Marginalizada por desejar se tornar uma guerreira a despeito de seu sexo, ainda jovem Gamomba abandonou sua aldeia ogra em busca de maior acolhimento.\n\n' +
-                  'Seus deambulos acabaram quando encontrou moradia em uma vila halfing já habituada a abrigar goblines desertores de maltas próximas. Com o tempo, Gamomba se tornou a principal protetora e matriarca da vila, sendo lá alcunhada de Grande Mãe.',
+                  'Marginalized for wanting to become a warrior despite her sex, at a young age Gamomba left her ogre village in search of greater acceptance.\n\n' +
+                  'Her wanderings ended when she found a home in a halfing village already used to sheltering goblin deserters from nearby packs. Over time, Gamomba became the main protector and matriarch of the village, and was there nicknamed Great Mother.',
                 effects:
-                  'O efeito de "Prontidão Combativa" é aplicado a este comandante em qualquer zona de engajamento com ao menos 1 outra tropa tua.\n\n' +
-                  'Enquanto este comandante ocupar casas com: halfings teus, atos contra ele para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "engajar" se torna livre, e também pode mirar qualquer zona de engajamento ocupada.'
+                  'The effect "Fighting Readiness" is applied to this commander in any engagement zone with any other troop from you.\n\n' +
+                  'As long as this commander occupies card slots with: halfings from you, acts against her for which you can spend fate points use them automatically and for free; goblins from you, her action "engage" has no flow cost, and can target any occupied engagement zone.'
               };
           }
         } )() );

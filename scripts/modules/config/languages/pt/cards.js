@@ -45,14 +45,14 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Comandante de Testes',
                 epigraph:
-                  'Comandante de testes, a aparecer apenas na versão de desenvolvimento deste jogo.'
+                  'Comandante de testes, visível apenas na versão de desenvolvimento deste jogo.'
               };
             case 'gaspar':
               return {
                 title: 'Gaspar',
                 epigraph:
                   'A serviço de uma civilização humana, Gaspar é um general de ampla experiência. ' +
-                  'Em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, ele foi escolhido para cocomandar um regimento fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
+                  'Em conjunto com Baltazar – um campeão de um clã anão – e Mélquier – um sábio canalizador elfo –, ele foi escolhido para comandar um regimento fruto de uma aliança militar entre um amalgamado de nações humanas, anãs e élficas.',
                 effects:
                   'A inativação deste comandante não te derrota enquanto tiveres ao menos 1 tropa de nível 4.',
                 creaturesConstraint:
@@ -64,8 +64,8 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Ixohch',
                 epigraph:
-                  'Ao [dormir/meditar], Ixohch, via o que reputa como visões de Mllk – o deus local da purificação –, vê um futuro em que todos os orques, acuados pelo imperialismo de povos citadinos, uniram-se para reivindicar suas terras e vidas. ' +
-                  'Anos proferindo tais visões a sua tribo o transitaram de guerreiro a profeta.\n\n' +
+                  'Ao [dormir/meditar], Ixohch, através do que reputa ser visões de Mllk – o deus local da renovação –, vê um futuro em que todos os orques, acuados pelo imperialismo de povos citadinos, uniram-se para reivindicar suas terras e vidas. ' +
+                  'Anos professando tais visões a sua tribo o transitaram de guerreiro a profeta.\n\n' +
                   'Ele, então, conseguiu alistar tribos vizinhas para uma marcha às terras civilizadas, sob um exército alcunhado de A Grande Horda.',
                 effects:
                   'Para cada humanoide do oponente que removeres, ganhas 1 ponto de destino: intransitivo, se esse humanoide for um orque, goblin ou ogro; transitivo, do contrário.\n\n' +
@@ -78,12 +78,12 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Nathera',
                 epigraph:
-                  'Ainda que tão vasta quanto grandes civilizações, na floresta onde vive Nathera, tudo a conhece. ' +
-                  'Sem assentamento – mas sempre acaudatada por animais e seguidores –, ela transita pelas comunidades élficas de lá há mais tempo do que qualquer outro se lembra, curando feridas e enfermidades, e apregoando sobre o pertencimento de todos nessa floresta a uma única comunidade, que deve lutar para a preservar do expansionismo de povos desmatadores.',
+                  'Ainda que vasta como uma grande civilização, na floresta onde vive Nathera, tudo a conhece. ' +
+                  'Sem assentamento fixo – mas sempre acaudatada por animais e seguidores –, ela transita pelas comunidades élficas de lá há mais tempo do que qualquer um se lembra, com sua juventude magicamente conservada. Por onde passa ela cura enfermidades, e apregoa sobre o pertencimento de todos na floresta a uma única comunidade, que deve lutar contra seu desmatamento por povos expansionistas.',
                 effects:
-                  'Tão logo um ente do oponente ocupe uma zona de engajamento desocupada, este comandante convoca 1 urso para lá.\n\n' +
-                  'Tão logo o oponente afaste uma tropa tua, este comandante convoca 1 enxame para uma zona de engajamento a tua escolha.\n\n' +
-                  'Em pré-combates, este comandante convoca 1 lobo por – e para cada – zona de engajamento disputada ou controlada por ti.'
+                  'Tão logo um ente do oponente ocupe uma zona de engajamento desocupada, esta comandante convoca 1 urso para lá.\n\n' +
+                  'Tão logo o oponente afaste uma tropa tua, esta comandante convoca 1 enxame para uma zona de engajamento a tua escolha.\n\n' +
+                  'Em pré-combates, esta comandante convoca 1 lobo para cada zona de engajamento disputada ou controlada por ti.'
               };
             case 'the-magnate':
               return {
@@ -93,15 +93,15 @@ import * as m from '../../../../modules.js';
                   'Poucos conhecem seu nome, mas ainda menos conhecem outro referido como magnata.\n\n' +
                   'Afamado como o anão mais rico que já existiu, o Magnata financia guerras por capricho, e pode contratar levas de mercenários ao estalar dos dedos.',
                 effects:
-                  'Não podes usar um baralho coadjuvante.\n\n' +
-                  'Ao início de arranjos: este comandante é colocado em tua reserva, irreversivelmente alheado; defines, então, um ente teu como o novo comandante de teu baralho na rodada atual.'
+                  'Não podes ter um baralho coadjuvante.\n\n' +
+                  'Ao início de arranjos: este comandante é colocado em tua reserva, irreversivelmente alheado; defines, então, um ente teu como o novo comandante de teu baralho principal na rodada atual.'
               };
             case 'dofro':
               return {
                 title: 'Dofro',
                 epigraph:
-                  'Originalmente um pastor, Dofro foi impelido às armas por um canalizador que, passando-se por um viajante, raptara-o ao visitar sua vila. ' +
-                  'Segundo ele, os anais cósmicos predestinam Dofro a destruir uma relíquia que obterá via um combate, ou, do contrário, uma força maligna a usará para conquistar o mundo.\n\n' +
+                  'Originalmente um pastor, Dofro foi impelido às armas por um canalizador que, passando-se por viajante, raptara-o ao visitar sua vila. ' +
+                  'Segundo o canalizador, os anais cósmicos predestinam Dofro a destruir uma relíquia que obterá via um combate, ou, do contrário, uma força maligna a usará para conquistar o mundo.\n\n' +
                   'Desde então, Dofro conseguiu recrutar alguns combatentes para sua causa, e, alerta, treina para o dia do encontro com a relíquia.',
                 effects:
                   'Ao fim de arranjos, deves trocar tua relíquia com uma carta do baralho principal do oponente: que não [seu comandante/uma relíquia]; de preço igual ou menor que o da relíquia. ' +
@@ -126,9 +126,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Wimis',
                 epigraph:
-                  'Criado na malta de um déspota implacável, lá Wimis sempre simulou subserviência para ser poupado de torturas e execuções. ' +
+                  'Criado na malta de um déspota implacável, lá Wimis fingia completa subserviência para evitar torturas e sua execução. ' +
                   'Desejando, porém, uma posição de poder, ele pactuou com um demônio, que, então, prometeu-lhe o comando de um povo mais submisso caso ele, quando oportuno, exterminasse sua malta.\n\n' +
-                  'Feito isso, Wimis foi levado até uma tribo orque escravista, cujo espírito guia predissera a chegada de um venerável bruxo goblin.',
+                  'Feito isso, Wimis foi guiado até uma tribo orque escravista, cujo espírito guia predissera a chegada de um venerável bruxo goblin.',
                 effects:
                   'Humanoides de nível 1 teus a serem afastados pelo oponente são, ao invés disso, suspensos, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.',
                 creaturesConstraint:
@@ -143,8 +143,8 @@ import * as m from '../../../../modules.js';
                   'Marginalizada por desejar se tornar uma guerreira a despeito de seu sexo, ainda jovem Gamomba abandonou sua aldeia ogra em busca de maior acolhimento.\n\n' +
                   'Seus deambulos acabaram quando encontrou moradia em uma vila halfing já habituada a abrigar goblines desertores de maltas próximas. Com o tempo, Gamomba se tornou a principal protetora e matriarca da vila, sendo lá alcunhada de Grande Mãe.',
                 effects:
-                  'O efeito de "Prontidão Combativa" é aplicado a este comandante em qualquer zona de engajamento com ao menos 1 outra tropa tua.\n\n' +
-                  'Enquanto este comandante ocupar casas com: halfings teus, atos contra ele para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "engajar" se torna livre, e também pode mirar qualquer zona de engajamento ocupada.'
+                  'O efeito de "Prontidão Combativa" é aplicado a esta comandante em qualquer zona de engajamento com alguma outra tropa tua.\n\n' +
+                  'Enquanto esta comandante ocupar casas com: halfings teus, atos contra ela para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "engajar" não tem custo de fluxo, e pode mirar qualquer zona de engajamento ocupada.'
               };
           }
         } )() );
