@@ -22,7 +22,7 @@ Lista de Armas
 ------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 Armas:
-  Clavas:                               ( Bludgeons )
+  Clavas:                               ( Maces )
     Mundanas:
       Porrete Liso                        ( Smooth Club )
       Porrete Cravado                     ( Spiked Club )

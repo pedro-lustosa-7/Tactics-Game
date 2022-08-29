@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const HumanSwordman = function ( config = {} ) {
+export const ElfSlingman = function ( config = {} ) {
   // Iniciação de propriedades
-  HumanSwordman.init( this );
+  ElfSlingman.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const HumanSwordman = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Human.call( this, config );
+  m.Elf.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -62,45 +62,39 @@ export const HumanSwordman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 2, 'sword' );
+        fighting.increase( 3, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponLongsword() );
-
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
+        this.equip( new m.WeaponDefaultSling() );
         break;
       case 2:
         // Habilidades
-        fighting.increase( 4, 'sword' );
+        fighting.increase( 4, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponLongsword() );
+        this.equip( new m.WeaponDefaultSling() );
 
         // Trajes
-        this.equip( new m.GarmentChainMail() );
         this.equip( new m.GarmentGambeson() );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 5, 'sword' );
+        fighting.increase( 6, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponLongsword() );
+        this.equip( new m.WeaponDefaultSling() );
 
         // Trajes
-        this.equip( new m.GarmentPlateArmor() );
         this.equip( new m.GarmentGambeson() );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 7, 'sword' );
+        fighting.increase( 7, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponLongsword( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultSling() );
 
         // Trajes
-        this.equip( new m.GarmentPlateArmor() );
         this.equip( new m.GarmentGambeson() );
     }
   }
@@ -109,12 +103,12 @@ export const HumanSwordman = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  HumanSwordman.init = function ( creature ) {
+  ElfSlingman.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Human.init( creature );
+    m.Elf.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanSwordman );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof ElfSlingman );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -126,15 +120,15 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'swordman';
+    role.name = 'slingman';
   }
 
   // Ordem inicial das variações desta carta na grade
-  HumanSwordman.gridOrder = m.data.cards.creatures.push( HumanSwordman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  ElfSlingman.gridOrder = m.data.cards.creatures.push( ElfSlingman ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-HumanSwordman.prototype = Object.create( m.Human.prototype, {
+ElfSlingman.prototype = Object.create( m.Elf.prototype, {
   // Construtor
-  constructor: { value: HumanSwordman }
+  constructor: { value: ElfSlingman }
 } );

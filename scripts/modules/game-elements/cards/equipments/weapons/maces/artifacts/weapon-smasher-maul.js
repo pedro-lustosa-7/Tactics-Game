@@ -25,7 +25,7 @@ export const WeaponSmasherMaul = function ( config = {} ) {
   typeset.size = size;
 
   // Superconstrutor
-  m.WeaponBludgeon.call( this, config );
+  m.WeaponMace.call( this, config );
 }
 
 /// Propriedades do construtor
@@ -33,7 +33,7 @@ defineProperties: {
   // Iniciação de propriedades
   WeaponSmasherMaul.init = function ( weapon ) {
     // Chama 'init' ascendente
-    m.WeaponBludgeon.init( weapon );
+    m.WeaponMace.init( weapon );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponSmasherMaul );
@@ -87,7 +87,7 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-WeaponSmasherMaul.prototype = Object.create( m.WeaponBludgeon.prototype, {
+WeaponSmasherMaul.prototype = Object.create( m.WeaponMace.prototype, {
   // Construtor
   constructor: { value: WeaponSmasherMaul }
 } );

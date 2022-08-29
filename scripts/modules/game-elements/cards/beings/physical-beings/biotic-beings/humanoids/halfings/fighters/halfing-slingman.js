@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const HumanSlinger = function ( config = {} ) {
+export const HalfingSlingman = function ( config = {} ) {
   // Iniciação de propriedades
-  HumanSlinger.init( this );
+  HalfingSlingman.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const HumanSlinger = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Human.call( this, config );
+  m.Halfing.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -62,37 +62,45 @@ export const HumanSlinger = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 2, 'sling' );
+        fighting.increase( 3, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
+
+        // Trajes
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 2:
-        // Habilidades
-        fighting.increase( 4, 'sling' );
-
-        // Armas
-        this.equip( new m.WeaponDefaultSling() );
-        break;
-      case 3:
         // Habilidades
         fighting.increase( 5, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.GarmentGambeson() );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        break;
+      case 3:
+        // Habilidades
+        fighting.increase( 6, 'sling' );
+
+        // Armas
+        this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
+
+        // Trajes
+        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 7, 'sling' );
+        fighting.increase( 8, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.GarmentGambeson() );
+        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
     }
   }
 };
@@ -100,12 +108,12 @@ export const HumanSlinger = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  HumanSlinger.init = function ( creature ) {
+  HalfingSlingman.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Human.init( creature );
+    m.Halfing.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanSlinger );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSlingman );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -117,15 +125,15 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'slinger';
+    role.name = 'slingman';
   }
 
   // Ordem inicial das variações desta carta na grade
-  HumanSlinger.gridOrder = m.data.cards.creatures.push( HumanSlinger ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  HalfingSlingman.gridOrder = m.data.cards.creatures.push( HalfingSlingman ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-HumanSlinger.prototype = Object.create( m.Human.prototype, {
+HalfingSlingman.prototype = Object.create( m.Halfing.prototype, {
   // Construtor
-  constructor: { value: HumanSlinger }
+  constructor: { value: HalfingSlingman }
 } );

@@ -112,7 +112,7 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'swordman';
+    role.name = 'swordsman';
 
     // Atribuição de propriedades de 'content.typeset.experience'
     let experience = content.typeset.experience;

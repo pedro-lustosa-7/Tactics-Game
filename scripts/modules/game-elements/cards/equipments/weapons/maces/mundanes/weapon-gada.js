@@ -4,9 +4,9 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const WeaponWarHammer = function ( config = {} ) {
+export const WeaponGada = function ( config = {} ) {
   // Iniciação de propriedades
-  WeaponWarHammer.init( this );
+  WeaponGada.init( this );
 
   // Identificadores
   var { size = 'medium', grade = 'ordinary' } = config,
@@ -18,7 +18,7 @@ export const WeaponWarHammer = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${grade}-${size}-war-hammer`;
+  this.name = `${grade}-${size}-gada`;
 
   /// Conteúdo
 
@@ -31,18 +31,18 @@ export const WeaponWarHammer = function ( config = {} ) {
   typeset.grade = grade;
 
   // Superconstrutor
-  m.WeaponBludgeon.call( this, config );
+  m.WeaponMace.call( this, config );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  WeaponWarHammer.init = function ( weapon ) {
+  WeaponGada.init = function ( weapon ) {
     // Chama 'init' ascendente
-    m.WeaponBludgeon.init( weapon );
+    m.WeaponMace.init( weapon );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponWarHammer );
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponGada );
 
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
@@ -54,32 +54,23 @@ defineProperties: {
     let typeset = content.typeset;
 
     /// Peso
-    typeset.weight = 'light';
+    typeset.weight = 'heavy';
 
     /// Empunhadura
-    typeset.wielding = 'multi-handed';
+    typeset.wielding = 'two-handed';
 
     // Atribuição de propriedades de 'content.stats.effectivity.current'
     content.stats.effectivity.current = {
       // Ataques
       attacks: [ {
         name: 'bash',
-        staticModifier: 1,
-        damage: {
-          blunt: 4
-        },
-        penetration: 2,
-        recovery: 1,
-        range: 'M1'
-      }, {
-        name: 'thrust',
         staticModifier: 0,
         damage: {
-          pierce: 2
+          blunt: 5
         },
-        penetration: 5,
+        penetration: 0,
         recovery: 0,
-        range: 'M1'
+        range: 'M2'
       } ],
       // Defesas
       defenses: [ {
@@ -88,18 +79,18 @@ defineProperties: {
         recovery: 0
       }, {
         name: 'repel',
-        staticModifier: 0,
+        staticModifier: -1,
         recovery: 0
       } ]
     }
   }
 
   // Ordem inicial das variações desta carta na grade
-  WeaponWarHammer.gridOrder = m.data.cards.equipments.push( WeaponWarHammer ) + ( m.data.cards.equipments.length - 1 ) * 5;
+  WeaponGada.gridOrder = m.data.cards.equipments.push( WeaponGada ) + ( m.data.cards.equipments.length - 1 ) * 5;
 }
 
 /// Propriedades do protótipo
-WeaponWarHammer.prototype = Object.create( m.WeaponBludgeon.prototype, {
+WeaponGada.prototype = Object.create( m.WeaponMace.prototype, {
   // Construtor
-  constructor: { value: WeaponWarHammer }
+  constructor: { value: WeaponGada }
 } );

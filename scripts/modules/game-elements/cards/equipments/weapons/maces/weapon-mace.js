@@ -4,7 +4,7 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const WeaponBludgeon = function ( config = {} ) {
+export const WeaponMace = function ( config = {} ) {
   // Superconstrutor
   m.Weapon.call( this, config );
 }
@@ -12,18 +12,18 @@ export const WeaponBludgeon = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  WeaponBludgeon.init = function ( weapon ) {
+  WeaponMace.init = function ( weapon ) {
     // Chama 'init' ascendente
     m.Weapon.init( weapon );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponBludgeon );
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponMace );
 
     // Atribuição de propriedades de 'content.typeset.role'
     let role = weapon.content.typeset.role;
 
     /// Nome
-    role.name = 'bludgeon';
+    role.name = 'mace';
 
     /// Tipo
     role.type = 'melee';
@@ -31,7 +31,7 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-WeaponBludgeon.prototype = Object.create( m.Weapon.prototype, {
+WeaponMace.prototype = Object.create( m.Weapon.prototype, {
   // Construtor
-  constructor: { value: WeaponBludgeon }
+  constructor: { value: WeaponMace }
 } );

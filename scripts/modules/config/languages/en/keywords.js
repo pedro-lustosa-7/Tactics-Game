@@ -291,14 +291,14 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Civilians' : 'Civilian';
         case 'maceman':
           return config.plural ? 'Macemen' : 'Maceman';
-        case 'swordman':
-          return config.plural ? 'Swordmen' : 'Swordman';
+        case 'swordsman':
+          return config.plural ? 'Swordsmen' : 'Swordsman';
         case 'axeman':
           return config.plural ? 'Axemen' : 'Axeman';
         case 'spearman':
           return config.plural ? 'Spearmen' : 'Spearman';
-        case 'slinger':
-          return config.plural ? 'Slingers' : 'Slinger';
+        case 'slingman':
+          return config.plural ? 'Slingmen' : 'Slingman';
         case 'bowman':
           return config.plural ? 'Bowmen' : 'Bowman';
         case 'crossbowman':
@@ -479,8 +479,8 @@ import * as m from '../../../../modules.js';
       switch( string ) {
         case 'unarmed':
           return 'Unarmed';
-        case 'bludgeon':
-          return config.plural ? 'Bludgeons' : 'Bludgeon';
+        case 'mace':
+          return config.plural ? 'Maces' : 'Mace';
         case 'sword':
           return config.plural ? 'Swords' : 'Sword';
         case 'axe':

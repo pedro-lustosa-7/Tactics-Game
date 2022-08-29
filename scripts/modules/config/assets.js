@@ -154,7 +154,7 @@ defineProperties: {
       // De armas
       weapons: {
         unarmed: 'unarmed',
-        bludgeon: 'bludgeon',
+        mace: 'mace',
         sword: 'sword',
         axe: 'axe',
         spear: 'spear',

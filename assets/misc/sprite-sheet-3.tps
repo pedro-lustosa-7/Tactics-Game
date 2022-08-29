@@ -381,7 +381,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/equipments/bludgeon.png</key>
+            <key type="filename">../images/source/icons/equipments/mace.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -581,7 +581,7 @@
             <filename>../images/source/icons/equipments/spear.png</filename>
             <filename>../images/source/icons/equipments/sword.png</filename>
             <filename>../images/source/icons/equipments/unarmed.png</filename>
-            <filename>../images/source/icons/equipments/bludgeon.png</filename>
+            <filename>../images/source/icons/equipments/mace.png</filename>
             <filename>../images/source/icons/equipments/garment.png</filename>
             <filename>../images/source/icons/equipments/implement.png</filename>
             <filename>../images/source/icons/equipments/weapon.png</filename>

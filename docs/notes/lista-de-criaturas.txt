@@ -9,8 +9,8 @@ Humanos
   Espadeiros
     1. Montante + Jaquetão
     2. Montante + Cota de Malhas + Jaquetão
-    3. Montante + Armadura de Placas + Jaquetão
-    4. Montante Obra-Prima + Armadura de Placas + Jaquetão
+    3. Montante + Maça Flangeada + Armadura de Placas + Jaquetão
+    4. Montante Obra-Prima + Maça Flangeada + Armadura de Placas + Jaquetão
   Machadeiros
     1. Acha + Jaquetão
     2. Acha + Brigantina + Jaquetão
@@ -22,10 +22,10 @@ Humanos
     3. Alabarda + Armadura Escamada
     4. Alabarda Obra-Prima + Armadura Escamada
   Fundeiros
-    1. Funda
-    2. Funda
-    3. Funda + Jaquetão
-    4. Funda + Jaquetão
+    1. Funda + Porrete Liso
+    2. Funda + Maça Flangeada
+    3. Funda + Maça Flangeada + Jaquetão
+    4. Funda + Maça Flangeada + Jaquetão
   Arqueiros
     1. Arco Curto
     2. Arco Curto + Alfange
@@ -45,9 +45,9 @@ Orques
     4. Gada Obra-Prima
   Machadeiros
     1. Machado de Guerra + Broquel
-    2. Machado de Guerra + Rodela
-    3. Machado de Guerra + Áspide
-    4. Machado de Guerra Obra-Prima + Áspide
+    2. Machado de Guerra + Broquel
+    3. Machado de Guerra + Rodela
+    4. Machado de Guerra Obra-Prima + Rodela
   Lanceiros
     1. Lança
     2. Lança + Arco Curto
@@ -241,8 +241,8 @@ Espadeiros
   Humanos
     1. Montante + Jaquetão
     2. Montante + Cota de Malhas + Jaquetão
-    3. Montante + Armadura de Placas + Jaquetão
-    4. Montante Obra-Prima + Armadura de Placas + Jaquetão
+    3. Montante + Maça Flangeada + Armadura de Placas + Jaquetão
+    4. Montante Obra-Prima + Maça Flangeada + Armadura de Placas + Jaquetão
   Elfos
     1. Gládio + Alfange
     2. Gládio + Alfange + Jaquetão
@@ -267,9 +267,9 @@ Machadeiros
     4. Acha Obra-Prima + Besta + Armadura de Placas + Jaquetão
   Orques
     1. Machado de Guerra + Broquel
-    2. Machado de Guerra + Rodela
-    3. Machado de Guerra + Áspide
-    4. Machado de Guerra Obra-Prima + Áspide
+    2. Machado de Guerra + Broquel
+    3. Machado de Guerra + Rodela
+    4. Machado de Guerra Obra-Prima + Rodela
   Anões:
     1. Machado de Guerra + Rodela
     2. Machado de Guerra Obra-Prima + Rodela + Cota de Malhas
@@ -320,10 +320,10 @@ Lanceiros
 
 Fundeiros
   Humanos
-    1. Funda
-    2. Funda
-    3. Funda + Jaquetão
-    4. Funda + Jaquetão
+    1. Funda + Porrete Liso
+    2. Funda + Maça Flangeada
+    3. Funda + Maça Flangeada + Jaquetão
+    4. Funda + Maça Flangeada + Jaquetão
   Elfos
     1. Funda
     2. Funda + Jaquetão

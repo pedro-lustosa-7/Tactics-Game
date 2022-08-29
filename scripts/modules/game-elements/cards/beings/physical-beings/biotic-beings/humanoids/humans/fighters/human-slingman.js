@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const OgreSlinger = function ( config = {} ) {
+export const HumanSlingman = function ( config = {} ) {
   // Iniciação de propriedades
-  OgreSlinger.init( this );
+  HumanSlingman.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const OgreSlinger = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Ogre.call( this, config );
+  m.Human.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -65,28 +65,39 @@ export const OgreSlinger = function ( config = {} ) {
         fighting.increase( 2, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling( { size: 'large' } ) );
+        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponSmoothClub() );
         break;
       case 2:
         // Habilidades
         fighting.increase( 4, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling( { size: 'large' } ) );
+        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponFlangedMace() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 5, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling( { size: 'large', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponFlangedMace() );
+
+        // Trajes
+        this.equip( new m.GarmentGambeson() );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 6, 'sling' );
+        fighting.increase( 7, 'sling' );
+        fighting.increase( 1, 'mace' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling( { size: 'large', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponFlangedMace() );
+
+        // Trajes
+        this.equip( new m.GarmentGambeson() );
     }
   }
 };
@@ -94,12 +105,12 @@ export const OgreSlinger = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  OgreSlinger.init = function ( creature ) {
+  HumanSlingman.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Ogre.init( creature );
+    m.Human.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof OgreSlinger );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanSlingman );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -111,15 +122,15 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'slinger';
+    role.name = 'slingman';
   }
 
   // Ordem inicial das variações desta carta na grade
-  OgreSlinger.gridOrder = m.data.cards.creatures.push( OgreSlinger ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  HumanSlingman.gridOrder = m.data.cards.creatures.push( HumanSlingman ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-OgreSlinger.prototype = Object.create( m.Ogre.prototype, {
+HumanSlingman.prototype = Object.create( m.Human.prototype, {
   // Construtor
-  constructor: { value: OgreSlinger }
+  constructor: { value: HumanSlingman }
 } );

@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const HalfingSwordman = function ( config = {} ) {
+export const OgreSlingman = function ( config = {} ) {
   // Iniciação de propriedades
-  HalfingSwordman.init( this );
+  OgreSlingman.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const HalfingSwordman = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Halfing.call( this, config );
+  m.Ogre.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -62,54 +62,31 @@ export const HalfingSwordman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 2, 'sword' );
-        fighting.increase( 1, 'shield' );
+        fighting.increase( 2, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponFalchion( { size: 'small' } ) );
-        this.equip( new m.WeaponBuckler( { size: 'small' } ) );
-
-        // Trajes
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'large' } ) );
         break;
       case 2:
         // Habilidades
-        fighting.increase( 3, 'sword' );
-        fighting.increase( 2, 'shield' );
+        fighting.increase( 4, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponFalchion( { size: 'small' } ) );
-        this.equip( new m.WeaponRondache( { size: 'small' } ) );
-
-        // Trajes
-        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'large' } ) );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 4, 'sword' );
-        fighting.increase( 3, 'shield' );
+        fighting.increase( 5, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponBastardSword( { size: 'small' } ) );
-        this.equip( new m.WeaponRondache( { size: 'small' } ) );
-
-        // Trajes
-        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'large', grade: 'masterpiece' } ) );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 5, 'sword' );
-        fighting.increase( 4, 'shield' );
+        fighting.increase( 6, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponBastardSword( { size: 'small' } ) );
-        this.equip( new m.WeaponScutum( { size: 'small' } ) );
-
-        // Trajes
-        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.WeaponDefaultSling( { size: 'large', grade: 'masterpiece' } ) );
     }
   }
 };
@@ -117,12 +94,12 @@ export const HalfingSwordman = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  HalfingSwordman.init = function ( creature ) {
+  OgreSlingman.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Halfing.init( creature );
+    m.Ogre.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSwordman );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof OgreSlingman );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -134,15 +111,15 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'swordman';
+    role.name = 'slingman';
   }
 
   // Ordem inicial das variações desta carta na grade
-  HalfingSwordman.gridOrder = m.data.cards.creatures.push( HalfingSwordman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  OgreSlingman.gridOrder = m.data.cards.creatures.push( OgreSlingman ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-HalfingSwordman.prototype = Object.create( m.Halfing.prototype, {
+OgreSlingman.prototype = Object.create( m.Ogre.prototype, {
   // Construtor
-  constructor: { value: HalfingSwordman }
+  constructor: { value: OgreSlingman }
 } );

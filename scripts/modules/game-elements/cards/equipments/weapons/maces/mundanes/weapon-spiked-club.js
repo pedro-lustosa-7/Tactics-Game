@@ -4,9 +4,9 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const WeaponSmoothClub = function ( config = {} ) {
+export const WeaponSpikedClub = function ( config = {} ) {
   // Iniciação de propriedades
-  WeaponSmoothClub.init( this );
+  WeaponSpikedClub.init( this );
 
   // Identificadores
   var { size = 'medium', grade = 'ordinary' } = config,
@@ -18,7 +18,7 @@ export const WeaponSmoothClub = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${grade}-${size}-smooth-club`;
+  this.name = `${grade}-${size}-spiked-club`;
 
   /// Conteúdo
 
@@ -31,18 +31,18 @@ export const WeaponSmoothClub = function ( config = {} ) {
   typeset.grade = grade;
 
   // Superconstrutor
-  m.WeaponBludgeon.call( this, config );
+  m.WeaponMace.call( this, config );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  WeaponSmoothClub.init = function ( weapon ) {
+  WeaponSpikedClub.init = function ( weapon ) {
     // Chama 'init' ascendente
-    m.WeaponBludgeon.init( weapon );
+    m.WeaponMace.init( weapon );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponSmoothClub );
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponSpikedClub );
 
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
@@ -66,7 +66,8 @@ defineProperties: {
         name: 'bash',
         staticModifier: 2,
         damage: {
-          blunt: 2
+          blunt: 2,
+          pierce: 1
         },
         penetration: 0,
         recovery: 2,
@@ -86,11 +87,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  WeaponSmoothClub.gridOrder = m.data.cards.equipments.push( WeaponSmoothClub ) + ( m.data.cards.equipments.length - 1 ) * 5;
+  WeaponSpikedClub.gridOrder = m.data.cards.equipments.push( WeaponSpikedClub ) + ( m.data.cards.equipments.length - 1 ) * 5;
 }
 
 /// Propriedades do protótipo
-WeaponSmoothClub.prototype = Object.create( m.WeaponBludgeon.prototype, {
+WeaponSpikedClub.prototype = Object.create( m.WeaponMace.prototype, {
   // Construtor
-  constructor: { value: WeaponSmoothClub }
+  constructor: { value: WeaponSpikedClub }
 } );

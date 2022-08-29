@@ -62,16 +62,15 @@ export const OgreAxeman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 2, 'axe' );
-        fighting.increase( 1, 'unarmed' );
+        fighting.increase( 3, 'axe' );
 
         // Armas
         this.equip( new m.WeaponBattleAxe( { size: 'large' } ) );
         break;
       case 2:
         // Habilidades
-        fighting.increase( 3, 'axe' );
-        fighting.increase( 2, 'unarmed' );
+        fighting.increase( 4, 'axe' );
+        fighting.increase( 1, 'unarmed' );
 
         // Armas
         this.equip( new m.WeaponBattleAxe( { size: 'large' } ) );
@@ -92,7 +91,7 @@ export const OgreAxeman = function ( config = {} ) {
         break;
       case 4:
         // Habilidades
-        fighting.increase( 7, 'axe' );
+        fighting.increase( 6, 'axe' );
         fighting.increase( 3, 'unarmed' );
 
         // Armas

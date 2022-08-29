@@ -62,7 +62,7 @@ export const OrcMaceman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 1, 'bludgeon' );
+        fighting.increase( 1, 'mace' );
 
         // Armas
         this.equip( new m.WeaponSpikedClub() );
@@ -72,21 +72,21 @@ export const OrcMaceman = function ( config = {} ) {
         break;
       case 2:
         // Habilidades
-        fighting.increase( 2, 'bludgeon' );
+        fighting.increase( 2, 'mace' );
 
         // Armas
         this.equip( new m.WeaponGada() );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 4, 'bludgeon' );
+        fighting.increase( 3, 'mace' );
 
         // Armas
         this.equip( new m.WeaponGada() );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 5, 'bludgeon' );
+        fighting.increase( 4, 'mace' );
 
         // Armas
         this.equip( new m.WeaponGada( { grade: 'masterpiece' } ) );

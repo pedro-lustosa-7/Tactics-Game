@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const HalfingSlinger = function ( config = {} ) {
+export const DwarfSwordsman = function ( config = {} ) {
   // Iniciação de propriedades
-  HalfingSlinger.init( this );
+  DwarfSwordsman.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const HalfingSlinger = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Halfing.call( this, config );
+  m.Dwarf.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -62,45 +62,47 @@ export const HalfingSlinger = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 3, 'sling' );
+        fighting.increase( 3, 'sword' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
-
-        // Trajes
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.WeaponGladius() );
+        this.equip( new m.WeaponScutum() );
         break;
       case 2:
         // Habilidades
-        fighting.increase( 5, 'sling' );
+        fighting.increase( 3, 'sword' );
+        fighting.increase( 2, 'shield' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponScutum() );
 
         // Trajes
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentScaleArmor() );
         break;
       case 3:
         // Habilidades
-        fighting.increase( 6, 'sling' );
+        fighting.increase( 5, 'sword' );
+        fighting.increase( 3, 'shield' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponScutum( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentScaleArmor() );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 8, 'sling' );
+        fighting.increase( 6, 'sword' );
+        fighting.increase( 4, 'shield' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling( { size: 'small', grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponScutum( { grade: 'masterpiece' } ) );
 
         // Trajes
-        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        this.equip( new m.GarmentScaleArmor() );
     }
   }
 };
@@ -108,12 +110,12 @@ export const HalfingSlinger = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  HalfingSlinger.init = function ( creature ) {
+  DwarfSwordsman.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Halfing.init( creature );
+    m.Dwarf.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSlinger );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof DwarfSwordsman );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -125,15 +127,15 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'slinger';
+    role.name = 'swordsman';
   }
 
   // Ordem inicial das variações desta carta na grade
-  HalfingSlinger.gridOrder = m.data.cards.creatures.push( HalfingSlinger ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  DwarfSwordsman.gridOrder = m.data.cards.creatures.push( DwarfSwordsman ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-HalfingSlinger.prototype = Object.create( m.Halfing.prototype, {
+DwarfSwordsman.prototype = Object.create( m.Dwarf.prototype, {
   // Construtor
-  constructor: { value: HalfingSlinger }
+  constructor: { value: DwarfSwordsman }
 } );

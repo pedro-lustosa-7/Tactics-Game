@@ -301,13 +301,13 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Civis' : 'Civil';
         case 'maceman':
           return config.plural ? 'Claveiros' : 'Claveiro';
-        case 'swordman':
+        case 'swordsman':
           return config.plural ? 'Espadeiros' : 'Espadeiro';
         case 'axeman':
           return config.plural ? 'Machadeiros' : 'Machadeiro';
         case 'spearman':
           return config.plural ? 'Lanceiros' : 'Lanceiro';
-        case 'slinger':
+        case 'slingman':
           return config.plural ? 'Fundeiros' : 'Fundeiro';
         case 'bowman':
           return config.plural ? 'Arqueiros' : 'Arqueiro';
@@ -489,7 +489,7 @@ import * as m from '../../../../modules.js';
       switch( string ) {
         case 'unarmed':
           return 'Desarmado';
-        case 'bludgeon':
+        case 'mace':
           return config.plural ? 'Clavas' : 'Clava';
         case 'sword':
           return config.plural ? 'Espadas' : 'Espada';

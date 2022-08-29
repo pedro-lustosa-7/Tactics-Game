@@ -4,9 +4,9 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const WeaponGada = function ( config = {} ) {
+export const WeaponSmoothClub = function ( config = {} ) {
   // Iniciação de propriedades
-  WeaponGada.init( this );
+  WeaponSmoothClub.init( this );
 
   // Identificadores
   var { size = 'medium', grade = 'ordinary' } = config,
@@ -18,7 +18,7 @@ export const WeaponGada = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${grade}-${size}-gada`;
+  this.name = `${grade}-${size}-smooth-club`;
 
   /// Conteúdo
 
@@ -31,18 +31,18 @@ export const WeaponGada = function ( config = {} ) {
   typeset.grade = grade;
 
   // Superconstrutor
-  m.WeaponBludgeon.call( this, config );
+  m.WeaponMace.call( this, config );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  WeaponGada.init = function ( weapon ) {
+  WeaponSmoothClub.init = function ( weapon ) {
     // Chama 'init' ascendente
-    m.WeaponBludgeon.init( weapon );
+    m.WeaponMace.init( weapon );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponGada );
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponSmoothClub );
 
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
@@ -54,43 +54,43 @@ defineProperties: {
     let typeset = content.typeset;
 
     /// Peso
-    typeset.weight = 'heavy';
+    typeset.weight = 'light';
 
     /// Empunhadura
-    typeset.wielding = 'two-handed';
+    typeset.wielding = 'one-handed';
 
     // Atribuição de propriedades de 'content.stats.effectivity.current'
     content.stats.effectivity.current = {
       // Ataques
       attacks: [ {
         name: 'bash',
-        staticModifier: 0,
+        staticModifier: 2,
         damage: {
-          blunt: 5
+          blunt: 2
         },
         penetration: 0,
-        recovery: 0,
-        range: 'M2'
+        recovery: 2,
+        range: 'M1'
       } ],
       // Defesas
       defenses: [ {
         name: 'block',
-        staticModifier: -1,
+        staticModifier: 0,
         recovery: 0
       }, {
         name: 'repel',
-        staticModifier: -1,
+        staticModifier: 1,
         recovery: 0
       } ]
     }
   }
 
   // Ordem inicial das variações desta carta na grade
-  WeaponGada.gridOrder = m.data.cards.equipments.push( WeaponGada ) + ( m.data.cards.equipments.length - 1 ) * 5;
+  WeaponSmoothClub.gridOrder = m.data.cards.equipments.push( WeaponSmoothClub ) + ( m.data.cards.equipments.length - 1 ) * 5;
 }
 
 /// Propriedades do protótipo
-WeaponGada.prototype = Object.create( m.WeaponBludgeon.prototype, {
+WeaponSmoothClub.prototype = Object.create( m.WeaponMace.prototype, {
   // Construtor
-  constructor: { value: WeaponGada }
+  constructor: { value: WeaponSmoothClub }
 } );

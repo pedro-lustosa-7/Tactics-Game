@@ -128,7 +128,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Raised in the pack of a ruthless despot, there Wimis feigned complete subservience to avoid torture and execution. ' +
                   'However, seeking a position of power, he made a pact with a demon, who then promised him the command of a more submissive people if he, when opportune, exterminated his pack.\n\n' +
-                  'With that done, Wimis was guided to a slaver orcish tribe, whose spirit guide had foretold the arrival of a venerable goblin warlock.',
+                  'With that done, Wimis was guided to a slaver orc tribe, whose spirit guide had foretold the arrival of a venerable goblin warlock.',
                 effects:
                   'Your level 1 humanoids to be withdrawn by the opponent are instead suspended, along with their belongings and restoring their stats to the base value.',
                 creaturesConstraint:
@@ -176,129 +176,129 @@ import * as m from '../../../../modules.js';
             case 'human-maceman':
               return {
                 epigraph:
-                  'Claveiros humanos enfrentam preferencialmente oponentes que estejam trajando armaduras pesadas, ante as que maças são usadas de forma mais eficaz.'
+                  'Most current human societies are not in the habit of fighting with dedicated macemen. There, maces, thus, are most commonly employed as sidearms.'
               };
-            case 'human-swordman':
+            case 'human-swordsman':
               return {
                 epigraph:
-                  'Espadeiros humanos costumam se dedicar, sobretudo, a duelos. Manuais de duelo, ancorados por uma tradição milenar, ensinam-nos a manejar espadas com apuro.'
+                  'Human swordsmen usually dedicate themselves, above all, to duels. Dueling manuals, anchored by an ancient tradition, teach them how to handle swords with excellence.'
               };
             case 'human-axeman':
               return {
                 epigraph:
-                  'Machadeiros humanos geralmente são nobres versados no manejo da acha. Usam-na comumente em duelos, mas por vezes também a levam para guerras.'
+                  'Human axemen are generally nobles versed in the handling of the pollaxe. They commonly use it in duels, but sometimes also take it to wars.'
               };
             case 'human-spearman':
               return {
                 epigraph:
-                  'Em tempos de guerra, humanos tendem a angariar levas de lanceiros, muitos dos quais sem experiência de luta. Recrutas a se profissionalizarem costumam o fazer manejando alabardas.'
+                  'In time of war, humans tend to raise waves of spearmen. Many, with no fighting experience, carry simple and inexpensive spears, whereas those with experience often use halberds.'
               };
-            case 'human-slinger':
+            case 'human-slingman':
               return {
                 epigraph:
-                  'Ante a difusão de armas de disparo mais fáceis de usar, as sociedades humanas que treinam fundeiros vêm diminuindo. Alguns, porém, ainda encontram lugar nos campos de batalha.'
+                  'Due to the spread of easier-to-use ranged weapons, the human societies that train slingmen are shrinking. Some slingmen, nevertheless, still find a place on the battlefields.'
               };
             case 'human-bowman':
               return {
                 epigraph:
-                  'Desde tempos remotos, arqueiros encabeçam muitos dos exércitos humanos. Os capazes de usar arcos longos costumam desfrutar de uma posição social particularmente prestigiosa.'
+                  'Since ancient times, bowmen have headed many human armies. Those who use longbows enjoy remarkable social prestige.'
               };
             case 'human-crossbowman':
               return {
                 epigraph:
-                  'Pela facilidade de treinamento, besteiros costumam representar a maior parte dos disparadores de exércitos humanos contemporâneos.'
+                  'Crossbowmen usually make up the bulk of the ranged combatants in contemporary human armies, because they require little training time.'
               };
             case 'human-theurge':
               return {
                 epigraph:
-                  'Humanos costumam se agrupar em templos para escutarem sermões de seus teurgos, que os educam acerca de sua responsabilidade social e espiritual.'
+                  'Humans often gather in temples to hear sermons from their theurges, who educate them about their social and spiritual duties.'
               };
             case 'human-warlock':
               return {
                 epigraph:
-                  'Expectativas de poder e prosperidade seduzem muitos humanos a pactos com entidades abissais, ainda que sua sociedade costume executar quem encontra praticando bruxaria.'
+                  'Warlockry is forbidden in most human societies, which tortures and executes anyone found to have consorted with abyssal beings. However, the lust for power seduces many humans into this practice.'
               };
             case 'human-wizard':
               return {
                 epigraph:
-                  'Poucos são suficientemente inteligentes e benquistos para ingressarem em academias arcanas humanas, por padrão regulamentadas pelo clero. Mas não se poupam recursos para que estes adestrem seu mana.'
+                  'Few channelers are well-liked and intelligent enough to enroll at human arcane academies, by default run by the clergy. Those who are admitted there learn to control their mana.'
               };
             case 'human-sorcerer':
               return {
                 epigraph:
-                  'Quando sem lugar no clero ou em academias arcanas, humanos a desenvolverem sua canalização geralmente precisam o fazer de modo oculto, mas muitos são tolerados enquanto adivinhos ou mercenários.'
+                  'When with no place in the clergy or in arcane academies, humans who want to develop their channeling must usually do so in secrecy. However, some are tolerated as diviners or mercenaries.'
               };
             case 'orc-maceman':
               return {
                 epigraph:
-                  'Orques claveiros são reconhecidos pela facilidade com que manuseiam gadas de, geralmente, peso superior a 15 quilos. Os ainda sem musculatura suficiente, porém, costumam ser batedores e sinaleiros.'
+                  'Orc macemen traditionally fight with massive gadas, whose weight surpasses 20 kilograms. However, those with not much strength yet usually use clubs, and act as scouts and signallers.'
               };
             case 'orc-axeman':
               return {
                 epigraph:
-                  'Orques machadeiros balançam seus machados de guerra com energia descomedida. Muitos também usam escudos, ainda que não sejam avessos a colecionarem cicatrizes de luta.'
+                  'The battle axe is often the most appreciated weapon by orc tribes. Many axemen from these tribes also use shields, although they are not averse to amassing battle scars.'
               };
             case 'orc-spearman':
               return {
                 epigraph:
-                  'Lanceiros orques costumam ser peritos na caça. Comumente, caçam bestas de grande porte a habitarem as redondezas de seu lar, mas também rastreiam e apresam humanoides inconvenientemente por perto.'
+                  'Spears are used by orcs mainly for hunting, which is the main way their tribes are fed. There, hunters often do not differentiate beasts from humanoids that are in the vicinity.'
               };
             case 'orc-bowman':
               return {
                 epigraph:
-                  'Embora careçam de destreza para terem arqueiros tão exímios quanto os de outras raças, a força dos orques lhes permite usar arcos mais potentes do que os de humanoides de tamanho similar.'
+                  'Although orcs lack the dexterity to be bowmen as proficient as humans and elves, their musculature allows them to use bows more powerful than the ones of such races.'
               };
             case 'orc-warlock':
               return {
                 epigraph:
-                  'São raros orques com conhecimento e ousadia para pactuarem com as trevas, mas os que o fazem costumam ser privilegiados por seus congêneres, infundindo fascínio e temor.'
+                  'Many orcs try to make pacts with entities worshiped by their tribe, but only a handful get the interest of any. Those who succeed instill fascination and respect in their peers.'
               };
             case 'orc-sorcerer':
               return {
                 epigraph:
-                  'Orcas são tradicionalmente servis aos orques. As com mana, porém, são promovidas para xamãs de sua tribo, atuando, por extensão, como seu alicerce moral e espiritual.'
+                  'In an orc tribe, the female orcs traditionally occupy servile positions. Those with mana, however, become shamans, and by extension are the moral and spiritual pillar of their tribe.'
               };
-            case 'elf-swordman':
+            case 'elf-swordsman':
               return {
                 epigraph:
-                  'Elfos espadeiros costumam ser os patrulheiros e vigias da floresta de sua comunidade. Quando preciso, também são enviados em tarefas locais de escolta, emboscada e afins.'
+                  'Elves who inhabit a forest often patrol the outskirts of their community with swordsmen. When necessary, these swordsmen are also sent for ambushes, skirmishes, escorts, and the like.'
               };
             case 'elf-spearman':
               return {
                 epigraph:
-                  'Elfos usam lanceiros apenas para guerras. Ainda que, com isso, lanceiros dedicados sejam raros, a destreza dos elfos lhes permite dominar o manejo de lanças em pouco tempo.'
+                  'Usually, elves only recruit spearmen for warfare. Nevertheless, their race dexterity allows them to handle spears with ease, and it is common for the more experienced to fight with one in each hand.'
               };
-            case 'elf-slinger':
+            case 'elf-slingman':
               return {
                 epigraph:
-                  'É comum que, desde pequenos, elfos usem a funda como passatempo. Embora arqueiros sejam preferidos para embates, os com pontaria particularmente boa com a funda às vezes também são recrutados.'
+                  'Many forest-dwelling elves have used slings since they were young, as a hobby. There, although bowmen are often preferred for combat, slingmen with good aim sometimes are also recruited.'
               };
             case 'elf-bowman':
               return {
                 epigraph:
-                  'Elfos têm facilidade para disparar flechas em rápida sucessão, e sem que isso afete sua pontaria. Contudo, por em geral terem pouca força física, o uso de arcos longos é raro entre eles.'
+                  'Elves are able to easily fire arrows in rapid succession, and without impairing their aim. However, the use of longbows is rare among them, as they generally have little physical strength.'
               };
             case 'elf-theurge':
               return {
                 epigraph:
-                  'Elfos teurgos comungam, sobretudo, com a natureza, e zelam por seu ambiente comunitário. Para manterem sua harmonia, tendem a repelir qualquer intrusão, muitas vezes letalmente.'
+                  'Elf theurges care for the preservation of their community, and the environment in which it is. To that end, they take it upon themselves to repel intruders, often lethally.'
               };
             case 'elf-warlock':
               return {
                 epigraph:
-                  'Elfos entregues à bruxaria geralmente buscam melhor estudar e experienciar o astral. Por estigma ou alvedrio, muitos se tornam eremitas, vivendo em sintonia cada vez maior com o Abismo.'
+                  'Elves entangled with warlockry usually seek to better study and experience the astral environment. By stigma or free will, many become hermits, living in ever greater attunement with the Abyss.'
               };
             case 'elf-wizard':
               return {
                 epigraph:
-                  'Para elfos, o sucesso de um mago está no uso da magia em todas suas aplicações: da ostensividade à sutileza; do poder sobre a matéria ao poder sobre a mente.'
+                  'For most elves, a wizard\'s success lies in the use of magic in all its applications: from ostentation to subtlety; from power over the matter to power over the mind.'
               };
             case 'dwarf-maceman':
               return {
                 epigraph:
                   'Claveiros de sociedades anãs costumam formar um pelotão especial de ordem civil, sendo acionados mormente para conter infratores que trajem armaduras metálicas.'
               };
-            case 'dwarf-swordman':
+            case 'dwarf-swordsman':
               return {
                 epigraph:
                   'Outrora, no subterrâneo legionários eram o núcleo de exércitos anões. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas de suas Casas e da Lei.'
@@ -318,7 +318,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Oriundas da superfície, bestas são malquistas por a maioria dos anões do subterrâneo, visto que abalam as formas de guerra lá vigentes.'
               };
-            case 'halfing-swordman':
+            case 'halfing-swordsman':
               return {
                 epigraph:
                   'Halfings costumam praticar o uso de espadas somente com intento esportivo. Nas vilas em que são treinados para combates reais, em geral atuam apenas como guardas.'
@@ -328,7 +328,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Lanceiros halfings previnem conflitos em suas vilas, e as guardam contra ameaças externas amenas. Os mais experientes são treinados para enfrentar e desarmar raças maiores, se em condições favoráveis.'
               };
-            case 'halfing-slinger':
+            case 'halfing-slingman':
               return {
                 epigraph:
                   'Geralmente, conflitos ofensivos empregados por halfings enfocam táticas de guerrilha, que evitam engajamentos próximos. Nessas ocasiões, fundeiros costumam ser seus principais lutadores.'
@@ -358,7 +358,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Lanceiros costumam ser os únicos lutadores próximos da linha de defesa de sociedades gnomas. Como lá, porém, guerras são raras, normalmente apenas uma ínfima parcela desses combatentes é experiente.'
               };
-            case 'gnome-slinger':
+            case 'gnome-slingman':
               return {
                 epigraph:
                   'É comum que em suas sociedades muitos gnomos manejem fundas, embora isso seja derivado de motivações antes culturais do que bélicas.'
@@ -413,7 +413,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Os ogros mais robustos de uma aldeia costumam ser escolhidos para – geralmente, enquanto machadeiros – serem seus guerreiros de primeira classe, a lidarem com guerras e com a administração da aldeia.'
               };
-            case 'ogre-slinger':
+            case 'ogre-slingman':
               return {
                 epigraph:
                   'Ogros varões franzinos costumam ocupar posições desprestigiadas em sua aldeia. Os que, porém, desejam participar de embates geralmente são aceitos enquanto fundeiros.'

@@ -62,7 +62,7 @@ export const HumanMaceman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 1, 'bludgeon' );
+        fighting.increase( 1, 'mace' );
         fighting.increase( 1, 'shield' );
 
         // Armas
@@ -71,7 +71,7 @@ export const HumanMaceman = function ( config = {} ) {
         break;
       case 2:
         // Habilidades
-        fighting.increase( 2, 'bludgeon' );
+        fighting.increase( 2, 'mace' );
         fighting.increase( 1, 'shield' );
 
         // Armas
@@ -83,7 +83,7 @@ export const HumanMaceman = function ( config = {} ) {
         break;
       case 3:
         // Habilidades
-        fighting.increase( 3, 'bludgeon' );
+        fighting.increase( 3, 'mace' );
         fighting.increase( 3, 'shield' );
 
         // Armas
@@ -95,7 +95,7 @@ export const HumanMaceman = function ( config = {} ) {
         break;
       case 4:
         // Habilidades
-        fighting.increase( 4, 'bludgeon' );
+        fighting.increase( 4, 'mace' );
         fighting.increase( 3, 'shield' );
 
         // Armas

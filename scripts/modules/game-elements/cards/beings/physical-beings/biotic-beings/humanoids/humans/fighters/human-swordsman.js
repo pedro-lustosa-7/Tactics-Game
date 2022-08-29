@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const DwarfSwordman = function ( config = {} ) {
+export const HumanSwordsman = function ( config = {} ) {
   // Iniciação de propriedades
-  DwarfSwordman.init( this );
+  HumanSwordsman.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const DwarfSwordman = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Dwarf.call( this, config );
+  m.Human.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -62,47 +62,50 @@ export const DwarfSwordman = function ( config = {} ) {
     switch( typeset.experience.level ) {
       case 1:
         // Habilidades
-        fighting.increase( 3, 'sword' );
+        fighting.increase( 2, 'sword' );
 
         // Armas
-        this.equip( new m.WeaponGladius() );
-        this.equip( new m.WeaponScutum() );
+        this.equip( new m.WeaponLongsword() );
+
+        // Trajes
+        this.equip( new m.GarmentGambeson() );
         break;
       case 2:
         // Habilidades
-        fighting.increase( 3, 'sword' );
-        fighting.increase( 2, 'shield' );
+        fighting.increase( 4, 'sword' );
 
         // Armas
-        this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponScutum() );
+        this.equip( new m.WeaponLongsword() );
 
         // Trajes
-        this.equip( new m.GarmentScaleArmor() );
+        this.equip( new m.GarmentChainMail() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 3:
         // Habilidades
         fighting.increase( 5, 'sword' );
-        fighting.increase( 3, 'shield' );
+        fighting.increase( 1, 'mace' );
 
         // Armas
-        this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponScutum( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponLongsword() );
+        this.equip( new m.WeaponFlangedMace() );
 
         // Trajes
-        this.equip( new m.GarmentScaleArmor() );
+        this.equip( new m.GarmentPlateArmor() );
+        this.equip( new m.GarmentGambeson() );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 6, 'sword' );
-        fighting.increase( 4, 'shield' );
+        fighting.increase( 7, 'sword' );
+        fighting.increase( 1, 'mace' );
 
         // Armas
-        this.equip( new m.WeaponGladius( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponScutum( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponLongsword( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponFlangedMace() );
 
         // Trajes
-        this.equip( new m.GarmentScaleArmor() );
+        this.equip( new m.GarmentPlateArmor() );
+        this.equip( new m.GarmentGambeson() );
     }
   }
 };
@@ -110,12 +113,12 @@ export const DwarfSwordman = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  DwarfSwordman.init = function ( creature ) {
+  HumanSwordsman.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Dwarf.init( creature );
+    m.Human.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof DwarfSwordman );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HumanSwordsman );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -127,15 +130,15 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'swordman';
+    role.name = 'swordsman';
   }
 
   // Ordem inicial das variações desta carta na grade
-  DwarfSwordman.gridOrder = m.data.cards.creatures.push( DwarfSwordman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  HumanSwordsman.gridOrder = m.data.cards.creatures.push( HumanSwordsman ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-DwarfSwordman.prototype = Object.create( m.Dwarf.prototype, {
+HumanSwordsman.prototype = Object.create( m.Human.prototype, {
   // Construtor
-  constructor: { value: DwarfSwordman }
+  constructor: { value: HumanSwordsman }
 } );

@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ElfSwordman = function ( config = {} ) {
+export const HalfingSwordsman = function ( config = {} ) {
   // Iniciação de propriedades
-  ElfSwordman.init( this );
+  HalfingSwordsman.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const ElfSwordman = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Elf.call( this, config );
+  m.Halfing.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -63,43 +63,53 @@ export const ElfSwordman = function ( config = {} ) {
       case 1:
         // Habilidades
         fighting.increase( 2, 'sword' );
+        fighting.increase( 1, 'shield' );
 
         // Armas
-        this.equip( new m.WeaponGladius() );
-        this.equip( new m.WeaponFalchion() );
+        this.equip( new m.WeaponFalchion( { size: 'small' } ) );
+        this.equip( new m.WeaponBuckler( { size: 'small' } ) );
+
+        // Trajes
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 3, 'sword' );
+        fighting.increase( 2, 'shield' );
 
         // Armas
-        this.equip( new m.WeaponGladius() );
-        this.equip( new m.WeaponFalchion() );
+        this.equip( new m.WeaponFalchion( { size: 'small' } ) );
+        this.equip( new m.WeaponRondache( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.GarmentGambeson() );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 4, 'sword' );
+        fighting.increase( 3, 'shield' );
 
         // Armas
-        this.equip( new m.WeaponBastardSword() );
-        this.equip( new m.WeaponBastardSword() );
+        this.equip( new m.WeaponBastardSword( { size: 'small' } ) );
+        this.equip( new m.WeaponRondache( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.GarmentGambeson() );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 6, 'sword' );
+        fighting.increase( 5, 'sword' );
+        fighting.increase( 4, 'shield' );
 
         // Armas
-        this.equip( new m.WeaponBastardSword( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponBastardSword( { grade: 'masterpiece' } ) );
+        this.equip( new m.WeaponBastardSword( { size: 'small' } ) );
+        this.equip( new m.WeaponScutum( { size: 'small' } ) );
 
         // Trajes
-        this.equip( new m.GarmentGambeson() );
+        this.equip( new m.GarmentBrigandine( { size: 'small' } ) );
+        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
     }
   }
 };
@@ -107,12 +117,12 @@ export const ElfSwordman = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ElfSwordman.init = function ( creature ) {
+  HalfingSwordsman.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Elf.init( creature );
+    m.Halfing.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof ElfSwordman );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSwordsman );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -124,15 +134,15 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'swordman';
+    role.name = 'swordsman';
   }
 
   // Ordem inicial das variações desta carta na grade
-  ElfSwordman.gridOrder = m.data.cards.creatures.push( ElfSwordman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  HalfingSwordsman.gridOrder = m.data.cards.creatures.push( HalfingSwordsman ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-ElfSwordman.prototype = Object.create( m.Elf.prototype, {
+HalfingSwordsman.prototype = Object.create( m.Halfing.prototype, {
   // Construtor
-  constructor: { value: ElfSwordman }
+  constructor: { value: HalfingSwordsman }
 } );

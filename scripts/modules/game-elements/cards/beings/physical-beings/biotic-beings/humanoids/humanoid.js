@@ -14,7 +14,7 @@ export const Humanoid = function ( config = {} ) {
     m.oAssert( Humanoid.raceNames.includes( typeset.race ) );
     m.oAssert( [ 'commander', 'rookie', 'regular', 'veteran', 'elite', 'novice', 'disciple', 'adept', 'master' ].includes( typeset.experience.grade ) );
     m.oAssert( [
-      'civilian', 'maceman', 'swordman', 'axeman', 'spearman', 'slinger', 'bowman', 'crossbowman', 'theurge', 'warlock', 'wizard', 'sorcerer'
+      'civilian', 'maceman', 'swordsman', 'axeman', 'spearman', 'slingman', 'bowman', 'crossbowman', 'theurge', 'warlock', 'wizard', 'sorcerer'
     ].includes( typeset.role.name ) );
   }
 
@@ -46,11 +46,11 @@ export const Humanoid = function ( config = {} ) {
       switch( role.name ) {
         case 'civilian':
         case 'maceman':
-        case 'swordman':
+        case 'swordsman':
         case 'axeman':
         case 'spearman':
           return 'melee';
-        case 'slinger':
+        case 'slingman':
         case 'bowman':
         case 'crossbowman':
           return 'ranged';

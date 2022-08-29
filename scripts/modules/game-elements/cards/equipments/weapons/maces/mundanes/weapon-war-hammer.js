@@ -4,9 +4,9 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const WeaponSpikedClub = function ( config = {} ) {
+export const WeaponWarHammer = function ( config = {} ) {
   // Iniciação de propriedades
-  WeaponSpikedClub.init( this );
+  WeaponWarHammer.init( this );
 
   // Identificadores
   var { size = 'medium', grade = 'ordinary' } = config,
@@ -18,7 +18,7 @@ export const WeaponSpikedClub = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${grade}-${size}-spiked-club`;
+  this.name = `${grade}-${size}-war-hammer`;
 
   /// Conteúdo
 
@@ -31,18 +31,18 @@ export const WeaponSpikedClub = function ( config = {} ) {
   typeset.grade = grade;
 
   // Superconstrutor
-  m.WeaponBludgeon.call( this, config );
+  m.WeaponMace.call( this, config );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  WeaponSpikedClub.init = function ( weapon ) {
+  WeaponWarHammer.init = function ( weapon ) {
     // Chama 'init' ascendente
-    m.WeaponBludgeon.init( weapon );
+    m.WeaponMace.init( weapon );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponSpikedClub );
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponWarHammer );
 
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
@@ -57,41 +57,49 @@ defineProperties: {
     typeset.weight = 'light';
 
     /// Empunhadura
-    typeset.wielding = 'one-handed';
+    typeset.wielding = 'multi-handed';
 
     // Atribuição de propriedades de 'content.stats.effectivity.current'
     content.stats.effectivity.current = {
       // Ataques
       attacks: [ {
         name: 'bash',
-        staticModifier: 2,
+        staticModifier: 1,
         damage: {
-          blunt: 2,
-          pierce: 1
+          blunt: 4
         },
-        penetration: 0,
-        recovery: 2,
+        penetration: 2,
+        recovery: 1,
+        range: 'M1'
+      }, {
+        name: 'thrust',
+        staticModifier: 0,
+        damage: {
+          pierce: 2
+        },
+        penetration: 5,
+        recovery: 0,
         range: 'M1'
       } ],
       // Defesas
       defenses: [ {
         name: 'block',
-        staticModifier: 0,
+        staticModifier: -1,
         recovery: 0
       }, {
         name: 'repel',
-        staticModifier: 1,
+        staticModifier: 0,
         recovery: 0
       } ]
     }
   }
 
   // Ordem inicial das variações desta carta na grade
-  WeaponSpikedClub.gridOrder = m.data.cards.equipments.push( WeaponSpikedClub ) + ( m.data.cards.equipments.length - 1 ) * 5;
+  WeaponWarHammer.gridOrder = m.data.cards.equipments.push( WeaponWarHammer ) + ( m.data.cards.equipments.length - 1 ) * 5;
 }
 
 /// Propriedades do protótipo
-WeaponSpikedClub.prototype = Object.create( m.WeaponBludgeon.prototype, {
+WeaponWarHammer.prototype = Object.create( m.WeaponMace.prototype, {
   // Construtor
-  constructor: { value: WeaponSpikedClub }
+  constructor: { value: WeaponWarHammer }
 } );

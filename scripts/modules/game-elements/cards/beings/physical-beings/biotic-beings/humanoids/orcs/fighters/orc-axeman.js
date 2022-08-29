@@ -75,7 +75,7 @@ export const OrcAxeman = function ( config = {} ) {
 
         // Armas
         this.equip( new m.WeaponBattleAxe() );
-        this.equip( new m.WeaponRondache() );
+        this.equip( new m.WeaponBuckler() );
         break;
       case 3:
         // Habilidades
@@ -84,16 +84,16 @@ export const OrcAxeman = function ( config = {} ) {
 
         // Armas
         this.equip( new m.WeaponBattleAxe() );
-        this.equip( new m.WeaponAspis() );
+        this.equip( new m.WeaponRondache() );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 5, 'axe' );
-        fighting.increase( 3, 'shield' );
+        fighting.increase( 6, 'axe' );
+        fighting.increase( 2, 'shield' );
 
         // Armas
         this.equip( new m.WeaponBattleAxe( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponAspis() );
+        this.equip( new m.WeaponRondache() );
     }
   }
 };

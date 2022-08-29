@@ -4,9 +4,9 @@ import * as m from '../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const WeaponFlail = function ( config = {} ) {
+export const WeaponFlangedMace = function ( config = {} ) {
   // Iniciação de propriedades
-  WeaponFlail.init( this );
+  WeaponFlangedMace.init( this );
 
   // Identificadores
   var { size = 'medium', grade = 'ordinary' } = config,
@@ -18,7 +18,7 @@ export const WeaponFlail = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${grade}-${size}-flail`;
+  this.name = `${grade}-${size}-flanged-mace`;
 
   /// Conteúdo
 
@@ -31,18 +31,18 @@ export const WeaponFlail = function ( config = {} ) {
   typeset.grade = grade;
 
   // Superconstrutor
-  m.WeaponBludgeon.call( this, config );
+  m.WeaponMace.call( this, config );
 }
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  WeaponFlail.init = function ( weapon ) {
+  WeaponFlangedMace.init = function ( weapon ) {
     // Chama 'init' ascendente
-    m.WeaponBludgeon.init( weapon );
+    m.WeaponMace.init( weapon );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponFlail );
+    if( m.app.isInDevelopment ) m.oAssert( weapon instanceof WeaponFlangedMace );
 
     // Atribuição de propriedades de 'content'
     let content = weapon.content;
@@ -57,41 +57,40 @@ defineProperties: {
     typeset.weight = 'light';
 
     /// Empunhadura
-    typeset.wielding = 'two-handed';
+    typeset.wielding = 'one-handed';
 
     // Atribuição de propriedades de 'content.stats.effectivity.current'
     content.stats.effectivity.current = {
       // Ataques
       attacks: [ {
         name: 'bash',
-        staticModifier: -2,
+        staticModifier: 2,
         damage: {
-          blunt: 2,
-          pierce: 1
+          blunt: 3
         },
-        penetration: 0,
-        recovery: 5,
-        range: 'M4'
+        penetration: 2,
+        recovery: 2,
+        range: 'M1'
       } ],
       // Defesas
       defenses: [ {
         name: 'block',
-        staticModifier: 1,
+        staticModifier: 0,
         recovery: 0
       }, {
         name: 'repel',
-        staticModifier: 0,
+        staticModifier: 1,
         recovery: 0
       } ]
     }
   }
 
   // Ordem inicial das variações desta carta na grade
-  WeaponFlail.gridOrder = m.data.cards.equipments.push( WeaponFlail ) + ( m.data.cards.equipments.length - 1 ) * 5;
+  WeaponFlangedMace.gridOrder = m.data.cards.equipments.push( WeaponFlangedMace ) + ( m.data.cards.equipments.length - 1 ) * 5;
 }
 
 /// Propriedades do protótipo
-WeaponFlail.prototype = Object.create( m.WeaponBludgeon.prototype, {
+WeaponFlangedMace.prototype = Object.create( m.WeaponMace.prototype, {
   // Construtor
-  constructor: { value: WeaponFlail }
+  constructor: { value: WeaponFlangedMace }
 } );

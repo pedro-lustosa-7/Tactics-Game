@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ElfSlinger = function ( config = {} ) {
+export const GnomeSlingman = function ( config = {} ) {
   // Iniciação de propriedades
-  ElfSlinger.init( this );
+  GnomeSlingman.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const ElfSlinger = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Elf.call( this, config );
+  m.Gnome.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -65,37 +65,37 @@ export const ElfSlinger = function ( config = {} ) {
         fighting.increase( 3, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
         break;
       case 2:
         // Habilidades
         fighting.increase( 4, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
+        // Apetrechos
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
         break;
       case 3:
         // Habilidades
         fighting.increase( 6, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
+        // Apetrechos
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
         break;
       case 4:
         // Habilidades
-        fighting.increase( 7, 'sling' );
+        fighting.increase( 8, 'sling' );
 
         // Armas
-        this.equip( new m.WeaponDefaultSling() );
+        this.equip( new m.WeaponDefaultSling( { size: 'small' } ) );
 
-        // Trajes
-        this.equip( new m.GarmentGambeson() );
+        // Apetrechos
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
     }
   }
 };
@@ -103,12 +103,12 @@ export const ElfSlinger = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ElfSlinger.init = function ( creature ) {
+  GnomeSlingman.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Elf.init( creature );
+    m.Gnome.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof ElfSlinger );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof GnomeSlingman );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -120,15 +120,15 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'slinger';
+    role.name = 'slingman';
   }
 
   // Ordem inicial das variações desta carta na grade
-  ElfSlinger.gridOrder = m.data.cards.creatures.push( ElfSlinger ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  GnomeSlingman.gridOrder = m.data.cards.creatures.push( GnomeSlingman ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-ElfSlinger.prototype = Object.create( m.Elf.prototype, {
+GnomeSlingman.prototype = Object.create( m.Gnome.prototype, {
   // Construtor
-  constructor: { value: ElfSlinger }
+  constructor: { value: GnomeSlingman }
 } );

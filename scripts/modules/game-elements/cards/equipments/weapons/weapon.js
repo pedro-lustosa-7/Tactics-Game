@@ -12,7 +12,7 @@ export const Weapon = function ( config = {} ) {
   if( m.app.isInDevelopment ) {
     m.oAssert( [ 'one-handed', 'two-handed', 'multi-handed' ].includes( typeset.wielding ) );
     m.oAssert( [ 'small', 'medium', 'large' ].includes( typeset.size ) );
-    m.oAssert( [ 'bludgeon', 'sword', 'axe', 'spear', 'shield', 'sling', 'bow', 'crossbow' ].includes( typeset.role.name ) );
+    m.oAssert( [ 'mace', 'sword', 'axe', 'spear', 'shield', 'sling', 'bow', 'crossbow' ].includes( typeset.role.name ) );
     m.oAssert( [ 'melee', 'ranged' ].includes( typeset.role.type ) );
     m.oAssert( typeset.size != 'large' || ![ 'sword', 'bow', 'crossbow' ].includes( typeset.role.name ) );
     m.oAssert( stats.effectivity.current.attacks.every(
