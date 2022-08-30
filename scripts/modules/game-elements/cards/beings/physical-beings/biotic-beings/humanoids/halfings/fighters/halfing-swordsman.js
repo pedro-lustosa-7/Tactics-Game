@@ -105,7 +105,7 @@ export const HalfingSwordsman = function ( config = {} ) {
 
         // Armas
         this.equip( new m.WeaponBastardSword( { size: 'small' } ) );
-        this.equip( new m.WeaponScutum( { size: 'small' } ) );
+        this.equip( new m.WeaponAspis( { size: 'small' } ) );
 
         // Trajes
         this.equip( new m.GarmentBrigandine( { size: 'small' } ) );

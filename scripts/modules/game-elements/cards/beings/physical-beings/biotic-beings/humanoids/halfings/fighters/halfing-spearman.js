@@ -105,7 +105,7 @@ export const HalfingSpearman = function ( config = {} ) {
 
         // Armas
         this.equip( new m.WeaponRanseur( { size: 'small' } ) );
-        this.equip( new m.WeaponAspis( { size: 'small' } ) );
+        this.equip( new m.WeaponScutum( { size: 'small' } ) );
 
         // Trajes
         this.equip( new m.GarmentChainMail( { size: 'small' } ) );

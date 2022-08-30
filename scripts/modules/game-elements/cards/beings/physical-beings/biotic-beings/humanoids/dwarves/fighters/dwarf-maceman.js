@@ -88,7 +88,7 @@ export const DwarfMaceman = function ( config = {} ) {
 
         // Armas
         this.equip( new m.WeaponWarHammer( { grade: 'masterpiece' } ) );
-        this.equip( new m.WeaponAspis() );
+        this.equip( new m.WeaponAspis( { grade: 'masterpiece' } ) );
 
         // Trajes
         this.equip( new m.GarmentChainMail() );

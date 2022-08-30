@@ -90,7 +90,7 @@ Anões
   Claveiros
     1. Martelo de Guerra + Áspide
     2. Martelo de Guerra + Áspide + Cota de Malhas
-    3. Martelo de Guerra Obra-Prima + Áspide + Cota de Malhas
+    3. Martelo de Guerra Obra-Prima + Áspide Obra-Prima + Cota de Malhas
     4. Martelo de Guerra Obra-Prima + Áspide Obra-Prima + Cota de Malhas
   Espadeiros
     1. Gládio + Escutum
@@ -118,12 +118,12 @@ Halfings
     1. Alfange + Broquel + Jaquetão
     2. Alfange + Rodela + Brigantina + Jaquetão
     3. Espada Bastarda + Rodela + Brigantina + Jaquetão
-    4. Espada Bastarda + Escutum + Brigantina + Jaquetão
+    4. Espada Bastarda + Áspide + Brigantina + Jaquetão
   Lanceiros
     1. Lança + Broquel + Jaquetão
     2. Lança + Rodela + Cota de Malhas + Jaquetão
     3. Rawcon + Rodela + Cota de Malhas + Jaquetão
-    4. Rawcon + Áspide + Cota de Malhas + Jaquetão
+    4. Rawcon + Escutum + Cota de Malhas + Jaquetão
   Fundeiros
     1. Funda + Jaquetão
     2. Funda Obra-Prima + Jaquetão
@@ -224,7 +224,7 @@ Claveiros
   Anões
     1. Martelo de Guerra + Áspide
     2. Martelo de Guerra + Áspide + Cota de Malhas
-    3. Martelo de Guerra Obra-Prima + Áspide + Cota de Malhas
+    3. Martelo de Guerra Obra-Prima + Áspide Obra-Prima + Cota de Malhas
     4. Martelo de Guerra Obra-Prima + Áspide Obra-Prima + Cota de Malhas
   Goblines
     1. Mangual
@@ -257,7 +257,7 @@ Espadeiros
     1. Alfange + Broquel + Jaquetão
     2. Alfange + Rodela + Brigantina + Jaquetão
     3. Espada Bastarda + Rodela + Brigantina + Jaquetão
-    4. Espada Bastarda + Escutum + Brigantina + Jaquetão
+    4. Espada Bastarda + Áspide + Brigantina + Jaquetão
 
 Machadeiros
   Humanos
@@ -311,7 +311,7 @@ Lanceiros
     1. Lança + Broquel + Jaquetão
     2. Lança + Rodela + Cota de Malhas + Jaquetão
     3. Rawcon + Rodela + Cota de Malhas + Jaquetão
-    4. Rawcon + Áspide + Cota de Malhas + Jaquetão
+    4. Rawcon + Escutum + Cota de Malhas + Jaquetão
   Gnomos
     1. Alabarda + Jaquetão
     2. Alabarda + Armadura Escamada + Jaquetão

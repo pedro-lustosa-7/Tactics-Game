@@ -52,7 +52,7 @@ import * as m from '../../../../modules.js';
                 title: 'Gaspar',
                 epigraph:
                   'In service of a human civilization, Gaspar is a general with an extensive experience. ' +
-                  'Along with Balthasar – a champion of a dwarven clan – and Melchior – a wise elven channeler –, he was chosen to command a regiment resulting from a military alliance between an amalgamation of human, dwarven and elven nations.',
+                  'Along with Balthasar – a champion of a dwarven clan – and Melchior – a wise elf channeler –, he was chosen to command a regiment resulting from a military alliance between an amalgamation of human, dwarven and elven nations.',
                 effects:
                   'The inactivation of this commander does not defeat you as long as you have at least 1 level 4 troop.',
                 creaturesConstraint:
@@ -296,27 +296,27 @@ import * as m from '../../../../modules.js';
             case 'dwarf-maceman':
               return {
                 epigraph:
-                  'Claveiros de sociedades anãs costumam formar um pelotão especial de ordem civil, sendo acionados mormente para conter infratores que trajem armaduras metálicas.'
+                  'In the underground, maces have no place in the dwarven rules of war. On the other hand, they are the most common weapons of criminals there, as well as of autonomous dwarves living on the surface.'
               };
             case 'dwarf-swordsman':
               return {
                 epigraph:
-                  'Outrora, no subterrâneo legionários eram o núcleo de exércitos anões. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas de suas Casas e da Lei.'
+                  'Once upon a time, legionaries were the core of underground dwarven armies. Many of their descendants still follow this role, but now they act only as guards of the civil order and of noble Houses.'
               };
             case 'dwarf-axeman':
               return {
                 epigraph:
-                  'Em clãs do subterrâneo, machados são as armas de gladiadores. Anões de baixa casta lutam entre si com machados de guerra, ao passo que achas são usadas em lutas entre campeões de Casas.'
+                  'For underground dwarves, axes are gladiator weapons. There, those of little renown fight each other with war axes, whereas veterans, which usually represent a noble House, wield pollaxes.'
               };
             case 'dwarf-spearman':
               return {
                 epigraph:
-                  'Anões guerreiam entre si comumente via batalhas programadas entre fileiras de piqueiros. Quem abandona sua formação é punido com rigor, mas, após certo número de baixas, rendições são permitidas.'
+                  'Current wars between underground dwarves follow protocols, which schedule each battle. In one, ranks of pikemen face each other, and the battle is ended after a certain amount of broken formations.'
               };
             case 'dwarf-crossbowman':
               return {
                 epigraph:
-                  'Oriundas da superfície, bestas são malquistas por a maioria dos anões do subterrâneo, visto que abalam as formas de guerra lá vigentes.'
+                  'Crossbows are rarely seen in the underground, due to the dwarves\' customs and the structure of their cities, which do not favor ranged weapons. However, they are widely used by dwarves on the surface.'
               };
             case 'halfing-swordsman':
               return {

@@ -296,27 +296,27 @@ import * as m from '../../../../modules.js';
             case 'dwarf-maceman':
               return {
                 epigraph:
-                  'Claveiros de sociedades anãs costumam formar um pelotão especial de ordem civil, sendo acionados mormente para conter infratores que trajem armaduras metálicas.'
+                  'No subterrâneo, clavas não têm lugar nas regras de guerra anãs. Por outro lado, elas são as armas mais comuns de delinquentes lá, assim como de anões autônomos que vivem na superfície.'
               };
             case 'dwarf-swordsman':
               return {
                 epigraph:
-                  'Outrora, no subterrâneo legionários eram o núcleo de exércitos anões. Por tradição, muitos clãs ainda os empregam em escaramuças e, sobretudo, enquanto guardas de suas Casas e da Lei.'
+                  'Outrora, legionários eram o núcleo de exércitos anões do subterrâneo. Muitos de seus descendentes ainda seguem esse cargo, mas agora eles atuam apenas como guardas da ordem civil e de Casas nobres.'
               };
             case 'dwarf-axeman':
               return {
                 epigraph:
-                  'Em clãs do subterrâneo, machados são as armas de gladiadores. Anões de baixa casta lutam entre si com machados de guerra, ao passo que achas são usadas em lutas entre campeões de Casas.'
+                  'Para anões do subterrâneo, machados são armas de gladiadores. Lá, os de pouco renome lutam entre si com machados de guerra, ao passo que veteranos, geralmente representando uma Casa nobre, usam achas.'
               };
             case 'dwarf-spearman':
               return {
                 epigraph:
-                  'Anões guerreiam entre si comumente via batalhas programadas entre fileiras de piqueiros. Quem abandona sua formação é punido com rigor, mas, após certo número de baixas, rendições são permitidas.'
+                  'Guerras atuais entre anões do subterrâneo seguem protocolos, que programam cada batalha. Em uma, fileiras de piqueiros se enfrentam, e a batalha é encerrada após certo número de formações quebradas.'
               };
             case 'dwarf-crossbowman':
               return {
                 epigraph:
-                  'Oriundas da superfície, bestas são malquistas por a maioria dos anões do subterrâneo, visto que abalam as formas de guerra lá vigentes.'
+                  'Bestas raramente são vistas no subterrâneo, devido aos costumes anões e à estrutura de suas cidades, que não favorece combates distantes. Todavia, elas são amplamente usadas por anões na superfície.'
               };
             case 'halfing-swordsman':
               return {
