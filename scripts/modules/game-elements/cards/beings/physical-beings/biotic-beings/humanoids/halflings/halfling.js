@@ -4,7 +4,7 @@ import * as m from '../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const Halfing = function ( config = {} ) {
+export const Halfling = function ( config = {} ) {
   // Identificadores
   var { content, content: { typeset }, content: { stats } } = this,
       { attributes } = stats;
@@ -55,24 +55,24 @@ export const Halfing = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  Halfing.init = function ( halfing ) {
+  Halfling.init = function ( halfling ) {
     // Chama 'init' ascendente
-    m.Humanoid.init( halfing );
+    m.Humanoid.init( halfling );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( halfing instanceof Halfing );
+    if( m.app.isInDevelopment ) m.oAssert( halfling instanceof Halfling );
 
     // Atribuição de propriedades de 'content.typeset'
-    let typeset = halfing.content.typeset;
+    let typeset = halfling.content.typeset;
 
     /// Raça
-    typeset.race = 'halfing';
+    typeset.race = 'halfling';
 
     /// Tamanho
     typeset.size = 'small';
 
     // Atribuição de propriedades de 'content.traits'
-    let traits = halfing.content.traits;
+    let traits = halfling.content.traits;
 
     /// Inserção inicial das características
     Object.assign( traits, {
@@ -87,7 +87,7 @@ defineProperties: {
     } );
 
     // Atribuição de propriedades de 'content.stats.attributes.current'
-    let currentAttributes = halfing.content.stats.attributes.current;
+    let currentAttributes = halfling.content.stats.attributes.current;
 
     /// Vida
     currentAttributes.health = 18;
@@ -105,7 +105,7 @@ defineProperties: {
     currentAttributes.will = 4;
 
     // Atribuição de propriedades de 'content.stats.effectivity.maneuvers.natural.current'
-    let currentNaturalManeuvers = halfing.content.stats.effectivity.maneuvers.natural.current;
+    let currentNaturalManeuvers = halfling.content.stats.effectivity.maneuvers.natural.current;
 
     /// Ataques
     currentNaturalManeuvers.attacks.push( {
@@ -128,7 +128,7 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-Halfing.prototype = Object.create( m.Humanoid.prototype, {
+Halfling.prototype = Object.create( m.Humanoid.prototype, {
   // Construtor
-  constructor: { value: Halfing }
+  constructor: { value: Halfling }
 } );

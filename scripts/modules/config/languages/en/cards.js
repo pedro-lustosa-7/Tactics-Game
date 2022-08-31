@@ -109,7 +109,7 @@ import * as m from '../../../../modules.js';
                   'In battles, you defeat the opponent if the swapped relic is not active.',
                 creaturesConstraint:
                   'No ' + ( m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' ' +
-                  m.languages.keywords.getRace( 'halfing', { plural: true } ) + '; requires ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
+                  m.languages.keywords.getRace( 'halfling', { plural: true } ) + '; requires ' + m.languages.keywords.getExperienceLevel( 4 ) + ' ' +
                   m.languages.keywords.getRoleType( 'magical', { person: true } ) ).toLowerCase() + '.'
               };
             case 'finnael':
@@ -141,10 +141,10 @@ import * as m from '../../../../modules.js';
                 title: 'Gamomba',
                 epigraph:
                   'Marginalized for wanting to become a warrior despite her sex, at a young age Gamomba left her ogre village in search of greater acceptance.\n\n' +
-                  'Her wanderings ended when she found a home in a halfing village already used to sheltering goblin deserters from nearby packs. Over time, Gamomba became the main protector and matriarch of the village, and was there nicknamed Great Mother.',
+                  'Her wanderings ended when she found a home in a halfling village already used to sheltering goblin deserters from nearby packs. Over time, Gamomba became the main protector and matriarch of the village, and was there nicknamed Great Mother.',
                 effects:
                   'The effect "Fighting Readiness" is applied to this commander in any engagement zone with any other troop from you.\n\n' +
-                  'As long as this commander occupies card slots with: halfings from you, acts against her for which you can spend fate points use them automatically and for free; goblins from you, her action "engage" has no flow cost, and can target any occupied engagement zone.'
+                  'As long as this commander occupies card slots with: halflings from you, acts against her for which you can spend fate points use them automatically and for free; goblins from you, her action "engage" has no flow cost, and can target any occupied engagement zone.'
               };
           }
         } )() );
@@ -318,40 +318,40 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Crossbows are rarely seen in the underground, due to the dwarves\' customs and the structure of their cities, which do not favor ranged weapons. However, they are widely used by dwarves on the surface.'
               };
-            case 'halfing-swordsman':
+            case 'halfling-swordsman':
               return {
                 epigraph:
-                  'Halfings costumam praticar o uso de espadas somente com intento esportivo. Nas vilas em que são treinados para combates reais, em geral atuam apenas como guardas.'
+                  'Halflings normally only use wooden swords, for recreation. Among those with actual swords, their purpose is generally restricted to self-defense or the defense of major establishments.'
               };
-            case 'halfing-spearman':
+            case 'halfling-spearman':
               return {
                 epigraph:
-                  'Lanceiros halfings previnem conflitos em suas vilas, e as guardam contra ameaças externas amenas. Os mais experientes são treinados para enfrentar e desarmar raças maiores, se em condições favoráveis.'
+                  'By default, halfling spearmen prevent internal conflicts in their towns, and guard them against external threats. The more experienced ones are often trained to disarm larger races.'
               };
-            case 'halfing-slingman':
+            case 'halfling-slingman':
               return {
                 epigraph:
-                  'Geralmente, conflitos ofensivos empregados por halfings enfocam táticas de guerrilha, que evitam engajamentos próximos. Nessas ocasiões, fundeiros costumam ser seus principais lutadores.'
+                  'Rather than facing larger races directly, halflings prefer to launch sneak attacks at them when possible. For this, they usually hide slingmen, or place them in hard-to-reach locations.'
               };
-            case 'halfing-bowman':
+            case 'halfling-bowman':
               return {
                 epigraph:
-                  'Embora seja incomun vilas halfings treinarem arqueiros dedicados, muitas incentivam a prática da arquearia organizando competições de tiro com arco.'
+                  'While it is uncommon for halfling towns to train bowmen for combat, some encourage the practice of archery by organizing periodic bow shooting events.'
               };
-            case 'halfing-crossbowman':
+            case 'halfling-crossbowman':
               return {
                 epigraph:
-                  'Ante ataques a uma vila halfing, espera-se que todos seus moradores contribuam para defendê-la. Eles, pois, costumam aprender a usar bestas quando jovens, progredindo segundo sua vontade e aptidão.'
+                  'In a halfling town, all the residents are expected to contribute to defending it from attacks. Thereby, they often learn to use crossbows when young, progressing according to their will and aptitude.'
               };
-            case 'halfing-theurge':
+            case 'halfling-theurge':
               return {
                 epigraph:
-                  'Em vilas halfings, teurgos atuam como sábios e oráculos. Encarregam-se de lançar votos de prosperidade, e de aconselhar seu povo ante a presença de maus augúrios.'
+                  'Theurges of halfling towns are often sages and oracles. They, thus, release their mana in mental pleas to foretell, induce and avert events, and advise their people about the omens received.'
               };
-            case 'halfing-sorcerer':
+            case 'halfling-sorcerer':
               return {
                 epigraph:
-                  'A fragilidade de halfings leva muitas de suas vilas a integrarem seus canalizadores a um pelotão de powthes, prontos para protegê-la em embates arriscados demais para lanças e fundas.'
+                  'The fragility of halflings leads many of their towns to form special squads of powthes, meant to engage in combats too risky for their mundane combatants.'
               };
             case 'gnome-spearman':
               return {
@@ -1462,7 +1462,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser capaz de atacar com "cortar".\n\n' +
                   'Tendo alvo infligido dano com "cortar": o defensor é afastado ou, se esse ataque já o removeria, findado; esta magia é desusada.\n\n' +
-                  'O oponente pode gastar 1 ponto de destino incontestável para que, ao invés de remover seu defensor, o ataque "cortar" de alvo seja automaticamente um crítico.'
+                  'O oponente pode gastar 1 ponto de destino incontestável para que, em vez de remover seu defensor, o ataque "cortar" de alvo seja automaticamente um crítico.'
               };
             case 'fierce-shot':
               return {
@@ -2164,13 +2164,13 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Restless Scouting',
             description:
-              'In deployments, to each active halfing is enabled the full and single action "relocate", whose effect is the same as in redeployments.'
+              'In deployments, to each active halfling is enabled the full and single action "relocate", whose effect is the same as in redeployments.'
           };
         case 'blessed-fate':
           return {
             title: 'Blessed Fate',
             description:
-              'In battle turns, the first fate point used through each halfing is free, and can be used even when their player has no fate points.'
+              'In battle turns, the first fate point used through each halfling is free, and can be used even when their player has no fate points.'
           };
         case 'inbreed-magic':
           return {

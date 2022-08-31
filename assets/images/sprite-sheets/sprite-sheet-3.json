@@ -264,7 +264,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
 	"sourceSize": {"w":128,"h":128}
 },
-"halfing":
+"halfling":
 {
 	"frame": {"x":268,"y":400,"w":128,"h":128},
 	"rotated": false,

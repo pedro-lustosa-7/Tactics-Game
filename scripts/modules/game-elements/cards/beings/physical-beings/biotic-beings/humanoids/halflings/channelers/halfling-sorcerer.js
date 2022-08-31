@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const HalfingCrossbowman = function ( config = {} ) {
+export const HalflingSorcerer = function ( config = {} ) {
   // Iniciação de propriedades
-  HalfingCrossbowman.init( this );
+  HalflingSorcerer.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -14,13 +14,13 @@ export const HalfingCrossbowman = function ( config = {} ) {
       grade = ( function() {
         switch( level ) {
           case 1:
-            return 'rookie';
+            return 'novice';
           case 2:
-            return 'regular';
+            return 'disciple';
           case 3:
-            return 'veteran';
+            return 'adept';
           case 4:
-            return 'elite';
+            return 'master';
         }
       } )();
 
@@ -48,7 +48,7 @@ export const HalfingCrossbowman = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Halfing.call( this, config );
+  m.Halfling.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -56,62 +56,63 @@ export const HalfingCrossbowman = function ( config = {} ) {
 
   //// Estatísticas
   stats: {
-    let fighting = this.content.stats.combativeness.fighting;
+    let fighting = this.content.stats.combativeness.fighting,
+        [ channeling, paths ] = [ this.content.stats.combativeness.channeling, this.content.stats.combativeness.channeling.paths ];
 
-    // De lutador
+    // De lutador e canalizador
     switch( typeset.experience.level ) {
       case 1:
-        // Habilidades
-        fighting.increase( 1, 'crossbow' );
-
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
+
+        // Canalização
+        paths.powth.skill = 1;
         break;
       case 2:
-        // Habilidades
-        fighting.increase( 1, 'crossbow' );
-
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
-        // Trajes
-        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        // Apetrechos
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
+
+        // Canalização
+        paths.powth.skill = 2;
         break;
       case 3:
-        // Habilidades
-        fighting.increase( 2, 'crossbow' );
-
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
-        // Trajes
-        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        // Apetrechos
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
+
+        // Canalização
+        paths.powth.skill = 4;
         break;
       case 4:
-        // Habilidades
-        fighting.increase( 3, 'crossbow' );
-
         // Armas
         this.equip( new m.WeaponDefaultCrossbow( { size: 'small' } ) );
 
-        // Trajes
-        this.equip( new m.GarmentChainMail( { size: 'small' } ) );
-        this.equip( new m.GarmentGambeson( { size: 'small' } ) );
+        // Apetrechos
+        this.equip( new m.ImplementPavise( { size: 'small' } ) );
+
+        // Canalização
+        paths.powth.skill = 5;
     }
+
+    // Definição de configurações finais de canalização
+    channeling.close();
   }
 };
 
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  HalfingCrossbowman.init = function ( creature ) {
+  HalflingSorcerer.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Halfing.init( creature );
+    m.Halfling.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingCrossbowman );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalflingSorcerer );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -123,15 +124,21 @@ defineProperties: {
     let role = content.typeset.role;
 
     /// Nome
-    role.name = 'crossbowman';
+    role.name = 'sorcerer';
+
+    // Atribuição de propriedades de 'content.stats.combativeness'
+    let combativeness = content.stats.combativeness;
+
+    /// Habilidade de canalização
+    combativeness.channeling = {};
   }
 
   // Ordem inicial das variações desta carta na grade
-  HalfingCrossbowman.gridOrder = m.data.cards.creatures.push( HalfingCrossbowman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  HalflingSorcerer.gridOrder = m.data.cards.creatures.push( HalflingSorcerer ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-HalfingCrossbowman.prototype = Object.create( m.Halfing.prototype, {
+HalflingSorcerer.prototype = Object.create( m.Halfling.prototype, {
   // Construtor
-  constructor: { value: HalfingCrossbowman }
+  constructor: { value: HalflingSorcerer }
 } );

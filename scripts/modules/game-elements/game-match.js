@@ -465,8 +465,8 @@ defineProperties: {
           for( let eventName of [ 'cardActivityEnd', 'cardUseEnd' ] )
             m.events[ eventName ].any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
 
-          // Para caso carta alvo seja um halfing
-          if( card instanceof m.Halfing ) {
+          // Para caso carta alvo seja um metadílio
+          if( card instanceof m.Halfling ) {
             // Executa controle de 'Posicionar'
             m.ActionRelocate.controlAvailability( { eventTarget: card } );
 

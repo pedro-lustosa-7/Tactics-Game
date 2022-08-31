@@ -15,7 +15,7 @@ export const ActionRelocate = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( committer instanceof m.Being );
-    m.oAssert( !( gameFlow?.step instanceof m.DeploymentStep ) || committer instanceof m.Halfing );
+    m.oAssert( !( gameFlow?.step instanceof m.DeploymentStep ) || committer instanceof m.Halfling );
     m.oAssert( committer.activity == 'active' );
   }
 
@@ -155,7 +155,7 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Being );
-      m.oAssert( !( m.GameMatch.current?.flow.step instanceof m.DeploymentStep ) || card instanceof m.Halfing );
+      m.oAssert( !( m.GameMatch.current?.flow.step instanceof m.DeploymentStep ) || card instanceof m.Halfling );
       m.oAssert( !eventCategory || eventCategory == 'card-activity' );
     }
 

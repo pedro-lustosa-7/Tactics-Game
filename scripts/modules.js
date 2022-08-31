@@ -172,22 +172,22 @@ export { DwarfAxeman } from './modules/game-elements/cards/beings/physical-being
 export { DwarfSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/dwarves/fighters/dwarf-spearman.js';
 export { DwarfCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/dwarves/fighters/dwarf-crossbowman.js';
 
-///////// Halfings
-export { Halfing } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/halfing.js';
+///////// Metadílios
+export { Halfling } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halflings/halfling.js';
 
 ////////// Comandantes
-export { CommanderDofro } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/commanders/commander-dofro.js';
+export { CommanderDofro } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halflings/commanders/commander-dofro.js';
 
 ////////// Lutadores
-export { HalfingSwordsman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-swordsman.js';
-export { HalfingSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-spearman.js';
-export { HalfingSlingman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-slingman.js';
-export { HalfingBowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-bowman.js';
-export { HalfingCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/fighters/halfing-crossbowman.js';
+export { HalflingSwordsman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halflings/fighters/halfling-swordsman.js';
+export { HalflingSpearman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halflings/fighters/halfling-spearman.js';
+export { HalflingSlingman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halflings/fighters/halfling-slingman.js';
+export { HalflingBowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halflings/fighters/halfling-bowman.js';
+export { HalflingCrossbowman } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halflings/fighters/halfling-crossbowman.js';
 
 ////////// Canalizadores
-export { HalfingTheurge } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/channelers/halfing-theurge.js';
-export { HalfingSorcerer } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halfings/channelers/halfing-sorcerer.js';
+export { HalflingTheurge } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halflings/channelers/halfling-theurge.js';
+export { HalflingSorcerer } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/halflings/channelers/halfling-sorcerer.js';
 
 ///////// Gnomos
 export { Gnome } from './modules/game-elements/cards/beings/physical-beings/biotic-beings/humanoids/gnomes/gnome.js';

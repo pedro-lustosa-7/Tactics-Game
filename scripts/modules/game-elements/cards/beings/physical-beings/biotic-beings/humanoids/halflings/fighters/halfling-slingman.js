@@ -4,9 +4,9 @@ import * as m from '../../../../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const HalfingSlingman = function ( config = {} ) {
+export const HalflingSlingman = function ( config = {} ) {
   // Iniciação de propriedades
-  HalfingSlingman.init( this );
+  HalflingSlingman.init( this );
 
   // Identificadores
   var level = config.level ?? 2,
@@ -48,7 +48,7 @@ export const HalfingSlingman = function ( config = {} ) {
   }
 
   // Superconstrutor
-  m.Halfing.call( this, config );
+  m.Halfling.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -108,12 +108,12 @@ export const HalfingSlingman = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  HalfingSlingman.init = function ( creature ) {
+  HalflingSlingman.init = function ( creature ) {
     // Chama 'init' ascendente
-    m.Halfing.init( creature );
+    m.Halfling.init( creature );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalfingSlingman );
+    if( m.app.isInDevelopment ) m.oAssert( creature instanceof HalflingSlingman );
 
     // Atribuição de propriedades de 'content'
     let content = creature.content;
@@ -129,11 +129,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  HalfingSlingman.gridOrder = m.data.cards.creatures.push( HalfingSlingman ) + ( m.data.cards.creatures.length - 1 ) * 3;
+  HalflingSlingman.gridOrder = m.data.cards.creatures.push( HalflingSlingman ) + ( m.data.cards.creatures.length - 1 ) * 3;
 }
 
 /// Propriedades do protótipo
-HalfingSlingman.prototype = Object.create( m.Halfing.prototype, {
+HalflingSlingman.prototype = Object.create( m.Halfling.prototype, {
   // Construtor
-  constructor: { value: HalfingSlingman }
+  constructor: { value: HalflingSlingman }
 } );

@@ -28,7 +28,7 @@ export const CommanderTheMagnate = function ( config = {} ) {
         race: {
           human: { max: 2 },
           dwarf: { max: 4 },
-          halfing: { max: 2 },
+          halfling: { max: 2 },
           gnome: { max: 2 },
           goblin: { max: 2 },
           ogre: { max: 1 }

@@ -263,14 +263,14 @@ defineProperties: {
               // Para criaturas
               case '2':
                 cardValue +=
-                  card instanceof m.Human   ? '1' :
-                  card instanceof m.Orc     ? '2' :
-                  card instanceof m.Elf     ? '3' :
-                  card instanceof m.Dwarf   ? '4' :
-                  card instanceof m.Halfing ? '5' :
-                  card instanceof m.Gnome   ? '6' :
-                  card instanceof m.Goblin  ? '7' :
-                  card instanceof m.Ogre    ? '8' : '0';
+                  card instanceof m.Human    ? '1' :
+                  card instanceof m.Orc      ? '2' :
+                  card instanceof m.Elf      ? '3' :
+                  card instanceof m.Dwarf    ? '4' :
+                  card instanceof m.Halfling ? '5' :
+                  card instanceof m.Gnome    ? '6' :
+                  card instanceof m.Goblin   ? '7' :
+                  card instanceof m.Ogre     ? '8' : '0';
                 break;
               // Para equipamentos
               case '3':

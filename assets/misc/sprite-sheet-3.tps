@@ -187,7 +187,7 @@
             <key type="filename">../images/source/icons/beings/gnome.png</key>
             <key type="filename">../images/source/icons/beings/goblin.png</key>
             <key type="filename">../images/source/icons/beings/golem.png</key>
-            <key type="filename">../images/source/icons/beings/halfing.png</key>
+            <key type="filename">../images/source/icons/beings/halfling.png</key>
             <key type="filename">../images/source/icons/beings/human.png</key>
             <key type="filename">../images/source/icons/beings/ogre.png</key>
             <key type="filename">../images/source/icons/beings/orc.png</key>
@@ -648,7 +648,7 @@
             <filename>../images/source/icons/beings/elf.png</filename>
             <filename>../images/source/icons/beings/gnome.png</filename>
             <filename>../images/source/icons/beings/goblin.png</filename>
-            <filename>../images/source/icons/beings/halfing.png</filename>
+            <filename>../images/source/icons/beings/halfling.png</filename>
             <filename>../images/source/icons/beings/human.png</filename>
             <filename>../images/source/icons/beings/ogre.png</filename>
             <filename>../images/source/icons/beings/orc.png</filename>

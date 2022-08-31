@@ -27,7 +27,7 @@ export const CommanderGamomba = function ( config = {} ) {
       creature: {
         total: { min: 6, max: 9 },
         race: {
-          halfing: { min: 3, max: 6 },
+          halfling: { min: 3, max: 6 },
           goblin: { min: 3, max: 6 }
         },
         roleType: {

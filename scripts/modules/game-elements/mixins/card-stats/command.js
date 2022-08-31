@@ -22,7 +22,7 @@ export const command = function () {
             orc: {},
             elf: {},
             dwarf: {},
-            halfing: {},
+            halfling: {},
             gnome: {},
             goblin: {},
             ogre: {}

@@ -231,8 +231,8 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Elves' : 'Elf';
         case 'dwarf':
           return config.plural ? 'Dwarves' : 'Dwarf';
-        case 'halfing':
-          return config.plural ? 'Halfings' : 'Halfing';
+        case 'halfling':
+          return config.plural ? 'Halflings' : 'Halfling';
         case 'gnome':
           return config.plural ? 'Gnomes' : 'Gnome';
         case 'goblin':

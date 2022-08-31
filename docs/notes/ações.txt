@@ -31,7 +31,7 @@ Ações por Estágios:
     Ações Plenas:
       Mobilizar
       Convocar      ( Apenas para vothes )
-      Posicionar    ( Apenas para halfings )
+      Posicionar    ( Apenas para metadílios )
 
   Etapa da Alocação:
     Ações Plenas:

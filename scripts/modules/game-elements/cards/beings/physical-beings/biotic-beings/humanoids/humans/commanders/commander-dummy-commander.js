@@ -26,7 +26,7 @@ export const CommanderDummyCommander = function ( config = {} ) {
           orc: { max: Infinity },
           elf: { max: Infinity },
           dwarf: { max: Infinity },
-          halfing: { max: Infinity },
+          halfling: { max: Infinity },
           gnome: { max: Infinity },
           goblin: { max: Infinity },
           ogre: { max: Infinity }

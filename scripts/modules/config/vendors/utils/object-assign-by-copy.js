@@ -1,6 +1,6 @@
 // Adição de método 'oAssignByCopy' a 'Object'
 Object.defineProperty( Object, 'oAssignByCopy', {
-  // Efetivamente torna objetos e arranjos do alvo cópias, ao invés de referências
+  // Efetivamente torna objetos e arranjos do alvo cópias, em vez de referências
   value: function ( child, parent, ...targets ) {
     // Captura nome de propriedades do objeto remetente
     var parentOwnObjects = Object.keys( parent );

@@ -149,7 +149,7 @@ export const Humanoid = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Nomes das raças
-  Humanoid.raceNames = [ 'human', 'orc', 'elf', 'dwarf', 'halfing', 'gnome', 'goblin', 'ogre' ];
+  Humanoid.raceNames = [ 'human', 'orc', 'elf', 'dwarf', 'halfling', 'gnome', 'goblin', 'ogre' ];
 
   // Iniciação de propriedades
   Humanoid.init = function ( humanoid ) {

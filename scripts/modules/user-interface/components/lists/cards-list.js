@@ -87,7 +87,7 @@ export const CardsList = function ( config = {} ) {
         // Identificadores
         let [ scopeSizes, commanderSize ] = [ [], commander.content.typeset.size ],
             sizesByRace = {
-              small: [ 'halfing', 'gnome', 'goblin' ],
+              small: [ 'halfling', 'gnome', 'goblin' ],
               medium: [ 'human', 'orc', 'elf', 'dwarf' ],
               large: [ 'ogre' ]
             };
@@ -192,19 +192,19 @@ export const CardsList = function ( config = {} ) {
         let [ scopePaths, commanderPaths ] = [ [], commander.content.stats.channeling?.paths ?? {} ],
             pathsByRaceAndLevel = {
               metoth: {
-                human: 1, elf: 1, halfing: 1, gnome: 1, goblin: 3, ogre: 1
+                human: 1, elf: 1, halfling: 1, gnome: 1, goblin: 3, ogre: 1
               },
               enoth: {
                 human: 2, orc: 1, elf: 1, gnome: 1, goblin: 2
               },
               powth: {
-                human: 1, elf: 1, halfing: 1, goblin: 1
+                human: 1, elf: 1, halfling: 1, goblin: 1
               },
               voth: {
                 human: 1, orc: 1, elf: 1, gnome: 1
               },
               faoth: {
-                human: 1, orc: 1, elf: 1, halfing: 1, gnome: 1
+                human: 1, orc: 1, elf: 1, halfling: 1, gnome: 1
               }
             };
 

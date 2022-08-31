@@ -9,7 +9,7 @@ export const CommanderDofro = function ( config = {} ) {
   CommanderDofro.init( this );
 
   // Superconstrutor
-  m.Halfing.call( this, config );
+  m.Halfling.call( this, config );
 
   // Atribuição de propriedades pós-superconstrutor
 
@@ -27,7 +27,7 @@ export const CommanderDofro = function ( config = {} ) {
       creature: {
         total: { min: 8, max: 8, constraint: {
           check: ( ...cards ) => cards.every( card =>
-            ( card.content.typeset.race != 'halfing' || card.content.typeset.role.type != 'magical' ) && card.content.typeset.experience.grade != 'elite'
+            ( card.content.typeset.race != 'halfling' || card.content.typeset.role.type != 'magical' ) && card.content.typeset.experience.grade != 'elite'
           )
         } },
         race: {
@@ -35,7 +35,7 @@ export const CommanderDofro = function ( config = {} ) {
           orc: { max: 1 },
           elf: { max: 1 },
           dwarf: { max: 1 },
-          halfing: { min: 3, max: 3 },
+          halfling: { min: 3, max: 3 },
           gnome: { max: 1 },
           goblin: { max: 1 },
           ogre: { max: 1 }
@@ -92,7 +92,7 @@ defineProperties: {
   // Iniciação de propriedades
   CommanderDofro.init = function ( commander ) {
     // Chama 'init' ascendente
-    m.Halfing.init( commander );
+    m.Halfling.init( commander );
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( commander instanceof CommanderDofro );
@@ -135,7 +135,7 @@ defineProperties: {
 }
 
 /// Propriedades do protótipo
-CommanderDofro.prototype = Object.create( m.Halfing.prototype, {
+CommanderDofro.prototype = Object.create( m.Halfling.prototype, {
   // Construtor
   constructor: { value: CommanderDofro }
 } );

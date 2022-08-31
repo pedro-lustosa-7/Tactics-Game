@@ -115,7 +115,7 @@ Elfos:
   AVI
 Anões:
   VAI
-Halfings:
+Metadílios:
   VIA
 Gnomos:
   IAV

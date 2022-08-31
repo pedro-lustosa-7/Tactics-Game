@@ -113,7 +113,7 @@ Anões
     3. Besta + Gládio + Brigantina + Piche
     4. Besta Obra-Prima + Gládio + Brigantina + Piche
 
-Halfings
+Metadílios
   Espadeiros
     1. Alfange + Broquel + Jaquetão
     2. Alfange + Rodela + Brigantina + Jaquetão
@@ -253,7 +253,7 @@ Espadeiros
     2. Gládio Obra-Prima + Escutum + Armadura Escamada
     3. Gládio Obra-Prima + Escutum Obra-Prima + Armadura Escamada
     4. Gládio Obra-Prima + Escutum Obra-Prima + Armadura Escamada
-  Halfings
+  Metadílios
     1. Alfange + Broquel + Jaquetão
     2. Alfange + Rodela + Brigantina + Jaquetão
     3. Espada Bastarda + Rodela + Brigantina + Jaquetão
@@ -307,7 +307,7 @@ Lanceiros
     2. Pique + Armadura Escamada
     3. Pique Obra-Prima + Armadura Escamada
     4. Pique Obra-Prima + Armadura Escamada
-  Halfings
+  Metadílios
     1. Lança + Broquel + Jaquetão
     2. Lança + Rodela + Cota de Malhas + Jaquetão
     3. Rawcon + Rodela + Cota de Malhas + Jaquetão
@@ -329,7 +329,7 @@ Fundeiros
     2. Funda + Jaquetão
     3. Funda + Jaquetão
     4. Funda + Jaquetão
-  Halfings
+  Metadílios
     1. Funda + Jaquetão
     2. Funda Obra-Prima + Jaquetão
     3. Funda Obra-Prima + Cota de Malhas + Jaquetão
@@ -361,7 +361,7 @@ Arqueiros
     2. Arco Curto + Alfange + Jaquetão
     3. Arco Curto + Alfange + Jaquetão + Veneno
     4. Arco Curto Obra-Prima + Alfange + Jaquetão + Veneno
-  Halfings
+  Metadílios
     1. Arco Curto + Jaquetão
     2. Arco Curto + Jaquetão + Piche
     3. Arco Curto + Brigantina + Jaquetão + Piche
@@ -378,7 +378,7 @@ Besteiros
     2. Besta + Gládio + Piche
     3. Besta + Gládio + Brigantina + Piche
     4. Besta Obra-Prima + Gládio + Brigantina + Piche
-  Halfings
+  Metadílios
     1. Besta
     2. Besta + Cota de Malhas + Jaquetão
     3. Besta + Cota de Malhas + Jaquetão
@@ -409,7 +409,7 @@ Magos
     4. Berrante
 
 Feiticeiros
-  Halfings
+  Metadílios
     1. Besta
     2. Besta + Pavês
     3. Besta + Pavês

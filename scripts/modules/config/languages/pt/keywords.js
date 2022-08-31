@@ -241,8 +241,8 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Elfos' : 'Elfo';
         case 'dwarf':
           return config.plural ? 'Anões' : 'Anão';
-        case 'halfing':
-          return config.plural ? 'Halfings' : 'Halfing';
+        case 'halfling':
+          return config.plural ? 'Metadílios' : 'Metadílio';
         case 'gnome':
           return config.plural ? 'Gnomos' : 'Gnomo';
         case 'goblin':

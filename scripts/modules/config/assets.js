@@ -102,7 +102,7 @@ defineProperties: {
         orc: 'orc',
         elf: 'elf',
         dwarf: 'dwarf',
-        halfing: 'halfing',
+        halfling: 'halfling',
         gnome: 'gnome',
         goblin: 'goblin',
         ogre: 'ogre',

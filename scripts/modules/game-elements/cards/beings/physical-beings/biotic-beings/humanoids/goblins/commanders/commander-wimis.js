@@ -35,7 +35,7 @@ export const CommanderWimis = function ( config = {} ) {
           human: { max: 2 },
           orc: { min: 3, max: 4 },
           elf: { max: 2 },
-          halfing: { max: 2 },
+          halfling: { max: 2 },
           ogre: { max: 1 }
         },
         roleType: {

@@ -109,7 +109,7 @@ import * as m from '../../../../modules.js';
                   'Em batalhas, derrotas o oponente caso a relíquia trocada não esteja ativa.',
                 creaturesConstraint:
                   'Sem ' + ( m.languages.keywords.getRoleType( 'magical', { person: true, plural: true } ) + ' ' +
-                  m.languages.keywords.getRace( 'halfing', { plural: true } ) + '; obrigatório ' +
+                  m.languages.keywords.getRace( 'halfling', { plural: true } ) + '; obrigatório ' +
                   m.languages.keywords.getRoleType( 'magical', { person: true } ) + ' de ' + m.languages.keywords.getExperienceLevel( 4 ) ).toLowerCase() + '.'
               };
             case 'finnael':
@@ -141,10 +141,10 @@ import * as m from '../../../../modules.js';
                 title: 'Gamomba',
                 epigraph:
                   'Marginalizada por desejar se tornar uma guerreira a despeito de seu sexo, ainda jovem Gamomba abandonou sua aldeia ogra em busca de maior acolhimento.\n\n' +
-                  'Seus deambulos acabaram quando encontrou moradia em uma vila halfing já habituada a abrigar goblines desertores de maltas próximas. Com o tempo, Gamomba se tornou a principal protetora e matriarca da vila, sendo lá alcunhada de Grande Mãe.',
+                  'Seus deambulos acabaram quando encontrou moradia em uma vila metadília já habituada a abrigar goblines desertores de maltas próximas. Com o tempo, Gamomba se tornou a principal protetora e matriarca da vila, sendo lá alcunhada de Grande Mãe.',
                 effects:
                   'O efeito de "Prontidão Combativa" é aplicado a esta comandante em qualquer zona de engajamento com alguma outra tropa tua.\n\n' +
-                  'Enquanto esta comandante ocupar casas com: halfings teus, atos contra ela para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "engajar" não tem custo de fluxo, e pode mirar qualquer zona de engajamento ocupada.'
+                  'Enquanto esta comandante ocupar casas com: metadílios teus, atos contra ela para os quais possas gastar pontos de destino os usam automática e gratuitamente; goblines teus, sua ação "engajar" não tem custo de fluxo, e pode mirar qualquer zona de engajamento ocupada.'
               };
           }
         } )() );
@@ -318,40 +318,40 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Bestas raramente são vistas no subterrâneo, devido aos costumes anões e à estrutura de suas cidades, que não favorece combates distantes. Todavia, elas são amplamente usadas por anões na superfície.'
               };
-            case 'halfing-swordsman':
+            case 'halfling-swordsman':
               return {
                 epigraph:
-                  'Halfings costumam praticar o uso de espadas somente com intento esportivo. Nas vilas em que são treinados para combates reais, em geral atuam apenas como guardas.'
+                  'Metadílios normalmente usam apenas espadas de madeira, para recreação. Entre os com espadas reais, em geral a finalidade destas é restrita para a defesa pessoal ou de estabelecimentos importantes.'
               };
-            case 'halfing-spearman':
+            case 'halfling-spearman':
               return {
                 epigraph:
-                  'Lanceiros halfings previnem conflitos em suas vilas, e as guardam contra ameaças externas amenas. Os mais experientes são treinados para enfrentar e desarmar raças maiores, se em condições favoráveis.'
+                  'Por padrão, lanceiros metadílios previnem conflitos internos em suas vilas, e as guardam contra ameaças externas. Os mais experientes costumam ser treinados para desarmar raças maiores.'
               };
-            case 'halfing-slingman':
+            case 'halfling-slingman':
               return {
                 epigraph:
-                  'Geralmente, conflitos ofensivos empregados por halfings enfocam táticas de guerrilha, que evitam engajamentos próximos. Nessas ocasiões, fundeiros costumam ser seus principais lutadores.'
+                  'Em vez de enfrentarem raças maiores diretamente, quando possível metadílios preferem lhes desferir ataques sorrateiros. Para isso, costumam ocultar fundeiros, ou os deixar em locais de difícil acesso.'
               };
-            case 'halfing-bowman':
+            case 'halfling-bowman':
               return {
                 epigraph:
-                  'Embora seja incomun vilas halfings treinarem arqueiros dedicados, muitas incentivam a prática da arquearia organizando competições de tiro com arco.'
+                  'Embora seja incomum vilas metadílias treinarem arqueiros para combates, algumas incentivam a prática da arquearia organizando eventos periódicos de tiro com arco.'
               };
-            case 'halfing-crossbowman':
+            case 'halfling-crossbowman':
               return {
                 epigraph:
-                  'Ante ataques a uma vila halfing, espera-se que todos seus moradores contribuam para defendê-la. Eles, pois, costumam aprender a usar bestas quando jovens, progredindo segundo sua vontade e aptidão.'
+                  'Em uma vila metadília, é esperado que todos seus moradores contribuam para a defender de ataques. Lá, eles costumam aprender a usar bestas quando jovens, progredindo segundo sua vontade e aptidão.'
               };
-            case 'halfing-theurge':
+            case 'halfling-theurge':
               return {
                 epigraph:
-                  'Em vilas halfings, teurgos atuam como sábios e oráculos. Encarregam-se de lançar votos de prosperidade, e de aconselhar seu povo ante a presença de maus augúrios.'
+                  'Teurgos de vilas metadílias costumam ser sábios e oráculos. Eles, pois, liberam seu mana em rogos mentais para predizer, suscitar e prevenir eventos, e aconselham seu povo ante os augúrios recebidos.'
               };
-            case 'halfing-sorcerer':
+            case 'halfling-sorcerer':
               return {
                 epigraph:
-                  'A fragilidade de halfings leva muitas de suas vilas a integrarem seus canalizadores a um pelotão de powthes, prontos para protegê-la em embates arriscados demais para lanças e fundas.'
+                  'A fragilidade de metadílios leva muitas de suas vilas a formarem esquadrões especiais de powthes, a participarem de combates arriscados demais para seus combatentes mundanos.'
               };
             case 'gnome-spearman':
               return {
@@ -1461,7 +1461,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser capaz de atacar com "cortar".\n\n' +
                   'Tendo alvo infligido dano com "cortar": o defensor é afastado ou, se esse ataque já o removeria, findado; esta magia é desusada.\n\n' +
-                  'O oponente pode gastar 1 ponto de destino incontestável para que, ao invés de remover seu defensor, o ataque "cortar" de alvo seja automaticamente um crítico.'
+                  'O oponente pode gastar 1 ponto de destino incontestável para que, em vez de remover seu defensor, o ataque "cortar" de alvo seja automaticamente um crítico.'
               };
             case 'fierce-shot':
               return {
@@ -2163,13 +2163,13 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Batedores Irrequietos',
             description:
-              'Em mobilizações, a cada halfing ativo é habilitada a ação plena e singular "posicionar", cujo efeito é igual ao em remobilizações.'
+              'Em mobilizações, a cada metadílio ativo é habilitada a ação plena e singular "posicionar", cujo efeito é igual ao em remobilizações.'
           };
         case 'blessed-fate':
           return {
             title: 'Destino Agraciado',
             description:
-              'Em turnos da batalha, o primeiro ponto de destino usado via cada halfing é gratuito, e pode o ser mesmo quando seu jogador não tiver pontos de destino.'
+              'Em turnos da batalha, o primeiro ponto de destino usado via cada metadílio é gratuito, e pode o ser mesmo quando seu jogador não tiver pontos de destino.'
           };
         case 'inbreed-magic':
           return {
