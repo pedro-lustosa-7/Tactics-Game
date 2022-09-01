@@ -356,32 +356,32 @@ import * as m from '../../../../modules.js';
             case 'gnome-spearman':
               return {
                 epigraph:
-                  'Lanceiros costumam ser os únicos lutadores próximos da linha de defesa de sociedades gnomas. Como lá, porém, guerras são raras, normalmente apenas uma ínfima parcela desses combatentes é experiente.'
+                  'Guerras são raras em sociedades gnomas. Lá, uma comuna não costuma ter mais que um punhado de combatentes mundanos – geralmente, lanceiros – para sua defesa, muitos dos que nunca estiveram em combate.'
               };
             case 'gnome-slingman':
               return {
                 epigraph:
-                  'É comum que em suas sociedades muitos gnomos manejem fundas, embora isso seja derivado de motivações antes culturais do que bélicas.'
+                  'Algumas comunas gnomas têm uma expressiva quantidade de fundeiros, embora isso ocorra, sobretudo, por motivações culturais, visto que muitas atividades recreativas dessas comunas usam fundas.'
               };
             case 'gnome-crossbowman':
               return {
                 epigraph:
-                  'Em geral, gnomos preferem lidar com combates subjugando mentalmente seus confrontantes, mas, para casos em que a neutralização destes demande rapidez, besteiros costumam ser a melhor resposta.'
+                  'Na maioria das situações, gnomos combatem apenas com suas mentes, subjugando a vontade do adversário. Contra os mais resolutos ou contra grandes grupos inimigos, bestas também costumam ser usadas.'
               };
             case 'gnome-theurge':
               return {
                 epigraph:
-                  'Reza a lenda que a energia mágica de gnomos é uma dádiva de Celéstia. Assim, a seus teurgos cabe intermediar relações com entes celestiais, na expectativa de que ela nunca deixe de verter.'
+                  'Reza a lenda que a energia mágica inerente a todo gnomo é uma dádiva de Celéstia. Na expectativa de que ela nunca deixe de verter, gnomos teurgos frequentemente se relacionam com entes celestiais.'
               };
             case 'gnome-warlock':
               return {
                 epigraph:
-                  'Nenhum gnomo precisa de pactos para canalizar. Seus bruxos, pois, são os com aval para submissão de entes abissais, a fim de usá-los para o bem comum de sua sociedade.'
+                  'Nenhum gnomo precisa de pactos para canalizar. Ainda assim, em algumas comunas suas existe bruxaria, mas lá ela consiste na submissão de entes abissais, a fim de que sejam usados para o bem comunal.'
               };
             case 'gnome-wizard':
               return {
                 epigraph:
-                  'Gnomos magos costumam ser polímatas. Muitos atuam como educadores, ensinando novas gerações a controlar e a usar responsavelmente sua capacidade mágica.'
+                  'Em sociedades gnomas, os magos costumam ser polímatas. Muitos atuam como educadores, ensinando novas gerações a controlar e a usar responsavelmente sua energia mágica.'
               };
             case 'goblin-maceman':
               return {

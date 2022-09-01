@@ -356,32 +356,32 @@ import * as m from '../../../../modules.js';
             case 'gnome-spearman':
               return {
                 epigraph:
-                  'Lanceiros costumam ser os únicos lutadores próximos da linha de defesa de sociedades gnomas. Como lá, porém, guerras são raras, normalmente apenas uma ínfima parcela desses combatentes é experiente.'
+                  'Wars are rare in gnome societies. There, a commune usually has no more than a handful of mundane combatants — usually, spearmen — for its defense, many of whom have never been in a combat.'
               };
             case 'gnome-slingman':
               return {
                 epigraph:
-                  'É comum que em suas sociedades muitos gnomos manejem fundas, embora isso seja derivado de motivações antes culturais do que bélicas.'
+                  'Some gnome communes have a significant amount of slingmen, although this is mostly for cultural reasons, since many recreational activities in these communes use slings.'
               };
             case 'gnome-crossbowman':
               return {
                 epigraph:
-                  'Em geral, gnomos preferem lidar com combates subjugando mentalmente seus confrontantes, mas, para casos em que a neutralização destes demande rapidez, besteiros costumam ser a melhor resposta.'
+                  'In most situations, gnomes fight with only their minds, subduing their opponent\'s will. Against the more resolute or against large enemy groups, crossbows are also often used.'
               };
             case 'gnome-theurge':
               return {
                 epigraph:
-                  'Reza a lenda que a energia mágica de gnomos é uma dádiva de Celéstia. Assim, a seus teurgos cabe intermediar relações com entes celestiais, na expectativa de que ela nunca deixe de verter.'
+                  'Legend has it that the magical energy inherent in every gnome is a gift from Celestia. In the hope that it never ceases to flow, gnome theurges often build relationships with celestial beings.'
               };
             case 'gnome-warlock':
               return {
                 epigraph:
-                  'Nenhum gnomo precisa de pactos para canalizar. Seus bruxos, pois, são os com aval para submissão de entes abissais, a fim de usá-los para o bem comum de sua sociedade.'
+                  'No gnome needs pacts to channel. Even so, there is warlockry in some of their communes, but there it consists of the submission of abyssal beings, in order for them to be used for the communal good.'
               };
             case 'gnome-wizard':
               return {
                 epigraph:
-                  'Gnomos magos costumam ser polímatas. Muitos atuam como educadores, ensinando novas gerações a controlar e a usar responsavelmente sua capacidade mágica.'
+                  'In gnome societies, wizards are often polymaths. Many serve as educators, teaching new generations how to control and responsibly use their magical energy.'
               };
             case 'goblin-maceman':
               return {
