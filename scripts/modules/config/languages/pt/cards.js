@@ -386,22 +386,22 @@ import * as m from '../../../../modules.js';
             case 'goblin-maceman':
               return {
                 epigraph:
-                  'Goblines buscam lutas em que possam desabilitar rapidamente seus alvos, geralmente muito maiores. Maltas com acesso a venenos paralisantes costumam os untar a armas como manguais.'
+                  'Goblines buscam lutas em que possam neutralizar rapidamente seus adversários. Um método que comumente empregam para esse fim é o uso de venenos paralisantes, untados a armas como manguais.'
               };
             case 'goblin-axeman':
               return {
                 epigraph:
-                  'Quando um alvo é capturado vivo, ele costuma entreter uma malta até seu sucumbimento. Muitas das brincadeiras envolvem decepamentos, via os que os filhotes ganham prática com o uso de armas de corte.'
+                  'Quando uma malta de goblines captura um humanoide vivo, ele costuma a entreter até sucumbir. Muitas das brincadeiras usam machados, via que os filhotes da malta aprendem a os manejar com eficiência.'
               };
             case 'goblin-crossbowman':
               return {
                 epigraph:
-                  'Goblines têm uma visão ruim, pelo que evitam usar armas de disparo. Contudo, para contingências, maltas comumente estocam um punhado das bestas que encontram em seus saques.'
+                  'Por terem uma visão ruim, goblines evitam usar armas de disparo. Apesar disso, muitas de suas maltas costumam manter por perto um punhado das bestas que encontram em seus saques, para contingências.'
               };
             case 'goblin-sorcerer':
               return {
                 epigraph:
-                  'Goblines canalizadores costumam liderar sua malta. A mortalidade entre eles, porém, é elevada, visto que apenas um punhado abosca uma posição de comando.'
+                  'Canalizadores costumam comandar maltas goblines, eliminando seus concorrentes. Quando um morre, é comum que sua malta se dissolva em menores, que lutam pelo comando até ele ser de um novo canalizador.'
               };
             case 'ogre-maceman':
               return {

@@ -386,22 +386,22 @@ import * as m from '../../../../modules.js';
             case 'goblin-maceman':
               return {
                 epigraph:
-                  'Goblines buscam lutas em que possam desabilitar rapidamente seus alvos, geralmente muito maiores. Maltas com acesso a venenos paralisantes costumam os untar a armas como manguais.'
+                  'Goblins seek fights in which they can quickly neutralize their opponents. One method they commonly employ to this end is the use of paralyzing poisons, coated to weapons such as flails.'
               };
             case 'goblin-axeman':
               return {
                 epigraph:
-                  'Quando um alvo é capturado vivo, ele costuma entreter uma malta até seu sucumbimento. Muitas das brincadeiras envolvem decepamentos, via os que os filhotes ganham prática com o uso de armas de corte.'
+                  'When a pack of goblins captures a humanoid alive, they usually entertain the pack until their death. Many of the plays use axes, through which the pack\'s offspring learn to handle them efficiently.'
               };
             case 'goblin-crossbowman':
               return {
                 epigraph:
-                  'Goblines têm uma visão ruim, pelo que evitam usar armas de disparo. Contudo, para contingências, maltas comumente estocam um punhado das bestas que encontram em seus saques.'
+                  'Due to their poor eyesight, goblins avoid using ranged weapons. Despite that, many of their packs tend to keep around a handful of the crossbows they find in their raids, for contingencies.'
               };
             case 'goblin-sorcerer':
               return {
                 epigraph:
-                  'Goblines canalizadores costumam liderar sua malta. A mortalidade entre eles, porém, é elevada, visto que apenas um punhado abosca uma posição de comando.'
+                  'Channelers often command goblin packs, eliminating their competitors. When one dies, it is common for their pack to dissolve into smaller ones, which fight for command until a new channeler holds it.'
               };
             case 'ogre-maceman':
               return {
