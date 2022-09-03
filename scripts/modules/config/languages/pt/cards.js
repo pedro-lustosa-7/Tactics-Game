@@ -406,22 +406,22 @@ import * as m from '../../../../modules.js';
             case 'ogre-maceman':
               return {
                 epigraph:
-                  'Em aldeias ogras, claveiros são por padrão guerreiros de segunda classe: homens de porte físico mediano, que constituem a maior parte [dos lutadores/da população masculina] de sua aldeia.'
+                  'Em aldeias ogras, claveiros são geralmente guerreiros de segunda classe: homens de força mediana, que constituem a maioria dos lutadores de sua aldeia.'
               };
             case 'ogre-axeman':
               return {
                 epigraph:
-                  'Os ogros mais robustos de uma aldeia costumam ser escolhidos para – geralmente, enquanto machadeiros – serem seus guerreiros de primeira classe, a lidarem com guerras e com a administração da aldeia.'
+                  'Quando viável, a maioria dos ogros – em particular, os mais robustos – prefere enfrentar seus inimigos com as próprias mãos. Para combates armados, esses ogros costumam ser munidos de machados.'
               };
             case 'ogre-slingman':
               return {
                 epigraph:
-                  'Ogros varões franzinos costumam ocupar posições desprestigiadas em sua aldeia. Os que, porém, desejam participar de embates geralmente são aceitos enquanto fundeiros.'
+                  'Em uma aldeia ogra, homens franzinos costumam ocupar posições desprestigiadas. Os que, porém, desejam participar de combates geralmente são aceitos enquanto fundeiros, se habilidosos.'
               };
             case 'ogre-wizard':
               return {
                 epigraph:
-                  'Por superstição, ogros costumam proibir a prática de magia em suas aldeias. Todavia, eles permitem que alguns desenvolvam sua energia mágica a fim de que atuem como um antídoto para esse veneno.'
+                  'Por superstição, aldeias ogras costumam proibir quaisquer práticas de magia, à exceção das que possam ser usadas como um antídoto para esse veneno.'
               };
           }
         } )() );

@@ -406,22 +406,22 @@ import * as m from '../../../../modules.js';
             case 'ogre-maceman':
               return {
                 epigraph:
-                  'Em aldeias ogras, claveiros são por padrão guerreiros de segunda classe: homens de porte físico mediano, que constituem a maior parte [dos lutadores/da população masculina] de sua aldeia.'
+                  'In ogre villages, macemen are usually second-class warriors: men of average strength, who make up the majority of their village\'s fighters.'
               };
             case 'ogre-axeman':
               return {
                 epigraph:
-                  'Os ogros mais robustos de uma aldeia costumam ser escolhidos para – geralmente, enquanto machadeiros – serem seus guerreiros de primeira classe, a lidarem com guerras e com a administração da aldeia.'
+                  'When feasible, most ogres – particularly, the sturdier ones – prefer to face their enemies with their bare hands. For armed combats, these ogres are usually armed with axes.'
               };
             case 'ogre-slingman':
               return {
                 epigraph:
-                  'Ogros varões franzinos costumam ocupar posições desprestigiadas em sua aldeia. Os que, porém, desejam participar de embates geralmente são aceitos enquanto fundeiros.'
+                  'In an ogre village, skinny men tend to occupy lowly roles. Those, however, who wish to engage in combats are generally accepted as slingmen, provided they are skilled.'
               };
             case 'ogre-wizard':
               return {
                 epigraph:
-                  'Por superstição, ogros costumam proibir a prática de magia em suas aldeias. Todavia, eles permitem que alguns desenvolvam sua energia mágica a fim de que atuem como um antídoto para esse veneno.'
+                  'Out of superstition, ogre villages usually forbid all practices of magic, except for those that can be used as an antidote to this poison.'
               };
           }
         } )() );
