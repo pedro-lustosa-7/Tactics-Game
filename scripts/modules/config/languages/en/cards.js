@@ -445,68 +445,68 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'Beast' ),
                 epigraph:
-                  'Ursos-pardos têm um porte formidável, e, quando em confrontos, lutam com suas garras e presas.'
+                  'Brown bears have a formidable build. When fighting, they use their claws and fangs.'
               };
             case 'wolf':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'Beast' ),
                 epigraph:
-                  'Um único lobo não costuma ser uma ameaça grande para combatentes armados, mas, em números, matam com facilidade os que estiverem desprotegidos.'
+                  'A single wolf is not usually a problem for provisioned fighters, but in numbers they can become a significant threat.'
               };
             case 'swarm':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'Beast' ),
                 epigraph:
-                  'Um enxame de abelhas não pode ser disperso através de armas tradicionais, e ataca incessantemente seu alvo.',
+                  'A swarm of bees cannot be dispersed by conventional weapons, and attacks its target relentlessly.',
                 effects:
-                  'Não pode ser o alvo direto de ataques e magias.\n\n' +
-                  'Seu ataque: dura 5 segmentos, em que são desferidos 2 pontos por segmento; enquanto em andamento, torna seu alvo indefeso; esgota seu alvo se lhe infligir ao menos 5 pontos de dano; ao ser concluído, remove esta criatura.\n\n' +
-                  'Esta criatura sempre levita.'
+                  'It cannot be the direct target of attacks and magics.\n\n' +
+                  'Its attack: lasts 5 segments, in which 2 points are inflicted per segment; while in progress, occupies its target; once inflicts 5 damage points to its target, stuns them until it finishes; when finished, removes this creature.\n\n' +
+                  'It is always floating.'
               };
             case 'golem':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'Moldados com ferro, golens são animados através da transferência de uma alma humanoide para seu corpo. Essa alma, sem mais memórias e volição, é incapaz de outro intento senão o de servir a seu dono.'
+                  'Shaped with iron, golems are animated by transferring a humanoid soul into their body. This soul, no longer having memories and volition, is incapable of anything other than serving its master.'
               };
             case 'golden-salamander':
               return {
                 title: m.languages.keywords.getRace( 'goldenSalamander' ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'O fogo mágico, quando imbuído com intento, comumente se afigura como uma salamandra agigantada. Suas chamas são domadas de modo a sempre se direcionarem rumo aos inimigos de seu mestre.',
+                  'The magic fire, when imbued with intent, commonly appears as a giant salamander. Its flames are tamed so that they are directed at the enemies of their master.',
                 effects:
-                  'Em pós-combates, perde 8 pontos de vida.'
+                  'In post-combats, it loses 8 health points.'
               };
             case 'indigo-salamander':
               return {
                 title: m.languages.keywords.getRace( 'indigoSalamander' ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'Um fogo imbuído com perversidade emite mais calor, mas se torna mais bravio. Alcunhado de fogo maldito, fortalece-se ante a agonia de quem consome, e é embevecido pela vontade de extinguir.',
+                  'A fire imbued with wickedness emits more heat, but becomes wilder. Dubbed fiendfyre, it sustains itself on the agony of the one it consumes, and is intoxicated by its will to extinguish.',
                 effects:
-                  'Em pós-combates, perde 8 pontos de vida; em combates, restaura 1 ponto de vida para cada 2 pontos de dano que infligir.\n\n' +
-                  'Torna-se caótica e permanentemente incontrolável tão logo o convocante seja inativado, ou no pós-combate de um turno em cujo combate não acionou "atacar".\n\n' +
-                  'Finda alvos que remover.'
+                  'In post-combats, it loses 8 health points; in combats, it restores 1 health point for every 2 damage points it inflicts.\n\n' +
+                  'It becomes chaotic and permanently uncontrollable as soon as its summoner is inactivated, or in the post-combat of a turn in whose combat it did not commit "attack".\n\n' +
+                  'It ends the targets it removes.'
               };
             case 'undead':
               return {
                 title: `${ m.languages.keywords.getRace( card.sourceBeing.content.typeset.race ) } ${ m.languages.keywords.getRace( cardRace ) }`,
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'Corpos de mortos são animados via o mesmo princípio que rege outras animações. A facilidade para, em batalhas, massificá-los e os empregar em combate os torna uma escolha comum lá.'
+                  'Dead bodies are animated through the same principle that drives other animations. Their accessibility in battles makes their use in warfare particularly common.'
               };
             case 'tulpa':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas ideativamente, costumam servir de alimento mânico a canalizadores.',
+                  'Tulpas are thought-forms with enough substance to manifest outside of their creator mind. When very identity-strengthened, they tend to serve as mana food for channelers.',
                 effects:
-                  'Em pós-combates, restaura 2 pontos de energia.'
+                  'In post-combats, it restores 2 energy points.'
               };
             case 'spirit':
               return {

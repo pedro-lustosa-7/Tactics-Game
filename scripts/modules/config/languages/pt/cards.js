@@ -445,25 +445,25 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'Beast' ),
                 epigraph:
-                  'Ursos-pardos têm um porte formidável, e, quando em confrontos, lutam com suas garras e presas.'
+                  'Ursos-pardos têm um porte formidável. Quando em confrontos, lutam com suas garras e presas.'
               };
             case 'wolf':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'Beast' ),
                 epigraph:
-                  'Um único lobo não costuma ser uma ameaça grande para combatentes armados, mas, em números, matam com facilidade os que estiverem desprotegidos.'
+                  'Um único lobo não costuma ser um problema para combatentes provisionados, mas, em números, podem se tornar uma ameaça considerável.'
               };
             case 'swarm':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'Beast' ),
                 epigraph:
-                  'Um enxame de abelhas não pode ser disperso através de armas tradicionais, e ataca incessantemente seu alvo.',
+                  'Um enxame de abelhas não pode ser disperso através de armas convencionais, e ataca seu alvo incessantemente.',
                 effects:
                   'Não pode ser o alvo direto de ataques e magias.\n\n' +
-                  'Seu ataque: dura 5 segmentos, em que são desferidos 2 pontos por segmento; enquanto em andamento, torna seu alvo indefeso; esgota seu alvo se lhe infligir ao menos 5 pontos de dano; ao ser concluído, remove esta criatura.\n\n' +
-                  'Esta criatura sempre levita.'
+                  'Seu ataque: dura 5 segmentos, em que são infligidos 2 pontos por segmento; enquanto em andamento, ocupa seu alvo; assim que infligir 5 pontos de dano a seu alvo, atordoa-o até sua conclusão; ao ser concluído, remove esta criatura.\n\n' +
+                  'Sempre levita.'
               };
             case 'golem':
               return {
@@ -477,7 +477,7 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( 'goldenSalamander' ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'O fogo mágico, quando imbuído com intento, comumente se afigura como uma salamandra agigantada. Suas chamas são domadas de modo a sempre se direcionarem rumo aos inimigos de seu mestre.',
+                  'O fogo mágico, quando imbuído com intento, comumente se afigura como uma salamandra agigantada. Suas chamas são domadas de modo a se direcionarem aos inimigos de seu mestre.',
                 effects:
                   'Em pós-combates, perde 8 pontos de vida.'
               };
@@ -486,10 +486,10 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( 'indigoSalamander' ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'Um fogo imbuído com perversidade emite mais calor, mas se torna mais bravio. Alcunhado de fogo maldito, fortalece-se ante a agonia de quem consome, e é embevecido pela vontade de extinguir.',
+                  'Um fogo imbuído com perversidade emite mais calor, mas se torna mais bravio. Alcunhado de fogo maldito, ele se sustenta com a agonia de quem consome, e é embevecido pela vontade de extinguir.',
                 effects:
                   'Em pós-combates, perde 8 pontos de vida; em combates, restaura 1 ponto de vida para cada 2 pontos de dano que infligir.\n\n' +
-                  'Torna-se caótica e permanentemente incontrolável tão logo o convocante seja inativado, ou no pós-combate de um turno em cujo combate não acionou "atacar".\n\n' +
+                  'Torna-se caótica e permanentemente incontrolável tão logo seu convocante seja inativado, ou no pós-combate de um turno em cujo combate não acionou "atacar".\n\n' +
                   'Finda alvos que remover.'
               };
             case 'undead':
@@ -497,14 +497,14 @@ import * as m from '../../../../modules.js';
                 title: `${ m.languages.keywords.getRace( card.sourceBeing.content.typeset.race ) } ${ m.languages.keywords.getRace( cardRace ) }`,
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'Corpos de mortos são animados via o mesmo princípio que rege outras animações. A facilidade para, em batalhas, massificá-los e os empregar em combate os torna uma escolha comum lá.'
+                  'Corpos de mortos são animados via o mesmo princípio que rege outras animações. Sua acessibilidade em batalhas torna seu uso para fins bélicos particularmente comum.'
               };
             case 'tulpa':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas ideativamente, costumam servir de alimento mânico a canalizadores.',
+                  'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas identitariamente, costumam servir de alimento mânico a canalizadores.',
                 effects:
                   'Em pós-combates, restaura 2 pontos de energia.'
               };
