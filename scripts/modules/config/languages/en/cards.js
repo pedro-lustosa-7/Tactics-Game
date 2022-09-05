@@ -486,7 +486,7 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( 'indigoSalamander' ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'A fire imbued with wickedness emits more heat, but becomes wilder. Dubbed fiendfyre, it sustains itself on the agony of the one it consumes, and is intoxicated by its will to extinguish.',
+                  'A fire imbued with wickedness emits more heat, but becomes wilder. Dubbed fiendfyre, it sustains itself on the agony of the one it consumes, and is intoxicated by the will to extinguish.',
                 effects:
                   'In post-combats, it loses 8 health points; in combats, it restores 1 health point for every 2 damage points it inflicts.\n\n' +
                   'It becomes chaotic and permanently uncontrollable as soon as its summoner is inactivated, or in the post-combat of a turn in whose combat it did not commit "attack".\n\n' +
@@ -504,7 +504,7 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Tulpas are thought-forms with enough substance to manifest outside of their creator mind. When very identity-strengthened, they tend to serve as mana food for channelers.',
+                  'Tulpas are thought-forms with enough substance to manifest outside of their creator mind. When very energetically strengthened, they tend to serve as mana food for channelers.',
                 effects:
                   'In post-combats, it restores 2 energy points.'
               };
@@ -513,29 +513,29 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Espíritos são consciências de [desacordados/falecidos], que ambulam o plano etéreo. Ainda que em um corpo de energia não visível à maioria dos entes físicos, interações mentais entre ambos são comuns.',
+                  'Spirits are consciousnesses of the [unawakened/deceased], who roam the ethereal plane. Even though they are not visible to most physical beings, mental interactions between the two are common.',
                 effects:
-                  'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que metade da base.\n\n' +
-                  'Na delonga de ataque "arrebatar", o ponto de destino usável pelo oponente reduz o dano desse ataque para 0.'
+                  'Its attack "rapture" only targets those whose current health is equal to or less than half of their base health.\n\n' +
+                  'In the overtime of its attack "rapture", the opponent\'s usable fate point reduces that attack\'s damage to 0, whereas your usable fate point only negates this possible effect.'
               };
             case 'demon':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Demônios são nativos do Abismo, um plano onde escravizam espíritos para mormente desfrutarem de sua energia e os usarem em operações no plano etéreo ou em conflitos hierárquicos.',
+                  'Demons are native of the Abyss, a plane of high negativity. There, they enslave spirits, mainly to benefit from their energy and use them in internal conflicts or in operations on the ethereal plane.',
                 effects:
-                  'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que 3/4 da base.'
+                  'Its attack "rapture" only targets those whose current health is equal to or less than 3/4 of their base health.'
               };
             case 'angel':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Anjos habitam Celéstia, um plano tão sutil que não se sabe de espíritos para lá atraídos que tenham voltado. Detêm extremo poder e positividade, mas, sempre impassíveis e distantes, são inescrutáveis.',
+                  'Angels inhabit Celestia, a plane so subtle that no spirits drawn there are known to have returned. They hold extreme power and positivity, but, always impassive and distant, are inscrutable.',
                 effects:
-                  'Não pode ser o alvo direto de ataques e magias.\n\n' +
-                  'É removido tão logo uses uma magia negativa.'
+                  'It cannot be the direct target of attacks and magics.\n\n' +
+                  'It is removed as soon as you use a negative magic.'
               };
           }
         } )() );

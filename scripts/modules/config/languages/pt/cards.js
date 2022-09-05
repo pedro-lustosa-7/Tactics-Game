@@ -504,7 +504,7 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas identitariamente, costumam servir de alimento mânico a canalizadores.',
+                  'Tulpas são formas-pensamento com substância suficiente para se manifestarem fora de sua mente criadora. Quando muito fortalecidas energeticamente, costumam servir de alimento mânico a canalizadores.',
                 effects:
                   'Em pós-combates, restaura 2 pontos de energia.'
               };
@@ -513,19 +513,19 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Espíritos são consciências de [desacordados/falecidos], que ambulam o plano etéreo. Ainda que em um corpo de energia não visível à maioria dos entes físicos, interações mentais entre ambos são comuns.',
+                  'Espíritos são consciências de [desacordados/falecidos], que ambulam o plano etéreo. Ainda que eles não sejam visíveis à maioria dos entes físicos, interações mentais entre ambos são comuns.',
                 effects:
-                  'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que metade da base.\n\n' +
-                  'Na delonga de ataque "arrebatar", o ponto de destino usável pelo oponente reduz o dano desse ataque para 0.'
+                  'Ataque "arrebatar" apenas mira os cuja vida atual seja igual ou menor que metade da vida base.\n\n' +
+                  'Na delonga de ataque "arrebatar", o ponto de destino usável pelo oponente reduz o dano desse ataque para 0, ao passo que o ponto de destino usável por ti apenas anula esse eventual efeito.'
               };
             case 'demon':
               return {
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'AstralBeing' ),
                 epigraph:
-                  'Demônios são nativos do Abismo, um plano onde escravizam espíritos para mormente desfrutarem de sua energia e os usarem em operações no plano etéreo ou em conflitos hierárquicos.',
+                  'Demônios são nativos do Abismo, um plano de alta negatividade. Lá, eles escravizam espíritos, para mormente usufruírem de sua energia e os usarem em conflitos internos ou em operações no plano etéreo.',
                 effects:
-                  'Ataque "arrebatar" apenas mira os com vida atual igual ou menor que 3/4 da base.'
+                  'Ataque "arrebatar" apenas mira os cuja vida atual seja igual ou menor que 3/4 da vida base.'
               };
             case 'angel':
               return {
