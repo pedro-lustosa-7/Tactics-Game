@@ -571,7 +571,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Porrete Cravado',
                 epigraph:
-                  'Quando em dúvida se um simples porrete resolverá um engajamento, povos rústicos costumam adicionar cravas a ele.'
+                  'Quando em dúvida se um simples porrete bastará para uma luta, povos primitivos costumam adicionar cravas a ele.'
               };
             case 'flanged-mace':
               return {
@@ -585,7 +585,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Martelo de Guerra',
                 epigraph:
-                  'Martelos de guerra foram projetados para destruir armaduras pesadas – e quem quer que as esteja trajando.',
+                  'Martelos de guerra são projetados para destruir armaduras pesadas – e quem quer que as esteja trajando.',
                 effects:
                   'Penetração de ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".\n\n' +
                   'Esta arma é afastada se ataque "perfurar" infligir a seu alvo ao menos 1 ponto de ataque mas não o remover.'
@@ -594,7 +594,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Gada',
                 epigraph:
-                  'Gadas, empregados por muitas civilizações desde suas origens, continuam sendo armas eficazes, mas apenas os mais fortes dos combatentes conseguem os manejar adequadamente.',
+                  'Gadas, empregados desde os primórdios de muitas civilizações, continuam sendo armas eficazes, mas apenas quando usados por combatentes com a força adequada.',
                 effects:
                   'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.'
               };
@@ -602,7 +602,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Mangual',
                 epigraph:
-                  'Manguais não são muito precisos, mas, por desferirem ataques em rápida sucessão, eventualmente acertam alguém.',
+                  'Manguais não desferem ataques precisos, mas, por os desferirem em rápida sucessão, eventualmente algum acerta seu alvo.',
                 effects:
                   'Ataque "bater" não pode ser defendido com "bloquear".'
               };
@@ -610,7 +610,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Malho Esmagador',
                 epigraph:
-                  'Destemido, o anão investiu rumo ao inimigo com seu malho encantado, e com facilidade acertou seu busto. Após o impacto, de seu corpo, de pedra, não restou nada senão ruína e pó.',
+                  'Destemido, o anão desferiu com seu malho encantado uma poderosa pancada contra o busto do inimigo. Após o impacto, de seu corpo rochoso não restou nada senão ruína e pó.',
                 effects:
                   'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.\n\n' +
                   'Ataque "bater" afasta alvos vinculados a "Pele Rochosa" ao lhes infligir um dano crítico.'
@@ -619,13 +619,13 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Gládio',
                 epigraph:
-                  'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram a arma padrão de espadeiros. Na atualidade, eles mormente são uma arma de defesa pessoal.'
+                  'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram uma arma costumeira entre espadeiros. Na atualidade, eles mormente são usados para a defesa pessoal.'
               };
             case 'falchion':
               return {
                 title: 'Alfange',
                 epigraph:
-                  'Em batalhas, alfanges costumam ser usadas como armas de contingência, geralmente por os que preferem não estar em engajamentos próximos se puderem evitar.'
+                  'Em batalhas, alfanges costumam ser armas secundárias, usadas por os que preferem não estar em engajamentos próximos se puderem evitar.'
               };
             case 'bastard-sword':
               return {
@@ -637,7 +637,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Montante',
                 epigraph:
-                  'Um montante habilmente manejado desmembra facilmente qualquer um sem proteção adequada.'
+                  'Devido a seu tamanho, o uso de montantes para a defesa cotidiana é impraticável. A fim de que sejam desembainhados de forma rápida, combatentes tipicamente os carregam apoiados a seus ombros.'
               };
             case 'radiance':
               return {
@@ -659,7 +659,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Bardiche',
                 epigraph:
-                  'Poucos são os que desprovidos de proteção enfrentariam bardicheiros. Ainda menos vivem para arriscar uma segunda vez.'
+                  'Poucos são os que enfrentam um bardicheiro desprovidos de proteção adequada. Ainda menos são os que vivem para arriscar uma segunda vez.'
               };
             case 'pollaxe':
               return {

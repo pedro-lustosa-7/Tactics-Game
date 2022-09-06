@@ -236,7 +236,7 @@ import * as m from '../../../../modules.js';
             case 'orc-axeman':
               return {
                 epigraph:
-                  'The battle axe is often the most appreciated weapon by orc tribes. Many axemen from these tribes also use shields, although they are not averse to amassing battle scars.'
+                  'The battle axe is often the most valued weapon of orc tribes. Many axemen from these tribes also use shields, although they are not averse to amassing battle scars.'
               };
             case 'orc-spearman':
               return {
@@ -490,7 +490,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In post-combats, it loses 8 health points; in combats, it restores 1 health point for every 2 damage points it inflicts.\n\n' +
                   'It becomes chaotic and permanently uncontrollable as soon as its summoner is inactivated, or in the post-combat of a turn in whose combat it did not commit "attack".\n\n' +
-                  'It ends the targets it removes.'
+                  'Any target removed by it is ended.'
               };
             case 'undead':
               return {
@@ -515,8 +515,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Spirits are consciousnesses of the [unawakened/deceased], who roam the ethereal plane. Even though they are not visible to most physical beings, mental interactions between the two are common.',
                 effects:
-                  'Its attack "rapture" only targets those whose current health is equal to or less than half of their base health.\n\n' +
-                  'In the overtime of its attack "rapture", the opponent\'s usable fate point reduces that attack\'s damage to 0, whereas your usable fate point only negates this possible effect.'
+                  'The attack "rapture" only targets those whose current health is equal to or less than half of their base health.\n\n' +
+                  'In the overtime of the attack "rapture", the opponent\'s usable fate point reduces that attack\'s damage to 0, whereas your usable fate point only negates this possible effect.'
               };
             case 'demon':
               return {
@@ -525,7 +525,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Demons are native of the Abyss, a plane of high negativity. There, they enslave spirits, mainly to benefit from their energy and use them in internal conflicts or in operations on the ethereal plane.',
                 effects:
-                  'Its attack "rapture" only targets those whose current health is equal to or less than 3/4 of their base health.'
+                  'The attack "rapture" only targets those whose current health is equal to or less than 3/4 of their base health.'
               };
             case 'angel':
               return {
@@ -565,107 +565,107 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Smooth Club',
                 epigraph:
-                  'Ainda que haja armas mais sofisticadas para cada situação de luta, em muitas um simples porrete basta.'
+                  'Although there are more sophisticated weapons for every fighting situation, in many cases a simple club is enough.'
               };
             case 'spiked-club':
               return {
                 title: 'Spiked Club',
                 epigraph:
-                  'Quando em dúvida se um simples porrete resolverá um engajamento, povos rústicos costumam adicionar cravas a ele.'
+                  'When in doubt about whether a simple club will be enough for a fight, primitive peoples often add spikes to it.'
               };
             case 'flanged-mace':
               return {
                 title: 'Flanged Mace',
                 epigraph:
-                  'Maças flangeadas contrapõem, sobretudo, armaduras pesadas, pois suas flanges minimizam o risco de colisões contra elas serem defletidas.',
+                  'Flanged maces, above all, counter heavy armors, because their flanges minimize the risk of collisions against them being deflected.',
                 effects:
-                  'Penetração de ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".'
+                  'The penetration of the attack "bash" does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".'
               };
             case 'war-hammer':
               return {
                 title: 'War Hammer',
                 epigraph:
-                  'Martelos de guerra foram projetados para destruir armaduras pesadas – e quem quer que as esteja trajando.',
+                  'War hammers are designed to destroy heavy armors – and whoever is wearing any.',
                 effects:
-                  'Penetração de ataque "bater" não afeta: resistências de trajes de peso leve; resistências naturais outras que de golens e de "Pele Ferrosa".\n\n' +
-                  'Esta arma é afastada se ataque "perfurar" infligir a seu alvo ao menos 1 ponto de ataque mas não o remover.'
+                  'The penetration of the attack "bash" does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".\n\n' +
+                  'This weapon is withdrawn if the attack "thrust" inflicts at least 1 attack point on its target but does not remove it.'
               };
             case 'gada':
               return {
                 title: 'Gada',
                 epigraph:
-                  'Gadas, empregados por muitas civilizações desde suas origens, continuam sendo armas eficazes, mas apenas os mais fortes dos combatentes conseguem os manejar adequadamente.',
+                  'Gadas, employed since the dawn of many civilizations, are still effective weapons, but only when used by combatants with adequate strength.',
                 effects:
-                  'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.'
+                  'If the attack "bash" inflicts at least 1 damage point on its target, that target is stunned for the rest of the current segment if their player does not spend 1 deniable fate point.'
               };
             case 'flail':
               return {
                 title: 'Flail',
                 epigraph:
-                  'Manguais não são muito precisos, mas, por desferirem ataques em rápida sucessão, eventualmente acertam alguém.',
+                  'Flails do not make precise attacks, but since they happen in quick succession, eventually some hits its target.',
                 effects:
-                  'Ataque "bater" não pode ser defendido com "bloquear".'
+                  'The attack "bash" cannot be defended with "block".'
               };
             case 'smasher-maul':
               return {
                 title: 'Smasher Maul',
                 epigraph:
-                  'Destemido, o anão investiu rumo ao inimigo com seu malho encantado, e com facilidade acertou seu busto. Após o impacto, de seu corpo, de pedra, não restou nada senão ruína e pó.',
+                  'Undaunted, the dwarf struck with his enchanted maul a powerful blow against the enemy\'s chest. Upon impact, nothing remained of his rocky body but ruin and dust.',
                 effects:
-                  'Se ataque "bater" infligir ao menos 1 ponto de dano a seu alvo, ele é atordoado durante o resto do segmento em que se estiver caso seu jogador não gaste 1 ponto de destino contestável.\n\n' +
-                  'Ataque "bater" afasta alvos vinculados a "Pele Rochosa" ao lhes infligir um dano crítico.'
+                  'If the attack "bash" inflicts at least 1 damage point on its target, that target is stunned for the rest of the current segment if their player does not spend 1 deniable fate point.\n\n' +
+                  'Attack "bash" withdrawns targets attached to "Stoneskin" when it inflicts on them a critical damage.'
               };
             case 'gladius':
               return {
                 title: 'Gladius',
                 epigraph:
-                  'Até o conhecimento metalúrgico ter possibilitado a produção de espadas maiores, gládios eram a arma padrão de espadeiros. Na atualidade, eles mormente são uma arma de defesa pessoal.'
+                  'Until metallurgical knowledge made it possible to produce larger swords, gladiuses were a customary weapon among swordsmen. Currently, they are mainly used for self-defense.'
               };
             case 'falchion':
               return {
                 title: 'Falchion',
                 epigraph:
-                  'Em batalhas, alfanges costumam ser usadas como armas de contingência, geralmente por os que preferem não estar em engajamentos próximos se puderem evitar.'
+                  'In battles, falchions are often sidearms, used by those who would rather not be in a melee combat if they can avoid it.'
               };
             case 'bastard-sword':
               return {
                 title: 'Bastard Sword',
                 epigraph:
-                  'Chama-se de bastarda qualquer espada pequena o suficiente para o uso com uma mão, mas grande o suficiente para aumentar seu desempenho quando usada com duas mãos.'
+                  'Any sword small enough to be used with only one hand, but large enough to increase its performance when used with two hands is called a bastard sword.'
               };
             case 'longsword':
               return {
                 title: 'Longsword',
                 epigraph:
-                  'Um montante habilmente manejado desmembra facilmente qualquer um sem proteção adequada.'
+                  'Due to their size, the use of longswords for everyday defense is impractical. In order for them to be drawn quickly, combatants typically carry them on their shoulders.'
               };
             case 'radiance':
               return {
                 title: 'Radiance',
                 epigraph:
-                  'Quando desembainhada, da Espada que Resplandece irradia uma luminância como a de um brilhante sol. De toque suave e ardor penetrante, quem fita essa luz tem o coração aquecido, e a alma iluminada.',
+                  'When drawn, from the Shining Sword radiates a luminance like that of a sun. With a soft touch and penetrating ardor, those who look at this light have their hearts warmed, and their souls illuminated.',
                 effects:
-                  'Em pré-combates ou tão logo seja usada, dono e outros entes bióticos teus em sua casa ganham 3 marcadores de encorajado.\n\n' +
-                  'Remove de dono e dos em sua casa a condição "apossado", e impede que eles a ganhem.\n\n' +
-                  'Fichas na casa de dono: sendo pertences, são removidas; do contrário, tornam-se caótica e permanentemente incontroláveis.'
+                  'In pre-combats or as soon as it is used, the owner and your other biotic beings in their card slot gain 3 emboldened markers.\n\n' +
+                  'It removes from the owner and those in their card slot the "possessed" condition, and prevents them from gaining it.\n\n' +
+                  'Tokens in the owner\'s card slot: are removed, if they are owned; otherwise, become chaotic and permanently uncontrollable.'
               };
             case 'battle-axe':
               return {
                 title: 'Battle Axe',
                 epigraph:
-                  'Apesar de seu curto alcance, não é preciso muita destreza para que machados de guerra causem ferimentos fatais em quem atingem.'
+                  'Despite their short range, it doesn\'t take much dexterity for battle axes to inflict fatal wounds on those they hit.'
               };
             case 'bardiche':
               return {
                 title: 'Bardiche',
                 epigraph:
-                  'Poucos são os que desprovidos de proteção enfrentariam bardicheiros. Ainda menos vivem para arriscar uma segunda vez.'
+                  'Few are those who face a bardicher without adequate protection. Even fewer are those who live to risk it a second time.'
               };
             case 'pollaxe':
               return {
                 title: 'Pollaxe',
                 epigraph:
-                  'Achas costumam ser as armas de haste mais estimadas pela nobreza. Abundam manuais que ensinam seu uso em duelos, e é comum que os campeões destes tenham desde pequenos praticado o manejo de uma.'
+                  'Pollaxes are usually the polearms most appreciated by the nobility. Manuals teaching how to use them in duels abound, and commonly the champion of one has practiced their use from an early age.'
               };
             case 'desolator':
               return {
