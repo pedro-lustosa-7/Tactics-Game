@@ -311,7 +311,7 @@ import * as m from '../../../../modules.js';
             case 'dwarf-spearman':
               return {
                 epigraph:
-                  'Current wars between underground dwarves follow protocols, which schedule each battle. In one, ranks of pikemen face each other, and the battle is ended after a certain amount of broken formations.'
+                  'Current wars between underground dwarves follow protocols, which schedule each battle. In one, formations of pikemen face each other, and the battle is ended after a certain amount of broken ranks.'
               };
             case 'dwarf-crossbowman':
               return {
@@ -461,9 +461,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A swarm of bees cannot be dispersed by conventional weapons, and attacks its target relentlessly.',
                 effects:
-                  'It cannot be the direct target of attacks and magics.\n\n' +
+                  'Cannot be the direct target of attacks and magics.\n\n' +
                   'Its attack: lasts 5 segments, in which 2 points are inflicted per segment; while in progress, occupies its target; once inflicts 5 damage points to its target, stuns them until it finishes; when finished, removes this creature.\n\n' +
-                  'It is always floating.'
+                  'Is always floating.'
               };
             case 'golem':
               return {
@@ -479,7 +479,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The magic fire, when imbued with intent, commonly appears as a giant salamander. Its flames are tamed so that they are directed at the enemies of their master.',
                 effects:
-                  'In post-combats, it loses 8 health points.'
+                  'In post-combats, loses 8 health points.'
               };
             case 'indigo-salamander':
               return {
@@ -488,9 +488,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A fire imbued with wickedness emits more heat, but becomes wilder. Dubbed fiendfyre, it sustains itself on the agony of the one it consumes, and is intoxicated by the will to extinguish.',
                 effects:
-                  'In post-combats, it loses 8 health points; in combats, it restores 1 health point for every 2 damage points it inflicts.\n\n' +
-                  'It becomes chaotic and permanently uncontrollable as soon as its summoner is inactivated, or in the post-combat of a turn in whose combat it did not commit "attack".\n\n' +
-                  'Any target removed by it is ended.'
+                  'In post-combats, loses 8 health points; in combats, restores 1 health point for every 2 damage points it inflicts.\n\n' +
+                  'Becomes chaotic and permanently uncontrollable as soon as its summoner is inactivated, or in the post-combat of a turn in whose combat it did not commit "attack".\n\n' +
+                  'Ends any target that removes.'
               };
             case 'undead':
               return {
@@ -506,7 +506,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Tulpas are thought-forms with enough substance to manifest outside of their creator mind. When very energetically strengthened, they tend to serve as mana food for channelers.',
                 effects:
-                  'In post-combats, it restores 2 energy points.'
+                  'In post-combats, restores 2 energy points.'
               };
             case 'spirit':
               return {
@@ -515,8 +515,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Spirits are consciousnesses of the [unawakened/deceased], who roam the ethereal plane. Even though they are not visible to most physical beings, mental interactions between the two are common.',
                 effects:
-                  'The attack "rapture" only targets those whose current health is equal to or less than half of their base health.\n\n' +
-                  'In the overtime of the attack "rapture", the opponent\'s usable fate point reduces that attack\'s damage to 0, whereas your usable fate point only negates this possible effect.'
+                  'Attack "rapture" only targets those whose current health is equal to or less than half of their base health.\n\n' +
+                  'In the overtime of attack "rapture", the opponent\'s usable fate point reduces that attack\'s damage to 0, whereas your usable fate point only negates this possible effect.'
               };
             case 'demon':
               return {
@@ -525,7 +525,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Demons are native of the Abyss, a plane of high negativity. There, they enslave spirits, mainly to benefit from their energy and use them in internal conflicts or in operations on the ethereal plane.',
                 effects:
-                  'The attack "rapture" only targets those whose current health is equal to or less than 3/4 of their base health.'
+                  'Attack "rapture" only targets those whose current health is equal to or less than 3/4 of their base health.'
               };
             case 'angel':
               return {
@@ -534,8 +534,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Angels inhabit Celestia, a plane so subtle that no spirits drawn there are known to have returned. They hold extreme power and positivity, but, always impassive and distant, are inscrutable.',
                 effects:
-                  'It cannot be the direct target of attacks and magics.\n\n' +
-                  'It is removed as soon as you use a negative magic.'
+                  'Cannot be the direct target of attacks and magics.\n\n' +
+                  'Is removed as soon as you use a negative magic.'
               };
           }
         } )() );
@@ -579,7 +579,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Flanged maces, above all, counter heavy armors, because their flanges minimize the risk of collisions against them being deflected.',
                 effects:
-                  'The penetration of the attack "bash" does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".'
+                  'The penetration of attack "bash" does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".'
               };
             case 'war-hammer':
               return {
@@ -587,8 +587,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'War hammers are designed to destroy heavy armors – and whoever is wearing any.',
                 effects:
-                  'The penetration of the attack "bash" does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".\n\n' +
-                  'This weapon is withdrawn if the attack "thrust" inflicts at least 1 attack point on its target but does not remove it.'
+                  'The penetration of attack "bash" does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".\n\n' +
+                  'This weapon is withdrawn if attack "thrust" inflicts at least 1 attack point on its target but does not remove it.'
               };
             case 'gada':
               return {
@@ -596,7 +596,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Gadas, employed since the dawn of many civilizations, are still effective weapons, but only when used by combatants with adequate strength.',
                 effects:
-                  'If the attack "bash" inflicts at least 1 damage point on its target, that target is stunned for the rest of the current segment if their player does not spend 1 deniable fate point.'
+                  'If attack "bash" inflicts at least 1 damage point on its target, that target is stunned for the rest of the current segment if their player does not spend 1 deniable fate point.'
               };
             case 'flail':
               return {
@@ -604,7 +604,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Flails do not make precise attacks, but since they happen in quick succession, eventually some hits its target.',
                 effects:
-                  'The attack "bash" cannot be defended with "block".'
+                  'Attack "bash" cannot be defended with "block".'
               };
             case 'smasher-maul':
               return {
@@ -612,7 +612,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Undaunted, the dwarf struck with his enchanted maul a powerful blow against the enemy\'s chest. Upon impact, nothing remained of his rocky body but ruin and dust.',
                 effects:
-                  'If the attack "bash" inflicts at least 1 damage point on its target, that target is stunned for the rest of the current segment if their player does not spend 1 deniable fate point.\n\n' +
+                  'If attack "bash" inflicts at least 1 damage point on its target, that target is stunned for the rest of the current segment if their player does not spend 1 deniable fate point.\n\n' +
                   'Attack "bash" withdrawns targets attached to "Stoneskin" when it inflicts on them a critical damage.'
               };
             case 'gladius':
@@ -645,9 +645,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'When drawn, from the Shining Sword radiates a luminance like that of a sun. With a soft touch and penetrating ardor, those who look at this light have their hearts warmed, and their souls illuminated.',
                 effects:
-                  'In pre-combats or as soon as it is used, the owner and your other biotic beings in their card slot gain 3 emboldened markers.\n\n' +
-                  'It removes from the owner and those in their card slot the "possessed" condition, and prevents them from gaining it.\n\n' +
-                  'Tokens in the owner\'s card slot: are removed, if they are owned; otherwise, become chaotic and permanently uncontrollable.'
+                  'In pre-combats or as soon as it is used, owner and your other biotic beings in their card slot gain 3 emboldened markers.\n\n' +
+                  'It removes from owner and those in their card slot the "possessed" condition, and prevents them from gaining it.\n\n' +
+                  'Tokens in owner\'s card slot: are removed, if they are owned; otherwise, become chaotic and permanently uncontrollable.'
               };
             case 'battle-axe':
               return {
@@ -671,49 +671,50 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Desolator',
                 epigraph:
-                  'Aos montes fogem os inimigos que avistam a Foice que Desola; todos já ouviram histórias sobre como ela ultraja A Morte. Tão cruel, não se contenta só com a carne: também reclama a alma de quem degola.',
+                  'Enemies flee in droves at the sight of the Desolating Scythe; everyone has heard about how it outrages Death. So cruel, just taking the flesh is not enough: it also claims the soul of whom it catches.',
                 effects:
-                  'Em pré-combates ou tão logo seja usada, dono ganha 5 marcadores de temível.\n\n' +
-                  'Finda alvos que remover.'
+                  'In pre-combats or as soon as it is used, owner gains 5 feared markers.\n\n' +
+                  'Ends any target that removes.'
               };
             case 'spear':
               return {
                 title: 'Spear',
                 epigraph:
-                  'Fáceis de massificar e de – até por civis – usar, poucos são os povos que nos campos de batalha não fazem de lanceiros seu combatente próximo nuclear.',
+                  'Easy to produce and – even by civilians – easy to use, few are the armies in which spears are not the main melee weapon.',
                 effects:
-                  'Ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
+                  'Attack "throw" withdrawns this weapon if it does not remove its target or if owner\'s card slot is controlled by the opponent.'
               };
             case 'ranseur':
               return {
                 title: 'Ranseur',
                 epigraph:
-                  'Rawcones são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de possivelmente desarmar o adversário.',
+                  'Ranseurs are spears with laminated side projections, capable of better intercepting attacks and of disarming the opponent.',
                 effects:
-                  'Em paradas de combate de defesa "repelir" contra um ataque de uma arma, esta é afastada se seus pontos de ataque forem menores que os pontos finais de defesa por uma diferença de ao menos 3 pontos.'
+                  'In combat breaks of defense "repel" against a weapon attack, the attacking weapon is withdrawn if its attack points are less than the final defense points by a difference of 3 points or more.'
               };
             case 'halberd':
               return {
                 title: 'Halberd',
                 epigraph:
-                  'Alabardas costumam ser portadas por lanceiros experientes, e são temidas tanto por sua capacidade de corte quanto por sua capacidade de perfuração.'
+                  'Halberds often replace plain spears in well-equipped armies, and are feared for both their slashing and piercing capacity.'
               };
             case 'pike':
               return {
                 title: 'Pike',
                 epigraph:
-                  'A vantagem dos piques está na formação enfileirada de seus combatentes, em que um piqueiro resguarda de ataques seu ladeado.',
+                  'The biggest benefit of pikes lies in the square formation of their combatants, in which more and more ranks of pikemen launch attacks as the distance between the formation and the enemy decreases.',
                 effects:
-                  'Dono ganha 1 ataque livre para cada ataque próximo do oponente em sua zona de engajamento que mire outro ente teu. ' +
-                  'Esse ataque livre usa a manobra "perfurar" desta arma, mira quem o provocou, e é desferido antes do ataque de seu alvo.'
+                  'Owner gains 1 free attack per attack made by another card of you in the same card slot through a pike\'s "thrust" maneuver. ' +
+                  'This free attack occurs after the one that triggered it, uses the "thrust" maneuver of this weapon, and targets a chosen opponent\'s card.\n\n' +
+                  'If a single attack triggers more than 1 free attack through this effect, they occur in the order in which each committer occupied the current card slot, from first to last.'
               };
             case 'drill-spear':
               return {
                 title: 'Drill Spear',
                 epigraph:
-                  'Com o devido impulso, esta lança pode abrir caminho até teus inimigos mesmo quando protegidos por armaduras pesadas.',
+                  'With proper momentum, this spear makes its way into the body of enemies protected even by heavy armor.',
                 effects:
-                  'Ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
+                  'Attack "throw" withdrawns this weapon if it does not remove its target or if owner\'s card slot is controlled by the opponent.'
               };
             case 'buckler':
               return {

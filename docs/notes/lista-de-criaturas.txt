@@ -66,10 +66,10 @@ Elfos
     3. Espada Bastarda + Espada Bastarda + Jaquetão
     4. Espada Bastarda Obra-Prima + Espada Bastarda Obra-Prima + Jaquetão
   Lanceiros
-    1. Rawcon
-    2. Rawcon + Jaquetão
-    3. Rawcon + Lança + Jaquetão
-    4. Rawcon Obra-Prima + Lança Obra-Prima + Jaquetão
+    1. Ranseur
+    2. Ranseur + Jaquetão
+    3. Ranseur + Lança + Jaquetão
+    4. Ranseur Obra-Prima + Lança Obra-Prima + Jaquetão
   Fundeiros
     1. Funda
     2. Funda + Jaquetão
@@ -122,8 +122,8 @@ Metadílios
   Lanceiros
     1. Lança + Broquel + Jaquetão
     2. Lança + Rodela + Cota de Malhas + Jaquetão
-    3. Rawcon + Rodela + Cota de Malhas + Jaquetão
-    4. Rawcon + Escutum + Cota de Malhas + Jaquetão
+    3. Ranseur + Rodela + Cota de Malhas + Jaquetão
+    4. Ranseur + Escutum + Cota de Malhas + Jaquetão
   Fundeiros
     1. Funda + Jaquetão
     2. Funda Obra-Prima + Jaquetão
@@ -298,10 +298,10 @@ Lanceiros
     3. Lança + Lança + Arco Curto
     4. Lança Obra-Prima + Lança + Arco Curto
   Elfos
-    1. Rawcon
-    2. Rawcon + Jaquetão
-    3. Rawcon + Lança + Jaquetão
-    4. Rawcon Obra-Prima + Lança Obra-Prima + Jaquetão
+    1. Ranseur
+    2. Ranseur + Jaquetão
+    3. Ranseur + Lança + Jaquetão
+    4. Ranseur Obra-Prima + Lança Obra-Prima + Jaquetão
   Anões
     1. Pique
     2. Pique + Armadura Escamada
@@ -310,8 +310,8 @@ Lanceiros
   Metadílios
     1. Lança + Broquel + Jaquetão
     2. Lança + Rodela + Cota de Malhas + Jaquetão
-    3. Rawcon + Rodela + Cota de Malhas + Jaquetão
-    4. Rawcon + Escutum + Cota de Malhas + Jaquetão
+    3. Ranseur + Rodela + Cota de Malhas + Jaquetão
+    4. Ranseur + Escutum + Cota de Malhas + Jaquetão
   Gnomos
     1. Alabarda + Jaquetão
     2. Alabarda + Armadura Escamada + Jaquetão

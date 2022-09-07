@@ -50,7 +50,7 @@ Armas:
   Lanças:                               ( Spears )
     Mundanas:
       Lança                               ( Spear )
-      Rawcon                              ( Ranseur )
+      Ranseur                             ( Ranseur )
       Alabarda                            ( Halberd )
       Pique                               ( Pike )
     Mágicas:

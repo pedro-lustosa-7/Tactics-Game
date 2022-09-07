@@ -311,7 +311,7 @@ import * as m from '../../../../modules.js';
             case 'dwarf-spearman':
               return {
                 epigraph:
-                  'Guerras atuais entre anões do subterrâneo seguem protocolos, que programam cada batalha. Em uma, fileiras de piqueiros se enfrentam, e a batalha é encerrada após certo número de formações quebradas.'
+                  'Guerras atuais entre anões do subterrâneo seguem protocolos, que programam cada batalha. Em uma, formações de piqueiros se enfrentam, e a batalha é encerrada após certo número de fileiras quebradas.'
               };
             case 'dwarf-crossbowman':
               return {
@@ -680,38 +680,39 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Lança',
                 epigraph:
-                  'Fáceis de massificar e de – até por civis – usar, poucos são os povos que nos campos de batalha não fazem de lanceiros seu combatente próximo nuclear.',
+                  'Fáceis de produzir e de – até por civis – usar, poucos são os exércitos que não fazem de lanças sua arma branca principal.',
                 effects:
                   'Ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
               };
             case 'ranseur':
               return {
-                title: 'Rawcon',
+                title: 'Ranseur',
                 epigraph:
-                  'Rawcones são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de possivelmente desarmar o adversário.',
+                  'Ranseures são lanças com projeções laterais laminadas, capazes de melhor interceptar ataques e de desarmar o adversário.',
                 effects:
-                  'Em paradas de combate de defesa "repelir" contra um ataque de uma arma, esta é afastada se seus pontos de ataque forem menores que os pontos finais de defesa por uma diferença de ao menos 3 pontos.'
+                  'Em paradas de combate de defesa "repelir" contra um ataque de uma arma, a arma atacante é afastada se seus pontos de ataque forem menores que os pontos finais de defesa por uma diferença de 3 pontos ou mais.'
               };
             case 'halberd':
               return {
                 title: 'Alabarda',
                 epigraph:
-                  'Alabardas costumam ser portadas por lanceiros experientes, e são temidas tanto por sua capacidade de corte quanto por sua capacidade de perfuração.'
+                  'Alabardas costumam substituir lanças simples em exércitos bem equipados, e são temidas por sua capacidade tanto de corte quanto de perfuração.'
               };
             case 'pike':
               return {
                 title: 'Pique',
                 epigraph:
-                  'A vantagem dos piques está na formação enfileirada de seus combatentes, em que um piqueiro resguarda de ataques seu ladeado.',
+                  'O maior benefício dos piques está na formação quadricular de seus combatentes, em que mais e mais fileiras de piqueiros desferem ataques conforme a distância entre a formação e o inimigo diminui.',
                 effects:
-                  'Dono ganha 1 ataque livre para cada ataque próximo do oponente em sua zona de engajamento que mire outro ente teu. ' +
-                  'Esse ataque livre usa a manobra "perfurar" desta arma, mira quem o provocou, e é desferido antes do ataque de seu alvo.'
+                  'Dono ganha 1 ataque livre por ataque desferido por outro ente teu na mesma casa via a manobra "perfurar" de um pique. ' +
+                  'Esse ataque livre ocorre após o que o gerou, usa a manobra "perfurar" desta arma, e mira um alvo do oponente a tua escolha.\n\n' +
+                  'Se um único ataque gerar mais de 1 ataque livre via este efeito, eles ocorrem na ordem em que cada acionante ocupou a casa atual, do primeiro ao último.'
               };
             case 'drill-spear':
               return {
                 title: 'Lança-Furadeira',
                 epigraph:
-                  'Com o devido impulso, esta lança pode abrir caminho até teus inimigos mesmo quando protegidos por armaduras pesadas.',
+                  'Com o devido impulso, esta lança abre caminho até o corpo de inimigos protegidos mesmo por armaduras pesadas.',
                 effects:
                   'Ataque "arremessar" afasta esta arma caso não remova seu alvo ou caso a casa em que dono estiver seja controlada pelo oponente.'
               };
