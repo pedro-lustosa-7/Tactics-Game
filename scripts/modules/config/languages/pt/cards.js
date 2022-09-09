@@ -720,13 +720,13 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Broquel',
                 epigraph:
-                  'Broquéis são pequenos escudos redondos e, geralmente, metálicos, usados por os que desejam proteção básica no combate próximo sem uma perda de mobilidade.'
+                  'Broquéis são pequenos escudos redondos, geralmente metálicos. Eles não conferem uma proteção elevada, mas tampouco diminuem a mobilidade do portador, e são acessíveis a maior parte dos combatentes.'
               };
             case 'rondache':
               return {
                 title: 'Rodela',
                 epigraph:
-                  'Rodelas são escudos metálicos redondos e de médio porte, que balanceam proteção e mobilidade.'
+                  'Rodelas são escudos redondos de médio porte, geralmente metálicos. Elas balanceam proteção e mobilidade.'
               };
             case 'scutum': {
               // Define variável para texto sobre efeito
@@ -735,7 +735,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Escutum',
                 epigraph:
-                  'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Oferecem ótima proteção, mas são frágeis, e tendem a quebrar ante constantes colisões.',
+                  'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Conferem ótima proteção, mas são frágeis, e tendem a rachar ante fortes colisões.',
                 effects:
                   `Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais acionamentos, um total de ${ damageLimit } pontos de dano.`
               };
@@ -744,7 +744,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Áspide',
                 epigraph:
-                  'Áspides são escudos redondos de madeira revestida em bronze. Oferecem boa proteção, mas à custa de uma mobilidade muito reduzida.'
+                  'Áspides são escudos redondos de madeira, revestidos em bronze. Oferecem boa proteção, mas à custa de uma mobilidade muito reduzida.'
               };
             case 'watchful-shield':
               return {
@@ -756,25 +756,25 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Funda',
                 epigraph:
-                  'Comumente, atiradores precisam praticar o uso da funda durante anos até estarem aptos a usá-la com eficácia no combate. Seus seixos, porém, em muitos casos são mais letais do que flechas.'
+                  'Normalmente, um disparador precisa de anos de prática com a funda até conseguir a usar com eficácia em combates. Seus disparos, porém, em muitos casos são mais letais que os de arcos.'
               };
             case 'shortbow':
               return {
                 title: 'Arco Curto',
                 epigraph:
-                  'Arcos curtos são armas de confecção relativamente simples, mas demandam força e muita prática para serem usados com eficácia.'
+                  'Arcos são armas relativamente simples de se produzir, mas demandam força e muita prática para serem usados com eficácia.'
               };
             case 'longbow':
               return {
                 title: 'Arco Longo',
                 epigraph:
-                  'Ainda que sejam os arcos mundanos mais letais já feitos, o uso de arcos longos demanda substancial força física.'
+                  'Arcos longos costumam ser quase tão altos quanto o portador. À custa de mais força, a corda de um pode ser estirada por uma distância maior que a de curtos, o que resulta em disparos mais potentes.'
               };
             case 'crossbow':
               return {
                 title: 'Besta',
                 epigraph:
-                  'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus tiros costumam ser mais potentes, e elas podem ser facilmente usadas por leigos.',
+                  'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus disparos costumam ser mais potentes, e elas requerem pouca prática para serem usadas com eficácia.',
                 effects:
                   'Ataque "disparar": tem custo de fluxo, de 1 segmento; não desfere ataques livres.'
               };
@@ -788,7 +788,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Cota de Malhas',
                 epigraph:
-                  'Cotas de malhas são formadas por argolas metálicas entrelaçadas. Eficazes mormente contra cortes, também protegem contra pequenas correntes elétricas quando com elos em um circuito até o chão.'
+                  'Cotas de malhas são formadas por argolas metálicas entrelaçadas. Eficazes mormente contra cortes, também são notáveis por sua proteção contra correntes elétricas se com elos em um circuito até o chão.'
               };
             case 'scale-armor':
               return {

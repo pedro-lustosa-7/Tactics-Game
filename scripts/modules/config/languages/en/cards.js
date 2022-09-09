@@ -720,13 +720,13 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Buckler',
                 epigraph:
-                  'Broquéis são pequenos escudos redondos e, geralmente, metálicos, usados por os que desejam proteção básica no combate próximo sem uma perda de mobilidade.'
+                  'Bucklers are small round shields, usually metallic. They do not provide high protection, but neither reduce the wearer\'s mobility, and are accessible to most combatants.'
               };
             case 'rondache':
               return {
                 title: 'Rondache',
                 epigraph:
-                  'Rodelas são escudos metálicos redondos e de médio porte, que balanceam proteção e mobilidade.'
+                  'Rondaches are medium-sized round shields, usually metallic. They balance protection and mobility.'
               };
             case 'scutum': {
               // Define variável para texto sobre efeito
@@ -735,78 +735,78 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Scutum',
                 epigraph:
-                  'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Oferecem ótima proteção, mas são frágeis, e tendem a quebrar ante constantes colisões.',
+                  'Scutums are rectangular wooden shields, capable of covering their wielder completely. They provide great protection, but are fragile, and tend to crack after sustaining strong collisions.',
                 effects:
-                  `Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais acionamentos, um total de ${ damageLimit } pontos de dano.`
+                  `This weapon is withdrawn after defense "block" prevents, over 1 or more commitments, a total of ${ damageLimit } damage points.`
               };
             }
             case 'aspis':
               return {
                 title: 'Aspis',
                 epigraph:
-                  'Áspides são escudos redondos de madeira revestida em bronze. Oferecem boa proteção, mas à custa de uma mobilidade muito reduzida.'
+                  'Aspis are round wooden shields, coated in bronze. They offer good protection, but at the expense of very limited mobility.'
               };
             case 'watchful-shield':
               return {
                 title: 'Watchful Shield',
                 epigraph:
-                  'Com sua lança, ele desferiu contra mim várias estocadas em rápida sucessão, mas meu escudo, magicamente animado, propeliu-se em minha defesa mais rápido que o que meu instinto pôde acompanhar.'
+                  'With his spear, he launched several thrusts at me in quick succession, but my shield, magically animated, propelled itself in my defense faster than my instinct could keep up.'
               };
             case 'sling':
               return {
                 title: 'Sling',
                 epigraph:
-                  'Comumente, atiradores precisam praticar o uso da funda durante anos até estarem aptos a usá-la com eficácia no combate. Seus seixos, porém, em muitos casos são mais letais do que flechas.'
+                  'Normally, a shooter needs years of practice with a sling to be able to use it effectively in combat. Its shots, however, are in many cases more lethal than those from bows.'
               };
             case 'shortbow':
               return {
                 title: 'Shortbow',
                 epigraph:
-                  'Arcos curtos são armas de confecção relativamente simples, mas demandam força e muita prática para serem usados com eficácia.'
+                  'Bows are weapons relatively simple to make, but they require strength and a lot of practice to be used effectively.'
               };
             case 'longbow':
               return {
                 title: 'Longbow',
                 epigraph:
-                  'Ainda que sejam os arcos mundanos mais letais já feitos, o uso de arcos longos demanda substancial força física.'
+                  'Longbows are usually almost as tall as the wielder. At the expense of higher strength, their bowstring can be stretched for a greater distance than that of shortbows, resulting in more powerful shots.'
               };
             case 'crossbow':
               return {
                 title: 'Crossbow',
                 epigraph:
-                  'Bestas não podem ser disparadas tão rapidamente quanto arcos e fundas, mas seus tiros costumam ser mais potentes, e elas podem ser facilmente usadas por leigos.',
+                  'Crossbows cannot be fired as quickly as bows and slings, but their shots are usually more powerful, and they require little practice to be used effectively.',
                 effects:
-                  'Ataque "disparar": tem custo de fluxo, de 1 segmento; não desfere ataques livres.'
+                  'Attack "shoot": has a flow cost, of 1 segment; does not make free attacks.'
               };
             case 'gambeson':
               return {
                 title: 'Gambeson',
                 epigraph:
-                  'Jaquetões são vestimentas estofadas com muitas camadas de linho, lã e afins. Isso os torna particularmente bons em mitigar a força de impactos concussivos.'
+                  'Gambesons are garments padded with many layers of linen, wool and the like. This makes them particularly good at mitigating the force of concussive impacts.'
               };
             case 'chain-mail':
               return {
                 title: 'Chain Mail',
                 epigraph:
-                  'Cotas de malhas são formadas por argolas metálicas entrelaçadas. Eficazes mormente contra cortes, também protegem contra pequenas correntes elétricas quando com elos em um circuito até o chão.'
+                  'Chain mails are made of interlaced metal rings. Effective mainly against slashes, they are also remarkable for their protection against electric currents if with rings in a circuit down to the ground.'
               };
             case 'scale-armor':
               return {
                 title: 'Scale Armor',
                 epigraph:
-                  'Armaduras escamadas consistem em pequenas placas metálicas sobrepostas, em um suporte de tecido ou couro. Oferecem tanto uma proteção quanto uma cobertura razoáveis.'
+                  'A scale armor consists of small metal plates overlaid on a fabric or leather backing. These armors offer both reasonable protection and coverage.'
               };
             case 'brigandine':
               return {
                 title: 'Brigandine',
                 epigraph:
-                  'Brigantinas são vestimentas têxteis com placas de metal internas. Usadas, sobretudo, para proteção contra cortes e perfurações, sua maior desvantagem é a cobertura, relativamente pequena.'
+                  'Brigandines are textile garments with internal metal plates. Used mainly for their slashing and piercing protection, their biggest disadvantage is their relatively small coverage.'
               };
             case 'plate-armor':
               return {
                 title: 'Plate Armor',
                 epigraph:
-                  'Entre armaduras mundanas, as de placas oferecem a melhor proteção geral, com ótima cobertura. Porém, seu alto custo de produção restringe seu uso apenas aos combatentes mais valiosos.'
+                  'Among mundane armors, plate armors offer the best overall protection, with great coverage. However, their high production cost restricts their use to only the most valuable combatants.'
               };
             case 'sublime-robe':
               return {
