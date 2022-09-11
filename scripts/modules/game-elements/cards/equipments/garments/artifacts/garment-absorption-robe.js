@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GarmentRobeOfRetainment = function ( config = {} ) {
+export const GarmentAbsorptionRobe = function ( config = {} ) {
   // Iniciação de propriedades
-  GarmentRobeOfRetainment.init( this );
+  GarmentAbsorptionRobe.init( this );
 
   // Identificadores
   var size = config.size ?? 'medium',
@@ -15,7 +15,7 @@ export const GarmentRobeOfRetainment = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${size}-robe-of-retainment`;
+  this.name = `${size}-absorption-robe`;
 
   /// Conteúdo
 
@@ -31,12 +31,12 @@ export const GarmentRobeOfRetainment = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  GarmentRobeOfRetainment.init = function ( garment ) {
+  GarmentAbsorptionRobe.init = function ( garment ) {
     // Chama 'init' ascendente
     m.Garment.init( garment );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( garment instanceof GarmentRobeOfRetainment );
+    if( m.app.isInDevelopment ) m.oAssert( garment instanceof GarmentAbsorptionRobe );
 
     // Atribuição de propriedades de 'content'
     let content = garment.content;
@@ -72,11 +72,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  GarmentRobeOfRetainment.gridOrder = m.data.cards.equipments.push( GarmentRobeOfRetainment ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  GarmentAbsorptionRobe.gridOrder = m.data.cards.equipments.push( GarmentAbsorptionRobe ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-GarmentRobeOfRetainment.prototype = Object.create( m.Garment.prototype, {
+GarmentAbsorptionRobe.prototype = Object.create( m.Garment.prototype, {
   // Construtor
-  constructor: { value: GarmentRobeOfRetainment }
+  constructor: { value: GarmentAbsorptionRobe }
 } );

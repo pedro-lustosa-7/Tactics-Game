@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const GarmentAbsorptionCuirass = function ( config = {} ) {
+export const GarmentManiphileCuirass = function ( config = {} ) {
   // Iniciação de propriedades
-  GarmentAbsorptionCuirass.init( this );
+  GarmentManiphileCuirass.init( this );
 
   // Identificadores
   var size = config.size ?? 'medium',
@@ -15,7 +15,7 @@ export const GarmentAbsorptionCuirass = function ( config = {} ) {
   // Atribuição de propriedades pré-superconstrutor
 
   /// Nome
-  this.name = `${size}-absorption-cuirass`;
+  this.name = `${size}-maniphile-cuirass`;
 
   /// Conteúdo
 
@@ -31,12 +31,12 @@ export const GarmentAbsorptionCuirass = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  GarmentAbsorptionCuirass.init = function ( garment ) {
+  GarmentManiphileCuirass.init = function ( garment ) {
     // Chama 'init' ascendente
     m.Garment.init( garment );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( garment instanceof GarmentAbsorptionCuirass );
+    if( m.app.isInDevelopment ) m.oAssert( garment instanceof GarmentManiphileCuirass );
 
     // Atribuição de propriedades de 'content'
     let content = garment.content;
@@ -72,11 +72,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  GarmentAbsorptionCuirass.gridOrder = m.data.cards.equipments.push( GarmentAbsorptionCuirass ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  GarmentManiphileCuirass.gridOrder = m.data.cards.equipments.push( GarmentManiphileCuirass ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-GarmentAbsorptionCuirass.prototype = Object.create( m.Garment.prototype, {
+GarmentManiphileCuirass.prototype = Object.create( m.Garment.prototype, {
   // Construtor
-  constructor: { value: GarmentAbsorptionCuirass }
+  constructor: { value: GarmentManiphileCuirass }
 } );

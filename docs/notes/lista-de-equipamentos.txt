@@ -85,9 +85,9 @@ Trajes:
     Armadura de Placas         ( Plate Armor )
   Mágicos:
     Manto Sublime              ( Sublime Robe )
-    Manto da Retenção          ( Robe of Retainment )
+    Manto de Absorção          ( Absorption Robe )
     Mortalha do Martírio       ( Martyr Shroud )
-    Couraça de Absorção        ( Absorption Cuirass )
+    Couraça Manífila           ( Maniphile Cuirass )
     Malha de Ossos             ( Bone Mail )
     Manto dos Arcanistas       ( Robe of the Magi )
     Armadura dos Heróis        ( Armor of the Heroes )

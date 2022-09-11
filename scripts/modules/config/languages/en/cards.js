@@ -812,61 +812,61 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Sublime Robe',
                 epigraph:
-                  'Este manto muda de cor segundo o humor de quem o veste. Todas, porém, irradiam uma aura intensa de magnificência.',
+                  'This robe, usually white, cannot be stained by mundane means, and radiates an intense aura of magnificence, capable of fascinating those who see it.',
                 effects:
-                  'Em pré-combates, dono ganha 5 marcadores de admirável.\n\n' +
-                  'Este traje apenas surte efeito enquanto for o único usado por dono.'
+                  'In pre-combats, owner gains 5 awed markers.\n\n' +
+                  'This garment is only effective while it is the only one used by owner.'
               };
-            case 'robe-of-retainment':
+            case 'absorption-robe':
               return {
-                title: 'Robe of Retainment',
+                title: 'Absorption Robe',
                 epigraph:
-                  'Embutido com propriedades de conservação mânica, este manto é particularmente apropriado para a canalização de magias demandantes.',
+                  'This robe has been enchanted to absorb part of the mana released by its wearer, who can easily reuse it. It is particularly useful in channelings that require much magical energy.',
                 effects:
-                  'Em suas [canalizações/sustentações], dono imediatamente restaura 1/3 – arredondado para baixo – do mana que gastar.\n\n' +
-                  'Este traje apenas surte efeito enquanto for o único usado por dono.'
+                  'Owner immediately restores 1/3 – rounded down – of the mana they spend on each [channeling/sustaining] of theirs.\n\n' +
+                  'This garment is only effective while it is the only one used by owner.'
               };
             case 'martyr-shroud':
               return {
                 title: 'Martyr Shroud',
                 epigraph:
-                  'Louvados serão os que com a alma de mártir dedicarem a vida nesta guerra; o sangue a tingir sua mortalha será, pois, um testemunho aos anais de sua fé inquebrantável na nobreza de nossa causa.',
+                  'Praised will be those who with a martyr soul dedicate their lives in this war, for the blood that will dye their shrouds will testify to the annals their unbreakable faith in the victory of our cause.',
                 effects:
-                  'Tão logo dono seja afastado pelo oponente, ganhas 1 ponto de destino transitivo.\n\n' +
-                  'Este traje apenas surte efeito enquanto for o único usado por dono.'
+                  'As soon as owner is withdrawn by the opponent, you gain 1 transitive fate point.\n\n' +
+                  'This garment is only effective while it is the only one used by owner.'
               };
-            case 'absorption-cuirass':
+            case 'maniphile-cuirass':
               return {
-                title: 'Absorption Cuirass',
+                title: 'Maniphile Cuirass',
                 epigraph:
-                  'Se realmente enfrentarei um powthe, sinto-me mais protegido com esta couraça mágica do que com qualquer armadura de placas que tenhas para oferecer.',
+                  'Combatants facing powthes often feel more protected wearing a mana deflection cuirass than wearing any plate armor.',
                 effects:
-                  'A dono e aos em sua casa são desabilitados atos que acarretem em disparos com dano de mana.\n\n' +
-                  'Em adição, todo disparo com dano de mana que mire diretamente um ente na casa de dono outro que ele altera seu alvo para dono.'
+                  'Every shot with mana damage that directly targets a being in owner\'s card slot other than them changes its target to owner.\n\n' +
+                  'This garment\'s coverage is considered 8 for its mana resistance.'
               };
             case 'bone-mail':
               return {
                 title: 'Bone Mail',
                 epigraph:
-                  'Devido à facilidade que têm em conservar vitalidade, os ossos de malhas costumam ser encantados de modo a capturarem parte da energia vital dispersa com a morte, para então a liberarem enquanto éter.',
+                  'Due to their facility in absorbing life energy, the bones from mails are often enchanted in order to capture some of this energy dispersed upon death, and then release it as ether.',
                 effects:
-                  'Em pós-combates, dono e os em sua casa sofrem 1 ataque de 5 pontos e 1 ponto de dano de éter. A esse dano é, até que tenha 5 pontos, adicionado 1 ponto por tropa que for afastada enquanto este traje estiver em uso.\n\n' +
-                  'O dano do ataque deste traje: volta a ser de 1 ponto, caso o traje seja inativado; quando maior que 1, em pré-combates é reduzido em 1 ponto.'
+                  'In post-combats, those in owner\'s card slot suffer 1 attack of 5 points and 1 ether damage point. That damage is, until it has 5 points, increased by 1 point per troop that is withdrawn while this garment is in use.\n\n' +
+                  'This garment\'s attack damage: resets to 1 point if the garment is inactivated; when greater than 1, in pre-combats is reduced by 1 point.'
               };
             case 'robe-of-the-magi':
               return {
                 title: 'Robe of the Magi',
                 epigraph:
-                  'É dito que, em tempos imemoriais, um ancião transferiu parte de sua alma para este manto, almejando eternizar seus atos. Fato é que, com ele, mesmo a magia de noviços se confunde com a de arquimagos.',
+                  'It\'s said that in time immemorial an elder moved part of his soul into this robe, aiming to eternize his deeds. The fact is that, with it, even the magic of novices is confused with that of archmages.',
                 effects:
-                  'Canalizações de dono ganham automática e gratuitamente os efeitos de "Acelerar", "Estender" e "Potencializar", magias cuja canalização, pois, torna-se desabilitada a ele.\n\n' +
-                  'Este traje apenas surte efeito enquanto for o único usado por dono.'
+                  'Channelings from owner gain automatically and freely the effects of "Quicken", "Extend" and "Empower", magics whose channeling therefore becomes disabled to them.\n\n' +
+                  'This garment is only effective while it is the only one used by owner.'
               };
             case 'armor-of-the-heroes':
               return {
                 title: 'Armor of the Heroes',
                 epigraph:
-                  'Abundam lendas sobre heróis que, em defesa de seu povo, venceram lutas contra monstros primordiais. Atualmente, esta armadura parece ser a única possível reminiscência das trajadas por esses heróis.'
+                  'Legends abound about heroes who, in defense of their people, won fights against primordial monsters. Currently, this armor seems to be the only possible remnant of the ones worn by these heroes.'
               };
             case 'horn': {
               // Define variável para texto sobre efeito

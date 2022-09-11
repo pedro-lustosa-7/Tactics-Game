@@ -671,7 +671,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Desoladora',
                 epigraph:
-                  'Aos montes fogem os inimigos que avistam a Foice que Desola; todos já ouviram histórias sobre como ela ultraja A Morte. Tão cruel, não se contenta só com a carne: também reclama a alma de quem degola.',
+                  'Aos montes fogem os inimigos que avistam a Foice que Desola; todos já ouviram histórias sobre como ela ultraja A Morte. Tão cruel, não se contenta só com a carne: também reclama a alma de quem apanha.',
                 effects:
                   'Em pré-combates ou tão logo seja usada, dono ganha 5 marcadores de temível.\n\n' +
                   'Finda alvos que remover.'
@@ -812,45 +812,45 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Manto Sublime',
                 epigraph:
-                  'Este manto muda de cor segundo o humor de quem o veste. Todas, porém, irradiam uma aura intensa de magnificência.',
+                  'Este manto, geralmente branco, não pode ser maculado por meios mundanos, e irradia uma aura intensa de magnificência, capaz de fascinar quem o vê.',
                 effects:
                   'Em pré-combates, dono ganha 5 marcadores de admirável.\n\n' +
                   'Este traje apenas surte efeito enquanto for o único usado por dono.'
               };
-            case 'robe-of-retainment':
+            case 'absorption-robe':
               return {
-                title: 'Manto da Retenção',
+                title: 'Manto de Absorção',
                 epigraph:
-                  'Embutido com propriedades de conservação mânica, este manto é particularmente apropriado para a canalização de magias demandantes.',
+                  'Este manto foi encantado para que absorva parte do mana liberado por seu portador, que pode facilmente o reutilizar. Ele é particularmente útil em canalizações que demandem muita energia mágica.',
                 effects:
-                  'Em suas [canalizações/sustentações], dono imediatamente restaura 1/3 – arredondado para baixo – do mana que gastar.\n\n' +
+                  'Dono imediatamente restaura 1/3 – arredondado para baixo – do mana que gastar em cada [canalização/sustentação] sua.\n\n' +
                   'Este traje apenas surte efeito enquanto for o único usado por dono.'
               };
             case 'martyr-shroud':
               return {
                 title: 'Mortalha do Martírio',
                 epigraph:
-                  'Louvados serão os que com a alma de mártir dedicarem a vida nesta guerra; o sangue a tingir sua mortalha será, pois, um testemunho aos anais de sua fé inquebrantável na nobreza de nossa causa.',
+                  'Louvados serão os que com a alma de mártir dedicarem a vida nesta guerra, pois o sangue a tingir suas mortalhas será um testemunho aos anais da fé inquebrantável que tiveram na vitória de nossa causa.',
                 effects:
                   'Tão logo dono seja afastado pelo oponente, ganhas 1 ponto de destino transitivo.\n\n' +
                   'Este traje apenas surte efeito enquanto for o único usado por dono.'
               };
-            case 'absorption-cuirass':
+            case 'maniphile-cuirass':
               return {
-                title: 'Couraça de Absorção',
+                title: 'Couraça Manífila',
                 epigraph:
-                  'Se realmente enfrentarei um powthe, sinto-me mais protegido com esta couraça mágica do que com qualquer armadura de placas que tenhas para oferecer.',
+                  'Os combatentes que enfrentam powthes frequentemente se sentem mais protegidos com uma couraça de deflexão mânica do que com qualquer armadura de placas.',
                 effects:
-                  'A dono e aos em sua casa são desabilitados atos que acarretem em disparos com dano de mana.\n\n' +
-                  'Em adição, todo disparo com dano de mana que mire diretamente um ente na casa de dono outro que ele altera seu alvo para dono.'
+                  'Todo disparo com dano de mana que mire diretamente um ente na casa de dono outro que ele altera seu alvo para dono.\n\n' +
+                  'A cobertura deste traje é considerada 8 para sua resistência contra mana.'
               };
             case 'bone-mail':
               return {
                 title: 'Malha de Ossos',
                 epigraph:
-                  'Devido à facilidade que têm em conservar vitalidade, os ossos de malhas costumam ser encantados de modo a capturarem parte da energia vital dispersa com a morte, para então a liberarem enquanto éter.',
+                  'Devido à facilidade que têm em absorver energia vital, os ossos de malhas costumam ser encantados de modo a capturarem parte dessa energia dispersa com a morte, para então a liberarem enquanto éter.',
                 effects:
-                  'Em pós-combates, dono e os em sua casa sofrem 1 ataque de 5 pontos e 1 ponto de dano de éter. A esse dano é, até que tenha 5 pontos, adicionado 1 ponto por tropa que for afastada enquanto este traje estiver em uso.\n\n' +
+                  'Em pós-combates, os na casa de dono sofrem 1 ataque de 5 pontos e 1 ponto de dano de éter. A esse dano é, até que tenha 5 pontos, adicionado 1 ponto por tropa que for afastada enquanto este traje estiver em uso.\n\n' +
                   'O dano do ataque deste traje: volta a ser de 1 ponto, caso o traje seja inativado; quando maior que 1, em pré-combates é reduzido em 1 ponto.'
               };
             case 'robe-of-the-magi':
