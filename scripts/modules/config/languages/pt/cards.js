@@ -671,7 +671,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Desoladora',
                 epigraph:
-                  'Aos montes fogem os inimigos que avistam a Foice que Desola; todos já ouviram histórias sobre como ela ultraja A Morte. Tão cruel, não se contenta só com a carne: também reclama a alma de quem apanha.',
+                  'Aos montes fogem os inimigos que avistam a Foice que Desola; todos já ouviram histórias sobre como ela ultraja A Morte. Tão cruel, não se contenta só com a carne: também reclama a alma de quem devora.',
                 effects:
                   'Em pré-combates ou tão logo seja usada, dono ganha 5 marcadores de temível.\n\n' +
                   'Finda alvos que remover.'
@@ -737,7 +737,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Escutuns são escudos retangulares de madeira, capazes de cobrir seu portador por inteiro. Conferem ótima proteção, mas são frágeis, e tendem a rachar ante fortes colisões.',
                 effects:
-                  `Esta arma é afastada após defesa "bloquear" prevenir, ao longo de 1 ou mais acionamentos, um total de ${ damageLimit } pontos de dano.`
+                  `Esta arma é afastada após defesa "bloquear" impedir, ao longo de 1 ou mais acionamentos, um total de ${ damageLimit } pontos de dano.`
               };
             }
             case 'aspis':
@@ -886,14 +886,14 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O pavês é um escudo retangular que, comumente de tamanho similar ao de seu carregador, é firmado ao terreno em frente a este para lhe fornecer cobertura contra projéteis.',
                 effects:
-                  'Impede que dono seja alvo de manobras ofensivas distantes.\n\n' +
+                  'Dono não pode ser o alvo direto de manobras ofensivas distantes.\n\n' +
                   'Este apetrecho não surte efeito enquanto dono estiver levitado, ou em uma zona de engajamento, ou ocupado com a ação "atacar" ou com um ato que quando concluído resulte em um disparo mágico.'
               };
             case 'poison':
               return {
                 title: 'Veneno',
                 epigraph:
-                  'Uma boa dose de qualquer dos venenos mais potentes é suficiente para tombar até as maiores criaturas.',
+                  'Uma boa dose de qualquer um dos venenos mais potentes é suficiente para tombar até as maiores criaturas.',
                 effects:
                   'Vinculante deve ter um ataque com dano de corte ou de perfuração.\n\n' +
                   'Ataques de vinculante com dano de corte ou de perfuração adicionam a entes bióticos que sejam seu alvo 1 marcador de enfermo por ponto de ataque que infligiu ao menos 1 ponto de um desses tipos de dano.'
@@ -913,8 +913,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Supremo soberano, de o que estiver na terra a no céu, de o que estiver no físico a no astral, que este cetro assegure que nada fuja de teu poder.',
                 effects:
-                  'Impede que tuas fichas pertencidas sejam removidas após inativação do convocante.\n\n' +
-                  'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado são imediatamente removidas, à exceção de as cujo convocante esteja novamente ativo.'
+                  'Impede que tuas fichas [sejam removidas/se tornem caóticas ou incontroláveis] devido à inativação do convocante.\n\n' +
+                  'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado imediatamente sofrem os efeitos que ele impediu, à exceção de as cujo convocante esteja novamente ativo.'
               };
             case 'rod-of-absorption': {
               // Define variável para texto sobre efeito

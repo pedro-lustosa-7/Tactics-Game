@@ -463,7 +463,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Cannot be the direct target of attacks and magics.\n\n' +
                   'Its attack: lasts 5 segments, in which 2 points are inflicted per segment; while in progress, occupies its target; once inflicts 5 damage points to its target, stuns them until it finishes; when finished, removes this creature.\n\n' +
-                  'Is always floating.'
+                  'Is always levitated.'
               };
             case 'golem':
               return {
@@ -815,7 +815,7 @@ import * as m from '../../../../modules.js';
                   'This robe, usually white, cannot be stained by mundane means, and radiates an intense aura of magnificence, capable of fascinating those who see it.',
                 effects:
                   'In pre-combats, owner gains 5 awed markers.\n\n' +
-                  'This garment is only effective while it is the only one used by owner.'
+                  'This garment has effect only while it is the only one used by owner.'
               };
             case 'absorption-robe':
               return {
@@ -824,7 +824,7 @@ import * as m from '../../../../modules.js';
                   'This robe has been enchanted to absorb part of the mana released by its wearer, who can easily reuse it. It is particularly useful in channelings that require much magical energy.',
                 effects:
                   'Owner immediately restores 1/3 – rounded down – of the mana they spend on each [channeling/sustaining] of theirs.\n\n' +
-                  'This garment is only effective while it is the only one used by owner.'
+                  'This garment has effect only while it is the only one used by owner.'
               };
             case 'martyr-shroud':
               return {
@@ -833,7 +833,7 @@ import * as m from '../../../../modules.js';
                   'Praised will be those who with a martyr soul dedicate their lives in this war, for the blood that will dye their shrouds will testify to the annals their unbreakable faith in the victory of our cause.',
                 effects:
                   'As soon as owner is withdrawn by the opponent, you gain 1 transitive fate point.\n\n' +
-                  'This garment is only effective while it is the only one used by owner.'
+                  'This garment has effect only while it is the only one used by owner.'
               };
             case 'maniphile-cuirass':
               return {
@@ -859,8 +859,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'It\'s said that in time immemorial an elder moved part of his soul into this robe, aiming to eternize his deeds. The fact is that, with it, even the magic of novices is confused with that of archmages.',
                 effects:
-                  'Channelings from owner gain automatically and freely the effects of "Quicken", "Extend" and "Empower", magics whose channeling therefore becomes disabled to them.\n\n' +
-                  'This garment is only effective while it is the only one used by owner.'
+                  'Channelings from owner gain automatically and freely the effects of "Quicken", "Extend" and "Empower", magics whose channeling therefore becomes disabled to owner.\n\n' +
+                  'This garment has effect only while it is the only one used by owner.'
               };
             case 'armor-of-the-heroes':
               return {
@@ -870,51 +870,51 @@ import * as m from '../../../../modules.js';
               };
             case 'horn': {
               // Define variável para texto sobre efeito
-              let segmentsAmount = cardSize == 'large' ? '3 segmentos' : cardSize == 'medium' ? '2 segmentos' : '1 segmento';
+              let segmentsAmount = cardSize == 'large' ? '3 segments' : cardSize == 'medium' ? '2 segments' : '1 segment';
 
               return {
                 title: 'Horn',
                 epigraph:
-                  'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.',
+                  'In battles, horns are used to alert troops about the completion of a certain action or event.',
                 effects:
-                  `Em combates, habilita para dono ação parcial "preparar", em que tropas tuas a se tornarem preparadas em até ${ segmentsAmount } após ao dessa ação o são concluída essa ação.`
+                  `In combats, enables to owner the partial action "prepare", by which your troops to become prepared within ${ segmentsAmount } after the one in which this action was finished do so after this action finishes.`
               };
             }
             case 'pavise':
               return {
                 title: 'Pavise',
                 epigraph:
-                  'O pavês é um escudo retangular que, comumente de tamanho similar ao de seu carregador, é firmado ao terreno em frente a este para lhe fornecer cobertura contra projéteis.',
+                  'The pavise is a rectangular shield that, commonly similar in size to its carrier, is fixed to the ground in front of the carrier to provide them cover against projectiles.',
                 effects:
-                  'Impede que dono seja alvo de manobras ofensivas distantes.\n\n' +
-                  'Este apetrecho não surte efeito enquanto dono estiver levitado, ou em uma zona de engajamento, ou ocupado com a ação "atacar" ou com um ato que quando concluído resulte em um disparo mágico.'
+                  'Owner cannot be the direct target of offensive ranged maneuvers.\n\n' +
+                  'This implement has no effect while the owner is levitated, or in an engagement zone, or occupied with the action "attack" or with an act that results in a magical shot when finished.'
               };
             case 'poison':
               return {
                 title: 'Poison',
                 epigraph:
-                  'Uma boa dose de qualquer dos venenos mais potentes é suficiente para tombar até as maiores criaturas.',
+                  'A good dose of any of the most potent poisons is enough to tumble even the largest creatures.',
                 effects:
-                  'Vinculante deve ter um ataque com dano de corte ou de perfuração.\n\n' +
-                  'Ataques de vinculante com dano de corte ou de perfuração adicionam a entes bióticos que sejam seu alvo 1 marcador de enfermo por ponto de ataque que infligiu ao menos 1 ponto de um desses tipos de dano.'
+                  'Attacher must have an attack with slashing or piercing damage.\n\n' +
+                  'Attacks from attacher with slashing or piercing damage add to their targeted biotic beings 1 diseased marker per attack point that inflicted at least 1 point of one of these damage types.'
               };
             case 'pitch':
               return {
                 title: 'Pitch',
                 epigraph:
-                  'Projéteis banhados em piche tornam-se incendiários, trocando precisão por poder de fogo.',
+                  'Projectiles dipped in pitch become incendiary, trading accuracy for firepower.',
                 effects:
-                  'Vinculante deve ser capaz de atacar com "disparar", cujo dano principal deve ser de perfuração.\n\n' +
-                  'Ataques "disparar" de vinculante ganham 2 pontos de dano de fogo, mas dobram a penalidade de ataque por alcance efetivo e diminuem este em 1.'
+                  'Attacher must be able to attack with "shoot", whose main damage must be piercing.\n\n' +
+                  'Attacks "shoot" from attacher gain 2 fire damage points, but double the attack penalty by effective range and decrease their range by 1.'
               };
             case 'scepter-of-command':
               return {
                 title: 'Scepter of Command',
                 epigraph:
-                  'Supremo soberano, de o que estiver na terra a no céu, de o que estiver no físico a no astral, que este cetro assegure que nada fuja de teu poder.',
+                  'Supreme sovereign, from what is upon earth to what is upon the sky, from what is in the physical to what is in the astral, let this scepter ensure that nothing escapes your power.',
                 effects:
-                  'Impede que tuas fichas pertencidas sejam removidas após inativação do convocante.\n\n' +
-                  'Ao ser desusado, fichas a que o efeito deste apetrecho foi aplicado são imediatamente removidas, à exceção de as cujo convocante esteja novamente ativo.'
+                  'Prevents your tokens from [being removed/becoming chaotic or uncontrollable] due to the inactivation of the summoner.\n\n' +
+                  'When disused, tokens to which this implement\'s effect was applied immediately suffer the effects it prevented, with the exception of those whose summoner is active again.'
               };
             case 'rod-of-absorption': {
               // Define variável para texto sobre efeito
