@@ -877,7 +877,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In battles, horns are used to alert troops about the completion of a certain action or event.',
                 effects:
-                  `In combats, enables to owner the partial action "prepare", by which your troops to become prepared within ${ segmentsAmount } after the one in which this action was finished do so after this action finishes.`
+                  `In combats, enables for owner the partial action "prepare", by which your troops to become prepared within ${ segmentsAmount } after the one in which this action was finished do so after this action finishes.`
               };
             }
             case 'pavise':
@@ -923,10 +923,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Rod of Absorption',
                 epigraph:
-                  'Caminhei com o bastão pela campina, até o sentir vibrar levemente em minha mão. Ergui-o e sua gema, que começou a brilhar, indicou-me o início da absorção do mana que detectara.',
+                  'I walked across the meadow with the rod, until I felt it vibrate slightly in my hand. I lifted it and the gem on its tip, as it began to glow, signaled that it was absorbing the mana it had detected.',
                 effects:
-                  `Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de ${ manaLimit } pontos.\n\n` +
-                  'Em combates, habilita para dono ações plenas "raio de mana" – cujo efeito é como o da manobra homônima – e "rasgar" – cujo efeito é como o da magia homônima –, em que o mana usável por elas é o neste apetrecho.'
+                  `In redeployments: enables for owner the action "absorb", when applicable; the action "absorb" from owner attaches the removed mana to this implement, under the total cap of ${ manaLimit } points.\n\n` +
+                  'In combats, enables for owner the full actions "mana bolt" – which is like the homonymous maneuver – and "tear" – which is like the homonymous magic –, in which the mana usable by them is the one in this implement.'
               };
             }
             case 'blazing-staff': {
@@ -936,11 +936,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Blazing Staff',
                 epigraph:
-                  'Este cajado armazena uma quantidade oscilante de energia, convertida em um disparo de fogo ao ser ejetada por sua boca. Ele atinge seu pico de energia quando fica quase quente demais ao toque.',
+                  'This staff stores an oscillating amount of energy, which is converted into fire when shot from its mouth. It reaches its peak energy when it becomes almost too hot to touch.',
                 effects:
-                  'Em combates, habilita para dono ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
-                  '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já concluídos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
-                  `2. O dano é de ${ damageAmount } pontos de fogo.`
+                  'In combats, enables for owner the full action "fire bolt", which is like the "mana bolt" maneuver, with these differences:\n\n' +
+                  '1. In each combat, its attack points start at 1, but increase according to the segments already ended in the current combat, at the rate of 1 point per 3 segments.\n\n' +
+                  `2. Its attack damage is ${ damageAmount } fire points.`
               };
             }
             case 'shadow-wand': {
@@ -950,39 +950,38 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Shadow Wand',
                 epigraph:
-                  'Este báculo, nomeado em alusão ao povo das sombras, é capaz de devorar espíritos. Ele também pode liberar o éter drenado, via o disparo de uma esfera explosiva.',
+                  'This wand, named after the shadow people, is capable of consuming spirits. It can also eject the ether of the consumed spirits, through the shooting of an explosive sphere.',
                 effects:
-                  `Em combates, habilita para dono ações plenas: "consumir", cujo efeito é como o da magia homônima, com a diferença de que mira alvos cuja energia máxima – vinculada a este apetrecho enquanto pontos de mana – seja ${ maxEnergy } e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e desfere contra seus ocupantes 1 ataque de até 10 pontos e 3 pontos de dano de éter, em que por ponto de ataque removes 1 ponto do mana vinculado a este apetrecho.`
+                  `In combats, enables for owner the full actions: "consume", which is like the homonymous magic, with the difference that it targets those whose current energy – attached to this implement as mana points – is at most ${ maxEnergy } points and that fate points are not usable; "ether blast", which is a shot of R3 range that targets a card slot and makes against its occupants 1 attack of up to 10 points and 3 ether damage points, in which per attack point is removed 1 point of the mana attached to this implement.`
               };
             }
             case 'shock-gauntlets': {
               // Define variável para texto sobre efeito
-              let damageAmount = cardSize == 'large' ? '3 pontos' : cardSize == 'medium' ? '2 pontos' : '1 ponto';
+              let damageAmount = cardSize == 'large' ? '3 points' : cardSize == 'medium' ? '2 points' : '1 point';
 
               return {
                 title: 'Shock Gauntlets',
                 epigraph:
-                  'Algumas manoplas são magicamente carregadas, de modo a lançarem uma descarga elétrica ante fortes colisões. O choque que geram, raramente letal, é, sobretudo, um meio para atordoar seu receptor.',
+                  'Some gauntlets are magically ionized, so that they release an electric discharge upon strong collisions. The shock they generate, rarely lethal, is mostly a means of stunning its recipient.',
                 effects:
-                  `Ataques "desarmado" de dono ganham um dano colateral de ${ damageAmount } de choque.\n\n` +
-                  'O dano colateral deste apetrecho também é aplicado contra dono.'
+                  `Attacks "unarmed" from owner gain a collateral shock damage of ${ damageAmount }.`
               };
             }
             case 'strength-bracelets':
               return {
                 title: 'Strength Bracelets',
                 epigraph:
-                  'Estes braceletes não apenas aumentam a força de seu portador, mas também o deixam mais resistente a doenças e outras enfermidades físicas.',
+                  'These bracelets not only increase the wearer\'s strength, but also make them more resistant to diseases and other physical illnesses.',
                 effects:
-                  'Em pré-combates, dono ganha 2 marcadores de fortalecido.'
+                  'In pre-combats, owner gains 2 strengthened markers.'
               };
             case 'resolve-diadem':
               return {
                 title: 'Resolve Diadem',
                 epigraph:
-                  'Este diadema apura a mente de quem o usa. Mesmo que antes de cingido em seu portador imperem relutância ou languidez, estas perdem lugar para uma intensa presteza.',
+                  'This diadem sharpens the mind of the wearer. Once girded, its wearer is seized by an intense presence of mind, even if before they were full of reluctance or languor.',
                 effects:
-                  'Em pré-combates, dono ganha 2 marcadores de alentado.'
+                  'In pre-combats, owner gains 2 livened markers.'
               };
             case 'vigil-amulet':
               return {
@@ -2165,7 +2164,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Restless Scouting',
             description:
-              'In deployments, to each active halfling is enabled the full and single action "relocate", whose effect is the same as in redeployments.'
+              'In deployments, for each active halfling is enabled the full and single action "relocate", whose effect is the same as in redeployments.'
           };
         case 'blessed-fate':
           return {
@@ -2195,7 +2194,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Slippery Retreat',
             description:
-              'In combats, to each active goblin creature is enabled the full action "retreat", whose effect is as in redeployments, with the difference that the action can also be committed in engagement zones controlled by the committer\'s player.'
+              'In combats, for each active goblin creature is enabled the full action "retreat", whose effect is as in redeployments, with the difference that the action can also be committed in engagement zones controlled by the committer\'s player.'
           };
         case 'slow-pace':
           return {

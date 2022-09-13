@@ -909,7 +909,7 @@ import * as m from '../../../../modules.js';
               };
             case 'scepter-of-command':
               return {
-                title: 'Cetro da Autarquia',
+                title: 'Cetro do Comando',
                 epigraph:
                   'Supremo soberano, de o que estiver na terra a no céu, de o que estiver no físico a no astral, que este cetro assegure que nada fuja de teu poder.',
                 effects:
@@ -923,10 +923,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Bastão de Absorção',
                 epigraph:
-                  'Caminhei com o bastão pela campina, até o sentir vibrar levemente em minha mão. Ergui-o e sua gema, que começou a brilhar, indicou-me o início da absorção do mana que detectara.',
+                  'Caminhei pela campina com o bastão, até o sentir vibrar levemente em minha mão. Ergui-o e a gema em sua ponta, ao começar a cintilar, sinalizou que estava absorvendo o mana que detectara.',
                 effects:
                   `Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de ${ manaLimit } pontos.\n\n` +
-                  'Em combates, habilita para dono ações plenas "raio de mana" – cujo efeito é como o da manobra homônima – e "rasgar" – cujo efeito é como o da magia homônima –, em que o mana usável por elas é o neste apetrecho.'
+                  'Em combates, habilita para dono ações plenas "raio de mana" – que é como a manobra homônima – e "rasgar" – que é como a magia homônima –, em que o mana usável por elas é o neste apetrecho.'
               };
             }
             case 'blazing-staff': {
@@ -936,7 +936,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Cajado Chamejante',
                 epigraph:
-                  'Este cajado armazena uma quantidade oscilante de energia, convertida em um disparo de fogo ao ser ejetada por sua boca. Ele atinge seu pico de energia quando fica quase quente demais ao toque.',
+                  'Este cajado armazena uma quantidade oscilante de energia, convertida em fogo ao ser disparada por sua boca. Ele atinge seu pico de energia quando fica quase quente demais ao toque.',
                 effects:
                   'Em combates, habilita para dono ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
                   '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já concluídos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
@@ -950,9 +950,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Báculo do Umbral',
                 epigraph:
-                  'Este báculo, nomeado em alusão ao povo das sombras, é capaz de devorar espíritos. Ele também pode liberar o éter drenado, via o disparo de uma esfera explosiva.',
+                  'Este báculo, nomeado em alusão ao povo das sombras, é capaz de consumir espíritos. Ele também pode ejetar o éter dos espíritos consumidos, via o disparo de uma esfera explosiva.',
                 effects:
-                  `Em combates, habilita para dono ações plenas: "consumir", cujo efeito é como o da magia homônima, com a diferença de que mira alvos cuja energia máxima – vinculada a este apetrecho enquanto pontos de mana – seja ${ maxEnergy } e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e desfere contra seus ocupantes 1 ataque de até 10 pontos e 3 pontos de dano de éter, em que por ponto de ataque removes 1 ponto do mana vinculado a este apetrecho.`
+                  `Em combates, habilita para dono ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e desfere contra seus ocupantes 1 ataque de até 10 pontos e 3 pontos de dano de éter, em que por ponto de ataque é removido 1 ponto do mana vinculado a este apetrecho.`
               };
             }
             case 'shock-gauntlets': {
@@ -962,10 +962,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Manoplas de Choque',
                 epigraph:
-                  'Algumas manoplas são magicamente carregadas, de modo a lançarem uma descarga elétrica ante fortes colisões. O choque que geram, raramente letal, é, sobretudo, um meio para atordoar seu receptor.',
+                  'Algumas manoplas são magicamente ionizadas, de modo a lançarem uma descarga elétrica ante fortes colisões. O choque que geram, raramente letal, é, sobretudo, um meio de atordoar seu receptor.',
                 effects:
-                  `Ataques "desarmado" de dono ganham um dano colateral de ${ damageAmount } de choque.\n\n` +
-                  'O dano colateral deste apetrecho também é aplicado contra dono.'
+                  `Ataques "desarmado" de dono ganham um dano colateral de ${ damageAmount } de choque.`
               };
             }
             case 'strength-bracelets':
@@ -980,7 +979,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Diadema do Aferro',
                 epigraph:
-                  'Este diadema apura a mente de quem o usa. Mesmo que antes de cingido em seu portador imperem relutância ou languidez, estas perdem lugar para uma intensa presteza.',
+                  'Este diadema apura a mente de quem o usa. Após cingido, seu portador é tomado por uma intensa presença de espírito, mesmo que antes estivesse cheio de relutância ou languidez.',
                 effects:
                   'Em pré-combates, dono ganha 2 marcadores de alentado.'
               };

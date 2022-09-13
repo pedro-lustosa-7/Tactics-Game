@@ -101,7 +101,7 @@ Apetrechos
     Veneno                      ( Poison )
     Piche                       ( Pitch )
   Mágicos:
-    Cetro da Autarquia          ( Scepter of Command )
+    Cetro do Comando            ( Scepter of Command )
     Bastão de Absorção          ( Rod of Absorption )
     Cajado Chamejante           ( Blazing Staff )
     Báculo do Umbral            ( Shadow Wand )
