@@ -704,7 +704,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The biggest benefit of pikes lies in the square formation of their combatants, in which more and more ranks of pikemen launch attacks as the distance between the formation and the enemy decreases.',
                 effects:
-                  'Owner gains 1 free attack per attack made by another card of you in the same card slot through a pike\'s "thrust" maneuver. ' +
+                  'Owner gains 1 free attack per attack made by other card of yours in the same card slot through a pike\'s "thrust" maneuver. ' +
                   'This free attack occurs after the one that triggered it, uses the "thrust" maneuver of this weapon, and targets a chosen opponent\'s card.\n\n' +
                   'If a single attack triggers more than 1 free attack through this effect, they occur in the order in which each committer occupied the current card slot, from first to last.'
               };
@@ -859,7 +859,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'It\'s said that in time immemorial an elder moved part of his soul into this robe, aiming to eternize his deeds. The fact is that, with it, even the magic of novices is confused with that of archmages.',
                 effects:
-                  'Channelings from owner gain automatically and freely the effects of "Quicken", "Extend" and "Empower", magics whose channeling therefore becomes disabled to owner.\n\n' +
+                  'Channelings from owner gain automatically and for free the effects of "Quicken", "Extend" and "Empower", magics whose channeling therefore becomes disabled to owner.\n\n' +
                   'This garment has effect only while it is the only one used by owner.'
               };
             case 'armor-of-the-heroes':
@@ -955,18 +955,14 @@ import * as m from '../../../../modules.js';
                   `In combats, enables for owner the full actions: "consume", which is like the homonymous magic, with the difference that it targets those whose current energy – attached to this implement as mana points – is at most ${ maxEnergy } points and that fate points are not usable; "ether blast", which is a shot of R3 range that targets a card slot and makes against its occupants 1 attack of up to 10 points and 3 ether damage points, in which per attack point is removed 1 point of the mana attached to this implement.`
               };
             }
-            case 'shock-gauntlets': {
-              // Define variável para texto sobre efeito
-              let damageAmount = cardSize == 'large' ? '3 points' : cardSize == 'medium' ? '2 points' : '1 point';
-
+            case 'shock-gauntlets':
               return {
                 title: 'Shock Gauntlets',
                 epigraph:
                   'Some gauntlets are magically ionized, so that they release an electric discharge upon strong collisions. The shock they generate, rarely lethal, is mostly a means of stunning its recipient.',
                 effects:
-                  `Attacks "unarmed" from owner gain a collateral shock damage of ${ damageAmount }.`
+                  'Attacks "unarmed" from owner gain a collateral shock damage of 3 points.'
               };
-            }
             case 'strength-bracelets':
               return {
                 title: 'Strength Bracelets',
@@ -987,34 +983,36 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Vigil Amulet',
                 epigraph:
-                  'A morte dos com este amuleto não os deixará muito distantes dos vivos. Se comprometidos com seus deveres, ainda conseguirão os exercer.',
+                  'The death of who wears this amulet does not leave them too far from the living. The spirit of the dead is still able to perform some of their earthly duties, provided they are committed to that.',
                 effects:
-                  'Reativa dono no pré-combate do turno seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa desocupada de tua grade, à tua escolha.\n\n' +
-                  'Este apetrecho não surte efeito caso no pré-combate em que ocorreria não haja nenhuma casa desocupada em tua grade.'
+                  'Reactivates owner in the pre-combat of the battle turn following the one in which they are withdrawn, while permanently projected and occupying a chosen unoccupied card slot of your grid.\n\n' +
+                  'This implement has no effect if in the pre-combat in which it would take place there is no unoccupied card slot in your grid.'
               };
             case 'orichalcum-pendant':
               return {
                 title: 'Orichalcum Pendant',
                 epigraph:
-                  'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas concediam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.',
+                  'The orichalcum, a now precious metal, was once used extensively. Its anti-magical properties granted cities a degree of stability and security rarely attainable nowadays.',
                 effects:
-                  'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] do oponente cujo alvo direto seja dono.'
+                  'In combats, automatically and for free negates the effect of the first [Enoth/Voth] magic whose direct target is owner.\n\n' +
+                  'In a combat, this implement\'s effect becomes reactivable every 3 segments since the one in which it was last activated.'
               };
             case 'ring-of-protection':
               return {
                 title: 'Ring of Protection',
                 epigraph:
-                  'O capitão nunca era visto sem aquele anel. E, afinal, por que deveria? Após sobreviver a terceira tentativa de assassinato, começamos a acreditar que ele era de fato uma espécie de talismã protetor.',
+                  'The captain is never seen without that ring. And, after all, why should he? After surviving the third assassination attempt, we begin to believe that the ring is indeed a kind of protective talisman.',
                 effects:
-                  'Em combates, na primeira vez em que dono for alvo de um ato do oponente que permita que gastes 1 ponto de destino, este é usado automática e gratuitamente.'
+                  'In combats, the first time in which owner is targeted by an opponent\'s act that allows you to spend 1 fate point, this point is used automatically and for free.'
               };
             case 'wolfmancy-flute':
               return {
                 title: 'Wolfmancy Flute',
                 epigraph:
-                  'Quando tocada sob certa melodia, esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Ao se aproximarem de seu emissor, a melodia lhes induz obediência.',
+                  'When it plays a certain tune, this flute emits a sound that, inaudible to humanoids, attracts the attention of wolves in the vicinity. As they approach its emitter, the melody induces them to obey.',
                 effects:
-                  'Em pré-combates, este apetrecho convoca 1 lobo, que posicionas em uma zona de engajamento.'
+                  'During this implement use, owner becomes occupied, and can disuse it by committing "abort".\n\n' +
+                  'In post-combats, if this implement was in use in the last combat for at least its last 15 segments, it summons 2 wolves to a chosen engagement zone.'
               };
             case 'ectoplasm-urn': {
               // Define variável para texto sobre efeito
@@ -1023,10 +1021,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Ectoplasm Urn',
                 epigraph:
-                  'O acólito passara o dia com a urna, coletando resquícios de mana cidade adentro. À noite, retornou-a para o templo, e ao ser aberta seu ectoplasma saciou os espíritos que lá buscavam cuidados.',
+                  'The acolyte spent the day with the urn, collecting remnants of mana in the city. At night, he returned it to the temple, and when it was opened its ectoplasm quenched the needs of the spirits there.',
                 effects:
-                  `Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de ${ manaLimit } pontos.\n\n` +
-                  'Em combates, habilita para dono ação parcial "energizar", em que removes deste apetrecho até todo o mana lhe vinculado e escolhes um [espírito/demônio] teu para ganhar a quantidade removida, enquanto convertida em pontos de energia.'
+                  `In redeployments: enables for owner the action "absorb", when applicable; the action "absorb" from owner attaches the removed mana to this implement, under the total cap of ${ manaLimit } points.\n\n` +
+                  'In combats, enables for owner the partial action "energize", by which you remove from this implement up to all the mana attached to it and choose a [spirit/demon] of yours to gain the removed amount, while converted into energy points.'
               };
             }
             case 'flying-carpet':
@@ -2182,7 +2180,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Voth Aptitude',
             description:
-              'Voth magics channeled by gnomes gain automatic and freely the effect of "Empower", a magic that, thus, does not affect them.'
+              'Voth magics channeled by gnomes gain automatically and for free the effect of "Empower", a magic that, thus, does not affect them.'
           };
         case 'timely-ambush':
           return {

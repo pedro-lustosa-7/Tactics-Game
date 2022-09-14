@@ -955,18 +955,14 @@ import * as m from '../../../../modules.js';
                   `Em combates, habilita para dono ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e desfere contra seus ocupantes 1 ataque de até 10 pontos e 3 pontos de dano de éter, em que por ponto de ataque é removido 1 ponto do mana vinculado a este apetrecho.`
               };
             }
-            case 'shock-gauntlets': {
-              // Define variável para texto sobre efeito
-              let damageAmount = cardSize == 'large' ? '3 pontos' : cardSize == 'medium' ? '2 pontos' : '1 ponto';
-
+            case 'shock-gauntlets':
               return {
                 title: 'Manoplas de Choque',
                 epigraph:
                   'Algumas manoplas são magicamente ionizadas, de modo a lançarem uma descarga elétrica ante fortes colisões. O choque que geram, raramente letal, é, sobretudo, um meio de atordoar seu receptor.',
                 effects:
-                  `Ataques "desarmado" de dono ganham um dano colateral de ${ damageAmount } de choque.`
+                  'Ataques "desarmado" de dono ganham um dano colateral de 3 pontos de choque.'
               };
-            }
             case 'strength-bracelets':
               return {
                 title: 'Braceletes da Força',
@@ -987,9 +983,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Amuleto da Presença',
                 epigraph:
-                  'A morte dos com este amuleto não os deixará muito distantes dos vivos. Se comprometidos com seus deveres, ainda conseguirão os exercer.',
+                  'A morte de quem porta este amuleto não o deixa muito distante dos vivos. O espírito do morto ainda consegue exercer alguns de seus deveres terrenos, estando comprometido com eles.',
                 effects:
-                  'Reativa dono no pré-combate do turno seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa desocupada de tua grade, à tua escolha.\n\n' +
+                  'Reativa dono no pré-combate do turno da batalha seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa desocupada de tua grade, a tua escolha.\n\n' +
                   'Este apetrecho não surte efeito caso no pré-combate em que ocorreria não haja nenhuma casa desocupada em tua grade.'
               };
             case 'orichalcum-pendant':
@@ -998,13 +994,14 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O oricalco, metal hoje precioso, outrora foi empregado extensivamente. Suas propriedades antimágicas concediam a cidades um grau de estabilidade e segurança raramente alcançável nos dias atuais.',
                 effects:
-                  'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] do oponente cujo alvo direto seja dono.'
+                  'Em combates, nega automática e gratuitamente o efeito da primeira magia de [Enoth/Voth] cujo alvo direto seja dono.\n\n' +
+                  'Em um combate, o efeito deste apetrecho volta a ser ativável a cada 3 segmentos desde o em que foi ativado pela última vez.'
               };
             case 'ring-of-protection':
               return {
                 title: 'Anel da Proteção',
                 epigraph:
-                  'O capitão nunca era visto sem aquele anel. E, afinal, por que deveria? Após sobreviver a terceira tentativa de assassinato, começamos a acreditar que ele era de fato uma espécie de talismã protetor.',
+                  'O capitão nunca é visto sem aquele anel. E, afinal, por que deveria? Após sobreviver a terceira tentativa de assassinato, começamos a acreditar que ele é de fato uma espécie de talismã protetor.',
                 effects:
                   'Em combates, na primeira vez em que dono for alvo de um ato do oponente que permita que gastes 1 ponto de destino, este é usado automática e gratuitamente.'
               };
@@ -1014,7 +1011,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Quando tocada sob certa melodia, esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Ao se aproximarem de seu emissor, a melodia lhes induz obediência.',
                 effects:
-                  'Em pré-combates, este apetrecho convoca 1 lobo, que posicionas em uma zona de engajamento.'
+                  'Durante o uso deste apetrecho, dono se ocupa, e pode o desusar ao acionar "abortar".\n\n' +
+                  'Em pós-combates, se este apetrecho esteve em uso no último combate durante ao menos seus últimos 15 segmentos, ele convoca 2 lobos para uma zona de engajamento a tua escolha.'
               };
             case 'ectoplasm-urn': {
               // Define variável para texto sobre efeito
