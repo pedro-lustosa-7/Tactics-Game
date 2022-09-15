@@ -955,14 +955,18 @@ import * as m from '../../../../modules.js';
                   `Em combates, habilita para dono ações plenas: "consumir", que é como a magia homônima, com a diferença de que mira alvos cuja energia atual – vinculada a este apetrecho enquanto pontos de mana – seja de até ${ maxEnergy } pontos e de que pontos de destino não são usáveis; "explosão de éter", que é um disparo de alcance R3 que mira uma casa e desfere contra seus ocupantes 1 ataque de até 10 pontos e 3 pontos de dano de éter, em que por ponto de ataque é removido 1 ponto do mana vinculado a este apetrecho.`
               };
             }
-            case 'shock-gauntlets':
+            case 'shock-gauntlets': {
+              // Define variável para texto sobre efeito
+              let damageAmount = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
+
               return {
                 title: 'Manoplas de Choque',
                 epigraph:
                   'Algumas manoplas são magicamente ionizadas, de modo a lançarem uma descarga elétrica ante fortes colisões. O choque que geram, raramente letal, é, sobretudo, um meio de atordoar seu receptor.',
                 effects:
-                  'Ataques "desarmado" de dono ganham um dano colateral de 3 pontos de choque.'
+                  `Ataques "desarmado" de dono ganham um dano colateral de ${ damageAmount } pontos de choque.`
               };
+            }
             case 'strength-bracelets':
               return {
                 title: 'Braceletes da Força',
@@ -1031,7 +1035,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Tapete Voador',
                 epigraph:
-                  'Mais velozes do que qualquer animal terrestre, tapetes voadores são eficientes meios de locomoção. Contudo, não suportam muito peso, e para se estabilizarem precisam ser controlados com duas mãos.',
+                  'Infatigáveis e tão rápidos quanto os melhores cavalos, tapetes voadores são ótimos meios de locomoção. Contudo, não suportam muito peso, e devem ser constantemente manobrados por seu condutor.',
                 effects:
                   'Dono se torna levitado.\n\n' +
                   'Em combates, habilita a dono ação parcial "posicionar", cujo efeito é como o em remobilizações, com a diferença de que podes colocar o acionante em zonas de engajamento ocupadas.\n\n' +
@@ -1044,7 +1048,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Botas da Levitação',
                 epigraph:
-                  'Ao calçar as botas, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima minhas flechas abateram os inimigos sem que eles nada pudessem fazer a respeito.',
+                  'Ao calçar as botas, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima flechei muitos dos inimigos sem que eles pudessem fazer nada a respeito.',
                 effects:
                   'Dono se torna levitado.\n\n' +
                   `Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de ${ weightCount }.`
@@ -1054,7 +1058,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Poção da Clareza',
                 epigraph:
-                  'Quando bebo esta poção, fico mais atento, e imediatamente sinto saber o melhor curso de ação a seguir ante a situação em que estiver.',
+                  'Quando bebo esta poção, fico mais atento, e imediatamente sinto saber a melhor maneira de proceder ante cada situação em que esteja.',
                 effects:
                   'Este apetrecho é um consumível.\n\n' +
                   'No combate seguinte a seu uso: caso alvo seja uma criatura que não esteja adiantada, ele se torna adiantado; do contrário, sua iniciativa se torna 10.'
@@ -1063,7 +1067,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Poção da Ligeireza',
                 epigraph:
-                  'Os que tomam esta poção tornam-se irrequietos, e não se cansam ante um ritmo motor frenético. Porém, apenas os com ótimo vigor conseguem resistir à exaustão corporal que marca o fim de seu efeito.',
+                  'Os que tomam esta poção se tornam irrequietos, e podem exercitar o corpo sem se cansar. Porém, apenas os mais resistentes não são debilitados pela exaustão corporal que marca o fim de seu efeito.',
                 effects:
                   'Este apetrecho é um consumível.\n\n' +
                   'No combate seguinte a seu uso, a agilidade de alvo tem 5 pontos de recuperação, aplicáveis tanto para manobras quanto para os demais casos de uso.\n\n' +
@@ -1073,11 +1077,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Poção do Alerta',
                 epigraph:
-                  'Usada em situações de risco, quem toma esta poção torna-se capaz de vislumbrar, pouco antes que aconteça, um futuro onde sua vida chega ao fim, mas contra o qual geralmente há tempo para se precaver.',
+                  'Usada em situações de risco, quem toma esta poção se torna capaz de vislumbrar, pouco antes que aconteça, um futuro onde sua vida chega ao fim, mas contra o qual geralmente há tempo para se precaver.',
                 effects:
                   'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, tão logo o oponente remova alvo pela primeira vez, retrocede 5 segmentos, ou, na falta dessa quantidade, até o início do combate.\n\n' +
-                  'Na nova resolução dos segmentos retrocedidos, são: suprimidos outros efeitos deste apetrecho; desabilitados usos de "A Visão".'
+                  'No combate seguinte a seu uso, tão logo o oponente remova alvo pela primeira vez, o fluxo retrocede 5 segmentos, ou, na falta disso, até o início do combate.\n\n' +
+                  'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos deste apetrecho; desabilitados usos de "A Visão".'
               };
             case 'non-combustible-oil':
               return {
@@ -2039,8 +2043,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o captor foi o tempo.',
                 effects:
-                  'Retrocede o combate atual em 5 segmentos, ou, na falta dessa quantidade, até seu início.\n\n' +
-                  'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos de "Poção do Alerta"; desabilitados outros usos desta magia.\n\n' +
+                  'Retrocede o combate atual em 5 segmentos, ou, na falta disso, até seu início.\n\n' +
+                  'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos de "Poção do Alerta"; desabilitados usos desta magia.\n\n' +
                   'Após usada, esta magia é findada.'
               }
             case 'the-truce':
@@ -2161,7 +2165,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Batedores Irrequietos',
             description:
-              'Em mobilizações, a cada metadílio ativo é habilitada a ação plena e singular "posicionar", cujo efeito é igual ao em remobilizações.'
+              'Em mobilizações, a cada metadílio ativo é habilitada a ação plena e singular "posicionar", cujo efeito é como o em remobilizações.'
           };
         case 'blessed-fate':
           return {

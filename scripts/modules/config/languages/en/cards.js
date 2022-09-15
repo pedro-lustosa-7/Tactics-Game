@@ -955,14 +955,18 @@ import * as m from '../../../../modules.js';
                   `In combats, enables for owner the full actions: "consume", which is like the homonymous magic, with the difference that it targets those whose current energy – attached to this implement as mana points – is at most ${ maxEnergy } points and that fate points are not usable; "ether blast", which is a shot of R3 range that targets a card slot and makes against its occupants 1 attack of up to 10 points and 3 ether damage points, in which per attack point is removed 1 point of the mana attached to this implement.`
               };
             }
-            case 'shock-gauntlets':
+            case 'shock-gauntlets': {
+              // Define variável para texto sobre efeito
+              let damageAmount = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
+
               return {
                 title: 'Shock Gauntlets',
                 epigraph:
                   'Some gauntlets are magically ionized, so that they release an electric discharge upon strong collisions. The shock they generate, rarely lethal, is mostly a means of stunning its recipient.',
                 effects:
-                  'Attacks "unarmed" from owner gain a collateral shock damage of 3 points.'
+                  `Attacks "unarmed" from owner gain a collateral shock damage of ${ damageAmount } points.`
               };
+            }
             case 'strength-bracelets':
               return {
                 title: 'Strength Bracelets',
@@ -1031,11 +1035,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Flying Carpet',
                 epigraph:
-                  'Mais velozes do que qualquer animal terrestre, tapetes voadores são eficientes meios de locomoção. Contudo, não suportam muito peso, e para se estabilizarem precisam ser controlados com duas mãos.',
+                  'Indefatigable and as fast as the best horses, flying carpets are a great means of locomotion. However, they cannot carry much weight, and must be constantly maneuvered by their rider.',
                 effects:
-                  'Dono se torna levitado.\n\n' +
-                  'Em combates, habilita a dono ação parcial "posicionar", cujo efeito é como o em remobilizações, com a diferença de que podes colocar o acionante em zonas de engajamento ocupadas.\n\n' +
-                  'Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de 3.'
+                  'Owner becomes levitated.\n\n' +
+                  'In combats, enables for owner the partial action "relocate", whose effect is as in redeployments, with the difference that you can place the committer in occupied engagement zones.\n\n' +
+                  'This implement has no effect while owner\'s weight count is above 3.'
               };
             case 'boots-of-levitation': {
               // Define variável para texto sobre efeito
@@ -1044,40 +1048,40 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Boots of Levitation',
                 epigraph:
-                  'Ao calçar as botas, meus pés escaparam do solo. Volitei até o centro da batalha, e de cima minhas flechas abateram os inimigos sem que eles nada pudessem fazer a respeito.',
+                  'As I put on the boots, my feet slipped out of the ground. I volitated to the center of the battle, and from above I shot many of the enemies without them being able to do anything about it.',
                 effects:
-                  'Dono se torna levitado.\n\n' +
-                  `Este apetrecho não surte efeito enquanto a contagem de peso de dono estiver acima de ${ weightCount }.`
+                  'Owner becomes levitated.\n\n' +
+                  `This implement has no effect while owner\'s weight count is above ${ weightCount }.`
               };
             }
             case 'awareness-potion':
               return {
                 title: 'Awareness Potion',
                 epigraph:
-                  'Quando bebo esta poção, fico mais atento, e imediatamente sinto saber o melhor curso de ação a seguir ante a situação em que estiver.',
+                  'When I drink this potion, I become more attentive, and immediately feel like I know the best way to proceed in every situation I find myself in.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso: caso alvo seja uma criatura que não esteja adiantada, ele se torna adiantado; do contrário, sua iniciativa se torna 10.'
+                  'This implement is a consumable.\n\n' +
+                  'In the combat following its use: if its target is a creature that is not forwarded, they become forwarded; otherwise, their initiative becomes 10.'
               };
             case 'nimbleness-potion':
               return {
                 title: 'Nimbleness Potion',
                 epigraph:
-                  'Os que tomam esta poção tornam-se irrequietos, e não se cansam ante um ritmo motor frenético. Porém, apenas os com ótimo vigor conseguem resistir à exaustão corporal que marca o fim de seu efeito.',
+                  'Those who drink this potion become restless, and can exercise the body untiringly. However, only the most resistant are not debilitated by the bodily exhaustion that marks the end of its effect.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, a agilidade de alvo tem 5 pontos de recuperação, aplicáveis tanto para manobras quanto para os demais casos de uso.\n\n' +
-                  'No pós-combate seguinte a seu uso, se o vigor de alvo for inferior a 8 ele é afastado caso não gastes 1 ponto de destino contestável.'
+                  'This implement is a consumable.\n\n' +
+                  'In the combat following its use, its target\'s agility has 5 recovery points, applicable for maneuvers and any other use case.\n\n' +
+                  'In the post-combat following its use, if its target\'s stamina is less than 8, they are withdrawn if you don\'t spend 1 deniable fate point.'
               };
             case 'alertness-potion':
               return {
                 title: 'Alertness Potion',
                 epigraph:
-                  'Usada em situações de risco, quem toma esta poção torna-se capaz de vislumbrar, pouco antes que aconteça, um futuro onde sua vida chega ao fim, mas contra o qual geralmente há tempo para se precaver.',
+                  'Used in risky situations, whoever takes this potion is able to glimpse, just before it happens, a future where their life comes to an end, but against which there is usually time to take precautions.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, tão logo o oponente remova alvo pela primeira vez, retrocede 5 segmentos, ou, na falta dessa quantidade, até o início do combate.\n\n' +
-                  'Na nova resolução dos segmentos retrocedidos, são: suprimidos outros efeitos deste apetrecho; desabilitados usos de "A Visão".'
+                  'This implement is a consumable.\n\n' +
+                  'In the combat following its use, as soon as the opponent removes its target for the first time, the flow goes back 5 segments, or, lacking that amount, until the beginning of the combat.\n\n' +
+                  'In the new resolution of the reverted segments: this implement\'s effects are suppressed; the use of "The Vision" is disabled.'
               };
             case 'non-combustible-oil':
               return {
@@ -2040,8 +2044,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o captor foi o tempo.',
                 effects:
-                  'Retrocede o combate atual em 5 segmentos, ou, na falta dessa quantidade, até seu início.\n\n' +
-                  'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos de "Poção do Alerta"; desabilitados outros usos desta magia.\n\n' +
+                  'Retrocede o combate atual em 5 segmentos, ou, na falta disso, até seu início.\n\n' +
+                  'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos de "Poção do Alerta"; desabilitados usos desta magia.\n\n' +
                   'Após usada, esta magia é findada.'
               }
             case 'the-truce':
@@ -2162,7 +2166,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Restless Scouting',
             description:
-              'In deployments, for each active halfling is enabled the full and single action "relocate", whose effect is the same as in redeployments.'
+              'In deployments, it is enabled for each active halfling the full and single action "relocate", whose effect is as in redeployments.'
           };
         case 'blessed-fate':
           return {
@@ -2192,7 +2196,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Slippery Retreat',
             description:
-              'In combats, for each active goblin creature is enabled the full action "retreat", whose effect is as in redeployments, with the difference that the action can also be committed in engagement zones controlled by the committer\'s player.'
+              'In combats, it is enabled for each active goblin creature the full action "retreat", whose effect is as in redeployments, with the difference that the action can also be committed in engagement zones controlled by the committer\'s player.'
           };
         case 'slow-pace':
           return {
