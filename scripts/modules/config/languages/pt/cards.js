@@ -957,7 +957,7 @@ import * as m from '../../../../modules.js';
             }
             case 'shock-gauntlets': {
               // Define variável para texto sobre efeito
-              let damageAmount = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
+              let damageAmount = cardSize == 'large' ? 3 : cardSize == 'medium' ? 2 : 1;
 
               return {
                 title: 'Manoplas de Choque',
@@ -1083,21 +1083,20 @@ import * as m from '../../../../modules.js';
                   'No combate seguinte a seu uso, tão logo o oponente remova alvo pela primeira vez, o fluxo retrocede 5 segmentos, ou, na falta disso, até o início do combate.\n\n' +
                   'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos deste apetrecho; desabilitados usos de "A Visão".'
               };
-            case 'non-combustible-oil':
+            case 'anticombustible-oil':
               return {
                 title: 'Óleo Anticombustivo',
                 epigraph:
-                  'Passado por todo corpo, este óleo inibe a combustão, rapidamente apagando quaisquer chamas ateadas sobre si.',
+                  'Este óleo inibe a combustão, rapidamente apagando quaisquer chamas ateadas sobre o local em que foi passado.',
                 effects:
                   'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, por ataque com dano de fogo contra alvo apenas lhe é aplicado o 1º marcador de incendiado.\n\n' +
-                  'Este apetrecho não é ativável por alvos vinculados a "Pele Cascosa", "Pele Ferrosa" ou "Pele Rochosa", e não surte efeito enquanto alvo estiver vinculado a uma dessas magias.'
+                  'No combate seguinte a seu uso: concede a alvo 4 pontos de resistência natural contra fogo; alvo não pode ser incendiado, pelo que todo dano de fogo lhe destinado é infligido imediatamente.'
               };
             case 'frenzy-fragrance':
               return {
                 title: 'Perfume Frenesiante',
                 epigraph:
-                  'O soldado que se aproximou exalava um aroma como o de framboesa, mas que, de algum modo, ferveu meu sangue, e anuviou minha mente. Sob um estado bestial, logo tudo que pensava era em trucidá-lo.',
+                  'O soldado que se aproximou exalava um aroma parecido com o de framboesa, que, de algum modo, ferveu meu sangue, e anuviou minha mente. Sob um estado bestial, logo tudo que pensava era em trucidá-lo.',
                 effects:
                   'Este apetrecho é um consumível.\n\n' +
                   'No combate seguinte a seu uso, enquanto ocuparem a mesma casa de alvo e estiverem com vontade abaixo de 8, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, assim que possível sempre acionando "atacar" contra alvo. Por tropa afetada sua, o oponente pode gastar 1 ponto de destino contestável para a manter sob seu controle.'
@@ -1106,7 +1105,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Água Benta',
                 epigraph:
-                  'Soldado, não temas o mal extrafísico: foste aspergido por uma água abençoada por um Alto Sacerdote. Enquanto seu efeito durar, nenhuma entidade astral terá poder sobre ti.',
+                  'Soldado, não temas o mal extrafísico: foste ungido com uma água abençoada por um Alto Sacerdote. Enquanto seu efeito durar, nenhuma entidade astral terá poder sobre ti.',
                 effects:
                   'Este apetrecho é um consumível.\n\n' +
                   'No combate seguinte a seu uso, alvo não pode ser diretamente mirado por entes astrais.'
@@ -1115,10 +1114,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Máscara da Ocultação',
                 epigraph:
-                  'Após certo tempo imóvel, quem estiver com esta máscara deixará de ser detectável por sentidos físicos: ao olharem para seu portador, será visto apenas o que estiver além de si.',
+                  'Após certo tempo imóvel, quem estiver com esta máscara deixará de ser detectável por sentidos físicos: ao se olhar para o portador, será visto apenas o que estiver além de si.',
                 effects:
-                  'Em combates e após 5 segmentos sem estar ocupado, enquanto continuar desocupado dono não pode ser o alvo direto de atos de entes físicos.\n\n' +
-                  'O efeito deste apetrecho é relevado tanto antes quanto depois de dono se ocupar.'
+                  'Em combates e após 5 segmentos sem estar ocupado, enquanto continuar desocupado dono não pode ser diretamente mirado por entes físicos.\n\n' +
+                  'O efeito deste apetrecho é ativável tanto antes quanto depois de dono ter estado ocupado.'
               };
             case 'mirror-of-mutuality':
               return {

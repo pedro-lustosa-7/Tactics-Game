@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ImplementNonCombustibleOil = function ( config = {} ) {
+export const ImplementAnticombustibleOil = function ( config = {} ) {
   // Iniciação de propriedades
-  ImplementNonCombustibleOil.init( this );
+  ImplementAnticombustibleOil.init( this );
 
   // Superconstrutor
   m.Implement.call( this, config );
@@ -15,17 +15,17 @@ export const ImplementNonCombustibleOil = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ImplementNonCombustibleOil.init = function ( implement ) {
+  ImplementAnticombustibleOil.init = function ( implement ) {
     // Chama 'init' ascendente
     m.Implement.init( implement );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementNonCombustibleOil );
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementAnticombustibleOil );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    implement.name = 'non-combustible-oil';
+    implement.name = 'anticombustible-oil';
 
     /// Indica se apetrecho é consumível
     implement.isToAttach = false;
@@ -56,11 +56,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  ImplementNonCombustibleOil.gridOrder = m.data.cards.equipments.push( ImplementNonCombustibleOil ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  ImplementAnticombustibleOil.gridOrder = m.data.cards.equipments.push( ImplementAnticombustibleOil ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-ImplementNonCombustibleOil.prototype = Object.create( m.Implement.prototype, {
+ImplementAnticombustibleOil.prototype = Object.create( m.Implement.prototype, {
   // Construtor
-  constructor: { value: ImplementNonCombustibleOil }
+  constructor: { value: ImplementAnticombustibleOil }
 } );

@@ -957,7 +957,7 @@ import * as m from '../../../../modules.js';
             }
             case 'shock-gauntlets': {
               // Define variável para texto sobre efeito
-              let damageAmount = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
+              let damageAmount = cardSize == 'large' ? 3 : cardSize == 'medium' ? 2 : 1;
 
               return {
                 title: 'Shock Gauntlets',
@@ -981,7 +981,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'This diadem sharpens the mind of the wearer. Once girded, its wearer is seized by an intense presence of mind, even if before they were full of reluctance or languor.',
                 effects:
-                  'In pre-combats, owner gains 2 livened markers.'
+                  'In pre-combats, owner gains 2 enlivened markers.'
               };
             case 'vigil-amulet':
               return {
@@ -1083,42 +1083,41 @@ import * as m from '../../../../modules.js';
                   'In the combat following its use, as soon as the opponent removes its target for the first time, the flow goes back 5 segments, or, lacking that amount, until the beginning of the combat.\n\n' +
                   'In the new resolution of the reverted segments: this implement\'s effects are suppressed; the use of "The Vision" is disabled.'
               };
-            case 'non-combustible-oil':
+            case 'anticombustible-oil':
               return {
-                title: 'Non Combustible Oil',
+                title: 'Anticombustible Oil',
                 epigraph:
-                  'Passado por todo corpo, este óleo inibe a combustão, rapidamente apagando quaisquer chamas ateadas sobre si.',
+                  'This oil inhibits combustion, quickly extinguishing any flames set over the place where it was applied.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, por ataque com dano de fogo contra alvo apenas lhe é aplicado o 1º marcador de incendiado.\n\n' +
-                  'Este apetrecho não é ativável por alvos vinculados a "Pele Cascosa", "Pele Ferrosa" ou "Pele Rochosa", e não surte efeito enquanto alvo estiver vinculado a uma dessas magias.'
+                  'This implement is a consumable.\n\n' +
+                  'In the combat following its use: grants its target 4 points of natural fire resistance; its target cannot become ignited, thus all fire damage directed to them is inflicted immediately.'
               };
             case 'frenzy-fragrance':
               return {
                 title: 'Frenzy Fragrance',
                 epigraph:
-                  'O soldado que se aproximou exalava um aroma como o de framboesa, mas que, de algum modo, ferveu meu sangue, e anuviou minha mente. Sob um estado bestial, logo tudo que pensava era em trucidá-lo.',
+                  'The approaching soldier exuded a raspberry-like aroma, which somehow boiled my blood, and clouded my mind. Under a bestial state, soon all I could think of was to slaughter him.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, enquanto ocuparem a mesma casa de alvo e estiverem com vontade abaixo de 8, entes bióticos: ganham 3 marcadores de enfurecido; se do oponente, tornam-se incontroláveis, assim que possível sempre acionando "atacar" contra alvo. Por tropa afetada sua, o oponente pode gastar 1 ponto de destino contestável para a manter sob seu controle.'
+                  'This implement is a consumable.\n\n' +
+                  'In the combat following its use, while occupying its target\'s card slot and having will below 8, biotic beings: gain 3 enraged markers; if from the opponent, become uncontrollable, and as soon as possible always commit "attack" against target. Per affected troop of theirs, the opponent can spend 1 deniable fate point to keep them under their control.'
               };
             case 'holy-water':
               return {
                 title: 'Holy Water',
                 epigraph:
-                  'Soldado, não temas o mal extrafísico: foste aspergido por uma água abençoada por um Alto Sacerdote. Enquanto seu efeito durar, nenhuma entidade astral terá poder sobre ti.',
+                  'Soldier, do not fear the extraphysical evil: you have been anointed with water blessed by a High Priest. As long as its effect lasts, no astral entity will have power over you.',
                 effects:
-                  'Este apetrecho é um consumível.\n\n' +
-                  'No combate seguinte a seu uso, alvo não pode ser diretamente mirado por entes astrais.'
+                  'This implement is a consumable.\n\n' +
+                  'In the combat following its use, its target cannot be directly targeted by astral beings.'
               };
             case 'mask-of-concealment':
               return {
                 title: 'Mask of Concealment',
                 epigraph:
-                  'Após certo tempo imóvel, quem estiver com esta máscara deixará de ser detectável por sentidos físicos: ao olharem para seu portador, será visto apenas o que estiver além de si.',
+                  'After a certain time immobile, whoever is wearing this mask will no longer be detectable by the physical senses: when looking at the wearer, only what is beyond them will be seen.',
                 effects:
-                  'Em combates e após 5 segmentos sem estar ocupado, enquanto continuar desocupado dono não pode ser o alvo direto de atos de entes físicos.\n\n' +
-                  'O efeito deste apetrecho é relevado tanto antes quanto depois de dono se ocupar.'
+                  'In combats and after 5 segments without being occupied, as long as stays unoccupied owner cannot be directly targeted by physical beings.\n\n' +
+                  'This implement\'s effect is activable both before and after owner has been occupied.'
               };
             case 'mirror-of-mutuality':
               return {

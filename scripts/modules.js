@@ -388,7 +388,7 @@ export { ImplementBootsOfLevitation } from './modules/game-elements/cards/equipm
 export { ImplementAwarenessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-awareness-potion.js';
 export { ImplementNimblenessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-nimbleness-potion.js';
 export { ImplementAlertnessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-alertness-potion.js';
-export { ImplementNonCombustibleOil } from './modules/game-elements/cards/equipments/implements/artifacts/implement-non-combustible-oil.js';
+export { ImplementAnticombustibleOil } from './modules/game-elements/cards/equipments/implements/artifacts/implement-anticombustible-oil.js';
 export { ImplementFrenzyFragrance } from './modules/game-elements/cards/equipments/implements/artifacts/implement-frenzy-fragrance.js';
 export { ImplementHolyWater } from './modules/game-elements/cards/equipments/implements/artifacts/implement-holy-water.js';
 
