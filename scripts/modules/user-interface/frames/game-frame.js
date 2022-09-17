@@ -2173,31 +2173,8 @@ defineProperties: {
 
           /// Do texto
           attachmentsSection.texts[ spellIndex ].hoverText = attachmentsArray.filter( attachment => attachment instanceof m.Spell ).reduce(
-            function ( accumulator, current ) {
-              // Captura vinculados de alvo
-              let attachmentsArray = Object.values( current.attachments ).flat().filter( attachment => attachment instanceof m.Card );
-
-              // Inicia linha de texto suspenso com título de alvo
-              accumulator += current.content.designation.title;
-
-              // Inclui adendo sobre origem de alvo
-              accumulator += ` (Em ${ current.slot.name.slice( current.slot.name.indexOf( '-' ) + 1 ) }`;
-
-              // Inclui vinculados de alvo, se existentes
-              if( attachmentsArray.length ) {
-                // Inicia frase sobre vinculados
-                accumulator += '; com ';
-
-                // Acrescenta nome de vinculados
-                accumulator += attachmentsArray.map( attachment => attachment.content.designation.title.toLowerCase() +
-                  ` em ${ attachment.slot.name.slice( attachment.slot.name.indexOf( '-' ) + 1 ) }`
-                ).join( ', ' );
-              }
-
-              // Encerra adendo e linha atual
-              return accumulator += ')\n';
-            },
-          '' ).trimEnd();
+            ( accumulator, current ) => accumulator += frameTexts.getAttachment( current ), ''
+          ).trimEnd();
         }
 
         // Retorna seção de vinculados

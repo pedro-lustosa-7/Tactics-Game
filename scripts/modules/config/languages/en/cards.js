@@ -859,7 +859,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'It\'s said that in time immemorial an elder moved part of his soul into this robe, aiming to eternize his deeds. The fact is that, with it, even the magic of novices is confused with that of archmages.',
                 effects:
-                  'Channelings from owner gain automatically and for free the effects of "Quicken", "Extend" and "Empower", spells whose channeling therefore becomes disabled to owner.\n\n' +
+                  'Channelings from owner gain automatically and for free the effects of "Quicken", "Extend" and "Empower", spells whose channeling therefore becomes disabled for owner.\n\n' +
                   'This garment has effect only while it is the only one used by owner.'
               };
             case 'armor-of-the-heroes':
