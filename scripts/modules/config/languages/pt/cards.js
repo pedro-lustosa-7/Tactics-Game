@@ -1119,11 +1119,11 @@ import * as m from '../../../../modules.js';
                   'Em combates e após 5 segmentos sem estar ocupado, enquanto continuar desocupado dono não pode ser diretamente mirado por entes físicos.\n\n' +
                   'O efeito deste apetrecho é ativável tanto antes quanto depois de dono ter estado ocupado.'
               };
-            case 'mirror-of-mutuality':
+            case 'mirror-of-attunement':
               return {
                 title: 'Espelho da Sintonia',
                 epigraph:
-                  'Ao concentrar os pensamentos em um ente vivo enquanto se fita este espelho, após certo tempo ele passa a o mostrar. À medida que se observa a nova reflexão, um elo emocional se estabelece entre ambos.',
+                  'Após certo tempo o fitando, este espelho passa a refletir o ente vivo sobre que seu portador esteja pensando. À medida que o portador observa esse ente, um elo emocional se estabelece entre ambos.',
                 effects:
                   'Em pré-combates, escolhes 1 tropa, a ser o alvo do efeito deste apetrecho durante o turno atual.\n\n' +
                   'Marcadores de "alentado", "desalentado", "encorajado" e "enfurecido" aplicados a dono ou a alvo são também aplicados ao outro. A inativação de um ou o desuso deste apetrecho não afeta as condições atuais do outro, e, em seu reuso, este apetrecho não surte mais efeito no turno atual.'
@@ -1132,7 +1132,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Sino do Descanso',
                 epigraph:
-                  'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.',
+                  'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado que um cochilo.',
                 effects:
                   'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita para dono ação plena "concluir", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
               };
@@ -1140,7 +1140,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Bigorna da Animação',
                 epigraph:
-                  'Usada comumente para fabricar golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.',
+                  'Usada comumente para produzir golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.',
                 effects:
                   'Em remobilizações: habilita para dono ação "convocar", quando aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
                   'Para que dono convoque um golem, deves findar uma tropa em tua grade do campo que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.'

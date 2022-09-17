@@ -1119,31 +1119,31 @@ import * as m from '../../../../modules.js';
                   'In combats and after 5 segments without being occupied, as long as stays unoccupied owner cannot be directly targeted by physical beings.\n\n' +
                   'This implement\'s effect is activable both before and after owner has been occupied.'
               };
-            case 'mirror-of-mutuality':
+            case 'mirror-of-attunement':
               return {
-                title: 'Mirror of Mutuality',
+                title: 'Mirror of Attunement',
                 epigraph:
-                  'Ao concentrar os pensamentos em um ente vivo enquanto se fita este espelho, após certo tempo ele passa a o mostrar. À medida que se observa a nova reflexão, um elo emocional se estabelece entre ambos.',
+                  'After looking at it for a while, this mirror starts to reflect the living being that its bearer is thinking about. As the bearer observes the being, an emotional link is established between them.',
                 effects:
-                  'Em pré-combates, escolhes 1 tropa, a ser o alvo do efeito deste apetrecho durante o turno atual.\n\n' +
-                  'Marcadores de "alentado", "desalentado", "encorajado" e "enfurecido" aplicados a dono ou a alvo são também aplicados ao outro. A inativação de um ou o desuso deste apetrecho não afeta as condições atuais do outro, e, em seu reuso, este apetrecho não surte mais efeito no turno atual.'
+                  'In pre-combats, you choose 1 troop, to be the target of this implement\'s effect during the current turn.\n\n' +
+                  '"Enlivened", "unlivened", "emboldened" and "enraged" markers applied to owner or target are also applied to the other. The inactivation of one or the disuse of this implement does not affect the current conditions of the other, and, on its reuse, this implement has no effect during the rest of the current turn.'
               };
             case 'bell-of-resting':
               return {
                 title: 'Bell of Resting',
                 epigraph:
-                  'O Sino do Descanso emite um tinido penetrante, que, aderindo-se à mente por horas, provoca aos que o escutam um irresistível cansaço psicológico, em que nada é mais desejado do que um cochilo.',
+                  'The Bell of Resting emits a penetrating tinkle, which, sticking to the mind for hours, causes those who hear it an irresistible psychological fatigue, in which nothing is more desired than a nap.',
                 effects:
-                  'A partir do bloco 1 de combates de turnos cuja numeração seja da mesma paridade que a tua, habilita para dono ação plena "concluir", que impede ações em andamento e desabilita suspensões do fluxo durante o resto do combate atual.'
+                  'From the start of the block 1 of combat turns whose numbering is of the same parity as yours, enables for owner the full action "end", which prevents actions in progress and disables flow suspensions during the rest of the current combat.'
               };
             case 'anvil-of-souls':
               return {
                 title: 'Anvil of Souls',
                 epigraph:
-                  'Usada comumente para fabricar golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.',
+                  'Commonly used to produce golems, this anvil captures the soul of those who die on it, and transfers it to the metal molded therein.',
                 effects:
-                  'Em remobilizações: habilita para dono ação "convocar", quando aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
-                  'Para que dono convoque um golem, deves findar uma tropa em tua grade do campo que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.'
+                  'In redeployments: enables for owner the action "summon", when applicable; enables the option "golem" in owner\'s action "summon".\n\n' +
+                  'For owner to summon a golem, you must end a troop in your field grid other than them; the golem token is then placed on the card slot previously occupied by the ended troop.'
               };
           }
         } )() );

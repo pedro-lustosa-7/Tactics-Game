@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const ImplementMirrorOfMutuality = function ( config = {} ) {
+export const ImplementMirrorOfAttunement = function ( config = {} ) {
   // Iniciação de propriedades
-  ImplementMirrorOfMutuality.init( this );
+  ImplementMirrorOfAttunement.init( this );
 
   // Superconstrutor
   m.Implement.call( this, config );
@@ -15,17 +15,17 @@ export const ImplementMirrorOfMutuality = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  ImplementMirrorOfMutuality.init = function ( implement ) {
+  ImplementMirrorOfAttunement.init = function ( implement ) {
     // Chama 'init' ascendente
     m.Implement.init( implement );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementMirrorOfMutuality );
+    if( m.app.isInDevelopment ) m.oAssert( implement instanceof ImplementMirrorOfAttunement );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    implement.name = 'mirror-of-mutuality';
+    implement.name = 'mirror-of-attunement';
 
     // Atribuição de propriedades de 'content'
     let content = implement.content;
@@ -56,11 +56,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  ImplementMirrorOfMutuality.gridOrder = m.data.cards.equipments.push( ImplementMirrorOfMutuality ) + ( m.data.cards.equipments.length - 1 ) * 2;
+  ImplementMirrorOfAttunement.gridOrder = m.data.cards.equipments.push( ImplementMirrorOfAttunement ) + ( m.data.cards.equipments.length - 1 ) * 2;
 }
 
 /// Propriedades do protótipo
-ImplementMirrorOfMutuality.prototype = Object.create( m.Implement.prototype, {
+ImplementMirrorOfAttunement.prototype = Object.create( m.Implement.prototype, {
   // Construtor
-  constructor: { value: ImplementMirrorOfMutuality }
+  constructor: { value: ImplementMirrorOfAttunement }
 } );
