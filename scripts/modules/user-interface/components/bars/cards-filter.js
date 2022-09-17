@@ -14,7 +14,7 @@ export const CardsFilter = function ( config = {} ) {
       headingPaddingX = 6;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ 'command', 'creature', 'equipment', 'magic' ].includes( type ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 'command', 'creature', 'equipment', 'spell' ].includes( type ) );
 
   // Superconstrutor
   PIXI.Container.call( this );
@@ -117,7 +117,7 @@ export const CardsFilter = function ( config = {} ) {
           last: true
         } ) );
         break;
-      case 'magic':
+      case 'spell':
         // Filtros de senda
         filterBody.sections.path = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ],

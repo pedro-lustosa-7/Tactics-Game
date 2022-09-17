@@ -34,7 +34,7 @@ defineProperties: {
     let maxAttachments = swarm.maxAttachments;
 
     /// Magias
-    maxAttachments.magic = 0;
+    maxAttachments.spell = 0;
 
     // Atribuição de propriedades de 'content'
     let content = swarm.content;

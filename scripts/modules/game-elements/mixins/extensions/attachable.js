@@ -18,7 +18,7 @@ export const attachable = function () {
     },
     // Limite de vinculados do componente
     maxAttachments: {
-      weapon: 0, garment: 0, implement: 0, magic: 0
+      weapon: 0, garment: 0, implement: 0, spell: 0
     },
     // Vincula vinculado ao componente
     attach: function ( attachment, attachmentType = 'external' ) {
@@ -181,7 +181,7 @@ export const attachable = function () {
           if( this.activity == 'active' ) continue;
 
           // Para caso vinculado seja uma magia
-          if( attachment instanceof m.Magic ) {
+          if( attachment instanceof m.Spell ) {
             // Atualiza estado da magia, desde que atividade do vinculante não seja a suspensa ou que a duração da magia não seja a permanente
             if( this.activity != 'suspended' || attachment.content.typeset.duration != 'permanent' ) attachment.disuse();
 

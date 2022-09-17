@@ -115,15 +115,15 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser um equipamento.';
       case 'target-must-be-external-equipment':
         return 'O alvo deve ser um equipamento externo.';
-      case 'target-must-be-magic':
+      case 'target-must-be-spell':
         return 'O alvo deve ser uma magia.';
-      case 'target-must-be-magic-suspended-or-active':
+      case 'target-must-be-spell-suspended-or-active':
         return 'O alvo deve estar suspenso, ou deve ser uma magia do acionante.';
       case 'target-must-be-in-disuse':
         return 'O alvo não deve estar em uso.';
       case 'target-must-be-in-channeler-paths':
         return 'O alvo deve ser de uma senda na que o acionante tenha ao menos 1 nível.';
-      case 'allocation-step-magic-targets':
+      case 'allocation-step-spell-targets':
         return 'O alvo deve ser uma magia persistente, ou deve mirar magias.';
       case 'target-mana-cost-must-be-paid': {
         // Identificadores
@@ -142,7 +142,7 @@ import * as m from '../../../../modules.js';
         return 'O custo de fluxo da magia somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.';
       case 'combat-period-invalid-flow-cost':
         return 'O custo de fluxo da ação deve ser menor que os segmentos restantes deste período.';
-      case 'magic-invalid-target-type':
+      case 'spell-invalid-target-type':
         return `Essa magia apenas pode mirar ${ config.targetType }.`;
       case 'target-must-be-equipment-or-committer':
         return 'O alvo deve ser um equipamento ou o acionante.';
@@ -198,13 +198,13 @@ import * as m from '../../../../modules.js';
         return 'Ataque "disparar" de vinculante deve ter um dano principal de perfuração.';
       case 'attacher-must-have-slash-or-pierce-damage':
         return 'Vinculante deve ter ao menos um ataque com dano de corte ou de perfuração.';
-      case 'magic-wrong-voth-polarity-owner':
+      case 'spell-wrong-voth-polarity-owner':
         return `Dono deve ter polaridade ${ config.polarity } em Voth.`;
       case 'flow-must-be-redeployment':
         return 'O fluxo deve estar no período da remobilização.';
       case 'voth-greater-min-level-summoner':
         return `O nível em Voth de convocante deve ser [igual a/maior que] ${ config.level }.`;
-      case 'magic-wrong-voth-polarity-summoner':
+      case 'spell-wrong-voth-polarity-summoner':
         return `Convocante deve ter polaridade ${ config.polarity } em Voth.`;
       case 'demons-above-summoner-max-amount':
         return 'Convocante não deve exceder o limite de demônios seus atualmente ativos.';
@@ -265,9 +265,9 @@ import * as m from '../../../../modules.js';
         return 'Escolhe o equipamento alvo ou – para equipamentos embutidos – o acionante, com um duplo clique.';
       case 'choose-new-owner':
         return 'Escolhe o novo dono do equipamento alvo, com um duplo clique.';
-      case 'choose-target-magic':
+      case 'choose-target-spell':
         return 'Escolhe a magia alvo, com um duplo clique.';
-      case 'choose-target-for-magic':
+      case 'choose-target-for-spell':
         return 'Escolhe o alvo da magia, com um duplo clique.';
       case 'choose-target-card-slot':
         return 'Escolhe a casa alvo, com um duplo clique.';

@@ -166,19 +166,19 @@ defineProperties: {
           enabledSummons.tulpa = m.Tulpa;
 
         // Habilita anjos caso magia 'Apelo Celestial' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.MagicCelestialAppeal && card.content.effects.validateSummoner( committer ) ) )
+        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellCelestialAppeal && card.content.effects.validateSummoner( committer ) ) )
           enabledSummons.angel = m.Angel;
 
         // Habilita demônios caso magia 'Evocação Abissal' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.MagicAbyssalEvocation && card.content.effects.validateSummoner( committer ) ) )
+        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellAbyssalEvocation && card.content.effects.validateSummoner( committer ) ) )
           enabledSummons.demon = m.Demon;
 
         // Habilita salamandras douradas caso magia 'Animação Pirótica' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.MagicPyroticAnimation && card.content.effects.validateSummoner( committer, 'golden' ) ) )
+        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'golden' ) ) )
           enabledSummons.goldenSalamander = m.GoldenSalamander;
 
         // Habilita salamandras aniladas caso magia 'Animação Pirótica' esteja em uso e acionante atenda seus requisitos
-        if( committerDeck.cards.inUse.some( card => card instanceof m.MagicPyroticAnimation && card.content.effects.validateSummoner( committer, 'indigo' ) ) )
+        if( committerDeck.cards.inUse.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'indigo' ) ) )
           enabledSummons.indigoSalamander = m.IndigoSalamander;
       }
 

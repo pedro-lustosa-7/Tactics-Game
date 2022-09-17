@@ -128,15 +128,15 @@ defineProperties: {
   },
 
   // Ativação do efeito da característica 'arcaneMastery'
-  Elf.triggerArcaneMastery = function ( deck, magics = deck.cards.magics ) {
+  Elf.triggerArcaneMastery = function ( deck, spells = deck.cards.spells ) {
     // Identificadores
     var elfChannelers = deck.cards.beings.filter( being => being.content.typeset.race == 'elf' && being.content.stats.combativeness.channeling ),
         coinsToReduce = {};
 
     // Validação
     if( m.app.isInDevelopment ) {
-      m.oAssert( deck instanceof m.Deck && magics instanceof Array );
-      m.oAssert( magics.every( magic => magic instanceof m.Magic ) );
+      m.oAssert( deck instanceof m.Deck && spells instanceof Array );
+      m.oAssert( spells.every( spell => spell instanceof m.Spell ) );
     }
 
     // Define moedas a serem reduzidas por senda
@@ -146,8 +146,8 @@ defineProperties: {
       );
 
     // Ajusta valor atual de magias passadas segundo quantidade de elfos atualmente no baralho alvo com nível na senda da magia, até valor mínimo de 5
-    for( let magic of magics )
-      magic.coins.current = Math.max( magic.coins.base - coinsToReduce[ magic.content.typeset.path ], 5 );
+    for( let spell of spells )
+      spell.coins.current = Math.max( spell.coins.base - coinsToReduce[ spell.content.typeset.path ], 5 );
   }
 }
 

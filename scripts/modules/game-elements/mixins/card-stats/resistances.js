@@ -29,7 +29,7 @@ export const resistances = function () {
     add: function ( source, value = source?.content?.stats?.effectivity?.current?.resistances ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( [ m.Garment, m.Magic ].some( constructor => source instanceof constructor ) );
+        m.oAssert( [ m.Garment, m.Spell ].some( constructor => source instanceof constructor ) );
         m.oAssert( Object.keys( value ).every( resistanceType => resistanceType in sourceCard.content.stats.effectivity.resistances.current ) );
       }
 
@@ -51,7 +51,7 @@ export const resistances = function () {
       var sourceIndex = this.sources.map( object => object.source ).indexOf( source );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( [ m.Garment, m.Magic ].some( constructor => source instanceof constructor ) );
+      if( m.app.isInDevelopment ) m.oAssert( [ m.Garment, m.Spell ].some( constructor => source instanceof constructor ) );
 
       // Não executa função caso fonte passada não esteja no arranjo de fontes
       if( sourceIndex == -1 ) return false;

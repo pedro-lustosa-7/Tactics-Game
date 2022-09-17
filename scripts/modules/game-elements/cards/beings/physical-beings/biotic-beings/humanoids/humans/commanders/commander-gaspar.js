@@ -59,7 +59,7 @@ export const CommanderGaspar = function ( config = {} ) {
           relic: { max: 2 }
         }
       },
-      magic: {
+      spell: {
         total: { min: 4, max: 17 }
       }
     } );

@@ -971,7 +971,7 @@ Object.defineProperties( MatchScreen, {
               if( card instanceof m.Equipment ) return targetCard.getAllAttachments( 'external' ).includes( card );
 
               // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
-              if( card instanceof m.Magic ) return card.channeler == targetCard;
+              if( card instanceof m.Spell ) return card.channeler == targetCard;
             } )();
           } );
         // Para vinculados de 'targetCard'
@@ -1002,7 +1002,7 @@ Object.defineProperties( MatchScreen, {
               if( card instanceof m.Equipment ) return targetCard.getAllAttachments( 'external' ).includes( card );
 
               // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
-              if( card instanceof m.Magic ) return card.channeler == targetCard;
+              if( card instanceof m.Spell ) return card.channeler == targetCard;
             } )();
           } );
       }

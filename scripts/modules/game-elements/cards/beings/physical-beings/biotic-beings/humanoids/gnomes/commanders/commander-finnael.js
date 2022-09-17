@@ -51,7 +51,7 @@ export const CommanderFinnael = function ( config = {} ) {
           relic: { min: 0, max: 2 }
         }
       },
-      magic: {
+      spell: {
         total: { min: 10, max: 12 }
       }
     } );

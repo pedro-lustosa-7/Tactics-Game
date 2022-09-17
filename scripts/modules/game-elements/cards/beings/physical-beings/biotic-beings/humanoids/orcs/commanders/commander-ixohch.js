@@ -55,7 +55,7 @@ export const CommanderIxohch = function ( config = {} ) {
           relic: { max: 1 }
         }
       },
-      magic: {
+      spell: {
         total: { min: 12, max: 20 }
       }
     } );

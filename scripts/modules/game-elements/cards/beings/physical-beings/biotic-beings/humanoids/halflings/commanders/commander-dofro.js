@@ -61,7 +61,7 @@ export const CommanderDofro = function ( config = {} ) {
           relic: { min: 1, max: 1 }
         }
       },
-      magic: {
+      spell: {
         total: { max: 16 }
       }
     } );

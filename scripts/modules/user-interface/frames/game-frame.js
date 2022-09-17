@@ -257,7 +257,7 @@ defineProperties: {
             // Remontagem das seções
             sourceCard instanceof m.Humanoid ? buildHumanoidData() :
             sourceCard instanceof m.Equipment ? buildEquipmentData() :
-            sourceCard instanceof m.Magic ? buildMagicData() :
+            sourceCard instanceof m.Spell ? buildSpellData() :
             sourceCard.isToken ? buildTokenData() : null;
 
             // Reposicionamento das seções do componente alvo
@@ -474,7 +474,7 @@ defineProperties: {
       }
 
       /// Seções para magias
-      else if( sourceCard instanceof m.Magic ) buildMagicData();
+      else if( sourceCard instanceof m.Spell ) buildSpellData();
 
       /// Comando
       if( sourceCard.content.stats.command ) buildCommandSections( sourceCard );
@@ -536,7 +536,7 @@ defineProperties: {
               var iconPath =
                 sourceCard instanceof m.Being ? { super: 'races', sub: sourceCard.content.typeset.race } :
                 sourceCard instanceof m.Equipment ? { super: 'equipages', sub: sourceCard.content.typeset.equipage } :
-                sourceCard instanceof m.Magic ? { super: 'paths', sub: sourceCard.content.typeset.path } : null;
+                sourceCard instanceof m.Spell ? { super: 'paths', sub: sourceCard.content.typeset.path } : null;
 
               // Retorna ícone do título
               return new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons[ iconPath.super ][ iconPath.sub ] ] );
@@ -929,7 +929,7 @@ defineProperties: {
       }
 
       /// Monta seções de dados para magias
-      function buildMagicData() {
+      function buildSpellData() {
         // Identificadores
         var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
             cardDataSections = displayCard.info.cardData.sections,
@@ -962,7 +962,7 @@ defineProperties: {
             caption: m.languages.keywords.getTypeset( 'polarity' ) + ':',
             text: {
               value: m.languages.keywords.getPolarity( cardTypeset.polarity ),
-              hoverText: frameTexts.oppositeMagic
+              hoverText: frameTexts.oppositeSpell
             }
           } ),
           // Alcance
@@ -1467,7 +1467,7 @@ defineProperties: {
         /// Montagem
         commandSections.primitiveType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.languages.keywords.getMisc( 'primitiveType' ) + ':',
-          components: { creature: null, equipment: null, magic: null },
+          components: { creature: null, equipment: null, spell: null },
           componentsFilter: ( name ) => scopes[ name ].total.max > 0,
           iconsKey: 'primitiveTypes',
           textsCallback: commander.deck ? ( name ) => commander.deck.cards[ name + 's' ].length.toString() : () => '0'
@@ -2115,7 +2115,7 @@ defineProperties: {
         // Identificadores
         var attachmentsSection,
             equipmentAttachments = { weapon: 0, garment: 0, implement: 0 },
-            magicAttachments = { magic: 0 },
+            spellAttachments = { spell: 0 },
             attachmentsArray = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Card );
 
         // Itera por vinculados da carta
@@ -2124,7 +2124,7 @@ defineProperties: {
           if( attachment instanceof m.Equipment ) equipmentAttachments[ attachment.content.typeset.equipage ]++;
 
           // Incrementa contagem de magias vinculadas
-          else if( attachment instanceof m.Magic ) magicAttachments.magic++;
+          else if( attachment instanceof m.Spell ) spellAttachments.spell++;
         }
 
         // Montagem da seção renderizável
@@ -2154,25 +2154,25 @@ defineProperties: {
         }
 
         // Adição das magias, se aplicável
-        if( sourceCard.maxAttachments.magic ) {
+        if( sourceCard.maxAttachments.spell ) {
           // Montagem da seção renderizável
           buildMultiComponentSection( {
             insertInto: { section: attachmentsSection, position: attachmentsSection.containers.length },
-            components: magicAttachments,
+            components: spellAttachments,
             iconsKey: 'primitiveTypes',
-            textsCallback: ( name ) => magicAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
+            textsCallback: ( name ) => spellAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
           } );
 
           // Captura do índice das magias
-          let magicIndex = attachmentsSection.names.indexOf( 'magic' );
+          let spellIndex = attachmentsSection.names.indexOf( 'spell' );
 
           // Textos suspensos
 
           /// Do ícone
-          attachmentsSection.icons[ magicIndex ].hoverText = m.languages.keywords.getPrimitiveType( 'magic', { plural: true } );
+          attachmentsSection.icons[ spellIndex ].hoverText = m.languages.keywords.getPrimitiveType( 'spell', { plural: true } );
 
           /// Do texto
-          attachmentsSection.texts[ magicIndex ].hoverText = attachmentsArray.filter( attachment => attachment instanceof m.Magic ).reduce(
+          attachmentsSection.texts[ spellIndex ].hoverText = attachmentsArray.filter( attachment => attachment instanceof m.Spell ).reduce(
             function ( accumulator, current ) {
               // Captura vinculados de alvo
               let attachmentsArray = Object.values( current.attachments ).flat().filter( attachment => attachment instanceof m.Card );

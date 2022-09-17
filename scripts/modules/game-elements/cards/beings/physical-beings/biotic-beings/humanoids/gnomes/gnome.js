@@ -95,8 +95,8 @@ defineProperties: {
 
     /// Inserção inicial das características
     Object.assign( traits, {
-      // Mágica Compartilhada
-      sharedMagic: {
+      // Mágica Consanguínea
+      inbreedMagic: {
         name: 'inbreed-magic'
       },
       // Aptidão Vôthica

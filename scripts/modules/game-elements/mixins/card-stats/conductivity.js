@@ -24,7 +24,7 @@ export const conductivity = function () {
     add: function ( source, value = source?.content?.stats?.effectivity?.current?.conductivity ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( [ m.Garment, m.Magic ].some( constructor => source instanceof constructor ) );
+        m.oAssert( [ m.Garment, m.Spell ].some( constructor => source instanceof constructor ) );
         m.oAssert( value >= 0 && value <= 3 );
         m.oAssert( Number.isInteger( value ) );
       }
@@ -44,7 +44,7 @@ export const conductivity = function () {
       var sourceIndex = this.sources.map( object => object.source ).indexOf( source );
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( [ m.Garment, m.Magic ].some( constructor => source instanceof constructor ) );
+      if( m.app.isInDevelopment ) m.oAssert( [ m.Garment, m.Spell ].some( constructor => source instanceof constructor ) );
 
       // Não executa função caso fonte passada não esteja no arranjo de fontes
       if( sourceIndex == -1 ) return false;
@@ -98,7 +98,7 @@ Object.defineProperties( conductivity, {
           if( value > newValue || ( value == newValue && garmentRank == 'primary' ) ) [ newSource, newValue ] = [ source, value ];
         }
         // Para caso fonte seja uma magia
-        else if( source instanceof m.Magic ) {
+        else if( source instanceof m.Spell ) {
           // Atualiza condutividade natural atual
           conductivity.natural.current = value;
 

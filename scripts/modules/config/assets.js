@@ -76,7 +76,7 @@ defineProperties: {
       primitiveTypes: {
         creature: 'creature',
         equipment: 'equipment',
-        magic: 'magic'
+        spell: 'spell'
       },
       // De estatísticas diversas
       stats: {

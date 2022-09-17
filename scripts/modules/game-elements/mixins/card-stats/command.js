@@ -52,7 +52,7 @@ export const command = function () {
           }
         },
         // Escopo de magias
-        magic: {}
+        spell: {}
       },
       scopeStats = {
         min: 0, max: 0
@@ -93,7 +93,7 @@ export const command = function () {
         m.oAssert( Object.keys( scopes ).every( superScope => Object.keys( this.scopes ).includes( superScope ) ) );
         m.oAssert( Object.keys( scopes.creature ?? {} ).every( subScope => Object.keys( this.scopes.creature ).includes( subScope ) ) );
         m.oAssert( Object.keys( scopes.equipment ?? {} ).every( subScope => Object.keys( this.scopes.equipment ).includes( subScope ) ) );
-        m.oAssert( Object.keys( scopes.magic ?? {} ).every( subScope => Object.keys( this.scopes.magic ).includes( subScope ) ) );
+        m.oAssert( Object.keys( scopes.spell ?? {} ).every( subScope => Object.keys( this.scopes.spell ).includes( subScope ) ) );
 
         // Para caso haja escopos de criaturas
         if( scopes.creature ) {

@@ -454,7 +454,7 @@ defineProperties: {
       for( let deckType of [ 'main', 'side' ] ) this[ deckType ].clear().forEach( card => card.destroy( { children: true } ) );
 
       // Itera por listas outras que a de comando
-      for( let section of [ 'creatures', 'equipments', 'magics' ] ) {
+      for( let section of [ 'creatures', 'equipments', 'spells' ] ) {
         // Identificadores
         let targetList = deckBuildingScreen.cardLists.sections[ section ];
 
@@ -572,7 +572,7 @@ defineProperties: {
     cardFilterBars.equipments = new m.CardsFilter( { type: 'equipment' } );
 
     /// Magias
-    cardFilterBars.magics = new m.CardsFilter( { type: 'magic' } );
+    cardFilterBars.spells = new m.CardsFilter( { type: 'spell' } );
 
     // Atribuição de propriedades de 'cardLists'
     let cardLists = deckBuildingScreen.cardLists;
@@ -596,7 +596,7 @@ defineProperties: {
     cardListsSections.equipments = null;
 
     /// Magias
-    cardListsSections.magics = null;
+    cardListsSections.spells = null;
 
     // Atribuição de propriedades de 'cardLists.navigation'
     let listsNavigation = cardLists.navigation;
@@ -859,9 +859,9 @@ Object.defineProperties( DeckBuildingScreen, {
                   action: this.changeSection.bind( this, 'equipments' ),
                   isToKeepAfterAction: true
                 },
-                magics: {
-                  text: m.languages.keywords.getPrimitiveType( 'magic', { plural: true } ),
-                  action: this.changeSection.bind( this, 'magics' ),
+                spells: {
+                  text: m.languages.keywords.getPrimitiveType( 'spell', { plural: true } ),
+                  action: this.changeSection.bind( this, 'spells' ),
                   isToKeepAfterAction: true
                 }
               },
@@ -987,7 +987,7 @@ Object.defineProperties( DeckBuildingScreen, {
 
           // Alterna visibilidade entre lista de comandantes e outra
           card.addListener( 'dblclick', this.changeSection.bind(
-            this, [ 'creature', 'equipment', 'magic' ].find( type => card.content.stats.command.scopes[ type ].total.max ) + 's'
+            this, [ 'creature', 'equipment', 'spell' ].find( type => card.content.stats.command.scopes[ type ].total.max ) + 's'
           ) );
 
           // Adiciona carta alvo ao baralho ativo
@@ -1010,7 +1010,7 @@ Object.defineProperties( DeckBuildingScreen, {
         DeckBuildingScreen.buildCardLists.call( this, deckCards.commander );
 
         // Alterna visibilidade entre lista de comandantes e outra
-        this.changeSection( [ 'creature', 'equipment', 'magic' ].find( type => deckCards.commander.content.stats.command.scopes[ type ].total.max ) + 's' );
+        this.changeSection( [ 'creature', 'equipment', 'spell' ].find( type => deckCards.commander.content.stats.command.scopes[ type ].total.max ) + 's' );
 
         // Na moldura central, monta conteúdo sobre seção dos baralhos
         DeckBuildingScreen.buildDecksContent.call( this );
@@ -1108,10 +1108,10 @@ Object.defineProperties( DeckBuildingScreen, {
       listSections.equipments = new m.CardsList( { type: 'equipment', commander: targetCommander } );
 
       /// De magias
-      listSections.magics = new m.CardsList( { type: 'magic', commander: targetCommander } );
+      listSections.spells = new m.CardsList( { type: 'spell', commander: targetCommander } );
 
       // Configura listas geradas
-      for( let listType of [ 'creatures', 'equipments', 'magics' ] ) {
+      for( let listType of [ 'creatures', 'equipments', 'spells' ] ) {
         // Visibilidade
         listSections[ listType ].visible = false;
 
@@ -1208,12 +1208,12 @@ Object.defineProperties( DeckBuildingScreen, {
   adjustCardListsCoins: {
     value: function ( eventData = {} ) {
       // Identificadores
-      var { equipments: equipmentsList, magics: magicsList } = this.cardLists.sections,
+      var { equipments: equipmentsList, spells: spellsList } = this.cardLists.sections,
           activeDeck = this.decks.active,
           { eventCategory, cards } = eventData;
 
       // Caso não haja um baralho ativo, redefine preço das cartas nas listas de equipamentos e magias para o original
-      if( !activeDeck ) resetCardCoins( equipmentsList, magicsList )
+      if( !activeDeck ) resetCardCoins( equipmentsList, spellsList )
 
       // Para caso haja um baralho ativo
       else {
@@ -1223,7 +1223,7 @@ Object.defineProperties( DeckBuildingScreen, {
           if( cards.some( card => card.content.typeset.race == 'dwarf' ) ) adjustEquipmentCoins();
 
           // Caso uma carta de um elfo canalizador esteja entre as alteradas, atualiza preço de cartas na lista de magias
-          if( cards.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ) ) adjustMagicCoins();
+          if( cards.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ) ) adjustSpellCoins();
         }
         // Para caso função tenha sido chamada via outras formas
         else {
@@ -1233,7 +1233,7 @@ Object.defineProperties( DeckBuildingScreen, {
 
           // Ajusta preço de cartas na lista de magias segundo existência ou não de elfos canalizadores no baralho ativo
           activeDeck.cards.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ) ?
-            adjustMagicCoins() : resetCardCoins( magicsList );
+            adjustSpellCoins() : resetCardCoins( spellsList );
         }
       }
 
@@ -1262,12 +1262,12 @@ Object.defineProperties( DeckBuildingScreen, {
       }
 
       // Ajusta preços da lista de magias segundo quantidade de elfos canalizadores no baralho ativo
-      function adjustMagicCoins() {
+      function adjustSpellCoins() {
         // Ativa característica 'Maestria Arcana', tendo como referência o baralho ativo e como alvo as cartas da lista de magias
-        m.Elf.triggerArcaneMastery( activeDeck, magicsList.cards );
+        m.Elf.triggerArcaneMastery( activeDeck, spellsList.cards );
 
         // Atualiza texto sobre o preço das cartas da lista de magias
-        for( let entry of magicsList.entries ) magicsList.entries.setCoinsText( entry );
+        for( let entry of spellsList.entries ) spellsList.entries.setCoinsText( entry );
       }
     }
   },

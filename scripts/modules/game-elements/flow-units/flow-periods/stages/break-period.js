@@ -48,7 +48,7 @@ defineProperties: {
     period.children.push(
       new m.FlowBlock( { name: 'being-block', parent: period, segments: 10 } ),
       new m.FlowBlock( { name: 'equipment-block', parent: period, segments: 10 } ),
-      new m.FlowBlock( { name: 'magic-block', parent: period, segments: 20 } )
+      new m.FlowBlock( { name: 'spell-block', parent: period, segments: 20 } )
     );
 
     /// Gera as jogadas do palco

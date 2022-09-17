@@ -49,7 +49,7 @@ export const CommanderGamomba = function ( config = {} ) {
           artifact: { max: 20 }
         }
       },
-      magic: {
+      spell: {
         total: { max: 20 }
       }
     } );

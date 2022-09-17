@@ -209,23 +209,23 @@
             <key type="filename">../images/source/icons/grades/masterpiece.png</key>
             <key type="filename">../images/source/icons/grades/ordinary.png</key>
             <key type="filename">../images/source/icons/grades/relic.png</key>
-            <key type="filename">../images/source/icons/magics/apolar.png</key>
-            <key type="filename">../images/source/icons/magics/enoth.png</key>
-            <key type="filename">../images/source/icons/magics/faoth.png</key>
-            <key type="filename">../images/source/icons/magics/immediate.png</key>
-            <key type="filename">../images/source/icons/magics/metoth.png</key>
-            <key type="filename">../images/source/icons/magics/negative.png</key>
-            <key type="filename">../images/source/icons/magics/permanent.png</key>
-            <key type="filename">../images/source/icons/magics/persistent.png</key>
-            <key type="filename">../images/source/icons/magics/positive.png</key>
-            <key type="filename">../images/source/icons/magics/powth.png</key>
-            <key type="filename">../images/source/icons/magics/sustained.png</key>
-            <key type="filename">../images/source/icons/magics/voth.png</key>
+            <key type="filename">../images/source/icons/spells/apolar.png</key>
+            <key type="filename">../images/source/icons/spells/enoth.png</key>
+            <key type="filename">../images/source/icons/spells/faoth.png</key>
+            <key type="filename">../images/source/icons/spells/immediate.png</key>
+            <key type="filename">../images/source/icons/spells/metoth.png</key>
+            <key type="filename">../images/source/icons/spells/negative.png</key>
+            <key type="filename">../images/source/icons/spells/permanent.png</key>
+            <key type="filename">../images/source/icons/spells/persistent.png</key>
+            <key type="filename">../images/source/icons/spells/positive.png</key>
+            <key type="filename">../images/source/icons/spells/powth.png</key>
+            <key type="filename">../images/source/icons/spells/sustained.png</key>
+            <key type="filename">../images/source/icons/spells/voth.png</key>
             <key type="filename">../images/source/icons/misc/fate-points.png</key>
             <key type="filename">../images/source/icons/misc/moves.png</key>
             <key type="filename">../images/source/icons/primitive-types/creature.png</key>
             <key type="filename">../images/source/icons/primitive-types/equipment.png</key>
-            <key type="filename">../images/source/icons/primitive-types/magic.png</key>
+            <key type="filename">../images/source/icons/primitive-types/spell.png</key>
             <key type="filename">../images/source/icons/roles/magical.png</key>
             <key type="filename">../images/source/icons/roles/melee.png</key>
             <key type="filename">../images/source/icons/roles/ranged.png</key>
@@ -592,18 +592,18 @@
             <filename>../images/source/icons/damages/shock.png</filename>
             <filename>../images/source/icons/damages/slash.png</filename>
             <filename>../images/source/icons/damages/blunt.png</filename>
-            <filename>../images/source/icons/magics/apolar.png</filename>
-            <filename>../images/source/icons/magics/enoth.png</filename>
-            <filename>../images/source/icons/magics/faoth.png</filename>
-            <filename>../images/source/icons/magics/immediate.png</filename>
-            <filename>../images/source/icons/magics/metoth.png</filename>
-            <filename>../images/source/icons/magics/negative.png</filename>
-            <filename>../images/source/icons/magics/permanent.png</filename>
-            <filename>../images/source/icons/magics/persistent.png</filename>
-            <filename>../images/source/icons/magics/positive.png</filename>
-            <filename>../images/source/icons/magics/powth.png</filename>
-            <filename>../images/source/icons/magics/sustained.png</filename>
-            <filename>../images/source/icons/magics/voth.png</filename>
+            <filename>../images/source/icons/spells/apolar.png</filename>
+            <filename>../images/source/icons/spells/enoth.png</filename>
+            <filename>../images/source/icons/spells/faoth.png</filename>
+            <filename>../images/source/icons/spells/immediate.png</filename>
+            <filename>../images/source/icons/spells/metoth.png</filename>
+            <filename>../images/source/icons/spells/negative.png</filename>
+            <filename>../images/source/icons/spells/permanent.png</filename>
+            <filename>../images/source/icons/spells/persistent.png</filename>
+            <filename>../images/source/icons/spells/positive.png</filename>
+            <filename>../images/source/icons/spells/powth.png</filename>
+            <filename>../images/source/icons/spells/sustained.png</filename>
+            <filename>../images/source/icons/spells/voth.png</filename>
             <filename>../images/source/icons/grades/artifact.png</filename>
             <filename>../images/source/icons/grades/level-1.png</filename>
             <filename>../images/source/icons/grades/level-2.png</filename>
@@ -656,7 +656,7 @@
             <filename>../images/source/icons/beings/undead.png</filename>
             <filename>../images/source/icons/primitive-types/creature.png</filename>
             <filename>../images/source/icons/primitive-types/equipment.png</filename>
-            <filename>../images/source/icons/primitive-types/magic.png</filename>
+            <filename>../images/source/icons/primitive-types/spell.png</filename>
             <filename>../images/source/icons/beings/spirit.png</filename>
             <filename>../images/source/icons/beings/tulpa.png</filename>
             <filename>../images/source/icons/activities/active.png</filename>

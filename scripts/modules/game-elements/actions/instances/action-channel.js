@@ -51,7 +51,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       let actionTargetBar = new m.RemovableBar( {
         name: this.name,
-        barText: m.languages.notices.getMiscText( 'choose-target-magic' ),
+        barText: m.languages.notices.getMiscText( 'choose-target-spell' ),
         cancelAction: this.cancel.bind( this )
       } );
 
@@ -67,26 +67,26 @@ defineProperties: {
       // Para caso magia tenha um alvo
       if( target.content.typeset.attachability ) {
         // Monta barra sobre notificação de seleção do alvo da magia
-        let magicTargetsBar = new m.RemovableBar( {
+        let spellTargetsBar = new m.RemovableBar( {
           name: this.name,
-          barText: m.languages.notices.getMiscText( 'choose-target-for-magic' ),
+          barText: m.languages.notices.getMiscText( 'choose-target-for-spell' ),
           cancelAction: this.cancel.bind( this )
         } );
 
         // Interrompe execução da função para seleção do alvo de sua magia
-        let magicTarget = yield;
+        let spellTarget = yield;
 
         // Caso magia ainda esteja sem nenhum alvo, inseri o atual em seu arranjo
-        if( !target.targets.length ) target.targets.push( magicTarget );
+        if( !target.targets.length ) target.targets.push( spellTarget );
 
         // Remove barra sobre seleção do alvo da magia
-        magicTargetsBar.remove();
+        spellTargetsBar.remove();
       }
 
       // Para caso magia tenha custo de mana para canalização
       if( target.content.stats.current.manaCost.toChannel.min ) {
         // Identificadores
-        let magicPath = target.content.typeset.path,
+        let spellPath = target.content.typeset.path,
             manaCost = target.content.stats.current.manaCost.toChannel,
             channelerMana = committer.content.stats.combativeness.channeling.mana,
             adjustedMana = {
@@ -94,7 +94,7 @@ defineProperties: {
             };
 
         // Atribui custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
-        [ adjustedMana.max, channelerMana.current[ magicPath ] ].includes( adjustedMana.min ) ?
+        [ adjustedMana.max, channelerMana.current[ spellPath ] ].includes( adjustedMana.min ) ?
           channelerMana.assigned = manaCost.min :
           yield new m.PromptModal( {
             name: 'mana-cost-modal',
@@ -144,9 +144,9 @@ defineProperties: {
       function configManaCostModal( targetModal, targetInput ) {
         // Identificadores
         var { htmlInput } = targetInput,
-            { path: magicPath, duration: magicDuration } = this.target.content.typeset,
+            { path: spellPath, duration: spellDuration } = this.target.content.typeset,
             { manaCost } = this.target.content.stats.current,
-            channelerMana = this.committer.content.stats.combativeness.channeling.mana.current[ magicPath ],
+            channelerMana = this.committer.content.stats.combativeness.channeling.mana.current[ spellPath ],
             adjustedMaxMana = Math.min( channelerMana, manaCost.toChannel.max );
 
         // Validação
@@ -154,22 +154,22 @@ defineProperties: {
           m.oAssert( targetModal instanceof m.PromptModal );
           m.oAssert( targetInput instanceof PIXI.TextInput );
           m.oAssert( targetInput.name == 'mana-cost-modal-input' );
-          m.oAssert( magicDuration != 'persistent' || manaCost.toPersist );
+          m.oAssert( spellDuration != 'persistent' || manaCost.toPersist );
         }
 
         // Ajusta mana máximo para canalização de modo que considere o ônus de polaridade
         while( channelerMana < this.target.applyPolarityBurden( adjustedMaxMana, this.committer ) ) adjustedMaxMana--;
 
         // Caso magia seja uma persistente, ajusta mana máximo para que seja um múltiplo do custo de persistência
-        if( magicDuration == 'persistent' )
+        if( spellDuration == 'persistent' )
           while( adjustedMaxMana % manaCost.toPersist ) adjustedMaxMana--;
 
         // Configura propriedades do campo de inserção
 
         /// Texto de aviso
         targetInput.placeholder = m.languages.notices.getModalText( 'assign-mana-cost-placeholder', {
-          isPersistent: magicDuration == 'persistent',
-          minMana: magicDuration == 'persistent' ? manaCost.toPersist : manaCost.toChannel.min,
+          isPersistent: spellDuration == 'persistent',
+          minMana: spellDuration == 'persistent' ? manaCost.toPersist : manaCost.toChannel.min,
           maxMana: adjustedMaxMana
         } );
 
@@ -182,7 +182,7 @@ defineProperties: {
         // Evento para definir validade do campo de inserção
         targetInput.addListener( 'input', () => targetInput.isValid =
           htmlInput.value >= manaCost.toChannel.min && htmlInput.value <= adjustedMaxMana &&
-          ( magicDuration != 'persistent' || htmlInput.value % manaCost.toPersist == 0 )
+          ( spellDuration != 'persistent' || htmlInput.value % manaCost.toPersist == 0 )
         );
       }
     }
@@ -190,11 +190,11 @@ defineProperties: {
     /// Valida alvos da ação
     action.validateTarget = function ( target ) {
       // Delega validação em função do alvo a ser definido
-      return !this.target ? this.validateMagic( target ) : this.validateMagicTarget( target );
+      return !this.target ? this.validateSpell( target ) : this.validateSpellTarget( target );
     }
 
     /// Valida magia da ação
-    action.validateMagic = function ( target ) {
+    action.validateSpell = function ( target ) {
       // Identificadores
       var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
           [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ],
@@ -209,12 +209,12 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
 
       // Validação do tipo primitivo
-      if( !( target instanceof m.Magic ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-magic' ), 'red', 'lowered' );
+      if( !( target instanceof m.Spell ) )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-spell' ), 'red', 'lowered' );
 
       // Validação [da atividade/do dono]
       if( target.activity != 'suspended' && target.channeler != this.committer )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-magic-suspended-or-active' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-spell-suspended-or-active' ), 'red', 'lowered' );
 
       // Validação do uso
       if( target.isInUse )
@@ -227,8 +227,8 @@ defineProperties: {
       // Para caso etapa atual seja a da alocação
       if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
         // Validação do tipo de magia
-        if( target.content.typeset.duration != 'persistent' && target.content.typeset.attachability != m.Magic )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-magic-targets' ), 'red', 'lowered' );
+        if( target.content.typeset.duration != 'persistent' && target.content.typeset.attachability != m.Spell )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-spell-targets' ), 'red', 'lowered' );
       }
 
       // Para magias com custo de mana para canalização
@@ -268,7 +268,7 @@ defineProperties: {
     }
 
     /// Valida alvo da magia
-    action.validateMagicTarget = function ( target ) {
+    action.validateSpellTarget = function ( target ) {
       // Identificadores
       var targetType = this.target.content.typeset.attachability;
 
@@ -283,7 +283,7 @@ defineProperties: {
 
         // Notificação de validação padrão
         return m.noticeBar.show( m.languages.notices.getNoticeBarText(
-          'magic-invalid-target-type', { targetType: m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }
+          'spell-invalid-target-type', { targetType: m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }
         ), 'red', 'lowered' );
       }
 

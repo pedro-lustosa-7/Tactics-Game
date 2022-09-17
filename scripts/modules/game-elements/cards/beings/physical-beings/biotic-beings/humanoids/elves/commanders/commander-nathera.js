@@ -42,7 +42,7 @@ export const CommanderNathera = function ( config = {} ) {
           4: { max: 7 }
         }
       },
-      magic: {
+      spell: {
         total: { min: 6, max: 24 }
       }
     } );

@@ -159,7 +159,7 @@ defineProperties: {
 
       // Para caso nova atividade seja afastada ou findada e ente a ser inativado seja um canalizador, também inativa suas magias em desuso
       if( [ 'withdrawn', 'ended' ].includes( newActivity ) && channeling )
-        Object.values( channeling.paths ).flatMap( path => path.magics ).filter( magic => !magic.isInUse ).forEach( magic => magic.inactivate( newActivity ) );
+        Object.values( channeling.paths ).flatMap( path => path.spells ).filter( spell => !spell.isInUse ).forEach( spell => spell.inactivate( newActivity ) );
 
       // Sinaliza fim da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
@@ -196,7 +196,7 @@ defineProperties: {
     let maxAttachments = being.maxAttachments;
 
     /// Magias
-    maxAttachments.magic = 3;
+    maxAttachments.spell = 3;
 
     // Atribuição de propriedades de 'content'
     let content = being.content;

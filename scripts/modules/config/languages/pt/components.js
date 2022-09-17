@@ -98,7 +98,7 @@ import * as m from '../../../../modules.js';
       var frameData = {},
           getFrameData = sourceCard instanceof m.Being ? getBeingData :
                          sourceCard instanceof m.Equipment ? getEquipmentData :
-                         sourceCard instanceof m.Magic ? getMagicData : null;
+                         sourceCard instanceof m.Spell ? getSpellData : null;
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.Card );
@@ -190,7 +190,7 @@ import * as m from '../../../../modules.js';
       }
 
       // Retorna dados de magias
-      function getMagicData() {
+      function getSpellData() {
         // Identificadores
         var [ sourceAttacher, sourceOwner ] = [ sourceCard.attacher, sourceCard.channeler ];
 
@@ -204,7 +204,7 @@ import * as m from '../../../../modules.js';
         ).trimStart();
 
         // Texto suspenso para seção de polaridade
-        frameData.oppositeMagic = sourceCard.oppositeMagic ? `Magia oposta: ${ new sourceCard.oppositeMagic().content.designation.title }` : '';
+        frameData.oppositeSpell = sourceCard.oppositeSpell ? `Magia oposta: ${ new sourceCard.oppositeSpell().content.designation.title }` : '';
 
         // Textos suspensos para seção do custo de fluxo
         frameData.flowCosts = {
@@ -288,7 +288,7 @@ import * as m from '../../../../modules.js';
                 ];
 
             // Itera por tipos primitivos inválidos
-            for( let primitiveType of [ 'creature', 'equipment', 'magic' ] ) {
+            for( let primitiveType of [ 'creature', 'equipment', 'spell' ] ) {
               // Identificadores
               let amount = invalidData[ validationType ][ primitiveType ];
 

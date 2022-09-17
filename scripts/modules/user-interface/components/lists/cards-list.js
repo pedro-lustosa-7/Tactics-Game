@@ -13,7 +13,7 @@ export const CardsList = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( [ 'command', 'creature', 'equipment', 'magic' ].includes( type ) );
+    m.oAssert( [ 'command', 'creature', 'equipment', 'spell' ].includes( type ) );
     m.oAssert( type == 'command' || commander?.content?.stats?.command );
   }
 
@@ -184,9 +184,9 @@ export const CardsList = function ( config = {} ) {
         }
         break;
       }
-      case 'magic': {
+      case 'spell': {
         // Apenas adiciona cartas de magias caso escopo as abarque
-        if( !scopes.magic.total.max ) break;
+        if( !scopes.spell.total.max ) break;
 
         // Identificadores
         let [ scopePaths, commanderPaths ] = [ [], commander.content.stats.channeling?.paths ?? {} ],
@@ -225,7 +225,7 @@ export const CardsList = function ( config = {} ) {
           if( commanderPaths[ path ].skill && !scopePaths.includes( path ) ) scopePaths.push( path );
 
         // Itera por construtores de magias
-        for( let cardConstructor of m.data.cards.magics ) {
+        for( let cardConstructor of m.data.cards.spells ) {
           // Identificadores
           let sampleCard = new cardConstructor();
 
@@ -233,7 +233,7 @@ export const CardsList = function ( config = {} ) {
           if( !scopePaths.includes( sampleCard.content.typeset.path ) ) continue;
 
           // Filtra cartas que não atendem restrições especiais, se existentes
-          if( scopes.magic.total.constraint.description && !scopes.magic.total.constraint.check( sampleCard ) ) continue;
+          if( scopes.spell.total.constraint.description && !scopes.spell.total.constraint.check( sampleCard ) ) continue;
 
           // Adiciona carta à lista
           this.cards.push( sampleCard );

@@ -18,7 +18,7 @@ import * as m from '../../../../modules.js';
       // Modal para atribuir custo de mana de canalizações
       case 'assign-mana-cost': {
         // Identificadores
-        let modalText = 'Assign the mana for the magic channeling';
+        let modalText = 'Assign the mana for the spell channeling';
 
         // Adiciona adendo sobre ônus de polaridade, se aplicável
         if( config.polarityBurden ) modalText += ', disregarding the polarity burden';
@@ -126,16 +126,16 @@ import * as m from '../../../../modules.js';
         return 'The target must be an equipment.';
       case 'target-must-be-external-equipment':
         return 'The target must be an external equipment.';
-      case 'target-must-be-magic':
-        return 'The target must be a magic.';
-      case 'target-must-be-magic-suspended-or-active':
-        return 'The target must be suspended, or be a magic from the committer.';
+      case 'target-must-be-spell':
+        return 'The target must be a spell.';
+      case 'target-must-be-spell-suspended-or-active':
+        return 'The target must be suspended, or be a spell from the committer.';
       case 'target-must-be-in-disuse':
         return 'The target must not be in use.';
       case 'target-must-be-in-channeler-paths':
         return 'The target must be from a path in which the committer has at least 1 level.';
-      case 'allocation-step-magic-targets':
-        return 'The target must be a persistent magic, or must target magics.';
+      case 'allocation-step-spell-targets':
+        return 'The target must be a persistent spell, or must target spells.';
       case 'target-mana-cost-must-be-paid': {
         // Identificadores
         let noticeText = 'The committer must have enough mana to pay at least the target\'s minimum cost';
@@ -150,11 +150,11 @@ import * as m from '../../../../modules.js';
         return noticeText;
       };
       case 'allocation-step-invalid-flow-cost':
-        return 'The magic flow cost added to the cost already spent in this step by the committer must not exceed 5.';
+        return 'The spell flow cost added to the cost already spent in this step by the committer must not exceed 5.';
       case 'combat-period-invalid-flow-cost':
         return 'The action flow cost must be less than the remaining segments of this period.';
-      case 'magic-invalid-target-type':
-        return `This magic can only target ${ config.targetType }.`;
+      case 'spell-invalid-target-type':
+        return `This spell can only target ${ config.targetType }.`;
       case 'target-must-be-equipment-or-committer':
         return 'The target must be an equipment or the committer.';
       case 'target-must-be-active':
@@ -209,13 +209,13 @@ import * as m from '../../../../modules.js';
         return 'The attacher\'s attack "shoot" must have pierce main damage.';
       case 'attacher-must-have-slash-or-pierce-damage':
         return 'The attacher must have at least one attack with slash or pierce damage.';
-      case 'magic-wrong-voth-polarity-owner':
+      case 'spell-wrong-voth-polarity-owner':
         return `The owner must have ${ config.polarity } polarity in Voth.`;
       case 'flow-must-be-redeployment':
         return 'The flow must be in the redeployment period.';
       case 'voth-greater-min-level-summoner':
         return `The summoner's Voth level must be [equal to/greater than] ${ config.level }.`;
-      case 'magic-wrong-voth-polarity-summoner':
+      case 'spell-wrong-voth-polarity-summoner':
         return `The summoner must have ${ config.polarity } polarity in Voth.`;
       case 'demons-above-summoner-max-amount':
         return 'The summoner must not exceed the limit of their currently active demons.';
@@ -276,10 +276,10 @@ import * as m from '../../../../modules.js';
         return 'Choose the target equipment or – for embedded equipments – the committer, with a double click.';
       case 'choose-new-owner':
         return 'Choose the new owner of the target equipment, with a double click.';
-      case 'choose-target-magic':
-        return 'Choose the target magic, with a double click.';
-      case 'choose-target-for-magic':
-        return 'Choose the magic target, with a double click.';
+      case 'choose-target-spell':
+        return 'Choose the target spell, with a double click.';
+      case 'choose-target-for-spell':
+        return 'Choose the spell target, with a double click.';
       case 'choose-target-card-slot':
         return 'Choose the target card slot, with a double click.';
       case 'choose-target-card-slot-or-card':

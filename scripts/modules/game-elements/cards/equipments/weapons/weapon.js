@@ -169,7 +169,7 @@ defineProperties: {
     maxAttachments.implement = 1;
 
     /// Magias
-    maxAttachments.magic = 1;
+    maxAttachments.spell = 1;
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = weapon.content.typeset;

@@ -132,6 +132,6 @@ defineProperties: {
     commanders: [],
     creatures: [],
     equipments: [],
-    magics: []
+    spells: []
   };
 }

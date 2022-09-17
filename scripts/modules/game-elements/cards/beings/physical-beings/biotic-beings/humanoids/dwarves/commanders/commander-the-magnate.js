@@ -53,7 +53,7 @@ export const CommanderTheMagnate = function ( config = {} ) {
           relic: { max: 2 }
         }
       },
-      magic: {
+      spell: {
         total: { max: 18 }
       }
     } );

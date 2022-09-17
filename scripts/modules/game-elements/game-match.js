@@ -512,7 +512,7 @@ defineProperties: {
           // Para caso carta alvo seja um canalizador
           if( card.content.stats.combativeness.channeling ) {
             // Filtra cartas de baralhos sem magias persistentes
-            if( !matchDecks[ card.deck.owner.parity ].cards.magics.some( card => card.content.typeset.duration == 'persistent' ) ) continue;
+            if( !matchDecks[ card.deck.owner.parity ].cards.spells.some( card => card.content.typeset.duration == 'persistent' ) ) continue;
 
             // Executa controle de 'Canalizar'
             m.ActionChannel.controlAvailability( { eventTarget: card } );
@@ -887,12 +887,12 @@ defineProperties: {
         }
         case 'allocation-step': {
           // Identificadores
-          let { beings: deckBeings, equipments: deckEquipments, magics: deckMagics } = matchDecks[ targetStage.parity ].cards,
+          let { beings: deckBeings, equipments: deckEquipments, spells: deckSpells } = matchDecks[ targetStage.parity ].cards,
               isEquipDoable =
                 deckBeings.some( card => card.actions.some( action => action instanceof m.ActionEquip ) ) &&
                 deckEquipments.some( card => card.activity == 'suspended' ),
               isChannelDoable =
-                deckBeings.some( card => card.actions.some( action => action instanceof m.ActionChannel ) ) && deckMagics.some( card =>
+                deckBeings.some( card => card.actions.some( action => action instanceof m.ActionChannel ) ) && deckSpells.some( card =>
                   [ 'suspended', 'active' ].includes( card.activity ) && !card.isInUse && card.content.typeset.duration == 'persistent'
                 );
 

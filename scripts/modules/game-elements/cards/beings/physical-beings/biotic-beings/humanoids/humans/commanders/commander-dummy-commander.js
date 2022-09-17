@@ -52,7 +52,7 @@ export const CommanderDummyCommander = function ( config = {} ) {
           relic: { max: Infinity }
         }
       },
-      magic: {
+      spell: {
         total: { max: Infinity }
       }
     } );

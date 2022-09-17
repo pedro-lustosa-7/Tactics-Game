@@ -57,7 +57,7 @@ export const CommanderWimis = function ( config = {} ) {
           artifact: { max: 6 }
         }
       },
-      magic: {
+      spell: {
         total: { min: 4, max: 22 }
       }
     } );

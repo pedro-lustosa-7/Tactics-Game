@@ -13,19 +13,19 @@ export const channeling = function () {
     // Sendas
     paths: {
       metoth: {
-        name: 'metoth', skill: 0, baseSkill: 0, polarity: 'apolar', magics: []
+        name: 'metoth', skill: 0, baseSkill: 0, polarity: 'apolar', spells: []
       },
       enoth: {
-        name: 'enoth', skill: 0, baseSkill: 0, polarity: '', magics: []
+        name: 'enoth', skill: 0, baseSkill: 0, polarity: '', spells: []
       },
       powth: {
-        name: 'powth', skill: 0, baseSkill: 0, polarity: 'apolar', magics: []
+        name: 'powth', skill: 0, baseSkill: 0, polarity: 'apolar', spells: []
       },
       voth: {
-        name: 'voth', skill: 0, baseSkill: 0, polarity: '', magics: []
+        name: 'voth', skill: 0, baseSkill: 0, polarity: '', spells: []
       },
       faoth: {
-        name: 'faoth', skill: 0, baseSkill: 0, polarity: '', magics: []
+        name: 'faoth', skill: 0, baseSkill: 0, polarity: '', spells: []
       }
     },
     // Mana

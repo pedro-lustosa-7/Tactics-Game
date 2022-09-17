@@ -17,7 +17,7 @@ import * as m from '../../../../modules.js';
           getCardData = card.content.stats?.command ? getCommanderData :
                         card instanceof m.Humanoid ? getHumanoidData :
                         card instanceof m.Equipment ? getEquipmentData :
-                        card instanceof m.Magic ? getMagicData :
+                        card instanceof m.Spell ? getSpellData :
                         card.isToken ? getTokenData : null;
 
       // Validação
@@ -461,7 +461,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A swarm of bees cannot be dispersed by conventional weapons, and attacks its target relentlessly.',
                 effects:
-                  'Cannot be the direct target of attacks and magics.\n\n' +
+                  'Cannot be the direct target of attacks and spells.\n\n' +
                   'Its attack: lasts 5 segments, in which 2 points are inflicted per segment; while in progress, occupies its target; once inflicts 5 damage points to its target, stuns them until it finishes; when finished, removes this creature.\n\n' +
                   'Is always levitated.'
               };
@@ -477,7 +477,7 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( 'goldenSalamander' ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'The magic fire, when imbued with intent, commonly appears as a giant salamander. Its flames are tamed so that they are directed at the enemies of their master.',
+                  'The magical fire, when imbued with intent, commonly appears as a giant salamander. Its flames are tamed so that they are directed at the enemies of their master.',
                 effects:
                   'In post-combats, loses 8 health points.'
               };
@@ -534,8 +534,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Angels inhabit Celestia, a plane so subtle that no spirits drawn there are known to have returned. They hold extreme power and positivity, but, always impassive and distant, are inscrutable.',
                 effects:
-                  'Cannot be the direct target of attacks and magics.\n\n' +
-                  'Is removed as soon as you use a negative magic.'
+                  'Cannot be the direct target of attacks and spells.\n\n' +
+                  'Is removed as soon as you use a negative spell.'
               };
           }
         } )() );
@@ -859,7 +859,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'It\'s said that in time immemorial an elder moved part of his soul into this robe, aiming to eternize his deeds. The fact is that, with it, even the magic of novices is confused with that of archmages.',
                 effects:
-                  'Channelings from owner gain automatically and for free the effects of "Quicken", "Extend" and "Empower", magics whose channeling therefore becomes disabled to owner.\n\n' +
+                  'Channelings from owner gain automatically and for free the effects of "Quicken", "Extend" and "Empower", spells whose channeling therefore becomes disabled to owner.\n\n' +
                   'This garment has effect only while it is the only one used by owner.'
               };
             case 'armor-of-the-heroes':
@@ -926,7 +926,7 @@ import * as m from '../../../../modules.js';
                   'I walked across the meadow with the rod, until I felt it vibrate slightly in my hand. I lifted it and the gem on its tip, as it began to glow, signaled that it was absorbing the mana it had detected.',
                 effects:
                   `In redeployments: enables for owner the action "absorb", when applicable; the action "absorb" from owner attaches the removed mana to this implement, under the total cap of ${ manaLimit } points.\n\n` +
-                  'In combats, enables for owner the full actions "mana bolt" – which is like the homonymous maneuver – and "tear" – which is like the homonymous magic –, in which the mana usable by them is the one in this implement.'
+                  'In combats, enables for owner the full actions "mana bolt" – which is like the homonymous maneuver – and "tear" – which is like the homonymous spell –, in which the mana usable by them is the one in this implement.'
               };
             }
             case 'blazing-staff': {
@@ -952,7 +952,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'This wand, named after the shadow people, is capable of consuming spirits. It can also eject the ether of the consumed spirits, through the shooting of an explosive sphere.',
                 effects:
-                  `In combats, enables for owner the full actions: "consume", which is like the homonymous magic, with the difference that it targets those whose current energy – attached to this implement as mana points – is at most ${ maxEnergy } points and that fate points are not usable; "ether blast", which is a shot of R3 range that targets a card slot and makes against its occupants 1 attack of up to 10 points and 3 ether damage points, in which per attack point is removed 1 point of the mana attached to this implement.`
+                  `In combats, enables for owner the full actions: "consume", which is like the homonymous spell, with the difference that it targets those whose current energy – attached to this implement as mana points – is at most ${ maxEnergy } points and that fate points are not usable; "ether blast", which is a shot of R3 range that targets a card slot and makes against its occupants 1 attack of up to 10 points and 3 ether damage points, in which per attack point is removed 1 point of the mana attached to this implement.`
               };
             }
             case 'shock-gauntlets': {
@@ -996,9 +996,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Orichalcum Pendant',
                 epigraph:
-                  'The orichalcum, a now precious metal, was once used extensively. Its anti-magical properties granted cities a degree of stability and security rarely attainable nowadays.',
+                  'The orichalcum, a now precious metal, was once used extensively. Its antimagical properties granted cities a degree of stability and security rarely attainable nowadays.',
                 effects:
-                  'In combats, automatically and for free negates the effect of the first [Enoth/Voth] magic whose direct target is owner.\n\n' +
+                  'In combats, automatically and for free negates the effect of the first [Enoth/Voth] spell whose direct target is owner.\n\n' +
                   'In a combat, this implement\'s effect becomes reactivable every 3 segments since the one in which it was last activated.'
               };
             case 'ring-of-protection':
@@ -1155,7 +1155,7 @@ import * as m from '../../../../modules.js';
       }
 
       // Retorna dados de magias
-      function getMagicData() {
+      function getSpellData() {
         // Identificadores
         var cardName = card.name.slice( card.name.search( '-' ) + 1 );
 
@@ -1509,9 +1509,9 @@ import * as m from '../../../../modules.js';
                   'No campo, tornam-se levitados todos os mortos-vivos e bestas, assim como os humanoides cuja contagem de peso atual for de até: 2, para os de tamanho pequeno; 1, para os de tamanho médio; 0, para os de tamanho grande.\n\n' +
                   'Esta magia disputa com "Hipergravidade".'
               };
-            case 'magic-missile':
+            case 'magical-missile':
               return {
-                title: 'Magic Missile',
+                title: 'Magical Missile',
                 epigraph:
                   'Projéteis compridos, estalantes com o mana, tomaram forma em torno do canalizador, e, impulsionados por sua vontade, dispararam acima do campo de batalha até colidirem contra seus alvos.',
                 effects:
@@ -2141,7 +2141,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Arcane Mastery',
             description:
-              'When building decks, the price of magics is reduced by 5 coins per level in their path held by elves in the target deck, up to a maximum reduction of 60 coins per path or a minimum price of 5 coins.'
+              'When building decks, the price of spells is reduced by 5 coins per level in their path held by elves in the target deck, up to a maximum reduction of 60 coins per path or a minimum price of 5 coins.'
           };
         case 'dexterous-wielding':
           return {
@@ -2159,7 +2159,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Antimagic Essence',
             description:
-              'Dwarves cannot be directly targeted by [Enoth/Voth] magics whose potency is less than 6.'
+              'Dwarves cannot be directly targeted by [Enoth/Voth] spells whose potency is less than 6.'
           };
         case 'restless-scouting':
           return {
@@ -2177,13 +2177,13 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Inbreed Magic',
             description:
-              'Magics activated by gnomes become suspended after they are disused, or after their channeling is interrupted.'
+              'Spells activated by gnomes become suspended after they are disused, or after their channeling is interrupted.'
           };
         case 'voth-aptitude':
           return {
             title: 'Voth Aptitude',
             description:
-              'Voth magics channeled by gnomes gain automatically and for free the effect of "Empower", a magic that, thus, does not affect them.'
+              'Voth spells channeled by gnomes gain automatically and for free the effect of "Empower", a spell that, thus, does not affect them.'
           };
         case 'timely-ambush':
           return {

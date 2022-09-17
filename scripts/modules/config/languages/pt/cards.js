@@ -17,7 +17,7 @@ import * as m from '../../../../modules.js';
           getCardData = card.content.stats?.command ? getCommanderData :
                         card instanceof m.Humanoid ? getHumanoidData :
                         card instanceof m.Equipment ? getEquipmentData :
-                        card instanceof m.Magic ? getMagicData :
+                        card instanceof m.Spell ? getSpellData :
                         card.isToken ? getTokenData : null;
 
       // Validação
@@ -1154,7 +1154,7 @@ import * as m from '../../../../modules.js';
       }
 
       // Retorna dados de magias
-      function getMagicData() {
+      function getSpellData() {
         // Identificadores
         var cardName = card.name.slice( card.name.search( '-' ) + 1 );
 
@@ -1508,7 +1508,7 @@ import * as m from '../../../../modules.js';
                   'No campo, tornam-se levitados todos os mortos-vivos e bestas, assim como os humanoides cuja contagem de peso atual for de até: 2, para os de tamanho pequeno; 1, para os de tamanho médio; 0, para os de tamanho grande.\n\n' +
                   'Esta magia disputa com "Hipergravidade".'
               };
-            case 'magic-missile':
+            case 'magical-missile':
               return {
                 title: 'Mísseis Mágicos',
                 epigraph:

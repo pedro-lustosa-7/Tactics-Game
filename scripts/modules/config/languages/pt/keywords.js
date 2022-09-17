@@ -64,8 +64,8 @@ import * as m from '../../../../modules.js';
         case 'equipment':
         case 'equipments':
           return config.plural ? 'Equipamentos' : 'Equipamento';
-        case 'magic':
-        case 'magics':
+        case 'spell':
+        case 'spells':
           return config.plural ? 'Magias' : 'Magia';
         default:
           return m.languages.defaultFallback;
@@ -207,7 +207,7 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Trajes' : 'Traje';
         case 'Implement':
           return config.plural ? 'Apetrechos' : 'Apetrecho';
-        case 'Magic':
+        case 'Spell':
           return config.plural ? 'Magias' : 'Magia';
         case 'CardSlot':
           return config.plural ? 'Casas' : 'Casa';
@@ -686,7 +686,7 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Blocos dos Entes' : 'Bloco dos Entes';
         case 'equipment-block':
           return config.plural ? 'Blocos dos Equipamentos' : 'Bloco dos Equipamentos';
-        case 'magic-block':
+        case 'spell-block':
           return config.plural ? 'Blocos das Magias' : 'Bloco das Magias';
         case 'segment':
           return config.plural ? 'Segmentos' : 'Segmento';

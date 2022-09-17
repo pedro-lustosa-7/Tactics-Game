@@ -256,7 +256,7 @@ defineProperties: {
               card.content.stats?.command ? '1' :
               card instanceof m.Being     ? '2' :
               card instanceof m.Equipment ? '3' :
-              card instanceof m.Magic     ? '4' : '0';
+              card instanceof m.Spell     ? '4' : '0';
 
             // Por tipo derivado
             switch( cardValue ) {
@@ -328,7 +328,7 @@ defineProperties: {
         cards.equipments = cards.assets.filter( card => card instanceof m.Equipment );
 
         // Definição das magias
-        cards.magics = cards.assets.filter( card => card instanceof m.Magic );
+        cards.spells = cards.assets.filter( card => card instanceof m.Spell );
       }
 
       // Retorna baralho
@@ -340,7 +340,7 @@ defineProperties: {
       // Identificadores
       var mainDeck = this.type == 'main-deck' ? this : this.mainDeck,
           { cards, coins, sideDeck } = mainDeck,
-          { commander, creatures, equipments, magics } = cards,
+          { commander, creatures, equipments, spells } = cards,
           { shortCircuit = false } = config,
           validation = {
             isValid: false, invalidData: {}, minDeckCards: undefined, maxDeckCards: undefined, maxCoinsSpent: undefined, maxSameCards: undefined,
@@ -643,7 +643,7 @@ defineProperties: {
         m.Dwarf.triggerIngeniousCraftsmanship( this );
 
       // Ativa característica 'Maestria Arcana', caso: elfos estejam entre as cartas alteradas; foram adicionadas magias ao baralho e este tenha elfos
-      if( ( deckHasElfChanneler && eventType == 'add' && cards.some( card => card instanceof m.Magic ) ) || cards.some( card => card instanceof m.Elf ) )
+      if( ( deckHasElfChanneler && eventType == 'add' && cards.some( card => card instanceof m.Spell ) ) || cards.some( card => card instanceof m.Elf ) )
         m.Elf.triggerArcaneMastery( this );
 
       // Ajusta valor de moedas gastas no baralho
@@ -685,7 +685,7 @@ defineProperties: {
     cards.equipments = [];
 
     /// Magias
-    cards.magics = [];
+    cards.spells = [];
   }
 }
 

@@ -368,7 +368,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
 	"sourceSize": {"w":128,"h":128}
 },
-"magic":
+"spell":
 {
 	"frame": {"x":796,"y":532,"w":128,"h":128},
 	"rotated": false,

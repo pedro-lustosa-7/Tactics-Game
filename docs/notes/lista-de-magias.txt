@@ -70,7 +70,7 @@ Powth – Poder ( Similaridades: D&D - Escola de Evocação | CoD - Forças )
   Magias:
     Raio de Mana        ( Mana Bolt )
 
-    Mísseis Mágicos     ( Magic Missile )
+    Mísseis Mágicos     ( Magical Missile )
     Armadura Arcana     ( Mage Armor )
     Disrupção Mânica    ( Mana Disruption )
     Muralha de Energia  ( Energy Wall )

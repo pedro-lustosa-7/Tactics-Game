@@ -48,21 +48,21 @@ export const GameUser = function ( config = {} ) {
         new m.ImplementEctoplasmUrn(),
         new m.ImplementAwarenessPotion(),
         new m.ImplementAwarenessPotion(),
-        new m.MagicWeave(),
-        new m.MagicBurn(),
-        new m.MagicPoke(),
-        new m.MagicFreeze(),
-        new m.MagicMagicMissile(),
-        new m.MagicFireball(),
-        new m.MagicUnliveliness(),
-        new m.MagicSubmission(),
-        new m.MagicAstralProjection(),
-        new m.MagicAstralProjection(),
-        new m.MagicAkashicBorrowing(),
-        new m.MagicAbyssalEvocation(),
-        new m.MagicPyroticAnimation(),
-        new m.MagicTheWinter(),
-        new m.MagicTheVoid()
+        new m.SpellWeave(),
+        new m.SpellBurn(),
+        new m.SpellPoke(),
+        new m.SpellFreeze(),
+        new m.SpellMagicalMissile(),
+        new m.SpellFireball(),
+        new m.SpellUnliveliness(),
+        new m.SpellSubmission(),
+        new m.SpellAstralProjection(),
+        new m.SpellAstralProjection(),
+        new m.SpellAkashicBorrowing(),
+        new m.SpellAbyssalEvocation(),
+        new m.SpellPyroticAnimation(),
+        new m.SpellTheWinter(),
+        new m.SpellTheVoid()
       ], true );
 
       // Baralho coadjuvante
@@ -75,11 +75,11 @@ export const GameUser = function ( config = {} ) {
         new m.ImplementRingOfProtection(),
         new m.ImplementAnticombustibleOil(),
         new m.ImplementAnticombustibleOil(),
-        new m.MagicMageArmor(),
-        new m.MagicMageArmor(),
-        new m.MagicEnergyWall(),
-        new m.MagicLiveliness(),
-        new m.MagicTheEnd()
+        new m.SpellMageArmor(),
+        new m.SpellMageArmor(),
+        new m.SpellEnergyWall(),
+        new m.SpellLiveliness(),
+        new m.SpellTheEnd()
       ], true );
 
       // Nome de exibição
@@ -114,18 +114,18 @@ export const GameUser = function ( config = {} ) {
         new m.ImplementOrichalcumPendant(),
         new m.ImplementResolveDiadem(),
         new m.ImplementAnvilOfSouls(),
-        new m.MagicPoke(),
-        new m.MagicSuppress(),
-        new m.MagicConsume(),
-        new m.MagicRegeneration(),
-        new m.MagicRegeneration(),
-        new m.MagicBodyCleansing(),
-        new m.MagicBodyCleansing(),
-        new m.MagicGrowth(),
-        new m.MagicMagicMissile(),
-        new m.MagicMiasma(),
-        new m.MagicTheHoard(),
-        new m.MagicTheTruce()
+        new m.SpellPoke(),
+        new m.SpellSuppress(),
+        new m.SpellConsume(),
+        new m.SpellRegeneration(),
+        new m.SpellRegeneration(),
+        new m.SpellBodyCleansing(),
+        new m.SpellBodyCleansing(),
+        new m.SpellGrowth(),
+        new m.SpellMagicalMissile(),
+        new m.SpellMiasma(),
+        new m.SpellTheHoard(),
+        new m.SpellTheTruce()
       ], true );
 
       // Baralho coadjuvante
@@ -138,11 +138,11 @@ export const GameUser = function ( config = {} ) {
         new m.ImplementFlyingCarpet(),
         new m.ImplementAwarenessPotion(),
         new m.ImplementAwarenessPotion(),
-        new m.MagicBodyCleansing(),
-        new m.MagicMageArmor(),
-        new m.MagicMageArmor(),
-        new m.MagicWhirlwind(),
-        new m.MagicTheWinter()
+        new m.SpellBodyCleansing(),
+        new m.SpellMageArmor(),
+        new m.SpellMageArmor(),
+        new m.SpellWhirlwind(),
+        new m.SpellTheWinter()
       ], true );
 
       // Nome de exibição

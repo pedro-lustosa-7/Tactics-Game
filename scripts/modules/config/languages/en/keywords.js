@@ -54,9 +54,9 @@ import * as m from '../../../../modules.js';
         case 'equipment':
         case 'equipments':
           return config.plural ? 'Equipments' : 'Equipment';
-        case 'magic':
-        case 'magics':
-          return config.plural ? 'Magics' : 'Magic';
+        case 'spell':
+        case 'spells':
+          return config.plural ? 'Spells' : 'Spell';
         default:
           return m.languages.defaultFallback;
       }
@@ -197,8 +197,8 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Garments' : 'Garment';
         case 'Implement':
           return config.plural ? 'Implements' : 'Implement';
-        case 'Magic':
-          return config.plural ? 'Magics' : 'Magic';
+        case 'Spell':
+          return config.plural ? 'Spells' : 'Spell';
         case 'CardSlot':
           return config.plural ? 'Card Slots' : 'Card Slot';
         default:
@@ -676,8 +676,8 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Being Blocks' : 'Being Block';
         case 'equipment-block':
           return config.plural ? 'Equipment Blocks' : 'Equipment Block';
-        case 'magic-block':
-          return config.plural ? 'Magic Blocks' : 'Magic Block';
+        case 'spell-block':
+          return config.plural ? 'Spell Blocks' : 'Spell Block';
         case 'segment':
           return config.plural ? 'Segments' : 'Segment';
         case 'parity':
