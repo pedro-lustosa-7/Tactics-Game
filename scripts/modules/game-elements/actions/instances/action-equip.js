@@ -54,7 +54,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       new m.RemovableBar( {
         name: this.name,
-        barText: m.languages.notices.getMiscText( 'choose-target-equipment' ),
+        barText: m.languages.notices.getMiscText( 'choose-target-item' ),
         cancelAction: this.cancel.bind( this )
       } );
 
@@ -80,12 +80,12 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
 
       // Validação do tipo primitivo
-      if( !( target instanceof m.Equipment ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-equipment' ), 'red', 'lowered' );
+      if( !( target instanceof m.Item ) )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-item' ), 'red', 'lowered' );
 
       // Validação do tipo de vinculação
       if( target.isEmbedded )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-external-equipment' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-external-item' ), 'red', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'suspended' )
@@ -106,7 +106,7 @@ defineProperties: {
 
       // Inseri modal de seleção do vinculante para o equipamento alvo
       return new m.SelectModal( {
-        text: m.languages.notices.getModalText( 'select-equipment-attacher' ),
+        text: m.languages.notices.getModalText( 'select-item-attacher' ),
         inputsArray: validAttachers.map( function ( attacher ) {
           return {
             text: attacher.content.designation.title + ' (' + ( attacher.isEmbedded ?

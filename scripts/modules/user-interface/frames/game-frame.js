@@ -256,7 +256,7 @@ defineProperties: {
 
             // Remontagem das seções
             sourceCard instanceof m.Humanoid ? buildHumanoidData() :
-            sourceCard instanceof m.Equipment ? buildEquipmentData() :
+            sourceCard instanceof m.Item ? buildItemData() :
             sourceCard instanceof m.Spell ? buildSpellData() :
             sourceCard.isToken ? buildTokenData() : null;
 
@@ -465,9 +465,9 @@ defineProperties: {
       }
 
       /// Seções para equipamentos
-      else if( sourceCard instanceof m.Equipment ) {
+      else if( sourceCard instanceof m.Item ) {
         // Dados gerais da carta
-        buildEquipmentData();
+        buildItemData();
 
         // Estatísticas da carta para armas
         if( sourceCard instanceof m.Weapon ) buildWeaponStats();
@@ -535,7 +535,7 @@ defineProperties: {
               // Identificadores
               var iconPath =
                 sourceCard instanceof m.Being ? { super: 'races', sub: sourceCard.content.typeset.race } :
-                sourceCard instanceof m.Equipment ? { super: 'equipages', sub: sourceCard.content.typeset.equipage } :
+                sourceCard instanceof m.Item ? { super: 'equipages', sub: sourceCard.content.typeset.equipage } :
                 sourceCard instanceof m.Spell ? { super: 'paths', sub: sourceCard.content.typeset.path } : null;
 
               // Retorna ícone do título
@@ -616,10 +616,10 @@ defineProperties: {
               hoverText:
                 Object.values( sourceCard.attachments ).flat().reduce( function( accumulator, current ) {
                   // Validação
-                  if( !( current instanceof m.Equipment ) ) return accumulator += '';
+                  if( !( current instanceof m.Item ) ) return accumulator += '';
 
                   // Identificadores
-                  var weightScore = m.Equipment.getWeightScore( current );
+                  var weightScore = m.Item.getWeightScore( current );
 
                   // Retorna pontuação de peso do equipamento
                   return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( current.content.designation.title, weightScore ) + '\n' : '';
@@ -768,7 +768,7 @@ defineProperties: {
       }
 
       /// Monta seções de dados para equipamentos
-      function buildEquipmentData() {
+      function buildItemData() {
         // Identificadores
         var [ cardTypeset, cardStats ] = [ sourceCard.content.typeset, sourceCard.content.stats ],
             cardDataSections = displayCard.info.cardData.sections,
@@ -857,7 +857,7 @@ defineProperties: {
           // Categoria
           cardDataSections.grade = buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'grade' ) + ':',
-            text: { value: m.languages.keywords.getEquipmentGrade( cardTypeset.grade ) }
+            text: { value: m.languages.keywords.getItemGrade( cardTypeset.grade ) }
           } ),
           // Disponibilidade
           cardDataSections.availability = buildSingleComponentSection( {
@@ -1459,7 +1459,7 @@ defineProperties: {
       function buildCommandSections( commander ) {
         // Identificadores
         var scopes = commander.content.stats.command.scopes,
-            [ creatures, equipments ] = [ commander.deck?.cards.creatures ?? [], commander.deck?.cards.equipments ?? [] ],
+            [ creatures, items ] = [ commander.deck?.cards.creatures ?? [], commander.deck?.cards.items ?? [] ],
             commandSections = displayCard.info.cardCommand.sections;
 
         // Seção dos tipos primitivos
@@ -1467,7 +1467,7 @@ defineProperties: {
         /// Montagem
         commandSections.primitiveType = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
           caption: m.languages.keywords.getMisc( 'primitiveType' ) + ':',
-          components: { creature: null, equipment: null, spell: null },
+          components: { creature: null, item: null, spell: null },
           componentsFilter: ( name ) => scopes[ name ].total.max > 0,
           iconsKey: 'primitiveTypes',
           textsCallback: commander.deck ? ( name ) => commander.deck.cards[ name + 's' ].length.toString() : () => '0'
@@ -1587,14 +1587,14 @@ defineProperties: {
         }
 
         // Seção da categoria de equipamentos
-        if( Object.values( scopes.equipment.grade ).some( amount => amount.max > 0 ) ) {
+        if( Object.values( scopes.item.grade ).some( amount => amount.max > 0 ) ) {
           // Montagem
           commandSections.grade = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
             caption: m.languages.keywords.getTypeset( 'grade' ) + ':',
-            components: scopes.equipment.grade,
-            componentsFilter: ( name ) => scopes.equipment.grade[ name ].max > 0,
-            iconsKey: 'equipmentsGrade',
-            textsCallback: ( name ) => equipments.filter( equipment => equipment.content.typeset.grade == name ).length.toString()
+            components: scopes.item.grade,
+            componentsFilter: ( name ) => scopes.item.grade[ name ].max > 0,
+            iconsKey: 'itemsGrade',
+            textsCallback: ( name ) => items.filter( item => item.content.typeset.grade == name ).length.toString()
           } ) );
 
           // Definição dos textos suspensos
@@ -1604,17 +1604,17 @@ defineProperties: {
                 text = commandSections.grade.texts[i];
 
             // Ajuste de cor do texto
-            if( text.text < scopes.equipment.grade[ name ].min || text.text > scopes.equipment.grade[ name ].max ) text.tint = m.data.colors.red
+            if( text.text < scopes.item.grade[ name ].min || text.text > scopes.item.grade[ name ].max ) text.tint = m.data.colors.red
 
-            else if( text.text == scopes.equipment.grade[ name ].max ) text.tint = m.data.colors.green;
+            else if( text.text == scopes.item.grade[ name ].max ) text.tint = m.data.colors.green;
 
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = m.languages.keywords.getEquipmentGrade( name );
+            icon.hoverText = m.languages.keywords.getItemGrade( name );
 
             /// Do texto alvo
-            text.hoverText = getTextsHoverText( scopes.equipment.grade[ name ] );
+            text.hoverText = getTextsHoverText( scopes.item.grade[ name ] );
           }
         }
 
@@ -2003,17 +2003,17 @@ defineProperties: {
         function * configEffectivitySection() {
           for( let i = 0, target = yield; true; i++, target = yield ) {
             let icon = effectivitySection.icons[i],
-                isEquipment = target instanceof m.Equipment;
+                isItem = target instanceof m.Item;
 
             // Textos suspensos
 
             /// Do ícone alvo
-            icon.hoverText = isEquipment ? target.content.designation.title : buildManeuverHoverText( target );
+            icon.hoverText = isItem ? target.content.designation.title : buildManeuverHoverText( target );
 
             // Eventos
 
             /// Exibição do equipamento apontado pelo ícone, se aplicável
-            if( isEquipment ) icon.addListener( 'click', frame.content.init.bind( frame.content, target ) );
+            if( isItem ) icon.addListener( 'click', frame.content.init.bind( frame.content, target ) );
           }
 
           // Monta texto suspenso com informações sobre manobra alvo
@@ -2114,14 +2114,14 @@ defineProperties: {
       function buildAttachmentsSection() {
         // Identificadores
         var attachmentsSection,
-            equipmentAttachments = { weapon: 0, garment: 0, implement: 0 },
+            itemAttachments = { weapon: 0, garment: 0, implement: 0 },
             spellAttachments = { spell: 0 },
             attachmentsArray = Object.values( sourceCard.attachments ).flat().filter( attachment => attachment instanceof m.Card );
 
         // Itera por vinculados da carta
         for( let attachment of attachmentsArray ) {
           // Incrementa contagem de equipamentos vinculados
-          if( attachment instanceof m.Equipment ) equipmentAttachments[ attachment.content.typeset.equipage ]++;
+          if( attachment instanceof m.Item ) itemAttachments[ attachment.content.typeset.equipage ]++;
 
           // Incrementa contagem de magias vinculadas
           else if( attachment instanceof m.Spell ) spellAttachments.spell++;
@@ -2130,10 +2130,10 @@ defineProperties: {
         // Montagem da seção renderizável
         attachmentsSection = buildMultiComponentSection( {
           caption: m.languages.keywords.getMisc( 'attachments', { plural: true } ) + ':',
-          components: equipmentAttachments,
+          components: itemAttachments,
           componentsFilter: ( name ) => sourceCard.maxAttachments[ name ],
           iconsKey: 'equipages',
-          textsCallback: ( name ) => equipmentAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
+          textsCallback: ( name ) => itemAttachments[ name ].toString() + '/' + sourceCard.maxAttachments[ name ].toString()
         } );
 
         // Configurações pós-montagem
@@ -2357,7 +2357,7 @@ defineProperties: {
       }
 
       // Para equipamentos vinculados
-      else if( eventType.startsWith( 'equipment-' ) ) {
+      else if( eventType.startsWith( 'item-' ) ) {
         // Atualiza contagem de peso, se aplicável
         if( sourceCard.weightCount ) {
           // Identificadores
@@ -2369,10 +2369,10 @@ defineProperties: {
           // Atualiza texto suspenso
           weightCountSection.text.hoverText = Object.values( sourceCard.attachments ).flat().reduce( function( accumulator, current ) {
             // Validação
-            if( !( current instanceof m.Equipment ) ) return accumulator += '';
+            if( !( current instanceof m.Item ) ) return accumulator += '';
 
             // Identificadores
-            var weightScore = m.Equipment.getWeightScore( current );
+            var weightScore = m.Item.getWeightScore( current );
 
             // Retorna pontuação de peso do equipamento
             return accumulator += weightScore ? m.languages.snippets.getSomethingFrom( current.content.designation.title, weightScore ) + '\n' : '';

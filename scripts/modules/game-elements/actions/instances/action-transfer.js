@@ -16,7 +16,7 @@ export const ActionTransfer = function ( config = {} ) {
     m.oAssert( committer instanceof m.Humanoid );
     m.oAssert( !committer.isToken );
     m.oAssert( committer.activity == 'active' );
-    m.oAssert( committer.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Equipment ) );
+    m.oAssert( committer.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Item ) );
   }
 
   // Superconstrutor
@@ -53,9 +53,9 @@ defineProperties: {
       m.GameAction.currents.unshift( this );
 
       // Monta barra sobre notificação de seleção de alvo
-      let equipmentBar = new m.RemovableBar( {
+      let itemBar = new m.RemovableBar( {
         name: this.name,
-        barText: m.languages.notices.getMiscText( 'choose-target-equipment' ),
+        barText: m.languages.notices.getMiscText( 'choose-target-item' ),
         cancelAction: this.cancel.bind( this )
       } );
 
@@ -63,7 +63,7 @@ defineProperties: {
       let target = this.target = yield;
 
       // Remove barra sobre seleção do equipamento
-      equipmentBar.remove();
+      itemBar.remove();
 
       // Monta barra sobre notificação de seleção de novo dono do equipamento
       let ownerBar = new m.RemovableBar( {
@@ -82,11 +82,11 @@ defineProperties: {
     /// Valida alvos da ação
     action.validateTarget = function ( target ) {
       // Delega validação em função do alvo a ser definido
-      return !this.target ? this.validateEquipment( target ) : this.validateOwner( target );
+      return !this.target ? this.validateItem( target ) : this.validateOwner( target );
     }
 
     /// Valida equipamento da ação
-    action.validateEquipment = function ( target ) {
+    action.validateItem = function ( target ) {
       // Identificadores
       var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
           [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ];
@@ -100,12 +100,12 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
 
       // Validação do tipo primitivo
-      if( !( target instanceof m.Equipment ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-equipment' ), 'red', 'lowered' );
+      if( !( target instanceof m.Item ) )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-item' ), 'red', 'lowered' );
 
       // Validação do tipo de vinculação
       if( target.isEmbedded )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-external-equipment' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-external-item' ), 'red', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'active' )
@@ -167,7 +167,7 @@ defineProperties: {
 
       // Inseri modal de seleção do vinculante para o equipamento alvo
       return new m.SelectModal( {
-        text: m.languages.notices.getModalText( 'select-equipment-attacher' ),
+        text: m.languages.notices.getModalText( 'select-item-attacher' ),
         inputsArray: validAttachers.map( function ( attacher ) {
           return {
             text: attacher.content.designation.title + ' (' + ( attacher.isEmbedded ?
@@ -214,7 +214,7 @@ defineProperties: {
     }
 
     // Para caso carta tenha ao menos 1 equipamento externo lhe vinculado
-    if( card.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Equipment ) ) {
+    if( card.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Item ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionTransfer( { committer: card } ) );
     }

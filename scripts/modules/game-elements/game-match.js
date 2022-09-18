@@ -497,10 +497,10 @@ defineProperties: {
             m.events.cardActivityEnd.any.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
 
             /// De mudança de equipamento
-            m.events.cardContentEnd.equipment.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+            m.events.cardContentEnd.item.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
 
             // Filtra cartas de baralhos sem equipamentos
-            if( !matchDecks[ card.deck.owner.parity ].cards.equipments.length ) continue;
+            if( !matchDecks[ card.deck.owner.parity ].cards.items.length ) continue;
 
             // Executa controle de 'Equipar'
             m.ActionEquip.controlAvailability( { eventTarget: card } );
@@ -596,10 +596,10 @@ defineProperties: {
             m.events.cardActivityEnd.any.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
 
             /// De mudança de equipamento
-            m.events.cardContentEnd.equipment.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+            m.events.cardContentEnd.item.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
 
             // Filtra cartas de baralhos sem equipamentos
-            if( !matchDecks[ card.deck.owner.parity ].cards.equipments.length ) continue;
+            if( !matchDecks[ card.deck.owner.parity ].cards.items.length ) continue;
 
             // Executa controle das ações gerais de humanoides do estágio alvo
             for( let action of [ m.ActionEquip, m.ActionUnequip, m.ActionTransfer ] )
@@ -609,10 +609,10 @@ defineProperties: {
             m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Desequipar'
-            m.events.cardContentEnd.equipment.add( card, m.ActionUnequip.controlAvailability, { context: m.ActionUnequip } );
+            m.events.cardContentEnd.item.add( card, m.ActionUnequip.controlAvailability, { context: m.ActionUnequip } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Transferir'
-            m.events.cardContentEnd.equipment.add( card, m.ActionTransfer.controlAvailability, { context: m.ActionTransfer } );
+            m.events.cardContentEnd.item.add( card, m.ActionTransfer.controlAvailability, { context: m.ActionTransfer } );
           }
         }
       }
@@ -708,7 +708,7 @@ defineProperties: {
 
           // Quando existentes, remove eventos de mudança de equipamentos para o controle de ações
           for( let action of [ m.ActionHandle ] )
-            m.events.cardContentEnd.equipment.remove( card, action.controlAvailability, { context: action } );
+            m.events.cardContentEnd.item.remove( card, action.controlAvailability, { context: action } );
         }
       }
 
@@ -743,7 +743,7 @@ defineProperties: {
 
           // Quando existentes, remove eventos de mudança de equipamentos para o controle de ações
           for( let action of [ m.ActionUnequip, m.ActionTransfer, m.ActionHandle ] )
-            m.events.cardContentEnd.equipment.remove( card, action.controlAvailability, { context: action } );
+            m.events.cardContentEnd.item.remove( card, action.controlAvailability, { context: action } );
 
           // Quando existentes, remove eventos de uso para o controle de ações
           for( let action of [ m.ActionSummon ] )
@@ -887,10 +887,10 @@ defineProperties: {
         }
         case 'allocation-step': {
           // Identificadores
-          let { beings: deckBeings, equipments: deckEquipments, spells: deckSpells } = matchDecks[ targetStage.parity ].cards,
+          let { beings: deckBeings, items: deckItems, spells: deckSpells } = matchDecks[ targetStage.parity ].cards,
               isEquipDoable =
                 deckBeings.some( card => card.actions.some( action => action instanceof m.ActionEquip ) ) &&
-                deckEquipments.some( card => card.activity == 'suspended' ),
+                deckItems.some( card => card.activity == 'suspended' ),
               isChannelDoable =
                 deckBeings.some( card => card.actions.some( action => action instanceof m.ActionChannel ) ) && deckSpells.some( card =>
                   [ 'suspended', 'active' ].includes( card.activity ) && !card.isInUse && card.content.typeset.duration == 'persistent'

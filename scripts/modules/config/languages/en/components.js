@@ -95,7 +95,7 @@ import * as m from '../../../../modules.js';
       // Identificadores
       var frameData = {},
           getFrameData = sourceCard instanceof m.Being ? getBeingData :
-                         sourceCard instanceof m.Equipment ? getEquipmentData :
+                         sourceCard instanceof m.Item ? getItemData :
                          sourceCard instanceof m.Spell ? getSpellData : null;
 
       // Validação
@@ -111,7 +111,7 @@ import * as m from '../../../../modules.js';
             subAttachments = Object.values( attachment.attachments ).flat().filter( subAttachment => subAttachment instanceof m.Card );
 
         // Inicia linha de texto suspenso com descritor de obra-prima, se aplicável
-        if( attachment.content.typeset.grade == 'masterpiece' ) attachmentText += `${ m.languages.keywords.getEquipmentGrade( 'masterpiece' ) } `;
+        if( attachment.content.typeset.grade == 'masterpiece' ) attachmentText += `${ m.languages.keywords.getItemGrade( 'masterpiece' ) } `;
 
         // Adiciona título de alvo
         attachmentText += attachment.content.designation.title;
@@ -166,7 +166,7 @@ import * as m from '../../../../modules.js';
       }
 
       // Retorna dados de equipamentos
-      function getEquipmentData() {
+      function getItemData() {
         // Identificadores
         var sourceAttacher = sourceCard.attacher,
             sourceOwner = ( function () {
@@ -289,7 +289,7 @@ import * as m from '../../../../modules.js';
                 ];
 
             // Itera por tipos primitivos inválidos
-            for( let primitiveType of [ 'creature', 'equipment', 'spell' ] ) {
+            for( let primitiveType of [ 'creature', 'item', 'spell' ] ) {
               // Identificadores
               let amount = invalidData[ validationType ][ primitiveType ];
 
@@ -335,7 +335,7 @@ import * as m from '../../../../modules.js';
               let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ m.languages.keywords.getEquipmentGrade( target, { plural: amount != 1 } ).toLowerCase() }; `;
+              validationText += `${ amount } ${ m.languages.keywords.getItemGrade( target, { plural: amount != 1 } ).toLowerCase() }; `;
             }
 
             // Itera por superescopos com restrições especiais inválidas

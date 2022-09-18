@@ -40,7 +40,7 @@ defineProperties: {
     let typeset = content.typeset;
 
     /// Vinculação
-    typeset.attachability = m.Equipment;
+    typeset.attachability = m.Item;
 
     /// Disponibilidade
     typeset.availability = 3;

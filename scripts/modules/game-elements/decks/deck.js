@@ -255,7 +255,7 @@ defineProperties: {
             cardValue +=
               card.content.stats?.command ? '1' :
               card instanceof m.Being     ? '2' :
-              card instanceof m.Equipment ? '3' :
+              card instanceof m.Item ? '3' :
               card instanceof m.Spell     ? '4' : '0';
 
             // Por tipo derivado
@@ -325,7 +325,7 @@ defineProperties: {
         cards.assets = cards.filter( card => !cards.beings.includes( card ) );
 
         // Definição dos equipamentos
-        cards.equipments = cards.assets.filter( card => card instanceof m.Equipment );
+        cards.items = cards.assets.filter( card => card instanceof m.Item );
 
         // Definição das magias
         cards.spells = cards.assets.filter( card => card instanceof m.Spell );
@@ -340,7 +340,7 @@ defineProperties: {
       // Identificadores
       var mainDeck = this.type == 'main-deck' ? this : this.mainDeck,
           { cards, coins, sideDeck } = mainDeck,
-          { commander, creatures, equipments, spells } = cards,
+          { commander, creatures, items, spells } = cards,
           { shortCircuit = false } = config,
           validation = {
             isValid: false, invalidData: {}, minDeckCards: undefined, maxDeckCards: undefined, maxCoinsSpent: undefined, maxSameCards: undefined,
@@ -492,7 +492,7 @@ defineProperties: {
           let targetName = card.name;
 
           // Caso carta seja um equipamento com tamanho, trata nome alvo para que ele não o discrimine
-          if( card instanceof m.Equipment && card.content.typeset.size )
+          if( card instanceof m.Item && card.content.typeset.size )
             targetName = targetName.replace( new RegExp( '(?<=^|-)' + card.content.typeset.size + '-' ), '' );
 
           // Define dados de carta atual, caso isso ainda não tenha sido feito
@@ -552,7 +552,7 @@ defineProperties: {
         for( let scope of [ [ 'race' ], [ 'role', 'type' ], [ 'experience', 'level' ] ] ) validateScopes( scope, 'creature' );
 
         // Validação dos escopos de equipamentos
-        validateScopes( [ 'grade' ], 'equipment' );
+        validateScopes( [ 'grade' ], 'item' );
 
         // Retorna objeto de validação
         return invalidData;
@@ -639,7 +639,7 @@ defineProperties: {
       }
 
       // Ativa característica 'Produção Engenhosa', caso: anões estejam entre as cartas alteradas; foram adicionados equipamentos ao baralho e este tenha anões
-      if( ( deckHasDwarf && eventType == 'add' && cards.some( card => card instanceof m.Equipment ) ) || cards.some( card => card instanceof m.Dwarf ) )
+      if( ( deckHasDwarf && eventType == 'add' && cards.some( card => card instanceof m.Item ) ) || cards.some( card => card instanceof m.Dwarf ) )
         m.Dwarf.triggerIngeniousCraftsmanship( this );
 
       // Ativa característica 'Maestria Arcana', caso: elfos estejam entre as cartas alteradas; foram adicionadas magias ao baralho e este tenha elfos
@@ -682,7 +682,7 @@ defineProperties: {
     cards.assets = [];
 
     /// Equipamentos
-    cards.equipments = [];
+    cards.items = [];
 
     /// Magias
     cards.spells = [];

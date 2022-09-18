@@ -16,7 +16,7 @@ import * as m from '../../../../modules.js';
       var cardData = {},
           getCardData = card.content.stats?.command ? getCommanderData :
                         card instanceof m.Humanoid ? getHumanoidData :
-                        card instanceof m.Equipment ? getEquipmentData :
+                        card instanceof m.Item ? getItemData :
                         card instanceof m.Spell ? getSpellData :
                         card.isToken ? getTokenData : null;
 
@@ -545,7 +545,7 @@ import * as m from '../../../../modules.js';
       }
 
       // Retorna dados de equipamentos
-      function getEquipmentData() {
+      function getItemData() {
         // Identificadores
         var { equipage: cardEquipage, size: cardSize, grade: cardGrade } = card.content.typeset,
             cardName = card.name,
@@ -2153,7 +2153,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Ingenious Craftsmanship',
             description:
-              'When building decks, the price of equipments is reduced by 5 coins per experience level held by dwarves in the target deck, up to a maximum reduction of 60 coins or a minimum price of 5 coins.'
+              'When building decks, the price of items is reduced by 5 coins per experience level held by dwarves in the target deck, up to a maximum reduction of 60 coins or a minimum price of 5 coins.'
           };
         case 'antimagic-essence':
           return {

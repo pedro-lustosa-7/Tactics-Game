@@ -16,7 +16,7 @@ export const ActionUnequip = function ( config = {} ) {
     m.oAssert( committer instanceof m.Humanoid );
     m.oAssert( !committer.isToken );
     m.oAssert( committer.activity == 'active' );
-    m.oAssert( committer.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Equipment ) );
+    m.oAssert( committer.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Item ) );
   }
 
   // Superconstrutor
@@ -55,7 +55,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       new m.RemovableBar( {
         name: this.name,
-        barText: m.languages.notices.getMiscText( 'choose-target-equipment' ),
+        barText: m.languages.notices.getMiscText( 'choose-target-item' ),
         cancelAction: this.cancel.bind( this )
       } );
 
@@ -84,12 +84,12 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
 
       // Validação do tipo primitivo
-      if( !( target instanceof m.Equipment ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-equipment' ), 'red', 'lowered' );
+      if( !( target instanceof m.Item ) )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-item' ), 'red', 'lowered' );
 
       // Validação do tipo de vinculação
       if( target.isEmbedded )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-external-equipment' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-external-item' ), 'red', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'active' )
@@ -127,7 +127,7 @@ defineProperties: {
     }
 
     // Para caso carta tenha ao menos 1 equipamento externo lhe vinculado
-    if( card.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Equipment ) ) {
+    if( card.getAllAttachments( 'external' ).some( attachment => attachment instanceof m.Item ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionUnequip( { committer: card } ) );
     }

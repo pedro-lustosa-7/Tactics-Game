@@ -75,7 +75,7 @@ defineProperties: {
       // De tipos primitivos
       primitiveTypes: {
         creature: 'creature',
-        equipment: 'equipment',
+        item: 'item',
         spell: 'spell'
       },
       // De estatísticas diversas
@@ -145,7 +145,7 @@ defineProperties: {
         large: 'large'
       },
       // De categorias de equipamentos
-      equipmentsGrade: {
+      itemsGrade: {
         ordinary: 'ordinary',
         masterpiece: 'masterpiece',
         artifact: 'artifact',

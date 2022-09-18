@@ -197,9 +197,9 @@
             <key type="filename">../images/source/icons/beings/undead.png</key>
             <key type="filename">../images/source/icons/beings/wolf.png</key>
             <key type="filename">../images/source/icons/buttons/cancel-button.png</key>
-            <key type="filename">../images/source/icons/equipments/garment.png</key>
-            <key type="filename">../images/source/icons/equipments/implement.png</key>
-            <key type="filename">../images/source/icons/equipments/weapon.png</key>
+            <key type="filename">../images/source/icons/items/garment.png</key>
+            <key type="filename">../images/source/icons/items/implement.png</key>
+            <key type="filename">../images/source/icons/items/weapon.png</key>
             <key type="filename">../images/source/icons/grades/artifact.png</key>
             <key type="filename">../images/source/icons/grades/level-0.png</key>
             <key type="filename">../images/source/icons/grades/level-1.png</key>
@@ -224,7 +224,7 @@
             <key type="filename">../images/source/icons/misc/fate-points.png</key>
             <key type="filename">../images/source/icons/misc/moves.png</key>
             <key type="filename">../images/source/icons/primitive-types/creature.png</key>
-            <key type="filename">../images/source/icons/primitive-types/equipment.png</key>
+            <key type="filename">../images/source/icons/primitive-types/item.png</key>
             <key type="filename">../images/source/icons/primitive-types/spell.png</key>
             <key type="filename">../images/source/icons/roles/magical.png</key>
             <key type="filename">../images/source/icons/roles/melee.png</key>
@@ -316,7 +316,7 @@
                 <false/>
             </struct>
             <key type="filename">../images/source/icons/damages/pierce.png</key>
-            <key type="filename">../images/source/icons/equipments/sword.png</key>
+            <key type="filename">../images/source/icons/items/sword.png</key>
             <key type="filename">../images/source/icons/maneuvers/scratch.png</key>
             <key type="filename">../images/source/icons/stats/agility.png</key>
             <struct type="IndividualSpriteSettings">
@@ -364,8 +364,8 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/equipments/axe.png</key>
-            <key type="filename">../images/source/icons/equipments/crossbow.png</key>
+            <key type="filename">../images/source/icons/items/axe.png</key>
+            <key type="filename">../images/source/icons/items/crossbow.png</key>
             <key type="filename">../images/source/icons/maneuvers/rapture.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -381,7 +381,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/equipments/mace.png</key>
+            <key type="filename">../images/source/icons/items/mace.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -396,7 +396,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/equipments/bow.png</key>
+            <key type="filename">../images/source/icons/items/bow.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -411,7 +411,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/equipments/shield.png</key>
+            <key type="filename">../images/source/icons/items/shield.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -426,7 +426,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/equipments/sling.png</key>
+            <key type="filename">../images/source/icons/items/sling.png</key>
             <key type="filename">../images/source/icons/maneuvers/shoot.png</key>
             <key type="filename">../images/source/icons/stats/will.png</key>
             <struct type="IndividualSpriteSettings">
@@ -443,7 +443,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/equipments/spear.png</key>
+            <key type="filename">../images/source/icons/items/spear.png</key>
             <key type="filename">../images/source/icons/stats/power.png</key>
             <key type="filename">../images/source/icons/stats/recovery.png</key>
             <struct type="IndividualSpriteSettings">
@@ -460,7 +460,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/equipments/unarmed.png</key>
+            <key type="filename">../images/source/icons/items/unarmed.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -573,18 +573,18 @@
             <filename>../images/source/icons/misc/arrow.png</filename>
             <filename>../images/source/icons/misc/coin.png</filename>
             <filename>../images/source/icons/misc/config.png</filename>
-            <filename>../images/source/icons/equipments/axe.png</filename>
-            <filename>../images/source/icons/equipments/bow.png</filename>
-            <filename>../images/source/icons/equipments/crossbow.png</filename>
-            <filename>../images/source/icons/equipments/shield.png</filename>
-            <filename>../images/source/icons/equipments/sling.png</filename>
-            <filename>../images/source/icons/equipments/spear.png</filename>
-            <filename>../images/source/icons/equipments/sword.png</filename>
-            <filename>../images/source/icons/equipments/unarmed.png</filename>
-            <filename>../images/source/icons/equipments/mace.png</filename>
-            <filename>../images/source/icons/equipments/garment.png</filename>
-            <filename>../images/source/icons/equipments/implement.png</filename>
-            <filename>../images/source/icons/equipments/weapon.png</filename>
+            <filename>../images/source/icons/items/axe.png</filename>
+            <filename>../images/source/icons/items/bow.png</filename>
+            <filename>../images/source/icons/items/crossbow.png</filename>
+            <filename>../images/source/icons/items/shield.png</filename>
+            <filename>../images/source/icons/items/sling.png</filename>
+            <filename>../images/source/icons/items/spear.png</filename>
+            <filename>../images/source/icons/items/sword.png</filename>
+            <filename>../images/source/icons/items/unarmed.png</filename>
+            <filename>../images/source/icons/items/mace.png</filename>
+            <filename>../images/source/icons/items/garment.png</filename>
+            <filename>../images/source/icons/items/implement.png</filename>
+            <filename>../images/source/icons/items/weapon.png</filename>
             <filename>../images/source/icons/damages/ether.png</filename>
             <filename>../images/source/icons/damages/fire.png</filename>
             <filename>../images/source/icons/damages/mana.png</filename>
@@ -655,7 +655,7 @@
             <filename>../images/source/icons/beings/salamander.png</filename>
             <filename>../images/source/icons/beings/undead.png</filename>
             <filename>../images/source/icons/primitive-types/creature.png</filename>
-            <filename>../images/source/icons/primitive-types/equipment.png</filename>
+            <filename>../images/source/icons/primitive-types/item.png</filename>
             <filename>../images/source/icons/primitive-types/spell.png</filename>
             <filename>../images/source/icons/beings/spirit.png</filename>
             <filename>../images/source/icons/beings/tulpa.png</filename>

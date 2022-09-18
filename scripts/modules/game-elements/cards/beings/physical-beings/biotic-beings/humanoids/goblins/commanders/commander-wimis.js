@@ -49,7 +49,7 @@ export const CommanderWimis = function ( config = {} ) {
           3: { max: 4 }
         }
       },
-      equipment: {
+      item: {
         total: { max: 18 },
         grade: {
           ordinary: { max: 18 },

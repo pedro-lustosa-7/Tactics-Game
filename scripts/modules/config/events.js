@@ -635,34 +635,34 @@ defineProperties: {
     };
 
     // Mudança de equipamento
-    cardContentStart.equipment = {
+    cardContentStart.item = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-start-equipment', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-item', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-equipment', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-item', target, handler, config )
     };
 
     // Mudança para entrada de equipamento
-    cardContentStart.equipmentIn = {
+    cardContentStart.itemIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-start-equipment-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-item-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-equipment-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-item-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-start-equipment-in', 'card-content-start-equipment', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-item-in', 'card-content-start-item', 'card-content-start-any' );
       }
     };
 
     // Mudança para saída de equipamento
-    cardContentStart.equipmentOut = {
+    cardContentStart.itemOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-start-equipment-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-start-item-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-equipment-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-start-item-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-start-equipment-out', 'card-content-start-equipment', 'card-content-start-any' );
+        return events.emitEvents( target, eventData, 'card-content-start-item-out', 'card-content-start-item', 'card-content-start-any' );
       }
     };
   }
@@ -897,34 +897,34 @@ defineProperties: {
     };
 
     // Mudança de equipamento
-    cardContentEnd.equipment = {
+    cardContentEnd.item = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-end-equipment', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-item', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-equipment', target, handler, config )
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-item', target, handler, config )
     };
 
     // Mudança para entrada de equipamento
-    cardContentEnd.equipmentIn = {
+    cardContentEnd.itemIn = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-end-equipment-in', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-item-in', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-equipment-in', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-item-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-end-equipment-in', 'card-content-end-equipment', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-item-in', 'card-content-end-item', 'card-content-end-any' );
       }
     };
 
     // Mudança para saída de equipamento
-    cardContentEnd.equipmentOut = {
+    cardContentEnd.itemOut = {
       // Adiciona evento
-      add: ( target, handler, config ) => events.addEvent( 'card-content-end-equipment-out', target, handler, config ),
+      add: ( target, handler, config ) => events.addEvent( 'card-content-end-item-out', target, handler, config ),
       // Remove evento
-      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-equipment-out', target, handler, config ),
+      remove: ( target, handler, config ) => events.removeEvent( 'card-content-end-item-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-content-end-equipment-out', 'card-content-end-equipment', 'card-content-end-any' );
+        return events.emitEvents( target, eventData, 'card-content-end-item-out', 'card-content-end-item', 'card-content-end-any' );
       }
     };
   }

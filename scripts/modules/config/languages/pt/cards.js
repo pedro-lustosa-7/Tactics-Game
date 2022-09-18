@@ -16,7 +16,7 @@ import * as m from '../../../../modules.js';
       var cardData = {},
           getCardData = card.content.stats?.command ? getCommanderData :
                         card instanceof m.Humanoid ? getHumanoidData :
-                        card instanceof m.Equipment ? getEquipmentData :
+                        card instanceof m.Item ? getItemData :
                         card instanceof m.Spell ? getSpellData :
                         card.isToken ? getTokenData : null;
 
@@ -545,7 +545,7 @@ import * as m from '../../../../modules.js';
       }
 
       // Retorna dados de equipamentos
-      function getEquipmentData() {
+      function getItemData() {
         // Identificadores
         var { equipage: cardEquipage, size: cardSize, grade: cardGrade } = card.content.typeset,
             cardName = card.name,

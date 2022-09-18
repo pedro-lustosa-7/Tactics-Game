@@ -43,7 +43,7 @@ export const CommanderDummyCommander = function ( config = {} ) {
           4: { max: Infinity }
         }
       },
-      equipment: {
+      item: {
         total: { max: Infinity },
         grade: {
           ordinary: { max: Infinity },

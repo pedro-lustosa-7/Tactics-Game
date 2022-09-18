@@ -255,148 +255,148 @@ export { Demon } from './modules/game-elements/cards/beings/astral-beings/demons
 export { Angel } from './modules/game-elements/cards/beings/astral-beings/angels/angel.js';
 
 ///// Equipamentos
-export { Equipment } from './modules/game-elements/cards/equipments/equipment.js';
+export { Item } from './modules/game-elements/cards/items/item.js';
 
 ////// Armas
-export { Weapon } from './modules/game-elements/cards/equipments/weapons/weapon.js';
+export { Weapon } from './modules/game-elements/cards/items/weapons/weapon.js';
 
 /////// Clavas
-export { WeaponMace } from './modules/game-elements/cards/equipments/weapons/maces/weapon-mace.js';
+export { WeaponMace } from './modules/game-elements/cards/items/weapons/maces/weapon-mace.js';
 
 //////// Mundanas
-export { WeaponSmoothClub } from './modules/game-elements/cards/equipments/weapons/maces/mundanes/weapon-smooth-club.js';
-export { WeaponSpikedClub } from './modules/game-elements/cards/equipments/weapons/maces/mundanes/weapon-spiked-club.js';
-export { WeaponFlangedMace } from './modules/game-elements/cards/equipments/weapons/maces/mundanes/weapon-flanged-mace.js';
-export { WeaponWarHammer } from './modules/game-elements/cards/equipments/weapons/maces/mundanes/weapon-war-hammer.js';
-export { WeaponGada } from './modules/game-elements/cards/equipments/weapons/maces/mundanes/weapon-gada.js';
-export { WeaponFlail } from './modules/game-elements/cards/equipments/weapons/maces/mundanes/weapon-flail.js';
+export { WeaponSmoothClub } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-smooth-club.js';
+export { WeaponSpikedClub } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-spiked-club.js';
+export { WeaponFlangedMace } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-flanged-mace.js';
+export { WeaponWarHammer } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-war-hammer.js';
+export { WeaponGada } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-gada.js';
+export { WeaponFlail } from './modules/game-elements/cards/items/weapons/maces/mundanes/weapon-flail.js';
 
 //////// Artefatos
-export { WeaponSmasherMaul } from './modules/game-elements/cards/equipments/weapons/maces/artifacts/weapon-smasher-maul.js';
+export { WeaponSmasherMaul } from './modules/game-elements/cards/items/weapons/maces/artifacts/weapon-smasher-maul.js';
 
 /////// Espadas
-export { WeaponSword } from './modules/game-elements/cards/equipments/weapons/swords/weapon-sword.js';
+export { WeaponSword } from './modules/game-elements/cards/items/weapons/swords/weapon-sword.js';
 
 //////// Mundanas
-export { WeaponGladius } from './modules/game-elements/cards/equipments/weapons/swords/mundanes/weapon-gladius.js';
-export { WeaponFalchion } from './modules/game-elements/cards/equipments/weapons/swords/mundanes/weapon-falchion.js';
-export { WeaponBastardSword } from './modules/game-elements/cards/equipments/weapons/swords/mundanes/weapon-bastard-sword.js';
-export { WeaponLongsword } from './modules/game-elements/cards/equipments/weapons/swords/mundanes/weapon-longsword.js';
+export { WeaponGladius } from './modules/game-elements/cards/items/weapons/swords/mundanes/weapon-gladius.js';
+export { WeaponFalchion } from './modules/game-elements/cards/items/weapons/swords/mundanes/weapon-falchion.js';
+export { WeaponBastardSword } from './modules/game-elements/cards/items/weapons/swords/mundanes/weapon-bastard-sword.js';
+export { WeaponLongsword } from './modules/game-elements/cards/items/weapons/swords/mundanes/weapon-longsword.js';
 
 //////// Relíquias
-export { WeaponRadiance } from './modules/game-elements/cards/equipments/weapons/swords/relics/weapon-radiance.js';
+export { WeaponRadiance } from './modules/game-elements/cards/items/weapons/swords/relics/weapon-radiance.js';
 
 /////// Machados
-export { WeaponAxe } from './modules/game-elements/cards/equipments/weapons/axes/weapon-axe.js';
+export { WeaponAxe } from './modules/game-elements/cards/items/weapons/axes/weapon-axe.js';
 
 //////// Mundanos
-export { WeaponBattleAxe } from './modules/game-elements/cards/equipments/weapons/axes/mundanes/weapon-battle-axe.js';
-export { WeaponBardiche } from './modules/game-elements/cards/equipments/weapons/axes/mundanes/weapon-bardiche.js';
-export { WeaponPollaxe } from './modules/game-elements/cards/equipments/weapons/axes/mundanes/weapon-pollaxe.js';
+export { WeaponBattleAxe } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-battle-axe.js';
+export { WeaponBardiche } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-bardiche.js';
+export { WeaponPollaxe } from './modules/game-elements/cards/items/weapons/axes/mundanes/weapon-pollaxe.js';
 
 //////// Relíquias
-export { WeaponDesolator } from './modules/game-elements/cards/equipments/weapons/axes/relics/weapon-desolator.js';
+export { WeaponDesolator } from './modules/game-elements/cards/items/weapons/axes/relics/weapon-desolator.js';
 
 /////// Lanças
-export { WeaponSpear } from './modules/game-elements/cards/equipments/weapons/spears/weapon-spear.js';
+export { WeaponSpear } from './modules/game-elements/cards/items/weapons/spears/weapon-spear.js';
 
 //////// Mundanas
-export { WeaponDefaultSpear } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/weapon-default-spear.js';
-export { WeaponRanseur } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/weapon-ranseur.js';
-export { WeaponHalberd } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/weapon-halberd.js';
-export { WeaponPike } from './modules/game-elements/cards/equipments/weapons/spears/mundanes/weapon-pike.js';
+export { WeaponDefaultSpear } from './modules/game-elements/cards/items/weapons/spears/mundanes/weapon-default-spear.js';
+export { WeaponRanseur } from './modules/game-elements/cards/items/weapons/spears/mundanes/weapon-ranseur.js';
+export { WeaponHalberd } from './modules/game-elements/cards/items/weapons/spears/mundanes/weapon-halberd.js';
+export { WeaponPike } from './modules/game-elements/cards/items/weapons/spears/mundanes/weapon-pike.js';
 
 //////// Artefatos
-export { WeaponDrillSpear } from './modules/game-elements/cards/equipments/weapons/spears/artifacts/weapon-drill-spear.js';
+export { WeaponDrillSpear } from './modules/game-elements/cards/items/weapons/spears/artifacts/weapon-drill-spear.js';
 
 /////// Escudos
-export { WeaponShield } from './modules/game-elements/cards/equipments/weapons/shields/weapon-shield.js';
+export { WeaponShield } from './modules/game-elements/cards/items/weapons/shields/weapon-shield.js';
 
 //////// Mundanos
-export { WeaponBuckler } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-buckler.js';
-export { WeaponRondache } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-rondache.js';
-export { WeaponScutum } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-scutum.js';
-export { WeaponAspis } from './modules/game-elements/cards/equipments/weapons/shields/mundanes/weapon-aspis.js';
+export { WeaponBuckler } from './modules/game-elements/cards/items/weapons/shields/mundanes/weapon-buckler.js';
+export { WeaponRondache } from './modules/game-elements/cards/items/weapons/shields/mundanes/weapon-rondache.js';
+export { WeaponScutum } from './modules/game-elements/cards/items/weapons/shields/mundanes/weapon-scutum.js';
+export { WeaponAspis } from './modules/game-elements/cards/items/weapons/shields/mundanes/weapon-aspis.js';
 
 //////// Artefatos
-export { WeaponWatchfulShield } from './modules/game-elements/cards/equipments/weapons/shields/artifacts/weapon-watchful-shield.js';
+export { WeaponWatchfulShield } from './modules/game-elements/cards/items/weapons/shields/artifacts/weapon-watchful-shield.js';
 
 /////// Fundas
-export { WeaponSling } from './modules/game-elements/cards/equipments/weapons/slings/weapon-sling.js';
+export { WeaponSling } from './modules/game-elements/cards/items/weapons/slings/weapon-sling.js';
 
 //////// Mundanas
-export { WeaponDefaultSling } from './modules/game-elements/cards/equipments/weapons/slings/mundanes/weapon-default-sling.js';
+export { WeaponDefaultSling } from './modules/game-elements/cards/items/weapons/slings/mundanes/weapon-default-sling.js';
 
 /////// Arcos
-export { WeaponBow } from './modules/game-elements/cards/equipments/weapons/bows/weapon-bow.js';
+export { WeaponBow } from './modules/game-elements/cards/items/weapons/bows/weapon-bow.js';
 
 //////// Mundanos
-export { WeaponShortbow } from './modules/game-elements/cards/equipments/weapons/bows/mundanes/weapon-shortbow.js';
-export { WeaponLongbow } from './modules/game-elements/cards/equipments/weapons/bows/mundanes/weapon-longbow.js';
+export { WeaponShortbow } from './modules/game-elements/cards/items/weapons/bows/mundanes/weapon-shortbow.js';
+export { WeaponLongbow } from './modules/game-elements/cards/items/weapons/bows/mundanes/weapon-longbow.js';
 
 /////// Bestas
-export { WeaponCrossbow } from './modules/game-elements/cards/equipments/weapons/crossbows/weapon-crossbow.js';
+export { WeaponCrossbow } from './modules/game-elements/cards/items/weapons/crossbows/weapon-crossbow.js';
 
 //////// Mundanos
-export { WeaponDefaultCrossbow } from './modules/game-elements/cards/equipments/weapons/crossbows/mundanes/weapon-default-crossbow.js';
+export { WeaponDefaultCrossbow } from './modules/game-elements/cards/items/weapons/crossbows/mundanes/weapon-default-crossbow.js';
 
 ////// Trajes
-export { Garment } from './modules/game-elements/cards/equipments/garments/garment.js';
+export { Garment } from './modules/game-elements/cards/items/garments/garment.js';
 
 /////// Mundanos
-export { GarmentGambeson } from './modules/game-elements/cards/equipments/garments/mundanes/garment-gambeson.js';
-export { GarmentChainMail } from './modules/game-elements/cards/equipments/garments/mundanes/garment-chain-mail.js';
-export { GarmentScaleArmor } from './modules/game-elements/cards/equipments/garments/mundanes/garment-scale-armor.js';
-export { GarmentBrigandine } from './modules/game-elements/cards/equipments/garments/mundanes/garment-brigandine.js';
-export { GarmentPlateArmor } from './modules/game-elements/cards/equipments/garments/mundanes/garment-plate-armor.js';
+export { GarmentGambeson } from './modules/game-elements/cards/items/garments/mundanes/garment-gambeson.js';
+export { GarmentChainMail } from './modules/game-elements/cards/items/garments/mundanes/garment-chain-mail.js';
+export { GarmentScaleArmor } from './modules/game-elements/cards/items/garments/mundanes/garment-scale-armor.js';
+export { GarmentBrigandine } from './modules/game-elements/cards/items/garments/mundanes/garment-brigandine.js';
+export { GarmentPlateArmor } from './modules/game-elements/cards/items/garments/mundanes/garment-plate-armor.js';
 
 /////// Artefatos
-export { GarmentSublimeRobe } from './modules/game-elements/cards/equipments/garments/artifacts/garment-sublime-robe.js';
-export { GarmentAbsorptionRobe } from './modules/game-elements/cards/equipments/garments/artifacts/garment-absorption-robe.js';
-export { GarmentMartyrShroud } from './modules/game-elements/cards/equipments/garments/artifacts/garment-martyr-shroud.js';
-export { GarmentManiphileCuirass } from './modules/game-elements/cards/equipments/garments/artifacts/garment-maniphile-cuirass.js';
-export { GarmentBoneMail } from './modules/game-elements/cards/equipments/garments/artifacts/garment-bone-mail.js';
+export { GarmentSublimeRobe } from './modules/game-elements/cards/items/garments/artifacts/garment-sublime-robe.js';
+export { GarmentAbsorptionRobe } from './modules/game-elements/cards/items/garments/artifacts/garment-absorption-robe.js';
+export { GarmentMartyrShroud } from './modules/game-elements/cards/items/garments/artifacts/garment-martyr-shroud.js';
+export { GarmentManiphileCuirass } from './modules/game-elements/cards/items/garments/artifacts/garment-maniphile-cuirass.js';
+export { GarmentBoneMail } from './modules/game-elements/cards/items/garments/artifacts/garment-bone-mail.js';
 
 /////// Relíquias
-export { GarmentRobeOfTheMagi } from './modules/game-elements/cards/equipments/garments/relics/garment-robe-of-the-magi.js';
-export { GarmentArmorOfTheHeroes } from './modules/game-elements/cards/equipments/garments/relics/garment-armor-of-the-heroes.js';
+export { GarmentRobeOfTheMagi } from './modules/game-elements/cards/items/garments/relics/garment-robe-of-the-magi.js';
+export { GarmentArmorOfTheHeroes } from './modules/game-elements/cards/items/garments/relics/garment-armor-of-the-heroes.js';
 
 ////// Apetrechos
-export { Implement } from './modules/game-elements/cards/equipments/implements/implement.js';
+export { Implement } from './modules/game-elements/cards/items/implements/implement.js';
 
 /////// Mundanos
-export { ImplementHorn } from './modules/game-elements/cards/equipments/implements/mundanes/implement-horn.js';
-export { ImplementPavise } from './modules/game-elements/cards/equipments/implements/mundanes/implement-pavise.js';
-export { ImplementPoison } from './modules/game-elements/cards/equipments/implements/mundanes/implement-poison.js';
-export { ImplementPitch } from './modules/game-elements/cards/equipments/implements/mundanes/implement-pitch.js';
+export { ImplementHorn } from './modules/game-elements/cards/items/implements/mundanes/implement-horn.js';
+export { ImplementPavise } from './modules/game-elements/cards/items/implements/mundanes/implement-pavise.js';
+export { ImplementPoison } from './modules/game-elements/cards/items/implements/mundanes/implement-poison.js';
+export { ImplementPitch } from './modules/game-elements/cards/items/implements/mundanes/implement-pitch.js';
 
 /////// Artefatos
-export { ImplementScepterOfCommand } from './modules/game-elements/cards/equipments/implements/artifacts/implement-scepter-of-command.js';
-export { ImplementRodOfAbsorption } from './modules/game-elements/cards/equipments/implements/artifacts/implement-rod-of-absorption.js';
-export { ImplementBlazingStaff } from './modules/game-elements/cards/equipments/implements/artifacts/implement-blazing-staff.js';
-export { ImplementShadowWand } from './modules/game-elements/cards/equipments/implements/artifacts/implement-shadow-wand.js';
-export { ImplementShockGauntlets } from './modules/game-elements/cards/equipments/implements/artifacts/implement-shock-gauntlets.js';
-export { ImplementStrengthBracelets } from './modules/game-elements/cards/equipments/implements/artifacts/implement-strength-bracelets.js';
-export { ImplementResolveDiadem } from './modules/game-elements/cards/equipments/implements/artifacts/implement-resolve-diadem.js';
-export { ImplementVigilAmulet } from './modules/game-elements/cards/equipments/implements/artifacts/implement-vigil-amulet.js';
-export { ImplementOrichalcumPendant } from './modules/game-elements/cards/equipments/implements/artifacts/implement-orichalcum-pendant.js';
-export { ImplementRingOfProtection } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ring-of-protection.js';
-export { ImplementWolfmancyFlute } from './modules/game-elements/cards/equipments/implements/artifacts/implement-wolfmancy-flute.js';
-export { ImplementEctoplasmUrn } from './modules/game-elements/cards/equipments/implements/artifacts/implement-ectoplasm-urn.js';
-export { ImplementFlyingCarpet } from './modules/game-elements/cards/equipments/implements/artifacts/implement-flying-carpet.js';
-export { ImplementBootsOfLevitation } from './modules/game-elements/cards/equipments/implements/artifacts/implement-boots-of-levitation.js';
-export { ImplementAwarenessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-awareness-potion.js';
-export { ImplementNimblenessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-nimbleness-potion.js';
-export { ImplementAlertnessPotion } from './modules/game-elements/cards/equipments/implements/artifacts/implement-alertness-potion.js';
-export { ImplementAnticombustibleOil } from './modules/game-elements/cards/equipments/implements/artifacts/implement-anticombustible-oil.js';
-export { ImplementFrenzyFragrance } from './modules/game-elements/cards/equipments/implements/artifacts/implement-frenzy-fragrance.js';
-export { ImplementHolyWater } from './modules/game-elements/cards/equipments/implements/artifacts/implement-holy-water.js';
+export { ImplementScepterOfCommand } from './modules/game-elements/cards/items/implements/artifacts/implement-scepter-of-command.js';
+export { ImplementRodOfAbsorption } from './modules/game-elements/cards/items/implements/artifacts/implement-rod-of-absorption.js';
+export { ImplementBlazingStaff } from './modules/game-elements/cards/items/implements/artifacts/implement-blazing-staff.js';
+export { ImplementShadowWand } from './modules/game-elements/cards/items/implements/artifacts/implement-shadow-wand.js';
+export { ImplementShockGauntlets } from './modules/game-elements/cards/items/implements/artifacts/implement-shock-gauntlets.js';
+export { ImplementStrengthBracelets } from './modules/game-elements/cards/items/implements/artifacts/implement-strength-bracelets.js';
+export { ImplementResolveDiadem } from './modules/game-elements/cards/items/implements/artifacts/implement-resolve-diadem.js';
+export { ImplementVigilAmulet } from './modules/game-elements/cards/items/implements/artifacts/implement-vigil-amulet.js';
+export { ImplementOrichalcumPendant } from './modules/game-elements/cards/items/implements/artifacts/implement-orichalcum-pendant.js';
+export { ImplementRingOfProtection } from './modules/game-elements/cards/items/implements/artifacts/implement-ring-of-protection.js';
+export { ImplementWolfmancyFlute } from './modules/game-elements/cards/items/implements/artifacts/implement-wolfmancy-flute.js';
+export { ImplementEctoplasmUrn } from './modules/game-elements/cards/items/implements/artifacts/implement-ectoplasm-urn.js';
+export { ImplementFlyingCarpet } from './modules/game-elements/cards/items/implements/artifacts/implement-flying-carpet.js';
+export { ImplementBootsOfLevitation } from './modules/game-elements/cards/items/implements/artifacts/implement-boots-of-levitation.js';
+export { ImplementAwarenessPotion } from './modules/game-elements/cards/items/implements/artifacts/implement-awareness-potion.js';
+export { ImplementNimblenessPotion } from './modules/game-elements/cards/items/implements/artifacts/implement-nimbleness-potion.js';
+export { ImplementAlertnessPotion } from './modules/game-elements/cards/items/implements/artifacts/implement-alertness-potion.js';
+export { ImplementAnticombustibleOil } from './modules/game-elements/cards/items/implements/artifacts/implement-anticombustible-oil.js';
+export { ImplementFrenzyFragrance } from './modules/game-elements/cards/items/implements/artifacts/implement-frenzy-fragrance.js';
+export { ImplementHolyWater } from './modules/game-elements/cards/items/implements/artifacts/implement-holy-water.js';
 
 /////// Relíquias
-export { ImplementMaskOfConcealment } from './modules/game-elements/cards/equipments/implements/relics/implement-mask-of-concealment.js';
-export { ImplementMirrorOfAttunement } from './modules/game-elements/cards/equipments/implements/relics/implement-mirror-of-attunement.js';
-export { ImplementBellOfResting } from './modules/game-elements/cards/equipments/implements/relics/implement-bell-of-resting.js';
-export { ImplementAnvilOfSouls } from './modules/game-elements/cards/equipments/implements/relics/implement-anvil-of-souls.js';
+export { ImplementMaskOfConcealment } from './modules/game-elements/cards/items/implements/relics/implement-mask-of-concealment.js';
+export { ImplementMirrorOfAttunement } from './modules/game-elements/cards/items/implements/relics/implement-mirror-of-attunement.js';
+export { ImplementBellOfResting } from './modules/game-elements/cards/items/implements/relics/implement-bell-of-resting.js';
+export { ImplementAnvilOfSouls } from './modules/game-elements/cards/items/implements/relics/implement-anvil-of-souls.js';
 
 ///// Magias
 export { Spell } from './modules/game-elements/cards/spells/spell.js';

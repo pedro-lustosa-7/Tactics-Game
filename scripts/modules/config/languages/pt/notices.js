@@ -30,9 +30,9 @@ import * as m from '../../../../modules.js';
       case 'assign-mana-cost-placeholder':
         return config.isPersistent ?
           `Apenas múltiplos de ${ config.minMana }, até ${ config.maxMana }` : `Apenas dígitos, entre ${ config.minMana } e ${ config.maxMana }`;
-      case 'select-embedded-equipment':
+      case 'select-embedded-item':
         return 'Seleciona o equipamento embutido alvo.';
-      case 'select-equipment-attacher':
+      case 'select-item-attacher':
         return 'Seleciona o vinculante para o equipamento alvo.';
       case 'exit-match-screen':
         return 'Realmente desejas abandonar a partida atual?';
@@ -111,9 +111,9 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve estar suspenso.';
       case 'no-valid-attachers':
         return 'Não há vinculantes válidos para o equipamento alvo.';
-      case 'target-must-be-equipment':
+      case 'target-must-be-item':
         return 'O alvo deve ser um equipamento.';
-      case 'target-must-be-external-equipment':
+      case 'target-must-be-external-item':
         return 'O alvo deve ser um equipamento externo.';
       case 'target-must-be-spell':
         return 'O alvo deve ser uma magia.';
@@ -144,7 +144,7 @@ import * as m from '../../../../modules.js';
         return 'O custo de fluxo da ação deve ser menor que os segmentos restantes deste período.';
       case 'spell-invalid-target-type':
         return `Essa magia apenas pode mirar ${ config.targetType }.`;
-      case 'target-must-be-equipment-or-committer':
+      case 'target-must-be-item-or-committer':
         return 'O alvo deve ser um equipamento ou o acionante.';
       case 'target-must-be-active':
         return 'O alvo deve estar ativo.';
@@ -154,7 +154,7 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser um pertence do acionante.';
       case 'target-attacher-must-be-in-use':
         return 'O vinculante do alvo deve estar em uso.';
-      case 'no-valid-embedded-equipment':
+      case 'no-valid-embedded-item':
         return 'O acionante não tem equipamentos embutidos válidos.';
       case 'target-must-not-be-committer':
         return 'O alvo não deve ser o acionante.';
@@ -190,7 +190,7 @@ import * as m from '../../../../modules.js';
         return 'Essa troca tornaria o comando do baralho principal inválido.';
       case 'swap-invalid':
         return 'Essa troca tornaria o conjunto de baralhos inválido.';
-      case 'equipment-invalid-target-type':
+      case 'item-invalid-target-type':
         return `Esse equipamento apenas pode mirar ${ config.targetType }.`;
       case 'attacher-invalid-attack':
         return `Vinculante deve ter o ataque "${ config.attack }".`;
@@ -216,13 +216,13 @@ import * as m from '../../../../modules.js';
         return 'Dono deve ter ao menos 1 nível em Powth.';
       case 'must-be-powthe-summoner':
         return 'Convocante deve ter ao menos 1 nível em Powth.';
-      case 'equipment-already-attached':
+      case 'item-already-attached':
         return 'O equipamento não deve já estar vinculado ao vinculante.';
-      case 'equipment-size-must-match':
+      case 'item-size-must-match':
         return 'O equipamento deve ter o mesmo tamanho do vinculante, ou não ter tamanho.';
-      case 'equipment-over-weight-count':
+      case 'item-over-weight-count':
         return 'A pontuação de peso do equipamento não deve fazer com que a contagem de peso do vinculante ultrapasse 5.';
-      case 'equipment-over-max-attachments':
+      case 'item-over-max-attachments':
         return 'O vinculante já alcançou seu limite de vinculados para a equipagem do equipamento.';
       case 'garment-weight-must-be-distinct':
         return 'O traje deve ter um peso distinto do já vinculado ao vinculante.';
@@ -259,9 +259,9 @@ import * as m from '../../../../modules.js';
         return 'Este jogo requer um navegador que suporte WebGL.';
       case 'choose-target-card':
         return 'Escolhe a carta alvo, com um duplo clique.';
-      case 'choose-target-equipment':
+      case 'choose-target-item':
         return 'Escolhe o equipamento alvo, com um duplo clique.';
-      case 'choose-target-equipment-or-committer':
+      case 'choose-target-item-or-committer':
         return 'Escolhe o equipamento alvo ou – para equipamentos embutidos – o acionante, com um duplo clique.';
       case 'choose-new-owner':
         return 'Escolhe o novo dono do equipamento alvo, com um duplo clique.';

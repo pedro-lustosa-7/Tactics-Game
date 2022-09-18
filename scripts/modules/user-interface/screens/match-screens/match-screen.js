@@ -968,7 +968,7 @@ Object.defineProperties( MatchScreen, {
               if( card instanceof m.Being ) return card.isOwned && card.summoner == targetCard;
 
               // Para equipamentos, oculta 'card' caso não esteja vinculada a 'targetCard', de forma direta ou não
-              if( card instanceof m.Equipment ) return targetCard.getAllAttachments( 'external' ).includes( card );
+              if( card instanceof m.Item ) return targetCard.getAllAttachments( 'external' ).includes( card );
 
               // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
               if( card instanceof m.Spell ) return card.channeler == targetCard;
@@ -999,7 +999,7 @@ Object.defineProperties( MatchScreen, {
               if( !card.isInUse ) return false;
 
               // Para equipamentos, oculta 'card' caso não esteja vinculada a 'targetCard', de forma direta ou não
-              if( card instanceof m.Equipment ) return targetCard.getAllAttachments( 'external' ).includes( card );
+              if( card instanceof m.Item ) return targetCard.getAllAttachments( 'external' ).includes( card );
 
               // Para magias, oculta 'card' caso não tenha como canalizador 'targetCard'
               if( card instanceof m.Spell ) return card.channeler == targetCard;

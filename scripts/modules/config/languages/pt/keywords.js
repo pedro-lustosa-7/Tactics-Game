@@ -61,8 +61,8 @@ import * as m from '../../../../modules.js';
         case 'creature':
         case 'creatures':
           return config.plural ? 'Criaturas' : 'Criatura';
-        case 'equipment':
-        case 'equipments':
+        case 'item':
+        case 'items':
           return config.plural ? 'Equipamentos' : 'Equipamento';
         case 'spell':
         case 'spells':
@@ -199,7 +199,7 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Constructos' : 'Constructo';
         case 'AstralBeing':
           return config.plural ? 'Entes Astrais' : 'Ente Astral';
-        case 'Equipment':
+        case 'Item':
           return config.plural ? 'Equipamentos' : 'Equipamento';
         case 'Weapon':
           return config.plural ? 'Armas' : 'Arma';
@@ -450,7 +450,7 @@ import * as m from '../../../../modules.js';
     }
 
     // Para categorias de equipamentos
-    keywords.getEquipmentGrade = function ( string, config = {} ) {
+    keywords.getItemGrade = function ( string, config = {} ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
         case 'ordinary':
@@ -684,7 +684,7 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Blocos' : 'Bloco';
         case 'being-block':
           return config.plural ? 'Blocos dos Entes' : 'Bloco dos Entes';
-        case 'equipment-block':
+        case 'item-block':
           return config.plural ? 'Blocos dos Equipamentos' : 'Bloco dos Equipamentos';
         case 'spell-block':
           return config.plural ? 'Blocos das Magias' : 'Bloco das Magias';

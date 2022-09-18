@@ -159,7 +159,7 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.isToken || formerActivity != 'active' );
-        m.oAssert( !this.attachments.external.some( attachment => attachment instanceof m.Equipment ) );
+        m.oAssert( !this.attachments.external.some( attachment => attachment instanceof m.Item ) );
       }
 
       // Encerra função caso carta já esteja alheia

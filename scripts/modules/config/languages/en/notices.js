@@ -34,11 +34,11 @@ import * as m from '../../../../modules.js';
         return config.isPersistent ?
           `Multiples of ${ config.minMana } only, up to ${ config.maxMana }` : `Digits only, between ${ config.minMana } and ${ config.maxMana }`;
       // Modal para seleção de um equipamento embutido
-      case 'select-embedded-equipment':
-        return 'Select the target embedded equipment.';
+      case 'select-embedded-item':
+        return 'Select the target embedded item.';
       // Modal para seleção do vinculante de um equipamento
-      case 'select-equipment-attacher':
-        return 'Select the attacher for the target equipment.';
+      case 'select-item-attacher':
+        return 'Select the attacher for the target item.';
       // Modal para confirmação de saída da tela de partidas
       case 'exit-match-screen':
         return 'Do you really want to leave the current match?';
@@ -121,11 +121,11 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-suspended':
         return 'The target must be suspended.';
       case 'no-valid-attachers':
-        return 'There are no valid attachers for the target equipment.';
-      case 'target-must-be-equipment':
-        return 'The target must be an equipment.';
-      case 'target-must-be-external-equipment':
-        return 'The target must be an external equipment.';
+        return 'There are no valid attachers for the target item.';
+      case 'target-must-be-item':
+        return 'The target must be an item.';
+      case 'target-must-be-external-item':
+        return 'The target must be an external item.';
       case 'target-must-be-spell':
         return 'The target must be a spell.';
       case 'target-must-be-spell-suspended-or-active':
@@ -155,8 +155,8 @@ import * as m from '../../../../modules.js';
         return 'The action flow cost must be less than the remaining segments of this period.';
       case 'spell-invalid-target-type':
         return `This spell can only target ${ config.targetType }.`;
-      case 'target-must-be-equipment-or-committer':
-        return 'The target must be an equipment or the committer.';
+      case 'target-must-be-item-or-committer':
+        return 'The target must be an item or the committer.';
       case 'target-must-be-active':
         return 'The target must be active.';
       case 'target-usage-must-be-dynamic':
@@ -165,8 +165,8 @@ import * as m from '../../../../modules.js';
         return 'The target must be owned by the committer.';
       case 'target-attacher-must-be-in-use':
         return 'The target\'s attacher must be in use.';
-      case 'no-valid-embedded-equipment':
-        return 'The committer has no valid embedded equipments.';
+      case 'no-valid-embedded-item':
+        return 'The committer has no valid embedded items.';
       case 'target-must-not-be-committer':
         return 'The target must not be the committer.';
       case 'card-target-must-be-active':
@@ -201,8 +201,8 @@ import * as m from '../../../../modules.js';
         return 'This swap would invalidate the main deck command.';
       case 'swap-invalid':
         return 'This swap would invalidate the deck set.';
-      case 'equipment-invalid-target-type':
-        return `This equipment can only target ${ config.targetType }.`;
+      case 'item-invalid-target-type':
+        return `This item can only target ${ config.targetType }.`;
       case 'attacher-invalid-attack':
         return `The attacher must have the attack "${ config.attack }".`;
       case 'shoot-invalid-damage':
@@ -227,14 +227,14 @@ import * as m from '../../../../modules.js';
         return 'The owner must have at least 1 level in Powth.';
       case 'must-be-powthe-summoner':
         return 'The summoner must have at least 1 level in Powth.';
-      case 'equipment-already-attached':
-        return 'The equipment must not be already attached to the attacher.';
-      case 'equipment-size-must-match':
-        return 'The equipment must have the same size as the attacher\'s size, or not have a size.';
-      case 'equipment-over-weight-count':
-        return 'The equipment weight score must not do the attacher\'s weight count be over 5.';
-      case 'equipment-over-max-attachments':
-        return 'The attacher has already reached their attachment limit for the equipage of the equipment.';
+      case 'item-already-attached':
+        return 'The item must not be already attached to the attacher.';
+      case 'item-size-must-match':
+        return 'The item must have the same size as the attacher\'s size, or not have a size.';
+      case 'item-over-weight-count':
+        return 'The item weight score must not cause the attacher\'s weight count be over 5.';
+      case 'item-over-max-attachments':
+        return 'The attacher has already reached their attachment limit for the equipage of the item.';
       case 'garment-weight-must-be-distinct':
         return 'The garment must have a distinct weight from the one already attached to the attacher.';
       case 'deck-building-no-card-to-filter':
@@ -270,12 +270,12 @@ import * as m from '../../../../modules.js';
         return 'This game requires a browser that supports WebGL.';
       case 'choose-target-card':
         return 'Choose the target card, with a double click.';
-      case 'choose-target-equipment':
-        return 'Choose the target equipment, with a double click.';
-      case 'choose-target-equipment-or-committer':
-        return 'Choose the target equipment or – for embedded equipments – the committer, with a double click.';
+      case 'choose-target-item':
+        return 'Choose the target item, with a double click.';
+      case 'choose-target-item-or-committer':
+        return 'Choose the target item or – for embedded items – the committer, with a double click.';
       case 'choose-new-owner':
-        return 'Choose the new owner of the target equipment, with a double click.';
+        return 'Choose the new owner of the target item, with a double click.';
       case 'choose-target-spell':
         return 'Choose the target spell, with a double click.';
       case 'choose-target-for-spell':

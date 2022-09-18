@@ -50,7 +50,7 @@ export const CommanderGaspar = function ( config = {} ) {
           4: { min: 2, max: 2 }
         }
       },
-      equipment: {
+      item: {
         total: { min: 4, max: 17 },
         grade: {
           ordinary: { max: 17 },

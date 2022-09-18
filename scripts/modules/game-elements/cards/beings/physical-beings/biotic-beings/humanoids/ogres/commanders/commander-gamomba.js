@@ -42,7 +42,7 @@ export const CommanderGamomba = function ( config = {} ) {
           4: { max: 7 }
         }
       },
-      equipment: {
+      item: {
         total: { max: 20 },
         grade: {
           ordinary: { max: 20 },

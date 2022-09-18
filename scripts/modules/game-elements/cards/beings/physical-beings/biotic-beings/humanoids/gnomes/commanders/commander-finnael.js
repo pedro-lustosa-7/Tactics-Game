@@ -42,7 +42,7 @@ export const CommanderFinnael = function ( config = {} ) {
           4: { max: 9 }
         }
       },
-      equipment: {
+      item: {
         total: { min: 10, max: 12 },
         grade: {
           ordinary: { max: 12 },

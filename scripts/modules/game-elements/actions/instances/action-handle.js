@@ -17,7 +17,7 @@ export const ActionHandle = function ( config = {} ) {
     m.oAssert( committer instanceof m.Humanoid );
     m.oAssert( !committer.isToken );
     m.oAssert( committer.activity == 'active' );
-    m.oAssert( committer.getAllAttachments().some( attachment => attachment instanceof m.Equipment && attachment.content.typeset.usage == 'dynamic' ) );
+    m.oAssert( committer.getAllAttachments().some( attachment => attachment instanceof m.Item && attachment.content.typeset.usage == 'dynamic' ) );
   }
 
   // Configurações pré-superconstrutor
@@ -58,7 +58,7 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       new m.RemovableBar( {
         name: this.name,
-        barText: m.languages.notices.getMiscText( 'choose-target-equipment-or-committer' ),
+        barText: m.languages.notices.getMiscText( 'choose-target-item-or-committer' ),
         cancelAction: this.cancel.bind( this )
       } );
 
@@ -87,15 +87,15 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
 
       // Validação do tipo primitivo
-      if( !( target instanceof m.Equipment ) && this.committer != target )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-equipment-or-committer' ), 'red', 'lowered' );
+      if( !( target instanceof m.Item ) && this.committer != target )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-item-or-committer' ), 'red', 'lowered' );
 
       // Validação da atividade
       if( target.activity != 'active' )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-active' ), 'red', 'lowered' );
 
       // Para caso o alvo seja um equipamento
-      if( target instanceof m.Equipment ) {
+      if( target instanceof m.Item ) {
         // Validação do uso
         if( target.content.typeset.usage != 'dynamic' )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-usage-must-be-dynamic' ), 'red', 'lowered' );
@@ -113,25 +113,25 @@ defineProperties: {
       }
 
       // Captura equipamentos embutidos dinâmicos do acionante
-      let validEquipments =
+      let validItems =
         this.committer.getAllAttachments( 'embedded' ).filter( attachment =>
-          attachment instanceof m.Equipment && attachment.content.typeset.usage == 'dynamic' && ( attachment.isInUse || attachment.attacher.isInUse )
+          attachment instanceof m.Item && attachment.content.typeset.usage == 'dynamic' && ( attachment.isInUse || attachment.attacher.isInUse )
         );
 
       // Validação de equipamentos válidos para a ação
-      if( !validEquipments.length )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'no-valid-embedded-equipment' ), 'red', 'lowered' );
+      if( !validItems.length )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'no-valid-embedded-item' ), 'red', 'lowered' );
 
       // Caso haja apenas 1 equipamento válido, escolhe-o para prosseguir execução da ação
-      if( validEquipments.length == 1 ) return this.currentExecution.next( validEquipments[ 0 ] );
+      if( validItems.length == 1 ) return this.currentExecution.next( validItems[ 0 ] );
 
       // Inseri modal de seleção do equipamento para a ação
       return new m.SelectModal( {
-        text: m.languages.notices.getModalText( 'select-embedded-equipment' ),
-        inputsArray: validEquipments.map( function ( equipment ) {
+        text: m.languages.notices.getModalText( 'select-embedded-item' ),
+        inputsArray: validItems.map( function ( item ) {
           return {
-            text: equipment.content.designation.title,
-            action: () => action.currentExecution.next( equipment )
+            text: item.content.designation.title,
+            action: () => action.currentExecution.next( item )
           }
         } ),
         isToRemoveAfterAction: true
@@ -162,7 +162,7 @@ defineProperties: {
     }
 
     // Para caso carta esteja ativa e tenha equipamentos dinâmicos
-    if( card.activity == 'active' && card.getAllAttachments().some( card => card instanceof m.Equipment && card.content.typeset.usage == 'dynamic' ) ) {
+    if( card.activity == 'active' && card.getAllAttachments().some( card => card instanceof m.Item && card.content.typeset.usage == 'dynamic' ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionHandle( { committer: card } ) );
     }

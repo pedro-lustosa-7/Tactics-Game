@@ -136,19 +136,19 @@ defineProperties: {
   }
 
   // Ativação do efeito da característica 'ingeniousCraftsmanship'
-  Dwarf.triggerIngeniousCraftsmanship = function ( deck, equipments = deck.cards.equipments ) {
+  Dwarf.triggerIngeniousCraftsmanship = function ( deck, items = deck.cards.items ) {
     // Identificadores
     var dwarvesArray = deck.cards.beings.filter( being => being.content.typeset.race == 'dwarf' ),
         coinsToReduce = Math.min( dwarvesArray.reduce( ( accumulator, current ) => accumulator += current.content.typeset.experience.level * 5, 0 ), 60 );
 
     // Validação
     if( m.app.isInDevelopment ) {
-      m.oAssert( deck instanceof m.Deck && equipments instanceof Array );
-      m.oAssert( equipments.every( equipment => equipment instanceof m.Equipment ) );
+      m.oAssert( deck instanceof m.Deck && items instanceof Array );
+      m.oAssert( items.every( item => item instanceof m.Item ) );
     }
 
     // Ajusta valor atual de equipamentos segundo quantidade de anões atualmente no baralho, até valor mínimo de 5
-    for( let equipment of equipments ) equipment.coins.current = Math.max( equipment.coins.base - coinsToReduce, 5 );
+    for( let item of items ) item.coins.current = Math.max( item.coins.base - coinsToReduce, 5 );
   }
 }
 

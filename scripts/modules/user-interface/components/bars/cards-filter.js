@@ -14,7 +14,7 @@ export const CardsFilter = function ( config = {} ) {
       headingPaddingX = 6;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ 'command', 'creature', 'equipment', 'spell' ].includes( type ) );
+  if( m.app.isInDevelopment ) m.oAssert( [ 'command', 'creature', 'item', 'spell' ].includes( type ) );
 
   // Superconstrutor
   PIXI.Container.call( this );
@@ -96,7 +96,7 @@ export const CardsFilter = function ( config = {} ) {
           last: true
         } ) );
         break;
-      case 'equipment':
+      case 'item':
         // Filtros de equipagem
         filterBody.sections.equipage = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'weapon', 'garment', 'implement' ],
@@ -112,8 +112,8 @@ export const CardsFilter = function ( config = {} ) {
         // Filtros de categoria de equipamentos
         filterBody.sections.grade = filterBody.addChild( CardsFilter.buildFiltersSet.call( this, {
           components: [ 'ordinary', 'masterpiece', 'artifact', 'relic' ],
-          iconsKey: 'equipmentsGrade',
-          hoverTextMethod: 'getEquipmentGrade',
+          iconsKey: 'itemsGrade',
+          hoverTextMethod: 'getItemGrade',
           last: true
         } ) );
         break;

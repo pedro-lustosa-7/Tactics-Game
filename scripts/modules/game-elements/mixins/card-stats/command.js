@@ -42,7 +42,7 @@ export const command = function () {
           }
         },
         // Escopo de equipamentos
-        equipment: {
+        item: {
           // Escopo de categorias
           grade: {
             ordinary: {},
@@ -92,7 +92,7 @@ export const command = function () {
         m.oAssert( scopes.constructor == Object );
         m.oAssert( Object.keys( scopes ).every( superScope => Object.keys( this.scopes ).includes( superScope ) ) );
         m.oAssert( Object.keys( scopes.creature ?? {} ).every( subScope => Object.keys( this.scopes.creature ).includes( subScope ) ) );
-        m.oAssert( Object.keys( scopes.equipment ?? {} ).every( subScope => Object.keys( this.scopes.equipment ).includes( subScope ) ) );
+        m.oAssert( Object.keys( scopes.item ?? {} ).every( subScope => Object.keys( this.scopes.item ).includes( subScope ) ) );
         m.oAssert( Object.keys( scopes.spell ?? {} ).every( subScope => Object.keys( this.scopes.spell ).includes( subScope ) ) );
 
         // Para caso haja escopos de criaturas
@@ -109,9 +109,9 @@ export const command = function () {
         }
 
         // Para caso haja escopos de equipamentos
-        if( scopes.equipment ) {
+        if( scopes.item ) {
           m.oAssert(
-            Object.keys( scopes.equipment.grade ?? {} ).every( value => Object.keys( this.scopes.equipment.grade ).includes( value ) )
+            Object.keys( scopes.item.grade ?? {} ).every( value => Object.keys( this.scopes.item.grade ).includes( value ) )
           );
         }
       }

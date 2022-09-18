@@ -52,7 +52,7 @@ export const CommanderDofro = function ( config = {} ) {
           4: { min: 1, max: 1 }
         }
       },
-      equipment: {
+      item: {
         total: { min: 5, max: 21 },
         grade: {
           ordinary: { max: 21 },

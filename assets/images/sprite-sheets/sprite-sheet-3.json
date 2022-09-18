@@ -192,7 +192,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":128,"h":128},
 	"sourceSize": {"w":128,"h":128}
 },
-"equipment":
+"item":
 {
 	"frame": {"x":290,"y":268,"w":128,"h":128},
 	"rotated": false,

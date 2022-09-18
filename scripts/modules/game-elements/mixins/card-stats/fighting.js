@@ -13,9 +13,9 @@ export const fighting = function () {
     // Armas
     weapons: {},
     // Adiciona armas de equipamentos à propriedade 'weapons'
-    addEquipmentWeapons: function () {
+    addItemWeapons: function () {
       // Identificadores
-      var equipmentWeapons = {
+      var itemWeapons = {
         mace: {
           name: 'mace', skill: 4, baseSkill: 0, type: 'melee'
         },
@@ -46,7 +46,7 @@ export const fighting = function () {
       if( m.app.isInDevelopment ) m.oAssert( sourceCard instanceof m.Humanoid );
 
       // Adiciona armas de equipamentos à propriedade, desde que já não existam
-      for( let weapon in equipmentWeapons ) this.weapons[ weapon ] ??= equipmentWeapons[ weapon ];
+      for( let weapon in itemWeapons ) this.weapons[ weapon ] ??= itemWeapons[ weapon ];
     },
     // Adiciona armas de entes astrais à propriedade 'weapons'
     addAstralBeingWeapons: function () {

@@ -11,10 +11,10 @@ export const equipable = function () {
   // Objeto da mistura
   return {
     // Equipa alvo
-    equip: function ( equipment, attachmentType = 'embedded' ) {
+    equip: function ( item, attachmentType = 'embedded' ) {
       // Identificadores
-      var [ equipmentSize, equipmentWeight ] = [ equipment.content.typeset.size, equipment.content.typeset.weight ],
-          weightScore = m.Equipment.getWeightScore( equipment ),
+      var [ itemSize, itemWeight ] = [ item.content.typeset.size, item.content.typeset.weight ],
+          weightScore = m.Item.getWeightScore( item ),
           targetBeing = ( function () {
             // Identificadores
             var targetBeing = this;
@@ -31,74 +31,74 @@ export const equipable = function () {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( equipment instanceof m.Equipment );
-        m.oAssert( !equipment.isEmbedded );
+        m.oAssert( item instanceof m.Item );
+        m.oAssert( !item.isEmbedded );
         m.oAssert( attachmentType in this.attachments );
         m.oAssert( targetBeing );
 
         // Para vinculados externos
         if( attachmentType == 'external' ) {
           m.oAssert( this.activity == 'active' );
-          m.oAssert( ( this.deck ?? this.summoner.deck ) == equipment.deck );
+          m.oAssert( ( this.deck ?? this.summoner.deck ) == item.deck );
         }
 
         // Para vinculados embutidos
         else if( attachmentType == 'embedded' ) {
-          m.oAssert( equipment.activity == 'unlinked' );
-          m.oAssert( !equipment.deck );
+          m.oAssert( item.activity == 'unlinked' );
+          m.oAssert( !item.deck );
         }
       }
 
       // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
-      if( this.attachments[ attachmentType ].includes( equipment ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'equipment-already-attached' ), 'red', 'lowered' );
+      if( this.attachments[ attachmentType ].includes( item ) )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-already-attached' ), 'red', 'lowered' );
 
       // Apenas equipa vinculante se seu tamanho corresponder ao do equipamento
-      if( equipmentSize && this.content.typeset.size != equipmentSize )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'equipment-size-must-match' ), 'red', 'lowered' );
+      if( itemSize && this.content.typeset.size != itemSize )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-size-must-match' ), 'red', 'lowered' );
 
       // Apenas equipa vinculante se sua contagem de peso permitir
       if( this.weightCount && this.weightCount.current + weightScore > this.weightCount.max )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'equipment-over-weight-count' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-weight-count' ), 'red', 'lowered' );
 
       // Validação segundo equipagem
       equipageValidation: {
-        let equipage = equipment.content.typeset.equipage,
-            currentEquipments = [];
+        let equipage = item.content.typeset.equipage,
+            currentItems = [];
 
         // Captura equipamentos de mesma equipagem atualmente em alvo
         for( let attachmentType in this.attachments )
-          currentEquipments = currentEquipments.concat(
+          currentItems = currentItems.concat(
             this.attachments[ attachmentType ].filter( attachment => attachment.content?.typeset.equipage == equipage
           ) );
 
         // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
-        if( currentEquipments.length >= this.maxAttachments[ equipage ] )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'equipment-over-max-attachments' ), 'red', 'lowered' );
+        if( currentItems.length >= this.maxAttachments[ equipage ] )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-max-attachments' ), 'red', 'lowered' );
 
         // Filtra equipamentos outros que trajes
         if( equipage != 'garment' ) break equipageValidation;
 
         // Validação entre trajes
-        if( currentEquipments.length ) {
+        if( currentItems.length ) {
           // Captura traje já equipado
-          let currentGarment = currentEquipments[0];
+          let currentGarment = currentItems[0];
 
           // Impede que novo traje seja equipado caso seu peso seja igual ao de já equipado
-          if( currentGarment.content.typeset.weight == equipmentWeight )
+          if( currentGarment.content.typeset.weight == itemWeight )
             return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'garment-weight-must-be-distinct' ), 'red', 'lowered' );
         }
       }
 
       // Sinaliza início da mudança de equipamento
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
-        m.events.cardContentStart.equipmentIn.emit( eventTarget, { attacher: this, equipment: equipment } );
+        m.events.cardContentStart.itemIn.emit( eventTarget, { attacher: this, item: item } );
 
       // Desequipa equipamento de vinculante atual, se existente
-      equipment.attacher?.unequip( equipment );
+      item.attacher?.unequip( item );
 
       // Vincula equipamento a novo vinculante
-      this.attach( equipment, attachmentType );
+      this.attach( item, attachmentType );
 
       // Se aplicável, adiciona pontuação de peso do equipamento à contagem de peso de seu vinculante
       if( this.weightCount ) this.weightCount.current += weightScore;
@@ -106,50 +106,50 @@ export const equipable = function () {
       // Para caso equipamento seja um vinculado embutido
       if( attachmentType == 'embedded' ) {
         // Identifica equipamento como um vinculado embutido
-        equipment.isEmbedded = true;
+        item.isEmbedded = true;
 
         // Define convocante enquanto ente a que equipamento se vincula
-        equipment.summoner = targetBeing;
+        item.summoner = targetBeing;
       }
 
       // Sinaliza fim da mudança de equipamento
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
-        m.events.cardContentEnd.equipmentIn.emit( eventTarget, { attacher: this, equipment: equipment } );
+        m.events.cardContentEnd.itemIn.emit( eventTarget, { attacher: this, item: item } );
 
       // Retorna equipamento vinculado
-      return equipment;
+      return item;
     },
     // Desequipa alvo
-    unequip: function ( equipment ) {
+    unequip: function ( item ) {
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( equipment instanceof m.Equipment );
-        m.oAssert( !equipment.isEmbedded );
-        m.oAssert( ( this.deck ?? this.summoner.deck ) == equipment.deck );
+        m.oAssert( item instanceof m.Item );
+        m.oAssert( !item.isEmbedded );
+        m.oAssert( ( this.deck ?? this.summoner.deck ) == item.deck );
       }
 
       // Encerra função caso equipamento não esteja em vinculante alvo
-      if( equipment.attacher != this ) return false;
+      if( item.attacher != this ) return false;
 
       // Sinaliza início da mudança de equipamento
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
-        m.events.cardContentStart.equipmentOut.emit( eventTarget, { attacher: this, equipment: equipment } );
+        m.events.cardContentStart.itemOut.emit( eventTarget, { attacher: this, item: item } );
 
       // Desusa equipamento
-      equipment.disuse();
+      item.disuse();
 
       // Desvincula equipamento
-      this.detach( equipment );
+      this.detach( item );
 
       // Se aplicável, retira pontuação de peso do equipamento da contagem de peso de seu vinculante
-      if( this.weightCount ) this.weightCount.current -= m.Equipment.getWeightScore( equipment );
+      if( this.weightCount ) this.weightCount.current -= m.Item.getWeightScore( item );
 
       // Sinaliza fim da mudança de equipamento
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
-        m.events.cardContentEnd.equipmentOut.emit( eventTarget, { attacher: this, equipment: equipment } );
+        m.events.cardContentEnd.itemOut.emit( eventTarget, { attacher: this, item: item } );
 
       // Retorna equipamento desvinculado
-      return equipment;
+      return item;
     }
   }
 };

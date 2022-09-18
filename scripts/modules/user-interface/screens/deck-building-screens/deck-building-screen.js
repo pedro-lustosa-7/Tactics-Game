@@ -454,7 +454,7 @@ defineProperties: {
       for( let deckType of [ 'main', 'side' ] ) this[ deckType ].clear().forEach( card => card.destroy( { children: true } ) );
 
       // Itera por listas outras que a de comando
-      for( let section of [ 'creatures', 'equipments', 'spells' ] ) {
+      for( let section of [ 'creatures', 'items', 'spells' ] ) {
         // Identificadores
         let targetList = deckBuildingScreen.cardLists.sections[ section ];
 
@@ -569,7 +569,7 @@ defineProperties: {
     cardFilterBars.creatures = new m.CardsFilter( { type: 'creature' } );
 
     /// Equipamentos
-    cardFilterBars.equipments = new m.CardsFilter( { type: 'equipment' } );
+    cardFilterBars.items = new m.CardsFilter( { type: 'item' } );
 
     /// Magias
     cardFilterBars.spells = new m.CardsFilter( { type: 'spell' } );
@@ -593,7 +593,7 @@ defineProperties: {
     cardListsSections.creatures = null;
 
     /// Equipamentos
-    cardListsSections.equipments = null;
+    cardListsSections.items = null;
 
     /// Magias
     cardListsSections.spells = null;
@@ -854,9 +854,9 @@ Object.defineProperties( DeckBuildingScreen, {
                   action: this.changeSection.bind( this, 'creatures' ),
                   isToKeepAfterAction: true
                 },
-                equipments: {
-                  text: m.languages.keywords.getPrimitiveType( 'equipment', { plural: true } ),
-                  action: this.changeSection.bind( this, 'equipments' ),
+                items: {
+                  text: m.languages.keywords.getPrimitiveType( 'item', { plural: true } ),
+                  action: this.changeSection.bind( this, 'items' ),
                   isToKeepAfterAction: true
                 },
                 spells: {
@@ -987,7 +987,7 @@ Object.defineProperties( DeckBuildingScreen, {
 
           // Alterna visibilidade entre lista de comandantes e outra
           card.addListener( 'dblclick', this.changeSection.bind(
-            this, [ 'creature', 'equipment', 'spell' ].find( type => card.content.stats.command.scopes[ type ].total.max ) + 's'
+            this, [ 'creature', 'item', 'spell' ].find( type => card.content.stats.command.scopes[ type ].total.max ) + 's'
           ) );
 
           // Adiciona carta alvo ao baralho ativo
@@ -1010,7 +1010,7 @@ Object.defineProperties( DeckBuildingScreen, {
         DeckBuildingScreen.buildCardLists.call( this, deckCards.commander );
 
         // Alterna visibilidade entre lista de comandantes e outra
-        this.changeSection( [ 'creature', 'equipment', 'spell' ].find( type => deckCards.commander.content.stats.command.scopes[ type ].total.max ) + 's' );
+        this.changeSection( [ 'creature', 'item', 'spell' ].find( type => deckCards.commander.content.stats.command.scopes[ type ].total.max ) + 's' );
 
         // Na moldura central, monta conteúdo sobre seção dos baralhos
         DeckBuildingScreen.buildDecksContent.call( this );
@@ -1105,13 +1105,13 @@ Object.defineProperties( DeckBuildingScreen, {
       listSections.creatures = new m.CardsList( { type: 'creature', commander: targetCommander } );
 
       /// De equipamentos
-      listSections.equipments = new m.CardsList( { type: 'equipment', commander: targetCommander } );
+      listSections.items = new m.CardsList( { type: 'item', commander: targetCommander } );
 
       /// De magias
       listSections.spells = new m.CardsList( { type: 'spell', commander: targetCommander } );
 
       // Configura listas geradas
-      for( let listType of [ 'creatures', 'equipments', 'spells' ] ) {
+      for( let listType of [ 'creatures', 'items', 'spells' ] ) {
         // Visibilidade
         listSections[ listType ].visible = false;
 
@@ -1208,19 +1208,19 @@ Object.defineProperties( DeckBuildingScreen, {
   adjustCardListsCoins: {
     value: function ( eventData = {} ) {
       // Identificadores
-      var { equipments: equipmentsList, spells: spellsList } = this.cardLists.sections,
+      var { items: itemsList, spells: spellsList } = this.cardLists.sections,
           activeDeck = this.decks.active,
           { eventCategory, cards } = eventData;
 
       // Caso não haja um baralho ativo, redefine preço das cartas nas listas de equipamentos e magias para o original
-      if( !activeDeck ) resetCardCoins( equipmentsList, spellsList )
+      if( !activeDeck ) resetCardCoins( itemsList, spellsList )
 
       // Para caso haja um baralho ativo
       else {
         // Para caso função tenha sido chamada via uma alteração de cartas no baralho ativo
         if( eventCategory == 'deck-change' ) {
           // Caso uma carta de anão esteja entre as alteradas, atualiza preço de cartas na lista de equipamentos
-          if( cards.some( card => card.content.typeset.race == 'dwarf' ) ) adjustEquipmentCoins();
+          if( cards.some( card => card.content.typeset.race == 'dwarf' ) ) adjustItemCoins();
 
           // Caso uma carta de um elfo canalizador esteja entre as alteradas, atualiza preço de cartas na lista de magias
           if( cards.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ) ) adjustSpellCoins();
@@ -1229,7 +1229,7 @@ Object.defineProperties( DeckBuildingScreen, {
         else {
           // Ajusta preço de cartas na lista de equipamentos segundo existência ou não de anões no baralho ativo
           activeDeck.cards.some( card => card.content.typeset.race == 'dwarf' ) ?
-            adjustEquipmentCoins() : resetCardCoins( equipmentsList );
+            adjustItemCoins() : resetCardCoins( itemsList );
 
           // Ajusta preço de cartas na lista de magias segundo existência ou não de elfos canalizadores no baralho ativo
           activeDeck.cards.some( card => card.content.typeset.race == 'elf' && card.content.stats.combativeness.channeling ) ?
@@ -1253,12 +1253,12 @@ Object.defineProperties( DeckBuildingScreen, {
       }
 
       // Ajusta preços da lista de equipamentos segundo quantidade de anões no baralho ativo
-      function adjustEquipmentCoins() {
+      function adjustItemCoins() {
         // Ativa característica 'Produção Engenhosa', tendo como referência o baralho ativo e como alvo as cartas da lista de equipamentos
-        m.Dwarf.triggerIngeniousCraftsmanship( activeDeck, equipmentsList.cards );
+        m.Dwarf.triggerIngeniousCraftsmanship( activeDeck, itemsList.cards );
 
         // Atualiza texto sobre o preço das cartas da lista de equipamentos
-        for( let entry of equipmentsList.entries ) equipmentsList.entries.setCoinsText( entry );
+        for( let entry of itemsList.entries ) itemsList.entries.setCoinsText( entry );
       }
 
       // Ajusta preços da lista de magias segundo quantidade de elfos canalizadores no baralho ativo

@@ -46,7 +46,7 @@ export const CommanderIxohch = function ( config = {} ) {
           4: { max: 6 }
         }
       },
-      equipment: {
+      item: {
         total: { max: 6 },
         grade: {
           ordinary: { max: 6 },

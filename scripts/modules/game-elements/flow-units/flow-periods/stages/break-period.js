@@ -47,7 +47,7 @@ defineProperties: {
     /// Estágios descendentes
     period.children.push(
       new m.FlowBlock( { name: 'being-block', parent: period, segments: 10 } ),
-      new m.FlowBlock( { name: 'equipment-block', parent: period, segments: 10 } ),
+      new m.FlowBlock( { name: 'item-block', parent: period, segments: 10 } ),
       new m.FlowBlock( { name: 'spell-block', parent: period, segments: 20 } )
     );
 

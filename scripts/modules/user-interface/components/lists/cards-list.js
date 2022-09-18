@@ -13,7 +13,7 @@ export const CardsList = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( [ 'command', 'creature', 'equipment', 'spell' ].includes( type ) );
+    m.oAssert( [ 'command', 'creature', 'item', 'spell' ].includes( type ) );
     m.oAssert( type == 'command' || commander?.content?.stats?.command );
   }
 
@@ -80,9 +80,9 @@ export const CardsList = function ( config = {} ) {
         }
         break;
       }
-      case 'equipment': {
+      case 'item': {
         // Apenas adiciona cartas de equipamentos caso escopo os abarque
-        if( !scopes.equipment.total.max ) break;
+        if( !scopes.item.total.max ) break;
 
         // Identificadores
         let [ scopeSizes, commanderSize ] = [ [], commander.content.typeset.size ],
@@ -111,18 +111,18 @@ export const CardsList = function ( config = {} ) {
         } );
 
         // Itera por construtores de equipamentos
-        for( let cardConstructor of m.data.cards.equipments ) {
+        for( let cardConstructor of m.data.cards.items ) {
           // Identificadores
           let sampleCard = new cardConstructor(),
               { equipage: cardEquipage, size: cardSize, grade: cardGrade } = sampleCard.content.typeset;
 
           // Filtra categorias fora do escopo, se não advirem de armas mundanas
-          if( ( cardEquipage != 'weapon' || [ 'artifact', 'relic' ].includes( cardGrade ) ) && !scopes.equipment.grade[ cardGrade ].max ) continue;
+          if( ( cardEquipage != 'weapon' || [ 'artifact', 'relic' ].includes( cardGrade ) ) && !scopes.item.grade[ cardGrade ].max ) continue;
 
           // Para equipamentos sem tamanho
           if( !cardSize ) {
             // Filtra cartas que não atendem restrições especiais, se existentes
-            if( scopes.equipment.total.constraint.description && !scopes.equipment.total.constraint.check( sampleCard ) ) continue;
+            if( scopes.item.total.constraint.description && !scopes.item.total.constraint.check( sampleCard ) ) continue;
 
             // Adiciona carta à lista
             this.cards.push( sampleCard );
@@ -135,7 +135,7 @@ export const CardsList = function ( config = {} ) {
               if( !scopeSizes.includes( cardSize ) ) continue;
 
               // Filtra cartas que não atendem restrições especiais, se existentes
-              if( scopes.equipment.total.constraint.description && !scopes.equipment.total.constraint.check( sampleCard ) ) continue;
+              if( scopes.item.total.constraint.description && !scopes.item.total.constraint.check( sampleCard ) ) continue;
 
               // Adiciona carta à lista
               this.cards.push( sampleCard );
@@ -150,13 +150,13 @@ export const CardsList = function ( config = {} ) {
                 // Itera por categorias mundanas
                 for( let grade of [ 'ordinary', 'masterpiece' ] ) {
                   // Filtra categorias não abarcadas pelo escopo
-                  if( !scopes.equipment.grade[ grade ].max ) continue;
+                  if( !scopes.item.grade[ grade ].max ) continue;
 
                   // Gera carta com categoria e tamanho alvos
                   let currentCard = new cardConstructor( { size: size, grade: grade } );
 
                   // Filtra cartas que não atendem restrições especiais, se existentes
-                  if( scopes.equipment.total.constraint.description && !scopes.equipment.total.constraint.check( currentCard ) ) continue;
+                  if( scopes.item.total.constraint.description && !scopes.item.total.constraint.check( currentCard ) ) continue;
 
                   // Adiciona carta à lista
                   this.cards.push( currentCard );
@@ -174,7 +174,7 @@ export const CardsList = function ( config = {} ) {
                 let currentCard = new cardConstructor( { size: size } );
 
                 // Filtra cartas que não atendem restrições especiais, se existentes
-                if( scopes.equipment.total.constraint.description && !scopes.equipment.total.constraint.check( currentCard ) ) continue;
+                if( scopes.item.total.constraint.description && !scopes.item.total.constraint.check( currentCard ) ) continue;
 
                 // Adiciona carta à lista
                 this.cards.push( currentCard );

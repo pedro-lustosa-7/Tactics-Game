@@ -146,7 +146,7 @@ export const attachable = function () {
     // Atualiza estado de vinculados do componente
     updateAttachments: function () {
       // Identificadores
-      var updateEquipment = ( function () {
+      var updateItem = ( function () {
         // Identificadores
         let component = this;
 
@@ -169,9 +169,9 @@ export const attachable = function () {
         // Itera por vinculados
         for( let attachment of attachments ) {
           // Para caso vinculado seja um equipamento
-          if( attachment instanceof m.Equipment ) {
+          if( attachment instanceof m.Item ) {
             // Atualiza estado do equipamento
-            updateEquipment( attachment );
+            updateItem( attachment );
 
             // Encerra operação para vinculado alvo
             continue;

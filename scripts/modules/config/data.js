@@ -131,7 +131,7 @@ defineProperties: {
   data.cards = {
     commanders: [],
     creatures: [],
-    equipments: [],
+    items: [],
     spells: []
   };
 }
