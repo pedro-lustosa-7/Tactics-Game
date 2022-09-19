@@ -1170,48 +1170,49 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Shape',
                 epigraph:
-                  'O mana empregado por outras sendas não é mais que uma derivação do usado por metothes, que está em seu estado bruto.',
+                  'The mana employed by other paths is nothing but a derivation of the one used by metothes, which is in its crude state.',
                 effects:
-                  'Alvo deve ser dono.\n\n' +
-                  'Dono escolhe uma de suas sendas que não Metoth, e restaura 1 ponto de mana da senda escolhida por ponto de mana que gastar com esta magia.'
+                  'Target must be owner, who chooses 1 of their paths other than Metoth.\n\n' +
+                  'When used and on each sustaining, restores 1 mana point of the path chosen by owner.\n\n' +
+                  'This spell is disused as soon as the current mana of the chosen path equals its base mana.'
               };
             case 'orchestrate':
               return {
                 title: 'Orchestrate',
                 epigraph:
-                  'Embora sentir, expelir e absorver o mana sejam habilidades elementares de metothes, eles costumam levar anos até que consigam o usar em seu estado livre.',
+                  'Although sensing, expelling and absorbing mana are elementary skills for metothes, they generally need a lot of practice until they can make use of mana directly in its free state.',
                 effects:
-                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de Metoth. Em adição, a casa de dono deve conter mana.\n\n' +
-                  'Inicia uma canalização de alvo em que dono pode atribuir ao custo de canalização o mana da casa em que estiver, exclusiva ou inclusivamente e sob um valor final de até seu mana base de Metoth.'
+                  'Target must be a spell of yours suspended or of owner, in disuse, with mana cost and of Metoth. In addition, owner\'s card slot must have mana.\n\n' +
+                  'Starts a channeling of target in which owner can assign to its cost the mana in their card slot, exclusively or inclusively and under a final value of up to their base Metoth mana.'
               };
             case 'weave':
               return {
                 title: 'Weave',
                 epigraph:
-                  'Laços mágicos entre dois canalizadores costumam ser criados para que eles executem magias de um modo que sozinhos não teriam o mana necessário para o fazer.',
+                  'When the mana of two channelers is linked, both can partially use the other\'s mana, usually in order to channel spells that demand more magical energy than they would have alone.',
                 effects:
-                  'Ao definir [ganhos/custos] de mana de dono ou de alvo, se ao outro for aplicável até metade do processo, o máximo dessa parcela – arredondada para baixo – lhe é transferido.\n\n' +
-                  'Para magias a que o efeito é aplicado, seu mana gasto ao todo é o usado por outras mecânicas, como potência ou custo de uso.\n\n' +
-                  'Esta magia é desusada com [dono/alvo] suspenso ou projetado.'
+                  'When defining mana [gains/costs] of owner or target, if up to half of the process is possible for the other, the maximum of that portion – rounded down – is directed to them.\n\n' +
+                  'For spells to which this effect is applied, the total mana spent is the one used by other mechanics, such as potency or usage cost.\n\n' +
+                  'This spell is disused if [owner/target] is inactive or projected.'
               };
             case 'burn':
               return {
                 title: 'Burn',
                 epigraph:
-                  'Embora alguns canalizadores consigam usar o mana bruto como complemento direto do lapidado, esse é um processo que os desgastaria fatalmente se repetido com frequência.',
+                  'Experienced metothes are able to use crude mana in place of polished mana. However, this is an extremely exhausting process, to the point of being fatal if repeated in a short period of time.',
                 effects:
-                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de uma senda de dono que não Metoth.\n\n' +
-                  'Inicia uma canalização de alvo em que, tendo acabado o mana de sua senda, dono pode atribuir ao custo de canalização seu mana de Metoth, sob um valor final de até seu mana base de Metoth.\n\n' +
-                  'Concluída a canalização de alvo, esta magia é findada.'
+                  'Target must be a spell of yours suspended or of owner, in disuse, with mana cost and of an owner\'s path other than Metoth.\n\n' +
+                  'Starts a channeling of target in which, after its path\'s mana runs out, owner can assign to its cost their Metoth mana, under a final value of up to their base Metoth mana.\n\n' +
+                  'Once target\'s channeling is finished, this spell is ended.'
               };
             case 'attract':
               return {
                 title: 'Attract',
                 epigraph:
-                  'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem reproduzir tal fenômeno, de modo a deixar lugares com uma atração mágica irresistível.',
+                  'In the wild, the free mana is clustered in a few, magically more attractive places. Metothes can commonly increase the magical attraction of a place, so as to temporarily reproduce this phenomenon.',
                 effects:
-                  'Havendo alcance, todo disparo mágico cuja potência não seja maior que o dobro da desta magia e contra um alvo que [seja/esteja em] uma casa adjacente à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
-                  'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes lhe é irreversivelmente transferido.'
+                  'If its range allows, any magical shot whose potency is not greater than twice that of this spell and whose target is (in) a card slot adjacent to the one targeted by this spell: changes its target to that of this spell, if it is a card slot; is denied, otherwise.\n\n' +
+                  'In addition, until target reaches its attachable mana limit, the mana in adjacent card slots is irreversibly moved to it, from left to right and then from top to bottom.'
               };
             case 'wither':
               return {

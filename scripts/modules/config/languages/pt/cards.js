@@ -1171,46 +1171,47 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'O mana empregado por outras sendas não é mais que uma derivação do usado por metothes, que está em seu estado bruto.',
                 effects:
-                  'Alvo deve ser dono.\n\n' +
-                  'Dono escolhe uma de suas sendas que não Metoth, e restaura 1 ponto de mana da senda escolhida por ponto de mana que gastar com esta magia.'
+                  'Alvo deve ser dono, que escolhe 1 de suas sendas que não Metoth.\n\n' +
+                  'Ao ser usada e a cada sustentação, restaura 1 ponto de mana da senda escolhida por dono.\n\n' +
+                  'Esta magia é desusada tão logo o mana atual da senda escolhida seja igual a seu mana base.'
               };
             case 'orchestrate':
               return {
                 title: 'Orquestrar',
                 epigraph:
-                  'Embora sentir, expelir e absorver o mana sejam habilidades elementares de metothes, eles costumam levar anos até que consigam o usar em seu estado livre.',
+                  'Embora sentir, expelir e absorver o mana sejam habilidades elementares para metothes, em geral eles precisam de muita prática até que consigam fazer uso do mana diretamente em seu estado livre.',
                 effects:
-                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de Metoth. Em adição, a casa de dono deve conter mana.\n\n' +
-                  'Inicia uma canalização de alvo em que dono pode atribuir ao custo de canalização o mana da casa em que estiver, exclusiva ou inclusivamente e sob um valor final de até seu mana base de Metoth.'
+                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de Metoth. Em adição, a casa de dono deve ter mana.\n\n' +
+                  'Inicia uma canalização de alvo em que dono pode atribuir a seu custo o mana da casa em que estiver, exclusiva ou inclusivamente e sob um valor final de até seu mana base de Metoth.'
               };
             case 'weave':
               return {
                 title: 'Entrelaçar',
                 epigraph:
-                  'Laços mágicos entre dois canalizadores costumam ser criados para que eles executem magias de um modo que sozinhos não teriam o mana necessário para o fazer.',
+                  'Quando o mana de dois canalizadores é vinculado, ambos podem usar parcialmente o mana do outro, geralmente a fim de canalizar magias que demandem uma energia mágica superior a que teriam sozinhos.',
                 effects:
                   'Ao definir [ganhos/custos] de mana de dono ou de alvo, se ao outro for aplicável até metade do processo, o máximo dessa parcela – arredondada para baixo – lhe é transferido.\n\n' +
-                  'Para magias a que o efeito é aplicado, seu mana gasto ao todo é o usado por outras mecânicas, como potência ou custo de uso.\n\n' +
-                  'Esta magia é desusada com [dono/alvo] suspenso ou projetado.'
+                  'Para magias a que esse efeito é aplicado, o mana gasto ao todo é o usado por outras mecânicas, como potência ou custo de uso.\n\n' +
+                  'Esta magia é desusada estando [dono/alvo] inativo ou projetado.'
               };
             case 'burn':
               return {
                 title: 'Queimar',
                 epigraph:
-                  'Embora alguns canalizadores consigam usar o mana bruto como complemento direto do lapidado, esse é um processo que os desgastaria fatalmente se repetido com frequência.',
+                  'Metothes experientes são capazes de usar o mana bruto no lugar do lapidado. Todavia, esse é um processo extremamente desgastante, a ponto de ser fatal se repetido em um curto intervalo de tempo.',
                 effects:
                   'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de uma senda de dono que não Metoth.\n\n' +
-                  'Inicia uma canalização de alvo em que, tendo acabado o mana de sua senda, dono pode atribuir ao custo de canalização seu mana de Metoth, sob um valor final de até seu mana base de Metoth.\n\n' +
+                  'Inicia uma canalização de alvo em que, tendo acabado o mana de sua senda, dono pode atribuir a seu custo seu mana de Metoth, sob um valor final de até seu mana base de Metoth.\n\n' +
                   'Concluída a canalização de alvo, esta magia é findada.'
               };
             case 'attract':
               return {
                 title: 'Atrair',
                 epigraph:
-                  'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem reproduzir tal fenômeno, de modo a deixar lugares com uma atração mágica irresistível.',
+                  'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem aumentar a atração mágica de um local, de modo a temporariamente reproduzir tal fenômeno.',
                 effects:
-                  'Havendo alcance, todo disparo mágico cuja potência não seja maior que o dobro da desta magia e contra um alvo que [seja/esteja em] uma casa adjacente à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
-                  'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes lhe é irreversivelmente transferido.'
+                  'Havendo alcance, todo disparo mágico cuja potência não seja maior que o dobro da desta magia e cujo alvo [seja/esteja em] uma casa adjacente à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
+                  'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes lhe é irreversivelmente transferido, da esquerda para direita e, então, de cima para baixo.'
               };
             case 'wither':
               return {
