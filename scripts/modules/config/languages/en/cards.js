@@ -1212,56 +1212,56 @@ import * as m from '../../../../modules.js';
                   'In the wild, the free mana is clustered in a few, magically more attractive places. Metothes can commonly increase the magical attraction of a place, so as to temporarily reproduce this phenomenon.',
                 effects:
                   'If its range allows, any magical shot whose potency is not greater than twice that of this spell and whose target is (in) a card slot adjacent to the one targeted by this spell: changes its target to that of this spell, if it is a card slot; is denied, otherwise.\n\n' +
-                  'In addition, until target reaches its attachable mana limit, the mana in adjacent card slots is irreversibly moved to it, from left to right and then from top to bottom.'
+                  'In addition, until target reaches its attachable mana limit, the mana in its adjacent card slots – from left to right and then from top to bottom – is irreversibly moved to it.'
               };
             case 'wither':
               return {
                 title: 'Wither',
                 epigraph:
-                  'Lugares podem ser magicamente esterelizados a ponto de canalizadores lá não conseguirem sentir seu próprio mana.',
+                  'A magically barren place inhibits magical manifestations within its perimeter. Channelers know when they are in such a place by the difficulty they have in sensing there their own mana.',
                 effects:
-                  'Em alvo: ações “canalizar” e "sustentar” são desabilitadas e, se em andamento, impedidas; todo mana vinculado a si é removido.\n\n' +
-                  'Em adição, esta magia desabilita o efeito de magias que atendam todas estas condições: não sejam disparos; não tenham uma potência maior que o dobro da desta magia; mirem alvo ou seus vinculados, diretos ou não.'
+                  'In target: actions “channel” and “sustain” are disabled and, if in progress, prevented; all mana attached to it is removed.\n\n' +
+                  'In addition, this spell disables the effect of spells that meet all of these conditions: are not shots; do not have a potency greater than twice that of this spell; are directed to target, its occupants, or these occupants\' attachments.'
               };
             case 'poke':
               return {
                 title: 'Poke',
                 epigraph:
-                  'Embora normalmente isto seja apenas uma forma incômoda de chamar a atenção, uma cutucada mental costuma bastar para quebrar a concentração para canalizações.',
+                  'Although this is usually just an annoying way to get attention, a mental poke is often enough to break the concentration required to channel.',
                 effects:
-                  'Alvo deve estar ocupado com "canalizar" ou "sustentar".\n\n' +
-                  'Impede a ação de alvo.\n\n' +
-                  'Ao ser usada, o oponente pode gastar 1 ponto de destino incontestável para negar o efeito desta magia.'
+                  'Target must be occupied with "channel" or "sustain".\n\n' +
+                  'Prevents target\'s action.\n\n' +
+                  'When used, the opponent can spend 1 undeniable fate point to negate the effect of this spell.'
               };
             case 'tear':
               return {
                 title: 'Tear',
                 epigraph:
-                  'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que junta os fios.',
+                  'Anything woven by magic can be teared apart if a force as potent as that which splices the threads is applied.',
                 effects:
-                  'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
-                  'Afasta alvo. Podes gastar 1 ponto de destino incontestável para que, ao invés disso, alvo seja findado.\n\n' +
-                  'O custo de mana desta magia é igual à potência atual de alvo.'
+                  'Target must be a spell in use, and persistent or permanent.\n\n' +
+                  'Withdrawns target. You can spend 1 undeniable fate point to, instead, have target be ended.\n\n' +
+                  'This spell\'s mana cost is equal to target\'s current potency.'
               };
             case 'freeze':
               return {
                 title: 'Freeze',
                 epigraph:
-                  'Mesmo quando um canalizador tem poder suficiente para confrontar grandes magias, às vezes ele apenas precisa que elas se silenciem durante um tempo.',
+                  'Even when a channeler has enough power to confront mighty spells, sometimes the channeler just need them to be silent for a while.',
                 effects:
-                  'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
-                  'Desabilita os efeitos de alvo, mas impede que sua potência atual seja reduzida por seu custo de persistência, se existente.\n\n' +
-                  'O custo de mana mínimo desta magia é igual a 1/3 da potência atual de alvo.'
+                  'Target must be a spell in use, and persistent or permanent.\n\n' +
+                  'Disables target\'s effects, but prevents its current potency from being reduced by its persistence cost, if any.\n\n' +
+                  'This spell can persist for up to 2 turns, and its minimum mana cost is equal to 1/3 of target\'s current potency.'
               };
             case 'suppress':
               return {
                 title: 'Suppress',
                 epigraph:
-                  'A magia do inimigo mais inócua é aquela que nunca é usada.',
+                  'The most harmless spell of the enemy is the one that is never used.',
                 effects:
-                  'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ter mana lhe atribuído.\n\n' +
-                  'Impede a ação de alvo e afasta – ou finda, caso gastes 1 ponto de destino contestável – a magia mirada por essa ação.\n\n' +
-                  'O custo de mana desta magia é igual à metade da potência prevista para a magia sendo canalizada por alvo.'
+                  'Target must be occupied with "channel", whose targeted spell must have mana assigned to it.\n\n' +
+                  'Prevents target\'s action and withdrawns – or ends, if you spend 1 deniable fate point – the spell targeted by that action.\n\n' +
+                  'This spell\'s mana cost is equal to half the predicted potency of the spell being channeled by target.'
               };
             case 'consume':
               return {

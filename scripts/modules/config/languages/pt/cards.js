@@ -1211,22 +1211,22 @@ import * as m from '../../../../modules.js';
                   'Na natureza, o mana livre se concentra em poucos locais, magicamente mais atrativos. Metothes comumente podem aumentar a atração mágica de um local, de modo a temporariamente reproduzir tal fenômeno.',
                 effects:
                   'Havendo alcance, todo disparo mágico cuja potência não seja maior que o dobro da desta magia e cujo alvo [seja/esteja em] uma casa adjacente à mirada por esta magia: altera seu alvo para o desta magia, se ele for uma casa; é negado, do contrário.\n\n' +
-                  'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes lhe é irreversivelmente transferido, da esquerda para direita e, então, de cima para baixo.'
+                  'Em adição, até que alvo atinja seu limite de mana vinculável, o mana de casas adjacentes a ele – da esquerda para direita e, então, de cima para baixo – lhe é irreversivelmente transferido.'
               };
             case 'wither':
               return {
                 title: 'Murchar',
                 epigraph:
-                  'Lugares podem ser magicamente esterelizados a ponto de canalizadores lá não conseguirem sentir seu próprio mana.',
+                  'Um local magicamente esterilizado inibe manifestações mágicas em seu perímetro. Canalizadores sabem quando estão em um desses locais pela dificuldade que têm em sentir o próprio mana lá.',
                 effects:
                   'Em alvo: ações “canalizar” e "sustentar” são desabilitadas e, se em andamento, impedidas; todo mana vinculado a si é removido.\n\n' +
-                  'Em adição, esta magia desabilita o efeito de magias que atendam todas estas condições: não sejam disparos; não tenham uma potência maior que o dobro da desta magia; mirem alvo ou seus vinculados, diretos ou não.'
+                  'Em adição, esta magia desabilita o efeito de magias que atendam todas estas condições: não sejam disparos; não tenham uma potência maior que o dobro da desta magia; mirem alvo, seus ocupantes ou os vinculados desses ocupantes.'
               };
             case 'poke':
               return {
                 title: 'Cutucar',
                 epigraph:
-                  'Embora normalmente isto seja apenas uma forma incômoda de chamar a atenção, uma cutucada mental costuma bastar para quebrar a concentração para canalizações.',
+                  'Embora normalmente isto seja apenas uma forma incômoda de chamar a atenção, uma cutucada mental costuma bastar para quebrar a concentração requerida para canalizações.',
                 effects:
                   'Alvo deve estar ocupado com "canalizar" ou "sustentar".\n\n' +
                   'Impede a ação de alvo.\n\n' +
@@ -1236,7 +1236,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Rasgar',
                 epigraph:
-                  'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que junta os fios.',
+                  'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que emenda os fios.',
                 effects:
                   'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
                   'Afasta alvo. Podes gastar 1 ponto de destino incontestável para que, ao invés disso, alvo seja findado.\n\n' +
@@ -1250,7 +1250,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
                   'Desabilita os efeitos de alvo, mas impede que sua potência atual seja reduzida por seu custo de persistência, se existente.\n\n' +
-                  'O custo de mana mínimo desta magia é igual a 1/3 da potência atual de alvo.'
+                  'Esta magia pode persistir por até 2 turnos, e seu custo de mana mínimo é igual a 1/3 da potência atual de alvo.'
               };
             case 'suppress':
               return {
