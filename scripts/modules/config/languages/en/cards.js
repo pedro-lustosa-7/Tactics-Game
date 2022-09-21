@@ -1182,8 +1182,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Although sensing, expelling and absorbing mana are elementary skills for metothes, they generally need a lot of practice until they can make use of mana directly in its free state.',
                 effects:
-                  'Target must be a spell of yours suspended or of owner, in disuse, with mana cost and of Metoth. In addition, owner\'s card slot must have mana.\n\n' +
-                  'Starts a channeling of target in which owner can assign to its cost the mana in their card slot, exclusively or inclusively and under a final value of up to their base Metoth mana.'
+                  'Target must: be a spell of yours suspended or of owner; be in disuse; have mana cost; be of Metoth. In addition, owner\'s card slot must have mana.\n\n' +
+                  'Starts a channeling of target in which owner can assign to its mana cost the mana in their card slot, exclusively or inclusively and under a final value of up to their base Metoth mana.'
               };
             case 'weave':
               return {
@@ -1201,9 +1201,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Experienced metothes are able to use crude mana in place of polished mana. However, this is an extremely exhausting process, to the point of being fatal if repeated in a short period of time.',
                 effects:
-                  'Target must be a spell of yours suspended or of owner, in disuse, with mana cost and of an owner\'s path other than Metoth.\n\n' +
-                  'Starts a channeling of target in which, after its path\'s mana runs out, owner can assign to its cost their Metoth mana, under a final value of up to their base Metoth mana.\n\n' +
-                  'Once target\'s channeling is finished, this spell is ended.'
+                  'Target must: be a spell of yours suspended or of owner; be in disuse; have mana cost; be of an owner\'s path other than Metoth.\n\n' +
+                  'Starts a channeling of target in which, after its path\'s mana runs out, owner can assign to its mana cost their Metoth mana, under a final value of up to their base Metoth mana.\n\n' +
+                  'Once the channeling of target is finished, this spell is ended.'
               };
             case 'attract':
               return {
@@ -1267,61 +1267,61 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Consume',
                 epigraph:
-                  'A energia espiritual é convertível em mana, à custa da absorção de seu ente pelo canalizador. Este, porém, pode sofrer dissociação da personalidade até que o ser astral seja completamente dissolvido.',
+                  'The spiritual energy can become mana, at the expense of the bearer\'s absorption. However, their consciousness is not immediately gone, and until that occurs it may have some control over the absorber.',
                 effects:
-                  'Alvo deve ser um espírito ou tulpa, e sua energia deve ser [menor que/igual ao] mana base de Metoth de dono.\n\n' +
-                  'Dono restaura 1 ponto de mana de Metoth por ponto da energia de alvo, que é então findado.\n\n' +
-                  'Sendo alvo um espírito, o oponente então pode gastar 1 ponto de destino contestável para tornar dono repreparado e apossado.'
+                  'Target must be a spirit or tulpa, and their energy must be [less than/equal to] owner\'s base Metoth mana.\n\n' +
+                  'Owner restores 1 Metoth mana point per target\'s energy point, which is then ended.\n\n' +
+                  'If target is a spirit, the opponent can then spend 1 deniable fate point to make owner reprepared and possessed.'
               };
             case 'scavenge':
               return {
                 title: 'Scavenge',
                 epigraph:
-                  'Magias interrompidas imperfeitamente deixam resíduos mânicos, que podem ser absorvidos por os que souberem como os procurar.',
+                  'Sometimes, finished spells leave residual mana in their environment. This mana is more subtle and volatile than ordinary free mana, but can be reused by channelers capable of sensing it.',
                 effects:
-                  'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
-                  'Ao ser usada e a cada sustentação, restaura 4 pontos do mana de Metoth de dono.\n\n' +
-                  'Esta magia é desusada tão logo o mana de Metoth atual de dono seja igual a seu mana base.'
+                  'At the beginning of this spell\'s flow costs, you must choose 1 withdrawn spell, which is ended at the requesting flow cost end.\n\n' +
+                  'When used and on each sustaining, restores 4 Metoth mana points of owner.\n\n' +
+                  'This spell is disused as soon as owner\'s current Metoth mana equals its base mana.'
               };
             case 'quicken':
               return {
                 title: 'Quicken',
                 epigraph:
-                  'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias de forma mais rápida do que o usual.',
+                  'Channelers well versed in the knowledge of spellcasting can use their mana to reduce the time of their channelings.',
                 effects:
-                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e com custo de fluxo para canalização.\n\n' +
-                  'Inicia uma canalização de alvo em que seu custo de fluxo para canalização é reduzido em 1.\n\n' +
-                  'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.'
+                  'Target must: be a spell of yours suspended or of owner; be in disuse; have mana cost; have channeling flow cost.\n\n' +
+                  'Starts a channeling of target in which its flow cost is reduced by 1.\n\n' +
+                  'This spell\'s mana cost is: equal to half the mana cost for channeling target; spent at the same time as target\'s mana cost.'
               };
             case 'extend':
               return {
                 title: 'Extend',
                 epigraph:
-                  'Quando se domina a manipulação mânica em sua forma mais pura, é possível projetar o efeito de magias para uma distância superior a usual.',
+                  'Channelers well versed in the knowledge of spellcasting can use their mana to extend the range of their channelings.',
                 effects:
-                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana, e com alcance entre R1 e R4.\n\n' +
-                  'Inicia uma canalização de alvo em que seu alcance aumenta em 1.\n\n' +
-                  'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.'
+                  'Target must: be a spell of yours suspended or of owner; be in disuse; have mana cost; have a range between R1 and R4.\n\n' +
+                  'Starts a channeling of target in which its range increases by 1.\n\n' +
+                  'This spell\'s mana cost is: equal to half the mana cost for channeling target; spent at the same time as target\'s mana cost.'
               };
             case 'empower':
               return {
                 title: 'Empower',
                 epigraph:
-                  'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias potentes usando menos mana do que o usual.',
+                  'Channelers well versed in the knowledge of spellcasting can channel potent spells using less mana than usual.',
                 effects:
-                  'Alvo deve ser uma magia tua suspensa ou de dono, em desuso e com custo de mana.\n\n' +
-                  'Inicia uma canalização de alvo em que sua potência, após aferida, é dobrada, assim como seu custo de persistência, se existente.\n\n' +
-                  'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.'
+                  'Target must: be a spell of yours suspended or of owner; be in disuse; have mana cost.\n\n' +
+                  'Starts a channeling of target in which its potency, once set, is doubled, as well as its persistence cost, if any.\n\n' +
+                  'This spell\'s mana cost is: equal to half the mana cost for channeling target; spent at the same time as target\'s mana cost.'
               };
             case 'reflect':
               return {
                 title: 'Reflect',
                 epigraph:
-                  'Polos de magias são como faces de moedas: ambos podem ser vistos se alternada a perspectiva.',
+                  'Spell poles are like coin faces: both can be seen if you switch the perspective.',
                 effects:
-                  'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ser polar e de uma senda de dono.\n\n' +
-                  'Dono inicia a canalização da magia oposta à sendo canalizada por alvo, via seu mana de Metoth e sob um custo de canalização igual à potência prevista para a magia de alvo.\n\n' +
-                  'Concluída a canalização de dono, esta magia é findada.'
+                  'Target must be occupied with "channel", whose targeted spell must be polar and of an owner\'s path.\n\n' +
+                  'Owner starts the channeling of the spell opposite to that being channeled by target, through their Metoth mana and under a mana cost equal to the predicted potency of target\'s spell.\n\n' +
+                  'Once the channeling of owner is finished, this spell is ended.'
               };
             case 'strengthness':
               return {

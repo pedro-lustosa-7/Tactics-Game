@@ -1182,7 +1182,7 @@ import * as m from '../../../../modules.js';
                   'Embora sentir, expelir e absorver o mana sejam habilidades elementares para metothes, em geral eles precisam de muita prática até que consigam fazer uso do mana diretamente em seu estado livre.',
                 effects:
                   'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de Metoth. Em adição, a casa de dono deve ter mana.\n\n' +
-                  'Inicia uma canalização de alvo em que dono pode atribuir a seu custo o mana da casa em que estiver, exclusiva ou inclusivamente e sob um valor final de até seu mana base de Metoth.'
+                  'Inicia uma canalização de alvo em que dono pode atribuir a seu custo de mana o mana da casa em que estiver, exclusiva ou inclusivamente e sob um valor final de até seu mana base de Metoth.'
               };
             case 'weave':
               return {
@@ -1201,7 +1201,7 @@ import * as m from '../../../../modules.js';
                   'Metothes experientes são capazes de usar o mana bruto no lugar do lapidado. Todavia, esse é um processo extremamente desgastante, a ponto de ser fatal se repetido em um curto intervalo de tempo.',
                 effects:
                   'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e de uma senda de dono que não Metoth.\n\n' +
-                  'Inicia uma canalização de alvo em que, tendo acabado o mana de sua senda, dono pode atribuir a seu custo seu mana de Metoth, sob um valor final de até seu mana base de Metoth.\n\n' +
+                  'Inicia uma canalização de alvo em que, tendo acabado o mana de sua senda, dono pode atribuir a seu custo de mana seu mana de Metoth, sob um valor final de até seu mana base de Metoth.\n\n' +
                   'Concluída a canalização de alvo, esta magia é findada.'
               };
             case 'attract':
@@ -1266,17 +1266,17 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Consumir',
                 epigraph:
-                  'A energia espiritual é convertível em mana, à custa da absorção de seu ente pelo canalizador. Este, porém, pode sofrer dissociação da personalidade até que o ser astral seja completamente dissolvido.',
+                  'A energia espiritual é convertível em mana, à custa da absorção do portador. Porém, a consciência do absorvido não é extinta de imediato, e até isso ocorrer pode ter certo controle sobre o absorvedor.',
                 effects:
                   'Alvo deve ser um espírito ou tulpa, e sua energia deve ser [menor que/igual ao] mana base de Metoth de dono.\n\n' +
-                  'Dono restaura 1 ponto de mana de Metoth por ponto da energia de alvo, que é então findado.\n\n' +
+                  'Dono restaura 1 ponto de mana de Metoth por ponto de energia de alvo, que é então findado.\n\n' +
                   'Sendo alvo um espírito, o oponente então pode gastar 1 ponto de destino contestável para tornar dono repreparado e apossado.'
               };
             case 'scavenge':
               return {
                 title: 'Reciclar',
                 epigraph:
-                  'Magias interrompidas imperfeitamente deixam resíduos mânicos, que podem ser absorvidos por os que souberem como os procurar.',
+                  'Às vezes, magias encerradas deixam resíduos mânicos em seu ambiente. Esse mana residual é mais sutil e volátil que o mana livre comum, mas pode ser reaproveitado por canalizadores capazes de o sentir.',
                 effects:
                   'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
                   'Ao ser usada e a cada sustentação, restaura 4 pontos do mana de Metoth de dono.\n\n' +
@@ -1286,17 +1286,17 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Acelerar',
                 epigraph:
-                  'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias de forma mais rápida do que o usual.',
+                  'Canalizadores versados na execução de magias em si conseguem usar seu mana para reduzir o tempo de suas canalizações.',
                 effects:
                   'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana e com custo de fluxo para canalização.\n\n' +
-                  'Inicia uma canalização de alvo em que seu custo de fluxo para canalização é reduzido em 1.\n\n' +
+                  'Inicia uma canalização de alvo em que seu custo de fluxo é reduzido em 1.\n\n' +
                   'O custo de mana desta magia é: igual à metade do para canalização de alvo; gasto ao mesmo tempo que o de alvo.'
               };
             case 'extend':
               return {
                 title: 'Estender',
                 epigraph:
-                  'Quando se domina a manipulação mânica em sua forma mais pura, é possível projetar o efeito de magias para uma distância superior a usual.',
+                  'Canalizadores versados na execução de magias em si conseguem usar seu mana para estender o alcance de suas canalizações.',
                 effects:
                   'Alvo deve ser uma magia tua suspensa ou de dono, em desuso, com custo de mana, e com alcance entre R1 e R4.\n\n' +
                   'Inicia uma canalização de alvo em que seu alcance aumenta em 1.\n\n' +
@@ -1306,7 +1306,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Potencializar',
                 epigraph:
-                  'Quando se domina a manipulação mânica em sua forma mais pura, é possível canalizar magias potentes usando menos mana do que o usual.',
+                  'Canalizadores versados na execução de magias em si conseguem canalizar magias potentes usando menos mana que o usual.',
                 effects:
                   'Alvo deve ser uma magia tua suspensa ou de dono, em desuso e com custo de mana.\n\n' +
                   'Inicia uma canalização de alvo em que sua potência, após aferida, é dobrada, assim como seu custo de persistência, se existente.\n\n' +
@@ -1319,7 +1319,7 @@ import * as m from '../../../../modules.js';
                   'Polos de magias são como faces de moedas: ambos podem ser vistos se alternada a perspectiva.',
                 effects:
                   'Alvo deve estar ocupado com "canalizar", cuja magia mirada deve ser polar e de uma senda de dono.\n\n' +
-                  'Dono inicia a canalização da magia oposta à sendo canalizada por alvo, via seu mana de Metoth e sob um custo de canalização igual à potência prevista para a magia de alvo.\n\n' +
+                  'Dono inicia a canalização da magia oposta à sendo canalizada por alvo, via seu mana de Metoth e sob um custo de mana igual à potência prevista para a magia de alvo.\n\n' +
                   'Concluída a canalização de dono, esta magia é findada.'
               };
             case 'strengthness':
