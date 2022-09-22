@@ -1172,7 +1172,7 @@ import * as m from '../../../../modules.js';
                   'O mana empregado por outras sendas não é mais que uma derivação do usado por metothes, que está em seu estado bruto.',
                 effects:
                   'Alvo deve ser dono, que escolhe 1 de suas sendas que não Metoth.\n\n' +
-                  'Ao ser usada e a cada sustentação, restaura 1 ponto de mana da senda escolhida por dono.\n\n' +
+                  'Ao ser [usada/sustentada], restaura 1 ponto de mana da senda escolhida por dono.\n\n' +
                   'Esta magia é desusada tão logo o mana atual da senda escolhida seja igual a seu mana base.'
               };
             case 'orchestrate':
@@ -1270,7 +1270,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser um espírito ou tulpa, e sua energia deve ser [menor que/igual ao] mana base de Metoth de dono.\n\n' +
                   'Dono restaura 1 ponto de mana de Metoth por ponto de energia de alvo, que é então findado.\n\n' +
-                  'Sendo alvo um espírito, o oponente então pode gastar 1 ponto de destino contestável para tornar dono repreparado e apossado.'
+                  'Sendo alvo um espírito, caso então não gastes 1 ponto de destino contestável dono se torna repreparado e apossado.'
               };
             case 'scavenge':
               return {
@@ -1279,7 +1279,7 @@ import * as m from '../../../../modules.js';
                   'Às vezes, magias encerradas deixam resíduos mânicos em seu ambiente. Esse mana residual é mais sutil e volátil que o mana livre comum, mas pode ser reaproveitado por canalizadores capazes de o sentir.',
                 effects:
                   'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
-                  'Ao ser usada e a cada sustentação, restaura 4 pontos do mana de Metoth de dono.\n\n' +
+                  'Ao ser [usada/sustentada], restaura 4 pontos do mana de Metoth de dono.\n\n' +
                   'Esta magia é desusada tão logo o mana de Metoth atual de dono seja igual a seu mana base.'
               };
             case 'quicken':
@@ -1326,7 +1326,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Fortalecimento',
                 epigraph:
-                  'Com sua força ampliada, o golpe de seu gada produziu um impacto forte o suficiente para nocautear aquele cavaleiro, mesmo em sua armadura.',
+                  'Após a força daquele claveiro ter sido ampliada, a armadura do adversário não conseguiu absorver muito bem o impacto seguinte de seu gada, que, atingindo o abdômen, deixou-o nauseado.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de fortalecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de enfraquecido; do contrário, ganha 1 marcador de fortalecido.'
@@ -1335,7 +1335,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Regeneração',
                 epigraph:
-                  'Provido de capacidade regenerativa por sua xamã, o orque sabia que os ferimentos lhe infligidos na batalha apenas o deixariam mais determinado a lutar.',
+                  'Antes do combate, o chefe da tribo orque foi assistido por uma xamã, que proveu a seu corpo capacidades ultrarregenerativas. Assim, os ferimentos que sofreu apenas o deixaram mais determinado a lutar.',
                 effects:
                   'Em pós-combates, alvo restaura um percentual de sua vida base, igual a 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
                   'O percentual de vida a ser restaurada é ajustado para 90% caso ultrapasse esse valor.'
@@ -1344,7 +1344,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Purificação Corporal',
                 epigraph:
-                  'Curandeiros mágicos costumam acompanhar exércitos em longas operações, garantindo a saúde de seus oficiais ante doenças e outras mazelas, de origem mágica ou não.',
+                  'Curandeiros enothes costumam acompanhar exércitos em operações de guerra, resguardando a saúde de seus oficiais contra mazelas de origem mundana ou mágica.',
                 effects:
                   'Remove de alvo as condições "enfraquecido", "desalentado", "enfermo" e "apossado", e impede que ele as ganhe.'
               };
@@ -1352,10 +1352,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Crescimento',
                 epigraph:
-                  'Antigamente, era comum que gladiadores enfrentassem na arena ursos atrozes. Esses eram ursos com tamanho magicamente aumentado; sobre quatro patas, sua altura equivalia a de 2 humanos adultos.',
+                  'Antigamente, era comum a gladiadores enfrentarem na arena ursos atrozes. Esses eram ursos com tamanho magicamente aumentado; sobre quatro patas, tinham uma altura equivalente a de 2 humanos adultos.',
                 effects:
                   'O tamanho de alvo deve ser menor que grande.\n\n' +
-                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente maior ao atual, sofrendo no processo os ajustes relativos às diferenças entre tamanhos.\n\n' +
+                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente maior que o atual, sofrendo no processo os ajustes relativos à mudança de tamanho.\n\n' +
                   'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
               };
             case 'pain-twist':
@@ -1393,7 +1393,7 @@ import * as m from '../../../../modules.js';
                   'Após minha infiltração no acampamento, o capitão, pouco tempo depois que o avistei, foi acometido por uma parada cardíaca fatal. Seus subalternos acharam que foi uma morte de causas naturais.',
                 effects:
                   'Afasta alvo.\n\n' +
-                  'O custo de mana desta magia é igual ao dobro do vigor de alvo.'
+                  'O custo de mana desta magia é igual ao vigor de alvo.'
               };
             case 'shrinkage':
               return {
@@ -1402,7 +1402,7 @@ import * as m from '../../../../modules.js';
                   'Encolhido para o tamanho de uma criança, aquele guerreiro não representava mais uma grande ameaça.',
                 effects:
                   'O tamanho de alvo deve ser maior que pequeno.\n\n' +
-                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente menor ao atual, sofrendo no processo os ajustes relativos às diferenças entre tamanhos.\n\n' +
+                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente menor que o atual, sofrendo no processo os ajustes relativos à mudança de tamanho.\n\n' +
                   'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
               };
             case 'barkskin':

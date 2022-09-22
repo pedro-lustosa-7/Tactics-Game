@@ -1071,7 +1071,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'This implement is a consumable.\n\n' +
                   'In the combat following its use, its target\'s agility has 5 recovery points, applicable for maneuvers and any other use case.\n\n' +
-                  'In the post-combat following its use, if its target\'s stamina is less than 8, they are withdrawn if you don\'t spend 1 deniable fate point.'
+                  'In the post-combat following its use, if its target\'s stamina is less than 8, they are withdrawn if you do not spend 1 deniable fate point.'
               };
             case 'alertness-potion':
               return {
@@ -1173,7 +1173,7 @@ import * as m from '../../../../modules.js';
                   'The mana employed by other paths is nothing but a derivation of the one used by metothes, which is in its crude state.',
                 effects:
                   'Target must be owner, who chooses 1 of their paths other than Metoth.\n\n' +
-                  'When used and on each sustaining, restores 1 mana point of the path chosen by owner.\n\n' +
+                  'When [used/sustained], restores 1 mana point of the path chosen by owner.\n\n' +
                   'This spell is disused as soon as the current mana of the chosen path equals its base mana.'
               };
             case 'orchestrate':
@@ -1271,7 +1271,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a spirit or tulpa, and their energy must be [less than/equal to] owner\'s base Metoth mana.\n\n' +
                   'Owner restores 1 Metoth mana point per target\'s energy point, which is then ended.\n\n' +
-                  'If target is a spirit, the opponent can then spend 1 deniable fate point to make owner reprepared and possessed.'
+                  'If target is a spirit, in case you then do not spend 1 deniable fate point owner becomes reprepared and possessed.'
               };
             case 'scavenge':
               return {
@@ -1280,7 +1280,7 @@ import * as m from '../../../../modules.js';
                   'Sometimes, finished spells leave residual mana in their environment. This mana is more subtle and volatile than ordinary free mana, but can be reused by channelers capable of sensing it.',
                 effects:
                   'At the beginning of this spell\'s flow costs, you must choose 1 withdrawn spell, which is ended at the requesting flow cost end.\n\n' +
-                  'When used and on each sustaining, restores 4 Metoth mana points of owner.\n\n' +
+                  'When [used/sustained], restores 4 Metoth mana points of owner.\n\n' +
                   'This spell is disused as soon as owner\'s current Metoth mana equals its base mana.'
               };
             case 'quicken':
@@ -1327,37 +1327,37 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Strengthness',
                 epigraph:
-                  'Com sua força ampliada, o golpe de seu gada produziu um impacto forte o suficiente para nocautear aquele cavaleiro, mesmo em sua armadura.',
+                  'After the strength of that maceman was amplified, the opponent\'s armor could not absorb very well the next impact from his gada, which, hitting his abdomen, left him nauseated.',
                 effects:
-                  'Alvo não deve ter o máximo de marcadores de fortalecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
-                  'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de enfraquecido; do contrário, ganha 1 marcador de fortalecido.'
+                  'Target must not have the maximum amount of strengthened markers, and this spell is disused once that occurs.\n\n' +
+                  'When [used/sustained], target: if present, loses 1 weakened marker; otherwise, gains 1 strengthened marker.'
               };
             case 'regeneration':
               return {
                 title: 'Regeneration',
                 epigraph:
-                  'Provido de capacidade regenerativa por sua xamã, o orque sabia que os ferimentos lhe infligidos na batalha apenas o deixariam mais determinado a lutar.',
+                  'Before the fight, the orc chieftain was assisted by a shaman, who provided his body with ultra-regenerative capabilities. Thus, the injuries he suffered only made him more determined to fight.',
                 effects:
-                  'Em pós-combates, alvo restaura um percentual de sua vida base, igual a 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
-                  'O percentual de vida a ser restaurada é ajustado para 90% caso ultrapasse esse valor.'
+                  'In post-combats, target restores a percentage of their base health, equal to 5% per point of their stamina plus 10% per point of this spell\'s current potency.\n\n' +
+                  'The percentage of health to be restored is adjusted to 90% if it exceeds this value.'
               };
             case 'body-cleansing':
               return {
                 title: 'Body Cleansing',
                 epigraph:
-                  'Curandeiros mágicos costumam acompanhar exércitos em longas operações, garantindo a saúde de seus oficiais ante doenças e outras mazelas, de origem mágica ou não.',
+                  'Enothe healers often accompany armies in war operations, safeguarding the health of their officers against illnesses of mundane or magical origin.',
                 effects:
-                  'Remove de alvo as condições "enfraquecido", "desalentado", "enfermo" e "apossado", e impede que ele as ganhe.'
+                  'Removes from target the conditions "weakened", "unlivened", "diseased" and "possessed", and prevents target from gaining them.'
               };
             case 'growth':
               return {
                 title: 'Growth',
                 epigraph:
-                  'Antigamente, era comum que gladiadores enfrentassem na arena ursos atrozes. Esses eram ursos com tamanho magicamente aumentado; sobre quatro patas, sua altura equivalia a de 2 humanos adultos.',
+                  'In the past, it was common for gladiators to face dire bears in the arena. These were bears with magically increased size; on four legs, they had a height equivalent to that of 2 adult humans.',
                 effects:
-                  'O tamanho de alvo deve ser menor que grande.\n\n' +
-                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente maior ao atual, sofrendo no processo os ajustes relativos às diferenças entre tamanhos.\n\n' +
-                  'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
+                  'Target\'s size must be smaller than large.\n\n' +
+                  'Target and their attachments with size change it to the one immediately larger than the current one, undergoing in the process the adjustments related to size changes.\n\n' +
+                  'This spell can persist for up to 4 turns, and its minimum mana cost increases by 1 for each attachment of target with size.'
               };
             case 'pain-twist':
               return {
@@ -1394,7 +1394,7 @@ import * as m from '../../../../modules.js';
                   'Após minha infiltração no acampamento, o capitão, pouco tempo depois que o avistei, foi acometido por uma parada cardíaca fatal. Seus subalternos acharam que foi uma morte de causas naturais.',
                 effects:
                   'Afasta alvo.\n\n' +
-                  'O custo de mana desta magia é igual ao dobro do vigor de alvo.'
+                  'O custo de mana desta magia é igual ao vigor de alvo.'
               };
             case 'shrinkage':
               return {
@@ -1403,7 +1403,7 @@ import * as m from '../../../../modules.js';
                   'Encolhido para o tamanho de uma criança, aquele guerreiro não representava mais uma grande ameaça.',
                 effects:
                   'O tamanho de alvo deve ser maior que pequeno.\n\n' +
-                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente menor ao atual, sofrendo no processo os ajustes relativos às diferenças entre tamanhos.\n\n' +
+                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente menor que o atual, sofrendo no processo os ajustes relativos à mudança de tamanho.\n\n' +
                   'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
               };
             case 'barkskin':
