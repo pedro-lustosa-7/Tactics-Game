@@ -1362,7 +1362,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Dor Encaminhada',
                 epigraph:
-                  'Em combates, é comum que alguns enothes ladeiem escravos e prisioneiros de guerra, para os quais transferem os ferimentos de combatentes na vanguarda. Ao menos quando tudo dá certo.',
+                  'Em grandes batalhas, às vezes enothes ladeiam escravos e prisioneiros de guerra, para os quais transferem os ferimentos de combatentes que retornam da vanguarda. Quando tudo dá certo.',
                 effects:
                   'Dono escolhe 2 alvos distintos, inclusivamente.\n\n' +
                   'O primeiro alvo transfere seus marcadores de ensanguentado e o dano físico que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
@@ -1372,7 +1372,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Enfraquecimento',
                 epigraph:
-                  'Debilitado pelo canalizador, o guerreiro não conseguiu resistir ao veneno da flecha em seu peito, que o asfixiou em pouco tempo.',
+                  'Afligido por uma magia que debilitou seu organismo, o guerreiro não conseguiu resistir ao veneno da flecha em seu braço, que o asfixiou em pouco tempo.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de enfraquecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de fortalecido; do contrário, ganha 1 marcador de enfraquecido.'
@@ -1393,13 +1393,13 @@ import * as m from '../../../../modules.js';
                   'Após minha infiltração no acampamento, o capitão, pouco tempo depois que o avistei, foi acometido por uma parada cardíaca fatal. Seus subalternos acharam que foi uma morte de causas naturais.',
                 effects:
                   'Afasta alvo.\n\n' +
-                  'O custo de mana desta magia é igual ao vigor de alvo.'
+                  'O custo de mana mínimo desta magia é igual ao vigor de alvo.'
               };
             case 'shrinkage':
               return {
                 title: 'Encolhimento',
                 epigraph:
-                  'Encolhido para o tamanho de uma criança, aquele guerreiro não representava mais uma grande ameaça.',
+                  'Algumas cidades humanas usam em labutas orques, trazidos por expedições a terras selvagens. Lá, é comum que punições a um orque sejam aplicadas com ele encolhido, para reduzir o impacto de sua reação.',
                 effects:
                   'O tamanho de alvo deve ser maior que pequeno.\n\n' +
                   'Alvo e seus vinculados com tamanho o mudam para o imediatamente menor que o atual, sofrendo no processo os ajustes relativos à mudança de tamanho.\n\n' +

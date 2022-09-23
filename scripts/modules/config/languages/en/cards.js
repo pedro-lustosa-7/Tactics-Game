@@ -588,7 +588,7 @@ import * as m from '../../../../modules.js';
                   'War hammers are designed to destroy heavy armors – and whoever is wearing any.',
                 effects:
                   'The penetration of attack "bash" does not affect: resistances from garments whose weight is light; natural resistances other than from golems and from "Ironskin".\n\n' +
-                  'This weapon is withdrawn if attack "thrust" inflicts at least 1 attack point on its target but does not remove it.'
+                  'This weapon is withdrawn if attack "thrust" inflicts at least 1 attack point on its target but does not remove them.'
               };
             case 'gada':
               return {
@@ -596,13 +596,13 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Gadas, employed since the dawn of many civilizations, are still effective weapons, but only when used by combatants with adequate strength.',
                 effects:
-                  'If attack "bash" inflicts at least 1 damage point on its target, that target is stunned for the rest of the current segment if their player does not spend 1 deniable fate point.'
+                  'If attack "bash" inflicts at least 1 damage point on its target, they are stunned for the rest of the current segment if their player does not spend 1 deniable fate point.'
               };
             case 'flail':
               return {
                 title: 'Flail',
                 epigraph:
-                  'Flails do not make precise attacks, but since they happen in quick succession, eventually some hits its target.',
+                  'Flails do not make accurate attacks, but since they happen in quick succession, eventually some hits its target.',
                 effects:
                   'Attack "bash" cannot be defended with "block".'
               };
@@ -612,7 +612,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Undaunted, the dwarf struck with his enchanted maul a powerful blow against the enemy\'s chest. Upon impact, nothing remained of his rocky body but ruin and dust.',
                 effects:
-                  'If attack "bash" inflicts at least 1 damage point on its target, that target is stunned for the rest of the current segment if their player does not spend 1 deniable fate point.\n\n' +
+                  'If attack "bash" inflicts at least 1 damage point on its target, they are stunned for the rest of the current segment if their player does not spend 1 deniable fate point.\n\n' +
                   'Attack "bash" withdrawns targets attached to "Stoneskin" when it inflicts on them a critical damage.'
               };
             case 'gladius':
@@ -1061,7 +1061,7 @@ import * as m from '../../../../modules.js';
                   'When I drink this potion, I become more attentive, and immediately feel like I know the best way to proceed in every situation I find myself in.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use: if its target is a creature that is not forwarded, they become forwarded; otherwise, their initiative becomes 10.'
+                  'In the combat following its use: if target is a creature that is not forwarded, they become forwarded; otherwise, their initiative becomes 10.'
               };
             case 'nimbleness-potion':
               return {
@@ -1070,8 +1070,8 @@ import * as m from '../../../../modules.js';
                   'Those who drink this potion become restless, and can exercise the body untiringly. However, only the most resistant are not debilitated by the bodily exhaustion that marks the end of its effect.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use, its target\'s agility has 5 recovery points, applicable for maneuvers and any other use case.\n\n' +
-                  'In the post-combat following its use, if its target\'s stamina is less than 8, they are withdrawn if you do not spend 1 deniable fate point.'
+                  'In the combat following its use, target\'s agility has 5 recovery points, applicable for maneuvers and any other use case.\n\n' +
+                  'In the post-combat following its use, if target\'s stamina is less than 8, they are withdrawn if you do not spend 1 deniable fate point.'
               };
             case 'alertness-potion':
               return {
@@ -1080,7 +1080,7 @@ import * as m from '../../../../modules.js';
                   'Used in risky situations, whoever takes this potion is able to glimpse, just before it happens, a future where their life comes to an end, but against which there is usually time to take precautions.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use, as soon as the opponent removes its target for the first time, the flow goes back 5 segments, or, lacking that amount, until the beginning of the combat.\n\n' +
+                  'In the combat following its use, as soon as the opponent removes target for the first time, the flow goes back 5 segments, or, lacking that amount, until the beginning of the combat.\n\n' +
                   'In the new resolution of the reverted segments: this implement\'s effects are suppressed; the use of "The Vision" is disabled.'
               };
             case 'anticombustible-oil':
@@ -1090,7 +1090,7 @@ import * as m from '../../../../modules.js';
                   'This oil inhibits combustion, quickly extinguishing any flames set over the place where it was applied.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use: grants its target 4 points of natural fire resistance; its target cannot become ignited, thus all fire damage directed to them is inflicted immediately.'
+                  'In the combat following its use: grants target 4 points of natural fire resistance; target cannot become ignited, thus all fire damage directed to them is inflicted immediately.'
               };
             case 'frenzy-fragrance':
               return {
@@ -1099,7 +1099,7 @@ import * as m from '../../../../modules.js';
                   'The approaching soldier exuded a raspberry-like aroma, which somehow boiled my blood, and clouded my mind. Under a bestial state, soon all I could think of was to slaughter him.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use, while occupying its target\'s card slot and having will below 8, biotic beings: gain 3 enraged markers; if from the opponent, become uncontrollable, and as soon as possible always commit "attack" against target. Per affected troop of theirs, the opponent can spend 1 deniable fate point to keep them under their control.'
+                  'In the combat following its use, while occupying target\'s card slot and having will below 8, biotic beings: gain 3 enraged markers; if from the opponent, become uncontrollable, and as soon as possible always commit "attack" against target. Per affected troop of theirs, the opponent can spend 1 deniable fate point to keep them under their control.'
               };
             case 'holy-water':
               return {
@@ -1108,7 +1108,7 @@ import * as m from '../../../../modules.js';
                   'Soldier, do not fear the extraphysical evil: you have been anointed with water blessed by a High Priest. As long as its effect lasts, no astral entity will have power over you.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use, its target cannot be directly targeted by astral beings.'
+                  'In the combat following its use, target cannot be directly targeted by astral beings.'
               };
             case 'mask-of-concealment':
               return {
@@ -1363,48 +1363,48 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Pain Twist',
                 epigraph:
-                  'Em combates, é comum que alguns enothes ladeiem escravos e prisioneiros de guerra, para os quais transferem os ferimentos de combatentes na vanguarda. Ao menos quando tudo dá certo.',
+                  'In large battles, enothes sometimes flank slaves and war prisoners, to whom they transfer the wounds of combatants returning from the vanguard. When all goes well.',
                 effects:
-                  'Dono escolhe 2 alvos distintos, inclusivamente.\n\n' +
-                  'O primeiro alvo transfere seus marcadores de ensanguentado e o dano físico que até então sofreu no combate atual para o segundo, que é afastado caso tal dano exceda sua vida atual.\n\n' +
-                  'Ao ser usada, caso dono não seja o segundo alvo, o oponente pode gastar 1 ponto de destino contestável para que ele o seja.'
+                  'Owner chooses 2 distinct targets, inclusively.\n\n' +
+                  'The first target transfers their bloodied markers and their physical damage so far taken in the current combat to the second, which is withdrawn if that damage exceeds their current health.\n\n' +
+                  'When used, if owner is not the second target, the opponent can spend 1 deniable fate point to make them be.'
               };
             case 'weakness':
               return {
                 title: 'Weakness',
                 epigraph:
-                  'Debilitado pelo canalizador, o guerreiro não conseguiu resistir ao veneno da flecha em seu peito, que o asfixiou em pouco tempo.',
+                  'Afflicted by a spell that weakened his body, the warrior could not resist the poison of the arrow in his arm, which asphyxiated him in a short time.',
                 effects:
-                  'Alvo não deve ter o máximo de marcadores de enfraquecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
-                  'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de fortalecido; do contrário, ganha 1 marcador de enfraquecido.'
+                  'Target must not have the maximum amount of weakened markers, and this spell is disused once that occurs.\n\n' +
+                  'When [used/sustained], target: if present, loses 1 strengthened marker; otherwise, gains 1 weakened marker.'
               };
             case 'decay':
               return {
                 title: 'Decay',
                 epigraph:
-                  'Gloriosamente equipado, nosso campeão vencia todas suas batalhas, até a em que na plateia estava um vil canalizador. Naquela noite, seu corpo inteiro necrosou, e nos deixou com um moribundo agonizado.',
+                  'Gloriously equipped, our champion won all his battles, until the one in which a villainous channeler was in the audience. That night, his entire body necrotized, and left us with a dying man in agony.',
                 effects:
-                  'Em pós-combates, alvo perde um percentual de sua vida base, igual a 55% menos 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
-                  'O percentual de vida a ser perdida é ajustado para 90% caso ultrapasse esse valor.'
+                  'In post-combats, target loses a percentage of their base health, equal to 55% minus 5% per point of their stamina plus 10% per point of this spell\'s current potency.\n\n' +
+                  'The percentage of health to be lost is adjusted to 90% if it exceeds this value.'
               };
             case 'heartstop':
               return {
                 title: 'Heartstop',
                 epigraph:
-                  'Após minha infiltração no acampamento, o capitão, pouco tempo depois que o avistei, foi acometido por uma parada cardíaca fatal. Seus subalternos acharam que foi uma morte de causas naturais.',
+                  'After my infiltration into the camp, the captain, shortly after I spotted him, was stricken with a fatal cardiac arrest. His subordinates thought it was a death of natural causes.',
                 effects:
-                  'Afasta alvo.\n\n' +
-                  'O custo de mana desta magia é igual ao vigor de alvo.'
+                  'Withdrawns target.\n\n' +
+                  'This spell\'s minimum mana cost is equal to target\'s stamina.'
               };
             case 'shrinkage':
               return {
                 title: 'Shrinkage',
                 epigraph:
-                  'Encolhido para o tamanho de uma criança, aquele guerreiro não representava mais uma grande ameaça.',
+                  'Some human cities use in their toils orcs, brought by expeditions to wildlands. There, it is common for punishments to be applied to an orc while they are shrunk, to soften their reactiveness.',
                 effects:
-                  'O tamanho de alvo deve ser maior que pequeno.\n\n' +
-                  'Alvo e seus vinculados com tamanho o mudam para o imediatamente menor que o atual, sofrendo no processo os ajustes relativos à mudança de tamanho.\n\n' +
-                  'Esta magia pode persistir por até 4 turnos, e seu custo de mana mínimo aumenta em 1 para cada vinculado de alvo com tamanho.'
+                  'Target\'s size must be larger than small.\n\n' +
+                  'Target and their attachments with size change it to the one immediately smaller than the current one, undergoing in the process the adjustments related to size changes.\n\n' +
+                  'This spell can persist for up to 4 turns, and its minimum mana cost increases by 1 for each attachment of target with size.'
               };
             case 'barkskin':
               return {
