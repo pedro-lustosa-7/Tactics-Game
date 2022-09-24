@@ -989,8 +989,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The death of who wears this amulet does not leave them too far from the living. The spirit of the dead is still able to perform some of their earthly duties, provided they are committed to that.',
                 effects:
-                  'Reactivates owner in the pre-combat of the battle turn following the one in which they are withdrawn, while permanently projected and occupying a chosen unoccupied card slot of your grid.\n\n' +
-                  'This implement has no effect if in the pre-combat in which it would take place there is no unoccupied card slot in your grid.'
+                  'Reactivates owner in the pre-combat of the battle turn following the one in which they are withdrawn, while permanently projected and occupying a chosen unoccupied card slot of your field grid.\n\n' +
+                  'This implement has no effect if in the pre-combat in which it would take place there is no unoccupied card slot in your field grid.'
               };
             case 'orichalcum-pendant':
               return {
@@ -1444,7 +1444,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a mundane item withdrawn.\n\n' +
                   'Suspends target.\n\n' +
-                  'This spell\'s mana cost is equal to 1 plus target\'s size, while converted to: 0 for null; 1 for small; 2 for medium; 3 for large.'
+                  'This spell\'s minimum mana cost is equal to 1 plus target\'s size, while converted to: 0 for null; 1 for small; 2 for medium; 3 for large.'
               };
             case 'ruination':
               return {
@@ -1454,7 +1454,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a mundane item in use.\n\n' +
                   'Withdraws target.\n\n' +
-                  'This spell\'s mana cost is equal to 1 plus target\'s size, while converted to: 0 for null; 1 for small; 2 for medium; 3 for large.'
+                  'This spell\'s channeling is prevented if when in progress target is disused, and its minimum mana cost is equal to 1 plus target\'s size, while converted to: 0 for null; 1 for small; 2 for medium; 3 for large.'
               };
             case 'withering-slash':
               return {
@@ -1480,35 +1480,36 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Sanctuary',
                 epigraph:
-                  'Enquanto estivermos neste forte, nossas feridas serão curadas pela energia mágica que nosso canalizador projetou.',
+                  'A powerful healing energy circulated through the fort we were in. When the soldiers returned, no matter how bad the condition of the wounded was, within a short time they were all fully healed.',
                 effects:
-                  'Em pré-combates, entes bióticos em tua grade restauram sua vida para o valor base.'
+                  'In pre-combats, biotic beings in your field grid restore their health to the base value.'
               };
             case 'abiosphere':
               return {
                 title: 'Abiosphere',
                 epigraph:
-                  'Aos poucos, a energia de todos naquele acantonamento foi sendo sugada. Os que não saíram a tempo encontraram lá seu leito de morte, já adoecidos demais para se importarem.',
+                  'Unbeknown to the occupants, the cantonment had been enveloped in a magical sphere hostile to life. All vitality there was gradually sucked out, and whoever didn\'t get out in time was taken by illness.',
                 effects:
-                  'Em pré-combates, entes bióticos na grade do oponente ganham 1 marcador de enfermo por turno da batalha concluído desde que esta magia entrou em seu uso atual.'
+                  'In pre-combats, biotic beings in the opponent\'s field grid gain 1 diseased marker per battle turn ended since this spell came into its current use.'
               };
             case 'hypergravity':
               return {
                 title: 'Hypergravity',
                 epigraph:
-                  'Senti uma forte pressão contra meu corpo, e cada novo passo passou a demandar mais esforço. Ao meu redor, muitos colegas de armaduras, com dificuldade para se manterem de pé, achoavam-se.',
+                  'I felt a strong pressure against my body, and each new step took more of my effort. All around me, some were struggling to stand, and others were collapsing under the weight of their armor.',
                 effects:
-                  'Para todos no campo: remove condição "levitado", e impede sua aquisição; quando acima deste valor, ajusta agilidade para 3; dobra a pontuação de peso de equipamentos.\n\n' +
-                  'Ante contagens de peso ajustadas para além do limite, remove equipamentos embutidos e suspende os externos, sob esta precedência: externo, embutido; pesado, médio; apetrecho, traje, arma. Esta magia disputa com "Hipogravidade".'
+                  'For everyone in the field: removes "levitated" condition, and prevents its acquisition; sets agility to 3, when above this value; doubles the weight score from items. ' +
+                  'For weight counts adjusted above the limit, removes embedded items and suspends external ones, under this precedence: external, embedded; heavy, medium; implement, garment, weapon.\n\n' +
+                  'This spell clashes with "Hypogravity".'
               };
             case 'hypogravity':
               return {
                 title: 'Hypogravity',
                 epigraph:
-                  'Ao correr, percebi quão fácil era saltar; ao saltar, percebi quão fácil era voar. Logo parte da luta estava sendo travada acima do solo, sobre os menos afortunados em peso.',
+                  'As I ran, I realized how easy it was to jump; as I jumped, I realized how easy it was to fly. Soon part of the battle was being fought above ground, over those less fortunate in weight.',
                 effects:
-                  'No campo, tornam-se levitados todos os mortos-vivos e bestas, assim como os humanoides cuja contagem de peso atual for de até: 2, para os de tamanho pequeno; 1, para os de tamanho médio; 0, para os de tamanho grande.\n\n' +
-                  'Esta magia disputa com "Hipergravidade".'
+                  'In the field, all undead and beasts become levitated, as well as humanoids whose current weight count is up to: 2, for those whose size is small; 1, for those whose size is medium; 0, for those whose size is large.\n\n' +
+                  'This spell clashes with "Hypergravity".'
               };
             case 'magical-missile':
               return {

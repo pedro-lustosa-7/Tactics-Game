@@ -989,8 +989,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A morte de quem porta este amuleto não o deixa muito distante dos vivos. O espírito do morto ainda consegue exercer alguns de seus deveres terrenos, estando comprometido com eles.',
                 effects:
-                  'Reativa dono no pré-combate do turno da batalha seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa desocupada de tua grade, a tua escolha.\n\n' +
-                  'Este apetrecho não surte efeito caso no pré-combate em que ocorreria não haja nenhuma casa desocupada em tua grade.'
+                  'Reativa dono no pré-combate do turno da batalha seguinte ao em que ele for afastado, enquanto permanentemente projetado e ocupando uma casa desocupada de tua grade do campo, a tua escolha.\n\n' +
+                  'Este apetrecho não surte efeito caso no pré-combate em que ocorreria não haja nenhuma casa desocupada em tua grade do campo.'
               };
             case 'orichalcum-pendant':
               return {
@@ -1443,7 +1443,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser um equipamento mundano afastado.\n\n' +
                   'Suspende alvo.\n\n' +
-                  'O custo de mana desta magia é igual a 1 mais o tamanho de alvo, enquanto convertido em: 0 para nulo; 1 para pequeno; 2 para médio; 3 para grande.'
+                  'O custo de mana mínimo desta magia é igual a 1 mais o tamanho de alvo, enquanto convertido em: 0 para nulo; 1 para pequeno; 2 para médio; 3 para grande.'
               };
             case 'ruination':
               return {
@@ -1453,7 +1453,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser um equipamento mundano em uso.\n\n' +
                   'Afasta alvo.\n\n' +
-                  'O custo de mana desta magia é igual a 1 mais o tamanho de alvo, enquanto convertido em: 0 para nulo; 1 para pequeno; 2 para médio; 3 para grande.'
+                  'A canalização desta magia é impedida caso em seu andamento alvo seja desusado, e seu custo de mana mínimo é igual a 1 mais o tamanho de alvo, enquanto convertido em: 0 para nulo; 1 para pequeno; 2 para médio; 3 para grande.'
               };
             case 'withering-slash':
               return {
@@ -1479,32 +1479,33 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Santuário',
                 epigraph:
-                  'Enquanto estivermos neste forte, nossas feridas serão curadas pela energia mágica que nosso canalizador projetou.',
+                  'Uma poderosa energia curativa circulava pelo forte em que estávamos. Quando os soldados retornavam, não importava quão ruim fosse a situação dos feridos, em pouco tempo todos eram plenamente curados.',
                 effects:
-                  'Em pré-combates, entes bióticos em tua grade restauram sua vida para o valor base.'
+                  'Em pré-combates, entes bióticos em tua grade do campo restauram sua vida para o valor base.'
               };
             case 'abiosphere':
               return {
                 title: 'Abiosfera',
                 epigraph:
-                  'Aos poucos, a energia de todos naquele acantonamento foi sendo sugada. Os que não saíram a tempo encontraram lá seu leito de morte, já adoecidos demais para se importarem.',
+                  'Sem que os ocupantes soubessem, o acantonamento fora envolto em uma esfera mágica hostil à vida. Toda vitalidade lá foi gradualmente sugada, e quem não saiu a tempo adoeceu até ser medicado com morte.',
                 effects:
-                  'Em pré-combates, entes bióticos na grade do oponente ganham 1 marcador de enfermo por turno da batalha concluído desde que esta magia entrou em seu uso atual.'
+                  'Em pré-combates, entes bióticos na grade do campo do oponente ganham 1 marcador de enfermo por turno da batalha concluído desde que esta magia entrou em seu uso atual.'
               };
             case 'hypergravity':
               return {
                 title: 'Hipergravidade',
                 epigraph:
-                  'Senti uma forte pressão contra meu corpo, e cada novo passo passou a demandar mais esforço. Ao meu redor, muitos colegas de armaduras, com dificuldade para se manterem de pé, achoavam-se.',
+                  'Senti uma forte pressão contra meu corpo, e cada novo passo passou a demandar mais esforço. Ao meu redor, alguns se mantinham de pé com dificuldade, e outros tombavam devido ao peso de suas armaduras.',
                 effects:
-                  'Para todos no campo: remove condição "levitado", e impede sua aquisição; quando acima deste valor, ajusta agilidade para 3; dobra a pontuação de peso de equipamentos.\n\n' +
-                  'Ante contagens de peso ajustadas para além do limite, remove equipamentos embutidos e suspende os externos, sob esta precedência: externo, embutido; pesado, médio; apetrecho, traje, arma. Esta magia disputa com "Hipogravidade".'
+                  'Para todos no campo: remove condição "levitado", e impede sua aquisição; ajusta agilidade para 3, quando acima desse valor; dobra a pontuação de peso de equipamentos. ' +
+                  'Ante contagens de peso ajustadas para além do limite, remove equipamentos embutidos e suspende os externos, sob esta precedência: externo, embutido; pesado, médio; apetrecho, traje, arma.\n\n' +
+                  'Esta magia disputa com "Hipogravidade".'
               };
             case 'hypogravity':
               return {
                 title: 'Hipogravidade',
                 epigraph:
-                  'Ao correr, percebi quão fácil era saltar; ao saltar, percebi quão fácil era voar. Logo parte da luta estava sendo travada acima do solo, sobre os menos afortunados em peso.',
+                  'Ao correr, percebi quão fácil era saltar; ao saltar, percebi quão fácil era voar. Logo parte da batalha estava sendo travada acima do solo, sobre os menos afortunados em peso.',
                 effects:
                   'No campo, tornam-se levitados todos os mortos-vivos e bestas, assim como os humanoides cuja contagem de peso atual for de até: 2, para os de tamanho pequeno; 1, para os de tamanho médio; 0, para os de tamanho grande.\n\n' +
                   'Esta magia disputa com "Hipergravidade".'
