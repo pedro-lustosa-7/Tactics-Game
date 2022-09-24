@@ -1335,7 +1335,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Regeneração',
                 epigraph:
-                  'Antes do combate, o chefe da tribo orque foi assistido por uma xamã, que proveu a seu corpo capacidades ultrarregenerativas. Assim, os ferimentos que sofreu apenas o deixaram mais determinado a lutar.',
+                  'Antes do combate, o chefe da tribo orque foi assistido por uma xamã, que proveu a seu corpo capacidades hiper-regenerativas. Assim, os ferimentos que sofreu apenas o deixaram mais determinado a lutar.',
                 effects:
                   'Em pós-combates, alvo restaura um percentual de sua vida base, igual a 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
                   'O percentual de vida a ser restaurada é ajustado para 90% caso ultrapasse esse valor.'
@@ -1409,7 +1409,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Pele Cascosa',
                 epigraph:
-                  'Aos poucos, sua pele adquiriu uma coloração amarronzada, e uma textura rugosa. Ao fim da transformação, ela lembrava a casca de uma árvore.',
+                  'Aos poucos, sua pele adquiriu uma cor marrom-escura, e se tornou rugosa e seca. Ao fim da transformação, ela lembrava a casca de uma árvore.',
                 effects:
                   'Sendo menores, alvo muda as resistências naturais para: 3 contra concussão; 3 contra corte; 3 contra perfuração.\n\n' +
                   'Em adição, a condutividade natural de alvo se torna 0, e o valor total de danos de fogo que sofrer é dobrado antes de ser infligido.\n\n' +
@@ -1419,7 +1419,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Pele Ferrosa',
                 epigraph:
-                  'Aos poucos, sua pele adquiriu uma coloração cinza prateado, e uma textura lisa. Ao fim da transformação, seu corpo parecia ter sido moldado por uma chapa de ferro.',
+                  'Aos poucos, sua pele adquiriu uma cor cinza-prata, e se tornou lisa e dura. Ao fim da transformação, seu corpo parecia ser feito de ferro.',
                 effects:
                   'Sendo menores, alvo muda as resistências naturais para: 2 contra concussão; 8 contra corte; 5 contra perfuração.\n\n' +
                   'Em adição, a condutividade natural de alvo se torna 3, e as resistências contra fogo de seus trajes são reduzidas pela metade, arredondada para baixo.\n\n' +
@@ -1429,7 +1429,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Pele Rochosa',
                 epigraph:
-                  'Aos poucos, sua pele adquiriu uma coloração cinza crômio, e uma textura granulada. Ao fim da transformação, seu corpo mais parecia uma escultura de granito.',
+                  'Aos poucos, sua pele adquiriu uma cor cinza-crômio, e se tornou granulosa e rija. Ao fim da transformação, seu corpo mais parecia uma escultura de granito.',
                 effects:
                   'Sendo menores, alvo muda as resistências naturais para: 4 contra concussão; 5 contra corte; 8 contra perfuração; 3 contra fogo.\n\n' +
                   'Em adição, alvo ganha 2 pontos de penalidade em manobras próximas, e é afastado ao, em um ataque, sofrer um dano físico maior que metade de sua vida base.\n\n' +
@@ -1439,40 +1439,40 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Restauração',
                 epigraph:
-                  'Se com mana suficiente, um enothe é a panaceia para avarias.',
+                  'Quando com mana suficiente, um enothe é a panaceia para avarias.',
                 effects:
-                  'Alvo deve ser um equipamento teu, mundano e afastado.\n\n' +
+                  'Alvo deve ser um equipamento mundano afastado.\n\n' +
                   'Suspende alvo.\n\n' +
-                  'O custo de mana desta magia é igual à equipagem de alvo – enquanto convertida em 1 para apetrecho, 2 para arma e 3 para traje – somada a seu tamanho – enquanto convertido em 0 para nulo, 1 para pequeno, 2 para médio e 3 para grande.'
+                  'O custo de mana desta magia é igual a 1 mais o tamanho de alvo, enquanto convertido em: 0 para nulo; 1 para pequeno; 2 para médio; 3 para grande.'
               };
             case 'ruination':
               return {
                 title: 'Arruinamento',
                 epigraph:
-                  'Ao modificar a estrutura molecular de objetos – deixando-os, por exemplo, mais quebradiços ou maleáveis –, enothes conseguem facilmente os arruinar.',
+                  'Enothes conseguem facilmente arruinar um objeto ao alterar sua estrutura molecular – deixando-o, por exemplo, mais frágil ou mole.',
                 effects:
-                  'Alvo deve ser um equipamento mundano.\n\n' +
+                  'Alvo deve ser um equipamento mundano em uso.\n\n' +
                   'Afasta alvo.\n\n' +
-                  'O custo de mana desta magia é igual à equipagem de alvo – enquanto convertida em 1 para apetrecho, 2 para arma e 3 para traje – somada a seu tamanho – enquanto convertido em 0 para nulo, 1 para pequeno, 2 para médio e 3 para grande.'
+                  'O custo de mana desta magia é igual a 1 mais o tamanho de alvo, enquanto convertido em: 0 para nulo; 1 para pequeno; 2 para médio; 3 para grande.'
               };
             case 'withering-slash':
               return {
                 title: 'Corte Fulminante',
                 epigraph:
-                  'Após o enothe me devolver a espada, senti que emanava uma energia sinistra. Ao encostar seu gume em uma tora, a região tocada se corroeu até, em poucos segundos, formar um profundo sulco.',
+                  'Após o canalizador me devolver a espada, senti que emanava uma energia sinistra. Ao encostar seu gume em uma tora, a região tocada se corroeu até, em poucos segundos, formar um profundo sulco.',
                 effects:
                   'Alvo deve ser capaz de atacar com "cortar".\n\n' +
-                  'Tendo alvo infligido dano com "cortar": o defensor é afastado ou, se esse ataque já o removeria, findado; esta magia é desusada.\n\n' +
-                  'O oponente pode gastar 1 ponto de destino incontestável para que, em vez de remover seu defensor, o ataque "cortar" de alvo seja automaticamente um crítico.'
+                  'Tendo alvo infligido dano com "cortar": o defensor é afastado ou, se o ataque já o removeria, findado; esta magia é desusada.\n\n' +
+                  'O oponente pode gastar 1 ponto de destino incontestável para que, em vez de remover seu defensor, o dano do ataque "cortar" de alvo seja um crítico.'
               };
             case 'fierce-shot':
               return {
                 title: 'Disparo Penetrante',
                 epigraph:
-                  'À medida que percorria o ar, a flecha ganhava velocidade, ao invés de perder. Quando atingiu o soldado, atravessou sua armadura, seu corpo, e apenas perdeu força centenas de metros depois.',
+                  'À medida que percorria o ar, a flecha ganhava velocidade. Ao atingir o soldado, atravessou seu corpo como se ele estivesse sem nenhuma armadura, e apenas perdeu força centenas de metros depois.',
                 effects:
                   'Alvo deve ser capaz de atacar com "disparar".\n\n' +
-                  'O próximo ataque "disparar" de alvo: adiciona a seus pontos de penetração a extensão de seu alcance efetivo; é automaticamente um crítico se seu alcance efetivo for maior que R2.\n\n' +
+                  'O próximo ataque "disparar" de alvo: adiciona a seus pontos de penetração a extensão de seu alcance efetivo; automaticamente tem um dano crítico se seu alcance efetivo for maior que R2.\n\n' +
                   'Esta magia é desusada após alvo ter atacado com "disparar".'
               };
             case 'sanctuary':

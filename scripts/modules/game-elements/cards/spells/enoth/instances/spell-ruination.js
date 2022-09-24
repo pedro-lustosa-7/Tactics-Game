@@ -55,7 +55,7 @@ defineProperties: {
     let currentStats = content.stats.current;
 
     /// Alcance
-    currentStats.range = 'R3';
+    currentStats.range = 'R2';
 
     // Atribuição de propriedades de 'content.stats.current.flowCost'
     let currentFlowCost = currentStats.flowCost;
@@ -70,7 +70,7 @@ defineProperties: {
     currentManaCostToChannel.min = 1;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 6;
+    currentManaCostToChannel.max = 4;
   }
 
   // Ordem inicial das variações desta carta na grade

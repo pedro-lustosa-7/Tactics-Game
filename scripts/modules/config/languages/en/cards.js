@@ -613,7 +613,7 @@ import * as m from '../../../../modules.js';
                   'Undaunted, the dwarf struck with his enchanted maul a powerful blow against the enemy\'s chest. Upon impact, nothing remained of his rocky body but ruin and dust.',
                 effects:
                   'If attack "bash" inflicts at least 1 damage point on its target, they are stunned for the rest of the current segment if their player does not spend 1 deniable fate point.\n\n' +
-                  'Attack "bash" withdrawns targets attached to "Stoneskin" when it inflicts on them a critical damage.'
+                  'Attack "bash" withdraws targets attached to "Stoneskin" when it inflicts on them a critical damage.'
               };
             case 'gladius':
               return {
@@ -682,7 +682,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Easy to produce and – even by civilians – easy to use, few are the armies in which spears are not the main melee weapon.',
                 effects:
-                  'Attack "throw" withdrawns this weapon if it does not remove its target or if owner\'s card slot is controlled by the opponent.'
+                  'Attack "throw" withdraws this weapon if it does not remove its target or if owner\'s card slot is controlled by the opponent.'
               };
             case 'ranseur':
               return {
@@ -714,7 +714,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'With proper momentum, this spear makes its way into the body of enemies protected even by heavy armor.',
                 effects:
-                  'Attack "throw" withdrawns this weapon if it does not remove its target or if owner\'s card slot is controlled by the opponent.'
+                  'Attack "throw" withdraws this weapon if it does not remove its target or if owner\'s card slot is controlled by the opponent.'
               };
             case 'buckler':
               return {
@@ -1240,7 +1240,7 @@ import * as m from '../../../../modules.js';
                   'Anything woven by magic can be teared apart if a force as potent as that which splices the threads is applied.',
                 effects:
                   'Target must be a spell in use, and persistent or permanent.\n\n' +
-                  'Withdrawns target. You can spend 1 undeniable fate point to, instead, have target be ended.\n\n' +
+                  'Withdraws target. You can spend 1 undeniable fate point to, instead, have target be ended.\n\n' +
                   'This spell\'s mana cost is equal to target\'s current potency.'
               };
             case 'freeze':
@@ -1260,7 +1260,7 @@ import * as m from '../../../../modules.js';
                   'The most harmless spell of the enemy is the one that is never used.',
                 effects:
                   'Target must be occupied with "channel", whose targeted spell must have mana assigned to it.\n\n' +
-                  'Prevents target\'s action and withdrawns – or ends, if you spend 1 deniable fate point – the spell targeted by that action.\n\n' +
+                  'Prevents target\'s action and withdraws – or ends, if you spend 1 deniable fate point – the spell targeted by that action.\n\n' +
                   'This spell\'s mana cost is equal to half the predicted potency of the spell being channeled by target.'
               };
             case 'consume':
@@ -1336,7 +1336,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Regeneration',
                 epigraph:
-                  'Before the fight, the orc chieftain was assisted by a shaman, who provided his body with ultra-regenerative capabilities. Thus, the injuries he suffered only made him more determined to fight.',
+                  'Before the fight, the orc chieftain was assisted by a shaman, who provided his body with hyper-regenerative capabilities. Thus, the injuries he suffered only made him more determined to fight.',
                 effects:
                   'In post-combats, target restores a percentage of their base health, equal to 5% per point of their stamina plus 10% per point of this spell\'s current potency.\n\n' +
                   'The percentage of health to be restored is adjusted to 90% if it exceeds this value.'
@@ -1366,7 +1366,7 @@ import * as m from '../../../../modules.js';
                   'In large battles, enothes sometimes flank slaves and war prisoners, to whom they transfer the wounds of combatants returning from the vanguard. When all goes well.',
                 effects:
                   'Owner chooses 2 distinct targets, inclusively.\n\n' +
-                  'The first target transfers their bloodied markers and their physical damage so far taken in the current combat to the second, which is withdrawn if that damage exceeds their current health.\n\n' +
+                  'The first target transfers their bloodied markers and physical damage so far suffered in the current combat to the second, which is withdrawn if that damage exceeds their current health.\n\n' +
                   'When used, if owner is not the second target, the opponent can spend 1 deniable fate point to make them be.'
               };
             case 'weakness':
@@ -1393,7 +1393,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'After my infiltration into the camp, the captain, shortly after I spotted him, was stricken with a fatal cardiac arrest. His subordinates thought it was a death of natural causes.',
                 effects:
-                  'Withdrawns target.\n\n' +
+                  'Withdraws target.\n\n' +
                   'This spell\'s minimum mana cost is equal to target\'s stamina.'
               };
             case 'shrinkage':
@@ -1410,71 +1410,71 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Barkskin',
                 epigraph:
-                  'Aos poucos, sua pele adquiriu uma coloração amarronzada, e uma textura rugosa. Ao fim da transformação, ela lembrava a casca de uma árvore.',
+                  'Gradually, his skin took on a dark brown color, and became wrinkly and dry. At the end of the transformation, it resembled the bark of a tree.',
                 effects:
-                  'Sendo menores, alvo muda as resistências naturais para: 3 contra concussão; 3 contra corte; 3 contra perfuração.\n\n' +
-                  'Em adição, a condutividade natural de alvo se torna 0, e o valor total de danos de fogo que sofrer é dobrado antes de ser infligido.\n\n' +
-                  'Esta magia disputa com "Pele Ferrosa" e "Pele Rochosa".'
+                  'When lower, target changes their natural resistances to: 3 against blunt; 3 against slash; 3 against pierce.\n\n' +
+                  'In addition, target\'s natural conductivity becomes 0, and the total amount of fire damage they suffer is doubled before it is inflicted.\n\n' +
+                  'This spell clashes with "Ironskin" and "Stoneskin".'
               };
             case 'ironskin':
               return {
                 title: 'Ironskin',
                 epigraph:
-                  'Aos poucos, sua pele adquiriu uma coloração cinza prateado, e uma textura lisa. Ao fim da transformação, seu corpo parecia ter sido moldado por uma chapa de ferro.',
+                  'Gradually, his skin took on a silver-gray color, and became smooth and hard. At the end of the transformation, his body seemed to be made of iron.',
                 effects:
-                  'Sendo menores, alvo muda as resistências naturais para: 2 contra concussão; 8 contra corte; 5 contra perfuração.\n\n' +
-                  'Em adição, a condutividade natural de alvo se torna 3, e as resistências contra fogo de seus trajes são reduzidas pela metade, arredondada para baixo.\n\n' +
-                  'Esta magia disputa com "Pele Cascosa" e "Pele Rochosa".'
+                  'When lower, target changes their natural resistances to: 2 against blunt; 8 against slash; 5 against pierce.\n\n' +
+                  'In addition, target\'s natural conductivity becomes 3, and their garment\'s fire resistances are halved, rounded down.\n\n' +
+                  'This spell clashes with "Barkskin" and "Stoneskin".'
               };
             case 'stoneskin':
               return {
                 title: 'Stoneskin',
                 epigraph:
-                  'Aos poucos, sua pele adquiriu uma coloração cinza crômio, e uma textura granulada. Ao fim da transformação, seu corpo mais parecia uma escultura de granito.',
+                  'Gradually, his skin took on a chrome-gray color, and became grainy and stiff. At the end of the transformation, his body looked more like a granite sculpture.',
                 effects:
-                  'Sendo menores, alvo muda as resistências naturais para: 4 contra concussão; 5 contra corte; 8 contra perfuração; 3 contra fogo.\n\n' +
-                  'Em adição, alvo ganha 2 pontos de penalidade em manobras próximas, e é afastado ao, em um ataque, sofrer um dano físico maior que metade de sua vida base.\n\n' +
-                  'Esta magia disputa com "Pele Cascosa" e "Pele Ferrosa".'
+                  'When lower, target changes their natural resistances to: 4 against blunt; 5 against slash; 8 against pierce; 3 against fire.\n\n' +
+                  'In addition, target gains 2 penalty points on melee maneuvers, and is withdrawn when, in an attack, they suffer a physical damage greater than half their base health.\n\n' +
+                  'This spell clashes with "Barkskin" and "Ironskin".'
               };
             case 'restoration':
               return {
                 title: 'Restoration',
                 epigraph:
-                  'Se com mana suficiente, um enothe é a panaceia para avarias.',
+                  'When with enough mana, an enothe is the panacea for damaged equipment.',
                 effects:
-                  'Alvo deve ser um equipamento teu, mundano e afastado.\n\n' +
-                  'Suspende alvo.\n\n' +
-                  'O custo de mana desta magia é igual à equipagem de alvo – enquanto convertida em 1 para apetrecho, 2 para arma e 3 para traje – somada a seu tamanho – enquanto convertido em 0 para nulo, 1 para pequeno, 2 para médio e 3 para grande.'
+                  'Target must be a mundane item withdrawn.\n\n' +
+                  'Suspends target.\n\n' +
+                  'This spell\'s mana cost is equal to 1 plus target\'s size, while converted to: 0 for null; 1 for small; 2 for medium; 3 for large.'
               };
             case 'ruination':
               return {
                 title: 'Ruination',
                 epigraph:
-                  'Ao modificar a estrutura molecular de objetos – deixando-os, por exemplo, mais quebradiços ou maleáveis –, enothes conseguem facilmente os arruinar.',
+                  'Enothes can easily ruin an object by altering its molecular structure – making it, for example, more brittle or soft.',
                 effects:
-                  'Alvo deve ser um equipamento mundano.\n\n' +
-                  'Afasta alvo.\n\n' +
-                  'O custo de mana desta magia é igual à equipagem de alvo – enquanto convertida em 1 para apetrecho, 2 para arma e 3 para traje – somada a seu tamanho – enquanto convertido em 0 para nulo, 1 para pequeno, 2 para médio e 3 para grande.'
+                  'Target must be a mundane item in use.\n\n' +
+                  'Withdraws target.\n\n' +
+                  'This spell\'s mana cost is equal to 1 plus target\'s size, while converted to: 0 for null; 1 for small; 2 for medium; 3 for large.'
               };
             case 'withering-slash':
               return {
                 title: 'Withering Slash',
                 epigraph:
-                  'Após o enothe me devolver a espada, senti que emanava uma energia sinistra. Ao encostar seu gume em uma tora, a região tocada se corroeu até, em poucos segundos, formar um profundo sulco.',
+                  'After the channeler returned the sword to me, I felt a sinister energy emanating from it. When I touched its edge on a log, the touched area corroded until, in a few seconds, it formed a deep groove.',
                 effects:
-                  'Alvo deve ser capaz de atacar com "cortar".\n\n' +
-                  'Tendo alvo infligido dano com "cortar": o defensor é afastado ou, se esse ataque já o removeria, findado; esta magia é desusada.\n\n' +
-                  'O oponente pode gastar 1 ponto de destino incontestável para que, em vez de remover seu defensor, o ataque "cortar" de alvo seja automaticamente um crítico.'
+                  'Target must be able to attack with "cut".\n\n' +
+                  'When target inflicts damage with "cut": the defender is withdrawn or, if the attack would already remove them, is ended; this spell is disused.\n\n' +
+                  'The opponent can spend 1 undeniable fate point so that, instead of removing its defender, target\'s "cut" attack damage is a critical.'
               };
             case 'fierce-shot':
               return {
                 title: 'Fierce Shot',
                 epigraph:
-                  'À medida que percorria o ar, a flecha ganhava velocidade, ao invés de perder. Quando atingiu o soldado, atravessou sua armadura, seu corpo, e apenas perdeu força centenas de metros depois.',
+                  'As it traveled through the air, the arrow gained speed. When it hit the soldier, it went through his body as if he were without any armor, and only lost strength hundreds of meters later.',
                 effects:
-                  'Alvo deve ser capaz de atacar com "disparar".\n\n' +
-                  'O próximo ataque "disparar" de alvo: adiciona a seus pontos de penetração a extensão de seu alcance efetivo; é automaticamente um crítico se seu alcance efetivo for maior que R2.\n\n' +
-                  'Esta magia é desusada após alvo ter atacado com "disparar".'
+                  'Target must be able to attack with "shoot".\n\n' +
+                  'The next attack "shoot" from target: adds to its penetration points the extent of its effective range; automatically has a critical damage if its effective range is greater than R2.\n\n' +
+                  'This spell is disused after target has attacked with "shoot".'
               };
             case 'sanctuary':
               return {
