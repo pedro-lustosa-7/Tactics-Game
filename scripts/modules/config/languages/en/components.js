@@ -70,6 +70,14 @@ import * as m from '../../../../modules.js';
       };
     }
 
+    // Para as listas de cartas
+    components.cardsList = function () {
+      return {
+        price: 'Price',
+        mainDeckCoins: 'Available coins for the main deck'
+      };
+    }
+
     // Para a tela de visualização de baralhos
     components.deckViewingScreen = function () {
       return {

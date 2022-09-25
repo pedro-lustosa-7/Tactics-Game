@@ -245,7 +245,8 @@ export const CardsList = function ( config = {} ) {
   /// Geração das entradas de cartas
   buildEntries: {
     // Identificadores
-    let coinsIconHoverText = type == 'command' ? 'Moedas disponíveis para o baralho principal' : 'Preço';
+    let cardsListTexts = m.languages.components.cardsList(),
+        coinsIconHoverText = type == 'command' ? cardsListTexts.mainDeckCoins : cardsListTexts.price;
 
     // Itera por cartas da lista
     for( let card of this.cards ) {
@@ -385,7 +386,8 @@ defineProperties: {
       coinsText.text = ( !card.content.stats.command ? card.coins.current : card.content.stats.command.availableCoins.mainDeck ).toString();
 
       // Atualização do texto suspenso sobre o preço da carta da entrada alvo, se ela não for um comandante
-      if( !card.content.stats.command ) coinsText.hoverText = card.coins.base != card.coins.current ? `Base: ${ card.coins.base }` : '';
+      if( !card.content.stats.command )
+        coinsText.hoverText = card.coins.base != card.coins.current ? `${ m.languages.snippets.base }: ${ card.coins.base }` : '';
 
       // Posicionamentos
 

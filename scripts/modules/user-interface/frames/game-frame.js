@@ -1401,7 +1401,7 @@ defineProperties: {
                 icon = attackSection.icons[i],
                 text = attackSection.texts[i],
                 baseStat = name in attack.damage ? cardEffectivity.base.attacks[ index ].damage[ name ] : cardEffectivity.base.attacks[ index ][ name ],
-                iconHoverText = name in attack.damage ? 'Dano de ' + m.languages.keywords.getDamage( name ) : m.languages.keywords.getStat( name );
+                iconHoverText = name in attack.damage ? m.languages.snippets.getDamageType( name ) : m.languages.keywords.getStat( name );
 
             // Ajuste de cor do texto
             if( text.text > baseStat ) text.tint = m.data.colors.green
@@ -2294,7 +2294,7 @@ defineProperties: {
             ) +
 
             /// Mana total atual
-            `\n${ frameTexts.manaAmount.path }: ${ cardChanneling.mana.current.total }` +
+            `\n${ frameTexts.manaAmount.total }: ${ cardChanneling.mana.current.total }` +
 
             /// Mana total base
             ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ?
