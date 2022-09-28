@@ -1336,7 +1336,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Regeneration',
                 epigraph:
-                  'Before the fight, the orc chieftain was assisted by a shaman, who provided his body with hyper-regenerative capabilities. Thus, the injuries he suffered only made him more determined to fight.',
+                  'Before the fight, the orc chieftain was assisted by a shaman, who provided his body with hyper-regenerative capabilities. Thus, the injuries he suffered only made him fight more fiercely.',
                 effects:
                   'In post-combats, target restores a percentage of their base health, equal to 5% per point of their stamina plus 10% per point of this spell\'s current potency.\n\n' +
                   'The percentage of health to be restored is adjusted to 90% if it exceeds this value.'
@@ -1561,7 +1561,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Charged Aura',
                 epigraph:
-                  'Os companheiros do feiticeiro sabiam que não era uma boa ideia se aproximar demais dele enquanto combatia na vanguarda. Os inimigos que ele matou também descobriram isso, de uma forma mais chocante.',
+                  'That warrior\'s fellows knew it was not a good idea to fight alongside him. The enemies he faced found out the reason, that shocked them.',
                 effects:
                   'Em paradas de combate próximo com alvo lançadas por armas de alcance inferior a M4, seu outro participante sofre 1 ponto de dano de choque por ponto de ataque da parada, após a atribuição destes.\n\n' +
                   'Caso o dano desta magia atordoe seu alvo, a parada de combate é encerrada e: se esse alvo tiver a iniciado, o ataque é impedido; do contrário, todos seus pontos de ataque são infligidos.'
@@ -1599,7 +1599,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Air Cocoon',
                 epigraph:
-                  'Correntes de ar fortes o cercaram, envolvendo-o em uma bolha quase palpável. Esse vento acompanhava seus passos – como se orbitando seu corpo –, e defletia com facilidade as flechas que o miravam.',
+                  'Strong streams of air surrounded him, and enveloped his body in an almost palpable sphere. This sphere followed his steps – as if orbiting him –, and easily deflected arrows that hit it.',
                 effects:
                   'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".'
               }

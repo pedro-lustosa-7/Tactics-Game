@@ -1335,7 +1335,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Regeneração',
                 epigraph:
-                  'Antes do combate, o chefe da tribo orque foi assistido por uma xamã, que proveu a seu corpo capacidades hiper-regenerativas. Assim, os ferimentos que sofreu apenas o deixaram mais determinado a lutar.',
+                  'Antes do combate, o chefe da tribo orque foi assistido por uma xamã, que proveu seu corpo de capacidades hiper-regenerativas. Assim, os ferimentos que sofreu apenas o fizeram lutar mais ferozmente.',
                 effects:
                   'Em pós-combates, alvo restaura um percentual de sua vida base, igual a 5% por ponto de seu vigor mais 10% por ponto da potência atual desta magia.\n\n' +
                   'O percentual de vida a ser restaurada é ajustado para 90% caso ultrapasse esse valor.'
@@ -1560,7 +1560,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Aura Eletrificante',
                 epigraph:
-                  'Os companheiros do feiticeiro sabiam que não era uma boa ideia se aproximar demais dele enquanto combatia na vanguarda. Os inimigos que ele matou também descobriram isso, de uma forma mais chocante.',
+                  'Os companheiros daquele guerreiro sabiam que não era uma boa ideia lutar ao seu lado. Os inimigos que ele enfrentou descobriram o motivo, que os chocou.',
                 effects:
                   'Em paradas de combate próximo com alvo lançadas por armas de alcance inferior a M4, seu outro participante sofre 1 ponto de dano de choque por ponto de ataque da parada, após a atribuição destes.\n\n' +
                   'Caso o dano desta magia atordoe seu alvo, a parada de combate é encerrada e: se esse alvo tiver a iniciado, o ataque é impedido; do contrário, todos seus pontos de ataque são infligidos.'
@@ -1598,7 +1598,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Casulo Eólico',
                 epigraph:
-                  'Correntes de ar fortes o cercaram, envolvendo-o em uma bolha quase palpável. Esse vento acompanhava seus passos – como se orbitando seu corpo –, e defletia com facilidade as flechas que o miravam.',
+                  'Fortes correntes de ar o cercaram, e o envolveram em uma esfera quase palpável. Essa esfera acompanhava seus passos – como se orbitasse seu corpo –, e defletia com facilidade flechas que a atingiam.',
                 effects:
                   'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".'
               }
