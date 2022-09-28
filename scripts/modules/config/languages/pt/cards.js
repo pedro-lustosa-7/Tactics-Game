@@ -1514,16 +1514,16 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Mísseis Mágicos',
                 epigraph:
-                  'Projéteis compridos, estalantes com o mana, tomaram forma em torno do canalizador, e, impulsionados por sua vontade, dispararam acima do campo de batalha até colidirem contra seus alvos.',
+                  'O powthe se concentrou, e em pouco tempo materializou com seu mana projéteis ogivais e azulados. Movidos por sua vontade, eles sobrevoaram o campo de batalha até mergulharem de encontro a seus alvos.',
                 effects:
-                  'Por mana gasto, gera 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
-                  'Dono, então, dispara cada ataque contra um alvo discreto.'
+                  'Por ponto de mana gasto com a canalização desta magia, gera 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
+                  'Dono, então, dispara cada ataque contra um alvo discreto, mas não necessariamente distinto.'
               };
             case 'mage-armor':
               return {
                 title: 'Armadura Arcana',
                 epigraph:
-                  'Fui envolvido por uma aura de energia azul e cintilante. Embora muito sutil para afetar a arremetida de uma espada, sabia que ela interromperia bem qualquer energia mânica que tentasse a atravessar.',
+                  'Fui envolvido por uma aura azul e cintilante. Embora ela não me protegeria da arremetida de uma espada, sabia que dissiparia bem qualquer disparo mânico que a atingisse.',
                 effects:
                   'Concede a alvo 4 pontos de resistência natural contra mana.'
               };
@@ -1550,10 +1550,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Erupção Voltaica',
                 epigraph:
-                  'Uma corrente elétrica ganhou força circulando por minha armadura, até subitamente se projetar para meus agressores, através de raios distintos.',
+                  'Os lobos investiram contra o powthe, que os fitava com calma. Ao chegarem a poucos metros do canalizador, de súbito foram eletrocutados por vários raios que se projetaram de sua cota de malhas.',
                 effects:
                   'Alvo deve compartilhar sua casa com ao menos 1 ocupante, e ambos devem ter condutividade.\n\n' +
-                  'Ao ser usada, gera 1 ataque de 10 pontos e 1 ponto de dano de choque. Cada sustentação adiciona ao ataque 1 ponto de dano.\n\n' +
+                  'Ao ser usada, gera 1 ataque de 6 pontos e 1 ponto de dano de choque. Cada sustentação aumenta esse dano em 1 ponto.\n\n' +
                   'Ao ser desusada, se esta magia não foi impedida seu ataque mira alvo e todos em sua casa com a maior condutividade.'
               }
             case 'charged-aura':
@@ -1588,11 +1588,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Redemoinho',
                 epigraph:
-                  'Bem, fiz um redemoinho próximo ao local da batalha, e o conduzi para seu centro. E ele encerrou a luta, conforme me pediram; não tenho culpa de para onde seus ventos também levaram alguns dos nossos.',
+                  'Bem, fiz um redemoinho nas redondezas, e o conduzi para o centro da batalha. E ele encerrou a luta, conforme vocês queriam; não tenho culpa de para onde seus ventos levaram alguns dos nossos.',
                 effects:
                   'Alvo deve ser uma zona de engajamento.\n\n' +
-                  'Os ocupantes de alvo esgotam-se, e podes mover cada um para zonas de engajamento ou casas desocupadas de seu jogador, sob um alcance distante máximo igual ao mana gasto menos 1.\n\n' +
-                  'Para cada um que moveres, o oponente pode gastar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.'
+                  'Os ocupantes de alvo se esgotam, e podes mover cada um para [zonas de engajamento/casas desocupadas de seu jogador] que sejam abarcadas por um alcance de escopo R e extensão máxima igual ao mana gasto com a canalização desta magia menos 1. ' +
+                  'Por ocupante que moveres, o oponente pode gastar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.'
               }
             case 'air-cocoon':
               return {
@@ -1623,10 +1623,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Dardos Flamejantes',
                 epigraph:
-                  'Projéteis feitos de puro fogo desceram contra o soldado, e chamuscaram seu corpo. Ele não conseguiu apagar as chamas antes que um inimigo aproveitasse a distração para o lancear fatalmente.',
+                  'Distraído com a luta, o soldado não conseguiu evitar que o fogo do projétil que o acertara se alastrasse por seu flanco. Ao tentar o apagar, o adversário aproveitou a brecha para o lancear fatalmente.',
                 effects:
-                  'Por mana gasto, gera 1 ataque de 1 ponto e 3 pontos de dano de fogo.\n\n' +
-                  'Dono, então, dispara cada ataque contra um alvo discreto.'
+                  'Por ponto de mana gasto com a canalização desta magia, gera 1 ataque de 1 ponto e 3 pontos de dano de fogo.\n\n' +
+                  'Dono, então, dispara cada ataque contra um alvo discreto, mas não necessariamente distinto.'
               }
             case 'fire-ring':
               return {
@@ -1660,9 +1660,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Aperto da Terra',
                 epigraph:
-                  'O ogro pensou que o encurralara, mas, ao avançar contra o canalizador, seus pés afundaram na terra. Enquanto ele tentava os libertar, o powthe, sorrindo, desejou-lhe boa sorte antes de ir embora.',
+                  'O ogro pensou que o encurralara, mas, ao avançar contra o powthe, seus pés afundaram na terra. Enquanto ele tentava os libertar, o canalizador, sorrindo, desejou-lhe boa sorte antes de ir embora.',
                 effects:
-                  'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
+                  'Alvo não deve ser uma salamandra, e esta magia não surte efeito caso ele esteja levitado.\n\n' +
                   'Alvo não pode: gastar sua agilidade; tornar-se levitado; acionar "engajar", "interceptar", "desengajar", "posicionar", "recuar" e – para ataques próximos – "atacar".'
               }
             case 'earth-den':

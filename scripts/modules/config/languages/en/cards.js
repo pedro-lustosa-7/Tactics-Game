@@ -1515,18 +1515,18 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Magical Missile',
                 epigraph:
-                  'Projéteis compridos, estalantes com o mana, tomaram forma em torno do canalizador, e, impulsionados por sua vontade, dispararam acima do campo de batalha até colidirem contra seus alvos.',
+                  'The powthe concentrated, and in a short time materialized with his mana blue, pointed projectiles. Propelled by his will, they flew over the battlefield until they plunged towards their targets.',
                 effects:
-                  'Por mana gasto, gera 1 ataque de 1 ponto e 3 pontos de dano de mana.\n\n' +
-                  'Dono, então, dispara cada ataque contra um alvo discreto.'
+                  'Per mana point spent on this spell\'s channeling, generates 1 attack of 1 point and 3 mana damage points.\n\n' +
+                  'Owner, then, shoots each attack at a discrete, but not necessarily distinct target.'
               };
             case 'mage-armor':
               return {
                 title: 'Mage Armor',
                 epigraph:
-                  'Fui envolvido por uma aura de energia azul e cintilante. Embora muito sutil para afetar a arremetida de uma espada, sabia que ela interromperia bem qualquer energia mânica que tentasse a atravessar.',
+                  'I was enveloped in a blue, shimmering aura. Although it would not protect me from a sword strike, I knew that it would dissipate well any mana shot that hit it.',
                 effects:
-                  'Concede a alvo 4 pontos de resistência natural contra mana.'
+                  'Grants target 4 points of natural mana resistance.'
               };
             case 'mana-disruption':
               return {
@@ -1551,11 +1551,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Voltaic Outburst',
                 epigraph:
-                  'Uma corrente elétrica ganhou força circulando por minha armadura, até subitamente se projetar para meus agressores, através de raios distintos.',
+                  'The wolves charged at the powthe, who stared at them calmly. As they got within a few feet of the channeler, they were suddenly electrocuted by several lightning bolts that came out of his chain mail.',
                 effects:
-                  'Alvo deve compartilhar sua casa com ao menos 1 ocupante, e ambos devem ter condutividade.\n\n' +
-                  'Ao ser usada, gera 1 ataque de 10 pontos e 1 ponto de dano de choque. Cada sustentação adiciona ao ataque 1 ponto de dano.\n\n' +
-                  'Ao ser desusada, se esta magia não foi impedida seu ataque mira alvo e todos em sua casa com a maior condutividade.'
+                  'Target\'s card slot must have at least 1 other occupant, and both must have conductivity.\n\n' +
+                  'When used, generates 1 attack of 6 points and 1 shock damage point. Each sustaining increases the attack\'s damage by 1 point.\n\n' +
+                  'When disused, if this spell was not prevented its attack is directed to target and all in their card slot with the highest conductivity.'
               }
             case 'charged-aura':
               return {
@@ -1589,11 +1589,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Whirlwind',
                 epigraph:
-                  'Bem, fiz um redemoinho próximo ao local da batalha, e o conduzi para seu centro. E ele encerrou a luta, conforme me pediram; não tenho culpa de para onde seus ventos também levaram alguns dos nossos.',
+                  'Well, I made a whirlwind nearby, and led it into the center of the battle. And it ended the fight, as you wanted; it\'s not my fault to where its winds took some of ours.',
                 effects:
-                  'Alvo deve ser uma zona de engajamento.\n\n' +
-                  'Os ocupantes de alvo esgotam-se, e podes mover cada um para zonas de engajamento ou casas desocupadas de seu jogador, sob um alcance distante máximo igual ao mana gasto menos 1.\n\n' +
-                  'Para cada um que moveres, o oponente pode gastar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.'
+                  'Target must be an engagement zone.\n\n' +
+                  'Target\'s occupants are exhausted, and you can move each one to [engagement zones/their player\'s unoccupied card slots] that are encompassed by a range of ranged scope and maximum extension equal to the mana spent on this spell\'s channeling minus 1. ' +
+                  'Per occupant you move, the opponent can spend 1 undeniable fate point to move another, under equal restrictions.'
               }
             case 'air-cocoon':
               return {
@@ -1624,10 +1624,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Flaming Darts',
                 epigraph:
-                  'Projéteis feitos de puro fogo desceram contra o soldado, e chamuscaram seu corpo. Ele não conseguiu apagar as chamas antes que um inimigo aproveitasse a distração para o lancear fatalmente.',
+                  'Distracted by the fight, the soldier was unable to prevent the fire from the projectile that had hit him from spreading across his flank. As he tried to put it out, his opponent fatally speared him.',
                 effects:
-                  'Por mana gasto, gera 1 ataque de 1 ponto e 3 pontos de dano de fogo.\n\n' +
-                  'Dono, então, dispara cada ataque contra um alvo discreto.'
+                  'Per mana point spent on this spell\'s channeling, generates 1 attack of 1 point and 3 fire damage points.\n\n' +
+                  'Owner, then, shoots each attack at a discrete, but not necessarily distinct target.'
               }
             case 'fire-ring':
               return {
@@ -1661,10 +1661,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Earth Grip',
                 epigraph:
-                  'O ogro pensou que o encurralara, mas, ao avançar contra o canalizador, seus pés afundaram na terra. Enquanto ele tentava os libertar, o powthe, sorrindo, desejou-lhe boa sorte antes de ir embora.',
+                  'The ogre thought he had him cornered, but as he advanced towards the powthe, his feet sank into the earth. As he tried to free them, the channeler, smiling, wished him good luck before leaving.',
                 effects:
-                  'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
-                  'Alvo não pode: gastar sua agilidade; tornar-se levitado; acionar "engajar", "interceptar", "desengajar", "posicionar", "recuar" e – para ataques próximos – "atacar".'
+                  'Target must not be a salamander, and this spell has no effect if they are levitated.\n\n' +
+                  'Target cannot: spend their agility; become levitated; commit "engage", "intercept", "disengage", "relocate", "retreat" and – for melee attacks – "attack".'
               }
             case 'earth-den':
               return {
