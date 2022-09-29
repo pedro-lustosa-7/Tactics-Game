@@ -1563,8 +1563,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'That warrior\'s fellows knew it was not a good idea to fight alongside him. The enemies he faced found out the reason, that shocked them.',
                 effects:
-                  'Em paradas de combate próximo com alvo lançadas por armas de alcance inferior a M4, seu outro participante sofre 1 ponto de dano de choque por ponto de ataque da parada, após a atribuição destes.\n\n' +
-                  'Caso o dano desta magia atordoe seu alvo, a parada de combate é encerrada e: se esse alvo tiver a iniciado, o ataque é impedido; do contrário, todos seus pontos de ataque são infligidos.'
+                  'In melee combat breaks with target thrown by attacks whose range is less than M5, after assigning its attack points its other participant suffers 1 attack of 1 point and shock damage equal to the combat break\'s attack points minus 2.\n\n' +
+                  'If this spell\'s damage stuns its target, the combat break is finished and: if that target has initiated it, the attack is prevented; otherwise, all attack points are inflicted.'
               }
             case 'thunder-strike':
               return {
@@ -1599,9 +1599,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Air Cocoon',
                 epigraph:
-                  'Strong streams of air surrounded him, and enveloped his body in an almost palpable sphere. This sphere followed his steps – as if orbiting him –, and easily deflected arrows that hit it.',
+                  'Strong streams of air surrounded him, and enveloped his body in an almost palpable sphere. This sphere followed his steps – as if orbiting him –, and easily deflected incoming arrows.',
                 effects:
-                  'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".'
+                  'During the use of this spell, target cannot [attack with/be targeted by] "shoot" and "throw".'
               }
             case 'miasma':
               return {
@@ -1633,10 +1633,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Fire Ring',
                 epigraph:
-                  'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. Recebi as chamas com hospitalidade, pois elas dissuadiram aquela corja de me atacar.',
+                  'The goblin thought he would be able to flee after his sneak attack, but he had to halt after flames of magical fire erupted around him, surrounding him until his enemies closed in.',
                 effects:
-                  'Não estando levitado, desabilita de alvo as ações “engajar”, "interceptar", "desengajar" e "recuar". Não estando levitados, entre alvo e outros entes físicos desabilita a ação “atacar”.\n\n' +
-                  'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem acionar essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.'
+                  'If not levitated, disables for target the actions "retreat", "engage", "intercept" and "disengage". Between target and other physical beings, disables the action “attack” for those not levitated.\n\n' +
+                  'Aside from ranged attacks, beings without will or with fire resistance can still commit these actions, after suffering 1 attack of 10 points and 2 fire damage points when they commit the first. Moreover, if that committer is target, this spell is disused.'
               }
             case 'fireball':
               return {
@@ -1670,10 +1670,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Earth Den',
                 epigraph:
-                  'Abaixo de nossos pés, o inimigo se esconde. O covarde moldou a terra para lhe tunelar um abrigo, mas sua magia não pode sustentar essa estrutura indefinidamente. Em algum momento, ele terá de subir.',
+                  'Beneath our feet, the enemy hides. The coward has shaped the earth to burrow into a shelter, but his magic cannot persist for much longer. At some point, he will have to come up.',
                 effects:
-                  'Alvo deve ser dono e estar na retaguarda. Esta magia é desusada caso ele se desloque da casa em que a usou.\n\n' +
-                  'Em combates, alvo: inicia o período esgotado; não pode ser o alvo direto de ações; não é afetado por ataques e disparos mágicos.'
+                  'Target must be owner and be in the rearguard.\n\n' +
+                  'In combats, target: starts the period exhausted; cannot be the direct target of actions; is not affected by attacks.\n\n' +
+                  'This spell is disused if target moves out of the card slot where used it.'
               }
             case 'fissure':
               return {

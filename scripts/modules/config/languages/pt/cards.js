@@ -1562,8 +1562,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Os companheiros daquele guerreiro sabiam que não era uma boa ideia lutar ao seu lado. Os inimigos que ele enfrentou descobriram o motivo, que os chocou.',
                 effects:
-                  'Em paradas de combate próximo com alvo lançadas por armas de alcance inferior a M4, seu outro participante sofre 1 ponto de dano de choque por ponto de ataque da parada, após a atribuição destes.\n\n' +
-                  'Caso o dano desta magia atordoe seu alvo, a parada de combate é encerrada e: se esse alvo tiver a iniciado, o ataque é impedido; do contrário, todos seus pontos de ataque são infligidos.'
+                  'Em paradas de combate próximo com alvo lançadas por ataques de alcance inferior a M5, após a atribuição de seus pontos de ataque seu outro participante sofre 1 ataque de 1 ponto e dano de choque igual aos pontos de ataque da parada menos 2.\n\n' +
+                  'Caso o dano desta magia atordoe seu alvo, a parada de combate é concluída e: se esse alvo tiver a iniciado, o ataque é impedido; do contrário, todos os pontos de ataque são infligidos.'
               }
             case 'thunder-strike':
               return {
@@ -1598,7 +1598,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Casulo Eólico',
                 epigraph:
-                  'Fortes correntes de ar o cercaram, e o envolveram em uma esfera quase palpável. Essa esfera acompanhava seus passos – como se orbitasse seu corpo –, e defletia com facilidade flechas que a atingiam.',
+                  'Fortes correntes de ar o cercaram, e o envolveram em uma esfera quase palpável. Essa esfera acompanhava seus passos – como se orbitasse seu corpo –, e defletia com facilidade flechas que chegavam.',
                 effects:
                   'Durante o uso desta magia, alvo não pode [atacar com/ser mirado por] "disparar" e "arremessar".'
               }
@@ -1632,9 +1632,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Anel Ígneo',
                 epigraph:
-                  'Labaredas de fogo avultaram em torno de mim, e frearam os goblines. Recebi as chamas com hospitalidade, pois elas dissuadiram aquela corja de me atacar.',
+                  'O goblin achava que conseguiria fugir após seu ataque sorrateiro, mas precisou arretar após labaredas de fogo mágico irromperem ao seu redor, cercando-o até a chegada de seus inimigos.',
                 effects:
-                  'Não estando levitado, desabilita de alvo as ações “engajar”, "interceptar", "desengajar" e "recuar". Não estando levitados, entre alvo e outros entes físicos desabilita a ação “atacar”.\n\n' +
+                  'Não estando levitado, desabilita de alvo as ações “engajar”, "interceptar", "desengajar" e "recuar". Entre alvo e outros entes físicos, desabilita dos não levitados a ação “atacar”.\n\n' +
                   'Afora ataques distantes, entes sem vontade ou com resistência contra fogo ainda podem acionar essas ações, após sofrerem, ao acionar a primeira, 1 ataque de 10 pontos e 2 pontos de dano de fogo. Ademais, se esse acionante for alvo, esta magia é desusada.'
               }
             case 'fireball':
@@ -1669,10 +1669,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Reduto Telúrico',
                 epigraph:
-                  'Abaixo de nossos pés, o inimigo se esconde. O covarde moldou a terra para lhe tunelar um abrigo, mas sua magia não pode sustentar essa estrutura indefinidamente. Em algum momento, ele terá de subir.',
+                  'Abaixo de nossos pés, o inimigo se esconde. O covarde moldou a terra para lhe tunelar um abrigo, mas sua magia não deve persistir por muito mais tempo. Em algum momento, ele terá de subir.',
                 effects:
-                  'Alvo deve ser dono e estar na retaguarda. Esta magia é desusada caso ele se desloque da casa em que a usou.\n\n' +
-                  'Em combates, alvo: inicia o período esgotado; não pode ser o alvo direto de ações; não é afetado por ataques e disparos mágicos.'
+                  'Alvo deve ser dono e estar na retaguarda.\n\n' +
+                  'Em combates, alvo: inicia o período esgotado; não pode ser o alvo direto de ações; não é afetado por ataques.\n\n' +
+                  'Esta magia é desusada caso alvo se desloque da casa em que a usou.'
               }
             case 'fissure':
               return {
