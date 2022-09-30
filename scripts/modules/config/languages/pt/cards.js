@@ -1531,10 +1531,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Disrupção Mânica',
                 epigraph:
-                  'É possível limpar o resíduo mânico de locais o ajuntando em uma esfera de energia. Dificilmente se encontra mana suficiente para um disparo letal, mas isso impede seu uso para outros propósitos.',
+                  'Quando usado para fins bélicos, o resíduo mânico de um ambiente comumente é ajuntado em uma esfera de energia, movida pela vontade de seu canalizador e a explodir após ele deixar de a estabilizar.',
                 effects:
                   'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
-                  'Ao ser usada, gera 1 ataque de 1 ponto e 4 pontos de dano de mana. Cada sustentação adiciona ao ataque 1 ponto.\n\n' +
+                  'Ao ser usada, gera 1 ataque de 1 ponto e 4 pontos de dano de mana. Cada sustentação adiciona a esse ataque 1 ponto.\n\n' +
                   'Ao ser desusada, o ataque é disparado contra ocupantes: de alvo, se esta magia não foi impedida; da casa de dono, do contrário.'
               };
             case 'energy-wall':
@@ -1569,11 +1569,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Relâmpago',
                 epigraph:
-                  'O capitão nos motivava do palanque, sob um céu sem nuvens. E eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, encontramos lá seu corpo, torrado.',
+                  'O capitão nos motivava do palanque, sob um céu sem nuvens. Eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, vimos seu corpo torrado, caído sobre a terra.',
                 effects:
-                  '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo, se ele tiver condutividade.\n\n' +
-                  'Se lá houver mais ocupantes, o ataque mira o com maior condutividade ou, dentre estes, o primeiro a ter ocupado alvo.\n\n' +
-                  'Caso o alvo do ataque tenha condutividade 1, seu jogador pode gastar 1 ponto de destino incontestável para negá-lo.'
+                  '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo com a maior condutividade, ou, dentre estes, contra o primeiro que ocupou alvo.\n\n' +
+                  'Caso a condutividade do alvo desse ataque: seja 0, ele é negado; seja 1, seu jogador pode gastar 1 ponto de destino incontestável para o negar.'
               }
             case 'thunderstorm':
               return {
@@ -1606,9 +1605,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Miasma',
                 epigraph:
-                  'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas nota que há algo de errado com o ar que respira quando é tarde demais.',
+                  'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas percebe que há algo de errado com o ar que respira quando é tarde demais.',
                 effects:
-                  'Em combates, ao fim de cada 5 segmentos durante os que entes bióticos estiverem em alvo, estes ganham 1 marcador de enfermo.'
+                  'Em combates, entes bióticos ganham 1 marcador de enfermo ao fim de cada 5 segmentos durante os que estiverem em alvo.'
               }
             case 'auspicious-winds':
               return {
@@ -1641,9 +1640,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Bola de Fogo',
                 epigraph:
-                  'O ar se ignizou em um fogo anatural, que combustava oxigênio, e crescia como uma bola giratória. Difícil de conduzir, ela explodiu antes de acertar o alvo, mas propagou seu calor para todos por perto.',
+                  'O ar se ignizou em um fogo mágico, que crescia combustando oxigênio, e sob a forma de uma bola giratória. Difícil de conter, essa bola explodiu antes de atingir o alvo, mas incendiou todos por perto.',
                 effects:
-                  '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, ao disparo é adicionado a extensão do alcance efetivo desta magia.\n\n' +
+                  '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, a esse disparo é adicionada a extensão do alcance efetivo desta magia.\n\n' +
                   'Podes gastar 1 ponto de destino contestável para que esta magia altere seu alvo para um ente físico e seus pontos de dano para 8.'
               }
             case 'fiery-rain':
@@ -1683,7 +1682,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
                   'Se puder, alvo gasta 2 pontos de agilidade; do contrário, é afastado.\n\n' +
-                  'Podes gastar 1 ponto de destino contestável para, ao invés disso, afastares alvo caso ele esteja esgotado.'
+                  'Podes gastar 1 ponto de destino contestável para que, em vez disso, alvo seja afastado caso esteja esgotado.'
               }
             case 'earthquake':
               return {

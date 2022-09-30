@@ -1532,11 +1532,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Mana Disruption',
                 epigraph:
-                  'É possível limpar o resíduo mânico de locais o ajuntando em uma esfera de energia. Dificilmente se encontra mana suficiente para um disparo letal, mas isso impede seu uso para outros propósitos.',
+                  'When used for warfare, the residual mana in an environment is commonly gathered into an orb of energy, driven by its channeler\'s will, and meant to explode after they stop stabilizing it.',
                 effects:
-                  'Ao início de custos de fluxo desta magia, deves escolher 1 magia afastada, que é findada ao fim do custo de fluxo requerente.\n\n' +
-                  'Ao ser usada, gera 1 ataque de 1 ponto e 4 pontos de dano de mana. Cada sustentação adiciona ao ataque 1 ponto.\n\n' +
-                  'Ao ser desusada, o ataque é disparado contra ocupantes: de alvo, se esta magia não foi impedida; da casa de dono, do contrário.'
+                  'At the beginning of this spell\'s flow costs, you must choose 1 withdrawn spell, which is ended at the requesting flow cost end.\n\n' +
+                  'When used, generates 1 attack of 1 point and 4 mana damage points. Each sustaining adds 1 point to this attack.\n\n' +
+                  'When disused, the attack is shot at occupants: of target, if this spell was not prevented; of owner\'s card slot, otherwise.'
               };
             case 'energy-wall':
               return {
@@ -1554,7 +1554,7 @@ import * as m from '../../../../modules.js';
                   'The wolves charged at the powthe, who stared at them calmly. As they got within a few feet of the channeler, they were suddenly electrocuted by several lightning bolts that came out of his chain mail.',
                 effects:
                   'Target\'s card slot must have at least 1 other occupant, and both must have conductivity.\n\n' +
-                  'When used, generates 1 attack of 6 points and 1 shock damage point. Each sustaining increases the attack\'s damage by 1 point.\n\n' +
+                  'When used, generates 1 attack of 6 points and 1 shock damage point. Each sustaining increases this attack\'s damage by 1 point.\n\n' +
                   'When disused, if this spell was not prevented its attack is directed to target and all in their card slot with the highest conductivity.'
               }
             case 'charged-aura':
@@ -1570,11 +1570,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Thunder Strike',
                 epigraph:
-                  'O capitão nos motivava do palanque, sob um céu sem nuvens. E eis que um clarão repentino nos cega, e um ruído estrondoso nos ensurdece; ao nos recuperarmos, encontramos lá seu corpo, torrado.',
+                  'The captain was motivating us from the podium, under a clear sky. Then, a sudden flash blinded us, and a thunderous noise deafened us; when we recovered, we saw his toasted body, lying on the ground.',
                 effects:
-                  '1 ataque de 5 pontos e 8 pontos de dano de choque é disparado contra o ocupante de alvo, se ele tiver condutividade.\n\n' +
-                  'Se lá houver mais ocupantes, o ataque mira o com maior condutividade ou, dentre estes, o primeiro a ter ocupado alvo.\n\n' +
-                  'Caso o alvo do ataque tenha condutividade 1, seu jogador pode gastar 1 ponto de destino incontestável para negá-lo.'
+                  '1 attack of 5 points and 8 shock damage points is shot at the occupant of target with the highest conductivity, or, among these, at the first one who occupied target.\n\n' +
+                  'If the conductivity of the target of this attack: is 0, the attack is negated; is 1, their player can spend 1 undeniable fate point to negate the attack.'
               }
             case 'thunderstorm':
               return {
@@ -1607,9 +1606,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Miasma',
                 epigraph:
-                  'Alguns o descrevem como exalando um leve cheiro pútrido, mas a maioria apenas nota que há algo de errado com o ar que respira quando é tarde demais.',
+                  'Some describe it as exuding a faint putrid smell, but most only realize there is something wrong with the air they breathe when it is too late.',
                 effects:
-                  'Em combates, ao fim de cada 5 segmentos durante os que entes bióticos estiverem em alvo, estes ganham 1 marcador de enfermo.'
+                  'In combats, biotic beings gain 1 diseased marker at the end of every 5 segments during which they are in target.'
               }
             case 'auspicious-winds':
               return {
@@ -1642,10 +1641,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Fireball',
                 epigraph:
-                  'O ar se ignizou em um fogo anatural, que combustava oxigênio, e crescia como uma bola giratória. Difícil de conduzir, ela explodiu antes de acertar o alvo, mas propagou seu calor para todos por perto.',
+                  'The air ignited in a magical fire, which grew by burning oxygen, and in the form of a spinning ball. Hard to contain, this ball exploded before hitting its target, but set everyone nearby on fire.',
                 effects:
-                  '1 ataque de 2 pontos e 5 pontos de dano de fogo é disparado contra os entes físicos em alvo. Enquanto pontos de ataque, ao disparo é adicionado a extensão do alcance efetivo desta magia.\n\n' +
-                  'Podes gastar 1 ponto de destino contestável para que esta magia altere seu alvo para um ente físico e seus pontos de dano para 8.'
+                  '1 attack of 2 points and 5 fire damage points is shot at the physical beings in target. As attack points, the extension of this spell\'s effective range is added to this shot.\n\n' +
+                  'You can spend 1 deniable fate point to have this spell change its target to a physical being and its damage points to 8.'
               }
             case 'fiery-rain':
               return {
@@ -1680,11 +1679,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Fissure',
                 epigraph:
-                  'Onde até pouco o solo era liso e hirto, uma rachadura de grandes proporções o engoliu, e o sepultou nas profundezas da terra.',
+                  'Where until recently the ground was smooth and stiff, a crack of great proportions swallowed him, and buried his body in the depths of the earth.',
                 effects:
-                  'Esta magia não surte efeito caso alvo esteja levitado.\n\n' +
-                  'Se puder, alvo gasta 2 pontos de agilidade; do contrário, é afastado.\n\n' +
-                  'Podes gastar 1 ponto de destino contestável para, ao invés disso, afastares alvo caso ele esteja esgotado.'
+                  'This spell has no effect if target is levitated.\n\n' +
+                  'If able, target spends 2 agility points; otherwise, they are withdrawn.\n\n' +
+                  'You can spend 1 deniable fate point so that, instead, target is withdrawn if they are exhausted.'
               }
             case 'earthquake':
               return {
