@@ -1025,7 +1025,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Ectoplasm Urn',
                 epigraph:
-                  'The acolyte spent the day with the urn, collecting remnants of mana in the city. At night, he returned it to the temple, and when it was opened its ectoplasm quenched the needs of the spirits there.',
+                  'The acolyte spent the day with the urn, collecting remnants of mana in the city. At night, she returned it to the temple, and when it was opened its ectoplasm quenched the needs of the spirits there.',
                 effects:
                   `In redeployments: enables for owner the action "absorb", when applicable; the action "absorb" from owner attaches the removed mana to this implement, under the total cap of ${ manaLimit } points.\n\n` +
                   'In combats, enables for owner the partial action "energize", by which you remove from this implement up to all the mana attached to it and choose a [spirit/demon] of yours to gain the removed amount, while converted into energy points.'
@@ -1542,10 +1542,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Energy Wall',
                 epigraph:
-                  'Vi-o circundar nosso acampamento, e converter sua energia mágica em uma barreira de mana sólido. Ela levou uma tarde para ser feita, mas garantiu nossa proteção durante a noite.',
+                  'As she circumambulated the camp, the powthe molded with her magic a wall of solid mana. It took an afternoon for this wall to surround the place, but it protected everyone there during the night.',
                 effects:
-                  'Dono deve estar em sua grade do campo. Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
-                  'Entre casas afetadas e não afetadas, para entes físicos que não estejam levitados se desabilitam: disparos mágicos; as ações "atacar", "mover", "engajar", "interceptar" e "desengajar"; posicionamentos de ajuste.'
+                  'Owner must be in their field grid. This spell affects all card slots: on owner\'s row, if it is B; on owner\'s grid, otherwise.\n\n' +
+                  'Between affected and unaffected card slots, for physical beings that are not levitated the following are disabled: magical shots; the actions "attack", "move", "engage", "intercept" and "disengage"; adjustment placements.'
               }
             case 'voltaic-outburst':
               return {
@@ -1579,10 +1579,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Thunderstorm',
                 epigraph:
-                  'Investiram contra o canalizador, que sozinho contemplava o céu, em transe. Então, um raio atingiu o grupo. E outro, e outro, e outro. Antes de chegarem perto dele, os que restaram bateram em retirada.',
+                  'The enemy army was coming towards our troops, when a bolt of lightning struck one of their soldiers. And again. And again. And again. Before the battle began, most of those soldiers had already fled.',
                 effects:
-                  'Ao ser usada, dono dispara contra alvo 1 ataque de 5 pontos e 6 pontos de dano de choque. Cada sustentação dispara um ataque igual, mas dono pode diferir seu alvo.\n\n' +
-                  'Os ataques desta magia seguem as mesmas regras do ataque de "Relâmpago".'
+                  'When used, this spell reproduces the effect of "Thunder Strike", with the difference that its attack has 5 points and 6 shock damage points.\n\n' +
+                  'Each sustaining repeats this reproduction, but owner can differ the target card slot.'
               }
             case 'whirlwind':
               return {
@@ -1614,10 +1614,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Auspicious Winds',
                 epigraph:
-                  'O vento em si marcha conosco em direção à batalha, e impulsiona nossas tropas e flechas para a vitória.',
+                  'The wind itself marches with us toward battle, and propels our troops and arrows to victory.',
                 effects:
-                  'Durante o uso desta magia: o alcance dos ataques "disparar" de tuas tropas aumenta em 1, até R5; as tropas do oponente não podem atacar com "disparar" e "arremessar".\n\n' +
-                  'Esta magia disputa com qualquer magia de mesmo título, e afasta cartas "Miasma" em uso do oponente assim que a potência atual destas for igual ou menor que o custo de uso desta magia.'
+                  'During the use of this spell: the range of the attacks "shoot" of your troops\' increases by 1, up to R5; the opponent\'s troops cannot attack with "shoot" and "throw".\n\n' +
+                  'This spell clashes with any spell of the same title, and withdraws "Miasma" cards in use from the opponent as soon as their current potency is equal to or less than this spell\'s usage cost.'
               }
             case 'flaming-darts':
               return {
@@ -1650,17 +1650,17 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Fiery Rain',
                 epigraph:
-                  'Nuvens do inferno se assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, o qual nenhum dos gritos pôde abafar. E então, não sobrou ninguém.',
+                  'Clouds from hell loomed over the battlefield, and showered everyone with drops of fire. A conflagration of bodies formed, whose crackling no scream could muffle. And then, there was only silence.',
                 effects:
-                  'Ao ser usada, 1 ataque de 6 pontos e 1 ponto de dano de fogo é por 5 segmentos disparado contra todos os entes físicos no campo.\n\n' +
-                  'Cada sustentação estende o efeito desta magia por 1 segmento.\n\n' +
-                  'Esta magia disputa com qualquer magia de mesmo título.'
+                  'When used, 1 attack of 6 points and 1 fire damage point is for 5 segments shot at all physical beings in the field.\n\n' +
+                  'Each sustaining extends this spell\'s effect by 1 segment.\n\n' +
+                  'This spell clashes with any spell of the same title.'
               }
             case 'earth-grip':
               return {
                 title: 'Earth Grip',
                 epigraph:
-                  'The ogre thought he had him cornered, but as he advanced towards the powthe, his feet sank into the earth. As he tried to free them, the channeler, smiling, wished him good luck before leaving.',
+                  'The ogre thought he had her cornered, but as he advanced towards the powthe, his feet sank into the earth. As he tried to free them, the channeler, smiling, wished him good luck before leaving.',
                 effects:
                   'Target must not be a salamander, and this spell has no effect if they are levitated.\n\n' +
                   'Target cannot: spend their agility; become levitated; commit "engage", "intercept", "disengage", "relocate", "retreat" and – for melee attacks – "attack".'
@@ -1672,8 +1672,7 @@ import * as m from '../../../../modules.js';
                   'Beneath our feet, the enemy hides. The coward has shaped the earth to burrow into a shelter, but his magic cannot persist for much longer. At some point, he will have to come up.',
                 effects:
                   'Target must be owner and be in the rearguard.\n\n' +
-                  'In combats, target: starts the period exhausted; cannot be the direct target of actions; is not affected by attacks.\n\n' +
-                  'This spell is disused if target moves out of the card slot where used it.'
+                  'In battles, target: for adjustment placements, is treated as an astral being; cannot be the direct target of actions; is not affected by attacks; can only commit "channel" – in which can only target spells whose direct target is null or a spell –, "sustain", "summon", "handle", "retreat" and "abort".'
               }
             case 'fissure':
               return {
@@ -1689,10 +1688,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Earthquake',
                 epigraph:
-                  'E eis que um terremoto irrompeu no campo de batalha. Por um longo momento, todos precisaram parar de se gladiar para lhe dar a devida atenção, de boa vontade ou não.',
+                  'Suddenly an earthquake broke out on the battlefield. For a long moment, everyone was forced to stop gladiating to give it their due attention, willingly or not.',
                 effects:
-                  'Durante o uso desta magia, todos os entes físicos no campo que não estejam levitados se tornam indefesos.\n\n' +
-                  'Esta magia disputa com qualquer magia de mesmo título.'
+                  'During the use of this spell, all physical beings in the field that are not levitated become incapacitated.\n\n' +
+                  'This spell clashes with any spell of the same title.'
               }
             case 'telepathy':
               return {

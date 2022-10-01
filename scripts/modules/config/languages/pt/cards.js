@@ -1025,7 +1025,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Urna de Ectoplasma',
                 epigraph:
-                  'O acólito passara o dia com a urna, coletando resquícios de mana cidade adentro. À noite, retornou-a para o templo, e ao ser aberta seu ectoplasma saciou os espíritos que lá buscavam cuidados.',
+                  'A acólita passara o dia com a urna, coletando resquícios de mana cidade adentro. À noite, retornou-a para o templo, e ao ser aberta seu ectoplasma saciou os espíritos que lá buscavam cuidados.',
                 effects:
                   `Em remobilizações: habilita para dono ação "absorver", quando aplicável; ação "absorver" de dono vincula o mana removido a este apetrecho, sob o limite total de ${ manaLimit } pontos.\n\n` +
                   'Em combates, habilita para dono ação parcial "energizar", em que removes deste apetrecho até todo o mana lhe vinculado e escolhes um [espírito/demônio] teu para ganhar a quantidade removida, enquanto convertida em pontos de energia.'
@@ -1541,7 +1541,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Muralha de Energia',
                 epigraph:
-                  'Vi-o circundar nosso acampamento, e converter sua energia mágica em uma barreira de mana sólido. Ela levou uma tarde para ser feita, mas garantiu nossa proteção durante a noite.',
+                  'Enquanto circundava o acampamento, a powthe moldava com sua magia uma muralha de mana sólido. Passou-se uma tarde até que essa muralha cercasse o local, mas ela protegeu todos lá durante a noite.',
                 effects:
                   'Dono deve estar em sua grade do campo. Esta magia afeta todas as casas: na fileira de dono, se ela for a B; na grade de dono, do contrário.\n\n' +
                   'Entre casas afetadas e não afetadas, para entes físicos que não estejam levitados se desabilitam: disparos mágicos; as ações "atacar", "mover", "engajar", "interceptar" e "desengajar"; posicionamentos de ajuste.'
@@ -1578,10 +1578,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Trovoada',
                 epigraph:
-                  'Investiram contra o canalizador, que sozinho contemplava o céu, em transe. Então, um raio atingiu o grupo. E outro, e outro, e outro. Antes de chegarem perto dele, os que restaram bateram em retirada.',
+                  'O exército inimigo vinha de encontro a nossas tropas, quando um raio atingiu um de seus soldados. E outro. E outro. E outro. Antes de a batalha começar, a maioria daqueles soldados já havia debandado.',
                 effects:
-                  'Ao ser usada, dono dispara contra alvo 1 ataque de 5 pontos e 6 pontos de dano de choque. Cada sustentação dispara um ataque igual, mas dono pode diferir seu alvo.\n\n' +
-                  'Os ataques desta magia seguem as mesmas regras do ataque de "Relâmpago".'
+                  'Ao ser usada, esta magia reproduz o efeito de "Relâmpago", com a diferença de que seu ataque tem 5 pontos e 6 pontos de dano de choque.\n\n' +
+                  'Cada sustentação repete essa reprodução, mas dono pode diferir a casa alvo.'
               }
             case 'whirlwind':
               return {
@@ -1649,7 +1649,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Chuva Incandescente',
                 epigraph:
-                  'Nuvens do inferno se assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, o qual nenhum dos gritos pôde abafar. E então, não sobrou ninguém.',
+                  'Nuvens do inferno assomaram ao campo de batalha, e despejaram sobre todos gotas de fogo. Um incêndio de corpos se formou, cujo crepitar nenhum dos gritos pôde abafar. E então, havia apenas silêncio.',
                 effects:
                   'Ao ser usada, 1 ataque de 6 pontos e 1 ponto de dano de fogo é por 5 segmentos disparado contra todos os entes físicos no campo.\n\n' +
                   'Cada sustentação estende o efeito desta magia por 1 segmento.\n\n' +
@@ -1659,7 +1659,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Aperto da Terra',
                 epigraph:
-                  'O ogro pensou que o encurralara, mas, ao avançar contra o powthe, seus pés afundaram na terra. Enquanto ele tentava os libertar, o canalizador, sorrindo, desejou-lhe boa sorte antes de ir embora.',
+                  'O ogro pensou que a encurralara, mas, ao avançar contra a powthe, seus pés afundaram na terra. Enquanto ele tentava os libertar, a canalizadora, sorrindo, desejou-lhe boa sorte antes de ir embora.',
                 effects:
                   'Alvo não deve ser uma salamandra, e esta magia não surte efeito caso ele esteja levitado.\n\n' +
                   'Alvo não pode: gastar sua agilidade; tornar-se levitado; acionar "engajar", "interceptar", "desengajar", "posicionar", "recuar" e – para ataques próximos – "atacar".'
@@ -1671,8 +1671,7 @@ import * as m from '../../../../modules.js';
                   'Abaixo de nossos pés, o inimigo se esconde. O covarde moldou a terra para lhe tunelar um abrigo, mas sua magia não deve persistir por muito mais tempo. Em algum momento, ele terá de subir.',
                 effects:
                   'Alvo deve ser dono e estar na retaguarda.\n\n' +
-                  'Em combates, alvo: inicia o período esgotado; não pode ser o alvo direto de ações; não é afetado por ataques.\n\n' +
-                  'Esta magia é desusada caso alvo se desloque da casa em que a usou.'
+                  'Em batalhas, alvo: para posicionamentos de ajuste, é tratado como um ente astral; não pode ser o alvo direto de ações; não é afetado por ataques; apenas pode acionar "canalizar" – em que apenas pode mirar magias cujo alvo direto seja nulo ou uma magia –, "sustentar", "convocar", "manejar", "recuar" e "abortar".'
               }
             case 'fissure':
               return {
@@ -1688,7 +1687,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Terremoto',
                 epigraph:
-                  'E eis que um terremoto irrompeu no campo de batalha. Por um longo momento, todos precisaram parar de se gladiar para lhe dar a devida atenção, de boa vontade ou não.',
+                  'Eis que um terremoto irrompeu no campo de batalha. Por um longo momento, todos foram forçados a parar de se gladiar para lhe dar a devida atenção, de boa vontade ou não.',
                 effects:
                   'Durante o uso desta magia, todos os entes físicos no campo que não estejam levitados se tornam indefesos.\n\n' +
                   'Esta magia disputa com qualquer magia de mesmo título.'
