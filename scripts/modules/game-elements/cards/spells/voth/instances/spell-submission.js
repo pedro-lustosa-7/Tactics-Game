@@ -64,7 +64,7 @@ defineProperties: {
     let currentFlowCost = currentStats.flowCost;
 
     /// Custo de fluxo para canalização
-    currentFlowCost.toChannel = 1;
+    currentFlowCost.toChannel = 2;
 
     /// Custo de fluxo para sustentação
     currentFlowCost.toSustain = 2;
@@ -73,10 +73,10 @@ defineProperties: {
     let currentManaCost = currentStats.manaCost;
 
     /// Custo de mana para sustentação
-    currentManaCost.toSustain = 2;
+    currentManaCost.toSustain = 1;
 
     /// Custo de mana máximo por uso da magia
-    currentManaCost.maxUsage = 10;
+    currentManaCost.maxUsage = 4;
 
     // Atribuição de propriedades de 'content.stats.current.manaCost.toChannel'
     let currentManaCostToChannel = currentManaCost.toChannel;

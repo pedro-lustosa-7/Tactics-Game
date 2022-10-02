@@ -1600,7 +1600,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Strong streams of air surrounded him, and enveloped his body in an almost palpable sphere. This sphere followed his steps – as if orbiting him –, and easily deflected incoming arrows.',
                 effects:
-                  'During the use of this spell, target cannot [attack with/be targeted by] "shoot" and "throw".'
+                  'During this spell\'s use, target cannot [attack with/be targeted by] "shoot" and "throw".'
               }
             case 'miasma':
               return {
@@ -1616,7 +1616,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The wind itself marches with us toward battle, and propels our troops and arrows to victory.',
                 effects:
-                  'During the use of this spell: the range of the attacks "shoot" of your troops\' increases by 1, up to R5; the opponent\'s troops cannot attack with "shoot" and "throw".\n\n' +
+                  'During this spell\'s use: the range of the attacks "shoot" of your troops\' increases by 1, up to R5; the opponent\'s troops cannot attack with "shoot" and "throw".\n\n' +
                   'This spell clashes with any spell of the same title, and withdraws "Miasma" cards in use from the opponent as soon as their current potency is equal to or less than this spell\'s usage cost.'
               }
             case 'flaming-darts':
@@ -1690,78 +1690,78 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Suddenly an earthquake broke out on the battlefield. For a long moment, everyone was forced to stop gladiating to give it their due attention, willingly or not.',
                 effects:
-                  'During the use of this spell, all physical beings in the field that are not levitated become incapacitated.\n\n' +
+                  'During this spell\'s use, all physical beings in the field that are not levitated become incapacitated.\n\n' +
                   'This spell clashes with any spell of the same title.'
               }
             case 'telepathy':
               return {
                 title: 'Telepathy',
                 epigraph:
-                  'O pensamento de outrem chega até mim como uma forte intuição, para qual concebo um significado.',
+                  'The thought of another comes to me as a strong intuition, which uses my own thoughts to conceive its meaning.',
                 effects:
-                  'Esta magia não surte efeito enquanto a vontade de alvo for maior que a de dono.\n\n' +
-                  'Durante o uso desta magia, toda nova ação dedicada de alvo apenas é iniciada 2 segmentos após ser declarada.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'This spell has no effect while target\'s will is greater than owner\'s.\n\n' +
+                  'During this spell\'s use, every dedicated action chosen for target to commit is declared to you, and takes 2 segments to start.\n\n' +
+                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
             case 'liveliness':
               return {
                 title: 'Liveliness',
                 epigraph:
-                  'A vivacidade de espírito se reflete em um forte aterramento mental, e em uma disposição para realizar cada ação com presteza.',
+                  'The vivacity of spirit is reflected in a strong mental grounding, and in a willingness to perform every act with promptness.',
                 effects:
-                  'Alvo não deve ter o máximo de marcadores de alentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
-                  'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de desalentado; do contrário, ganha 1 marcador de alentado.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Target must not have the maximum amount of enlivened markers, and this spell is disused once that occurs.\n\n' +
+                  'When [used/sustained], target: if present, loses 1 unlivened marker; otherwise, gains 1 enlivened marker.\n\n' +
+                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
             case 'bravery':
               return {
                 title: 'Bravery',
                 epigraph:
-                  'O melhor recurso motivacional a fazer soldados ficarem afoitos para lutarem até a morte costuma ser o mana de vothes.',
+                  'The magic of vothes is usually the best motivational resource for making soldiers eager to fight to the death.',
                 effects:
-                  'Alvo não deve ter o máximo de marcadores de encorajado, e esta magia é desusada tão logo isso ocorra.\n\n' +
-                  'Ao ser [usada/sustentada], alvo ganha 1 marcador de encorajado.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Target must not have the maximum amount of emboldened markers, and this spell is disused once that occurs.\n\n' +
+                  'When [used/sustained], target gains 1 emboldened marker.\n\n' +
+                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
             case 'awe':
               return {
                 title: 'Awe',
                 epigraph:
-                  'Vothes podem imbuir até o mais torpe dos goblines com uma forte aura de sublimidade, de modo a torná-lo tão admirável que o machucar é concebível apenas à mais obstinada das mentes.',
+                  'Vothes can bestow even the meanest of creatures with a strong aura of sublimity, so that those around them feel an urge to revere their presence.',
                 effects:
-                  'Alvo não deve ter o máximo de marcadores de admirável.\n\n' +
-                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por potência atual desta magia, ajustados com ela.\n\n' +
-                  'Esta magia disputa com "Temor". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.'
+                  'Target must not have the maximum amount of awed markers.\n\n' +
+                  'When used and in pre-combats, target gains 2 awed markers per point of this spell\'s current potency. The amount of markers is adjusted synchronously with the potency.\n\n' +
+                  'This spells clashes with "Fear". In addition, if owner is projected, channeling it is a partial action, with G1 range.'
               }
             case 'inspiration':
               return {
                 title: 'Inspiration',
                 epigraph:
-                  'Alguém suficientemente devotado a uma atividade encontra em si mesma toda motivação necessária para continuar a fazê-la.',
+                  'When one is devoted to an activity, they find in itself all the motivation they need to keep doing it.',
                 effects:
-                  'Alvo deve estar esgotado.\n\n' +
-                  'Alvo se torna repreparado. Esse efeito apenas afeta alvos cuja vontade seja 10 menos o número de sustentações desta magia em seu uso atual, e após ser provocado esta magia é desusada.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Target must be exhausted.\n\n' +
+                  'When target\'s will equals at least 10 minus this spell\'s sustaining amount in its current use, they become reprepared, and this spell is disused.\n\n' +
+                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
             case 'unliveliness':
               return {
                 title: 'Unliveliness',
                 epigraph:
-                  'Percebeste quão fútil a vida é, e sentes em teus ombros seu fardo? Não continues, então, a inutilmente arrastar a tua; é tempo de ires atrás de teu descanso, e eu posso te ajudar a encontrá-lo.',
+                  'Life is futile, and I know that you feel the burden of yours on your shoulders. But you don\'t have to keep dragging it on; let go of this fight, for you will only reach peace by going after your rest.',
                 effects:
-                  'Alvo não deve ter o máximo de marcadores de desalentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
-                  'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de alentado; do contrário, ganha 1 marcador de desalentado.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Target must not have the maximum amount of unlivened markers, and this spell is disused once that occurs.\n\n' +
+                  'When [used/sustained], target: if present, loses 1 enlivened marker; otherwise, gains 1 unlivened marker.\n\n' +
+                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
             case 'rage':
               return {
                 title: 'Rage',
                 epigraph:
-                  'Amor e piedade não fazem nenhum bem quando teu objetivo é eliminar o inimigo. Se teu corpo não estiver borbulhando de vontade de o aniquilar, estás trabalhando de modo aquém ao ideal.',
+                  'Love and pity do you no good when your goal is to eliminate the enemy. If you are not striving for this, you are not working in your fullest potential.',
                 effects:
-                  'Alvo não deve ter o máximo de marcadores de enfurecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
-                  'Ao ser [usada/sustentada], alvo ganha 1 marcador de enfurecido.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Target must not have the maximum amount of enraged markers, and this spell is disused once that occurs.\n\n' +
+                  'When [used/sustained], target gains 1 enraged marker.\n\n' +
+                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
             case 'fear':
               return {
@@ -1769,9 +1769,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Por onde o velho andarilho passava, um senso de perdição e desespero o seguiam. Em sua jornada, ele raramente precisava de outra companhia para convencer arruaceiros a saírem de seu caminho.',
                 effects:
-                  'Alvo não deve ter o máximo de marcadores de temível.\n\n' +
-                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por potência atual desta magia, ajustados com ela.\n\n' +
-                  'Esta magia disputa com "Admiração". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.'
+                  'Target must not have the maximum amount of feared markers.\n\n' +
+                  'When used and in pre-combats, target gains 2 feared markers per point of this spell\'s current potency. The amount of markers is adjusted synchronously with the potency.\n\n' +
+                  'This spells clashes with "Awe". In addition, if owner is projected, channeling it is a partial action, with G1 range.'
               }
             case 'submission':
               return {
@@ -1779,9 +1779,9 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A maioria, pouco capaz de pensar por si mesma, busca uma vida de subserviência a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.',
                 effects:
-                  'Alvo deve estar ocupável, e se ocupa durante o uso desta magia.\n\n' +
-                  'Alvo se torna apossado. Esse efeito apenas afeta alvos cuja vontade seja 1 mais o número de sustentações desta magia em seu uso atual, e após ser provocado esta magia é desusada.\n\n' +
-                  'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
+                  'Aborts target\'s actions, and occupies them during this spell\'s use.\n\n' +
+                  'When target\'s will equals at most 1 plus this spell\'s sustaining amount in its current use, they become possessed, and this spell is disused.\n\n' +
+                  'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
             case 'astral-projection':
               return {

@@ -1696,17 +1696,17 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Telepatia',
                 epigraph:
-                  'O pensamento de outrem chega até mim como uma forte intuição, para qual concebo um significado.',
+                  'O pensamento de outrem chega até mim como uma forte intuição, que se utiliza de meus próprios pensamentos para concepção de seu significado.',
                 effects:
                   'Esta magia não surte efeito enquanto a vontade de alvo for maior que a de dono.\n\n' +
-                  'Durante o uso desta magia, toda nova ação dedicada de alvo apenas é iniciada 2 segmentos após ser declarada.\n\n' +
+                  'Durante o uso desta magia, toda ação dedicada escolhida para alvo cometer é declarada a ti, e leva 2 segmentos para se iniciar.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               }
             case 'liveliness':
               return {
                 title: 'Alento',
                 epigraph:
-                  'A vivacidade de espírito se reflete em um forte aterramento mental, e em uma disposição para realizar cada ação com presteza.',
+                  'A vivacidade de espírito se reflete em um forte aterramento mental, e em uma disposição para realizar cada ato com presteza.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de alentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de desalentado; do contrário, ganha 1 marcador de alentado.\n\n' +
@@ -1716,7 +1716,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Bravura',
                 epigraph:
-                  'O melhor recurso motivacional a fazer soldados ficarem afoitos para lutarem até a morte costuma ser o mana de vothes.',
+                  'A magia de vothes costuma ser o melhor recurso motivacional para fazer soldados ficarem afoitos para lutar até a morte.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de encorajado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo ganha 1 marcador de encorajado.\n\n' +
@@ -1726,27 +1726,27 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Admiração',
                 epigraph:
-                  'Vothes podem imbuir até o mais torpe dos goblines com uma forte aura de sublimidade, de modo a torná-lo tão admirável que o machucar é concebível apenas à mais obstinada das mentes.',
+                  'Vothes podem conceder até à mais torpe das criaturas uma forte aura de sublimidade, de modo que os ao seu redor sintam um impulso de reverenciar sua presença.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de admirável.\n\n' +
-                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por potência atual desta magia, ajustados com ela.\n\n' +
+                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de admirável por ponto de potência atual desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
                   'Esta magia disputa com "Temor". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.'
               }
             case 'inspiration':
               return {
                 title: 'Inspiração',
                 epigraph:
-                  'Alguém suficientemente devotado a uma atividade encontra em si mesma toda motivação necessária para continuar a fazê-la.',
+                  'Alguém devotado a uma atividade encontra em si mesma toda motivação necessária para continuar a fazê-la.',
                 effects:
                   'Alvo deve estar esgotado.\n\n' +
-                  'Alvo se torna repreparado. Esse efeito apenas afeta alvos cuja vontade seja 10 menos o número de sustentações desta magia em seu uso atual, e após ser provocado esta magia é desusada.\n\n' +
+                  'Quando a vontade de alvo for igual a no mínimo 10 menos a quantidade de sustentações desta magia em seu uso atual, ele se torna repreparado, e esta magia é desusada.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               }
             case 'unliveliness':
               return {
                 title: 'Desalento',
                 epigraph:
-                  'Percebeste quão fútil a vida é, e sentes em teus ombros seu fardo? Não continues, então, a inutilmente arrastar a tua; é tempo de ires atrás de teu descanso, e eu posso te ajudar a encontrá-lo.',
+                  'A vida é fútil, e sei que tu sentes em teus ombros o fardo da tua. Porém, não precisas continuar a arrastando; larga esta luta, pois apenas chegarás à paz indo atrás de teu descanso.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de desalentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de alentado; do contrário, ganha 1 marcador de desalentado.\n\n' +
@@ -1756,7 +1756,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Fúria',
                 epigraph:
-                  'Amor e piedade não fazem nenhum bem quando teu objetivo é eliminar o inimigo. Se teu corpo não estiver borbulhando de vontade de o aniquilar, estás trabalhando de modo aquém ao ideal.',
+                  'Amor e piedade não fazem nenhum bem quando teu objetivo é eliminar o inimigo. Se tu não estiveres almejando isso, estás trabalhando de modo aquém ao ideal.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de enfurecido, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo ganha 1 marcador de enfurecido.\n\n' +
@@ -1769,7 +1769,7 @@ import * as m from '../../../../modules.js';
                   'Por onde o velho andarilho passava, um senso de perdição e desespero o seguiam. Em sua jornada, ele raramente precisava de outra companhia para convencer arruaceiros a saírem de seu caminho.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de temível.\n\n' +
-                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por potência atual desta magia, ajustados com ela.\n\n' +
+                  'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por ponto de potência atual desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
                   'Esta magia disputa com "Admiração". Em adição, se dono estiver projetado, canalizá-la é uma ação parcial, com alcance G1.'
               }
             case 'submission':
@@ -1778,8 +1778,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'A maioria, pouco capaz de pensar por si mesma, busca uma vida de subserviência a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.',
                 effects:
-                  'Alvo deve estar ocupável, e se ocupa durante o uso desta magia.\n\n' +
-                  'Alvo se torna apossado. Esse efeito apenas afeta alvos cuja vontade seja 1 mais o número de sustentações desta magia em seu uso atual, e após ser provocado esta magia é desusada.\n\n' +
+                  'Aborta ações de alvo, e o ocupa durante o uso desta magia.\n\n' +
+                  'Quando a vontade de alvo for igual a no máximo 1 mais a quantidade de sustentações desta magia em seu uso atual, ele se torna apossado, e esta magia é desusada.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               }
             case 'astral-projection':
