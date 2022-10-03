@@ -1747,7 +1747,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Unliveliness',
                 epigraph:
-                  'Life is futile, and I know that you feel the burden of yours on your shoulders. But you don\'t have to keep dragging it on; let go of this fight, for you will only reach peace by going after your rest.',
+                  'Life is futile, and I know that you feel the burden of yours on your shoulders. But you don\'t have to keep dragging it on; let go of that fight, for you will only reach peace by going after your rest.',
                 effects:
                   'Target must not have the maximum amount of unlivened markers, and this spell is disused once that occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 enlivened marker; otherwise, gains 1 unlivened marker.\n\n' +
@@ -1767,7 +1767,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Fear',
                 epigraph:
-                  'Por onde o velho andarilho passava, um senso de perdição e desespero o seguiam. Em sua jornada, ele raramente precisava de outra companhia para convencer arruaceiros a saírem de seu caminho.',
+                  'Wherever the old wanderer went, a sense of doom accompanied him. In his travels, he needed no other company for delinquents to leave him alone.',
                 effects:
                   'Target must not have the maximum amount of feared markers.\n\n' +
                   'When used and in pre-combats, target gains 2 feared markers per point of this spell\'s current potency. The amount of markers is adjusted synchronously with the potency.\n\n' +
@@ -1777,7 +1777,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Submission',
                 epigraph:
-                  'A maioria, pouco capaz de pensar por si mesma, busca uma vida de subserviência a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.',
+                  'The majority, poorly capable of thinking for themselves, lead a life subservient to the ideas and desires of others. Therefore, let us make good use of these people, directing them to the right cause.',
                 effects:
                   'Aborts target\'s actions, and occupies them during this spell\'s use.\n\n' +
                   'When target\'s will equals at most 1 plus this spell\'s sustaining amount in its current use, they become possessed, and this spell is disused.\n\n' +
@@ -2130,7 +2130,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Raging Surge',
             description:
-              'Orcs gain 1 enraged marker and 1 free attack per 8 damage points they suffer from a single attack. Free attacks gained in this way are made at the end of the attack that generated them and have a discrete target, chosen by the orc\'s player.'
+              'Orcs gain 1 emboldened marker, 1 enraged marker and 1 free attack per 8 damage points they suffer from a single attack. Free attacks gained in this way are made at the end of the attack that generated them and have a discrete target, chosen by the orc\'s player.'
           };
         case 'powerful-shots':
           return {

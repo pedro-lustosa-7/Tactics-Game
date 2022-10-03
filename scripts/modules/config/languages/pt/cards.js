@@ -1746,7 +1746,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Desalento',
                 epigraph:
-                  'A vida é fútil, e sei que tu sentes em teus ombros o fardo da tua. Porém, não precisas continuar a arrastando; larga esta luta, pois apenas chegarás à paz indo atrás de teu descanso.',
+                  'A vida é fútil, e sei que tu sentes em teus ombros o fardo da tua. Porém, não precisas continuar a arrastando; larga essa luta, pois apenas chegarás à paz indo atrás de teu descanso.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de desalentado, e esta magia é desusada tão logo isso ocorra.\n\n' +
                   'Ao ser [usada/sustentada], alvo: se existente, perde 1 marcador de alentado; do contrário, ganha 1 marcador de desalentado.\n\n' +
@@ -1766,7 +1766,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Temor',
                 epigraph:
-                  'Por onde o velho andarilho passava, um senso de perdição e desespero o seguiam. Em sua jornada, ele raramente precisava de outra companhia para convencer arruaceiros a saírem de seu caminho.',
+                  'Por onde o velho andarilho passava, um senso de perdição o acompanhava. Em suas andanças, ele não precisou de outra companhia para que delinquentes o deixassem em paz.',
                 effects:
                   'Alvo não deve ter o máximo de marcadores de temível.\n\n' +
                   'Ao ser usada e em pré-combates, alvo ganha 2 marcadores de temível por ponto de potência atual desta magia. A quantidade de marcadores é ajustada sincronicamente com a potência.\n\n' +
@@ -1776,7 +1776,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Submissão',
                 epigraph:
-                  'A maioria, pouco capaz de pensar por si mesma, busca uma vida de subserviência a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.',
+                  'A maioria, pouco capaz de pensar por si mesma, leva uma vida subserviente a ideias e desejos alheios. Que, pois, façamos dessas pessoas bom uso, direcionando-as para a causa correta.',
                 effects:
                   'Aborta ações de alvo, e o ocupa durante o uso desta magia.\n\n' +
                   'Quando a vontade de alvo for igual a no máximo 1 mais a quantidade de sustentações desta magia em seu uso atual, ele se torna apossado, e esta magia é desusada.\n\n' +
@@ -2129,7 +2129,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Surto Raivoso',
             description:
-              'Orques ganham 1 marcador de enfurecido e 1 ataque livre por 8 pontos de dano que sofrerem via um mesmo ataque. Ataques livres ganhos desse modo são desferidos ao fim do ataque que os gerou e têm um alvo discreto, à escolha do jogador do orque.'
+              'Orques ganham 1 marcador de encorajado, 1 marcador de enfurecido e 1 ataque livre por 8 pontos de dano que sofrerem via um mesmo ataque. Ataques livres ganhos desse modo são desferidos ao fim do ataque que os gerou e têm um alvo discreto, à escolha do jogador do orque.'
           };
         case 'powerful-shots':
           return {
