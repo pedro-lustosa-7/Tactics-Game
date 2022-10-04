@@ -109,15 +109,15 @@ import * as m from '../../../../modules.js';
       case 'flow-release-failure':
         return 'The flow could not be released.';
       case 'target-must-be-player-component':
-        return 'The target must be a component from you.';
+        return 'The target must be a component of yours.';
       case 'target-must-be-unoccupied-card-slot':
         return 'The target must be an unoccupied card slot.';
       case 'target-must-be-player-card-slot':
-        return 'The target must be a card slot from your grid.';
+        return 'The target must be a card slot of your grid.';
       case 'target-must-be-card':
         return 'The target must be a card.';
       case 'target-must-be-player-card':
-        return 'The target must be a card from you.';
+        return 'The target must be a card of yours.';
       case 'target-must-be-suspended':
         return 'The target must be suspended.';
       case 'no-valid-attachers':
@@ -180,7 +180,7 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-humanoid':
         return 'The target must be a humanoid.';
       case 'target-must-be-from-side-deck':
-        return 'The target must be a card from your side deck.';
+        return 'The target must be a card of your side deck.';
       case 'target-must-not-be-commander':
         return 'The target must not be a commander.';
       case 'swap-over-max-coins': {

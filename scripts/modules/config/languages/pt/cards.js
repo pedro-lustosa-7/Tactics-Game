@@ -1786,7 +1786,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Projeção Astral',
                 epigraph:
-                  'Quando não mais presa à carne, os limites do que a consciência pode fazer são delineados apenas por sua energia e imaginação.',
+                  'O plano material é apenas um dos muitos no universo. Os outros, coletivamente chamados de astral, contém realidades pouco compreendidas, mas acessíveis por consciências fora de um corpo físico.',
                 effects:
                   'Alvo deve ser dono.\n\n' +
                   'Ao ser sustentada, esta magia é desusada, e dono se torna repreparado e projetado.'
@@ -1798,7 +1798,7 @@ import * as m from '../../../../modules.js';
                   'É dito que, nos ermos do astral, uma biblioteca armazena a história de cada partícula do universo. A cada visita, é possível vivenciar um pouco do passado e futuro, e alugar parte das experiências.',
                 effects:
                   'Dono deve estar projetado.\n\n' +
-                  'Dono escolhe qualquer magia alheia que no momento lhe seja canalizável, e inicia sua canalização.'
+                  'Dono inicia a canalização de qualquer magia alheia – a tua escolha – a que atenda os requisitos para tal.'
               }
             case 'cosmoenergy':
               return {
@@ -1808,13 +1808,13 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser dono, estar projetado e ter polaridade positiva em Voth.\n\n' +
                   'Ao ser [usada/sustentada], alvo restaura 4 pontos de energia.\n\n' +
-                  'Esta magia é uma ação parcial. Em adição, ela é desusada ao prover uma energia total igual ao mana base de Voth de dono.'
+                  'Esta magia é uma ação parcial, e é desusada após restaurar ao todo uma quantidade de energia igual ao mana base de dono em Voth.'
               }
             case 'body-takeover':
               return {
                 title: 'Usurpação Corporal',
                 epigraph:
-                  'O corpo físico é um veículo para interação com a densidade de seu plano, e os sem escrúpulos para alijarem motoristas desestimulados a lutar pelo seu dispõem de muitos para conduzir.',
+                  'O corpo físico é um veículo para a interação de uma consciência com o plano material. Os sem escrúpulos para alijarem consciências desestimuladas a lutar pelo seu dispõem de muitos para conduzir.',
                 effects:
                   'Dono deve estar projetado.\n\n' +
                   'Esta magia é como a ação "possuir", com estas diferenças: a energia gasta para a usar é igual ao mana atribuído; ao ser usada, alvo ocupa a casa de dono, que é suspenso e inativável durante seu uso; alvo se torna apossado também em pré-combates.\n\n' +

@@ -82,7 +82,7 @@ import * as m from '../../../../modules.js';
                   'Without a fixed settlement – but always in company of animals and followers –, she roams the elven communities there for longer than anyone can remember, with her youth magically preserved. Wherever she goes, she cures diseases, and proclaims that everyone in the forest belongs to a single community, which must fight against its deforestation by expansionist peoples.',
                 effects:
                   'As soon as an opponent\'s being occupies an unoccupied engagement zone, this commander summons 1 bear to there.\n\n' +
-                  'As soon as the opponent withdraws a troop from you, this commander summons 1 swarm to a chosen engagement zone.\n\n' +
+                  'As soon as the opponent withdraws a troop of yours, this commander summons 1 swarm to a chosen engagement zone.\n\n' +
                   'In pre-combats, this commander summons 1 wolf to each engagement zone contested or controlled by you.',
               };
             case 'the-magnate':
@@ -143,8 +143,8 @@ import * as m from '../../../../modules.js';
                   'Marginalized for wanting to become a warrior despite her sex, at a young age Gamomba left her ogre village in search of greater acceptance.\n\n' +
                   'Her wanderings ended when she found a home in a halfling village already used to sheltering goblin deserters from nearby packs. Over time, Gamomba became the main protector and matriarch of the village, and was there nicknamed Great Mother.',
                 effects:
-                  'The effect "Fighting Readiness" is applied to this commander in any engagement zone with any other troop from you.\n\n' +
-                  'As long as this commander occupies card slots with: halflings from you, acts against her for which you can spend fate points use them automatically and for free; goblins from you, her action "engage" has no flow cost, and can target any occupied engagement zone.'
+                  'The effect "Fighting Readiness" is applied to this commander in any engagement zone with any other troop of yours.\n\n' +
+                  'As long as this commander occupies card slots with: halflings of yours, acts against her for which you can spend fate points use them automatically and for free; goblins of yours, her action "engage" has no flow cost, and can target any occupied engagement zone.'
               };
           }
         } )() );
@@ -705,7 +705,7 @@ import * as m from '../../../../modules.js';
                   'The biggest benefit of pikes lies in the square formation of their combatants, in which more and more ranks of pikemen launch attacks as the distance between the formation and the enemy decreases.',
                 effects:
                   'Owner gains 1 free attack per attack made by other card of yours in the same card slot through a pike\'s "thrust" maneuver. ' +
-                  'This free attack occurs after the one that triggered it, uses the "thrust" maneuver of this weapon, and targets a chosen opponent\'s card.\n\n' +
+                  'This attack: occurs after the one that triggered it; uses this weapon\'s "thrust" maneuver; targets an opponent\'s card chosen by you.\n\n' +
                   'If a single attack triggers more than 1 free attack through this effect, they occur in the order in which each committer occupied the current card slot, from first to last.'
               };
             case 'drill-spear':
@@ -989,7 +989,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The death of who wears this amulet does not leave them too far from the living. The spirit of the dead is still able to perform some of their earthly duties, provided they are committed to that.',
                 effects:
-                  'Reactivates owner in the pre-combat of the battle turn following the one in which they are withdrawn, while permanently projected and occupying a chosen unoccupied card slot of your field grid.\n\n' +
+                  'Reactivates owner in the pre-combat of the battle turn following the one in which they are withdrawn, while permanently projected and occupying an unoccupied card slot of your field grid, chosen by you.\n\n' +
                   'This implement has no effect if in the pre-combat in which it would take place there is no unoccupied card slot in your field grid.'
               };
             case 'orichalcum-pendant':
@@ -1016,7 +1016,7 @@ import * as m from '../../../../modules.js';
                   'When it plays a certain tune, this flute emits a sound that, inaudible to humanoids, attracts the attention of wolves in the vicinity. As they approach its emitter, the melody induces them to obey.',
                 effects:
                   'During this implement use, owner becomes occupied, and can disuse it by committing "abort".\n\n' +
-                  'In post-combats, if this implement was in use in the last combat for at least its last 15 segments, it summons 2 wolves to a chosen engagement zone.'
+                  'In post-combats, if this implement was in use in the last combat for at least its last 15 segments, it summons 2 wolves to an engagement zone chosen by you.'
               };
             case 'ectoplasm-urn': {
               // Define variável para texto sobre efeito
@@ -1787,39 +1787,39 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Astral Projection',
                 epigraph:
-                  'Quando não mais presa à carne, os limites do que a consciência pode fazer são delineados apenas por sua energia e imaginação.',
+                  'The material plane is just one of many in the universe. The others, collectively called the astral, contain realities little understood, but accessible by consciousnesses outside a physical body.',
                 effects:
-                  'Alvo deve ser dono.\n\n' +
-                  'Ao ser sustentada, esta magia é desusada, e dono se torna repreparado e projetado.'
+                  'Target must be owner.\n\n' +
+                  'When sustained, this spell is disused, and owner becomes reprepared and projected.'
               }
             case 'akashic-borrowing':
               return {
                 title: 'Akashic Borrowing',
                 epigraph:
-                  'É dito que, nos ermos do astral, uma biblioteca armazena a história de cada partícula do universo. A cada visita, é possível vivenciar um pouco do passado e futuro, e alugar parte das experiências.',
+                  'It\'s said that, in the astral depths, a library has the history of every particle in the universe. On each visit, it\'s possible to see a bit of the past and future, and borrow part of the experiences.',
                 effects:
-                  'Dono deve estar projetado.\n\n' +
-                  'Dono escolhe qualquer magia alheia que no momento lhe seja canalizável, e inicia sua canalização.'
+                  'Owner must be projected.\n\n' +
+                  'Owner starts the channeling of any unlinked spell – chosen by you – that they meet the requirements for.'
               }
             case 'cosmoenergy':
               return {
                 title: 'Cosmoenergy',
                 epigraph:
-                  'Os que se alinham com as vibrações do universo são sempre saciados por sua energia.',
+                  'Those who align themselves with the vibrations of the universe are always satiated by its energy.',
                 effects:
-                  'Alvo deve ser dono, estar projetado e ter polaridade positiva em Voth.\n\n' +
-                  'Ao ser [usada/sustentada], alvo restaura 4 pontos de energia.\n\n' +
-                  'Esta magia é uma ação parcial. Em adição, ela é desusada ao prover uma energia total igual ao mana base de Voth de dono.'
+                  'Target must be owner, be projected, and have positive polarity in Voth.\n\n' +
+                  'When [used/sustained], target restores 4 energy points.\n\n' +
+                  'This spell is a partial action, and is disused after restoring a total energy amount equal to owner\'s base mana in Voth.'
               }
             case 'body-takeover':
               return {
                 title: 'Body Takeover',
                 epigraph:
-                  'O corpo físico é um veículo para interação com a densidade de seu plano, e os sem escrúpulos para alijarem motoristas desestimulados a lutar pelo seu dispõem de muitos para conduzir.',
+                  'The physical body is a vehicle for the interaction of a consciousness with the material plane. The unscrupulous to jettison consciousnesses discouraged to fight for theirs dispose of many to drive.',
                 effects:
-                  'Dono deve estar projetado.\n\n' +
-                  'Esta magia é como a ação "possuir", com estas diferenças: a energia gasta para a usar é igual ao mana atribuído; ao ser usada, alvo ocupa a casa de dono, que é suspenso e inativável durante seu uso; alvo se torna apossado também em pré-combates.\n\n' +
-                  'O custo de mana mínimo desta magia é igual ao vigor de alvo.'
+                  'Owner must be projected.\n\n' +
+                  'This spell is like the action "possess", with these differences: the energy spent to use it equals the assigned mana; when used, target occupies the card slot of owner, who is suspended and is inactivable during its use; target is possessed in pre-combats.\n\n' +
+                  'This spell\'s minimum mana cost is equal to target\'s stamina.'
               }
             case 'nature-call':
               return {
