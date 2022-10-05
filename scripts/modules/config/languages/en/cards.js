@@ -356,7 +356,7 @@ import * as m from '../../../../modules.js';
             case 'gnome-spearman':
               return {
                 epigraph:
-                  'Wars are rare in gnome societies. There, a commune usually has no more than a handful of mundane combatants — usually, spearmen — for its defense, many of whom have never been in a combat.'
+                  'Wars are rare in gnome societies. There, a commune usually has no more than a handful of mundane combatants — usually, spearmen — for its defense, many of whom have never been in combat.'
               };
             case 'gnome-slingman':
               return {
@@ -470,7 +470,7 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'Shaped with iron, golems are animated by transferring a humanoid soul into their body. This soul, no longer having memories and volition, is incapable of anything other than serving its master.'
+                  'Made of iron, golems are animated by transferring a humanoid soul into their body. This soul, no longer having memories and free will, is incapable of anything other than serving its master.'
               };
             case 'golden-salamander':
               return {
@@ -1808,8 +1808,8 @@ import * as m from '../../../../modules.js';
                   'Those who align themselves with the vibrations of the universe are always satiated by its energy.',
                 effects:
                   'Target must be owner, be projected, and have positive polarity in Voth.\n\n' +
-                  'When [used/sustained], target restores 4 energy points.\n\n' +
-                  'This spell is a partial action, and is disused after restoring a total energy amount equal to owner\'s base mana in Voth.'
+                  'When [used/sustained], target restores 2 energy points.\n\n' +
+                  'This spell is a partial action, and is disused after restoring a total energy amount equal to half owner\'s base mana in Voth.'
               }
             case 'body-takeover':
               return {
@@ -1825,47 +1825,47 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Nature Call',
                 epigraph:
-                  'O santuário fora encantado para ser reverenciado pela fauna de sua floresta. Os animais regularmente o visitavam, e lá enxergavam os demais como iguais, apenas agredindo quem ameaçasse a estrutura.',
+                  'The sanctuary had been enchanted to be guarded by wolves in its forest. Whoever pilgrimaged there would find a pack settled, which, however, was only hostile to thieves, vandals, hunters and the like.',
                 effects:
-                  'Em pré-combates, escolhes 1 de 3 opções: 1 urso, 3 lobos ou 1 enxame. Esta magia convoca a opção escolhida para uma zona de engajamento também a tua escolha.'
+                  'In pre-combats, you choose 1 of 3 options: 1 bear, 3 wolves or 1 swarm. This spell summons the chosen option to an engagement zone also chosen by you.'
               }
             case 'celestial-appeal':
               return {
                 title: 'Celestial Appeal',
                 epigraph:
-                  'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja causa é pura, e o poder mágico, notável.',
+                  'Many pray for celestial help, but the answer comes only to those whose cause is pure, and whose magical power is remarkable.',
                 effects:
-                  'Dono deve ter polaridade positiva em Voth.\n\n' +
-                  'Em remobilizações, a teus canalizadores com ao menos 3 níveis positivos em Voth e sem 1 anjo ativo é habilitada a opção "anjo" na ação "convocar".\n\n' +
-                  'Esta magia, quer esteja em uso ou não, é findada após usares uma magia negativa.'
+                  'Owner must have positive polarity in Voth.\n\n' +
+                  'In redeployments, it is enabled for your channelers with at least 3 positive levels in Voth and no active angel the option "angel" in the action "summon".\n\n' +
+                  'This spell, whether in use or not, is ended after you use a negative spell.'
               }
             case 'abyssal-evocation':
               return {
                 title: 'Abyssal Evocation',
                 epigraph:
-                  'Após atraídos via rituais sombrios, demônios costumam atender aos vivos com solicitude, pois tal subordinação por interesse mútuo se mantém no pós-vida, embora então tenham poder para invertê-la.',
+                  'After being conjured through dark rituals, demons often serve their conjurer with solicitude, as they know that this subordination continues in the afterlife, but with them having power to reverse it.',
                 effects:
-                  'Dono deve ter polaridade negativa em Voth.\n\n' +
-                  'Em remobilizações, a teus canalizadores com ao menos 2 níveis negativos em Voth é habilitada a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.'
+                  'Owner must have negative polarity in Voth.\n\n' +
+                  'In redeployments, it is enabled for your channelers with at least 2 negative levels in Voth the option "demon" in the action "summon". This option is disabled for one while they have 1 active demon per 2 levels in Voth.'
               }
             case 'macabre-communion':
               return {
                 title: 'Macabre Communion',
                 epigraph:
-                  'Quem controla a matéria e a mente tem pouca dificuldade em angariar o serviço dos mortos. Os que pavimentam campos de batalha costumam ser uma mão de obra barata e apreciada.',
+                  'Those who control both the matter and the mind have little difficulty in enlisting the service of the dead. The ones who pave battlefields are usually a cheap and appreciated labor force.',
                 effects:
-                  'Dono deve ter ao menos 1 nível em Enoth.\n\n' +
-                  'Em pré-combates, por humanoide teu afastado, esta magia convoca 1 ficha de zumbi vezes metade do nível em Enoth de dono, que então distribuis em zonas de engajamento.'
+                  'Owner must have at least 1 level in Enoth.\n\n' +
+                  'In pre-combats, per humanoid of yours withdrawn, this spell summons 1 undead token times half owner\'s level in Enoth, which you then distribute into engagement zones chosen by you.'
               }
             case 'pyrotic-animation':
               return {
                 title: 'Pyrotic Animation',
                 epigraph:
-                  'O fogo é uma energia destrutiva desnorteada. Vothes, entretanto, podem conceder um pouco de sua vontade a ele, no intuito de que seja orientado quanto ao que destruir.',
+                  'Fire is a reckless destructive energy. However, vothes can grant it some volition, so as to guide it about what to destroy.',
                 effects:
-                  'Dono deve ter ao menos 1 nível em Powth.\n\n' +
-                  'Em remobilizações, a teus canalizadores powthes com ao menos 2 níveis em Voth é habilitada a opção "salamandra dourada" na ação "convocar". Aos com também polaridade negativa em Voth, é em adição habilitada a opção "salamandra anilada". ' +
-                  'As opções dessa magia são desabilitadas a um enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.'
+                  'Owner must have at least 1 level in Powth.\n\n' +
+                  'In redeployments, it is enabled for your powthe channelers with at least 2 levels in Voth the option "golden salamander" in the action "summon". In addition, for those with also negative polarity in Voth the option "indigo salamander" is enabled. ' +
+                  'This spell\'s options are disabled for one while they have 1 active salamander per 2 levels in Voth.'
               }
             case 'the-champion':
               return {

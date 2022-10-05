@@ -470,7 +470,7 @@ import * as m from '../../../../modules.js';
                 title: m.languages.keywords.getRace( cardRace ),
                 subtitle: m.languages.keywords.getAttachability( 'Construct' ),
                 epigraph:
-                  'Moldados com ferro, golens são animados através da transferência de uma alma humanoide para seu corpo. Essa alma, sem mais memórias e volição, é incapaz de outro intento senão o de servir a seu dono.'
+                  'Feitos de ferro, golens são animados através da transferência de uma alma humanoide para seu corpo. Essa alma, sem mais memórias e arbítrio, é incapaz de outro intento senão o de servir a seu dono.'
               };
             case 'golden-salamander':
               return {
@@ -1807,8 +1807,8 @@ import * as m from '../../../../modules.js';
                   'Os que se alinham com as vibrações do universo são sempre saciados por sua energia.',
                 effects:
                   'Alvo deve ser dono, estar projetado e ter polaridade positiva em Voth.\n\n' +
-                  'Ao ser [usada/sustentada], alvo restaura 4 pontos de energia.\n\n' +
-                  'Esta magia é uma ação parcial, e é desusada após restaurar ao todo uma quantidade de energia igual ao mana base de dono em Voth.'
+                  'Ao ser [usada/sustentada], alvo restaura 2 pontos de energia.\n\n' +
+                  'Esta magia é uma ação parcial, e é desusada após restaurar ao todo uma quantidade de energia igual à metade do mana base de dono em Voth.'
               }
             case 'body-takeover':
               return {
@@ -1824,7 +1824,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Chamado Silvestre',
                 epigraph:
-                  'O santuário fora encantado para ser reverenciado pela fauna de sua floresta. Os animais regularmente o visitavam, e lá enxergavam os demais como iguais, apenas agredindo quem ameaçasse a estrutura.',
+                  'O santuário fora encantado para ser guardado por lobos de sua floresta. Quem peregrinava até lá encontrava uma alcateia assentada, que, porém, apenas era hostil a ladrões, vândalos, caçadores e afins.',
                 effects:
                   'Em pré-combates, escolhes 1 de 3 opções: 1 urso, 3 lobos ou 1 enxame. Esta magia convoca a opção escolhida para uma zona de engajamento também a tua escolha.'
               }
@@ -1835,14 +1835,14 @@ import * as m from '../../../../modules.js';
                   'Muitos rogam por amparo celestial, mas apenas são atendidos os cuja causa é pura, e o poder mágico, notável.',
                 effects:
                   'Dono deve ter polaridade positiva em Voth.\n\n' +
-                  'Em remobilizações, a teus canalizadores com ao menos 3 níveis positivos em Voth e sem 1 anjo ativo é habilitada a opção "anjo" na ação "convocar".\n\n' +
+                  'Em remobilizações, a teus canalizadores com ao menos 3 níveis positivos em Voth e sem nenhum anjo ativo é habilitada a opção "anjo" na ação "convocar".\n\n' +
                   'Esta magia, quer esteja em uso ou não, é findada após usares uma magia negativa.'
               }
             case 'abyssal-evocation':
               return {
                 title: 'Evocação Abissal',
                 epigraph:
-                  'Após atraídos via rituais sombrios, demônios costumam atender aos vivos com solicitude, pois tal subordinação por interesse mútuo se mantém no pós-vida, embora então tenham poder para invertê-la.',
+                  'Após conjurados via rituais sombrios, demônios costumam servir a seu conjurador com solicitude, pois sabem que essa subordinação se mantém no pós-vida, mas com eles tendo então poder para a inverter.',
                 effects:
                   'Dono deve ter polaridade negativa em Voth.\n\n' +
                   'Em remobilizações, a teus canalizadores com ao menos 2 níveis negativos em Voth é habilitada a opção "demônio" na ação "convocar". Essa opção é desabilitada a um enquanto ele tiver 1 demônio ativo por 2 níveis em Voth.'
@@ -1854,17 +1854,17 @@ import * as m from '../../../../modules.js';
                   'Quem controla a matéria e a mente tem pouca dificuldade em angariar o serviço dos mortos. Os que pavimentam campos de batalha costumam ser uma mão de obra barata e apreciada.',
                 effects:
                   'Dono deve ter ao menos 1 nível em Enoth.\n\n' +
-                  'Em pré-combates, por humanoide teu afastado, esta magia convoca 1 ficha de zumbi vezes metade do nível em Enoth de dono, que então distribuis em zonas de engajamento.'
+                  'Em pré-combates, por humanoide teu afastado, esta magia convoca 1 ficha de morto-vivo vezes metade do nível em Enoth de dono, que então distribuis em zonas de engajamento a tua escolha.'
               }
             case 'pyrotic-animation':
               return {
                 title: 'Animação Pirótica',
                 epigraph:
-                  'O fogo é uma energia destrutiva desnorteada. Vothes, entretanto, podem conceder um pouco de sua vontade a ele, no intuito de que seja orientado quanto ao que destruir.',
+                  'O fogo é uma energia destrutiva desnorteada. Entretanto, vothes podem conceder um pouco de volição a ele, no intuito de o orientarem acerca do que destruir.',
                 effects:
                   'Dono deve ter ao menos 1 nível em Powth.\n\n' +
-                  'Em remobilizações, a teus canalizadores powthes com ao menos 2 níveis em Voth é habilitada a opção "salamandra dourada" na ação "convocar". Aos com também polaridade negativa em Voth, é em adição habilitada a opção "salamandra anilada". ' +
-                  'As opções dessa magia são desabilitadas a um enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.'
+                  'Em remobilizações, a teus canalizadores powthes com ao menos 2 níveis em Voth é habilitada a opção "salamandra dourada" na ação "convocar". Em adição, aos com também polaridade negativa em Voth é habilitada a opção "salamandra anilada". ' +
+                  'As opções desta magia são desabilitadas a um enquanto ele tiver 1 salamandra ativa por 2 níveis em Voth.'
               }
             case 'the-champion':
               return {
