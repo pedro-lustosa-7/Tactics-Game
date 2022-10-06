@@ -1671,7 +1671,7 @@ import * as m from '../../../../modules.js';
                   'Abaixo de nossos pés, o inimigo se esconde. O covarde moldou a terra para lhe tunelar um abrigo, mas sua magia não deve persistir por muito mais tempo. Em algum momento, ele terá de subir.',
                 effects:
                   'Alvo deve ser dono e estar na retaguarda.\n\n' +
-                  'Em batalhas, alvo: para posicionamentos de ajuste, é tratado como um ente astral; não pode ser o alvo direto de ações; não é afetado por ataques; apenas pode acionar "canalizar" – em que apenas pode mirar magias cujo alvo direto seja nulo ou uma magia –, "sustentar", "convocar", "manejar", "recuar" e "abortar".'
+                  'Em batalhas, alvo: é considerado um ente astral ante posicionamentos de ajuste; não pode ser o alvo direto de ações; não é afetado por ataques; apenas pode acionar "canalizar" – em que apenas pode mirar magias cujo alvo direto seja nulo ou uma magia –, "sustentar", "convocar", "manejar", "recuar" e "abortar".'
               }
             case 'fissure':
               return {
@@ -1874,17 +1874,17 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
                   'Se feitos por ou contra alvo, atos para os quais possas gastar pontos de destino os usam automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção te derrota.\n\n' +
-                  'O custo de mana mínimo desta magia aumenta em 2 por combate após o primeiro, até ser igual a seu custo máximo.'
+                  'O custo de mana mínimo desta magia aumenta em 2 ao fim de cada turno da batalha, até ser igual a seu custo máximo.'
               }
             case 'the-seeker':
               return {
                 title: 'O Aspirante',
                 epigraph:
-                  'Nossas aspirações nos movem, e o destino eventualmente favorece os que continuam em seu encalço.',
+                  'O destino eventualmente favorece os que perseguem suas aspirações.',
                 effects:
                   'Em pré-combates, se alvo estiver ativo e sem um aspirado, ele escolhe 1 ente ativo adversário para o ser, até a inativação deste.\n\n' +
-                  'Quando aplicável, atos de alvo contra o aspirado ou contra seus pertences usam automática e gratuitamente pontos de destino.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 3.'
+                  'Quando aplicável, atos de alvo contra o aspirado ou contra seus pertences usam pontos de destino automática e gratuitamente.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 4 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 2.'
               }
             case 'the-prey':
               return {
@@ -1893,17 +1893,17 @@ import * as m from '../../../../modules.js';
                   'Ah, esse teu cheiro de medo...',
                 effects:
                   'Para atos contra alvo ou contra seus pertences, seu jogador não pode gastar pontos de destino.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 3.'
+                  'O custo de mana mínimo desta magia diminui em 4 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 2.'
               }
             case 'the-ruler':
               return {
                 title: 'O Regente',
                 epigraph:
-                  'É mais fácil ser reputado como líder ao, primeiro, portar-se como um.',
+                  'Primeiro receberam os atos de um líder, depois deram a autoridade de liderar.',
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
                   'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; é considerado criatura ante a ação "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por combate durante o que alvo esteve sempre ativo, até ser igual a 2.'
+                  'O custo de mana mínimo desta magia diminui em 2 ao fim de cada combate em que alvo esteve sempre ativo, até ser igual a 2.'
               }
             case 'the-hoard':
               return {
@@ -1937,7 +1937,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'A Primavera',
                 epigraph:
-                  'Um tempo é bom quando o passamos com sorrisos e alento.',
+                  'Quem semeia boas ações colhe frutos de bem-aventurança.',
                 effects:
                   'Em pré-combates, ganhas 2 pontos de destino intransitivos.\n\n' +
                   'Esta magia disputa com "O Inverno", enquanto em uso pelo oponente.\n\n' +

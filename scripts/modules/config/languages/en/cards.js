@@ -1672,7 +1672,7 @@ import * as m from '../../../../modules.js';
                   'Beneath our feet, the enemy hides. The coward has shaped the earth to burrow into a shelter, but his magic cannot persist for much longer. At some point, he will have to come up.',
                 effects:
                   'Target must be owner and be in the rearguard.\n\n' +
-                  'In battles, target: for adjustment placements, is treated as an astral being; cannot be the direct target of actions; is not affected by attacks; can only commit "channel" – in which can only target spells whose direct target is null or a spell –, "sustain", "summon", "handle", "retreat" and "abort".'
+                  'In battles, target: for adjustment placements, is regarded as an astral being; cannot be the direct target of actions; is not affected by attacks; can only commit "channel" – in which can only target spells whose direct target is null or a spell –, "sustain", "summon", "handle", "retreat" and "abort".'
               }
             case 'fissure':
               return {
@@ -1871,40 +1871,40 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'The Champion',
                 epigraph:
-                  'Foi-lhe dada uma coroa, e ele saiu vencendo, e para vencer.',
+                  'A crown was given to him, and he went out conquering and to conquer.',
                 effects:
-                  'Alvo deve ser uma criatura tua.\n\n' +
-                  'Se feitos por ou contra alvo, atos para os quais possas gastar pontos de destino os usam automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção te derrota.\n\n' +
-                  'O custo de mana mínimo desta magia aumenta em 2 por combate após o primeiro, até ser igual a seu custo máximo.'
+                  'Target must be a creature of yours.\n\n' +
+                  'If done by or against target, acts that let you spend fate points use them automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
+                  'This spell\'s minimum mana cost increases by 2 at the end of each battle turn, until it equals its maximum cost.'
               }
             case 'the-seeker':
               return {
                 title: 'The Seeker',
                 epigraph:
-                  'Nossas aspirações nos movem, e o destino eventualmente favorece os que continuam em seu encalço.',
+                  'Fate eventually favors those who seek their aspirations.',
                 effects:
-                  'Em pré-combates, se alvo estiver ativo e sem um aspirado, ele escolhe 1 ente ativo adversário para o ser, até a inativação deste.\n\n' +
-                  'Quando aplicável, atos de alvo contra o aspirado ou contra seus pertences usam automática e gratuitamente pontos de destino.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 3.'
+                  'In pre-combats, if target is active and without an aspirated, they choose 1 enemy being active to be, until this being\'s inactivation.\n\n' +
+                  'When applicable, target\'s acts against the aspirated or against their belongings use fate points automatically and for free.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 4 per fate point the player of target spends through them, until it equals 2.'
               }
             case 'the-prey':
               return {
                 title: 'The Prey',
                 epigraph:
-                  'Ah, esse teu cheiro de medo...',
+                  'Ah, such a smell of fear you have...',
                 effects:
-                  'Para atos contra alvo ou contra seus pertences, seu jogador não pode gastar pontos de destino.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o jogador de alvo gaste via ele, até ser igual a 3.'
+                  'For acts against target or against their belongings, their player cannot spend fate points.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 4 per fate point the player of target spends through them, until it equals 2.'
               }
             case 'the-ruler':
               return {
                 title: 'The Ruler',
                 epigraph:
-                  'É mais fácil ser reputado como líder ao, primeiro, portar-se como um.',
+                  'First they got the deeds of a leader, then they gave the authority to lead.',
                 effects:
-                  'Alvo deve ser uma criatura tua.\n\n' +
-                  'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; é considerado criatura ante a ação "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por combate durante o que alvo esteve sempre ativo, até ser igual a 2.'
+                  'Target must be a creature of yours.\n\n' +
+                  'While target is active, your commander: does not defeat you if inactive; is regarded as a creature by the action "retreat". While your commander is inactive, target cannot commit "retreat".\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 at the end of each combat in which target was always active, until it equals 2.'
               }
             case 'the-hoard':
               return {
@@ -1938,21 +1938,21 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'The Spring',
                 epigraph:
-                  'Um tempo é bom quando o passamos com sorrisos e alento.',
+                  'Whoever sows good deeds reaps the fruits of bliss.',
                 effects:
-                  'Em pré-combates, ganhas 2 pontos de destino intransitivos.\n\n' +
-                  'Esta magia disputa com "O Inverno", enquanto em uso pelo oponente.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que gastes no combate atual, até ser igual a 3.'
+                  'In pre-combats, you gain 2 intransitive fate points.\n\n' +
+                  'This spell clashes with "The Winter", while in use by the opponent.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 3 per fate point you spend in the current combat, until it equals 3.'
               }
             case 'the-winter':
               return {
                 title: 'The Winter',
                 epigraph:
-                  'Os que não tomam providências para a chegada do inverno morrem de frio e fome.',
+                  'Those who do not prepare for the arrival of winter perish from cold and hunger.',
                 effects:
-                  'O oponente não ganha mais pontos de destino.\n\n' +
-                  'Esta magia disputa com "A Primavera", enquanto em uso pelo oponente.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 3 por ponto de destino que o oponente gaste no combate atual, até ser igual a 3.'
+                  'The opponent no longer gains fate points.\n\n' +
+                  'This spell clashes with "The Spring", while in use by the opponent.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 3 per fate point the opponent spends in the current combat, until it equals 3.'
               }
             case 'the-chalice':
               return {
