@@ -28,7 +28,7 @@ defineProperties: {
     spell.name = 'spell-the-genie';
 
     /// Magia Oposta
-    spell.oppositeSpell = m.SpellTheVoid;
+    spell.oppositeSpell = m.SpellTheDaeva;
 
     // Atribuição de propriedades de 'content'
     let content = spell.content;
@@ -64,10 +64,10 @@ defineProperties: {
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
     /// Custo de mana mínimo para canalização
-    currentManaCostToChannel.min = 25;
+    currentManaCostToChannel.min = 30;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 25;
+    currentManaCostToChannel.max = 30;
   }
 
   // Ordem inicial das variações desta carta na grade

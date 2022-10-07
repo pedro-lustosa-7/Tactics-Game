@@ -500,7 +500,7 @@ export { SpellTheSpring } from './modules/game-elements/cards/spells/faoth/insta
 export { SpellTheWinter } from './modules/game-elements/cards/spells/faoth/instances/spell-the-winter.js';
 export { SpellTheChalice } from './modules/game-elements/cards/spells/faoth/instances/spell-the-chalice.js';
 export { SpellTheGenie } from './modules/game-elements/cards/spells/faoth/instances/spell-the-genie.js';
-export { SpellTheVoid } from './modules/game-elements/cards/spells/faoth/instances/spell-the-void.js';
+export { SpellTheDaeva } from './modules/game-elements/cards/spells/faoth/instances/spell-the-daeva.js';
 export { SpellTheFeast } from './modules/game-elements/cards/spells/faoth/instances/spell-the-feast.js';
 export { SpellTheBeast } from './modules/game-elements/cards/spells/faoth/instances/spell-the-beast.js';
 export { SpellTheGate } from './modules/game-elements/cards/spells/faoth/instances/spell-the-gate.js';

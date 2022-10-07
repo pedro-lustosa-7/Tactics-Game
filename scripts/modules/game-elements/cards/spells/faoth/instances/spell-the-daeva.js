@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const SpellTheVoid = function ( config = {} ) {
+export const SpellTheDaeva = function ( config = {} ) {
   // Iniciação de propriedades
-  SpellTheVoid.init( this );
+  SpellTheDaeva.init( this );
 
   // Superconstrutor
   m.Faoth.call( this, config );
@@ -15,17 +15,17 @@ export const SpellTheVoid = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  SpellTheVoid.init = function ( spell ) {
+  SpellTheDaeva.init = function ( spell ) {
     // Chama 'init' ascendente
     m.Faoth.init( spell );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( spell instanceof SpellTheVoid );
+    if( m.app.isInDevelopment ) m.oAssert( spell instanceof SpellTheDaeva );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    spell.name = 'spell-the-void';
+    spell.name = 'spell-the-daeva';
 
     /// Magia Oposta
     spell.oppositeSpell = m.SpellTheGenie;
@@ -64,18 +64,18 @@ defineProperties: {
     let currentManaCostToChannel = currentStats.manaCost.toChannel;
 
     /// Custo de mana mínimo para canalização
-    currentManaCostToChannel.min = 25;
+    currentManaCostToChannel.min = 30;
 
     /// Custo de mana máximo para canalização
-    currentManaCostToChannel.max = 25;
+    currentManaCostToChannel.max = 30;
   }
 
   // Ordem inicial das variações desta carta na grade
-  SpellTheVoid.gridOrder = m.data.cards.spells.push( SpellTheVoid );
+  SpellTheDaeva.gridOrder = m.data.cards.spells.push( SpellTheDaeva );
 }
 
 /// Propriedades do protótipo
-SpellTheVoid.prototype = Object.create( m.Faoth.prototype, {
+SpellTheDaeva.prototype = Object.create( m.Faoth.prototype, {
   // Construtor
-  constructor: { value: SpellTheVoid }
+  constructor: { value: SpellTheDaeva }
 } );

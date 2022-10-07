@@ -1921,23 +1921,23 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Quem não vê um criador diretamente o encontra em suas obras.',
                 effects:
-                  'Em pré-combates, ganhas 1 ponto de destino transitivo por relíquia tua que estiver suspensa.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 4 por combate durante o que ao menos 1 relíquia tua esteve sempre suspensa, até ser igual a 4.'
+                  'Em pré-combates, ganhas 1 ponto de destino intransitivo por relíquia tua que estiver ativa.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 4 ao fim de cada combate em que ao menos 1 relíquia tua esteve sempre ativa, até ser igual a 4.'
               }
             case 'the-host':
               return {
                 title: 'A Hóstia',
                 epigraph:
-                  'O sacrifício de nossos servos é um catalisador para bênçãos sombrias.',
+                  'O sacrifício de quem está abaixo é frequentemente o que permite a notoriedade de quem está acima.',
                 effects:
-                  'Ganhas 1 ponto de destino transitivo assim que um ente de baralho teu for afastado, de modo também retroativo.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ente de baralho teu que tenha sido afastado, até ser igual a 4.'
+                  'Ganhas 1 ponto de destino transitivo assim que um humanoide teu for afastado, de modo também retroativo.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 por humanoide teu que seja afastado, até ser igual a 4.'
               }
             case 'the-spring':
               return {
                 title: 'A Primavera',
                 epigraph:
-                  'Quem semeia boas ações colhe frutos de bem-aventurança.',
+                  'Quem semeia pelos campos celestiais colhe frutos de bem-aventurança.',
                 effects:
                   'Em pré-combates, ganhas 2 pontos de destino intransitivos.\n\n' +
                   'Esta magia disputa com "O Inverno", enquanto em uso pelo oponente.\n\n' +
@@ -1957,10 +1957,10 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'O Cálice',
                 epigraph:
-                  'Deste cálice transborda mana divino; quem o beber será abençoado em suas mais primorosas magias.',
+                  'Arcanistas que bebem do cálice de faothes são abençoados ao lançarem suas mais primorosas magias.',
                 effects:
-                  'Imediatamente ganhas 1 ponto de destino intransitivo a cada 2 pontos de mana gastos para uma mesma canalização ou sustentação.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 1 a cada 2 pontos de mana gastos para uma mesma canalização ou sustentação, até ser igual a 5.'
+                  'Em combates, imediatamente ganhas 1 ponto de destino intransitivo a cada 2 pontos de [mana/energia] gastos com uma mesma [canalização/sustentação].\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 1 a cada 2 pontos de [mana/energia] gastos com uma mesma [canalização/sustentação] em combates, até ser igual a 3.'
               }
             case 'the-genie':
               return {
@@ -1968,17 +1968,17 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Para que limitares teus desejos quando podes desejar mais desejos.',
                 effects:
-                  '1 vez por pré-combate, podes gastar 1 ponto de destino incontestável para ou desusares 1 magia tua em uso ou suspenderes 1 magia tua afastada.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por magia que uses – repetidamente ou não –, até ser igual a 5.'
+                  '1 vez por pré-combate, podes gastar 1 ponto de destino incontestável para suspenderes 1 magia tua ativa ou afastada.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 3 a cada canalização concluída tua em combates, até ser igual a 3.'
               }
-            case 'the-void':
+            case 'the-daeva':
               return {
-                title: 'O Vácuo',
+                title: 'O Daeva',
                 epigraph:
-                  'Onde há vácuo, não há nada mais.',
+                  'O mana corrompe tão bem quanto o ouro.',
                 effects:
-                  'O oponente deve gastar 1 ponto de destino incontestável para usar cada magia sua, do contrário sua canalização é impedida ao fim de seu custo de fluxo.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por magia que o oponente use – repetidamente ou não –, até ser igual a 5.'
+                  'O oponente gasta 1 ponto de destino incontestável ao usar qualquer magia em combates; caso não possa, sua canalização é impedida ao fim de seu custo de fluxo.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 3 a cada canalização concluída do oponente em combates, até ser igual a 3.'
               }
             case 'the-feast':
               return {

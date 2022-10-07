@@ -1910,35 +1910,35 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'The Hoard',
                 epigraph:
-                  'Não existe excesso de riqueza para quem pode enriquecer.',
+                  'There is no excess of wealth for those who can get wealthier.',
                 effects:
-                  'Converte para transitivos teus pontos de destino intransitivos atuais e futuros.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ponto de destino atual teu, até ser igual a 4.\n\n' +
-                  'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.'
+                  'Converts your current and future intransitive fate points to transitive.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 per current fate point of yours, until it equals 4.\n\n' +
+                  'This spell\'s channeling is prevented if in its progress its minimum mana cost exceeds the mana to be spent.'
               }
             case 'the-idol':
               return {
                 title: 'The Idol',
                 epigraph:
-                  'Quem não vê um criador diretamente o encontra em suas obras.',
+                  'Anyone who does not see a creator directly finds them in their works.',
                 effects:
-                  'Em pré-combates, ganhas 1 ponto de destino transitivo por relíquia tua que estiver suspensa.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 4 por combate durante o que ao menos 1 relíquia tua esteve sempre suspensa, até ser igual a 4.'
+                  'In pre-combats, you gain 1 intransitive fate point per active relic of yours.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 4 at the end of each combat in which at least 1 of your relics was always active, until it equals 4.'
               }
             case 'the-host':
               return {
                 title: 'The Host',
                 epigraph:
-                  'O sacrifício de nossos servos é um catalisador para bênçãos sombrias.',
+                  'The sacrifice of the one below is often what allows the notoriety of the one above.',
                 effects:
-                  'Ganhas 1 ponto de destino transitivo assim que um ente de baralho teu for afastado, de modo também retroativo.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ente de baralho teu que tenha sido afastado, até ser igual a 4.'
+                  'You gain 1 transitive fate point as soon as a humanoid of yours is withdrawn, also retroactively.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 per humanoid of yours that is withdrawn, until it equals 4.'
               }
             case 'the-spring':
               return {
                 title: 'The Spring',
                 epigraph:
-                  'Whoever sows good deeds reaps the fruits of bliss.',
+                  'Whoever sows in the celestial fields reaps fruits of bliss.',
                 effects:
                   'In pre-combats, you gain 2 intransitive fate points.\n\n' +
                   'This spell clashes with "The Winter", while in use by the opponent.\n\n' +
@@ -1958,28 +1958,28 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'The Chalice',
                 epigraph:
-                  'Deste cálice transborda mana divino; quem o beber será abençoado em suas mais primorosas magias.',
+                  'Magi who drink from the chalice of faothes are blessed when casting their most exquisite spells.',
                 effects:
-                  'Imediatamente ganhas 1 ponto de destino intransitivo a cada 2 pontos de mana gastos para uma mesma canalização ou sustentação.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 1 a cada 2 pontos de mana gastos para uma mesma canalização ou sustentação, até ser igual a 5.'
+                  'In combats, you immediately gain 1 intransitive fate point for every 2 [mana/energy] points spent on the same [channeling/sustaining].\n\n' +
+                  'This spell\'s minimum mana cost decreases by 1 for every 2 [mana/energy] points spent on the same [channeling/sustaining] in combats, until it equals 3.'
               }
             case 'the-genie':
               return {
                 title: 'The Genie',
                 epigraph:
-                  'Para que limitares teus desejos quando podes desejar mais desejos.',
+                  'Why limit your desires when you can desire more desires.',
                 effects:
-                  '1 vez por pré-combate, podes gastar 1 ponto de destino incontestável para ou desusares 1 magia tua em uso ou suspenderes 1 magia tua afastada.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por magia que uses – repetidamente ou não –, até ser igual a 5.'
+                  'Once per pre-combat, you can spend 1 undeniable fate point to suspend 1 spell of yours active or withdrawn.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 3 for every channeling finished by you in combats, until it equals 3.'
               }
-            case 'the-void':
+            case 'the-daeva':
               return {
-                title: 'The Void',
+                title: 'The Daeva',
                 epigraph:
-                  'Onde há vácuo, não há nada mais.',
+                  'Mana corrupts as well as gold.',
                 effects:
-                  'O oponente deve gastar 1 ponto de destino incontestável para usar cada magia sua, do contrário sua canalização é impedida ao fim de seu custo de fluxo.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por magia que o oponente use – repetidamente ou não –, até ser igual a 5.'
+                  'The opponent spends 1 undeniable fate point when about to use any spell in combats; if they cannot, its channeling is prevented at the end of its flow cost.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 3 for every channeling finished by the opponent in combats, until it equals 3.'
               }
             case 'the-feast':
               return {
