@@ -1978,65 +1978,65 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Mana corrupts as well as gold.',
                 effects:
-                  'The opponent spends 1 undeniable fate point when about to use any spell in combats; if they cannot, its channeling is prevented at the end of its flow cost.\n\n' +
+                  'The opponent spends 1 undeniable fate point when they are about to use any spell in combats; if they cannot, its channeling is prevented at the end of its flow cost.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 for every channeling finished by the opponent in combats, until it equals 3.'
               }
             case 'the-feast':
               return {
                 title: 'The Feast',
                 epigraph:
-                  'A fortuna sorri para nós, e nos abarrota de fartura. Aproveitemos todo meu vinho, pois hoje ele não há de acabar.',
+                  'Fortune smiles upon us, and fills us with plenty. Let us enjoy all my wine, because today it will not run out.',
                 effects:
-                  'Em paradas de destino, podes gastar 1 ponto de destino extra para negar uma contestação, em resposta a ela.\n\n' +
-                  'Porém, se o oponente tiver uma magia de mesmo título em uso, ele pode, então, recontestar a parada, via outro ponto de destino.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por parada de destino resolvida em teu favor, até ser igual a 2.'
+                  'In fate breaks, you can spend 1 extra fate point to negate a denying, in response to it.\n\n' +
+                  'However, if the opponent has a spell of the same title in use, they can then redeny the fate break, through another fate point.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 per fate break resolved in your favor, until it equals 2.'
               }
             case 'the-beast':
               return {
                 title: 'The Beast',
                 epigraph:
-                  'Há uma fera no escuro, à espreita. Ninguém nunca quer a encontrar, mas otimismo é inútil: ela está sempre faminta.',
+                  'There is a beast lurking in the dark. Nobody ever wants to meet it, but optimism is useless: the beast is always hungry.',
                 effects:
-                  '1 vez por pós-combate, afastas 1 ente suspenso. O oponente pode gastar 1 ponto de destino contestável para negar esse ato.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ente do oponente que esteja atualmente suspenso, até ser igual a 2.\n\n' +
-                  'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.'
+                  'Once per post-combat, you withdraw 1 suspended being. The opponent can spend 1 deniable fate point to negate this act.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 per currently suspended being of the opponent, until it equals 2.\n\n' +
+                  'This spell\'s channeling is prevented if in its progress its minimum mana cost exceeds the mana to be spent.'
               }
             case 'the-gate':
               return {
                 title: 'The Gate',
                 epigraph:
-                  'Ninguém passa pelos portões da vida sem a aprovação do destino.',
+                  'Everyone needs the approval of fate to pass through each gate in life.',
                 effects:
-                  'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino como custo para acionar "mobilizar". Esse ponto é: sendo a ação viável a apenas 1 ente, incontestável; do contrário, contestável, em que, caso contestes, escolhes seu acionante.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ações "mobilizar" e "recuar" do oponente em combates e remobilizações, até ser igual a 4.'
+                  'In combats and redeployments, the opponent must spend 1 deniable fate point as a cost to commit "deploy". If you deny them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 for every action "deploy" or "retreat" finished by the opponent in combats or redeployments, until it equals 4.'
               }
             case 'the-castle':
               return {
                 title: 'The Castle',
                 epigraph:
-                  'Em minha fortaleza os justos encontram abrigo, e os vis, a muralha.',
+                  'Let into your castle the righteous you meet, for empty it will not protect you from the vile.',
                 effects:
-                  '1 vez por parada de combate defensiva tua, podes gastar 1 ponto de destino incontestável para que o defensor ganhe 3 pontos de bônus de defesa.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por parada de combate lançada pelo oponente, até ser igual a 4.'
+                  'Once per defensive combat break of yours, you can spend 1 undeniable fate point for the defender to gain 3 defense bonus points.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 at the end of each combat break thrown by the opponent, until it equals 4.'
               }
-            case 'the-dungeon':
+            case 'the-prison':
               return {
-                title: 'The Dungeon',
+                title: 'The Prison',
                 epigraph:
-                  'Todo guerreiro é um prisioneiro, a transitar por celas enquanto cumpre a pena da guerra.',
+                  'Every soldier is a prisoner, moving through cells while serving their war sentence.',
                 effects:
-                  'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino como custo para acionar "posicionar". Esse ponto é: se com apenas 1 alvo possível à ação, incontestável; do contrário, contestável, em que, caso contestes, escolhes o alvo da ação.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ações "posicionar" do oponente em combates e remobilizações, até ser igual a 4.'
+                  'In combats and redeployments, the opponent must spend 1 deniable fate point as a cost to commit "relocate". If you deny them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 for every action "relocate" finished by the opponent in combats or redeployments, until it equals 4.'
               }
             case 'the-plot':
               return {
                 title: 'The Plot',
                 epigraph:
-                  'Personagens fictícios são movidos pelos eventos de um narrador; personagens reais, pelos de um canalizador.',
+                  'Fictional characters follow the events of a narrator; real characters, those of a channeler.',
                 effects:
-                  'Quando maior, a potência desta magia substitui a potência de tuas magias permanentes em uso atuais e futuras.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 5 por magia permanente atualmente em uso por ti, até ser igual a 5.\n\n' +
-                  'A canalização desta magia é impedida caso em seu andamento seu custo de mana mínimo ultrapasse o mana a ser gasto.'
+                  'When greater, this spell\'s potency replaces the potency of your current and future permanent spells in use.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 5 per permanent spell currently in use by you, until it equals 5.\n\n' +
+                  'This spell\'s channeling is prevented if in its progress its minimum mana cost exceeds the mana to be spent.'
               }
             case 'the-vision':
               return {

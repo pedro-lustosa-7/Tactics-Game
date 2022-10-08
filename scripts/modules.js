@@ -505,7 +505,7 @@ export { SpellTheFeast } from './modules/game-elements/cards/spells/faoth/instan
 export { SpellTheBeast } from './modules/game-elements/cards/spells/faoth/instances/spell-the-beast.js';
 export { SpellTheGate } from './modules/game-elements/cards/spells/faoth/instances/spell-the-gate.js';
 export { SpellTheCastle } from './modules/game-elements/cards/spells/faoth/instances/spell-the-castle.js';
-export { SpellTheDungeon } from './modules/game-elements/cards/spells/faoth/instances/spell-the-dungeon.js';
+export { SpellThePrison } from './modules/game-elements/cards/spells/faoth/instances/spell-the-prison.js';
 export { SpellThePlot } from './modules/game-elements/cards/spells/faoth/instances/spell-the-plot.js';
 export { SpellTheVision } from './modules/game-elements/cards/spells/faoth/instances/spell-the-vision.js';
 export { SpellTheTruce } from './modules/game-elements/cards/spells/faoth/instances/spell-the-truce.js';

@@ -4,9 +4,9 @@ import * as m from '../../../../../../modules.js';
 // Identificadores
 
 /// Base do módulo
-export const SpellTheDungeon = function ( config = {} ) {
+export const SpellThePrison = function ( config = {} ) {
   // Iniciação de propriedades
-  SpellTheDungeon.init( this );
+  SpellThePrison.init( this );
 
   // Superconstrutor
   m.Faoth.call( this, config );
@@ -15,17 +15,17 @@ export const SpellTheDungeon = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Iniciação de propriedades
-  SpellTheDungeon.init = function ( spell ) {
+  SpellThePrison.init = function ( spell ) {
     // Chama 'init' ascendente
     m.Faoth.init( spell );
 
     // Validação
-    if( m.app.isInDevelopment ) m.oAssert( spell instanceof SpellTheDungeon );
+    if( m.app.isInDevelopment ) m.oAssert( spell instanceof SpellThePrison );
 
     // Atribuição de propriedades iniciais
 
     /// Nome
-    spell.name = 'spell-the-dungeon';
+    spell.name = 'spell-the-prison';
 
     /// Magia Oposta
     spell.oppositeSpell = m.SpellTheCastle;
@@ -71,11 +71,11 @@ defineProperties: {
   }
 
   // Ordem inicial das variações desta carta na grade
-  SpellTheDungeon.gridOrder = m.data.cards.spells.push( SpellTheDungeon );
+  SpellThePrison.gridOrder = m.data.cards.spells.push( SpellThePrison );
 }
 
 /// Propriedades do protótipo
-SpellTheDungeon.prototype = Object.create( m.Faoth.prototype, {
+SpellThePrison.prototype = Object.create( m.Faoth.prototype, {
   // Construtor
-  constructor: { value: SpellTheDungeon }
+  constructor: { value: SpellThePrison }
 } );

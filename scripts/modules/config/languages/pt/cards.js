@@ -1699,7 +1699,7 @@ import * as m from '../../../../modules.js';
                   'O pensamento de outrem chega até mim como uma forte intuição, que se utiliza de meus próprios pensamentos para concepção de seu significado.',
                 effects:
                   'Esta magia não surte efeito enquanto a vontade de alvo for maior que a de dono.\n\n' +
-                  'Durante o uso desta magia, toda ação dedicada escolhida para alvo cometer é declarada a ti, e leva 2 segmentos para se iniciar.\n\n' +
+                  'Durante o uso desta magia, toda ação dedicada escolhida para alvo acionar é declarada a ti, e leva 2 segmentos para se iniciar.\n\n' +
                   'Se dono estiver projetado, canalizar esta magia é uma ação parcial, com alcance G1.'
               }
             case 'liveliness':
@@ -1969,7 +1969,7 @@ import * as m from '../../../../modules.js';
                   'Para que limitares teus desejos quando podes desejar mais desejos.',
                 effects:
                   '1 vez por pré-combate, podes gastar 1 ponto de destino incontestável para suspenderes 1 magia tua ativa ou afastada.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 3 a cada canalização concluída tua em combates, até ser igual a 3.'
+                  'O custo de mana mínimo desta magia diminui em 3 a cada canalização concluída por ti em combates, até ser igual a 3.'
               }
             case 'the-daeva':
               return {
@@ -1978,7 +1978,7 @@ import * as m from '../../../../modules.js';
                   'O mana corrompe tão bem quanto o ouro.',
                 effects:
                   'O oponente gasta 1 ponto de destino incontestável ao usar qualquer magia em combates; caso não possa, sua canalização é impedida ao fim de seu custo de fluxo.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 3 a cada canalização concluída do oponente em combates, até ser igual a 3.'
+                  'O custo de mana mínimo desta magia diminui em 3 a cada canalização concluída pelo oponente em combates, até ser igual a 3.'
               }
             case 'the-feast':
               return {
@@ -2004,34 +2004,34 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'O Portão',
                 epigraph:
-                  'Ninguém passa pelos portões da vida sem a aprovação do destino.',
+                  'Todos precisam da aprovação do destino para passar por cada portão da vida.',
                 effects:
-                  'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino como custo para acionar "mobilizar". Esse ponto é: sendo a ação viável a apenas 1 ente, incontestável; do contrário, contestável, em que, caso contestes, escolhes seu acionante.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ações "mobilizar" e "recuar" do oponente em combates e remobilizações, até ser igual a 4.'
+                  'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino contestável como custo para acionar "mobilizar". Caso o contestes, durante o resto do período atual essa ação se torna desabilitada ao ente que a acionaria.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 a cada ação "mobilizar" ou "recuar" concluída pelo oponente em combates ou remobilizações, até ser igual a 4.'
               }
             case 'the-castle':
               return {
                 title: 'O Castelo',
                 epigraph:
-                  'Em minha fortaleza os justos encontram abrigo, e os vis, a muralha.',
+                  'Mostra teu castelo aos justos que encontrar, pois vazio ele não te protegerá dos vis.',
                 effects:
                   '1 vez por parada de combate defensiva tua, podes gastar 1 ponto de destino incontestável para que o defensor ganhe 3 pontos de bônus de defesa.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por parada de combate lançada pelo oponente, até ser igual a 4.'
+                  'O custo de mana mínimo desta magia diminui em 2 ao fim de cada parada de combate lançada pelo oponente, até ser igual a 4.'
               }
-            case 'the-dungeon':
+            case 'the-prison':
               return {
-                title: 'A Masmorra',
+                title: 'O Cárcere',
                 epigraph:
-                  'Todo guerreiro é um prisioneiro, a transitar por celas enquanto cumpre a pena da guerra.',
+                  'Todo soldado é um prisioneiro, a transitar por celas enquanto cumpre a pena da guerra.',
                 effects:
-                  'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino como custo para acionar "posicionar". Esse ponto é: se com apenas 1 alvo possível à ação, incontestável; do contrário, contestável, em que, caso contestes, escolhes o alvo da ação.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por ações "posicionar" do oponente em combates e remobilizações, até ser igual a 4.'
+                  'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino contestável como custo para acionar "posicionar". Caso o contestes, durante o resto do período atual essa ação se torna desabilitada ao ente que a acionaria.\n\n' +
+                  'O custo de mana mínimo desta magia diminui em 2 a cada ação "posicionar" concluída pelo oponente em combates ou remobilizações, até ser igual a 4.'
               }
             case 'the-plot':
               return {
                 title: 'O Enredo',
                 epigraph:
-                  'Personagens fictícios são movidos pelos eventos de um narrador; personagens reais, pelos de um canalizador.',
+                  'Personagens fictícios seguem os eventos de um narrador; personagens reais, os de um canalizador.',
                 effects:
                   'Quando maior, a potência desta magia substitui a potência de tuas magias permanentes em uso atuais e futuras.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 5 por magia permanente atualmente em uso por ti, até ser igual a 5.\n\n' +

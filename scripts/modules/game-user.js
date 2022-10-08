@@ -62,7 +62,7 @@ export const GameUser = function ( config = {} ) {
         new m.SpellAbyssalEvocation(),
         new m.SpellPyroticAnimation(),
         new m.SpellTheWinter(),
-        new m.SpellTheVoid()
+        new m.SpellTheDaeva()
       ], true );
 
       // Baralho coadjuvante

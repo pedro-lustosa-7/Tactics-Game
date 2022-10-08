@@ -28,7 +28,7 @@ defineProperties: {
     spell.name = 'spell-the-castle';
 
     /// Magia Oposta
-    spell.oppositeSpell = m.SpellTheDungeon;
+    spell.oppositeSpell = m.SpellThePrison;
 
     // Atribuição de propriedades de 'content'
     let content = spell.content;
