@@ -130,7 +130,7 @@ import * as m from '../../../../modules.js';
                   'However, seeking a position of power, he made a pact with a demon, who then promised him the command of a more submissive people if he, when opportune, exterminated his pack.\n\n' +
                   'With that done, Wimis was guided to a slaver orc tribe, whose spirit guide had foretold the arrival of a venerable goblin warlock.',
                 effects:
-                  'Your level 1 humanoids to be withdrawn by the opponent are instead suspended, along with their belongings and restoring their stats to the base value.',
+                  'Your level 1 humanoids to be withdrawn by the opponent are instead suspended, along with their belongings and resetting their stats and embedded items.',
                 creaturesConstraint:
                   'No ' + ( m.languages.keywords.getExperienceLevel( 1 ) + ' ' + m.languages.keywords.getRace( 'orc', { plural: true } ) +
                   '; no ' + m.languages.keywords.getExperienceLevel( 3 ) + ' creatures other than ' +
@@ -1080,8 +1080,8 @@ import * as m from '../../../../modules.js';
                   'Used in risky situations, whoever takes this potion is able to glimpse, just before it happens, a future where their life comes to an end, but against which there is usually time to take precautions.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use, as soon as the opponent removes target for the first time, the flow goes back 5 segments, or, lacking that amount, until the beginning of the combat.\n\n' +
-                  'In the new resolution of the reverted segments: this implement\'s effects are suppressed; the use of "The Vision" is disabled.'
+                  'In the combat following its use, as soon as the opponent removes target for the first time, the flow regresses by 5 segments, or, lacking that amount, back to the beginning of the combat.\n\n' +
+                  'In the new resolution of the regressed segments: the use of "The Vision" is disabled; this implement\'s effects are suppressed.'
               };
             case 'anticombustible-oil':
               return {
@@ -1875,7 +1875,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a creature of yours.\n\n' +
                   'If done by or against target, acts that let you spend fate points use them automatically and for free. However, target cannot be suspended, and their removal defeats you.\n\n' +
-                  'This spell\'s minimum mana cost increases by 2 at the end of each battle turn, until it equals its maximum cost.'
+                  'This spell\'s minimum mana cost increases by 2 per battle turn ended, until it equals its maximum cost.'
               }
             case 'the-seeker':
               return {
@@ -1904,7 +1904,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a creature of yours.\n\n' +
                   'While target is active, your commander: does not defeat you if inactive; is regarded as a creature by the action "retreat". While your commander is inactive, target cannot commit "retreat".\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 at the end of each combat in which target was always active, until it equals 2.'
+                  'This spell\'s minimum mana cost decreases by 2 per combat ended in which target was always active, until it equals 2.'
               }
             case 'the-hoard':
               return {
@@ -1923,7 +1923,7 @@ import * as m from '../../../../modules.js';
                   'Anyone who does not see a creator directly finds them in their works.',
                 effects:
                   'In pre-combats, you gain 1 intransitive fate point per active relic of yours.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 4 at the end of each combat in which at least 1 of your relics was always active, until it equals 4.'
+                  'This spell\'s minimum mana cost decreases by 4 per combat ended in which at least 1 of your relics was always active, until it equals 4.'
               }
             case 'the-host':
               return {
@@ -1961,7 +1961,7 @@ import * as m from '../../../../modules.js';
                   'Magi who drink from the chalice of faothes are blessed when casting their most exquisite spells.',
                 effects:
                   'In combats, you immediately gain 1 intransitive fate point for every 2 [mana/energy] points spent on the same [channeling/sustaining].\n\n' +
-                  'This spell\'s minimum mana cost decreases by 1 for every 2 [mana/energy] points spent on the same [channeling/sustaining] in combats, until it equals 3.'
+                  'This spell\'s minimum mana cost decreases by 1 per 2 [mana/energy] points spent on the same [channeling/sustaining] in combats, until it equals 3.'
               }
             case 'the-genie':
               return {
@@ -1970,7 +1970,7 @@ import * as m from '../../../../modules.js';
                   'Why limit your desires when you can desire more desires.',
                 effects:
                   'Once per pre-combat, you can spend 1 undeniable fate point to suspend 1 spell of yours active or withdrawn.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 3 for every channeling finished by you in combats, until it equals 3.'
+                  'This spell\'s minimum mana cost decreases by 3 per channeling finished by you in combats, until it equals 3.'
               }
             case 'the-daeva':
               return {
@@ -1979,7 +1979,7 @@ import * as m from '../../../../modules.js';
                   'Mana corrupts as well as gold.',
                 effects:
                   'The opponent spends 1 undeniable fate point when they are about to use any spell in combats; if they cannot, its channeling is prevented at the end of its flow cost.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 3 for every channeling finished by the opponent in combats, until it equals 3.'
+                  'This spell\'s minimum mana cost decreases by 3 per channeling finished by the opponent in combats, until it equals 3.'
               }
             case 'the-feast':
               return {
@@ -2008,7 +2008,7 @@ import * as m from '../../../../modules.js';
                   'Everyone needs the approval of fate to pass through each gate in life.',
                 effects:
                   'In combats and redeployments, the opponent must spend 1 deniable fate point as a cost to commit "deploy". If you deny them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 for every action "deploy" or "retreat" finished by the opponent in combats or redeployments, until it equals 4.'
+                  'This spell\'s minimum mana cost decreases by 2 per action "deploy" or "retreat" finished by the opponent in combats or redeployments, until it equals 4.'
               }
             case 'the-castle':
               return {
@@ -2017,7 +2017,7 @@ import * as m from '../../../../modules.js';
                   'Let into your castle the righteous you meet, for empty it will not protect you from the vile.',
                 effects:
                   'Once per defensive combat break of yours, you can spend 1 undeniable fate point for the defender to gain 3 defense bonus points.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 at the end of each combat break thrown by the opponent, until it equals 4.'
+                  'This spell\'s minimum mana cost decreases by 2 per combat break thrown by the opponent, until it equals 4.'
               }
             case 'the-prison':
               return {
@@ -2026,7 +2026,7 @@ import * as m from '../../../../modules.js';
                   'Every soldier is a prisoner, moving through cells while serving their war sentence.',
                 effects:
                   'In combats and redeployments, the opponent must spend 1 deniable fate point as a cost to commit "relocate". If you deny them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
-                  'This spell\'s minimum mana cost decreases by 2 for every action "relocate" finished by the opponent in combats or redeployments, until it equals 4.'
+                  'This spell\'s minimum mana cost decreases by 2 per action "relocate" finished by the opponent in combats or redeployments, until it equals 4.'
               }
             case 'the-plot':
               return {
@@ -2042,41 +2042,41 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'The Vision',
                 epigraph:
-                  'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o captor foi o tempo.',
+                  'At times, some are abducted by an imagination so real that one wonders if the abductor was the time.',
                 effects:
-                  'Retrocede o combate atual em 5 segmentos, ou, na falta disso, até seu início.\n\n' +
-                  'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos de "Poção do Alerta"; desabilitados usos desta magia.\n\n' +
-                  'Após usada, esta magia é findada.'
+                  'Regresses the current combat by 5 segments, or, lacking that amount, back to its beginning.\n\n' +
+                  'In the new resolution of the regressed segments: the effects from "Alertness Potion" are suppressed; this spell\'s use is disabled.\n\n' +
+                  'This spell is ended after its use.'
               }
             case 'the-truce':
               return {
                 title: 'The Truce',
                 epigraph:
-                  'Na paz encontramos tempo para planejar novas operações de guerra.',
+                  'In peace we find time to prepare new war operations.',
                 effects:
-                  'No pós-combate posterior ao uso, conclui seu turno e: suspende tropas; remove fichas, e manas vinculados a casas e ativos; restaura para o valor base estatísticas de cartas não removidas. ' +
-                  'Então, em ordem lança: uma mobilização; uma alocação; o próximo turno da batalha. Após usada, esta magia é findada.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2.'
+                  'In the post-combat after its use, ends its turn and: suspends troops; removes tokens, and the mana in card slots and assets; resets the stats and embedded items of non-removed cards. ' +
+                  'Then, in order throws: one deployment; one allocation; the next battle turn. This spell is ended after its use.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 per troop you have more than the opponent, until it equals 2.'
               }
             case 'the-lure':
               return {
                 title: 'The Lure',
                 epigraph:
-                  'Os que se apressam em sua investida são os mais suscetíveis a tropeçarem de encontro ao inimigo.',
+                  'Those who rush into their charge are the most likely to stumble towards the enemy.',
                 effects:
-                  'Enquanto ocorrido durante os últimos 5 segmentos do combate atual: suspende teus entes e equipamentos afastados, e restaura para o valor base suas estatísticas; reativa tuas magias afastadas. ' +
-                  'Após usada, esta magia é findada, e outros usos de si são desabilitados durante os próximos 5 segmentos.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por tropa que o oponente tenha a mais que ti, até ser igual a 2.'
+                  'Regarding what occurred in the last 5 segments of the current combat: suspends your withdrawn beings and items, and resets their stats and embedded items; reactivates your withdrawn spells. ' +
+                  'This spell is ended after its use, and other uses of it are disabled for the next 5 segments.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 2 per troop the opponent has more than you, until it equals 2.'
               }
             case 'the-end':
               return {
                 title: 'The End',
                 epigraph:
-                  'Quando as preces são feitas por um faothe, a vitória chega por meios que o destino foi coagido a trazer.',
+                  'When the war prayers are made by a faothe, victory comes by means that fate is coerced to bring.',
                 effects:
-                  'Conclui a rodada, e define seu vencedor como o jogador que tiver mais pontos de destino no momento da conclusão.\n\n' +
-                  'Se ambos os jogadores tiverem a mesma quantidade de pontos de destino, um empate é computado.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por combate após o primeiro, até ser igual a 2.'
+                  'Ends the round, and sets its winner as the player with the most fate points at the ending time.\n\n' +
+                  'If both players have the same amount of fate points, a tie is computed.\n\n' +
+                  'This spell\'s minimum mana cost decreases by 5 per battle turn ended, until it equals 5.'
               }
           }
         } )() );

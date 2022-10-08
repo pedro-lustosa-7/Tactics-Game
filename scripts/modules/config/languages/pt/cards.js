@@ -130,7 +130,7 @@ import * as m from '../../../../modules.js';
                   'Desejando, porém, uma posição de poder, ele pactuou com um demônio, que, então, prometeu-lhe o comando de um povo mais submisso caso ele, quando oportuno, exterminasse sua malta.\n\n' +
                   'Feito isso, Wimis foi guiado até uma tribo orque escravista, cujo espírito guia predissera a chegada de um venerável bruxo goblin.',
                 effects:
-                  'Humanoides de nível 1 teus a serem afastados pelo oponente são, ao invés disso, suspensos, conjuntamente com seus pertences e restaurando suas estatísticas para o valor base.',
+                  'Humanoides de nível 1 teus a serem afastados pelo oponente são, em vez disso, suspensos, conjuntamente com seus pertences e resetando suas estatísticas e equipamentos embutidos.',
                 creaturesConstraint:
                   'Sem ' + ( m.languages.keywords.getRace( 'orc', { plural: true } ) + ' de ' + m.languages.keywords.getExperienceLevel( 1 ) +
                   '; sem criaturas de ' + m.languages.keywords.getExperienceLevel( 3 ) + ' outras que ' +
@@ -1239,7 +1239,7 @@ import * as m from '../../../../modules.js';
                   'Tudo tecido por magia pode ser rasgado caso se aplique uma força tão potente quanto a que emenda os fios.',
                 effects:
                   'Alvo deve ser uma magia em uso, e persistente ou permanente.\n\n' +
-                  'Afasta alvo. Podes gastar 1 ponto de destino incontestável para que, ao invés disso, alvo seja findado.\n\n' +
+                  'Afasta alvo. Podes gastar 1 ponto de destino incontestável para que, em vez disso, alvo seja findado.\n\n' +
                   'O custo de mana desta magia é igual à potência atual de alvo.'
               };
             case 'freeze':
@@ -1874,7 +1874,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
                   'Se feitos por ou contra alvo, atos para os quais possas gastar pontos de destino os usam automática e gratuitamente. Porém, alvo não pode ser suspenso, e sua remoção te derrota.\n\n' +
-                  'O custo de mana mínimo desta magia aumenta em 2 ao fim de cada turno da batalha, até ser igual a seu custo máximo.'
+                  'O custo de mana mínimo desta magia aumenta em 2 por turno da batalha concluído, até ser igual a seu custo máximo.'
               }
             case 'the-seeker':
               return {
@@ -1903,7 +1903,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Alvo deve ser uma criatura tua.\n\n' +
                   'Enquanto alvo estiver ativo, teu comandante: não te derrota se inativo; é considerado criatura ante a ação "recuar". Enquanto teu comandante estiver inativo, alvo não pode acionar "recuar".\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 ao fim de cada combate em que alvo esteve sempre ativo, até ser igual a 2.'
+                  'O custo de mana mínimo desta magia diminui em 2 por combate concluído em que alvo esteve sempre ativo, até ser igual a 2.'
               }
             case 'the-hoard':
               return {
@@ -1922,7 +1922,7 @@ import * as m from '../../../../modules.js';
                   'Quem não vê um criador diretamente o encontra em suas obras.',
                 effects:
                   'Em pré-combates, ganhas 1 ponto de destino intransitivo por relíquia tua que estiver ativa.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 4 ao fim de cada combate em que ao menos 1 relíquia tua esteve sempre ativa, até ser igual a 4.'
+                  'O custo de mana mínimo desta magia diminui em 4 por combate concluído em que ao menos 1 relíquia tua esteve sempre ativa, até ser igual a 4.'
               }
             case 'the-host':
               return {
@@ -1960,7 +1960,7 @@ import * as m from '../../../../modules.js';
                   'Arcanistas que bebem do cálice de faothes são abençoados ao lançarem suas mais primorosas magias.',
                 effects:
                   'Em combates, imediatamente ganhas 1 ponto de destino intransitivo a cada 2 pontos de [mana/energia] gastos com uma mesma [canalização/sustentação].\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 1 a cada 2 pontos de [mana/energia] gastos com uma mesma [canalização/sustentação] em combates, até ser igual a 3.'
+                  'O custo de mana mínimo desta magia diminui em 1 por 2 pontos de [mana/energia] gastos com uma mesma [canalização/sustentação] em combates, até ser igual a 3.'
               }
             case 'the-genie':
               return {
@@ -1969,7 +1969,7 @@ import * as m from '../../../../modules.js';
                   'Para que limitares teus desejos quando podes desejar mais desejos.',
                 effects:
                   '1 vez por pré-combate, podes gastar 1 ponto de destino incontestável para suspenderes 1 magia tua ativa ou afastada.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 3 a cada canalização concluída por ti em combates, até ser igual a 3.'
+                  'O custo de mana mínimo desta magia diminui em 3 por canalização concluída por ti em combates, até ser igual a 3.'
               }
             case 'the-daeva':
               return {
@@ -1978,7 +1978,7 @@ import * as m from '../../../../modules.js';
                   'O mana corrompe tão bem quanto o ouro.',
                 effects:
                   'O oponente gasta 1 ponto de destino incontestável ao usar qualquer magia em combates; caso não possa, sua canalização é impedida ao fim de seu custo de fluxo.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 3 a cada canalização concluída pelo oponente em combates, até ser igual a 3.'
+                  'O custo de mana mínimo desta magia diminui em 3 por canalização concluída pelo oponente em combates, até ser igual a 3.'
               }
             case 'the-feast':
               return {
@@ -2007,7 +2007,7 @@ import * as m from '../../../../modules.js';
                   'Todos precisam da aprovação do destino para passar por cada portão da vida.',
                 effects:
                   'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino contestável como custo para acionar "mobilizar". Caso o contestes, durante o resto do período atual essa ação se torna desabilitada ao ente que a acionaria.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 a cada ação "mobilizar" ou "recuar" concluída pelo oponente em combates ou remobilizações, até ser igual a 4.'
+                  'O custo de mana mínimo desta magia diminui em 2 por ação "mobilizar" ou "recuar" concluída pelo oponente em combates ou remobilizações, até ser igual a 4.'
               }
             case 'the-castle':
               return {
@@ -2016,7 +2016,7 @@ import * as m from '../../../../modules.js';
                   'Mostra teu castelo aos justos que encontrar, pois vazio ele não te protegerá dos vis.',
                 effects:
                   '1 vez por parada de combate defensiva tua, podes gastar 1 ponto de destino incontestável para que o defensor ganhe 3 pontos de bônus de defesa.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 ao fim de cada parada de combate lançada pelo oponente, até ser igual a 4.'
+                  'O custo de mana mínimo desta magia diminui em 2 por parada de combate lançada pelo oponente, até ser igual a 4.'
               }
             case 'the-prison':
               return {
@@ -2025,7 +2025,7 @@ import * as m from '../../../../modules.js';
                   'Todo soldado é um prisioneiro, a transitar por celas enquanto cumpre a pena da guerra.',
                 effects:
                   'Em combates e remobilizações, o oponente deve gastar 1 ponto de destino contestável como custo para acionar "posicionar". Caso o contestes, durante o resto do período atual essa ação se torna desabilitada ao ente que a acionaria.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 a cada ação "posicionar" concluída pelo oponente em combates ou remobilizações, até ser igual a 4.'
+                  'O custo de mana mínimo desta magia diminui em 2 por ação "posicionar" concluída pelo oponente em combates ou remobilizações, até ser igual a 4.'
               }
             case 'the-plot':
               return {
@@ -2041,7 +2041,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'A Visão',
                 epigraph:
-                  'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o captor foi o tempo.',
+                  'Às vezes, alguns são abduzidos por uma imaginação tão real que se questiona se o abdutor foi o tempo.',
                 effects:
                   'Retrocede o combate atual em 5 segmentos, ou, na falta disso, até seu início.\n\n' +
                   'Na nova resolução dos segmentos retrocedidos, são: suprimidos efeitos de "Poção do Alerta"; desabilitados usos desta magia.\n\n' +
@@ -2051,9 +2051,9 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'A Trégua',
                 epigraph:
-                  'Na paz encontramos tempo para planejar novas operações de guerra.',
+                  'Na paz encontramos tempo para preparar novas operações de guerra.',
                 effects:
-                  'No pós-combate posterior ao uso, conclui seu turno e: suspende tropas; remove fichas, e manas vinculados a casas e ativos; restaura para o valor base estatísticas de cartas não removidas. ' +
+                  'No pós-combate posterior ao uso, conclui seu turno e: suspende tropas; remove fichas, e o mana em casas e ativos; reseta as estatísticas e equipamentos embutidos de cartas não removidas. ' +
                   'Então, em ordem lança: uma mobilização; uma alocação; o próximo turno da batalha. Após usada, esta magia é findada.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por tropa que tenhas a mais que o oponente, até ser igual a 2.'
               }
@@ -2063,7 +2063,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Os que se apressam em sua investida são os mais suscetíveis a tropeçarem de encontro ao inimigo.',
                 effects:
-                  'Enquanto ocorrido durante os últimos 5 segmentos do combate atual: suspende teus entes e equipamentos afastados, e restaura para o valor base suas estatísticas; reativa tuas magias afastadas. ' +
+                  'Em relação ao ocorrido nos últimos 5 segmentos do combate atual: suspende teus entes e equipamentos afastados, e reseta suas estatísticas e equipamentos embutidos; reativa tuas magias afastadas. ' +
                   'Após usada, esta magia é findada, e outros usos de si são desabilitados durante os próximos 5 segmentos.\n\n' +
                   'O custo de mana mínimo desta magia diminui em 2 por tropa que o oponente tenha a mais que ti, até ser igual a 2.'
               }
@@ -2071,11 +2071,11 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'O Fim',
                 epigraph:
-                  'Quando as preces são feitas por um faothe, a vitória chega por meios que o destino foi coagido a trazer.',
+                  'Quando as preces de guerra são feitas por um faothe, a vitória chega por meios que o destino é coagido a trazer.',
                 effects:
                   'Conclui a rodada, e define seu vencedor como o jogador que tiver mais pontos de destino no momento da conclusão.\n\n' +
                   'Se ambos os jogadores tiverem a mesma quantidade de pontos de destino, um empate é computado.\n\n' +
-                  'O custo de mana mínimo desta magia diminui em 2 por combate após o primeiro, até ser igual a 2.'
+                  'O custo de mana mínimo desta magia diminui em 5 por turno da batalha concluído, até ser igual a 5.'
               }
           }
         } )() );
