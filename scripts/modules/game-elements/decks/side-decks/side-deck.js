@@ -11,13 +11,11 @@ export const SideDeck = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( config.mainDeck instanceof m.MainDeck );
+    m.oAssert( config.name || config.mainDeck.displayName );
     m.oAssert( !config.mainDeck.sideDeck );
   }
 
-  // Superconstrutor
-  m.Deck.call( this, config );
-
-  // Atribuição de propriedades pós-superconstrutor
+  // Atribuição de propriedades pré-superconstrutor
 
   /// Atribuição do dono
   this.owner = config.mainDeck.owner;
@@ -30,6 +28,9 @@ export const SideDeck = function ( config = {} ) {
 
   /// Atribuição de suas moedas máximas, para caso baralho principal já tenha um comandante
   if( this.mainDeck.cards.commander ) this.setMaxCoins();
+
+  // Superconstrutor
+  m.Deck.call( this, config );
 }
 
 /// Propriedades do construtor

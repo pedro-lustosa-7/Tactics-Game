@@ -13,7 +13,7 @@ import * as m from '../../../../modules.js';
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
       case 'deck-set-limit-reached':
-        return 'Alcançaste o limite de baralhos montados. Para montares um novo, antes deves remover um antigo, através da tela de visualização de baralhos.';
+        return 'Alcançaste o limite de baralhos montados. Para montares um baralho novo, antes deves remover um baralho atual teu.';
       case 'assign-mana-cost': {
         // Identificadores
         let modalText = 'Atribui o mana para a canalização da magia';
@@ -76,6 +76,8 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return modalText;
       };
+      case 'alert-deck-set-editing':
+        return 'Ao salvar a edição de um baralho, suas estatísticas sobre partidas são zeradas. Caso não desejes isso, deves cancelar esta edição e editar uma cópia desse baralho.';
       case 'confirm-deck-set-removal':
         return 'Realmente desejas remover de teus baralhos montados esse baralho?';
       default:

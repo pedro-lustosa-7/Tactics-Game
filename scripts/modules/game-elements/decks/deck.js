@@ -6,15 +6,15 @@ import * as m from '../../../modules.js';
 /// Base do módulo
 export const Deck = function ( config = {} ) {
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( config.name );
+  if( m.app.isInDevelopment ) m.oAssert( !config.name || typeof config.name == 'string' );
+
+  // Atribuição de propriedades pré-superconstrutor
+
+  /// Nome de identificação
+  this.name = config.name || this.syncDeckNames();
 
   // Superconstrutor
   PIXI.utils.EventEmitter.call( this );
-
-  // Atribuição de propriedades pós-superconstrutor
-
-  /// Nome
-  this.name = config.name.endsWith( '-' + this.type ) ? config.name : config.name + '-' + this.type;
 
   // Eventos
 
@@ -24,6 +24,9 @@ export const Deck = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
+  // Quantidade máxima de conjunto de baralhos permitidos por usuário
+  Deck.maxAmount = 16;
+
   // Iniciação de propriedades
   Deck.init =function ( deck ) {
     // Validação
@@ -45,6 +48,30 @@ defineProperties: {
 
     /// Cartas
     deck.cards = [];
+
+    /// Sincroniza nome de identificação do baralho com o de exibição do baralho principal
+    deck.syncDeckNames = function () {
+      // Identificadores
+      var mainDeck = this.type == 'main-deck' ? this : this.mainDeck,
+          { displayName } = mainDeck,
+          mainDeckName = displayName.trim().toLowerCase().replace( /\s/g, '-' ) + `-main-deck`,
+          userDecks = mainDeck.owner.decks ?? [];
+
+      // Limpa nome de identificação atual do baralho principal
+      mainDeck.name = '';
+
+      // Caso novo nome de identificação seja igual ao de outro baralho do mesmo dono, ajusta-o
+      for( let i = 2; userDecks.some( deck => deck.name == mainDeckName ); i++ ) mainDeckName = mainDeckName.replace( /-\d+$/, '' ) + '-' + i;
+
+      // Atribui nome de identificação do baralho principal
+      mainDeck.name = mainDeckName;
+
+      // Atribui nome de identificação do baralho coadjuvante, se aplicável
+      if( mainDeck.sideDeck ) mainDeck.sideDeck.name = mainDeckName.replace( /-main-deck(?=$|(-\d+$))/, '-side-deck' );
+
+      // Retorna nome de identificação atual do baralho
+      return this.name;
+    }
 
     /// Adiciona cartas ao baralho
     deck.add = function ( cards, skipValidation = false ) {

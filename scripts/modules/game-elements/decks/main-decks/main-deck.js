@@ -9,21 +9,28 @@ export const MainDeck = function ( config = {} ) {
   MainDeck.init( this );
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( [ m.GameUser, m.Player ].some( constructor => config.owner instanceof constructor ) );
+  if( m.app.isInDevelopment ) {
+    m.oAssert( config.name || config.displayName );
+    m.oAssert( !config.displayName || typeof config.displayName == 'string' );
+    m.oAssert( [ m.GameUser, m.Player ].some( constructor => config.owner instanceof constructor ) );
+  }
 
-  // Superconstrutor
-  m.Deck.call( this, config );
+  // Atribuição de propriedades pré-superconstrutor
 
-  // Atribuição de propriedades pós-superconstrutor
+  /// Atribuição do nome de exibição, se existente
+  if( config.displayName ) this.displayName = config.displayName.trim();
 
-  /// Datas de criação e modificação
-  this.modifiedDate = this.createdDate = new Date().toISOString();
-
-  /// Atribuição do dono do baralho
+  /// Atribuição do dono
   this.owner = config.owner;
 
   /// Caso dono seja um jogador, define este baralho como o seu do jogo
   if( this.owner instanceof m.Player ) this.owner.gameDeck = this;
+
+  /// Atribuição das datas de criação e modificação
+  this.modifiedDate = this.createdDate = new Date().toISOString();
+
+  // Superconstrutor
+  m.Deck.call( this, config );
 
   // Eventos
 

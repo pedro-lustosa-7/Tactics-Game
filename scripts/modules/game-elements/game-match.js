@@ -36,8 +36,8 @@ export const GameMatch = function ( config = {} ) {
 
   //// Geração
   Object.assign( this.decks, {
-    odd: new m.MainDeck( { name: decks.odd.name, owner: this.players.odd } ),
-    even: new m.MainDeck( { name: decks.even.name, owner: this.players.even } )
+    odd: new m.MainDeck( { name: decks.odd.name, displayName: decks.odd.displayName, owner: this.players.odd } ),
+    even: new m.MainDeck( { name: decks.even.name, displayName: decks.even.displayName, owner: this.players.even } )
   } );
 
   //// Iteração por paridades

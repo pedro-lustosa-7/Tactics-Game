@@ -25,7 +25,7 @@ export const DeckBuildingScreen = function ( config = {} ) {
   //// Principal
   this.decks.main = Object.oAssignByCopy(
     new m.MainDeck( { name: this.name, owner: m.GameUser.current } ), mainDeck, ...Object.keys( mainDeck ).filter(
-      key => [ 'name', 'coins', 'cards', 'displayName', 'createdDate', 'modifiedDate', 'matches' ].includes( key )
+      key => [ 'name', 'coins', 'cards', 'displayName', 'createdDate', 'modifiedDate' ].includes( key )
     )
   );
 
@@ -334,30 +334,30 @@ defineProperties: {
         gameModal = null;
       }
 
-      // Caso modal de submissão do nome do conjunto de baralhos ainda não tenha sido mostrada, mostra-a
-      if( !gameModal )
-        return new m.PromptModal( {
-          name: 'decks-name-modal',
-          text: m.languages.notices.getModalText( 'name-deck-set', { isDeckSet: this.main.sideDeck?.cards.length } ),
-          inputConfig: configDecksNameInput.bind( decks ),
-          action: setDecksName.bind( decks )
-        } ).insert();
-
-      // Remove do canvas modal de inserção do nome do baralho, caso exista
-      if( gameModal instanceof m.PromptModal ) {
-        // Remoção
-        m.app.pixi.stage.removeChild( gameModal ).destroy( { children: true } );
-
-        // Nulificação
-        gameModal = null;
-      }
-
       // Para caso conjunto de baralhos seja um novo
       if( !deckBuildingScreen.isToEdit ) {
+        // Caso modal de submissão do nome do conjunto de baralhos ainda não tenha sido mostrada, mostra-a
+        if( !gameModal )
+          return new m.PromptModal( {
+            name: 'decks-name-modal',
+            text: m.languages.notices.getModalText( 'name-deck-set', { isDeckSet: this.main.sideDeck?.cards.length } ),
+            inputConfig: configDecksNameInput.bind( decks ),
+            action: setDecksName.bind( decks )
+          } ).insert();
+
+        // Remove do canvas modal de inserção do nome do baralho, caso exista
+        if( gameModal instanceof m.PromptModal ) {
+          // Remoção
+          m.app.pixi.stage.removeChild( gameModal ).destroy( { children: true } );
+
+          // Nulificação
+          gameModal = null;
+        }
+
         // Salva conjunto de baralhos no arranjo de baralhos do usuário atual
         m.GameUser.current.decks.unshift( this.main );
 
-        // Atualiza datas de criação e modificação do baralho
+        // Gera datas de criação e modificação do baralho
         this.main.modifiedDate = this.main.createdDate = new Date().toISOString();
       }
 
@@ -427,15 +427,11 @@ defineProperties: {
         // Encerra função caso campo de inserção esteja inválido
         if( !decksNameInput.isValid ) return false;
 
-        // Define nome dos baralhos principal e coadjuvante
-        for( let deckType of [ 'main', 'side' ] ) this[ deckType ].name = htmlInput.value.trim().toLowerCase().replace( /\s/g, '-' ) + `-${ deckType }-deck`;
-
         // Define nome de exibição do baralho principal
         this.main.displayName = htmlInput.value.trim();
 
-        // Caso nome do baralho principal alvo seja igual ao de outro do mesmo usuário, ajusta seu nome e o de seu baralho coadjuvante
-        for( let i = 2, mainName = this.main.name, sideName = this.side.name; userDecks.some( deck => deck.name == this.main.name && deck != this.base ); i++ )
-          [ this.main.name, this.side.name ] = [ mainName + '-' + i, sideName + '-' + i ];
+        // Define nomes de identificação do conjunto de baralhos
+        this.main.syncDeckNames();
 
         // Torna a executar operação de salvar conjunto de baralhos
         return this.saveDecksSet();

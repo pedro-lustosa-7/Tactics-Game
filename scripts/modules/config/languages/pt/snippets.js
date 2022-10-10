@@ -14,9 +14,9 @@ import * as m from '../../../../modules.js';
     snippets.getPrebuiltDeck = function ( deckName ) {
       // Identifica baralho a ser retornado a partir do nome passado
       switch( deckName ) {
-        case 'first-sample-main-deck':
+        case 'first-sample':
           return 'Baralho de Amostra 1';
-        case 'second-sample-main-deck':
+        case 'second-sample':
           return 'Baralho de Amostra 2';
         default:
           return m.languages.defaultFallback;

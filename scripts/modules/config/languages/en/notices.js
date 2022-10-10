@@ -12,10 +12,8 @@ import * as m from '../../../../modules.js';
   notices.getModalText = function ( textName, config = {} ) {
     // Retorna texto relacionado ao nome passado
     switch( textName ) {
-      // Modal para notificação de alcance do limite de conjuntos de baralhos montados
       case 'deck-set-limit-reached':
-        return 'You have reached the limit of built decks. To build a new one, you must first remove an old one, through the deck viewing screen.';
-      // Modal para atribuir custo de mana de canalizações
+        return 'You have reached the limit of decks you can build. To build a new deck, you must first remove a current deck of yours.';
       case 'assign-mana-cost': {
         // Identificadores
         let modalText = 'Assign the mana for the spell channeling';
@@ -29,20 +27,15 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return modalText;
       };
-      // Texto do campo de inserção da modal para atribuir custo de mana de canalizações
       case 'assign-mana-cost-placeholder':
         return config.isPersistent ?
           `Multiples of ${ config.minMana } only, up to ${ config.maxMana }` : `Digits only, between ${ config.minMana } and ${ config.maxMana }`;
-      // Modal para seleção de um equipamento embutido
       case 'select-embedded-item':
         return 'Select the target embedded item.';
-      // Modal para seleção do vinculante de um equipamento
       case 'select-item-attacher':
         return 'Select the attacher for the target item.';
-      // Modal para confirmação de saída da tela de partidas
       case 'exit-match-screen':
         return 'Do you really want to leave the current match?';
-      // Modal para confirmação do [salvamento/edição] de um conjunto de baralhos
       case 'confirm-deck-set-saving': {
         // Identificadores
         let { decksSet, isNewDeck } = config,
@@ -68,13 +61,10 @@ import * as m from '../../../../modules.js';
         // Retorna texto de confirmação
         return confirmationText;
       };
-      // Modal para nomeação de um conjunto de baralhos
       case 'name-deck-set':
         return `Set the name of this ${ config.isDeckSet ? 'deck set' : 'deck' }.`;
-      // Texto do campo de inserção da modal para nomeação de um conjunto de baralhos
       case 'name-deck-set-placeholder':
         return `Latin letters and digits only`;
-      // Modal notificando [salvamento/edição] de um conjunto de baralhos
       case 'deck-set-saved': {
         // Identificadores
         let modalText = config.isDeckSet ? 'Deck set ' : 'Deck ';
@@ -86,7 +76,8 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return modalText;
       };
-      // Modal para confirmação de remoção de um conjunto de baralhos
+      case 'alert-deck-set-editing':
+        return 'When saving the edition of a deck, its match statistics are reset to zero. If you do not want that, you must cancel this edition and edit a copy of the deck.';
       case 'confirm-deck-set-removal':
         return 'Do you really want to remove from your built decks this deck?';
       default:

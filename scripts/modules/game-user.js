@@ -29,7 +29,7 @@ export const GameUser = function ( config = {} ) {
     // Primeiro
     firstDeck: {
       // Baralho de amostra 1
-      let firstMainDeck = new m.MainDeck( { name: 'first-sample', owner: this } );
+      let firstMainDeck = new m.MainDeck( { displayName: m.languages.snippets.getPrebuiltDeck( 'first-sample' ), owner: this } );
 
       /// Adição das cartas
       firstMainDeck.add( [
@@ -66,7 +66,7 @@ export const GameUser = function ( config = {} ) {
       ], true );
 
       // Baralho coadjuvante
-      let firstSideDeck = new m.SideDeck( { name: 'first-sample', mainDeck: firstMainDeck } );
+      let firstSideDeck = new m.SideDeck( { mainDeck: firstMainDeck } );
 
       /// Adição das cartas
       firstSideDeck.add( [
@@ -82,9 +82,6 @@ export const GameUser = function ( config = {} ) {
         new m.SpellTheEnd()
       ], true );
 
-      // Nome de exibição
-      firstMainDeck.displayName = m.languages.snippets.getPrebuiltDeck( firstMainDeck.name );
-
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( firstMainDeck );
     }
@@ -92,7 +89,7 @@ export const GameUser = function ( config = {} ) {
     // Segundo
     secondDeck: {
       // Baralho de amostra 2
-      let secondMainDeck = new m.MainDeck( { name: 'second-sample', owner: this } );
+      let secondMainDeck = new m.MainDeck( { displayName: m.languages.snippets.getPrebuiltDeck( 'second-sample' ), owner: this } );
 
       /// Adição das cartas
       secondMainDeck.add( [
@@ -129,7 +126,7 @@ export const GameUser = function ( config = {} ) {
       ], true );
 
       // Baralho coadjuvante
-      let secondSideDeck = new m.SideDeck( { name: 'second-sample', mainDeck: secondMainDeck } );
+      let secondSideDeck = new m.SideDeck( { mainDeck: secondMainDeck } );
 
       /// Adição das cartas
       secondSideDeck.add( [
@@ -144,9 +141,6 @@ export const GameUser = function ( config = {} ) {
         new m.SpellWhirlwind(),
         new m.SpellTheWinter()
       ], true );
-
-      // Nome de exibição
-      secondMainDeck.displayName = m.languages.snippets.getPrebuiltDeck( secondMainDeck.name );
 
       // Inclusão do baralho no arranjo de baralhos do usuário
       this.decks.push( secondMainDeck );

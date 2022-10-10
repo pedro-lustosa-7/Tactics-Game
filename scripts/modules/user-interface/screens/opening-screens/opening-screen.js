@@ -113,7 +113,7 @@ defineProperties: {
           // Título
           caption: openingMenuTexts.build,
           // Ação ao se clicar
-          action: () => m.GameUser.current.decks.length < 16 ?
+          action: () => m.GameUser.current.decks.length < m.Deck.maxAmount ?
             m.GameScreen.change( new m.DeckBuildingScreen() ) :
             new m.AlertModal( {
               text: m.languages.notices.getModalText( 'deck-set-limit-reached' )

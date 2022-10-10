@@ -57,11 +57,11 @@ defineProperties: {
           },
           created: {
             displayName: deckTableTexts.created,
-            content: ( deck ) => new Date( deck.createdDate ).toLocaleString()
+            content: ( deck ) => new Date( deck.createdDate ).toLocaleString( m.languages.current ).replace( /:\d+(?=$|( .*$))/, '' )
           },
           modified: {
             displayName: deckTableTexts.modified,
-            content: ( deck ) => new Date( deck.modifiedDate ).toLocaleString()
+            content: ( deck ) => new Date( deck.modifiedDate ).toLocaleString( m.languages.current ).replace( /:\d+(?=$|( .*$))/, '' )
           },
           matches: {
             displayName: deckTableTexts.matches,
@@ -134,6 +134,9 @@ defineProperties: {
       /// Botão de editar
       if( !decksFrame.content.container.editButton ) DeckViewingScreen.buildEditButton( decksFrame, this );
 
+      /// Botão de copiar
+      if( !decksFrame.content.container.copyButton ) DeckViewingScreen.buildCopyButton( decksFrame, this );
+
       /// Botão de remover
       if( !decksFrame.content.container.removeButton ) DeckViewingScreen.buildRemoveButton( decksFrame, this );
     }
@@ -151,6 +154,73 @@ defineProperties: {
 
       // Navega para tela de edição de baralhos
       return m.GameScreen.change( new m.DeckBuildingScreen( { mainDeck: targetDeck } ) );
+    }
+
+    /// Copia baralho da fileira alvo
+    tableBody.copyRowDeck = function ( targetRow = tableBody.selectedRow ) {
+      // Identificadores
+      var { decksTable, utils } = deckViewingScreen,
+          targetDeck = targetRow.source,
+          targetIndex = m.GameUser.current.decks.indexOf( targetDeck ) + 1,
+          userDecks = m.GameUser.current.decks,
+          copiedMainDeck;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.rows.includes( targetRow ) );
+        m.oAssert( targetDeck instanceof m.MainDeck );
+      }
+
+      // Não executa função caso usuário alvo já tenha atingido seu limite de baralhos montados
+      if( userDecks.length >= m.Deck.maxAmount ) return new m.AlertModal( {
+        text: m.languages.notices.getModalText( 'deck-set-limit-reached' )
+      } ).insert();
+
+      // Gera uma réplica do baralho selecionado
+
+      /// Baralho principal
+      copiedMainDeck = Object.oAssignByCopy(
+        new m.MainDeck( { displayName: targetDeck.displayName, owner: m.GameUser.current } ), targetDeck, ...Object.keys( targetDeck ).filter(
+          key => [ 'coins', 'cards' ].includes( key )
+        )
+      );
+
+      /// Baralho coadjuvante, se aplicável
+      if( targetDeck.sideDeck )
+        Object.oAssignByCopy(
+          new m.SideDeck( { mainDeck: copiedMainDeck } ), targetDeck.sideDeck, ...Object.keys( targetDeck.sideDeck ).filter(
+            key => [ 'coins', 'cards' ].includes( key )
+          )
+        );
+
+      // Adiciona baralho replicado ao arranjo de baralhos do usuário alvo
+      userDecks.splice( targetIndex, 0, copiedMainDeck );
+
+      // Adiciona à tabela de baralhos fileira relativa ao baralho replicado
+      let newRow = this.generateRow( {
+        source: copiedMainDeck,
+        columns: {
+          deckName: copiedMainDeck.displayName,
+          created: new Date( copiedMainDeck.createdDate ).toLocaleString( m.languages.current ).replace( /:\d+(?=$|( .*$))/, '' ),
+          modified: new Date( copiedMainDeck.modifiedDate ).toLocaleString( m.languages.current ).replace( /:\d+(?=$|( .*$))/, '' ),
+          matches: copiedMainDeck.matches.total > 9999 ? '> 9999' : copiedMainDeck.matches.total.toString(),
+          wins: copiedMainDeck.matches.wins > 9999 ? '> 9999' : copiedMainDeck.matches.wins.toString(),
+          draws: copiedMainDeck.matches.draws > 9999 ? '> 9999' : copiedMainDeck.matches.draws.toString(),
+          losses: copiedMainDeck.matches.losses > 9999 ? '> 9999' : copiedMainDeck.matches.losses.toString(),
+          unfinished: copiedMainDeck.matches.unfinished > 9999 ? '> 9999' : copiedMainDeck.matches.unfinished.toString()
+        }
+      }, targetIndex );
+
+      // Adiciona à nova fileira evento para exibir nas molduras conteúdo inicial atinente ao seu baralho
+      newRow.addListener( 'click', this.showRowDeckContent.bind( this, newRow ) );
+
+      // Ajusta posição vertical de componentes da tela
+
+      /// Tabela de baralhos
+      decksTable.y = ( m.app.pixi.screen.height - deckViewingScreen.infoContainer.height ) * .5 - decksTable.height * .5;
+
+      /// Contedores de utilitários
+      for( let container of [ utils.backContainer, utils.orderContainer ] ) container.y = decksTable.y + decksTable.height * .5 - container.height * .5;
     }
 
     /// Remove baralho da fileira alvo
@@ -550,10 +620,69 @@ Object.defineProperties( DeckViewingScreen, {
       editButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
       /// Mudança da tela para a de edição do baralho da moldura alvo
-      editButton.addListener( 'click', () => targetTableBody.editRowDeck() );
+      editButton.addListener( 'click', function () {
+        // Captura estatísticas sobre partidas do baralho alvo
+        var deckMatchStats = targetTableBody.selectedRow.source.matches;
+
+        // Define se, antes de alterar a tela para a de edição do baralho, deve ser mostrado um aviso sobre o zeramento de suas estatísticas sobre partidas
+        return Object.values( deckMatchStats ).every( value => !value ) ? targetTableBody.editRowDeck() : new m.AlertModal( {
+          text: m.languages.notices.getModalText( 'alert-deck-set-editing' ),
+          action: () => targetTableBody.editRowDeck(),
+          isToRemoveAfterAction: true
+        } ).insert();
+      } );
 
       // Retorna botão
       return editButton;
+    }
+  },
+  // Monta botão de replicação do baralho selecionado
+  buildCopyButton: {
+    value: function ( targetFrame, targetTableBody ) {
+      // Identificadores
+      var frameContainer = targetFrame.content.container,
+          { editButton } = frameContainer,
+          copyButton = frameContainer.copyButton = frameContainer.addChild( new PIXI.Graphics() ),
+          buttonsData = m.data.sizes.buttons;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetFrame.content.type == 'deck' );
+
+      // Geração do texto
+      copyButton.bitmap = copyButton.addChild( new PIXI.BitmapText(
+        m.languages.snippets.getAction( 'copy' ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+      ) );
+
+      // Renderização do botão
+
+      /// Preenchimento
+      copyButton.beginFill( m.data.colors.darkBlue );
+
+      /// Confecção
+      copyButton.drawRoundedRect( 0, 0, copyButton.width + buttonsData.paddingX, copyButton.height + buttonsData.paddingY, buttonsData.roundedCorners );
+
+      /// Finalização
+      copyButton.endFill();
+
+      // Posicionamento do texto
+      copyButton.bitmap.position.set( copyButton.width * .5 - copyButton.bitmap.width * .5, copyButton.height * .5 - copyButton.bitmap.height * .5 );
+
+      // Posicionamento do botão
+      copyButton.position.set( editButton.x + editButton.width + 16, targetFrame.height - copyButton.height - 9 );
+
+      // Interatividade
+      copyButton.buttonMode = copyButton.interactive = true;
+
+      // Eventos
+
+      /// Emissão do som de edição
+      copyButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+      /// Replicação do baralho alvo
+      copyButton.addListener( 'click', () => targetTableBody.copyRowDeck() );
+
+      // Retorna botão
+      return copyButton;
     }
   },
   // Monta botão de remoção do baralho selecionado
