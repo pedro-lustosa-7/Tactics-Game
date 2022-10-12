@@ -66,7 +66,7 @@ defineProperties: {
     /// Estágios alvos
     action.targetStages = [];
 
-    /// Execução atual da ação
+    /// Execução atual de 'action.execute'
     action.currentExecution = null;
 
     /// Acionamento

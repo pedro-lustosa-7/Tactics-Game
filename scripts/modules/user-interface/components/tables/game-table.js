@@ -359,6 +359,15 @@ defineProperties: {
     /// Fileira selecionada
     body.selectedRow = null;
 
+    /// Renderiza todas as fileiras
+    body.drawRows = function () {
+      // Renderização das fileiras
+      for( let row of this.rows ) this.drawRow( row );
+
+      // Retorna corpo da tabela
+      return this;
+    }
+
     /// Renderiza uma fileira
     body.drawRow = function ( targetRow ) {
       // Identificadores

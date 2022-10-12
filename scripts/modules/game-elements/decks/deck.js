@@ -28,7 +28,7 @@ defineProperties: {
   Deck.maxAmount = 16;
 
   // Iniciação de propriedades
-  Deck.init =function ( deck ) {
+  Deck.init = function ( deck ) {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( deck instanceof Deck );
 
@@ -713,6 +713,68 @@ defineProperties: {
 
     /// Magias
     cards.spells = [];
+  }
+
+  // Configura campo de inserção de modal para nomeação de um baralho
+  Deck.configDeckNamesInput = function ( mainDeck, targetModal, targetInput ) {
+    // Identificadores
+    var { htmlInput } = targetInput;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( mainDeck instanceof m.MainDeck );
+      m.oAssert( targetModal instanceof m.PromptModal );
+      m.oAssert( targetInput instanceof PIXI.TextInput );
+      m.oAssert( targetInput.name == 'decks-name-modal-input' );
+    }
+
+    // Configura propriedades do campo de inserção
+
+    /// Valor inicial
+    htmlInput.value = mainDeck.displayName;
+
+    /// Texto de aviso
+    targetInput.placeholder = m.languages.notices.getModalText( 'name-deck-set-placeholder' );
+
+    /// Quantidade máxima de caracteres
+    targetInput.maxLength = 30;
+
+    /// Validade inicial
+    if( htmlInput.value.length > 0 && htmlInput.value.length <= targetInput.maxLength ) targetInput.isValid = true;
+
+    // Evento para limitar caracteres usáveis para espaços, dígitos e letras do alfabeto latino básico, suplementar e estendido-A
+    targetInput.addListener( 'input', () =>
+      htmlInput.value = htmlInput.value.trimStart().replace( /[^ 0-9A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u017E]/g, '' ).replace( /\s+/g, ' ' )
+    );
+
+    // Evento para definir validade do campo de inserção
+    targetInput.addListener( 'input', () => targetInput.isValid = htmlInput.value.length > 0 && htmlInput.value.length <= targetInput.maxLength );
+  }
+
+  // Atribui nomes a um conjunto de baralhos, enquanto definidos por uma modal
+  Deck.setDeckNames = function ( mainDeck ) {
+    // Identificadores
+    var promptModal = m.app.pixi.stage.children.find( child => child.name == 'decks-name-modal' ),
+        deckNamesInput = promptModal?.content.inputsSet.textInput,
+        { htmlInput } = deckNamesInput ?? {};
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( mainDeck instanceof m.MainDeck );
+      m.oAssert( htmlInput );
+    }
+
+    // Encerra função caso campo de inserção esteja inválido
+    if( !deckNamesInput.isValid ) return false;
+
+    // Define nome de exibição do baralho principal
+    mainDeck.displayName = htmlInput.value.trim();
+
+    // Define nomes de identificação do conjunto de baralhos
+    mainDeck.syncDeckNames();
+
+    // Indica que nomes foram atribuídos com sucesso
+    return true;
   }
 }
 

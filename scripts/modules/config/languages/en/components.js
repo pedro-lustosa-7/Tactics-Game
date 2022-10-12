@@ -389,56 +389,56 @@ import * as m from '../../../../modules.js';
             trigger: '"Enter" key',
             combinations: []
           }, {
-            description: 'Move up the stage in the flow display',
+            description: 'Show stage above the current one',
             trigger: '"Up Arrow" key',
             combinations: []
           }, {
-            description: 'Move down the stage in the flow display',
+            description: 'Show stage below the current one',
             trigger: '"Down Arrow" key',
             combinations: []
           }, {
-            description: 'Manipulate frame on the odd reserve',
+            description: 'Manipulate odd side frame',
             trigger: '"1" key',
             combinations: [
               { description: 'Toggle visibility' },
               { description: 'Toggle focus', shiftKey: true, altKey: true },
-              { description: 'Toggle stats component', ctrlKey: true },
-              { description: 'Toggle effects component', shiftKey: true },
-              { description: 'Toggle command component', ctrlKey: true, shiftKey: true }
+              { description: 'Toggle stats', ctrlKey: true },
+              { description: 'Toggle effects', shiftKey: true },
+              { description: 'Toggle command', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipulate frame on the even reserve',
+            description: 'Manipulate even side frame',
             trigger: '"2" key',
             combinations: [
               { description: 'Toggle visibility' },
               { description: 'Toggle focus', shiftKey: true, altKey: true },
-              { description: 'Toggle stats component', ctrlKey: true },
-              { description: 'Toggle effects component', shiftKey: true },
-              { description: 'Toggle command component', ctrlKey: true, shiftKey: true }
+              { description: 'Toggle stats', ctrlKey: true },
+              { description: 'Toggle effects', shiftKey: true },
+              { description: 'Toggle command', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipulate frame on the odd field grid',
+            description: 'Manipulate odd central frame',
             trigger: '"3" key',
             combinations: [
               { description: 'Toggle visibility' },
               { description: 'Toggle focus', shiftKey: true, altKey: true },
-              { description: 'Toggle stats component', ctrlKey: true },
-              { description: 'Toggle effects component', shiftKey: true },
-              { description: 'Toggle command component', ctrlKey: true, shiftKey: true }
+              { description: 'Toggle stats', ctrlKey: true },
+              { description: 'Toggle effects', shiftKey: true },
+              { description: 'Toggle command', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipulate frame on the even field grid',
+            description: 'Manipulate even central frame',
             trigger: '"4" key',
             combinations: [
               { description: 'Toggle visibility' },
               { description: 'Toggle focus', shiftKey: true, altKey: true },
-              { description: 'Toggle stats component', ctrlKey: true },
-              { description: 'Toggle effects component', shiftKey: true },
-              { description: 'Toggle command component', ctrlKey: true, shiftKey: true }
+              { description: 'Toggle stats', ctrlKey: true },
+              { description: 'Toggle effects', shiftKey: true },
+              { description: 'Toggle command', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Show only cards in the target activity',
-            trigger: '"5" key (While holding down)',
+            description: 'Filter cards by activity',
+            trigger: '"5" key (Holding down)',
             combinations: [
               { description: 'Suspended' },
               { description: 'Active', ctrlKey: true },
@@ -447,14 +447,14 @@ import * as m from '../../../../modules.js';
             ]
           }, {
             description: 'Show only cards related to the one over which the cursor is',
-            trigger: '"6" key (While holding down)',
+            trigger: '"6" key (Holding down)',
             combinations: [
               { description: 'Belonged' },
               { description: 'Attached', ctrlKey: true },
               { description: 'In use', shiftKey: true }
             ]
           }, {
-            description: 'Toggle card designation visibility',
+            description: 'Toggle visibility of card designations',
             trigger: '"9" key',
             combinations: [
               { description: 'In the pools' },
@@ -477,53 +477,53 @@ import * as m from '../../../../modules.js';
         // Atalhos da tela de montagem de baralhos
         'deck-building-screen': [
           {
-            description: 'Manipulate card filters in the visible bar',
+            description: 'Manipulate visible filter bar',
             trigger: 'Left click',
             combinations: [
               { description: 'Toggle filter clicked' },
-              { description: 'Activate filters from the clicked filter set other than that one', ctrlKey: true }
+              { description: 'Activate filters from the clicked filter set other than it', ctrlKey: true }
             ]
           }, {
-            description: 'Navigate to previous cards in the visible list',
+            description: 'Browse visible card list',
             trigger: '"Left Arrow" key',
             combinations: [
-              { description: 'Move 1 card' },
-              { description: 'Move 6 cards', ctrlKey: true }
+              { description: 'Show 1 previous card' },
+              { description: 'Show 6 previous cards', ctrlKey: true }
             ]
           }, {
-            description: 'Navigate to next cards in the visible list',
+            description: 'Browse visible card list',
             trigger: '"Right Arrow" key',
             combinations: [
-              { description: 'Move 1 card' },
-              { description: 'Move 6 cards', ctrlKey: true }
+              { description: 'Show 1 following card' },
+              { description: 'Show 6 following cards', ctrlKey: true }
             ]
           }, {
             description: 'Manipulate left card frame',
             trigger: '"1" key',
             combinations: [
               { description: 'Toggle focus', shiftKey: true, altKey: true },
-              { description: 'Toggle stats component', ctrlKey: true },
-              { description: 'Toggle effects component', shiftKey: true },
-              { description: 'Toggle command component', ctrlKey: true, shiftKey: true }
+              { description: 'Toggle stats', ctrlKey: true },
+              { description: 'Toggle effects', shiftKey: true },
+              { description: 'Toggle command', ctrlKey: true, shiftKey: true }
             ]
           }, {
             description: 'Manipulate deck frame',
             trigger: '"2" key',
             combinations: [
-              { description: 'Toggle side deck component', ctrlKey: true },
-              { description: 'Toggle validation component', shiftKey: true }
+              { description: 'Toggle side deck', ctrlKey: true },
+              { description: 'Toggle validation', shiftKey: true }
             ]
           }, {
             description: 'Manipulate right card frame',
             trigger: '"3" key',
             combinations: [
               { description: 'Toggle focus', shiftKey: true, altKey: true },
-              { description: 'Toggle stats component', ctrlKey: true },
-              { description: 'Toggle effects component', shiftKey: true },
-              { description: 'Toggle command component', ctrlKey: true, shiftKey: true }
+              { description: 'Toggle stats', ctrlKey: true },
+              { description: 'Toggle effects', shiftKey: true },
+              { description: 'Toggle command', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Clear card filters in the visible bar',
+            description: 'Clear filters from the visible bar',
             trigger: '"4" key',
             combinations: [
               { description: 'All' },
@@ -532,7 +532,7 @@ import * as m from '../../../../modules.js';
               { description: 'Third set', altKey: true }
             ]
           }, {
-            description: 'Toggle card designation visibility',
+            description: 'Toggle visibility of card designations',
             trigger: '"9" key',
             combinations: [
               { description: 'In the lists', ctrlKey: true },
@@ -555,36 +555,42 @@ import * as m from '../../../../modules.js';
         // Atalhos da tela de visualização de baralhos
         'deck-viewing-screen': [
           {
-            description: 'In the deck table, edit selected deck',
+            description: 'Modify selected deck',
             trigger: '"Enter" key',
-            combinations: []
+            combinations: [
+              { description: 'Edit' },
+              { description: 'Copy', ctrlKey: true }
+            ]
           }, {
-            description: 'In the deck table, remove selected deck',
+            description: 'Modify selected deck',
             trigger: '"Delete" key',
-            combinations: []
+            combinations: [
+              { description: 'Remove' },
+              { description: 'Rename', ctrlKey: true }
+            ]
           }, {
-            description: 'In the deck table, manipulate row above the one selected',
+            description: 'Manipulate table rows',
             trigger: '"Up Arrow" key',
             combinations: [
-              { description: 'Select row' },
-              { description: 'Move selected row to that position', ctrlKey: true }
+              { description: 'Select row above the selected one' },
+              { description: 'Move selected row up', ctrlKey: true }
             ]
           }, {
-            description: 'In the deck table, manipulate row below the one selected',
+            description: 'Manipulate table rows',
             trigger: '"Down Arrow" key',
             combinations: [
-              { description: 'Select row' },
-              { description: 'Move selected row to that position', ctrlKey: true }
+              { description: 'Select row below the selected one' },
+              { description: 'Move selected row down', ctrlKey: true }
             ]
           }, {
-            description: 'In the deck table, manipulate first row',
+            description: 'Manipulate first row of the table',
             trigger: '"Home" key',
             combinations: [
               { description: 'Select row' },
               { description: 'Move selected row to that position', ctrlKey: true }
             ]
           }, {
-            description: 'In the deck table, manipulate last row',
+            description: 'Manipulate last row of the table',
             trigger: '"End" key',
             combinations: [
               { description: 'Select row' },
@@ -594,18 +600,18 @@ import * as m from '../../../../modules.js';
             description: 'Manipulate card frame',
             trigger: '"1" key',
             combinations: [
-              { description: 'Toggle stats component', ctrlKey: true },
-              { description: 'Toggle effects component', shiftKey: true },
-              { description: 'Toggle command component', ctrlKey: true, shiftKey: true }
+              { description: 'Toggle stats', ctrlKey: true },
+              { description: 'Toggle effects', shiftKey: true },
+              { description: 'Toggle command', ctrlKey: true, shiftKey: true }
             ]
           }, {
             description: 'Manipulate deck frame',
             trigger: '"2" key',
             combinations: [
-              { description: 'Toggle side deck component', ctrlKey: true }
+              { description: 'Toggle side deck', ctrlKey: true }
             ]
           }, {
-            description: 'Toggle card designation visibility',
+            description: 'Toggle visibility of card designations',
             trigger: '"9" key',
             combinations: [
               { description: 'In the frames', shiftKey: true }

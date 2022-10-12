@@ -388,56 +388,56 @@ import * as m from '../../../../modules.js';
             trigger: 'Tecla "Enter"',
             combinations: []
           }, {
-            description: 'Subir o estágio no visor do fluxo',
+            description: 'Mostrar estágio acima do atual',
             trigger: 'Tecla "Seta para cima"',
             combinations: []
           }, {
-            description: 'Descer o estágio no visor do fluxo',
+            description: 'Mostrar estágio abaixo do atual',
             trigger: 'Tecla "Seta para baixo"',
             combinations: []
           }, {
-            description: 'Manipular moldura na reserva ímpar',
+            description: 'Manipular moldura ímpar lateral',
             trigger: 'Tecla "1"',
             combinations: [
               { description: 'Alternar visibilidade' },
               { description: 'Alternar foco', shiftKey: true, altKey: true },
-              { description: 'Alternar componente de estatísticas', ctrlKey: true },
-              { description: 'Alternar componente de efeitos', shiftKey: true },
-              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+              { description: 'Alternar estatísticas', ctrlKey: true },
+              { description: 'Alternar efeitos', shiftKey: true },
+              { description: 'Alternar comando', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipular moldura na reserva par',
+            description: 'Manipular moldura par lateral',
             trigger: 'Tecla "2"',
             combinations: [
               { description: 'Alternar visibilidade' },
               { description: 'Alternar foco', shiftKey: true, altKey: true },
-              { description: 'Alternar componente de estatísticas', ctrlKey: true },
-              { description: 'Alternar componente de efeitos', shiftKey: true },
-              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+              { description: 'Alternar estatísticas', ctrlKey: true },
+              { description: 'Alternar efeitos', shiftKey: true },
+              { description: 'Alternar comando', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipular moldura na grade ímpar do campo',
+            description: 'Manipular moldura ímpar central',
             trigger: 'Tecla "3"',
             combinations: [
               { description: 'Alternar visibilidade' },
               { description: 'Alternar foco', shiftKey: true, altKey: true },
-              { description: 'Alternar componente de estatísticas', ctrlKey: true },
-              { description: 'Alternar componente de efeitos', shiftKey: true },
-              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+              { description: 'Alternar estatísticas', ctrlKey: true },
+              { description: 'Alternar efeitos', shiftKey: true },
+              { description: 'Alternar comando', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Manipular moldura na grade par do campo',
+            description: 'Manipular moldura par central',
             trigger: 'Tecla "4"',
             combinations: [
               { description: 'Alternar visibilidade' },
               { description: 'Alternar foco', shiftKey: true, altKey: true },
-              { description: 'Alternar componente de estatísticas', ctrlKey: true },
-              { description: 'Alternar componente de efeitos', shiftKey: true },
-              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+              { description: 'Alternar estatísticas', ctrlKey: true },
+              { description: 'Alternar efeitos', shiftKey: true },
+              { description: 'Alternar comando', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Mostrar apenas cartas na atividade alvo',
-            trigger: 'Tecla "5" (Enquanto pressionada)',
+            description: 'Filtrar cartas por atividade',
+            trigger: 'Tecla "5" (Pressionada)',
             combinations: [
               { description: 'Suspensas' },
               { description: 'Ativas', ctrlKey: true },
@@ -446,7 +446,7 @@ import * as m from '../../../../modules.js';
             ]
           }, {
             description: 'Mostrar apenas cartas relacionadas a em que cursor pairar',
-            trigger: 'Tecla "6" (Enquanto pressionada)',
+            trigger: 'Tecla "6" (Pressionada)',
             combinations: [
               { description: 'Pertencidas' },
               { description: 'Vinculadas', ctrlKey: true },
@@ -476,53 +476,53 @@ import * as m from '../../../../modules.js';
         // Atalhos da tela de montagem de baralhos
         'deck-building-screen': [
           {
-            description: 'Manipular filtros de cartas da barra visível',
+            description: 'Manipular barra de filtros visível',
             trigger: 'Clique primário',
             combinations: [
               { description: 'Alternar filtro clicado' },
-              { description: 'Ativar filtros do conjunto do clicado que não este', ctrlKey: true }
+              { description: 'Ativar filtros do conjunto do clicado que não ele', ctrlKey: true }
             ]
           }, {
-            description: 'Navegar para cartas anteriores da lista visível',
+            description: 'Navegar por lista de cartas visível',
             trigger: 'Tecla "Seta para esquerda"',
             combinations: [
-              { description: 'Mover 1 carta' },
-              { description: 'Mover 6 cartas', ctrlKey: true }
+              { description: 'Mostrar 1 carta anterior' },
+              { description: 'Mostrar 6 cartas anteriores', ctrlKey: true }
             ]
           }, {
-            description: 'Navegar para cartas posteriores da lista visível',
+            description: 'Navegar por lista de cartas visível',
             trigger: 'Tecla "Seta para direita"',
             combinations: [
-              { description: 'Mover 1 carta' },
-              { description: 'Mover 6 cartas', ctrlKey: true }
+              { description: 'Mostrar 1 carta posterior' },
+              { description: 'Mostrar 6 cartas posteriores', ctrlKey: true }
             ]
           }, {
             description: 'Manipular moldura esquerda de cartas',
             trigger: 'Tecla "1"',
             combinations: [
               { description: 'Alternar foco', shiftKey: true, altKey: true },
-              { description: 'Alternar componente de estatísticas', ctrlKey: true },
-              { description: 'Alternar componente de efeitos', shiftKey: true },
-              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+              { description: 'Alternar estatísticas', ctrlKey: true },
+              { description: 'Alternar efeitos', shiftKey: true },
+              { description: 'Alternar comando', ctrlKey: true, shiftKey: true }
             ]
           }, {
             description: 'Manipular moldura de baralhos',
             trigger: 'Tecla "2"',
             combinations: [
-              { description: 'Alternar componente de baralho coadjuvante', ctrlKey: true },
-              { description: 'Alternar componente de validação', shiftKey: true }
+              { description: 'Alternar baralho coadjuvante', ctrlKey: true },
+              { description: 'Alternar validação', shiftKey: true }
             ]
           }, {
             description: 'Manipular moldura direita de cartas',
             trigger: 'Tecla "3"',
             combinations: [
               { description: 'Alternar foco', shiftKey: true, altKey: true },
-              { description: 'Alternar componente de estatísticas', ctrlKey: true },
-              { description: 'Alternar componente de efeitos', shiftKey: true },
-              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+              { description: 'Alternar estatísticas', ctrlKey: true },
+              { description: 'Alternar efeitos', shiftKey: true },
+              { description: 'Alternar comando', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Limpar filtros de cartas da barra visível',
+            description: 'Limpar filtros da barra visível',
             trigger: 'Tecla "4"',
             combinations: [
               { description: 'Todos' },
@@ -554,36 +554,42 @@ import * as m from '../../../../modules.js';
         // Atalhos da tela de visualização de baralhos
         'deck-viewing-screen': [
           {
-            description: 'Na tabela de baralhos, editar baralho selecionado',
+            description: 'Modificar baralho selecionado',
             trigger: 'Tecla "Enter"',
-            combinations: []
+            combinations: [
+              { description: 'Editar' },
+              { description: 'Copiar', ctrlKey: true }
+            ]
           }, {
-            description: 'Na tabela de baralhos, remover baralho selecionado',
+            description: 'Modificar baralho selecionado',
             trigger: 'Tecla "Delete"',
-            combinations: []
+            combinations: [
+              { description: 'Remover' },
+              { description: 'Renomear', ctrlKey: true }
+            ]
           }, {
-            description: 'Na tabela de baralhos, manipular fileira acima da selecionada',
+            description: 'Manipular fileiras da tabela',
             trigger: 'Tecla "Seta para cima"',
             combinations: [
-              { description: 'Selecionar fileira' },
-              { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
+              { description: 'Selecionar fileira acima da selecionada' },
+              { description: 'Mover fileira selecionada para cima', ctrlKey: true }
             ]
           }, {
-            description: 'Na tabela de baralhos, manipular fileira abaixo da selecionada',
+            description: 'Manipular fileiras da tabela',
             trigger: 'Tecla "Seta para baixo"',
             combinations: [
-              { description: 'Selecionar fileira' },
-              { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
+              { description: 'Selecionar fileira abaixo da selecionada' },
+              { description: 'Mover fileira selecionada para baixo', ctrlKey: true }
             ]
           }, {
-            description: 'Na tabela de baralhos, manipular primeira fileira',
+            description: 'Manipular primeira fileira da tabela',
             trigger: 'Tecla "Home"',
             combinations: [
               { description: 'Selecionar fileira' },
               { description: 'Mover fileira selecionada para essa posição', ctrlKey: true }
             ]
           }, {
-            description: 'Na tabela de baralhos, manipular última fileira',
+            description: 'Manipular última fileira da tabela',
             trigger: 'Tecla "End"',
             combinations: [
               { description: 'Selecionar fileira' },
@@ -593,15 +599,15 @@ import * as m from '../../../../modules.js';
             description: 'Manipular moldura de cartas',
             trigger: 'Tecla "1"',
             combinations: [
-              { description: 'Alternar componente de estatísticas', ctrlKey: true },
-              { description: 'Alternar componente de efeitos', shiftKey: true },
-              { description: 'Alternar componente de comando', ctrlKey: true, shiftKey: true }
+              { description: 'Alternar estatísticas', ctrlKey: true },
+              { description: 'Alternar efeitos', shiftKey: true },
+              { description: 'Alternar comando', ctrlKey: true, shiftKey: true }
             ]
           }, {
             description: 'Manipular moldura de baralhos',
             trigger: 'Tecla "2"',
             combinations: [
-              { description: 'Alternar componente de baralho coadjuvante', ctrlKey: true }
+              { description: 'Alternar baralho coadjuvante', ctrlKey: true }
             ]
           }, {
             description: 'Alternar visibilidade da designação de cartas',

@@ -75,6 +75,8 @@ defineProperties: {
     fadedBeige: 0xcdbb98, // hsl( 40deg, 35%, 70% )
     // Amarelo
     yellow: 0xffff00, // hsl( 60deg, 100%, 50% )
+    // Amarelo escuro
+    darkYellow: 0x808000, // hsl( 60deg, 100%, 25% )
     // Verde
     green: 0x00ff00, // hsl( 120deg, 100%, 50% )
     // Verde claro

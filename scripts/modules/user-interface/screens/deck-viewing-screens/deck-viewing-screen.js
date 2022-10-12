@@ -110,6 +110,12 @@ defineProperties: {
     // Atribuição de propriedades de 'decksTable.sections.body'
     let tableBody = deckViewingScreen.decksTable.sections.body;
 
+    // Execução atual de 'tableBody.editRowDeck'
+    tableBody.editRowDeckExecution = null;
+
+    // Execução atual de 'tableBody.renameRowDeck'
+    tableBody.renameRowDeckExecution = null;
+
     /// Exibe nas molduras conteúdo inicial atinente ao baralho da fileira alvo
     tableBody.showRowDeckContent = function ( targetRow = tableBody.selectedRow ) {
       // Identificadores
@@ -139,18 +145,30 @@ defineProperties: {
 
       /// Botão de remover
       if( !decksFrame.content.container.removeButton ) DeckViewingScreen.buildRemoveButton( decksFrame, this );
+
+      /// Botão de renomear
+      if( !decksFrame.content.container.renameButton ) DeckViewingScreen.buildRenameButton( decksFrame, this );
     }
 
     /// Edita baralho da fileira alvo
-    tableBody.editRowDeck = function ( targetRow = tableBody.selectedRow ) {
+    tableBody.editRowDeck = function * ( targetRow = tableBody.selectedRow ) {
       // Identificadores
-      var targetDeck = targetRow.source;
+      var targetDeck = targetRow.source,
+          deckMatchStats = targetDeck.matches;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( this.rows.includes( targetRow ) );
         m.oAssert( targetDeck instanceof m.MainDeck );
       }
+
+      // Caso baralho alvo tenha estatísticas de partidas, avisa ao usuário sobre seu zeramento ao fim da edição
+      if( Object.values( deckMatchStats ).some( value => value ) )
+        yield new m.AlertModal( {
+          text: m.languages.notices.getModalText( 'alert-deck-set-editing' ),
+          action: () => tableBody.editRowDeckExecution.next(),
+          isToRemoveAfterAction: true
+        } ).insert();
 
       // Navega para tela de edição de baralhos
       return m.GameScreen.change( new m.DeckBuildingScreen( { mainDeck: targetDeck } ) );
@@ -221,6 +239,57 @@ defineProperties: {
 
       /// Contedores de utilitários
       for( let container of [ utils.backContainer, utils.orderContainer ] ) container.y = decksTable.y + decksTable.height * .5 - container.height * .5;
+    }
+
+    /// Renomeia baralho da fileira alvo
+    tableBody.renameRowDeck = function * ( targetRow = tableBody.selectedRow ) {
+      // Identificadores
+      var { decksTable, utils } = deckViewingScreen,
+          targetDeck = targetRow.source,
+          marginX = 16;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.rows.includes( targetRow ) );
+        m.oAssert( targetDeck instanceof m.MainDeck );
+      }
+
+      // Inseri modal para definição do nome do baralho
+      yield new m.PromptModal( {
+        name: 'decks-name-modal',
+        text: m.languages.notices.getModalText( 'name-deck-set', { isDeckSet: targetDeck.sideDeck?.cards.length } ),
+        inputConfig: ( targetModal, targetInput ) => m.Deck.configDeckNamesInput( targetDeck, targetModal, targetInput ),
+        action: setDeckNames.bind( this ),
+        isToRemoveAfterAction: true
+      } ).insert();
+
+      // Na tabela de baralhos, atualiza coluna de nome do baralho alvo
+      targetRow.columns.deckName.bitmap.text = targetDeck.displayName;
+
+      // Atualiza renderização da tabela para comportar novo nome do baralho
+      decksTable.drawCells().sections.body.drawRows();
+
+      // Reajusta renderização, para que em alguns casos célula do título não ultrapasse limites reais da tabela
+      decksTable.drawCells();
+
+      // Ajusta posição horizontal de componentes da tela
+
+      /// Tabela de baralhos
+      decksTable.x = m.app.pixi.screen.width * .5 - decksTable.width * .5;
+
+      /// Contedor de voltar
+      utils.backContainer.x = decksTable.x - utils.backContainer.width - marginX;
+
+      /// Contedor de ordem
+      utils.orderContainer.x = decksTable.x + decksTable.width + marginX;
+
+      // Funções
+
+      /// Atribui nomes aos baralhos
+      function setDeckNames() {
+        // Caso atribuição de nome ocorra, torna a executar operação de renomear conjunto de baralhos
+        if( m.Deck.setDeckNames( targetDeck ) ) this.renameRowDeckExecution.next();
+      }
     }
 
     /// Remove baralho da fileira alvo
@@ -619,18 +688,8 @@ Object.defineProperties( DeckViewingScreen, {
       /// Emissão do som de edição
       editButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
-      /// Mudança da tela para a de edição do baralho da moldura alvo
-      editButton.addListener( 'click', function () {
-        // Captura estatísticas sobre partidas do baralho alvo
-        var deckMatchStats = targetTableBody.selectedRow.source.matches;
-
-        // Define se, antes de alterar a tela para a de edição do baralho, deve ser mostrado um aviso sobre o zeramento de suas estatísticas sobre partidas
-        return Object.values( deckMatchStats ).every( value => !value ) ? targetTableBody.editRowDeck() : new m.AlertModal( {
-          text: m.languages.notices.getModalText( 'alert-deck-set-editing' ),
-          action: () => targetTableBody.editRowDeck(),
-          isToRemoveAfterAction: true
-        } ).insert();
-      } );
+      /// Edição do baralho alvo
+      editButton.addListener( 'click', () => ( targetTableBody.editRowDeckExecution = targetTableBody.editRowDeck() ).next() );
 
       // Retorna botão
       return editButton;
@@ -675,7 +734,7 @@ Object.defineProperties( DeckViewingScreen, {
 
       // Eventos
 
-      /// Emissão do som de edição
+      /// Emissão do som de replicação
       copyButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
 
       /// Replicação do baralho alvo
@@ -737,6 +796,55 @@ Object.defineProperties( DeckViewingScreen, {
       return removeButton;
     }
   },
+  // Monta botão de renomeação do baralho selecionado
+  buildRenameButton: {
+    value: function ( targetFrame, targetTableBody ) {
+      // Identificadores
+      var frameContainer = targetFrame.content.container,
+          { removeButton } = frameContainer,
+          renameButton = frameContainer.renameButton = frameContainer.addChild( new PIXI.Graphics() ),
+          buttonsData = m.data.sizes.buttons;
+
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( targetFrame.content.type == 'deck' );
+
+      // Geração do texto
+      renameButton.bitmap = renameButton.addChild( new PIXI.BitmapText(
+        m.languages.snippets.getAction( 'rename' ), { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: buttonsData.fontSize }
+      ) );
+
+      // Renderização do botão
+
+      /// Preenchimento
+      renameButton.beginFill( m.data.colors.darkYellow );
+
+      /// Confecção
+      renameButton.drawRoundedRect( 0, 0, renameButton.width + buttonsData.paddingX, renameButton.height + buttonsData.paddingY, buttonsData.roundedCorners );
+
+      /// Finalização
+      renameButton.endFill();
+
+      // Posicionamento do texto
+      renameButton.bitmap.position.set( renameButton.width * .5 - renameButton.bitmap.width * .5, renameButton.height * .5 - renameButton.bitmap.height * .5 );
+
+      // Posicionamento do botão
+      renameButton.position.set( removeButton.x - renameButton.width - 16, targetFrame.height - renameButton.height - 9 );
+
+      // Interatividade
+      renameButton.buttonMode = renameButton.interactive = true;
+
+      // Eventos
+
+      /// Emissão do som de renomeação
+      renameButton.addListener( 'click', () => m.assets.audios.soundEffects[ 'click-next' ].play() );
+
+      /// Renomeação do baralho alvo
+      renameButton.addListener( 'click', () => ( targetTableBody.renameRowDeckExecution = targetTableBody.renameRowDeck() ).next() );
+
+      // Retorna botão
+      return renameButton;
+    }
+  },
   // Delega operações com fileiras do corpo da tabela
   controlTableBodyRows: {
     value: function ( event ) {
@@ -796,15 +904,17 @@ Object.defineProperties( DeckViewingScreen, {
           // Mostra conteúdo do baralho de fileira selecionada
           return tableBody.showRowDeckContent();
         case 'Enter':
-          // Edita baralho de fileira selecionada
-          return tableBody.editRowDeck();
+          // Em função da tecla 'ctrl', copia ou edita o baralho de fileira selecionada
+          return event.ctrlKey ? tableBody.copyRowDeck() : ( tableBody.editRowDeckExecution = tableBody.editRowDeck() ).next();
         case 'Delete':
-          // Remove baralho de fileira selecionada
-          return new m.ConfirmationModal( {
-            text: m.languages.notices.getModalText( 'confirm-deck-set-removal' ),
-            acceptAction: () => tableBody.removeRowDeck(),
-            isToRemoveAfterAction: true
-          } ).insert();
+          // Em função da tecla 'ctrl', renomeia ou remove o baralho de fileira selecionada
+          return event.ctrlKey ?
+            ( tableBody.renameRowDeckExecution = tableBody.renameRowDeck() ).next() :
+            new m.ConfirmationModal( {
+              text: m.languages.notices.getModalText( 'confirm-deck-set-removal' ),
+              acceptAction: () => tableBody.removeRowDeck(),
+              isToRemoveAfterAction: true
+            } ).insert();
       }
     }
   },

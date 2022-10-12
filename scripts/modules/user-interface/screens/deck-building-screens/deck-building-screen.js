@@ -187,6 +187,9 @@ defineProperties: {
     /// Baralho original
     decks.base = null;
 
+    /// Execução atual de 'decks.saveDecksSet'
+    decks.saveDecksSetExecution = null;
+
     /// Adiciona carta ao baralho ativo
     decks.addToActive = function ( targetCard ) {
       // Identificadores
@@ -310,49 +313,37 @@ defineProperties: {
     }
 
     /// Salva conjunto de baralhos
-    decks.saveDecksSet = function () {
+    decks.saveDecksSet = function * () {
       // Identificadores
-      var decksSet = [ this.main ].concat( this.main.sideDeck ?? [] ),
-          gameModal = m.app.pixi.stage.children.find( child => child instanceof m.GameModal );
+      var decksSet = [ this.main ].concat( this.main.sideDeck ?? [] );
 
       // Apenas executa função caso conjunto de baralhos esteja válido
       if( !deckBuildingScreen.infoContainer.sections.middleFrame.content.container?.components?.validation.sections.body.isValidDeck ) return false;
 
-      // Se ainda não feito, caso conjunto de baralhos ainda possa receber cartas retorna uma modal de confirmação da operação de salvar
-      if( !gameModal && decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) )
-        return new m.ConfirmationModal( {
+      // Para caso conjunto de baralhos ainda possa receber cartas
+      if( decksSet.some( deck => deck.cards.length < deck.constructor.maxCards && deck.coins.max - deck.coins.spent >= 50 ) ) {
+        // Retorna uma modal de confirmação da operação de salvar
+        yield new m.ConfirmationModal( {
           text: m.languages.notices.getModalText( 'confirm-deck-set-saving', { decksSet: decksSet, isNewDeck: !deckBuildingScreen.isToEdit } ),
-          acceptAction: decks.saveDecksSet.bind( decks )
+          acceptAction: () => decks.saveDecksSetExecution.next()
         } ).insert();
 
-      // Remove do canvas modal de confirmação, caso exista
-      if( gameModal instanceof m.ConfirmationModal ) {
-        // Remoção
-        m.app.pixi.stage.removeChild( gameModal ).destroy( { children: true } );
-
-        // Nulificação
-        gameModal = null;
+        // Remove modal de confirmação
+        m.app.pixi.stage.removeChild( m.app.pixi.stage.children.find( child => child instanceof m.GameModal ) ).destroy( { children: true } );
       }
 
       // Para caso conjunto de baralhos seja um novo
       if( !deckBuildingScreen.isToEdit ) {
-        // Caso modal de submissão do nome do conjunto de baralhos ainda não tenha sido mostrada, mostra-a
-        if( !gameModal )
-          return new m.PromptModal( {
-            name: 'decks-name-modal',
-            text: m.languages.notices.getModalText( 'name-deck-set', { isDeckSet: this.main.sideDeck?.cards.length } ),
-            inputConfig: configDecksNameInput.bind( decks ),
-            action: setDecksName.bind( decks )
-          } ).insert();
+        // Mostra modal de submissão do nome do conjunto de baralhos
+        yield new m.PromptModal( {
+          name: 'decks-name-modal',
+          text: m.languages.notices.getModalText( 'name-deck-set', { isDeckSet: this.main.sideDeck?.cards.length } ),
+          inputConfig: ( targetModal, targetInput ) => m.Deck.configDeckNamesInput( decks.main, targetModal, targetInput ),
+          action: setDeckNames.bind( this )
+        } ).insert();
 
-        // Remove do canvas modal de inserção do nome do baralho, caso exista
-        if( gameModal instanceof m.PromptModal ) {
-          // Remoção
-          m.app.pixi.stage.removeChild( gameModal ).destroy( { children: true } );
-
-          // Nulificação
-          gameModal = null;
-        }
+        // Remove modal de submissão
+        m.app.pixi.stage.removeChild( m.app.pixi.stage.children.find( child => child instanceof m.GameModal ) ).destroy( { children: true } );
 
         // Salva conjunto de baralhos no arranjo de baralhos do usuário atual
         m.GameUser.current.decks.unshift( this.main );
@@ -378,63 +369,10 @@ defineProperties: {
 
       // Funções
 
-      /// Configura campo de inserção do nome dos baralhos
-      function configDecksNameInput( targetModal, targetInput ) {
-        // Identificadores
-        var { htmlInput } = targetInput;
-
-        // Validação
-        if( m.app.isInDevelopment ) {
-          m.oAssert( targetModal instanceof m.PromptModal );
-          m.oAssert( targetInput instanceof PIXI.TextInput );
-          m.oAssert( targetInput.name == 'decks-name-modal-input' );
-        }
-
-        // Configura propriedades do campo de inserção
-
-        /// Valor inicial
-        htmlInput.value = this.main.displayName;
-
-        /// Texto de aviso
-        targetInput.placeholder = m.languages.notices.getModalText( 'name-deck-set-placeholder' );
-
-        /// Quantidade máxima de caracteres
-        targetInput.maxLength = 30;
-
-        /// Validade inicial
-        if( htmlInput.value.length > 0 && htmlInput.value.length <= targetInput.maxLength ) targetInput.isValid = true;
-
-        // Evento para limitar caracteres usáveis para espaços, dígitos e letras do alfabeto latino básico, suplementar e estendido-A
-        targetInput.addListener( 'input', () =>
-          htmlInput.value = htmlInput.value.trimStart().replace( /[^ 0-9A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u017E]/g, '' ).replace( /\s+/g, ' ' )
-        );
-
-        // Evento para definir validade do campo de inserção
-        targetInput.addListener( 'input', () => targetInput.isValid = htmlInput.value.length > 0 && htmlInput.value.length <= targetInput.maxLength );
-      }
-
       /// Atribui nomes aos baralhos
-      function setDecksName() {
-        // Identificadores
-        var userDecks = m.GameUser.current.decks,
-            promptModal = m.app.pixi.stage.children.find( child => child.name == 'decks-name-modal' ),
-            decksNameInput = promptModal?.content.inputsSet.textInput,
-            { htmlInput } = decksNameInput ?? {};
-
-        // Validação
-        if( m.app.isInDevelopment ) m.oAssert( htmlInput );
-
-        // Encerra função caso campo de inserção esteja inválido
-        if( !decksNameInput.isValid ) return false;
-
-        // Define nome de exibição do baralho principal
-        this.main.displayName = htmlInput.value.trim();
-
-        // Define nomes de identificação do conjunto de baralhos
-        this.main.syncDeckNames();
-
-        // Torna a executar operação de salvar conjunto de baralhos
-        return this.saveDecksSet();
+      function setDeckNames() {
+        // Caso atribuição de nome ocorra, torna a executar operação de salvar conjunto de baralhos
+        if( m.Deck.setDeckNames( this.main ) ) this.saveDecksSetExecution.next();
       }
     }
 
@@ -1486,7 +1424,7 @@ Object.defineProperties( DeckBuildingScreen, {
       );
 
       /// Para adição do conjunto de baralhos da tela aos do usuário atual
-      saveButton.addListener( 'click', this.decks.saveDecksSet.bind( this.decks ) );
+      saveButton.addListener( 'click', () => ( this.decks.saveDecksSetExecution = this.decks.saveDecksSet() ).next(), this );
 
       // Retorna botão
       return saveButton;
