@@ -1011,7 +1011,7 @@ import * as m from '../../../../modules.js';
               };
             case 'wolfmancy-flute':
               return {
-                title: 'Flauta da Lupimancia',
+                title: 'Flauta Lupimântica',
                 epigraph:
                   'Quando tocada sob certa melodia, esta flauta emite um som que, inaudível a humanoides, atrai a atenção de lobos nos arredores. Ao se aproximarem de seu emissor, a melodia lhes induz obediência.',
                 effects:

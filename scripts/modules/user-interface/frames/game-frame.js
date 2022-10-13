@@ -2636,26 +2636,21 @@ defineProperties: {
             targetComponent = isMainDeck ? deckComponents.mainDeck : deckComponents.sideDeck,
             componentHeading = targetComponent.sections.heading,
             deckMaxCards = targetDeck.constructor.maxCards,
-            columnsAmount = ( function () {
-              switch( isMainDeck ) {
-                case true:
-                  return isFieldFrame ? 3 : 6;
-                case false:
-                  return isFieldFrame ? 3 : 5;
-              }
-            } )(),
-            [ entryWidth, entryHeight ] = [ 170, 22 ],
-            [ entryMarginX, entryMarginY ] = [ 25, isMainDeck && isFieldFrame ? 4 : 12 ],
+            fontSize = isFieldFrame ? -15 : -16,
+            columnsAmount = !isFieldFrame ? 5 : isMainDeck ? 3 : 2,
+            [ entryWidth, entryHeight ] = [ isFieldFrame ? 205.5 : 219, 22 ],
+            [ entryMarginX, entryMarginY ] = [ isFieldFrame && isMainDeck ? 9 : 18, isFieldFrame && isMainDeck ? 4 : 12 ],
             cardsListWidth = ( entryWidth + entryMarginX ) * columnsAmount - entryMarginX;
 
         // Monta lista de cartas
         for( let i = 1, row = 0; i <= deckMaxCards; i++ ) {
           // Identificadores
-          let targetCard = targetDeck.cards[ i - 1 ],
-              listEntry = cardsList.addChild( new PIXI.Container() ),
-              textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -16 },
+          let listEntry = cardsList.addChild( new PIXI.Container() ),
+              targetCard = targetDeck.cards[ i - 1 ],
+              cardText = targetCard?.content.designation.full.replace( / \(\w\)$/, '+' ) ?? '',
+              textStyle = { fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: fontSize },
               entryIndex = listEntry.index = listEntry.addChild( new PIXI.BitmapText( i + '. ', textStyle ) ),
-              entryTitle = listEntry.title = targetCard ? listEntry.addChild( new PIXI.BitmapText( targetCard.content.designation.title, textStyle ) ) : null;
+              entryTitle = listEntry.title = targetCard ? listEntry.addChild( new PIXI.BitmapText( cardText, textStyle ) ) : null;
 
           // Posicionamentos
 

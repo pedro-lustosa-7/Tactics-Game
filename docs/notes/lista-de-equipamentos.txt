@@ -111,7 +111,7 @@ Apetrechos
     Amuleto da Presença         ( Vigil Amulet )
     Pingente de Oricalco        ( Orichalcum Pendant )
     Anel da Proteção            ( Ring of Protection )
-    Flauta da Lupimancia        ( Wolfmancy Flute )
+    Flauta Lupimântica          ( Wolfmancy Flute )
     Urna de Ectoplasma          ( Ectoplasm Urn )
     Tapete Voador               ( Flying Carpet )
     Botas da Levitação          ( Boots of Levitation )
