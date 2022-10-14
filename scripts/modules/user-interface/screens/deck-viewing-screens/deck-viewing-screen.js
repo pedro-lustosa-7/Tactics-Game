@@ -40,6 +40,12 @@ defineProperties: {
     /// Plano de fundo
     deckViewingScreen.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'dummy-background' ] );
 
+    /// Músicas
+    Object.assign( deckViewingScreen.soundTracks, {
+      // Música padrão
+      'night-snow': m.assets.audios.soundTracks[ 'night-snow' ]
+    } );
+
     /// Tabela de baralhos
     deckViewingScreen.decksTable = ( function () {
       // Carrega dados de localização da tabela de baralhos

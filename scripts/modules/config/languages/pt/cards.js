@@ -985,7 +985,7 @@ import * as m from '../../../../modules.js';
               };
             case 'vigil-amulet':
               return {
-                title: 'Amuleto da Presença',
+                title: 'Amuleto da Vigília',
                 epigraph:
                   'A morte de quem porta este amuleto não o deixa muito distante dos vivos. O espírito do morto ainda consegue exercer alguns de seus deveres terrenos, estando comprometido com eles.',
                 effects:

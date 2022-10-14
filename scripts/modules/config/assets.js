@@ -255,21 +255,6 @@ defineProperties: {
 
           // Popula objeto de áudios
           audiosObject[ audio.dataset.name ] = audio;
-
-          // Para músicas, adiciona evento para programar repetição do áudio
-          if( audioType == 'track' ) audio.addEventListener( 'ended', function ( event ) {
-            // Identificadores
-            var currentScreen = m.GameScreen.current;
-
-            // Encerra função caso música alvo não seja a da tela atual
-            if( currentScreen.soundTrack != event.target ) return;
-
-            // Programa repetição da música
-            return setTimeout( function ( audioScreen, audio ) {
-              // Se tela atual ainda for a da música, repeti-la
-              if( m.GameScreen.current == audioScreen ) return audio.play();
-            }, 30000, currentScreen, event.target );
-          } );
         }
 
         // Retorna objeto de áudios

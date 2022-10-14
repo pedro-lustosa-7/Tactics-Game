@@ -81,6 +81,12 @@ defineProperties: {
     /// Nome
     deckBuildingScreen.name = 'deck-building-screen';
 
+    /// Músicas
+    Object.assign( deckBuildingScreen.soundTracks, {
+      // Música padrão
+      'night-snow': m.assets.audios.soundTracks[ 'night-snow' ]
+    } );
+
     /// Indica se tela é uma para edição de um baralho já existente
     deckBuildingScreen.isToEdit = false;
 

@@ -37,6 +37,14 @@ defineProperties: {
     /// Nome
     matchScreen.name = 'match-screen';
 
+    /// Músicas
+    Object.assign( matchScreen.soundTracks, {
+      // Música para estágios que não o período do combate
+      'goliath': m.assets.audios.soundTracks[ 'goliath' ],
+      // Música para o período do combate
+      'good-day-to-die': m.assets.audios.soundTracks[ 'good-day-to-die' ]
+    } );
+
     /// Barra de informações
     matchScreen.infoBar = new PIXI.Graphics();
 
@@ -777,6 +785,31 @@ Object.defineProperties( MatchScreen, {
 
       /// Adiciona evento para sair da tela
       window.addEventListener( 'keydown', this.exit );
+
+      //// Eventos relacionados à execução de músicas da tela
+      soundTracksEvents: {
+        // Controla execução de música de combates
+        m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) =>
+          eventData.method == 'start' ? this.playSoundtrack( this.soundTracks[ 'good-day-to-die' ] ) :
+          eventData.method == 'end' ? this.stopSoundtrack() : false,
+        { context: this } );
+
+        // Controla execução de música de mobilizações
+        m.events.flowChangeEnd.deploymentStep.add( gameMatch, ( eventData ) =>
+          eventData.method == 'start' ? this.playSoundtrack( this.soundTracks[ 'goliath' ] ) : false,
+        { context: this } );
+
+        // Controla execução de música de alocações
+        m.events.flowChangeEnd.allocationStep.add( gameMatch, ( eventData ) =>
+          eventData.method == 'end' ? this.stopSoundtrack() : false,
+        { context: this } );
+
+        // Controla execução de música de remobilizações
+        m.events.flowChangeEnd.redeploymentPeriod.add( gameMatch, ( eventData ) =>
+          eventData.method == 'start' ? this.playSoundtrack( this.soundTracks[ 'goliath' ] ) :
+          eventData.method == 'end' ? this.stopSoundtrack() : false,
+        { context: this } );
+      }
 
       // Variáveis globais, para depuração
       if( m.app.isInDevelopment ) {

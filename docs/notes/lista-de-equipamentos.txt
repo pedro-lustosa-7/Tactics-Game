@@ -108,7 +108,7 @@ Apetrechos
     Manoplas de Choque          ( Shock Gauntlets )
     Braceletes da Força         ( Strength Bracelets )
     Diadema do Aferro           ( Resolve Diadem )
-    Amuleto da Presença         ( Vigil Amulet )
+    Amuleto da Vigília          ( Vigil Amulet )
     Pingente de Oricalco        ( Orichalcum Pendant )
     Anel da Proteção            ( Ring of Protection )
     Flauta Lupimântica          ( Wolfmancy Flute )

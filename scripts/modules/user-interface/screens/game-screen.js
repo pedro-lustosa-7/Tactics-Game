@@ -27,9 +27,6 @@ export const GameScreen = function ( config = {} ) {
 
   /// Filtros
   this.filters = [];
-
-  /// Se necessário, recarrega eventual música da tela, de modo a evitar gargalo em seu 'readyState', observado no Firefox
-  if( this.soundTrack?.readyState < 3 ) this.soundTrack.load();
 }
 
 /// Propriedades do construtor
@@ -50,8 +47,8 @@ defineProperties: {
     /// Plano de fundo
     gameScreen.background = null;
 
-    /// Música
-    gameScreen.soundTrack = null;
+    /// Músicas
+    gameScreen.soundTracks = {};
 
     /// Molduras
     gameScreen.frames = [];
@@ -60,6 +57,9 @@ defineProperties: {
     gameScreen.enter = function () {
       // Não executa função se já se estiver em alguma tela
       if( GameScreen.current ) return false;
+
+      // Identificadores
+      var soundTracks = Object.values( this.soundTracks );
 
       // Sinaliza início da entrada da tela
       m.events.screenChangeStart.enter.emit( this );
@@ -70,29 +70,38 @@ defineProperties: {
       // Define tela como a atual
       GameScreen.current = this;
 
-      // Executa música da tela
-      this.playSoundtrack();
+      // Define músicas da tela como por padrão iteráveis
+      soundTracks.forEach( audio => audio.loop = true );
+
+      // Executa primeira música da tela, quando existente
+      this.playSoundtrack( soundTracks[0] );
 
       // Sinaliza fim da entrada da tela
       m.events.screenChangeEnd.enter.emit( this );
     }
 
     /// Transita para fora da tela
-    gameScreen.leave = function () {
+    gameScreen.leave = function ( isContinuousSoundtrack = false ) {
       // Não executa função se tela não for a atual
       if( GameScreen.current != this ) return false;
+
+      // Identificadores
+      var soundTracks = Object.values( this.soundTracks );
 
       // Sinaliza início da saída da tela
       m.events.screenChangeStart.leave.emit( this );
 
-      // Para caso esteja visível, oculta barra de notificações
+      // Oculta barra de notificações, se visível
       m.noticeBar.hide();
 
       // Remove modal no canvas, se existente
       m.app.pixi.stage.children.find( child => child instanceof m.GameModal )?.remove();
 
-      // Encerra música da tela, se aplicável
-      if( this.soundTrack ) this.soundTrack.currentTime = this.soundTrack.duration - .01;
+      // Define músicas da tela como não mais iteráveis
+      soundTracks.forEach( audio => audio.loop = false );
+
+      // Encerra execução da música sendo atualmente tocada na tela, quando aplicável
+      if( !isContinuousSoundtrack ) this.stopSoundtrack();
 
       // Remove tela
       m.app.pixi.stage.removeChild( this );
@@ -107,16 +116,52 @@ defineProperties: {
       this.destroy( { children: true } );
     }
 
-    /// Toca música da tela
-    gameScreen.playSoundtrack = function () {
-      // Não executa função se tela alvo não for a atual ou não tiver uma música lhe vinculada
-      if( GameScreen.current != this || !this.soundTrack ) return false;
+    /// Toca uma música da tela
+    gameScreen.playSoundtrack = function ( soundTrack ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( !soundTrack || soundTrack instanceof HTMLAudioElement );
 
-      // Caso navegador estime que música possa ser tocada sem interrupções, inicia-a
-      if( this.soundTrack.readyState >= 4 ) this.soundTrack.play()
+      // Não executa função se não houver uma música para ser tocada
+      if( !soundTrack ) return false;
 
-      // Do contrário, torna a executar esta função em um momento posterior
-      else setTimeout( this.playSoundtrack.bind( this ), 1000 );
+      // Não executa função se tela alvo não for a atual
+      if( GameScreen.current != this ) return false;
+
+      // Não executa função se música não estiver na lista de músicas da tela
+      if( !Object.values( this.soundTracks ).includes( soundTrack ) ) return false;
+
+      // Não executa função se música já estiver sendo tocada
+      if( !soundTrack.paused ) return false;
+
+      // Caso navegador estime que música alvo não possa ser tocada sem interrupções, torna a executar esta função em um momento posterior
+      if( soundTrack.readyState < 4 ) return setTimeout( this.playSoundtrack.bind( this, soundTrack ), 1000 );
+
+      // Encerra execução da música sendo atualmente tocada na tela, quando existente
+      this.stopSoundtrack();
+
+      // Toca música passada
+      soundTrack.play();
+
+      // Retorna música passada
+      return soundTrack;
+    }
+
+    /// Encerra execução da música sendo atualmente tocada na tela
+    gameScreen.stopSoundtrack = function () {
+      // Identificadores
+      var soundTrack = Object.values( this.soundTracks ).find( audio => !audio.paused );
+
+      // Não executa função se não houver uma música para ser encerrada
+      if( !soundTrack ) return false;
+
+      // Pausa música alvo
+      soundTrack.pause();
+
+      // Retorna ponteiro da música alvo a seu início
+      soundTrack.currentTime = 0;
+
+      // Retorna música alvo
+      return soundTrack;
     }
 
     /// Mostra atalhos da tela
@@ -152,6 +197,9 @@ defineProperties: {
 
   // Transita para uma nova tela
   GameScreen.change = function ( newScreen ) {
+    // Identificadores
+    var currentSoundTrack = Object.values( this.current.soundTracks ).find( audio => !audio.paused );
+
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( newScreen instanceof GameScreen );
 
@@ -159,7 +207,7 @@ defineProperties: {
     if( this.current == newScreen ) return false;
 
     // Sai da tela atual
-    this.current.leave();
+    this.current.leave( currentSoundTrack == Object.values( newScreen.soundTracks )[0] );
 
     // Entra na nova tela
     newScreen.enter();

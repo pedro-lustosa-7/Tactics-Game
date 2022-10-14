@@ -37,8 +37,11 @@ defineProperties: {
     /// Plano de fundo
     openingScreen.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'dummy-background' ] );
 
-    /// Música
-    openingScreen.soundTrack = m.assets.audios.soundTracks[ 'the-sea-captain-and-the-mermaid' ];
+    /// Músicas
+    Object.assign( openingScreen.soundTracks, {
+      // Música de abertura
+      'immortality': m.assets.audios.soundTracks[ 'immortality' ]
+    } );
 
     /// Menu
     openingScreen.menu = {};
