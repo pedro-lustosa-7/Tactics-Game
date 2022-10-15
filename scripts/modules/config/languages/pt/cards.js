@@ -870,14 +870,14 @@ import * as m from '../../../../modules.js';
               };
             case 'horn': {
               // Define variável para texto sobre efeito
-              let segmentsAmount = cardSize == 'large' ? '3 segmentos' : cardSize == 'medium' ? '2 segmentos' : '1 segmento';
+              let segmentsQuantity = cardSize == 'large' ? '3 segmentos' : cardSize == 'medium' ? '2 segmentos' : '1 segmento';
 
               return {
                 title: 'Berrante',
                 epigraph:
                   'Em batalhas, berrantes são usados para alertar tropas quanto ao cumprimento de certa ação ou evento.',
                 effects:
-                  `Em combates, habilita para dono ação parcial "preparar", em que tropas tuas a se tornarem preparadas em até ${ segmentsAmount } após ao dessa ação o são concluída essa ação.`
+                  `Em combates, habilita para dono ação parcial "preparar", em que tropas tuas a se tornarem preparadas em até ${ segmentsQuantity } após ao dessa ação o são concluída essa ação.`
               };
             }
             case 'pavise':
@@ -931,7 +931,7 @@ import * as m from '../../../../modules.js';
             }
             case 'blazing-staff': {
               // Define variável para texto sobre efeito
-              let damageAmount = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
+              let damageQuantity = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
 
               return {
                 title: 'Cajado Chamejante',
@@ -940,7 +940,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Em combates, habilita para dono ação plena "raio de fogo", que é como a manobra "raio de mana", com estas diferenças:\n\n' +
                   '1. A cada combate, seus pontos de ataque se iniciam em 1, mas aumentam em função dos segmentos já concluídos no combate atual, na razão de 1 ponto por 3 segmentos.\n\n' +
-                  `2. O dano é de ${ damageAmount } pontos de fogo.`
+                  `2. O dano é de ${ damageQuantity } pontos de fogo.`
               };
             }
             case 'shadow-wand': {
@@ -957,14 +957,14 @@ import * as m from '../../../../modules.js';
             }
             case 'shock-gauntlets': {
               // Define variável para texto sobre efeito
-              let damageAmount = cardSize == 'large' ? 3 : cardSize == 'medium' ? 2 : 1;
+              let damageQuantity = cardSize == 'large' ? 3 : cardSize == 'medium' ? 2 : 1;
 
               return {
                 title: 'Manoplas de Choque',
                 epigraph:
                   'Algumas manoplas são magicamente ionizadas, de modo a lançarem uma descarga elétrica ante fortes colisões. O choque que geram, raramente letal, é, sobretudo, um meio de atordoar seu receptor.',
                 effects:
-                  `Ataques "desarmado" de dono ganham um dano colateral de ${ damageAmount } pontos de choque.`
+                  `Ataques "desarmado" de dono ganham um dano colateral de ${ damageQuantity } pontos de choque.`
               };
             }
             case 'strength-bracelets':

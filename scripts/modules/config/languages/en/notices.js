@@ -79,7 +79,7 @@ import * as m from '../../../../modules.js';
       case 'alert-deck-set-editing':
         return 'When saving the edition of a deck, its match statistics are reset to zero. If you do not want that, you must cancel this edition and edit a copy of the deck.';
       case 'confirm-deck-set-removal':
-        return 'Do you really want to remove from your built decks this deck?';
+        return 'Do you really want to remove this deck from your built decks?';
       default:
         return m.languages.defaultFallback;
     }
@@ -120,7 +120,7 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-spell':
         return 'The target must be a spell.';
       case 'target-must-be-spell-suspended-or-active':
-        return 'The target must be suspended, or be a spell from the committer.';
+        return 'The target must be suspended, or be a spell of the committer.';
       case 'target-must-be-in-disuse':
         return 'The target must not be in use.';
       case 'target-must-be-in-channeler-paths':
@@ -141,9 +141,9 @@ import * as m from '../../../../modules.js';
         return noticeText;
       };
       case 'allocation-step-invalid-flow-cost':
-        return 'The spell flow cost added to the cost already spent in this step by the committer must not exceed 5.';
+        return 'The sum of this spell\'s flow cost and the flow cost already spent in this step by the committer must not exceed 5.';
       case 'combat-period-invalid-flow-cost':
-        return 'The action flow cost must be less than the remaining segments of this period.';
+        return 'The action\'s flow cost must be less than the remaining segments of the current period.';
       case 'spell-invalid-target-type':
         return `This spell can only target ${ config.targetType }.`;
       case 'target-must-be-item-or-committer':
@@ -225,23 +225,23 @@ import * as m from '../../../../modules.js';
       case 'item-over-weight-count':
         return 'The item weight score must not cause the attacher\'s weight count be over 5.';
       case 'item-over-max-attachments':
-        return 'The attacher has already reached their attachment limit for the equipage of the item.';
+        return 'The attacher has reached their attachment limit for the item\'s equipage.';
       case 'garment-weight-must-be-distinct':
-        return 'The garment must have a distinct weight from the one already attached to the attacher.';
+        return 'The garment must have a weight distinct from that of the garment already attached to the attacher.';
       case 'deck-building-no-card-to-filter':
         return 'There are no cards covered by the target filter that are usable with the chosen commander.';
       case 'deck-building-no-active-deck':
         return 'Change the component visible in the deck frame to that of the deck you want to add this card to.';
       case 'deck-building-over-max-cards':
-        return 'The target deck has already reached its maximum card amount.';
+        return 'The target deck has reached its card limit.';
       case 'deck-building-over-max-coins':
-        return 'The price of this card is above the amount of coins still available for use in the target deck.';
+        return 'This card\'s price is above the number of coins still available for use in the target deck.';
       case 'deck-building-over-availability':
         return 'This card has already reached its availability limit.';
       case 'deck-building-command-invalid':
-        return 'The main deck command already reached the maximum amount of cards akin to this one.';
+        return 'The main deck command has reached the maximum number of cards akin to this one.';
       case 'deck-building-no-commander-removal':
-        return 'To remove the commander, you must restart the deck building, by clicking on the "Back" button.';
+        return 'To remove the commander, you must reset the deck building, by clicking on the "Back" button.';
       case 'deck-editing-no-commander-removal':
         return 'You cannot remove the commander of a deck being edited.';
       case 'deck-viewing-no-selected-row':
@@ -270,7 +270,7 @@ import * as m from '../../../../modules.js';
       case 'choose-target-spell':
         return 'Choose the target spell, with a double click.';
       case 'choose-target-for-spell':
-        return 'Choose the spell target, with a double click.';
+        return 'Choose the spell\'s target, with a double click.';
       case 'choose-target-card-slot':
         return 'Choose the target card slot, with a double click.';
       case 'choose-target-card-slot-or-card':

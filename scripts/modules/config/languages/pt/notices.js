@@ -79,7 +79,7 @@ import * as m from '../../../../modules.js';
       case 'alert-deck-set-editing':
         return 'Ao salvar a edição de um baralho, suas estatísticas sobre partidas são zeradas. Caso não desejes isso, deves cancelar esta edição e editar uma cópia desse baralho.';
       case 'confirm-deck-set-removal':
-        return 'Realmente desejas remover de teus baralhos montados esse baralho?';
+        return 'Realmente desejas remover esse baralho de teus baralhos montados?';
       default:
         return m.languages.defaultFallback;
     }
@@ -143,7 +143,7 @@ import * as m from '../../../../modules.js';
       case 'allocation-step-invalid-flow-cost':
         return 'O custo de fluxo da magia somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.';
       case 'combat-period-invalid-flow-cost':
-        return 'O custo de fluxo da ação deve ser menor que os segmentos restantes deste período.';
+        return 'O custo de fluxo da ação deve ser menor que os segmentos restantes do período atual.';
       case 'spell-invalid-target-type':
         return `Essa magia apenas pode mirar ${ config.targetType }.`;
       case 'target-must-be-item-or-committer':
@@ -227,7 +227,7 @@ import * as m from '../../../../modules.js';
       case 'item-over-max-attachments':
         return 'O vinculante já alcançou seu limite de vinculados para a equipagem do equipamento.';
       case 'garment-weight-must-be-distinct':
-        return 'O traje deve ter um peso distinto do já vinculado ao vinculante.';
+        return 'O traje deve ter um peso distinto daquele do traje já vinculado ao vinculante.';
       case 'deck-building-no-card-to-filter':
         return 'Não há cartas abarcadas pelo filtro alvo que sejam usáveis com o comandante escolhido.';
       case 'deck-building-no-active-deck':

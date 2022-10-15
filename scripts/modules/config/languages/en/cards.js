@@ -311,7 +311,7 @@ import * as m from '../../../../modules.js';
             case 'dwarf-spearman':
               return {
                 epigraph:
-                  'Current wars between underground dwarves follow protocols, which schedule each battle. In one, formations of pikemen face each other, and the battle is ended after a certain amount of broken ranks.'
+                  'Current wars between underground dwarves follow protocols, which schedule each battle. In one, formations of pikemen face each other, and the battle is ended after a certain number of broken ranks.'
               };
             case 'dwarf-crossbowman':
               return {
@@ -361,7 +361,7 @@ import * as m from '../../../../modules.js';
             case 'gnome-slingman':
               return {
                 epigraph:
-                  'Some gnome communes have a significant amount of slingmen, although this is mostly for cultural reasons, since many recreational activities in these communes use slings.'
+                  'Some gnome communes have a significant number of slingmen, although this is mostly for cultural reasons, since many recreational activities in these communes use slings.'
               };
             case 'gnome-crossbowman':
               return {
@@ -870,14 +870,14 @@ import * as m from '../../../../modules.js';
               };
             case 'horn': {
               // Define variável para texto sobre efeito
-              let segmentsAmount = cardSize == 'large' ? '3 segments' : cardSize == 'medium' ? '2 segments' : '1 segment';
+              let segmentsQuantity = cardSize == 'large' ? '3 segments' : cardSize == 'medium' ? '2 segments' : '1 segment';
 
               return {
                 title: 'Horn',
                 epigraph:
                   'In battles, horns are used to alert troops about the completion of a certain action or event.',
                 effects:
-                  `In combats, enables for owner the partial action "prepare", by which your troops to become prepared within ${ segmentsAmount } after the one in which this action was finished do so after this action finishes.`
+                  `In combats, enables for owner the partial action "prepare", by which your troops to become prepared within ${ segmentsQuantity } after the one in which this action was finished do so after this action finishes.`
               };
             }
             case 'pavise':
@@ -931,7 +931,7 @@ import * as m from '../../../../modules.js';
             }
             case 'blazing-staff': {
               // Define variável para texto sobre efeito
-              let damageAmount = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
+              let damageQuantity = cardSize == 'large' ? 4 : cardSize == 'medium' ? 3 : 2;
 
               return {
                 title: 'Blazing Staff',
@@ -940,7 +940,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'In combats, enables for owner the full action "fire bolt", which is like the "mana bolt" maneuver, with these differences:\n\n' +
                   '1. In each combat, its attack points start at 1, but increase according to the segments already ended in the current combat, at the rate of 1 point per 3 segments.\n\n' +
-                  `2. Its attack damage is ${ damageAmount } fire points.`
+                  `2. Its attack damage is ${ damageQuantity } fire points.`
               };
             }
             case 'shadow-wand': {
@@ -957,14 +957,14 @@ import * as m from '../../../../modules.js';
             }
             case 'shock-gauntlets': {
               // Define variável para texto sobre efeito
-              let damageAmount = cardSize == 'large' ? 3 : cardSize == 'medium' ? 2 : 1;
+              let damageQuantity = cardSize == 'large' ? 3 : cardSize == 'medium' ? 2 : 1;
 
               return {
                 title: 'Shock Gauntlets',
                 epigraph:
                   'Some gauntlets are magically ionized, so that they release an electric discharge upon strong collisions. The shock they generate, rarely lethal, is mostly a means of stunning its recipient.',
                 effects:
-                  `Attacks "unarmed" from owner gain a collateral shock damage of ${ damageAmount } points.`
+                  `Attacks "unarmed" from owner gain a collateral shock damage of ${ damageQuantity } points.`
               };
             }
             case 'strength-bracelets':
@@ -1028,7 +1028,7 @@ import * as m from '../../../../modules.js';
                   'The acolyte spent the day with the urn, collecting remnants of mana in the city. At night, she returned it to the temple, and when it was opened its ectoplasm quenched the needs of the spirits there.',
                 effects:
                   `In redeployments: enables for owner the action "absorb", when applicable; the action "absorb" from owner attaches the removed mana to this implement, under the total cap of ${ manaLimit } points.\n\n` +
-                  'In combats, enables for owner the partial action "energize", by which you remove from this implement up to all the mana attached to it and choose a [spirit/demon] of yours to gain the removed amount, while converted into energy points.'
+                  'In combats, enables for owner the partial action "energize", by which you remove from this implement up to all the mana attached to it and choose a [spirit/demon] of yours to gain the removed quantity, while converted into energy points.'
               };
             }
             case 'flying-carpet':
@@ -1080,7 +1080,7 @@ import * as m from '../../../../modules.js';
                   'Used in risky situations, whoever takes this potion is able to glimpse, just before it happens, a future where their life comes to an end, but against which there is usually time to take precautions.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use, as soon as the opponent removes target for the first time, the flow regresses by 5 segments, or, lacking that amount, back to the beginning of the combat.\n\n' +
+                  'In the combat following its use, as soon as the opponent removes target for the first time, the flow regresses by 5 segments, or, lacking that quantity, back to the beginning of the combat.\n\n' +
                   'In the new resolution of the regressed segments: the use of "The Vision" is disabled; this implement\'s effects are suppressed.'
               };
             case 'anticombustible-oil':
@@ -1329,7 +1329,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'After the strength of that maceman was amplified, the opponent\'s armor could not absorb very well the next impact from his gada, which, hitting his abdomen, left him nauseated.',
                 effects:
-                  'Target must not have the maximum amount of strengthened markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of strengthened markers, and this spell is disused once that occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 weakened marker; otherwise, gains 1 strengthened marker.'
               };
             case 'regeneration':
@@ -1375,7 +1375,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Afflicted by a spell that weakened his body, the warrior could not resist the poison of the arrow in his arm, which asphyxiated him in a short time.',
                 effects:
-                  'Target must not have the maximum amount of weakened markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of weakened markers, and this spell is disused once that occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 strengthened marker; otherwise, gains 1 weakened marker.'
               };
             case 'decay':
@@ -1413,7 +1413,7 @@ import * as m from '../../../../modules.js';
                   'Gradually, his skin took on a dark brown color, and became wrinkly and dry. At the end of the transformation, it resembled the bark of a tree.',
                 effects:
                   'When lower, target changes their natural resistances to: 3 against blunt; 3 against slash; 3 against pierce.\n\n' +
-                  'In addition, target\'s natural conductivity becomes 0, and the total amount of fire damage they suffer is doubled before it is inflicted.\n\n' +
+                  'In addition, target\'s natural conductivity becomes 0, and the total fire damage they suffer is doubled before it is inflicted.\n\n' +
                   'This spell clashes with "Ironskin" and "Stoneskin".'
               };
             case 'ironskin':
@@ -1709,7 +1709,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The vivacity of spirit is reflected in a strong mental grounding, and in a willingness to perform every act with promptness.',
                 effects:
-                  'Target must not have the maximum amount of enlivened markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of enlivened markers, and this spell is disused once that occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 unlivened marker; otherwise, gains 1 enlivened marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
@@ -1719,7 +1719,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'The magic of vothes is usually the best motivational resource for making soldiers eager to fight to the death.',
                 effects:
-                  'Target must not have the maximum amount of emboldened markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of emboldened markers, and this spell is disused once that occurs.\n\n' +
                   'When [used/sustained], target gains 1 emboldened marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
@@ -1729,8 +1729,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Vothes can bestow even the meanest of creatures with a strong aura of sublimity, so that those around them feel an urge to revere their presence.',
                 effects:
-                  'Target must not have the maximum amount of awed markers.\n\n' +
-                  'When used and in pre-combats, target gains 2 awed markers per point of this spell\'s current potency. The amount of markers is adjusted synchronously with the potency.\n\n' +
+                  'Target must not have the maximum number of awed markers.\n\n' +
+                  'When used and in pre-combats, target gains 2 awed markers per point of this spell\'s current potency. The number of markers is adjusted synchronously with the potency.\n\n' +
                   'This spells clashes with "Fear". In addition, if owner is projected, channeling it is a partial action, with G1 range.'
               }
             case 'inspiration':
@@ -1740,7 +1740,7 @@ import * as m from '../../../../modules.js';
                   'When one is devoted to an activity, they find in itself all the motivation they need to keep doing it.',
                 effects:
                   'Target must be exhausted.\n\n' +
-                  'When target\'s will equals at least 10 minus this spell\'s sustaining amount in its current use, they become reprepared, and this spell is disused.\n\n' +
+                  'When target\'s will equals at least 10 minus this spell\'s sustaining quantity in its current use, they become reprepared, and this spell is disused.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
             case 'unliveliness':
@@ -1749,7 +1749,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Life is futile, and I know that you feel the burden of yours on your shoulders. But you don\'t have to keep dragging it on; let go of that fight, for you will only reach peace by going after your rest.',
                 effects:
-                  'Target must not have the maximum amount of unlivened markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of unlivened markers, and this spell is disused once that occurs.\n\n' +
                   'When [used/sustained], target: if present, loses 1 enlivened marker; otherwise, gains 1 unlivened marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
@@ -1759,7 +1759,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Love and pity do you no good when your goal is to eliminate the enemy. If you are not striving for this, you are not working in your fullest potential.',
                 effects:
-                  'Target must not have the maximum amount of enraged markers, and this spell is disused once that occurs.\n\n' +
+                  'Target must not have the maximum number of enraged markers, and this spell is disused once that occurs.\n\n' +
                   'When [used/sustained], target gains 1 enraged marker.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
@@ -1769,8 +1769,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Wherever the old wanderer went, a sense of doom accompanied him. In his travels, he needed no other company for delinquents to leave him alone.',
                 effects:
-                  'Target must not have the maximum amount of feared markers.\n\n' +
-                  'When used and in pre-combats, target gains 2 feared markers per point of this spell\'s current potency. The amount of markers is adjusted synchronously with the potency.\n\n' +
+                  'Target must not have the maximum number of feared markers.\n\n' +
+                  'When used and in pre-combats, target gains 2 feared markers per point of this spell\'s current potency. The number of markers is adjusted synchronously with the potency.\n\n' +
                   'This spells clashes with "Awe". In addition, if owner is projected, channeling it is a partial action, with G1 range.'
               }
             case 'submission':
@@ -1780,7 +1780,7 @@ import * as m from '../../../../modules.js';
                   'The majority, poorly capable of thinking for themselves, lead a life subservient to the ideas and desires of others. Therefore, let us make good use of these people, directing them to the right cause.',
                 effects:
                   'Aborts target\'s actions, and occupies them during this spell\'s use.\n\n' +
-                  'When target\'s will equals at most 1 plus this spell\'s sustaining amount in its current use, they become possessed, and this spell is disused.\n\n' +
+                  'When target\'s will equals at most 1 plus this spell\'s sustaining quantity in its current use, they become possessed, and this spell is disused.\n\n' +
                   'If owner is projected, channeling this spell is a partial action, with G1 range.'
               }
             case 'astral-projection':
@@ -1809,7 +1809,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be owner, be projected, and have positive polarity in Voth.\n\n' +
                   'When [used/sustained], target restores 2 energy points.\n\n' +
-                  'This spell is a partial action, and is disused after restoring a total energy amount equal to half owner\'s base mana in Voth.'
+                  'This spell is a partial action, and is disused after restoring a total energy quantity equal to half owner\'s base mana in Voth.'
               }
             case 'body-takeover':
               return {
@@ -2044,7 +2044,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'At times, some are abducted by an imagination so real that one wonders if the abductor was the time.',
                 effects:
-                  'Regresses the current combat by 5 segments, or, lacking that amount, back to its beginning.\n\n' +
+                  'Regresses the current combat by 5 segments, or, lacking that quantity, back to its beginning.\n\n' +
                   'In the new resolution of the regressed segments: the effects from "Alertness Potion" are suppressed; this spell\'s use is disabled.\n\n' +
                   'This spell is ended after its use.'
               }
@@ -2075,7 +2075,7 @@ import * as m from '../../../../modules.js';
                   'When the war prayers are made by a faothe, victory comes by means that fate is coerced to bring.',
                 effects:
                   'Ends the round, and sets its winner as the player with the most fate points at the ending time.\n\n' +
-                  'If both players have the same amount of fate points, a tie is computed.\n\n' +
+                  'If both players have the same number of fate points, a tie is computed.\n\n' +
                   'This spell\'s minimum mana cost decreases by 5 per battle turn ended, until it equals 5.'
               }
           }
@@ -2118,7 +2118,7 @@ import * as m from '../../../../modules.js';
           return {
             title: 'Social Mixing',
             description:
-              'In command scopes, the maximum commandable humans, when above 0, increases by 1 for each other commandable race whose current amount of creatures in the main deck is above the minimum by 1, 3, and 5.'
+              'In command scopes, the maximum commandable humans, when above 0, increases by 1 for each other commandable race whose current number of creatures in the main deck is above the minimum by 1, 3, and 5.'
           };
         case 'tactical-flexibility':
           return {
