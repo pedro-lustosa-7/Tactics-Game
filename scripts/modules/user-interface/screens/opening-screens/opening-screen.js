@@ -116,7 +116,7 @@ defineProperties: {
           // Título
           caption: openingMenuTexts.build,
           // Ação ao se clicar
-          action: () => m.GameUser.current.decks.length < m.Deck.maxAmount ?
+          action: () => m.GameUser.current.decks.length < m.Deck.maxQuantity ?
             m.GameScreen.change( new m.DeckBuildingScreen() ) :
             new m.AlertModal( {
               text: m.languages.notices.getModalText( 'deck-set-limit-reached' )
@@ -397,10 +397,10 @@ Object.defineProperties( OpeningScreen, {
       // Funções
 
       /// Altera tabela exibida na modal
-      function changeDisplayedTable( amount ) {
+      function changeDisplayedTable( number ) {
         // Identificadores
         var displayedTable = tablesSet.find( table => table.visible ),
-            targetTable = tablesSet.oCycle( tablesSet.indexOf( displayedTable ) + amount );
+            targetTable = tablesSet.oCycle( tablesSet.indexOf( displayedTable ) + number );
 
         // Validação
         if( m.app.isInDevelopment ) m.oAssert( displayedTable );

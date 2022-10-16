@@ -37,7 +37,7 @@ export const channeling = function () {
       /// Mana atribuído
       assigned: 0,
       // Aumenta valor atual de mana de uma senda, mas sem que ele ultrapasse seu valor original
-      restore: function ( amount, path ) {
+      restore: function ( number, path ) {
         // Identificadores
         var [ defaultLimit, formerValue ] = [ this.base[ path ], this.current[ path ] ],
             manaEvent = 'mana' + path[0].toUpperCase() + path.slice( 1 );
@@ -46,21 +46,21 @@ export const channeling = function () {
         if( m.app.isInDevelopment ) {
           m.oAssert( path in this.current );
           m.oAssert( path != 'total' );
-          m.oAssert( amount >= 0 );
-          m.oAssert( Number.isInteger( amount ) );
+          m.oAssert( number >= 0 );
+          m.oAssert( Number.isInteger( number ) );
         }
 
         // Não executa função caso mana já esteja em seu limite
         if( formerValue >= defaultLimit ) return formerValue;
 
         // Não executa função caso valor da mudança seja 0
-        if( !amount ) return formerValue;
+        if( !number ) return formerValue;
 
         // Sinaliza início da mudança de mana
-        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'restore', path: path, amount: amount } );
+        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'restore', path: path, number: number } );
 
         // Restaura valor do mana da senda
-        this.current[ path ] = Math.min( formerValue + amount, defaultLimit );
+        this.current[ path ] = Math.min( formerValue + number, defaultLimit );
 
         // Restaura valor do mana total
         this.current.total = Object.values( this.current ).reduce( ( accumulator, current ) => Math.max( accumulator, current ) );
@@ -72,7 +72,7 @@ export const channeling = function () {
         return this.current[ path ];
       },
       // Diminui valor atual de mana de uma senda segundo íntegro passado, até o valor mínimo de 0
-      reduce: function ( amount, path ) {
+      reduce: function ( number, path ) {
         // Identificadores
         var [ defaultLimit, formerValue ] = [ 0, this.current[ path ] ],
             manaEvent = 'mana' + path[0].toUpperCase() + path.slice( 1 );
@@ -81,24 +81,24 @@ export const channeling = function () {
         if( m.app.isInDevelopment ) {
           m.oAssert( path in this.current );
           m.oAssert( path != 'total' );
-          m.oAssert( amount >= 0 );
-          m.oAssert( Number.isInteger( amount ) );
+          m.oAssert( number >= 0 );
+          m.oAssert( Number.isInteger( number ) );
         }
 
         // Não executa função caso mana já esteja em seu limite
         if( formerValue <= defaultLimit ) return formerValue;
 
         // Não executa função caso valor da mudança seja 0
-        if( !amount ) return formerValue;
+        if( !number ) return formerValue;
 
         // Sinaliza início da mudança de mana
-        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'reduce', path: path, amount: amount } );
+        if( sourceCard._events ) m.events.cardContentStart[ manaEvent ].emit( sourceCard, { method: 'reduce', path: path, number: number } );
 
         // Reduz valor do mana da senda
-        this.current[ path ] = Math.max( formerValue - amount, defaultLimit );
+        this.current[ path ] = Math.max( formerValue - number, defaultLimit );
 
         // Reduz valor do mana total
-        this.current.total = Math.max( this.current.total - Math.min( formerValue, amount ), defaultLimit );
+        this.current.total = Math.max( this.current.total - Math.min( formerValue, number ), defaultLimit );
 
         // Atualiza mana disponível das sendas
         for( let manaPath in this.current ) this.current[ manaPath ] = Math.min( this.current[ manaPath ], this.current.total );

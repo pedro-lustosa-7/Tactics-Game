@@ -25,7 +25,7 @@ export const Deck = function ( config = {} ) {
 /// Propriedades do construtor
 defineProperties: {
   // Quantidade máxima de conjunto de baralhos permitidos por usuário
-  Deck.maxAmount = 16;
+  Deck.maxQuantity = 16;
 
   // Iniciação de propriedades
   Deck.init = function ( deck ) {
@@ -510,7 +510,7 @@ defineProperties: {
       /// Valida quantidade máxima de cartas iguais
       function validateMaxSameCards() {
         // Identificadores
-        var [ invalidData, cardsAmount ] = [ {}, {} ],
+        var [ invalidData, cardsNumber ] = [ {}, {} ],
             cardsToValidate = cards.concat( sideDeck?.cards ?? [] );
 
         // Itera pelas cartas a serem validadas
@@ -523,13 +523,13 @@ defineProperties: {
             targetName = targetName.replace( new RegExp( '(?<=^|-)' + card.content.typeset.size + '-' ), '' );
 
           // Define dados de carta atual, caso isso ainda não tenha sido feito
-          cardsAmount[ targetName ] ??= {
-            amount: 0, max: card.content.typeset.availability
+          cardsNumber[ targetName ] ??= {
+            number: 0, max: card.content.typeset.availability
           };
 
           // Incrementa quantidade da carta alvo no baralho, e, caso ela tenha ultrapassado seu máximo permitido, salva quantidade excedente
-          if( ++cardsAmount[ targetName ].amount > cardsAmount[ targetName ].max )
-            invalidData[ targetName ] = cardsAmount[ targetName ].amount - cardsAmount[ targetName ].max;
+          if( ++cardsNumber[ targetName ].number > cardsNumber[ targetName ].max )
+            invalidData[ targetName ] = cardsNumber[ targetName ].number - cardsNumber[ targetName ].max;
         }
 
         // Caso haja invalidações, transfere-as ao objeto de validação

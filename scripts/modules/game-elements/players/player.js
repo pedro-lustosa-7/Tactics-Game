@@ -66,29 +66,29 @@ defineProperties: {
     fatePoints.max = 9;
 
     /// Concede ao jogador pontos de destino
-    fatePoints.increase = function ( amount, type = 'intransitive' ) {
+    fatePoints.increase = function ( number, type = 'intransitive' ) {
       // Identificadores
       var currentFatePoints = this.current.get();
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( amount >= 0 );
+        m.oAssert( number >= 0 );
         m.oAssert( [ 'intransitive', 'transitive' ].includes( type ) );
       }
 
       // Não executa função caso não haja pontos de destino adicionáveis
-      if( !amount || currentFatePoints >= this.max ) return this.current;
+      if( !number || currentFatePoints >= this.max ) return this.current;
 
       // Sinaliza início do aumento de pontos de destino
-      m.events.fatePointsChangeStart.increase.emit( player, { amount: amount, type: type } );
+      m.events.fatePointsChangeStart.increase.emit( player, { number: number, type: type } );
 
       // Adição dos pontos de destino
-      while( amount && this.max >= ++currentFatePoints ) {
+      while( number && this.max >= ++currentFatePoints ) {
         // Incrementa pontos de destino atuais
         this.current[ type ]++;
 
         // Decrementa pontos de destino a serem adicionados
-        amount--;
+        number--;
       }
 
       // Sinaliza fim do aumento de pontos de destino
@@ -99,31 +99,31 @@ defineProperties: {
     }
 
     /// Reduz do jogador pontos de destino
-    fatePoints.decrease = function ( amount = Infinity, type = 'intransitive' ) {
+    fatePoints.decrease = function ( number = Infinity, type = 'intransitive' ) {
       // Identificadores
       var targetTypes = type == 'all' ? [ 'intransitive', 'transitive' ] : [ type ];
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( amount >= 0 );
+        m.oAssert( number >= 0 );
         m.oAssert( [ 'all', 'intransitive', 'transitive' ].includes( type ) );
       }
 
       // Não executa função caso não haja pontos de destino reduzíveis
-      if( !amount || targetTypes.every( type => !this.current[ type ] ) ) return this.current;
+      if( !number || targetTypes.every( type => !this.current[ type ] ) ) return this.current;
 
       // Sinaliza início da redução de pontos de destino
-      m.events.fatePointsChangeStart.decrease.emit( player, { amount: amount, type: type } );
+      m.events.fatePointsChangeStart.decrease.emit( player, { number: number, type: type } );
 
       // Itera por tipos de pontos de destino alvos da redução
       for( let type of targetTypes ) {
         // Redução dos pontos de destino
-        while( amount && this.current[ type ] ) {
+        while( number && this.current[ type ] ) {
           // Decrementa pontos de destino atuais
           this.current[ type ]--;
 
           // Decrementa pontos de destino a serem reduzidos
-          amount--;
+          number--;
         }
       }
 

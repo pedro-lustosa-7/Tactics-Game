@@ -55,16 +55,16 @@ defineProperties: {
   Table.slotMarginY = 12.75;
 
   // Quantidade de fileiras de grades
-  Table.gridRowsAmount = 5;
+  Table.gridRowsQuantity = 5;
 
   // Quantidade de colunas de grades
-  Table.gridColumnsAmount = 6;
+  Table.gridColumnsQuantity = 6;
 
   // Largura de grades
-  Table.gridWidth = ( Table.slotWidth + Table.slotMarginX ) * Table.gridColumnsAmount - Table.slotMarginX + Table.slotBorderSize * 2;
+  Table.gridWidth = ( Table.slotWidth + Table.slotMarginX ) * Table.gridColumnsQuantity - Table.slotMarginX + Table.slotBorderSize * 2;
 
   // Altura de grades
-  Table.gridHeight = ( Table.slotHeight + Table.slotMarginY ) * Table.gridRowsAmount - Table.slotMarginY + Table.slotBorderSize * 2;
+  Table.gridHeight = ( Table.slotHeight + Table.slotMarginY ) * Table.gridRowsQuantity - Table.slotMarginY + Table.slotBorderSize * 2;
 
   // Iniciação de propriedades
   Table.init = function ( table ) {

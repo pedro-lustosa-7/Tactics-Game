@@ -44,14 +44,14 @@ import * as m from '../../../../modules.js';
         // Itera por conjunto de baralhos
         for( let deck of decksSet ) {
           // Identificadores
-          let [ cardsAmount, coinsAmount ] = [ deck.constructor.maxCards - deck.cards.length, deck.coins.max - deck.coins.spent ];
+          let [ cardsNumber, coinsNumber ] = [ deck.constructor.maxCards - deck.cards.length, deck.coins.max - deck.coins.spent ];
 
           // Filtra baralhos que não atendem aos critérios de confirmação
-          if( deck.cards.length >= deck.constructor.maxCards || coinsAmount < 50 ) continue;
+          if( deck.cards.length >= deck.constructor.maxCards || coinsNumber < 50 ) continue;
 
           // Ajusta texto de confirmação
           confirmationText +=
-            `${ coinsAmount } coins to spend with ${ ( cardsAmount == 1 ? '' : 'up to ' ) + cardsAmount + ( cardsAmount == 1 ? ' card' : ' cards' ) } in the ` +
+            `${ coinsNumber } coins to spend with ${ ( cardsNumber == 1 ? '' : 'up to ' ) + cardsNumber + ( cardsNumber == 1 ? ' card' : ' cards' ) } in the ` +
             `${ m.languages.keywords.getDeck( deck.type ).toLowerCase() } and `;
         }
 
@@ -208,11 +208,11 @@ import * as m from '../../../../modules.js';
         return `The summoner's Voth level must be [equal to/greater than] ${ config.level }.`;
       case 'spell-wrong-voth-polarity-summoner':
         return `The summoner must have ${ config.polarity } polarity in Voth.`;
-      case 'demons-above-summoner-max-amount':
+      case 'demons-above-summoner-limit':
         return 'The summoner must not exceed the limit of their currently active demons.';
-      case 'angels-above-summoner-max-amount':
+      case 'angels-above-summoner-limit':
         return 'The summoner must not exceed the limit of their currently active angels.';
-      case 'salamanders-above-summoner-max-amount':
+      case 'salamanders-above-summoner-limit':
         return 'The summoner must not exceed the limit of their currently active salamanders.';
       case 'must-be-powthe-owner':
         return 'The owner must have at least 1 level in Powth.';

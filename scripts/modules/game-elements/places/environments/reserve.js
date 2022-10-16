@@ -55,16 +55,16 @@ defineProperties: {
   Reserve.slotMarginY = 12.75;
 
   // Quantidade de fileiras de grades
-  Reserve.gridRowsAmount = 2;
+  Reserve.gridRowsQuantity = 2;
 
   // Quantidade de colunas de grades
-  Reserve.gridColumnsAmount = 5;
+  Reserve.gridColumnsQuantity = 5;
 
   // Largura de grades
-  Reserve.gridWidth = ( Reserve.slotWidth + Reserve.slotMarginX ) * Reserve.gridColumnsAmount - Reserve.slotMarginX + Reserve.slotBorderSize * 2;
+  Reserve.gridWidth = ( Reserve.slotWidth + Reserve.slotMarginX ) * Reserve.gridColumnsQuantity - Reserve.slotMarginX + Reserve.slotBorderSize * 2;
 
   // Altura de grades
-  Reserve.gridHeight = ( Reserve.slotHeight + Reserve.slotMarginY ) * Reserve.gridRowsAmount - Reserve.slotMarginY + Reserve.slotBorderSize * 2;
+  Reserve.gridHeight = ( Reserve.slotHeight + Reserve.slotMarginY ) * Reserve.gridRowsQuantity - Reserve.slotMarginY + Reserve.slotBorderSize * 2;
 
   // Iniciação de propriedades
   Reserve.init = function ( reserve ) {

@@ -119,7 +119,7 @@ defineProperties: {
 
       // Invalida convocante caso já tenha 1 salamandra ativa por 2 níveis seus em Voth
       if( summonerPaths.voth.skill - 2 < ( summoner.summons.salamander?.length ?? 0 ) * 2 )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'salamanders-above-summoner-max-amount' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'salamanders-above-summoner-limit' ), 'red', 'lowered' );
 
       // Indica que convocante é válido
       return true;

@@ -86,25 +86,25 @@ Object.defineProperties( resistances, {
       // Itera por resistências passadas
       for( let resistance in targetResistances ) {
         // Captura valor da resistência alvo
-        let amount = targetResistances[ resistance ];
+        let number = targetResistances[ resistance ];
 
         // Filtra resistências nulas
-        if( !amount ) continue;
+        if( !number ) continue;
 
         // Caso operação seja de subtração, inverte operador da quantidade alvo
-        if( isReduction ) amount *= -1;
+        if( isReduction ) number *= -1;
 
         // Sinaliza início da mudança da resistência alvo
-        if( sourceCard._events ) m.events.cardContentStart.resistance.emit( sourceCard, { resistance: resistance, amount: amount } );
+        if( sourceCard._events ) m.events.cardContentStart.resistance.emit( sourceCard, { resistance: resistance, number: number } );
 
         // Atualiza resistência alvo
-        cardResistances.current[ resistance ] += amount;
+        cardResistances.current[ resistance ] += number;
 
         // Se fonte alvo não for um traje, atualiza resistência natural alvo
-        if( !isGarment ) cardResistances.natural.current[ resistance ] += amount;
+        if( !isGarment ) cardResistances.natural.current[ resistance ] += number;
 
         // Sinaliza fim da mudança da resistência alvo
-        if( sourceCard._events ) m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: resistance, amount: amount } );
+        if( sourceCard._events ) m.events.cardContentEnd.resistance.emit( sourceCard, { resistance: resistance, number: number } );
       }
 
       // Sinaliza fim da mudança de resistências

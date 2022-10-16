@@ -149,11 +149,11 @@ defineProperties: {
       // Itera por raças passíveis de incrementarem a quantidade máxima de humanos
       for( let race of targetRaces ) {
         // Identificadores
-        let raceAmount = commander.deck?.cards.creatures.filter( card => card.content.typeset.race == race ).length ?? 0,
-            amountAboveMin = raceAmount - raceScope[ race ].min;
+        let raceQuantity = commander.deck?.cards.creatures.filter( card => card.content.typeset.race == race ).length ?? 0,
+            quantityAboveMin = raceQuantity - raceScope[ race ].min;
 
         // Ajusta incremento com base na diferença entre quantidade atual da raça alvo e sua quantidade mínima
-        increment += amountAboveMin >= 5 ? 3 : amountAboveMin >= 3 ? 2 : amountAboveMin >= 1 ? 1 : 0;
+        increment += quantityAboveMin >= 5 ? 3 : quantityAboveMin >= 3 ? 2 : quantityAboveMin >= 1 ? 1 : 0;
       }
 
       // Retorna incremento a ser adicionado

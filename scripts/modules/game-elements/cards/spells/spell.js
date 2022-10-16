@@ -288,27 +288,27 @@ defineProperties: {
     }
 
     /// Define potência da magia
-    spell.setPotency = function ( amount = this.channeler.content.stats.combativeness.channeling.mana.assigned ) {
+    spell.setPotency = function ( number = this.channeler.content.stats.combativeness.channeling.mana.assigned ) {
       // Identificadores
       var formerPotency = this.content.stats.current.potency;
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( amount <= this.content.stats.current.manaCost.maxUsage );
-        m.oAssert( Number.isInteger( amount ) );
+        m.oAssert( number <= this.content.stats.current.manaCost.maxUsage );
+        m.oAssert( Number.isInteger( number ) );
       }
 
       // Caso seja menor que este valor, ajusta potência a ser atribuída para 0
-      amount = Math.max( amount, 0 );
+      number = Math.max( number, 0 );
 
       // Encerra função caso potência atual da magia já seja igual à nova
-      if( formerPotency == amount ) return this;
+      if( formerPotency == number ) return this;
 
       // Sinaliza início da mudança de potência
-      m.events.cardContentStart.potency.emit( this, { newPotency: amount } );
+      m.events.cardContentStart.potency.emit( this, { newPotency: number } );
 
       // Define potência atual da magia
-      this.content.stats.current.potency = amount;
+      this.content.stats.current.potency = number;
 
       // Caso potência base ou atual da magia seja 0, ajusta potência base para a atual
       if( !this.content.stats.base.potency || !this.content.stats.current.potency ) this.content.stats.base.potency = this.content.stats.current.potency;
@@ -367,26 +367,26 @@ defineProperties: {
     }
 
     /// Retorna mana passado com ônus de polaridade, quando aplicável
-    spell.applyPolarityBurden = function ( amount, channeler = this.channeler ) {
+    spell.applyPolarityBurden = function ( number, channeler = this.channeler ) {
       // Identificadores
       var spellPolarity = this.content.typeset.polarity,
           channelerPath = channeler.content.stats.combativeness.channeling.paths[ this.content.typeset.path ];
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
+        m.oAssert( number >= 0 );
+        m.oAssert( Number.isInteger( number ) );
         m.oAssert( !this.channeler || this.channeler == channeler );
       }
 
       // Não altera o mana se magia for apolar
-      if( spellPolarity == 'apolar' ) return amount;
+      if( spellPolarity == 'apolar' ) return number;
 
       // Quando necessário, ajusta o mana para que considere o ônus de polaridade
-      if( spellPolarity != channelerPath.polarity ) amount = Math.round( amount * ( 1 + .2 * channelerPath.skill ) );
+      if( spellPolarity != channelerPath.polarity ) number = Math.round( number * ( 1 + .2 * channelerPath.skill ) );
 
       // Retorna mana ajustado
-      return amount;
+      return number;
     }
 
     /// Limpa informações sobre execução da magia

@@ -15,7 +15,7 @@ export const attributes = function () {
     // Atributos atuais
     current: {},
     // Aumenta valor atual de atributo segundo íntegro passado
-    increase: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
+    increase: function ( number, attribute = 'health' in this.current ? 'health' : 'energy' ) {
       // Identificadores
       var defaultLimit = attribute != 'energy' ? 10 : 20,
           formerValue = this.current[ attribute ];
@@ -23,22 +23,22 @@ export const attributes = function () {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.current );
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
+        m.oAssert( number >= 0 );
+        m.oAssert( Number.isInteger( number ) );
       }
 
       // Não executa função caso atributo já esteja em seu limite
       if( attribute != 'health' && formerValue >= defaultLimit ) return formerValue;
 
       // Não executa função caso valor da mudança seja 0
-      if( !amount ) return formerValue;
+      if( !number ) return formerValue;
 
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'increase', attribute: attribute, amount: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'increase', attribute: attribute, number: number } );
 
       // Define novo valor do atributo
       this.current[ attribute ] = attribute != 'health' ?
-        Math.min( formerValue + amount, defaultLimit ) : Math.round( formerValue * ( 1 + ( .05 * amount ) ) );
+        Math.min( formerValue + number, defaultLimit ) : Math.round( formerValue * ( 1 + ( .05 * number ) ) );
 
       // Sinaliza fim da mudança de atributo
       if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'increase', attribute: attribute, formerValue: formerValue } );
@@ -47,7 +47,7 @@ export const attributes = function () {
       return this.current[ attribute ];
     },
     // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 1
-    decrease: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
+    decrease: function ( number, attribute = 'health' in this.current ? 'health' : 'energy' ) {
       // Identificadores
       var defaultLimit = 1,
           formerValue = this.current[ attribute ];
@@ -55,22 +55,22 @@ export const attributes = function () {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.current );
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
+        m.oAssert( number >= 0 );
+        m.oAssert( Number.isInteger( number ) );
       }
 
       // Não executa função caso atributo já esteja em seu limite
       if( formerValue <= defaultLimit ) return formerValue;
 
       // Não executa função caso valor da mudança seja 0
-      if( !amount ) return formerValue;
+      if( !number ) return formerValue;
 
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'decrease', attribute: attribute, amount: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'decrease', attribute: attribute, number: number } );
 
       // Define novo valor do atributo
       this.current[ attribute ] = attribute != 'health' ?
-        Math.max( formerValue - amount, defaultLimit ) : Math.max( Math.round( formerValue * ( 1 - ( .05 * amount ) ) ), defaultLimit );
+        Math.max( formerValue - number, defaultLimit ) : Math.max( Math.round( formerValue * ( 1 - ( .05 * number ) ) ), defaultLimit );
 
       // Sinaliza fim da mudança de atributo
       if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'decrease', attribute: attribute, formerValue: formerValue } );
@@ -79,7 +79,7 @@ export const attributes = function () {
       return this.current[ attribute ];
     },
     // Aumenta valor atual de atributo, mas sem que ele ultrapasse seu valor original
-    restore: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
+    restore: function ( number, attribute = 'health' in this.current ? 'health' : 'energy' ) {
       // Identificadores
       var defaultLimit = this.base[ attribute ],
           formerValue = this.current[ attribute ];
@@ -87,21 +87,21 @@ export const attributes = function () {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.current );
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
+        m.oAssert( number >= 0 );
+        m.oAssert( Number.isInteger( number ) );
       }
 
       // Não executa função caso atributo já esteja em seu limite
       if( formerValue >= defaultLimit ) return formerValue;
 
       // Não executa função caso valor da mudança seja 0
-      if( !amount ) return formerValue;
+      if( !number ) return formerValue;
 
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'restore', attribute: attribute, amount: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'restore', attribute: attribute, number: number } );
 
       // Restaura valor do atributo
-      this.current[ attribute ] = Math.min( formerValue + amount, defaultLimit );
+      this.current[ attribute ] = Math.min( formerValue + number, defaultLimit );
 
       // Sinaliza fim da mudança de atributo
       if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'restore', attribute: attribute, formerValue: formerValue } );
@@ -110,7 +110,7 @@ export const attributes = function () {
       return this.current[ attribute ];
     },
     // Diminui valor atual de atributo segundo íntegro passado, até o valor mínimo de 0
-    reduce: function ( amount, attribute = 'health' in this.current ? 'health' : 'energy' ) {
+    reduce: function ( number, attribute = 'health' in this.current ? 'health' : 'energy' ) {
       // Identificadores
       var defaultLimit = 0,
           formerValue = this.current[ attribute ];
@@ -118,21 +118,21 @@ export const attributes = function () {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( attribute in this.current );
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
+        m.oAssert( number >= 0 );
+        m.oAssert( Number.isInteger( number ) );
       }
 
       // Não executa função caso atributo já esteja em seu limite
       if( formerValue <= defaultLimit ) return formerValue;
 
       // Não executa função caso valor da mudança seja 0
-      if( !amount ) return formerValue;
+      if( !number ) return formerValue;
 
       // Sinaliza início da mudança de atributo
-      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'reduce', attribute: attribute, amount: amount } );
+      if( sourceCard._events ) m.events.cardContentStart[ attribute ].emit( sourceCard, { method: 'reduce', attribute: attribute, number: number } );
 
       // Reduz valor do atributo
-      this.current[ attribute ] = Math.max( formerValue - amount, defaultLimit );
+      this.current[ attribute ] = Math.max( formerValue - number, defaultLimit );
 
       // Sinaliza fim da mudança de atributo
       if( sourceCard._events ) m.events.cardContentEnd[ attribute ].emit( sourceCard, { method: 'reduce', attribute: attribute, formerValue: formerValue } );

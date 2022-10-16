@@ -596,7 +596,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Gadas, employed since the dawn of many civilizations, are still effective weapons, but only when used by combatants with adequate strength.',
                 effects:
-                  'If attack "bash" inflicts at least 1 damage point on its target, they are stunned for the rest of the current segment if their player does not spend 1 deniable fate point.'
+                  'If attack "bash" inflicts at least 1 damage point on its target, they are stunned for the rest of the current segment if their player does not spend 1 contestable fate point.'
               };
             case 'flail':
               return {
@@ -612,7 +612,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Undaunted, the dwarf struck with his enchanted maul a powerful blow against the enemy\'s chest. Upon impact, nothing remained of his rocky body but ruin and dust.',
                 effects:
-                  'If attack "bash" inflicts at least 1 damage point on its target, they are stunned for the rest of the current segment if their player does not spend 1 deniable fate point.\n\n' +
+                  'If attack "bash" inflicts at least 1 damage point on its target, they are stunned for the rest of the current segment if their player does not spend 1 contestable fate point.\n\n' +
                   'Attack "bash" withdraws targets attached to "Stoneskin" when it inflicts on them a critical damage.'
               };
             case 'gladius':
@@ -1071,7 +1071,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'This implement is a consumable.\n\n' +
                   'In the combat following its use, target\'s agility has 5 recovery points, applicable for maneuvers and any other use case.\n\n' +
-                  'In the post-combat following its use, if target\'s stamina is less than 8, they are withdrawn if you do not spend 1 deniable fate point.'
+                  'In the post-combat following its use, if target\'s stamina is less than 8, they are withdrawn if you do not spend 1 contestable fate point.'
               };
             case 'alertness-potion':
               return {
@@ -1099,7 +1099,7 @@ import * as m from '../../../../modules.js';
                   'The approaching soldier exuded a raspberry-like aroma, which somehow boiled my blood, and clouded my mind. Under a bestial state, soon all I could think of was to slaughter him.',
                 effects:
                   'This implement is a consumable.\n\n' +
-                  'In the combat following its use, while occupying target\'s card slot and having will below 8, biotic beings: gain 3 enraged markers; if from the opponent, become uncontrollable, and as soon as possible always commit "attack" against target. Per affected troop of theirs, the opponent can spend 1 deniable fate point to keep them under their control.'
+                  'In the combat following its use, while occupying target\'s card slot and having will below 8, biotic beings: gain 3 enraged markers; if from the opponent, become uncontrollable, and as soon as possible always commit "attack" against target. Per affected troop of theirs, the opponent can spend 1 contestable fate point to keep them under their control.'
               };
             case 'holy-water':
               return {
@@ -1211,7 +1211,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'In the wild, the free mana is clustered in a few, magically more attractive places. Metothes can commonly increase the magical attraction of a place, so as to temporarily reproduce this phenomenon.',
                 effects:
-                  'If its range allows, any magical shot whose potency is not greater than twice that of this spell and whose target is (in) a card slot adjacent to the one targeted by this spell: changes its target to that of this spell, if it is a card slot; is denied, otherwise.\n\n' +
+                  'If its range allows, any magical shot whose potency is not greater than twice that of this spell and whose target is (in) a card slot adjacent to the one targeted by this spell: changes its target to that of this spell, if it is a card slot; is negated, otherwise.\n\n' +
                   'In addition, until target reaches its attachable mana limit, the mana in its adjacent card slots – from left to right and then from top to bottom – is irreversibly moved to it.'
               };
             case 'wither':
@@ -1231,7 +1231,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be occupied with "channel" or "sustain".\n\n' +
                   'Prevents target\'s action.\n\n' +
-                  'When used, the opponent can spend 1 undeniable fate point to negate the effect of this spell.'
+                  'When used, the opponent can spend 1 incontestable fate point to negate the effect of this spell.'
               };
             case 'tear':
               return {
@@ -1240,7 +1240,7 @@ import * as m from '../../../../modules.js';
                   'Anything woven by magic can be teared apart if a force as potent as that which splices the threads is applied.',
                 effects:
                   'Target must be a spell in use, and persistent or permanent.\n\n' +
-                  'Withdraws target. You can spend 1 undeniable fate point to, instead, have target be ended.\n\n' +
+                  'Withdraws target. You can spend 1 incontestable fate point to, instead, have target be ended.\n\n' +
                   'This spell\'s mana cost is equal to target\'s current potency.'
               };
             case 'freeze':
@@ -1260,7 +1260,7 @@ import * as m from '../../../../modules.js';
                   'The most harmless spell of the enemy is the one that is never used.',
                 effects:
                   'Target must be occupied with "channel", whose targeted spell must have mana assigned to it.\n\n' +
-                  'Prevents target\'s action and withdraws – or ends, if you spend 1 deniable fate point – the spell targeted by that action.\n\n' +
+                  'Prevents target\'s action and withdraws – or ends, if you spend 1 contestable fate point – the spell targeted by that action.\n\n' +
                   'This spell\'s mana cost is equal to half the predicted potency of the spell being channeled by target.'
               };
             case 'consume':
@@ -1271,7 +1271,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be a spirit or tulpa, and their energy must be [less than/equal to] owner\'s base Metoth mana.\n\n' +
                   'Owner restores 1 Metoth mana point per target\'s energy point, which is then ended.\n\n' +
-                  'If target is a spirit, in case you then do not spend 1 deniable fate point owner becomes reprepared and possessed.'
+                  'If target is a spirit, in case you then do not spend 1 contestable fate point owner becomes reprepared and possessed.'
               };
             case 'scavenge':
               return {
@@ -1367,7 +1367,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Owner chooses 2 distinct targets, inclusively.\n\n' +
                   'The first target transfers their bloodied markers and physical damage so far suffered in the current combat to the second, which is withdrawn if that damage exceeds their current health.\n\n' +
-                  'When used, if owner is not the second target, the opponent can spend 1 deniable fate point to make them be.'
+                  'When used, if owner is not the second target, the opponent can spend 1 contestable fate point to make them be.'
               };
             case 'weakness':
               return {
@@ -1464,7 +1464,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'Target must be able to attack with "cut".\n\n' +
                   'When target inflicts damage with "cut": the defender is withdrawn or, if the attack would already remove them, is ended; this spell is disused.\n\n' +
-                  'The opponent can spend 1 undeniable fate point so that, instead of removing its defender, target\'s "cut" attack damage is a critical.'
+                  'The opponent can spend 1 incontestable fate point to, instead of removing its defender, target\'s "cut" attack damage be a critical.'
               };
             case 'fierce-shot':
               return {
@@ -1573,7 +1573,7 @@ import * as m from '../../../../modules.js';
                   'The captain was motivating us from the podium, under a clear sky. Then, a sudden flash blinded us, and a thunderous noise deafened us; when we recovered, we saw his toasted body, lying on the ground.',
                 effects:
                   '1 attack of 5 points and 8 shock damage points is shot at the occupant of target with the highest conductivity, or, among these, at the first one who occupied target.\n\n' +
-                  'If the conductivity of the target of this attack: is 0, the attack is negated; is 1, their player can spend 1 undeniable fate point to negate the attack.'
+                  'If the conductivity of the target of this attack: is 0, the attack is negated; is 1, their player can spend 1 incontestable fate point to negate the attack.'
               }
             case 'thunderstorm':
               return {
@@ -1591,8 +1591,8 @@ import * as m from '../../../../modules.js';
                   'Well, I made a whirlwind nearby, and led it into the center of the battle. And it ended the fight, as you wanted; it\'s not my fault to where its winds took some of ours.',
                 effects:
                   'Target must be an engagement zone.\n\n' +
-                  'Target\'s occupants are exhausted, and you can move each one to [engagement zones/their player\'s unoccupied card slots] that are encompassed by a range of ranged scope and maximum extension equal to the mana spent on this spell\'s channeling minus 1. ' +
-                  'Per occupant you move, the opponent can spend 1 undeniable fate point to move another, under equal restrictions.'
+                  'Target\'s occupants are exhausted, and you can move each one to [engagement zones/their player\'s unoccupied card slots] that are encompassed by a range of R scope and maximum extension equal to the mana spent on this spell\'s channeling minus 1. ' +
+                  'Per occupant you move, the opponent can spend 1 incontestable fate point to move another, under equal restrictions.'
               }
             case 'air-cocoon':
               return {
@@ -1644,7 +1644,7 @@ import * as m from '../../../../modules.js';
                   'The air ignited in a magical fire, which grew by burning oxygen, and in the form of a spinning ball. Hard to contain, this ball exploded before hitting its target, but set everyone nearby on fire.',
                 effects:
                   '1 attack of 2 points and 5 fire damage points is shot at the physical beings in target. As attack points, the extension of this spell\'s effective range is added to this shot.\n\n' +
-                  'You can spend 1 deniable fate point to have this spell change its target to a physical being and its damage points to 8.'
+                  'You can spend 1 contestable fate point to have this spell change its target to a physical being and its damage points to 8.'
               }
             case 'fiery-rain':
               return {
@@ -1682,7 +1682,7 @@ import * as m from '../../../../modules.js';
                 effects:
                   'This spell has no effect if target is levitated.\n\n' +
                   'If able, target spends 2 agility points; otherwise, they are withdrawn.\n\n' +
-                  'You can spend 1 deniable fate point so that, instead, target is withdrawn if they are exhausted.'
+                  'You can spend 1 contestable fate point so that, instead, target is withdrawn if they are exhausted.'
               }
             case 'earthquake':
               return {
@@ -1969,7 +1969,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Why limit your desires when you can desire more desires.',
                 effects:
-                  'Once per pre-combat, you can spend 1 undeniable fate point to suspend 1 spell of yours active or withdrawn.\n\n' +
+                  'Once per pre-combat, you can spend 1 incontestable fate point to suspend 1 spell of yours active or withdrawn.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 per channeling finished by you in combats, until it equals 3.'
               }
             case 'the-daeva':
@@ -1978,7 +1978,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Mana corrupts as well as gold.',
                 effects:
-                  'The opponent spends 1 undeniable fate point when they are about to use any spell in combats; if they cannot, its channeling is prevented at the end of its flow cost.\n\n' +
+                  'The opponent spends 1 incontestable fate point when they are about to use any spell in combats; if they cannot, its channeling is prevented at the end of its flow cost.\n\n' +
                   'This spell\'s minimum mana cost decreases by 3 per channeling finished by the opponent in combats, until it equals 3.'
               }
             case 'the-feast':
@@ -1987,8 +1987,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Fortune smiles upon us, and fills us with plenty. Let us enjoy all my wine, because today it will not run out.',
                 effects:
-                  'In fate breaks, you can spend 1 extra fate point to negate a denying, in response to it.\n\n' +
-                  'However, if the opponent has a spell of the same title in use, they can then redeny the fate break, through another fate point.\n\n' +
+                  'In fate breaks, you can spend 1 extra fate point to negate a contestation, in response to it.\n\n' +
+                  'However, if the opponent has a spell of the same title in use, they can then recontest the fate break, through another fate point.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per fate break resolved in your favor, until it equals 2.'
               }
             case 'the-beast':
@@ -1997,7 +1997,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'There is a beast lurking in the dark. Nobody ever wants to meet it, but optimism is useless: the beast is always hungry.',
                 effects:
-                  'Once per post-combat, you withdraw 1 suspended being. The opponent can spend 1 deniable fate point to negate this act.\n\n' +
+                  'Once per post-combat, you withdraw 1 suspended being. The opponent can spend 1 contestable fate point to negate this act.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per currently suspended being of the opponent, until it equals 2.\n\n' +
                   'This spell\'s channeling is prevented if in its progress its minimum mana cost exceeds the mana to be spent.'
               }
@@ -2007,7 +2007,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Everyone needs the approval of fate to pass through each gate in life.',
                 effects:
-                  'In combats and redeployments, the opponent must spend 1 deniable fate point as a cost to commit "deploy". If you deny them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
+                  'In combats and redeployments, the opponent must spend 1 contestable fate point as a cost to commit "deploy". If you contest them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per action "deploy" or "retreat" finished by the opponent in combats or redeployments, until it equals 4.'
               }
             case 'the-castle':
@@ -2016,7 +2016,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Let into your castle the righteous you meet, for empty it will not protect you from the vile.',
                 effects:
-                  'Once per defensive combat break of yours, you can spend 1 undeniable fate point for the defender to gain 3 defense bonus points.\n\n' +
+                  'Once per defensive combat break of yours, you can spend 1 incontestable fate point for the defender to gain 3 defense bonus points.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per combat break thrown by the opponent, until it equals 4.'
               }
             case 'the-prison':
@@ -2025,7 +2025,7 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Every soldier is a prisoner, moving through cells while serving their war sentence.',
                 effects:
-                  'In combats and redeployments, the opponent must spend 1 deniable fate point as a cost to commit "relocate". If you deny them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
+                  'In combats and redeployments, the opponent must spend 1 contestable fate point as a cost to commit "relocate". If you contest them, during the rest of the current period this action becomes disabled for the being that would commit it.\n\n' +
                   'This spell\'s minimum mana cost decreases by 2 per action "relocate" finished by the opponent in combats or redeployments, until it equals 4.'
               }
             case 'the-plot':

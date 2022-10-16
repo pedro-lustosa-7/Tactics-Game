@@ -168,7 +168,7 @@ import * as m from '../../../../modules.js';
           `${ m.languages.keywords.getRace( cardTypeset.race ) } ${ m.languages.keywords.getMisc( 'trait', { plural: true } ) }`;
 
         // Texto suspenso para valores do mana de sendas
-        frameData.manaAmount = {
+        frameData.manaQuantity = {
           path: 'Path Mana', total: 'Total Mana'
         };
       }
@@ -244,10 +244,10 @@ import * as m from '../../../../modules.js';
             // Itera por entradas inválidas
             for( let entry of invalidEntries ) {
               // Identificadores
-              let [ deckType, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+              let [ deckType, number ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ amount == 1 ? 'card' : 'cards' } to the ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } and `;
+              validationText += `${ number } ${ number == 1 ? 'card' : 'cards' } to the ${ m.languages.keywords.getDeck( deckType ).toLowerCase() } and `;
             }
 
             // Remove conjunção final, e retorna texto resultante
@@ -260,11 +260,11 @@ import * as m from '../../../../modules.js';
             // Itera por entradas inválidas
             for( let entry of invalidEntries ) {
               // Identificadores
-              let [ deckType, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+              let [ deckType, number ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
               validationText +=
-                `${ amount == 1 ? 'is' : 'are' } ${ amount } excess ${ amount == 1 ? 'card' : 'cards' } in the ` +
+                `${ number == 1 ? 'is' : 'are' } ${ number } excess ${ number == 1 ? 'card' : 'cards' } in the ` +
                 `${ m.languages.keywords.getDeck( deckType ).toLowerCase() } and `;
             }
 
@@ -273,7 +273,7 @@ import * as m from '../../../../modules.js';
           },
           getMaxCoinsSpent: function ( invalidKeys ) {
             // Identificadores
-            var validationText = 'The amount of coins spent ';
+            var validationText = 'The number of coins spent ';
 
             // Itera por chaves inválidas
             for( let key of invalidKeys ) {
@@ -299,51 +299,51 @@ import * as m from '../../../../modules.js';
             // Itera por tipos primitivos inválidos
             for( let primitiveType of [ 'creature', 'item', 'spell' ] ) {
               // Identificadores
-              let amount = invalidData[ validationType ][ primitiveType ];
+              let number = invalidData[ validationType ][ primitiveType ];
 
               // Filtra tipos primitivos válidos
-              if( !amount ) continue;
+              if( !number ) continue;
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ m.languages.keywords.getPrimitiveType( primitiveType, { plural: amount != 1 } ).toLowerCase() }; `;
+              validationText += `${ number } ${ m.languages.keywords.getPrimitiveType( primitiveType, { plural: number != 1 } ).toLowerCase() }; `;
             }
 
             // Itera por entradas de raças inválidas
             for( let entry of raceEntries ) {
               // Identificadores
-              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+              let [ target, number ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ m.languages.keywords.getRace( target, { plural: amount != 1 } ).toLowerCase() }; `;
+              validationText += `${ number } ${ m.languages.keywords.getRace( target, { plural: number != 1 } ).toLowerCase() }; `;
             }
 
             // Itera por entradas de tipos de atuação inválidas
             for( let entry of roleEntries ) {
               // Identificadores
-              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+              let [ target, number ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ m.languages.keywords.getRoleType( target, { person: true, plural: amount != 1 } ).toLowerCase() }; `;
+              validationText += `${ number } ${ m.languages.keywords.getRoleType( target, { person: true, plural: number != 1 } ).toLowerCase() }; `;
             }
 
             // Itera por entradas de níveis de experiência inválidos
             for( let entry of experienceEntries ) {
               // Identificadores
-              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+              let [ target, number ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
               validationText +=
-                `${ amount } ${ m.languages.keywords.getExperienceLevel( target ).toLowerCase() } ` +
-                `${ m.languages.keywords.getPrimitiveType( 'creature', { plural: amount != 1 } ).toLowerCase() }; `;
+                `${ number } ${ m.languages.keywords.getExperienceLevel( target ).toLowerCase() } ` +
+                `${ m.languages.keywords.getPrimitiveType( 'creature', { plural: number != 1 } ).toLowerCase() }; `;
             }
 
             // Itera por entradas de categorias de equipamento inválidas
             for( let entry of gradeEntries ) {
               // Identificadores
-              let [ target, amount ] = [ entry[ 0 ], entry[ 1 ] ];
+              let [ target, number ] = [ entry[ 0 ], entry[ 1 ] ];
 
               // Ajusta texto de validação
-              validationText += `${ amount } ${ m.languages.keywords.getItemGrade( target, { plural: amount != 1 } ).toLowerCase() }; `;
+              validationText += `${ number } ${ m.languages.keywords.getItemGrade( target, { plural: number != 1 } ).toLowerCase() }; `;
             }
 
             // Itera por superescopos com restrições especiais inválidas

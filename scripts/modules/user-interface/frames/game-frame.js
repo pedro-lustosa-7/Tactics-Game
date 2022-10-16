@@ -673,7 +673,7 @@ defineProperties: {
         setLatterSectionsPosition( cardDataRows.filter( row => row.children.length == 2 ) );
 
         // Monta seção de vinculados
-        if( Object.values( sourceCard.maxAttachments ).some( amount => amount ) )
+        if( Object.values( sourceCard.maxAttachments ).some( number => number ) )
           cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
       }
 
@@ -763,7 +763,7 @@ defineProperties: {
         if( cardDataSections.resistances.children.length ) displayCard.info.cardData.addChild( cardDataSections.resistances );
 
         // Vinculados
-        if( Object.values( sourceCard.maxAttachments ).some( amount => amount ) )
+        if( Object.values( sourceCard.maxAttachments ).some( number => number ) )
           cardDataRows.push( cardDataSections.attachments = displayCard.info.cardData.addChild( buildAttachmentsSection() ) );
       }
 
@@ -1325,7 +1325,7 @@ defineProperties: {
             /// Do texto alvo
             text.hoverText =
               //// Mana da senda atual
-              `${ frameTexts.manaAmount.path }: ${ cardChanneling.mana.current[ name ] }` +
+              `${ frameTexts.manaQuantity.path }: ${ cardChanneling.mana.current[ name ] }` +
 
               //// Mana da senda base
               ( cardChanneling.mana.current[ name ] == cardChanneling.mana.base[ name ] ?
@@ -1333,7 +1333,7 @@ defineProperties: {
               ) +
 
               //// Mana total atual
-              `\n${ frameTexts.manaAmount.total }: ${ cardChanneling.mana.current.total }` +
+              `\n${ frameTexts.manaQuantity.total }: ${ cardChanneling.mana.current.total }` +
 
               //// Mana total base
               ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ?
@@ -1587,7 +1587,7 @@ defineProperties: {
         }
 
         // Seção da categoria de equipamentos
-        if( Object.values( scopes.item.grade ).some( amount => amount.max > 0 ) ) {
+        if( Object.values( scopes.item.grade ).some( number => number.max > 0 ) ) {
           // Montagem
           commandSections.grade = displayCard.info.cardCommand.addChild( buildMultiComponentSection( {
             caption: m.languages.keywords.getTypeset( 'grade' ) + ':',
@@ -2286,7 +2286,7 @@ defineProperties: {
           // Atualiza textos suspensos
           text => text.hoverText =
             /// Mana da senda atual
-            `${ frameTexts.manaAmount.path }: ${ cardChanneling.mana.current[ text.name ] }` +
+            `${ frameTexts.manaQuantity.path }: ${ cardChanneling.mana.current[ text.name ] }` +
 
             /// Mana da senda base
             ( cardChanneling.mana.current[ text.name ] == cardChanneling.mana.base[ text.name ] ?
@@ -2294,7 +2294,7 @@ defineProperties: {
             ) +
 
             /// Mana total atual
-            `\n${ frameTexts.manaAmount.total }: ${ cardChanneling.mana.current.total }` +
+            `\n${ frameTexts.manaQuantity.total }: ${ cardChanneling.mana.current.total }` +
 
             /// Mana total base
             ( cardChanneling.mana.current.total == cardChanneling.mana.base.total ?
@@ -2637,10 +2637,10 @@ defineProperties: {
             componentHeading = targetComponent.sections.heading,
             deckMaxCards = targetDeck.constructor.maxCards,
             fontSize = isFieldFrame ? -15 : -16,
-            columnsAmount = !isFieldFrame ? 5 : isMainDeck ? 3 : 2,
+            columnsQuantity = !isFieldFrame ? 5 : isMainDeck ? 3 : 2,
             [ entryWidth, entryHeight ] = [ isFieldFrame ? 205.5 : 219, 22 ],
             [ entryMarginX, entryMarginY ] = [ isFieldFrame && isMainDeck ? 9 : 18, isFieldFrame && isMainDeck ? 4 : 12 ],
-            cardsListWidth = ( entryWidth + entryMarginX ) * columnsAmount - entryMarginX;
+            cardsListWidth = ( entryWidth + entryMarginX ) * columnsQuantity - entryMarginX;
 
         // Monta lista de cartas
         for( let i = 1, row = 0; i <= deckMaxCards; i++ ) {
@@ -2659,11 +2659,11 @@ defineProperties: {
 
           /// Da entrada
           listEntry.position.set(
-            ( ( i - 1 ) % columnsAmount ) * ( entryWidth + entryMarginX ), row * ( entryHeight + entryMarginY )
+            ( ( i - 1 ) % columnsQuantity ) * ( entryWidth + entryMarginX ), row * ( entryHeight + entryMarginY )
           );
 
           // Atualiza fileira da lista
-          if( i % columnsAmount == 0 ) row++;
+          if( i % columnsQuantity == 0 ) row++;
 
           // Caso não haja uma carta na entrada alvo, avança para próxima iteração
           if( !entryTitle ) continue;

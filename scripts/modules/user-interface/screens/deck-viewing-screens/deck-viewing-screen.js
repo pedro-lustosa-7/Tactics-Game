@@ -196,7 +196,7 @@ defineProperties: {
       }
 
       // Não executa função caso usuário alvo já tenha atingido seu limite de baralhos montados
-      if( userDecks.length >= m.Deck.maxAmount ) return new m.AlertModal( {
+      if( userDecks.length >= m.Deck.maxQuantity ) return new m.AlertModal( {
         text: m.languages.notices.getModalText( 'deck-set-limit-reached' )
       } ).insert();
 
@@ -337,17 +337,17 @@ defineProperties: {
     }
 
     /// Altera ordem da fileira alvo
-    tableBody.changeRowOrder = function ( amount, targetRow = tableBody.selectedRow ) {
+    tableBody.changeRowOrder = function ( number, targetRow = tableBody.selectedRow ) {
       // Identificadores
       var currentIndex = this.rows.indexOf( targetRow ),
-          targetIndex = currentIndex + amount,
+          targetIndex = currentIndex + number,
           isSelected = targetRow == this.selectedRow,
           [ userDecks, targetDeck ] = [ m.GameUser.current.decks, targetRow?.source ],
           targetDeckIndex = userDecks.indexOf( targetDeck );
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( typeof amount == 'number' );
+        m.oAssert( typeof number == 'number' );
         m.oAssert( !targetRow || this.rows.includes( targetRow ) );
       }
 

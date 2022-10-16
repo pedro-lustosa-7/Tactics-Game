@@ -122,7 +122,7 @@ defineProperties: {
 
       // Invalida convocante caso já tenha 1 demônio ativo por 2 níveis seus em Voth
       if( summonerPaths.voth.skill - 2 < ( summoner.summons.demon?.length ?? 0 ) * 2 )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'demons-above-summoner-max-amount' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'demons-above-summoner-limit' ), 'red', 'lowered' );
 
       // Indica que convocante é válido
       return true;

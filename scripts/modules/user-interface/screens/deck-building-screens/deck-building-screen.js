@@ -553,7 +553,7 @@ defineProperties: {
       if( event?.type == 'keydown' && event.key != 'ArrowLeft' ) return;
 
       // Identificadores
-      var entriesAmount = m.app.keysPressed.ctrl ? 6 : 1,
+      var entriesQuantity = m.app.keysPressed.ctrl ? 6 : 1,
           targetList = Object.values( cardLists.sections ).find( list => list?.visible ),
           currentEntryIndex = targetList.entries.findIndex( entry => !entry.x && entry.parent == targetList ),
           targetEntryIndex = currentEntryIndex,
@@ -565,8 +565,8 @@ defineProperties: {
       // Remove texto suspenso da lista, caso exista
       if( hoverText ) m.app.removeHoverText( hoverText );
 
-      // Realiza atualização de navegação uma quantidade de vezes igual a 'entriesAmount'
-      for( let i = 0; i < entriesAmount; i++ ) {
+      // Realiza atualização de navegação uma quantidade de vezes igual a 'entriesQuantity'
+      for( let i = 0; i < entriesQuantity; i++ ) {
         // Identifica primeira entrada antes da atual e que está na lista
         do {
           // Atualiza índice alvo, e o ajusta caso esteja fora do escopo do arranjo
@@ -585,7 +585,7 @@ defineProperties: {
       if( event?.type == 'keydown' && event.key != 'ArrowRight' ) return;
 
       // Identificadores
-      var entriesAmount = m.app.keysPressed.ctrl ? 6 : 1,
+      var entriesQuantity = m.app.keysPressed.ctrl ? 6 : 1,
           targetList = Object.values( cardLists.sections ).find( list => list?.visible ),
           currentEntryIndex = targetList.entries.findIndex( entry => !entry.x && entry.parent == targetList ),
           targetEntryIndex = currentEntryIndex,
@@ -597,8 +597,8 @@ defineProperties: {
       // Remove texto suspenso da lista, caso exista
       if( hoverText ) m.app.removeHoverText( hoverText );
 
-      // Realiza atualização de navegação uma quantidade de vezes igual a 'entriesAmount'
-      for( let i = 0; i < entriesAmount; i++ ) {
+      // Realiza atualização de navegação uma quantidade de vezes igual a 'entriesQuantity'
+      for( let i = 0; i < entriesQuantity; i++ ) {
         // Identifica primeira entrada depois da atual e que está na lista
         do {
           // Atualiza índice alvo, e o ajusta caso esteja fora do escopo do arranjo

@@ -122,7 +122,7 @@ defineProperties: {
 
       // Invalida convocante caso já tenha 1 anjo ativo
       if( summoner.summons.angel?.length )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'angels-above-summoner-max-amount' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'angels-above-summoner-limit' ), 'red', 'lowered' );
 
       // Indica que convocante é válido
       return true;

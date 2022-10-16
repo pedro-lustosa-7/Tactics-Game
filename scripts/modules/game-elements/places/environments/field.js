@@ -71,16 +71,16 @@ defineProperties: {
   Field.slotMarginY = 19;
 
   // Quantidade de fileiras de grades
-  Field.gridRowsAmount = 2;
+  Field.gridRowsQuantity = 2;
 
   // Quantidade de colunas de grades
-  Field.gridColumnsAmount = 4;
+  Field.gridColumnsQuantity = 4;
 
   // Largura de grades
-  Field.gridWidth = ( Field.slotWidth + Field.slotMarginX ) * Field.gridColumnsAmount - Field.slotMarginX + Field.slotBorderSize * 2;
+  Field.gridWidth = ( Field.slotWidth + Field.slotMarginX ) * Field.gridColumnsQuantity - Field.slotMarginX + Field.slotBorderSize * 2;
 
   // Altura de grades
-  Field.gridHeight = ( Field.slotHeight + Field.slotMarginY ) * Field.gridRowsAmount - Field.slotMarginY + Field.slotBorderSize * 2;
+  Field.gridHeight = ( Field.slotHeight + Field.slotMarginY ) * Field.gridRowsQuantity - Field.slotMarginY + Field.slotBorderSize * 2;
 
   // Iniciação de propriedades
   Field.init = function ( field ) {

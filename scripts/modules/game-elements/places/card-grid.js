@@ -10,7 +10,7 @@ export const CardGrid = function ( config = {} ) {
 
   // Identificadores
   var { name, owner, environment } = config,
-      [ rowsAmount, columnsAmount ] = [ environment.constructor.gridRowsAmount, environment.constructor.gridColumnsAmount ],
+      [ rowsQuantity, columnsQuantity ] = [ environment.constructor.gridRowsQuantity, environment.constructor.gridColumnsQuantity ],
       [ gridRows, gridColumns ] = [ {}, {} ];
 
 
@@ -37,7 +37,7 @@ export const CardGrid = function ( config = {} ) {
   /// Fileiras
 
   //// Definição do nome
-  for( let row = 65; row <= 64 + rowsAmount; row++ ) gridRows[ String.fromCharCode( row ) ] = [];
+  for( let row = 65; row <= 64 + rowsQuantity; row++ ) gridRows[ String.fromCharCode( row ) ] = [];
 
   //// Atribuição do nome
   this.rows = gridRows;
@@ -45,7 +45,7 @@ export const CardGrid = function ( config = {} ) {
   /// Colunas
 
   //// Definição do nome
-  for( let column = 1; column <= columnsAmount; column++ ) gridColumns[ column ] = [];
+  for( let column = 1; column <= columnsQuantity; column++ ) gridColumns[ column ] = [];
 
   //// Atribuição do nome
   this.columns = gridColumns;
@@ -58,11 +58,11 @@ export const CardGrid = function ( config = {} ) {
         [ fromCharCode, toNextCharCode ] = [ 65, (char) => ++char ];
 
     // Ajusta configurações para que casas da grade continuem sendo distribuídas de cima para baixo caso condicional seja atendida
-    if( environment instanceof m.Field && this.parity == 'odd' ) [ fromCharCode, toNextCharCode ] = [ 64 + rowsAmount, (char) => --char ];
+    if( environment instanceof m.Field && this.parity == 'odd' ) [ fromCharCode, toNextCharCode ] = [ 64 + rowsQuantity, (char) => --char ];
 
     // Criação e inserção das casas
-    for( let row = 1, charCode = fromCharCode; row <= rowsAmount; row++, charCode = toNextCharCode( charCode ) ) {
-      for( let column = 1; column <= columnsAmount; column++ ) {
+    for( let row = 1, charCode = fromCharCode; row <= rowsQuantity; row++, charCode = toNextCharCode( charCode ) ) {
+      for( let column = 1; column <= columnsQuantity; column++ ) {
         // Gera casa
         let rowChar = String.fromCharCode( charCode ),
             slot = new m.CardSlot( {

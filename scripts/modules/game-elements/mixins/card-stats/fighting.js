@@ -97,28 +97,28 @@ export const fighting = function () {
       for( let weapon in this.weapons ) this.weapons[ weapon ].baseSkill = this.weapons[ weapon ].skill;
     },
     // Aumenta habilidade em arma segundo íntegro passado, até valor máximo de 10
-    increase: function ( amount, weapon ) {
+    increase: function ( number, weapon ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( weapon in this.weapons );
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
+        m.oAssert( number >= 0 );
+        m.oAssert( Number.isInteger( number ) );
       }
 
       // Aumento da habilidade
-      return this.weapons[ weapon ].skill = Math.min( this.weapons[ weapon ].skill + amount, 10 );
+      return this.weapons[ weapon ].skill = Math.min( this.weapons[ weapon ].skill + number, 10 );
     },
     // Diminui habilidade em arma segundo íntegro passado, até valor mínimo de 1
-    decrease: function ( amount, weapon ) {
+    decrease: function ( number, weapon ) {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( weapon in this.weapons );
-        m.oAssert( amount >= 0 );
-        m.oAssert( Number.isInteger( amount ) );
+        m.oAssert( number >= 0 );
+        m.oAssert( Number.isInteger( number ) );
       }
 
       // Diminuição da habilidade
-      return this.weapons[ weapon ].skill = Math.max( this.weapons[ weapon ].skill - amount, 1 );
+      return this.weapons[ weapon ].skill = Math.max( this.weapons[ weapon ].skill - number, 1 );
     }
   }
 };

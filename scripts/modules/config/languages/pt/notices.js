@@ -44,14 +44,14 @@ import * as m from '../../../../modules.js';
         // Itera por conjunto de baralhos
         for( let deck of decksSet ) {
           // Identificadores
-          let [ cardsAmount, coinsAmount ] = [ deck.constructor.maxCards - deck.cards.length, deck.coins.max - deck.coins.spent ];
+          let [ cardsNumber, coinsNumber ] = [ deck.constructor.maxCards - deck.cards.length, deck.coins.max - deck.coins.spent ];
 
           // Filtra baralhos que não atendem aos critérios de confirmação
-          if( deck.cards.length >= deck.constructor.maxCards || coinsAmount < 50 ) continue;
+          if( deck.cards.length >= deck.constructor.maxCards || coinsNumber < 50 ) continue;
 
           // Ajusta texto de confirmação
           confirmationText +=
-            `${ coinsAmount } moedas para gastar com ${ ( cardsAmount == 1 ? '' : 'até ' ) + cardsAmount + ( cardsAmount == 1 ? ' carta' : ' cartas' ) } no ` +
+            `${ coinsNumber } moedas para gastar com ${ ( cardsNumber == 1 ? '' : 'até ' ) + cardsNumber + ( cardsNumber == 1 ? ' carta' : ' cartas' ) } no ` +
             `${ m.languages.keywords.getDeck( deck.type ).toLowerCase() } e `;
         }
 
@@ -208,11 +208,11 @@ import * as m from '../../../../modules.js';
         return `O nível em Voth de convocante deve ser [igual a/maior que] ${ config.level }.`;
       case 'spell-wrong-voth-polarity-summoner':
         return `Convocante deve ter polaridade ${ config.polarity } em Voth.`;
-      case 'demons-above-summoner-max-amount':
+      case 'demons-above-summoner-limit':
         return 'Convocante não deve exceder o limite de demônios seus atualmente ativos.';
-      case 'angels-above-summoner-max-amount':
+      case 'angels-above-summoner-limit':
         return 'Convocante não deve exceder o limite de anjos seus atualmente ativos.';
-      case 'salamanders-above-summoner-max-amount':
+      case 'salamanders-above-summoner-limit':
         return 'Convocante não deve exceder o limite de salamandras suas atualmente ativas.';
       case 'must-be-powthe-owner':
         return 'Dono deve ter ao menos 1 nível em Powth.';
