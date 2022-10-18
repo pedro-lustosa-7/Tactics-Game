@@ -136,6 +136,20 @@ defineProperties: {
       caption: openingMenuTexts.config,
       // Submenus
       sections: {
+        // Áudio
+        audio: {
+          // Título
+          caption: openingMenuTexts.audio,
+          // Ação ao se clicar
+          action: () => OpeningScreen.showAudioModal()
+        },
+        // Atalho de telas
+        keyboardShortcuts: {
+          // Título
+          caption: openingMenuTexts.shortcuts,
+          // Ação ao se clicar
+          action: () => OpeningScreen.showScreensShortcuts()
+        },
         // Idioma do jogo
         gameLanguage: {
           // Título
@@ -161,13 +175,6 @@ defineProperties: {
               caption: openingMenuTexts.back
             }
           }
-        },
-        // Atalho de telas
-        keyboardShortcuts: {
-          // Título
-          caption: openingMenuTexts.shortcuts,
-          // Ação ao se clicar
-          action: () => OpeningScreen.showScreensShortcuts()
         },
         // Voltar
         previous: {
@@ -297,6 +304,37 @@ Object.defineProperties( OpeningScreen, {
 
       // Exibe supermenu
       this.superMenu.container.visible = true;
+    }
+  },
+  // Mostra modal para controle do áudio
+  showAudioModal: {
+    value: function () {
+      // Identificadores
+      var modalTexts = m.languages.components.audioModal(),
+          audioContainer = new PIXI.Container(),
+          soundTrackBar = audioContainer.addChild( new m.ProgressBar( {
+            name: 'sound-tracks',
+            caption: modalTexts.soundTracks,
+            startDegree: Object.values( m.assets.audios.soundTracks )[0].volume,
+            action: ( currentDegree ) => Object.values( m.assets.audios.soundTracks ).forEach( audio => audio.volume = currentDegree ),
+            isToShowDegree: true
+          } ) ),
+          soundEffectBar = audioContainer.addChild( new m.ProgressBar( {
+            name: 'sound-effects',
+            caption: modalTexts.soundEffects,
+            startDegree: Object.values( m.assets.audios.soundEffects )[0].volume,
+            action: ( currentDegree ) => Object.values( m.assets.audios.soundEffects ).forEach( audio => audio.volume = currentDegree ),
+            isToShowDegree: true
+          } ) );
+
+      // Ajusta posicionamento do contedor de efeitos sonoros
+      soundEffectBar.x = soundTrackBar.x + soundTrackBar.width + 90;
+
+      // Inserção da modal com barras de progresso
+      return new m.AlertModal( {
+        name: 'audio-modal',
+        component: audioContainer
+      } ).insert();
     }
   },
   // Mostra atalhos de telas que os têm

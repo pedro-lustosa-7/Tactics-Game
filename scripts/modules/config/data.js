@@ -73,6 +73,8 @@ defineProperties: {
     beige: 0xd9bf8c, // hsl( 40deg, 50%, 70% )
     // Bege desbotado
     fadedBeige: 0xcdbb98, // hsl( 40deg, 35%, 70% )
+    // Laranja
+    orange: 0xc2660a, // hsl( 30deg, 90%, 40% )
     // Amarelo
     yellow: 0xffff00, // hsl( 60deg, 100%, 50% )
     // Amarelo escuro

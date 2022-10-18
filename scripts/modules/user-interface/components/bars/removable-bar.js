@@ -13,7 +13,7 @@ export const RemovableBar = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( typeof barText == 'string' && barText );
+    m.oAssert( barText && typeof barText == 'string' );
     m.oAssert( typeof cancelAction == 'function' );
   }
 

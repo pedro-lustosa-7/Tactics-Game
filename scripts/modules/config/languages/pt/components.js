@@ -29,8 +29,9 @@ import * as m from '../../../../modules.js';
         view: 'Visualizar',
         build: 'Montar',
         config: 'Configurações',
-        languages: 'Idiomas',
+        audio: 'Áudio',
         shortcuts: 'Atalhos',
+        languages: 'Idiomas',
         back: 'Voltar'
       };
     }
@@ -364,6 +365,14 @@ import * as m from '../../../../modules.js';
       return {
         title: 'Escolhe o Comandante',
         subtitle: 'com um duplo clique'
+      };
+    }
+
+    // Para a modal de áudio
+    components.audioModal = function () {
+      return {
+        soundTracks: 'Volume da Música',
+        soundEffects: 'Volume dos Efeitos'
       };
     }
 

@@ -49,6 +49,7 @@ import './modules/config/languages/pt/snippets.js';
 export { noticeBar } from './modules/user-interface/components/bars/notice-bar.js';
 export { RemovableBar } from './modules/user-interface/components/bars/removable-bar.js';
 export { CardsFilter } from './modules/user-interface/components/bars/cards-filter.js';
+export { ProgressBar } from './modules/user-interface/components/bars/progress-bar.js';
 
 ///// Listas
 export { CardsList } from './modules/user-interface/components/lists/cards-list.js';
