@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -9,49 +9,50 @@ export const Pool = function ( config = {} ) {
   Pool.init( this );
 
   // Identificadores
-  var { name, owner } = config;
+  var { owner } = config;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( owner instanceof m.Player );
 
+  // Configurações pré-superconstrutor
+
+  /// Ajuste do nome
+  this.name = `${ owner.parity }-${ this.name }`;
+
   // Superconstrutor
   m.Environment.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Nome
-  this.name = name || `${ owner.parity }-pool`;
-
-  /// Dono
+  /// Atribuição do dono
   this.owner = owner;
 
-  /// Paridade
+  /// Atribuição da paridade
   this.parity = owner.parity;
 
-  /// Plano de fundo
-  this.addChild( this.background );
-
-  /// Banca
-
-  //// Geração
-  var table = this.table = new m.Table( { pool: this } );
-
-  //// Posicionamento
-  table.position.set( this.width * .5 - table.width * .5, Pool.paddingY );
-
-  /// Reserva
-
-  //// Geração
-  var reserve = this.reserve = new m.Reserve( { pool: this } );
-
-  //// Posicionamento
-  reserve.position.set( this.width * .5 - reserve.width * .5, this.height - ( reserve.height + Pool.paddingY ) );
-
-  // Vinculação de ambiente com dono
+  /// Vinculação de ambiente com dono
   owner.pool = this;
 
-  // Inclusão dos ambientes no rol
-  this.addChild( table, reserve );
+  /// Inserção do plano de fundo
+  this.addChild( this.background );
+
+  /// Configurações da banca
+  tableConfig: {
+    // Geração e inserção
+    let table = this.table = this.addChild( new m.Table( { pool: this } ) );
+
+    // Posicionamento
+    table.position.set( this.width * .5 - table.width * .5, Pool.paddingY );
+  }
+
+  /// Configurações da reserva
+  reserveConfig: {
+    // Geração e inserção
+    let reserve = this.reserve = this.addChild( new m.Reserve( { pool: this } ) );
+
+    // Posicionamento
+    reserve.position.set( this.width * .5 - reserve.width * .5, this.height - ( reserve.height + Pool.paddingY ) );
+  }
 }
 
 /// Propriedades do construtor
@@ -69,14 +70,17 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Nome
+    pool.name = 'pool';
+
+    /// Plano de fundo
+    pool.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-pool' ] );
+
     /// Dono
     pool.owner = undefined;
 
     /// Paridade
     pool.parity = '';
-
-    /// Plano de fundo
-    pool.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-pool' ] );
 
     /// Banca
     pool.table = undefined;

@@ -1,62 +1,30 @@
 // Módulos
-import * as m from '../../../modules.js';
+import * as m from '../../../../modules.js';
 
 // Identificadores
 
 /// Base do módulo
 export const CardSlot = function ( config = {} ) {
-  // Iniciação de propriedades
-  CardSlot.init( this );
-
   // Identificadores
-  var { name, environment, owner, style } = config;
+  var { name, environment, owner } = config;
 
   // Validação
-  if( m.app.isInDevelopment ) {
-    m.oAssert( name );
-    m.oAssert( [ m.Field, m.Table, m.Reserve ].some( constructor => environment instanceof constructor ) );
-    m.oAssert( owner instanceof m.Player );
-  }
+  if( m.app.isInDevelopment ) m.oAssert( name && typeof name == 'string' );
 
   // Superconstrutor
   PIXI.Graphics.call( this );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Nome, ambiente, dono
-  for( let configName of [ 'name', 'environment', 'owner' ] ) this[ configName ] = config[ configName ];
-
-  /// Medidas
-  [ this.width, this.height ] = [ environment.constructor.slotWidth, environment.constructor.slotHeight ];
-
-  // Configurações da casa
-
-  /// Plano de fundo
-
-  //// Medidas
-  for( let size of [ 'width', 'height' ] ) this.background[ size ] = this[ size ];
-
-  //// Inserção
-  this.addChild( this.background );
-
-  /// Aparência
-  style ? this.toStyle( style ) : this.hide();
-
-  /// Para caso casa esteja no campo
-  if( environment instanceof m.Field ) {
-    // Vinculatividade
-    Object.oAssignByCopy( this, m.attachable.call( this ) );
-
-    // Interatividade
-    this.interactive = true;
-
-    // Evento para ser mirada
-    this.addListener( 'dblclick', m.GameAction.selectTarget );
-  }
+  /// Atribuição do nome, ambiente e dono
+  for( let property of [ 'name', 'environment', 'owner' ] ) this[ property ] = config[ property ] || null;
 }
 
 /// Propriedades do construtor
 defineProperties: {
+  // Espessura de bordas
+  CardSlot.borderSize = 2;
+
   // Iniciação de propriedades
   CardSlot.init = function ( slot ) {
     // Validação
@@ -68,21 +36,21 @@ defineProperties: {
     slot.name = '';
 
     /// Ambiente
-    slot.environment = null;
+    slot.environment = undefined;
 
     /// Dono
-    slot.owner = null;
-
-    /// Plano de fundo
-    slot.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] );
+    slot.owner = undefined;
 
     /// Muda aparência da casa para que marque a atividade de sua carta
     slot.toStyle = function ( style ) {
       // Identificadores
-      var borderSize = this.environment.constructor.slotBorderSize;
+      var { borderSize } = CardSlot;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( [ 'inUse', 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style ) );
+      if( m.app.isInDevelopment ) {
+        m.oAssert( !( this instanceof m.EngagementZone ) );
+        m.oAssert( [ 'inUse', 'active', 'suspended', 'withdrawn', 'ended', 'empty' ].includes( style ) );
+      }
 
       // Remoção de elementos
 
@@ -115,21 +83,6 @@ defineProperties: {
 
       // Renderização das bordas
       this.drawRect( 0, 0, this.width, this.height );
-
-      // Revelação do plano de fundo
-      this.background.visible = true;
-
-      // Retorna casa
-      return this;
-    }
-
-    /// Deixa casa sem aparência
-    slot.hide = function () {
-      // Remoção das bordas
-      this.clear();
-
-      // Ocultamento do plano de fundo
-      this.background.visible = false;
 
       // Retorna casa
       return this;

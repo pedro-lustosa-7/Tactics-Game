@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -9,41 +9,57 @@ export const Field = function ( config = {} ) {
   Field.init( this );
 
   // Identificadores
-  var { name, owners } = config;
+  var { owners } = config;
 
   // Validação
-  if( m.app.isInDevelopment ) m.oAssert( Object.keys( owners ).every( parity => owners[ parity ] instanceof m.Player ) );
+  if( m.app.isInDevelopment ) m.oAssert( Object.values( owners ).every( owner => owner instanceof m.Player ) );
 
   // Superconstrutor
   m.Environment.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Nome
-  this.name = name || 'field';
-
-  /// Plano de fundo
+  /// Inserção do plano de fundo
   this.addChild( this.background );
 
-  /// Grades
+  /// Configurações das grades
+  gridConfig: {
+    // Geração
+    let grids = this.grids = {
+      odd: new m.CardGrid( {
+        name: 'field-odd-grid',
+        owner: owners.odd,
+        environment: this,
+        rows: Field.gridRowsQuantity,
+        columns: Field.gridColumnsQuantity,
+        namePrefix: Field.charId + 1
+      } ),
+      even: new m.CardGrid( {
+        name: 'field-even-grid',
+        owner: owners.even,
+        environment: this,
+        rows: Field.gridRowsQuantity,
+        columns: Field.gridColumnsQuantity,
+        namePrefix: Field.charId + 2
+      } )
+    };
 
-  //// Geração
-  var grids = this.grids = {
-    odd: new m.CardGrid( { owner: owners.odd, environment: this } ),
-    even: new m.CardGrid( { owner: owners.even, environment: this } )
-  }
+    // Posicionamento
 
-  //// Posicionamento
-  grids.odd.position.set( this.width * .5 - grids.odd.width * .5, Field.paddingY );
-  grids.even.position.set( this.width * .5 - grids.even.width * .5, this.height - ( grids.even.height + Field.paddingY ) );
+    /// Grade ímpar
+    grids.odd.position.set( this.width * .5 - grids.odd.width * .5, Field.paddingY );
 
-  //// Vinculações
-  for( let parity in grids ) {
-    // Vincula grade com seu dono
-    owners[ parity ].fieldGrid = grids[ parity ];
+    /// Grade par
+    grids.even.position.set( this.width * .5 - grids.even.width * .5, this.height - ( grids.even.height + Field.paddingY ) );
 
-    // Inseri grade no campo
-    this.addChild( grids[ parity ] );
+    // Itera por grades
+    for( let parity in grids ) {
+      // Vincula grade com seu dono
+      owners[ parity ].fieldGrid = grids[ parity ];
+
+      // Inseri grade no campo
+      this.addChild( grids[ parity ] );
+    }
   }
 }
 
@@ -55,32 +71,17 @@ defineProperties: {
   // Preenchimento vertical
   Field.paddingY = 30;
 
-  // Largura de casas
-  Field.slotWidth = m.Card.sizes.fieldSlot.width;
-
-  // Altura de casas
-  Field.slotHeight = m.Card.sizes.fieldSlot.height;
-
-  // Espessura de bordas de casas
-  Field.slotBorderSize = 2;
-
-  // Espaçamento horizontal entre casas
-  Field.slotMarginX = 38;
-
-  // Espaçamento vertical entre casas
-  Field.slotMarginY = 19;
-
   // Quantidade de fileiras de grades
   Field.gridRowsQuantity = 2;
 
   // Quantidade de colunas de grades
   Field.gridColumnsQuantity = 4;
 
-  // Largura de grades
-  Field.gridWidth = ( Field.slotWidth + Field.slotMarginX ) * Field.gridColumnsQuantity - Field.slotMarginX + Field.slotBorderSize * 2;
+  // Espaçamento horizontal entre casas
+  Field.slotMarginX = 38;
 
-  // Altura de grades
-  Field.gridHeight = ( Field.slotHeight + Field.slotMarginY ) * Field.gridRowsQuantity - Field.slotMarginY + Field.slotBorderSize * 2;
+  // Espaçamento vertical entre casas
+  Field.slotMarginY = 19;
 
   // Iniciação de propriedades
   Field.init = function ( field ) {
@@ -92,11 +93,17 @@ defineProperties: {
 
     // Atribuição de propriedades iniciais
 
+    /// Nome
+    field.name = 'field';
+
     /// Plano de fundo
     field.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'the-field' ] );
 
     /// Grades
     field.grids = {};
+
+    /// Divisória
+    field.divider = undefined;
 
     /// Coloca carta no ambiente
     field.put = function ( card, slotName ) {

@@ -1,5 +1,5 @@
 // Módulos
-import * as m from '../../../../modules.js';
+import * as m from '../../../../../modules.js';
 
 // Identificadores
 
@@ -9,29 +9,33 @@ export const Table = function ( config = {} ) {
   Table.init( this );
 
   // Identificadores
-  var { name, pool } = config;
+  var { pool } = config;
 
   // Validação
   if( m.app.isInDevelopment ) m.oAssert( pool instanceof m.Pool );
 
+  // Configurações pré-superconstrutor
+
+  /// Ajuste do nome
+  this.name = `${ pool.parity }-${ this.name }`;
+
   // Superconstrutor
   m.Environment.call( this, config );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Nome
-  this.name = name || `${ pool.parity }-table`;
-
-  /// Dono, paridade
+  /// Atribuição do dono e da paridade
   for( let keyName of [ 'owner', 'parity' ] ) this[ keyName ] = pool[ keyName ];
 
-  /// Grade
-
-  //// Geração
-  var grid = this.grid = new m.CardGrid( { owner: this.owner, environment: this } );
-
-  //// Inclusão na banca
-  this.addChild( grid );
+  /// Geração e inserção da grade
+  this.grid = this.addChild( new m.CardGrid( {
+    name: 'table-grid',
+    owner: this.owner,
+    environment: this,
+    rows: Table.gridRowsQuantity,
+    columns: Table.gridColumnsQuantity,
+    namePrefix: Table.charId + ( this.parity == 'odd' ? 1 : 2 )
+  } ) );
 }
 
 /// Propriedades do construtor
@@ -39,32 +43,17 @@ defineProperties: {
   // Letra identificadora
   Table.charId = 'T';
 
-  // Largura de casas
-  Table.slotWidth = m.Card.sizes.poolSlot.width;
-
-  // Altura de casas
-  Table.slotHeight = m.Card.sizes.poolSlot.height;
-
-  // Espessura de bordas de casas
-  Table.slotBorderSize = 2;
-
-  // Espaçamento horizontal entre casas
-  Table.slotMarginX = 25.5;
-
-  // Espaçamento vertical entre casas
-  Table.slotMarginY = 12.75;
-
   // Quantidade de fileiras de grades
   Table.gridRowsQuantity = 5;
 
   // Quantidade de colunas de grades
   Table.gridColumnsQuantity = 6;
 
-  // Largura de grades
-  Table.gridWidth = ( Table.slotWidth + Table.slotMarginX ) * Table.gridColumnsQuantity - Table.slotMarginX + Table.slotBorderSize * 2;
+  // Espaçamento horizontal entre casas
+  Table.slotMarginX = 25.5;
 
-  // Altura de grades
-  Table.gridHeight = ( Table.slotHeight + Table.slotMarginY ) * Table.gridRowsQuantity - Table.slotMarginY + Table.slotBorderSize * 2;
+  // Espaçamento vertical entre casas
+  Table.slotMarginY = 12.75;
 
   // Iniciação de propriedades
   Table.init = function ( table ) {
@@ -75,6 +64,9 @@ defineProperties: {
     if( m.app.isInDevelopment ) m.oAssert( table instanceof Table );
 
     // Atribuição de propriedades iniciais
+
+    /// Nome
+    table.name = 'table';
 
     /// Dono
     table.owner = undefined;

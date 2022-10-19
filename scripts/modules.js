@@ -519,15 +519,23 @@ export { MainDeck } from './modules/game-elements/decks/main-decks/main-deck.js'
 export { SideDeck } from './modules/game-elements/decks/side-decks/side-deck.js';
 
 //// Lugares
-export { CardGrid } from './modules/game-elements/places/card-grid.js';
-export { CardSlot } from './modules/game-elements/places/card-slot.js';
 
 ///// Ambientes
 export { Environment } from './modules/game-elements/places/environments/environment.js';
-export { Field } from './modules/game-elements/places/environments/field.js';
-export { Pool } from './modules/game-elements/places/environments/pool.js';
-export { Table } from './modules/game-elements/places/environments/table.js';
-export { Reserve } from './modules/game-elements/places/environments/reserve.js';
+export { Field } from './modules/game-elements/places/environments/instances/field.js';
+export { Pool } from './modules/game-elements/places/environments/instances/pool.js';
+export { Table } from './modules/game-elements/places/environments/instances/table.js';
+export { Reserve } from './modules/game-elements/places/environments/instances/reserve.js';
+
+///// Grades
+export { CardGrid } from './modules/game-elements/places/card-grids/card-grid.js';
+
+///// Casas
+export { CardSlot } from './modules/game-elements/places/card-slots/card-slot.js';
+export { FieldSlot } from './modules/game-elements/places/card-slots/field-slots/field-slot.js';
+export { FieldGridSlot } from './modules/game-elements/places/card-slots/field-slots/instances/field-grid-slot.js';
+export { EngagementZone } from './modules/game-elements/places/card-slots/field-slots/instances/engagement-zone.js';
+export { PoolSlot } from './modules/game-elements/places/card-slots/pool-slots/pool-slot.js';
 
 //// Unidades de Fluxo
 export { FlowUnit } from './modules/game-elements/flow-units/flow-unit.js';

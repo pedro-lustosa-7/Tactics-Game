@@ -5,8 +5,22 @@ import * as m from '../../../../modules.js';
 
 /// Base do módulo
 export const Environment = function ( config = {} ) {
+  // Identificadores
+  var { name } = config;
+
+  // Validação
+  if( m.app.isInDevelopment ) {
+    m.oAssert( this.name && typeof this.name == 'string' );
+    m.oAssert( !name || typeof name == 'string' );
+  }
+
   // Superconstrutor
   PIXI.Container.call( this );
+
+  // Configurações pós-superconstrutor
+
+  /// Atribuição do nome
+  if( name ) this.name = name.endsWith( '-' + this.name ) ? name : name + '-' + this.name;
 }
 
 /// Propriedades do construtor
