@@ -16,7 +16,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
 	"sourceSize": {"w":240,"h":336}
 },
-"cards-slot-body":
+"card-slots-body":
 {
 	"frame": {"x":4,"y":344,"w":240,"h":336},
 	"rotated": false,
@@ -31,6 +31,14 @@
 	"trimmed": false,
 	"spriteSourceSize": {"x":0,"y":0,"w":100,"h":100},
 	"sourceSize": {"w":100,"h":100}
+},
+"engagement-zone":
+{
+	"frame": {"x":4,"y":684,"w":240,"h":336},
+	"rotated": false,
+	"trimmed": false,
+	"spriteSourceSize": {"x":0,"y":0,"w":240,"h":336},
+	"sourceSize": {"w":240,"h":336}
 }},
 "meta": {
 	"app": "https://www.codeandweb.com/texturepacker",
@@ -39,6 +47,6 @@
 	"format": "RGBA8888",
 	"size": {"w":512,"h":1024},
 	"scale": "1",
-	"smartupdate": "$TexturePacker:SmartUpdate:c0a1bd68ccdc1fb001519544f7aaa0a6:f17e0e7a4806ae6adc8c91ed0bd34470:77172e7c3d70e65277fc7b7d7e268b80$"
+	"smartupdate": "$TexturePacker:SmartUpdate:5e36c223bcd10ff48a923ccf8c23af5a:d4b3604acad1a4d9a34dd0deecd9d42e:77172e7c3d70e65277fc7b7d7e268b80$"
 }
 }

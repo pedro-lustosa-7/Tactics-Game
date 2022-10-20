@@ -626,7 +626,7 @@ Object.defineProperties( DeckViewingScreen, {
       window.addEventListener( 'keydown', DeckViewingScreen.changeFrameContentComponent );
 
       /// Adiciona evento de alternamento da exibição das seções de cartas
-      window.addEventListener( 'keydown', DeckViewingScreen.toggleCardSections );
+      window.addEventListener( 'keydown', DeckViewingScreen.toggleCardDesignations );
 
       /// Adiciona evento para mostrar atalhos da tela
       window.addEventListener( 'keydown', this.showScreenShortcuts );
@@ -643,7 +643,7 @@ Object.defineProperties( DeckViewingScreen, {
     value: function () {
       // Remove eventos 'keydown'
       for( let eventHandler of [
-        DeckViewingScreen.controlTableBodyRows, DeckViewingScreen.changeFrameContentComponent, DeckViewingScreen.toggleCardSections,
+        DeckViewingScreen.controlTableBodyRows, DeckViewingScreen.changeFrameContentComponent, DeckViewingScreen.toggleCardDesignations,
         this.showScreenShortcuts, this.exit
       ] )
         window.removeEventListener( 'keydown', eventHandler );
@@ -965,8 +965,8 @@ Object.defineProperties( DeckViewingScreen, {
       return event.preventDefault();
     }
   },
-  // Alterna exibição das seções de cartas
-  toggleCardSections: {
+  // Alterna exibição das designações de cartas
+  toggleCardDesignations: {
     value: function ( event ) {
       // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
@@ -974,11 +974,11 @@ Object.defineProperties( DeckViewingScreen, {
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( event.code != 'Digit9' || !event.shiftKey ) return;
 
-      // Atualiza exibição das seções de cartas no escopo de molduras
-      m.Card.sectionsVisibility.frame = !m.Card.sectionsVisibility.frame;
+      // Atualiza exibição das designações de cartas no escopo de molduras
+      m.Card.designationVisibility.frame = !m.Card.designationVisibility.frame;
 
       // Reflete atualização para carta na moldura de cartas
-      m.GameScreen.current.infoContainer.sections.cardsFrame.content.container?.body.updateSectionsVisibility( 'frame' );
+      m.GameScreen.current.infoContainer.sections.cardsFrame.content.container?.body.updateDesignationVisibility( 'frame' );
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       return event.preventDefault();

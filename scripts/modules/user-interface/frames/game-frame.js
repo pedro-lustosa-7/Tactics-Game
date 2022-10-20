@@ -385,8 +385,8 @@ defineProperties: {
       /// Atribuição de propriedades
       [ displayCard.source, displayCard.body, displayCard.info ] = [ sourceCard, sourceCard.body.build.call( {}, true ), new PIXI.Container() ];
 
-      /// Controle de visibilidade das seções da carta
-      displayCard.body.updateSectionsVisibility = sourceCard.body.updateSectionsVisibility;
+      /// Controle de visibilidade das seções de designação da carta
+      displayCard.body.updateDesignationVisibility = sourceCard.body.updateDesignationVisibility;
 
       /// Torna imagem da carta interativa
       displayCard.body.front.interactive = true;

@@ -975,7 +975,7 @@ Object.defineProperties( DeckBuildingScreen, {
       window.addEventListener( 'keydown', DeckBuildingScreen.inactivateSectionFilters );
 
       /// Adiciona evento de alternamento da exibição das seções de cartas
-      window.addEventListener( 'keydown', DeckBuildingScreen.toggleCardSections );
+      window.addEventListener( 'keydown', DeckBuildingScreen.toggleCardDesignations );
 
       /// Adiciona evento de alternamento do modo de layout
       window.addEventListener( 'keydown', DeckBuildingScreen.changeLayoutMode );
@@ -1003,7 +1003,7 @@ Object.defineProperties( DeckBuildingScreen, {
       // Remove eventos 'keydown'
       for( let eventHandler of [
         DeckBuildingScreen.setFocusedFrame, DeckBuildingScreen.changeFrameContentComponent, DeckBuildingScreen.inactivateSectionFilters,
-        DeckBuildingScreen.toggleCardSections, DeckBuildingScreen.changeLayoutMode, navigation.toPrevious, navigation.toNext, this.showScreenShortcuts,
+        DeckBuildingScreen.toggleCardDesignations, DeckBuildingScreen.changeLayoutMode, navigation.toPrevious, navigation.toNext, this.showScreenShortcuts,
         this.exit
       ] )
         window.removeEventListener( 'keydown', eventHandler );
@@ -1543,8 +1543,8 @@ Object.defineProperties( DeckBuildingScreen, {
       return event.preventDefault();
     }
   },
-  // Alterna exibição das seções de cartas
-  toggleCardSections: {
+  // Alterna exibição das designações de cartas
+  toggleCardDesignations: {
     value: function ( event ) {
       // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
@@ -1559,14 +1559,14 @@ Object.defineProperties( DeckBuildingScreen, {
         event.ctrlKey                   ? [ 'list' ] : null;
 
       // Define se seções dos escopos devem ser exibidas ou não
-      var scopesBoolean = !m.Card.sectionsVisibility[ scopes[0] ];
+      var scopesBoolean = !m.Card.designationVisibility[ scopes[0] ];
 
       // Itera por escopos alvos
       for( let scope of scopes ) {
-        // Atualiza exibição das seções em escopo atual
-        m.Card.sectionsVisibility[ scope ] = scopesBoolean;
+        // Atualiza exibição das designações em escopo atual
+        m.Card.designationVisibility[ scope ] = scopesBoolean;
 
-        // Atualiza exibição das seções em cartas do escopo atual
+        // Atualiza exibição das designações em cartas do escopo atual
         switch( scope ) {
           case 'list':
             for( let listName in m.GameScreen.current.cardLists.sections ) {
@@ -1577,12 +1577,12 @@ Object.defineProperties( DeckBuildingScreen, {
               if( !listCards ) continue;
 
               // Atualiza visibilidade de seções de cartas da lista alvo
-              for( let card of listCards ) card.body.updateSectionsVisibility( scope );
+              for( let card of listCards ) card.body.updateDesignationVisibility( scope );
             }
             break;
           case 'frame':
             for( let frame of m.GameScreen.current.frames )
-              if( frame.content.type == 'card' ) frame.content.container.body.updateSectionsVisibility( scope );
+              if( frame.content.type == 'card' ) frame.content.container.body.updateDesignationVisibility( scope );
         }
       }
 

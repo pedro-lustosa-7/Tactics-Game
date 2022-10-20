@@ -326,8 +326,8 @@ defineProperties: {
 
       // Itera por cartas das entradas
       for( let card of component.cards ) {
-        // Define visibilidade padrão das seções da carta
-        for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = m.Card.sectionsVisibility.list;
+        // Define visibilidade padrão das seções de designações da carta
+        for( let section of [ 'heading', 'footer' ] ) card.body.front[ section ].visible = m.Card.designationVisibility.list;
       }
     }
 

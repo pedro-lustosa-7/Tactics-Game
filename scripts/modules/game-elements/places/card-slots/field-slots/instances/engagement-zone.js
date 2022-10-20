@@ -21,15 +21,24 @@ export const EngagementZone = function ( config = {} ) {
 
   /// Medidas
   [ this.width, this.height ] = [ EngagementZone.width, EngagementZone.height ];
+
+  /// Dimensionamento do plano de fundo
+  for( let size of [ 'width', 'height' ] ) this.background[ size ] = this[ size ];
+
+  /// Inserção do plano de fundo
+  this.addChild( this.background );
 }
 
 /// Propriedades do construtor
 defineProperties: {
+  // Limite de cartas em uma casa, por jogador
+  EngagementZone.maxCards = 12;
+
   // Largura de casas
   EngagementZone.width = m.Card.sizes.fieldSlot.width;
 
   // Altura de casas
-  EngagementZone.height = m.Card.sizes.fieldSlot.height;
+  EngagementZone.height = 158;
 
   // Iniciação de propriedades
   EngagementZone.init = function ( slot ) {
@@ -38,6 +47,23 @@ defineProperties: {
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( slot instanceof EngagementZone );
+
+    // Atribuição de propriedades iniciais
+
+    /// Plano de fundo
+    slot.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'engagement-zone' ] );
+
+    /// Cartas em casa
+    slot.cards = [];
+
+    // Atribuição de propriedades de 'cards'
+    let cards = slot.cards;
+
+    /// Cartas ímpares
+    cards.odd = [];
+
+    /// Cartas pares
+    cards.even = [];
   }
 }
 

@@ -23,7 +23,7 @@ export const Field = function ( config = {} ) {
   this.addChild( this.background );
 
   /// Configurações das grades
-  gridConfig: {
+  gridsConfig: {
     // Geração
     let grids = this.grids = {
       odd: new m.CardGrid( {
@@ -60,6 +60,20 @@ export const Field = function ( config = {} ) {
       // Inseri grade no campo
       this.addChild( grids[ parity ] );
     }
+  }
+
+  /// Configurações da divisória
+  dividerConfig: {
+    // Geração e inserção
+    let divider = this.divider = this.addChild( new m.CardGrid( {
+      name: 'divider-grid',
+      environment: this,
+      rows: 1,
+      columns: Field.gridColumnsQuantity
+    } ) );
+
+    // Posicionamento
+    divider.position.set( this.grids.odd.x, this.height * .5 - m.EngagementZone.height * .5 );
   }
 }
 
@@ -109,37 +123,54 @@ defineProperties: {
     field.put = function ( card, slotName ) {
       // Identificadores
       var deck = card.deck ?? card.summoner.deck,
-          slot = this.grids[ deck.owner.parity ].slots.find( slot => slot.name.endsWith( slotName ) );
+          fieldSlots = this.grids[ deck.owner.parity ].slots.concat( this.divider.slots ),
+          slot = fieldSlots.find( slot => slot.name.endsWith( slotName ) );
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( card instanceof m.Being );
-        m.oAssert( typeof slotName == 'string' && [ 2, 5 ].includes( slotName.length ) );
+        m.oAssert( slotName && typeof slotName == 'string' );
+        m.oAssert( slot instanceof m.FieldSlot );
       }
 
-      // Não coloca carta caso outra já exista na casa alvo
+      // Para casas nas grades do campo, não coloca carta caso outra já exista na casa alvo
       if( slot.card ) return false;
+
+      // Para zonas de engajamento, não coloca carta caso zona de engajamento já tenha alcançado o limite de cartas do jogador alvo
+      if( slot.cards?.[ deck.owner.parity ].length >= m.EngagementZone.maxCards ) return false;
 
       // Retira carta do ambiente em que estiver, se aplicável
       if( card.slot ) card.slot.environment instanceof Field ? this.remove( card ) : deck.owner.pool.remove( card );
 
-      // Adapta o tamanho da carta para o da casa
-      card.toSize( 'fieldSlot' );
+      // Para casas da grade
+      if( slot instanceof m.FieldGridSlot ) {
+        // Adapta o tamanho da carta para o da casa
+        card.toSize( 'fieldSlot' );
 
-      // Captura relação entre carta e sua nova casa
-      [ card.slot, slot.card ] = [ slot, card ];
+        // Altera estilo de casa para indicar que está ocupada
+        slot.toStyle( 'inUse' );
 
-      // Adiciona carta à lista de cartas em sua grade
-      this.grids[ deck.owner.parity ].cards.push( card );
+        // Adiciona carta ao arranjo de cartas em sua grade
+        this.grids[ deck.owner.parity ].cards.push( card );
+
+        // Define carta como a que ocupa casa alvo
+        slot.card = card;
+      }
+
+      // Para zonas de engajamento
+      else if( slot instanceof m.EngagementZone ) {
+        // Adiciona carta aos arranjos pertinentes da divisória
+        for( let cardsArray of [ this.divider.cards, slot.cards, slot.cards[ deck.owner.parity ] ] ) cardsArray.push( card );
+      }
+
+      // Define casa alvo como a em que carta está
+      card.slot = slot;
 
       // Vincula carta à casa
       slot.attach( card );
 
       // Inseri carta na casa
       slot.addChild( card );
-
-      // Altera estilo de casa para indicar que está ocupada
-      slot.toStyle( 'inUse' );
 
       // Retorna carta
       return card;
@@ -149,52 +180,62 @@ defineProperties: {
     field.remove = function ( card ) {
       // Identificadores
       var deck = card.deck ?? card.summoner.deck,
-          fieldGridCards = this.grids[ deck.owner.parity ].cards;
+          fieldSlots = this.grids[ deck.owner.parity ].slots.concat( this.divider.slots ),
+          slot = fieldSlots.find( slot => card.slot == slot );
 
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( card instanceof m.Being );
 
-      // Não executa função caso carta não esteja em sua grade
-      if( !fieldGridCards.includes( card ) ) return false;
+      // Não executa função caso carta não esteja no campo
+      if( !slot ) return false;
 
       // Retira carta da casa
-      card.slot.removeChild( card );
+      slot.removeChild( card );
 
       // Desvincula carta da casa
-      card.slot.detach( card );
+      slot.detach( card );
 
-      // Retira carta da lista de cartas em sua grade
-      fieldGridCards.splice( fieldGridCards.indexOf( card ), 1 );
+      // Para casas da grade
+      if( slot instanceof m.FieldGridSlot ) {
+        // Altera estilo de casa para indicar que está vazia
+        slot.toStyle( 'empty' );
 
-      // Altera estilo de casa para indicar que está vazia
-      card.slot.toStyle( 'empty' );
+        // Retira carta do arranjo de cartas em sua grade
+        this.grids[ deck.owner.parity ].cards.splice( this.grids[ deck.owner.parity ].cards.indexOf( card ), 1 );
 
-      // Remove relação entre carta e sua casa
-      card.slot = card.slot.card = null;
+        // Remove relação de casa com sua carta
+        slot.card =  null;
+      }
+
+      // Para zonas de engajamento
+      else if( slot instanceof m.EngagementZone ) {
+        // Retira carta dos arranjos pertinentes da divisória
+        for( let cardsArray of [ this.divider.cards, slot.cards, slot.cards[ deck.owner.parity ] ] ) cardsArray.splice( cardsArray.indexOf( card ), 1 );
+      }
+
+      // Remove relação de carta com sua casa
+      card.slot = null;
 
       // Retorna carta retirada
       return card;
     }
 
     /// Remove cartas no ambiente
-    field.clear = function ( ...gridsParity ) {
+    field.clear = function ( ...parities ) {
       // Identificadores
-      var gridsParity = gridsParity.length ? gridsParity : [ 'odd', 'even' ],
+      var parities = parities.length ? parities : [ 'odd', 'even' ],
           removedCards = [];
 
       // Validação
-      if( m.app.isInDevelopment ) gridsParity.every( parity => parity in this.grids );
+      if( m.app.isInDevelopment ) parities.every( parity => [ 'odd', 'even' ].includes( parity ) );
 
-      // Itera por paridades das grades miradas
-      for( let parity of gridsParity ) {
-        // Itera por casas da grade alvo
-        for( let slot of this.grids[ parity ].slots ) {
-          // Filtra casas sem uma carta
-          if( !slot.card ) continue;
+      // Itera por paridades passadas
+      for( let parity of parities ) {
+        // Identificadores
+        let targetCards = this.grids[ parity ].cards.concat( this.divider.slots.flatMap( slot => slot.cards[ parity ] ) );
 
-          // Inativa carta e a adiciona à lista de cartas removidas
-          removedCards.push( slot.card.inactivate( 'suspended' ) );
-        }
+        // Remove cartas da paridade alvo, e as adiciona ao arranjo de cartas removidas
+        for( let card of targetCards ) removedCards.push( card.inactivate( 'suspended' ) );
       }
 
       // Retorna cartas removidas

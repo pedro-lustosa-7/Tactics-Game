@@ -87,25 +87,25 @@ defineProperties: {
     }
   };
 
-  // Controla exibição das seções de cartas
-  Card.sectionsVisibility = ( function () {
+  // Controla exibição das designações de cartas
+  Card.designationVisibility = ( function () {
     // Identificadores
-    var sectionsVisibility = {};
+    var designationVisibility = {};
 
-    // Define se por padrão seções de cartas são visíveis em campos
-    sectionsVisibility.field = screen.availWidth >= 1400 && screen.availHeight >= 700 ? true : false;
+    // Define se por padrão designações de cartas são visíveis em campos
+    designationVisibility.field = screen.availWidth >= 1400 && screen.availHeight >= 700 ? true : false;
 
-    // Define se por padrão seções de cartas são visíveis em róis
-    sectionsVisibility.pool = screen.availWidth >= 1900 && screen.availHeight >= 950 ? true : false;
+    // Define se por padrão designações de cartas são visíveis em róis
+    designationVisibility.pool = screen.availWidth >= 1900 && screen.availHeight >= 950 ? true : false;
 
-    // Define se por padrão seções de cartas são visíveis em molduras
-    sectionsVisibility.frame = false;
+    // Define se por padrão designações de cartas são visíveis em molduras
+    designationVisibility.frame = false;
 
-    // Define se por padrão seções de cartas são visíveis em listas
-    sectionsVisibility.list = true;
+    // Define se por padrão designações de cartas são visíveis em listas
+    designationVisibility.list = true;
 
-    // Retorna objeto de controle da exibição de seção de cartas
-    return sectionsVisibility;
+    // Retorna objeto de controle da exibição de designação de cartas
+    return designationVisibility;
   } )();
 
   // Iniciação de propriedades
@@ -129,6 +129,9 @@ defineProperties: {
 
     /// Moedas
     card.coins = {};
+
+    /// Casa em que carta está
+    card.slot = null;
 
     /// Ordem da carta em grades
     card.gridOrder = 0;
@@ -213,42 +216,42 @@ defineProperties: {
       // Alça rodapé da carta, para que não aumente o tamanho desta quando for redimensionado
       cardFront.footer.y = 0;
 
-      // Ajusta seções da frente da carta segundo tipo do tamanho
+      // Ajusta designações da carta segundo tipo do tamanho
       switch( sizeType ) {
         case 'poolSlot':
           for( let section of [ 'heading', 'footer' ] ) {
-            // Exibição da seção
-            cardFront[ section ].visible = Card.sectionsVisibility.pool;
+            // Exibição da seção de designação
+            cardFront[ section ].visible = Card.designationVisibility.pool;
 
-            // Ajuste da seção
-            adjustFrontSection( section, 2.1 );
+            // Ajuste da seção de designação
+            adjustDesignationSection( section, 2.1 );
           }
           break;
         case 'fieldSlot':
           for( let section of [ 'heading', 'footer' ] ) {
-            // Exibição da seção
-            cardFront[ section ].visible = Card.sectionsVisibility.field;
+            // Exibição da seção de designação
+            cardFront[ section ].visible = Card.designationVisibility.field;
 
-            // Ajuste da seção
-            adjustFrontSection( section, 1.8 );
+            // Ajuste da seção de designação
+            adjustDesignationSection( section, 1.8 );
           }
           break;
         case 'poolFrame':
           for( let section of [ 'heading', 'footer' ] ) {
-            // Exibição da seção
-            cardFront[ section ].visible = Card.sectionsVisibility.frame;
+            // Exibição da seção de designação
+            cardFront[ section ].visible = Card.designationVisibility.frame;
 
-            // Ajuste da seção
-            adjustFrontSection( section, 1.3 );
+            // Ajuste da seção de designação
+            adjustDesignationSection( section, 1.3 );
           }
           break;
         case 'fieldFrame': {
           for( let section of [ 'heading', 'footer' ] ) {
-            // Exibição da seção
-            cardFront[ section ].visible = Card.sectionsVisibility.frame;
+            // Exibição da seção de designação
+            cardFront[ section ].visible = Card.designationVisibility.frame;
 
-            // Ajuste da seção
-            adjustFrontSection( section, 1 );
+            // Ajuste da seção de designação
+            adjustDesignationSection( section, 1 );
           }
         }
       }
@@ -259,8 +262,8 @@ defineProperties: {
       // Retorna alvo
       return this;
 
-      // Ajusta seção da face frontal da carta
-      function adjustFrontSection( section, resizeRatio ) {
+      // Ajusta uma seção de designação da carta
+      function adjustDesignationSection( section, resizeRatio ) {
         // Redimensionamento da seção
         cardFront[ section ].scale.set( 1, resizeRatio );
 
@@ -328,7 +331,7 @@ defineProperties: {
           section.content.position.set( section.width * .5 - section.content.width * .5, section.height * .5 - section.content.height * .5 );
 
           // Exibição da seção
-          section.visible = Card.sectionsVisibility.frame;
+          section.visible = Card.designationVisibility.frame;
         }
 
         // Posicionamento do rodapé
@@ -351,13 +354,13 @@ defineProperties: {
       }
     }
 
-    /// Atualiza exibição das seções de carta
-    body.updateSectionsVisibility = function( scope ) {
+    /// Atualiza exibição das seções de designação de carta
+    body.updateDesignationVisibility = function( scope ) {
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( scope in Card.sectionsVisibility );
+      if( m.app.isInDevelopment ) m.oAssert( scope in Card.designationVisibility );
 
-      // Atualização da exibição das seções
-      for( let section of [ 'heading', 'footer' ] ) this.front[ section ].visible = Card.sectionsVisibility[ scope ];
+      // Atualização da exibição das seções de designação
+      for( let section of [ 'heading', 'footer' ] ) this.front[ section ].visible = Card.designationVisibility[ scope ];
     }
 
     // Atribuição de propriedades de 'content'

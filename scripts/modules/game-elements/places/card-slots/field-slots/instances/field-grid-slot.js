@@ -51,7 +51,10 @@ defineProperties: {
     // Atribuição de propriedades iniciais
 
     /// Plano de fundo
-    slot.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'cards-slot-body' ] );
+    slot.background = new PIXI.Sprite( PIXI.utils.TextureCache[ 'card-slots-body' ] );
+
+    /// Carta em casa
+    slot.card = null;
   }
 }
 

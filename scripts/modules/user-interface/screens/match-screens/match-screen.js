@@ -778,7 +778,7 @@ Object.defineProperties( MatchScreen, {
       window.addEventListener( 'keyup', MatchScreen.showAllCards );
 
       /// Adiciona evento de alternamento da exibição das seções de cartas
-      window.addEventListener( 'keydown', MatchScreen.toggleCardSections );
+      window.addEventListener( 'keydown', MatchScreen.toggleCardDesignations );
 
       /// Adiciona evento para mostrar atalhos da tela
       window.addEventListener( 'keydown', this.showScreenShortcuts );
@@ -786,7 +786,7 @@ Object.defineProperties( MatchScreen, {
       /// Adiciona evento para sair da tela
       window.addEventListener( 'keydown', this.exit );
 
-      //// Eventos relacionados à execução de músicas da tela
+      /// Eventos relacionados à execução de músicas da tela
       soundTracksEvents: {
         // Controla execução de música de combates
         m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) =>
@@ -828,7 +828,7 @@ Object.defineProperties( MatchScreen, {
       // Remove eventos 'keydown'
       for( let handler of [
         MatchScreen.controlDisplayedStage, MatchScreen.setFocusedFrame, MatchScreen.toggleFrame, MatchScreen.changeFrameContentComponent,
-        MatchScreen.showCardsByActivity, MatchScreen.showCardsByTargetCardProperties, MatchScreen.toggleCardSections, this.showScreenShortcuts, this.exit
+        MatchScreen.showCardsByActivity, MatchScreen.showCardsByTargetCardProperties, MatchScreen.toggleCardDesignations, this.showScreenShortcuts, this.exit
       ] )
         window.removeEventListener( 'keydown', handler );
 
@@ -1068,8 +1068,8 @@ Object.defineProperties( MatchScreen, {
       return event.preventDefault();
     }
   },
-  // Alterna exibição das seções de cartas
-  toggleCardSections: {
+  // Alterna exibição das designações de cartas
+  toggleCardDesignations: {
     value: function ( event ) {
       // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
       if( event.repeat ) return;
@@ -1083,30 +1083,30 @@ Object.defineProperties( MatchScreen, {
         event.shiftKey                  ? [ 'frame' ] :
         event.ctrlKey                   ? [ 'field' ] : [ 'pool' ];
 
-      // Define se seções dos escopos devem ser exibidas ou não
-      var scopesBoolean = !m.Card.sectionsVisibility[ scopes[0] ];
+      // Define se seções de designação dos escopos devem ser exibidas ou não
+      var scopesBoolean = !m.Card.designationVisibility[ scopes[0] ];
 
       // Itera por escopos alvos
       for( let scope of scopes ) {
-        // Atualiza exibição das seções em escopo atual
-        m.Card.sectionsVisibility[ scope ] = scopesBoolean;
+        // Atualiza exibição das designações em escopo atual
+        m.Card.designationVisibility[ scope ] = scopesBoolean;
 
-        // Atualiza exibição das seções em cartas do escopo atual
+        // Atualiza exibição das designações em cartas do escopo atual
         switch( scope ) {
           case 'field':
             for( let grid of [ 'odd', 'even' ] ) m.GameMatch.current.environments.field.grids[ grid ].cards.forEach(
-              card => card.body.updateSectionsVisibility( scope )
+              card => card.body.updateDesignationVisibility( scope )
             );
             break;
           case 'pool':
             for( let pool of [ 'odd', 'even' ] ) {
               for( let environment of [ 'table', 'reserve' ] ) m.GameMatch.current.environments.pools[ pool ][ environment ].grid.cards.forEach(
-                card => card.body.updateSectionsVisibility( scope )
+                card => card.body.updateDesignationVisibility( scope )
               )
             }
             break;
           case 'frame':
-            for( let frame of m.GameScreen.current.frames ) frame.content.container?.body.updateSectionsVisibility( scope );
+            for( let frame of m.GameScreen.current.frames ) frame.content.container?.body.updateDesignationVisibility( scope );
         }
       }
 
