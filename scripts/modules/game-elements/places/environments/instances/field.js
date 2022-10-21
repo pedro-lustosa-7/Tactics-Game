@@ -144,6 +144,9 @@ defineProperties: {
 
       // Para casas da grade
       if( slot instanceof m.FieldGridSlot ) {
+        // Altera estrutura visual da carta a ser exibida
+        [ card.body.front.visible, card.body.symbol.visible ] = [ true, false ];
+
         // Adapta o tamanho da carta para o da casa
         card.toSize( 'fieldSlot' );
 
@@ -159,6 +162,9 @@ defineProperties: {
 
       // Para zonas de engajamento
       else if( slot instanceof m.EngagementZone ) {
+        // Altera estrutura visual da carta a ser exibida
+        [ card.body.front.visible, card.body.symbol.visible ] = [ false, true ];
+
         // Adiciona carta aos arranjos pertinentes da divisória
         for( let cardsArray of [ this.divider.cards, slot.cards, slot.cards[ deck.owner.parity ] ] ) cardsArray.push( card );
       }

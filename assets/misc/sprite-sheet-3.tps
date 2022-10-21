@@ -197,9 +197,14 @@
             <key type="filename">../images/source/icons/beings/undead.png</key>
             <key type="filename">../images/source/icons/beings/wolf.png</key>
             <key type="filename">../images/source/icons/buttons/cancel-button.png</key>
-            <key type="filename">../images/source/icons/items/garment.png</key>
-            <key type="filename">../images/source/icons/items/implement.png</key>
-            <key type="filename">../images/source/icons/items/weapon.png</key>
+            <key type="filename">../images/source/icons/engagement-zones/dwarf-background.png</key>
+            <key type="filename">../images/source/icons/engagement-zones/elf-background.png</key>
+            <key type="filename">../images/source/icons/engagement-zones/gnome-background.png</key>
+            <key type="filename">../images/source/icons/engagement-zones/goblin-background.png</key>
+            <key type="filename">../images/source/icons/engagement-zones/halfling-background.png</key>
+            <key type="filename">../images/source/icons/engagement-zones/human-background.png</key>
+            <key type="filename">../images/source/icons/engagement-zones/ogre-background.png</key>
+            <key type="filename">../images/source/icons/engagement-zones/orc-background.png</key>
             <key type="filename">../images/source/icons/grades/artifact.png</key>
             <key type="filename">../images/source/icons/grades/level-0.png</key>
             <key type="filename">../images/source/icons/grades/level-1.png</key>
@@ -209,18 +214,9 @@
             <key type="filename">../images/source/icons/grades/masterpiece.png</key>
             <key type="filename">../images/source/icons/grades/ordinary.png</key>
             <key type="filename">../images/source/icons/grades/relic.png</key>
-            <key type="filename">../images/source/icons/spells/apolar.png</key>
-            <key type="filename">../images/source/icons/spells/enoth.png</key>
-            <key type="filename">../images/source/icons/spells/faoth.png</key>
-            <key type="filename">../images/source/icons/spells/immediate.png</key>
-            <key type="filename">../images/source/icons/spells/metoth.png</key>
-            <key type="filename">../images/source/icons/spells/negative.png</key>
-            <key type="filename">../images/source/icons/spells/permanent.png</key>
-            <key type="filename">../images/source/icons/spells/persistent.png</key>
-            <key type="filename">../images/source/icons/spells/positive.png</key>
-            <key type="filename">../images/source/icons/spells/powth.png</key>
-            <key type="filename">../images/source/icons/spells/sustained.png</key>
-            <key type="filename">../images/source/icons/spells/voth.png</key>
+            <key type="filename">../images/source/icons/items/garment.png</key>
+            <key type="filename">../images/source/icons/items/implement.png</key>
+            <key type="filename">../images/source/icons/items/weapon.png</key>
             <key type="filename">../images/source/icons/misc/fate-points.png</key>
             <key type="filename">../images/source/icons/misc/moves.png</key>
             <key type="filename">../images/source/icons/primitive-types/creature.png</key>
@@ -233,6 +229,18 @@
             <key type="filename">../images/source/icons/sizes/medium.png</key>
             <key type="filename">../images/source/icons/sizes/null-size.png</key>
             <key type="filename">../images/source/icons/sizes/small.png</key>
+            <key type="filename">../images/source/icons/spells/apolar.png</key>
+            <key type="filename">../images/source/icons/spells/enoth.png</key>
+            <key type="filename">../images/source/icons/spells/faoth.png</key>
+            <key type="filename">../images/source/icons/spells/immediate.png</key>
+            <key type="filename">../images/source/icons/spells/metoth.png</key>
+            <key type="filename">../images/source/icons/spells/negative.png</key>
+            <key type="filename">../images/source/icons/spells/permanent.png</key>
+            <key type="filename">../images/source/icons/spells/persistent.png</key>
+            <key type="filename">../images/source/icons/spells/positive.png</key>
+            <key type="filename">../images/source/icons/spells/powth.png</key>
+            <key type="filename">../images/source/icons/spells/sustained.png</key>
+            <key type="filename">../images/source/icons/spells/voth.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -364,6 +372,51 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
+            <key type="filename">../images/source/icons/engagement-zones/magical-simbol.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>16,8,32,15</rect>
+                <key>scale9Paddings</key>
+                <rect>16,8,32,15</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">../images/source/icons/engagement-zones/melee-symbol.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>16,14,32,29</rect>
+                <key>scale9Paddings</key>
+                <rect>16,14,32,29</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">../images/source/icons/engagement-zones/ranged-symbol.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>16,14,32,28</rect>
+                <key>scale9Paddings</key>
+                <rect>16,14,32,28</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
             <key type="filename">../images/source/icons/items/axe.png</key>
             <key type="filename">../images/source/icons/items/crossbow.png</key>
             <key type="filename">../images/source/icons/maneuvers/rapture.png</key>
@@ -381,21 +434,6 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/items/mace.png</key>
-            <struct type="IndividualSpriteSettings">
-                <key>pivotPoint</key>
-                <point_f>0.5,0.5</point_f>
-                <key>spriteScale</key>
-                <double>1</double>
-                <key>scale9Enabled</key>
-                <false/>
-                <key>scale9Borders</key>
-                <rect>7,8,15,16</rect>
-                <key>scale9Paddings</key>
-                <rect>7,8,15,16</rect>
-                <key>scale9FromFile</key>
-                <false/>
-            </struct>
             <key type="filename">../images/source/icons/items/bow.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
@@ -408,6 +446,21 @@
                 <rect>3,8,5,16</rect>
                 <key>scale9Paddings</key>
                 <rect>3,8,5,16</rect>
+                <key>scale9FromFile</key>
+                <false/>
+            </struct>
+            <key type="filename">../images/source/icons/items/mace.png</key>
+            <struct type="IndividualSpriteSettings">
+                <key>pivotPoint</key>
+                <point_f>0.5,0.5</point_f>
+                <key>spriteScale</key>
+                <double>1</double>
+                <key>scale9Enabled</key>
+                <false/>
+                <key>scale9Borders</key>
+                <rect>7,8,15,16</rect>
+                <key>scale9Paddings</key>
+                <rect>7,8,15,16</rect>
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
@@ -444,6 +497,7 @@
                 <false/>
             </struct>
             <key type="filename">../images/source/icons/items/spear.png</key>
+            <key type="filename">../images/source/icons/misc/star.png</key>
             <key type="filename">../images/source/icons/stats/power.png</key>
             <key type="filename">../images/source/icons/stats/recovery.png</key>
             <struct type="IndividualSpriteSettings">
@@ -666,6 +720,18 @@
             <filename>../images/source/icons/activities/in-use.png</filename>
             <filename>../images/source/icons/buttons/cancel-button.png</filename>
             <filename>../images/source/icons/misc/moves.png</filename>
+            <filename>../images/source/icons/misc/star.png</filename>
+            <filename>../images/source/icons/engagement-zones/dwarf-background.png</filename>
+            <filename>../images/source/icons/engagement-zones/elf-background.png</filename>
+            <filename>../images/source/icons/engagement-zones/gnome-background.png</filename>
+            <filename>../images/source/icons/engagement-zones/goblin-background.png</filename>
+            <filename>../images/source/icons/engagement-zones/halfling-background.png</filename>
+            <filename>../images/source/icons/engagement-zones/human-background.png</filename>
+            <filename>../images/source/icons/engagement-zones/magical-simbol.png</filename>
+            <filename>../images/source/icons/engagement-zones/melee-symbol.png</filename>
+            <filename>../images/source/icons/engagement-zones/ogre-background.png</filename>
+            <filename>../images/source/icons/engagement-zones/orc-background.png</filename>
+            <filename>../images/source/icons/engagement-zones/ranged-symbol.png</filename>
         </array>
         <key>ignoreFileList</key>
         <array/>

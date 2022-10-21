@@ -110,6 +110,9 @@ defineProperties: {
       // Retira carta do ambiente em que estiver, se aplicável
       if( card.slot ) card.slot.environment instanceof m.Field ? card.slot.environment.remove( card ) : this.remove( card, true );
 
+      // Para entes, altera estrutura visual a ser exibida
+      if( card instanceof m.Being ) [ card.body.front.visible, card.body.symbol.visible ] = [ true, false ];
+
       // Adapta o tamanho da carta para o da casa
       card.toSize( 'poolSlot' );
 

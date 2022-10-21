@@ -54,7 +54,12 @@ export const Being = function ( config = {} ) {
   // Superconstrutor
   m.Card.call( this, config );
 
-  // Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
+  // Configurações pós-superconstrutor
+
+  /// Para fichas, gera seu símbolo
+  if( this.isToken ) this.body.buildSymbol();
+
+  /// Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
   if( stats.command )
     for( let eventType of [ 'add', 'remove' ] ) m.events.deckChangeEnd[ eventType ].add( this, ( eventData ) => eventData.deck.setMaxCoins() );
 }
@@ -197,6 +202,107 @@ defineProperties: {
 
     /// Magias
     maxAttachments.spell = 3;
+
+    // Atribuição de propriedades de 'body'
+    let body = being.body;
+
+    /// Símbolo do ente, para sua visualização em zonas de engajamento
+    body.symbol = {};
+
+    /// Montagem do símbolo do ente
+    body.buildSymbol = function () {
+      // Apenas executa função caso símbolo do ente ainda não tenha sido montado
+      if( this.symbol instanceof PIXI.Graphics ) return this.symbol;
+
+      // Identificadores
+      var symbol = this.symbol = new PIXI.Graphics();
+
+      // Renderização inicial do símbolo
+
+      /// Para humanoides
+      if( being instanceof m.Humanoid ) {
+        // Define bordas
+        symbol.lineStyle( 2, m.data.colors.white, 1, 0 );
+
+        // Inicia renderização de um plano de fundo
+        symbol.beginFill( m.Being.getThemeColor( being ) );
+      }
+
+      /// Medidas iniciais do símbolo
+      symbol.drawCircle( 0, 0, 60 );
+
+      /// Para humanoides, encerra renderização do plano de fundo
+      if( being instanceof m.Humanoid ) symbol.endFill();
+
+      // Ajusta símbolo em função de se seu ente é ou não um humanoide
+      being instanceof m.Humanoid ? adjustHumanoidSymbol() : adjustNonHumanoidSymbol();
+
+      // Por padrão, oculta símbolo
+      symbol.visible = false;
+
+      // Inseri símbolo em sua carta
+      being.addChild( symbol );
+
+      // Retorna símbolo
+      return symbol;
+
+      // Ajusta símbolo de humanoides
+      function adjustHumanoidSymbol() {
+        // Identificadores
+        var roleIcon = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.engagementZones[ being.content.typeset.role.type + '-symbol' ] ] ),
+            textContainer = new PIXI.Container(),
+            textStyle = {
+              fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -15
+            },
+            levelText = textContainer.addChild( new PIXI.BitmapText( being.content.typeset.experience.level.toString(), textStyle ) ),
+            experienceIcon = textContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.star ] ) );
+
+        // Altera posição do pivô do círculo
+        //symbol.pivot.set( -60, -60 );
+
+        // Redimensionamentos
+
+        /// Do ícone de cargo
+        roleIcon.oScaleByGreaterSize( 32 );
+
+        /// Do ícone de experiência
+        experienceIcon.oScaleByGreaterSize( Math.abs( textStyle.fontSize ) );
+
+        // Inserção de componentes no símbolo
+        symbol.addChild( roleIcon );
+
+        // Posicionamentos
+
+        /// Do ícone de cargo
+        roleIcon.position.set( symbol.width * .5 - roleIcon.width * .5, symbol.height * .5 - roleIcon.height * .5 );
+
+        /// Do nível de experiência
+        levelText.position.set( 0, textContainer.height * .5 - levelText.height * .5 );
+
+        /// Do ícone de experiência
+        experienceIcon.position.set( levelText.x + levelText.width + 4, textContainer.height * .5 - experienceIcon.height * .5 );
+
+        /// Do contedor do texto
+        textContainer.position.set( symbol.width * .5 - textContainer.width * .5, roleIcon.y + roleIcon.height + 8 );
+      }
+
+      // Ajusta símbolo de não humanoides
+      function adjustNonHumanoidSymbol() {
+        // Captura o ícone relativo à raça do ente alvo
+        var raceIcon = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.races[ being.content.typeset.race ] ] );
+
+        // Redimensiona tamanho do ícone para o do símbolo
+        raceIcon.oScaleByGreaterSize( symbol.width );
+
+        // Inseri ícone no símbolo
+        symbol.addChild( raceIcon );
+      }
+    }
+
+    /// Atualização do símbolo do ente
+    body.updateSymbol = function () {
+
+    }
 
     // Atribuição de propriedades de 'content'
     let content = being.content;

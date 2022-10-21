@@ -121,7 +121,7 @@ defineProperties: {
     /// Baralho
     card.deck = null;
 
-    /// Corpo
+    /// Estrutura visual
     card.body = {};
 
     /// Conteúdo
@@ -278,8 +278,14 @@ defineProperties: {
     // Atribuição de propriedades de 'body'
     let body = card.body;
 
+    /// Frente da carta
+    body.front = null;
+
+    /// Verso da carta
+    body.back = null;
+
     /// Monta corpo da carta
-    body.build = function ( onlyFront = false ) {
+    body.build = function ( isOnlyFront = false ) {
       // Identificadores
       var [ cardWidth, cardHeight ] = [ Card.sizes.fieldFrame.width, Card.sizes.fieldFrame.height ];
 
@@ -287,7 +293,7 @@ defineProperties: {
       buildFront.call( this );
 
       // Monta verso da carta
-      if( !onlyFront ) buildBack.call( this );
+      if( !isOnlyFront ) buildBack.call( this );
 
       // Retorna alvo
       return this;
@@ -303,6 +309,8 @@ defineProperties: {
             };
 
         // Plano de fundo
+
+        /// Geração
         front.background = new PIXI.Sprite( PIXI.utils.TextureCache[ card.content.image ] );
 
         /// Medidas
@@ -316,15 +324,15 @@ defineProperties: {
           // Inserção do texto
           section.addChild( section.content );
 
-          // Plano de fundo
+          // Confecção da seção
 
-          /// Concede-lhe um plano de fundo
+          /// Preenchimento
           section.beginFill( m.data.colors.white );
 
-          /// Corporifica-o
+          /// Renderização
           section.drawRect( 0, 0, cardWidth, section.content.height + 2 );
 
-          /// Encerra preenchimento do plano de fundo
+          /// Fim do preenchimento
           section.endFill();
 
           // Posicionamento do texto

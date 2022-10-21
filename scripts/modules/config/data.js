@@ -11,7 +11,7 @@ defineProperties: {
   // Criadores do jogo
   data.creators = {
     // Programadores
-    coders: [
+    programmers: [
       { name: 'Pedro Lustosa' }
     ],
     // Artistas

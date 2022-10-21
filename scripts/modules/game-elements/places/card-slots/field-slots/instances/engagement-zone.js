@@ -38,7 +38,7 @@ defineProperties: {
   EngagementZone.width = m.Card.sizes.fieldSlot.width;
 
   // Altura de casas
-  EngagementZone.height = 158;
+  EngagementZone.height = 160;
 
   // Iniciação de propriedades
   EngagementZone.init = function ( slot ) {

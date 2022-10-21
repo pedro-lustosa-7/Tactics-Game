@@ -80,6 +80,9 @@ export const GameMatch = function ( config = {} ) {
   for( let flowEvent of [ 'round', 'battleTurn' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
 
+  /// Geração dos símbolos dos entes nos baralhos principais
+  m.events.flowChangeEnd.battlePhase.add( this, this.decks.buildBeingSymbols, { context: this.decks } );
+
   /// Adição de ações
   for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeStart[ flowEvent ].add( this, this.flow.setActions, { context: this.flow } );
@@ -326,6 +329,15 @@ defineProperties: {
 
       // Remoção das cartas dos róis
       for( let parity of parities ) match.environments.pools[ parity ].clear();
+    }
+
+    /// Gera símbolos dos entes nos baralhos principais
+    decks.buildBeingSymbols = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio alvo
+      if( eventData.method != 'start' ) return false;
+
+      // Gera símbolos dos entes nos baralhos principais dos jogadores
+      for( let parity of [ 'odd', 'even' ] ) this[ parity ].cards.beings.forEach( being => being.body.buildSymbol() );
     }
 
     // Atribuição de propriedades de 'environments'

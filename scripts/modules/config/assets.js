@@ -214,6 +214,20 @@ defineProperties: {
         persistent: 'persistent',
         permanent: 'permanent'
       },
+      // De zonas de engajamento
+      engagementZones: {
+        melee: 'melee-symbol',
+        ranged: 'ranged-symbol',
+        magical: 'magical-symbol',
+        human: 'human-background',
+        orc: 'orc-background',
+        elf: 'elf-background',
+        dwarf: 'dwarf-background',
+        halfling: 'halfling-background',
+        gnome: 'gnome-background',
+        goblin: 'goblin-background',
+        ogre: 'ogre-background'
+      },
       // De botões
       buttons: {
         roundGray: 'round-button-gray',
@@ -223,9 +237,10 @@ defineProperties: {
       // Miscelânia
       misc: {
         arrow: 'arrow',
+        star: 'star',
         coin: 'coin',
-        config: 'config',
         moves: 'moves',
+        config: 'config',
         fatePoints: 'fate-points'
       }
     }
