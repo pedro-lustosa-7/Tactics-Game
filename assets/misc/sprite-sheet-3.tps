@@ -372,7 +372,7 @@
                 <key>scale9FromFile</key>
                 <false/>
             </struct>
-            <key type="filename">../images/source/icons/engagement-zones/magical-simbol.png</key>
+            <key type="filename">../images/source/icons/engagement-zones/magical-symbol.png</key>
             <struct type="IndividualSpriteSettings">
                 <key>pivotPoint</key>
                 <point_f>0.5,0.5</point_f>
@@ -727,7 +727,7 @@
             <filename>../images/source/icons/engagement-zones/goblin-background.png</filename>
             <filename>../images/source/icons/engagement-zones/halfling-background.png</filename>
             <filename>../images/source/icons/engagement-zones/human-background.png</filename>
-            <filename>../images/source/icons/engagement-zones/magical-simbol.png</filename>
+            <filename>../images/source/icons/engagement-zones/magical-symbol.png</filename>
             <filename>../images/source/icons/engagement-zones/melee-symbol.png</filename>
             <filename>../images/source/icons/engagement-zones/ogre-background.png</filename>
             <filename>../images/source/icons/engagement-zones/orc-background.png</filename>

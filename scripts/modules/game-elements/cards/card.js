@@ -73,6 +73,9 @@ defineProperties: {
     base: {
       width: 5, height: 7
     },
+    engagementZone: {
+      width: 60, height: 60
+    },
     poolSlot: {
       width: 75, height: 105
     },

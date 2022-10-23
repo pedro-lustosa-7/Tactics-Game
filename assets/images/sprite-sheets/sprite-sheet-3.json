@@ -416,7 +416,7 @@
 	"spriteSourceSize": {"x":0,"y":0,"w":29,"h":32},
 	"sourceSize": {"w":29,"h":32}
 },
-"magical-simbol":
+"magical-symbol":
 {
 	"frame": {"x":180,"y":40,"w":64,"h":31},
 	"rotated": false,

@@ -11,7 +11,7 @@ export const Being = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( !this.isOwned || this.isToken );
-    m.oAssert( typeset.attachability );
+    m.oAssert( !typeset.attachability );
     m.oAssert( [ 'physical', 'astral' ].includes( typeset.environment ) );
     m.oAssert( Object.values( this.content.traits ).every( trait => trait.name && trait.title && trait.description ) );
     m.oAssert( stats.effectivity.conductivity.current >= 0 && stats.effectivity.conductivity.current <= 3 );
@@ -207,35 +207,18 @@ defineProperties: {
     let body = being.body;
 
     /// Símbolo do ente, para sua visualização em zonas de engajamento
-    body.symbol = {};
+    body.symbol = new PIXI.Container();
 
     /// Montagem do símbolo do ente
     body.buildSymbol = function () {
-      // Apenas executa função caso símbolo do ente ainda não tenha sido montado
-      if( this.symbol instanceof PIXI.Graphics ) return this.symbol;
+      // Apenas executa função caso símbolo do ente ainda não tenha conteúdo
+      if( this.symbol.children.length ) return this.symbol;
 
       // Identificadores
-      var symbol = this.symbol = new PIXI.Graphics();
+      var { symbol } = this;
 
-      // Renderização inicial do símbolo
-
-      /// Para humanoides
-      if( being instanceof m.Humanoid ) {
-        // Define bordas
-        symbol.lineStyle( 2, m.data.colors.white, 1, 0 );
-
-        // Inicia renderização de um plano de fundo
-        symbol.beginFill( m.Being.getThemeColor( being ) );
-      }
-
-      /// Medidas iniciais do símbolo
-      symbol.drawCircle( 0, 0, 60 );
-
-      /// Para humanoides, encerra renderização do plano de fundo
-      if( being instanceof m.Humanoid ) symbol.endFill();
-
-      // Ajusta símbolo em função de se seu ente é ou não um humanoide
-      being instanceof m.Humanoid ? adjustHumanoidSymbol() : adjustNonHumanoidSymbol();
+      // Montagem do símbolo, em função de se seu ente é ou não um humanoide
+      being instanceof m.Humanoid ? buildHumanoidSymbol() : buildNonHumanoidSymbol();
 
       // Por padrão, oculta símbolo
       symbol.visible = false;
@@ -247,61 +230,65 @@ defineProperties: {
       return symbol;
 
       // Ajusta símbolo de humanoides
-      function adjustHumanoidSymbol() {
+      function buildHumanoidSymbol() {
         // Identificadores
-        var roleIcon = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.engagementZones[ being.content.typeset.role.type + '-symbol' ] ] ),
-            textContainer = new PIXI.Container(),
+        var [ contentContainer, textContainer ] = [ new PIXI.Container(), new PIXI.Container() ],
+            background = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.engagementZones[ being.content.typeset.race ] ] ),
+            roleIcon = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.engagementZones[ being.content.typeset.role.type ] ] ),
             textStyle = {
-              fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -15
+              fontName: m.assets.fonts.sourceSansPro.default.name, fontSize: -13
             },
             levelText = textContainer.addChild( new PIXI.BitmapText( being.content.typeset.experience.level.toString(), textStyle ) ),
             experienceIcon = textContainer.addChild( new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.misc.star ] ) );
 
-        // Altera posição do pivô do círculo
-        //symbol.pivot.set( -60, -60 );
-
         // Redimensionamentos
 
+        /// Do plano de fundo
+        background.oScaleByGreaterSize( m.Card.sizes.engagementZone.width );
+
         /// Do ícone de cargo
-        roleIcon.oScaleByGreaterSize( 32 );
+        roleIcon.oScaleByGreaterSize( 26 );
 
         /// Do ícone de experiência
         experienceIcon.oScaleByGreaterSize( Math.abs( textStyle.fontSize ) );
 
-        // Inserção de componentes no símbolo
-        symbol.addChild( roleIcon );
+        // Inserções
+
+        /// De conteúdo em seu contedor
+        contentContainer.addChild( roleIcon, textContainer );
+
+        /// Do plano de fundo e do conteúdo no símbolo
+        symbol.addChild( background, contentContainer );
 
         // Posicionamentos
-
-        /// Do ícone de cargo
-        roleIcon.position.set( symbol.width * .5 - roleIcon.width * .5, symbol.height * .5 - roleIcon.height * .5 );
 
         /// Do nível de experiência
         levelText.position.set( 0, textContainer.height * .5 - levelText.height * .5 );
 
         /// Do ícone de experiência
-        experienceIcon.position.set( levelText.x + levelText.width + 4, textContainer.height * .5 - experienceIcon.height * .5 );
+        experienceIcon.position.set( levelText.x + levelText.width + 1, textContainer.height * .5 - experienceIcon.height * .5 );
+
+        /// Do ícone de cargo
+        roleIcon.position.set( contentContainer.width * .5 - roleIcon.width * .5, 0 );
 
         /// Do contedor do texto
-        textContainer.position.set( symbol.width * .5 - textContainer.width * .5, roleIcon.y + roleIcon.height + 8 );
+        textContainer.position.set( contentContainer.width * .5 - textContainer.width * .5, roleIcon.y + roleIcon.height + 2 );
+
+        /// Do contedor do conteúdo
+        contentContainer.position.set( symbol.width * .5 - contentContainer.width * .5, symbol.height * .5 - contentContainer.height * .5 );
       }
 
       // Ajusta símbolo de não humanoides
-      function adjustNonHumanoidSymbol() {
+      function buildNonHumanoidSymbol() {
         // Captura o ícone relativo à raça do ente alvo
         var raceIcon = new PIXI.Sprite( PIXI.utils.TextureCache[ m.assets.images.icons.races[ being.content.typeset.race ] ] );
 
         // Redimensiona tamanho do ícone para o do símbolo
-        raceIcon.oScaleByGreaterSize( symbol.width );
+        raceIcon.oScaleByGreaterSize( m.Card.sizes.engagementZone.width );
 
         // Inseri ícone no símbolo
         symbol.addChild( raceIcon );
       }
-    }
-
-    /// Atualização do símbolo do ente
-    body.updateSymbol = function () {
-
     }
 
     // Atribuição de propriedades de 'content'
@@ -312,9 +299,6 @@ defineProperties: {
 
     // Atribuição de propriedades de 'content.typeset'
     let typeset = content.typeset;
-
-    /// Vinculação
-    typeset.attachability = m.CardSlot;
 
     /// Uso
     typeset.usage = 'static';

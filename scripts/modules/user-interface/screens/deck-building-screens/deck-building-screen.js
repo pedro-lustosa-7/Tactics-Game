@@ -1554,9 +1554,9 @@ Object.defineProperties( DeckBuildingScreen, {
 
       // Captura escopos alvos
       var scopes =
-        event.shiftKey && event.ctrlKey ? [ 'list', 'frame' ] :
-        event.shiftKey                  ? [ 'frame' ] :
-        event.ctrlKey                   ? [ 'list' ] : null;
+            event.shiftKey && event.ctrlKey ? [ 'list', 'frame' ] :
+            event.shiftKey                  ? [ 'frame' ] :
+            event.ctrlKey                   ? [ 'list' ] : null;
 
       // Define se seções dos escopos devem ser exibidas ou não
       var scopesBoolean = !m.Card.designationVisibility[ scopes[0] ];

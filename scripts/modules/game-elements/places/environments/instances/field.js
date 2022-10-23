@@ -142,6 +142,9 @@ defineProperties: {
       // Retira carta do ambiente em que estiver, se aplicável
       if( card.slot ) card.slot.environment instanceof Field ? this.remove( card ) : deck.owner.pool.remove( card );
 
+      // Define casa alvo como a em que carta está
+      card.slot = slot;
+
       // Para casas da grade
       if( slot instanceof m.FieldGridSlot ) {
         // Altera estrutura visual da carta a ser exibida
@@ -165,15 +168,15 @@ defineProperties: {
         // Altera estrutura visual da carta a ser exibida
         [ card.body.front.visible, card.body.symbol.visible ] = [ false, true ];
 
+        // Adapta o tamanho da carta para o da zona de engajamento
+        card.toSize( 'engagementZone' );
+
         // Adiciona carta aos arranjos pertinentes da divisória
         for( let cardsArray of [ this.divider.cards, slot.cards, slot.cards[ deck.owner.parity ] ] ) cardsArray.push( card );
+
+        // Atualiza posição e tamanho de cartas do jogador alvo na zona de engajamento alvo
+        slot.updateCards( deck.owner.parity );
       }
-
-      // Define casa alvo como a em que carta está
-      card.slot = slot;
-
-      // Vincula carta à casa
-      slot.attach( card );
 
       // Inseri carta na casa
       slot.addChild( card );
@@ -198,9 +201,6 @@ defineProperties: {
       // Retira carta da casa
       slot.removeChild( card );
 
-      // Desvincula carta da casa
-      slot.detach( card );
-
       // Para casas da grade
       if( slot instanceof m.FieldGridSlot ) {
         // Altera estilo de casa para indicar que está vazia
@@ -217,6 +217,12 @@ defineProperties: {
       else if( slot instanceof m.EngagementZone ) {
         // Retira carta dos arranjos pertinentes da divisória
         for( let cardsArray of [ this.divider.cards, slot.cards, slot.cards[ deck.owner.parity ] ] ) cardsArray.splice( cardsArray.indexOf( card ), 1 );
+
+        // Atualiza posição e tamanho de cartas do jogador alvo na zona de engajamento alvo
+        slot.updateCards( deck.owner.parity );
+
+        // Restaura dimensões originais do símbolo da carta
+        card.body.symbol.scale.set( 1 );
       }
 
       // Remove relação de carta com sua casa

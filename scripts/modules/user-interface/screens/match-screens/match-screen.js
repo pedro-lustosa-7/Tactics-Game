@@ -929,24 +929,28 @@ Object.defineProperties( MatchScreen, {
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( event.code != 'Digit5' ) return;
 
-      // Identifica atividade alvo
-      var targetActivity =
-        event.shiftKey && event.ctrlKey ? [ 'ended' ] :
-        event.shiftKey                  ? [ 'withdrawn' ] :
-        event.ctrlKey                   ? [ 'active' ] : [ 'suspended' ];
+      // Identificadores
+      var { environments } = m.GameMatch.current,
+          targetActivity =
+            event.shiftKey && event.ctrlKey ? [ 'ended' ] :
+            event.shiftKey                  ? [ 'withdrawn' ] :
+            event.ctrlKey                   ? [ 'active' ] : [ 'suspended' ];
 
       // Itera por paridades
       for( let parity of [ 'odd', 'even' ] ) {
         // Aplica operação para apenas deixar visíveis cartas da atividade alvo
 
         /// Nas grades do campo
-        m.GameMatch.current.environments.field.grids[ parity ].cards.forEach( card => card.visible = card.activity == targetActivity );
+        environments.field.grids[ parity ].cards.forEach( card => card.visible = card.activity == targetActivity );
+
+        /// Nas zonas de engajamento
+        environments.field.divider.slots.flatMap( slot => slot.cards[ parity ] ).forEach( card => card.visible = card.activity == targetActivity );
 
         /// Nas bancas
-        m.GameMatch.current.environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
+        environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
 
         /// Nas reservas
-        m.GameMatch.current.environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
+        environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
       }
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
@@ -968,11 +972,14 @@ Object.defineProperties( MatchScreen, {
             var matchCards = [],
                 { environments } = m.GameMatch.current;
 
-            // Captura de cartas por ambiente em que estão
+            // Captura de cartas por grades em que estão
             for( let parity of [ 'odd', 'even' ] )
               matchCards = matchCards.concat(
                 environments.field.grids[ parity ].cards, environments.pools[ parity ].table.grid.cards, environments.pools[ parity ].reserve.grid.cards
               );
+
+            // Adição das cartas em zonas de engajamento
+            matchCards = matchCards.concat( environments.field.divider.cards );
 
             // Retorna cartas na partida
             return matchCards;
@@ -987,8 +994,8 @@ Object.defineProperties( MatchScreen, {
 
       // Captura escopo alvo
       var scope =
-        event.shiftKey ? 'inUse' :
-        event.ctrlKey  ? 'attachments' : 'owned';
+            event.shiftKey ? 'inUse' :
+            event.ctrlKey  ? 'attachments' : 'owned';
 
       // Executa filtro segundo escopo
       switch( scope ) {
@@ -1050,18 +1057,24 @@ Object.defineProperties( MatchScreen, {
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( ![ 'Digit5', 'Digit6' ].includes( event.code ) ) return;
 
+      // Identificadores
+      var { environments } = m.GameMatch.current;
+
       // Itera por paridades
       for( let parity of [ 'odd', 'even' ] ) {
         // Aplica operação para deixar visíveis todas as cartas
 
         /// Nas grades do campo
-        m.GameMatch.current.environments.field.grids[ parity ].cards.forEach( card => card.visible = true );
+        environments.field.grids[ parity ].cards.forEach( card => card.visible = true );
+
+        /// Nas zonas de engajamento
+        environments.field.divider.slots.flatMap( slot => slot.cards[ parity ] ).forEach( card => card.visible = true );
 
         /// Nas bancas
-        m.GameMatch.current.environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = true );
+        environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = true );
 
         /// Nas reservas
-        m.GameMatch.current.environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = true );
+        environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = true );
       }
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
@@ -1079,9 +1092,9 @@ Object.defineProperties( MatchScreen, {
 
       // Captura escopos alvos
       var scopes =
-        event.shiftKey && event.ctrlKey ? [ 'field', 'frame', 'pool' ] :
-        event.shiftKey                  ? [ 'frame' ] :
-        event.ctrlKey                   ? [ 'field' ] : [ 'pool' ];
+            event.shiftKey && event.ctrlKey ? [ 'field', 'frame', 'pool' ] :
+            event.shiftKey                  ? [ 'frame' ] :
+            event.ctrlKey                   ? [ 'field' ] : [ 'pool' ];
 
       // Define se seções de designação dos escopos devem ser exibidas ou não
       var scopesBoolean = !m.Card.designationVisibility[ scopes[0] ];

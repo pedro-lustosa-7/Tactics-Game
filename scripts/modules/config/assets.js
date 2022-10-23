@@ -216,9 +216,6 @@ defineProperties: {
       },
       // De zonas de engajamento
       engagementZones: {
-        melee: 'melee-symbol',
-        ranged: 'ranged-symbol',
-        magical: 'magical-symbol',
         human: 'human-background',
         orc: 'orc-background',
         elf: 'elf-background',
@@ -226,7 +223,10 @@ defineProperties: {
         halfling: 'halfling-background',
         gnome: 'gnome-background',
         goblin: 'goblin-background',
-        ogre: 'ogre-background'
+        ogre: 'ogre-background',
+        melee: 'melee-symbol',
+        ranged: 'ranged-symbol',
+        magical: 'magical-symbol'
       },
       // De botões
       buttons: {
