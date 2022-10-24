@@ -82,7 +82,7 @@ defineProperties: {
     /// Indica se ente não é controlável por seu jogador
     being.isUncontrollable = false;
 
-    /// Indica prontidão de ente para acionar ações
+    /// Indica preparo de ente para acionar ações
     being.readiness = {};
 
     /// Ativa ente
@@ -390,11 +390,38 @@ defineProperties: {
     // Atribuição de propriedades de 'readiness'
     let readiness = being.readiness;
 
-    /// Indica estado de prontidão do ente
-    readiness.status = '';
+    /// Indica estado de preparo do ente
+    readiness.status = 'unprepared';
 
-    /// Indica se ente pode ou não acionar ações
-    readiness.isReady = false;
+    /// Altera estado de preparo do ente
+    readiness.change = function ( newReadiness ) {
+      // Identificadores
+      var gameFlow = m.GameMatch.current.flow,
+          formerReadiness = this.status;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( [ 'unprepared', 'prepared', 'occupied', 'exhausted' ].includes( newReadiness ) );
+        m.oAssert( gameFlow.period instanceof m.CombatPeriod );
+        m.oAssert( newReadiness != 'prepared' || gameFlow.moves.some( move => move.source == being && move.isOpen ) );
+        m.oAssert( newReadiness != 'exhausted' || !gameFlow.moves.some( move => move.source == being && move.isOpen ) );
+      }
+
+      // Encerra função caso ente já esteja com preparo alvo
+      if( formerReadiness == newReadiness ) return being;
+
+      // Sinaliza início da mudança de preparo
+      m.events.beingReadinessStart[ newReadiness ].emit( being, { newReadiness: newReadiness } );
+
+      // Altera preparo
+      this.status = newReadiness;
+
+      // Sinaliza fim da mudança de preparo
+      m.events.beingReadinessEnd[ newReadiness ].emit( being, { formerReadiness: formerReadiness } );
+
+      // Retorna ente
+      return being;
+    }
   }
 }
 

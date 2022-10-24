@@ -105,6 +105,12 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser uma casa desocupada.';
       case 'target-must-be-player-card-slot':
         return 'O alvo deve ser uma casa de tua grade.';
+      case 'target-must-be-engagement-zone':
+        return 'O alvo deve ser uma zona de engajamento.';
+      case 'target-must-be-occupied-engagement-zone':
+        return 'O alvo deve ser uma zona de engajamento ocupada.';
+      case 'target-must-not-have-max-player-occupants':
+        return 'O alvo não deve ter atingido o limite de ocupantes teus.';
       case 'target-must-be-card':
         return 'O alvo deve ser uma carta.';
       case 'target-must-be-player-card':

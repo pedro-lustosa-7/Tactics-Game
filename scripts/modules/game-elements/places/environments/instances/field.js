@@ -124,7 +124,8 @@ defineProperties: {
       // Identificadores
       var deck = card.deck ?? card.summoner.deck,
           fieldSlots = this.grids[ deck.owner.parity ].slots.concat( this.divider.slots ),
-          slot = fieldSlots.find( slot => slot.name.endsWith( slotName ) );
+          slot = fieldSlots.find( slot => slot.name.endsWith( slotName ) ),
+          formerSlot = card.slot;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -138,6 +139,9 @@ defineProperties: {
 
       // Para zonas de engajamento, não coloca carta caso zona de engajamento já tenha alcançado o limite de cartas do jogador alvo
       if( slot.cards?.[ deck.owner.parity ].length >= m.EngagementZone.maxCards ) return false;
+
+      // Sinaliza início da entrada de ocupante
+      for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeStart.enter.emit( eventTarget, { slot: slot, card: card } );
 
       // Retira carta do ambiente em que estiver, se aplicável
       if( card.slot ) card.slot.environment instanceof Field ? this.remove( card ) : deck.owner.pool.remove( card );
@@ -181,6 +185,9 @@ defineProperties: {
       // Inseri carta na casa
       slot.addChild( card );
 
+      // Sinaliza fim da entrada de ocupante
+      for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeEnd.enter.emit( eventTarget, { formerSlot: formerSlot } );
+
       // Retorna carta
       return card;
     }
@@ -197,6 +204,9 @@ defineProperties: {
 
       // Não executa função caso carta não esteja no campo
       if( !slot ) return false;
+
+      // Sinaliza início da saída de ocupante
+      for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeStart.leave.emit( eventTarget );
 
       // Retira carta da casa
       slot.removeChild( card );
@@ -227,6 +237,9 @@ defineProperties: {
 
       // Remove relação de carta com sua casa
       card.slot = null;
+
+      // Sinaliza fim da saída de ocupante
+      for( let eventTarget of [ card, slot ] ) m.events.fieldSlotCardChangeEnd.leave.emit( eventTarget, { formerSlot: slot, formerCard: card } );
 
       // Retorna carta retirada
       return card;

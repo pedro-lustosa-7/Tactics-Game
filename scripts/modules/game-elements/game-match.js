@@ -560,6 +560,9 @@ defineProperties: {
           // Filtra cartas incontroláveis
           if( card.isUncontrollable ) continue;
 
+          // Filtra cartas em zonas de engajamento
+          if( card.slot instanceof m.EngagementZone ) continue;
+
           // Executa controle de 'Posicionar'
           m.ActionRelocate.controlAvailability( { eventTarget: card } );
 

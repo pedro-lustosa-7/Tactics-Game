@@ -46,6 +46,12 @@ defineProperties: {
   // Para fim de mudanças na atividade de cartas
   events.cardActivityEnd = {};
 
+  // Para início de mudanças no preparo de entes
+  events.beingReadinessStart = {};
+
+  // Para fim de mudanças no preparo de entes
+  events.beingReadinessEnd = {};
+
   // Para início de mudanças na vinculação de componentes
   events.attachabilityChangeStart = {};
 
@@ -63,6 +69,12 @@ defineProperties: {
 
   // Para fim de mudanças em baralhos
   events.deckChangeEnd = {};
+
+  // Para início de mudanças em ocupantes de casas do campo
+  events.fieldSlotCardChangeStart = {};
+
+  // Para fim de mudanças em ocupantes de casas do campo
+  events.fieldSlotCardChangeEnd = {};
 
   // Para início de mudanças em fluxo
   events.flowChangeStart = {};
@@ -1117,6 +1129,146 @@ defineProperties: {
     };
   }
 
+  // Atribuição de propriedades de 'beingReadinessStart'
+  beingReadinessStart: {
+    // Identificadores
+    let beingReadinessStart = events.beingReadinessStart;
+
+    // Qualquer mudança de preparo
+    beingReadinessStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-start-any', target, handler, config )
+    };
+
+    // Mudança para estado preparado
+    beingReadinessStart.prepared = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-start-prepared', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-start-prepared', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'being-readiness-start-prepared', 'being-readiness-start-any' );
+      }
+    };
+
+    // Mudança para estado de indisponibilidade
+    beingReadinessStart.unready = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-start-unready', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-start-unready', target, handler, config )
+    };
+
+    // Mudança para estado despreparado
+    beingReadinessStart.unprepared = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-start-unprepared', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-start-unprepared', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'being-readiness-start-unprepared', 'being-readiness-start-unready', 'being-readiness-start-any' );
+      }
+    };
+
+    // Mudança para estado ocupado
+    beingReadinessStart.occupied = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-start-occupied', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-start-occupied', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'being-readiness-start-occupied', 'being-readiness-start-unready', 'being-readiness-start-any' );
+      }
+    };
+
+    // Mudança para estado esgotado
+    beingReadinessStart.exhausted = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-start-exhausted', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-start-exhausted', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'being-readiness-start-exhausted', 'being-readiness-start-unready', 'being-readiness-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'beingReadinessEnd'
+  beingReadinessEnd: {
+    // Identificadores
+    let beingReadinessEnd = events.beingReadinessEnd;
+
+    // Qualquer mudança de preparo
+    beingReadinessEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-end-any', target, handler, config )
+    };
+
+    // Mudança para estado preparado
+    beingReadinessEnd.prepared = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-end-prepared', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-end-prepared', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'being-readiness-end-prepared', 'being-readiness-end-any' );
+      }
+    };
+
+    // Mudança para estado de indisponibilidade
+    beingReadinessEnd.unready = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-end-unready', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-end-unready', target, handler, config )
+    };
+
+    // Mudança para estado despreparado
+    beingReadinessEnd.unprepared = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-end-unprepared', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-end-unprepared', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'being-readiness-end-unprepared', 'being-readiness-end-unready', 'being-readiness-end-any' );
+      }
+    };
+
+    // Mudança para estado ocupado
+    beingReadinessEnd.occupied = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-end-occupied', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-end-occupied', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'being-readiness-end-occupied', 'being-readiness-end-unready', 'being-readiness-end-any' );
+      }
+    };
+
+    // Mudança para estado esgotado
+    beingReadinessEnd.exhausted = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'being-readiness-end-exhausted', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'being-readiness-end-exhausted', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'being-readiness-end-exhausted', 'being-readiness-end-unready', 'being-readiness-end-any' );
+      }
+    };
+  }
+
   // Atribuição de propriedades de 'attachabilityChangeStart'
   attachabilityChangeStart: {
     // Identificadores
@@ -1437,6 +1589,82 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'deck-change-end-remove', 'deck-change-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'fieldSlotCardChangeStart'
+  fieldSlotCardChangeStart: {
+    // Identificadores
+    let fieldSlotCardChangeStart = events.fieldSlotCardChangeStart;
+
+    // Qualquer mudança de ocupante
+    fieldSlotCardChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'field-slot-card-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'field-slot-card-change-start-any', target, handler, config )
+    };
+
+    // Entrada de ocupante
+    fieldSlotCardChangeStart.enter = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'field-slot-card-change-start-enter', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'field-slot-card-change-start-enter', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'field-slot-card-change-start-enter', 'field-slot-card-change-start-any' );
+      }
+    };
+
+    // Saída de ocupante
+    fieldSlotCardChangeStart.leave = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'field-slot-card-change-start-leave', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'field-slot-card-change-start-leave', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'field-slot-card-change-start-leave', 'field-slot-card-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'fieldSlotCardChangeEnd'
+  fieldSlotCardChangeEnd: {
+    // Identificadores
+    let fieldSlotCardChangeEnd = events.fieldSlotCardChangeEnd;
+
+    // Qualquer mudança de ocupante
+    fieldSlotCardChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'field-slot-card-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'field-slot-card-change-end-any', target, handler, config )
+    };
+
+    // Entrada de ocupante
+    fieldSlotCardChangeEnd.enter = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'field-slot-card-change-end-enter', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'field-slot-card-change-end-enter', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'field-slot-card-change-end-enter', 'field-slot-card-change-end-any' );
+      }
+    };
+
+    // Saída de ocupante
+    fieldSlotCardChangeEnd.leave = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'field-slot-card-change-end-leave', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'field-slot-card-change-end-leave', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'field-slot-card-change-end-leave', 'field-slot-card-change-end-any' );
       }
     };
   }

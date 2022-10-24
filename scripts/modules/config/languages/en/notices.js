@@ -105,6 +105,12 @@ import * as m from '../../../../modules.js';
         return 'The target must be an unoccupied card slot.';
       case 'target-must-be-player-card-slot':
         return 'The target must be a card slot of your grid.';
+      case 'target-must-be-engagement-zone':
+        return 'The target must be an engagement zone.';
+      case 'target-must-be-occupied-engagement-zone':
+        return 'The target must be an occupied engagement zone.';
+      case 'target-must-not-have-max-player-occupants':
+        return 'The target must not have reached your occupant limit.';
       case 'target-must-be-card':
         return 'The target must be a card.';
       case 'target-must-be-player-card':

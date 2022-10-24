@@ -11,7 +11,7 @@ export const GameAction = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( this.name );
+    m.oAssert( this.name && typeof this.name == 'string' );
     m.oAssert( config.committer instanceof m.Card );
     m.oAssert( this.targetStages.length );
     m.oAssert( this.targetStages.every( stage => [ m.FlowStep, m.FlowPeriod ].some( constructor => stage.prototype instanceof constructor ) ) );
@@ -19,6 +19,7 @@ export const GameAction = function ( config = {} ) {
       commitment.type == 'dedicated' && [ 'full', 'partial' ].includes( commitment.subtype ) || commitment.type == 'free' && !commitment.subtype
     );
     m.oAssert( !this.iterativity || [ 'single', 'iterative' ].includes( this.iterativity ) );
+    m.oAssert( [ 'execute', 'validateTarget' ].every( property => typeof this[ property ] == 'function' ) );
   }
 
   // Atribuição de propriedades
@@ -108,8 +109,8 @@ defineProperties: {
       if( this.commitment.type == 'dedicated' ) {
         // Captura jogada aberta do controlador do fluxo
         let targetMove = gameMatch.flow.period instanceof m.CombatPeriod ?
-          gameMatch.flow.moves.find( move => move.source == this.committer && move.isOpen ) :
-          gameMatch.flow.moves.find( move => move.source == ( this.committer.deck?.owner ?? this.committer.summoner.deck.owner ) && move.isOpen );
+              gameMatch.flow.moves.find( move => move.source == this.committer && move.isOpen ) :
+              gameMatch.flow.moves.find( move => move.source == ( this.committer.deck?.owner ?? this.committer.summoner.deck.owner ) && move.isOpen );
 
         // Desenvolve jogada alvo
         targetMove.develop( this );
@@ -180,7 +181,7 @@ defineProperties: {
     // Não executa função caso não haja ações atuais
     if( !GameAction.currents.length ) return;
 
-    // Valida alvo da ação atual mais posterior, e captura resultado
+    // Valida alvo da ação atual mais anterior, e captura resultado
     let validationResult = GameAction.currents[ 0 ].validateTarget( currentTarget );
 
     // Caso resultado da validação não seja nulo, emite som de desfecho da validação
