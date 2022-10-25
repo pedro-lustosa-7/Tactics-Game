@@ -19,7 +19,7 @@ export const GameAction = function ( config = {} ) {
       commitment.type == 'dedicated' && [ 'full', 'partial' ].includes( commitment.subtype ) || commitment.type == 'free' && !commitment.subtype
     );
     m.oAssert( !this.iterativity || [ 'single', 'iterative' ].includes( this.iterativity ) );
-    m.oAssert( [ 'execute', 'validateTarget' ].every( property => typeof this[ property ] == 'function' ) );
+    m.oAssert( typeof this.execute == 'function' );
   }
 
   // Atribuição de propriedades

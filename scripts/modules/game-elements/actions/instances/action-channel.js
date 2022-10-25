@@ -276,16 +276,20 @@ defineProperties: {
       if( !( target instanceof targetType ) ) {
         // Notificação de validação para caso alvo escolhido seja uma casa
         if( target instanceof m.CardSlot )
-          return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
+          return target.card || target.cards?.length && target.cards.some( card => card.oCheckCursorOver() ) ?
+            null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
 
         // Notificação de validação para caso alvo da magia deva ser uma casa
-        if( targetType == m.CardSlot ) return null;
+        if( targetType == m.CardSlot && target.slot instanceof m.FieldSlot ) return null;
 
         // Notificação de validação padrão
         return m.noticeBar.show( m.languages.notices.getNoticeBarText(
           'spell-invalid-target-type', { targetType: m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }
         ), 'red', 'lowered' );
       }
+
+      // Validação do alcance
+
 
       // Para caso etapa atual seja a da alocação
       if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {

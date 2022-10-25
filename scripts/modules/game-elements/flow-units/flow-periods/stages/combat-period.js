@@ -46,42 +46,49 @@ defineProperties: {
     /// Gera as jogadas do palco
     period.setMoves = function () {
       // Identificadores
-      var gameFlow = m.GameMatch.current.flow;
+      var { decks: gameDecks, flow: gameFlow } = m.GameMatch.current,
+          beings = {};
 
-      // Geração e captura das jogadas
+      // Captura entes a receberem jogadas
+      for( let parity of [ 'odd', 'even' ] )
+        beings[ parity ] = gameDecks[ parity ].cards.beings.concat( gameDecks[ parity ].cards.flatMap( card => card.summons ?? [] ) ).filter(
+          card => card.activity == 'active' || card instanceof m.Goblin && card.activity == 'suspended'
+        );
+
+      // Itera por blocos do período
       for( let block of this.children ) {
         // Encerra iteração ao chegar ao bloco 1
         if( block.name == 'block-1' ) break;
 
+        // Itera por segmentos do bloco alvo
         for( let segment of block.children ) {
           // Captura número do segmento alvo
           let segmentNumber = segment.name.replace( /\D/g, '' );
 
-          for( let parity of segment.children ) {
-            // Captura entes da grade alvo cuja iniciativa corresponda ao número do segmento
-            let fieldBeings = m.GameMatch.current.environments.field.grids[ parity.parity ].cards.filter(
-              being => being.content.stats.attributes.current.initiative == segmentNumber
-            );
+          // Itera por paridades do segmento alvo
+          for( let parityStage of segment.children ) {
+            // Captura entes da paridade alvo cuja iniciativa corresponda ao número do segmento
+            let segmentBeings = beings[ parityStage.parity ].filter( being => being.content.stats.attributes.current.initiative == segmentNumber );
 
             // Apenas avança caso haja entes para a paridade alvo
-            if( !fieldBeings.length ) continue;
+            if( !segmentBeings.length ) continue;
 
-            // Trata entes segundo bloco atual
+            // Afunila entes alvo segundo bloco atual
             switch( block.name ) {
               case 'block-3':
-                fieldBeings = fieldBeings.filter( being => being.content.stats?.command );
+                segmentBeings = segmentBeings.filter( being => being.content.stats?.command || being.readiness.isForwarded );
                 break;
               case 'block-2':
-                fieldBeings = fieldBeings.filter( being => !being.content.stats?.command );
+                segmentBeings = segmentBeings.filter( being => !being.content.stats?.command && !being.readiness.isForwarded );
             }
 
             // Gera jogada por ente válido
-            for( let being of fieldBeings ) {
+            for( let being of segmentBeings ) {
               // Gera jogada
-              let move = new m.FlowMove( { parent: parity, source: being } );
+              let move = new m.FlowMove( { parent: parityStage, source: being } );
 
               // Inseri jogada em arranjos pertinentes
-              for( let movesArray of [ parity.children, gameFlow.moves, gameFlow.moves[ parity.parity ] ] ) movesArray.push( move );
+              for( let movesArray of [ parityStage.children, gameFlow.moves, gameFlow.moves[ parityStage.parity ] ] ) movesArray.push( move );
             }
           }
         }
@@ -106,12 +113,13 @@ defineProperties: {
         gameFlow.moves[ moveParity ].splice( gameFlow.moves[ moveParity ].indexOf( move ), 1 );
       }
 
-      // Remoção das jogadas inseridas no fluxo
+      // Itera por blocos do período
       for( let block of this.children ) {
+        // Itera por segmentos do bloco alvo
         for( let segment of block.children ) {
-          for( let parity of segment.children ) {
-            while( parity.children.length ) parity.children.shift();
-          }
+          // Itera por paridades do segmento alvo, e remove suas jogadas
+          for( let parityStage of segment.children )
+            while( parityStage.children.length ) parityStage.children.shift();
         }
       }
 

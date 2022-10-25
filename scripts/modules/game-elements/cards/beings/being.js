@@ -166,6 +166,10 @@ defineProperties: {
       if( [ 'withdrawn', 'ended' ].includes( newActivity ) && channeling )
         Object.values( channeling.paths ).flatMap( path => path.spells ).filter( spell => !spell.isInUse ).forEach( spell => spell.inactivate( newActivity ) );
 
+      // Caso se esteja no período do combate e caso ente ou não tenha sido suspenso ou não seja um goblin, desprepara-o
+      if( match.flow.period instanceof m.CombatPeriod && ( newActivity != 'suspended' || !( this instanceof m.Goblin ) ) )
+        this.readiness.change( 'unprepared' );
+
       // Sinaliza fim da mudança de uso, se aplicável
       if( formerUsage ) m.events.cardUseEnd.useOut.emit( this, { useTarget: this } );
 
@@ -392,6 +396,9 @@ defineProperties: {
 
     /// Indica estado de preparo do ente
     readiness.status = 'unprepared';
+
+    /// Indica se ente está adiantado
+    readiness.isForwarded = false;
 
     /// Altera estado de preparo do ente
     readiness.change = function ( newReadiness ) {

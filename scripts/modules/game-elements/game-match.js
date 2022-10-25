@@ -106,8 +106,11 @@ export const GameMatch = function ( config = {} ) {
   for( let flowEvent of [ 'turn', 'postCombatBreakPeriod' ] )
     m.events.flowChangeStart[ flowEvent ].add( this, this.flow.applyStepEndConditions, { context: this.flow } );
 
-  /// Abertura de jogadas
+  /// Abertura de jogadas, e preparo dos entes
   m.events.flowChangeEnd.parity.add( this, this.flow.openMoves, { context: this.flow } );
+
+  /// Despreparo dos entes, e definição de entes adiantados
+  m.events.flowChangeStart.combatPeriod.add( this, this.flow.resetReadiness, { context: this.flow } );
 
   /// Avanço do fluxo
   m.events.flowChangeEnd.parity.add( this, this.flow.advance, { context: this.flow } );
@@ -542,6 +545,15 @@ defineProperties: {
 
         // Adiciona fichas ao arranjo de cartas alvo
         targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
+
+        // Itera por cartas a se conceder ações
+        for( let card of targetCards ) {
+          // Filtra ativos
+          if( !( card instanceof m.Being ) ) continue;
+
+          // Adiciona evento para controlar ações do ente em função de sua disponibilidade
+          m.events.beingReadinessEnd.any.add( card, this.controlCombatActions, { context: this } );
+        }
       }
 
       // Gera ações do período da remobilização
@@ -734,6 +746,15 @@ defineProperties: {
 
         // Adiciona fichas ao arranjo de cartas alvo
         targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
+
+        // Itera por cartas a se conceder ações
+        for( let card of targetCards ) {
+          // Filtra ativos
+          if( !( card instanceof m.Being ) ) continue;
+
+          // Adiciona evento para controlar ações do ente em função de sua disponibilidade
+          m.events.beingReadinessEnd.any.remove( card, this.controlCombatActions, { context: this } );
+        }
       }
 
       // Remove ações do período da remobilização
@@ -764,6 +785,76 @@ defineProperties: {
           for( let action of [ m.ActionSummon ] )
             m.events.cardUseEnd.any.remove( card, action.controlAvailability, { context: action } );
         }
+      }
+    }
+
+    /// Controla ações do período do combate
+    flow.controlCombatActions = function ( eventData = {} ) {
+      // Identificadores
+      var { eventTarget: being, eventCategory, eventType } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.period instanceof m.CombatPeriod );
+        m.oAssert( being instanceof m.Being );
+        m.oAssert( eventCategory == 'being-readiness' );
+        m.oAssert( eventType == being.readiness.status );
+      }
+
+      // Identifica estado de preparo atual do ente alvo, e executa função lhe atinente
+      switch( eventType ) {
+        case 'prepared':
+          return controlPreparedActions.call( this );
+        case 'unprepared':
+          return controlUnpreparedActions.call( this );
+        case 'occupied':
+          return controlOccupiedActions.call( this );
+        case 'exhausted':
+          return controlExhaustedActions.call( this );
+      }
+
+      // Controla ações de entes preparados
+      function controlPreparedActions() {
+        // Limpa controle de ações de ente
+        clearActions();
+
+        // Controle de canalizar
+        channelControl: {
+          // Caso ente alvo não seja um canalizador, encerra bloco
+          if( !being.content.stats?.combativeness?.channeling ) break channelControl;
+
+          // Executa controle de 'Canalizar'
+          m.ActionChannel.controlAvailability( { eventTarget: being } );
+
+          // Caso ainda não exista, adiciona evento para o controle da disponibilidade de ação 'Canalizar'
+          m.events.cardActivityEnd.any.add( being, m.ActionChannel.controlAvailability, { context: m.ActionChannel } );
+        }
+      }
+
+      // Controla ações de entes despreparados
+      function controlUnpreparedActions() {
+        // Limpa controle de ações de ente
+        clearActions();
+      }
+
+      // Controla ações de entes ocupados
+      function controlOccupiedActions() {
+
+      }
+
+      // Controla ações de entes esgotados
+      function controlExhaustedActions() {
+
+      }
+
+      // Remove de ente alvo todas as ações e eventos relativos a ela
+      function clearActions() {
+        // Remoção de ações
+        while( being.actions.length ) being.actions.shift();
+
+        // Remoção de eventos de atividade
+        for( let action of [ m.ActionChannel ] )
+          m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
       }
     }
 
@@ -863,23 +954,23 @@ defineProperties: {
       }
     }
 
-    /// Abre jogadas, para que possam ser desenvolvidas
+    /// Abre jogadas, e prepara seus entes
     flow.openMoves = function ( eventData = {} ) {
       // Se chamada via evento, apenas executa função ao início do estágio alvo
       if( eventData.method && eventData.method != 'start' ) return false;
 
       // Identificadores
       var { players: matchPlayers, decks: matchDecks, environments: matchEnvironments } = match,
-          { stage: targetStage = this.parity } = eventData;
+          { stage: parityStage = this.parity } = eventData;
 
       // Validação
-      if( m.app.isInDevelopment ) m.oAssert( targetStage instanceof m.FlowParity );
+      if( m.app.isInDevelopment ) m.oAssert( parityStage instanceof m.FlowParity );
 
       // Identifica se jogadas do estágio alvo devem ser abertas segundo a etapa
       switch( this.step.name ) {
         case 'arrangement-step': {
           // Identificadores
-          let isWithValidSideDeck = Boolean( matchDecks[ targetStage.parity ].sideDeck?.cards.some( card => !card.content.stats?.command ) );
+          let isWithValidSideDeck = Boolean( matchDecks[ parityStage.parity ].sideDeck?.cards.some( card => !card.content.stats?.command ) );
 
           // Não abre jogadas da etapa do arranjo caso seu controlador não tenha um baralho coadjuvante válido
           if( !isWithValidSideDeck ) return false;
@@ -889,8 +980,8 @@ defineProperties: {
         }
         case 'deployment-step': {
           // Identificadores
-          let isWithFullFieldGrid = matchEnvironments.field.grids[ targetStage.parity ].slots.every( slot => slot.card ),
-              isWithoutFullCommitters = matchDecks[ targetStage.parity ].cards.beings.every(
+          let isWithFullFieldGrid = matchEnvironments.field.grids[ parityStage.parity ].slots.every( slot => slot.card ),
+              isWithoutFullCommitters = matchDecks[ parityStage.parity ].cards.beings.every(
                 being => !being.actions.some( action => action.commitment.subtype == 'full' )
               );
 
@@ -902,7 +993,7 @@ defineProperties: {
         }
         case 'allocation-step': {
           // Identificadores
-          let { beings: deckBeings, items: deckItems, spells: deckSpells } = matchDecks[ targetStage.parity ].cards,
+          let { beings: deckBeings, items: deckItems, spells: deckSpells } = matchDecks[ parityStage.parity ].cards,
               isEquipDoable =
                 deckBeings.some( card => card.actions.some( action => action instanceof m.ActionEquip ) ) &&
                 deckItems.some( card => card.activity == 'suspended' ),
@@ -919,8 +1010,42 @@ defineProperties: {
         }
       }
 
-      // Abre jogadas do estágio alvo
-      for( let move of targetStage.children ) move.isOpen = true;
+      // Itera por jogadas na paridade alvo
+      for( let move of parityStage.children ) {
+        // Abre jogada alvo
+        move.isOpen = true;
+
+        // Caso se esteja no período do combate, prepara seu ente
+        if( this.period instanceof m.CombatPeriod ) move.source.readiness.change( 'prepared' );
+      }
+    }
+
+    /// Desprepara entes, e define os a serem considerados adiantados no próximo combate
+    flow.resetReadiness = function ( eventData = {} ) {
+      // Apenas executa função ao fim do estágio alvo
+      if( eventData.method != 'end' ) return false;
+
+      // Identificadores
+      var { decks: matchDecks } = match,
+          matchBeings = [];
+
+      // Captura entes da partida
+      for( let parity of [ 'odd', 'even' ] )
+        matchBeings = matchBeings.concat( matchDecks[ parity ].cards.beings.concat( matchDecks[ parity ].cards.flatMap( card => card.summons ?? [] ) ) );
+
+      // Itera por entes da partida
+      for( let being of matchBeings ) {
+        // Desprepara ente
+        being.readiness.change( 'unprepared' );
+
+        // Filtra comandantes
+        if( being.content.stats?.command ) continue;
+
+        // Define adiantamento do ente para o próximo combate
+        being.readiness.isForwarded = this.moves.some(
+          move => move.source == being && move.development == 0 && ( being.activity == 'active' || being instanceof m.Goblin && being.activity == 'suspended' )
+        );
+      }
     }
 
     /// Avança fluxo, em alguns casos após certo intervalo

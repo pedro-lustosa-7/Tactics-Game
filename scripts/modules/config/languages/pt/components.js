@@ -206,9 +206,11 @@ import * as m from '../../../../modules.js';
         // Texto suspenso para seção de alvo
         frameData.target = (
           ( sourceOwner ? `Pertencido por ${ sourceOwner.content.designation.title } em ${ sourceOwner.slot.name }` : '' ) +
-          ( sourceAttacher ?
+          ( sourceAttacher && sourceAttacher instanceof m.Card ?
               `\nVinculado a ${ sourceAttacher.content.designation.title } em ${ sourceAttacher.slot?.name ?? sourceAttacher.summoner.slot.name }` :
-              sourceCard.isToAttach ? '\nVinculável' : '\nInvinculável'
+            sourceAttacher && sourceAttacher instanceof m.CardSlot ?
+              `\nVinculado a ${ sourceAttacher.name }` :
+            sourceCard.isToAttach ? '\nVinculável' : '\nInvinculável'
           )
         ).trimStart();
 
