@@ -56,18 +56,18 @@ defineProperties: {
       } );
 
       // Interrompe execução da função para seleção de seu alvo
-      let target = this.target = yield;
+      let targetSpell = this.target = yield;
 
       // Remove barra sobre seleção do alvo da ação
       actionTargetBar.remove();
 
       // Define custo de fluxo da ação como igual ao do para canalização da magia alvo
-      this.flowCost = target.content.stats.current.flowCost.toChannel;
+      this.flowCost = targetSpell.content.stats.current.flowCost.toChannel;
 
       // Para caso magia tenha um alvo
-      if( target.content.typeset.attachability ) {
+      if( targetSpell.content.typeset.attachability ) {
         // Monta barra sobre notificação de seleção do alvo da magia
-        let spellTargetsBar = new m.RemovableBar( {
+        let spellTargetBar = new m.RemovableBar( {
           name: this.name,
           barText: m.languages.notices.getMiscText( 'choose-target-for-spell' ),
           cancelAction: this.cancel.bind( this )
@@ -76,21 +76,21 @@ defineProperties: {
         // Interrompe execução da função para seleção do alvo de sua magia
         let spellTarget = yield;
 
-        // Caso magia ainda esteja sem nenhum alvo, inseri o atual em seu arranjo
-        if( !target.targets.length ) target.targets.push( spellTarget );
+        // Define alvo da magia como o atual
+        targetSpell.target = spellTarget;
 
         // Remove barra sobre seleção do alvo da magia
-        spellTargetsBar.remove();
+        spellTargetBar.remove();
       }
 
       // Para caso magia tenha custo de mana para canalização
-      if( target.content.stats.current.manaCost.toChannel.min ) {
+      if( targetSpell.content.stats.current.manaCost.toChannel.min ) {
         // Identificadores
-        let spellPath = target.content.typeset.path,
-            manaCost = target.content.stats.current.manaCost.toChannel,
+        let spellPath = targetSpell.content.typeset.path,
+            manaCost = targetSpell.content.stats.current.manaCost.toChannel,
             channelerMana = committer.content.stats.combativeness.channeling.mana,
             adjustedMana = {
-              min: target.applyPolarityBurden( manaCost.min, committer ), max: target.applyPolarityBurden( manaCost.max, committer )
+              min: targetSpell.applyPolarityBurden( manaCost.min, committer ), max: targetSpell.applyPolarityBurden( manaCost.max, committer )
             };
 
         // Atribui custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
@@ -106,7 +106,7 @@ defineProperties: {
       }
 
       // Ativa magia, caso ela ainda não o tenha sido
-      if( target.activity != 'active' ) target.activate( committer );
+      if( targetSpell.activity != 'active' ) targetSpell.activate( committer );
 
       // Aciona ação
       this.commit();
@@ -115,7 +115,7 @@ defineProperties: {
       this.flowCost = 0;
 
       // Usa magia
-      target.use();
+      targetSpell.use();
 
       // Retorna ação
       return this;
@@ -270,39 +270,31 @@ defineProperties: {
     /// Valida alvo da magia
     action.validateSpellTarget = function ( target ) {
       // Identificadores
-      var targetType = this.target.content.typeset.attachability;
+      var spellAttachability = this.target.content.typeset.attachability,
+          formerChanneler = this.target.channeler;
 
-      // Validação da vinculação
-      if( !( target instanceof targetType ) ) {
+      // Para caso alvo da magia seja diferente do escolhido
+      if( !( target instanceof spellAttachability ) ) {
         // Notificação de validação para caso alvo escolhido seja uma casa
         if( target instanceof m.CardSlot )
           return target.card || target.cards?.length && target.cards.some( card => card.oCheckCursorOver() ) ?
             null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
 
-        // Notificação de validação para caso alvo da magia deva ser uma casa
-        if( targetType == m.CardSlot && target.slot instanceof m.FieldSlot ) return null;
-
-        // Notificação de validação padrão
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText(
-          'spell-invalid-target-type', { targetType: m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }
-        ), 'red', 'lowered' );
+        // Filtra magias cujo alvo seja uma casa e cujo alvo passado tenha sido uma carta
+        if( spellAttachability == m.CardSlot && target.slot instanceof m.FieldSlot ) return null;
       }
 
-      // Validação do alcance
+      // Para que alvo da magia seja validado, define temporariamente seu canalizador como o acionante
+      this.target.channeler = this.committer;
 
+      // Aplica validação do alvo da magia
+      let spellTargetValidation = m.Spell.validateTarget( this.target, target );
 
-      // Para caso etapa atual seja a da alocação
-      if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
-        // Validação do jogador
-        if( this.committer.deck.owner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-component' ), 'red', 'lowered' );
-      }
+      // Redefine canalizador da magia para seu valor original
+      this.target.channeler = formerChanneler;
 
-      // Validação do alvo da magia segundo seu efeito, se aplicável
-      if( this.target.content.effects.validateTarget && !this.target.content.effects.validateTarget( target ) ) return false;
-
-      // Prossegue com execução da ação
-      return this.currentExecution.next( target );
+      // Prossegue com execução da ação em função de se alvo da magia foi validado ou não
+      return spellTargetValidation ? this.currentExecution.next( target ) : false;
     }
 
     // Atribuição de propriedades de 'commitment'

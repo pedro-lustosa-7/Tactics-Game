@@ -188,4 +188,62 @@ defineProperties: {
     if( validationResult !== null )
       validationResult ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
   }
+
+  // Valida se alvo está dentro do alcance passado, e retorna alcance efetivo
+  GameAction.validateRange = function ( sourceSlot, targetSlot, maxRange ) {
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( [ sourceSlot, targetSlot ].every(
+        slot => slot instanceof m.CardSlot && [ m.Field, m.Table ].some( constructor => slot.environment instanceof constructor )
+      ) );
+      m.oAssert( [ /^M[0-8]$/, /^R[0-5]$/, /^G[0-2]$/ ].some( regex => regex.test( maxRange ) ) );
+    }
+
+    // Para origens que não sejam uma casa do campo, invalida alcance
+    if( !( sourceSlot instanceof m.FieldSlot ) ) return false;
+
+    // Para um alcance do escopo próximo, valida-o em função de se casa de origem e de destino são as mesmas
+    if( maxRange.startsWith( 'M' ) ) return sourceSlot == targetSlot ? maxRange : false;
+
+    // Para um alcance do escopo global
+    if( maxRange.startsWith( 'G' ) ) {
+      // Para 'G0', sempre retorna que alcance é inválido
+      if( maxRange.endsWith( '0' ) ) return false;
+
+      // Para 'G1', retorna que alcance é válido se a casa de destino estiver no campo
+      if( maxRange.endsWith( '1' ) ) return targetSlot instanceof m.FieldSlot ? maxRange : false;
+
+      // Para 'G2', retorna alcance efetivo em função de ambiente da casa de destino
+      if( maxRange.endsWith( '2' ) ) return targetSlot instanceof m.FieldSlot ? 'G1' : 'G2';
+    }
+
+    // Para alcances de escopo distante
+    rangedScope: {
+      // Para destinos que não sejam uma casa do campo, invalida alcance
+      if( !( targetSlot instanceof m.FieldSlot ) ) return false;
+
+      // Identificadores
+      let field = sourceSlot.environment,
+          fieldSlots = [ ...field.grids.odd.slots, ...field.divider.slots, ...field.grids.even.slots ],
+          fieldRows = fieldSlots.oChunk( value => value.name.endsWith( '1' ) ),
+          sourceRowIndex = fieldRows.findIndex( row => row.includes( sourceSlot ) ),
+          targetRowIndex = fieldRows.findIndex( row => row.includes( targetSlot ) ),
+          sourceColumnIndex = fieldRows[ sourceRowIndex ].findIndex( slot => slot == sourceSlot ),
+          targetColumnIndex = fieldRows[ targetRowIndex ].findIndex( slot => slot == targetSlot ),
+          maxExtension = Number( maxRange.slice( maxRange.search( /\d/ ) ) ),
+          effectiveExtension = 0;
+
+      // Acrescenta à extensão efetiva do alcance a quantidade de casas que separam verticalmente a origem do destino
+      effectiveExtension += Math.abs( sourceRowIndex - targetRowIndex );
+
+      // Acrescenta à extensão efetiva do alcance a quantidade de casas que separam horizontalmente a origem do destino
+      effectiveExtension += Math.abs( sourceColumnIndex - targetColumnIndex );
+
+      // Caso extensão efetiva seja maior que o alcance máximo, invalida-o
+      if( effectiveExtension > maxExtension ) return false;
+
+      // Retorna alcance efetivo
+      return 'R' + effectiveExtension;
+    }
+  }
 }

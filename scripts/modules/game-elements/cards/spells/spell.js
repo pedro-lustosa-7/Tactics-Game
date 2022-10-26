@@ -16,7 +16,7 @@ export const Spell = function ( config = {} ) {
     m.oAssert( [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ].includes( typeset.path ) );
     m.oAssert( [ 'positive', 'apolar', 'negative' ].includes( typeset.polarity ) );
     m.oAssert( [ 'immediate', 'sustained', 'persistent', 'permanent' ].includes( typeset.duration ) );
-    m.oAssert( [ 'R0', 'R1', 'R2', 'R3', 'R4', 'R5', 'G0', 'G1', 'G2' ].includes( stats.current.range ) );
+    m.oAssert( [ /^R[0-5]$/, /^G[0-2]$/ ].some( regex => regex.test( stats.current.range ) ) );
     m.oAssert( stats.current.flowCost.toChannel >= 0 && stats.current.flowCost.toChannel <= stats.current.flowCost.maxChanneling );
     m.oAssert( stats.current.manaCost.maxUsage >= 0 && stats.current.manaCost.maxUsage <= 20 );
     m.oAssert( [ 'min', 'max' ].every( value => stats.current.manaCost.toChannel[ value ] >= 0 ) );
@@ -84,8 +84,8 @@ defineProperties: {
     /// Indica canalizador dono da magia
     spell.channeler = null;
 
-    /// Indica alvos da magia
-    spell.targets = [];
+    /// Indica alvo direto da magia
+    spell.target = null;
 
     /// Indica magia que se opõe a atual
     spell.oppositeSpell = null;
@@ -191,11 +191,15 @@ defineProperties: {
       if( m.app.isInDevelopment ) {
         m.oAssert( this.activity == 'active' );
         m.oAssert( this.channeler );
-        m.oAssert( !this.isToAttach || this.targets.length == 1 );
+        m.oAssert( !this.content.typeset.attachability || this.target );
+        m.oAssert( !this.isToAttach || this.target.maxAttachments?.spell );
       }
 
       // Encerra função caso magia já esteja sendo usada
-      if( this.isInUse ) return false;
+      if( this.isInUse ) return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-already-in-use' ), 'red', 'lowered' );
+
+      // Caso magia tenha um alvo, valida-o, e encerra função caso ele tenha sido invalidado
+      if( this.target && !Spell.validateTarget( this, this.target ) ) return false;
 
       // Sinaliza início da mudança de uso
       for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseStart.useIn.emit( eventTarget, { useTarget: this } );
@@ -219,7 +223,7 @@ defineProperties: {
       }
 
       // Caso magia deva ser vinculada ao alvo, realiza esse processo
-      if( this.isToAttach ) this.targets[0].attach( this );
+      if( this.isToAttach ) this.target.attach( this );
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseEnd.useIn.emit( eventTarget, { useTarget: this } );
@@ -270,8 +274,8 @@ defineProperties: {
       // Desvincula magia de vinculante, quando existente
       this.attacher?.detach( this );
 
-      // Limpa alvos da magia
-      while( this.targets.length ) this.targets.shift();
+      // Nulifica alvo da magia
+      this.target = null;
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.channeler ] )
@@ -405,8 +409,8 @@ defineProperties: {
       // Apenas executa função caso ação alvo seja 'canalizar'
       if( action.name != 'action-channel' ) return;
 
-      // Limpa alvos da magia
-      while( this.targets.length ) this.targets.shift();
+      // Nulifica alvo da magia
+      this.target = null;
 
       // Limpa mana atribuído para magia, quando aplicável
       if( channelerMana ) channelerMana.assigned = 0;
@@ -498,6 +502,53 @@ defineProperties: {
 
     /// Custo de mana máximo para canalização
     currentManaCostToChannel.max = 0;
+  }
+
+  // Valida alvo da magia alvo
+  Spell.validateTarget = function ( spell, target ) {
+    // Identificadores
+    var { path: spellPath, attachability: spellAttachability } = spell.content.typeset,
+        spellRange = spell.content.stats.current.range;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( spell instanceof Spell );
+      m.oAssert( !spell.target || spell.target == target );
+    }
+
+    // Invalida magia caso seu alvo não seja de um tipo válido
+    if( !( target instanceof spellAttachability ) )
+      return m.noticeBar.show( m.languages.notices.getNoticeBarText(
+         'spell-invalid-target-type', { spellAttachability: m.languages.keywords.getAttachability( spellAttachability.name, { plural: true } ).toLowerCase() }
+      ), 'red', 'lowered' );
+
+    // Para magias vinculáveis
+    if( spell.isToAttach ) {
+      // Invalida magia caso seu alvo não possa ser vinculado a magias
+      if( !target.maxAttachments?.spell )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-target-cannot-be-attacher' ), 'red', 'lowered' );
+
+      // Encerra função caso alvo tenha atingido seu limite de magias vinculadas
+      if( Object.values( target.attachments ).flat().filter( attachment => attachment instanceof Spell ).length >= target.maxAttachments.spell )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-over-max-attachments' ), 'red', 'lowered' );
+    }
+
+    // Validação do alcance
+    if( !m.GameAction.validateRange( spell.channeler.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
+      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-invalid-range' ), 'red', 'lowered' );
+
+    // Para caso etapa atual seja a da alocação
+    if( m.GameMatch.current?.flow.step instanceof m.AllocationStep ) {
+      // Validação do jogador
+      if( spell.channeler.deck.owner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-component' ), 'red', 'lowered' );
+    }
+
+    // Validação do alvo da magia segundo seu efeito, se aplicável
+    if( spell.content.effects.validateTarget && !spell.content.effects.validateTarget( target ) ) return false;
+
+    // Indica que alvo da magia foi validado com sucesso
+    return true;
   }
 }
 

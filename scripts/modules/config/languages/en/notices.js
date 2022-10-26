@@ -150,8 +150,12 @@ import * as m from '../../../../modules.js';
         return 'The sum of this spell\'s flow cost and the flow cost already spent in this step by the committer must not exceed 5.';
       case 'combat-period-invalid-flow-cost':
         return 'The action\'s flow cost must be less than the remaining segments of the current period.';
+      case 'spell-already-in-use':
+        return 'The spell is already in use.';
       case 'spell-invalid-target-type':
-        return `This spell can only target ${ config.targetType }.`;
+        return `This spell can only target ${ config.spellAttachability }.`;
+      case 'spell-invalid-range':
+        return `The target must be within the spell's range.`;
       case 'target-must-be-item-or-committer':
         return 'The target must be an item or the committer.';
       case 'target-must-be-active':
@@ -232,6 +236,10 @@ import * as m from '../../../../modules.js';
         return 'The item weight score must not cause the attacher\'s weight count be over 5.';
       case 'item-over-max-attachments':
         return 'The attacher has reached their attachment limit for the item\'s equipage.';
+      case 'spell-target-cannot-be-attacher':
+        return 'The target must be able to be an attacher of spells.';
+      case 'spell-over-max-attachments':
+        return 'The attacher has reached their limit of attached spells.';
       case 'garment-weight-must-be-distinct':
         return 'The garment must have a weight distinct from that of the garment already attached to the attacher.';
       case 'deck-building-no-card-to-filter':

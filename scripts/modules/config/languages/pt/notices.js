@@ -150,8 +150,12 @@ import * as m from '../../../../modules.js';
         return 'O custo de fluxo da magia somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.';
       case 'combat-period-invalid-flow-cost':
         return 'O custo de fluxo da ação deve ser menor que os segmentos restantes do período atual.';
+      case 'spell-already-in-use':
+        return 'A magia já está em uso.';
       case 'spell-invalid-target-type':
-        return `Essa magia apenas pode mirar ${ config.targetType }.`;
+        return `Essa magia apenas pode mirar ${ config.spellAttachability }.`;
+      case 'spell-invalid-range':
+        return `O alvo deve ser abarcado pelo alcance da magia.`;
       case 'target-must-be-item-or-committer':
         return 'O alvo deve ser um equipamento ou o acionante.';
       case 'target-must-be-active':
@@ -232,6 +236,10 @@ import * as m from '../../../../modules.js';
         return 'A pontuação de peso do equipamento não deve fazer com que a contagem de peso do vinculante ultrapasse 5.';
       case 'item-over-max-attachments':
         return 'O vinculante já alcançou seu limite de vinculados para a equipagem do equipamento.';
+      case 'spell-target-cannot-be-attacher':
+        return 'O alvo deve ser capaz de ser um vinculante de magias.';
+      case 'spell-over-max-attachments':
+        return 'O vinculante já alcançou seu limite de magias vinculadas.';
       case 'garment-weight-must-be-distinct':
         return 'O traje deve ter um peso distinto daquele do traje já vinculado ao vinculante.';
       case 'deck-building-no-card-to-filter':

@@ -21,9 +21,6 @@ export const FieldSlot = function ( config = {} ) {
 
   // Configurações da casa
 
-  /// Vinculatividade
-  Object.oAssignByCopy( this, m.attachable.call( this ) );
-
   /// Interatividade
   this.interactive = true;
 
@@ -40,6 +37,18 @@ defineProperties: {
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( slot instanceof FieldSlot );
+
+    // Atribuição de propriedades iniciais
+
+    /// Vinculatividade
+    Object.oAssignByCopy( slot, m.attachable.call( slot ) );
+
+    // Atribuição de propriedades de 'maxAttachments'
+    let maxAttachments = slot.maxAttachments;
+
+    /// Magias
+    maxAttachments.spell = 1;
+
   }
 }
 
