@@ -153,7 +153,7 @@ import * as m from '../../../../modules.js';
       case 'spell-already-in-use':
         return 'The spell is already in use.';
       case 'spell-invalid-target-type':
-        return `This spell can only target ${ config.spellAttachability }.`;
+        return `This spell can only target ${ config.targetType }.`;
       case 'spell-invalid-range':
         return `The target must be within the spell's range.`;
       case 'target-must-be-item-or-committer':

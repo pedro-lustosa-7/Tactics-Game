@@ -88,7 +88,7 @@ defineProperties: {
 
       // Validação do jogador
       if( committerOwner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-component' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-component' ) );
 
       // Validação para cartas
       if( target instanceof m.Card ) {
@@ -98,23 +98,23 @@ defineProperties: {
 
         // Validação da distinção de alvo
         if( this.committer == target )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-committer' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-committer' ) );
 
         // Validação da atividade
         if( target.activity != 'active' )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'card-target-must-be-active' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'card-target-must-be-active' ) );
 
         // Validação da localização
         if( !this.committer.slot.environment.grids[ committerOwner.parity ].cards.includes( target ) )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-in-player-grid' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-in-player-grid' ) );
 
         // Validação da ação
         if( !target.actions.some( action => action instanceof ActionRelocate ) )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-able-to-commit-relocate' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-able-to-commit-relocate' ) );
 
         // Validação da jogada
         if( m.GameMatch.current.flow.moves[ committerOwner.parity ].filter( move => move.isOpen ).length < 2 )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-able-to-do-distinct-move' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-able-to-do-distinct-move' ) );
 
         // Remove do campo alvo e acionante
         for( let card of [ this.committer, target ] ) m.GameMatch.current.environments.field.remove( card );

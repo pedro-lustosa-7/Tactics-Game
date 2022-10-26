@@ -85,11 +85,11 @@ defineProperties: {
       if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) {
         // Validação do componente
         if( target instanceof m.Card || target.card instanceof m.Card )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-unoccupied-card-slot' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-unoccupied-card-slot' ) );
 
         // Validação do jogador
         if( committerOwner != target.owner )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card-slot' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card-slot' ) );
       }
 
       // Para caso se esteja no período do combate
@@ -99,15 +99,15 @@ defineProperties: {
 
         // Validação do componente
         if( !( target instanceof m.EngagementZone ) )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-engagement-zone' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-engagement-zone' ) );
 
         // Validação da ocupação
         if( !target.cards.length )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-occupied-engagement-zone' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-occupied-engagement-zone' ) );
 
         // Validação do limite de cartas
         if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-have-max-player-occupants' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-have-max-player-occupants' ) );
       }
 
       // Prossegue com execução da ação

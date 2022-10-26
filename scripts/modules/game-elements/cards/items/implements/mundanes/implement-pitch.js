@@ -70,17 +70,17 @@ defineProperties: {
       if( !( attacher instanceof targetType ) )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText(
           'item-invalid-target-type', { targetType: m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }
-        ), 'red','lowered' );
+        ) );
 
       // Invalida vinculante caso não tenha ataque 'disparar'
       if( !attacherAttacks.some( attack => attack.name == 'shoot' ) )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText(
           'attacher-invalid-attack', { attack: m.languages.keywords.getManeuver( 'shoot' ).toLowerCase() }
-        ), 'red', 'lowered' );
+        ) );
 
       // Invalida vinculante caso dano principal de seu ataque 'disparar' não seja de perfuração
       if( Object.keys( attacherAttacks.find( attack => attack.name == 'shoot' ).damage )[0] != 'pierce' )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'shoot-invalid-damage' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'shoot-invalid-damage' ) );
 
       // Indica que vinculante é válido
       return true;

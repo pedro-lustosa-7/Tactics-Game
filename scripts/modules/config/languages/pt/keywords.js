@@ -211,6 +211,10 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Magias' : 'Magia';
         case 'CardSlot':
           return config.plural ? 'Casas' : 'Casa';
+        case 'FieldGridSlot':
+          return config.plural ? 'Casas da Grade do Campo' : 'Casa da Grade do Campo';
+        case 'EngagementZone':
+          return config.plural ? 'Zonas de Engajamento' : 'Zona de Engajamento';
         default:
           return m.languages.defaultFallback;
       }

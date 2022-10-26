@@ -15,7 +15,7 @@ defineProperties: {
   noticeBar.hidingTimeout = null;
 
   // Indica classes aplicáveis para adição à barra de notificações
-  noticeBar.allowedClasses = [ 'lowered', 'green', 'ocher', 'red', 'fast' ];
+  noticeBar.allowedClasses = [ 'lifted', 'ocher', 'green', 'fast' ];
 
   // Configurações iniciais da barra de notificações
   noticeBar.init = function () {

@@ -202,33 +202,33 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
+        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Spell ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-spell' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-spell' ) );
 
       // Validação [da atividade/do dono]
       if( target.activity != 'suspended' && target.channeler != this.committer )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-spell-suspended-or-active' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-spell-suspended-or-active' ) );
 
       // Validação do uso
       if( target.isInUse )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-in-disuse' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-in-disuse' ) );
 
       // Validação da senda
       if( !channelerPaths[ target.content.typeset.path ].skill )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-in-channeler-paths' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-in-channeler-paths' ) );
 
       // Para caso etapa atual seja a da alocação
       if( m.GameMatch.current.flow.step instanceof m.AllocationStep ) {
         // Validação do tipo de magia
         if( target.content.typeset.duration != 'persistent' && target.content.typeset.attachability != m.Spell )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-spell-targets' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-spell-targets' ) );
       }
 
       // Para magias com custo de mana para canalização
@@ -241,7 +241,7 @@ defineProperties: {
         // Validação do custo de mana
         if( channelerMana < adjustedMinMana )
           return m.noticeBar.show(
-            m.languages.notices.getNoticeBarText( 'target-mana-cost-must-be-paid', { polarityBurden: minMana != adjustedMinMana } ), 'red', 'lowered'
+            m.languages.notices.getNoticeBarText( 'target-mana-cost-must-be-paid', { polarityBurden: minMana != adjustedMinMana } )
           );
       }
 
@@ -253,11 +253,11 @@ defineProperties: {
 
         // Validação do custo de fluxo para a etapa da alocação
         if( gameFlow.step instanceof m.AllocationStep && this.committer.actions.spentFlowCost + targetFlowCost > 5 )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-invalid-flow-cost' ), 'red', 'lowered' )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-invalid-flow-cost' ) )
 
         // Validação do custo de fluxo para a etapa da batalha
         else if( gameFlow.block?.name == 'block-1' && +gameFlow.segment.name.slice( gameFlow.segment.name.search( /\d/ ) ) - targetFlowCost <= 0 )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'combat-period-invalid-flow-cost' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'combat-period-invalid-flow-cost' ) );
       }
 
       // Validação do dono da magia segundo seu efeito, se aplicável
@@ -278,7 +278,7 @@ defineProperties: {
         // Notificação de validação para caso alvo escolhido seja uma casa
         if( target instanceof m.CardSlot )
           return target.card || target.cards?.length && target.cards.some( card => card.oCheckCursorOver() ) ?
-            null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
+            null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
         // Filtra magias cujo alvo seja uma casa e cujo alvo passado tenha sido uma carta
         if( spellAttachability == m.CardSlot && target.slot instanceof m.FieldSlot ) return null;

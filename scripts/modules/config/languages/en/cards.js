@@ -1590,9 +1590,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Well, I made a whirlwind nearby, and led it into the center of the battle. And it ended the fight, as you wanted; it\'s not my fault to where its winds took some of ours.',
                 effects:
-                  'Target must be an engagement zone.\n\n' +
-                  'Target\'s occupants are exhausted, and you can move each one to [engagement zones/their player\'s unoccupied card slots] that are encompassed by a range of R scope and maximum extension equal to the mana spent on this spell\'s channeling minus 1. ' +
-                  'Per occupant you move, the opponent can spend 1 incontestable fate point to move another, under equal restrictions.'
+                  'Target\'s occupants are exhausted, and you can move each one to [engagement zones/their player\'s unoccupied card slots] that are encompassed by a range of R scope and maximum extension equal to the mana spent on this spell\'s channeling minus 1.\n\n' +
+                  'Per target\'s occupant you move, the opponent can spend 1 incontestable fate point to move another, under equal restrictions.'
               }
             case 'air-cocoon':
               return {

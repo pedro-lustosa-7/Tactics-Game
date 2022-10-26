@@ -37,7 +37,7 @@ defineProperties: {
     let typeset = content.typeset;
 
     /// Vinculação
-    typeset.attachability = m.CardSlot;
+    typeset.attachability = m.EngagementZone;
 
     /// Disponibilidade
     typeset.availability = 3;

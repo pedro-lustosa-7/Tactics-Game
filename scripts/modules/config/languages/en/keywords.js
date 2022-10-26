@@ -201,6 +201,10 @@ import * as m from '../../../../modules.js';
           return config.plural ? 'Spells' : 'Spell';
         case 'CardSlot':
           return config.plural ? 'Card Slots' : 'Card Slot';
+        case 'FieldGridSlot':
+          return config.plural ? 'Field Grid Slots' : 'Field Grid Slot';
+        case 'EngagementZone':
+          return config.plural ? 'Engagement Zones' : 'Engagement Zone';
         default:
           return m.languages.defaultFallback;
       }

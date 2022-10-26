@@ -73,23 +73,23 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
+        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Item ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-item' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-item' ) );
 
       // Validação do tipo de vinculação
       if( target.isEmbedded )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-external-item' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-external-item' ) );
 
       // Validação da atividade
       if( target.activity != 'suspended' )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-suspended' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-suspended' ) );
 
       // Caso o alvo do equipamento seja um humanoide, tenta o equipar em acionante, e, havendo sucesso, prossegue com execução da ação
       if( target.content.typeset.attachability == m.Humanoid ) return target.activate( this.committer ) ? this.currentExecution.next( target ) : false;
@@ -99,7 +99,7 @@ defineProperties: {
 
       // Validação de vinculantes válidos para o alvo
       if( !validAttachers.length )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'no-valid-attachers' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'no-valid-attachers' ) );
 
       // Caso haja apenas 1 vinculante válido, tenta vincular a ele equipamento alvo, e, havendo sucesso, prossegue com execução da ação
       if( validAttachers.length == 1 ) return target.activate( validAttachers[ 0 ] ) ? this.currentExecution.next( target ) : false;

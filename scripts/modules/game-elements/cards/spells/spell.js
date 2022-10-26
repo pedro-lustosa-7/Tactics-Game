@@ -196,7 +196,7 @@ defineProperties: {
       }
 
       // Encerra função caso magia já esteja sendo usada
-      if( this.isInUse ) return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-already-in-use' ), 'red', 'lowered' );
+      if( this.isInUse ) return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-already-in-use' ) );
 
       // Caso magia tenha um alvo, valida-o, e encerra função caso ele tenha sido invalidado
       if( this.target && !Spell.validateTarget( this, this.target ) ) return false;
@@ -519,29 +519,29 @@ defineProperties: {
     // Invalida magia caso seu alvo não seja de um tipo válido
     if( !( target instanceof spellAttachability ) )
       return m.noticeBar.show( m.languages.notices.getNoticeBarText(
-         'spell-invalid-target-type', { spellAttachability: m.languages.keywords.getAttachability( spellAttachability.name, { plural: true } ).toLowerCase() }
-      ), 'red', 'lowered' );
+         'spell-invalid-target-type', { targetType: m.languages.keywords.getAttachability( spellAttachability.name, { plural: true } ).toLowerCase() }
+      ) );
 
     // Para magias vinculáveis
     if( spell.isToAttach ) {
       // Invalida magia caso seu alvo não possa ser vinculado a magias
       if( !target.maxAttachments?.spell )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-target-cannot-be-attacher' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-target-cannot-be-attacher' ) );
 
       // Encerra função caso alvo tenha atingido seu limite de magias vinculadas
       if( Object.values( target.attachments ).flat().filter( attachment => attachment instanceof Spell ).length >= target.maxAttachments.spell )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-over-max-attachments' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-over-max-attachments' ) );
     }
 
     // Validação do alcance
     if( !m.GameAction.validateRange( spell.channeler.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
-      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-invalid-range' ), 'red', 'lowered' );
+      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-invalid-range' ) );
 
     // Para caso etapa atual seja a da alocação
     if( m.GameMatch.current?.flow.step instanceof m.AllocationStep ) {
       // Validação do jogador
       if( spell.channeler.deck.owner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-component' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-component' ) );
     }
 
     // Validação do alvo da magia segundo seu efeito, se aplicável

@@ -73,19 +73,19 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
+        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ) );
 
       // Validação do baralho
       if( committerDeck.sideDeck != targetDeck )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-from-side-deck' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-from-side-deck' ) );
 
       // Validação de comandante
       if( target.content.stats?.command )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-commander' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-commander' ) );
 
       // Alheia acionante
       this.committer.unlink();
@@ -103,7 +103,7 @@ defineProperties: {
         if( validation.maxCoinsSpent === false )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText(
             'swap-over-max-coins', { invalidDeckTypes: Object.keys( invalidData.maxCoinsSpent ) }
-          ), 'red', 'lowered' );
+          ) );
 
         // Itera por validações de comando
         for( let validationType of [ 'minCommandCards', 'maxCommandCards' ] ) {
@@ -111,11 +111,11 @@ defineProperties: {
           if( validation[ validationType ] !== false ) continue;
 
           // Notifica usuário sobre invalidação do comando, quando aplicável
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'swap-invalid-command' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'swap-invalid-command' ) );
         }
 
         // Notificação de invalidação genérica, quando aplicável
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'swap-invalid' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'swap-invalid' ) );
       }
 
       // Prossegue com execução da ação

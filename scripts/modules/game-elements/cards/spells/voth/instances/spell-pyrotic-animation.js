@@ -78,7 +78,7 @@ defineProperties: {
 
       // Validação do nível em Powth
       if( !owner.content.stats.combativeness.channeling.paths.powth.skill )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'must-be-powthe-owner' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'must-be-powthe-owner' ) );
 
       // Indica que dono é válido
       return true;
@@ -101,25 +101,25 @@ defineProperties: {
 
       // Invalida convocante caso não se esteja no período da remobilização
       if( m.GameMatch.current?.flow.period?.name != 'redeployment-period' )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'flow-must-be-redeployment' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'flow-must-be-redeployment' ) );
 
       // Invalida convocante caso não tenha algum nível em Powth
       if( !summonerPaths.powth.skill )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'must-be-powthe-summoner' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'must-be-powthe-summoner' ) );
 
       // Invalida convocante caso tenha um nível em Voth menor que 2
       if( summonerPaths.voth.skill < 2 )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'voth-greater-min-level-summoner', { level: 2 } ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'voth-greater-min-level-summoner', { level: 2 } ) );
 
       // Invalida convocante caso não tenha polaridade negativa em Voth e salamandra alvo seja a anilada
       if( salamanderName == 'indigo' && summonerPaths.voth.polarity != 'negative' )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText(
           'spell-wrong-voth-polarity-summoner', { polarity: m.languages.keywords.getPolarity( 'negative', { feminine: true } ).toLowerCase() }
-        ), 'red', 'lowered' );
+        ) );
 
       // Invalida convocante caso já tenha 1 salamandra ativa por 2 níveis seus em Voth
       if( summonerPaths.voth.skill - 2 < ( summoner.summons.salamander?.length ?? 0 ) * 2 )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'salamanders-above-summoner-limit' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'salamanders-above-summoner-limit' ) );
 
       // Indica que convocante é válido
       return true;

@@ -215,23 +215,23 @@ defineProperties: {
 
         // Notifica usuário sobre necessidade de definir o baralho ativo
         if( !validation )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-no-active-deck' ), 'red' );
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-no-active-deck' ), 'lifted' );
 
         // Notifica usuário sobre quantidade máxima de cartas alcançada
         else if( validation.maxDeckCards === false )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-max-cards' ), 'red' );
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-max-cards' ), 'lifted' );
 
         // Notifica usuário sobre quantidade insuficiente de moedas
         else if( validation.maxCoinsSpent === false )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-max-coins' ), 'red' );
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-max-coins' ), 'lifted' );
 
         // Notifica usuário sobre quantidade máxima de cartas iguais alcançada
         else if( validation.maxSameCards === false )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-availability' ), 'red' );
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-over-availability' ), 'lifted' );
 
         // Notifica usuário sobre quantidade máxima de cartas comandadas alcançada
         else if( validation.maxCommandCards === false )
-          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-command-invalid' ), 'red' );
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-command-invalid' ), 'lifted' );
 
         // Encerra função
         return false;
@@ -275,7 +275,7 @@ defineProperties: {
         m.assets.audios.soundEffects[ 'click-deny' ].play();
 
         // Notifica usuário sobre ação negada
-        m.noticeBar.show( denyMessage, 'red' );
+        m.noticeBar.show( denyMessage, 'lifted' );
 
         // Encerra função
         return false;
@@ -496,7 +496,7 @@ defineProperties: {
       if( !targetFilter.isBlocked || targetFilter.targetCards.length ) return false;
 
       // Notificação para usuário
-      m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-no-card-to-filter' ), 'red' );
+      m.noticeBar.show( m.languages.notices.getNoticeBarText( 'deck-building-no-card-to-filter' ), 'lifted' );
     }
 
     // Atribuição de propriedades de 'cardFilters.bars'

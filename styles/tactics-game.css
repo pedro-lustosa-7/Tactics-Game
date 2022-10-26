@@ -10,27 +10,24 @@
 
 #notice-bar {
   box-sizing: border-box; opacity: 0; color: white; text-align: center; min-width: 320px; max-width: 800px; padding: 5px 10px; border-radius: 6px;
-  position: absolute; top: 70px; left: 50%; transform: translateX( -50% ); z-index: -1; cursor: default; user-select: none;
+  position: absolute; top: 120px; left: 50%; transform: translateX( -50% ); z-index: -1; cursor: default; user-select: none;
+  background-color: hsl( 0deg, 90%, 25% );
 }
 
 #notice-bar.fade-in {
   animation: fade-in 1s ease-out forwards running;
 }
 
-#notice-bar.lowered {
-  top: 120px;
-}
-
-#notice-bar.green {
-  background-color: hsl( 140deg, 75%, 20% );
+#notice-bar.lifted {
+  top: 70px;
 }
 
 #notice-bar.ocher {
   background-color: hsl( 45deg, 100%, 30% );
 }
 
-#notice-bar.red {
-  background-color: hsl( 0deg, 90%, 25% );
+#notice-bar.green {
+  background-color: hsl( 140deg, 75%, 20% );
 }
 
 #notice-bar.fast {

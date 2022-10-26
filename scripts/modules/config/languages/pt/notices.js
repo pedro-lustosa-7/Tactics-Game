@@ -153,7 +153,7 @@ import * as m from '../../../../modules.js';
       case 'spell-already-in-use':
         return 'A magia já está em uso.';
       case 'spell-invalid-target-type':
-        return `Essa magia apenas pode mirar ${ config.spellAttachability }.`;
+        return `Essa magia apenas pode mirar ${ config.targetType }.`;
       case 'spell-invalid-range':
         return `O alvo deve ser abarcado pelo alcance da magia.`;
       case 'target-must-be-item-or-committer':

@@ -86,7 +86,7 @@ defineProperties: {
       if( owner.content.stats.combativeness.channeling.paths[ spell.content.typeset.path ].polarity != 'positive' )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText(
           'spell-wrong-voth-polarity-owner', { polarity: m.languages.keywords.getPolarity( 'positive', { feminine: true } ).toLowerCase() }
-        ), 'red', 'lowered' );
+        ) );
 
       // Indica que dono é válido
       return true;
@@ -108,21 +108,21 @@ defineProperties: {
 
       // Invalida convocante caso não se esteja no período da remobilização
       if( m.GameMatch.current?.flow.period?.name != 'redeployment-period' )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'flow-must-be-redeployment' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'flow-must-be-redeployment' ) );
 
       // Invalida convocante caso tenha um nível em Voth menor que 3
       if( summonerPaths.voth.skill < 3 )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'voth-greater-min-level-summoner', { level: 3 } ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'voth-greater-min-level-summoner', { level: 3 } ) );
 
       // Invalida convocante caso não tenha polaridade positiva em Voth
       if( summonerPaths.voth.polarity != 'positive' )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText(
           'spell-wrong-voth-polarity-summoner', { polarity: m.languages.keywords.getPolarity( 'positive', { feminine: true } ).toLowerCase() }
-        ), 'red', 'lowered' );
+        ) );
 
       // Invalida convocante caso já tenha 1 anjo ativo
       if( summoner.summons.angel?.length )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'angels-above-summoner-limit' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'angels-above-summoner-limit' ) );
 
       // Indica que convocante é válido
       return true;

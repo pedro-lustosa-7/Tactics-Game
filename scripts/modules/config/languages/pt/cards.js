@@ -1589,9 +1589,8 @@ import * as m from '../../../../modules.js';
                 epigraph:
                   'Bem, fiz um redemoinho nas redondezas, e o conduzi para o centro da batalha. E ele encerrou a luta, conforme vocês queriam; não tenho culpa de para onde seus ventos levaram alguns dos nossos.',
                 effects:
-                  'Alvo deve ser uma zona de engajamento.\n\n' +
-                  'Os ocupantes de alvo se esgotam, e podes mover cada um para [zonas de engajamento/casas desocupadas de seu jogador] que sejam abarcadas por um alcance de escopo R e extensão máxima igual ao mana gasto com a canalização desta magia menos 1. ' +
-                  'Por ocupante que moveres, o oponente pode gastar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.'
+                  'Os ocupantes de alvo se esgotam, e podes mover cada um para [zonas de engajamento/casas desocupadas de seu jogador] que sejam abarcadas por um alcance de escopo R e extensão máxima igual ao mana gasto com a canalização desta magia menos 1.\n\n' +
+                  'Por ocupante de alvo que moveres, o oponente pode gastar 1 ponto de destino incontestável para mover um outro, sob restrições iguais.'
               }
             case 'air-cocoon':
               return {

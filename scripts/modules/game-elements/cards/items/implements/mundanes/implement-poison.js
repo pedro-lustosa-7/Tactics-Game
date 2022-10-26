@@ -70,11 +70,11 @@ defineProperties: {
       if( !( attacher instanceof targetType ) )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText(
           'item-invalid-target-type', { targetType: m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }
-        ), 'red','lowered' );
+        ) );
 
       // Invalida vinculante caso não tenha um ataque com dano de corte ou de perfuração
       if( !attacherAttacks.some( attack => Object.keys( attack.damage ).some( damage => [ 'slash', 'pierce' ].includes( damage ) ) ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'attacher-must-have-slash-or-pierce-damage' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'attacher-must-have-slash-or-pierce-damage' ) );
 
       // Indica que vinculante é válido
       return true;

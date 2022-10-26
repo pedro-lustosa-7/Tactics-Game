@@ -93,27 +93,27 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
+        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Item ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-item' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-item' ) );
 
       // Validação do tipo de vinculação
       if( target.isEmbedded )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-external-item' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-external-item' ) );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-active' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-active' ) );
 
       // Validação do dono
       if( !this.committer.getAllAttachments( 'external' ).includes( target ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-owned-by-committer' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-owned-by-committer' ) );
 
       // Prossegue com execução da ação
       return this.currentExecution.next( target );
@@ -127,29 +127,29 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ), 'red', 'lowered' );
+        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-card' ) );
 
       // Validação do tipo primitivo
       if( !( target instanceof m.Humanoid ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-humanoid' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-humanoid' ) );
 
       // Validação da atividade
       if( target.activity != 'active' )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-active' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-active' ) );
 
       // Validação da localização
       if( !this.committer.slot.environment.grids[ committerOwner.parity ].cards.includes( target ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-in-player-grid' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-in-player-grid' ) );
 
       // Para caso o alvo do equipamento seja um humanoide
       if( this.target.content.typeset.attachability == m.Humanoid ) {
         // Validação da distinção de alvo
         if( this.committer == target )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-committer' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-committer' ) );
 
         // Tenta equipar alvo a novo dono, e, havendo sucesso, prossegue com execução da ação
         return this.target.activate( target ) ? this.currentExecution.next( target ) : false;
@@ -160,7 +160,7 @@ defineProperties: {
 
       // Validação de vinculantes válidos para o alvo
       if( !validAttachers.length )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'no-valid-attachers' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'no-valid-attachers' ) );
 
       // Caso haja apenas 1 vinculante válido, tenta vincular a ele equipamento alvo, e, havendo sucesso, prossegue com execução da ação
       if( validAttachers.length == 1 ) return this.target.activate( validAttachers[ 0 ] ) ? this.currentExecution.next( target ) : false;

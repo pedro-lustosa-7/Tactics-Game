@@ -51,15 +51,15 @@ export const equipable = function () {
 
       // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
       if( this.attachments[ attachmentType ].includes( item ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-already-attached' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-already-attached' ) );
 
       // Apenas equipa vinculante se seu tamanho corresponder ao do equipamento
       if( itemSize && this.content.typeset.size != itemSize )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-size-must-match' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-size-must-match' ) );
 
       // Apenas equipa vinculante se sua contagem de peso permitir
       if( this.weightCount && this.weightCount.current + weightScore > this.weightCount.max )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-weight-count' ), 'red', 'lowered' );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-weight-count' ) );
 
       // Validação segundo equipagem
       equipageValidation: {
@@ -74,7 +74,7 @@ export const equipable = function () {
 
         // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
         if( currentItems.length >= this.maxAttachments[ equipage ] )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-max-attachments' ), 'red', 'lowered' );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-max-attachments' ) );
 
         // Filtra equipamentos outros que trajes
         if( equipage != 'garment' ) break equipageValidation;
@@ -86,7 +86,7 @@ export const equipable = function () {
 
           // Impede que novo traje seja equipado caso seu peso seja igual ao de já equipado
           if( currentGarment.content.typeset.weight == itemWeight )
-            return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'garment-weight-must-be-distinct' ), 'red', 'lowered' );
+            return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'garment-weight-must-be-distinct' ) );
         }
       }
 
