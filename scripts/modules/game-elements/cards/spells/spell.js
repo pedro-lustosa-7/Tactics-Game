@@ -522,20 +522,20 @@ defineProperties: {
          'spell-invalid-target-type', { targetType: m.languages.keywords.getAttachability( spellAttachability.name, { plural: true } ).toLowerCase() }
       ) );
 
+    // Validação do alcance
+    if( !m.GameAction.validateRange( spell.channeler.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
+      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-invalid-range' ) );
+
     // Para magias vinculáveis
     if( spell.isToAttach ) {
       // Invalida magia caso seu alvo não possa ser vinculado a magias
       if( !target.maxAttachments?.spell )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-target-cannot-be-attacher' ) );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-target-must-be-an-attacher' ) );
 
       // Encerra função caso alvo tenha atingido seu limite de magias vinculadas
       if( Object.values( target.attachments ).flat().filter( attachment => attachment instanceof Spell ).length >= target.maxAttachments.spell )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-over-max-attachments' ) );
     }
-
-    // Validação do alcance
-    if( !m.GameAction.validateRange( spell.channeler.slot, target instanceof m.CardSlot ? target : target.slot, spellRange ) )
-      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-invalid-range' ) );
 
     // Para caso etapa atual seja a da alocação
     if( m.GameMatch.current?.flow.step instanceof m.AllocationStep ) {

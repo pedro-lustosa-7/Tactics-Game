@@ -73,15 +73,15 @@ export const GameMatch = function ( config = {} ) {
 
   // Eventos
 
+  /// Geração dos símbolos dos entes nos baralhos principais
+  m.events.flowChangeEnd.battlePhase.add( this, this.decks.buildBeingSymbols, { context: this.decks } );
+
   /// Adição dos pontos de destino intransitivos pré-definidos
   m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
 
   /// Limpeza dos pontos de destino
   for( let flowEvent of [ 'round', 'battleTurn' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.players.clearFatePoints, { context: this.players } );
-
-  /// Geração dos símbolos dos entes nos baralhos principais
-  m.events.flowChangeEnd.battlePhase.add( this, this.decks.buildBeingSymbols, { context: this.decks } );
 
   /// Adição de ações
   for( let flowEvent of [ 'setupTurn', 'combatPeriod', 'redeploymentPeriod' ] )
@@ -95,12 +95,9 @@ export const GameMatch = function ( config = {} ) {
   for( let flowEvent of [ 'setupTurn', 'redeploymentPeriod' ] )
     m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.adjustPlayerMoveNames, { context: this.flow } );
 
-  /// Limpeza do registro de ações singulares acionadas
+  /// Limpeza de informações relativas a ações
   for( let flowEvent of [ 'step', 'combatPeriod', 'redeploymentPeriod' ] )
-    m.events.flowChangeEnd[ flowEvent ].add( this, this.flow.clearSingleCommitments, { context: this.flow } );
-
-  /// Limpeza do custo de fluxo gasto na etapa da alocação
-  m.events.flowChangeEnd.allocationStep.add( this, this.flow.clearSpentFlowCost, { context: this.flow } );
+    m.events.flowChangeStart[ flowEvent ].add( this, this.flow.clearActionData, { context: this.flow } );
 
   /// Aplicação de condições para o fim da etapa atual
   for( let flowEvent of [ 'turn', 'postCombatBreakPeriod' ] )
@@ -881,8 +878,8 @@ defineProperties: {
       }
     }
 
-    /// Limpa registro de ações singulares acionadas
-    flow.clearSingleCommitments = function ( eventData = {} ) {
+    /// Limpa informações relativas a ações
+    flow.clearActionData = function ( eventData = {} ) {
       // Apenas executa função ao fim do estágio alvo
       if( eventData.method != 'end' ) return false;
 
@@ -896,24 +893,20 @@ defineProperties: {
       // Adiciona fichas ao arranjo de cartas alvo
       targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
 
-      // Itera por cartas a se remover registro de ações singulares
+      // Itera por cartas alvo
       for( let card of targetCards ) {
         // Remove registro de ações singulares da carta alvo
         while( card.actions.singleCommitments.length ) card.actions.singleCommitments.shift();
+
+        // Filtra ativos
+        if( !( card instanceof m.Being ) ) continue;
+
+        // Limpa custo de fluxo gasto com ações
+        card.actions.spentFlowCost = 0;
       }
-    }
 
-    /// Limpa custo de fluxo gasto na etapa da alocação
-    flow.clearSpentFlowCost = function ( eventData = {} ) {
-      // Apenas executa função ao fim do estágio alvo
-      if( eventData.method != 'end' ) return false;
-
-      // Identificadores
-      var { decks: matchDecks } = match,
-          targetCards = [ matchDecks.odd.cards.beings, matchDecks.even.cards.beings ].flat();
-
-      // Zera custo de fluxo gasto de cartas alvo
-      for( let card of targetCards ) card.actions.spentFlowCost = 0;
+      // Remove ações em andamento, da mais antiga a mais atual
+      while( m.GameAction.currents.length ) m.GameAction.currents.oCycle( -1 ).dispose();
     }
 
     /// Aplica condições para o fim da etapa atual

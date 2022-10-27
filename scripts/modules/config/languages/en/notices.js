@@ -126,7 +126,7 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-spell':
         return 'The target must be a spell.';
       case 'target-must-be-spell-suspended-or-active':
-        return 'The target must be suspended, or be a spell of the committer.';
+        return 'The target must be a spell suspended or of the committer.';
       case 'target-must-be-in-disuse':
         return 'The target must not be in use.';
       case 'target-must-be-in-channeler-paths':
@@ -146,6 +146,8 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return noticeText;
       };
+      case 'spell-over-max-channeling-flow-cost':
+        return 'The spell\'s current channeling flow cost must not exceed 5.';
       case 'allocation-step-invalid-flow-cost':
         return 'The sum of this spell\'s flow cost and the flow cost already spent in this step by the committer must not exceed 5.';
       case 'combat-period-invalid-flow-cost':
@@ -236,7 +238,7 @@ import * as m from '../../../../modules.js';
         return 'The item weight score must not cause the attacher\'s weight count be over 5.';
       case 'item-over-max-attachments':
         return 'The attacher has reached their attachment limit for the item\'s equipage.';
-      case 'spell-target-cannot-be-attacher':
+      case 'spell-target-must-be-an-attacher':
         return 'The target must be able to be an attacher of spells.';
       case 'spell-over-max-attachments':
         return 'The attacher has reached their limit of attached spells.';

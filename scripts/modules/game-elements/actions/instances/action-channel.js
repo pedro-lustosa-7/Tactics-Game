@@ -74,10 +74,7 @@ defineProperties: {
         } );
 
         // Interrompe execução da função para seleção do alvo de sua magia
-        let spellTarget = yield;
-
-        // Define alvo da magia como o atual
-        targetSpell.target = spellTarget;
+        targetSpell.target = yield;
 
         // Remove barra sobre seleção do alvo da magia
         spellTargetBar.remove();
@@ -109,7 +106,7 @@ defineProperties: {
       if( targetSpell.activity != 'active' ) targetSpell.activate( committer );
 
       // Aciona ação
-      this.commit();
+      yield this.commit();
 
       // Zera custo de fluxo da ação
       this.flowCost = 0;
@@ -202,7 +199,8 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
+        return target.card || target.cards?.length && target.cards.some( card => card.oCheckCursorOver() ) ?
+          null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
@@ -249,14 +247,18 @@ defineProperties: {
       if( target.content.stats.current.flowCost.toChannel ) {
         // Identificadores
         let gameFlow = m.GameMatch.current.flow,
-            targetFlowCost = target.content.stats.current.flowCost.toChannel;
+            spellFlowCost = target.content.stats.current.flowCost;
+
+        // Validação do custo de fluxo de canalização máximo
+        if( spellFlowCost.toChannel > spellFlowCost.maxChanneling )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-over-max-channeling-flow-cost' ) );
 
         // Validação do custo de fluxo para a etapa da alocação
-        if( gameFlow.step instanceof m.AllocationStep && this.committer.actions.spentFlowCost + targetFlowCost > 5 )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-invalid-flow-cost' ) )
+        if( gameFlow.step instanceof m.AllocationStep && this.committer.actions.spentFlowCost + spellFlowCost.toChannel > 5 )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-invalid-flow-cost' ) );
 
         // Validação do custo de fluxo para a etapa da batalha
-        else if( gameFlow.block?.name == 'block-1' && +gameFlow.segment.name.slice( gameFlow.segment.name.search( /\d/ ) ) - targetFlowCost <= 0 )
+        if( gameFlow.block?.name == 'block-1' && +gameFlow.segment.name.slice( gameFlow.segment.name.search( /\d/ ) ) - spellFlowCost.toChannel <= 0 )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'combat-period-invalid-flow-cost' ) );
       }
 
@@ -280,7 +282,7 @@ defineProperties: {
           return target.card || target.cards?.length && target.cards.some( card => card.oCheckCursorOver() ) ?
             null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
-        // Filtra magias cujo alvo seja uma casa e cujo alvo passado tenha sido uma carta
+        // Filtra magias cujo alvo seja uma casa e cujo alvo passado tenha sido uma carta no campo
         if( spellAttachability == m.CardSlot && target.slot instanceof m.FieldSlot ) return null;
       }
 

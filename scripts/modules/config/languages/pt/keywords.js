@@ -212,7 +212,7 @@ import * as m from '../../../../modules.js';
         case 'CardSlot':
           return config.plural ? 'Casas' : 'Casa';
         case 'FieldGridSlot':
-          return config.plural ? 'Casas da Grade do Campo' : 'Casa da Grade do Campo';
+          return config.plural ? 'Casas de Grade' : 'Casa de Grade';
         case 'EngagementZone':
           return config.plural ? 'Zonas de Engajamento' : 'Zona de Engajamento';
         default:

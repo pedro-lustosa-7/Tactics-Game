@@ -388,7 +388,7 @@ defineProperties: {
     // Atribuição de propriedades de 'actions'
     let actions = being.actions;
 
-    /// Para etapas da alocação, custo de fluxo gasto com o acionamento de ações lá
+    /// Custo de fluxo gasto com o acionamento de ações
     actions.spentFlowCost = 0;
 
     // Atribuição de propriedades de 'readiness'

@@ -202,7 +202,7 @@ import * as m from '../../../../modules.js';
         case 'CardSlot':
           return config.plural ? 'Card Slots' : 'Card Slot';
         case 'FieldGridSlot':
-          return config.plural ? 'Field Grid Slots' : 'Field Grid Slot';
+          return config.plural ? 'Grid Card Slots' : 'Grid Card Slot';
         case 'EngagementZone':
           return config.plural ? 'Engagement Zones' : 'Engagement Zone';
         default:

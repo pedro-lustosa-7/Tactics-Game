@@ -11,7 +11,7 @@ export const GameAction = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( this.name && typeof this.name == 'string' );
+    m.oAssert( this.name && typeof this.name == 'string' && this.name.startsWith( 'action-' ) );
     m.oAssert( config.committer instanceof m.Card );
     m.oAssert( this.targetStages.length );
     m.oAssert( this.targetStages.every( stage => [ m.FlowStep, m.FlowPeriod ].some( constructor => stage.prototype instanceof constructor ) ) );
@@ -87,8 +87,29 @@ defineProperties: {
       // Identificadores
       var gameMatch = m.GameMatch.current;
 
-      // Encerra execução da ação
-      this.dispose();
+      // Para caso ação tenha custo de fluxo e período atual seja o do combate
+      if( this.flowCost && gameMatch.flow.period instanceof m.CombatPeriod ) {
+        // Identificadores
+        let actionBar = m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' );
+
+        // Remove barra sobre a ação, caso exista
+        actionBar?.remove();
+
+        // Altera disponibilidade do acionante para ocupado
+        this.committer.readiness.change( 'occupied' );
+
+        // Adiciona evento para progredir ação
+        m.events.flowChangeEnd.parity.add( gameMatch, this.progress, { context: this } );
+      }
+
+      // Caso ação não atenda condição acima
+      else {
+        // Prossegue execução da ação imediatamente, quando ainda não finalizada
+        this.currentExecution.next();
+
+        // Encerra execução da ação
+        this.dispose();
+      }
 
       // Para caso ação seja singular
       if( this.iterativity == 'single' ) {
@@ -120,20 +141,63 @@ defineProperties: {
       return this;
     }
 
+    // Progride execução da ação
+    action.progress = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio alvo
+      if( eventData.method != 'start' ) return false;
+
+      // Apenas executa função ao início da mesma paridade do acionante
+      if( ( this.committer.deck ?? this.committer.summoner.deck ).owner.parity != eventData.stage.parity ) return false;
+
+      // Identificadores
+      var { committer } = this,
+          gameFlow = m.GameMatch.current.flow;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( GameAction.currents.includes( this ) );
+        m.oAssert( this.currentExecution );
+        m.oAssert( committer.readiness.status == 'occupied' );
+        m.oAssert( gameFlow.period instanceof m.CombatPeriod );
+        m.oAssert( eventData.stage instanceof m.FlowParity );
+      }
+
+      // Incrementa em 1 custo de fluxo já gasto do acionante com ação alvo
+      committer.actions.spentFlowCost++;
+
+      // Caso custo de fluxo já gasto do acionante com ação alvo seja menor que o da ação, encerra função
+      if( committer.actions.spentFlowCost < this.flowCost ) return;
+
+      // Zera custo de fluxo gasto do acionante com ação alvo
+      committer.actions.spentFlowCost = 0;
+
+      // Continua execução da ação, e realiza novos processos caso ela seja então concluída
+      if( this.currentExecution.next().done ) {
+        // Encerra execução da ação
+        this.dispose();
+
+        // Altera disponibilidade do acionante, em função de se ele ainda tem jogadas abertas
+        committer.readiness.change( gameFlow.moves.some( move => move.source == committer && move.isOpen ) ? 'prepared' : 'exhausted' );
+      }
+    }
+
     /// Encerra execução da ação
     action.dispose = function ( eventData = {} ) {
       // Identificadores
       var actionIndex = GameAction.currents.indexOf( this ),
-          targetBar = m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' );
+          actionBar = m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' );
 
-      // Remove barra de alvo, caso exista
-      targetBar?.remove();
+      // Remove barra sobre a ação, quando existir
+      actionBar?.remove();
 
       // Remove ação do arranjo de ações atuais, se existente
       if( actionIndex != -1 ) GameAction.currents.splice( actionIndex, 1 );
 
       // Indica que execução atual da ação foi encerrada, e nulifica seu alvo
       this.currentExecution = this.target = null;
+
+      // Remove evento para progredir ação, quando existir
+      m.events.flowChangeEnd.parity.remove( m.GameMatch.current, this.progress, { context: this } );
 
       // Retorna ação
       return this;
@@ -176,10 +240,14 @@ defineProperties: {
   // Seleciona alvo para a ação atual mais anterior
   GameAction.selectTarget = function ( eventData ) {
     // Identificadores
-    var { currentTarget } = eventData;
+    var { currentTarget } = eventData,
+        actionBar = m.GameScreen.current.children.find( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-removable-bar' ) );
 
-    // Não executa função caso não haja ações atuais
-    if( !GameAction.currents.length ) return;
+    // Não executa função caso não haja uma barra sobre ações sendo exibida
+    if( !actionBar ) return;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( GameAction.currents.length );
 
     // Valida alvo da ação atual mais anterior, e captura resultado
     let validationResult = GameAction.currents[ 0 ].validateTarget( currentTarget );

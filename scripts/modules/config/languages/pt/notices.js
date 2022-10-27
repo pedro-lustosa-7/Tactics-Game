@@ -126,7 +126,7 @@ import * as m from '../../../../modules.js';
       case 'target-must-be-spell':
         return 'O alvo deve ser uma magia.';
       case 'target-must-be-spell-suspended-or-active':
-        return 'O alvo deve estar suspenso, ou deve ser uma magia do acionante.';
+        return 'O alvo deve ser uma magia suspensa ou do acionante.';
       case 'target-must-be-in-disuse':
         return 'O alvo não deve estar em uso.';
       case 'target-must-be-in-channeler-paths':
@@ -146,6 +146,8 @@ import * as m from '../../../../modules.js';
         // Retorna texto
         return noticeText;
       };
+      case 'spell-over-max-channeling-flow-cost':
+        return 'O custo de fluxo de canalização atual da magia não deve exceder 5.';
       case 'allocation-step-invalid-flow-cost':
         return 'O custo de fluxo da magia somado ao já gasto nesta etapa pelo acionante não deve ultrapassar 5.';
       case 'combat-period-invalid-flow-cost':
@@ -236,7 +238,7 @@ import * as m from '../../../../modules.js';
         return 'A pontuação de peso do equipamento não deve fazer com que a contagem de peso do vinculante ultrapasse 5.';
       case 'item-over-max-attachments':
         return 'O vinculante já alcançou seu limite de vinculados para a equipagem do equipamento.';
-      case 'spell-target-cannot-be-attacher':
+      case 'spell-target-must-be-an-attacher':
         return 'O alvo deve ser capaz de ser um vinculante de magias.';
       case 'spell-over-max-attachments':
         return 'O vinculante já alcançou seu limite de magias vinculadas.';
