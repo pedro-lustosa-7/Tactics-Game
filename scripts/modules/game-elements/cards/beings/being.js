@@ -59,6 +59,12 @@ export const Being = function ( config = {} ) {
   /// Para fichas, gera seu símbolo
   if( this.isToken ) this.body.buildSymbol();
 
+  /// Adiciona evento para definição do texto suspenso a ser exibido sobre o estado de preparo atual do ente
+  this.addListener( 'mouseover', Being.showReadiness, Being );
+
+  /// Adiciona evento para exibição do texto suspenso sobre o estado de preparo atual do ente
+  this.addListener( 'mouseover', m.app.showHoverText );
+
   /// Para comandantes, adiciona eventos para definir e redefinir quantidade máxima de moedas de seu conjunto de baralhos
   if( stats.command )
     for( let eventType of [ 'add', 'remove' ] ) m.events.deckChangeEnd[ eventType ].add( this, ( eventData ) => eventData.deck.setMaxCoins() );
@@ -408,9 +414,10 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
-        m.oAssert( [ 'unprepared', 'prepared', 'occupied', 'exhausted' ].includes( newReadiness ) );
+        m.oAssert( [ 'prepared', 'unprepared', 'occupied', 'exhausted' ].includes( newReadiness ) );
         m.oAssert( gameFlow.period instanceof m.CombatPeriod );
         m.oAssert( newReadiness != 'prepared' || gameFlow.moves.some( move => move.source == being && move.isOpen ) );
+        m.oAssert( newReadiness != 'occupied' || m.GameAction.currents.some( action => action.committer == being ) );
         m.oAssert( newReadiness != 'exhausted' || !gameFlow.moves.some( move => move.source == being && move.isOpen ) );
       }
 
@@ -429,6 +436,30 @@ defineProperties: {
       // Retorna ente
       return being;
     }
+  }
+
+  // Exibe estado de preparo atual do ente passado
+  Being.showReadiness = function ( eventData = {} ) {
+    // Identificadores
+    var { currentTarget: being } = eventData;
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( being instanceof m.Being );
+
+    // Caso não se esteja no período do combate, não exibe nenhum texto suspenso
+    if( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) ) return being.hoverText = '';
+
+    // Caso ente esteja atualmente despreparado e esteja no rol, não exibe nenhum texto suspenso
+    if( being.readiness.status == 'unprepared' && being.slot instanceof m.PoolSlot ) return being.hoverText = '';
+
+    // Define texto sobre o estado de preparo do ente
+    being.hoverText = m.languages.keywords.getReadiness( being.readiness.status );
+
+    // Caso ente não esteja ocupado, encerra função
+    if( being.readiness.status != 'occupied' ) return;
+
+    // Ajusta texto suspenso do ente em função da ação que esteja cometendo
+    being.hoverText = m.languages.snippets.getBeingCurrentAction( m.GameAction.currents.find( action => action.committer == being ) ) || being.hoverText;
   }
 }
 

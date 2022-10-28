@@ -48,7 +48,7 @@ defineProperties: {
       // Identificadores
       var { committer } = this;
 
-      // Adiciona esta ação ao arranjo de ações atuais
+      // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
       // Monta barra sobre notificação de seleção de alvo

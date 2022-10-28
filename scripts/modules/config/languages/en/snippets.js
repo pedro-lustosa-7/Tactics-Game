@@ -52,6 +52,20 @@ import * as m from '../../../../modules.js';
       }
     }
 
+    // Ação atual que ente está acionando
+    snippets.getBeingCurrentAction = function ( action ) {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( action instanceof m.GameAction );
+
+      // Identifica texto a ser retornado em função do nome da ação passada
+      switch( action.name ) {
+        case 'action-channel':
+          return `Channeling ${ action.target.content.designation.title }, in ${ action.target.slot.name.replace( /.+-/, '' ) }`;
+        default:
+          return '';
+      }
+    }
+
     // Nome de uma jogada
     snippets.getMoveName = ( moveId, source, cardId ) =>
       m.languages.keywords.getFlow( 'move' ) + ( moveId == 1 ? '' : ' ' + moveId ) + ' of ' +

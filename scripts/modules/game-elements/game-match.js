@@ -798,23 +798,30 @@ defineProperties: {
         m.oAssert( eventType == being.readiness.status );
       }
 
-      // Identifica estado de preparo atual do ente alvo, e executa função lhe atinente
+      // Limpa ações atuais de ente
+      clearCurrentActions: {
+        // Remove ações atuais de ente
+        while( being.actions.length ) being.actions.shift();
+
+        // Remove eventuais eventos atuais de ente
+
+        /// De atividade
+        for( let action of [ m.ActionChannel ] )
+          m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
+      }
+
+      // Identifica estado de preparo atual do ente alvo, e quando aplicável executa função lhe atinente
       switch( eventType ) {
         case 'prepared':
           return controlPreparedActions.call( this );
-        case 'unprepared':
-          return controlUnpreparedActions.call( this );
         case 'occupied':
           return controlOccupiedActions.call( this );
-        case 'exhausted':
-          return controlExhaustedActions.call( this );
+        default:
+          return;
       }
 
       // Controla ações de entes preparados
       function controlPreparedActions() {
-        // Limpa controle de ações de ente
-        clearActions();
-
         // Controle de canalizar
         channelControl: {
           // Caso ente alvo não seja um canalizador, encerra bloco
@@ -828,30 +835,9 @@ defineProperties: {
         }
       }
 
-      // Controla ações de entes despreparados
-      function controlUnpreparedActions() {
-        // Limpa controle de ações de ente
-        clearActions();
-      }
-
       // Controla ações de entes ocupados
       function controlOccupiedActions() {
 
-      }
-
-      // Controla ações de entes esgotados
-      function controlExhaustedActions() {
-
-      }
-
-      // Remove de ente alvo todas as ações e eventos relativos a ela
-      function clearActions() {
-        // Remoção de ações
-        while( being.actions.length ) being.actions.shift();
-
-        // Remoção de eventos de atividade
-        for( let action of [ m.ActionChannel ] )
-          m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
       }
     }
 

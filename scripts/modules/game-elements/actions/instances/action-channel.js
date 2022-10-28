@@ -45,7 +45,7 @@ defineProperties: {
       // Identificadores
       var { committer } = this;
 
-      // Adiciona esta ação ao arranjo de ações atuais
+      // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
       // Monta barra sobre notificação de seleção de alvo
@@ -106,7 +106,10 @@ defineProperties: {
       if( targetSpell.activity != 'active' ) targetSpell.activate( committer );
 
       // Aciona ação
-      yield this.commit();
+      this.commit();
+
+      // Caso ação tenha custo de fluxo e período atual seja o do combate, interrompe sua execução
+      if( this.flowCost && m.GameMatch.current.flow.period instanceof m.CombatPeriod ) yield;
 
       // Zera custo de fluxo da ação
       this.flowCost = 0;
@@ -246,20 +249,14 @@ defineProperties: {
       // Para magias com custo de fluxo para canalização
       if( target.content.stats.current.flowCost.toChannel ) {
         // Identificadores
-        let gameFlow = m.GameMatch.current.flow,
-            spellFlowCost = target.content.stats.current.flowCost;
+        let spellFlowCost = target.content.stats.current.flowCost;
 
         // Validação do custo de fluxo de canalização máximo
         if( spellFlowCost.toChannel > spellFlowCost.maxChanneling )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-over-max-channeling-flow-cost' ) );
 
-        // Validação do custo de fluxo para a etapa da alocação
-        if( gameFlow.step instanceof m.AllocationStep && this.committer.actions.spentFlowCost + spellFlowCost.toChannel > 5 )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-invalid-flow-cost' ) );
-
-        // Validação do custo de fluxo para a etapa da batalha
-        if( gameFlow.block?.name == 'block-1' && +gameFlow.segment.name.slice( gameFlow.segment.name.search( /\d/ ) ) - spellFlowCost.toChannel <= 0 )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'combat-period-invalid-flow-cost' ) );
+        // Validação padrão do custo de fluxo de ações
+        if( !m.GameAction.validateFlowCost( this.committer, spellFlowCost.toChannel ) ) return false;
       }
 
       // Validação do dono da magia segundo seu efeito, se aplicável

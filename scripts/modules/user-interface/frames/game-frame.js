@@ -3069,10 +3069,6 @@ defineProperties: {
       let infoContainer = m.GameScreen.current.infoContainer,
           { sections } = infoContainer;
 
-      // Encerra função caso carta alvo tenha o mesmo nome de uma que já esteja sendo exibida por alguma moldura
-      for( let frame of [ 'leftFrame', 'rightFrame' ] )
-        if( sections[ frame ]?.content.container?.source.name == card.name ) return false;
-
       // Define próxima moldura a exibir o conteúdo de uma carta
       infoContainer.nextDisplayFrame = !sections.rightFrame || targetDisplayFrame == sections.rightFrame ? sections.leftFrame : sections.rightFrame;
     }

@@ -45,7 +45,7 @@ export const GameAction = function ( config = {} ) {
 
 /// Propriedades do construtor
 defineProperties: {
-  // Ações atuais
+  // Ações em andamento
   GameAction.currents = [];
 
   // Iniciação de propriedades
@@ -89,11 +89,8 @@ defineProperties: {
 
       // Para caso ação tenha custo de fluxo e período atual seja o do combate
       if( this.flowCost && gameMatch.flow.period instanceof m.CombatPeriod ) {
-        // Identificadores
-        let actionBar = m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' );
-
         // Remove barra sobre a ação, caso exista
-        actionBar?.remove();
+        m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' )?.remove();
 
         // Altera disponibilidade do acionante para ocupado
         this.committer.readiness.change( 'occupied' );
@@ -102,14 +99,8 @@ defineProperties: {
         m.events.flowChangeEnd.parity.add( gameMatch, this.progress, { context: this } );
       }
 
-      // Caso ação não atenda condição acima
-      else {
-        // Prossegue execução da ação imediatamente, quando ainda não finalizada
-        this.currentExecution.next();
-
-        // Encerra execução da ação
-        this.dispose();
-      }
+      // Caso ação não atenda condição acima, encerra sua execução imediatamente
+      else this.dispose();
 
       // Para caso ação seja singular
       if( this.iterativity == 'single' ) {
@@ -131,7 +122,7 @@ defineProperties: {
         // Captura jogada aberta do controlador do fluxo
         let targetMove = gameMatch.flow.period instanceof m.CombatPeriod ?
               gameMatch.flow.moves.find( move => move.source == this.committer && move.isOpen ) :
-              gameMatch.flow.moves.find( move => move.source == ( this.committer.deck?.owner ?? this.committer.summoner.deck.owner ) && move.isOpen );
+              gameMatch.flow.moves.find( move => move.source == ( this.committer.deck ?? this.committer.summoner.deck ).owner && move.isOpen );
 
         // Desenvolve jogada alvo
         targetMove.develop( this );
@@ -240,11 +231,10 @@ defineProperties: {
   // Seleciona alvo para a ação atual mais anterior
   GameAction.selectTarget = function ( eventData ) {
     // Identificadores
-    var { currentTarget } = eventData,
-        actionBar = m.GameScreen.current.children.find( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-removable-bar' ) );
+    var { currentTarget } = eventData;
 
     // Não executa função caso não haja uma barra sobre ações sendo exibida
-    if( !actionBar ) return;
+    if( !m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-removable-bar' ) ) ) return;
 
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( GameAction.currents.length );
@@ -313,5 +303,28 @@ defineProperties: {
       // Retorna alcance efetivo
       return 'R' + effectiveExtension;
     }
+  }
+
+  // Valida se custo de fluxo alvo pode ser pago
+  GameAction.validateFlowCost = function ( committer, flowCost ) {
+    // Identificadores
+    var gameFlow = m.GameMatch.current.flow;
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( committer instanceof m.Being );
+      m.oAssert( flowCost >= 0 && Number.isInteger( flowCost ) );
+    }
+
+    // Validação do custo de fluxo para a etapa da alocação
+    if( gameFlow.step instanceof m.AllocationStep && committer.actions.spentFlowCost + flowCost > 5 )
+      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'allocation-step-invalid-flow-cost' ) );
+
+    // Validação do custo de fluxo para a etapa da batalha
+    if( gameFlow.block?.name == 'block-1' && Number( gameFlow.segment.name.slice( gameFlow.segment.name.search( /\d/ ) ) ) - flowCost <= 0 )
+      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'combat-period-invalid-flow-cost' ) );
+
+    // Indica que custo de fluxo é válido
+    return true;
   }
 }

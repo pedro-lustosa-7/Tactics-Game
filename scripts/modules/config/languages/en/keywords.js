@@ -701,52 +701,93 @@ import * as m from '../../../../modules.js';
     keywords.getAction = function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
-        case 'action-swap':
-          return 'Swap';
-        case 'action-attack':
-          return 'Attack';
-        case 'action-defend':
-          return 'Defend';
-        case 'action-engage':
-          return 'Engage';
-        case 'action-intercept':
-          return 'Intercept';
-        case 'action-disengage':
-          return 'Disengage';
-        case 'action-channel':
-          return 'Channel';
-        case 'action-sustain':
-          return 'Sustain';
-        case 'action-activate':
-          return 'Activate';
-        case 'action-deploy':
-          return 'Deploy';
-        case 'action-equip':
-          return 'Equip';
-        case 'action-suspend':
-          return 'Suspend';
-        case 'action-retreat':
-          return 'Retreat';
-        case 'action-unequip':
-          return 'Unequip';
-        case 'action-move':
-          return 'Move';
-        case 'action-relocate':
-          return 'Relocate';
-        case 'action-transfer':
-          return 'Transfer';
-        case 'action-summon':
-          return 'Summon';
-        case 'action-unsummon':
-          return 'Unsummon';
-        case 'action-handle':
-          return 'Handle';
-        case 'action-expel':
-          return 'Expel';
-        case 'action-absorb':
-          return 'Absorb';
         case 'action-abort':
           return 'Abort';
+        case 'action-absorb':
+          return 'Absorb';
+        case 'action-activate':
+          return 'Activate';
+        case 'action-attack':
+          return 'Attack';
+        case 'action-banish':
+          return 'Banish';
+        case 'action-channel':
+          return 'Channel';
+        case 'action-consume':
+          return 'Consume';
+        case 'action-defend':
+          return 'Defend';
+        case 'action-deploy':
+          return 'Deploy';
+        case 'action-disengage':
+          return 'Disengage';
+        case 'action-end':
+          return 'End';
+        case 'action-energize':
+          return 'Energize';
+        case 'action-engage':
+          return 'Engage';
+        case 'action-equip':
+          return 'Equip';
+        case 'action-ether-blast':
+          return 'Ether Blast';
+        case 'action-expel':
+          return 'Expel';
+        case 'action-fire-bolt':
+          return 'Fire Bolt';
+        case 'action-guard':
+          return 'Guard';
+        case 'action-handle':
+          return 'Handle';
+        case 'action-intercept':
+          return 'Intercept';
+        case 'action-mana-bolt':
+          return 'Mana Bolt';
+        case 'action-move':
+          return 'Move';
+        case 'action-possess':
+          return 'Possess';
+        case 'action-prepare':
+          return 'Prepare';
+        case 'action-relocate':
+          return 'Relocate';
+        case 'action-retreat':
+          return 'Retreat';
+        case 'action-summon':
+          return 'Summon';
+        case 'action-suspend':
+          return 'Suspend';
+        case 'action-sustain':
+          return 'Sustain';
+        case 'action-swap':
+          return 'Swap';
+        case 'action-tear':
+          return 'Tear';
+        case 'action-transfer':
+          return 'Transfer';
+        case 'action-unequip':
+          return 'Unequip';
+        case 'action-unsummon':
+          return 'Unsummon';
+        case 'action-vampirize':
+          return 'Vampirize';
+        default:
+          return m.languages.defaultFallback;
+      }
+    }
+
+    // Para estado de preparo
+    keywords.getReadiness = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'prepared':
+          return 'Prepared';
+        case 'unprepared':
+          return 'Unprepared';
+        case 'occupied':
+          return 'Occupied';
+        case 'exhausted':
+          return 'Exhausted';
         default:
           return m.languages.defaultFallback;
       }

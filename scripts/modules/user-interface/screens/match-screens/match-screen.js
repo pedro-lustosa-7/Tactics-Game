@@ -731,8 +731,8 @@ Object.defineProperties( MatchScreen, {
       // Inicia partida
       gameMatch.begin();
 
-      // Monta menus da tela
-      buildScreenMenus: {
+      // Monta menu de configurações
+      buildConfigMenu: {
         // Identificadores
         let configIcon = infoBar.sections.general.config,
             configMenuTexts = m.languages.components.matchConfigMenu(),
@@ -750,7 +750,7 @@ Object.defineProperties( MatchScreen, {
               }
             } ) );
 
-        // Posicionamento do menu de configurações
+        // Posicionamento do menu
         configMenu.position.set( configIcon.getBounds().x - configMenu.width * .5, infoBar.y + infoBar.height );
       }
 
@@ -810,6 +810,11 @@ Object.defineProperties( MatchScreen, {
           eventData.method == 'end' ? this.stopSoundtrack() : false,
         { context: this } );
       }
+
+      /// Quando aplicável, força ocultamento do menu de ações ao fim de cada paridade
+      m.events.flowChangeEnd.parity.add( gameMatch, ( eventData ) =>
+        eventData.method == 'end' ? m.GameScreen.current.children.find( child => child.name?.endsWith( '-actions-menu' ) && !child.isSubMenu )?.hide() : null
+      );
 
       // Variáveis globais, para depuração
       if( m.app.isInDevelopment ) {

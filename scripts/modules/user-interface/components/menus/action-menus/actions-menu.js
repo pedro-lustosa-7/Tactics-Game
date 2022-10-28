@@ -109,6 +109,21 @@ defineProperties: {
       return this;
     }
 
+    /// Oculta menu de ações
+    menu.hide = function () {
+      // Identificadores
+      var subMenuOptions = Object.values( this.options ).filter( option => option.subMenu );
+
+      // Ocultamento dos submenus
+      for( let option of subMenuOptions ) option.subMenu.visible = false;
+
+      // Ocultamento do menu
+      this.visible = false;
+
+      // Retorna menu
+      return this;
+    }
+
     /// Remove menu de ações caso se tenha clicado em um objeto que não suas opções com submenus
     menu.disposeOnBlur = function ( eventData = {} ) {
       // Identificadores
@@ -173,8 +188,8 @@ defineProperties: {
     // Não executa função caso não haja uma partida atual
     if( !m.GameMatch.current ) return;
 
-    // Não executa função caso outra ação esteja sendo executada
-    if( m.GameAction.currents.length ) return;
+    // Não executa função caso barra sobre ações esteja sendo exibida
+    if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-removable-bar' ) ) ) return;
 
     // Identificadores
     var { target: card, type: eventType } = eventData,
@@ -188,7 +203,7 @@ defineProperties: {
     if( currentMenu ) currentMenu.disposeOnBlur( { target: card, type: eventType } );
 
     // Não continua função caso carta alvo não seja do controlador do fluxo
-    if( m.GameMatch.current.flow.parity.parity != ( card.deck?.owner.parity ?? card.summoner.deck.owner.parity ) ) return;
+    if( m.GameMatch.current.flow.parity.parity != ( card.deck ?? card.summoner.deck ).owner.parity ) return;
 
     // Não continua função caso carta alvo não tenha ações
     if( !card.actions.length ) return;

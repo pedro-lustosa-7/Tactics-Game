@@ -711,52 +711,101 @@ import * as m from '../../../../modules.js';
     keywords.getAction = function ( string ) {
       // Retorna texto equivalente a 'string'
       switch( string ) {
-        case 'action-swap':
-          return 'Trocar';
+        case 'action-abort':
+          return 'Abortar';
+        case 'action-absorb':
+          return 'Absorver';
+        case 'action-guard':
+          return 'Amparar';
         case 'action-attack':
           return 'Atacar';
-        case 'action-defend':
-          return 'Defender';
-        case 'action-engage':
-          return 'Engajar';
-        case 'action-intercept':
-          return 'Interceptar';
-        case 'action-disengage':
-          return 'Desengajar';
-        case 'action-channel':
-          return 'Canalizar';
-        case 'action-sustain':
-          return 'Sustentar';
         case 'action-activate':
           return 'Ativar';
-        case 'action-deploy':
-          return 'Mobilizar';
-        case 'action-equip':
-          return 'Equipar';
-        case 'action-suspend':
-          return 'Suspender';
-        case 'action-retreat':
-          return 'Recuar';
+        case 'action-banish':
+          return 'Banir';
+        case 'action-channel':
+          return 'Canalizar';
+        case 'action-end':
+          return 'Concluir';
+        case 'action-consume':
+          return 'Consumir';
+        case 'action-summon':
+          return 'Convocar';
+        case 'action-defend':
+          return 'Defender';
+        case 'action-unsummon':
+          return 'Desconvocar';
+        case 'action-disengage':
+          return 'Desengajar';
         case 'action-unequip':
           return 'Desequipar';
+        case 'action-energize':
+          return 'Energizar';
+        case 'action-engage':
+          return 'Engajar';
+        case 'action-equip':
+          return 'Equipar';
+        case 'action-expel':
+          return 'Expelir';
+        case 'action-ether-blast':
+          return 'Explosão de Éter';
+        case 'action-intercept':
+          return 'Interceptar';
+        case 'action-handle':
+          return 'Manejar';
+        case 'action-deploy':
+          return 'Mobilizar';
         case 'action-move':
           return 'Mover';
         case 'action-relocate':
           return 'Posicionar';
+        case 'action-possess':
+          return 'Possuir';
+        case 'action-prepare':
+          return 'Preparar';
+        case 'action-fire-bolt':
+          return 'Raio de Fogo';
+        case 'action-mana-bolt':
+          return 'Raio de Mana';
+        case 'action-tear':
+          return 'Rasgar';
+        case 'action-retreat':
+          return 'Recuar';
+        case 'action-suspend':
+          return 'Suspender';
+        case 'action-sustain':
+          return 'Sustentar';
         case 'action-transfer':
           return 'Transferir';
-        case 'action-summon':
-          return 'Convocar';
-        case 'action-unsummon':
-          return 'Desconvocar';
-        case 'action-handle':
-          return 'Manejar';
-        case 'action-expel':
-          return 'Expelir';
-        case 'action-absorb':
-          return 'Absorver';
-        case 'action-abort':
-          return 'Abortar';
+        case 'action-swap':
+          return 'Trocar';
+        case 'action-vampirize':
+          return 'Vampirizar';
+        default:
+          return m.languages.defaultFallback;
+      }
+    }
+
+    // Para estado de preparo
+    keywords.getReadiness = function ( string, config = {} ) {
+      // Retorna texto equivalente a 'string'
+      switch( string ) {
+        case 'prepared':
+          return config.feminine && config.plural ? 'Preparadas' :
+                 config.feminine                  ? 'Preparada' :
+                 config.plural                    ? 'Preparados' : 'Preparado';
+        case 'unprepared':
+          return config.feminine && config.plural ? 'Despreparadas' :
+                 config.feminine                  ? 'Despreparada' :
+                 config.plural                    ? 'Despreparados' : 'Despreparado';
+        case 'occupied':
+          return config.feminine && config.plural ? 'Ocupadas' :
+                 config.feminine                  ? 'Ocupada' :
+                 config.plural                    ? 'Ocupados' : 'Ocupado';
+        case 'exhausted':
+          return config.feminine && config.plural ? 'Esgotadas' :
+                 config.feminine                  ? 'Esgotada' :
+                 config.plural                    ? 'Esgotados' : 'Esgotado';
         default:
           return m.languages.defaultFallback;
       }
