@@ -47,10 +47,14 @@ import * as m from '../../../../modules.js';
           ' from controllable sources',
         // Texto sobre quantidade de jogadas concluídas
         getFinishedMoves: ( moves ) =>
-          'Finished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+          'Finished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator +=
+            `  ${ current.displayName + (current.source.readiness ? ' (' + m.languages.keywords.getReadiness(current.source.readiness.status) + ')' : '') }\n`,
+          '' ),
         // Texto sobre quantidade de jogadas não concluídas
         getUnfinishedMoves: ( moves ) =>
-          'Unfinished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+          'Unfinished moves:\n' + moves.reduce( ( accumulator, current ) => accumulator +=
+            `  ${ current.displayName + (current.source.readiness ? ' (' + m.languages.keywords.getReadiness(current.source.readiness.status) + ')' : '') }\n`,
+          '' ),
         // Texto sobre quantidade de cartas por atividade
         getCardsFromActivity: ( activity, usage, parity ) =>
           m.languages.keywords.getParity( parity ) + ' cards ' + m.languages.keywords.getActivity( activity ).toLowerCase() + ' ' + usage,
@@ -457,8 +461,17 @@ import * as m from '../../../../modules.js';
               { description: 'Ended', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Show only cards related to the one over which the cursor is',
+            description: 'Filter beings by readiness',
             trigger: '"6" key (Holding down)',
+            combinations: [
+              { description: 'Unprepared' },
+              { description: 'Prepared', ctrlKey: true },
+              { description: 'Occupied', shiftKey: true },
+              { description: 'Exhausted', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Show only cards related to the one over which the cursor is',
+            trigger: '"7" key (Holding down)',
             combinations: [
               { description: 'Belonged' },
               { description: 'Attached', ctrlKey: true },

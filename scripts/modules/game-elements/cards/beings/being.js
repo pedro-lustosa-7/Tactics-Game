@@ -60,7 +60,7 @@ export const Being = function ( config = {} ) {
   if( this.isToken ) this.body.buildSymbol();
 
   /// Adiciona evento para definição do texto suspenso a ser exibido sobre o estado de preparo atual do ente
-  this.addListener( 'mouseover', Being.showReadiness, Being );
+  this.addListener( 'mouseover', Being.updateReadiness, Being );
 
   /// Adiciona evento para exibição do texto suspenso sobre o estado de preparo atual do ente
   this.addListener( 'mouseover', m.app.showHoverText );
@@ -90,6 +90,12 @@ defineProperties: {
 
     /// Indica preparo de ente para acionar ações
     being.readiness = {};
+
+    /// Texto suspenso a exibir estado atual do preparo do ente
+    being.hoverText = '';
+
+    /// Nome do texto suspenso sobre estado atual do preparo do ente
+    being.hoverTextName = 'being-readiness-hover-text';
 
     /// Ativa ente
     being.activate = function ( slotName ) {
@@ -417,7 +423,6 @@ defineProperties: {
         m.oAssert( [ 'prepared', 'unprepared', 'occupied', 'exhausted' ].includes( newReadiness ) );
         m.oAssert( gameFlow.period instanceof m.CombatPeriod );
         m.oAssert( newReadiness != 'prepared' || gameFlow.moves.some( move => move.source == being && move.isOpen ) );
-        m.oAssert( newReadiness != 'occupied' || m.GameAction.currents.some( action => action.committer == being ) );
         m.oAssert( newReadiness != 'exhausted' || !gameFlow.moves.some( move => move.source == being && move.isOpen ) );
       }
 
@@ -438,8 +443,8 @@ defineProperties: {
     }
   }
 
-  // Exibe estado de preparo atual do ente passado
-  Being.showReadiness = function ( eventData = {} ) {
+  // Atualiza texto sobre estado de preparo atual do ente passado
+  Being.updateReadiness = function ( eventData = {} ) {
     // Identificadores
     var { currentTarget: being } = eventData;
 

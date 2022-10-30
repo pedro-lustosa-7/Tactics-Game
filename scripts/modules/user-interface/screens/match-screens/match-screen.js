@@ -257,18 +257,30 @@ defineProperties: {
 
     /// Atualiza seção de jogadas
     infoBar.updateMovesData = function ( eventData = {} ) {
-      // Apenas executa função ao início do estágio, ou quando jogadas de fontes controláveis forem desenvolvidas
-      if( eventData.method != 'start' && ( !( eventData.stage instanceof m.FlowMove ) || eventData.stage.source.isUncontrollable ) ) return false;
+      // Para execuções via eventos de mudança de fluxo
+      if( eventData.eventCategory == 'flow-change' ) {
+        // Para estágios que não sejam jogadas, apenas executa função ao início do estágio
+        if( !( eventData.stage instanceof m.FlowMove ) && eventData.method != 'start' ) return false;
+
+        // Para jogadas, não executa função caso período atual seja o do combate
+        if( eventData.stage instanceof m.FlowMove && matchScreen.match.flow.period instanceof m.CombatPeriod ) return false;
+      }
+
+      // Para execuções via eventos de mudança de preparo
+      else if( eventData.eventCategory == 'being-readiness' ) {
+        // Apenas executa função para entes controláveis
+        if( eventData.eventTarget.isUncontrollable ) return false;
+      }
 
       // Identificadores
       var gameFlow = matchScreen.match.flow,
-          { stage } = eventData,
+          { stage, eventTarget } = eventData,
           targetParities = [],
           matchScreenTexts = m.languages.components.matchScreen();
 
-      // Caso função tenha sido acionada via uma jogada, adiciona ao arranjo de paridades a do jogador dessa jogada
-      if( stage instanceof m.FlowMove )
-        targetParities.push( stage.source instanceof m.Player ? stage.source.parity : ( stage.source.deck?.owner ?? stage.source.summoner.deck.owner ).parity )
+      // Caso função tenha sido acionada via uma jogada ou um ente, adiciona ao arranjo de paridades a do jogador dessa jogada ou ente
+      if( stage instanceof m.FlowMove || eventTarget instanceof m.Being )
+        targetParities.push( stage?.source.parity ?? ( eventTarget.deck ?? eventTarget.summoner?.deck )?.owner.parity )
 
       // Do contrário, adiciona ambas as paridades ao arranjo de paridades
       else
@@ -590,11 +602,16 @@ Object.defineProperties( MatchScreen, {
                 component.addListener( 'mouseover', m.app.showHoverText );
               }
 
-              // Eventos
+              // Evento para, na barra de informações, atualizar jogadas do jogador alvo
 
-              /// Para, na barra de informações, atualizar jogadas do jogador alvo
+              /// Via mudanças de fluxo
               for( let flowEvent of [ 'setupTurn', 'period', 'move' ] )
                 m.events.flowChangeEnd[ flowEvent ].add( gameMatch, infoBar.updateMovesData, { context: infoBar } );
+
+              /// Via mudanças de preparo
+              m.events.flowChangeEnd.combatPeriod.add( gameMatch, ( eventData ) => gameDecks.getAllCards( { skipAssets: true, skipSideDeck: true } ).forEach(
+                card => m.events.beingReadinessEnd.any[ eventData.method == 'start' ? 'add' : 'remove' ]( card, infoBar.updateMovesData, { context: infoBar } )
+              ) );
             }
 
             // Conteúdo da subseção de dados do baralho
@@ -771,6 +788,9 @@ Object.defineProperties( MatchScreen, {
       /// Adiciona evento para filtrar exibição de cartas segundo sua atividade
       window.addEventListener( 'keydown', MatchScreen.showCardsByActivity );
 
+      /// Adiciona evento para filtrar exibição de cartas segundo seu preparo
+      window.addEventListener( 'keydown', MatchScreen.showCardsByReadiness );
+
       /// Adiciona evento para filtrar exibição de cartas segundo propriedades da carta alvo
       window.addEventListener( 'keydown', MatchScreen.showCardsByTargetCardProperties );
 
@@ -811,7 +831,7 @@ Object.defineProperties( MatchScreen, {
         { context: this } );
       }
 
-      /// Quando aplicável, força ocultamento do menu de ações ao fim de cada paridade
+      /// Quando visível, força ocultamento do menu de ações ao fim de cada paridade
       m.events.flowChangeEnd.parity.add( gameMatch, ( eventData ) =>
         eventData.method == 'end' ? m.GameScreen.current.children.find( child => child.name?.endsWith( '-actions-menu' ) && !child.isSubMenu )?.hide() : null
       );
@@ -833,7 +853,8 @@ Object.defineProperties( MatchScreen, {
       // Remove eventos 'keydown'
       for( let handler of [
         MatchScreen.controlDisplayedStage, MatchScreen.setFocusedFrame, MatchScreen.toggleFrame, MatchScreen.changeFrameContentComponent,
-        MatchScreen.showCardsByActivity, MatchScreen.showCardsByTargetCardProperties, MatchScreen.toggleCardDesignations, this.showScreenShortcuts, this.exit
+        MatchScreen.showCardsByActivity, MatchScreen.showCardsByReadiness, MatchScreen.showCardsByTargetCardProperties, MatchScreen.toggleCardDesignations,
+        this.showScreenShortcuts, this.exit
       ] )
         window.removeEventListener( 'keydown', handler );
 
@@ -935,28 +956,37 @@ Object.defineProperties( MatchScreen, {
       if( event.code != 'Digit5' ) return;
 
       // Identificadores
-      var { environments } = m.GameMatch.current,
+      var { decks: matchDecks } = m.GameMatch.current,
           targetActivity =
-            event.shiftKey && event.ctrlKey ? [ 'ended' ] :
-            event.shiftKey                  ? [ 'withdrawn' ] :
-            event.ctrlKey                   ? [ 'active' ] : [ 'suspended' ];
+            event.shiftKey && event.ctrlKey ? 'ended' :
+            event.shiftKey                  ? 'withdrawn' :
+            event.ctrlKey                   ? 'active' : 'suspended';
 
-      // Itera por paridades
-      for( let parity of [ 'odd', 'even' ] ) {
-        // Aplica operação para apenas deixar visíveis cartas da atividade alvo
+      // Aplica operação para apenas deixar visíveis cartas da atividade alvo
+      matchDecks.getAllCards().forEach( card => card.visible = card.activity == targetActivity );
 
-        /// Nas grades do campo
-        environments.field.grids[ parity ].cards.forEach( card => card.visible = card.activity == targetActivity );
+      // Impede que teclas do evento acionem funcionalidades próprias do navegador
+      return event.preventDefault();
+    }
+  },
+  // Filtra exibição de cartas segundo seu preparo
+  showCardsByReadiness: {
+    value: function ( event ) {
+      // Desconsidera eventos decorrentes de teclas a continuarem a ser pressionadas
+      if( event.repeat ) return;
 
-        /// Nas zonas de engajamento
-        environments.field.divider.slots.flatMap( slot => slot.cards[ parity ] ).forEach( card => card.visible = card.activity == targetActivity );
+      // Apenas executa função caso teclas pressionadas sejam válidas
+      if( event.code != 'Digit6' ) return;
 
-        /// Nas bancas
-        environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
+      // Identificadores
+      var { decks: matchDecks } = m.GameMatch.current,
+          targetReadiness =
+            event.shiftKey && event.ctrlKey ? 'exhausted' :
+            event.shiftKey                  ? 'occupied' :
+            event.ctrlKey                   ? 'prepared' : 'unprepared';
 
-        /// Nas reservas
-        environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = card.activity == targetActivity );
-      }
+      // Aplica operação para apenas deixar visíveis cartas no estado de preparo alvo
+      matchDecks.getAllCards().forEach( card => card.visible = card.readiness?.status == targetReadiness );
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       return event.preventDefault();
@@ -969,38 +999,21 @@ Object.defineProperties( MatchScreen, {
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
-      if( event.code != 'Digit6' ) return;
+      if( event.code != 'Digit7' ) return;
 
       // Identificadores
-      var matchCards = ( function () {
-            // Identificadores
-            var matchCards = [],
-                { environments } = m.GameMatch.current;
-
-            // Captura de cartas por grades em que estão
-            for( let parity of [ 'odd', 'even' ] )
-              matchCards = matchCards.concat(
-                environments.field.grids[ parity ].cards, environments.pools[ parity ].table.grid.cards, environments.pools[ parity ].reserve.grid.cards
-              );
-
-            // Adição das cartas em zonas de engajamento
-            matchCards = matchCards.concat( environments.field.divider.cards );
-
-            // Retorna cartas na partida
-            return matchCards;
-          } )(),
-          targetCard = matchCards.find( card => card.oCheckCursorOver() );
+      var { decks: matchDecks } = m.GameMatch.current,
+          matchCards = matchDecks.getAllCards(),
+          targetCard = matchCards.find( card => card.oCheckCursorOver() ),
+          scope =
+            event.shiftKey ? 'inUse' :
+            event.ctrlKey  ? 'attachments' : 'owned';
 
       // Encerra função caso não haja uma carta alvo
       if( !targetCard ) return;
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       event.preventDefault();
-
-      // Captura escopo alvo
-      var scope =
-            event.shiftKey ? 'inUse' :
-            event.ctrlKey  ? 'attachments' : 'owned';
 
       // Executa filtro segundo escopo
       switch( scope ) {
@@ -1060,27 +1073,13 @@ Object.defineProperties( MatchScreen, {
       if( event.repeat ) return;
 
       // Apenas executa função caso teclas pressionadas sejam válidas
-      if( ![ 'Digit5', 'Digit6' ].includes( event.code ) ) return;
+      if( ![ 'Digit5', 'Digit6', 'Digit7' ].includes( event.code ) ) return;
 
       // Identificadores
-      var { environments } = m.GameMatch.current;
+      var { decks: matchDecks } = m.GameMatch.current;
 
-      // Itera por paridades
-      for( let parity of [ 'odd', 'even' ] ) {
-        // Aplica operação para deixar visíveis todas as cartas
-
-        /// Nas grades do campo
-        environments.field.grids[ parity ].cards.forEach( card => card.visible = true );
-
-        /// Nas zonas de engajamento
-        environments.field.divider.slots.flatMap( slot => slot.cards[ parity ] ).forEach( card => card.visible = true );
-
-        /// Nas bancas
-        environments.pools[ parity ].table.grid.cards.forEach( card => card.visible = true );
-
-        /// Nas reservas
-        environments.pools[ parity ].reserve.grid.cards.forEach( card => card.visible = true );
-      }
+      // Aplica operação para deixar visíveis todas as cartas
+      matchDecks.getAllCards().forEach( card => card.visible = true );
 
       // Impede que teclas do evento acionem funcionalidades próprias do navegador
       return event.preventDefault();
@@ -1095,8 +1094,9 @@ Object.defineProperties( MatchScreen, {
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( event.code != 'Digit9' ) return;
 
-      // Captura escopos alvos
-      var scopes =
+      // Identificadores
+      var { environments } = m.GameMatch.current,
+          scopes =
             event.shiftKey && event.ctrlKey ? [ 'field', 'frame', 'pool' ] :
             event.shiftKey                  ? [ 'frame' ] :
             event.ctrlKey                   ? [ 'field' ] : [ 'pool' ];
@@ -1112,18 +1112,22 @@ Object.defineProperties( MatchScreen, {
         // Atualiza exibição das designações em cartas do escopo atual
         switch( scope ) {
           case 'field':
-            for( let grid of [ 'odd', 'even' ] ) m.GameMatch.current.environments.field.grids[ grid ].cards.forEach(
-              card => card.body.updateDesignationVisibility( scope )
-            );
+            // Para cartas nas grades do campo
+            for( let parity of [ 'odd', 'even' ] ) environments.field.grids[ parity ].cards.forEach( card => card.body.updateDesignationVisibility( scope ) );
+
+            // Encerra operação
             break;
           case 'pool':
-            for( let pool of [ 'odd', 'even' ] ) {
-              for( let environment of [ 'table', 'reserve' ] ) m.GameMatch.current.environments.pools[ pool ][ environment ].grid.cards.forEach(
-                card => card.body.updateDesignationVisibility( scope )
-              )
+            // Para cartas nos róis
+            for( let parity of [ 'odd', 'even' ] ) {
+              for( let environmentName of [ 'table', 'reserve' ] )
+                environments.pools[ parity ][ environmentName ].grid.cards.forEach( card => card.body.updateDesignationVisibility( scope ) );
             }
+
+            // Encerra operação
             break;
           case 'frame':
+            // Para cartas nas molduras
             for( let frame of m.GameScreen.current.frames ) frame.content.container?.body.updateDesignationVisibility( scope );
         }
       }

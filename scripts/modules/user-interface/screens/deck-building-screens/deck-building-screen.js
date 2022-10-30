@@ -1569,6 +1569,7 @@ Object.defineProperties( DeckBuildingScreen, {
         // Atualiza exibição das designações em cartas do escopo atual
         switch( scope ) {
           case 'list':
+            // Para cartas nas listas
             for( let listName in m.GameScreen.current.cardLists.sections ) {
               // Identificadores
               let listCards = m.GameScreen.current.cardLists.sections[ listName ]?.cards;
@@ -1579,8 +1580,11 @@ Object.defineProperties( DeckBuildingScreen, {
               // Atualiza visibilidade de seções de cartas da lista alvo
               for( let card of listCards ) card.body.updateDesignationVisibility( scope );
             }
+
+            // Encerra operação
             break;
           case 'frame':
+            // Para cartas nas molduras
             for( let frame of m.GameScreen.current.frames )
               if( frame.content.type == 'card' ) frame.content.container.body.updateDesignationVisibility( scope );
         }

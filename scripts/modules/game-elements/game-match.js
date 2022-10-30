@@ -99,6 +99,9 @@ export const GameMatch = function ( config = {} ) {
   for( let flowEvent of [ 'step', 'combatPeriod', 'redeploymentPeriod' ] )
     m.events.flowChangeStart[ flowEvent ].add( this, this.flow.clearActionData, { context: this.flow } );
 
+  /// Controle do texto suspenso sobre estado de preparo de entes
+  m.events.flowChangeStart.combatPeriod.add( this, this.flow.controlBeingHoverTexts, { context: this.flow } );
+
   /// Aplicação de condições para o fim da etapa atual
   for( let flowEvent of [ 'turn', 'postCombatBreakPeriod' ] )
     m.events.flowChangeStart[ flowEvent ].add( this, this.flow.applyStepEndConditions, { context: this.flow } );
@@ -331,6 +334,30 @@ defineProperties: {
       for( let parity of parities ) match.environments.pools[ parity ].clear();
     }
 
+    /// Retorna todas as cartas em baralhos, e suas fichas
+    decks.getAllCards = function ( config = {} ) {
+      // Identificadores
+      var cardsArray = [];
+
+      // Validação
+      if( m.app.isInDevelopment )
+        m.oAssert( Object.keys( config ).every( key => [ 'skipOdd', 'skipEven', 'skipAssets', 'skipTokens', 'skipSideDeck' ].includes( key ) ) );
+
+      // Adiciona cartas da paridade alvo ao arranjo de cartas, se desejado
+      for( let parity of [ 'odd', 'even' ] )
+        if( !config[ 'skip' + parity[ 0 ].toUpperCase() + parity.slice( 1 ) ] )
+          cardsArray = cardsArray.concat( this[ parity ].cards, config.skipSideDeck || !this[ parity ].sideDeck ? [] : this[ parity ].sideDeck.cards );
+
+      // Adiciona fichas ao arranjo de cartas, se desejado
+      if( !config.skipTokens ) cardsArray = cardsArray.concat( cardsArray.flatMap( card => card.summons ?? [] ) );
+
+      // Filtra ativos do arranjo de cartas, se desejado
+      if( config.skipAssets ) cardsArray = cardsArray.filter( card => card instanceof m.Being );
+
+      // Retorna arranjo de cartas
+      return cardsArray;
+    }
+
     /// Gera símbolos dos entes nos baralhos principais
     decks.buildBeingSymbols = function ( eventData = {} ) {
       // Apenas executa função ao início do estágio alvo
@@ -429,11 +456,8 @@ defineProperties: {
 
       // Gera ações da etapa do arranjo
       function setArrangementStepActions() {
-        // Define cartas alvo como as nos baralhos principais
-        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
-
-        // Adiciona cartas do baralho coadjuvante ao arranjo de cartas alvo
-        targetCards = targetCards.concat( matchDecks.odd.sideDeck?.cards ?? [] ).concat( matchDecks.even.sideDeck?.cards ?? [] ).flat();
+        // Identificadores
+        var targetCards = matchDecks.getAllCards( { skipTokens: true } );
 
         // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
@@ -453,14 +477,11 @@ defineProperties: {
 
       // Gera ações da etapa da mobilização
       function setDeploymentStepActions() {
-        // Define cartas alvo como as nos baralhos principais
-        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+        // Identificadores
+        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } );
 
         // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
-          // Filtra ativos
-          if( !( card instanceof m.Being ) ) continue;
-
           // Caso turno da mobilização seja o primeiro, filtra todos os entes que não comandantes
           if( !( this.turn instanceof m.SetupTurn ) && !card.content.stats.command ) continue;
 
@@ -490,14 +511,11 @@ defineProperties: {
 
       // Gera ações da etapa da alocação
       function setAllocationStepActions() {
-        // Define cartas alvo como as nos baralhos principais
-        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+        // Identificadores
+        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } );
 
         // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
-          // Filtra ativos
-          if( !( card instanceof m.Being ) ) continue;
-
           // Para caso carta alvo seja um humanoide
           if( card instanceof m.Humanoid ) {
             // Executa controle de 'Manejar'
@@ -537,35 +555,20 @@ defineProperties: {
 
       // Gera ações do período do combate
       function setCombatPeriodActions() {
-        // Define cartas alvo como as nos baralhos principais
-        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+        // Identificadores
+        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
 
-        // Adiciona fichas ao arranjo de cartas alvo
-        targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
-
-        // Itera por cartas a se conceder ações
-        for( let card of targetCards ) {
-          // Filtra ativos
-          if( !( card instanceof m.Being ) ) continue;
-
-          // Adiciona evento para controlar ações do ente em função de sua disponibilidade
-          m.events.beingReadinessEnd.any.add( card, this.controlCombatActions, { context: this } );
-        }
+        // Adiciona evento para controlar ações da carta alvo em função de sua disponibilidade
+        for( let card of targetCards ) m.events.beingReadinessEnd.any.add( card, this.controlCombatActions, { context: this } );
       }
 
       // Gera ações do período da remobilização
       function setRedeploymentPeriodActions() {
-        // Define cartas alvo como as nos baralhos principais
-        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
-
-        // Adiciona fichas ao arranjo de cartas alvo
-        targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
+        // Identificadores
+        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
 
         // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
-          // Filtra ativos
-          if( !( card instanceof m.Being ) ) continue;
-
           // Filtra cartas incontroláveis
           if( card.isUncontrollable ) continue;
 
@@ -671,11 +674,8 @@ defineProperties: {
 
       // Remove ações da etapa do arranjo
       function unsetArrangementStepActions() {
-        // Define cartas alvo como as nos baralhos principais
-        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
-
-        // Adiciona cartas do baralho coadjuvante ao arranjo de cartas alvo
-        targetCards = targetCards.concat( matchDecks.odd.sideDeck?.cards ?? [] ).concat( matchDecks.even.sideDeck?.cards ?? [] ).flat();
+        // Identificadores
+        var targetCards = matchDecks.getAllCards( { skipTokens: true } );
 
         // Itera por cartas a se remover ações
         for( let card of targetCards ) {
@@ -692,14 +692,11 @@ defineProperties: {
 
       // Remove ações da etapa da mobilização
       function unsetDeploymentStepActions() {
-        // Define cartas alvo como as nos baralhos principais
-        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+        // Identificadores
+        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } );
 
         // Itera por cartas a se remover ações
         for( let card of targetCards ) {
-          // Filtra ativos
-          if( !( card instanceof m.Being ) ) continue;
-
           // Remove ações da carta alvo
           while( card.actions.length ) card.actions.shift();
 
@@ -715,14 +712,11 @@ defineProperties: {
 
       // Remove ações da etapa da alocação
       function unsetAllocationStepActions() {
-        // Define cartas alvo como as nos baralhos principais
-        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+        // Identificadores
+        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } );
 
         // Itera por cartas a se remover ações
         for( let card of targetCards ) {
-          // Filtra ativos
-          if( !( card instanceof m.Being ) ) continue;
-
           // Remove ações da carta alvo
           while( card.actions.length ) card.actions.shift();
 
@@ -738,35 +732,20 @@ defineProperties: {
 
       // Remove ações do período do combate
       function unsetCombatPeriodActions() {
-        // Define cartas alvo como as nos baralhos principais
-        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
+        // Identificadores
+        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
 
-        // Adiciona fichas ao arranjo de cartas alvo
-        targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
-
-        // Itera por cartas a se conceder ações
-        for( let card of targetCards ) {
-          // Filtra ativos
-          if( !( card instanceof m.Being ) ) continue;
-
-          // Adiciona evento para controlar ações do ente em função de sua disponibilidade
-          m.events.beingReadinessEnd.any.remove( card, this.controlCombatActions, { context: this } );
-        }
+        // Remove evento para controlar ações da carta alvo em função de sua disponibilidade
+        for( let card of targetCards ) m.events.beingReadinessEnd.any.remove( card, this.controlCombatActions, { context: this } );
       }
 
       // Remove ações do período da remobilização
       function unsetRedeploymentPeriodActions() {
-        // Define cartas alvo como as nos baralhos principais
-        var targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
-
-        // Adiciona fichas ao arranjo de cartas alvo
-        targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
+        // Identificadores
+        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
 
         // Itera por cartas a se remover ações
         for( let card of targetCards ) {
-          // Filtra ativos
-          if( !( card instanceof m.Being ) ) continue;
-
           // Remove ações da carta alvo
           while( card.actions.length ) card.actions.shift();
 
@@ -849,18 +828,21 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) m.oAssert( this.moves.every( move => move.source instanceof m.Player ) );
 
-      // Itera por jogadas do palco do fluxo atual
-      for( let move of this.moves ) {
-        // Captura contagem da jogada alvo em relação a outras jogadas do mesmo jogador
-        let moveCount = this.moves[ move.getParentStage( m.FlowParity ).parity ].indexOf( move ) + 1;
+      // Itera por paridades
+      for( let parity of [ 'odd', 'even' ] ) {
+        // Itera por jogadas da paridade alvo
+        for( let i = 0; i < this.moves[ parity ].length; i++ ) {
+          // Captura jogada atual
+          let move = this.moves[ parity ][ i ];
 
-        // Adiciona contagem da jogada a seus nomes
+          // Adiciona contagem da jogada a seus nomes
 
-        /// Nome
-        move.name += '-' + moveCount;
+          /// Nome
+          move.name += '-' + ( i + 1 );
 
-        /// Nome de exibição
-        move.displayName += ' ' + moveCount;
+          /// Nome de exibição
+          move.displayName += ' ' + ( i + 1 );
+        }
       }
     }
 
@@ -871,13 +853,7 @@ defineProperties: {
 
       // Identificadores
       var { decks: matchDecks } = match,
-          targetCards = [ matchDecks.odd.cards, matchDecks.even.cards ].flat();
-
-      // Adiciona cartas do baralho coadjuvante ao arranjo de cartas alvo
-      targetCards = targetCards.concat( matchDecks.odd.sideDeck?.cards ?? [] ).concat( matchDecks.even.sideDeck?.cards ?? [] ).flat();
-
-      // Adiciona fichas ao arranjo de cartas alvo
-      targetCards = targetCards.concat( targetCards.flatMap( card => card.summons ?? [] ) );
+          targetCards = matchDecks.getAllCards();
 
       // Itera por cartas alvo
       for( let card of targetCards ) {
@@ -1006,11 +982,7 @@ defineProperties: {
 
       // Identificadores
       var { decks: matchDecks } = match,
-          matchBeings = [];
-
-      // Captura entes da partida
-      for( let parity of [ 'odd', 'even' ] )
-        matchBeings = matchBeings.concat( matchDecks[ parity ].cards.beings.concat( matchDecks[ parity ].cards.flatMap( card => card.summons ?? [] ) ) );
+          matchBeings = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
 
       // Itera por entes da partida
       for( let being of matchBeings ) {
@@ -1024,6 +996,76 @@ defineProperties: {
         being.readiness.isForwarded = this.moves.some(
           move => move.source == being && move.development == 0 && ( being.activity == 'active' || being instanceof m.Goblin && being.activity == 'suspended' )
         );
+      }
+    }
+
+    /// Controla exibição do texto suspenso sobre disponibilidade de entes
+    flow.controlBeingHoverTexts = function ( eventData = {} ) {
+      // Identificadores
+      var { eventCategory } = eventData;
+
+      // Validação
+      if(  m.app.isInDevelopment ) m.oAssert( [ 'flow-change', 'being-readiness' ].includes( eventCategory ) );
+
+      // Delega execução da operação em função do tipo do evento
+      return eventCategory == 'flow-change' ? controlHoverTextByFlow.call( this ) : controlHoverTextByReadiness.call( this );
+
+      // Controle da exibição do texto suspenso para eventos de fluxo
+      function controlHoverTextByFlow() {
+        // Identificadores
+        var { method } = eventData,
+            { decks: matchDecks } = match,
+            matchBeings = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
+
+        // Controle para o início de períodos do combate
+        if( method == 'start' ) {
+          // Captura ente em que cursor esteja atualmente sobre, se existente
+          let targetBeing = matchBeings.find( being => being.oCheckCursorOver() );
+
+          // Para caso haja um ente em que cursor esteja e ele esteja no campo
+          if( targetBeing?.slot instanceof m.FieldSlot ) {
+            // Atualiza texto sobre seu estado de preparo
+            targetBeing.hoverText = m.languages.keywords.getReadiness( targetBeing.readiness.status );
+
+            // Exibe texto sobre seu estado de preparo
+            m.app.showHoverText.call( targetBeing );
+          }
+
+          // Adiciona evento de controle do texto suspenso de entes em função de seu preparo
+          for( let being of matchBeings ) m.events.beingReadinessEnd.any.add( being, this.controlBeingHoverTexts, { context: this } );
+        }
+        // Controle para o fim de períodos do combate
+        else if( method == 'end' ) {
+          // Captura texto suspenso sobre preparo do ente, se existente
+          let readinessHoverText = m.GameScreen.current.children.find( child => child.name == 'being-readiness-hover-text' );
+
+          // Remove texto suspenso sobre preparo do ente, caso exista
+          if( readinessHoverText ) m.app.removeHoverText( readinessHoverText );
+
+          // Remove evento de controle do texto suspenso de entes em função de seu preparo
+          for( let being of matchBeings ) m.events.beingReadinessEnd.any.remove( being, this.controlBeingHoverTexts, { context: this } );
+        }
+      }
+
+      // Controle da exibição do texto suspenso para eventos de preparo
+      function controlHoverTextByReadiness() {
+        // Identificadores
+        var { eventTarget: being } = eventData;
+
+        // Não executa função caso cursor não esteja sobre ente alvo
+        if( !being.oCheckCursorOver() ) return;
+
+        // Atualiza texto sobre estado de preparo do ente
+        m.Being.updateReadiness( { currentTarget: being } );
+
+        // Não executa função caso texto suspenso do ente alvo ainda não esteja sendo exibido
+        if( !m.GameScreen.current.children.some( child => child.name == 'being-readiness-hover-text' ) ) return;
+
+        // Remove texto suspenso atual sobre preparo do ente
+        m.app.removeHoverText( m.GameScreen.current.children.find( child => child.name == 'being-readiness-hover-text' ) );
+
+        // Exibe texto sobre estado de preparo atual do ente
+        m.app.showHoverText.call( being );
       }
     }
 

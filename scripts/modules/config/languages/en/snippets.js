@@ -59,8 +59,14 @@ import * as m from '../../../../modules.js';
 
       // Identifica texto a ser retornado em função do nome da ação passada
       switch( action.name ) {
-        case 'action-channel':
-          return `Channeling ${ action.target.content.designation.title }, in ${ action.target.slot.name.replace( /.+-/, '' ) }`;
+        case 'action-channel': {
+          // Identificadores
+          let [ spell, spellTarget ] = [ action.target, action.target.target ];
+
+          return `Channeling ${ spell.content.designation.title } (In ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
+            `; target is ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, in ${ spellTarget.slot.name }` : '' )
+          ) : '' ) + ')';
+        }
         default:
           return '';
       }

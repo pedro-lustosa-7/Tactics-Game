@@ -138,27 +138,28 @@ defineProperties: {
 
       /// Do contedor
       textContainerPosition: {
-        // Captura coordernadas globais de elemento detentor do texto suspenso
-        let elementPosition = element.getGlobalPosition(),
+        // Captura delimitações globais de elemento detentor do texto suspenso
+        let elementBounds = element.getBounds(),
             marginY = 4;
 
         // Posiciona contedor do texto suspenso
         textContainer.position.set(
-          ( elementPosition.x + element.width * .5 ) - ( textContainer.width * .5 ), elementPosition.y - ( textContainer.height + marginY )
+          elementBounds.x + element.width * .5 - textContainer.width * .5, elementBounds.y - ( textContainer.height + marginY )
         );
 
         // Ajusta posição do contedor do texto suspenso
         positionAdjustment: {
-          let containerPosition = textContainer.getGlobalPosition();
+          // Captura delimitações globais do contedor do texto
+          let textContainerBounds = textContainer.getBounds();
 
           // Para caso contedor do texto suspenso seja horizontalmente truncado pelo início janela
-          if( containerPosition.x < app.pixi.screen.x ) textContainer.x = app.pixi.screen.x
+          if( textContainerBounds.x < app.pixi.screen.x ) textContainer.x = app.pixi.screen.x
 
           // Para caso contedor do texto suspenso seja horizontalmente truncado pelo fim janela
-          else if( containerPosition.x + textContainer.width > app.pixi.screen.width ) textContainer.x = app.pixi.screen.width - textContainer.width;
+          else if( textContainerBounds.x + textContainer.width > app.pixi.screen.width ) textContainer.x = app.pixi.screen.width - textContainer.width;
 
           // Para caso contedor do texto suspenso seja verticalmente truncado pelo início janela
-          if( containerPosition.y < app.pixi.screen.y ) textContainer.y = elementPosition.y + element.height + marginY;
+          if( textContainerBounds.y < app.pixi.screen.y ) textContainer.y = elementBounds.y + element.height + marginY;
         }
       }
 

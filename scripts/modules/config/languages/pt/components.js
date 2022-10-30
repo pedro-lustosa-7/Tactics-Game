@@ -47,10 +47,14 @@ import * as m from '../../../../modules.js';
           ' de fontes controláveis',
         // Texto sobre quantidade de jogadas concluídas
         getFinishedMoves: ( moves ) =>
-          'Jogadas concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+          'Jogadas concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator +=
+            `  ${ current.displayName + (current.source.readiness ? ' (' + m.languages.keywords.getReadiness(current.source.readiness.status) + ')' : '') }\n`,
+          '' ),
         // Texto sobre quantidade de jogadas não concluídas
         getUnfinishedMoves: ( moves ) =>
-          'Jogadas não concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator += `  ${ current.displayName }\n`, '' ),
+          'Jogadas não concluídas:\n' + moves.reduce( ( accumulator, current ) => accumulator +=
+            `  ${ current.displayName + (current.source.readiness ? ' (' + m.languages.keywords.getReadiness(current.source.readiness.status) + ')' : '') }\n`,
+          '' ),
         // Texto sobre quantidade de cartas por atividade
         getCardsFromActivity: ( activity, usage, parity ) =>
           'Cartas ' + m.languages.keywords.getActivity( activity, { plural: true, feminine: true } ).toLowerCase() + ' ' + usage +
@@ -456,8 +460,17 @@ import * as m from '../../../../modules.js';
               { description: 'Findadas', ctrlKey: true, shiftKey: true }
             ]
           }, {
-            description: 'Mostrar apenas cartas relacionadas a em que cursor pairar',
+            description: 'Filtrar entes por preparo',
             trigger: 'Tecla "6" (Pressionada)',
+            combinations: [
+              { description: 'Despreparados' },
+              { description: 'Preparados', ctrlKey: true },
+              { description: 'Ocupados', shiftKey: true },
+              { description: 'Esgotados', ctrlKey: true, shiftKey: true }
+            ]
+          }, {
+            description: 'Mostrar apenas cartas relacionadas a em que cursor pairar',
+            trigger: 'Tecla "7" (Pressionada)',
             combinations: [
               { description: 'Pertencidas' },
               { description: 'Vinculadas', ctrlKey: true },

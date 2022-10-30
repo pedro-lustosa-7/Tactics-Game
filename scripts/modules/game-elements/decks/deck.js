@@ -376,6 +376,9 @@ defineProperties: {
 
       // Validação
       if( m.app.isInDevelopment ) {
+        m.oAssert( Object.keys( config ).every( key => [
+          'shortCircuit', 'skipMinDeckCards', 'skipMaxDeckCards', 'skipMaxCoinsSpent', 'skipMaxSameCards', 'skipMinCommandCards', 'skipMaxCommandCards'
+        ].includes( key ) ) );
         m.oAssert( !sideDeck || ( sideDeck instanceof m.SideDeck && mainDeck.owner == sideDeck.owner ) );
         m.oAssert( commander && !sideDeck?.cards.commander );
         m.oAssert( !creatures.some( creature => creature.content.stats.command ) );

@@ -159,6 +159,9 @@ defineProperties: {
         if( !( this.slot?.environment instanceof m.Table ) && !deck.owner.pool.put( this ) ) return false;
       }
 
+      // Desusa magias em uso
+      if( this.isInUse ) this.disuse();
+
       // Procedimentos para magias com um dono
       if( this.channeler ) {
         // Desrelaciona canalizador de magia

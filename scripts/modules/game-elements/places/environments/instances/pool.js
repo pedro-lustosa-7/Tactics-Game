@@ -179,16 +179,16 @@ defineProperties: {
       // Itera por nome dos ambientes mirados
       for( let name of environmentNames ) {
         // Identificadores
-        let environment = this[ name ];
+        let environment = this[ name ],
+            targetCards = environment.grid.slots.filter( slot => slot.card?.slot == slot ).map( slot => slot.card );
 
-        // Itera por casas do ambiente alvo
-        for( let slot of environment.grid.slots ) {
-          // Filtra casas sem uma carta
-          if( slot.card?.slot != slot ) continue;
+        // Suspende cartas ainda não suspensas ou alheadas
+        for( let card of targetCards )
+          if( ![ 'unlinked', 'suspended' ].includes( card.activity ) ) card.inactivate( 'suspended' );
 
-          // Alheia carta e a adiciona ao arranjo de cartas removidas
-          removedCards.push( slot.card.activity == 'unlinked' ? this.remove( slot.card, true ) : slot.card.unlink() );
-        }
+        // Alheia cartas, e as adiciona ao arranjo de cartas removidas
+        for( let card of targetCards )
+          removedCards.push( card.activity == 'unlinked' ? this.remove( card, true ) : card.unlink() );
       }
 
       // Retorna cartas removidas
