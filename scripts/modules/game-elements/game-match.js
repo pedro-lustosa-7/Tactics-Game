@@ -163,6 +163,9 @@ defineProperties: {
       // Dispõe baralhos
       this.decks.arrange();
 
+      // Configura ambientes
+      this.environments.config();
+
       // Inicia rodada
       this.flow.round.start();
 
@@ -188,6 +191,9 @@ defineProperties: {
 
       // Desconfigura baralhos
       this.decks.unconfig();
+
+      // Desconfigura ambientes
+      this.environments.unconfig();
 
       // Remove eventos 'keydown'
       for( let handler of [ this.flow.controlProgress ] ) window.removeEventListener( 'keydown', handler );
@@ -376,6 +382,18 @@ defineProperties: {
     /// Róis
     environments.pools = {};
 
+    /// Configura ambientes da partida
+    environments.config = function () {
+      // Identificadores
+      var engagementZones = this.field.divider.slots;
+
+      // Itera por zonas de engajamento
+      for( let engagementZone of engagementZones ) {
+        // Adiciona evento para controlar a ação 'recuar' de cartas que podem a acionar em zonas de engajamento
+        m.events.fieldSlotCardChangeEnd.any.add( engagementZone, this.controlRetreatAction, { context: this } );
+      }
+    }
+
     /// Dispõe na tela atual ambientes da partida
     environments.arrange = function () {
       // Identificadores
@@ -401,6 +419,39 @@ defineProperties: {
       pools.even.position.set(
         m.app.pixi.screen.width - pools.even.width, infoBar.height + ( m.app.pixi.screen.height - infoBar.height ) * .5 - pools.even.height * .5
       );
+    }
+
+    /// Desconfigura ambientes da partida
+    environments.unconfig = function () {
+      // Identificadores
+      var engagementZones = this.field.divider.slots;
+
+      // Itera por zonas de engajamento
+      for( let engagementZone of engagementZones ) {
+        // Remove evento para controlar a ação 'recuar' de cartas que podem a acionar em zonas de engajamento
+        m.events.fieldSlotCardChangeEnd.any.remove( engagementZone, this.controlRetreatAction, { context: this } );
+      }
+    }
+
+    // Controla a ação 'recuar' de cartas que podem a acionar em zonas de engajamento
+    environments.controlRetreatAction = function ( eventData = {} ) {
+      // Identificadores
+      var { eventTarget: slot, eventCategory } = eventData,
+          targetCards = slot.cards.filter(
+            card => card.listeners( 'field-slot-card-change-end-enter' ).some( listener => listener == m.ActionRetreat.controlAvailability )
+          );
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( eventCategory == 'field-slot-card-change' );
+        m.oAssert( slot instanceof m.EngagementZone );
+      }
+
+      // Apenas executa função caso período atual seja o do combate
+      if( !( match.flow.period instanceof m.CombatPeriod ) ) return;
+
+      // Realiza o controle de ação "recuar" para as cartas que a podem acionar
+      for( let card of targetCards ) m.ActionRetreat.controlAvailability( { eventTarget: card } );
     }
 
     // Atribuição de propriedades de 'environments.pools'
@@ -785,8 +836,12 @@ defineProperties: {
         // Remove eventuais eventos atuais de ente
 
         /// De atividade
-        for( let action of [ m.ActionChannel ] )
+        for( let action of [ m.ActionChannel, m.ActionDeploy, m.ActionRetreat ] )
           m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
+
+        /// De entrada em casa do campo
+        for( let action of [ m.ActionRetreat ] )
+          m.events.fieldSlotCardChangeEnd.enter.remove( being, action.controlAvailability, { context: action } );
       }
 
       // Identifica estado de preparo atual do ente alvo, e quando aplicável executa função lhe atinente
@@ -801,7 +856,7 @@ defineProperties: {
 
       // Controla ações de entes preparados
       function controlPreparedActions() {
-        // Controle de canalizar
+        // Controle de 'canalizar'
         channelControl: {
           // Caso ente alvo não seja um canalizador, encerra bloco
           if( !being.content.stats?.combativeness?.channeling ) break channelControl;
@@ -811,6 +866,38 @@ defineProperties: {
 
           // Caso ainda não exista, adiciona evento para o controle da disponibilidade de ação 'Canalizar'
           m.events.cardActivityEnd.any.add( being, m.ActionChannel.controlAvailability, { context: m.ActionChannel } );
+        }
+
+        // Controle de 'mobilizar'
+        deployControl: {
+          // Caso ente alvo não seja um goblin, encerra bloco
+          if( !( being instanceof m.Goblin ) ) break deployControl;
+
+          // Executa controle de 'Mobilizar'
+          m.ActionDeploy.controlAvailability( { eventTarget: being } );
+
+          // Caso ainda não exista, adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
+          m.events.cardActivityEnd.any.add( being, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+        }
+
+        // Controle de 'recuar'
+        retreatControl: {
+          // Caso ente alvo não seja um goblin, encerra bloco
+          if( !( being instanceof m.Goblin ) ) break retreatControl;
+
+          // Caso ente alvo seja um comandante, encerra bloco
+          if( being.content.stats?.command ) break retreatControl;
+
+          // Executa controle de 'Recuar'
+          m.ActionRetreat.controlAvailability( { eventTarget: being } );
+
+          // Caso ainda não exista, adiciona evento para o controle da disponibilidade de ação 'Recuar'
+
+          /// De atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
         }
       }
 

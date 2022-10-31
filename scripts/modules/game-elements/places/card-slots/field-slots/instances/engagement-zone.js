@@ -146,6 +146,17 @@ defineProperties: {
       return this;
     }
 
+    /// Retorna jogador que atualmente controla zona de engajamento
+    slot.getController = function () {
+      // Identificadores
+      var { players: matchPlayers } = m.GameMatch.current,
+          oddCards = this.cards.odd.length,
+          evenCards = this.cards.even.length;
+
+      // Retorna controlador atual da zona de engajamento
+      return oddCards > evenCards ? matchPlayers.odd : evenCards > oddCards ? matchPlayers.even : null;
+    }
+
     // Atribuição de propriedades de 'cards'
     let cards = slot.cards;
 

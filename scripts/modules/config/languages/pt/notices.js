@@ -101,6 +101,10 @@ import * as m from '../../../../modules.js';
         return 'O fluxo não pôde ser liberado.';
       case 'target-must-be-player-component':
         return 'O alvo deve ser um componente teu.';
+      case 'target-must-be-card-slot':
+        return 'O alvo deve ser uma casa.';
+      case 'target-must-be-field-grid-slot':
+        return 'O alvo deve ser uma casa de uma grade do campo.';
       case 'target-must-be-unoccupied-card-slot':
         return 'O alvo deve ser uma casa desocupada.';
       case 'target-must-be-player-card-slot':
@@ -277,22 +281,22 @@ import * as m from '../../../../modules.js';
         return 'Este jogo requer um navegador que suporte WebGL.';
       case 'choose-target-card':
         return 'Escolhe a carta alvo, com um duplo clique.';
+      case 'choose-target-card-slot':
+        return 'Escolhe a casa alvo, com um duplo clique e pressionando "Ctrl".';
+      case 'choose-target-card-slot-or-card':
+        return 'Escolhe a casa ou carta alvo, com um duplo clique e, para casas, pressionando "Ctrl".';
       case 'choose-target-item':
         return 'Escolhe o equipamento alvo, com um duplo clique.';
+      case 'choose-target-spell':
+        return 'Escolhe a magia alvo, com um duplo clique.';
+      case 'choose-target-for-spell':
+        return 'Escolhe o alvo da magia, com um duplo clique e, para casas, pressionando "Ctrl".';
       case 'choose-target-item-or-committer':
         return 'Escolhe o equipamento alvo ou – para equipamentos embutidos – o acionante, com um duplo clique.';
       case 'choose-new-owner':
         return 'Escolhe o novo dono do equipamento alvo, com um duplo clique.';
-      case 'choose-target-spell':
-        return 'Escolhe a magia alvo, com um duplo clique.';
-      case 'choose-target-for-spell':
-        return 'Escolhe o alvo da magia, com um duplo clique.';
-      case 'choose-target-card-slot':
-        return 'Escolhe a casa alvo, com um duplo clique.';
-      case 'choose-target-card-slot-or-card':
-        return 'Escolhe a casa ou carta alvo, com um duplo clique.';
       case 'choose-target-for-summon':
-        return 'Escolhe a casa para a convocação, com um duplo clique.';
+        return 'Escolhe a casa para a convocação, com um duplo clique e pressionando "Ctrl".';
       case 'choose-target-for-golem':
         return 'Escolhe a tropa a ser findada para a convocação, com um duplo clique.';
     }

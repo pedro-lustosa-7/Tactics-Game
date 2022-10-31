@@ -202,8 +202,7 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card || target.cards?.length && target.cards.some( card => card.oCheckCursorOver() ) ?
-          null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
@@ -271,17 +270,6 @@ defineProperties: {
       // Identificadores
       var spellAttachability = this.target.content.typeset.attachability,
           formerChanneler = this.target.channeler;
-
-      // Para caso alvo da magia seja diferente do escolhido
-      if( !( target instanceof spellAttachability ) ) {
-        // Notificação de validação para caso alvo escolhido seja uma casa
-        if( target instanceof m.CardSlot )
-          return target.card || target.cards?.length && target.cards.some( card => card.oCheckCursorOver() ) ?
-            null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
-
-        // Filtra magias cujo alvo seja uma casa e cujo alvo passado tenha sido uma carta no campo
-        if( spellAttachability == m.CardSlot && target.slot instanceof m.FieldSlot ) return null;
-      }
 
       // Para que alvo da magia seja validado, define temporariamente seu canalizador como o acionante
       this.target.channeler = this.committer;

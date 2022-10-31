@@ -101,6 +101,10 @@ import * as m from '../../../../modules.js';
         return 'The flow could not be released.';
       case 'target-must-be-player-component':
         return 'The target must be a component of yours.';
+      case 'target-must-be-card-slot':
+        return 'The target must be a card slot.';
+      case 'target-must-be-field-grid-slot':
+        return 'The target must be a card slot from a field grid.';
       case 'target-must-be-unoccupied-card-slot':
         return 'The target must be an unoccupied card slot.';
       case 'target-must-be-player-card-slot':
@@ -277,22 +281,22 @@ import * as m from '../../../../modules.js';
         return 'This game requires a browser that supports WebGL.';
       case 'choose-target-card':
         return 'Choose the target card, with a double click.';
+      case 'choose-target-card-slot':
+        return 'Choose the target card slot, with a double click and holding down "Ctrl".';
+      case 'choose-target-card-slot-or-card':
+        return 'Choose the target card slot or card, with a double click and, for card slots, holding down "Ctrl".';
       case 'choose-target-item':
         return 'Choose the target item, with a double click.';
+      case 'choose-target-spell':
+        return 'Choose the target spell, with a double click.';
+      case 'choose-target-for-spell':
+        return 'Choose the spell\'s target, with a double click and, for card slots, holding down "Ctrl".';
       case 'choose-target-item-or-committer':
         return 'Choose the target item or – for embedded items – the committer, with a double click.';
       case 'choose-new-owner':
         return 'Choose the new owner of the target item, with a double click.';
-      case 'choose-target-spell':
-        return 'Choose the target spell, with a double click.';
-      case 'choose-target-for-spell':
-        return 'Choose the spell\'s target, with a double click.';
-      case 'choose-target-card-slot':
-        return 'Choose the target card slot, with a double click.';
-      case 'choose-target-card-slot-or-card':
-        return 'Choose the target card slot or card, with a double click.';
       case 'choose-target-for-summon':
-        return 'Choose the card slot for the summoning, with a double click.';
+        return 'Choose the card slot for the summoning, with a double click and holding down "Ctrl".';
       case 'choose-target-for-golem':
         return 'Choose the troop to be ended for the summoning, with a double click.';
     }

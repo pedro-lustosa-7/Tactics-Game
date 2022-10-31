@@ -71,18 +71,19 @@ defineProperties: {
   ActionRetreat.controlAvailability = function ( eventData = {} ) {
     // Identificadores
     var { eventTarget: card, eventCategory } = eventData,
-        actionIndex = card.actions.findIndex( action => action.name == 'action-retreat' );
+        actionIndex = card.actions.findIndex( action => action.name == 'action-retreat' ),
+        isCombatPeriod = m.GameMatch.current?.flow.period instanceof m.CombatPeriod;
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.Being );
       m.oAssert( !card.isToken );
-      m.oAssert( !( m.GameMatch.current?.flow.period instanceof m.CombatPeriod ) || card instanceof m.Goblin );
-      m.oAssert( !eventCategory || eventCategory == 'card-activity' );
+      m.oAssert( !isCombatPeriod || card instanceof m.Goblin );
+      m.oAssert( !eventCategory || [ 'card-activity', 'field-slot-card-change' ].includes( eventCategory ) );
     }
 
-    // Para caso carta esteja ativa
-    if( card.activity == 'active' ) {
+    // Para caso carta esteja ativa e, no caso de períodos do combate, esteja em uma casa controlada por seu jogador
+    if( card.activity == 'active' && ( !isCombatPeriod || card.slot instanceof m.FieldGridSlot || card.slot.getController() == card.deck.owner ) ) {
       // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
       if( actionIndex == -1 ) card.actions.push( new ActionRetreat( { committer: card } ) );
     }

@@ -81,10 +81,18 @@ defineProperties: {
       var committerDeck = this.committer.deck ?? this.committer.summoner.deck,
           committerOwner = committerDeck.owner;
 
+      // Validação do componente
+      if( target instanceof m.Card )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card-slot' ) );
+
       // Para caso não se esteja no período do combate
       if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) {
-        // Validação do componente
-        if( target instanceof m.Card || target.card instanceof m.Card )
+        // Validação do tipo de casa
+        if( !( target instanceof m.FieldGridSlot ) )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-field-grid-slot' ) );
+
+        // Validação da ocupação
+        if( target.card )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-unoccupied-card-slot' ) );
 
         // Validação do jogador
@@ -94,10 +102,7 @@ defineProperties: {
 
       // Para caso se esteja no período do combate
       else {
-        // Encerra função caso alvo seja uma carta em uma zona de engajamento
-        if( target.slot instanceof m.EngagementZone ) return null;
-
-        // Validação do componente
+        // Validação do tipo de casa
         if( !( target instanceof m.EngagementZone ) )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-engagement-zone' ) );
 

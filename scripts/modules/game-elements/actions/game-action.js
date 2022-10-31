@@ -228,7 +228,7 @@ defineProperties: {
     commitment.degree = 0;
   }
 
-  // Seleciona alvo para a ação atual mais anterior
+  // Seleciona alvo para a ação em andamento mais anterior
   GameAction.selectTarget = function ( eventData ) {
     // Identificadores
     var { currentTarget } = eventData;
@@ -239,7 +239,13 @@ defineProperties: {
     // Validação
     if( m.app.isInDevelopment ) m.oAssert( GameAction.currents.length );
 
-    // Valida alvo da ação atual mais anterior, e captura resultado
+    // Se tecla 'Ctrl' não estiver pressionada, filtra casas
+    if( !m.app.keysPressed.ctrl && currentTarget instanceof m.CardSlot ) return;
+
+    // Se tecla 'Ctrl' estiver pressionada, filtra cartas
+    if( m.app.keysPressed.ctrl && currentTarget instanceof m.Card ) return;
+
+    // Valida alvo da ação em andamento mais anterior, e captura resultado
     let validationResult = GameAction.currents[ 0 ].validateTarget( currentTarget );
 
     // Caso resultado da validação não seja nulo, emite som de desfecho da validação
