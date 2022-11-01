@@ -835,9 +835,13 @@ defineProperties: {
 
         // Remove eventuais eventos atuais de ente
 
-        /// De atividade
-        for( let action of [ m.ActionChannel, m.ActionDeploy, m.ActionRetreat ] )
+        /// De mudança de atividade
+        for( let action of [ m.ActionChannel, m.ActionDeploy, m.ActionRetreat, m.ActionHandle ] )
           m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
+
+        /// De mudança de equipamento
+        for( let action of [ m.ActionHandle ] )
+          m.events.cardContentEnd.item.remove( being, action.controlAvailability, { context: action } );
 
         /// De entrada em casa do campo
         for( let action of [ m.ActionRetreat ] )
@@ -856,6 +860,23 @@ defineProperties: {
 
       // Controla ações de entes preparados
       function controlPreparedActions() {
+        // Controle de 'manejar'
+        handleControl: {
+          // Caso ente alvo não seja um humanoide, encerra bloco
+          if( !( being instanceof m.Humanoid ) ) break handleControl;
+
+          // Executa controle de 'Manejar'
+          m.ActionHandle.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Manejar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+
+          /// De mudança de equipamento
+          m.events.cardContentEnd.item.add( being, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+        }
+
         // Controle de 'canalizar'
         channelControl: {
           // Caso ente alvo não seja um canalizador, encerra bloco
@@ -864,7 +885,7 @@ defineProperties: {
           // Executa controle de 'Canalizar'
           m.ActionChannel.controlAvailability( { eventTarget: being } );
 
-          // Caso ainda não exista, adiciona evento para o controle da disponibilidade de ação 'Canalizar'
+          // Adiciona evento para o controle da disponibilidade de ação 'Canalizar'
           m.events.cardActivityEnd.any.add( being, m.ActionChannel.controlAvailability, { context: m.ActionChannel } );
         }
 
@@ -876,7 +897,7 @@ defineProperties: {
           // Executa controle de 'Mobilizar'
           m.ActionDeploy.controlAvailability( { eventTarget: being } );
 
-          // Caso ainda não exista, adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
+          // Adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
           m.events.cardActivityEnd.any.add( being, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
         }
 
@@ -891,9 +912,9 @@ defineProperties: {
           // Executa controle de 'Recuar'
           m.ActionRetreat.controlAvailability( { eventTarget: being } );
 
-          // Caso ainda não exista, adiciona evento para o controle da disponibilidade de ação 'Recuar'
+          // Adiciona eventos para o controle da disponibilidade de ação 'Recuar'
 
-          /// De atividade
+          /// De mudança de atividade
           m.events.cardActivityEnd.any.add( being, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
 
           /// De entrada em casa do campo

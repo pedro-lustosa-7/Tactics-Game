@@ -57,20 +57,10 @@ defineProperties: {
     /// Valida vinculante
     effects.validateAttacher = function ( attacher ) {
       // Identificadores
-      var attacherAttacks = attacher?.content?.stats?.effectivity?.current?.attacks,
-          targetType = implement.content.typeset.attachability;
+      var attacherAttacks = attacher?.content?.stats?.effectivity?.current?.attacks;
 
       // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( attacher.activity == 'active' );
-        m.oAssert( ( attacher.deck ?? attacher.summoner.deck ) == implement.deck );
-      }
-
-      // Invalida vinculante caso equipamento não possa ser vinculado a ele
-      if( !( attacher instanceof targetType ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText(
-          'item-invalid-target-type', { targetType: m.languages.keywords.getAttachability( targetType.name, { plural: true } ).toLowerCase() }
-        ) );
+      if( m.app.isInDevelopment ) m.oAssert( attacher instanceof typeset.attachability );
 
       // Invalida vinculante caso não tenha um ataque com dano de corte ou de perfuração
       if( !attacherAttacks.some( attack => Object.keys( attack.damage ).some( damage => [ 'slash', 'pierce' ].includes( damage ) ) ) )

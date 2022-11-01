@@ -122,27 +122,6 @@ export const attachable = function () {
       // Retorna arranjo de vinculados
       return attachmentsArray;
     },
-    // Identifica vinculados válidos para a função de validação passada
-    getValidAttachments: function ( validate ) {
-      // Identificadores
-      var formerIsVerbose = m.app.isVerbose,
-          validAttachments;
-
-      // Validação
-      if( m.app.isInDevelopment ) m.oAssert( typeof validate == 'function' );
-
-      // Força para desativada configuração 'isVerbose'
-      m.app.isVerbose = false;
-
-      // Define vinculados válidos como os que se validaram na função de validação passada
-      validAttachments = this.getAllAttachments().filter( attachment => validate( attachment ) );
-
-      // Restaura configuração 'isVerbose' para seu valor original
-      m.app.isVerbose = formerIsVerbose;
-
-      // Retorna vinculados válidos
-      return validAttachments;
-    },
     // Atualiza estado de vinculados do componente
     updateAttachments: function () {
       // Identificadores

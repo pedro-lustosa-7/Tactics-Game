@@ -232,6 +232,71 @@ defineProperties: {
         return null;
     }
   }
+
+  // Valida vinculante para o equipamento alvo
+  Item.validateAttacher = function ( item, attacher ) {
+    // Identificadores
+    var [ itemAttachability, itemSize, attacherSize ] = [ item.content.typeset.attachability, item.content.typeset.size, attacher.content.typeset.size ];
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( item instanceof m.Item );
+      m.oAssert( [ m.Humanoid, m.Weapon ].some( constructor => attacher instanceof constructor ) );
+    }
+
+    // Validação da vinculatividade
+    if( !( attacher instanceof itemAttachability ) )
+      return m.noticeBar.show( m.languages.notices.getNoticeBarText(
+        'item-invalid-target-type', { targetType: m.languages.keywords.getAttachability( itemAttachability.name, { plural: true } ).toLowerCase() }
+      ) );
+
+    // Validação do vinculante
+    if( [ 'embedded', 'external' ].some( property => attacher.attachments[ property ].includes( item ) ) )
+      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-already-attached' ) );
+
+    // Validação do tamanho
+    if( itemSize && attacherSize != itemSize )
+      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-size-must-match' ) );
+
+    // Apenas equipa vinculante se sua contagem de peso permitir
+    if( attacher.weightCount && attacher.weightCount.current + this.getWeightScore( item ) > attacher.weightCount.max )
+      return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-weight-count' ) );
+
+    // Validação segundo equipagem
+    equipageValidation: {
+      let equipage = item.content.typeset.equipage,
+          currentItems = [];
+
+      // Captura equipamentos de mesma equipagem atualmente em alvo
+      for( let attachmentType of [ 'embedded', 'external' ] )
+        currentItems = currentItems.concat(
+          attacher.attachments[ attachmentType ].filter( attachment => attachment.content?.typeset.equipage == equipage )
+        );
+
+      // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
+      if( currentItems.length >= attacher.maxAttachments[ equipage ] )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-max-attachments' ) );
+
+      // Filtra equipamentos outros que trajes
+      if( equipage != 'garment' ) break equipageValidation;
+
+      // Validação entre trajes
+      if( currentItems.length ) {
+        // Captura traje já equipado
+        let currentGarment = currentItems[0];
+
+        // Impede que novo traje seja equipado caso seu peso seja igual ao de já equipado
+        if( currentGarment.content.typeset.weight == item.content.typeset.weight )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'garment-weight-must-be-distinct' ) );
+      }
+    }
+
+    // Validação própria do equipamento, se aplicável
+    if( item.content.effects.validateAttacher && !item.content.effects.validateAttacher( attacher ) ) return false;
+
+    // Indica que vinculante foi validado com sucesso
+    return true;
+  }
 }
 
 /// Propriedades do protótipo

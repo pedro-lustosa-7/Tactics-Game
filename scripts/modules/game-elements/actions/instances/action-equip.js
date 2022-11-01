@@ -43,6 +43,9 @@ defineProperties: {
     /// Identifica nome da superação
     action.superActionName = 'action-activate';
 
+    /// Arranjo de vinculantes válidos
+    action.validAttachers = [];
+
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
@@ -59,7 +62,36 @@ defineProperties: {
       } );
 
       // Interrompe execução da função para seleção de seu alvo
-      let target = this.target = yield;
+      let targetItem = this.target = yield;
+
+      // Caso só haja um vinculante possível para o equipamento alvo, vincula-o a esse vinculante
+      if( this.validAttachers.length == 1 ) targetItem.activate( this.validAttachers[0] )
+
+      // Para caso haja mais de um vinculante possível para o equipamento alvo
+      else {
+        // Inseri modal de seleção do vinculante para o equipamento alvo
+        yield new m.SelectModal( {
+          text: m.languages.notices.getModalText( 'select-item-attacher' ),
+          inputsArray: this.validAttachers.map( function ( attacher ) {
+            return {
+              text: attacher.content.designation.title + ' (' + ( attacher.isEmbedded ?
+                m.languages.snippets.embedded : m.languages.snippets.getSomethingIn( attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 ) )
+              ) + ')',
+              action: function () {
+                // Vincula equipamento ao vinculante escolhido
+                targetItem.activate( attacher );
+
+                // Prossegue com execução da ação
+                return action.currentExecution.next();
+              }
+            }
+          } ),
+          isToRemoveAfterAction: true
+        } ).insert();
+      }
+
+      // Limpa arranjo de vinculantes válidos
+      while( this.validAttachers.length ) this.validAttachers.shift();
 
       // Aciona ação
       return this.commit();
@@ -69,11 +101,12 @@ defineProperties: {
     action.validateTarget = function ( target ) {
       // Identificadores
       var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
-          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ];
+          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ],
+          formerIsVerbose = m.app.isVerbose;
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
@@ -91,42 +124,35 @@ defineProperties: {
       if( target.activity != 'suspended' )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-suspended' ) );
 
-      // Caso o alvo do equipamento seja um humanoide, tenta o equipar em acionante, e, havendo sucesso, prossegue com execução da ação
-      if( target.content.typeset.attachability == m.Humanoid ) return target.activate( this.committer ) ? this.currentExecution.next( target ) : false;
+      // Para caso alvo do equipamento seja um humanoide
+      if( target.content.typeset.attachability == m.Humanoid ) {
+        // Caso equipamento não possa ser vinculado ao acionante, invalida-o
+        if( !m.Item.validateAttacher( target, this.committer ) ) return false;
+
+        // Adiciona o acionante ao arranjo de vinculantes válidos
+        this.validAttachers.push( this.committer );
+
+        // Prossegue com execução da ação
+        return this.currentExecution.next( target );
+      }
+
+      // Força para desativada configuração 'isVerbose'
+      m.app.isVerbose = false;
 
       // Captura vinculados que podem ser o vinculante do alvo passado
-      let validAttachers = this.committer.getValidAttachments( target.content.effects.validateAttacher );
+      this.validAttachers = this.validAttachers.concat( this.committer.getAllAttachments().filter(
+        attachment => attachment instanceof m.Weapon && m.Item.validateAttacher( target, attachment )
+      ) );
+
+      // Restaura configuração 'isVerbose' para seu valor original
+      m.app.isVerbose = formerIsVerbose;
 
       // Validação de vinculantes válidos para o alvo
-      if( !validAttachers.length )
+      if( !this.validAttachers.length )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'no-valid-attachers' ) );
 
-      // Caso haja apenas 1 vinculante válido, tenta vincular a ele equipamento alvo, e, havendo sucesso, prossegue com execução da ação
-      if( validAttachers.length == 1 ) return target.activate( validAttachers[ 0 ] ) ? this.currentExecution.next( target ) : false;
-
-      // Inseri modal de seleção do vinculante para o equipamento alvo
-      return new m.SelectModal( {
-        text: m.languages.notices.getModalText( 'select-item-attacher' ),
-        inputsArray: validAttachers.map( function ( attacher ) {
-          return {
-            text: attacher.content.designation.title + ' (' + ( attacher.isEmbedded ?
-              m.languages.snippets.embedded : m.languages.snippets.getSomethingIn( attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 ) )
-            ) + ')',
-            action: function () {
-              // Tenta vincular equipamento ao vinculante escolhido, e, caso isso não tenha sido possível, emite som de ação negada
-              if( !target.activate( attacher ) ) return m.assets.audios.soundEffects[ 'click-deny' ].play();
-
-              // Emite som de avanço da ação
-              m.assets.audios.soundEffects[ 'click-next' ].play();
-
-              // Prossegue com execução da ação
-              return action.currentExecution.next( target );
-            }
-          }
-        } ),
-        isToRemoveAfterAction: true,
-        isSilent: true
-      } ).insert();
+      // Prossegue com execução da ação
+      return this.currentExecution.next( target );
     }
 
     // Atribuição de propriedades de 'commitment'

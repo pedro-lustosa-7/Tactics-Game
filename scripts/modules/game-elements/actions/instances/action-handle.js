@@ -80,7 +80,7 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
@@ -96,13 +96,13 @@ defineProperties: {
 
       // Para caso o alvo seja um equipamento
       if( target instanceof m.Item ) {
-        // Validação do uso
-        if( target.content.typeset.usage != 'dynamic' )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-usage-must-be-dynamic' ) );
-
         // Validação do dono
         if( !this.committer.getAllAttachments( 'external' ).includes( target ) )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-owned-by-committer' ) );
+
+        // Validação do tipo de uso
+        if( target.content.typeset.usage != 'dynamic' )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-usage-must-be-dynamic' ) );
 
         // Validação do uso do vinculante
         if( !target.isInUse && !target.attacher.isInUse )

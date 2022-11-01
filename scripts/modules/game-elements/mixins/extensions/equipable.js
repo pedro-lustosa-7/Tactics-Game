@@ -13,9 +13,7 @@ export const equipable = function () {
     // Equipa alvo
     equip: function ( item, attachmentType = 'embedded' ) {
       // Identificadores
-      var [ itemSize, itemWeight ] = [ item.content.typeset.size, item.content.typeset.weight ],
-          weightScore = m.Item.getWeightScore( item ),
-          targetBeing = ( function () {
+      var targetBeing = ( function () {
             // Identificadores
             var targetBeing = this;
 
@@ -49,46 +47,8 @@ export const equipable = function () {
         }
       }
 
-      // Apenas equipa vinculante se ele já não estiver com mesmo equipamento
-      if( this.attachments[ attachmentType ].includes( item ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-already-attached' ) );
-
-      // Apenas equipa vinculante se seu tamanho corresponder ao do equipamento
-      if( itemSize && this.content.typeset.size != itemSize )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-size-must-match' ) );
-
-      // Apenas equipa vinculante se sua contagem de peso permitir
-      if( this.weightCount && this.weightCount.current + weightScore > this.weightCount.max )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-weight-count' ) );
-
-      // Validação segundo equipagem
-      equipageValidation: {
-        let equipage = item.content.typeset.equipage,
-            currentItems = [];
-
-        // Captura equipamentos de mesma equipagem atualmente em alvo
-        for( let attachmentType in this.attachments )
-          currentItems = currentItems.concat(
-            this.attachments[ attachmentType ].filter( attachment => attachment.content?.typeset.equipage == equipage
-          ) );
-
-        // Impede que equipamento seja equipado caso isso exceda quantidade máxima permitida em alvo
-        if( currentItems.length >= this.maxAttachments[ equipage ] )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'item-over-max-attachments' ) );
-
-        // Filtra equipamentos outros que trajes
-        if( equipage != 'garment' ) break equipageValidation;
-
-        // Validação entre trajes
-        if( currentItems.length ) {
-          // Captura traje já equipado
-          let currentGarment = currentItems[0];
-
-          // Impede que novo traje seja equipado caso seu peso seja igual ao de já equipado
-          if( currentGarment.content.typeset.weight == itemWeight )
-            return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'garment-weight-must-be-distinct' ) );
-        }
-      }
+      // Valida vinculante a receber equipamento alvo, e encerra função caso ele tenha sido invalidado
+      if( !m.Item.validateAttacher( item, this ) ) return false;
 
       // Sinaliza início da mudança de equipamento
       for( let eventTarget = this; eventTarget; eventTarget = eventTarget.attacher )
@@ -101,7 +61,7 @@ export const equipable = function () {
       this.attach( item, attachmentType );
 
       // Se aplicável, adiciona pontuação de peso do equipamento à contagem de peso de seu vinculante
-      if( this.weightCount ) this.weightCount.current += weightScore;
+      if( this.weightCount ) this.weightCount.current += m.Item.getWeightScore( item );
 
       // Para caso equipamento seja um vinculado embutido
       if( attachmentType == 'embedded' ) {

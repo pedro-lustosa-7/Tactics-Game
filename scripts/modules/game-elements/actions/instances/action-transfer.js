@@ -44,6 +44,9 @@ defineProperties: {
     /// Identifica nome da superação
     action.superActionName = 'action-move';
 
+    /// Arranjo de vinculantes válidos
+    action.validAttachers = [];
+
     /// Executa operação da ação
     action.execute = function * () {
       // Identificadores
@@ -52,7 +55,7 @@ defineProperties: {
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
-      // Monta barra sobre notificação de seleção de alvo
+      // Monta barra sobre notificação de seleção do equipamento alvo
       let itemBar = new m.RemovableBar( {
         name: this.name,
         barText: m.languages.notices.getMiscText( 'choose-target-item' ),
@@ -60,20 +63,46 @@ defineProperties: {
       } );
 
       // Interrompe execução da função para seleção de seu equipamento
-      let target = this.target = yield;
+      let targetItem = this.target = yield;
 
       // Remove barra sobre seleção do equipamento
       itemBar.remove();
 
-      // Monta barra sobre notificação de seleção de novo dono do equipamento
-      let ownerBar = new m.RemovableBar( {
+      // Monta barra sobre notificação de seleção de novo dono do equipamento, e interrompe execução da função para sua seleção
+      yield new m.RemovableBar( {
         name: this.name,
         barText: m.languages.notices.getMiscText( 'choose-new-owner' ),
         cancelAction: this.cancel.bind( this )
       } );
 
-      // Interrompe execução da função para seleção de seu novo dono
-      yield;
+      // Caso só haja um vinculante possível para o equipamento alvo, vincula-o a esse vinculante
+      if( this.validAttachers.length == 1 ) targetItem.activate( this.validAttachers[0] )
+
+      // Para caso haja mais de um vinculante possível para o equipamento alvo
+      else {
+        // Inseri modal de seleção do vinculante para o equipamento alvo
+        yield new m.SelectModal( {
+          text: m.languages.notices.getModalText( 'select-item-attacher' ),
+          inputsArray: this.validAttachers.map( function ( attacher ) {
+            return {
+              text: attacher.content.designation.title + ' (' + ( attacher.isEmbedded ?
+                m.languages.snippets.embedded : m.languages.snippets.getSomethingIn( attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 ) )
+              ) + ')',
+              action: function () {
+                // Vincula equipamento ao vinculante escolhido
+                targetItem.activate( attacher );
+
+                // Prossegue com execução da ação
+                return action.currentExecution.next();
+              }
+            }
+          } ),
+          isToRemoveAfterAction: true
+        } ).insert();
+      }
+
+      // Limpa arranjo de vinculantes válidos
+      while( this.validAttachers.length ) this.validAttachers.shift();
 
       // Aciona ação
       return this.commit();
@@ -93,7 +122,7 @@ defineProperties: {
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
@@ -119,15 +148,16 @@ defineProperties: {
       return this.currentExecution.next( target );
     }
 
-    /// Valida dono da ação, e seu vinculante, se diferente
+    /// Valida dono da ação, e seus vinculantes, se aplicável
     action.validateOwner = function ( target ) {
       // Identificadores
       var [ committerDeck, targetDeck ] = [ this.committer.deck, target.deck ?? target.summoner?.deck ],
-          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ];
+          [ committerOwner, targetOwner ] = [ committerDeck?.owner, targetDeck?.owner ],
+          formerIsVerbose = m.app.isVerbose;
 
       // Validação do componente
       if( target instanceof m.CardSlot )
-        return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
       // Validação do jogador
       if( committerOwner != targetOwner )
@@ -142,52 +172,42 @@ defineProperties: {
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-active' ) );
 
       // Validação da localização
-      if( !this.committer.slot.environment.grids[ committerOwner.parity ].cards.includes( target ) )
+      if( !( target.slot instanceof m.FieldGridSlot ) )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-in-player-grid' ) );
 
-      // Para caso o alvo do equipamento seja um humanoide
+      // Para caso alvo do equipamento seja um humanoide
       if( this.target.content.typeset.attachability == m.Humanoid ) {
         // Validação da distinção de alvo
         if( this.committer == target )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-committer' ) );
 
-        // Tenta equipar alvo a novo dono, e, havendo sucesso, prossegue com execução da ação
-        return this.target.activate( target ) ? this.currentExecution.next( target ) : false;
+        // Caso equipamento não possa ser vinculado ao novo dono, invalida-o
+        if( !m.Item.validateAttacher( this.target, target ) ) return false;
+
+        // Adiciona o novo dono ao arranjo de vinculantes válidos
+        this.validAttachers.push( target );
+
+        // Prossegue com execução da ação
+        return this.currentExecution.next();
       }
 
-      // Captura vinculados que podem ser o vinculante do equipamento alvo
-      let validAttachers = target.getValidAttachments( this.target.content.effects.validateAttacher );
+      // Força para desativada configuração 'isVerbose'
+      m.app.isVerbose = false;
+
+      // Captura vinculados que podem ser o vinculante do alvo passado
+      this.validAttachers = target.getAllAttachments().filter(
+        attachment => attachment instanceof m.Weapon && m.Item.validateAttacher( this.target, attachment )
+      );
+
+      // Restaura configuração 'isVerbose' para seu valor original
+      m.app.isVerbose = formerIsVerbose;
 
       // Validação de vinculantes válidos para o alvo
-      if( !validAttachers.length )
+      if( !this.validAttachers.length )
         return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'no-valid-attachers' ) );
 
-      // Caso haja apenas 1 vinculante válido, tenta vincular a ele equipamento alvo, e, havendo sucesso, prossegue com execução da ação
-      if( validAttachers.length == 1 ) return this.target.activate( validAttachers[ 0 ] ) ? this.currentExecution.next( target ) : false;
-
-      // Inseri modal de seleção do vinculante para o equipamento alvo
-      return new m.SelectModal( {
-        text: m.languages.notices.getModalText( 'select-item-attacher' ),
-        inputsArray: validAttachers.map( function ( attacher ) {
-          return {
-            text: attacher.content.designation.title + ' (' + ( attacher.isEmbedded ?
-              m.languages.snippets.embedded : m.languages.snippets.getSomethingIn( attacher.slot.name.slice( attacher.slot.name.indexOf( '-' ) + 1 ) )
-            ) + ')',
-            action: function () {
-              // Tenta vincular equipamento ao vinculante escolhido, e, caso isso não tenha sido possível, emite som de ação negada
-              if( !action.target.activate( attacher ) ) return m.assets.audios.soundEffects[ 'click-deny' ].play();
-
-              // Emite som de avanço da ação
-              m.assets.audios.soundEffects[ 'click-next' ].play();
-
-              // Prossegue com execução da ação
-              return action.currentExecution.next( target );
-            }
-          }
-        } ),
-        isToRemoveAfterAction: true,
-        isSilent: true
-      } ).insert();
+      // Prossegue com execução da ação
+      return this.currentExecution.next();
     }
 
     // Atribuição de propriedades de 'commitment'
