@@ -63,12 +63,28 @@ defineProperties: {
       // Monta barra sobre notificação de seleção de alvo
       new m.RemovableBar( {
         name: this.name,
-        barText: m.languages.notices.getMiscText( 'choose-target-card-slot-or-card' ),
+        barText: m.languages.notices.getMiscText( 'choose-target-card-slot' ),
         cancelAction: this.cancel.bind( this )
       } );
 
       // Interrompe execução da função para seleção de seu alvo
       let target = this.target = yield;
+
+      // Para caso casa alvo seja de uma grade do campo e tenha um ocupante
+      if( target instanceof m.FieldGridSlot && target.card ) {
+        // Identificadores
+        let targetOccupant = target.card,
+            committerSlot = committer.slot;
+
+        // Remove do campo acionante e ocupante do alvo
+        for( let card of [ committer, targetOccupant ] ) m.GameMatch.current.environments.field.remove( card );
+
+        // Posiciona ocupante do alvo em casa original do acionante
+        targetOccupant.activate( committerSlot.name );
+
+        // Aciona ação 'posicionar' do ocupante original do alvo
+        targetOccupant.actions.find( action => action instanceof ActionRelocate ).commit();
+      }
 
       // Posiciona acionante em casa alvo
       committer.activate( target.name );
@@ -83,50 +99,48 @@ defineProperties: {
       var committerDeck = this.committer.deck ?? this.committer.summoner.deck,
           committerOwner = committerDeck.owner;
 
-      // Encerra função caso alvo seja uma casa com uma carta
-      if( target.card instanceof m.Card ) return null;
+      // Validação do componente
+      if( target instanceof m.Card )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card-slot' ) );
 
-      // Validação do jogador
-      if( committerOwner != ( target.owner ?? target.deck?.owner ?? target.summoner?.deck.owner ) )
-        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-player-component' ) );
+      // Validação da distinção de alvo
+      if( this.committer.slot == target )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-committer-card-slot' ) );
 
-      // Validação para cartas
-      if( target instanceof m.Card ) {
-        // Identificadores
-        let committerSlot = this.committer.slot,
-            targetSlot = target.slot;
+      // Validação para casas em grades do campo
+      if( target instanceof m.FieldGridSlot ) {
+        // Validação do jogador
+        if( committerOwner != target.owner )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-opponent-component' ) );
 
-        // Validação da distinção de alvo
-        if( this.committer == target )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-committer' ) );
+        // Validação para casas ocupadas
+        if( target.card ) {
+          // Identificadores
+          let gameFlow = m.GameMatch.current.flow;
 
-        // Validação da atividade
-        if( target.activity != 'active' )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'card-target-must-be-active' ) );
+          // Validação da ação
+          if( !target.card.actions.some( action => action instanceof ActionRelocate ) )
+            return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-occupant-able-to-commit-relocate' ) );
 
-        // Validação da localização
-        if( !this.committer.slot.environment.grids[ committerOwner.parity ].cards.includes( target ) )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-in-player-grid' ) );
+          // Validação da jogada
+          if( !( gameFlow.period instanceof m.CombatPeriod ) && gameFlow.moves[ committerOwner.parity ].filter( move => move.isOpen ).length < 2 )
+            return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-occupant-able-to-do-distinct-move' ) );
+        }
+      }
 
-        // Validação da ação
-        if( !target.actions.some( action => action instanceof ActionRelocate ) )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-able-to-commit-relocate' ) );
+      // Validação para zonas de engajamento
+      else if( target instanceof m.EngagementZone ) {
+        // Validação do período
+        if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-field-grid-slot' ) );
 
-        // Validação da jogada
-        if( m.GameMatch.current.flow.moves[ committerOwner.parity ].filter( move => move.isOpen ).length < 2 )
-          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-able-to-do-distinct-move' ) );
+        // Validação da ocupação
+        if( !target.cards.length )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'engagement-zone-target-must-be-occupied' ) );
 
-        // Remove do campo alvo e acionante
-        for( let card of [ this.committer, target ] ) m.GameMatch.current.environments.field.remove( card );
-
-        // Posiciona alvo em casa original do acionante
-        target.activate( committerSlot.name );
-
-        // Aciona ação de alvo
-        target.actions.find( action => action instanceof ActionRelocate ).commit();
-
-        // Ajusta alvo para que seja a casa original da carta alvo
-        target = targetSlot;
+        // Validação do limite de cartas
+        if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-have-max-player-occupants' ) );
       }
 
       // Prossegue com execução da ação

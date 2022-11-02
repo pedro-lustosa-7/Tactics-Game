@@ -1035,7 +1035,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Flying Carpet',
                 epigraph:
-                  'Indefatigable and as fast as the best horses, flying carpets are a great means of locomotion. However, they cannot carry much weight, and must be constantly maneuvered by their rider.',
+                  'Indefatigable and as fast as the best mounts, flying carpets are a great means of locomotion. However, they cannot carry much weight, and must be constantly maneuvered by their rider.',
                 effects:
                   'Owner becomes levitated.\n\n' +
                   'In combats, enables for owner the partial action "relocate", whose effect is as in redeployments, with the difference that you can place the committer in occupied engagement zones.\n\n' +
@@ -1143,7 +1143,7 @@ import * as m from '../../../../modules.js';
                   'Commonly used to produce golems, this anvil captures the soul of those who die on it, and transfers it to the metal molded therein.',
                 effects:
                   'In redeployments: enables for owner the action "summon", when applicable; enables the option "golem" in owner\'s action "summon".\n\n' +
-                  'For owner to summon a golem, you must end a troop in your field grid other than them; the golem token is then placed on the card slot previously occupied by the ended troop.'
+                  'For owner to summon a golem, you must end a troop other than them, that must be a creature in your field grid; the golem token is then placed on the card slot previously occupied by the ended troop.'
               };
           }
         } )() );

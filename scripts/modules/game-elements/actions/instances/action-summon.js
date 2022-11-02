@@ -95,7 +95,7 @@ defineProperties: {
       if( token instanceof m.Golem ) {
         // Validação do componente
         if( target instanceof m.CardSlot )
-          return target.card ? null : m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card' ) );
 
         // Validação do jogador
         if( committerOwner != ( target.deck?.owner ?? target.summoner?.deck.owner ) )
@@ -110,12 +110,16 @@ defineProperties: {
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-active' ) );
 
         // Validação da localização
-        if( !this.committer.slot.environment.grids[ committerOwner.parity ].cards.includes( target ) )
+        if( !( target.slot instanceof m.FieldGridSlot ) )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-in-player-grid' ) );
 
         // Validação da distinção de alvo
         if( this.committer == target )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-committer' ) );
+
+        // Validação de comandante
+        if( target.content.stats?.command )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-be-commander' ) );
 
         // Reajusta alvo para a sua casa
         target = target.slot;
@@ -123,7 +127,15 @@ defineProperties: {
       // Validação para outras fichas a serem convocadas
       else {
         // Validação do componente
-        if( target instanceof m.Card || target.card instanceof m.Card )
+        if( target instanceof m.Card )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card-slot' ) );
+
+        // Validação do tipo de casa
+        if( !( target instanceof m.FieldGridSlot ) )
+          return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-field-grid-slot' ) );
+
+        // Validação da ocupação
+        if( target.card )
           return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-unoccupied-card-slot' ) );
 
         // Validação do jogador
@@ -143,7 +155,11 @@ defineProperties: {
           committerPaths = committer.content.stats.combativeness?.channeling?.paths,
           [ committerDeck, committerOwner ] = [ this.committer.deck, this.committer.deck.owner ],
           fieldGrid = committer.slot.environment.grids[ committerOwner.parity ],
-          isUsingAnvil = Object.values( committer.attachments ).flat().some(attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls);
+          isUsingAnvil = Object.values( committer.attachments ).flat().some(attachment => attachment.isInUse && attachment instanceof m.ImplementAnvilOfSouls),
+          formerIsVerbose = m.app.isVerbose;
+
+      // Força para desativada configuração 'isVerbose'
+      m.app.isVerbose = false;
 
       // Validação de convocações
       validateSummons: {
@@ -181,6 +197,9 @@ defineProperties: {
         if( committerDeck.cards.inUse.some( card => card instanceof m.SpellPyroticAnimation && card.content.effects.validateSummoner( committer, 'indigo' ) ) )
           enabledSummons.indigoSalamander = m.IndigoSalamander;
       }
+
+      // Restaura configuração 'isVerbose' para seu valor original
+      m.app.isVerbose = formerIsVerbose;
 
       // Retorna convocações válidas
       return enabledSummons;

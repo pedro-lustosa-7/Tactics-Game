@@ -101,6 +101,8 @@ import * as m from '../../../../modules.js';
         return 'The flow could not be released.';
       case 'target-must-be-player-component':
         return 'The target must be a component of yours.';
+      case 'target-must-not-be-opponent-component':
+        return 'The target must not be an opponent\'s component.';
       case 'target-must-be-card-slot':
         return 'The target must be a card slot.';
       case 'target-must-be-field-grid-slot':
@@ -113,6 +115,8 @@ import * as m from '../../../../modules.js';
         return 'The target must be an engagement zone.';
       case 'target-must-be-occupied-engagement-zone':
         return 'The target must be an occupied engagement zone.';
+      case 'engagement-zone-target-must-be-occupied':
+        return 'If an engagement zone, the target must have 1 or more occupants.';
       case 'target-must-not-have-max-player-occupants':
         return 'The target must not have reached your occupant limit.';
       case 'target-must-be-card':
@@ -176,14 +180,14 @@ import * as m from '../../../../modules.js';
         return 'The committer has no valid embedded items.';
       case 'target-must-not-be-committer':
         return 'The target must not be the committer.';
-      case 'card-target-must-be-active':
-        return 'If a card, the target must be active.';
+      case 'target-must-not-be-committer-card-slot':
+        return 'The target must not be the committer\'s card slot.';
       case 'target-in-player-grid':
         return 'The target must be in your field grid.';
-      case 'target-able-to-commit-relocate':
-        return 'If a card, the target must be able to commit "relocate".';
-      case 'target-able-to-do-distinct-move':
-        return 'If a card, the target must be able to develop a move distinct from the committer\'s move.';
+      case 'target-occupant-able-to-commit-relocate':
+        return 'The target\'s current occupant must be able to commit "relocate".';
+      case 'target-occupant-able-to-do-distinct-move':
+        return 'The target\'s current occupant must be able to develop a move distinct from the committer\'s move.';
       case 'target-must-be-humanoid':
         return 'The target must be a humanoid.';
       case 'target-must-be-from-side-deck':
@@ -283,8 +287,6 @@ import * as m from '../../../../modules.js';
         return 'Choose the target card, with a double click.';
       case 'choose-target-card-slot':
         return 'Choose the target card slot, with a double click and holding down "Ctrl".';
-      case 'choose-target-card-slot-or-card':
-        return 'Choose the target card slot or card, with a double click and, for card slots, holding down "Ctrl".';
       case 'choose-target-item':
         return 'Choose the target item, with a double click.';
       case 'choose-target-spell':

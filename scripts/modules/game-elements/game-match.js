@@ -480,12 +480,21 @@ defineProperties: {
 
     /// Atribui a cartas ações possíveis segundo palco do fluxo atual
     flow.setActions = function ( eventData = {} ) {
-      // Apenas executa função ao início do estágio alvo
-      if( eventData.method != 'start' ) return false;
+      // Quando chamada via evento, apenas executa função ao início do estágio alvo
+      if( eventData.method && eventData.method != 'start' ) return false;
 
       // Identificadores
       var { players: matchPlayers, decks: matchDecks, environments: matchEnvironments } = match,
-          targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage;
+          targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage,
+          targetCards = eventData.targetCards ?? ( function () {
+            // Identificadores
+            var isToSkipAssets = targetStage.name != 'arrangement-step',
+                isToSkipTokens = [ 'arrangement-step', 'deployment-step', 'allocation-step' ].includes( targetStage.name ),
+                isToSkipSideDeck = targetStage.name != 'arrangement-step';
+
+            // Captura cartas a terem ações configuradas
+            return matchDecks.getAllCards( { skipAssets: isToSkipAssets, skipTokens: isToSkipTokens, skipSideDeck: isToSkipSideDeck } );
+          } )();
 
       // Validação
       if( m.app.isInDevelopment )
@@ -507,51 +516,58 @@ defineProperties: {
 
       // Gera ações da etapa do arranjo
       function setArrangementStepActions() {
-        // Identificadores
-        var targetCards = matchDecks.getAllCards( { skipTokens: true } );
-
         // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
           // Filtra comandantes
           if( card.content.stats.command ) continue;
 
-          // Ações gerais
+          // Controle de 'trocar'
+          swapControl: {
+            // Executa controle da ação 'Trocar'
+            m.ActionSwap.controlAvailability( { eventTarget: card } );
 
-          /// Executa controle das ações gerais do estágio alvo
-          for( let action of [ m.ActionSwap ] )
-            action.controlAvailability( { eventTarget: card } );
-
-          /// Adiciona evento para o controle da disponibilidade de ação 'Trocar'
-          m.events.deckChangeEnd.any.add( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
+           // Adiciona evento para o controle da disponibilidade de ação 'Trocar'
+           m.events.deckChangeEnd.any.add( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
+          }
         }
       }
 
       // Gera ações da etapa da mobilização
       function setDeploymentStepActions() {
-        // Identificadores
-        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } );
-
         // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
           // Caso turno da mobilização seja o primeiro, filtra todos os entes que não comandantes
           if( !( this.turn instanceof m.SetupTurn ) && !card.content.stats.command ) continue;
 
-          // Ações gerais
+          // Controle de 'mobilizar'
+          deployControl: {
+            // Executa controle da ação 'Mobilizar'
+            m.ActionDeploy.controlAvailability( { eventTarget: card } );
 
-          /// Executa controle das ações gerais do estágio alvo
-          for( let action of [ m.ActionDeploy, m.ActionSummon ] )
-            action.controlAvailability( { eventTarget: card } );
+           // Adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
+           m.events.cardActivityEnd.any.add( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+          }
 
-          /// Adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
-          m.events.cardActivityEnd.any.add( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+          // Controle de 'convocar'
+          summonControl: {
+            // Executa controle da ação 'Convocar'
+            m.ActionSummon.controlAvailability( { eventTarget: card } );
 
-          /// Adiciona eventos para o controle da disponibilidade de ação 'Convocar'
-          for( let eventName of [ 'cardActivityEnd', 'cardUseEnd' ] )
-            m.events[ eventName ].any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+            // Adiciona eventos para o controle da disponibilidade de ação 'Mobilizar'
 
-          // Para caso carta alvo seja um metadílio
-          if( card instanceof m.Halfling ) {
-            // Executa controle de 'Posicionar'
+            /// De mudança de atividade
+            m.events.cardActivityEnd.any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+
+            /// De mudança de uso
+            m.events.cardUseEnd.any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+          }
+
+          // Controle de 'posicionar'
+          relocateControl: {
+            // Caso carta alvo não seja um metadílio, encerra bloco
+            if( !( card instanceof m.Halfling ) ) break relocateControl;
+
+            // Executa controle da ação 'Posicionar'
             m.ActionRelocate.controlAvailability( { eventTarget: card } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Posicionar'
@@ -562,14 +578,29 @@ defineProperties: {
 
       // Gera ações da etapa da alocação
       function setAllocationStepActions() {
-        // Identificadores
-        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } );
-
         // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
-          // Para caso carta alvo seja um humanoide
-          if( card instanceof m.Humanoid ) {
-            // Executa controle de 'Manejar'
+          // Controle de 'equipar'
+          equipControl: {
+            // Caso carta alvo não seja um humanoide, encerra bloco
+            if( !( card instanceof m.Humanoid ) ) break equipControl;
+
+            // Caso baralho de carta não tenha equipamentos, encerra bloco
+            if( !matchDecks[ card.deck.owner.parity ].cards.items.length ) break equipControl;
+
+            // Executa controle da ação 'Equipar'
+            m.ActionEquip.controlAvailability( { eventTarget: card } );
+
+            // Adiciona evento para o controle da disponibilidade de ação 'Equipar'
+            m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
+          }
+
+          // Controle de 'manejar'
+          handleControl: {
+            // Caso carta alvo não seja um humanoide, encerra bloco
+            if( !( card instanceof m.Humanoid ) ) break handleControl;
+
+            // Executa controle da ação 'Manejar'
             m.ActionHandle.controlAvailability( { eventTarget: card } );
 
             // Adiciona eventos para o controle da disponibilidade de ação 'Manejar'
@@ -579,23 +610,17 @@ defineProperties: {
 
             /// De mudança de equipamento
             m.events.cardContentEnd.item.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
-
-            // Filtra cartas de baralhos sem equipamentos
-            if( !matchDecks[ card.deck.owner.parity ].cards.items.length ) continue;
-
-            // Executa controle de 'Equipar'
-            m.ActionEquip.controlAvailability( { eventTarget: card } );
-
-            // Adiciona evento para o controle da disponibilidade de ação 'Equipar'
-            m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
           }
 
-          // Para caso carta alvo seja um canalizador
-          if( card.content.stats.combativeness.channeling ) {
-            // Filtra cartas de baralhos sem magias persistentes
-            if( !matchDecks[ card.deck.owner.parity ].cards.spells.some( card => card.content.typeset.duration == 'persistent' ) ) continue;
+          // Controle de 'canalizar'
+          channelControl: {
+            // Caso carta alvo não seja um canalizador, encerra bloco
+            if( !card.content.stats.combativeness.channeling ) break channelControl;
 
-            // Executa controle de 'Canalizar'
+            // Caso baralho de carta não tenha magias persistentes, encerra bloco
+            if( !matchDecks[ card.deck.owner.parity ].cards.spells.some( card => card.content.typeset.duration == 'persistent' ) ) break channelControl;
+
+            // Executa controle da ação 'Canalizar'
             m.ActionChannel.controlAvailability( { eventTarget: card } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Canalizar'
@@ -606,66 +631,82 @@ defineProperties: {
 
       // Gera ações do período do combate
       function setCombatPeriodActions() {
-        // Identificadores
-        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
-
         // Adiciona evento para controlar ações da carta alvo em função de sua disponibilidade
         for( let card of targetCards ) m.events.beingReadinessEnd.any.add( card, this.controlCombatActions, { context: this } );
       }
 
       // Gera ações do período da remobilização
       function setRedeploymentPeriodActions() {
-        // Identificadores
-        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
-
         // Itera por cartas a se conceder ações
         for( let card of targetCards ) {
-          // Filtra cartas incontroláveis
-          if( card.isUncontrollable ) continue;
-
           // Filtra cartas em zonas de engajamento
           if( card.slot instanceof m.EngagementZone ) continue;
 
-          // Executa controle de 'Posicionar'
-          m.ActionRelocate.controlAvailability( { eventTarget: card } );
+          // Filtra cartas incontroláveis
+          if( card.isUncontrollable ) continue;
 
-          // Adiciona evento para o controle da disponibilidade de ação 'Posicionar'
-          m.events.cardActivityEnd.any.add( card, m.ActionRelocate.controlAvailability, { context: m.ActionRelocate } );
+          // Controle de 'posicionar'
+          relocateControl: {
+            // Executa controle da ação 'Posicionar'
+            m.ActionRelocate.controlAvailability( { eventTarget: card } );
 
-          // Ações restantes para fichas
-          if( card.isToken ) {
-            // Executa controle de 'Desconvocar'
-            m.ActionUnsummon.controlAvailability( { eventTarget: card } );
-
-            // Encerra definição de ações para fichas
-            continue;
+            // Adiciona evento para o controle da disponibilidade de ação 'Posicionar'
+            m.events.cardActivityEnd.any.add( card, m.ActionRelocate.controlAvailability, { context: m.ActionRelocate } );
           }
 
-          // Para caso carta alvo não seja um comandante
-          if( !card.content.stats.command ) {
-            // Executa controle de 'Recuar'
+          // Controle de 'desconvocar'
+          unsummonControl: {
+            // Caso carta alvo não seja uma ficha, encerra bloco
+            if( !card.isToken ) break unsummonControl;
+
+            // Executa controle da ação 'Desconvocar'
+            m.ActionUnsummon.controlAvailability( { eventTarget: card } );
+          }
+
+          // Encerra definição de ações para fichas
+          if( card.isToken ) continue;
+
+          // Controle de 'mobilizar'
+          deployControl: {
+            // Executa controle da ação 'Mobilizar'
+            m.ActionDeploy.controlAvailability( { eventTarget: card } );
+
+            // Adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
+            m.events.cardActivityEnd.any.add( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+          }
+
+          // Controle de 'recuar'
+          retreatControl: {
+            // Caso carta alvo seja um comandante, encerra bloco
+            if( card.content.stats.command ) break retreatControl;
+
+            // Executa controle da ação 'Recuar'
             m.ActionRetreat.controlAvailability( { eventTarget: card } );
 
-            /// Adiciona evento para o controle da disponibilidade de ação 'Recuar'
+            // Adiciona evento para o controle da disponibilidade de ação 'Recuar'
             m.events.cardActivityEnd.any.add( card, m.ActionRetreat.controlAvailability, { context: m.ActionRetreat } );
           }
 
-          // Ações gerais
+          // Controle de 'convocar'
+          summonControl: {
+            // Executa controle da ação 'Convocar'
+            m.ActionSummon.controlAvailability( { eventTarget: card } );
 
-          /// Executa controle das ações gerais do estágio alvo
-          for( let action of [ m.ActionDeploy, m.ActionSummon ] )
-            action.controlAvailability( { eventTarget: card } );
+            // Adiciona eventos para o controle da disponibilidade de ação 'Convocar'
 
-          /// Adiciona evento para o controle da disponibilidade de ação 'Mobilizar'
-          m.events.cardActivityEnd.any.add( card, m.ActionDeploy.controlAvailability, { context: m.ActionDeploy } );
+            /// De mudança de atividade
+            m.events.cardActivityEnd.any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
 
-          /// Adiciona eventos para o controle da disponibilidade de ação 'Convocar'
-          for( let eventName of [ 'cardActivityEnd', 'cardUseEnd' ] )
-            m.events[ eventName ].any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+            /// De mudança de uso
+            m.events.cardUseEnd.any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+          }
 
-          // Para caso carta alvo seja um humanoide
-          if( card instanceof m.Humanoid ) {
-            // Executa controle de 'Manejar'
+          // Encerra definição de ações para não humanoides
+          if( !( card instanceof m.Humanoid ) ) continue;
+
+          // Controle de 'manejar'
+          handleControl: {
+            // Executa controle da ação 'Manejar'
             m.ActionHandle.controlAvailability( { eventTarget: card } );
 
             // Adiciona eventos para o controle da disponibilidade de ação 'Manejar'
@@ -675,19 +716,33 @@ defineProperties: {
 
             /// De mudança de equipamento
             m.events.cardContentEnd.item.add( card, m.ActionHandle.controlAvailability, { context: m.ActionHandle } );
+          }
 
-            // Filtra cartas de baralhos sem equipamentos
-            if( !matchDecks[ card.deck.owner.parity ].cards.items.length ) continue;
+          // Encerra definição de ações para cartas cujo baralho não tenha equipamentos
+          if( !matchDecks[ card.deck.owner.parity ].cards.items.length ) continue;
 
-            // Executa controle das ações gerais de humanoides do estágio alvo
-            for( let action of [ m.ActionEquip, m.ActionUnequip, m.ActionTransfer ] )
-              action.controlAvailability( { eventTarget: card } );
+          // Controle de 'equipar'
+          equipControl: {
+            // Executa controle da ação 'Equipar'
+            m.ActionEquip.controlAvailability( { eventTarget: card } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Equipar'
             m.events.cardActivityEnd.any.add( card, m.ActionEquip.controlAvailability, { context: m.ActionEquip } );
+          }
+
+          // Controle de 'desequipar'
+          unequipControl: {
+            // Executa controle da ação 'Desequipar'
+            m.ActionUnequip.controlAvailability( { eventTarget: card } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Desequipar'
             m.events.cardContentEnd.item.add( card, m.ActionUnequip.controlAvailability, { context: m.ActionUnequip } );
+          }
+
+          // Controle de 'transferir'
+          transferControl: {
+            // Executa controle da ação 'Transferir'
+            m.ActionTransfer.controlAvailability( { eventTarget: card } );
 
             // Adiciona evento para o controle da disponibilidade de ação 'Transferir'
             m.events.cardContentEnd.item.add( card, m.ActionTransfer.controlAvailability, { context: m.ActionTransfer } );

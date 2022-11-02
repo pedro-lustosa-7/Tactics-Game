@@ -26,6 +26,10 @@ export const sumonable = function () {
         m.oAssert( !summons[ creatureRace ]?.includes( creature ) );
       }
 
+      // Sinaliza início da mudança de convocação
+      for( let eventTarget of [ this, creature ] )
+        m.events.summonChangeStart.summonIn.emit( eventTarget, { summoner: this, summon: creature } );
+
       // Ativa criatura, ou encerra função caso isso não tenha sido possível
       if( !creature.activate( slotName ) ) return false;
 
@@ -38,16 +42,20 @@ export const sumonable = function () {
       // Adiciona criatura ao arranjo de convocações para sua raça
       summons[ creatureRace ].push( creature );
 
-      // Se criatura for um pertence, adiciona evento para a remover quando seu convocante for inativado
+      // Se criatura for um pertence, adiciona evento para a alhear quando seu convocante for inativado
       if( creature.isOwned ) m.events.cardActivityEnd.inactive.add( this, () => creature.unlink(), { once: true } );
 
       // Adiciona evento para desconvocar criatura ao ser alheada
       m.events.cardActivityEnd.unlinked.add( creature, this.unsummon, { context: this, once: true } );
 
+      // Sinaliza fim da mudança de convocação
+      for( let eventTarget of [ this, creature ] )
+        m.events.summonChangeEnd.summonIn.emit( eventTarget, { summoner: this, summon: creature } );
+
       // Retorna convocações do convocante
       return summons;
     },
-    // Remove criatura convocada
+    // Desconvoca criatura convocada
     unsummon: function ( eventData = {} ) {
       // Identificadores
       var creature = eventData.eventTarget,
@@ -60,11 +68,19 @@ export const sumonable = function () {
         m.oAssert( summons[ creatureRace ].includes( creature ) );
       }
 
+      // Sinaliza início da mudança de convocação
+      for( let eventTarget of [ this, creature ] )
+        m.events.summonChangeStart.summonOut.emit( eventTarget, { summoner: this, summon: creature } );
+
       // Remove criatura das convocações de seu convocante
       summons.splice( summons.indexOf( creature ), 1 );
 
       // Remove criatura das convocações de seu convocante para sua raça
       summons[ creatureRace ].splice( summons[ creatureRace ].indexOf( creature ), 1 );
+
+      // Sinaliza fim da mudança de convocação
+      for( let eventTarget of [ this, creature ] )
+        m.events.summonChangeEnd.summonOut.emit( eventTarget, { summoner: this, summon: creature } );
 
       // Retorna convocações do convocante
       return summons;

@@ -56,8 +56,17 @@ export const Being = function ( config = {} ) {
 
   // Configurações pós-superconstrutor
 
-  /// Para fichas, gera seu símbolo
-  if( this.isToken ) this.body.buildSymbol();
+  /// Para fichas
+  if( this.isToken ) {
+    // Gera símbolo da ficha
+    this.body.buildSymbol();
+
+    // Após ficha ser convocada, define suas ações
+    m.events.summonChangeEnd.summonIn.add( this, () =>
+      [ m.CombatPeriod, m.RedeploymentPeriod ].some( constructor => m.GameMatch.current?.flow.period instanceof constructor ) ?
+        m.GameMatch.current.flow.setActions( { stage: m.GameMatch.current.flow.period, targetCards: [ this ] } ) : null
+    );
+  }
 
   /// Adiciona evento para definição do texto suspenso a ser exibido sobre o estado de preparo atual do ente
   this.addListener( 'mouseover', Being.updateReadiness, Being );

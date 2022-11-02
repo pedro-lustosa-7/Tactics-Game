@@ -101,6 +101,8 @@ import * as m from '../../../../modules.js';
         return 'O fluxo não pôde ser liberado.';
       case 'target-must-be-player-component':
         return 'O alvo deve ser um componente teu.';
+      case 'target-must-not-be-opponent-component':
+        return 'O alvo não deve ser um componente do oponente.';
       case 'target-must-be-card-slot':
         return 'O alvo deve ser uma casa.';
       case 'target-must-be-field-grid-slot':
@@ -113,6 +115,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser uma zona de engajamento.';
       case 'target-must-be-occupied-engagement-zone':
         return 'O alvo deve ser uma zona de engajamento ocupada.';
+      case 'engagement-zone-target-must-be-occupied':
+        return 'Sendo uma zona de engajamento, o alvo deve ter 1 ou mais ocupantes.';
       case 'target-must-not-have-max-player-occupants':
         return 'O alvo não deve ter atingido o limite de ocupantes teus.';
       case 'target-must-be-card':
@@ -176,14 +180,14 @@ import * as m from '../../../../modules.js';
         return 'O acionante não tem equipamentos embutidos válidos.';
       case 'target-must-not-be-committer':
         return 'O alvo não deve ser o acionante.';
-      case 'card-target-must-be-active':
-        return 'Sendo uma carta, o alvo deve estar ativo.';
+      case 'target-must-not-be-committer-card-slot':
+        return 'O alvo não deve ser a casa do acionante.';
       case 'target-in-player-grid':
         return 'O alvo deve estar em tua grade do campo.';
-      case 'target-able-to-commit-relocate':
-        return 'Sendo uma carta, o alvo deve ser capaz de acionar "pocisionar".';
-      case 'target-able-to-do-distinct-move':
-        return 'Sendo uma carta, o alvo deve ser capaz de desenvolver uma jogada distinta da de acionante.';
+      case 'target-occupant-able-to-commit-relocate':
+        return 'O ocupante atual do alvo deve ser capaz de acionar "posicionar".';
+      case 'target-occupant-able-to-do-distinct-move':
+        return 'O ocupante atual do alvo deve ser capaz de desenvolver uma jogada distinta da do acionante.';
       case 'target-must-be-humanoid':
         return 'O alvo deve ser um humanoide.';
       case 'target-must-be-from-side-deck':
@@ -283,8 +287,6 @@ import * as m from '../../../../modules.js';
         return 'Escolhe a carta alvo, com um duplo clique.';
       case 'choose-target-card-slot':
         return 'Escolhe a casa alvo, com um duplo clique e pressionando "Ctrl".';
-      case 'choose-target-card-slot-or-card':
-        return 'Escolhe a casa ou carta alvo, com um duplo clique e, para casas, pressionando "Ctrl".';
       case 'choose-target-item':
         return 'Escolhe o equipamento alvo, com um duplo clique.';
       case 'choose-target-spell':

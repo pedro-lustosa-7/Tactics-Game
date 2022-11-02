@@ -64,6 +64,12 @@ defineProperties: {
   // Para fim de mudanças no uso de cartas
   events.cardUseEnd = {};
 
+  // Para início de mudanças em convocações
+  events.summonChangeStart = {};
+
+  // Para fim de mudanças em convocações
+  events.summonChangeEnd = {};
+
   // Para início de mudanças em baralhos
   events.deckChangeStart = {};
 
@@ -1513,6 +1519,82 @@ defineProperties: {
       // Emite evento
       emit: function ( target, eventData = {} ) {
         return events.emitEvents( target, eventData, 'card-use-end-use-out', 'card-use-end-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'summonChangeStart'
+  summonChangeStart: {
+    // Identificadores
+    let summonChangeStart = events.summonChangeStart;
+
+    // Qualquer mudança de convocação
+    summonChangeStart.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'summon-change-start-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'summon-change-start-any', target, handler, config )
+    };
+
+    // Mudança para entrada de uma convocação
+    summonChangeStart.summonIn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'summon-change-start-summon-in', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'summon-change-start-summon-in', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'summon-change-start-summon-in', 'summon-change-start-any' );
+      }
+    };
+
+    // Mudança para saída de uma convocação
+    summonChangeStart.summonOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'summon-change-start-summon-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'summon-change-start-summon-out', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'summon-change-start-summon-out', 'summon-change-start-any' );
+      }
+    };
+  }
+
+  // Atribuição de propriedades de 'summonChangeEnd'
+  summonChangeEnd: {
+    // Identificadores
+    let summonChangeEnd = events.summonChangeEnd;
+
+    // Qualquer mudança de convocação
+    summonChangeEnd.any = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'summon-change-end-any', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'summon-change-end-any', target, handler, config )
+    };
+
+    // Mudança para entrada de uma convocação
+    summonChangeEnd.summonIn = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'summon-change-end-summon-in', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'summon-change-end-summon-in', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'summon-change-end-summon-in', 'summon-change-end-any' );
+      }
+    };
+
+    // Mudança para saída de uma convocação
+    summonChangeEnd.summonOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'summon-change-end-summon-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'summon-change-end-summon-out', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'summon-change-end-summon-out', 'summon-change-end-any' );
       }
     };
   }

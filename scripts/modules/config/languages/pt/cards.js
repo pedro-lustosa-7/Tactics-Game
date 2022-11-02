@@ -1035,7 +1035,7 @@ import * as m from '../../../../modules.js';
               return {
                 title: 'Tapete Voador',
                 epigraph:
-                  'Infatigáveis e tão rápidos quanto os melhores cavalos, tapetes voadores são ótimos meios de locomoção. Contudo, não suportam muito peso, e devem ser constantemente manobrados por seu condutor.',
+                  'Infatigáveis e tão rápidos quanto as melhores montarias, tapetes voadores são ótimos meios de locomoção. Contudo, não suportam muito peso, e devem ser constantemente manobrados por seu condutor.',
                 effects:
                   'Dono se torna levitado.\n\n' +
                   'Em combates, habilita a dono ação parcial "posicionar", cujo efeito é como o em remobilizações, com a diferença de que podes colocar o acionante em zonas de engajamento ocupadas.\n\n' +
@@ -1143,7 +1143,7 @@ import * as m from '../../../../modules.js';
                   'Usada comumente para produzir golens, esta bigorna captura a alma de quem morre sobre si, e a transfere para o metal lá moldado.',
                 effects:
                   'Em remobilizações: habilita para dono ação "convocar", quando aplicável; habilita a opção "golem" na ação "convocar" de dono.\n\n' +
-                  'Para que dono convoque um golem, deves findar uma tropa em tua grade do campo que não ele; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.'
+                  'Para que dono convoque um golem, deves findar uma tropa que não ele, que esteja em tua grade do campo e seja uma criatura; a ficha de golem, então, é posicionada na casa antes ocupada pela tropa findada.'
               };
           }
         } )() );
