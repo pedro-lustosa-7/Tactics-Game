@@ -74,7 +74,7 @@ export const GameMatch = function ( config = {} ) {
   // Eventos
 
   /// Geração dos símbolos dos entes nos baralhos principais
-  m.events.flowChangeEnd.battlePhase.add( this, this.decks.buildBeingSymbols, { context: this.decks } );
+  m.events.flowChangeEnd.battlePhase.add( this, this.buildBeingSymbols );
 
   /// Adição dos pontos de destino intransitivos pré-definidos
   m.events.flowChangeEnd.preCombatBreakPeriod.add( this, this.players.addDefaultFatePoints, { context: this.players } );
@@ -205,6 +205,37 @@ defineProperties: {
       return this;
     }
 
+    /// Gera símbolos dos entes nos baralhos principais
+    match.buildBeingSymbols = function ( eventData = {} ) {
+      // Apenas executa função ao início do estágio alvo
+      if( eventData.method != 'start' ) return false;
+
+      // Gera símbolos dos entes nos baralhos principais dos jogadores
+      for( let parity of [ 'odd', 'even' ] ) this.decks[ parity ].cards.beings.forEach( being => being.body.buildSymbol() );
+    }
+
+    // Configura uma ficha convocada na partida
+    match.configToken = function ( eventData = {} ) {
+      // Identificadores
+      var { flow: matchFlow } = this,
+          { summon: token, eventCategory, eventType } = eventData;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( token.isToken );
+        m.oAssert( eventCategory == 'summon-change' && eventType == 'summon-in' );
+      }
+
+      // Gera símbolo da ficha
+      token.body.buildSymbol();
+
+      // Caso período atual não seja o do combate ou o da remobilização, encerra função
+      if( ![ 'combat-period', 'redeployment-period' ].includes( matchFlow.period?.name ) ) return;
+
+      // Define ações da ficha
+      matchFlow.setActions( { stage: matchFlow.period, targetCards: [ token ] } );
+    }
+
     // Atribuição de propriedades de 'players'
     let players = match.players;
 
@@ -270,6 +301,9 @@ defineProperties: {
 
             // Adiciona evento para atualizar estilo de casa de uma carta conforme uso desta
             if( !( card instanceof m.Being ) ) m.events.cardUseEnd.any.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
+
+            // Adiciona evento para configurar fichas convocadas
+            m.events.summonChangeEnd.summonIn.add( card, match.configToken, { context: match } );
           }
         }
       }
@@ -326,6 +360,9 @@ defineProperties: {
 
             // Remove evento para atualizar estilo de casa de uma carta conforme uso desta
             if( !( card instanceof m.Being ) ) m.events.cardUseEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
+
+            // Remove evento para configurar fichas convocadas
+            m.events.summonChangeEnd.summonIn.remove( card, match.configToken, { context: match } );
           }
         }
       }
@@ -362,15 +399,6 @@ defineProperties: {
 
       // Retorna arranjo de cartas
       return cardsArray;
-    }
-
-    /// Gera símbolos dos entes nos baralhos principais
-    decks.buildBeingSymbols = function ( eventData = {} ) {
-      // Apenas executa função ao início do estágio alvo
-      if( eventData.method != 'start' ) return false;
-
-      // Gera símbolos dos entes nos baralhos principais dos jogadores
-      for( let parity of [ 'odd', 'even' ] ) this[ parity ].cards.beings.forEach( being => being.body.buildSymbol() );
     }
 
     // Atribuição de propriedades de 'environments'
@@ -753,12 +781,21 @@ defineProperties: {
 
     /// Remove de cartas ações possíveis com a saída de seu palco do fluxo
     flow.unsetActions = function ( eventData = {} ) {
-      // Apenas executa função ao fim do estágio alvo
-      if( eventData.method != 'end' ) return false;
+      // Quando chamada via evento, apenas executa função ao fim do estágio alvo
+      if( eventData.method && eventData.method != 'end' ) return false;
 
       // Identificadores
       var { players: matchPlayers, decks: matchDecks, environments: matchEnvironments } = match,
-          targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage;
+          targetStage = eventData.stage instanceof m.SetupTurn ? eventData.stage.getParentStage( m.FlowStep ) : eventData.stage,
+          targetCards = eventData.targetCards ?? ( function () {
+            // Identificadores
+            var isToSkipAssets = targetStage.name != 'arrangement-step',
+                isToSkipTokens = [ 'arrangement-step', 'deployment-step', 'allocation-step' ].includes( targetStage.name ),
+                isToSkipSideDeck = targetStage.name != 'arrangement-step';
+
+            // Captura cartas a terem ações configuradas
+            return matchDecks.getAllCards( { skipAssets: isToSkipAssets, skipTokens: isToSkipTokens, skipSideDeck: isToSkipSideDeck } );
+          } )();
 
       // Validação
       if( m.app.isInDevelopment )
@@ -780,27 +817,18 @@ defineProperties: {
 
       // Remove ações da etapa do arranjo
       function unsetArrangementStepActions() {
-        // Identificadores
-        var targetCards = matchDecks.getAllCards( { skipTokens: true } );
-
         // Itera por cartas a se remover ações
         for( let card of targetCards ) {
-          // Filtra comandantes
-          if( card.content.stats.command ) continue;
-
           // Remove ações da carta alvo
           while( card.actions.length ) card.actions.shift();
 
-          // Remove evento para o controle da disponibilidade de ação 'Trocar'
+          // Quando existente, remove evento para o controle da disponibilidade de ação 'Trocar'
           m.events.deckChangeEnd.any.remove( card, m.ActionSwap.controlAvailability, { context: m.ActionSwap } );
         }
       }
 
       // Remove ações da etapa da mobilização
       function unsetDeploymentStepActions() {
-        // Identificadores
-        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } );
-
         // Itera por cartas a se remover ações
         for( let card of targetCards ) {
           // Remove ações da carta alvo
@@ -818,9 +846,6 @@ defineProperties: {
 
       // Remove ações da etapa da alocação
       function unsetAllocationStepActions() {
-        // Identificadores
-        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipTokens: true, skipSideDeck: true } );
-
         // Itera por cartas a se remover ações
         for( let card of targetCards ) {
           // Remove ações da carta alvo
@@ -838,18 +863,12 @@ defineProperties: {
 
       // Remove ações do período do combate
       function unsetCombatPeriodActions() {
-        // Identificadores
-        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
-
         // Remove evento para controlar ações da carta alvo em função de sua disponibilidade
         for( let card of targetCards ) m.events.beingReadinessEnd.any.remove( card, this.controlCombatActions, { context: this } );
       }
 
       // Remove ações do período da remobilização
       function unsetRedeploymentPeriodActions() {
-        // Identificadores
-        var targetCards = matchDecks.getAllCards( { skipAssets: true, skipSideDeck: true } );
-
         // Itera por cartas a se remover ações
         for( let card of targetCards ) {
           // Remove ações da carta alvo
@@ -979,7 +998,14 @@ defineProperties: {
 
       // Controla ações de entes ocupados
       function controlOccupiedActions() {
+        // Controle de 'abortar'
+        abortControl: {
+          // Caso ente alvo não esteja acionando nenhuma ação, encerra bloco
+          if( !m.GameAction.currents.some( action => action.committer == being ) ) break abortControl;
 
+          // Executa controle de 'Abortar'
+          m.ActionAbort.controlAvailability( { eventTarget: being } );
+        }
       }
     }
 

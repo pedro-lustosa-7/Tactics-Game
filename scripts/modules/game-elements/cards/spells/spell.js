@@ -66,7 +66,7 @@ export const Spell = function ( config = {} ) {
   }, { context: this } );
 
   /// Para limpar dados de magias cuja execução foi encerrada antes do uso
-  m.events.actionChangeEnd.cancel.add( this, this.clearExecution, { context: this } );
+  for( let eventName of [ 'abort', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, this.clearExecution, { context: this } );
 }
 
 /// Propriedades do construtor
@@ -405,12 +405,15 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( eventCategory == 'action-change' );
-        m.oAssert( eventType == 'cancel' );
+        m.oAssert( [ 'abort', 'cancel' ].includes( eventType ) );
         m.oAssert( action instanceof m.GameAction );
       }
 
       // Apenas executa função caso ação alvo seja 'canalizar'
       if( action.name != 'action-channel' ) return;
+
+      // Zera custo de fluxo da ação
+      action.flowCost = 0;
 
       // Nulifica alvo da magia
       this.target = null;

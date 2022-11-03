@@ -1036,7 +1036,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-activity-start-unlinked', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-activity-start-unlinked', 'card-activity-start-any' );
+        return events.emitEvents( target, eventData, 'card-activity-start-unlinked', 'card-activity-start-removed', 'card-activity-start-any' );
       }
     };
   }
@@ -1130,7 +1130,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-activity-end-unlinked', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-activity-end-unlinked', 'card-activity-end-any' );
+        return events.emitEvents( target, eventData, 'card-activity-end-unlinked', 'card-activity-end-removed', 'card-activity-end-any' );
       }
     };
   }
@@ -2416,6 +2416,30 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-complete', target, handler, config )
     };
 
+    // Conclusão da ação
+    actionChangeStart.finish = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-finish', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-finish', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-start-finish', 'action-change-start-complete', 'action-change-start-any' );
+      }
+    };
+
+    // Abortamento da ação
+    actionChangeStart.abort = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-abort', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-abort', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-start-abort', 'action-change-start-complete', 'action-change-start-any' );
+      }
+    };
+
     // Cancelamento da ação
     actionChangeStart.cancel = {
       // Adiciona evento
@@ -2424,7 +2448,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-cancel', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-start-cancel', 'action-change-start-complete', 'action-change-start-any' );
+        return events.emitEvents( target, eventData, 'action-change-start-cancel', 'action-change-start-any' );
       }
     };
   }
@@ -2450,6 +2474,30 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-complete', target, handler, config )
     };
 
+    // Conclusão da ação
+    actionChangeEnd.finish = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-finish', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-finish', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-end-finish', 'action-change-end-complete', 'action-change-end-any' );
+      }
+    };
+
+    // Abortamento da ação
+    actionChangeEnd.abort = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-abort', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-abort', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'action-change-end-abort', 'action-change-end-complete', 'action-change-end-any' );
+      }
+    };
+
     // Cancelamento da ação
     actionChangeEnd.cancel = {
       // Adiciona evento
@@ -2458,7 +2506,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-cancel', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-end-cancel', 'action-change-end-complete', 'action-change-end-any' );
+        return events.emitEvents( target, eventData, 'action-change-end-cancel', 'action-change-end-any' );
       }
     };
   }

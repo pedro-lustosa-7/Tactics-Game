@@ -581,17 +581,18 @@ export { FlowMove } from './modules/game-elements/flow-units/flow-moves/flow-mov
 
 //// Ações
 export { GameAction } from './modules/game-elements/actions/game-action.js';
-export { ActionSwap } from './modules/game-elements/actions/instances/action-swap.js';
+export { ActionAbort } from './modules/game-elements/actions/instances/action-abort.js';
 export { ActionChannel } from './modules/game-elements/actions/instances/action-channel.js';
 export { ActionDeploy } from './modules/game-elements/actions/instances/action-deploy.js';
 export { ActionEquip } from './modules/game-elements/actions/instances/action-equip.js';
-export { ActionRetreat } from './modules/game-elements/actions/instances/action-retreat.js';
-export { ActionUnequip } from './modules/game-elements/actions/instances/action-unequip.js';
-export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
-export { ActionTransfer } from './modules/game-elements/actions/instances/action-transfer.js';
-export { ActionSummon } from './modules/game-elements/actions/instances/action-summon.js';
-export { ActionUnsummon } from './modules/game-elements/actions/instances/action-unsummon.js';
 export { ActionHandle } from './modules/game-elements/actions/instances/action-handle.js';
+export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
+export { ActionRetreat } from './modules/game-elements/actions/instances/action-retreat.js';
+export { ActionSummon } from './modules/game-elements/actions/instances/action-summon.js';
+export { ActionSwap } from './modules/game-elements/actions/instances/action-swap.js';
+export { ActionTransfer } from './modules/game-elements/actions/instances/action-transfer.js';
+export { ActionUnequip } from './modules/game-elements/actions/instances/action-unequip.js';
+export { ActionUnsummon } from './modules/game-elements/actions/instances/action-unsummon.js';
 
 //// Misturas
 

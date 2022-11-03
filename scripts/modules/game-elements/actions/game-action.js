@@ -85,10 +85,12 @@ defineProperties: {
     /// Aciona ação
     action.commit = function () {
       // Identificadores
-      var gameMatch = m.GameMatch.current;
+      var gameMatch = m.GameMatch.current,
+          isToProgress = this.flowCost && gameMatch.flow.period instanceof m.CombatPeriod,
+          eventTargets = [].concat( this.committer ?? [], this.target ?? [] );
 
-      // Para caso ação tenha custo de fluxo e período atual seja o do combate
-      if( this.flowCost && gameMatch.flow.period instanceof m.CombatPeriod ) {
+      // Para caso ação deva progredir pelo fluxo da partida
+      if( isToProgress ) {
         // Remove barra sobre a ação, caso exista
         m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' )?.remove();
 
@@ -99,8 +101,14 @@ defineProperties: {
         m.events.flowChangeEnd.parity.add( gameMatch, this.progress, { context: this } );
       }
 
-      // Caso ação não atenda condição acima, encerra sua execução imediatamente
-      else this.dispose();
+      // Para caso ação deva ser concluída imediatamente
+      else {
+        // Sinaliza início da conclusão da ação
+        for( let eventTarget of eventTargets ) m.events.actionChangeStart.finish.emit( eventTarget, { action: this } );
+
+        // Encerra execução da ação
+        this.dispose();
+      }
 
       // Para caso ação seja singular
       if( this.iterativity == 'single' ) {
@@ -116,6 +124,10 @@ defineProperties: {
 
       // Para caso etapa atual seja a da alocação, atualiza o custo de fluxo já gasto de seu acionante
       if( gameMatch.flow.step instanceof m.AllocationStep ) this.committer.actions.spentFlowCost += this.flowCost;
+
+      // Caso ação deva ser concluída imediatamente, sinaliza fim de sua conclusão
+      if( !isToProgress )
+        for( let eventTarget of eventTargets ) m.events.actionChangeEnd.finish.emit( eventTarget, { action: this } );
 
       // Para caso ação seja dedicada
       if( this.commitment.type == 'dedicated' ) {
@@ -164,12 +176,50 @@ defineProperties: {
 
       // Continua execução da ação, e realiza novos processos caso ela seja então concluída
       if( this.currentExecution.next().done ) {
+        // Identificadores
+        let eventTargets = [].concat( this.committer ?? [], this.target ?? [] );
+
+        // Sinaliza início da conclusão da ação
+        for( let eventTarget of eventTargets ) m.events.actionChangeStart.finish.emit( eventTarget, { action: this } );
+
         // Encerra execução da ação
         this.dispose();
+
+        // Sinaliza fim da conclusão da ação
+        for( let eventTarget of eventTargets ) m.events.actionChangeEnd.finish.emit( eventTarget, { action: this } );
 
         // Altera disponibilidade do acionante, em função de se ele ainda tem jogadas abertas
         committer.readiness.change( gameFlow.moves.some( move => move.source == committer && move.isOpen ) ? 'prepared' : 'exhausted' );
       }
+    }
+
+    // Aborta execução da ação
+    action.abort = function () {
+      // Não executa função caso ação não esteja sendo executada
+      if( !this.currentExecution ) return false;
+
+      // Identificadores
+      var gameFlow = m.GameMatch.current.flow,
+          { committer } = this,
+          eventTargets = [].concat( committer ?? [], this.target ?? [] );
+
+      // Sinaliza início do abortamento da ação
+      for( let eventTarget of eventTargets ) m.events.actionChangeStart.abort.emit( eventTarget, { action: this } );
+
+      // Zera custo de fluxo gasto do acionante com ação alvo
+      committer.actions.spentFlowCost = 0;
+
+      // Encerra execução da ação
+      this.dispose();
+
+      // Sinaliza fim do abortamento da ação
+      for( let eventTarget of eventTargets ) m.events.actionChangeEnd.abort.emit( eventTarget, { action: this } );
+
+      // Altera disponibilidade do acionante, em função de se ele ainda tem jogadas abertas
+      committer.readiness.change( gameFlow.moves.some( move => move.source == committer && move.isOpen ) ? 'prepared' : 'exhausted' );
+
+      // Retorna ação
+      return this;
     }
 
     /// Encerra execução da ação
