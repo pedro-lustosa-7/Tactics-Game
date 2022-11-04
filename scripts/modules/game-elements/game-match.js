@@ -1056,8 +1056,8 @@ defineProperties: {
         card.actions.spentFlowCost = 0;
       }
 
-      // Remove ações em andamento, da mais antiga a mais atual
-      while( m.GameAction.currents.length ) m.GameAction.currents.oCycle( -1 ).dispose();
+      // Impede ações em andamento, da mais antiga a mais atual
+      while( m.GameAction.currents.length ) m.GameAction.currents.oCycle( -1 ).complete( 'prevent' );
     }
 
     /// Aplica condições para o fim da etapa atual
@@ -1266,8 +1266,15 @@ defineProperties: {
       // Não executa função caso fluxo já esteja programado para ser avançado
       if( this.advanceTimeout ) return false;
 
-      // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo, avança o fluxo quase imediatamente
-      if( !this.moves[ this.parity.parity ].some( move => move.isOpen ) ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 5 );
+      // Identificadores
+      var currentParity = this.parity.parity,
+          isWithOpenMoves = this.moves[ currentParity ].some( move => move.isOpen ),
+          isWithCurrentActions = m.GameAction.currents.some(
+            action => action.committer instanceof m.Being && ( action.committer.deck ?? action.committer.summoner.deck ).owner.parity == currentParity
+          );
+
+      // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo e ele não tenha ações em andamento, avança o fluxo quase imediatamente
+      if( !isWithOpenMoves && !isWithCurrentActions ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 5 );
 
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo na paridade atual, avança o fluxo após pequeno intervalo
       if( !this.parity.children.some( move => move.isOpen ) ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 500 );
@@ -1281,15 +1288,14 @@ defineProperties: {
 
     /// Avança fluxo, imediatamente
     flow.progress = function () {
+      // Não executa função caso partida lhe relativa não exista mais
+      if( GameMatch.current?.flow != this ) return false;
+
       // Identificadores
-      var gameFlow = GameMatch.current?.flow,
-          requiredMove = this.moves[ this.parity.parity ].find( move => move.isRequired && move.isOpen );
+      var requiredMove = this.moves[ this.parity.parity ].find( move => move.isRequired && move.isOpen );
 
       // Limpa programação para avanço do fluxo, caso exista
       this.advanceTimeout &&= clearTimeout( this.advanceTimeout ) ?? null;
-
-      // Não avança o fluxo caso ele não seja mais o da partida atual
-      if( gameFlow?.round != this.round ) return false;
 
       // Não avança o fluxo caso exista 1 ou mais jogadas obrigatórias para o controlador atual
       if( requiredMove )

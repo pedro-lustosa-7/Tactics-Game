@@ -67,6 +67,14 @@ import * as m from '../../../../modules.js';
             `; alvo é ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, em ${ spellTarget.slot.name }` : '' )
           ) : '' ) + ')';
         }
+        case 'action-sustain': {
+          // Identificadores
+          let [ spell, spellTarget ] = [ action.target, action.target.target ];
+
+          return `Sustentando ${ spell.content.designation.title } (Em ${ spell.slot.name.replace( /.+-/, '' ) }` + ( spellTarget ? (
+            `; alvo é ${ spellTarget.content?.designation?.title ?? spellTarget.name }` + ( spellTarget.slot ? `, em ${ spellTarget.slot.name }` : '' )
+          ) : '' ) + ')';
+        }
         default:
           return '';
       }

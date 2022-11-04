@@ -64,9 +64,6 @@ export const Spell = function ( config = {} ) {
   m.events.cardUseEnd.useOut.add( this, function () {
     if( [ 'withdrawn', 'ended' ].includes( this.channeler.activity ) ) this.inactivate( this.channeler.activity );
   }, { context: this } );
-
-  /// Para limpar dados de magias cuja execução foi encerrada antes do uso
-  for( let eventName of [ 'abort', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, this.clearExecution, { context: this } );
 }
 
 /// Propriedades do construtor
@@ -234,8 +231,17 @@ defineProperties: {
       // Caso magia seja imediata, desusa-a
       if( this.content.typeset.duration == 'immediate' ) return this.disuse();
 
+      // Para caso magia seja sustentada
+      if( this.content.typeset.duration == 'sustained' ) {
+        // Gera ação 'sustentar'
+        let actionSustain = new m.ActionSustain( { committer: this.channeler, target: this } );
+
+        // Executa ação 'sustentar'
+        ( actionSustain.currentExecution = actionSustain.execute() ).next();
+      }
+
       // Para caso magia seja persistente
-      if( this.content.typeset.duration == 'persistent' ) {
+      else if( this.content.typeset.duration == 'persistent' ) {
         // Captura estágio alvo
         let gameFlow = m.GameMatch.current.flow,
             stageOfUse = gameFlow.step instanceof m.BattleStep ?
@@ -397,23 +403,9 @@ defineProperties: {
     }
 
     /// Limpa informações sobre execução da magia
-    spell.clearExecution = function ( eventData = {} ) {
+    spell.clearExecution = function () {
       // Identificadores
-      var { eventCategory, eventType, action } = eventData,
-          channelerMana = this.channeler?.content.stats.combativeness.channeling.mana;
-
-      // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'action-change' );
-        m.oAssert( [ 'abort', 'cancel' ].includes( eventType ) );
-        m.oAssert( action instanceof m.GameAction );
-      }
-
-      // Apenas executa função caso ação alvo seja 'canalizar'
-      if( action.name != 'action-channel' ) return;
-
-      // Zera custo de fluxo da ação
-      action.flowCost = 0;
+      var channelerMana = this.channeler?.content.stats.combativeness.channeling.mana;
 
       // Nulifica alvo da magia
       this.target = null;

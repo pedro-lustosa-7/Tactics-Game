@@ -48,7 +48,7 @@ defineProperties: {
           actionToAbort = m.GameAction.currents.find( action => action.committer == committer );
 
       // Aborta ação alvo
-      actionToAbort.abort();
+      actionToAbort.complete( 'abort' );
 
       // Aciona ação
       return this.commit();

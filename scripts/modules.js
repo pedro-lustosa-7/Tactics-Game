@@ -589,6 +589,7 @@ export { ActionHandle } from './modules/game-elements/actions/instances/action-h
 export { ActionRelocate } from './modules/game-elements/actions/instances/action-relocate.js';
 export { ActionRetreat } from './modules/game-elements/actions/instances/action-retreat.js';
 export { ActionSummon } from './modules/game-elements/actions/instances/action-summon.js';
+export { ActionSustain } from './modules/game-elements/actions/instances/action-sustain.js';
 export { ActionSwap } from './modules/game-elements/actions/instances/action-swap.js';
 export { ActionTransfer } from './modules/game-elements/actions/instances/action-transfer.js';
 export { ActionUnequip } from './modules/game-elements/actions/instances/action-unequip.js';

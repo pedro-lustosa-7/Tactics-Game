@@ -22,7 +22,10 @@ export const GameAction = function ( config = {} ) {
     m.oAssert( typeof this.execute == 'function' );
   }
 
-  // Atribuição de propriedades
+  // Superconstrutor
+  PIXI.utils.EventEmitter.call( this );
+
+  // Atribuição de propriedades pós-superconstrutor
 
   /// Acionante
   this.committer = config.committer ?? this.committer;
@@ -86,59 +89,49 @@ defineProperties: {
     action.commit = function () {
       // Identificadores
       var gameMatch = m.GameMatch.current,
-          isToProgress = this.flowCost && gameMatch.flow.period instanceof m.CombatPeriod,
-          eventTargets = [].concat( this.committer ?? [], this.target ?? [] );
+          gameFlow = gameMatch.flow,
+          { committer } = this;
 
-      // Para caso ação deva progredir pelo fluxo da partida
-      if( isToProgress ) {
+      // Para caso ação seja singular
+      if( this.iterativity == 'single' ) {
+        // Captura índice da ação alvo no arranjo de ações do acionante
+        let actionIndex = committer.actions.indexOf( this );
+
+        // Caso ação ainda exista no arranjo de ações do acionante, remove-a de lá
+        if( actionIndex != -1 ) committer.actions.splice( actionIndex, 1 );
+
+        // Inclui construtor da ação no arranjo de ações singulares acionadas de seu acionante
+        committer.actions.singleCommitments.push( this.constructor );
+      }
+
+      // Para caso ação seja dedicada
+      if( this.commitment.type == 'dedicated' ) {
+        // Captura jogada aberta do controlador do fluxo
+        let targetMove = gameFlow.period instanceof m.CombatPeriod ?
+              gameFlow.moves.find( move => move.source == committer && move.isOpen ) :
+              gameFlow.moves.find( move => move.source == ( committer.deck ?? committer.summoner.deck ).owner && move.isOpen );
+
+        // Desenvolve jogada alvo
+        targetMove.develop( this );
+      }
+
+      // Para caso ação tenha custo de fluxo e período atual seja o do combate
+      if( this.flowCost && gameFlow.period instanceof m.CombatPeriod ) {
         // Remove barra sobre a ação, caso exista
         m.GameScreen.current.children.find( child => child.name == this.name + '-removable-bar' )?.remove();
 
         // Altera disponibilidade do acionante para ocupado
-        this.committer.readiness.change( 'occupied' );
+        committer.readiness.change( 'occupied' );
 
         // Adiciona evento para progredir ação
         m.events.flowChangeEnd.parity.add( gameMatch, this.progress, { context: this } );
       }
 
-      // Para caso ação deva ser concluída imediatamente
-      else {
-        // Sinaliza início da conclusão da ação
-        for( let eventTarget of eventTargets ) m.events.actionChangeStart.finish.emit( eventTarget, { action: this } );
+      // Caso ação não atenda condição acima, conclui-a imediatamente
+      else this.complete( 'finish' );
 
-        // Encerra execução da ação
-        this.dispose();
-      }
-
-      // Para caso ação seja singular
-      if( this.iterativity == 'single' ) {
-        // Captura índice da ação alvo no arranjo de ações do acionante
-        let actionIndex = this.committer.actions.indexOf( this );
-
-        // Caso ação ainda exista no arranjo de ações do acionante, remove-a de lá
-        if( actionIndex != -1 ) this.committer.actions.splice( actionIndex, 1 );
-
-        // Inclui construtor da ação no arranjo de ações singulares acionadas de seu acionante
-        this.committer.actions.singleCommitments.push( this.constructor );
-      }
-
-      // Para caso etapa atual seja a da alocação, atualiza o custo de fluxo já gasto de seu acionante
-      if( gameMatch.flow.step instanceof m.AllocationStep ) this.committer.actions.spentFlowCost += this.flowCost;
-
-      // Caso ação deva ser concluída imediatamente, sinaliza fim de sua conclusão
-      if( !isToProgress )
-        for( let eventTarget of eventTargets ) m.events.actionChangeEnd.finish.emit( eventTarget, { action: this } );
-
-      // Para caso ação seja dedicada
-      if( this.commitment.type == 'dedicated' ) {
-        // Captura jogada aberta do controlador do fluxo
-        let targetMove = gameMatch.flow.period instanceof m.CombatPeriod ?
-              gameMatch.flow.moves.find( move => move.source == this.committer && move.isOpen ) :
-              gameMatch.flow.moves.find( move => move.source == ( this.committer.deck ?? this.committer.summoner.deck ).owner && move.isOpen );
-
-        // Desenvolve jogada alvo
-        targetMove.develop( this );
-      }
+      // Caso não haja mais jogadas abertas do jogador da paridade alvo, avança fluxo
+      if( gameFlow.moves[ gameFlow.parity.parity ].every( move => !move.isOpen ) ) gameFlow.progress();
 
       // Retorna ação
       return this;
@@ -153,15 +146,14 @@ defineProperties: {
       if( ( this.committer.deck ?? this.committer.summoner.deck ).owner.parity != eventData.stage.parity ) return false;
 
       // Identificadores
-      var { committer } = this,
-          gameFlow = m.GameMatch.current.flow;
+      var { committer } = this;
 
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( GameAction.currents.includes( this ) );
         m.oAssert( this.currentExecution );
         m.oAssert( committer.readiness.status == 'occupied' );
-        m.oAssert( gameFlow.period instanceof m.CombatPeriod );
+        m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
         m.oAssert( eventData.stage instanceof m.FlowParity );
       }
 
@@ -171,52 +163,62 @@ defineProperties: {
       // Caso custo de fluxo já gasto do acionante com ação alvo seja menor que o da ação, encerra função
       if( committer.actions.spentFlowCost < this.flowCost ) return;
 
-      // Zera custo de fluxo gasto do acionante com ação alvo
-      committer.actions.spentFlowCost = 0;
-
-      // Continua execução da ação, e realiza novos processos caso ela seja então concluída
-      if( this.currentExecution.next().done ) {
-        // Identificadores
-        let eventTargets = [].concat( this.committer ?? [], this.target ?? [] );
-
-        // Sinaliza início da conclusão da ação
-        for( let eventTarget of eventTargets ) m.events.actionChangeStart.finish.emit( eventTarget, { action: this } );
-
-        // Encerra execução da ação
-        this.dispose();
-
-        // Sinaliza fim da conclusão da ação
-        for( let eventTarget of eventTargets ) m.events.actionChangeEnd.finish.emit( eventTarget, { action: this } );
-
-        // Altera disponibilidade do acionante, em função de se ele ainda tem jogadas abertas
-        committer.readiness.change( gameFlow.moves.some( move => move.source == committer && move.isOpen ) ? 'prepared' : 'exhausted' );
-      }
+      // Conclui ação alvo
+      return this.complete( 'finish' );
     }
 
-    // Aborta execução da ação
-    action.abort = function () {
+    // Completa ação
+    action.complete = function ( eventType ) {
       // Não executa função caso ação não esteja sendo executada
       if( !this.currentExecution ) return false;
 
       // Identificadores
-      var gameFlow = m.GameMatch.current.flow,
-          { committer } = this,
-          eventTargets = [].concat( committer ?? [], this.target ?? [] );
+      var { committer: actionCommitter, target: actionTarget } = this,
+          gameFlow = m.GameMatch.current.flow,
+          isCombatPeriod = gameFlow.period instanceof m.CombatPeriod;
 
-      // Sinaliza início do abortamento da ação
-      for( let eventTarget of eventTargets ) m.events.actionChangeStart.abort.emit( eventTarget, { action: this } );
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( [ 'finish', 'abort', 'prevent' ].includes( eventType ) );
 
-      // Zera custo de fluxo gasto do acionante com ação alvo
-      committer.actions.spentFlowCost = 0;
+      // Sinaliza início do término da ação
+      m.events.actionChangeStart[ eventType ].emit( this, { actionCommitter: actionCommitter, actionTarget: actionTarget } );
+
+      // Zera ou atualiza o custo de fluxo gasto de seu acionante, em função de se período atual é o do combate
+      actionCommitter.actions.spentFlowCost = isCombatPeriod ? 0 : actionCommitter.actions.spentFlowCost + this.flowCost;
 
       // Encerra execução da ação
       this.dispose();
 
-      // Sinaliza fim do abortamento da ação
-      for( let eventTarget of eventTargets ) m.events.actionChangeEnd.abort.emit( eventTarget, { action: this } );
+      // Sinaliza fim do término da ação
+      m.events.actionChangeEnd[ eventType ].emit( this, { actionCommitter: actionCommitter, actionTarget: actionTarget } );
 
-      // Altera disponibilidade do acionante, em função de se ele ainda tem jogadas abertas
-      committer.readiness.change( gameFlow.moves.some( move => move.source == committer && move.isOpen ) ? 'prepared' : 'exhausted' );
+      // Caso período atual seja o do combate, altera disponibilidade do acionante, em função de se ele ainda tem jogadas abertas
+      if( isCombatPeriod )
+        actionCommitter.readiness.change(
+          GameAction.currents.some( action => action.committer == actionCommitter ) ? 'occupied' :
+          gameFlow.moves.some( move => move.source == actionCommitter && move.isOpen ) ? 'prepared' : 'exhausted'
+        );
+
+      // Retorna ação
+      return this;
+    }
+
+    /// Cancela execução da ação
+    action.cancel = function () {
+      // Não executa função caso ação não esteja sendo executada
+      if( !this.currentExecution ) return false;
+
+      // Identificadores
+      var { committer: actionCommitter, target: actionTarget } = this;
+
+      // Sinaliza início do cancelamento da ação
+      m.events.actionChangeStart.cancel.emit( this, { actionCommitter: actionCommitter, actionTarget: actionTarget } );
+
+      // Encerra execução da ação
+      this.dispose();
+
+      // Sinaliza fim do cancelamento da ação
+      m.events.actionChangeEnd.cancel.emit( this, { actionCommitter: actionCommitter, actionTarget: actionTarget } );
 
       // Retorna ação
       return this;
@@ -239,27 +241,6 @@ defineProperties: {
 
       // Remove evento para progredir ação, quando existir
       m.events.flowChangeEnd.parity.remove( m.GameMatch.current, this.progress, { context: this } );
-
-      // Retorna ação
-      return this;
-    }
-
-    /// Cancela execução da ação
-    action.cancel = function () {
-      // Não executa função caso ação não esteja sendo executada
-      if( !this.currentExecution ) return false;
-
-      // Identificadores
-      var eventTargets = [].concat( this.committer ?? [], this.target ?? [] );
-
-      // Sinaliza início do cancelamento da ação
-      for( let eventTarget of eventTargets ) m.events.actionChangeStart.cancel.emit( eventTarget, { action: this } );
-
-      // Encerra execução da ação
-      this.dispose();
-
-      // Sinaliza fim do cancelamento da ação
-      for( let eventTarget of eventTargets ) m.events.actionChangeEnd.cancel.emit( eventTarget, { action: this } );
 
       // Retorna ação
       return this;
@@ -298,9 +279,8 @@ defineProperties: {
     // Valida alvo da ação em andamento mais anterior, e captura resultado
     let validationResult = GameAction.currents[ 0 ].validateTarget( currentTarget );
 
-    // Caso resultado da validação não seja nulo, emite som de desfecho da validação
-    if( validationResult !== null )
-      validationResult ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
+    // Emite som de desfecho da validação
+    validationResult ? m.assets.audios.soundEffects[ 'click-next' ].play() : m.assets.audios.soundEffects[ 'click-deny' ].play();
   }
 
   // Valida se alvo está dentro do alcance passado, e retorna alcance efetivo
@@ -384,3 +364,9 @@ defineProperties: {
     return true;
   }
 }
+
+/// Propriedades do protótipo
+GameAction.prototype = Object.create( PIXI.utils.EventEmitter.prototype, {
+  // Construtor
+  constructor: { value: GameAction }
+} );

@@ -2428,6 +2428,14 @@ defineProperties: {
       }
     };
 
+    // Interrompimento da ação
+    actionChangeStart.interrupt = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-interrupt', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-interrupt', target, handler, config )
+    };
+
     // Abortamento da ação
     actionChangeStart.abort = {
       // Adiciona evento
@@ -2436,7 +2444,23 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-abort', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-start-abort', 'action-change-start-complete', 'action-change-start-any' );
+        return events.emitEvents(
+          target, eventData, 'action-change-start-abort', 'action-change-start-interrupt', 'action-change-start-complete', 'action-change-start-any'
+        );
+      }
+    };
+
+    // Impedimento da ação
+    actionChangeStart.prevent = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-start-prevent', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-start-prevent', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'action-change-start-prevent', 'action-change-start-interrupt', 'action-change-start-complete', 'action-change-start-any'
+        );
       }
     };
 
@@ -2486,6 +2510,14 @@ defineProperties: {
       }
     };
 
+    // Interrompimento da ação
+    actionChangeEnd.interrupt = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-interrupt', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-interrupt', target, handler, config )
+    };
+
     // Abortamento da ação
     actionChangeEnd.abort = {
       // Adiciona evento
@@ -2494,7 +2526,23 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-abort', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'action-change-end-abort', 'action-change-end-complete', 'action-change-end-any' );
+        return events.emitEvents(
+          target, eventData, 'action-change-end-abort', 'action-change-end-interrupt', 'action-change-end-complete', 'action-change-end-any'
+        );
+      }
+    };
+
+    // Impedimento da ação
+    actionChangeEnd.prevent = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'action-change-end-prevent', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'action-change-end-prevent', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents(
+          target, eventData, 'action-change-end-prevent', 'action-change-end-interrupt', 'action-change-end-complete', 'action-change-end-any'
+        );
       }
     };
 

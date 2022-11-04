@@ -20,6 +20,17 @@ export const ActionChannel = function ( config = {} ) {
 
   // Superconstrutor
   m.GameAction.call( this, config );
+
+  // Eventos
+
+  /// Para usar magias cuja canalização foi concluída
+  m.events.actionChangeEnd.finish.add( this, eventData => eventData.actionTarget.use() );
+
+  /// Para limpar dados de magias cuja execução foi encerrada antes do uso
+  for( let eventName of [ 'interrupt', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, eventData => eventData.actionTarget?.clearExecution() );
+
+  /// Para zerar custo de fluxo da ação após seu encerramento
+  for( let eventName of [ 'complete', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, () => this.flowCost = 0 );
 }
 
 /// Propriedades do construtor
@@ -106,19 +117,7 @@ defineProperties: {
       if( targetSpell.activity != 'active' ) targetSpell.activate( committer );
 
       // Aciona ação
-      this.commit();
-
-      // Caso ação tenha custo de fluxo e período atual seja o do combate, interrompe sua execução
-      if( this.flowCost && m.GameMatch.current.flow.period instanceof m.CombatPeriod ) yield;
-
-      // Zera custo de fluxo da ação
-      this.flowCost = 0;
-
-      // Usa magia
-      targetSpell.use();
-
-      // Retorna ação
-      return this;
+      return this.commit();
 
       // Atribui o mana para canalização da magia
       function assignMana () {

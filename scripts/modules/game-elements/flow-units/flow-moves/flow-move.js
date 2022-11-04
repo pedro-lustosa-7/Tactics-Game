@@ -107,8 +107,7 @@ defineProperties: {
     /// Desenvolve jogada
     move.develop = function ( action ) {
       // Identificadores
-      var gameMatch = m.GameMatch.current,
-          gameFlow = gameMatch.flow;
+      var gameMatch = m.GameMatch.current;
 
       // Validação
       if( m.app.isInDevelopment ) {
@@ -127,15 +126,8 @@ defineProperties: {
       // Caso desenvolvimento da jogada seja [igual a/maior que] 1, indica que ela está fechada
       if( this.development >= 1 ) this.isOpen = false;
 
-      // Caso período atual seja o do combate e acionante não esteja ocupado, altera sua disponibilidade em função de se ele ainda tem jogadas abertas ou não
-      if( gameFlow.period instanceof m.CombatPeriod && action.committer.readiness.status != 'occupied' )
-        action.committer.readiness.change( gameFlow.moves.some( move => move.source == action.committer && move.isOpen ) ? 'prepared' : 'exhausted' );
-
       // Sinaliza fim da mudança de fluxo
       m.events.flowChangeEnd.move.emit( gameMatch, { stage: this } );
-
-      // Caso não haja mais jogadas abertas do jogador da paridade alvo, avança fluxo
-      if( gameFlow.moves[ gameFlow.parity.parity ].every( move => !move.isOpen ) ) gameFlow.progress();
 
       // Retorna jogada
       return this;
