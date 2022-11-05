@@ -1172,7 +1172,11 @@ defineProperties: {
           // Duração
           cardDataSections.duration = buildSingleComponentSection( {
             caption: m.languages.keywords.getTypeset( 'duration' ) + ':',
-            text: { value: m.languages.keywords.getDuration( cardTypeset.duration ) }
+            text: {
+              value: m.languages.keywords.getDuration( cardTypeset.duration ),
+              hoverText: cardTypeset.duration == 'sustained' ?
+                m.languages.keywords.getDuration( sourceCard.isConstantSustaining ? 'sustained-constant' : 'sustained-spiking' ) : ''
+            }
           } ),
           // Varia seção em função da tela
           m.GameScreen.current instanceof m.MatchScreen ?

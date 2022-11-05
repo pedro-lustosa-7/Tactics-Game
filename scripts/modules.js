@@ -598,14 +598,14 @@ export { ActionUnsummon } from './modules/game-elements/actions/instances/action
 //// Misturas
 
 ///// Estatísticas de cartas
-export { command } from './modules/game-elements/mixins/card-stats/command.js';
-export { attributes } from './modules/game-elements/mixins/card-stats/attributes.js';
-export { fighting } from './modules/game-elements/mixins/card-stats/fighting.js';
-export { channeling } from './modules/game-elements/mixins/card-stats/channeling.js';
-export { conductivity } from './modules/game-elements/mixins/card-stats/conductivity.js';
-export { resistances } from './modules/game-elements/mixins/card-stats/resistances.js';
+export { command } from './modules/game-elements/mixins/being-stats/command.js';
+export { attributes } from './modules/game-elements/mixins/being-stats/attributes.js';
+export { fighting } from './modules/game-elements/mixins/being-stats/fighting.js';
+export { channeling } from './modules/game-elements/mixins/being-stats/channeling.js';
+export { conductivity } from './modules/game-elements/mixins/being-stats/conductivity.js';
+export { resistances } from './modules/game-elements/mixins/being-stats/resistances.js';
 
 ///// Extensões
-export { attachable } from './modules/game-elements/mixins/extensions/attachable.js';
-export { equipable } from './modules/game-elements/mixins/extensions/equipable.js';
-export { sumonable } from './modules/game-elements/mixins/extensions/sumonable.js';
+export { attachable } from './modules/game-elements/mixins/general-extensions/attachable.js';
+export { equipable } from './modules/game-elements/mixins/general-extensions/equipable.js';
+export { sumonable } from './modules/game-elements/mixins/general-extensions/sumonable.js';

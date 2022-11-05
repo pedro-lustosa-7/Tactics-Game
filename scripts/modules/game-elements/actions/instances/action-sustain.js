@@ -34,11 +34,8 @@ export const ActionSustain = function ( config = {} ) {
 
   // Eventos
 
-  /// Para desusar magias cuja sustentação foi concluída
-  m.events.actionChangeEnd.finish.add( this, eventData => eventData.actionTarget.disuse() );
-
-  /// Para desusar magias cuja sustentação foi encerrada antes de seu tempo máximo
-  m.events.actionChangeEnd.interrupt.add( this, eventData => eventData.actionTarget.disuse() );
+  /// Para desusar magias cuja sustentação foi encerrada
+  m.events.actionChangeEnd.complete.add( this, eventData => eventData.actionTarget.disuse() );
 }
 
 /// Propriedades do construtor
@@ -61,14 +58,14 @@ defineProperties: {
 
     /// Executa operação da ação
     action.execute = function * () {
-      // Identificadores
-      var { committer, target } = this;
-
       // Adiciona esta ação ao arranjo de ações em andamento
       m.GameAction.currents.unshift( this );
 
       // Aciona ação
-      return this.commit();
+      yield this.commit();
+
+      // Enquanto magia puder ser sustentada, realiza sua sustentação
+      while( true ) yield this.target.sustain( this );
     }
 
     // Atribuição de propriedades de 'commitment'

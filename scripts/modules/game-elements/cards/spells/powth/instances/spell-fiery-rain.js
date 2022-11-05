@@ -27,6 +27,9 @@ defineProperties: {
     /// Nome
     spell.name = 'spell-fiery-rain';
 
+    /// Indica se sustentação da magia é constante
+    spell.isConstantSustaining = true;
+
     /// Indica se magia é disparada
     spell.isShot = true;
 

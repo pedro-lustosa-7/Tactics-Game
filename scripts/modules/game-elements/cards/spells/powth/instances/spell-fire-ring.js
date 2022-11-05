@@ -30,6 +30,9 @@ defineProperties: {
     /// Indica se magia deve ser vinculada ao alvo
     spell.isToAttach = true;
 
+    /// Indica se sustentação da magia é constante
+    spell.isConstantSustaining = true;
+
     // Atribuição de propriedades de 'content'
     let content = spell.content;
 

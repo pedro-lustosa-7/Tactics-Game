@@ -288,19 +288,19 @@ defineProperties: {
             m.events.cardActivityEnd.any.add( card, playerGameDeck.updateActivityLists, { context: playerGameDeck } );
 
             // Adiciona evento para atualizar arranjo de uso do baralho do jogo em função de mudança de uso da carta
-            m.events.cardUseEnd.any.add( card, playerGameDeck.updateUseList, { context: playerGameDeck } );
+            m.events.cardUseEnd.useInOut.add( card, playerGameDeck.updateUseList, { context: playerGameDeck } );
 
             // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de atividade
             m.events.cardActivityEnd.any.add( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
 
             // Adiciona evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de uso
-            m.events.cardUseEnd.any.add( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
+            m.events.cardUseEnd.useInOut.add( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
 
             // Adiciona evento para atualizar estilo de casa de uma carta conforme atividade desta
             m.events.cardActivityEnd.any.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
 
             // Adiciona evento para atualizar estilo de casa de uma carta conforme uso desta
-            if( !( card instanceof m.Being ) ) m.events.cardUseEnd.any.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
+            if( !( card instanceof m.Being ) ) m.events.cardUseEnd.useInOut.add( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
 
             // Adiciona evento para configurar fichas convocadas
             m.events.summonChangeEnd.summonIn.add( card, match.configToken, { context: match } );
@@ -347,19 +347,19 @@ defineProperties: {
             m.events.cardActivityEnd.any.remove( card, playerGameDeck.updateActivityLists, { context: playerGameDeck } );
 
             // Remove evento para atualizar arranjo de uso do baralho do jogo em função de mudança de uso da carta
-            m.events.cardUseEnd.any.remove( card, playerGameDeck.updateUseList, { context: playerGameDeck } );
+            m.events.cardUseEnd.useInOut.remove( card, playerGameDeck.updateUseList, { context: playerGameDeck } );
 
             // Remove evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de atividade
             m.events.cardActivityEnd.any.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
 
             // Remove evento para, na barra de informações, atualizar seção de dados do baralho segundo mudanças de uso
-            m.events.cardUseEnd.any.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
+            m.events.cardUseEnd.useInOut.remove( card, m.GameScreen.current.infoBar.updateDeckData, { context: m.GameScreen.current.infoBar } );
 
             // Remove evento para atualizar estilo de casa de uma carta conforme atividade desta
             m.events.cardActivityEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
 
             // Remove evento para atualizar estilo de casa de uma carta conforme uso desta
-            if( !( card instanceof m.Being ) ) m.events.cardUseEnd.any.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
+            if( !( card instanceof m.Being ) ) m.events.cardUseEnd.useInOut.remove( card, m.CardSlot.updateSlotStyle, { context: m.CardSlot } );
 
             // Remove evento para configurar fichas convocadas
             m.events.summonChangeEnd.summonIn.remove( card, match.configToken, { context: match } );
@@ -587,7 +587,7 @@ defineProperties: {
             m.events.cardActivityEnd.any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
 
             /// De mudança de uso
-            m.events.cardUseEnd.any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+            m.events.cardUseEnd.useInOut.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
           }
 
           // Controle de 'posicionar'
@@ -726,7 +726,7 @@ defineProperties: {
             m.events.cardActivityEnd.any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
 
             /// De mudança de uso
-            m.events.cardUseEnd.any.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
+            m.events.cardUseEnd.useInOut.add( card, m.ActionSummon.controlAvailability, { context: m.ActionSummon } );
           }
 
           // Encerra definição de ações para não humanoides
@@ -840,7 +840,7 @@ defineProperties: {
 
           // Quando existentes, remove eventos de uso para o controle de ações
           for( let action of [ m.ActionSummon ] )
-            m.events.cardUseEnd.any.remove( card, action.controlAvailability, { context: action } );
+            m.events.cardUseEnd.useInOut.remove( card, action.controlAvailability, { context: action } );
         }
       }
 
@@ -884,7 +884,7 @@ defineProperties: {
 
           // Quando existentes, remove eventos de uso para o controle de ações
           for( let action of [ m.ActionSummon ] )
-            m.events.cardUseEnd.any.remove( card, action.controlAvailability, { context: action } );
+            m.events.cardUseEnd.useInOut.remove( card, action.controlAvailability, { context: action } );
         }
       }
     }

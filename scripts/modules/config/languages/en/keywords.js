@@ -610,6 +610,10 @@ import * as m from '../../../../modules.js';
           return 'Immediate';
         case 'sustained':
           return 'Sustained';
+        case 'sustained-spiking':
+          return 'Spiking';
+        case 'sustained-constant':
+          return 'Constant';
         case 'persistent':
           return 'Persistent';
         case 'permanent':

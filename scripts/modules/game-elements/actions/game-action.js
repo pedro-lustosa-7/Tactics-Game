@@ -163,8 +163,11 @@ defineProperties: {
       // Caso custo de fluxo já gasto do acionante com ação alvo seja menor que o da ação, encerra função
       if( committer.actions.spentFlowCost < this.flowCost ) return;
 
-      // Conclui ação alvo
-      return this.complete( 'finish' );
+      // Continua execução da ação, e caso então ela tenha sido encerrada, conclui-a
+      if( this.currentExecution.next().done ) return this.complete( 'finish' );
+
+      // Zera custo de fluxo gasto do acionante com ação alvo
+      committer.actions.spentFlowCost = 0;
     }
 
     // Completa ação

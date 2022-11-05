@@ -1460,6 +1460,14 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-use-start-any', target, handler, config )
     };
 
+    // Mudança para estado usado ou desusado
+    cardUseStart.useInOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-use-start-use-in-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-use-start-use-in-out', target, handler, config )
+    };
+
     // Mudança para estado usado
     cardUseStart.useIn = {
       // Adiciona evento
@@ -1468,7 +1476,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-use-start-use-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-use-start-use-in', 'card-use-start-any' );
+        return events.emitEvents( target, eventData, 'card-use-start-use-in', 'card-use-start-use-in-out', 'card-use-start-any' );
       }
     };
 
@@ -1480,7 +1488,19 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-use-start-use-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-use-start-use-out', 'card-use-start-any' );
+        return events.emitEvents( target, eventData, 'card-use-start-use-out', 'card-use-start-use-in-out', 'card-use-start-any' );
+      }
+    };
+
+    // Para magias, aplicação de sustentação do uso
+    cardUseStart.sustain = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-use-start-sustain', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-use-start-sustain', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-use-start-sustain', 'card-use-start-any' );
       }
     };
   }
@@ -1498,6 +1518,14 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-use-end-any', target, handler, config )
     };
 
+    // Mudança para estado usado ou desusado
+    cardUseEnd.useInOut = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-use-end-use-in-out', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-use-end-use-in-out', target, handler, config )
+    };
+
     // Mudança para estado usado
     cardUseEnd.useIn = {
       // Adiciona evento
@@ -1506,7 +1534,7 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-use-end-use-in', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-use-end-use-in', 'card-use-end-any' );
+        return events.emitEvents( target, eventData, 'card-use-end-use-in', 'card-use-end-use-in-out', 'card-use-end-any' );
       }
     };
 
@@ -1518,7 +1546,19 @@ defineProperties: {
       remove: ( target, handler, config ) => events.removeEvent( 'card-use-end-use-out', target, handler, config ),
       // Emite evento
       emit: function ( target, eventData = {} ) {
-        return events.emitEvents( target, eventData, 'card-use-end-use-out', 'card-use-end-any' );
+        return events.emitEvents( target, eventData, 'card-use-end-use-out', 'card-use-end-use-in-out', 'card-use-end-any' );
+      }
+    };
+
+    // Para magias, aplicação de sustentação do uso
+    cardUseEnd.sustain = {
+      // Adiciona evento
+      add: ( target, handler, config ) => events.addEvent( 'card-use-end-sustain', target, handler, config ),
+      // Remove evento
+      remove: ( target, handler, config ) => events.removeEvent( 'card-use-end-sustain', target, handler, config ),
+      // Emite evento
+      emit: function ( target, eventData = {} ) {
+        return events.emitEvents( target, eventData, 'card-use-end-sustain', 'card-use-end-any' );
       }
     };
   }

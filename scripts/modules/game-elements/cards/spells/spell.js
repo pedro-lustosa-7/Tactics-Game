@@ -27,7 +27,8 @@ export const Spell = function ( config = {} ) {
 
     // Para magias sustentadas
     typeset.duration == 'sustained' ?
-      m.oAssert( stats.current.flowCost.toSustain > 0 ) : m.oAssert( [ 'flowCost', 'manaCost' ].every( value => !stats.current[ value ].toSustain ) );
+      m.oAssert( stats.current.flowCost.toSustain > 0 ) :
+      m.oAssert( [ 'flowCost', 'manaCost' ].every( value => !stats.current[ value ].toSustain ) && !this.isConstantSustaining );
 
     // Para magias persistentes
     typeset.duration == 'persistent' ?
@@ -90,7 +91,10 @@ defineProperties: {
     /// Indica se magia deve ser vinculada ao alvo
     spell.isToAttach = false;
 
-    /// Indica se magia tem custo de persistência dinâmico
+    /// Para magias sustentadas, indica se sustentação da magia é constante
+    spell.isConstantSustaining = false;
+
+    /// Para magias persistentes, indica se magia tem custo de persistência dinâmico
     spell.isDynamicPersistence = false;
 
     /// Indica se magia é disparada
@@ -198,6 +202,9 @@ defineProperties: {
       // Encerra função caso magia já esteja sendo usada
       if( this.isInUse ) return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'spell-already-in-use' ) );
 
+      // Valida custo de mana para canalização, e encerra função caso ele tenha sido invalidado
+      if( !Spell.validateManaCost( this, this.channeler ) ) return false;
+
       // Caso magia tenha um alvo, valida-o, e encerra função caso ele tenha sido invalidado
       if( this.target && !Spell.validateTarget( this, this.target ) ) return false;
 
@@ -261,7 +268,7 @@ defineProperties: {
 
     /// Desusa magia
     spell.disuse = function () {
-      // Encerra função caso magia não esteja sendo usada
+      // Não executa função caso magia não esteja sendo usada
       if( !this.isInUse ) return false;
 
       // Sinaliza início da mudança de uso
@@ -289,6 +296,53 @@ defineProperties: {
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.channeler ] )
         if( eventTarget ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
+
+      // Retorna magia
+      return this;
+    }
+
+    /// Sustenta magia, se sua duração for sustentada
+    spell.sustain = function ( spellAction ) {
+      // Não executa função caso magia não esteja sendo usada
+      if( !this.isInUse ) return false;
+
+      // Identificadores
+      var spellPath = this.content.typeset.path,
+          { manaCost: spellMana } = this.content.stats.current,
+          channelerMana = this.channeler.content.stats.combativeness.channeling.mana;
+
+      // Validação
+      if( m.app.isInDevelopment ) {
+        m.oAssert( this.content.typeset.duration == 'sustained' );
+        m.oAssert( spellAction instanceof m.ActionSustain );
+      }
+
+      // Para caso magia tenha custo de mana para sustentação
+      if( spellMana.toSustain ) {
+        // Para magias constantes, conclui ação de sustentação caso custo de uso da magia exceda seu limite após a adição do custo de mana desta sustentação
+        if( this.isConstantSustaining && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return spellAction.complete( 'finish' );
+
+        // Impede sustentação caso não haja mana suficiente para a realizar
+        if( !Spell.validateManaCost( this, this.channeler, 'sustain' ) ) return spellAction.complete( 'prevent' );
+      }
+
+      // Sinaliza início da aplicação da sustentação
+      for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseStart.sustain.emit( eventTarget, { sustainTarget: this } );
+
+      // Gasta o mana para a sustentação da magia
+      channelerMana.reduce( this.applyPolarityBurden( spellMana.toSustain ), spellPath );
+
+      // Incrementa custo de uso da magia
+      spellMana.usage += spellMana.toSustain;
+
+      // Sinaliza fim da aplicação da sustentação
+      for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseEnd.sustain.emit( eventTarget, { sustainTarget: this } );
+
+      // Para caso magia tenha custo de mana para sustentação
+      if( spellMana.toSustain ) {
+        // Para magias de pico, conclui ação de sustentação caso custo de uso da magia exceda seu limite após a adição do custo de mana da próxima sustentação
+        if( !this.isConstantSustaining && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return spellAction.complete( 'finish' );
+      }
 
       // Retorna magia
       return this;
@@ -402,7 +456,7 @@ defineProperties: {
       return number;
     }
 
-    /// Limpa informações sobre execução da magia
+    /// Limpa informações sobre execução de magia não canalizadas
     spell.clearExecution = function () {
       // Identificadores
       var channelerMana = this.channeler?.content.stats.combativeness.channeling.mana;
@@ -546,6 +600,31 @@ defineProperties: {
     if( spell.content.effects.validateTarget && !spell.content.effects.validateTarget( target ) ) return false;
 
     // Indica que alvo da magia foi validado com sucesso
+    return true;
+  }
+
+  // Valida custo de mana da magia alvo
+  Spell.validateManaCost = function ( spell, channeler, actionType = 'channel' ) {
+    // Identificadores
+    var channelerMana = channeler.content.stats.combativeness.channeling.mana.current[ spell.content.typeset.path ],
+        spellMana = spell.content.stats.current.manaCost,
+        manaCost = actionType == 'channel' ? spellMana.toChannel.min : spellMana.toSustain,
+        adjustedManaCost = spell.applyPolarityBurden( manaCost, channeler );
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( spell instanceof m.Spell );
+      m.oAssert( channeler.content.stats.combativeness.channeling );
+      m.oAssert( [ 'channel', 'sustain' ].includes( actionType ) );
+      m.oAssert( actionType != 'sustain' || spell.content.typeset.duration == 'sustained' );
+    }
+
+    // Validação do custo de mana
+    if( channelerMana < adjustedManaCost )
+      return actionType == 'channel' ?
+        m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-mana-cost-must-be-paid', { polarityBurden: manaCost != adjustedManaCost } ) ) : false;
+
+    // Indica que custo de mana foi validado com sucesso
     return true;
   }
 }

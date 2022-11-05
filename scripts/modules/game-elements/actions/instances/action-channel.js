@@ -232,16 +232,8 @@ defineProperties: {
 
       // Para magias com custo de mana para canalização
       if( target.content.stats.current.manaCost.toChannel.min ) {
-        // Identificadores
-        let minMana = target.content.stats.current.manaCost.toChannel.min,
-            adjustedMinMana = target.applyPolarityBurden( minMana, this.committer ),
-            channelerMana = this.committer.content.stats.combativeness.channeling.mana.current[ target.content.typeset.path ];
-
-        // Validação do custo de mana
-        if( channelerMana < adjustedMinMana )
-          return m.noticeBar.show(
-            m.languages.notices.getNoticeBarText( 'target-mana-cost-must-be-paid', { polarityBurden: minMana != adjustedMinMana } )
-          );
+        // Validação do custo de mana para canalização
+        if( !m.Spell.validateManaCost( target, this.committer ) ) return false;
       }
 
       // Para magias com custo de fluxo para canalização
