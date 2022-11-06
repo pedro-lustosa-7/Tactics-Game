@@ -8,13 +8,15 @@ export const Spell = function ( config = {} ) {
   // Identificadores
   var { content, content: { typeset }, content: { stats } } = this;
 
+  // Adiciona propriedades dependentes da duração da magia
+  m.durationable.call( this );
+
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( !this.isToAttach || typeset.attachability );
-    m.oAssert( !this.isToAttach || typeset.duration != 'immediate' );
-    m.oAssert( !this.isDynamicPersistence || !stats.current.manaCost.toPersist );
+    m.oAssert( !this.isToAttach || typeset.attachability && typeset.duration != 'immediate' );
     m.oAssert( [ 'metoth', 'enoth', 'powth', 'voth', 'faoth' ].includes( typeset.path ) );
     m.oAssert( [ 'positive', 'apolar', 'negative' ].includes( typeset.polarity ) );
+    m.oAssert( typeset.polarity == 'apolar' && !this.oppositeSpell || typeset.polarity != 'apolar' && this.oppositeSpell );
     m.oAssert( [ 'immediate', 'sustained', 'persistent', 'permanent' ].includes( typeset.duration ) );
     m.oAssert( [ /^R[0-5]$/, /^G[0-2]$/ ].some( regex => regex.test( stats.current.range ) ) );
     m.oAssert( stats.current.flowCost.toChannel >= 0 && stats.current.flowCost.toChannel <= stats.current.flowCost.maxChanneling );
@@ -22,28 +24,27 @@ export const Spell = function ( config = {} ) {
     m.oAssert( [ 'min', 'max' ].every( value => stats.current.manaCost.toChannel[ value ] >= 0 ) );
     m.oAssert( stats.current.manaCost.toChannel.min <= stats.current.manaCost.toChannel.max );
 
-    // Para magias polares
-    typeset.polarity != 'apolar' ? m.oAssert( this.oppositeSpell ) : m.oAssert( !this.oppositeSpell );
-
     // Para magias sustentadas
-    typeset.duration == 'sustained' ?
-      m.oAssert( stats.current.flowCost.toSustain > 0 ) :
-      m.oAssert( [ 'flowCost', 'manaCost' ].every( value => !stats.current[ value ].toSustain ) && !this.isConstantSustaining );
+    if( typeset.duration == 'sustained' ) {
+      m.oAssert( [ 'spiking', 'constant' ].includes( typeset.durationSubtype ) );
+      m.oAssert( stats.current.flowCost.toSustain > 0 );
+    }
 
     // Para magias persistentes
-    typeset.duration == 'persistent' ?
-      m.oAssert( stats.current.manaCost.toPersist >= 0 ) : m.oAssert( !this.isDynamicPersistence && !stats.current.manaCost.toPersist );
+    else if( typeset.duration == 'persistent' ) {
+      m.oAssert( !this.isDynamicPersistence || !stats.current.manaCost.toPersist );
+      m.oAssert( stats.current.manaCost.toPersist >= 0 );
+    }
   }
 
-  // Atribuição de propriedades pré-superconstrutor
+  // Configurações pré-superconstrutor
 
-  /// Para magias persistentes e permanentes com alvo direto, sempre as define como vinculáveis
+  /// Define como vinculáveis magias persistentes e permanentes com alvo direto
   if( typeset.attachability && [ 'persistent', 'permanent' ].includes( typeset.duration ) ) this.isToAttach = true;
 
-  /// Conteúdo
-
-  //// Estatísticas
+  /// Configurações de estatísticas
   stats: {
+    // Identificadores
     let currentManaCost = stats.current.manaCost;
 
     // Custo padrão de mana para persistência
@@ -90,12 +91,6 @@ defineProperties: {
 
     /// Indica se magia deve ser vinculada ao alvo
     spell.isToAttach = false;
-
-    /// Para magias sustentadas, indica se sustentação da magia é constante
-    spell.isConstantSustaining = false;
-
-    /// Para magias persistentes, indica se magia tem custo de persistência dinâmico
-    spell.isDynamicPersistence = false;
 
     /// Indica se magia é disparada
     spell.isShot = false;
@@ -223,7 +218,7 @@ defineProperties: {
         this.content.stats.current.manaCost.usage = channelerMana.assigned;
 
         // Define potência da magia
-        this.setPotency();
+        this.setPotency( channelerMana.assigned );
 
         // Limpa registro de mana atribuído para a magia
         channelerMana.assigned = 0;
@@ -249,17 +244,19 @@ defineProperties: {
 
       // Para caso magia seja persistente
       else if( this.content.typeset.duration == 'persistent' ) {
-        // Captura estágio alvo
-        let gameFlow = m.GameMatch.current.flow,
-            stageOfUse = gameFlow.step instanceof m.BattleStep ?
-              gameFlow.segment : gameFlow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
-                segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
-              ),
-            { flowEvent } = stageOfUse,
-            lastCounter = flowEvent == 'combatSegment' ? gameFlow.turn.counter : 0;
+        // Identificadores
+        let gameFlow = m.GameMatch.current.flow;
 
-        // Adiciona evento para redução da potência da magia via seu custo de persistência
-        m.events.flowChangeEnd[ flowEvent ].add( m.GameMatch.current, this.applyToPersistCost.bind( this, stageOfUse, lastCounter ), { once: true } );
+        // Registra segmento de uso
+        this.usageSegment = gameFlow.step instanceof m.BattleStep ?
+          gameFlow.segment : gameFlow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
+            segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
+          );
+
+        // Programa evento de redução da potência da magia via seu custo de persistência
+        m.events.flowChangeEnd.battleTurn.add( m.GameMatch.current,
+          () => m.events.flowChangeEnd[ this.usageSegment.flowEvent ].add( m.GameMatch.current, this.applyToPersistCost, { context: this } ),
+        { context: this, once: true } );
       }
 
       // Retorna magia
@@ -278,71 +275,12 @@ defineProperties: {
       // Identifica que magia não está mais sendo usada
       this.isInUse = false;
 
-      // Para magias persistentes, redefine seu custo de persistência
-      if( this.content.typeset.duration == 'persistent' ) this.content.stats.current.manaCost.toPersist = this.content.stats.base.manaCost.toPersist;
-
-      // Zera custo de uso da magia
-      this.content.stats.current.manaCost.usage = 0;
-
-      // Zera potência da magia
-      this.setPotency( 0 );
-
-      // Desvincula magia de vinculante, quando existente
-      this.attacher?.detach( this );
-
-      // Nulifica alvo da magia
-      this.target = null;
+      // Limpa dados diversos da magia
+      this.clearData();
 
       // Sinaliza fim da mudança de uso
       for( let eventTarget of [ this, this.channeler ] )
         if( eventTarget ) m.events.cardUseEnd.useOut.emit( eventTarget, { useTarget: this } );
-
-      // Retorna magia
-      return this;
-    }
-
-    /// Sustenta magia, se sua duração for sustentada
-    spell.sustain = function ( spellAction ) {
-      // Não executa função caso magia não esteja sendo usada
-      if( !this.isInUse ) return false;
-
-      // Identificadores
-      var spellPath = this.content.typeset.path,
-          { manaCost: spellMana } = this.content.stats.current,
-          channelerMana = this.channeler.content.stats.combativeness.channeling.mana;
-
-      // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( this.content.typeset.duration == 'sustained' );
-        m.oAssert( spellAction instanceof m.ActionSustain );
-      }
-
-      // Para caso magia tenha custo de mana para sustentação
-      if( spellMana.toSustain ) {
-        // Para magias constantes, conclui ação de sustentação caso custo de uso da magia exceda seu limite após a adição do custo de mana desta sustentação
-        if( this.isConstantSustaining && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return spellAction.complete( 'finish' );
-
-        // Impede sustentação caso não haja mana suficiente para a realizar
-        if( !Spell.validateManaCost( this, this.channeler, 'sustain' ) ) return spellAction.complete( 'prevent' );
-      }
-
-      // Sinaliza início da aplicação da sustentação
-      for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseStart.sustain.emit( eventTarget, { sustainTarget: this } );
-
-      // Gasta o mana para a sustentação da magia
-      channelerMana.reduce( this.applyPolarityBurden( spellMana.toSustain ), spellPath );
-
-      // Incrementa custo de uso da magia
-      spellMana.usage += spellMana.toSustain;
-
-      // Sinaliza fim da aplicação da sustentação
-      for( let eventTarget of [ this, this.channeler ] ) m.events.cardUseEnd.sustain.emit( eventTarget, { sustainTarget: this } );
-
-      // Para caso magia tenha custo de mana para sustentação
-      if( spellMana.toSustain ) {
-        // Para magias de pico, conclui ação de sustentação caso custo de uso da magia exceda seu limite após a adição do custo de mana da próxima sustentação
-        if( !this.isConstantSustaining && spellMana.usage + spellMana.toSustain > spellMana.maxUsage ) return spellAction.complete( 'finish' );
-      }
 
       // Retorna magia
       return this;
@@ -355,7 +293,7 @@ defineProperties: {
     }
 
     /// Define potência da magia
-    spell.setPotency = function ( number = this.channeler.content.stats.combativeness.channeling.mana.assigned ) {
+    spell.setPotency = function ( number = 0 ) {
       // Identificadores
       var formerPotency = this.content.stats.current.potency;
 
@@ -365,7 +303,7 @@ defineProperties: {
         m.oAssert( Number.isInteger( number ) );
       }
 
-      // Caso seja menor que este valor, ajusta potência a ser atribuída para 0
+      // Caso seja menor que 0, ajusta potência a ser atribuída para esse valor
       number = Math.max( number, 0 );
 
       // Encerra função caso potência atual da magia já seja igual à nova
@@ -385,52 +323,6 @@ defineProperties: {
 
       // Retorna magia
       return this;
-    }
-
-    /// Aplica custo de persistência a magias persistentes
-    spell.applyToPersistCost = function ( stageOfUse, lastCounter, eventData = {} ) {
-      // Identificadores
-      var [ gameFlow, spellStats ] = [ m.GameMatch.current.flow, this.content.stats ],
-          { flowEvent } = stageOfUse,
-          { eventCategory, eventType, stage: endedSegment } = eventData;
-
-      // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( this.content.typeset.duration == 'persistent' );
-        m.oAssert( eventCategory == 'flow-change' );
-        m.oAssert( eventType.endsWith( 'segment' ) );
-        m.oAssert( endedSegment instanceof m.FlowSegment );
-      }
-
-      // Encerra função caso segmento alvo não seja o de uso da magia, e renova evento
-      if( endedSegment != stageOfUse )
-        return m.events.flowChangeEnd[ flowEvent ].add( m.GameMatch.current, this.applyToPersistCost.bind( this, stageOfUse, lastCounter ), { once: true } );
-
-      // Encerra função caso segmento alvo esteja em seu início, e renova evento
-      if( eventData.method != 'end' )
-        return m.events.flowChangeEnd[ flowEvent ].add( m.GameMatch.current, this.applyToPersistCost.bind( this, stageOfUse, lastCounter ), { once: true } );
-
-      // Encerra função caso turno alvo seja o em que evento foi gerado, e renova evento
-      if( gameFlow.turn.counter == lastCounter )
-        return m.events.flowChangeEnd[ flowEvent ].add( m.GameMatch.current, this.applyToPersistCost.bind( this, stageOfUse, lastCounter ), { once: true } );
-
-      // Ajusta potência da magia para que de seu valor atual seja reduzido seu custo de persistência
-      this.setPotency( spellStats.current.potency - spellStats.current.manaCost.toPersist );
-
-      // Caso potência atual da magia tenha chegado a 0, desusa-a
-      if( !spellStats.current.potency ) this.disuse()
-
-      // Para caso potência da magia ainda não tenha chegado a 0
-      else {
-        // Captura novo estágio do evento
-        let newStageOfUse = flowEvent == 'combatSegment' ?
-              stageOfUse : gameFlow.block.children.find( segment => segment.name.endsWith( '-' + spellStats.current.potency ) );
-
-        // Renova evento de redução da potência
-        return m.events.flowChangeEnd[ flowEvent ].add(
-          m.GameMatch.current, this.applyToPersistCost.bind( this, newStageOfUse, gameFlow.turn.counter ), { once: true }
-        );
-      }
     }
 
     /// Retorna mana passado com ônus de polaridade, quando aplicável
@@ -456,19 +348,31 @@ defineProperties: {
       return number;
     }
 
-    /// Limpa informações sobre execução de magia não canalizadas
-    spell.clearExecution = function () {
-      // Identificadores
-      var channelerMana = this.channeler?.content.stats.combativeness.channeling.mana;
+    /// Limpa dados de magias que já interagiram com a partida
+    spell.clearData = function () {
+      // Validação
+      if( m.app.isInDevelopment ) m.oAssert( !this.isInUse );
 
       // Nulifica alvo da magia
       this.target = null;
 
-      // Limpa mana atribuído para magia, quando aplicável
-      if( channelerMana ) channelerMana.assigned = 0;
+      // Zera custo de uso da magia
+      this.content.stats.current.manaCost.usage = 0;
 
-      // Para magias persistentes, redefine seu custo de persistência
-      if( this.content.typeset.duration == 'persistent' ) this.content.stats.current.manaCost.toPersist = this.content.stats.base.manaCost.toPersist;
+      // Zera potência da magia
+      this.setPotency();
+
+      // Desvincula magia de vinculante, quando existente
+      this.attacher?.detach( this );
+
+      // Para magias persistentes
+      if( this.content.typeset.duration == 'persistent' ) {
+        // Nulifica segmento de uso
+        this.usageSegment = null;
+
+        // Redefine custo de persistência
+        this.content.stats.current.manaCost.toPersist = this.content.stats.base.manaCost.toPersist;
+      }
     }
 
     // Atribuição de propriedades de 'maxAttachments'
@@ -522,9 +426,6 @@ defineProperties: {
     /// Custo de fluxo para canalização
     currentFlowCost.toChannel = 0;
 
-    /// Custo de fluxo para sustentação
-    currentFlowCost.toSustain = 0;
-
     /// Custo de fluxo máximo para canalização
     currentFlowCost.maxChanneling = 5;
 
@@ -533,12 +434,6 @@ defineProperties: {
 
     /// Custo de mana para canalização
     currentManaCost.toChannel = {};
-
-    /// Custo de mana para sustentação
-    currentManaCost.toSustain = 0;
-
-    /// Custo de mana para persistência
-    currentManaCost.toPersist = 0;
 
     // Custo de mana durante um uso da magia
     currentManaCost.usage = 0;

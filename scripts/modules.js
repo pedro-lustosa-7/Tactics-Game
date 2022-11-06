@@ -608,4 +608,5 @@ export { resistances } from './modules/game-elements/mixins/being-stats/resistan
 ///// Extensões
 export { attachable } from './modules/game-elements/mixins/general-extensions/attachable.js';
 export { equipable } from './modules/game-elements/mixins/general-extensions/equipable.js';
-export { sumonable } from './modules/game-elements/mixins/general-extensions/sumonable.js';
+export { summonable } from './modules/game-elements/mixins/general-extensions/summonable.js';
+export { durationable } from './modules/game-elements/mixins/general-extensions/durationable.js';

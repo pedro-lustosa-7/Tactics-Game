@@ -864,6 +864,8 @@ import * as m from '../../../../modules.js';
           return 'In Use';
         case 'inDisuse':
           return 'In Disuse';
+        case 'usageSegment':
+          return 'Usage Segment';
         case 'target':
           return config.plural ? 'Targets' : 'Target';
         case 'fatePoints':

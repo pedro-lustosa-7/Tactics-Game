@@ -27,7 +27,14 @@ export const ActionChannel = function ( config = {} ) {
   m.events.actionChangeEnd.finish.add( this, eventData => eventData.actionTarget.use() );
 
   /// Para limpar dados de magias cuja execução foi encerrada antes do uso
-  for( let eventName of [ 'interrupt', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, eventData => eventData.actionTarget?.clearExecution() );
+  for( let eventName of [ 'interrupt', 'cancel' ] )
+    m.events.actionChangeEnd[ eventName ].add( this, function ( eventData ) {
+      // Limpa dados da magia alvo, se já existente
+      eventData.actionTarget?.clearData();
+
+      // Zera mana atribuído para magia, quando aplicável
+      if( eventData.actionTarget?.channeler ) eventData.actionTarget.channeler.content.stats.combativeness.channeling.mana.assigned = 0;
+    } );
 
   /// Para zerar custo de fluxo da ação após seu encerramento
   for( let eventName of [ 'complete', 'cancel' ] ) m.events.actionChangeEnd[ eventName ].add( this, () => this.flowCost = 0 );

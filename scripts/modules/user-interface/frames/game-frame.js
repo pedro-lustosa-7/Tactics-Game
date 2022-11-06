@@ -1174,8 +1174,7 @@ defineProperties: {
             caption: m.languages.keywords.getTypeset( 'duration' ) + ':',
             text: {
               value: m.languages.keywords.getDuration( cardTypeset.duration ),
-              hoverText: cardTypeset.duration == 'sustained' ?
-                m.languages.keywords.getDuration( sourceCard.isConstantSustaining ? 'sustained-constant' : 'sustained-spiking' ) : ''
+              hoverText: cardTypeset.duration == 'sustained' ? m.languages.keywords.getDuration( 'sustained-' + cardTypeset.durationSubtype ) : ''
             }
           } ),
           // Varia seção em função da tela
@@ -1190,11 +1189,21 @@ defineProperties: {
                   var hoverText = '',
                       [ currentPotency, basePotency ] = [ cardStats.current.potency, cardStats.base.potency ];
 
-                  // Exibição do custo de persistência, se aplicável
-                  if( cardTypeset.duration == 'persistent' ) hoverText += `${ m.languages.keywords.getStat( 'persistenceCost' ) }: ` + (
-                    sourceCard.isDynamicPersistence && !cardStats.current.manaCost.toPersist ?
-                      m.languages.snippets.dynamic : cardStats.current.manaCost.toPersist.toString()
-                  );
+                  // Caso magia seja persistente
+                  if( cardTypeset.duration == 'persistent' ) {
+                    // Caso magia tenha um segmento de uso, exibe-o
+                    if( sourceCard.usageSegment )
+                      hoverText +=
+                        `${ m.languages.keywords.getMisc( 'usageSegment' ) }: ` + m.languages.snippets.getSomethingFrom(
+                          sourceCard.usageSegment.getParentStage( m.FlowBlock ).displayName, sourceCard.usageSegment.displayName
+                        ) + '\n';
+
+                    // Exibição do custo de persistência
+                    hoverText += `${ m.languages.keywords.getStat( 'persistenceCost' ) }: ` + (
+                      sourceCard.isDynamicPersistence && !cardStats.current.manaCost.toPersist ?
+                        m.languages.snippets.dynamic : cardStats.current.manaCost.toPersist.toString()
+                    );
+                  }
 
                   // Encerra função caso potência atual seja igual à base
                   if( currentPotency == basePotency ) return hoverText;
@@ -2327,11 +2336,21 @@ defineProperties: {
           var hoverText = '',
               [ currentPotency, basePotency ] = [ sourceStats.current.potency, sourceStats.base.potency ];
 
-          // Exibição do custo de persistência, se aplicável
-          if( sourceTypeset.duration == 'persistent' ) hoverText += `${ m.languages.keywords.getStat( 'persistenceCost' ) }: ` + (
-            sourceCard.isDynamicPersistence && !sourceStats.current.manaCost.toPersist ?
-              m.languages.snippets.dynamic : sourceStats.current.manaCost.toPersist.toString()
-          );
+          // Caso magia seja persistente
+          if( sourceTypeset.duration == 'persistent' ) {
+            // Caso magia tenha um segmento de uso, exibe-o
+            if( sourceCard.usageSegment )
+              hoverText +=
+                `${ m.languages.keywords.getMisc( 'usageSegment' ) }: ` + m.languages.snippets.getSomethingFrom(
+                  sourceCard.usageSegment.getParentStage( m.FlowBlock ).displayName, sourceCard.usageSegment.displayName
+                ) + '\n';
+
+            // Exibição do custo de persistência
+            hoverText += `${ m.languages.keywords.getStat( 'persistenceCost' ) }: ` + (
+              sourceCard.isDynamicPersistence && !sourceStats.current.manaCost.toPersist ?
+                m.languages.snippets.dynamic : sourceStats.current.manaCost.toPersist.toString()
+            );
+          }
 
           // Encerra função caso potência atual seja igual à base
           if( currentPotency == basePotency ) return hoverText;

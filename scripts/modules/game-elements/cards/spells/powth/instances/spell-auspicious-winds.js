@@ -27,9 +27,6 @@ defineProperties: {
     /// Nome
     spell.name = 'spell-auspicious-winds';
 
-    /// Indica se sustentação da magia é constante
-    spell.isConstantSustaining = true;
-
     // Atribuição de propriedades de 'content'
     let content = spell.content;
 
@@ -44,6 +41,9 @@ defineProperties: {
 
     /// Duração
     typeset.duration = 'sustained';
+
+    /// Subtipo de duração da magia
+    typeset.durationSubtype = 'constant';
 
     // Atribuição de propriedades de 'content.stats.current'
     let currentStats = content.stats.current;

@@ -70,7 +70,7 @@ defineProperties: {
       if( m.app.isInDevelopment ) m.oAssert( eventCategory == 'card-use' && eventType == 'use-in' );
 
       // Habilitação da capacidade de convocação, quando aplicável
-      if( !attacher.summon ) Object.oAssignByCopy( attacher, m.sumonable.call( attacher ) );
+      if( !attacher.summon ) Object.oAssignByCopy( attacher, m.summonable.call( attacher ) );
     }
   }
 

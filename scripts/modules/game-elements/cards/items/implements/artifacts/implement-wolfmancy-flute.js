@@ -30,7 +30,7 @@ export const ImplementWolfmancyFlute = function ( config = {} ) {
   // Atribuição de propriedades pós-superconstrutor
 
   /// Atribuição da capacidade de convocar
-  Object.oAssignByCopy( this, m.sumonable.call( this ) );
+  Object.oAssignByCopy( this, m.summonable.call( this ) );
 }
 
 /// Propriedades do construtor
