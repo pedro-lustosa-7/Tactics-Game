@@ -14,39 +14,38 @@ export const GameFrame = function ( config = {} ) {
 
   // Validação
   if( m.app.isInDevelopment ) {
-    m.oAssert( name );
+    m.oAssert( name && typeof name == 'string' );
     m.oAssert( Object.keys( GameFrame.sizes ).includes( type ) );
     m.oAssert(
       !borders || [ 'all', 'none' ].includes( borders ) || borders.split( '-' ).every( value => [ 'left', 'right', 'top', 'bottom' ].includes( value ) )
     );
+    m.oAssert( !substitute || substitute instanceof PIXI.DisplayObject );
   }
 
   // Superconstrutor
   PIXI.Graphics.call( this );
 
-  // Atribuição de propriedades pós-superconstrutor
+  // Configurações pós-superconstrutor
 
-  /// Nome, tipo, bordas, substituto
-  for( let configName of [ 'name', 'type', 'borders', 'substitute' ] ) this[ configName ] = config[ configName ] ?? this[ configName ];
+  /// Atribuição de propriedades
+  for( let property of [ 'name', 'type', 'borders', 'substitute' ] ) this[ property ] = config[ property ] ?? this[ property ];
 
-  /// Posicionamento
+  /// Posicionamento da moldura
   this.position.set( x, y );
 
-  // Configurações da moldura
-
-  /// Geração
+  /// Geração da moldura
   this.draw( width, height );
 
-  /// Oculta moldura caso seu substituto esteja visível
+  /// Ocultamento da moldura, caso seu substituto esteja visível
   if( this.substitute?.visible ) this.visible = false;
 
-  /// Inseri moldura no arranjo de molduras de sua tela
+  /// Inserção da moldura no arranjo de molduras de sua tela
   m.GameScreen.current.frames.push( this );
 }
 
 /// Propriedades do construtor
 defineProperties: {
-  // Tamanhos de molduras
+  // Tamanhos possíveis de molduras
   GameFrame.sizes = {
     poolFrame: {
       width: 630, height: 244.75
