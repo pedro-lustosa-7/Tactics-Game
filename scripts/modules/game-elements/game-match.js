@@ -506,6 +506,9 @@ defineProperties: {
     /// Cronômetro para o avanço padrão do fluxo
     flow.moveTimer = 0;
 
+    /// Indica se fluxo está suspenso
+    flow.isSuspended = false;
+
     /// Atribui a cartas ações possíveis segundo palco do fluxo atual
     flow.setActions = function ( eventData = {} ) {
       // Quando chamada via evento, apenas executa função ao início do estágio alvo
@@ -1269,20 +1272,20 @@ defineProperties: {
       // Identificadores
       var currentParity = this.parity.parity,
           isWithOpenMoves = this.moves[ currentParity ].some( move => move.isOpen ),
-          isWithCurrentActions = m.GameAction.currents.some(
+          isWithActionsInProgress = m.GameAction.currents.some(
             action => action.committer instanceof m.Being && ( action.committer.deck ?? action.committer.summoner.deck ).owner.parity == currentParity
           );
 
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo e ele não tenha ações em andamento, avança o fluxo quase imediatamente
-      if( !isWithOpenMoves && !isWithCurrentActions ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 5 );
+      if( !isWithOpenMoves && !isWithActionsInProgress ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 5 );
 
       // Caso não haja nenhuma jogada aberta para o jogador da paridade alvo na paridade atual, avança o fluxo após pequeno intervalo
       if( !this.parity.children.some( move => move.isOpen ) ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), 500 );
 
-      // Caso cronômetro para avanço do fluxo esteja habilitado, avança-o após chegar ao fim
-      if( this.moveTimer ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), this.moveTimer );
+      // Suspende fluxo
+      this.suspend();
 
-      // Desconsidera avanço do fluxo
+      // Indica que fluxo foi suspenso
       return false;
     }
 
@@ -1303,8 +1306,29 @@ defineProperties: {
           requiredMove.requiredMessage || m.languages.notices.getNoticeBarText( 'finish-required-move' )
         );
 
+      // Indica que fluxo não está suspenso
+      this.isSuspended = false;
+
       // Avança fluxo para próxima paridade
       return this.parity.parent.progress();
+    }
+
+    /// Suspende fluxo
+    flow.suspend = function () {
+      // Não executa função caso fluxo já esteja suspenso
+      if( this.isSuspended ) return false;
+
+      // Limpa programação para avanço do fluxo, caso exista
+      this.advanceTimeout &&= clearTimeout( this.advanceTimeout ) ?? null;
+
+      // Indica que fluxo está suspenso
+      this.isSuspended = true;
+
+      // Caso cronômetro para avanço do fluxo esteja habilitado, avança-o após chegar ao fim
+      if( this.moveTimer ) return this.advanceTimeout = setTimeout( this.progress.bind( this ), this.moveTimer );
+
+      // Retorna fluxo
+      return this;
     }
 
     /// Controla avanço do fluxo
@@ -1315,24 +1339,26 @@ defineProperties: {
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( event.key != 'Enter' ) return;
 
-      // Tenta liberar o fluxo, e captura resultado da tentativa
-      let flowResult = flow.progress();
+      // Tenta liberar ou suspender o fluxo, e captura resultado da tentativa
+      let { isSuspended: wasSuspended } = flow,
+          operationResult = flow.isSuspended ? flow.progress() : flow.suspend();
 
-      // Para caso fluxo tenha sido liberado
-      if( flowResult ) {
+      // Para caso operação com fluxo tenha sido realizada com sucesso
+      if( operationResult ) {
         // Emite som de ação concluída
         m.assets.audios.soundEffects[ 'click-next' ].play();
 
-        // Notifica usuário que fluxo foi liberado
-        m.noticeBar.show( m.languages.notices.getNoticeBarText( 'flow-released' ), 'green', 'fast' );
+        // Notifica usuário que fluxo foi liberado ou suspenso
+        m.noticeBar.show( m.languages.notices.getNoticeBarText( wasSuspended ? 'flow-released' : 'flow-suspended' ), 'green', 'fast' );
       }
-      // Para caso fluxo não tenha sido liberado
+      // Para caso operação com fluxo não tenha sido realizada com sucesso
       else {
         // Emite som de ação negada
         m.assets.audios.soundEffects[ 'click-deny' ].play();
 
-        // Caso uma mensagem ainda não tenha sido enviada ao usuário sobre impedimento do avanço do fluxo, lança mensagem genérica
-        if( flowResult === false ) m.noticeBar.show( m.languages.notices.getNoticeBarText( 'flow-release-failure' ) );
+        // Caso uma mensagem sobre impedimento da operação desejada ainda não tenha sido enviada ao usuário, lança mensagem genérica
+        if( operationResult === false )
+          m.noticeBar.show( m.languages.notices.getNoticeBarText( wasSuspended ? 'flow-release-failure' : 'flow-suspension-failure' ) );
       }
     }
 

@@ -133,8 +133,7 @@ defineProperties: {
             text: item.content.designation.title,
             action: () => action.currentExecution.next( item )
           }
-        } ),
-        isToRemoveAfterAction: true
+        } )
       } ).insert();
     }
 

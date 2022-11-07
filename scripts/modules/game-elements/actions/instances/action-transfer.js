@@ -96,8 +96,7 @@ defineProperties: {
                 return action.currentExecution.next();
               }
             }
-          } ),
-          isToRemoveAfterAction: true
+          } )
         } ).insert();
       }
 

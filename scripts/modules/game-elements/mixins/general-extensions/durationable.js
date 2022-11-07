@@ -124,7 +124,7 @@ export const durationable = function () {
       if( spellStats.current.potency ) {
         // Caso segmento de uso seja um de um período intersticial, atualiza-o ao fim do turno da batalha atual
         if( flowEvent == 'breakSegment' )
-          m.events.flowChangeEnd.battleTurn.add( m.GameMatch.current,
+          m.events.flowChangeEnd.postCombatBreakPeriod.add( m.GameMatch.current,
             () => this.usageSegment &&= m.GameMatch.current.flow.round.getChild( 'post-combat-break-period' ).getChild( 'spell-block' ).children.find(
               segment => segment.name.endsWith( '-' + this.content.stats.current.potency )
             ),

@@ -172,8 +172,7 @@ defineProperties: {
       if( Object.values( deckMatchStats ).some( value => value ) )
         yield new m.AlertModal( {
           text: m.languages.notices.getModalText( 'alert-deck-set-editing' ),
-          action: () => tableBody.editRowDeckExecution.next(),
-          isToRemoveAfterAction: true
+          action: () => tableBody.editRowDeckExecution.next()
         } ).insert();
 
       // Navega para tela de edição de baralhos
@@ -265,8 +264,7 @@ defineProperties: {
         name: 'decks-name-modal',
         text: m.languages.notices.getModalText( 'name-deck-set', { isDeckSet: targetDeck.sideDeck?.cards.length } ),
         inputConfig: ( targetModal, targetInput ) => m.Deck.configDeckNamesInput( targetDeck, targetModal, targetInput ),
-        action: setDeckNames.bind( this ),
-        isToRemoveAfterAction: true
+        action: setDeckNames.bind( this )
       } ).insert();
 
       // Na tabela de baralhos, atualiza coluna de nome do baralho alvo
@@ -794,8 +792,7 @@ Object.defineProperties( DeckViewingScreen, {
       /// Inserção da modal de confirmação sobre operação de remoção do baralho
       removeButton.addListener( 'click', () => new m.ConfirmationModal( {
         text: m.languages.notices.getModalText( 'confirm-deck-set-removal' ),
-        acceptAction: () => targetTableBody.removeRowDeck(),
-        isToRemoveAfterAction: true
+        acceptAction: () => targetTableBody.removeRowDeck()
       } ).insert() );
 
       // Retorna botão
@@ -918,8 +915,7 @@ Object.defineProperties( DeckViewingScreen, {
             ( tableBody.renameRowDeckExecution = tableBody.renameRowDeck() ).next() :
             new m.ConfirmationModal( {
               text: m.languages.notices.getModalText( 'confirm-deck-set-removal' ),
-              acceptAction: () => tableBody.removeRowDeck(),
-              isToRemoveAfterAction: true
+              acceptAction: () => tableBody.removeRowDeck()
             } ).insert();
       }
     }

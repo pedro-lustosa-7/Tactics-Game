@@ -106,17 +106,32 @@ defineProperties: {
             channelerMana = committer.content.stats.combativeness.channeling.mana,
             adjustedMana = {
               min: targetSpell.applyPolarityBurden( manaCost.min, committer ), max: targetSpell.applyPolarityBurden( manaCost.max, committer )
-            };
+            },
+            assignManaModal;
 
         // Atribui custo de mana da magia, imediatamente caso [seja fixo/canalizador apenas possa pagar custo mínimo] ou, do contrário, via uma modal
         [ adjustedMana.max, channelerMana.current[ spellPath ] ].includes( adjustedMana.min ) ?
           channelerMana.assigned = manaCost.min :
-          yield new m.PromptModal( {
+          yield assignManaModal = new m.PromptModal( {
             name: 'mana-cost-modal',
             text: m.languages.notices.getModalText( 'assign-mana-cost', { polarityBurden: manaCost.max != adjustedMana.max } ),
             inputConfig: configManaCostModal.bind( this ),
             action: assignMana.bind( this ),
-            isToRemoveAfterAction: true
+            isToKeepAfterAction: true
+          } ).insert();
+
+        // Remove modal de inserção do mana, se existente
+        assignManaModal?.remove();
+
+        // Captura mana atribuído após aplicação do ônus de polaridade
+        let manaToSpend = targetSpell.applyPolarityBurden( channelerMana.assigned, committer );
+
+        // Caso mana atribuído seja modificável pelo ônus de polaridade, explicita valor final do mana a ser gasto, e permite que usuário cancele a ação
+        if( channelerMana.assigned != manaToSpend )
+          yield new m.ConfirmationModal( {
+            text: m.languages.notices.getModalText( 'confirm-mana-cost-after-polarity-burden', { manaPoints: manaToSpend } ),
+            acceptAction: () => action.currentExecution.next(),
+            declineAction: this.cancel.bind( this )
           } ).insert();
       }
 

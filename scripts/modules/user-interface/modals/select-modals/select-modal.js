@@ -9,7 +9,7 @@ export const SelectModal = function ( config = {} ) {
   SelectModal.init( this );
 
   // Identificadores
-  var { inputsArray, isToRemoveAfterAction = false, isSilent = false } = config,
+  var { inputsArray, isToKeepAfterAction = false, isSilent = false } = config,
       { inputsSet } = this.content;
 
   // Validação
@@ -35,7 +35,7 @@ export const SelectModal = function ( config = {} ) {
       inputButton.addListener( 'click', input.action );
 
       // Para caso modal deva ser removida após execução da ação de qualquer botão
-      if( isToRemoveAfterAction ) inputButton.addListener( 'click', this.remove.bind( this ) );
+      if( !isToKeepAfterAction ) inputButton.addListener( 'click', this.remove.bind( this ) );
     }
   }
 

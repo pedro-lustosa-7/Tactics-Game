@@ -188,6 +188,9 @@ defineProperties: {
     // Não executa função caso não haja uma partida atual
     if( !m.GameMatch.current ) return;
 
+    // Não executa função caso fluxo não esteja suspenso
+    if( !m.GameMatch.current.flow.isSuspended ) return;
+
     // Não executa função caso barra sobre ações esteja sendo exibida
     if( m.GameScreen.current.children.some( child => child.name?.startsWith( 'action-' ) && child.name.endsWith( '-removable-bar' ) ) ) return;
 

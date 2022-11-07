@@ -331,7 +331,8 @@ defineProperties: {
         // Retorna uma modal de confirmação da operação de salvar
         yield new m.ConfirmationModal( {
           text: m.languages.notices.getModalText( 'confirm-deck-set-saving', { decksSet: decksSet, isNewDeck: !deckBuildingScreen.isToEdit } ),
-          acceptAction: () => decks.saveDecksSetExecution.next()
+          acceptAction: () => decks.saveDecksSetExecution.next(),
+          isToKeepAfterAction: true
         } ).insert();
 
         // Remove modal de confirmação
@@ -345,7 +346,8 @@ defineProperties: {
           name: 'decks-name-modal',
           text: m.languages.notices.getModalText( 'name-deck-set', { isDeckSet: this.main.sideDeck?.cards.length } ),
           inputConfig: ( targetModal, targetInput ) => m.Deck.configDeckNamesInput( decks.main, targetModal, targetInput ),
-          action: setDeckNames.bind( this )
+          action: setDeckNames.bind( this ),
+          isToKeepAfterAction: true
         } ).insert();
 
         // Remove modal de submissão

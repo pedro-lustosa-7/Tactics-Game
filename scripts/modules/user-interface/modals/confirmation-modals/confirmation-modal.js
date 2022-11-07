@@ -9,7 +9,7 @@ export const ConfirmationModal = function ( config = {} ) {
   ConfirmationModal.init( this );
 
   // Identificadores
-  var { acceptAction, declineAction, padding: modalPadding = 12, isToRemoveAfterAction = false, isSilent = false } = config,
+  var { acceptAction, declineAction, padding: modalPadding = 12, isToKeepAfterAction = false, isSilent = false } = config,
       { acceptButton, declineButton } = this.content.inputsSet;
 
   // Validação
@@ -37,7 +37,7 @@ export const ConfirmationModal = function ( config = {} ) {
     acceptButton.addListener( 'click', acceptAction ?? this.remove.bind( this ) );
 
     /// Para caso modal deva ser removida após a ação passada
-    if( acceptAction && isToRemoveAfterAction ) acceptButton.addListener( 'click', this.remove.bind( this ) );
+    if( acceptAction && !isToKeepAfterAction ) acceptButton.addListener( 'click', this.remove.bind( this ) );
   }
 
   /// Botão de recusa
@@ -54,7 +54,7 @@ export const ConfirmationModal = function ( config = {} ) {
     declineButton.addListener( 'click', declineAction ?? this.remove.bind( this ) );
 
     /// Para caso modal deva ser removida após a ação passada
-    if( declineAction && isToRemoveAfterAction ) declineButton.addListener( 'click', this.remove.bind( this ) );
+    if( declineAction && !isToKeepAfterAction ) declineButton.addListener( 'click', this.remove.bind( this ) );
   }
 }
 

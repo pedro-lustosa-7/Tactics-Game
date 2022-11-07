@@ -9,7 +9,7 @@ export const PromptModal = function ( config = {} ) {
   PromptModal.init( this );
 
   // Identificadores
-  var { action, inputConfig, padding: modalPadding = 12, isToRemoveAfterAction = false, isSilent = false } = config,
+  var { action, inputConfig, padding: modalPadding = 12, isToKeepAfterAction = false, isSilent = false } = config,
       { textInput, submitButton } = this.content.inputsSet;
 
   // Validação
@@ -64,7 +64,7 @@ export const PromptModal = function ( config = {} ) {
     submitButton.addListener( 'click', action );
 
     /// Para caso modal deva ser removida após a ação passada
-    if( isToRemoveAfterAction ) submitButton.addListener( 'click', () => this.content.inputsSet.textInput.isValid ? this.remove() : null, this );
+    if( !isToKeepAfterAction ) submitButton.addListener( 'click', () => this.content.inputsSet.textInput.isValid ? this.remove() : null, this );
   }
 }
 

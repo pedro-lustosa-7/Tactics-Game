@@ -30,6 +30,8 @@ import * as m from '../../../../modules.js';
       case 'assign-mana-cost-placeholder':
         return config.isPersistent ?
           `Multiples of ${ config.minMana } only, up to ${ config.maxMana }` : `Digits only, between ${ config.minMana } and ${ config.maxMana }`;
+      case 'confirm-mana-cost-after-polarity-burden':
+        return `With the polarity burden, ${ config.manaPoints } mana points will be spent. Do you still wish to commit the action?`;
       case 'select-embedded-item':
         return 'Select the target embedded item.';
       case 'select-item-attacher':
@@ -97,8 +99,12 @@ import * as m from '../../../../modules.js';
         return 'You must deploy your commander.';
       case 'flow-released':
         return 'Flow released.';
+      case 'flow-suspended':
+        return 'Flow suspended.';
       case 'flow-release-failure':
         return 'The flow could not be released.';
+      case 'flow-suspension-failure':
+        return 'The flow could not be suspended.';
       case 'target-must-be-player-component':
         return 'The target must be a component of yours.';
       case 'target-must-not-be-opponent-component':

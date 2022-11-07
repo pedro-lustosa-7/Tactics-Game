@@ -347,7 +347,8 @@ Object.defineProperties( OpeningScreen, {
           alertModal = new m.AlertModal( {
             contentWidth: largestTable.width,
             component: tallestTable,
-            action: removeTablesSet
+            action: removeTablesSet,
+            isToKeepAfterAction: true
           } ),
           { inputsSet: modalInputsSet } = alertModal.content,
           navigationArrows = {

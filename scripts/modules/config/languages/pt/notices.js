@@ -30,6 +30,8 @@ import * as m from '../../../../modules.js';
       case 'assign-mana-cost-placeholder':
         return config.isPersistent ?
           `Apenas múltiplos de ${ config.minMana }, até ${ config.maxMana }` : `Apenas dígitos, entre ${ config.minMana } e ${ config.maxMana }`;
+      case 'confirm-mana-cost-after-polarity-burden':
+        return `O mana gasto será de ${ config.manaPoints } pontos com o ônus de polaridade. Ainda desejas acionar a ação?`;
       case 'select-embedded-item':
         return 'Seleciona o equipamento embutido alvo.';
       case 'select-item-attacher':
@@ -97,8 +99,12 @@ import * as m from '../../../../modules.js';
         return 'Deves mobilizar teu comandante.';
       case 'flow-released':
         return 'Fluxo liberado.';
+      case 'flow-suspended':
+        return 'Fluxo suspenso.';
       case 'flow-release-failure':
         return 'O fluxo não pôde ser liberado.';
+      case 'flow-suspension-failure':
+        return 'O fluxo não pôde ser suspenso.';
       case 'target-must-be-player-component':
         return 'O alvo deve ser um componente teu.';
       case 'target-must-not-be-opponent-component':
