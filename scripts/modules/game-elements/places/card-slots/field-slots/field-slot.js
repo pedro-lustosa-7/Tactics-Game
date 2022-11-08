@@ -43,6 +43,30 @@ defineProperties: {
     /// Vinculatividade
     Object.oAssignByCopy( slot, m.attachable.call( slot ) );
 
+    /// Retorna casas adjacentes a esta
+    slot.getAdjacentSlots = function () {
+      // Identificadores
+      let field = this.environment,
+          fieldSlots = [ ...field.grids.odd.slots, ...field.divider.slots, ...field.grids.even.slots ],
+          fieldRows = fieldSlots.oChunk( value => value.name.endsWith( '1' ) ),
+          slotRowIndex = fieldRows.findIndex( row => row.includes( this ) ),
+          slotColumnIndex = fieldRows[ slotRowIndex ].findIndex( slot => slot == this ),
+          adjacentSlots = [];
+
+      // Adiciona ao arranjo de casas adjacentes casas de fileiras adjacentes
+      adjacentSlots = adjacentSlots.concat(
+        [ fieldRows[ slotRowIndex - 1 ]?.[ slotColumnIndex ], fieldRows[ slotRowIndex + 1 ]?.[ slotColumnIndex ] ].filter( slot => slot )
+      );
+
+      // Adiciona ao arranjo de casas adjacentes casas de colunas adjacentes
+      adjacentSlots = adjacentSlots.concat(
+        [ fieldRows[ slotRowIndex ][ slotColumnIndex - 1 ], fieldRows[ slotRowIndex ][ slotColumnIndex + 1 ] ].filter( slot => slot )
+      );
+
+      // Retorna casas adjacentes
+      return adjacentSlots;
+    }
+
     // Atribuição de propriedades de 'maxAttachments'
     let maxAttachments = slot.maxAttachments;
 

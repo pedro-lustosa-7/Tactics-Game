@@ -119,6 +119,8 @@ import * as m from '../../../../modules.js';
         return 'The target must be a card slot of your grid.';
       case 'target-must-be-engagement-zone':
         return 'The target must be an engagement zone.';
+      case 'target-must-be-adjacent-engagement-zone':
+        return 'The target must be an adjacent engagement zone.';
       case 'target-must-be-occupied-engagement-zone':
         return 'The target must be an occupied engagement zone.';
       case 'engagement-zone-target-must-be-occupied':

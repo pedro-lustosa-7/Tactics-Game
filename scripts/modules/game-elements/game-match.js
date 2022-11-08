@@ -417,8 +417,11 @@ defineProperties: {
 
       // Itera por zonas de engajamento
       for( let engagementZone of engagementZones ) {
-        // Adiciona evento para controlar a ação 'recuar' de cartas que podem a acionar em zonas de engajamento
-        m.events.fieldSlotCardChangeEnd.any.add( engagementZone, this.controlRetreatAction, { context: this } );
+        // Adiciona evento para verificar disponibilidade de ação 'engajar' para cartas em ou adjacentes a uma zona de engajamento onde houve um deslocamento
+        m.events.fieldSlotCardChangeEnd.any.add( engagementZone, m.ActionEngage.checkAvailability, { context: m.ActionEngage } );
+
+        // Adiciona evento para verificar disponibilidade de ação 'recuar' de cartas que podem a acionar em zonas de engajamento
+        m.events.fieldSlotCardChangeEnd.any.add( engagementZone, m.ActionRetreat.checkAvailability, { context: m.ActionRetreat } );
       }
     }
 
@@ -456,30 +459,12 @@ defineProperties: {
 
       // Itera por zonas de engajamento
       for( let engagementZone of engagementZones ) {
-        // Remove evento para controlar a ação 'recuar' de cartas que podem a acionar em zonas de engajamento
-        m.events.fieldSlotCardChangeEnd.any.remove( engagementZone, this.controlRetreatAction, { context: this } );
+        // Remove evento para verificar disponibilidade de ação 'engajar' para cartas em ou adjacentes a uma zona de engajamento onde houve um deslocamento
+        m.events.fieldSlotCardChangeEnd.any.remove( engagementZone, m.ActionEngage.checkAvailability, { context: m.ActionEngage } );
+
+        // Remove evento para verificar disponibilidade de ação 'recuar' de cartas que podem a acionar em zonas de engajamento
+        m.events.fieldSlotCardChangeEnd.any.remove( engagementZone, m.ActionRetreat.checkAvailability, { context: m.ActionRetreat } );
       }
-    }
-
-    // Controla a ação 'recuar' de cartas que podem a acionar em zonas de engajamento
-    environments.controlRetreatAction = function ( eventData = {} ) {
-      // Identificadores
-      var { eventTarget: slot, eventCategory } = eventData,
-          targetCards = slot.cards.filter(
-            card => card.listeners( 'field-slot-card-change-end-enter' ).some( listener => listener == m.ActionRetreat.controlAvailability )
-          );
-
-      // Validação
-      if( m.app.isInDevelopment ) {
-        m.oAssert( eventCategory == 'field-slot-card-change' );
-        m.oAssert( slot instanceof m.EngagementZone );
-      }
-
-      // Apenas executa função caso período atual seja o do combate
-      if( !( match.flow.period instanceof m.CombatPeriod ) ) return;
-
-      // Realiza o controle de ação "recuar" para as cartas que a podem acionar
-      for( let card of targetCards ) m.ActionRetreat.controlAvailability( { eventTarget: card } );
     }
 
     // Atribuição de propriedades de 'environments.pools'
@@ -913,7 +898,7 @@ defineProperties: {
         // Remove eventuais eventos atuais de ente
 
         /// De mudança de atividade
-        for( let action of [ m.ActionChannel, m.ActionDeploy, m.ActionRetreat, m.ActionHandle ] )
+        for( let action of [ m.ActionEngage, m.ActionHandle, m.ActionChannel, m.ActionDeploy, m.ActionRetreat ] )
           m.events.cardActivityEnd.any.remove( being, action.controlAvailability, { context: action } );
 
         /// De mudança de equipamento
@@ -921,7 +906,7 @@ defineProperties: {
           m.events.cardContentEnd.item.remove( being, action.controlAvailability, { context: action } );
 
         /// De entrada em casa do campo
-        for( let action of [ m.ActionRetreat ] )
+        for( let action of [ m.ActionEngage, m.ActionRetreat ] )
           m.events.fieldSlotCardChangeEnd.enter.remove( being, action.controlAvailability, { context: action } );
       }
 
@@ -937,6 +922,23 @@ defineProperties: {
 
       // Controla ações de entes preparados
       function controlPreparedActions() {
+        // Controle de 'engajar'
+        engageControl: {
+          // Caso alvo não seja um ente físico, encerra bloco
+          if( !( being instanceof m.PhysicalBeing ) ) break engageControl;
+
+          // Executa controle de 'Engajar'
+          m.ActionEngage.controlAvailability( { eventTarget: being } );
+
+          // Adiciona eventos para o controle da disponibilidade de ação 'Engajar'
+
+          /// De mudança de atividade
+          m.events.cardActivityEnd.any.add( being, m.ActionEngage.controlAvailability, { context: m.ActionEngage } );
+
+          /// De entrada em casa do campo
+          m.events.fieldSlotCardChangeEnd.enter.add( being, m.ActionEngage.controlAvailability, { context: m.ActionEngage } );
+        }
+
         // Controle de 'manejar'
         handleControl: {
           // Caso ente alvo não seja um humanoide, encerra bloco

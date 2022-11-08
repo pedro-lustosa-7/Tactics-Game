@@ -59,6 +59,24 @@ defineProperties: {
     /// Cartas em casa
     slot.cards = [];
 
+    /// Desloca entes físicos na vanguarda para a zona de engajamento, se ainda não ocupada por nenhum ente de seu jogador
+    slot.pullBeings = function () {
+      // Identificadores
+      var adjacentGridSlots = this.getAdjacentSlots().filter( slot => slot instanceof m.FieldGridSlot );
+
+      // Itera por paridades
+      for( let parity of [ 'odd', 'even' ] ) {
+        // Filtra jogadores com 1 ou mais entes na zona de engajamento
+        if( this.cards[ parity ].length ) continue;
+
+        // Identificadores
+        let targetBeing = adjacentGridSlots.find( slot => slot.owner.parity == parity ).card;
+
+        // Caso jogador alvo tenha um ente físico adjacente à zona de engajamento, desloca-o para ela
+        if( targetBeing instanceof m.PhysicalBeing ) targetBeing.activate( this.name );
+      }
+    }
+
     /// Atualiza posição e tamanho de cartas em zona de engajamento
     slot.updateCards = function ( ...parities ) {
       // Identificadores

@@ -119,6 +119,8 @@ import * as m from '../../../../modules.js';
         return 'O alvo deve ser uma casa de tua grade.';
       case 'target-must-be-engagement-zone':
         return 'O alvo deve ser uma zona de engajamento.';
+      case 'target-must-be-adjacent-engagement-zone':
+        return 'O alvo deve ser uma zona de engajamento adjacente.';
       case 'target-must-be-occupied-engagement-zone':
         return 'O alvo deve ser uma zona de engajamento ocupada.';
       case 'engagement-zone-target-must-be-occupied':

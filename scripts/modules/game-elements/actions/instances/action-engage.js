@@ -1,0 +1,178 @@
+// Módulos
+import * as m from '../../../../modules.js';
+
+// Identificadores
+
+/// Base do módulo
+export const ActionEngage = function ( config = {} ) {
+  // Iniciação de propriedades
+  ActionEngage.init( this );
+
+  // Identificadores
+  var { committer } = config;
+
+  // Validação
+  if( m.app.isInDevelopment ) {
+    m.oAssert( committer instanceof m.PhysicalBeing );
+    m.oAssert( committer.activity == 'active' );
+  }
+
+  // Superconstrutor
+  m.GameAction.call( this, config );
+
+  // Eventos
+
+  /// Para realizar engajamento após conclusão de sua ação
+  m.events.actionChangeEnd.finish.add( this, function ( eventData ) {
+    // Ativa acionante em casa alvo
+    eventData.actionCommitter.activate( eventData.actionTarget.name );
+
+    // Quando aplicável, desloca para casa alvo ente físico do oponente adjacente à zona de engajamento
+    eventData.actionTarget.pullBeings();
+  } );
+}
+
+/// Propriedades do construtor
+defineProperties: {
+  // Iniciação de propriedades
+  ActionEngage.init = function ( action ) {
+    // Chama 'init' ascendente
+    m.GameAction.init( action );
+
+    // Validação
+    if( m.app.isInDevelopment ) m.oAssert( action instanceof ActionEngage );
+
+    // Atribuição de propriedades de propriedades iniciais
+
+    /// Nome
+    action.name = 'action-engage';
+
+    /// Palcos do fluxo
+    action.targetStages = [ m.CombatPeriod ];
+
+    /// Custo de fluxo
+    action.flowCost = 2;
+
+    /// Executa operação da ação
+    action.execute = function * () {
+      // Identificadores
+      var { committer } = this,
+          adjacentEngagementZones = committer.slot.getAdjacentSlots().filter( slot => slot instanceof m.EngagementZone );
+
+      // Adiciona esta ação ao arranjo de ações em andamento
+      m.GameAction.currents.unshift( this );
+
+      // Caso haja apenas 1 zona de engajamento adjacente a acionante, define-a como o alvo
+      if( adjacentEngagementZones.length == 1 ) this.target = adjacentEngagementZones[0]
+
+      // Para caso haja mais de 1 zona de engajamento adjacente a acionante
+      else {
+        // Monta barra sobre notificação de seleção de alvo
+        new m.RemovableBar( {
+          name: this.name,
+          barText: m.languages.notices.getMiscText( 'choose-target-card-slot' ),
+          cancelAction: this.cancel.bind( this )
+        } );
+
+        // Interrompe execução da função para seleção de seu alvo
+        this.target = yield;
+      }
+
+      // Aciona ação
+      return this.commit();
+    }
+
+    /// Valida alvo da ação
+    action.validateTarget = function ( target ) {
+      // Identificadores
+      var committerDeck = this.committer.deck ?? this.committer.summoner.deck,
+          committerOwner = committerDeck.owner;
+
+      // Validação do componente
+      if( target instanceof m.Card )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-card-slot' ) );
+
+      // Validação do tipo de casa
+      if( !( target instanceof m.EngagementZone ) )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-engagement-zone' ) );
+
+      // Validação da localização
+      if( !this.committer.slot.getAdjacentSlots().includes( target ) )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-be-adjacent-engagement-zone' ) );
+
+      // Validação do limite de cartas
+      if( target.cards[ committerOwner.parity ].length >= m.EngagementZone.maxCards )
+        return m.noticeBar.show( m.languages.notices.getNoticeBarText( 'target-must-not-have-max-player-occupants' ) );
+
+      // Prossegue com execução da ação
+      return this.currentExecution.next( target );
+    }
+
+    // Atribuição de propriedades de 'commitment'
+    let commitment = action.commitment;
+
+    /// Tipo de acionamento
+    commitment.type = 'dedicated';
+
+    /// Subtipo de acionamento
+    commitment.subtype = 'partial';
+  }
+
+  // Controla disponibilidade de ação para a carta alvo
+  ActionEngage.controlAvailability = function ( eventData = {} ) {
+    // Identificadores
+    var { eventTarget: card, eventCategory } = eventData,
+        actionIndex = card.actions.findIndex( action => action.name == 'action-engage' ),
+        cardOwner = ( card.deck ?? card.summoner.deck ).owner,
+        isInEngagementZone = card.slot instanceof m.EngagementZone,
+        isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/g, '' )[0] == 'A',
+        validSlots = card.slot?.getAdjacentSlots?.().filter(
+          slot => slot instanceof m.EngagementZone && slot.cards[ cardOwner.parity ].length < m.EngagementZone.maxCards
+        );
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( card instanceof m.PhysicalBeing );
+      m.oAssert( !eventCategory || [ 'card-activity', 'field-slot-card-change' ].includes( eventCategory ) );
+    }
+
+    // Para caso carta esteja ativa e na vanguarda ou em uma zona de engajamento
+    if( card.activity == 'active' && ( isInEngagementZone && card.slot.getController() == cardOwner || isInVanguard ) && validSlots?.length ) {
+      // Adiciona ação, caso ela ainda não exista no arranjo de ações da carta
+      if( actionIndex == -1 ) card.actions.push( new ActionEngage( { committer: card } ) );
+    }
+    // Do contrário
+    else {
+      // Remove ação, caso ela exista no arranjo de ações da carta
+      if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
+
+      // Caso carta esteja com esta ação em andamento, impedi-a
+      m.GameAction.currents.find( action => action.committer == card && action instanceof ActionEngage )?.complete( 'prevent' );
+    }
+  }
+
+  // Realiza verificações de disponibilidade de ação para suas cartas alvo
+  ActionEngage.checkAvailability = function ( eventData = {} ) {
+    // Identificadores
+    var { eventTarget: slot, eventCategory } = eventData,
+        targetCards = slot.cards.concat( slot.getAdjacentSlots().flatMap( slot => slot.card || slot.cards ) ).filter( card =>
+          card?.listeners( 'field-slot-card-change-end-enter' ).some( listener => listener == this.controlAvailability ) ||
+          m.GameAction.currents.some( action => action.committer == card && action instanceof ActionEngage )
+        );
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( eventCategory == 'field-slot-card-change' );
+      m.oAssert( slot instanceof m.EngagementZone );
+    }
+
+    // Realiza o controle de ação 'engajar' para as cartas que a podem acionar
+    for( let card of targetCards ) this.controlAvailability( { eventTarget: card } );
+  }
+}
+
+/// Propriedades do protótipo
+ActionEngage.prototype = Object.create( m.GameAction.prototype, {
+  // Construtor
+  constructor: { value: ActionEngage }
+} );

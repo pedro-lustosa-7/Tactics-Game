@@ -93,6 +93,27 @@ defineProperties: {
       if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
     }
   }
+
+  // Realiza verificações de disponibilidade de ação para suas cartas alvo
+  ActionRetreat.checkAvailability = function ( eventData = {} ) {
+    // Identificadores
+    var { eventTarget: slot, eventCategory } = eventData,
+        targetCards = slot.cards.filter(
+          card => card.listeners( 'field-slot-card-change-end-enter' ).some( listener => listener == this.controlAvailability )
+        );
+
+    // Validação
+    if( m.app.isInDevelopment ) {
+      m.oAssert( eventCategory == 'field-slot-card-change' );
+      m.oAssert( slot instanceof m.EngagementZone );
+    }
+
+    // Apenas executa função caso período atual seja o do combate
+    if( !( m.GameMatch.current.flow.period instanceof m.CombatPeriod ) ) return;
+
+    // Realiza o controle de ação 'recuar' para as cartas que a podem acionar
+    for( let card of targetCards ) this.controlAvailability( { eventTarget: card } );
+  }
 }
 
 /// Propriedades do protótipo

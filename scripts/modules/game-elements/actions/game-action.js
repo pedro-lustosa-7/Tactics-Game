@@ -139,6 +139,9 @@ defineProperties: {
 
     // Progride execução da ação
     action.progress = function ( eventData = {} ) {
+      // Não executa função caso ação não esteja sendo executada
+      if( !this.currentExecution ) return false;
+
       // Apenas executa função ao início do estágio alvo
       if( eventData.method != 'start' ) return false;
 
@@ -151,7 +154,6 @@ defineProperties: {
       // Validação
       if( m.app.isInDevelopment ) {
         m.oAssert( GameAction.currents.includes( this ) );
-        m.oAssert( this.currentExecution );
         m.oAssert( committer.readiness.status == 'occupied' );
         m.oAssert( m.GameMatch.current.flow.period instanceof m.CombatPeriod );
         m.oAssert( eventData.stage instanceof m.FlowParity );

@@ -59,6 +59,10 @@ import * as m from '../../../../modules.js';
 
       // Identifica texto a ser retornado em função do nome da ação passada
       switch( action.name ) {
+        case 'action-engage':
+          return `Engajando em ${ action.target.name }`;
+        case 'action-disengage':
+          return `Desengajando para ${ action.target.name.replace( /^.+-/g, '' ) }`;
         case 'action-channel': {
           // Identificadores
           let [ spell, spellTarget ] = [ action.target, action.target.target ];

@@ -12,7 +12,7 @@ export const GameModal = function ( config = {} ) {
   // Validação
   if( m.app.isInDevelopment ) {
     m.oAssert( ( name || this.name ) && [ name, this.name ].every( value => !value || typeof value == 'string' ) );
-    m.oAssert( [ contentWidth, padding ].every( value => value > 0 ) );
+    m.oAssert( [ contentWidth, modalPadding ].every( value => value > 0 ) );
     m.oAssert( ( modalText || modalComponent ) && !( modalText && modalComponent ) );
     m.oAssert( !modalText || typeof modalText == 'string' );
     m.oAssert( !modalComponent || modalComponent instanceof PIXI.DisplayObject );
