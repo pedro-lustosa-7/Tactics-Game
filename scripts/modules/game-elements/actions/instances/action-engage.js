@@ -128,13 +128,18 @@ defineProperties: {
         isInVanguard = card.slot instanceof m.FieldGridSlot && card.slot.name.replace( /^.+-/g, '' )[0] == 'A',
         validSlots = card.slot?.getAdjacentSlots?.().filter(
           slot => slot instanceof m.EngagementZone && slot.cards[ cardOwner.parity ].length < m.EngagementZone.maxCards
-        );
+        ),
+        currentEngageAction = m.GameAction.currents.find( action => action.committer == card && action instanceof ActionEngage );
 
     // Validação
     if( m.app.isInDevelopment ) {
       m.oAssert( card instanceof m.PhysicalBeing );
       m.oAssert( !eventCategory || [ 'card-activity', 'field-slot-card-change' ].includes( eventCategory ) );
     }
+
+    // Caso carta esteja acionando a ação atualmente, impedi-a caso seu alvo não seja mais válido
+    if( currentEngageAction && ( isInEngagementZone && card.slot.getController() != cardOwner || !validSlots?.includes( currentEngageAction.target ) ) )
+      currentEngageAction.complete( 'prevent' );
 
     // Para caso carta esteja ativa e na vanguarda ou em uma zona de engajamento
     if( card.activity == 'active' && ( isInEngagementZone && card.slot.getController() == cardOwner || isInVanguard ) && validSlots?.length ) {
@@ -145,9 +150,6 @@ defineProperties: {
     else {
       // Remove ação, caso ela exista no arranjo de ações da carta
       if( actionIndex != -1 ) card.actions.splice( actionIndex, 1 );
-
-      // Caso carta esteja com esta ação em andamento, impedi-a
-      m.GameAction.currents.find( action => action.committer == card && action instanceof ActionEngage )?.complete( 'prevent' );
     }
   }
 

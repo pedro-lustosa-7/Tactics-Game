@@ -1341,6 +1341,9 @@ defineProperties: {
       // Apenas executa função caso teclas pressionadas sejam válidas
       if( event.key != 'Enter' ) return;
 
+      // Não executa suspensão do fluxo caso período atual não seja o do combate
+      if( !( flow.period instanceof m.CombatPeriod ) && !flow.isSuspended ) return;
+
       // Tenta liberar ou suspender o fluxo, e captura resultado da tentativa
       let { isSuspended: wasSuspended } = flow,
           operationResult = flow.isSuspended ? flow.progress() : flow.suspend();
